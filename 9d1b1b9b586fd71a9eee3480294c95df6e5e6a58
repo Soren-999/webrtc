@@ -16,6 +16,108 @@
       "message": "Turned out to be only one internal use case depending on movability, and that has been fixed.",
       "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa94eb1_e6fe0e75",
+        "filename": "p2p/base/stun_port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-07T15:13:36Z",
+      "side": 1,
+      "message": "push_back\n\nhttps://abseil.io/tips/112",
+      "range": {
+        "startLine": 309,
+        "startChar": 14,
+        "endLine": 309,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ac2c99b7_3ae6478f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/stun_port_unittest.cc",
+              "range": {
+                "startLine": 309,
+                "startChar": 0,
+                "endLine": 310,
+                "endChar": 0
+              },
+              "replacement": "    networks_.push_back(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141cdc2f_e2ba5ac0",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-07T15:13:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure what does making copy constructor explicit implies...\nMay be instead of making it explicit, make it private, but add a factory function (above other constructor) with an explicit name returning the copy by value.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c965d503_b8af66a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/network.h",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "  // Creates a copy of the given Network.\n  static Network CreateCopy(const Network\u0026 other) { return Network(other); }\n\n"
+            },
+            {
+              "path": "rtc_base/network.h",
+              "range": {
+                "startLine": 227,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/network.h",
+              "range": {
+                "startLine": 408,
+                "startChar": 0,
+                "endLine": 408,
+                "endChar": 0
+              },
+              "replacement": "  // Private copy constructor, use CreateCopy to make a copy.\n  Network(const Network\u0026 o);\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
