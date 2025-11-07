@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9236636_374d2e70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T17:25:17Z",
+      "side": 1,
+      "message": "This is confusing, it seems to imply that if you see CE, you will turn off ECT(1), which makes no sense. Code says that we do this only when the controller doesn\u0027t support ECN (but still using 8888).",
+      "revId": "8232accc29b6880a61f8c0814e89661727858485",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50938d2c_2b5d27c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T17:25:17Z",
+      "side": 1,
+      "message": "Feel a bit leery about this. If you negotiate CCFB and Scream, we\u0027re OK, but if you negotiate CCFB and Goog-CC, which doesn\u0027t support ECN, it will send packets through the low-latency queue until it gets the first CE, and then switch to the high-latency queue - this causes a misreading of capacity until you hit the CE.\n\nWould suggest hiding this behavior behind yet another feature flag, so that we can turn it on when we run the test we want, and leave it off when we don\u0027t.",
+      "revId": "8232accc29b6880a61f8c0814e89661727858485",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933a677d_a36975c8",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T17:25:17Z",
+      "side": 1,
+      "message": "if \"return 0\" below, move this to just above the loop",
+      "fixSuggestions": [
+        {
+          "fixId": "5314ed24_4be25b71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    return 0;\n"
+            },
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "  int64_t number_of_packets \u003d 0;\n"
+            },
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "    return 0;\n"
+            },
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "  int64_t number_of_packets \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8232accc29b6880a61f8c0814e89661727858485",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a261fe_536a62d2",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T17:25:17Z",
+      "side": 1,
+      "message": "\"return 0\" may be more readable.",
+      "fixSuggestions": [
+        {
+          "fixId": "2e700ca7_c2c79488",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/tests/l4s_test.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    return 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8232accc29b6880a61f8c0814e89661727858485",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0caa2e_16b5a1cb",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T17:25:17Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "8232accc29b6880a61f8c0814e89661727858485",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
