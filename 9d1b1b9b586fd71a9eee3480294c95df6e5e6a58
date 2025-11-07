@@ -100,6 +100,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7528fea9_9338a126",
+        "filename": "p2p/base/stun_port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-07T15:43:26Z",
+      "side": 1,
+      "message": "yes, `push_back` and `emplace_back` have different meaning.\nIn other scenario, e.g. prio to this change, emplace_back is the right choice.\n\n`push_back(Network(\"unittest\", ...)); ` involved a copy (or rather a move)\nwhere \n`emplace_back(\"unittest\", ...)` constructed the object in-place.\n\n\nhere `emplace_back` would trigger extra move. Compiler able to elide it, so performance-wise it doesn\u0027t matter.\n\nHowever it is a small readability signal: push_back tells reader that passed object already has the the same type as container holds, not some network holder class that can take \u0027unique_ptr\u003cNetwork\u003e\u0027 as a construction parameter.",
+      "parentUuid": "527b17c5_d5f12b3c",
+      "range": {
+        "startLine": 309,
+        "startChar": 14,
+        "endLine": 309,
+        "endChar": 26
+      },
+      "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "141cdc2f_e2ba5ac0",
@@ -175,6 +199,30 @@
       "side": 1,
       "message": "The hope was that it would generate error messages if there were implicit copies. I think it\u0027s better to delete it entirely and (as you say) define a Clone() function. I\u0027ll see if that creates errors (since the \"explicit\" statement didn\u0027t).",
       "parentUuid": "141cdc2f_e2ba5ac0",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 37
+      },
+      "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fd4112_3b619234",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-07T15:43:26Z",
+      "side": 1,
+      "message": "I\u0027m worried that there is little difference between explicit and implicit copy, so this \u0027explicit\u0027 keywords wouldn\u0027t give enough protection against undesired copies.",
+      "parentUuid": "fa9dd20e_6a67ccde",
       "range": {
         "startLine": 227,
         "startChar": 0,
