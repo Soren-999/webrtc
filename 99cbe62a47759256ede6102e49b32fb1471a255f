@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54e0a32_2f22f408",
+        "filename": "rtc_base/network.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-07T18:37:10Z",
+      "side": 1,
+      "message": "Looks like this could even be named `CloneForTest`.",
+      "revId": "99cbe62a47759256ede6102e49b32fb1471a255f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
