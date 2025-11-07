@@ -63,9 +63,16 @@ class RTC_EXPORT EnvironmentFactory final {
   Environment Create() const;
 
  private:
-  Environment CreateWithDefaults() &&;
+  template <typename T>
+  void Store(absl_nonnull std::unique_ptr<T> value);
 
-  scoped_refptr<const RefCountedBase> leaf_;
+  // Create valid `pointers_` filling nullptr utilities with defaults.
+  void CreateDefaults() const;
+
+  // When `pointers_` not null, Create may use this member directly bypassing
+  // creating a new PointerContainer.
+  mutable scoped_refptr<const Environment::PointerContainer> pointers_;
+  scoped_refptr<const RefCountedBase> storage_;
 
   const FieldTrialsView* absl_nullable field_trials_ = nullptr;
   Clock* absl_nullable clock_ = nullptr;
@@ -96,24 +103,28 @@ inline void EnvironmentFactory::Set(
     const FieldTrialsView* absl_nullable utility) {
   if (utility != nullptr) {
     field_trials_ = utility;
+    pointers_ = nullptr;
   }
 }
 
 inline void EnvironmentFactory::Set(Clock* absl_nullable utility) {
   if (utility != nullptr) {
     clock_ = utility;
+    pointers_ = nullptr;
   }
 }
 
 inline void EnvironmentFactory::Set(TaskQueueFactory* absl_nullable utility) {
   if (utility != nullptr) {
     task_queue_factory_ = utility;
+    pointers_ = nullptr;
   }
 }
 
 inline void EnvironmentFactory::Set(RtcEventLog* absl_nullable utility) {
   if (utility != nullptr) {
     event_log_ = utility;
+    pointers_ = nullptr;
   }
 }
 
