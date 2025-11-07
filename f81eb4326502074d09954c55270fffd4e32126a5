@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94adbcb9_8cce84a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2025-11-07T10:09:09Z",
+      "side": 1,
+      "message": "Now all the tests are passing so I think it should be ok for again reviewing",
+      "revId": "f81eb4326502074d09954c55270fffd4e32126a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
