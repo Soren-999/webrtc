@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c565f45a_5cfba9e3",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-07T15:11:36Z",
+      "side": 1,
+      "message": "which makes it somewhat dangerous. Restricting to .exchange which is actually useful!",
+      "parentUuid": "150b8459_94c39219",
+      "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76648334_b7ac5b12",
@@ -101,6 +119,24 @@
           ]
         }
       ],
+      "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277a38ca_aa7a4913",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-07T15:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76648334_b7ac5b12",
       "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
