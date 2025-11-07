@@ -16,6 +16,93 @@
       "message": "This required a bit back and forth, done in https://webrtc-review.googlesource.com/c/src/+/423241 to reduce the noise.\n\nPS8 fixes the SDK bindings\nPS9 unregisters the callback which fixed some ASAN issues.\nPS10 is temporary to allow the Chromium (and internal?) roll.\n\nPS11 required some serious head scratching because ASAN and MSAN did not like this. This pointed out that one bit of what the spec said was missing which fixed a lot. And then there was a race condition where the notification happened when the transceiver was already stopped. I wonder if this happens for the other callback too and we just never noticed?",
       "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc011f5b_d256cc5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T13:57:53Z",
+      "side": 1,
+      "message": "drive-by ... atomic\u003cbool\u003e works just fine if you treat it as a bool, as long as you don\u0027t need the special property of get-and-set....",
+      "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150b8459_94c39219",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T13:57:53Z",
+      "side": 1,
+      "message": "you don\u0027t have to use .load() if you don\u0027t want to...",
+      "fixSuggestions": [
+        {
+          "fixId": "ebc02c19_bc17996f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 609,
+                "startChar": 0,
+                "endLine": 610,
+                "endChar": 0
+              },
+              "replacement": "  return receptive_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76648334_b7ac5b12",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T13:57:53Z",
+      "side": 1,
+      "message": "here too, I think fancy API is not needed.",
+      "fixSuggestions": [
+        {
+          "fixId": "a47b718f_402ca688",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 702,
+                "startChar": 0,
+                "endLine": 703,
+                "endChar": 0
+              },
+              "replacement": "  receptive_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a3276d118ec5d6019424cef48922c03370cc9f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
