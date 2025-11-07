@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e90660_4dd5df1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-07T15:05:05Z",
+      "side": 1,
+      "message": "Turned out to be only one internal use case depending on movability, and that has been fixed.",
+      "revId": "9d1b1b9b586fd71a9eee3480294c95df6e5e6a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
