@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2774db4_4f668695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-08T02:40:42Z",
+      "side": 1,
+      "message": "It seems that the most important change here is to switch from MixedCase to lowercase on filenames. This should be OK if all the systems those includes are targeting use case-insensitive file systems. Are they?\n\nWhat\u0027s a MinGW compiler, and how do you plan to keep the compliance with its requirements up to date, given that the project\u0027s bots don\u0027t run that compiler?",
+      "revId": "3f4cf5f98b96842feeb91010494cd6a5ddfb49d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0d7dfa_fe9c270c",
+        "filename": "rtc_base/platform_thread_types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-08T02:40:42Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"impelmented\" is a possible misspelling of \"implemented\".\n\nTo bypass Spellchecke...\n\n\"impelmented\" is a possible misspelling of \"implemented\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "3f4cf5f98b96842feeb91010494cd6a5ddfb49d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
