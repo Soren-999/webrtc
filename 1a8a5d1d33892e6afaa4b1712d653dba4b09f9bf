@@ -235,6 +235,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8b97c8_f46e01a3",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-08T11:58:37Z",
+      "side": 1,
+      "message": "Now rebased on top of the immovable Network.",
+      "parentUuid": "dccd4388_a6464045",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3535a566_d7e1ace7",
@@ -266,6 +284,24 @@
       "side": 1,
       "message": "Yes, Receiver is movable because CallbackList needs to be - it\u0027s the same change.",
       "parentUuid": "3535a566_d7e1ace7",
+      "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebc4ee2_752ad83a",
+        "filename": "rtc_base/callback_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-08T11:58:37Z",
+      "side": 1,
+      "message": "Reverted.",
+      "parentUuid": "6d60f2fb_2b8215bb",
       "revId": "1a8a5d1d33892e6afaa4b1712d653dba4b09f9bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
