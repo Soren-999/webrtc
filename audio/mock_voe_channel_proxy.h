@@ -73,6 +73,10 @@ class MockChannelReceive : public voe::ChannelReceiveInterface {
               (),
               (const, override));
   MOCK_METHOD(int, GetSpeechOutputLevelFullRange, (), (const, override));
+  MOCK_METHOD(std::optional<uint8_t>,
+              GetAudioLevel,
+              (uint32_t),
+              (const, override));
   MOCK_METHOD(double, GetTotalOutputEnergy, (), (const, override));
   MOCK_METHOD(double, GetTotalOutputDuration, (), (const, override));
   MOCK_METHOD(uint32_t, GetDelayEstimate, (), (const, override));

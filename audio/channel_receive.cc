@@ -157,6 +157,7 @@ class ChannelReceive : public ChannelReceiveInterface,
   // Muting, Volume and Level.
   void SetChannelOutputVolumeScaling(float scaling) override;
   int GetSpeechOutputLevelFullRange() const override;
+  std::optional<uint8_t> GetAudioLevel(uint32_t ssrc) const override;
   // See description of "totalAudioEnergy" in the WebRTC stats spec:
   // https://w3c.github.io/webrtc-stats/#dom-rtcmediastreamtrackstats-totalaudioenergy
   double GetTotalOutputEnergy() const override;
@@ -815,6 +816,11 @@ void ChannelReceive::ReceivedRTCPPacket(const uint8_t* data, size_t length) {
 int ChannelReceive::GetSpeechOutputLevelFullRange() const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   return output_audio_level_.LevelFullRange();
+}
+
+std::optional<uint8_t> ChannelReceive::GetAudioLevel(uint32_t ssrc) const {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  return source_tracker_.GetAudioLevel(ssrc);
 }
 
 double ChannelReceive::GetTotalOutputEnergy() const {
