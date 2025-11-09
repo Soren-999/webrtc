@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd5ee9c_48cd0d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-09T08:30:47Z",
+      "side": 1,
+      "message": "For modern Java matters, I prefer to ask xalep....",
+      "revId": "3b7f0d018e46484c5ae22d78ca95f171deb34a94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
