@@ -42,6 +42,16 @@
 namespace webrtc {
 
 namespace {
+void SleepMs(int milliseconds) {
+#if defined(WEBRTC_WIN)
+  ::Sleep(milliseconds);
+#else
+  struct timespec ts;
+  ts.tv_sec = milliseconds / 1000;
+  ts.tv_nsec = (milliseconds % 1000) * 1000000;
+  nanosleep(&ts, nullptr);
+#endif
+}
 
 int ResolveHostname(absl::string_view hostname,
                     int family,
@@ -133,6 +143,10 @@ class AsyncDnsResolver::State : public RefCountedBase {
   Status status_ RTC_GUARDED_BY(mutex_) = Status::kActive;
 };
 
+AsyncDnsResolver::AsyncDnsResolver(int sleep_in_resolve_for_testing)
+    : sleep_in_resolve_for_testing_(sleep_in_resolve_for_testing),
+      state_(State::Create()) {}
+
 AsyncDnsResolver::AsyncDnsResolver() : state_(State::Create()) {}
 
 AsyncDnsResolver::~AsyncDnsResolver() {
@@ -151,24 +165,31 @@ void AsyncDnsResolver::Start(const SocketAddress& addr,
   RTC_DCHECK_RUN_ON(&result_.sequence_checker_);
   result_.addr_ = addr;
   callback_ = std::move(callback);
-  auto thread_function = [this, addr, family, flag = safety_.flag(),
-                          caller_task_queue = TaskQueueBase::Current(),
-                          state = state_] {
-    std::vector<IPAddress> addresses;
-    int error = ResolveHostname(addr.hostname(), family, addresses);
-    // We assume that the caller task queue is still around if the
-    // AsyncDnsResolver has not been destroyed.
-    state->Finish([this, error, flag, caller_task_queue,
-                   addresses = std::move(addresses)]() mutable {
-      caller_task_queue->PostTask(
-          SafeTask(flag, [this, error, addresses = std::move(addresses)]() {
-            RTC_DCHECK_RUN_ON(&result_.sequence_checker_);
-            result_.addresses_ = addresses;
-            result_.error_ = error;
-            callback_();
-          }));
-    });
-  };
+  auto thread_function =
+      [this, me = this, sleep_ms = sleep_in_resolve_for_testing_, addr, family,
+       flag = safety_.flag(), caller_task_queue = TaskQueueBase::Current(),
+       state = state_] {
+        std::vector<IPAddress> addresses;
+        int error = ResolveHostname(addr.hostname(), family, addresses);
+        if (sleep_ms > 0) {
+          SleepMs(sleep_ms);
+        }
+        RTC_CHECK_EQ(me, this);
+        // We assume that the caller task queue is still around if the
+        // AsyncDnsResolver has not been destroyed.
+        state->Finish([this, me, error, flag, caller_task_queue,
+                       addresses = std::move(addresses)]() mutable {
+          RTC_CHECK_EQ(me, this);
+          caller_task_queue->PostTask(SafeTask(
+              flag, [this, me, error, addresses = std::move(addresses)]() {
+                RTC_CHECK_EQ(me, this);
+                RTC_DCHECK_RUN_ON(&me->result_.sequence_checker_);
+                me->result_.addresses_ = addresses;
+                me->result_.error_ = error;
+                me->callback_();
+              }));
+        });
+      };
 #if defined(WEBRTC_MAC) || defined(WEBRTC_IOS)
   PostTaskToGlobalQueue(
       std::make_unique<absl::AnyInvocable<void() &&>>(thread_function));
