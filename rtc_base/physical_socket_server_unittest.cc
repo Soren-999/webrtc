@@ -15,11 +15,13 @@
 #include <memory>
 
 #include "api/test/rtc_error_matchers.h"
+#include "rtc_base/async_dns_resolver.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helpers.h"
 #include "rtc_base/net_test_helpers.h"
 #include "rtc_base/network_monitor.h"
+#include "rtc_base/platform_thread.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/socket_unittest.h"
@@ -27,6 +29,7 @@
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/wait_until.h"
 
 #define MAYBE_SKIP_IPV4                        \
@@ -536,6 +539,31 @@ TEST_F(PhysicalSocketTest, UdpSocketRecvTimestampUseRtcEpochIPv4) {
 
 TEST_F(PhysicalSocketTest, UdpSocketRecvTimestampUseRtcEpochIPv6) {
   SocketTest::TestUdpSocketRecvTimestampUseRtcEpochIPv6();
+}
+
+TEST(AsyncDnsResolver, AsyncResolverAsanTest) {
+  auto thread_function = []() {
+    bool done = false;
+    test::RunLoop loop;
+    {
+      AsyncDnsResolver resolver;
+      resolver.Start(SocketAddress("localhost", 1234),
+                     [&done] { done = true; });
+    }
+    EXPECT_FALSE(done);
+  };
+
+  thread_function();
+
+  std::vector<PlatformThread> threads;
+  for (int i = 0; i < 1000; ++i) {
+    threads.push_back(
+        PlatformThread::SpawnJoinable(thread_function, "AsyncResolverTest"));
+  }
+
+  for (auto& t : threads) {
+    t.Finalize();
+  }
 }
 
 }  // namespace webrtc

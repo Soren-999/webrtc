@@ -12,6 +12,7 @@
 
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helpers.h"
+#include "rtc_base/platform_thread.h"
 #include "rtc_base/socket_address.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
@@ -45,10 +46,35 @@ TEST(AsyncDnsResolver, ResolveAfterDeleteDoesNotReturn) {
   test::RunLoop loop;
   {
     AsyncDnsResolver resolver;
-    SocketAddress address("localhost", kSomePortNumber);
-    resolver.Start(address, [&] { done = true; });
+    resolver.Start(SocketAddress("localhost", kSomePortNumber),
+                   [&] { done = true; });
   }
   EXPECT_FALSE(done);  // Expect no result.
+}
+
+TEST(AsyncDnsResolver, AsyncResolverAsanTest) {
+  auto thread_function = []() {
+    bool done = false;
+    test::RunLoop loop;
+    {
+      AsyncDnsResolver resolver;
+      resolver.Start(SocketAddress("localhost", 1234),
+                     [&done] { done = true; });
+    }
+    EXPECT_FALSE(done);
+  };
+
+  thread_function();
+
+  std::vector<PlatformThread> threads;
+  for (int i = 0; i < 1000; ++i) {
+    threads.push_back(
+        PlatformThread::SpawnJoinable(thread_function, "AsyncResolverTest"));
+  }
+
+  for (auto& t : threads) {
+    t.Finalize();
+  }
 }
 
 }  // namespace
