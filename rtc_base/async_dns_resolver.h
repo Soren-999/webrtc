@@ -44,6 +44,7 @@ class AsyncDnsResolverResultImpl : public AsyncDnsResolverResult {
 
 class RTC_EXPORT AsyncDnsResolver : public AsyncDnsResolverInterface {
  public:
+  explicit AsyncDnsResolver(int sleep_in_resolve_for_testing);
   AsyncDnsResolver();
   ~AsyncDnsResolver();
   // Start address resolution of the hostname in `addr`.
@@ -57,6 +58,7 @@ class RTC_EXPORT AsyncDnsResolver : public AsyncDnsResolverInterface {
 
  private:
   class State;
+  const int sleep_in_resolve_for_testing_ = 0;
   scoped_refptr<State> state_;       // To check for "this" going away
   AsyncDnsResolverResultImpl result_;
   absl::AnyInvocable<void()> callback_;

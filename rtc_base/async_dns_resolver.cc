@@ -42,6 +42,16 @@
 namespace webrtc {
 
 namespace {
+void SleepMs(int milliseconds) {
+#if defined(WEBRTC_WIN)
+  ::Sleep(milliseconds);
+#else
+  struct timespec ts;
+  ts.tv_sec = milliseconds / 1000;
+  ts.tv_nsec = (milliseconds % 1000) * 1000000;
+  nanosleep(&ts, nullptr);
+#endif
+}
 
 int ResolveHostname(absl::string_view hostname,
                     int family,
@@ -133,6 +143,10 @@ class AsyncDnsResolver::State : public RefCountedBase {
   Status status_ RTC_GUARDED_BY(mutex_) = Status::kActive;
 };
 
+AsyncDnsResolver::AsyncDnsResolver(int sleep_in_resolve_for_testing)
+    : sleep_in_resolve_for_testing_(sleep_in_resolve_for_testing),
+      state_(State::Create()) {}
+
 AsyncDnsResolver::AsyncDnsResolver() : state_(State::Create()) {}
 
 AsyncDnsResolver::~AsyncDnsResolver() {
@@ -156,6 +170,9 @@ void AsyncDnsResolver::Start(const SocketAddress& addr,
                           state = state_] {
     std::vector<IPAddress> addresses;
     int error = ResolveHostname(addr.hostname(), family, addresses);
+    if (sleep_in_resolve_for_testing_ > 0) {
+      SleepMs(sleep_in_resolve_for_testing_);
+    }
     // We assume that the caller task queue is still around if the
     // AsyncDnsResolver has not been destroyed.
     state->Finish([this, error, flag, caller_task_queue,
