@@ -447,10 +447,12 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
     // own mixing/dynamic processing.
     MutexLock lock(&audio_sink_mutex_);
     if (audio_sink_) {
+      // TODO(tommi): Could we feed the RTP audio level value to the sink
+      // here? At least info about whether or not we're muted.
       AudioSinkInterface::Data data(
           audio_frame->data(), audio_frame->samples_per_channel_,
           audio_frame->sample_rate_hz_, audio_frame->num_channels_,
-          audio_frame->timestamp_);
+          audio_frame->timestamp_, audio_frame->packet_infos_);
       audio_sink_->OnData(data);
     }
   }
