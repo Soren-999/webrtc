@@ -799,11 +799,14 @@ if (is_linux || is_chromeos || is_win) {
     deps = [
       "../rtc_base:checks",
       "../rtc_base:ip_address",
+      "../rtc_base:macromagic",
       "../rtc_base:net_helpers",
       "../rtc_base:stringutils",
+      "../rtc_base/synchronization:mutex",
       "//third_party/abseil-cpp/absl/flags:flag",
       "//third_party/abseil-cpp/absl/flags:parse",
       "//third_party/abseil-cpp/absl/flags:usage",
+      "//third_party/abseil-cpp/absl/functional:any_invocable",
       "//third_party/abseil-cpp/absl/strings",
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
