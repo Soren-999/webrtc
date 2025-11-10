@@ -120,25 +120,23 @@ Port::Port(const PortParametersRef& args,
     ice_username_fragment_ = CreateRandomString(ICE_UFRAG_LENGTH);
     password_ = CreateRandomString(ICE_PWD_LENGTH);
   }
-  network_->SignalTypeChanged.connect(this, &Port::OnNetworkTypeChanged);
+  network_->SubscribeTypeChanged(
+      this,
+      [this](const Network* network) {
+        OnNetworkTypeChanged(network);
+      });
 
   PostDestroyIfDead(/*delayed=*/true);
   RTC_LOG(LS_INFO) << ToString() << ": Port created with network cost "
                    << network_cost_;
 
-  // This is a temporary solution to support sigslot signals from
-  // downstream. We also register a method to send the callbacks in callback
-  // list. This will no longer be needed once downstream stops using
-  // the sigslot directly.
-  SignalCandidateReady.connect(this, &Port::SendCandidateReadyCallbackList);
-  SignalPortComplete.connect(this, &Port::SendPortCompleteCallbackList);
-  SignalPortError.connect(this, &Port::SendPortErrorCallbackList);
 }
 
 Port::~Port() {
   RTC_DCHECK_RUN_ON(thread_);
   DestroyAllConnections();
   CancelPendingTasks();
+  network_->UnsubscribeTypeChanged(this);
 }
 
 IceCandidateType Port::Type() const {
@@ -306,15 +304,6 @@ void Port::SubscribePortComplete(absl::AnyInvocable<void(Port*)> callback) {
   port_complete_callback_list_.AddReceiver(std::move(callback));
 }
 
-void Port::SendPortCompleteCallbackList(Port*) {
-  RTC_DCHECK_RUN_ON(thread_);
-  port_complete_callback_list_.Send(this);
-}
-
-void Port::SendPortErrorCallbackList(Port*) {
-  RTC_DCHECK_RUN_ON(thread_);
-  port_error_callback_list_.Send(this);
-}
 
 void Port::SubscribeCandidateError(
     std::function<void(Port*, const IceCandidateErrorEvent&)> callback) {
@@ -331,11 +320,6 @@ void Port::SubscribeCandidateReadyCallback(
     absl::AnyInvocable<void(Port*, const Candidate&)> callback) {
   RTC_DCHECK_RUN_ON(thread_);
   candidate_ready_callback_list_.AddReceiver(std::move(callback));
-}
-
-void Port::SendCandidateReadyCallbackList(Port*, const Candidate& candidate) {
-  RTC_DCHECK_RUN_ON(thread_);
-  candidate_ready_callback_list_.Send(this, candidate);
 }
 
 void Port::SubscribePortError(absl::AnyInvocable<void(Port*)> callback) {

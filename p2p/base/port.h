@@ -45,7 +45,6 @@
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/system/rtc_export.h"
-#include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread_annotations.h"
 #include "rtc_base/weak_ptr.h"
 
@@ -150,7 +149,7 @@ typedef std::set<SocketAddress> ServerAddresses;
 // Represents a local communication mechanism that can be used to create
 // connections to similar mechanisms of the other client.  Subclasses of this
 // one add support for specific mechanisms like local UDP ports.
-class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
+class RTC_EXPORT Port : public PortInterface {
  public:
   // A struct containing common arguments to creating a port. See also
   // CreateRelayPortArgs.
@@ -264,7 +263,8 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   void SubscribeCandidateReadyCallback(
       absl::AnyInvocable<void(Port*, const Candidate&)> callback);
   void NotifyCandidateReady(Port* port, const Candidate& candidate) {
-    SignalCandidateReady(port, candidate);
+    RTC_DCHECK_RUN_ON(thread_);
+    candidate_ready_callback_list_.Send(this, candidate);
   }
   // Provides all of the above information in one handy object.
   const std::vector<Candidate>& Candidates() const override;
@@ -276,7 +276,10 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   // SignalPortComplete is sent when port completes the task of candidates
   // allocation.
   void SubscribePortComplete(absl::AnyInvocable<void(Port*)> callback);
-  void NotifyPortComplete(Port* port) { SignalPortComplete(port); }
+  void NotifyPortComplete(Port* port) {
+    RTC_DCHECK_RUN_ON(thread_);
+    port_complete_callback_list_.Send(this);
+  }
 
   // This signal sent when port fails to allocate candidates and this port
   // can't be used in establishing the connections. When port is in shared mode
@@ -284,7 +287,10 @@ class RTC_EXPORT Port : public PortInterface, public sigslot::has_slots<> {
   // this signal as other candidates might be usefull in establishing the
   // connection.
   void SubscribePortError(absl::AnyInvocable<void(Port*)> callback);
-  void NotifyPortError(Port* port) { SignalPortError(port); }
+  void NotifyPortError(Port* port) {
+    RTC_DCHECK_RUN_ON(thread_);
+    port_error_callback_list_.Send(this);
+  }
 
   void SubscribePortDestroyed(
       std::function<void(PortInterface*)> callback) override;
