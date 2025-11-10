@@ -157,6 +157,24 @@
       "parentUuid": "d4089bb6_151eec3b",
       "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ff14c9_2bac343a",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-10T14:40:26Z",
+      "side": 1,
+      "message": "The C++ layer version of a track doesn\u0027t even have a mute state atm, just an enabled state (and a live state which is just used to tell when the track is permanently killed so not the same as muted). But anyway, not this CL and I think this isn\u0027t an immediate concern.",
+      "parentUuid": "4b71c680_d792aba8",
+      "revId": "630c2959c0c5e9e2651c75a958549bd75993b84e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
