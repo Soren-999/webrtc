@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e667ede7_8cd172be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-11-10T15:28:22Z",
+      "side": 1,
+      "message": "The import of the WebRTC library for iOS has been broken since commit M141 due to https://webrtc-review.googlesource.com/c/src/+/406140. I’ve fixed that issue—would you mind taking a look?",
+      "revId": "a09ea6c1aaef21cc270f55d4409ecb12b74294e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
