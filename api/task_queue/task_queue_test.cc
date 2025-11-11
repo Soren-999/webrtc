@@ -9,12 +9,14 @@
  */
 #include "api/task_queue/task_queue_test.h"
 
+#include <coroutine>
 #include <cstdint>
 #include <memory>
 #include <utility>
 #include <vector>
 
 #include "absl/cleanup/cleanup.h"
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/ref_count.h"
 #include "api/task_queue/task_queue_base.h"
@@ -349,6 +351,57 @@ TEST_P(TaskQueueTest, PostTwoWithSharedUnprotectedState) {
     EXPECT_EQ(state.state, 0);
   });
   EXPECT_TRUE(done.Wait(TimeDelta::Seconds(1)));
+}
+
+struct TaskQueueCoroutine {
+  TaskQueueBase* const tq;
+
+  bool await_ready() const noexcept { return false; }
+  void await_suspend(std::coroutine_handle<> h) const {
+    tq->PostTask([h = std::move(h)]() { h.resume(); });
+  }
+  void await_resume() const noexcept {}
+};
+
+struct TaskQueueCoTask {
+  struct promise_type {
+    TaskQueueCoTask get_return_object() { return {}; }
+    std::suspend_never initial_suspend() { return {}; }
+    std::suspend_never final_suspend() noexcept { return {}; }
+    void return_void() {}
+    void unhandled_exception() { RTC_CHECK_NOTREACHED(); }
+  };
+};
+
+// A test implementation of a coroutine on top of task queues.
+// This method is called on one TQ, original, switches over to the
+// `hop_to` task queue to do some work and then switches back to
+// the original task queue again and invoke the `done_cb` callback.
+TaskQueueCoTask HoppingCoroutine(absl::AnyInvocable<void() &&> done_cb,
+                                 TaskQueueBase* hop_to) {
+  TaskQueueBase* original = TaskQueueBase::Current();
+
+  // Switch to the `hop_to` task queue.
+  co_await TaskQueueCoroutine{hop_to};
+  EXPECT_FALSE(original->IsCurrent());
+  EXPECT_TRUE(hop_to->IsCurrent());
+
+  // Switch back to the original task queue.
+  co_await TaskQueueCoroutine{original};
+  EXPECT_TRUE(original->IsCurrent());
+  EXPECT_FALSE(hop_to->IsCurrent());
+  std::move(done_cb)();
+}
+
+TEST_P(TaskQueueTest, Coroutine) {
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  Event event;
+  auto queue1 = CreateTaskQueue(factory, "CoroutineTQ1");
+  auto queue2 = CreateTaskQueue(factory, "CoroutineTQ2");
+  queue1->PostTask([&event, &queue2] {
+    HoppingCoroutine([&event]() { event.Set(); }, queue2.get());
+  });
+  EXPECT_TRUE(event.Wait(TimeDelta::Seconds(1)));
 }
 
 // TaskQueueTest is a set of tests for any implementation of the TaskQueueBase.
