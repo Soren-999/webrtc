@@ -16,6 +16,24 @@
       "message": "Hi Mirko - are there some build flags (C++ 20) that this could be behind?",
       "revId": "c164b44e27ff4dff03bec0ae06bec2c0edfd2a75",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e723a4f_0687286c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-11-11T09:45:50Z",
+      "side": 1,
+      "message": "Hi, looks like `__cpp_impl_coroutine` (compiler support) and `__cpp_lib_coroutine` (library support) might be good to check.\n\nSomething like:\n\n```\n#if defined(__cpp_impl_coroutine) \u0026\u0026 (__cpp_impl_coroutine \u003e\u003d 201902L)) \u0026\u0026 defined(__cpp_lib_coroutine) \u0026\u0026 (__cpp_lib_coroutine \u003e\u003d 201902L))\n...\n#endif\n```\n\nProbably too exhaustive but this should cover all the bases.",
+      "parentUuid": "efbd3ab2_3ee7074c",
+      "revId": "c164b44e27ff4dff03bec0ae06bec2c0edfd2a75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
