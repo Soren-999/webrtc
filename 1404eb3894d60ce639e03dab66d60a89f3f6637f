@@ -16,6 +16,24 @@
       "message": "what broke? The obvious culprit was already not pure virtual",
       "revId": "1404eb3894d60ce639e03dab66d60a89f3f6637f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ee9e3b_1a8e706a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-11T17:25:10Z",
+      "side": 1,
+      "message": "Adding new function to java RtpReceiver::Observer interface broke downstream code that implements that interface.",
+      "parentUuid": "53b8224f_bca2ef65",
+      "revId": "1404eb3894d60ce639e03dab66d60a89f3f6637f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
