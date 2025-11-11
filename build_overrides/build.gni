@@ -6,6 +6,8 @@
 # in the file PATENTS.  All contributing project authors may
 # be found in the AUTHORS file in the root of the source tree.
 
+use_cxx23 = true
+
 # Some non-Chromium builds don't support building java targets.
 enable_java_templates = true
 
