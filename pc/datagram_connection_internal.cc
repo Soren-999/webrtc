@@ -28,8 +28,12 @@
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/transport/enums.h"
+#include "api/transport/goog_cc_factory.h"
+#include "api/transport/network_types.h"
+#include "api/units/data_rate.h"
 #include "api/units/timestamp.h"
 #include "call/rtp_demuxer.h"
+#include "modules/rtp_rtcp/source/rtcp_packet.h"
 #include "modules/rtp_rtcp/source/rtp_packet.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "p2p/base/p2p_constants.h"
@@ -57,6 +61,8 @@ using PacketMetadata = DatagramConnection::Observer::PacketMetadata;
 // Fixed SSRC for DatagramConnections. Transport won't be shared with any
 // other streams, so a single fixed SSRC is safe.
 constexpr uint32_t kDatagramConnectionSsrc = 0x1EE7;
+
+const int kMinSendSidePacketHistorySize = 600;
 
 // Helper function to create IceTransportInit
 IceTransportInit CreateIceTransportInit(const Environment& env,
@@ -101,7 +107,14 @@ DatagramConnectionInternal::DatagramConnectionInternal(
           wire_protocol_ == WireProtocol::kDtlsSrtp
               ? std::make_unique<DtlsSrtpTransport>(/*rtcp_mux_enabled=*/true,
                                                     env.field_trials())
-              : nullptr) {
+              : nullptr),
+      env_(env),
+      network_controller_initial_config_(env),
+      network_link_rtcp_observer_(&transport_feedback_adapter_,
+                                  &feedback_demuxer_,
+                                  &bitrate_observer_),
+      bitrate_statistics_observer_(env_),
+      transport_(dtls_srtp_transport_.get()) {
   RTC_CHECK(observer_);
 
   if (wire_protocol_ == WireProtocol::kDtls) {
@@ -160,6 +173,11 @@ DatagramConnectionInternal::DatagramConnectionInternal(
 
     dtls_srtp_transport_->SubscribeSentPacket(
         this, [this](const SentPacketInfo& packet) { OnSentPacket(packet); });
+
+    dtls_srtp_transport_->SubscribeRtcpPacketReceived(
+        this, [this](CopyOnWriteBuffer* buffer, int64_t packet_time_ms) {
+          OnRtcpPacket(buffer, packet_time_ms);
+        });
   } else {
     dtls_transport_->ice_transport()->internal()->SubscribeSentPacket(
         this, [this](PacketTransportInternal*, const SentPacketInfo& packet) {
@@ -168,6 +186,107 @@ DatagramConnectionInternal::DatagramConnectionInternal(
   }
 
   RTC_CHECK(dtls_transport_->internal()->SetLocalCertificate(certificate));
+
+  RtpRtcpInterface::Configuration send_rtp_rtcp_configuration;
+  send_rtp_rtcp_configuration.audio = false;
+  send_rtp_rtcp_configuration.receiver_only = false;
+  send_rtp_rtcp_configuration.outgoing_transport = &transport_;
+  send_rtp_rtcp_configuration.rtcp_loss_notification_observer =
+      &loss_notification_observer_;
+  send_rtp_rtcp_configuration.rtt_stats = &rtt_stats_;
+  send_rtp_rtcp_configuration.network_link_rtcp_observer =
+      &network_link_rtcp_observer_;
+  send_rtp_rtcp_configuration.send_bitrate_observer =
+      &bitrate_statistics_observer_;
+  send_rtp_rtcp_configuration.require_frame_encryption = true;
+  send_rtp_rtcp_configuration.rtcp_report_interval_ms = 1000;
+  send_rtp_rtcp_configuration.local_media_ssrc = kDatagramConnectionSsrc;
+
+  send_rtp_rtcp_ =
+      std::make_unique<ModuleRtpRtcpImpl2>(env, send_rtp_rtcp_configuration);
+  send_rtp_rtcp_->SetSendingStatus(true);
+  send_rtp_rtcp_->SetSendingMediaStatus(true);
+  send_rtp_rtcp_->SetRTCPStatus(RtcpMode::kCompound);
+
+  // Set NACK.
+  send_rtp_rtcp_->SetStorePacketsStatus(true, kMinSendSidePacketHistorySize);
+
+  RtpRtcpInterface::Configuration receive_rtp_rtcp_configuration;
+  receive_rtp_rtcp_configuration.audio = false;
+  receive_rtp_rtcp_configuration.receiver_only = true;
+  receive_rtp_rtcp_configuration.outgoing_transport = &transport_;
+  receive_rtp_rtcp_configuration.rtt_stats = &rtt_stats_;
+  receive_rtp_rtcp_configuration.local_media_ssrc = kDatagramConnectionSsrc;
+
+  receive_rtp_rtcp_ =
+      std::make_unique<ModuleRtpRtcpImpl2>(env, receive_rtp_rtcp_configuration);
+  receive_rtp_rtcp_->SetRTCPStatus(RtcpMode::kCompound);
+
+  network_controller_task_queue_ = env.task_queue_factory().CreateTaskQueue(
+      "RtcTransport_network_controller", TaskQueueFactory::Priority::NORMAL);
+
+  call_stats_ = std::make_unique<internal::CallStats>(&env_.clock(),
+                                                      TaskQueueBase::Current());
+
+  cc_handler_ = std::make_unique<CongestionControlHandler>();
+
+  int min_bitrate_bps = 0;
+  int max_bitrate_bps = 1000000;
+  int start_bitrate_bps = 500000;
+  TargetRateConstraints constraints;
+  constraints.at_time = env.clock().CurrentTime();
+  constraints.min_data_rate = min_bitrate_bps >= 0
+                                  ? DataRate::BitsPerSec(min_bitrate_bps)
+                                  : DataRate::Zero();
+  constraints.max_data_rate = max_bitrate_bps > 0
+                                  ? DataRate::BitsPerSec(max_bitrate_bps)
+                                  : DataRate::Infinity();
+  if (start_bitrate_bps > 0) {
+    constraints.starting_rate = DataRate::BitsPerSec(start_bitrate_bps);
+  }
+
+  StreamsConfig streams_config;
+  streams_config.requests_alr_probing = false;
+  streams_config.enable_repeated_initial_probing = false;
+
+  network_controller_initial_config_.constraints = constraints;
+  network_controller_initial_config_.stream_based_config = streams_config;
+
+  GoogCcNetworkControllerFactory network_controller_factory;
+  network_controller_ =
+      network_controller_factory.Create(network_controller_initial_config_);
+
+  network_controller_process_interval_ =
+      network_controller_factory.GetProcessInterval();
+
+  receive_side_cc_ = std::make_unique<ReceiveSideCongestionController>(
+      env,
+      std::bind_front(&DatagramConnectionInternal::SendCombinedRtcpPacket,
+                      this),
+      std::bind_front(&DatagramConnectionInternal::SendRemb, this));
+  receive_side_cc_->EnableSendCongestionControlFeedbackAccordingToRfc8888();
+
+  call_stats_->RegisterStatsObserver(receive_side_cc_.get());
+
+  network_link_rtcp_observer_.SetNetworkController(network_controller_.get());
+  bitrate_statistics_observer_.SetNetworkController(network_controller_.get());
+
+  StartNetworkControllerTask();
+}
+
+void DatagramConnectionInternal::StartNetworkControllerTask() {
+  network_controller_repeating_task_.Stop();
+  if (network_controller_process_interval_.IsFinite()) {
+    network_controller_repeating_task_ = RepeatingTaskHandle::DelayedStart(
+        network_controller_task_queue_.get(),
+        network_controller_process_interval_, [this]() {
+          ProcessInterval msg;
+          msg.at_time = env_.clock().CurrentTime();
+          NetworkControlUpdate update =
+              network_controller_->OnProcessInterval(msg);
+          return network_controller_process_interval_;
+        });
+  }
 }
 
 void DatagramConnectionInternal::SetRemoteIceParameters(
@@ -264,12 +383,40 @@ void DatagramConnectionInternal::SendSinglePacket(
   rtp_packet.SetSsrc(kDatagramConnectionSsrc);
   rtp_packet.SetPayload(packet.payload);
   CopyOnWriteBuffer buffer = rtp_packet.Buffer();
-  // Provide the flag PF_SRTP_BYPASS as these packets are being encrypted by
-  // SRTP, so should bypass DTLS encryption.
-  if (!dtls_srtp_transport_->SendRtpPacket(&buffer, options,
-                                           /*flags=*/PF_SRTP_BYPASS)) {
-    DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+
+  // TODO(crbug.com/443019066): Update this representation inside an SRTP
+  // packet as the spec level discussions continue.
+  Timestamp send_time = env_.clock().CurrentTime();
+  std::unique_ptr<RtpPacketToSend> packet =
+      std::make_unique<RtpPacketToSend>(/*extensions=*/nullptr);
+  packet->SetSequenceNumber(next_seq_num_++);
+  packet->SetTimestamp(next_ts_++);
+  packet->SetSsrc(kDatagramConnectionSsrc);
+  packet->SetPayload(data);
+  packet->SetPayloadSize(data.size());
+  packet->set_transport_sequence_number(next_transport_seq_num_);
+  packet->set_packet_type(RtpPacketMediaType::kVideo);
+
+  transport_feedback_adapter_.AddPacket(*packet, PacedPacketInfo(),
+                                        0u,  // Per packet overhead bytes.,
+                                        send_time);
+
+  if (send_rtp_rtcp_->CanSendPacket(*packet))
+    send_rtp_rtcp_->SendPacket(std::move(packet), PacedPacketInfo());
+
+  SentPacketInfo sent_packet;
+  sent_packet.send_time_ms = send_time.ms();
+  sent_packet.info.included_in_allocation = true;
+  sent_packet.info.packet_size_bytes = data.size();
+  sent_packet.packet_id =
+      next_transport_seq_num_++;  // Transport sequence number
+  sent_packet.info.included_in_feedback = true;
+  auto sent_msg = transport_feedback_adapter_.ProcessSentPacket(sent_packet);
+  if (sent_msg) {
+    bitrate_observer_.Update(network_controller_->OnSentPacket(*sent_msg));
   }
+
+  return true;
 }
 
 void DatagramConnectionInternal::Terminate(
@@ -326,6 +473,26 @@ void DatagramConnectionInternal::OnRtpPacket(const RtpPacketReceived& packet) {
   }
   PacketMetadata metadata{.receive_time = packet.arrival_time()};
   observer_->OnPacketReceived(packet.payload(), metadata);
+
+  RTC_LOG(LS_INFO) << "OnRtpPacket: " << packet.size();
+
+  ReceivedPacket packet_msg;
+  packet_msg.send_time = packet.arrival_time();
+  packet_msg.receive_time = packet.arrival_time();
+  NetworkControlUpdate update =
+      network_controller_->OnReceivedPacket(packet_msg);
+
+  receive_side_cc_->OnReceivedPacket(packet, MediaType::VIDEO);
+  receive_side_cc_->MaybeProcess();
+}
+
+void DatagramConnectionInternal::OnRtcpPacket(CopyOnWriteBuffer* packet,
+                                              int64_t packet_time_us) {
+  RTC_LOG(LS_INFO) << "OnRtcpPacket: " << packet->size();
+
+  ArrayView<const uint8_t> packet_view(packet->cdata(), packet->size());
+  send_rtp_rtcp_->IncomingRtcpPacket(packet_view);
+  receive_rtp_rtcp_->IncomingRtcpPacket(packet_view);
 }
 
 void DatagramConnectionInternal::OnDtlsPacket(CopyOnWriteBuffer packet,
@@ -353,6 +520,41 @@ void DatagramConnectionInternal::DispatchSendOutcome(
   outcome.id = id;
   outcome.status = status;
   observer_->OnSendOutcome(outcome);
+}
+
+void DatagramConnectionInternal::SendCombinedRtcpPacket(
+    std::vector<std::unique_ptr<rtcp::RtcpPacket>> packets) {
+  // ReceiveSideCongestionController prepares combined RTCP packets according
+  // to RFC 8888.
+  RTC_LOG(LS_INFO) << "SendCombinedRtcpPacket: " << packets.size();
+
+  send_rtp_rtcp_->SendCombinedRtcpPacket(std::move(packets));
+}
+
+void DatagramConnectionInternal::SendRemb(int64_t bitrate_bps,
+                                          std::vector<uint32_t> ssrcs) {}
+
+void DatagramConnectionInternal::OnRttUpdate(Timestamp receive_time,
+                                             TimeDelta rtt) {
+  RTC_LOG(LS_INFO) << "OnRttUpdate: " << rtt.ms();
+  RoundTripTimeUpdate report;
+  report.receive_time = receive_time;
+  report.round_trip_time = rtt.RoundTo(TimeDelta::Millis(1));
+  report.smoothed = false;
+  if (network_controller_ && !report.round_trip_time.IsZero()) {
+    NetworkControlUpdate control_update =
+        network_controller_->OnRoundTripTimeUpdate(report);
+  }
+}
+
+void DatagramConnectionInternal::OnTransportLossReport(
+    Timestamp receive_time,
+    std::vector<uint64_t> data) {
+  RTC_LOG(LS_INFO) << "OnTransportLossReport: " << data.size();
+  TransportLossReport msg;
+  msg.end_time = receive_time;
+  NetworkControlUpdate control_update =
+      network_controller_->OnTransportLossReport(msg);
 }
 
 }  // namespace webrtc
