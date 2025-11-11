@@ -16,6 +16,23 @@
       "message": "For modern Java matters, I prefer to ask xalep....",
       "revId": "3b7f0d018e46484c5ae22d78ca95f171deb34a94",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f01311c_f5f9b716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3417290
+      },
+      "writtenOn": "2025-11-11T09:36:00Z",
+      "side": 1,
+      "message": "Hello hta@ and tommi@.\n\nzlep@ has already approved this CL, could you please take another look? Thank you!",
+      "revId": "3b7f0d018e46484c5ae22d78ca95f171deb34a94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
