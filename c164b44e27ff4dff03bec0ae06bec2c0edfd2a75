@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbd3ab2_3ee7074c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-11T09:17:37Z",
+      "side": 1,
+      "message": "Hi Mirko - are there some build flags (C++ 20) that this could be behind?",
+      "revId": "c164b44e27ff4dff03bec0ae06bec2c0edfd2a75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
