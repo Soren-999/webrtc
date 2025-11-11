@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8209d925_23a57140",
+        "filename": "video/corruption_detection/generic_mapping_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5525
+      },
+      "writtenOn": "2025-11-11T08:58:29Z",
+      "side": 1,
+      "message": "Risk of log spam here if we have many frames with the same high QP?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "73706b16205540ae2f4ce56f084109db2f0bef38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
