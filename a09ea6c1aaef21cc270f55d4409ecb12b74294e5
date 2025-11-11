@@ -33,6 +33,23 @@
       "message": "Thank you for doing this, running try jobs now. Note there is a chance this will be reverted once it lands as it might be incompatible with the Chromium toolchain to WebRTC roll/import but we will se, it\u0027s currently blocked on other issues.",
       "revId": "a09ea6c1aaef21cc270f55d4409ecb12b74294e5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4274ea_5e55b5c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6193
+      },
+      "writtenOn": "2025-11-11T07:25:05Z",
+      "side": 1,
+      "message": "and now you can see the original error I fixed after the roll, please take a look at the logs on the Mac trybots.",
+      "revId": "a09ea6c1aaef21cc270f55d4409ecb12b74294e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
