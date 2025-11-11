@@ -22,6 +22,30 @@
       },
       "revId": "73706b16205540ae2f4ce56f084109db2f0bef38",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cdf8b9_b7285782",
+        "filename": "video/corruption_detection/generic_mapping_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-11-11T11:28:04Z",
+      "side": 1,
+      "message": "If we have a lot of frames at the very highest QP allowed by the bitstream spec, then log spam is not going to be your primary problem. I\u0027d rather be able to detect when that\u0027s the case instead because we should probably be switching to another codec if so.",
+      "parentUuid": "8209d925_23a57140",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "73706b16205540ae2f4ce56f084109db2f0bef38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
