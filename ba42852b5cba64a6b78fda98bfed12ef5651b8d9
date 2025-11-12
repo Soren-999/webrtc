@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bfd85a7b_20b637da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T22:56:38Z",
+      "side": 1,
+      "message": "Pushback on comments... \"yes, but let\u0027s fix this one first\".",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dd33acf2_d1067c7a",
         "filename": "p2p/base/turn_port.cc",
         "patchSetId": 1
@@ -52,6 +69,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98651319_1fd1e168",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T22:56:38Z",
+      "side": 1,
+      "message": "Can\u0027t use SafeTask because signals fire multiple times.\nCan\u0027t use SafeInvocable because that particular template doesn\u0027t allow passing an argument (yet).\n\nThis particular callback wasn\u0027t seen as causing a bug - I just did it because I did the other callback below (the one that caused the crash), and it seemed simple to do them on the same pattern.",
+      "parentUuid": "e06d2d6d_4409452d",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b31537c_1ee2c7cb",
@@ -65,6 +100,24 @@
       "writtenOn": "2025-11-12T22:30:35Z",
       "side": 1,
       "message": "Here, we probably should also unsubscribe the other event handlers.\nLooks like it would be a good thing at this point to have a dedicated function that takes care of detaching fully from the socket_ and call that function from where we need to unsubscribe (to avoid missing something while copy/paste-ing)",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f650ad31_3a6cd330",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T22:56:38Z",
+      "side": 1,
+      "message": "Yes, the conversion from Signal.disconnect to Unsubscribe did not try to unsubscribe more than necessary. I have another issue (in Chrome) that seems to be caused by an unsubscribe being done from within a callback (CallbackList tolerates that; Signal doesn\u0027t). So I\u0027m afraid of sprinkling unsubscribes out without careful consideration.\n\nFiled https://issues.webrtc.org/460178081 to follow this up further (it will be simpler to pursue it when we\u0027ve finished the conversion away from Sigslot).",
+      "parentUuid": "4b31537c_1ee2c7cb",
       "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
