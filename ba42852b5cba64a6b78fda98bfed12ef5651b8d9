@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138d6791_68aa2131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T22:07:20Z",
+      "side": 1,
+      "message": "Testing the theory that the bug was caused by TurnPort going away while the Socket was still sending packets.",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
