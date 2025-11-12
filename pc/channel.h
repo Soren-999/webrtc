@@ -148,8 +148,10 @@ class BaseChannel : public ChannelInterface,
   }
 
   // Used for latency measurements.
-  void SetFirstPacketReceivedCallback(std::function<void()> callback) override;
-  void SetFirstPacketSentCallback(std::function<void()> callback) override;
+  void SetFirstPacketReceivedCallback(absl::AnyInvocable<void() &&> callback)
+      override RTC_RUN_ON(network_thread());
+  void SetFirstPacketSentCallback(absl::AnyInvocable<void() &&> callback)
+      override RTC_RUN_ON(network_thread());
 
   void SetPacketReceivedCallback_n(absl::AnyInvocable<void()> callback) override
       RTC_RUN_ON(network_thread());
@@ -319,9 +321,10 @@ class BaseChannel : public ChannelInterface,
   scoped_refptr<PendingTaskSafetyFlag> alive_;
 
   // The functions are deleted after they have been called.
-  std::function<void()> on_first_packet_received_
+  absl::AnyInvocable<void() &&> on_first_packet_received_
       RTC_GUARDED_BY(network_thread());
-  std::function<void()> on_first_packet_sent_ RTC_GUARDED_BY(network_thread());
+  absl::AnyInvocable<void() &&> on_first_packet_sent_
+      RTC_GUARDED_BY(network_thread());
 
   // Used to unmute.
   absl::AnyInvocable<void()> on_packet_received_n_
