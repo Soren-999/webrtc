@@ -85,7 +85,7 @@ class SrtpSession {
   [[deprecated("Pass CopyOnWriteBuffer")]] bool UnprotectRtp(void* data,
                                                              int in_len,
                                                              int* out_len);
-  bool UnprotectRtp(CopyOnWriteBuffer& buffer);
+  int UnprotectRtp(CopyOnWriteBuffer& buffer);
   [[deprecated("Pass CopyOnWriteBuffer")]] bool UnprotectRtcp(void* data,
                                                               int in_len,
                                                               int* out_len);
