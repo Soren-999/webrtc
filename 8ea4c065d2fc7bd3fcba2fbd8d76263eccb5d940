@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2eda7f_9104cba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-12T21:38:10Z",
+      "side": 1,
+      "message": "driving by 😊",
+      "revId": "8ea4c065d2fc7bd3fcba2fbd8d76263eccb5d940",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6a07fe_6e0dfdf2",
+        "filename": "pc/jsep_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-12T21:38:10Z",
+      "side": 1,
+      "message": "perhaps we should also set `rtcp_mux_active_callback_` to nullptr here?\nThe difference is that anything captured with the callback will then be deleted here+now rather than as part of the JsepTransport destructor.",
+      "fixSuggestions": [
+        {
+          "fixId": "37ce545e_7e1538d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport.cc",
+              "range": {
+                "startLine": 474,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": "  rtcp_mux_active_callback_ \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8ea4c065d2fc7bd3fcba2fbd8d76263eccb5d940",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc44f3bd_eadaa45e",
+        "filename": "pc/jsep_transport_collection.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-12T21:38:10Z",
+      "side": 1,
+      "message": "could we change std::string to absl::string_view here as a by-the-way change? (since we\u0027re changing the callback anyway)",
+      "fixSuggestions": [
+        {
+          "fixId": "75f73c86_541bb2f3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_collection.h",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "      absl::AnyInvocable\u003cbool(absl::string_view mid,\n"
+            },
+            {
+              "path": "pc/jsep_transport_collection.h",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "  absl::AnyInvocable\u003cbool(absl::string_view mid,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8ea4c065d2fc7bd3fcba2fbd8d76263eccb5d940",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
