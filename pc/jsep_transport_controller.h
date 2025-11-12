@@ -35,7 +35,9 @@
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/transport/data_channel_transport_interface.h"
+#include "api/transport/ecn_marking.h"
 #include "api/transport/sctp_transport_factory_interface.h"
+#include "api/units/timestamp.h"
 #include "call/payload_type.h"
 #include "call/payload_type_picker.h"
 #include "media/base/codec.h"
@@ -459,8 +461,9 @@ class JsepTransportController : public PayloadTypeSuggester {
       RTC_RUN_ON(network_thread_);
   void UpdateAggregateStates_n() RTC_RUN_ON(network_thread_);
 
-  void OnRtcpPacketReceived_n(CopyOnWriteBuffer* packet, int64_t packet_time_us)
-      RTC_RUN_ON(network_thread_);
+  void OnRtcpPacketReceived_n(CopyOnWriteBuffer packet,
+                              std::optional<webrtc::Timestamp> arrival_time,
+                              EcnMarking ecn) RTC_RUN_ON(network_thread_);
   void OnUnDemuxableRtpPacketReceived_n(const RtpPacketReceived& packet)
       RTC_RUN_ON(network_thread_);
 
