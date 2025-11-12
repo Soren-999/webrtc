@@ -1,0 +1,229 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47bedf3a_99117b3b",
+        "filename": "pc/dtls_srtp_transport_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-12T14:33:47Z",
+      "side": 1,
+      "message": "prefer std::move(packet)\n\nalternativly you may try to pass\nabsl::bind_front(\u0026webrtc::TransportObserver::OnRtcpPacketReceived, \u0026transport_observer1_) instead of the lambda.",
+      "range": {
+        "startLine": 94,
+        "startChar": 52,
+        "endLine": 94,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7787105_d738287a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_srtp_transport_unittest.cc",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "          transport_observer1_.OnRtcpPacketReceived(std::move(packet),\n                                                    arrival_time, ecn);\n"
+            },
+            {
+              "path": "pc/dtls_srtp_transport_unittest.cc",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "          transport_observer2_.OnRtcpPacketReceived(std::move(packet),\n                                                    arrival_time, ecn);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c34e05716f6a1089ccf9d063ad43bf5e4f7d1246",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65ffb89_a7da2727",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-12T14:33:47Z",
+      "side": 1,
+      "message": "This code is already in the webrtc namespace.",
+      "range": {
+        "startLine": 1183,
+        "startChar": 33,
+        "endLine": 1183,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e7e3d371_3c553a93",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 1182,
+                "startChar": 0,
+                "endLine": 1185,
+                "endChar": 0
+              },
+              "replacement": "      this, [this](CopyOnWriteBuffer packet, std::optional\u003cTimestamp\u003e arrival_time,\n                   EcnMarking ecn) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c34e05716f6a1089ccf9d063ad43bf5e4f7d1246",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a2134f_153e1698",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-12T14:33:47Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1503,
+        "startChar": 18,
+        "endLine": 1503,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c653a003_abc0427f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 1183,
+                "startChar": 0,
+                "endLine": 1185,
+                "endChar": 0
+              },
+              "replacement": "                   std::optional\u003cTimestamp\u003e arrival_time, EcnMarking ecn) {\n"
+            },
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 1503,
+                "startChar": 0,
+                "endLine": 1504,
+                "endChar": 0
+              },
+              "replacement": "    std::optional\u003cTimestamp\u003e arrival_time,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c34e05716f6a1089ccf9d063ad43bf5e4f7d1246",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da8c5e8_1b8148ec",
+        "filename": "pc/jsep_transport_controller.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-12T14:33:47Z",
+      "side": 1,
+      "message": "\u0027webrtc::\u0027 is not needed here",
+      "range": {
+        "startLine": 465,
+        "startChar": 44,
+        "endLine": 465,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "409f5601_383fd06a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.h",
+              "range": {
+                "startLine": 465,
+                "startChar": 0,
+                "endLine": 466,
+                "endChar": 0
+              },
+              "replacement": "                              std::optional\u003cTimestamp\u003e arrival_time,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c34e05716f6a1089ccf9d063ad43bf5e4f7d1246",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d876dac3_38bd3aea",
+        "filename": "pc/test/rtp_transport_test_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-12T14:33:47Z",
+      "side": 1,
+      "message": "might as well std::move(packet);",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd6fdbdc_6448bdbe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/rtp_transport_test_util.h",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "    last_recv_rtcp_packet_ \u003d std::move(packet);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c34e05716f6a1089ccf9d063ad43bf5e4f7d1246",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
