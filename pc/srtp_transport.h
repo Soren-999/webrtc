@@ -129,7 +129,7 @@ class SrtpTransport : public RtpTransport {
 
   // Decrypts/verifies an invidiual RTP/RTCP packet.
   // If an HMAC is used, this will decrease the packet size.
-  bool UnprotectRtp(CopyOnWriteBuffer& buffer);
+  int UnprotectRtp(CopyOnWriteBuffer& buffer);
   bool UnprotectRtcp(CopyOnWriteBuffer& buffer);
 
   const std::string content_name_;
@@ -150,7 +150,8 @@ class SrtpTransport : public RtpTransport {
 
   int rtp_abs_sendtime_extn_id_ = -1;
 
-  int decryption_failure_count_ = 0;
+  int decryption_failure_other_count_ = 0;
+  int decryption_failure_replay_fail_count_ = 0;
 
   const FieldTrialsView& field_trials_;
 };

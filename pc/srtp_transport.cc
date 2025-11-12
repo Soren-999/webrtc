@@ -31,6 +31,7 @@
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/network_route.h"
 #include "rtc_base/trace_event.h"
+#include "third_party/libsrtp/include/srtp.h"
 
 namespace webrtc {
 
@@ -123,19 +124,38 @@ void SrtpTransport::OnRtpPacketReceived(const ReceivedIpPacket& packet) {
   }
 
   CopyOnWriteBuffer payload(packet.payload());
-  if (!UnprotectRtp(payload)) {
+  const int err = UnprotectRtp(payload);
+  if (err != srtp_err_status_ok) {
     // Limit the error logging to avoid excessive logs when there are lots of
     // bad packets.
     const int kFailureLogThrottleCount = 100;
-    if (decryption_failure_count_ % kFailureLogThrottleCount == 0) {
+    // If we see a high count of only replay fails, we treat it as intentional
+    if (err == srtp_err_status_replay_fail &&
+        decryption_failure_replay_fail_count_ >= kFailureLogThrottleCount &&
+        decryption_failure_other_count_ == 0) {
+      if (decryption_failure_replay_fail_count_ == kFailureLogThrottleCount) {
+        RTC_LOG(LS_WARNING) << "Ignoring unprotect RTP replay failures"
+                                ", assuming sender is duplicating packets"
+                                ": SSRC=" << ParseRtpSsrc(payload);
+      }
+      ++decryption_failure_replay_fail_count_;
+      return;
+    }
+    int decryption_failure_count =
+        decryption_failure_other_count_ + decryption_failure_replay_fail_count_;
+    if (decryption_failure_count % kFailureLogThrottleCount == 0) {
       RTC_LOG(LS_ERROR) << "Failed to unprotect RTP packet: size="
                         << payload.size()
                         << ", seqnum=" << ParseRtpSequenceNumber(payload)
                         << ", SSRC=" << ParseRtpSsrc(payload)
                         << ", previous failure count: "
-                        << decryption_failure_count_;
+                        << decryption_failure_count;
     }
-    ++decryption_failure_count_;
+    if (err == srtp_err_status_replay_fail) {
+      ++decryption_failure_replay_fail_count_;
+    } else {
+      ++decryption_failure_other_count_;
+    }
     return;
   }
   DemuxPacket(std::move(payload),
@@ -311,7 +331,7 @@ bool SrtpTransport::ProtectRtcp(CopyOnWriteBuffer& buffer) {
   }
 }
 
-bool SrtpTransport::UnprotectRtp(CopyOnWriteBuffer& buffer) {
+int SrtpTransport::UnprotectRtp(CopyOnWriteBuffer& buffer) {
   if (!IsSrtpActive()) {
     RTC_LOG(LS_WARNING) << "Failed to UnprotectRtp: SRTP not active";
     return false;

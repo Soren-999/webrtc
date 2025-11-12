@@ -349,11 +349,11 @@ bool SrtpSession::ProtectRtcp(void* p, int in_len, int max_len, int* out_len) {
   return true;
 }
 
-bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
+int SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
   RTC_DCHECK(thread_checker_.IsCurrent());
   if (!session_) {
     RTC_LOG(LS_WARNING) << "Failed to unprotect SRTP packet: no SRTP Session";
-    return false;
+    return srtp_err_status_fail;
   }
   int out_len = buffer.size();
 
@@ -370,13 +370,13 @@ bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
     ++decryption_failure_count_;
     RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.SrtpUnprotectError",
                               static_cast<int>(err), kSrtpErrorCodeBoundary);
-    return false;
+    return err;
   }
   buffer.SetSize(out_len);
   if (dump_plain_rtp_) {
     DumpPacket(buffer, /*outbound=*/false);
   }
-  return true;
+  return srtp_err_status_ok;
 }
 
 bool SrtpSession::UnprotectRtp(void* p, int in_len, int* out_len) {
