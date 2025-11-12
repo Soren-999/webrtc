@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10db4cdb_eefa3048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T09:50:18Z",
+      "side": 1,
+      "message": "Turns out a revert took out the fix that made it possible to land this in Chrome.",
+      "revId": "511dff5513228e7814f95ea9f822163069c85c52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
