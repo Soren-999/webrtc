@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f2e7f9_4fe96475",
+        "filename": "sdk/objc/api/peerconnection/RTCRtpReceiver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-12T17:17:22Z",
+      "side": 1,
+      "message": "this looks terrible but is done consistently and `git cl format` insists.",
+      "revId": "b5d19528bf543a8d9569e60b190586d6f06b8457",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

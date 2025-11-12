@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3b949a_a89f6dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-12T17:17:22Z",
+      "side": 1,
+      "message": "PS1: reupload\nPS2..3: adds a \"default\" as described in https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html\nPS4..5: Tommi said AnyInvocable\n\nNext CL in chain: Tommi beat gemini ;-)",
+      "revId": "1a2332e186d456a63d8d9ace70c9144237f9a34b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
