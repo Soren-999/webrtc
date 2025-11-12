@@ -476,6 +476,8 @@ std::optional<LossBasedBweV2::Config> LossBasedBweV2::CreateConfig(
   FieldTrialParameter<bool> bound_best_candidate("BoundBestCandidate", true);
   FieldTrialParameter<double> median_sending_rate_factor(
       "MedianSendingRateFactor", 2.0);
+  FieldTrialParameter<bool> continuous_observation("continuous_observation",
+                                                   false);
   if (key_value_config) {
     ParseFieldTrial({&enabled,
                      &bandwidth_rampup_upper_bound_factor,
@@ -516,7 +518,8 @@ std::optional<LossBasedBweV2::Config> LossBasedBweV2::CreateConfig(
                      &use_byte_loss_rate,
                      &padding_duration,
                      &bound_best_candidate,
-                     &median_sending_rate_factor},
+                     &median_sending_rate_factor,
+                     &continuous_observation},
                     key_value_config->Lookup("WebRTC-Bwe-LossBasedBweV2"));
   }
 
@@ -582,6 +585,7 @@ std::optional<LossBasedBweV2::Config> LossBasedBweV2::CreateConfig(
   config.padding_duration = padding_duration.Get();
   config.bound_best_candidate = bound_best_candidate.Get();
   config.median_sending_rate_factor = median_sending_rate_factor.Get();
+  config.continuous_observation = continuous_observation.Get();
   return config;
 }
 
@@ -838,7 +842,7 @@ double LossBasedBweV2::CalculateAverageReportedByteLossRatio() const {
     double loss_rate = !observation.size.IsZero()
                            ? observation.lost_size / observation.size
                            : 0.0;
-    if (num_observations_ > 3) {
+    if (num_observations_ > config_->min_num_observations) {
       if (loss_rate > max_loss_rate) {
         max_loss_rate = loss_rate;
         max_lost_bytes = instant_temporal_weight * observation.lost_size;
@@ -1152,9 +1156,98 @@ bool LossBasedBweV2::PushBackObservation(
     return false;
   }
 
-  partial_observation_.num_packets += packet_results.size();
   Timestamp last_send_time = Timestamp::MinusInfinity();
   Timestamp first_send_time = Timestamp::PlusInfinity();
+  if (config_->continuous_observation) {
+    for (const PacketResult& packet : packet_results) {
+      packet_feedback_history_.push_back(packet);
+    }
+
+    if (!packet_feedback_history_.empty()) {
+      // Discard old packet feedback based on send time.
+      const TimeDelta max_history_duration =
+          config_->observation_window_size *
+          config_->observation_duration_lower_bound * 2;
+      if (packet_feedback_history_.back().sent_packet.send_time -
+              packet_feedback_history_.front().sent_packet.send_time >
+          max_history_duration) {
+        const Timestamp min_send_time =
+            packet_feedback_history_.back().sent_packet.send_time -
+            max_history_duration;
+        auto it = packet_feedback_history_.begin();
+        while (it != packet_feedback_history_.end() &&
+               it->sent_packet.send_time < min_send_time) {
+          ++it;
+        }
+        packet_feedback_history_.erase(packet_feedback_history_.begin(), it);
+      }
+    }
+
+    if (packet_feedback_history_.empty()) {
+      return false;
+    }
+
+    last_send_time_most_recent_observation_ =
+        packet_feedback_history_.back().sent_packet.send_time;
+
+    observations_.assign(config_->observation_window_size, Observation());
+    auto it = packet_feedback_history_.end();
+    int current_id = config_->observation_window_size - 1;
+    // Construct the observations backwards, from the most recent one.
+    while (it != packet_feedback_history_.begin() && current_id >= 0) {
+      --it;
+      first_send_time = std::min(first_send_time, it->sent_packet.send_time);
+      last_send_time = std::max(last_send_time, it->sent_packet.send_time);
+      // Add packets to the observation.
+      observations_[current_id].num_packets += 1;
+      observations_[current_id].size += it->sent_packet.size;
+      if (!it->IsReceived()) {
+        observations_[current_id].num_lost_packets++;
+        observations_[current_id].lost_size += it->sent_packet.size;
+      }
+      // If window duration is longer than or equal to the observation duration,
+      // finalize the current observation and start a new one.
+      if (last_send_time - first_send_time >=
+          config_->observation_duration_lower_bound) {
+        observations_[current_id].num_received_packets =
+            observations_[current_id].num_packets -
+            observations_[current_id].num_lost_packets;
+        observations_[current_id].sending_rate =
+            observations_[current_id].size / (last_send_time - first_send_time);
+        observations_[current_id].id = current_id;
+        last_send_time = Timestamp::MinusInfinity();
+        first_send_time = Timestamp::PlusInfinity();
+        current_id--;
+      }
+    }
+
+    if (it == packet_feedback_history_.begin()) {
+      // Discard the first observation if it is not long enough.
+      current_id++;
+    }
+
+    // If there are not maximum number of observations, shift the observations
+    // to the left so that the first observation is at the index 0.
+    if (current_id > 0) {
+      std::move(observations_.begin() + current_id, observations_.end(),
+                observations_.begin());
+    }
+    num_observations_ = std::min(config_->observation_window_size - current_id,
+                                 config_->observation_window_size);
+
+    // Discard old packet feedback from begin() to it.
+    packet_feedback_history_.erase(packet_feedback_history_.begin(), it);
+
+    if (num_observations_ <= config_->min_num_observations) {
+      return false;
+    }
+
+    UpdateAverageReportedLossRatio();
+    CalculateInstantUpperBound();
+    return true;
+  }
+
+  partial_observation_.num_packets += packet_results.size();
   for (const PacketResult& packet : packet_results) {
     if (packet.IsReceived()) {
       partial_observation_.lost_packets.erase(
