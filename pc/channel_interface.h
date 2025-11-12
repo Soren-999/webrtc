@@ -76,8 +76,9 @@ class ChannelInterface {
 
   // Used for latency measurements.
   virtual void SetFirstPacketReceivedCallback(
-      std::function<void()> callback) = 0;
-  virtual void SetFirstPacketSentCallback(std::function<void()> callback) = 0;
+      absl::AnyInvocable<void() &&> callback) = 0;
+  virtual void SetFirstPacketSentCallback(
+      absl::AnyInvocable<void() &&> callback) = 0;
 
   // Used to unmute.
   virtual void SetPacketReceivedCallback_n(
