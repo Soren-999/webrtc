@@ -39,6 +39,7 @@ rtc_library("fifo_buffer") {
     "..:threading",
     "../../api:array_view",
     "../../api:sequence_checker",
+    "../../api/task_queue",
     "../../api/task_queue:pending_task_safety_flag",
   ]
 }
