@@ -361,8 +361,8 @@ bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
   if (err != srtp_err_status_ok) {
     // Limit the error logging to avoid excessive logs when there are lots of
     // bad packets.
-    const int kFailureLogThrottleCount = 100;
-    if (decryption_failure_count_ % kFailureLogThrottleCount == 0) {
+    if (decryption_failure_count_ % decryption_failure_log_throttle_ == 0) {
+      MaybeIncreaseFailureLogThrottle();
       RTC_LOG(LS_WARNING) << "Failed to unprotect SRTP packet, err=" << err
                           << ", previous failure count: "
                           << decryption_failure_count_;
@@ -391,8 +391,8 @@ bool SrtpSession::UnprotectRtp(void* p, int in_len, int* out_len) {
   if (err != srtp_err_status_ok) {
     // Limit the error logging to avoid excessive logs when there are lots of
     // bad packets.
-    const int kFailureLogThrottleCount = 100;
-    if (decryption_failure_count_ % kFailureLogThrottleCount == 0) {
+    if (decryption_failure_count_ % decryption_failure_log_throttle_ == 0) {
+      MaybeIncreaseFailureLogThrottle();
       RTC_LOG(LS_WARNING) << "Failed to unprotect SRTP packet, err=" << err
                           << ", previous failure count: "
                           << decryption_failure_count_;
@@ -518,6 +518,13 @@ bool SrtpSession::GetSendStreamPacketIndex(CopyOnWriteBuffer& buffer,
   // Shift extended sequence number, put into network byte order
   *index = static_cast<int64_t>(NetworkToHost64(extended_seq_num << 16));
   return true;
+}
+
+void SrtpSession::MaybeIncreaseFailureLogThrottle() {
+  RTC_DCHECK(thread_checker_.IsCurrent());
+  if (decryption_failure_count_ * 10 == decryption_failure_log_throttle_) {
+    decryption_failure_log_throttle_ = decryption_failure_count_ * 10;
+  }
 }
 
 bool SrtpSession::DoSetKey(int type,

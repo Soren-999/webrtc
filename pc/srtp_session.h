@@ -132,6 +132,8 @@ class SrtpSession {
                  const std::vector<int>& extension_ids);
   // Returns send stream current packet index from srtp db.
   bool GetSendStreamPacketIndex(CopyOnWriteBuffer& buffer, int64_t* index);
+  // Adjust log throttle to log at 100, 200, .., 1000, 2000, .., etc. counts
+  void MaybeIncreaseFailureLogThrottle();
 
   // Writes unencrypted packets in text2pcap format to the log file
   // for debugging.
@@ -158,6 +160,7 @@ class SrtpSession {
   bool external_auth_active_ = false;
   bool external_auth_enabled_ = false;
   int decryption_failure_count_ = 0;
+  int decryption_failure_log_throttle_ = 100;
   bool dump_plain_rtp_ = false;
 };
 

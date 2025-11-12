@@ -126,8 +126,11 @@ void SrtpTransport::OnRtpPacketReceived(const ReceivedIpPacket& packet) {
   if (!UnprotectRtp(payload)) {
     // Limit the error logging to avoid excessive logs when there are lots of
     // bad packets.
-    const int kFailureLogThrottleCount = 100;
-    if (decryption_failure_count_ % kFailureLogThrottleCount == 0) {
+    if (decryption_failure_count_ % decryption_failure_log_throttle_ == 0) {
+      // Adjust log throttle to log at 100, 200, .., 1000, 2000, .., etc. counts
+      if (decryption_failure_count_ * 10 == decryption_failure_log_throttle_) {
+        decryption_failure_log_throttle_ = decryption_failure_count_ * 10;
+      }
       RTC_LOG(LS_ERROR) << "Failed to unprotect RTP packet: size="
                         << payload.size()
                         << ", seqnum=" << ParseRtpSequenceNumber(payload)
