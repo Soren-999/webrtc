@@ -16,6 +16,24 @@
       "message": "this needs to be updated as well:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/tools_webrtc/autoroller/roll_deps.py;l\u003d61",
       "revId": "6a4dd27d9fd068de6ad998cba0b1f62c9404e4bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f423c00_c8971bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-12T08:56:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a5c9a44_d98aa98d",
+      "revId": "6a4dd27d9fd068de6ad998cba0b1f62c9404e4bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
