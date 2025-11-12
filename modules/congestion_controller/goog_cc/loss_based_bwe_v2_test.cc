@@ -89,7 +89,8 @@ class LossBasedBweV2Test : public ::testing::TestWithParam<bool> {
   }
 
   std::vector<PacketResult> CreatePacketResultsWithReceivedPackets(
-      Timestamp first_packet_timestamp) {
+      Timestamp first_packet_timestamp,
+      TimeDelta send_time_delta = kObservationDurationLowerBound) {
     std::vector<PacketResult> enough_feedback(2);
     enough_feedback[0].sent_packet.sequence_number =
         transport_sequence_number_++;
@@ -99,11 +100,10 @@ class LossBasedBweV2Test : public ::testing::TestWithParam<bool> {
     enough_feedback[1].sent_packet.size = DataSize::Bytes(kPacketSize);
     enough_feedback[0].sent_packet.send_time = first_packet_timestamp;
     enough_feedback[1].sent_packet.send_time =
-        first_packet_timestamp + kObservationDurationLowerBound;
-    enough_feedback[0].receive_time =
-        first_packet_timestamp + kObservationDurationLowerBound;
+        first_packet_timestamp + send_time_delta;
+    enough_feedback[0].receive_time = first_packet_timestamp + send_time_delta;
     enough_feedback[1].receive_time =
-        first_packet_timestamp + 2 * kObservationDurationLowerBound;
+        first_packet_timestamp + 2 * send_time_delta;
     return enough_feedback;
   }
 
@@ -147,7 +147,8 @@ class LossBasedBweV2Test : public ::testing::TestWithParam<bool> {
 
   std::vector<PacketResult> CreatePacketResultsWith100pLossRate(
       Timestamp first_packet_timestamp,
-      unsigned num_packets = 2) {
+      unsigned num_packets = 2,
+      TimeDelta send_time_delta = kObservationDurationLowerBound) {
     std::vector<PacketResult> enough_feedback(num_packets);
     for (unsigned i = 0; i < num_packets - 1; ++i) {
       enough_feedback[i].sent_packet.sequence_number =
@@ -162,7 +163,7 @@ class LossBasedBweV2Test : public ::testing::TestWithParam<bool> {
     enough_feedback[num_packets - 1].sent_packet.size =
         DataSize::Bytes(kPacketSize);
     enough_feedback[num_packets - 1].sent_packet.send_time =
-        first_packet_timestamp + kObservationDurationLowerBound;
+        first_packet_timestamp + send_time_delta;
     enough_feedback[num_packets - 1].receive_time = Timestamp::PlusInfinity();
     return enough_feedback;
   }
@@ -1818,5 +1819,72 @@ TEST_F(LossBasedBweV2Test, SelectHigherCandidateIfHavingSameObjective) {
       loss_based_bandwidth_estimator.GetLossBasedResult().bandwidth_estimate,
       delay_based_estimate);
 }
+
+TEST_F(LossBasedBweV2Test, ContinuousObservation_Decreasing) {
+  FieldTrials key_value_config =
+      ShortObservationConfig("continuous_observation:true");
+  LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
+  const DataRate kStartBitrate = DataRate::KilobitsPerSec(1000);
+  loss_based_bandwidth_estimator.SetBandwidthEstimate(kStartBitrate);
+  std::vector<PacketResult> enough_feedback_01 =
+      CreatePacketResultsWithReceivedPackets(
+          /*first_packet_timestamp=*/Timestamp::Zero());
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(enough_feedback_01,
+                                                         kStartBitrate,
+                                                         /*in_alr=*/false);
+  std::vector<PacketResult> enough_feedback_02 =
+      CreatePacketResultsWithReceivedPackets(
+          /*first_packet_timestamp=*/Timestamp::Zero() +
+          kObservationDurationLowerBound);
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(enough_feedback_02,
+                                                         kStartBitrate,
+                                                         /*in_alr=*/false);
+  auto result_02 = loss_based_bandwidth_estimator.GetLossBasedResult();
+  std::vector<PacketResult> enough_feedback_03 =
+      CreatePacketResultsWith100pLossRate(
+          /*first_packet_timestamp=*/Timestamp::Zero() +
+              kObservationDurationLowerBound * 2,
+          /*num_packets=*/10,
+          /*send_time_delta=*/TimeDelta::Millis(1));
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(enough_feedback_03,
+                                                         kStartBitrate,
+                                                         /*in_alr=*/false);
+  auto result_03 = loss_based_bandwidth_estimator.GetLossBasedResult();
+  EXPECT_LT(result_03.bandwidth_estimate, result_02.bandwidth_estimate);
+  EXPECT_EQ(result_03.state, LossBasedState::kDecreasing);
+}
+
+TEST_F(LossBasedBweV2Test, ContinuousObservation_Increasing) {
+  FieldTrials key_value_config =
+      ShortObservationConfig("continuous_observation:true");
+  LossBasedBweV2 loss_based_bandwidth_estimator(&key_value_config);
+  const DataRate kStartBitrate = DataRate::KilobitsPerSec(1000);
+  loss_based_bandwidth_estimator.SetBandwidthEstimate(kStartBitrate);
+  std::vector<PacketResult> enough_feedback_01 =
+      CreatePacketResultsWithReceivedPackets(
+          /*first_packet_timestamp=*/Timestamp::Zero());
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(enough_feedback_01,
+                                                         kStartBitrate,
+                                                         /*in_alr=*/false);
+  std::vector<PacketResult> enough_feedback_02 =
+      CreatePacketResultsWithReceivedPackets(
+          /*first_packet_timestamp=*/Timestamp::Zero() +
+          kObservationDurationLowerBound);
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(enough_feedback_02,
+                                                         kStartBitrate,
+                                                         /*in_alr=*/false);
+  auto result_02 = loss_based_bandwidth_estimator.GetLossBasedResult();
+  std::vector<PacketResult> enough_feedback_03 =
+      CreatePacketResultsWithReceivedPackets(
+          /*first_packet_timestamp=*/Timestamp::Zero() +
+              kObservationDurationLowerBound * 2,
+          /*send_time_delta=*/TimeDelta::Millis(1));
+  loss_based_bandwidth_estimator.UpdateBandwidthEstimate(enough_feedback_02,
+                                                         kStartBitrate * 2,
+                                                         /*in_alr=*/false);
+  auto result_03 = loss_based_bandwidth_estimator.GetLossBasedResult();
+  EXPECT_GT(result_03.bandwidth_estimate, result_02.bandwidth_estimate);
+}
+
 }  // namespace
 }  // namespace webrtc
