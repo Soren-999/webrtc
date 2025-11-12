@@ -16,6 +16,323 @@
       "message": "Please?",
       "revId": "3a76628701a660ad63ab5ba964361b364b127150",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17f0c2d_5ff34843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T05:02:58Z",
+      "side": 1,
+      "message": "Approved, some style suggestions.",
+      "revId": "3a76628701a660ad63ab5ba964361b364b127150",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c7f232_a05264c8",
+        "filename": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T05:02:58Z",
+      "side": 1,
+      "message": "It may be more readable to put the lambda creation inside the call to MaybeRunOnAllControllers.",
+      "fixSuggestions": [
+        {
+          "fixId": "b7ab6ffc_70cd0b6e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnNetworkAvailability(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnNetworkRouteChange(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnProcessInterval(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnRemoteBitrateReport(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnRoundTripTimeUpdate(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnSentPacket(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnReceivedPacket(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnStreamsConfig(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 160,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnTargetRateConstraints(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnTransportLossReport(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnTransportPacketsFeedback(msg);\n      });\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller.cc",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "  return MaybeRunOnAllControllers(\n      [\u0026msg](webrtc::NetworkControllerInterface\u0026 controller) {\n        return controller.OnNetworkStateEstimate(msg);\n      });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a76628701a660ad63ab5ba964361b364b127150",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d70bb17_2d52f349",
+        "filename": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-12T05:02:58Z",
+      "side": 1,
+      "message": "These five lines (or minor variations) seem to be the same in all tests. Create a test fixture?",
+      "fixSuggestions": [
+        {
+          "fixId": "a8a09f19_4a701777",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cmemory\u003e\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "class GoogCcScreamNetworkControllerTest : public ::testing::Test {\n protected:\n  std::unique_ptr\u003cGoogCcScreamNetworkController\u003e CreateController(\n      const Environment\u0026 env) {\n    NetworkControllerConfig config(env);\n    config.constraints.at_time \u003d env.clock().CurrentTime();\n    config.constraints.starting_rate \u003d DataRate::KilobitsPerSec(100);\n    GoogCcConfig goog_cc_config;\n    return std::make_unique\u003cGoogCcScreamNetworkController\u003e(\n        config, std::move(goog_cc_config));\n  }\n};\n\nTEST_F(GoogCcScreamNetworkControllerTest, CreateWithoutFieldTrial) {\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  auto controller \u003d CreateController(env);\n  EXPECT_EQ(controller-\u003eCurrentControllerType(), \"GoogCC\");\n  EXPECT_FALSE(controller-\u003eSupportsEcnAdaptation());\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "TEST_F(GoogCcScreamNetworkControllerTest, CreateWithScreamAlways) {\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "  auto controller \u003d CreateController(env);\n  EXPECT_EQ(controller-\u003eCurrentControllerType(), \"ScreamV2\");\n  EXPECT_TRUE(controller-\u003eSupportsEcnAdaptation());\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "TEST_F(GoogCcScreamNetworkControllerTest, CreateWithScreamAfterCe) {\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  auto controller \u003d CreateController(env);\n  EXPECT_EQ(controller-\u003eCurrentControllerType(), \"GoogCC\");\n  EXPECT_TRUE(controller-\u003eSupportsEcnAdaptation());\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 71,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "  controller-\u003eOnTransportPacketsFeedback(feedback);\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(controller-\u003eCurrentControllerType(), \"ScreamV2\");\n  EXPECT_TRUE(controller-\u003eSupportsEcnAdaptation());\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "TEST_F(GoogCcScreamNetworkControllerTest, CreateWithGoogCcWithEct1) {\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  auto controller \u003d CreateController(env);\n  EXPECT_EQ(controller-\u003eCurrentControllerType(), \"GoogCC\");\n  EXPECT_TRUE(controller-\u003eSupportsEcnAdaptation());\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "  controller-\u003eOnTransportPacketsFeedback(feedback);\n"
+            },
+            {
+              "path": "modules/congestion_controller/goog_cc_scream_network_controller/goog_cc_scream_network_controller_unittest.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(controller-\u003eCurrentControllerType(), \"GoogCC\");\n  EXPECT_FALSE(controller-\u003eSupportsEcnAdaptation());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3a76628701a660ad63ab5ba964361b364b127150",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
