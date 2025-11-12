@@ -13,9 +13,13 @@
 #include <cstdint>
 #include <cstring>
 #include <memory>
+#include <optional>
 #include <vector>
 
+#include "api/array_view.h"
 #include "api/field_trials.h"
+#include "api/transport/ecn_marking.h"
+#include "api/units/timestamp.h"
 #include "call/rtp_demuxer.h"
 #include "media/base/fake_rtp.h"
 #include "p2p/base/p2p_constants.h"
@@ -83,8 +87,10 @@ class DtlsSrtpTransportTest : public ::testing::Test {
 
     dtls_srtp_transport1_->SubscribeRtcpPacketReceived(
         &transport_observer1_,
-        [this](webrtc::CopyOnWriteBuffer* buffer, int64_t packet_time_ms) {
-          transport_observer1_.OnRtcpPacketReceived(buffer, packet_time_ms);
+        [this](webrtc::ArrayView<const uint8_t> packet,
+               std::optional<webrtc::Timestamp> arrival_time,
+               webrtc::EcnMarking ecn) {
+          transport_observer1_.OnRtcpPacketReceived(packet, arrival_time, ecn);
         });
     dtls_srtp_transport1_->SubscribeReadyToSend(
         &transport_observer1_,
@@ -92,8 +98,10 @@ class DtlsSrtpTransportTest : public ::testing::Test {
 
     dtls_srtp_transport2_->SubscribeRtcpPacketReceived(
         &transport_observer2_,
-        [this](webrtc::CopyOnWriteBuffer* buffer, int64_t packet_time_ms) {
-          transport_observer2_.OnRtcpPacketReceived(buffer, packet_time_ms);
+        [this](webrtc::ArrayView<const uint8_t> packet,
+               std::optional<webrtc::Timestamp> arrival_time,
+               webrtc::EcnMarking ecn) {
+          transport_observer2_.OnRtcpPacketReceived(packet, arrival_time, ecn);
         });
     dtls_srtp_transport2_->SubscribeReadyToSend(
         &transport_observer2_,
