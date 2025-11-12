@@ -50,6 +50,24 @@
       "message": "and now you can see the original error I fixed after the roll, please take a look at the logs on the Mac trybots.",
       "revId": "a09ea6c1aaef21cc270f55d4409ecb12b74294e5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f633c086_46b8aafa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-11-12T01:37:49Z",
+      "side": 1,
+      "message": "Fixed the build error on the Mac.",
+      "parentUuid": "8b4274ea_5e55b5c4",
+      "revId": "a09ea6c1aaef21cc270f55d4409ecb12b74294e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
