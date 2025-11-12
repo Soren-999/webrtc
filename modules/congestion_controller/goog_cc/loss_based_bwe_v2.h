@@ -12,6 +12,7 @@
 #define MODULES_CONGESTION_CONTROLLER_GOOG_CC_LOSS_BASED_BWE_V2_H_
 
 #include <cstdint>
+#include <deque>
 #include <optional>
 #include <unordered_map>
 #include <vector>
@@ -127,6 +128,7 @@ class LossBasedBweV2 {
     bool bound_best_candidate = false;
     bool pace_at_loss_based_estimate = false;
     double median_sending_rate_factor = 0.0;
+    bool continuous_estimation = false;
   };
 
   struct Derivatives {
@@ -221,6 +223,7 @@ class LossBasedBweV2 {
   HoldInfo last_hold_info_ = HoldInfo();
   PaddingInfo last_padding_info_ = PaddingInfo();
   double average_reported_loss_ratio_ = 0.0;
+  std::deque<PacketResult> packet_feedback_history_;
 };
 
 }  // namespace webrtc
