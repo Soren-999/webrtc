@@ -16,6 +16,57 @@
       "message": "Testing the theory that the bug was caused by TurnPort going away while the Socket was still sending packets.",
       "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd33acf2_d1067c7a",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-12T22:30:35Z",
+      "side": 1,
+      "message": "here is where unsubscribe starts.",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06d2d6d_4409452d",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-12T22:30:35Z",
+      "side": 1,
+      "message": "Suggest that  we use SafeTask() like is used elsewhere - however, I\u0027m not sure this addresses the core problem.\n\n`task_safety_` goes out of scope _after_ unsubscribe starts above, so this likely isn\u0027t the root of the problem. We might have other problems if there are multiple callbacks associated with different sockets. Is it possible that `socket_` changes before destruction and that we\u0027re missing calls to unsubscribe? See below.",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b31537c_1ee2c7cb",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-12T22:30:35Z",
+      "side": 1,
+      "message": "Here, we probably should also unsubscribe the other event handlers.\nLooks like it would be a good thing at this point to have a dedicated function that takes care of detaching fully from the socket_ and call that function from where we need to unsubscribe (to avoid missing something while copy/paste-ing)",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
