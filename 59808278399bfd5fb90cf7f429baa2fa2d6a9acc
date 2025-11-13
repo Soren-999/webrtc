@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf40a7fd_4857aa12",
+        "filename": "api/task_queue/task_queue_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-13T10:57:33Z",
+      "side": 1,
+      "message": "The comment tells what the code does, but doesn\u0027t explain why it does that.\nI read various docs about coroutines, but still do not understand what does it mean to call a coroutine without `co_await`.\n\nIn particular internal doc go/coroutines-overview#coroutine-apis expliceily tells to \"Use co_await when calling other coroutines.\"\n\nI guess this is a key part of this test, so it is unclear to me what this test is verifying.",
+      "range": {
+        "startLine": 449,
+        "startChar": 4,
+        "endLine": 450,
+        "endChar": 48
+      },
+      "revId": "59808278399bfd5fb90cf7f429baa2fa2d6a9acc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
