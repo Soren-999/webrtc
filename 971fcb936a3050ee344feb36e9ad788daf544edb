@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a92291_d254d3fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T05:03:47Z",
+      "side": 1,
+      "message": "Please add Bug: chromium:410190984 to make presubmit like it.",
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4e64b8f2_7ffd2d76",
@@ -14,6 +31,78 @@
       "writtenOn": "2025-11-13T04:53:30Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9c5fd2_0c2910fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T05:03:47Z",
+      "side": 1,
+      "message": "Seems like a good fix, some style suggestions + fix for presubmit",
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97508f3e_2dfaa2e9",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T05:03:47Z",
+      "side": 1,
+      "message": "Is it possible for ifa_addr-\u003esa_family and ifa_netmask-\u003esa_family to be different? If not, this logic can be reduced to just one if statement.",
+      "fixSuggestions": [
+        {
+          "fixId": "cc9b40b2_551fc18c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ifaddrs_android.cc",
+              "range": {
+                "startLine": 221,
+                "startChar": 0,
+                "endLine": 222,
+                "endChar": 0
+              },
+              "replacement": "    // ifa_addr and ifa_netmask are populated from the same ifaddrmsg,\n    // so their sa_family will be the same.\n    if (cursor-\u003eifa_addr \u0026\u0026 cursor-\u003eifa_addr-\u003esa_family \u003d\u003d AF_INET6) {\n"
+            },
+            {
+              "path": "rtc_base/ifaddrs_android.cc",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "      delete reinterpret_cast\u003csockaddr_in6*\u003e(cursor-\u003eifa_netmask);\n    } else if (cursor-\u003eifa_addr) {\n"
+            },
+            {
+              "path": "rtc_base/ifaddrs_android.cc",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
