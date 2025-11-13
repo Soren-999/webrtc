@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b85b7e_51b588eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-13T17:37:13Z",
+      "side": 1,
+      "message": "(tenative) forward fix is here: https://webrtc-review.googlesource.com/c/src/+/425460",
+      "revId": "64f9c6e0206027cfedff3a1ce5041b9db9fa5f87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
