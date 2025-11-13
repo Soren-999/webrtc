@@ -155,6 +155,24 @@
       "parentUuid": "f650ad31_3a6cd330",
       "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f053484_d7f1b31b",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T12:04:03Z",
+      "side": 1,
+      "message": "The most important difference is that a class with Sigslot::has_slots\u003c\u003e will automatically unsubscribe from all signals when it\u0027s destroyed, while CallbackList doesn\u0027t know about what the callbacks are referencing, so it can\u0027t.\nIn the linked crash, I believe from looking at the stack that the TurnPort is destroyed before its Port is. That\u0027s something not exercised by any test, so the original version was predicated on the idea that this wouldn\u0027t happen.\n\nIt would be tempting to just add the unsubscribe to the TurnPort destructor, but since the crashing binary is using TurnPort and Socket in a way that\u0027s not exercised by tests (and I don\u0027t know what code is doing this), it seemed safer to go with the safety flag solution, since this will cover all paths by which the callback can be called after the Port has been destroyed.\n\nAgree that this class needs work (ripping out SharedPort would seem like a good first step), but I\u0027d prefer to get the crasher out of the way in the short run.",
+      "parentUuid": "bfab1a5a_d95ea381",
+      "revId": "ba42852b5cba64a6b78fda98bfed12ef5651b8d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
