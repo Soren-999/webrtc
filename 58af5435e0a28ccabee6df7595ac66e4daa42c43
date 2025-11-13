@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d65ce34_2f168f8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T21:23:10Z",
+      "side": 1,
+      "message": "Added text about the no-cc-for-audio case. Good enough?",
+      "revId": "58af5435e0a28ccabee6df7595ac66e4daa42c43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
