@@ -41,8 +41,14 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceivedAfterReceptiveChange(
   RTCRtpMediaType packet_media_type =
       [RTC_OBJC_TYPE(RTCRtpReceiver) mediaTypeForNativeMediaType:media_type];
   RTC_OBJC_TYPE(RTCRtpReceiver) *receiver = receiver_;
-  [receiver.delegate rtpReceiver:receiver
-      didReceiveFirstPacketForMediaTypeAfterReceptiveChange:packet_media_type];
+  if ([receiver.delegate
+          respondsToSelector:@selector
+          (rtpReceiver:
+              didReceiveFirstPacketForMediaTypeAfterReceptiveChange:)]) {
+    [receiver.delegate rtpReceiver:receiver
+        didReceiveFirstPacketForMediaTypeAfterReceptiveChange:
+            packet_media_type];
+  }
 }
 
 }  // namespace webrtc
