@@ -22,6 +22,30 @@
       },
       "revId": "59808278399bfd5fb90cf7f429baa2fa2d6a9acc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbba470_457d8402",
+        "filename": "api/task_queue/task_queue_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-13T11:33:23Z",
+      "side": 1,
+      "message": "good point. Added documentation for the test as well as clarify here why co_await is not used. It\u0027s precisely because it\u0027s generally not safe to call coroutines without using co_await since you can\u0027t predict when things will execute async vs sync. This test specifically wants to test that the sync behavior is (at least) as efficient as existing cases where we\u0027ve coded such patterns manually.",
+      "parentUuid": "bf40a7fd_4857aa12",
+      "range": {
+        "startLine": 449,
+        "startChar": 4,
+        "endLine": 450,
+        "endChar": 48
+      },
+      "revId": "59808278399bfd5fb90cf7f429baa2fa2d6a9acc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
