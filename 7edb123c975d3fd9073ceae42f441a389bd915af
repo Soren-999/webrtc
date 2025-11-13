@@ -16,6 +16,24 @@
       "message": "this else branch would be executed when `cursor-\u003eif_addr \u003d\u003d nullptr`\nIs that possible?\nif yes, then put `if (cursor-\u003eifa_addr \u003d\u003d nullptr)` into own if branch to avoid crash in the RTC_CHECK.\nif not, then may be add RTC_CHECK(cursor-\u003eifa_addr !\u003d nullptr) instead of putting as 1st condition in \u0027if statement\u0027 above.",
       "revId": "7edb123c975d3fd9073ceae42f441a389bd915af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d25ccd_f743dcf8",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 4475237
+      },
+      "writtenOn": "2025-11-13T10:40:26Z",
+      "side": 1,
+      "message": "I think `cursor-\u003eif_addr` could be `nullptr` if ifaddrmsg is neither `AF_INET` or `AF_INET6`. So I put the following condition at the top.\n```\n    if (cursor-\u003eifa_addr \u003d\u003d nullptr) {\n      RTC_CHECK_EQ(cursor-\u003eifa_netmask, nullptr);\n```",
+      "parentUuid": "4d6a11d0_6147b9ea",
+      "revId": "7edb123c975d3fd9073ceae42f441a389bd915af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
