@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2c07e5_3c61ff7d",
+        "filename": "api/task_queue/task_queue_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-13T11:40:32Z",
+      "side": 1,
+      "message": "in case you\u0027re curious about where this decision gets made behind the scenes, synchronous or async (i.e. when we use PostTask), it\u0027s this method. When `false` is returned here, `await_suspend()` is invoked, which starts the async operation. When `true` is returned, that means that the coroutine is ready() and `await_resume()` is called directly.",
+      "revId": "3a443847db2a1ca401a0bacb95afaa39c298ceb8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
