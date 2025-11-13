@@ -16,6 +16,47 @@
       "message": "You need a second WebRTC person, though - since this is not the Google main repo.",
       "revId": "0aaef9cb36ccb5c50d81343c858274d84c2bf4a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71747d62_bc774474",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-13T09:22:39Z",
+      "side": 1,
+      "message": "nit:\nprefer RTC_CHECK_EQ",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c9fa1af_c38acaa6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ifaddrs_android.cc",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "      RTC_CHECK_EQ(cursor-\u003eifa_addr-\u003esa_family, AF_INET);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0aaef9cb36ccb5c50d81343c858274d84c2bf4a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
