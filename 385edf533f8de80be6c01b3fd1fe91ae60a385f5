@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fe6d3f_b7d45002",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4475237
+      },
+      "writtenOn": "2025-11-13T07:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ad8601_cf2e0afb",
+      "revId": "385edf533f8de80be6c01b3fd1fe91ae60a385f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84a4f334_5be8dcf5",
@@ -66,6 +84,24 @@
           ]
         }
       ],
+      "revId": "385edf533f8de80be6c01b3fd1fe91ae60a385f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7344d1_8b773202",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 4475237
+      },
+      "writtenOn": "2025-11-13T07:24:30Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "84a4f334_5be8dcf5",
       "revId": "385edf533f8de80be6c01b3fd1fe91ae60a385f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
