@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd46454_29af5837",
+        "filename": "pc/jsep_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-13T07:37:35Z",
+      "side": 1,
+      "message": "which is the pattern elsewhere, including the \"reference commit\" but there it wasn\u0027t part of the diff, only the diff context.\n\nOvertaken by events, I do think this can be called multiple times even though going from mux to non-mux should not be allowed.",
+      "parentUuid": "3f6a07fe_6e0dfdf2",
+      "revId": "8ea4c065d2fc7bd3fcba2fbd8d76263eccb5d940",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc44f3bd_eadaa45e",
@@ -94,6 +112,24 @@
           ]
         }
       ],
+      "revId": "8ea4c065d2fc7bd3fcba2fbd8d76263eccb5d940",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75882313_cbd17178",
+        "filename": "pc/jsep_transport_collection.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-13T07:37:35Z",
+      "side": 1,
+      "message": "that spills over into jsep_transport_controller... different CL and prompt.",
+      "parentUuid": "bc44f3bd_eadaa45e",
       "revId": "8ea4c065d2fc7bd3fcba2fbd8d76263eccb5d940",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
