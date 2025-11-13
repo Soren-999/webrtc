@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59e9852_e458cb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-11-13T13:41:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c297c67508fc28c056a062d24f4e0bff01720400",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcc5bcf_6eb57af6",
+        "filename": "api/transport/goog_cc_factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-11-13T13:41:24Z",
+      "side": 1,
+      "message": "nit: between IsDisabled and isEnable, I am not sure what the best practice is. I saw isEnable more often?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "c297c67508fc28c056a062d24f4e0bff01720400",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
