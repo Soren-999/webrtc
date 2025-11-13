@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a7525928_5a9dcbe8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4475237
+      },
+      "writtenOn": "2025-11-13T06:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3a92291_d254d3fc",
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4e64b8f2_7ffd2d76",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -144,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91b051d7_b49cde0d",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 4475237
+      },
+      "writtenOn": "2025-11-13T06:56:04Z",
+      "side": 1,
+      "message": "Thank you, I reduced to single if.",
+      "parentUuid": "54675302_9a3d4536",
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5292c0a4_df4e924e",
         "filename": "rtc_base/ifaddrs_android.cc",
         "patchSetId": 2
@@ -155,6 +191,30 @@
       "writtenOn": "2025-11-13T05:28:28Z",
       "side": 1,
       "message": "Should we `reinterpret_cast\u003csockaddr_in\u003e(cursor-\u003eifa_addr)` (and the other delete below) if `sa_family` is `AF_INET`?\n\nI think technically this is also still undefined behaviour right now. As per the [standard](https://isocpp.org/files/papers/n3778.html)\n\n```\nIn the first alternative (delete object), the value of the operand of delete may be a null pointer value, a pointer to a non-array object created by a previous new-expression, or a pointer to a subobject (1.8) representing a base class of such an object (Clause 10). If not, the behavior is undefined.\n```\n\nSince this pointer isn\u0027t of subobject nor is it actually a base class this is also undefined behaviour. It just \"fine\" because the size is the same between these two structs.\n\n\nSo I think we might as well fix it as well. It should be cast back to the type it was allocated as.\n\nUp in `set_addresses` and `make_prefixes` it is only ever one or the other type of structs. so perhaps we could just do\n\n```\nelse {\n  RTC_CHECK(cursor-\u003esa_family \u003d\u003d AF_INET);\n  delete reintrepret_cast\u003csockaddr_in\u003e(cursor-\u003eifa_addr);\n}\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 13,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1996550a_2934cf70",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 4475237
+      },
+      "writtenOn": "2025-11-13T06:56:04Z",
+      "side": 1,
+      "message": "I agree, I fixed it to perform `reinterpret_cast\u003csockaddr_in*\u003e` there.",
+      "parentUuid": "5292c0a4_df4e924e",
       "range": {
         "startLine": 224,
         "startChar": 13,
