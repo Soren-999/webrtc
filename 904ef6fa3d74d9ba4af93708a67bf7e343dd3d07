@@ -16,6 +16,78 @@
       "message": "Please?",
       "revId": "904ef6fa3d74d9ba4af93708a67bf7e343dd3d07",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d121be0_ff013a8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T21:37:51Z",
+      "side": 1,
+      "message": "Makes sense, but I think you can make this easier on future maintainers / deflakers.",
+      "revId": "904ef6fa3d74d9ba4af93708a67bf7e343dd3d07",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638e0a7d_feff3ec2",
+        "filename": "test/peer_scenario/tests/bwe_ramp_up_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T21:37:51Z",
+      "side": 1,
+      "message": "Would it make sense to use a constant multiplier for these margins, such as \"max_bwe \u003d network_capacity * kScreamMarginWhileInTesting\", and document the state of Scream next to the constant definition?",
+      "fixSuggestions": [
+        {
+          "fixId": "c212b71d_52e19a8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/tests/bwe_ramp_up_test.cc",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "\n// Due to ongoing development and testing of WebRTC-Bwe-ScreamV2 (L4S),\n// the Bandwidth Estimation (BWE) can sometimes overshoot the actual network\n// capacity. This factor is used to set a temporary upper bound for BWE\n// expectations in L4S tests until the behavior is fully aligned.\nconstexpr double kScreamMaxBweMultiplier \u003d 1.6;\n"
+            },
+            {
+              "path": "test/peer_scenario/tests/bwe_ramp_up_test.cc",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "             .max_bwe \u003d DataRate::KilobitsPerSec(3000 * kScreamMaxBweMultiplier),\n"
+            },
+            {
+              "path": "test/peer_scenario/tests/bwe_ramp_up_test.cc",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "             .max_bwe \u003d DataRate::KilobitsPerSec(500 * kScreamMaxBweMultiplier),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "904ef6fa3d74d9ba4af93708a67bf7e343dd3d07",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

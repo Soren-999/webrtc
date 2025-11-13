@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8620dc_be8c3c70",
+        "filename": "test/peer_scenario/tests/bwe_ramp_up_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T21:37:51Z",
+      "side": 0,
+      "message": "Why not expecting on the callee data rate any more?",
+      "revId": "f794e35ff54300521b8a7937a1f9d7fed90142ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
