@@ -218,8 +218,16 @@ void freeifaddrs(struct ifaddrs* addrs) {
   struct ifaddrs* cursor = addrs;
   while (cursor) {
     delete[] cursor->ifa_name;
-    delete cursor->ifa_addr;
-    delete cursor->ifa_netmask;
+    if (cursor->ifa_addr->sa_family == AF_INET6) {
+      delete reinterpret_cast<sockaddr_in6*>(cursor->ifa_addr);
+    } else {
+      delete cursor->ifa_addr;
+    }
+    if (cursor->ifa_netmask->sa_family == AF_INET6) {
+      delete reinterpret_cast<sockaddr_in6*>(cursor->ifa_netmask);
+    } else {
+      delete cursor->ifa_netmask;
+    }
     last = cursor;
     cursor = cursor->ifa_next;
     delete last;
