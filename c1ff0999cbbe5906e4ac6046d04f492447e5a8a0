@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72ad378_45de74db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-11-13T16:50:38Z",
+      "side": 1,
+      "message": "triggered the ios_dbg_simulator bot and the new xcode version does not seem to help much :/",
+      "revId": "c1ff0999cbbe5906e4ac6046d04f492447e5a8a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
