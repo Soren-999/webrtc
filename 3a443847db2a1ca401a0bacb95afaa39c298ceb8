@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6e74d78e_f7b2d6a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-13T12:49:39Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct. The intent is more for this to be educational for us (myself and other webrtc committers), show that the introduction of coroutines doesn\u0027t mean the introduction of resources that are outside the control of the library (e.g. a new thread pool), and that the runtime behavior is deterministic. I.e. that you can know on what thread/task queue the execution is on following a co_wait operation. In some conversations I\u0027ve seen statements suggesting that that can\u0027t be known - which would be a problem when introducing coroutines to the codebase proper.",
+      "parentUuid": "303115aa_eafd6220",
+      "revId": "3a443847db2a1ca401a0bacb95afaa39c298ceb8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "af2c07e5_3c61ff7d",
         "filename": "api/task_queue/task_queue_test.cc",
         "patchSetId": 6
