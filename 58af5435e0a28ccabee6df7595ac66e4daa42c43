@@ -16,6 +16,23 @@
       "message": "Added text about the no-cc-for-audio case. Good enough?",
       "revId": "58af5435e0a28ccabee6df7595ac66e4daa42c43",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff1cd9f_6aa8cb3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T21:38:40Z",
+      "side": 1,
+      "message": "Thanks! Resolving comment to get submit started.",
+      "revId": "58af5435e0a28ccabee6df7595ac66e4daa42c43",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
