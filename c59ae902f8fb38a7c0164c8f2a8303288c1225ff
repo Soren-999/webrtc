@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945314a3_f9462223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5536
+      },
+      "writtenOn": "2025-11-13T21:41:38Z",
+      "side": 1,
+      "message": "From bisection, it looks like this CL is likely responsible for linux-official build failure:\n\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/linux-official/15716/overview\n\nwhere failure happens when linking `components_unittests`, likely due to OOM. This actually builds fine on my CloudTop. sarapulov@ was able to use `ulimit -v 63886080` to repro failure, but I used \"link time ~12min vs. 30min\" as a proxy indicator.\n\nThis CL was rolled into Chrome via:\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/7150098\n\nI then entered /third_party/webrtc to continue the bisection. Before this CL link time was ~12 min; after it was ~30 min.",
+      "revId": "c59ae902f8fb38a7c0164c8f2a8303288c1225ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
