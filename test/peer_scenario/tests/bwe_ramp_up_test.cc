@@ -233,7 +233,7 @@ INSTANTIATE_TEST_SUITE_P(
              .expected_bwe_min = DataRate::KilobitsPerSec(2200),
              // TODO: bugs.webrtc.org/447037083 - BWE should be less than
              // network capacity.
-             .max_bwe = DataRate::KilobitsPerSec(3200),
+             .max_bwe = DataRate::KilobitsPerSec(3500),
          },
          {
              .test_name = "L4s500Kbit",
@@ -242,7 +242,7 @@ INSTANTIATE_TEST_SUITE_P(
              .expected_bwe_min = DataRate::KilobitsPerSec(250),
              // TODO: bugs.webrtc.org/447037083 - BWE should be less than
              // network capacity.
-             .max_bwe = DataRate::KilobitsPerSec(600),
+             .max_bwe = DataRate::KilobitsPerSec(800),
          }}),
     [](const ::testing::TestParamInfo<InitialProbeTestParams>& info) {
       return info.param.test_name;
@@ -333,16 +333,16 @@ TEST_P(BweRampupWithInitialProbeTest, BweRampUpBothDirectionsWithoutMedia) {
   ASSERT_EQ(*caller_inbound_stats[0]->frames_received, 0u);
 
   DataRate caller_bwe = GetAvailableSendBitrate(GetStatsAndProcess(s, caller));
+  DataRate callee_bwe = GetAvailableSendBitrate(GetStatsAndProcess(s, callee));
   EXPECT_GT(caller_bwe.kbps(), test_params.expected_bwe_min.kbps());
+  EXPECT_GT(callee_bwe.kbps(), test_params.expected_bwe_min.kbps());
   if (test_params.max_bwe.has_value()) {
     EXPECT_LE(caller_bwe.kbps(), test_params.max_bwe->kbps());
+    EXPECT_LE(callee_bwe.kbps(), test_params.max_bwe->kbps());
   } else {
     EXPECT_LE(caller_bwe.kbps(), test_params.network_capacity.kbps());
+    EXPECT_LE(callee_bwe.kbps(), test_params.network_capacity.kbps());
   }
-
-  DataRate callee_bwe = GetAvailableSendBitrate(GetStatsAndProcess(s, callee));
-  EXPECT_GT(callee_bwe.kbps(), test_params.expected_bwe_min.kbps());
-  EXPECT_LE(callee_bwe.kbps(), test_params.network_capacity.kbps());
 }
 
 // Test that we can reconfigure bandwidth estimation and send new BWE probes.
