@@ -178,6 +178,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fbb1f6_487a8295",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T07:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91b051d7_b49cde0d",
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5292c0a4_df4e924e",
@@ -215,6 +233,30 @@
       "side": 1,
       "message": "I agree, I fixed it to perform `reinterpret_cast\u003csockaddr_in*\u003e` there.",
       "parentUuid": "5292c0a4_df4e924e",
+      "range": {
+        "startLine": 224,
+        "startChar": 13,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "971fcb936a3050ee344feb36e9ad788daf544edb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482332b4_1c777fb6",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T07:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1996550a_2934cf70",
       "range": {
         "startLine": 224,
         "startChar": 13,

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bbad2f_74dd0c20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T07:14:35Z",
+      "side": 1,
+      "message": "Once you get the BUILD.gn file right and get it past the bots, this should be OK.",
+      "revId": "385edf533f8de80be6c01b3fd1fe91ae60a385f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ad8601_cf2e0afb",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T07:14:35Z",
+      "side": 1,
+      "message": "You need to modify BUILD to include the `rtc_base/checks` dependencies. There\u0027s a tool for that:\n\npython3 tools_webrtc/gn_check_autofix.py -C out/Builddir (I assume you\u0027re using one that compiles Android code, so not necessarily \"Default\")",
+      "revId": "385edf533f8de80be6c01b3fd1fe91ae60a385f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a4f334_5be8dcf5",
+        "filename": "rtc_base/ifaddrs_android.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T07:14:35Z",
+      "side": 1,
+      "message": "Don\u0027t have to do this twice.",
+      "fixSuggestions": [
+        {
+          "fixId": "e9cf44ce_09927154",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ifaddrs_android.cc",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "385edf533f8de80be6c01b3fd1fe91ae60a385f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
