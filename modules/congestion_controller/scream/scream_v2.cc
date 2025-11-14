@@ -118,11 +118,7 @@ void ScreamV2::UpdateRefWindowAndTargetRate(
   bool is_ce = HasCeMarking(msg);
   bool is_loss = HasLostPackets(msg);
   bool is_virtual_ce = false;
-  double virtual_alpha_lim =
-      ((2 * params_.max_segment_size.Get()) / non_zero_smoothed_rtt) /
-      target_rate_;
-  if (l4s_alpha_ < virtual_alpha_lim &&
-      delay_based_congestion_control_.ShouldReduceReferenceWindow()) {
+  if (delay_based_congestion_control_.ShouldReduceReferenceWindow()) {
     // L4S does not seem to be enabled and queue has grown.
     is_virtual_ce = true;
   }
@@ -151,6 +147,15 @@ void ScreamV2::UpdateRefWindowAndTargetRate(
         // increase
         backoff *=
             std::max(0.25, ref_window_scale_factor_close_to_ref_window_i());
+
+        //  Counterbalance the limitation in CWND increase when the queue
+        // delay varies. This helps to avoid starvation in the presence of
+        // competing TCP Prague flows
+        // ?? # Don't scale down back off if queue delay is large
+        backoff *= std::max(
+            0.1, (TimeDelta::Millis(100) -
+                  delay_based_congestion_control_.queue_delay_dev_norm()) /
+                     TimeDelta::Millis(100));
       }
 
       if (msg.feedback_time - last_reaction_to_congestion_time_ >
@@ -175,10 +180,9 @@ void ScreamV2::UpdateRefWindowAndTargetRate(
         l4s_alpha_ = 0.25;
       }
       ref_window_ = (1.0 - backoff) * ref_window_;
-    }  // is_ce
-    if (is_virtual_ce) {  // Back off due to delay
+    } else if (is_virtual_ce) {  // Back off due to delay
       ref_window_ = delay_based_congestion_control_.UpdateReferenceWindow(
-          ref_window_, ref_window_mss_ratio(), virtual_alpha_lim);
+          ref_window_, ref_window_mss_ratio());
     }
 
     if (allow_ref_window_i_update_) {
@@ -207,17 +211,25 @@ void ScreamV2::UpdateRefWindowAndTargetRate(
       double rtt_ratio = msg.smoothed_rtt / params_.virtual_rtt.Get();
       increase = increase * (rtt_ratio * rtt_ratio);
     }
-    if (l4s_alpha_ < virtual_alpha_lim) {
-      // Limit increase if delay is increased.
-      increase = increase * delay_based_congestion_control_.scale_increase();
-    }
-    // Limit reference window increase when close to the last inflection
-    // point.
+
+    // Limit increase when close to the last inflection point.
     increase = increase *
                std::max(0.25, ref_window_scale_factor_close_to_ref_window_i());
-    // Limit reference window increase when the reference window close to
-    // max segment size.
+
+    // Limit increase when the reference window close to max segment size.
     increase = increase * std::max(0.5, 1.0 - ref_window_mss_ratio());
+
+    // Limit increase if L4S not enabled and queue delay is increased.
+    if (l4s_alpha_ < 0.0001) {
+      increase = increase * delay_based_congestion_control_.scale_increase();
+    }
+
+    // Limit increase further if RTT varies.
+    increase =
+        increase *
+        std::max(0.1, (TimeDelta::Millis(100) -
+                       delay_based_congestion_control_.queue_delay_dev_norm()) /
+                          TimeDelta::Millis(100));
 
     // Use lower multiplicative scale factor if congestion was detected
     // recently.
@@ -250,8 +262,8 @@ void ScreamV2::UpdateRefWindowAndTargetRate(
     }
   }
 
-  double scale_target_rate = 1.0;
-  if (delay_based_congestion_control_.IsQueueDelayDetected()) {
+  // double scale_target_rate = 1.0;
+  /*if (delay_based_congestion_control_.IsQueueDelayDetected()) {
     // 4.4 Limit bitrate if data in flight is close to or
     // exceeds `ref_window_`. This helps to avoid large rate fluctuations and
     // variations in RTT.
@@ -264,17 +276,16 @@ void ScreamV2::UpdateRefWindowAndTargetRate(
           std::min(params_.max_data_in_flight_limit_compensation.Get(),
                    data_in_flight_ratio / params_.data_in_flight_limit.Get());
     }
-  }
+  }*/
   // Scale down target rate slightly when the reference window is very small
   // compared to MSS
-  scale_target_rate =
-      scale_target_rate *
+  double scale_target_rate =
       (1.0 - std::clamp(ref_window_mss_ratio() - 0.1, 0.0, 0.2));
   target_rate_ =
       std::clamp(scale_target_rate * (ref_window_ / non_zero_smoothed_rtt),
                  min_target_bitrate_, max_target_bitrate_);
 
-  RTC_LOG_IF(LS_VERBOSE, previous_ref_window != ref_window_)
+  RTC_LOG_IF(LS_INFO, previous_ref_window != ref_window_)
       << "ScreamV2: "
       << ", ref_window = " << ref_window_ << " ref_window_i_=" << ref_window_i_
       << ", change=" << ref_window_.bytes() - previous_ref_window.bytes()
@@ -284,6 +295,8 @@ void ScreamV2::UpdateRefWindowAndTargetRate(
       << " is_virtual_ce=" << is_virtual_ce << " is_loss=" << is_loss
       << " smoothed_rtt=" << msg.smoothed_rtt.ms()
       << ", queue_delay=" << delay_based_congestion_control_.queue_delay().ms()
+      << ", queue_delay_dev_norm="
+      << delay_based_congestion_control_.queue_delay_dev_norm().ms()
       << ", target_rate_=" << target_rate_.kbps();
 
   if (previous_ref_window < ref_window_) {

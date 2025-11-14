@@ -70,6 +70,11 @@ void DelayBasedCongestionControl::UpdateQueueDelayAverage(
         params_.queue_delay_avg_g.Get() * current_qdelay +
         (1.0 - params_.queue_delay_avg_g.Get()) * queue_delay_avg_;
   }
+  queue_delay_dev_norm_ = params_.queue_delay_dev_avg_g.Get() *
+                              (current_qdelay - queue_delay_avg_) +
+                          (1.0 - params_.queue_delay_dev_avg_g.Get()) *
+                              queue_delay_dev_norm_;  // Can this be negative?
+  RTC_DCHECK(queue_delay_dev_norm_ >= TimeDelta::Zero());
 }
 
 bool DelayBasedCongestionControl::IsQueueDelayDetected() const {
@@ -84,8 +89,7 @@ bool DelayBasedCongestionControl::ShouldReduceReferenceWindow() const {
 
 DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
     DataSize ref_window,
-    double ref_window_mss_ratio,
-    double virtual_alpha_lim) const {
+    double ref_window_mss_ratio) const {
   // `min_delay_based_bwe_`put a lower bound on the reference window.
   DataSize min_allowed_reference_window =
       min_delay_based_bwe_ * last_smoothed_rtt_;
@@ -94,7 +98,7 @@ DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
     return min_allowed_reference_window;
   }
   double l4s_alpha_v = std::clamp(
-      2.0 * virtual_alpha_lim *
+      2.0 *
           (queue_delay_avg_ - params_.queue_delay_target.Get() *
                                   params_.queue_delay_threshold.Get()) /
           (params_.queue_delay_target.Get() *

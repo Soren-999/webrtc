@@ -39,6 +39,8 @@ ScreamV2Parameters::ScreamV2Parameters(const FieldTrialsView& trials)
       max_data_in_flight_limit_compensation("MaxDataInFlightLimitCompensation",
                                             1.5),
       queue_delay_avg_g("QDelayAvgG", 1.0 / 4.0),
+      queue_delay_dev_avg_g("QDelayDevAvgG", 1.0 / 64.0),
+
       base_delay_window_length("BaseDelayWindowLength", 10),
       base_delay_history_update_interval("BaseDelayHistoryUpdateInterval",
                                          TimeDelta::Minutes(1)),
@@ -63,6 +65,7 @@ ScreamV2Parameters::ScreamV2Parameters(const FieldTrialsView& trials)
                    &data_in_flight_limit,
                    &max_data_in_flight_limit_compensation,
                    &queue_delay_avg_g,
+                   &queue_delay_dev_avg_g,
                    &base_delay_window_length,
                    &base_delay_history_update_interval,
                    &queue_delay_target,
