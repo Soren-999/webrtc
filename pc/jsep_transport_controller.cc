@@ -264,6 +264,7 @@ RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType(
   // runs on the worker thread, we allow cross thread invocation until we
   // can clean up the thread work.
   if (!network_thread_->IsCurrent()) {
+    RTC_LOG(LS_ERROR) << "***************************************************";
     return network_thread_->BlockingCall([&] {
       RTC_DCHECK_RUN_ON(network_thread_);
       return SuggestPayloadType(mid, codec);
