@@ -188,7 +188,7 @@ class PeerConnectionInternal : public PeerConnectionInterface,
 
   virtual CandidateStatsList GetPooledCandidateStats() const = 0;
 
-  // Returns a map from transport name to transport stats for all given
+  // Returns a map from transport name (mid) to transport stats for all given
   // transport names.
   // Must be called on the network thread.
   virtual std::map<std::string, TransportStats> GetTransportStatsByNames(
