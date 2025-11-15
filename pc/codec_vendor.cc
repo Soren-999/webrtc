@@ -42,6 +42,7 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
+#include "rtc_base/thread.h"
 
 #ifdef RTC_ENABLE_H265
 #include "api/video_codecs/h265_profile_tier_level.h"
@@ -292,6 +293,7 @@ CodecList MatchCodecPreference(
     const std::vector<RtpCodecCapability>& codec_preferences,
     const CodecList& codecs,
     const CodecList& supported_codecs) {
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   CodecList filtered_codecs;
   bool want_rtx = false;
   bool want_red = false;
@@ -443,6 +445,7 @@ RTCError NegotiateCodecs(const CodecList& local_codecs,
                          const CodecList& offered_codecs,
                          CodecList& negotiated_codecs_out,
                          bool keep_offer_order) {
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   std::map<int, int> pt_mapping_table;
   // Since we build the negotiated codec list one entry at a time,
   // the list will have inconsistencies during building.
