@@ -260,6 +260,7 @@ std::optional<SSLRole> JsepTransportController::GetDtlsRole(
 RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType(
     const std::string& mid,
     Codec codec) {
+  RTC_LOG(LS_ERROR) << "***************************************************";
   // Because SDP processing runs on the signal thread and Call processing
   // runs on the worker thread, we allow cross thread invocation until we
   // can clean up the thread work.
