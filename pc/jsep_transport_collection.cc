@@ -167,7 +167,10 @@ void JsepTransportCollection::RegisterTransport(
     std::unique_ptr<JsepTransport> transport) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   SetTransportForMid(mid, transport.get());
-  jsep_transports_by_name_[mid] = std::move(transport);
+  RTC_DCHECK_EQ(mid, transport->mid());
+  auto ret = jsep_transports_by_name_.insert(
+      std::make_pair(mid, std::move(transport)));
+  RTC_DCHECK(ret.second) << "Transport was already registered";
   RTC_DCHECK(IsConsistent());
 }
 
@@ -202,7 +205,20 @@ const JsepTransport* JsepTransportCollection::GetTransportByName(
     const std::string& transport_name) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = jsep_transports_by_name_.find(transport_name);
-  return (it == jsep_transports_by_name_.end()) ? nullptr : it->second.get();
+  const JsepTransport* found =
+      (it == jsep_transports_by_name_.end()) ? nullptr : it->second.get();
+
+#if RTC_DCHECK_IS_ON
+  // The `mid` in the `mid_to_transport_` map and `transport_name` actually come
+  // from the same source. Check if the values are equal if they're both
+  // registered'
+  if (found) {
+    const JsepTransport* by_mid = GetTransportForMid(transport_name);
+    RTC_DCHECK(by_mid == nullptr || by_mid == found);
+    RTC_DCHECK_EQ(transport_name, found->mid());
+  }
+#endif
+  return found;
 }
 
 JsepTransport* JsepTransportCollection::GetTransportByName(
@@ -213,24 +229,26 @@ JsepTransport* JsepTransportCollection::GetTransportByName(
 }
 
 JsepTransport* JsepTransportCollection::GetTransportForMid(
-    const std::string& mid) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
-  auto it = mid_to_transport_.find(mid);
-  return it == mid_to_transport_.end() ? nullptr : it->second;
-}
-
-const JsepTransport* JsepTransportCollection::GetTransportForMid(
-    const std::string& mid) const {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
-  auto it = mid_to_transport_.find(mid);
-  return it == mid_to_transport_.end() ? nullptr : it->second;
-}
-
-JsepTransport* JsepTransportCollection::GetTransportForMid(
     absl::string_view mid) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // TODO(hta): should be a better way.
   auto it = mid_to_transport_.find(std::string(mid));
+#if RTC_DCHECK_IS_ON
+  if (it != mid_to_transport_.end()) {
+    if (mid != it->second->mid()) {
+      RTC_LOG(LS_ERROR) << "*** don't match: mid=" << mid
+                        << " transport mid=" << it->second->mid();
+      // Sanity check that this mid is another mid and that the transport's mid
+      // also exists.
+
+      // TODO(tommi): This fails when (presumably) the transport's mid has been
+      // removed from the map while other mids are registered. Alternatively,
+      // multiple mids for the same transport.
+      auto also = mid_to_transport_.find(std::string(it->second->mid()));
+      RTC_DCHECK(also != mid_to_transport_.end());
+    }
+  }
+#endif
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
@@ -239,6 +257,14 @@ const JsepTransport* JsepTransportCollection::GetTransportForMid(
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // TODO(hta): Should be a better way
   auto it = mid_to_transport_.find(std::string(mid));
+#if RTC_DCHECK_IS_ON
+  if (it != mid_to_transport_.end()) {
+    if (mid != it->second->mid()) {
+      auto also = mid_to_transport_.find(std::string(it->second->mid()));
+      RTC_DCHECK(also != mid_to_transport_.end());
+    }
+  }
+#endif
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
@@ -251,6 +277,13 @@ bool JsepTransportCollection::SetTransportForMid(
   auto it = mid_to_transport_.find(mid);
   if (it != mid_to_transport_.end() && it->second == jsep_transport)
     return true;
+
+#if RTC_DCHECK_IS_ON
+  if (mid != jsep_transport->mid()) {
+    auto also = mid_to_transport_.find(std::string(jsep_transport->mid()));
+    RTC_DCHECK(also != mid_to_transport_.end());
+  }
+#endif
 
   // The map_change_callback must be called before destroying the
   // transport, because it removes references to the transport
@@ -278,6 +311,7 @@ void JsepTransportCollection::RemoveTransportForMid(const std::string& mid) {
 
   auto old_transport = GetTransportForMid(mid);
   if (old_transport) {
+    RTC_LOG(LS_ERROR) << "*** Removing transport for mid: " << mid;
     mid_to_transport_.erase(mid);
     MaybeDestroyJsepTransport(old_transport);
   }
@@ -326,6 +360,13 @@ bool JsepTransportCollection::TransportInUse(
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   for (const auto& kv : mid_to_transport_) {
     if (kv.second == jsep_transport) {
+      RTC_LOG(LS_ERROR) << "*** Transport " << jsep_transport->mid()
+                        << " still in use for mid=" << kv.first;
+#if RTC_DCHECK_IS_ON
+      const JsepTransport* still_registered =
+          GetTransportForMid(jsep_transport->mid());
+      RTC_DCHECK(still_registered != nullptr);
+#endif
       return true;
     }
   }
