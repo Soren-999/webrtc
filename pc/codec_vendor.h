@@ -47,7 +47,6 @@ class CodecVendor {
               bool rtx_enabled,
               const FieldTrialsView& trials);
 
- public:
   RTCErrorOr<std::vector<Codec>> GetNegotiatedCodecsForOffer(
       const MediaDescriptionOptions& media_description_options,
       const MediaSessionOptions& session_options,
@@ -103,6 +102,7 @@ class CodecVendor {
       const RtpTransceiverDirection& offer,
       const RtpTransceiverDirection& answer) const;
 
+  // TODO(tommi): make const.
   TypedCodecVendor audio_send_codecs_;
   TypedCodecVendor audio_recv_codecs_;
 
