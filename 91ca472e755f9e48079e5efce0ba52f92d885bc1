@@ -16,6 +16,24 @@
       "message": "And thanks for the cleanups!\n\nI\u0027ll have to look hard at which thread the PT suggester should live on.",
       "revId": "91ca472e755f9e48079e5efce0ba52f92d885bc1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebca6dd_df898365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-15T15:48:42Z",
+      "side": 1,
+      "message": "The blocking call occurs inside of `JsepTransportController::SuggestPayloadType`. It would be great if we could change JsepTransportController to simply require to run on the network thread and remove those blocking calls.\n\nI ran some tests and see that in some cases such as the `VerifyBestConnection` test, `GetNegotiatedCodecsForOffer` will issue 34 blocking calls. The same applies to calls for Answer. With more involved tests such as the RenegotiateMany* tests, the problem becomes more acute.\n\nThere are couple of things that I think we should do:\n\n1) In the CodecVendor code, isolate the calls to `SuggestPayloadType()` in a way that the code will only visit the network thread once for all those calls. That will require changing the code so that first gathers all the codec info for which a call to SuggestPayloadType() is needed first, and also change the `GetNegotiatedCodecsFor*` functions to report the results asynchronously.\n\n2) Change MediaSessionDescriptionFactory for offer and answer so that it doesn\u0027t expect GetNegotiatedCodecsFor* calls to be synchronous. While not exactly simple, it should still be possible without affecting a lot of code - `CreateOfferOrError` and `CreateAnswerOrError` are already designed to be async.",
+      "parentUuid": "216a6a2e_02a304d3",
+      "revId": "91ca472e755f9e48079e5efce0ba52f92d885bc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
