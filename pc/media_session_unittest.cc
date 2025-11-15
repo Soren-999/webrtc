@@ -93,18 +93,81 @@ constexpr char kAudioMid[] = "0";
 constexpr char kVideoMid[] = "1";
 constexpr char kDataMid[] = "2";
 
+/*
+class MediaEngineForTypedCodecVendor : public MediaEngineInterface, public
+VoiceEngineInterface, public VideoEngineInterface { public:
+ MediaEngineForTypedCodecVendor() {
+    // TODO: CHECK that trials.IsEnabled("WebRTC-PayloadTypesInTransport") is
+false.
+    // Implement support for:
+    //
+    //if (type == MediaType::AUDIO) {
+    //  if (is_sender) {
+    //     codecs_ = CodecList::CreateFromTrustedData(
+    //       media_engine->voice().LegacySendCodecs());
+    //. } else {
+    //    codecs_ = CodecList::CreateFromTrustedData(
+    //        media_engine->voice().LegacyRecvCodecs());
+    //. }
+    //} else {
+    //. if (is_sender) {
+    //    codecs_ = CodecList::CreateFromTrustedData(
+    //        media_engine->video().LegacySendCodecs(rtx_enabled));
+    //. } else {
+    //    codecs_ = CodecList::CreateFromTrustedData(
+    //       media_engine->video().LegacyRecvCodecs(rtx_enabled));
+    //. }
+    //}
+ }
+
+private:
+  // MediaEngineInterface implementation.
+  void Init() override {}
+  void Terminate() override {}
+  VoiceEngineInterface& voice() { return *this; }
+  VideoEngineInterface& video() { return *this; }
+  const VoiceEngineInterface& voice() const { return this; }
+  const VideoEngineInterface& video() const { return this; }
+
+  // VoiceEngineInterface
+
+  // VideoEngineInterface
+
+private:
+std::optional<const CodecList*> send_codecs;
+std::optional<const CodecList*> recv_codecs;
+};
+*/
+
 class CodecLookupHelperForTesting : public CodecLookupHelper {
  public:
   explicit CodecLookupHelperForTesting(const FieldTrialsView& field_trials)
-      : codec_vendor_(nullptr, false, field_trials) {}
+      : field_trials_(field_trials) {}
   webrtc::PayloadTypeSuggester* PayloadTypeSuggester() override {
     return &payload_type_suggester_;
   }
-  CodecVendor* GetCodecVendor() override { return &codec_vendor_; }
+  CodecVendor* GetCodecVendor() override {
+    if (!codec_vendor_) {
+      codec_vendor_.reset(new CodecVendor(nullptr, false, field_trials_));
+    }
+    return codec_vendor_.get();
+  }
+
+  /*
+  void set_audio_codecs(const CodecList& send_codecs,
+                        const CodecList& recv_codecs) {}
+
+  void set_audio_codecs(const std::vector<Codec>& send_codecs,
+                        const std::vector<Codec>& recv_codecs) {
+    set_audio_codecs(CodecList::CreateFromTrustedData(send_codecs),
+                     CodecList::CreateFromTrustedData(recv_codecs));
+  }
+*/
 
  private:
+  const FieldTrialsView& field_trials_;
   FakePayloadTypeSuggester payload_type_suggester_;
-  CodecVendor codec_vendor_;
+  std::unique_ptr<CodecVendor> codec_vendor_;
 };
 
 Codec CreateRedAudioCodec(absl::string_view encoding_id) {
@@ -193,6 +256,41 @@ const Codec kVideoCodecsH265Level52[] = {
     CreateVideoCodec(96, kH265MainProfileLevel52Sdp)};
 const Codec kVideoCodecsH265Level6[] = {
     CreateVideoCodec(96, kH265MainProfileLevel6Sdp)};
+
+template <typename T>
+void SetAudioCodecs(CodecVendor* vendor, const T& send, const T& receive) {
+  vendor->set_audio_codecs(send, receive);
+}
+
+template <typename T>
+void SetAudioCodecs(CodecVendor* vendor, const T& codecs) {
+  vendor->set_audio_codecs(codecs, codecs);
+}
+
+template <typename T>
+void SetAudioCodecs(CodecLookupHelperForTesting& helper, const T& codecs) {
+  SetAudioCodecs(helper.GetCodecVendor(), codecs);
+}
+
+template <typename T>
+void SetAudioCodecs(CodecLookupHelperForTesting& helper,
+                    const T& send,
+                    const T& receive) {
+  SetAudioCodecs(helper.GetCodecVendor(), send, receive);
+}
+
+template <typename T>
+void SetAudioCodecs(CodecLookupHelperForTesting& helper, ArrayView<T> codecs) {
+  std::vector<Codec> v(codecs.begin(), codecs.end());
+  SetAudioCodecs(helper.GetCodecVendor(), v);
+}
+
+template <typename U, size_t N>
+void SetAudioCodecs(CodecLookupHelperForTesting& helper, U (&array)[N]) {
+  ArrayView<const Codec> view(&array[0], N);
+  SetAudioCodecs(helper, view);
+}
+
 // Match two codec lists for content, but ignore the ID.
 bool CodecListsMatch(ArrayView<const Codec> list1,
                      ArrayView<const Codec> list2) {
@@ -554,12 +652,12 @@ class MediaSessionDescriptionFactoryTest : public testing::Test {
             &tdf2_,
             &sctp_factory_2_,
             &codec_lookup_helper_2_) {
-    codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(
-        MAKE_VECTOR(kAudioCodecs1), MAKE_VECTOR(kAudioCodecs1));
+    SetAudioCodecs(codec_lookup_helper_1_, kAudioCodecs1);
+
     codec_lookup_helper_1_.GetCodecVendor()->set_video_codecs(
         MAKE_VECTOR(kVideoCodecs1), MAKE_VECTOR(kVideoCodecs1));
-    codec_lookup_helper_2_.GetCodecVendor()->set_audio_codecs(
-        MAKE_VECTOR(kAudioCodecs2), MAKE_VECTOR(kAudioCodecs2));
+    SetAudioCodecs(codec_lookup_helper_2_, kAudioCodecs2);
+
     codec_lookup_helper_2_.GetCodecVendor()->set_video_codecs(
         MAKE_VECTOR(kVideoCodecs2), MAKE_VECTOR(kVideoCodecs2));
     tdf1_.set_certificate(RTCCertificate::Create(
@@ -1482,12 +1580,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
                              RtpTransceiverDirection::kSendRecv, kActive,
                              &opts);
   std::vector f1_codecs = {CreateAudioCodec(96, "opus", 48000, 1)};
-  codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(f1_codecs,
-                                                            f1_codecs);
+  SetAudioCodecs(codec_lookup_helper_1_, f1_codecs);
 
   std::vector f2_codecs = {CreateAudioCodec(0, "PCMU", 8000, 1)};
-  codec_lookup_helper_2_.GetCodecVendor()->set_audio_codecs(f2_codecs,
-                                                            f2_codecs);
+  SetAudioCodecs(codec_lookup_helper_2_, f2_codecs);
 
   std::unique_ptr<SessionDescription> offer =
       f1_.CreateOfferOrError(opts, nullptr).MoveValue();
@@ -3247,10 +3343,8 @@ TEST_F(MediaSessionDescriptionFactoryTest,
 // that is being recycled.
 TEST_F(MediaSessionDescriptionFactoryTest,
        ReOfferDoesNotReUseRecycledVideoCodecs) {
-  codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(CodecList{},
-                                                            CodecList{});
-  codec_lookup_helper_2_.GetCodecVendor()->set_audio_codecs(CodecList{},
-                                                            CodecList{});
+  SetAudioCodecs(codec_lookup_helper_1_, CodecList{});
+  SetAudioCodecs(codec_lookup_helper_2_, CodecList{});
 
   MediaSessionOptions opts;
   AddMediaDescriptionOptions(webrtc::MediaType::VIDEO, "v0",
@@ -3311,10 +3405,8 @@ TEST_F(MediaSessionDescriptionFactoryTest,
 // section that is being recycled.
 TEST_F(MediaSessionDescriptionFactoryTest,
        ReAnswerDoesNotReUseRecycledVideoCodecs) {
-  codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(CodecList{},
-                                                            CodecList{});
-  codec_lookup_helper_2_.GetCodecVendor()->set_audio_codecs(CodecList{},
-                                                            CodecList{});
+  SetAudioCodecs(codec_lookup_helper_1_, CodecList{});
+  SetAudioCodecs(codec_lookup_helper_2_, CodecList{});
 
   // Perform initial offer/answer in reverse (`f2_` as offerer) so that the
   // second offer/answer is forward (`f1_` as offerer).
@@ -3422,10 +3514,8 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   codec_lookup_helper_2_.GetCodecVendor()->set_video_codecs(f2_codecs,
                                                             f2_codecs);
   std::vector<Codec> audio_codecs;
-  codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(audio_codecs,
-                                                            audio_codecs);
-  codec_lookup_helper_2_.GetCodecVendor()->set_audio_codecs(audio_codecs,
-                                                            audio_codecs);
+  SetAudioCodecs(codec_lookup_helper_1_, audio_codecs);
+  SetAudioCodecs(codec_lookup_helper_2_, audio_codecs);
 
   // Offer will be {VP8, RTX for VP8}. Answer will be the same.
   std::unique_ptr<SessionDescription> offer =
@@ -4731,12 +4821,10 @@ TEST_F(MediaSessionDescriptionFactoryTest, CreateAnswerWithLocalCodecParams) {
   audio_codecs2[0].SetParam(audio_param_name, audio_value2);
   video_codecs2[0].SetParam(video_param_name, video_value2);
 
-  codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(audio_codecs1,
-                                                            audio_codecs1);
+  SetAudioCodecs(codec_lookup_helper_1_, audio_codecs1);
   codec_lookup_helper_1_.GetCodecVendor()->set_video_codecs(video_codecs1,
                                                             video_codecs1);
-  codec_lookup_helper_2_.GetCodecVendor()->set_audio_codecs(audio_codecs2,
-                                                            audio_codecs2);
+  SetAudioCodecs(codec_lookup_helper_2_, audio_codecs2);
   codec_lookup_helper_2_.GetCodecVendor()->set_video_codecs(video_codecs2,
                                                             video_codecs2);
 
@@ -4840,12 +4928,10 @@ class MediaProtocolTest : public testing::TestWithParam<const char*> {
             &tdf2_,
             &sctp_factory_2_,
             &codec_lookup_helper_2_) {
-    codec_lookup_helper_1_.GetCodecVendor()->set_audio_codecs(
-        MAKE_VECTOR(kAudioCodecs1), MAKE_VECTOR(kAudioCodecs1));
+    SetAudioCodecs(codec_lookup_helper_1_, kAudioCodecs1);
     codec_lookup_helper_1_.GetCodecVendor()->set_video_codecs(
         MAKE_VECTOR(kVideoCodecs1), MAKE_VECTOR(kVideoCodecs1));
-    codec_lookup_helper_2_.GetCodecVendor()->set_audio_codecs(
-        MAKE_VECTOR(kAudioCodecs2), MAKE_VECTOR(kAudioCodecs2));
+    SetAudioCodecs(codec_lookup_helper_2_, kAudioCodecs2);
     codec_lookup_helper_2_.GetCodecVendor()->set_video_codecs(
         MAKE_VECTOR(kVideoCodecs2), MAKE_VECTOR(kVideoCodecs2));
     tdf1_.set_certificate(RTCCertificate::Create(
@@ -4928,8 +5014,7 @@ void TestAudioCodecsOffer(RtpTransceiverDirection direction) {
   const std::vector<Codec> send_codecs = MAKE_VECTOR(kAudioCodecs1);
   const std::vector<Codec> recv_codecs = MAKE_VECTOR(kAudioCodecs2);
   const std::vector<Codec> sendrecv_codecs = MAKE_VECTOR(kAudioCodecsAnswer);
-  codec_lookup_helper.GetCodecVendor()->set_audio_codecs(send_codecs,
-                                                         recv_codecs);
+  SetAudioCodecs(codec_lookup_helper, send_codecs, recv_codecs);
 
   MediaSessionOptions opts;
   AddMediaDescriptionOptions(webrtc::MediaType::AUDIO, kAudioMid, direction,
@@ -5041,12 +5126,12 @@ void TestAudioCodecsAnswer(RtpTransceiverDirection offer_direction,
       env, nullptr, false, &ssrc_generator2, &answer_tdf, &answer_sctpf,
       &answer_codec_lookup_helper);
 
-  offer_codec_lookup_helper.GetCodecVendor()->set_audio_codecs(
-      VectorFromIndices(kOfferAnswerCodecs, kOfferSendCodecs),
-      VectorFromIndices(kOfferAnswerCodecs, kOfferRecvCodecs));
-  answer_codec_lookup_helper.GetCodecVendor()->set_audio_codecs(
-      VectorFromIndices(kOfferAnswerCodecs, kAnswerSendCodecs),
-      VectorFromIndices(kOfferAnswerCodecs, kAnswerRecvCodecs));
+  SetAudioCodecs(offer_codec_lookup_helper,
+                 VectorFromIndices(kOfferAnswerCodecs, kOfferSendCodecs),
+                 VectorFromIndices(kOfferAnswerCodecs, kOfferRecvCodecs));
+  SetAudioCodecs(answer_codec_lookup_helper,
+                 VectorFromIndices(kOfferAnswerCodecs, kAnswerSendCodecs),
+                 VectorFromIndices(kOfferAnswerCodecs, kAnswerRecvCodecs));
 
   MediaSessionOptions offer_opts;
   AddMediaDescriptionOptions(webrtc::MediaType::AUDIO, kAudioMid,
