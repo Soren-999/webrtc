@@ -815,16 +815,31 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
   return negotiated_codecs.codecs();
 }
 
-CodecVendor::CodecVendor(
-    const MediaEngineInterface* media_engine,
-    bool rtx_enabled,
-    const FieldTrialsView& trials) {  // Null media_engine is permitted in
-                                      // order to allow unit testing where
-  // the codecs are explicitly set by the test.
+TypedCodecVendor InitTypedCodecVendor(const MediaEngineInterface* media_engine,
+                                      MediaType media_type,
+                                      bool is_sender,
+                                      bool rtx_enabled,
+                                      const FieldTrialsView& trials) {
+  return media_engine ? TypedCodecVendor(media_engine, media_type, is_sender,
+                                         rtx_enabled, trials)
+                      : TypedCodecVendor();
+}
+
+// Null media_engine is permitted in
+// order to allow unit testing where
+// the codecs are explicitly set by the test.
+CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
+                         bool rtx_enabled,
+                         const FieldTrialsView& trials)
+    : audio_send_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::AUDIO,
+                                              /*is_sender=*/true,
+                                              rtx_enabled,
+                                              trials)) {
   if (media_engine) {
     audio_send_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::AUDIO,
-                         /* is_sender= */ true, rtx_enabled, trials);
+        TypedCodecVendor(media_engine, MediaType::AUDIO, /* is_sender= */ true,
+                         rtx_enabled, trials);
     audio_recv_codecs_ =
         TypedCodecVendor(media_engine, MediaType::AUDIO,
                          /* is_sender= */ false, rtx_enabled, trials);
