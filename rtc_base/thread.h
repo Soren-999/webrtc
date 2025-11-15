@@ -14,7 +14,6 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
-#include <functional>
 #include <map>
 #include <memory>
 #include <queue>
@@ -208,14 +207,17 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
     ~ScopedDisallowBlockingCalls();
 
    private:
+#if RTC_DCHECK_IS_ON
     Thread* const thread_;
     const bool previous_state_;
+#endif
   };
 
 #if RTC_DCHECK_IS_ON
   class ScopedCountBlockingCalls {
    public:
-    ScopedCountBlockingCalls(std::function<void(uint32_t, uint32_t)> callback);
+    ScopedCountBlockingCalls(
+        absl::AnyInvocable<void(uint32_t, uint32_t) &&> callback);
     ScopedCountBlockingCalls(const ScopedDisallowBlockingCalls&) = delete;
     ScopedCountBlockingCalls& operator=(const ScopedDisallowBlockingCalls&) =
         delete;
@@ -238,7 +240,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
     // tame log spam.
     // By default we always issue the callback, regardless of callback count.
     uint32_t min_blocking_calls_for_callback_ = 0;
-    std::function<void(uint32_t, uint32_t)> result_callback_;
+    absl::AnyInvocable<void(uint32_t, uint32_t) &&> result_callback_;
   };
 
   uint32_t GetBlockingCallCount() const;
