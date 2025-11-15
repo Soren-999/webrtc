@@ -98,6 +98,7 @@ TypedCodecVendor::TypedCodecVendor(const MediaEngineInterface* media_engine,
                                    bool is_sender,
                                    bool rtx_enabled,
                                    const FieldTrialsView& trials) {
+  RTC_DCHECK(media_engine);
   if (trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
     // Get the capabilities from the factory and compute the codecs.
     if (type == MediaType::AUDIO) {
