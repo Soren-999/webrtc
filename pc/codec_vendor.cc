@@ -815,16 +815,29 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
   return negotiated_codecs.codecs();
 }
 
-CodecVendor::CodecVendor(
-    const MediaEngineInterface* media_engine,
-    bool rtx_enabled,
-    const FieldTrialsView& trials) {  // Null media_engine is permitted in
-                                      // order to allow unit testing where
-  // the codecs are explicitly set by the test.
+/*
+TypedCodecVendor GetAudioSendCodecs(const MediaEngineInterface* media_engine,
+                                    bool is_sender,
+                                    bool rtx_enabled,
+                                    const FieldTrialsView& trials) {
+  return media_engine ? TypedCodecVendor(media_engine, MediaType::AUDIO,
+                                         is_sender, rtx_enabled, trials)
+                      : TypedCodecVendor();
+}
+*/
+
+// Null media_engine is permitted in
+// order to allow unit testing where
+// the codecs are explicitly set by the test.
+CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
+                         bool rtx_enabled,
+                         const FieldTrialsView& trials) /*
+    : audio_send_codecs_(
+          GetAudioSendCodecs(media_engine, true, rtx_enabled, trials)) */
+{
   if (media_engine) {
-    audio_send_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::AUDIO,
-                         /* is_sender= */ true, rtx_enabled, trials);
+    audio_send_codecs_ = TypedCodecVendor(media_engine, MediaType::AUDIO, true,
+                                          rtx_enabled, trials);
     audio_recv_codecs_ =
         TypedCodecVendor(media_engine, MediaType::AUDIO,
                          /* is_sender= */ false, rtx_enabled, trials);
@@ -847,7 +860,7 @@ const CodecList& CodecVendor::audio_recv_codecs() const {
 
 void CodecVendor::set_audio_codecs(const CodecList& send_codecs,
                                    const CodecList& recv_codecs) {
-  audio_send_codecs_.set_codecs(send_codecs);
+  // audio_send_codecs_.set_codecs(send_codecs);
   audio_recv_codecs_.set_codecs(recv_codecs);
 }
 
