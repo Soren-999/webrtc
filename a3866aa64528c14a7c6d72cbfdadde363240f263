@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d296a9_b6cde861",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-16T17:01:50Z",
+      "side": 1,
+      "message": "Driving by a few months later - This CodecVendor instance is different than the one owned by `codec_lookup_helper_`. Since we\u0027re constructing a transceiver here, shouldn\u0027t we be calling codec_lookup_helper_-\u003eGetCodecVendor() instead?\n\nOtherwise, for video at least, we might be using an incorrect set of codecs.\nI noticed this while looking at the code and the bug referenced here:\nhttps://webrtc-review.googlesource.com/c/src/+/426160",
+      "revId": "a3866aa64528c14a7c6d72cbfdadde363240f263",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
