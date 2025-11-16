@@ -469,6 +469,7 @@ rtc_library("typed_codec_vendor") {
     "../media:codec_list",
     "../media:media_constants",
     "../media:media_engine",
+    "../rtc_base:checks",
     "../rtc_base:logging",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
