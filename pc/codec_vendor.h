@@ -47,7 +47,6 @@ class CodecVendor {
               bool rtx_enabled,
               const FieldTrialsView& trials);
 
- public:
   RTCErrorOr<std::vector<Codec>> GetNegotiatedCodecsForOffer(
       const MediaDescriptionOptions& media_description_options,
       const MediaSessionOptions& session_options,
@@ -69,21 +68,8 @@ class CodecVendor {
   // For each pair, the first element is the codec to be replaced,
   // and the second element is the codec to replace it with.
   void ModifyVideoCodecs(std::vector<std::pair<Codec, Codec>> changes);
+
   // Functions exposed for testing
-  void set_audio_codecs(const CodecList& send_codecs,
-                        const CodecList& recv_codecs);
-  void set_audio_codecs(const std::vector<Codec>& send_codecs,
-                        const std::vector<Codec>& recv_codecs) {
-    set_audio_codecs(CodecList::CreateFromTrustedData(send_codecs),
-                     CodecList::CreateFromTrustedData(recv_codecs));
-  }
-  void set_video_codecs(const CodecList& send_codecs,
-                        const CodecList& recv_codecs);
-  void set_video_codecs(const std::vector<Codec>& send_codecs,
-                        const std::vector<Codec>& recv_codecs) {
-    set_video_codecs(CodecList::CreateFromTrustedData(send_codecs),
-                     CodecList::CreateFromTrustedData(recv_codecs));
-  }
   CodecList audio_sendrecv_codecs() const;
   const CodecList& audio_send_codecs() const;
   const CodecList& audio_recv_codecs() const;
@@ -103,9 +89,12 @@ class CodecVendor {
       const RtpTransceiverDirection& offer,
       const RtpTransceiverDirection& answer) const;
 
-  TypedCodecVendor audio_send_codecs_;
-  TypedCodecVendor audio_recv_codecs_;
+  const TypedCodecVendor audio_send_codecs_;
+  const TypedCodecVendor audio_recv_codecs_;
 
+  // TODO(tommi): make const. In order to be able to do that,
+  // `ModifyVideoCodecs` needs to be removed. It's currently there
+  // because of "issues.webrtc.org/412904801 part 2".
   TypedCodecVendor video_send_codecs_;
   TypedCodecVendor video_recv_codecs_;
 };
