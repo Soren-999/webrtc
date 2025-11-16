@@ -35,12 +35,18 @@ namespace webrtc {
 // TODO: bugs.webrtc.org/360058654 - complete the architectural changes
 // The list of things to be done:
 // - Make as much as possible private.
+// - Make state const, remove methods that allow modifying the state since the
+//   class represents a, save for issues.webrtc.org/412904801, static
+//   configuration supplied at the time of construction.
+// - Remove test code from the implementation.
 // - Split object usage into four objects: sender/receiver/audio/video.
 // - Remove audio/video from the call names, merge code where possible.
 // - Make the class instances owned by transceivers, so that codec
 //   lists can differ per transceiver.
 // For cleanliness:
 // - Thread guard
+// For performance:
+// - Ensure that no blocking calls are made.
 class CodecVendor {
  public:
   CodecVendor(const MediaEngineInterface* media_engine,
