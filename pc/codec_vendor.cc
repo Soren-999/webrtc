@@ -589,6 +589,7 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     const MediaSessionOptions& session_options,
     const ContentInfo* current_content,
     PayloadTypeSuggester& pt_suggester) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   CodecList codecs;
   std::string mid = media_description_options.mid;
   // If current content exists and is not being recycled, use its codecs.
@@ -721,6 +722,7 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
     const ContentInfo* current_content,
     const std::vector<Codec> codecs_from_offer,
     PayloadTypeSuggester& pt_suggester) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   CodecList codecs;
   std::string mid = media_description_options.mid;
   if (current_content && current_content->mid() == mid) {
@@ -810,27 +812,42 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
   return negotiated_codecs.codecs();
 }
 
-CodecVendor::CodecVendor(
-    const MediaEngineInterface* media_engine,
-    bool rtx_enabled,
-    const FieldTrialsView& trials) {  // Null media_engine is permitted in
-                                      // order to allow unit testing where
-  // the codecs are explicitly set by the test.
-  if (media_engine) {
-    audio_send_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::AUDIO,
-                         /* is_sender= */ true, rtx_enabled, trials);
-    audio_recv_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::AUDIO,
-                         /* is_sender= */ false, rtx_enabled, trials);
-    video_send_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::VIDEO,
-                         /* is_sender= */ true, rtx_enabled, trials);
-    video_recv_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::VIDEO,
-                         /* is_sender= */ false, rtx_enabled, trials);
-  }
+TypedCodecVendor InitTypedCodecVendor(const MediaEngineInterface* media_engine,
+                                      MediaType media_type,
+                                      bool is_sender,
+                                      bool rtx_enabled,
+                                      const FieldTrialsView& trials) {
+  return media_engine ? TypedCodecVendor(media_engine, media_type, is_sender,
+                                         rtx_enabled, trials)
+                      : TypedCodecVendor();
 }
+
+// Null media_engine is permitted in
+// order to allow unit testing where
+// the codecs are explicitly set by the test.
+CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
+                         bool rtx_enabled,
+                         const FieldTrialsView& trials)
+    : audio_send_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::AUDIO,
+                                              /*is_sender=*/true,
+                                              rtx_enabled,
+                                              trials)),
+      audio_recv_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::AUDIO,
+                                              /*is_sender=*/false,
+                                              rtx_enabled,
+                                              trials)),
+      video_send_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::VIDEO,
+                                              /*is_sender=*/true,
+                                              rtx_enabled,
+                                              trials)),
+      video_recv_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::VIDEO,
+                                              /*is_sender=*/false,
+                                              rtx_enabled,
+                                              trials)) {}
 
 const CodecList& CodecVendor::audio_send_codecs() const {
   return audio_send_codecs_.codecs();
@@ -840,28 +857,19 @@ const CodecList& CodecVendor::audio_recv_codecs() const {
   return audio_recv_codecs_.codecs();
 }
 
-void CodecVendor::set_audio_codecs(const CodecList& send_codecs,
-                                   const CodecList& recv_codecs) {
-  audio_send_codecs_.set_codecs(send_codecs);
-  audio_recv_codecs_.set_codecs(recv_codecs);
-}
-
 const CodecList& CodecVendor::video_send_codecs() const {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   return video_send_codecs_.codecs();
 }
 
 const CodecList& CodecVendor::video_recv_codecs() const {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   return video_recv_codecs_.codecs();
-}
-
-void CodecVendor::set_video_codecs(const CodecList& send_codecs,
-                                   const CodecList& recv_codecs) {
-  video_send_codecs_.set_codecs(send_codecs);
-  video_recv_codecs_.set_codecs(recv_codecs);
 }
 
 CodecList CodecVendor::GetVideoCodecsForOffer(
     const RtpTransceiverDirection& direction) const {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   switch (direction) {
     // If stream is inactive - generate list as if sendrecv.
     case RtpTransceiverDirection::kSendRecv:
@@ -879,6 +887,7 @@ CodecList CodecVendor::GetVideoCodecsForOffer(
 CodecList CodecVendor::GetVideoCodecsForAnswer(
     const RtpTransceiverDirection& offer,
     const RtpTransceiverDirection& answer) const {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   switch (answer) {
     // For inactive and sendrecv answers, generate lists as if we were to accept
     // the offer's direction. See RFC 3264 Section 6.1.
@@ -943,6 +952,7 @@ CodecList CodecVendor::audio_sendrecv_codecs() const {
 }
 
 CodecList CodecVendor::video_sendrecv_codecs() const {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   // Use NegotiateCodecs to merge our codec lists, since the operation is
   // essentially the same. Put send_codecs as the offered_codecs, which is the
   // order we'd like to follow. The reasoning is that encoding is usually more
@@ -961,6 +971,7 @@ CodecList CodecVendor::video_sendrecv_codecs() const {
 
 void CodecVendor::ModifyVideoCodecs(
     std::vector<std::pair<Codec, Codec>> changes) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
   // For each codec in the first element that occurs in our supported codecs,
   // replace it with the codec in the second element. Exact matches only.
   // Note: This needs further work to work with PT late assignment.
