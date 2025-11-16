@@ -63,6 +63,9 @@ class CodecVendor {
               bool rtx_enabled,
               const FieldTrialsView& trials);
 
+  // Explicit copy operation to make sure that the runtime context is correct.
+  CodecVendor Copy() const;
+
   RTCErrorOr<std::vector<Codec>> GetNegotiatedCodecsForOffer(
       const MediaDescriptionOptions& media_description_options,
       const MediaSessionOptions& session_options,
@@ -94,6 +97,11 @@ class CodecVendor {
   const CodecList& video_recv_codecs() const;
 
  private:
+  CodecVendor(const TypedCodecVendor& audio_send,
+              const TypedCodecVendor& audio_recv,
+              const TypedCodecVendor& video_send,
+              const TypedCodecVendor& video_recv);
+
   CodecList GetAudioCodecsForOffer(
       const RtpTransceiverDirection& direction) const;
   CodecList GetAudioCodecsForAnswer(

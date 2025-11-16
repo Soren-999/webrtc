@@ -878,6 +878,21 @@ CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
                                               rtx_enabled,
                                               trials)) {}
 
+CodecVendor::CodecVendor(const TypedCodecVendor& audio_send,
+                         const TypedCodecVendor& audio_recv,
+                         const TypedCodecVendor& video_send,
+                         const TypedCodecVendor& video_recv)
+    : audio_send_codecs_(audio_send),
+      audio_recv_codecs_(audio_recv),
+      video_send_codecs_(video_send),
+      video_recv_codecs_(video_recv) {}
+
+CodecVendor CodecVendor::Copy() const {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  return CodecVendor(audio_send_codecs_, audio_recv_codecs_, video_send_codecs_,
+                     video_recv_codecs_);
+}
+
 const CodecList& CodecVendor::audio_send_codecs() const {
   return audio_send_codecs_.codecs();
 }
