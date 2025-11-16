@@ -815,27 +815,42 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
   return negotiated_codecs.codecs();
 }
 
-CodecVendor::CodecVendor(
-    const MediaEngineInterface* media_engine,
-    bool rtx_enabled,
-    const FieldTrialsView& trials) {  // Null media_engine is permitted in
-                                      // order to allow unit testing where
-  // the codecs are explicitly set by the test.
-  if (media_engine) {
-    audio_send_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::AUDIO,
-                         /* is_sender= */ true, rtx_enabled, trials);
-    audio_recv_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::AUDIO,
-                         /* is_sender= */ false, rtx_enabled, trials);
-    video_send_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::VIDEO,
-                         /* is_sender= */ true, rtx_enabled, trials);
-    video_recv_codecs_ =
-        TypedCodecVendor(media_engine, MediaType::VIDEO,
-                         /* is_sender= */ false, rtx_enabled, trials);
-  }
+TypedCodecVendor InitTypedCodecVendor(const MediaEngineInterface* media_engine,
+                                      MediaType media_type,
+                                      bool is_sender,
+                                      bool rtx_enabled,
+                                      const FieldTrialsView& trials) {
+  return media_engine ? TypedCodecVendor(media_engine, media_type, is_sender,
+                                         rtx_enabled, trials)
+                      : TypedCodecVendor();
 }
+
+// Null media_engine is permitted in
+// order to allow unit testing where
+// the codecs are explicitly set by the test.
+CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
+                         bool rtx_enabled,
+                         const FieldTrialsView& trials)
+    : audio_send_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::AUDIO,
+                                              /*is_sender=*/true,
+                                              rtx_enabled,
+                                              trials)),
+      audio_recv_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::AUDIO,
+                                              /*is_sender=*/false,
+                                              rtx_enabled,
+                                              trials)),
+      video_send_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::VIDEO,
+                                              /*is_sender=*/true,
+                                              rtx_enabled,
+                                              trials)),
+      video_recv_codecs_(InitTypedCodecVendor(media_engine,
+                                              MediaType::VIDEO,
+                                              /*is_sender=*/false,
+                                              rtx_enabled,
+                                              trials)) {}
 
 const CodecList& CodecVendor::audio_send_codecs() const {
   return audio_send_codecs_.codecs();
@@ -845,24 +860,12 @@ const CodecList& CodecVendor::audio_recv_codecs() const {
   return audio_recv_codecs_.codecs();
 }
 
-void CodecVendor::set_audio_codecs(const CodecList& send_codecs,
-                                   const CodecList& recv_codecs) {
-  audio_send_codecs_.set_codecs(send_codecs);
-  audio_recv_codecs_.set_codecs(recv_codecs);
-}
-
 const CodecList& CodecVendor::video_send_codecs() const {
   return video_send_codecs_.codecs();
 }
 
 const CodecList& CodecVendor::video_recv_codecs() const {
   return video_recv_codecs_.codecs();
-}
-
-void CodecVendor::set_video_codecs(const CodecList& send_codecs,
-                                   const CodecList& recv_codecs) {
-  video_send_codecs_.set_codecs(send_codecs);
-  video_recv_codecs_.set_codecs(recv_codecs);
 }
 
 CodecList CodecVendor::GetVideoCodecsForOffer(
