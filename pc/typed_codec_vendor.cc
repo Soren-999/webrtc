@@ -22,6 +22,7 @@
 #include "media/base/codec_list.h"
 #include "media/base/media_constants.h"
 #include "media/base/media_engine.h"
+#include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
 namespace webrtc {
@@ -98,6 +99,7 @@ TypedCodecVendor::TypedCodecVendor(const MediaEngineInterface* media_engine,
                                    bool is_sender,
                                    bool rtx_enabled,
                                    const FieldTrialsView& trials) {
+  RTC_DCHECK(media_engine);
   if (trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
     // Get the capabilities from the factory and compute the codecs.
     if (type == MediaType::AUDIO) {
