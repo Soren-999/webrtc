@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76eb82a_e1649897",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-17T11:05:34Z",
+      "side": 1,
+      "message": "Logically, the CodecVendor function belongs on the signaling thread, not the network thread.",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b7593a_d84906ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-17T11:05:34Z",
+      "side": 1,
+      "message": "Given offline discussion, I don\u0027t think this is really worthwhile to land - the main problem is the wrong thread for the PayloadTypeSuggester. The guards do no harm, but they look like clutter.\n\nIf there are calls apart from that one that cause jumps, we should look at that too.",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65ca6d7_71f7914f",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-17T11:05:34Z",
+      "side": 1,
+      "message": "Disagree with the assessment - CodecVendor is a support function for SDP negotiation, not a signaling function. The functions that it needs to access need to be accessible on the signaling thread without thread-jumping.",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
