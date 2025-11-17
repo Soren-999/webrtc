@@ -16,6 +16,23 @@
       "message": "Thanks Erik, PTAL!",
       "revId": "f10efb1ad4cb7225285329554bba1962452a38fc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97548b1_193cd5c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-17T09:24:26Z",
+      "side": 1,
+      "message": "+Harald as Erik is out for a while",
+      "revId": "f10efb1ad4cb7225285329554bba1962452a38fc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
