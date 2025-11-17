@@ -14,14 +14,17 @@
 #include <stddef.h>
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "api/dtls_transport_interface.h"
 #include "api/field_trials_view.h"
 #include "call/rtp_demuxer.h"
 #include "p2p/base/packet_transport_internal.h"
+#include "p2p/dtls/dtls_transport_internal.h"
 #include "pc/rtp_transport.h"
 #include "pc/srtp_session.h"
 #include "rtc_base/async_packet_socket.h"
@@ -32,14 +35,20 @@
 
 namespace webrtc {
 
-// This subclass of the RtpTransport is used for SRTP which is reponsible for
-// protecting/unprotecting the packets. It provides interfaces to set the crypto
-// parameters for the SrtpSession underneath.
+// This subclass of the RtpTransport is used for DTLS-SRTP which is reponsible
+// for protecting/unprotecting the packets. When the DTLS handshake is finished,
+// it extracts the keying materials from DtlsTransport and configures the
+// SrtpSessions in the base class.
 class SrtpTransport : public RtpTransport {
  public:
   SrtpTransport(bool rtcp_mux_enabled, const FieldTrialsView& field_trials);
 
   virtual ~SrtpTransport() = default;
+
+  // Set P2P layer RTP/RTCP DtlsTransports. When using RTCP-muxing,
+  // `rtcp_dtls_transport` is null.
+  void SetDtlsTransports(DtlsTransportInternal* rtp_dtls_transport,
+                         DtlsTransportInternal* rtcp_dtls_transport);
 
   bool SendRtpPacket(CopyOnWriteBuffer* packet,
                      const AsyncSocketPacketOptions& options,
@@ -106,6 +115,23 @@ class SrtpTransport : public RtpTransport {
   // disassociates all SSRCs of the sink from libSRTP.
   bool UnregisterRtpDemuxerSink(RtpPacketSinkInterface* sink) override;
 
+  // Set the header extension ids that should be encrypted.
+  void UpdateSendEncryptedHeaderExtensionIds(
+      const std::vector<int>& send_extension_ids);
+
+  void UpdateRecvEncryptedHeaderExtensionIds(
+      const std::vector<int>& recv_extension_ids);
+
+  void SetOnDtlsStateChange(std::function<void(void)> callback);
+
+  // If `active_reset_srtp_params_` is set to be true, the SRTP parameters will
+  // be reset whenever the DtlsTransports are reset.
+  void SetActiveResetSrtpParams(bool active_reset_srtp_params) {
+    active_reset_srtp_params_ = active_reset_srtp_params;
+  }
+
+  void SetRtcpMuxEnabled(bool enable) override;
+
  protected:
   // If the writable state changed, fire the SignalWritableState.
   void MaybeUpdateWritableState();
@@ -132,6 +158,25 @@ class SrtpTransport : public RtpTransport {
   bool UnprotectRtp(CopyOnWriteBuffer& buffer);
   bool UnprotectRtcp(CopyOnWriteBuffer& buffer);
 
+  bool IsDtlsActive();
+  bool IsDtlsConnected();
+  bool IsDtlsWritable();
+  bool DtlsHandshakeCompleted();
+  void MaybeSetupDtlsSrtp();
+  void SetupRtpDtlsSrtp();
+  void SetupRtcpDtlsSrtp();
+  bool ExtractParams(DtlsTransportInternal* dtls_transport,
+                     int* selected_crypto_suite,
+                     ZeroOnFreeBuffer<uint8_t>* send_key,
+                     ZeroOnFreeBuffer<uint8_t>* recv_key);
+  void SetDtlsTransport(DtlsTransportInternal* new_dtls_transport,
+                        DtlsTransportInternal** old_dtls_transport);
+  void SetRtpDtlsTransport(DtlsTransportInternal* rtp_dtls_transport);
+  void SetRtcpDtlsTransport(DtlsTransportInternal* rtcp_dtls_transport);
+
+  void OnDtlsState(DtlsTransportInternal* dtls_transport,
+                   DtlsTransportState state);
+
   const std::string content_name_;
 
   std::unique_ptr<SrtpSession> send_session_;
@@ -153,6 +198,17 @@ class SrtpTransport : public RtpTransport {
   int decryption_failure_count_ = 0;
 
   const FieldTrialsView& field_trials_;
+
+  // Owned by the TransportController.
+  DtlsTransportInternal* rtp_dtls_transport_ = nullptr;
+  DtlsTransportInternal* rtcp_dtls_transport_ = nullptr;
+
+  // The encrypted header extension IDs.
+  std::optional<std::vector<int>> send_extension_ids_;
+  std::optional<std::vector<int>> recv_extension_ids_;
+
+  bool active_reset_srtp_params_ = false;
+  std::function<void(void)> on_dtls_state_change_;
 };
 
 }  // namespace webrtc

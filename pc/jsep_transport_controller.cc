@@ -50,13 +50,13 @@
 #include "p2p/base/transport_info.h"
 #include "p2p/dtls/dtls_transport.h"
 #include "p2p/dtls/dtls_transport_internal.h"
-#include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
 #include "pc/jsep_transport.h"
 #include "pc/rtp_transport.h"
 #include "pc/rtp_transport_internal.h"
 #include "pc/sctp_transport.h"
 #include "pc/session_description.h"
+#include "pc/srtp_transport.h"
 #include "pc/transport_stats.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
@@ -579,13 +579,12 @@ JsepTransportController::CreateUnencryptedRtpTransport(
   return unencrypted_rtp_transport;
 }
 
-std::unique_ptr<DtlsSrtpTransport>
-JsepTransportController::CreateDtlsSrtpTransport(
+std::unique_ptr<SrtpTransport> JsepTransportController::CreateDtlsSrtpTransport(
     const std::string& transport_name,
     DtlsTransportInternal* rtp_dtls_transport,
     DtlsTransportInternal* rtcp_dtls_transport) {
   RTC_DCHECK_RUN_ON(network_thread_);
-  auto dtls_srtp_transport = std::make_unique<DtlsSrtpTransport>(
+  auto dtls_srtp_transport = std::make_unique<SrtpTransport>(
       rtcp_dtls_transport == nullptr, env_.field_trials());
   if (config_.enable_external_auth) {
     dtls_srtp_transport->EnableExternalAuth();
@@ -1135,7 +1134,7 @@ RTCError JsepTransportController::MaybeCreateJsepTransport(
 
   std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport;
   std::unique_ptr<RtpTransport> unencrypted_rtp_transport;
-  std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport;
+  std::unique_ptr<SrtpTransport> dtls_srtp_transport;
 
   scoped_refptr<IceTransportInterface> rtcp_ice;
   if (config_.rtcp_mux_policy !=
@@ -1153,7 +1152,7 @@ RTCError JsepTransportController::MaybeCreateJsepTransport(
         content_info.mid(), rtp_dtls_transport.get(),
         rtcp_dtls_transport.get());
   } else {
-    RTC_LOG(LS_INFO) << "Creating DtlsSrtpTransport.";
+    RTC_LOG(LS_INFO) << "Creating SrtpTransport.";
     dtls_srtp_transport =
         CreateDtlsSrtpTransport(content_info.mid(), rtp_dtls_transport.get(),
                                 rtcp_dtls_transport.get());

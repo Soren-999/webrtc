@@ -28,8 +28,8 @@
 #include "p2p/base/packet_transport_internal.h"
 #include "p2p/base/port_allocator.h"
 #include "p2p/base/transport_description.h"
-#include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
+#include "pc/srtp_transport.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/network/sent_packet.h"
@@ -79,7 +79,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   void OnSentPacket(const SentPacketInfo& packet);
 
 #if RTC_DCHECK_IS_ON
-  DtlsSrtpTransport* GetDtlsSrtpTransportForTesting() {
+  SrtpTransport* GetDtlsSrtpTransportForTesting() {
     return dtls_srtp_transport_.get();
   }
 #endif
@@ -101,7 +101,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   const std::unique_ptr<PortAllocator> port_allocator_;
   const std::unique_ptr<IceTransportInternal> transport_channel_;
   const scoped_refptr<DtlsTransport> dtls_transport_;
-  const std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport_;
+  const std::unique_ptr<SrtpTransport> dtls_srtp_transport_;
 
   bool last_writable_state_ = false;
   const SequenceChecker sequence_checker_;
