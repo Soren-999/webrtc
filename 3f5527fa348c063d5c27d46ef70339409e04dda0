@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927c0969_410cc567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-17T03:22:41Z",
+      "side": 1,
+      "message": "Hmmm... this looks as if it \"should never have worked\", and the fix SEEMS obvious.\nHowever .... can I ask you to take a look at the unittest added in https://webrtc-review.googlesource.com/c/src/+/388160 peer_connection_integrationtest.cc and figure out why this change doesn\u0027t affect it?\n\nI *suspect* that the send codec\u0027s \"raw\" flag is either overwritten elsewhere or never looked at again.",
+      "revId": "3f5527fa348c063d5c27d46ef70339409e04dda0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
