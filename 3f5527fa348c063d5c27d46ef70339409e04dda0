@@ -16,6 +16,24 @@
       "message": "Hmmm... this looks as if it \"should never have worked\", and the fix SEEMS obvious.\nHowever .... can I ask you to take a look at the unittest added in https://webrtc-review.googlesource.com/c/src/+/388160 peer_connection_integrationtest.cc and figure out why this change doesn\u0027t affect it?\n\nI *suspect* that the send codec\u0027s \"raw\" flag is either overwritten elsewhere or never looked at again.",
       "revId": "3f5527fa348c063d5c27d46ef70339409e04dda0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6663ad_15716661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-17T16:05:18Z",
+      "side": 1,
+      "message": "looks like the test is indifferent to the state of video_send_codecs().\n\nWhen GetNegotiatedCodecsForOffer() is called, the codec with packtization set to raw comes from current_content (not the calls to MergeCodecs() for either video_recv_codecs or video_send_codecs a few lines below - although video_recv_codecs will have VP8 set to raw):\n```\n  if (current_content \u0026\u0026 current_content-\u003emid() \u003d\u003d mid) {\n    RTCErrorOr\u003cCodecList\u003e checked_codec_list \u003d\n        CodecList::Create(current_content-\u003emedia_description()-\u003ecodecs());\n```    \nThe current_content appears to have been updated from the receive codecs though via the workaround method.",
+      "parentUuid": "927c0969_410cc567",
+      "revId": "3f5527fa348c063d5c27d46ef70339409e04dda0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
