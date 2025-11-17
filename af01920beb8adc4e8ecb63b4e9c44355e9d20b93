@@ -122,6 +122,24 @@
       "parentUuid": "e95e61a1_bfbdc9ff",
       "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3a3744_03adac8f",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-17T12:15:19Z",
+      "side": 1,
+      "message": "What I described isn\u0027t theory - what is your proposal?",
+      "parentUuid": "d58968f6_13972cb9",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
