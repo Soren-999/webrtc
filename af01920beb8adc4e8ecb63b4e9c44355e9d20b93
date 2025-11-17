@@ -50,6 +50,24 @@
       "message": "Disagree with the assessment - CodecVendor is a support function for SDP negotiation, not a signaling function. The functions that it needs to access need to be accessible on the signaling thread without thread-jumping.",
       "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95e61a1_bfbdc9ff",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-17T12:04:12Z",
+      "side": 1,
+      "message": "I think we need to iterate on the design but this comment is based on quantifyable facts based on the current implementation not design preferences about how things ought to be (but aren\u0027t).\n\nThe thread-jump was introduced here:\nhttps://webrtc-review.googlesource.com/c/src/+/361200/15/pc/jsep_transport_controller.cc\n\nAs is, the performance impact of it is so big that where this thread jump occurs, is for every leaf in the traversal operation rather than being once for the entire tree and that\u0027s what the comment is about.\n\nWhat we could do instead is to change the `GetNegotiated*` methods in CodecVendor to not be built around the state of the CodecVendor instance but rather accept the required state as parameters. Then the operation can run on the network thread (as currently required by JsepTransportController). Before starting the operation, the CodecVendor state can be copied on the signaling thread and posted to the network thread.\n\nRedesigning how JsepTransportController and related classes work, is a longer term discussion. Btw, we should also remove the `PayloadTypeSuggesterForTests` from call.cc. Mixing test code in production code tends to have bad consequences for both the implementation and design.",
+      "parentUuid": "e65ca6d7_71f7914f",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
