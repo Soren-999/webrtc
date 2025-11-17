@@ -67,6 +67,24 @@
       "message": "hi WebRTC folks, who can help +2?",
       "revId": "690c95ffaa6578773f5f014e6e1969bb4fb29058",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4995d5eb_42b08d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-17T07:34:43Z",
+      "side": 1,
+      "message": "Have you added yourself to AUTHORS file? See hta@ comments and the presubmit error.",
+      "parentUuid": "92ee0c72_7cf59234",
+      "revId": "690c95ffaa6578773f5f014e6e1969bb4fb29058",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
