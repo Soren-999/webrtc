@@ -2609,8 +2609,12 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
   // If application was successful, we change the codec vendor's codec
   // tables according to the mangle.
   // Note that this depends on there being a single codec vendor for all MIDs.
-  codec_lookup_helper_->GetCodecVendor()->ModifyVideoCodecs(
-      codecs_mangled_to_raw);
+  // TODO(tommi): Merge this blocking call with another one. Possibly the one
+  // that's just a few lines down.
+  context_->network_thread()->BlockingCall([&]() {
+    codec_lookup_helper_->GetCodecVendor()->ModifyVideoCodecs(
+        codecs_mangled_to_raw);
+  });
 
   if (local_description()->GetType() == SdpType::kAnswer) {
     RemoveStoppedTransceivers();
@@ -2715,8 +2719,8 @@ void SdpOfferAnswerHandler::DoCreateOffer(
             last_created_offer_ = std::move(desc);
           },
           std::move(observer));
-  webrtc_session_desc_factory_->CreateOffer(observer_wrapper.get(), options,
-                                            session_options);
+  webrtc_session_desc_factory_->CreateOffer(std::move(observer_wrapper),
+                                            options, session_options);
 }
 
 void SdpOfferAnswerHandler::CreateAnswer(
@@ -2809,7 +2813,7 @@ void SdpOfferAnswerHandler::DoCreateAnswer(
             last_created_answer_ = std::move(desc);
           },
           std::move(observer));
-  webrtc_session_desc_factory_->CreateAnswer(observer_wrapper.get(),
+  webrtc_session_desc_factory_->CreateAnswer(std::move(observer_wrapper),
                                              session_options);
 }
 

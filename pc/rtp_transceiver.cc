@@ -152,10 +152,17 @@ RtpTransceiver::RtpTransceiver(
   RTC_DCHECK(media_type_ == MediaType::AUDIO ||
              media_type_ == MediaType::VIDEO);
   RTC_DCHECK_EQ(sender->media_type(), receiver->media_type());
-  sender->internal()->SetSendCodecs(
-      sender->media_type() == MediaType::VIDEO
-          ? codec_vendor().video_send_codecs().codecs()
-          : codec_vendor().audio_send_codecs().codecs());
+  if (sender->media_type() == MediaType::VIDEO) {
+    // TODO(tommi): Perhaps this information could be injected to the
+    // transceiver.
+    context_->network_thread()->BlockingCall([&]() {
+      sender->internal()->SetSendCodecs(
+          codec_vendor().video_send_codecs().codecs());
+    });
+  } else {
+    sender->internal()->SetSendCodecs(
+        codec_vendor().audio_send_codecs().codecs());
+  }
   senders_.push_back(sender);
   receivers_.push_back(receiver);
 

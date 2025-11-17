@@ -116,18 +116,14 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
     : signaling_thread_(context->signaling_thread()),
       transport_desc_factory_(env.field_trials()),
       session_desc_factory_(env,
-                            context->media_engine(),
-                            context->use_rtx(),
-                            context->ssrc_generator(),
+                            context,
                             &transport_desc_factory_,
-                            context->sctp_transport_factory(),
                             codec_lookup_helper),
       // RFC 4566 suggested a Network Time Protocol (NTP) format timestamp
       // as the session id and session version. To simplify, it should be fine
       // to just use a random number as session id and start version from
       // `kInitSessionVersion`.
       session_version_(kInitSessionVersion),
-      cert_generator_(dtls_enabled ? std::move(cert_generator) : nullptr),
       sdp_info_(sdp_info),
       session_id_(session_id),
       certificate_request_state_(CERTIFICATE_NOT_NEEDED),
@@ -145,33 +141,36 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
 
     RTC_LOG(LS_VERBOSE) << "DTLS-SRTP enabled; has certificate parameter.";
     RTC_LOG(LS_INFO) << "Using certificate supplied to the constructor.";
+    RTC_DCHECK(create_session_description_requests_.empty());
     SetCertificate(certificate);
-    return;
+  } else {
+    // Generate certificate.
+    RTC_DCHECK(cert_generator);
+    RTCCertificateGeneratorInterface* generator_for_call = cert_generator.get();
+    auto callback = [weak_ptr = weak_factory_.GetWeakPtr(),
+                     cert_generator = std::move(cert_generator)](
+                        scoped_refptr<RTCCertificate> certificate) mutable {
+      if (!weak_ptr) {
+        return;
+      }
+      if (certificate) {
+        weak_ptr->SetCertificate(std::move(certificate));
+      } else {
+        weak_ptr->OnCertificateRequestFailed();
+      }
+      cert_generator.reset();
+    };
+
+    KeyParams key_params = KeyParams();
+    RTC_LOG(LS_VERBOSE)
+        << "DTLS-SRTP enabled; sending DTLS identity request (key type: "
+        << key_params.type() << ").";
+
+    // Request certificate. This happens asynchronously on a different thread.
+    certificate_request_state_ = CERTIFICATE_WAITING;
+    generator_for_call->GenerateCertificateAsync(key_params, std::nullopt,
+                                                 std::move(callback));
   }
-  // Generate certificate.
-  RTC_DCHECK(cert_generator_);
-  certificate_request_state_ = CERTIFICATE_WAITING;
-
-  auto callback = [weak_ptr = weak_factory_.GetWeakPtr()](
-                      scoped_refptr<RTCCertificate> certificate) {
-    if (!weak_ptr) {
-      return;
-    }
-    if (certificate) {
-      weak_ptr->SetCertificate(std::move(certificate));
-    } else {
-      weak_ptr->OnCertificateRequestFailed();
-    }
-  };
-
-  KeyParams key_params = KeyParams();
-  RTC_LOG(LS_VERBOSE)
-      << "DTLS-SRTP enabled; sending DTLS identity request (key type: "
-      << key_params.type() << ").";
-
-  // Request certificate. This happens asynchronously on a different thread.
-  cert_generator_->GenerateCertificateAsync(key_params, std::nullopt,
-                                            std::move(callback));
 }
 
 WebRtcSessionDescriptionFactory::~WebRtcSessionDescriptionFactory() {
@@ -192,7 +191,7 @@ WebRtcSessionDescriptionFactory::~WebRtcSessionDescriptionFactory() {
 }
 
 void WebRtcSessionDescriptionFactory::CreateOffer(
-    CreateSessionDescriptionObserver* observer,
+    scoped_refptr<CreateSessionDescriptionObserver> observer,
     const PeerConnectionInterface::RTCOfferAnswerOptions& options,
     const MediaSessionOptions& session_options) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
@@ -200,66 +199,74 @@ void WebRtcSessionDescriptionFactory::CreateOffer(
   if (certificate_request_state_ == CERTIFICATE_FAILED) {
     error += kFailedDueToIdentityFailed;
     PostCreateSessionDescriptionFailed(
-        observer, RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
+        std::move(observer),
+        RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
     return;
   }
 
   if (!ValidMediaSessionOptions(session_options)) {
     error += " called with invalid session options";
     PostCreateSessionDescriptionFailed(
-        observer, RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
+        std::move(observer),
+        RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
     return;
   }
 
   CreateSessionDescriptionRequest request(
-      CreateSessionDescriptionRequest::kOffer, observer, session_options);
+      CreateSessionDescriptionRequest::kOffer, std::move(observer),
+      session_options);
   if (certificate_request_state_ == CERTIFICATE_WAITING) {
-    create_session_description_requests_.push(request);
+    create_session_description_requests_.push(std::move(request));
   } else {
     RTC_DCHECK(certificate_request_state_ == CERTIFICATE_SUCCEEDED ||
                certificate_request_state_ == CERTIFICATE_NOT_NEEDED);
-    InternalCreateOffer(request);
+    InternalCreateOffer(std::move(request));
   }
 }
 
 void WebRtcSessionDescriptionFactory::CreateAnswer(
-    CreateSessionDescriptionObserver* observer,
+    scoped_refptr<CreateSessionDescriptionObserver> observer,
     const MediaSessionOptions& session_options) {
   std::string error = "CreateAnswer";
   if (certificate_request_state_ == CERTIFICATE_FAILED) {
     error += kFailedDueToIdentityFailed;
     PostCreateSessionDescriptionFailed(
-        observer, RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
+        std::move(observer),
+        RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
     return;
   }
   if (!sdp_info_->remote_description()) {
     error += " can't be called before SetRemoteDescription.";
     PostCreateSessionDescriptionFailed(
-        observer, RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
+        std::move(observer),
+        RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
     return;
   }
   if (sdp_info_->remote_description()->GetType() != SdpType::kOffer) {
     error += " failed because remote_description is not an offer.";
     PostCreateSessionDescriptionFailed(
-        observer, RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
+        std::move(observer),
+        RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
     return;
   }
 
   if (!ValidMediaSessionOptions(session_options)) {
     error += " called with invalid session options.";
     PostCreateSessionDescriptionFailed(
-        observer, RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
+        std::move(observer),
+        RTCError(RTCErrorType::INTERNAL_ERROR, std::move(error)));
     return;
   }
 
   CreateSessionDescriptionRequest request(
-      CreateSessionDescriptionRequest::kAnswer, observer, session_options);
+      CreateSessionDescriptionRequest::kAnswer, std::move(observer),
+      session_options);
   if (certificate_request_state_ == CERTIFICATE_WAITING) {
-    create_session_description_requests_.push(request);
+    create_session_description_requests_.push(std::move(request));
   } else {
     RTC_DCHECK(certificate_request_state_ == CERTIFICATE_SUCCEEDED ||
                certificate_request_state_ == CERTIFICATE_NOT_NEEDED);
-    InternalCreateAnswer(request);
+    InternalCreateAnswer(std::move(request));
   }
 }
 
@@ -281,7 +288,8 @@ void WebRtcSessionDescriptionFactory::InternalCreateOffer(
                            ? sdp_info_->local_description()->description()
                            : nullptr);
   if (!result.ok()) {
-    PostCreateSessionDescriptionFailed(request.observer.get(), result.error());
+    PostCreateSessionDescriptionFailed(std::move(request.observer),
+                                       result.error());
     return;
   }
   std::unique_ptr<SessionDescription> desc = std::move(result.value());
@@ -309,7 +317,7 @@ void WebRtcSessionDescriptionFactory::InternalCreateOffer(
       }
     }
   }
-  PostCreateSessionDescriptionSucceeded(request.observer.get(),
+  PostCreateSessionDescriptionSucceeded(std::move(request.observer),
                                         std::move(offer));
 }
 
@@ -342,7 +350,8 @@ void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
           ? sdp_info_->local_description()->description()
           : nullptr);
   if (!result.ok()) {
-    PostCreateSessionDescriptionFailed(request.observer.get(), result.error());
+    PostCreateSessionDescriptionFailed(std::move(request.observer),
+                                       result.error());
     return;
   }
   std::unique_ptr<SessionDescription> desc = std::move(result.value());
@@ -370,7 +379,7 @@ void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
       }
     }
   }
-  PostCreateSessionDescriptionSucceeded(request.observer.get(),
+  PostCreateSessionDescriptionSucceeded(std::move(request.observer),
                                         std::move(answer));
 }
 
@@ -378,10 +387,10 @@ void WebRtcSessionDescriptionFactory::FailPendingRequests(
     const std::string& reason) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   while (!create_session_description_requests_.empty()) {
-    const CreateSessionDescriptionRequest& request =
+    CreateSessionDescriptionRequest& request =
         create_session_description_requests_.front();
     PostCreateSessionDescriptionFailed(
-        request.observer.get(),
+        std::move(request.observer),
         RTCError(RTCErrorType::INTERNAL_ERROR,
                  ((request.type == CreateSessionDescriptionRequest::kOffer)
                       ? "CreateOffer"
@@ -392,18 +401,19 @@ void WebRtcSessionDescriptionFactory::FailPendingRequests(
 }
 
 void WebRtcSessionDescriptionFactory::PostCreateSessionDescriptionFailed(
-    CreateSessionDescriptionObserver* observer,
+    scoped_refptr<CreateSessionDescriptionObserver> observer,
     RTCError error) {
-  Post([observer = scoped_refptr<CreateSessionDescriptionObserver>(observer),
-        error]() mutable { observer->OnFailure(error); });
+  Post([observer = std::move(observer), error]() mutable {
+    observer->OnFailure(error);
+  });
   RTC_LOG(LS_ERROR) << "CreateSessionDescription failed: " << error.message();
 }
 
 void WebRtcSessionDescriptionFactory::PostCreateSessionDescriptionSucceeded(
-    CreateSessionDescriptionObserver* observer,
+    scoped_refptr<CreateSessionDescriptionObserver> observer,
     std::unique_ptr<SessionDescriptionInterface> description) {
   description->RelinquishThreadOwnership();
-  Post([observer = scoped_refptr<CreateSessionDescriptionObserver>(observer),
+  Post([observer = std::move(observer),
         description = std::move(description)]() mutable {
     observer->OnSuccess(description.release());
   });
@@ -438,6 +448,8 @@ void WebRtcSessionDescriptionFactory::SetCertificate(
     scoped_refptr<RTCCertificate> certificate) {
   RTC_DCHECK(certificate);
   RTC_LOG(LS_VERBOSE) << "Setting new certificate.";
+  const bool state_was_waiting =
+      (certificate_request_state_ == CERTIFICATE_WAITING);
 
   certificate_request_state_ = CERTIFICATE_SUCCEEDED;
 
@@ -446,11 +458,13 @@ void WebRtcSessionDescriptionFactory::SetCertificate(
   transport_desc_factory_.set_certificate(std::move(certificate));
 
   while (!create_session_description_requests_.empty()) {
-    if (create_session_description_requests_.front().type ==
-        CreateSessionDescriptionRequest::kOffer) {
-      InternalCreateOffer(create_session_description_requests_.front());
+    RTC_DCHECK(state_was_waiting);
+    CreateSessionDescriptionRequest& request =
+        create_session_description_requests_.front();
+    if (request.type == CreateSessionDescriptionRequest::kOffer) {
+      InternalCreateOffer(std::move(request));
     } else {
-      InternalCreateAnswer(create_session_description_requests_.front());
+      InternalCreateAnswer(std::move(request));
     }
     create_session_description_requests_.pop();
   }

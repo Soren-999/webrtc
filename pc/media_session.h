@@ -28,9 +28,11 @@
 #include "p2p/base/transport_description_factory.h"
 #include "p2p/base/transport_info.h"
 #include "pc/codec_vendor.h"
+#include "pc/connection_context.h"
 #include "pc/media_options.h"
 #include "pc/session_description.h"
 #include "rtc_base/memory/always_valid_pointer.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/unique_id_generator.h"
 
 namespace webrtc {
@@ -54,11 +56,13 @@ class MediaSessionDescriptionFactory {
   // PayloadTypeSuggester are not owned by MediaSessionDescriptionFactory, so
   // they must be kept alive by the user of this class.
   MediaSessionDescriptionFactory(const Environment& env,
-                                 const MediaEngineInterface* media_engine,
-                                 bool rtx_enabled,
                                  UniqueRandomIdGenerator* ssrc_generator,
                                  const TransportDescriptionFactory* factory,
                                  SctpTransportFactoryInterface* sctp_factory,
+                                 CodecLookupHelper* codec_lookup_helper);
+  MediaSessionDescriptionFactory(const Environment& env,
+                                 ConnectionContext* context,
+                                 const TransportDescriptionFactory* factory,
                                  CodecLookupHelper* codec_lookup_helper);
 
   RtpHeaderExtensions filtered_rtp_header_extensions(
@@ -182,6 +186,8 @@ class MediaSessionDescriptionFactory {
   // Feedback format according to RFC-8888 will be accepted if offered.
   const bool accept_offer_with_rfc_8888_;
   bool is_unified_plan_ = false;
+  // TODO(tommi): Use TaskQueueBase. Always use injection.
+  Thread* const network_thread_ = Thread::Current();
   // This object may or may not be owned by this class.
   AlwaysValidPointer<UniqueRandomIdGenerator> const ssrc_generator_;
   bool enable_encrypted_rtp_header_extensions_ = true;

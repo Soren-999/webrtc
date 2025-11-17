@@ -52,6 +52,14 @@
 namespace webrtc {
 namespace {
 
+bool IsNetworkThread() {
+  auto* t = Thread::Current();
+  if (!t)
+    return false;
+  auto s = t->name();
+  return s.find("etwork") != std::string::npos;
+}
+
 bool IsRtxCodec(const RtpCodecCapability& capability) {
   return absl::EqualsIgnoreCase(capability.name, kRtxCodecName);
 }
@@ -607,6 +615,7 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
     const MediaSessionOptions& session_options,
     const ContentInfo* current_content,
     PayloadTypeSuggester& pt_suggester) {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // TODO: bugs.webrtc.org/360058654 - This method needs to be invoked
   // on the network thread. Currently multiple blocking calls occur
@@ -748,13 +757,18 @@ RTCErrorOr<Codecs> CodecVendor::GetNegotiatedCodecsForAnswer(
     const ContentInfo* current_content,
     const std::vector<Codec> codecs_from_offer,
     PayloadTypeSuggester& pt_suggester) {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // TODO: bugs.webrtc.org/360058654 - This method needs to be invoked
   // on the network thread. Currently multiple blocking calls occur
   // in this context.
   // Once running on the network thread, change `RTC_LOG_THREAD_BLOCK_COUNT()`
   // to `RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS()`.
+  // From: RenegotiateManyVideoTransceiversAndWatchAudioDelay
+  // (codec_vendor.cc:757): Blocking GetNegotiatedCodecsForAnswer: total=68
+  // (actual=68, could=0)
   RTC_LOG_THREAD_BLOCK_COUNT();
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   CodecList codecs;
   std::string mid = media_description_options.mid;
   if (current_content && current_content->mid() == mid) {
@@ -887,17 +901,20 @@ const CodecList& CodecVendor::audio_recv_codecs() const {
 }
 
 const CodecList& CodecVendor::video_send_codecs() const {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   return video_send_codecs_.codecs();
 }
 
 const CodecList& CodecVendor::video_recv_codecs() const {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   return video_recv_codecs_.codecs();
 }
 
 CodecList CodecVendor::GetVideoCodecsForOffer(
     const RtpTransceiverDirection& direction) const {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   switch (direction) {
     // If stream is inactive - generate list as if sendrecv.
@@ -916,6 +933,7 @@ CodecList CodecVendor::GetVideoCodecsForOffer(
 CodecList CodecVendor::GetVideoCodecsForAnswer(
     const RtpTransceiverDirection& offer,
     const RtpTransceiverDirection& answer) const {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   switch (answer) {
     // For inactive and sendrecv answers, generate lists as if we were to accept
@@ -984,6 +1002,7 @@ CodecList CodecVendor::audio_sendrecv_codecs() const {
 }
 
 CodecList CodecVendor::video_sendrecv_codecs() const {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   // Use NegotiateCodecs to merge our codec lists, since the operation is
@@ -1004,6 +1023,7 @@ CodecList CodecVendor::video_sendrecv_codecs() const {
 
 void CodecVendor::ModifyVideoCodecs(
     const std::vector<std::pair<Codec, Codec>>& changes) {
+  RTC_DCHECK(IsNetworkThread());
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
   // For each codec in the first element that occurs in our supported codecs,

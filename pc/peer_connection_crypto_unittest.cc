@@ -360,8 +360,12 @@ class PeerConnectionCryptoDtlsCertGenTest
 
 TEST_P(PeerConnectionCryptoDtlsCertGenTest, TestCertificateGeneration) {
   RTCConfiguration config;
+  int generated_certificates = 0;
+  int generated_failures = 0;
   auto owned_fake_certificate_generator =
-      std::make_unique<FakeRTCCertificateGenerator>();
+      std::make_unique<FakeRTCCertificateGenerator>(
+          [&generated_certificates]() { ++generated_certificates; },
+          [&generated_failures]() { ++generated_failures; });
   auto* fake_certificate_generator = owned_fake_certificate_generator.get();
   fake_certificate_generator->set_should_fail(cert_gen_result_ ==
                                               CertGenResult::kFail);
@@ -379,16 +383,12 @@ TEST_P(PeerConnectionCryptoDtlsCertGenTest, TestCertificateGeneration) {
   }
   if (cert_gen_time_ == CertGenTime::kBefore) {
     ASSERT_THAT(
-        WaitUntil(
-            [&] {
-              return fake_certificate_generator->generated_certificates() +
-                     fake_certificate_generator->generated_failures();
-            },
-            ::testing::Gt(0),
-            {.timeout = TimeDelta::Millis(kGenerateCertTimeout)}),
+        WaitUntil([&]() { return generated_certificates + generated_failures; },
+                  ::testing::Gt(0),
+                  {.timeout = TimeDelta::Millis(kGenerateCertTimeout)}),
         IsRtcOk());
   } else {
-    ASSERT_EQ(fake_certificate_generator->generated_certificates(), 0);
+    ASSERT_EQ(generated_certificates, 0);
     fake_certificate_generator->set_should_wait(false);
   }
   std::vector<scoped_refptr<MockCreateSessionDescriptionObserver>> observers;

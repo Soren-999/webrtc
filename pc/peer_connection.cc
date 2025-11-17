@@ -137,6 +137,9 @@ class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
                       self_->trials()) {}
 
   webrtc::PayloadTypeSuggester* PayloadTypeSuggester() override {
+    if (self_->network_thread()->IsCurrent()) {
+      return self_->transport_controller_n();
+    }
     return self_->transport_controller_s();
   }
 
@@ -1157,8 +1160,13 @@ PeerConnection::AddTransceiver(webrtc::MediaType media_type,
   std::vector<Codec> codecs;
   // Gather the current codec capabilities to allow checking scalabilityMode and
   // codec selection against supported values.
-  CodecVendor codec_vendor(context_->media_engine(), false, trials());
+  // TODO(tommi): This is a different instance of `CodecVendor` than is used
+  // by the `rtp_manager()` and ultimately the transceiver that's being
+  // initialized. Which one takes precedence?
+  // Should we not use codec_lookup_helper_ here?
+  CodecVendor& codec_vendor = *codec_lookup_helper_->GetCodecVendor();
   if (media_type == webrtc::MediaType::VIDEO) {
+    // Due to a bug, this needs to happen on the network thread.
     codecs = codec_vendor.video_send_codecs().codecs();
   } else {
     codecs = codec_vendor.audio_send_codecs().codecs();

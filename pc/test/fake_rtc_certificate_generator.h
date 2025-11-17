@@ -16,6 +16,7 @@
 #include <string>
 #include <utility>
 
+#include "absl/functional/any_invocable.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
@@ -129,6 +130,14 @@ static const webrtc::RTCCertificatePEM kEcdsaPems[] = {
 class FakeRTCCertificateGenerator
     : public webrtc::RTCCertificateGeneratorInterface {
  public:
+  FakeRTCCertificateGenerator(
+      absl::AnyInvocable<void()> on_generated_certificate,
+      absl::AnyInvocable<void()> on_generated_failure)
+      : should_fail_(false),
+        should_wait_(false),
+        on_generated_certificate_(std::move(on_generated_certificate)),
+        on_generated_failure_(std::move(on_generated_failure)) {}
+
   FakeRTCCertificateGenerator() : should_fail_(false), should_wait_(false) {}
 
   void set_should_fail(bool should_fail) { should_fail_ = should_fail; }
@@ -213,12 +222,18 @@ class FakeRTCCertificateGenerator
       return;
     }
     if (should_fail_) {
+      if (on_generated_failure_) {
+        on_generated_failure_();
+      }
       ++generated_failures_;
       std::move(callback)(nullptr);
     } else {
       webrtc::scoped_refptr<webrtc::RTCCertificate> certificate =
           webrtc::RTCCertificate::FromPEM(get_pem(key_type));
       RTC_DCHECK(certificate);
+      if (on_generated_certificate_) {
+        on_generated_certificate_();
+      }
       ++generated_certificates_;
       std::move(callback)(std::move(certificate));
     }
@@ -231,6 +246,8 @@ class FakeRTCCertificateGenerator
   int key_index_ = 0;
   int generated_certificates_ = 0;
   int generated_failures_ = 0;
+  absl::AnyInvocable<void()> on_generated_certificate_;
+  absl::AnyInvocable<void()> on_generated_failure_;
 };
 
 #endif  // PC_TEST_FAKE_RTC_CERTIFICATE_GENERATOR_H_

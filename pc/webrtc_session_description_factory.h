@@ -17,6 +17,7 @@
 #include <memory>
 #include <queue>
 #include <string>
+#include <utility>
 
 #include "absl/functional/any_invocable.h"
 #include "api/environment/environment.h"
@@ -70,10 +71,10 @@ class WebRtcSessionDescriptionFactory {
       SessionDescriptionInterface* dest_desc);
 
   void CreateOffer(
-      CreateSessionDescriptionObserver* observer,
+      scoped_refptr<CreateSessionDescriptionObserver> observer,
       const PeerConnectionInterface::RTCOfferAnswerOptions& options,
       const MediaSessionOptions& session_options);
-  void CreateAnswer(CreateSessionDescriptionObserver* observer,
+  void CreateAnswer(scoped_refptr<CreateSessionDescriptionObserver> observer,
                     const MediaSessionOptions& session_options);
 
   void set_enable_encrypted_rtp_header_extensions(bool enable) {
@@ -106,12 +107,13 @@ class WebRtcSessionDescriptionFactory {
       kAnswer,
     };
 
-    CreateSessionDescriptionRequest(Type type,
-                                    CreateSessionDescriptionObserver* observer,
-                                    const MediaSessionOptions& options)
-        : type(type), observer(observer), options(options) {}
+    CreateSessionDescriptionRequest(
+        Type type,
+        scoped_refptr<CreateSessionDescriptionObserver> observer,
+        const MediaSessionOptions& options)
+        : type(type), observer(std::move(observer)), options(options) {}
 
-    Type type;
+    const Type type;
     scoped_refptr<CreateSessionDescriptionObserver> observer;
     MediaSessionOptions options;
   };
@@ -121,10 +123,10 @@ class WebRtcSessionDescriptionFactory {
   // Posts failure notifications for all pending session description requests.
   void FailPendingRequests(const std::string& reason);
   void PostCreateSessionDescriptionFailed(
-      CreateSessionDescriptionObserver* observer,
+      scoped_refptr<CreateSessionDescriptionObserver> observer,
       RTCError error);
   void PostCreateSessionDescriptionSucceeded(
-      CreateSessionDescriptionObserver* observer,
+      scoped_refptr<CreateSessionDescriptionObserver> observer,
       std::unique_ptr<SessionDescriptionInterface> description);
   // Posts `callback` to `signaling_thread_`, and ensures it will be called no
   // later than in the destructor.
@@ -139,7 +141,6 @@ class WebRtcSessionDescriptionFactory {
   TransportDescriptionFactory transport_desc_factory_;
   MediaSessionDescriptionFactory session_desc_factory_;
   uint64_t session_version_;
-  const std::unique_ptr<RTCCertificateGeneratorInterface> cert_generator_;
   const SdpStateProvider* sdp_info_;
   const std::string session_id_;
   CertificateRequestState certificate_request_state_;

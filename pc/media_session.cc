@@ -52,14 +52,10 @@
 #include "rtc_base/thread.h"
 #include "rtc_base/unique_id_generator.h"
 
+namespace webrtc {
 namespace {
 
-using webrtc::RTCError;
-using webrtc::RTCErrorType;
-using webrtc::RtpTransceiverDirection;
-using webrtc::UniqueRandomIdGenerator;
-
-webrtc::RtpExtension RtpExtensionFromCapability(
+RtpExtension RtpExtensionFromCapability(
     const webrtc::RtpHeaderExtensionCapability& capability) {
   return webrtc::RtpExtension(capability.uri,
                               capability.preferred_id.value_or(1),
@@ -105,12 +101,6 @@ webrtc::RtpHeaderExtensions UnstoppedOrPresentRtpHeaderExtensions(
   }
   return extensions;
 }
-
-}  // namespace
-
-namespace webrtc {
-
-namespace {
 
 bool ContainsRtxCodec(const std::vector<Codec>& codecs) {
   return absl::c_find_if(codecs, [](const Codec& c) {
@@ -683,8 +673,6 @@ bool AcceptOfferWithRfc8888(const FieldTrialsView& field_trials) {
 
 MediaSessionDescriptionFactory::MediaSessionDescriptionFactory(
     const Environment& env,
-    const MediaEngineInterface* media_engine,
-    bool rtx_enabled,
     UniqueRandomIdGenerator* ssrc_generator,
     const TransportDescriptionFactory* transport_desc_factory,
     SctpTransportFactoryInterface* sctp_factory,
@@ -701,6 +689,28 @@ MediaSessionDescriptionFactory::MediaSessionDescriptionFactory(
       env_(env) {
   RTC_CHECK(transport_desc_factory_);
   RTC_CHECK(codec_lookup_helper_);
+  RTC_CHECK(network_thread_);
+}
+
+MediaSessionDescriptionFactory::MediaSessionDescriptionFactory(
+    const Environment& env,
+    ConnectionContext* context,
+    const TransportDescriptionFactory* transport_desc_factory,
+    CodecLookupHelper* codec_lookup_helper)
+    : offer_rfc_8888_(OfferRfc8888(transport_desc_factory->trials())),
+      accept_offer_with_rfc_8888_(
+          AcceptOfferWithRfc8888(transport_desc_factory->trials())),
+      network_thread_(context->network_thread()),
+      ssrc_generator_(context->ssrc_generator()),
+      transport_desc_factory_(transport_desc_factory),
+      sctp_factory_(context->sctp_transport_factory()),
+      codec_lookup_helper_(codec_lookup_helper),
+      payload_types_in_transport_trial_enabled_(
+          env.field_trials().IsEnabled("WebRTC-PayloadTypesInTransport")),
+      env_(env) {
+  RTC_CHECK(transport_desc_factory_);
+  RTC_CHECK(codec_lookup_helper_);
+  RTC_CHECK(network_thread_);
 }
 
 RtpHeaderExtensions
@@ -1174,19 +1184,21 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
   RTC_DCHECK(media_description_options.type == MediaType::AUDIO ||
              media_description_options.type == MediaType::VIDEO);
 
-  std::vector<Codec> codecs_to_include;
-  std::string mid = media_description_options.mid;
-  RTCErrorOr<std::vector<Codec>> error_or_filtered_codecs =
-      codec_lookup_helper_->GetCodecVendor()->GetNegotiatedCodecsForOffer(
-          media_description_options, session_options, current_content,
-          *codec_lookup_helper_->PayloadTypeSuggester());
+  // TODO(tommi): Make async.
+  RTCErrorOr<std::vector<Codec>> error_or_filtered_codecs;
+  network_thread_->BlockingCall([&]() {
+    error_or_filtered_codecs =
+        codec_lookup_helper_->GetCodecVendor()->GetNegotiatedCodecsForOffer(
+            media_description_options, session_options, current_content,
+            *codec_lookup_helper_->PayloadTypeSuggester());
+  });
   if (!error_or_filtered_codecs.ok()) {
     return error_or_filtered_codecs.MoveError();
   }
 
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
 
-  codecs_to_include = error_or_filtered_codecs.MoveValue();
+  std::vector<Codec> codecs_to_include = error_or_filtered_codecs.MoveValue();
   std::unique_ptr<MediaContentDescription> content_description;
   if (media_description_options.type == MediaType::AUDIO) {
     content_description = std::make_unique<AudioContentDescription>();
@@ -1319,12 +1331,33 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForAnswer(
              media_description_options.type == MediaType::VIDEO);
   RTC_CHECK(
       IsMediaContentOfType(offer_content, media_description_options.type));
-  const RtpMediaContentDescription* offer_content_description;
-  if (media_description_options.type == MediaType::AUDIO) {
-    offer_content_description = offer_content->media_description()->as_audio();
-  } else {
-    offer_content_description = offer_content->media_description()->as_video();
+  const RtpMediaContentDescription* offer_content_description =
+      media_description_options.type == MediaType::AUDIO
+          ? offer_content_description =
+                offer_content->media_description()->as_audio()
+          : offer_content_description =
+                offer_content->media_description()->as_video();
+  RTCErrorOr<std::vector<Codec>> error_or_filtered_codecs;
+  // TODO(tommi): Make async.
+  network_thread_->BlockingCall([&]() {
+    // Pick codecs based on the requested communications direction in the offer
+    // and the selected direction in the answer.
+    // Note these will be filtered one final time in CreateMediaContentAnswer.
+    auto wants_rtd = media_description_options.direction;
+    auto offer_rtd = offer_content_description->direction();
+    auto answer_rtd = NegotiateRtpTransceiverDirection(offer_rtd, wants_rtd);
+    error_or_filtered_codecs =
+        codec_lookup_helper_->GetCodecVendor()->GetNegotiatedCodecsForAnswer(
+            media_description_options, session_options, offer_rtd, answer_rtd,
+            current_content, offer_content_description->codecs(),
+            *codec_lookup_helper_->PayloadTypeSuggester());
+  });
+  if (!error_or_filtered_codecs.ok()) {
+    return error_or_filtered_codecs.MoveError();
   }
+
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+
   // If this section is part of a bundle, bundle_transport is non-null.
   // Then require_transport_attributes is false - we can handle sections
   // without the DTLS parameters. For rejected m-lines it does not matter.
@@ -1339,26 +1372,7 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForAnswer(
         "Failed to create transport answer, transport is missing");
   }
 
-  // Pick codecs based on the requested communications direction in the offer
-  // and the selected direction in the answer.
-  // Note these will be filtered one final time in CreateMediaContentAnswer.
-  auto wants_rtd = media_description_options.direction;
-  auto offer_rtd = offer_content_description->direction();
-  auto answer_rtd = NegotiateRtpTransceiverDirection(offer_rtd, wants_rtd);
-
-  std::vector<Codec> codecs_to_include;
-  RTCErrorOr<std::vector<Codec>> error_or_filtered_codecs =
-      codec_lookup_helper_->GetCodecVendor()->GetNegotiatedCodecsForAnswer(
-          media_description_options, session_options, offer_rtd, answer_rtd,
-          current_content, offer_content_description->codecs(),
-          *codec_lookup_helper_->PayloadTypeSuggester());
-  if (!error_or_filtered_codecs.ok()) {
-    return error_or_filtered_codecs.MoveError();
-  }
-
-  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
-
-  codecs_to_include = error_or_filtered_codecs.MoveValue();
+  std::vector<Codec> codecs_to_include = error_or_filtered_codecs.MoveValue();
   // Determine if we have media codecs in common.
   bool has_usable_media_codecs =
       std::find_if(codecs_to_include.begin(), codecs_to_include.end(),
