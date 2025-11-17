@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "001f6ed0_db21d869",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-17T12:07:23Z",
+      "side": 1,
+      "message": "this should be \"making blocking calls to the network thread when invoked from the signaling thread\". Will update the description.",
+      "parentUuid": "a76eb82a_e1649897",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a8b7593a_d84906ab",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-17T11:05:34Z",
       "side": 1,
       "message": "Given offline discussion, I don\u0027t think this is really worthwhile to land - the main problem is the wrong thread for the PayloadTypeSuggester. The guards do no harm, but they look like clutter.\n\nIf there are calls apart from that one that cause jumps, we should look at that too.",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c61295d_f6e3cb6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-17T12:07:23Z",
+      "side": 1,
+      "message": "This is a much more reliable way of measuring performance and guarding against regressions than the `RenegotiateMany*` tests have been. I think we should land this in order to make progress.",
+      "parentUuid": "a8b7593a_d84906ab",
       "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
