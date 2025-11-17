@@ -104,6 +104,24 @@
       "parentUuid": "e65ca6d7_71f7914f",
       "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58968f6_13972cb9",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-17T12:10:29Z",
+      "side": 1,
+      "message": "The problem with this theory is that GetNegotiated* modifies the state of the payload type suggester. In fact, the reason for the payload type suggester design is that it builds up the state in a way that ensures that subsequent GetNegotiated* calls are consistent with the previoius ones.\n\nEvery call to SuggestPayloadType results in a state change, so that subsequent calls to SuggestPayloadType with a new codec will get a previously unassigned PT.",
+      "parentUuid": "e95e61a1_bfbdc9ff",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
