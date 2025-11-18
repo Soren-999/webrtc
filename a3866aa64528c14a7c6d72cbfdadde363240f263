@@ -69,6 +69,24 @@
       "parentUuid": "31532d41_d939c2ee",
       "revId": "a3866aa64528c14a7c6d72cbfdadde363240f263",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e730350_1e3c3c59",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-18T16:03:03Z",
+      "side": 1,
+      "message": "Do you think we can trust that e.g. `codc_vendor.video_send_codecs()` is guaranteed to be the same thing as `codec_lookup_helper_-\u003eGetCodecVendor()-\u003evideo_send_codecs()`?\n\nAs you\u0027ve made changes now, well at least a workaround, that modifies the state of the shared CodecVendor after initial initialization, wouldn\u0027t it be more correct to use `codec_lookup_helper_-\u003eGetCodecVendor()`?",
+      "parentUuid": "f5ce0df4_3ef30420",
+      "revId": "a3866aa64528c14a7c6d72cbfdadde363240f263",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
