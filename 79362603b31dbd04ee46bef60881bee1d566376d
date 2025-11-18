@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71657629_f4d8cad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T14:54:07Z",
+      "side": 1,
+      "message": "I think the code changes are quite reasonable, but the comments presuppose a direction that I don\u0027t think is the right one.",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155b1422_c30f2ae8",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T14:54:07Z",
+      "side": 1,
+      "message": "On the contrary, when the functions it calls live on the signalling thread, this should be replaced with RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS().",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ed1fd1_2a4bdb60",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T14:54:07Z",
+      "side": 1,
+      "message": "Once the called functions are not accessing a different htread, change to RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS().",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "453f36b3_459a68d9",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T14:54:07Z",
+      "side": 1,
+      "message": "This isn\u0027t true. In addition to supplying static configuration, this deals with the current assignment of payload types to codecs, and this changes over the lifetime of a transport as negotiation is performed.",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb0e475_1875a67b",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T14:54:07Z",
+      "side": 1,
+      "message": "It\u0027s a problem for the opposite reason - because PTs are dynamically assigned as a result of negotiation, tests that depend on specific values of the PT are brittle.",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
