@@ -63,6 +63,30 @@
       },
       "revId": "d6e47539b1d26e4bb990643cdea91256f82230cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d05001e_667a8f1a",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-11-18T18:08:10Z",
+      "side": 1,
+      "message": "To clarify *this* won\u0027t be called from multiple threads, but I worry that it could end up interlaced with *other* log calls from other threads (not this component).",
+      "parentUuid": "c181b820_8b4a2386",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 69
+      },
+      "revId": "d6e47539b1d26e4bb990643cdea91256f82230cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
