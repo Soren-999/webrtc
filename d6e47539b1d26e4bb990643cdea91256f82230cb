@@ -39,6 +39,30 @@
       },
       "revId": "d6e47539b1d26e4bb990643cdea91256f82230cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c181b820_8b4a2386",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-18T18:03:13Z",
+      "side": 1,
+      "message": "This won\u0027t be called from multiple threads. I will change it to stringstream, I actually already used it in one of the iterations hoping to improve the readability, but it didn\u0027t change much.",
+      "parentUuid": "da1485aa_2e73ecea",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 69
+      },
+      "revId": "d6e47539b1d26e4bb990643cdea91256f82230cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
