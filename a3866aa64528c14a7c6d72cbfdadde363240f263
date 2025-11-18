@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf60a0c2_91e563a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T15:00:37Z",
+      "side": 1,
+      "message": "Replying to post-merge comment.",
+      "revId": "a3866aa64528c14a7c6d72cbfdadde363240f263",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d296a9_b6cde861",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "For reference, here\u0027s where the codec_lookup_helper_ from RtpTransMissionManager is being supplied to the transceiver inside the CreateAndAddTransceiver() call:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/rtp_transmission_manager.cc;l\u003d350?q\u003drtp_transmission_manager\u0026ss\u003dchromium",
       "parentUuid": "95d296a9_b6cde861",
+      "revId": "a3866aa64528c14a7c6d72cbfdadde363240f263",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ce0df4_3ef30420",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T15:00:37Z",
+      "side": 1,
+      "message": "This \"codec vendor\" is not stored anywhere, and not used for vending payload types.\nIt\u0027s a way to get something to compare the parameters against, prior to creating the transceiver.",
+      "parentUuid": "31532d41_d939c2ee",
       "revId": "a3866aa64528c14a7c6d72cbfdadde363240f263",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
