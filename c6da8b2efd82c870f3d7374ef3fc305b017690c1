@@ -1,0 +1,166 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de68903b_8a2afda2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T15:11:05Z",
+      "side": 1,
+      "message": "I haven\u0027t verified that the RTP format is correct, there should be tests feeding this onto a standard PeerConnection and watch the sparks fly, but I guess that can come later.",
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4483c70_418bf761",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T15:11:05Z",
+      "side": 1,
+      "message": "why memcmp() and not something readable like EXPECT_THAT(received_packets[i].data(), Eq(data[i].data()))? (or what AI suggests below?)",
+      "fixSuggestions": [
+        {
+          "fixId": "c42257c3_3d7082ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::ElementsAreArray;\n"
+            },
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 324,
+                "startChar": 0,
+                "endLine": 326,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_THAT(received_packets[i], ElementsAreArray(data[i]));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cd3051_f702e224",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T15:11:05Z",
+      "side": 1,
+      "message": "I think you mean non_rtp_data?",
+      "fixSuggestions": [
+        {
+          "fixId": "d40e09e3_17728e18",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 374,
+                "startChar": 0,
+                "endLine": 375,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cuint8_t\u003e non_rtp_data \u003d {1, 2, 3, 4, 5};\n"
+            },
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 378,
+                "startChar": 0,
+                "endLine": 379,
+                "endChar": 0
+              },
+              "replacement": "      PacketSendParameters{.id \u003d 1, .payload \u003d non_rtp_data}};\n"
+            },
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 394,
+                "endChar": 0
+              },
+              "replacement": "            EXPECT_EQ(received_data.size(), non_rtp_data.size());\n            EXPECT_EQ(memcmp(received_data.data(), non_rtp_data.data(),\n                             non_rtp_data.size()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14c1068_923a843b",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T15:11:05Z",
+      "side": 1,
+      "message": "Same comment about use of memcmp() being a footgun for readability.",
+      "fixSuggestions": [
+        {
+          "fixId": "962da29c_ecc189d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::ElementsAreArray;\n"
+            },
+            {
+              "path": "pc/datagram_connection_unittest.cc",
+              "range": {
+                "startLine": 392,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "            EXPECT_THAT(received_data, ElementsAreArray(none_rtp_data));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
