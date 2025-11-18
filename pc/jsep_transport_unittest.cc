@@ -35,7 +35,6 @@
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "p2p/dtls/fake_dtls_transport.h"
 #include "p2p/test/fake_ice_transport.h"
-#include "pc/dtls_srtp_transport.h"
 #include "pc/rtp_transport.h"
 #include "pc/srtp_transport.h"
 #include "pc/transport_stats.h"
@@ -97,23 +96,10 @@ scoped_refptr<IceTransportInterface> CreateIceTransport(
 
 class JsepTransport2Test : public ::testing::Test {
  protected:
-  std::unique_ptr<SrtpTransport> CreateSdesTransport(
-      PacketTransportInternal* rtp_packet_transport,
-      PacketTransportInternal* rtcp_packet_transport) {
-    auto srtp_transport = std::make_unique<SrtpTransport>(
-        rtcp_packet_transport == nullptr, field_trials_);
-
-    srtp_transport->SetRtpPacketTransport(rtp_packet_transport);
-    if (rtcp_packet_transport) {
-      srtp_transport->SetRtcpPacketTransport(rtp_packet_transport);
-    }
-    return srtp_transport;
-  }
-
-  std::unique_ptr<DtlsSrtpTransport> CreateDtlsSrtpTransport(
+  std::unique_ptr<SrtpTransport> CreateDtlsSrtpTransport(
       DtlsTransportInternal* rtp_dtls_transport,
       DtlsTransportInternal* rtcp_dtls_transport) {
-    auto dtls_srtp_transport = std::make_unique<DtlsSrtpTransport>(
+    auto dtls_srtp_transport = std::make_unique<SrtpTransport>(
         rtcp_dtls_transport == nullptr, field_trials_);
     dtls_srtp_transport->SetDtlsTransports(rtp_dtls_transport,
                                            rtcp_dtls_transport);
@@ -140,7 +126,7 @@ class JsepTransport2Test : public ::testing::Test {
     auto rtcp_ice = CreateIceTransport(std::move(rtcp_ice_internal));
 
     std::unique_ptr<RtpTransport> unencrypted_rtp_transport;
-    std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport;
+    std::unique_ptr<SrtpTransport> dtls_srtp_transport;
     dtls_srtp_transport = CreateDtlsSrtpTransport(rtp_dtls_transport.get(),
                                                   rtcp_dtls_transport.get());
 

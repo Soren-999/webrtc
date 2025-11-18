@@ -50,7 +50,6 @@
 #include "p2p/base/transport_info.h"
 #include "p2p/dtls/dtls_transport_factory.h"
 #include "p2p/dtls/dtls_transport_internal.h"
-#include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
 #include "pc/jsep_transport.h"
 #include "pc/jsep_transport_collection.h"
@@ -58,6 +57,7 @@
 #include "pc/rtp_transport_internal.h"
 #include "pc/sctp_transport.h"
 #include "pc/session_description.h"
+#include "pc/srtp_transport.h"
 #include "pc/transport_stats.h"
 #include "rtc_base/callback_list.h"
 #include "rtc_base/copy_on_write_buffer.h"
@@ -423,7 +423,7 @@ class JsepTransportController : public PayloadTypeSuggester {
       const std::string& transport_name,
       PacketTransportInternal* rtp_packet_transport,
       PacketTransportInternal* rtcp_packet_transport);
-  std::unique_ptr<DtlsSrtpTransport> CreateDtlsSrtpTransport(
+  std::unique_ptr<SrtpTransport> CreateDtlsSrtpTransport(
       const std::string& transport_name,
       DtlsTransportInternal* rtp_dtls_transport,
       DtlsTransportInternal* rtcp_dtls_transport);
