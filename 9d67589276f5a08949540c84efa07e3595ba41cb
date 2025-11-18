@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8ea234_0874a5a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T14:47:26Z",
+      "side": 1,
+      "message": "Seems like a good improvement in code clarity.",
+      "revId": "9d67589276f5a08949540c84efa07e3595ba41cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026aa1a2_7e7a262b",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-18T14:47:26Z",
+      "side": 1,
+      "message": "Please don\u0027t embed this assumption in comments. My opinion is still that this should live on the signaling thread.",
+      "fixSuggestions": [
+        {
+          "fixId": "d1dbb231_9d68f5f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/codec_vendor.h",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9d67589276f5a08949540c84efa07e3595ba41cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
