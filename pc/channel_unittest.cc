@@ -44,10 +44,10 @@
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "p2p/dtls/fake_dtls_transport.h"
 #include "p2p/test/fake_packet_transport.h"
-#include "pc/dtls_srtp_transport.h"
 #include "pc/rtp_transport.h"
 #include "pc/rtp_transport_internal.h"
 #include "pc/session_description.h"
+#include "pc/srtp_transport.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/byte_order.h"
@@ -370,10 +370,10 @@ class ChannelTest : public ::testing::Test {
     return rtp_transport;
   }
 
-  std::unique_ptr<webrtc::DtlsSrtpTransport> CreateDtlsSrtpTransport(
+  std::unique_ptr<webrtc::SrtpTransport> CreateDtlsSrtpTransport(
       webrtc::DtlsTransportInternal* rtp_dtls_transport,
       webrtc::DtlsTransportInternal* rtcp_dtls_transport) {
-    auto dtls_srtp_transport = std::make_unique<webrtc::DtlsSrtpTransport>(
+    auto dtls_srtp_transport = std::make_unique<webrtc::SrtpTransport>(
         rtcp_dtls_transport == nullptr, field_trials_);
 
     SendTask(network_thread_,

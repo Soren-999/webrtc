@@ -38,8 +38,8 @@
 #include "p2p/base/transport_description.h"
 #include "p2p/dtls/dtls_transport.h"
 #include "p2p/dtls/dtls_transport_internal.h"
-#include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
+#include "pc/srtp_transport.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
@@ -99,8 +99,8 @@ DatagramConnectionInternal::DatagramConnectionInternal(
           CreateDtlsTransportInternal(env, transport_channel_.get()))),
       dtls_srtp_transport_(
           wire_protocol_ == WireProtocol::kDtlsSrtp
-              ? std::make_unique<DtlsSrtpTransport>(/*rtcp_mux_enabled=*/true,
-                                                    env.field_trials())
+              ? std::make_unique<SrtpTransport>(/*rtcp_mux_enabled=*/true,
+                                                env.field_trials())
               : nullptr) {
   RTC_CHECK(observer_);
 
