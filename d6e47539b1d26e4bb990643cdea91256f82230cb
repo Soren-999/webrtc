@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41197c02_ce98b2b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-11-18T17:57:23Z",
+      "side": 1,
+      "message": "LGTM w/one change",
+      "revId": "d6e47539b1d26e4bb990643cdea91256f82230cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1485aa_2e73ecea",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-11-18T17:57:23Z",
+      "side": 1,
+      "message": "Maybe build this with a stringstream and then print all at once? I worry this can racily get split up by logging from other threads and may be difficult to read. I don\u0027t think we can rely on some of the formatting like you\u0027re doing here persisting. (And I only suggest stringstream in case you want to omit the modifier, but if you want to output some value even if it\u0027s not present, you could just one-line/one-shot it.)",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 69
+      },
+      "revId": "d6e47539b1d26e4bb990643cdea91256f82230cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
