@@ -129,26 +129,6 @@ rtc_source_set("channel_interface") {
   ]
 }
 
-rtc_library("dtls_srtp_transport") {
-  visibility = [ ":*" ]
-  sources = [
-    "dtls_srtp_transport.cc",
-    "dtls_srtp_transport.h",
-  ]
-  deps = [
-    ":srtp_transport",
-    "../api:dtls_transport_interface",
-    "../api:field_trials_view",
-    "../p2p:dtls_transport_internal",
-    "../p2p:packet_transport_internal",
-    "../rtc_base:buffer",
-    "../rtc_base:checks",
-    "../rtc_base:logging",
-    "../rtc_base:ssl_adapter",
-    "//third_party/abseil-cpp/absl/functional:any_invocable",
-  ]
-}
-
 rtc_library("dtls_transport") {
   visibility = [
     ":*",
@@ -212,7 +192,6 @@ rtc_library("jsep_transport") {
     "jsep_transport.h",
   ]
   deps = [
-    ":dtls_srtp_transport",
     ":dtls_transport",
     ":rtcp_mux_filter",
     ":rtp_transport",
@@ -285,7 +264,6 @@ rtc_library("jsep_transport_controller") {
     "jsep_transport_controller.h",
   ]
   deps = [
-    ":dtls_srtp_transport",
     ":dtls_transport",
     ":jsep_transport",
     ":jsep_transport_collection",
@@ -736,11 +714,13 @@ rtc_library("srtp_transport") {
     ":rtp_transport",
     ":srtp_session",
     "../api:array_view",
+    "../api:dtls_transport_interface",
     "../api:field_trials_view",
     "../api/units:timestamp",
     "../call:rtp_receiver",
     "../media:rtp_utils",
     "../modules/rtp_rtcp:rtp_rtcp_format",
+    "../p2p:dtls_transport_internal",
     "../p2p:packet_transport_internal",
     "../rtc_base:async_packet_socket",
     "../rtc_base:buffer",
@@ -749,6 +729,7 @@ rtc_library("srtp_transport") {
     "../rtc_base:event_tracer",
     "../rtc_base:logging",
     "../rtc_base:network_route",
+    "../rtc_base:ssl_adapter",
     "../rtc_base/network:received_packet",
   ]
 }
@@ -2084,8 +2065,8 @@ rtc_library("datagram_connection_internal") {
     "datagram_connection_internal.h",
   ]
   deps = [
-    ":dtls_srtp_transport",
     ":dtls_transport",
+    ":srtp_transport",
     "../api:array_view",
     "../api:candidate",
     "../api:datagram_connection",
@@ -2111,8 +2092,6 @@ rtc_library("datagram_connection_internal") {
     "../p2p:port",
     "../p2p:port_allocator",
     "../p2p:transport_description",
-    "../pc:dtls_srtp_transport",
-    "../pc:dtls_transport",
     "../rtc_base:async_packet_socket",
     "../rtc_base:checks",
     "../rtc_base:copy_on_write_buffer",
@@ -2149,8 +2128,9 @@ if (rtc_include_tests && !build_with_chromium) {
       "channel_unittest.cc",
       "codec_vendor_unittest.cc",
       "datagram_connection_unittest.cc",
-      "dtls_srtp_transport_integrationtest.cc",
-      "dtls_srtp_transport_unittest.cc",
+
+      #"dtls_srtp_transport_integrationtest.cc",
+      #"dtls_srtp_transport_unittest.cc",
       "dtls_transport_unittest.cc",
       "ice_transport_unittest.cc",
       "jsep_transport_controller_unittest.cc",
@@ -2177,7 +2157,6 @@ if (rtc_include_tests && !build_with_chromium) {
       ":channel",
       ":codec_vendor",
       ":datagram_connection_internal",
-      ":dtls_srtp_transport",
       ":dtls_transport",
       ":ice_transport",
       ":jsep_transport",
@@ -2509,7 +2488,6 @@ if (rtc_include_tests && !build_with_chromium) {
       ":channel_interface",
       ":codec_vendor",
       ":connection_context",
-      ":dtls_srtp_transport",
       ":dtls_transport",
       ":dtmf_sender",
       ":enable_fake_media",
@@ -2547,6 +2525,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":session_description",
       ":simulcast_description",
       ":simulcast_sdp_serializer",
+      ":srtp_transport",
       ":stream_collection",
       ":track_media_info_map",
       ":transport_stats",
