@@ -138,7 +138,7 @@ class JsepTransportControllerTest : public JsepTransportController::Observer,
     config.dtls_transport_factory = fake_dtls_transport_factory_.get();
     config.on_dtls_handshake_error_ = [](SSLHandshakeError s) {};
     transport_controller_ = std::make_unique<JsepTransportController>(
-        env_, network_thread, port_allocator,
+        env_, signaling_thread_, network_thread, port_allocator,
         /*async_resolver_factory=*/nullptr,
         /*lna_permission_factory=*/nullptr, payload_type_picker_,
         std::move(config));
@@ -297,10 +297,10 @@ class JsepTransportControllerTest : public JsepTransportController::Observer,
     }
 
     auto description = CreateSessionDescriptionWithBundleGroup();
-    EXPECT_TRUE(
-        transport_controller_
-            ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-            .ok());
+    EXPECT_TRUE(transport_controller_
+                    ->SetLocalDescription(true, SdpType::kOffer,
+                                          description.get(), nullptr)
+                    .ok());
 
     transport_controller_->MaybeStartGathering();
     auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
@@ -415,10 +415,10 @@ class JsepTransportControllerTest : public JsepTransportController::Observer,
 TEST_F(JsepTransportControllerTest, GetRtpTransport) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   auto audio_rtp_transport = transport_controller_->GetRtpTransport(kAudioMid1);
   auto video_rtp_transport = transport_controller_->GetRtpTransport(kVideoMid1);
   EXPECT_NE(nullptr, audio_rtp_transport);
@@ -433,10 +433,10 @@ TEST_F(JsepTransportControllerTest, GetDtlsTransport) {
   config.rtcp_mux_policy = PeerConnectionInterface::kRtcpMuxPolicyNegotiate;
   CreateJsepTransportController(std::move(config));
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   EXPECT_NE(nullptr, transport_controller_->GetDtlsTransport(kAudioMid1));
   EXPECT_NE(nullptr, transport_controller_->GetRtcpDtlsTransport(kAudioMid1));
   EXPECT_NE(nullptr,
@@ -469,10 +469,10 @@ TEST_F(JsepTransportControllerTest, GetDtlsTransportWithRtcpMux) {
   config.rtcp_mux_policy = PeerConnectionInterface::kRtcpMuxPolicyRequire;
   CreateJsepTransportController(std::move(config));
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   EXPECT_NE(nullptr, transport_controller_->GetDtlsTransport(kAudioMid1));
   EXPECT_EQ(nullptr, transport_controller_->GetRtcpDtlsTransport(kAudioMid1));
   EXPECT_NE(nullptr, transport_controller_->GetDtlsTransport(kVideoMid1));
@@ -482,10 +482,10 @@ TEST_F(JsepTransportControllerTest, GetDtlsTransportWithRtcpMux) {
 TEST_F(JsepTransportControllerTest, SetIceConfig) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   transport_controller_->SetIceConfig(
       CreateIceConfig(kTimeout, GATHER_CONTINUALLY));
@@ -500,10 +500,10 @@ TEST_F(JsepTransportControllerTest, SetIceConfig) {
   AddAudioSection(description.get(), kAudioMid2, kIceUfrag1, kIcePwd1,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   fake_audio_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid2));
   ASSERT_NE(nullptr, fake_audio_dtls);
@@ -516,10 +516,10 @@ TEST_F(JsepTransportControllerTest, SetIceConfig) {
 TEST_F(JsepTransportControllerTest, NeedIceRestart) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   // TODO(tommi): Note that _now_ we set `remote`. (was not set before).
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, description.get(),
@@ -542,8 +542,8 @@ TEST_F(JsepTransportControllerTest, NeedIceRestart) {
   audio_transport_info->description.ice_ufrag = kIceUfrag2;
   audio_transport_info->description.ice_pwd = kIcePwd2;
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, description.get(),
-                                        description.get())
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), description.get())
                   .ok());
   // Because the ICE is only restarted for audio, NeedsIceRestart is expected to
   // return false for audio and true for video.
@@ -554,10 +554,10 @@ TEST_F(JsepTransportControllerTest, NeedIceRestart) {
 TEST_F(JsepTransportControllerTest, MaybeStartGathering) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithBundleGroup();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   // After setting the local description, we should be able to start gathering
   // candidates.
   transport_controller_->MaybeStartGathering();
@@ -570,8 +570,8 @@ TEST_F(JsepTransportControllerTest, MaybeStartGathering) {
 TEST_F(JsepTransportControllerTest, AddRemoveRemoteCandidates) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  transport_controller_->SetLocalDescription(SdpType::kOffer, description.get(),
-                                             nullptr);
+  transport_controller_->SetLocalDescription(true, SdpType::kOffer,
+                                             description.get(), nullptr);
   transport_controller_->SetRemoteDescription(
       SdpType::kAnswer, description.get(), description.get());
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
@@ -604,10 +604,10 @@ TEST_F(JsepTransportControllerTest, SetAndGetLocalCertificate) {
   // Apply the local certificate.
   EXPECT_TRUE(transport_controller_->SetLocalCertificate(certificate1));
   // Apply the local description.
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   returned_certificate = transport_controller_->GetLocalCertificate(kAudioMid1);
   EXPECT_TRUE(returned_certificate);
   EXPECT_EQ(certificate1->identity()->certificate().ToPEMString(),
@@ -625,10 +625,10 @@ TEST_F(JsepTransportControllerTest, SetAndGetLocalCertificate) {
 TEST_F(JsepTransportControllerTest, GetRemoteSSLCertChain) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithBundleGroup();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   FakeSSLCertificate fake_certificate("fake_data");
 
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
@@ -660,10 +660,10 @@ TEST_F(JsepTransportControllerTest, GetDtlsRole) {
   AddAudioSection(answer_desc.get(), kAudioMid1, kIceUfrag1, kIcePwd1,
                   ICEMODE_FULL, CONNECTIONROLE_PASSIVE, answer_certificate);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, offer_desc.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer, offer_desc.get(),
+                                        nullptr)
+                  .ok());
 
   std::optional<SSLRole> role = transport_controller_->GetDtlsRole(kAudioMid1);
   // The DTLS role is not decided yet.
@@ -681,10 +681,10 @@ TEST_F(JsepTransportControllerTest, GetDtlsRole) {
 TEST_F(JsepTransportControllerTest, GetStats) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithBundleGroup();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   TransportStats stats;
   EXPECT_TRUE(transport_controller_->GetStats(kAudioMid1, &stats));
@@ -697,10 +697,10 @@ TEST_F(JsepTransportControllerTest, GetStats) {
 TEST_F(JsepTransportControllerTest, SignalConnectionStateFailed) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   auto fake_ice = static_cast<FakeIceTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1)->ice_transport());
@@ -730,10 +730,10 @@ TEST_F(JsepTransportControllerTest,
        SignalConnectionStateConnectedNoMediaTransport) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1));
@@ -798,10 +798,10 @@ TEST_F(JsepTransportControllerTest,
 TEST_F(JsepTransportControllerTest, SignalConnectionStateComplete) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1));
@@ -884,10 +884,10 @@ TEST_F(JsepTransportControllerTest, SignalConnectionStateComplete) {
 TEST_F(JsepTransportControllerTest, SignalIceGatheringStateGathering) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1));
@@ -902,10 +902,10 @@ TEST_F(JsepTransportControllerTest, SignalIceGatheringStateGathering) {
 TEST_F(JsepTransportControllerTest, SignalIceGatheringStateComplete) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1));
@@ -944,10 +944,10 @@ TEST_F(JsepTransportControllerTest,
        SignalingWhenLastIncompleteTransportDestroyed) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithBundleGroup();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
 
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1));
@@ -1001,10 +1001,10 @@ TEST_F(JsepTransportControllerTest,
   auto description = std::make_unique<SessionDescription>();
   AddAudioSection(description.get(), kAudioMid1, kIceUfrag1, kIcePwd1,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, description.get(),
                                          description.get())
@@ -1083,10 +1083,10 @@ TEST_F(JsepTransportControllerTest,
 TEST_F(JsepTransportControllerTest, SignalCandidatesGathered) {
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithBundleGroup();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        description.get(), nullptr)
+                  .ok());
   transport_controller_->MaybeStartGathering();
 
   auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
@@ -1156,8 +1156,8 @@ TEST_F(JsepTransportControllerTest, IceRoleNotRedetermined) {
           ->SetRemoteDescription(SdpType::kOffer, nullptr, remote_offer.get())
           .ok());
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kAnswer, local_answer.get(),
-                                        remote_offer.get())
+                  ->SetLocalDescription(false, SdpType::kAnswer,
+                                        local_answer.get(), remote_offer.get())
                   .ok());
 
   auto fake_dtls = static_cast<FakeDtlsTransport*>(
@@ -1169,7 +1169,7 @@ TEST_F(JsepTransportControllerTest, IceRoleNotRedetermined) {
   AddAudioSection(restart_local_offer.get(), kAudioMid1, kIceUfrag3, kIcePwd3,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer,
+                  ->SetLocalDescription(true, SdpType::kOffer,
                                         restart_local_offer.get(),
                                         remote_offer.get())
                   .ok());
@@ -1182,10 +1182,10 @@ TEST_F(JsepTransportControllerTest, SetIceRoleWhenIceLiteInRemoteAnswer) {
   auto local_offer = std::make_unique<SessionDescription>();
   AddAudioSection(local_offer.get(), kAudioMid1, kIceUfrag1, kIcePwd1,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   auto fake_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1));
   EXPECT_EQ(ICEROLE_CONTROLLING, fake_dtls->fake_ice_transport()->GetIceRole());
@@ -1221,8 +1221,8 @@ TEST_F(JsepTransportControllerTest,
           ->SetRemoteDescription(SdpType::kOffer, nullptr, remote_offer.get())
           .ok());
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kAnswer, local_answer.get(),
-                                        remote_offer.get())
+                  ->SetLocalDescription(false, SdpType::kAnswer,
+                                        local_answer.get(), remote_offer.get())
                   .ok());
   auto fake_dtls = static_cast<FakeDtlsTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1));
@@ -1240,7 +1240,8 @@ TEST_F(JsepTransportControllerTest,
   AddAudioSection(local_answer2.get(), kAudioMid1, kIceUfrag2, kIcePwd2,
                   ICEMODE_FULL, CONNECTIONROLE_PASSIVE, nullptr);
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kAnswer, local_answer2.get(),
+                  ->SetLocalDescription(false, SdpType::kAnswer,
+                                        local_answer2.get(),
                                         remote_offer2.get())
                   .ok());
   fake_dtls = static_cast<FakeDtlsTransport*>(
@@ -1284,10 +1285,10 @@ TEST_F(JsepTransportControllerTest, MultipleMediaSectionsOfSameTypeWithBundle) {
   local_offer->AddGroup(bundle_group);
   remote_answer->AddGroup(bundle_group);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -1357,10 +1358,10 @@ TEST_F(JsepTransportControllerTest, MultipleBundleGroups) {
   remote_answer->AddGroup(bundle_group1);
   remote_answer->AddGroup(bundle_group2);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -1434,10 +1435,10 @@ TEST_F(JsepTransportControllerTest,
   // endpoint that does not have support for multiple BUNDLE groups.
   remote_answer->AddGroup(bundle_group1);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -1503,10 +1504,10 @@ TEST_F(JsepTransportControllerTest, MultipleBundleGroupsIllegallyChangeGroup) {
   remote_answer->AddGroup(answer_bundle_group2);
 
   // Accept offer.
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   // Reject answer!
   EXPECT_FALSE(transport_controller_
                    ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
@@ -1560,10 +1561,10 @@ TEST_F(JsepTransportControllerTest, MultipleBundleGroupsInvalidSubsets) {
   remote_answer->AddGroup(answer_bundle_group2);
 
   // Accept offer.
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   // Reject answer!
   EXPECT_FALSE(transport_controller_
                    ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
@@ -1597,9 +1598,10 @@ TEST_F(JsepTransportControllerTest, MultipleBundleGroupsInvalidOverlap) {
   offer->AddGroup(offer_bundle_group2);
 
   // Reject offer, both if set as local or remote.
-  EXPECT_FALSE(transport_controller_
-                   ->SetLocalDescription(SdpType::kOffer, offer.get(), nullptr)
-                   .ok());
+  EXPECT_FALSE(
+      transport_controller_
+          ->SetLocalDescription(true, SdpType::kOffer, offer.get(), nullptr)
+          .ok());
   EXPECT_FALSE(
       transport_controller_
           ->SetRemoteDescription(SdpType::kOffer, offer.get(), offer.get())
@@ -1666,10 +1668,10 @@ TEST_F(JsepTransportControllerTest, MultipleBundleGroupsUnbundleFirstMid) {
   remote_answer->AddGroup(answer_bundle_group1);
   remote_answer->AddGroup(answer_bundle_group2);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -1752,10 +1754,10 @@ TEST_F(JsepTransportControllerTest, MultipleBundleGroupsChangeFirstMid) {
   remote_answer->AddGroup(answer_bundle_group1);
   remote_answer->AddGroup(answer_bundle_group2);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
 
   // The fact that we accept this answer is actually a bug. If we accept the
   // first MID to be in the group, we should also accept that it is the tagged
@@ -1821,10 +1823,10 @@ TEST_F(JsepTransportControllerTest,
   remote_answer->AddGroup(bundle_group1);
   remote_answer->AddGroup(bundle_group2);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -1852,7 +1854,8 @@ TEST_F(JsepTransportControllerTest,
   subsequent_offer->AddGroup(bundle_group1);
   subsequent_offer->AddGroup(bundle_group2);
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, subsequent_offer.get(),
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        subsequent_offer.get(),
                                         remote_answer.get())
                   .ok());
   auto mid1_transport = transport_controller_->GetRtpTransport(kMid1Audio);
@@ -1908,10 +1911,10 @@ TEST_F(JsepTransportControllerTest,
   remote_answer->AddGroup(bundle_group1);
   remote_answer->AddGroup(bundle_group2);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -1936,7 +1939,7 @@ TEST_F(JsepTransportControllerTest,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
   subsequent_offer->AddGroup(new_bundle_group);
   EXPECT_FALSE(transport_controller_
-                   ->SetLocalDescription(SdpType::kOffer,
+                   ->SetLocalDescription(true, SdpType::kOffer,
                                          subsequent_offer.get(),
                                          remote_answer.get())
                    .ok());
@@ -1979,10 +1982,10 @@ TEST_F(JsepTransportControllerTest,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
   remote_answer->AddGroup(bundle_group);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2009,7 +2012,7 @@ TEST_F(JsepTransportControllerTest,
   subsequent_offer->AddGroup(new_bundle_group1);
   subsequent_offer->AddGroup(new_bundle_group2);
   EXPECT_FALSE(transport_controller_
-                   ->SetLocalDescription(SdpType::kOffer,
+                   ->SetLocalDescription(true, SdpType::kOffer,
                                          subsequent_offer.get(),
                                          remote_answer.get())
                    .ok());
@@ -2055,10 +2058,10 @@ TEST_F(JsepTransportControllerTest,
   remote_answer->AddGroup(bundle_group1);
   remote_answer->AddGroup(bundle_group2);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2085,7 +2088,7 @@ TEST_F(JsepTransportControllerTest,
   subsequent_offer->AddGroup(new_bundle_group1);
   subsequent_offer->AddGroup(new_bundle_group2);
   EXPECT_FALSE(transport_controller_
-                   ->SetLocalDescription(SdpType::kOffer,
+                   ->SetLocalDescription(true, SdpType::kOffer,
                                          subsequent_offer.get(),
                                          remote_answer.get())
                    .ok());
@@ -2116,10 +2119,10 @@ TEST_F(JsepTransportControllerTest, BundleSubsetOfMediaSections) {
 
   local_offer->AddGroup(bundle_group);
   remote_answer->AddGroup(bundle_group);
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2157,10 +2160,10 @@ TEST_F(JsepTransportControllerTest, BundleOnDataSectionInSubsequentOffer) {
   local_offer->AddGroup(bundle_group);
   remote_answer->AddGroup(bundle_group);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2184,8 +2187,8 @@ TEST_F(JsepTransportControllerTest, BundleOnDataSectionInSubsequentOffer) {
   local_offer->AddGroup(bundle_group);
 
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, local_offer.get(),
-                                        remote_answer.get())
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), remote_answer.get())
                   .ok());
   remote_answer->RemoveGroupByName(GROUP_TYPE_BUNDLE);
   remote_answer->AddGroup(bundle_group);
@@ -2231,10 +2234,10 @@ TEST_F(JsepTransportControllerTest, VideoDataRejectedInAnswer) {
   local_offer->AddGroup(bundle_group);
   remote_answer->AddGroup(bundle_group);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2276,10 +2279,10 @@ TEST_F(JsepTransportControllerTest, ChangeBundledMidNotSupported) {
 
   local_offer->AddGroup(bundle_group);
   remote_answer->AddGroup(bundle_group);
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2291,8 +2294,8 @@ TEST_F(JsepTransportControllerTest, ChangeBundledMidNotSupported) {
   EXPECT_TRUE(bundle_group.RemoveContentName(kAudioMid1));
   bundle_group.AddContentName(kAudioMid1);
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, local_offer.get(),
-                                        remote_answer.get())
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), remote_answer.get())
                   .ok());
   // The answerer uses the new bundle group and now the bundle mid is changed to
   // `kVideo1`.
@@ -2335,10 +2338,10 @@ TEST_F(JsepTransportControllerTest, RejectFirstContentInBundleGroup) {
   local_offer->AddGroup(bundle_group);
   remote_answer->AddGroup(bundle_group);
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_FALSE(transport_controller_
                    ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                           remote_answer.get())
@@ -2368,10 +2371,10 @@ TEST_F(JsepTransportControllerTest, ApplyNonRtcpMuxOfferWhenMuxingRequired) {
 
   local_offer->contents()[0].media_description()->set_rtcp_mux(false);
   // Applying a non-RTCP-mux offer is expected to fail.
-  EXPECT_FALSE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_FALSE(transport_controller_
+                   ->SetLocalDescription(true, SdpType::kOffer,
+                                         local_offer.get(), nullptr)
+                   .ok());
 }
 
 // Tests that applying non-RTCP-mux answer would fail when kRtcpMuxPolicyRequire
@@ -2383,10 +2386,10 @@ TEST_F(JsepTransportControllerTest, ApplyNonRtcpMuxAnswerWhenMuxingRequired) {
   auto local_offer = std::make_unique<SessionDescription>();
   AddAudioSection(local_offer.get(), kAudioMid1, kIceUfrag1, kIcePwd1,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
 
   auto remote_answer = std::make_unique<SessionDescription>();
   AddAudioSection(remote_answer.get(), kAudioMid1, kIceUfrag1, kIcePwd1,
@@ -2415,10 +2418,10 @@ TEST_F(JsepTransportControllerTest,
   answer_bundle_group.AddContentName(kAudioMid1);
   answer_bundle_group.AddContentName(kVideoMid1);
   remote_answer->AddGroup(answer_bundle_group);
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_FALSE(transport_controller_
                    ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                           remote_answer.get())
@@ -2438,10 +2441,10 @@ TEST_F(JsepTransportControllerTest, RejectBundleGroupWithNonExistingMid) {
   local_offer->AddGroup(invalid_bundle_group);
   remote_answer->AddGroup(invalid_bundle_group);
 
-  EXPECT_FALSE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_FALSE(transport_controller_
+                   ->SetLocalDescription(true, SdpType::kOffer,
+                                         local_offer.get(), nullptr)
+                   .ok());
   EXPECT_FALSE(transport_controller_
                    ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                           remote_answer.get())
@@ -2455,10 +2458,10 @@ TEST_F(JsepTransportControllerTest, RemoveContentFromBundleGroup) {
 
   auto local_offer = CreateSessionDescriptionWithBundleGroup();
   auto remote_answer = CreateSessionDescriptionWithBundleGroup();
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2466,8 +2469,8 @@ TEST_F(JsepTransportControllerTest, RemoveContentFromBundleGroup) {
 
   // Do an re-offer/answer.
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, local_offer.get(),
-                                        remote_answer.get())
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), remote_answer.get())
                   .ok());
   auto new_answer = CreateSessionDescriptionWithoutBundle();
   ContentGroup new_bundle_group(GROUP_TYPE_BUNDLE);
@@ -2505,10 +2508,10 @@ TEST_F(JsepTransportControllerTest, ChangeTaggedMediaSectionMaxBundle) {
   ContentGroup bundle_group(GROUP_TYPE_BUNDLE);
   bundle_group.AddContentName(kAudioMid1);
   local_offer->AddGroup(bundle_group);
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
 
   std::unique_ptr<SessionDescription> remote_answer(local_offer->Clone());
   EXPECT_TRUE(transport_controller_
@@ -2526,7 +2529,8 @@ TEST_F(JsepTransportControllerTest, ChangeTaggedMediaSectionMaxBundle) {
   local_reoffer->AddGroup(new_bundle_group);
 
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, local_reoffer.get(),
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_reoffer.get(),
                                         remote_answer.get())
                   .ok());
   std::unique_ptr<SessionDescription> remote_reanswer(local_reoffer->Clone());
@@ -2545,10 +2549,10 @@ TEST_F(JsepTransportControllerTest, RollbackRestoresRejectedTransport) {
   AddAudioSection(local_offer.get(), kMid1Audio, kIceUfrag1, kIcePwd1,
                   ICEMODE_FULL, CONNECTIONROLE_ACTPASS, nullptr);
   std::unique_ptr<SessionDescription> remote_answer(local_offer->Clone());
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2564,7 +2568,8 @@ TEST_F(JsepTransportControllerTest, RollbackRestoresRejectedTransport) {
   local_reoffer->contents()[0].rejected = true;
 
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, local_reoffer.get(),
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_reoffer.get(),
                                         remote_answer.get())
                   .ok());
   auto old_mid1_transport = mid1_transport;
@@ -2603,10 +2608,10 @@ TEST_F(JsepTransportControllerTest, RollbackRestoresPreviousTransportMapping) {
 
   std::unique_ptr<SessionDescription> remote_answer(local_offer->Clone());
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2631,7 +2636,8 @@ TEST_F(JsepTransportControllerTest, RollbackRestoresPreviousTransportMapping) {
   local_reoffer->AddGroup(bundle_group);
 
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer, local_reoffer.get(),
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_reoffer.get(),
                                         remote_answer.get())
                   .ok());
 
@@ -2677,10 +2683,10 @@ TEST_F(JsepTransportControllerTest, RollbackAndAddToDifferentBundleGroup) {
 
   std::unique_ptr<SessionDescription> remote_answer(local_offer->Clone());
 
-  EXPECT_TRUE(
-      transport_controller_
-          ->SetLocalDescription(SdpType::kOffer, local_offer.get(), nullptr)
-          .ok());
+  EXPECT_TRUE(transport_controller_
+                  ->SetLocalDescription(true, SdpType::kOffer,
+                                        local_offer.get(), nullptr)
+                  .ok());
   EXPECT_TRUE(transport_controller_
                   ->SetRemoteDescription(SdpType::kAnswer, local_offer.get(),
                                          remote_answer.get())
@@ -2701,7 +2707,7 @@ TEST_F(JsepTransportControllerTest, RollbackAndAddToDifferentBundleGroup) {
   subsequent_offer_1->AddGroup(bundle_group2);
 
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer,
+                  ->SetLocalDescription(true, SdpType::kOffer,
                                         subsequent_offer_1.get(),
                                         remote_answer.get())
                   .ok());
@@ -2731,7 +2737,7 @@ TEST_F(JsepTransportControllerTest, RollbackAndAddToDifferentBundleGroup) {
   subsequent_offer_2->AddGroup(modified_bundle_group2);
 
   EXPECT_TRUE(transport_controller_
-                  ->SetLocalDescription(SdpType::kOffer,
+                  ->SetLocalDescription(true, SdpType::kOffer,
                                         subsequent_offer_2.get(),
                                         remote_answer.get())
                   .ok());
@@ -2842,8 +2848,8 @@ TEST_F(JsepTransportControllerTest, RtpTransportCountHistogramNoBundle) {
   metrics::Reset();
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithoutBundle();
-  transport_controller_->SetLocalDescription(SdpType::kOffer, description.get(),
-                                             nullptr);
+  transport_controller_->SetLocalDescription(true, SdpType::kOffer,
+                                             description.get(), nullptr);
   transport_controller_->SetRemoteDescription(
       SdpType::kAnswer, description.get(), description.get());
   EXPECT_METRIC_EQ(
@@ -2858,8 +2864,8 @@ TEST_F(JsepTransportControllerTest, RtpTransportCountHistogramWithBundleGroup) {
   metrics::Reset();
   CreateJsepTransportController(JsepTransportController::Config());
   auto description = CreateSessionDescriptionWithBundleGroup();
-  transport_controller_->SetLocalDescription(SdpType::kOffer, description.get(),
-                                             nullptr);
+  transport_controller_->SetLocalDescription(true, SdpType::kOffer,
+                                             description.get(), nullptr);
   transport_controller_->SetRemoteDescription(
       SdpType::kAnswer, description.get(), description.get());
   EXPECT_METRIC_EQ(

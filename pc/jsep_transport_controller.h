@@ -139,6 +139,7 @@ class JsepTransportController : public PayloadTypeSuggester {
   // `network_thread`.
   JsepTransportController(
       const Environment& env,
+      TaskQueueBase* signaling_thread,
       Thread* network_thread,
       PortAllocator* port_allocator,
       AsyncDnsResolverFactoryInterface* async_dns_resolver_factory,
@@ -159,7 +160,8 @@ class JsepTransportController : public PayloadTypeSuggester {
   // been set via a call to `SetRemoteDescription()` then `remote_desc` should
   // point to that description object in order to keep the current local and
   // remote session descriptions in sync.
-  RTCError SetLocalDescription(SdpType type,
+  RTCError SetLocalDescription(bool initial_offerer,
+                               SdpType type,
                                const SessionDescription* local_desc,
                                const SessionDescription* remote_desc);
 
@@ -237,8 +239,6 @@ class JsepTransportController : public PayloadTypeSuggester {
   }
 
   bool GetStats(const std::string& mid, TransportStats* stats) const;
-
-  bool initial_offerer() const { return initial_offerer_ && *initial_offerer_; }
 
   void SetActiveResetSrtpParams(bool active_reset_srtp_params);
 
@@ -335,6 +335,15 @@ class JsepTransportController : public PayloadTypeSuggester {
 
   CallbackList<const CandidatePairChangeEvent&>
       signal_ice_candidate_pair_changed_ RTC_GUARDED_BY(network_thread_);
+
+  // Private '_n' implementations of public methods that are always called from
+  // the signaling thread but have a BlockingCall() in order to hop over
+  // to the network thread.
+  RTCError SetLocalDescription_n(bool initial_offerer,
+                                 SdpType type,
+                                 const SessionDescription* local_desc,
+                                 const SessionDescription* remote_desc)
+      RTC_RUN_ON(network_thread_);
 
   // Called from SetLocalDescription and SetRemoteDescription.
   // When `local` is true, local_desc must be valid. Similarly when
@@ -472,7 +481,8 @@ class JsepTransportController : public PayloadTypeSuggester {
   bool OnTransportChanged(const std::string& mid, JsepTransport* transport);
 
   const Environment env_;
-  Thread* const network_thread_ = nullptr;
+  TaskQueueBase* const signaling_thread_;
+  Thread* const network_thread_;
   PortAllocator* const port_allocator_ = nullptr;
   AsyncDnsResolverFactoryInterface* const async_dns_resolver_factory_ = nullptr;
   LocalNetworkAccessPermissionFactoryInterface* const lna_permission_factory_ =
@@ -492,8 +502,6 @@ class JsepTransportController : public PayloadTypeSuggester {
 
   const Config config_;
   bool active_reset_srtp_params_ RTC_GUARDED_BY(network_thread_);
-
-  std::optional<bool> initial_offerer_;
 
   IceConfig ice_config_;
   IceRole ice_role_ = ICEROLE_CONTROLLING;
