@@ -16,6 +16,24 @@
       "message": "In the commit msg I\u0027d say `initialized` rather than `cleared`.\nAlso per `don\u0027t\nupdate the stream params with same information about stream size and\nstride`, what is `same` referring to? Are they set elsewhere?",
       "revId": "2db6d2bf67ac3165b8ce018a44edd73782ed6a79",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f273bb_31aa6c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-19T16:49:05Z",
+      "side": 1,
+      "message": "We already announced stream size here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/linux/wayland/shared_screencast_stream.cc;l\u003d399?q\u003dshared_screencast_stream\u0026ss\u003dchromium\n\nWhich means that at this point in the OnStreamParamChanged() callback the format ( size, stride etc.) is already given. At that point we don\u0027t need to again send it back.",
+      "parentUuid": "884dc553_280ff9ed",
+      "revId": "2db6d2bf67ac3165b8ce018a44edd73782ed6a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
