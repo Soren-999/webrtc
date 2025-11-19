@@ -315,6 +315,9 @@ class JsepTransportController : public PayloadTypeSuggester {
                                   const SessionDescription* remote_desc)
       RTC_RUN_ON(network_thread_);
 
+  bool NeedsIceRestart_n(const std::string& mid) const
+      RTC_RUN_ON(network_thread_);
+
   // Called from SetLocalDescription and SetRemoteDescription.
   // When `local` is true, local_desc must be valid. Similarly when
   // `local` is false, remote_desc must be valid. The description counterpart

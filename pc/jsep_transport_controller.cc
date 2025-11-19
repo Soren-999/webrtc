@@ -244,13 +244,18 @@ void JsepTransportController::SetNeedsIceRestartFlag() {
 
 bool JsepTransportController::NeedsIceRestart(
     const std::string& transport_name) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    return NeedsIceRestart_n(transport_name);
+  });
+}
 
+bool JsepTransportController::NeedsIceRestart_n(
+    const std::string& transport_name) const {
+  RTC_DCHECK_RUN_ON(network_thread_);
   const JsepTransport* transport = GetJsepTransportByName(transport_name);
-  if (!transport) {
-    return false;
-  }
-  return transport->needs_ice_restart();
+  return transport ? transport->needs_ice_restart() : false;
 }
 
 std::optional<SSLRole> JsepTransportController::GetDtlsRole(
