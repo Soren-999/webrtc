@@ -22,6 +22,30 @@
       },
       "revId": "6e5d6e68aeddc1e4665aa4ec8b77f4a1fd2b8b39",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d9b964_d6a5a55a",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-11-19T11:47:32Z",
+      "side": 0,
+      "message": "I don\u0027t think it\u0027s an issue, but I moved it to a member and update it in the UpdatePacketLossRate function.",
+      "parentUuid": "2822e44d_ed02117b",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 74
+      },
+      "revId": "6e5d6e68aeddc1e4665aa4ec8b77f4a1fd2b8b39",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

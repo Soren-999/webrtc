@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab2c07f_f661858b",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-11-19T11:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2914fa24_df377fc4",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 42
+      },
+      "revId": "55ff15398dfcc217bc1e81bf1b674eda310c6682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56c9c641_9c226014",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-11-19T11:37:34Z",
       "side": 1,
       "message": "Is the difference guaranteed to be positive?",
+      "range": {
+        "startLine": 245,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 64
+      },
+      "revId": "55ff15398dfcc217bc1e81bf1b674eda310c6682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb27995f_aaccb7ae",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-11-19T11:47:32Z",
+      "side": 1,
+      "message": "They are uint32 so yes :)",
+      "parentUuid": "56c9c641_9c226014",
       "range": {
         "startLine": 245,
         "startChar": 7,
