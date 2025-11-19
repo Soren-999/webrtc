@@ -39,6 +39,30 @@
       },
       "revId": "132c71cf2113be8280a6705aaae56ec58c3e1f7f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b18023_94285310",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T09:24:03Z",
+      "side": 1,
+      "message": "yes we could get there at some point (and ideally remove BlockingCall()).\nWe also have thread policies that we use to block certain patterns. We can perhaps make those even stricter.",
+      "parentUuid": "e8c5a4bf_02cb9a18",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "132c71cf2113be8280a6705aaae56ec58c3e1f7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
