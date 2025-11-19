@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884dc553_280ff9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-11-19T14:19:53Z",
+      "side": 1,
+      "message": "In the commit msg I\u0027d say `initialized` rather than `cleared`.\nAlso per `don\u0027t\nupdate the stream params with same information about stream size and\nstride`, what is `same` referring to? Are they set elsewhere?",
+      "revId": "2db6d2bf67ac3165b8ce018a44edd73782ed6a79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
