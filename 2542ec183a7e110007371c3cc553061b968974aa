@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84575191_c355a7a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-11-19T14:03:53Z",
+      "side": 1,
+      "message": "LGTM w/ nits",
+      "revId": "2542ec183a7e110007371c3cc553061b968974aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389be19e_adbe4f08",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-11-19T14:03:53Z",
+      "side": 1,
+      "message": "Is the lifetime of `version` guaranteed OK here? This is copying a string_view which does not deep copy the underlying string.\n\nIt seems to me like it\u0027s OK for the use you\u0027re adding but not universally after potential future changes.\n\nMake it inherently safe or document the lifetime requirement on this method\u0027s declaration.",
+      "revId": "2542ec183a7e110007371c3cc553061b968974aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd921e57_e2096e35",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-11-19T14:03:53Z",
+      "side": 1,
+      "message": "Was there a reason for moving this and not using `width` and `height` anymore?",
+      "revId": "2542ec183a7e110007371c3cc553061b968974aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c24c31_b0b5e134",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2025-11-19T14:03:53Z",
+      "side": 1,
+      "message": "Please wrap all the string building in a `if (RTC_LOG_CHECK_LEVEL(LS_INFO))` so we don\u0027t do all the string soup cooking when logging is disabled.",
+      "revId": "2542ec183a7e110007371c3cc553061b968974aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
