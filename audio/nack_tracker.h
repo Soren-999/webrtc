@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "api/field_trials_view.h"
+#include "api/units/time_delta.h"
 #include "modules/include/module_common_types_public.h"
 #include "rtc_base/gtest_prod_util.h"
 
@@ -111,6 +112,10 @@ class NackTracker {
     int default_rtt_ms = 100;
     // Do not nack if the loss rate is above this value.
     double max_loss_rate = 1.0;
+    // If set, the maximum nack delay will be fixed and compared to the latest
+    // received packet instead of using the time to play estimate and the loss
+    // rate.
+    std::optional<TimeDelta> fixed_delay;
   };
 
   struct NackElement {
@@ -170,6 +175,8 @@ class NackTracker {
 
   // Updates the estimated packet lost rate.
   void UpdatePacketLossRate(int packets_lost);
+
+  bool Nack(const NackElement& packet, int64_t round_trip_time_ms);
 
   const Config config_;
 
