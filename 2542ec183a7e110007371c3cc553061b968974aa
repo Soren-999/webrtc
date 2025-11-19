@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc51ff4_dc319ca9",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-19T16:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389be19e_adbe4f08",
+      "revId": "2542ec183a7e110007371c3cc553061b968974aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd921e57_e2096e35",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2efca51_43e58df5",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-19T16:26:55Z",
+      "side": 1,
+      "message": "It\u0027s kind of a part of https://webrtc-review.googlesource.com/c/src/+/425680/. I had these changes combined together before and did a split to submit them separately, but not really perfectly.",
+      "parentUuid": "bd921e57_e2096e35",
+      "revId": "2542ec183a7e110007371c3cc553061b968974aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c24c31_b0b5e134",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-11-19T14:03:53Z",
       "side": 1,
       "message": "Please wrap all the string building in a `if (RTC_LOG_CHECK_LEVEL(LS_INFO))` so we don\u0027t do all the string soup cooking when logging is disabled.",
+      "revId": "2542ec183a7e110007371c3cc553061b968974aa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef7e19c_1488e0d8",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-19T16:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c24c31_b0b5e134",
       "revId": "2542ec183a7e110007371c3cc553061b968974aa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
