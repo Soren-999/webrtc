@@ -144,6 +144,7 @@ ScenarioIceConnectionImpl::ScenarioIceConnectionImpl(
                                                &packet_socket_factory_)),
       jsep_controller_(
           new JsepTransportController(env,
+                                      signaling_thread_,
                                       network_thread_,
                                       port_allocator_.get(),
                                       /*async_resolver_factory*/ nullptr,
@@ -241,6 +242,8 @@ void ScenarioIceConnectionImpl::SetLocalSdp(SdpType type,
   RTC_DCHECK_RUN_ON(signaling_thread_);
   local_description_ = CreateSessionDescription(type, local_sdp);
   auto res = jsep_controller_->SetLocalDescription(
+      (local_description_->GetType() == SdpType::kOffer) ? ICEROLE_CONTROLLING
+                                                         : ICEROLE_CONTROLLED,
       local_description_->GetType(), local_description_->description(),
       remote_description_ ? remote_description_->description() : nullptr);
   RTC_CHECK(res.ok()) << res.message();
