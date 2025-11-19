@@ -16,6 +16,29 @@
       "message": "Let\u0027s land this.",
       "revId": "132c71cf2113be8280a6705aaae56ec58c3e1f7f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c5a4bf_02cb9a18",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-11-19T08:46:41Z",
+      "side": 1,
+      "message": "A thought, perhaps we should invert these to always DISALLOW, and the invoker must instead ALLOW when one is made. No action for this CL though.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "132c71cf2113be8280a6705aaae56ec58c3e1f7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
