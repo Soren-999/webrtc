@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0acccc3_888e4114",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T07:32:22Z",
+      "side": 1,
+      "message": "Comments updated based on the the info in the document",
+      "parentUuid": "71657629_f4d8cad1",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155b1422_c30f2ae8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-18T14:54:07Z",
       "side": 1,
       "message": "On the contrary, when the functions it calls live on the signalling thread, this should be replaced with RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS().",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056c8cab_139ff604",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T07:32:22Z",
+      "side": 1,
+      "message": "Changed to:\n\n  // TODO: bugs.webrtc.org/360058654 - This method makes blocking calls to\n  // the network thread. Once those calls run on the current (signaling) thread\n  // change `RTC_LOG_THREAD_BLOCK_COUNT()` to\n  // `RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS()`.",
+      "parentUuid": "155b1422_c30f2ae8",
       "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "425b3686_7fd2c97f",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T07:32:22Z",
+      "side": 1,
+      "message": "Changed to:\n\n  // TODO: bugs.webrtc.org/360058654 - Currently blocking calls occur in\n  // this context, e.g. 34 blocking calls in the `*.VerifyBestConnection*`\n  // tests in `peerconnection_unittests`.\n  // Once those calls run on the current (signaling) thread, change to\n  // `RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS()`.",
+      "parentUuid": "44ed1fd1_2a4bdb60",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "453f36b3_459a68d9",
@@ -69,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4fe0b25_6e8a2773",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T07:32:22Z",
+      "side": 1,
+      "message": "Changed to:\n\"Make state const where possible while updates related to threading are being done.\"",
+      "parentUuid": "453f36b3_459a68d9",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eb0e475_1875a67b",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-11-18T14:54:07Z",
       "side": 1,
       "message": "It\u0027s a problem for the opposite reason - because PTs are dynamically assigned as a result of negotiation, tests that depend on specific values of the PT are brittle.",
+      "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c0df58_36e367a9",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T07:32:22Z",
+      "side": 1,
+      "message": "Clarified the comment like so:\n\n  // TODO: bugs.webrtc.org/360058654 - The tests can accomplish what they need\n  // by using the same interface as is used in production.\n  // Update the tests instead to supply a valid MediaEngineInterface object\n  // and rather test how CodecVendor works regularly.",
+      "parentUuid": "7eb0e475_1875a67b",
       "revId": "79362603b31dbd04ee46bef60881bee1d566376d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

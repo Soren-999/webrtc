@@ -158,6 +158,24 @@
       "parentUuid": "df3a3744_03adac8f",
       "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27d1cbd_78d91c3c",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T07:32:22Z",
+      "side": 1,
+      "message": "Thanks for pulling that together. To be continued in that doc.",
+      "parentUuid": "2895a5f9_f90c6a52",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
