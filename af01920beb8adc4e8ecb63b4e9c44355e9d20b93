@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "38cc581f_e403e64a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-19T07:37:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "001f6ed0_db21d869",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a8b7593a_d84906ab",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "This is a much more reliable way of measuring performance and guarding against regressions than the `RenegotiateMany*` tests have been. I think we should land this in order to make progress.",
       "parentUuid": "a8b7593a_d84906ab",
+      "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff283de9_fa0d5292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-19T07:37:25Z",
+      "side": 1,
+      "message": "Agreed that this is a much more reliable way of ensuring that this source of performance issues don\u0027t happen. The RenegotiateMany* tests were not suitable for the task; the performance tests should have been, but did not alert.\nAgree with landing them.",
+      "parentUuid": "1c61295d_f6e3cb6f",
       "revId": "af01920beb8adc4e8ecb63b4e9c44355e9d20b93",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
