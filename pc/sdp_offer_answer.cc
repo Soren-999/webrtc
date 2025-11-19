@@ -1830,9 +1830,11 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
     replaced_local_description = std::move(pending_local_description_);
     pending_local_description_ = std::move(desc);
   }
+
   if (!initial_offerer_) {
     initial_offerer_.emplace(type == SdpType::kOffer);
   }
+
   // The session description to apply now must be accessed by
   // `local_description()`.
   RTC_DCHECK(local_description());
@@ -5251,7 +5253,8 @@ RTCError SdpOfferAnswerHandler::PushdownTransportDescription(
     RTC_DCHECK(sdesc);
     const auto* remote = remote_description();
     return transport_controller_s()->SetLocalDescription(
-        type, sdesc->description(), remote ? remote->description() : nullptr);
+        initial_offerer(), type, sdesc->description(),
+        remote ? remote->description() : nullptr);
   } else {
     const SessionDescriptionInterface* sdesc = remote_description();
     RTC_DCHECK(sdesc);
