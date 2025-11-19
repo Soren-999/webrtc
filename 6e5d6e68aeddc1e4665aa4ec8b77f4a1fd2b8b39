@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2822e44d_ed02117b",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-11-19T11:37:34Z",
+      "side": 0,
+      "message": "Note that this calculation is now moved inside the for loop, to be done potentially for every packet in the list, but resulting in the same value every time. I\u0027ll leave it up to you to determine if the performance hit is a concern or not.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 74
+      },
+      "revId": "6e5d6e68aeddc1e4665aa4ec8b77f4a1fd2b8b39",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

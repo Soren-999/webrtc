@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c17c9f_cfd89325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-11-19T11:37:34Z",
+      "side": 1,
+      "message": "LGTM with a few comments and questions.",
+      "revId": "55ff15398dfcc217bc1e81bf1b674eda310c6682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2914fa24_df377fc4",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-11-19T11:37:34Z",
+      "side": 1,
+      "message": "Document somewhere that these two member variables are non-functional when fixed-delay mode is enabled.",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 42
+      },
+      "revId": "55ff15398dfcc217bc1e81bf1b674eda310c6682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c9c641_9c226014",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-11-19T11:37:34Z",
+      "side": 1,
+      "message": "Is the difference guaranteed to be positive?",
+      "range": {
+        "startLine": 245,
+        "startChar": 7,
+        "endLine": 245,
+        "endChar": 64
+      },
+      "revId": "55ff15398dfcc217bc1e81bf1b674eda310c6682",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
