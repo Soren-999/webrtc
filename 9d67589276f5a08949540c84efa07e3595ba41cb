@@ -51,6 +51,24 @@
       ],
       "revId": "9d67589276f5a08949540c84efa07e3595ba41cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239ddaff_b2a41949",
+        "filename": "pc/codec_vendor.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-19T11:35:11Z",
+      "side": 1,
+      "message": "Done. Here\u0027s what remains:\n\n  // Makes sure that modifications and reading data is done on the same thread\n  // and to makessure we consistently make calls to GetNegotiatedCodecsForOffer\n  // and GetNegotiatedCodecsForAnswer in the same calling context.",
+      "parentUuid": "026aa1a2_7e7a262b",
+      "revId": "9d67589276f5a08949540c84efa07e3595ba41cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
