@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'f6f104619201010b75bd41d84695d817edfe1718',
+  'chromium_revision': '7f5df1390104a75b780737d1df33b345ca5b313a',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@8e673e10b19de4777dbd942d69549b95463daaf9',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@7251f785c23e4719a4b745205902fbfbf5b8f590',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@be7981d59c4a9cb7d495ced864c28f26ed3fe2da',
+    'https://chromium.googlesource.com/chromium/src/testing@adf53e7a532df8afe6fca653b175a85b18deedfd',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@1c3a0c21a550a812b4bda95776f58ebcfdd05fda',
+    'https://chromium.googlesource.com/chromium/src/third_party@e38e5fd97c5c536eddf199748ced99979ddc1c22',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@73e8b7ade6fb13c9ea3f6d6e090b1de4c225e408',
+    'https://chromium.googlesource.com/chromium/src/tools@28c978c0610759353fdd5cb2a11fd2cb806c6c8a',
 
   'src/third_party/espresso': {
       'packages': [
@@ -792,7 +792,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/turbine',
-              'version': 'mhp6RDdhmKqxaMshyn1CLWltTovpCNwGS54gUBnSe58C',
+              'version': 'pti7PbW9jlUKUCvkp6VsYpCkhGDXMh_7FWuRpFsSaQoC',
           },
       ],
       'condition': 'checkout_android',
