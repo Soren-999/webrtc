@@ -673,11 +673,6 @@ void ReceiveStatisticsProxy::OnDecodedFrame(
       &content_specific_stats_[content_type];
 
   ++stats_.frames_decoded;
-  if (frame_type == VideoFrameType::kVideoFrameKey) {
-    ++stats_.frame_counts.key_frames;
-  } else {
-    ++stats_.frame_counts.delta_frames;
-  }
   if (qp) {
     if (!stats_.qp_sum) {
       if (stats_.frames_decoded != 1) {
@@ -801,8 +796,10 @@ void ReceiveStatisticsProxy::OnCompleteFrame(bool is_keyframe,
   content_specific_stats->total_media_bytes += size_bytes;
   if (is_keyframe) {
     ++content_specific_stats->frame_counts.key_frames;
+    ++stats_.frame_counts.key_frames;
   } else {
     ++content_specific_stats->frame_counts.delta_frames;
+    ++stats_.frame_counts.delta_frames;
   }
 
   int64_t now_ms = clock_->TimeInMilliseconds();
