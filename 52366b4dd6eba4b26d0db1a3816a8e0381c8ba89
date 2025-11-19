@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0f8b64_e10eb5f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-19T09:41:12Z",
+      "side": 1,
+      "message": "Gemini got the goal totally wrong:\n\nThis patch appears to introduce a logical inconsistency in how frame statistics are collected. Here is a detailed review:\n\n  Summary\n\n  The primary issue with this patch is that it moves the counting of key and delta frames from OnDecodedFrame to OnCompleteFrame. This decouples the frame type count from the decoded frames count, which can lead to inconsistent and misleading statistics. Specifically, if a frame is \"complete\" but subsequently fails to decode, it will be counted as a key/delta frame but\n  not as a decoded frame.\n\n  Critical Issue: Inconsistent Frame Statistics\n\n  The patch relocates the logic for incrementing stats_.frame_counts.key_frames and stats_.frame_counts.delta_frames from the OnDecodedFrame method to the OnCompleteFrame method.\n\n   * Before: frame_counts were incremented only after a frame was successfully decoded. This ensured that stats_.frames_decoded was always equal to stats_.frame_counts.key_frames + stats_.frame_counts.delta_frames.\n   * After: frame_counts are incremented when a frame\u0027s packets have all been received (OnCompleteFrame), which is before the frame is passed to the decoder. The stats_.frames_decoded counter is still incremented later in OnDecodedFrame.\n\n  This creates a race condition and a potential for inconsistency. If a frame is marked as complete but then fails decoding for any reason (e.g., corruption, decoder error), the frame_counts will have been incremented, but frames_decoded will not be. This violates the implicit contract that the total decoded frames should equal the sum of the types of frames decoded.\n  According to the WebRTC spec, statistics like keyFramesDecoded should only account for frames that were successfully decoded.\n\n  Suggestion:\n  The logic for incrementing frame_counts should be moved back into OnDecodedFrame. The frame_type is available in that method, allowing for the correct counter to be incremented only upon successful decoding.",
+      "revId": "52366b4dd6eba4b26d0db1a3816a8e0381c8ba89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
