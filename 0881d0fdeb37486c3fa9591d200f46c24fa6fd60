@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2272287_5eba2f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-20T13:28:36Z",
+      "side": 1,
+      "message": "nice - can we remove the \"third_party/sigslot\" gn dependency as well? lgtm assuming we can bundle that here",
+      "revId": "0881d0fdeb37486c3fa9591d200f46c24fa6fd60",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
