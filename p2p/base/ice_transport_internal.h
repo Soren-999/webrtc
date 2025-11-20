@@ -35,7 +35,6 @@
 #include "rtc_base/callback_list.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/network_constants.h"
-#include "rtc_base/sigslot_trampoline.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 
@@ -420,12 +419,8 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
 
   CallbackList<IceTransportInternal*, const Candidate&>
       candidate_gathered_callbacks_;
-  SignalTrampoline<IceTransportInternal,
-                   &IceTransportInternal::SignalRoleConflict>
-      role_conflict_trampoline_;
-  SignalTrampoline<IceTransportInternal,
-                   &IceTransportInternal::SignalIceTransportStateChanged>
-      ice_transport_state_changed_trampoline_;
+  CallbackList<IceTransportInternal*> role_conflict_callbacks_;
+  CallbackList<IceTransportInternal*> ice_transport_state_changed_callbacks_;
 };
 
 }  //  namespace webrtc
