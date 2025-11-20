@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c9405f_4de6965d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T08:11:46Z",
+      "side": 1,
+      "message": "Still worried....",
+      "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7559e2_c0c1b893",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Is it the sequence that\u0027s covered by the  JsepTransportControllerTest.IceRoleNotRedetermined test?\nIn that case, the role with first offer will be \u0027controlling\u0027 (on the peer that calls SLD) while the second offer will be \u0027controlled\u0027 (on the peer that calls SLD).\n\nAssuming that\u0027s the same sequence, then I made sure that that situation still works the same. Initially I had added an additional parameter to SetLocalDescription and pass the initial_offerer_ variable that\u0027s already in SdpOfferAnswerHandler, but since that required quite a bit of changes to other call sites, I took a closer look at the flow and decided it wasn\u0027t needed and also that the controller doesn\u0027t need such a variable.\n\nIn the above sequence, for the second offer, the ice role will have been set to \u0027controlled\u0027, and that\u0027s the first thing this condition tests. If it has been set to something else than the initialized value, we don\u0027t touch it.",
       "parentUuid": "9e7559e2_c0c1b893",
+      "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2a5ae7_2f8286c1",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T08:11:46Z",
+      "side": 1,
+      "message": "That scenario tests the sequence\n\nreceive offer\nsend answer\nsend offer\n\nwhich is not the one I\u0027m worried about (but using this as a pattern for testing my worry scenario seems easy).\nMy reading of the code is that this will go:\n\ninitialization -\u003e ICEROLE_CONTROLLING\nsend offer -\u003e ICEROLE_CONTROLLING\nreceive answer -\u003e no change, doesn\u0027t get here\nreceive offer -\u003e no change, doesn\u0027t get here\nsend answer -\u003e ICEROLE_CONTROLLED - which is not what the RFC says.\n\nIf the initial value is ICEROLE_UNKNOWN and the IF statement is testing for that, it will behave as expected in the remote reoffer case (never switch after initial O/A), but I don\u0027t think it will behave correctly in the \"ICE restart with role conflcit\" from the RFC.",
+      "parentUuid": "fca8ffa8_e269330f",
       "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
