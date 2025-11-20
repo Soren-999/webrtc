@@ -173,6 +173,10 @@ void SrtpTransport::OnNetworkRouteChanged(
     }
     network_route->packet_overhead += srtp_overhead;
   }
+  RTC_LOG_F(LS_INFO) << "overhead " << network_route->packet_overhead
+                     << " IsSrtpActive())" << IsSrtpActive()
+                     << " send_session_ " << (send_session_ != nullptr)
+                     << " recv_session_ " << (recv_session_ != nullptr);
   SendNetworkRouteChanged(network_route);
 }
 

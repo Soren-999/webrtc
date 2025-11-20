@@ -69,6 +69,7 @@ struct ScreamV2Parameters {
   // Exponentially Weighted Moving Average (EWMA) factor for updating queue
   // delay.
   FieldTrialParameter<double> queue_delay_avg_g;
+  FieldTrialParameter<double> queue_delay_dev_avg_g;
 
   // Determines the length of the base delay history when estimating one way
   // delay (owd)

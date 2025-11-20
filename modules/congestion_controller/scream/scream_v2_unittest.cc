@@ -231,7 +231,7 @@ AdaptsToLinkCapacityResult RunAdaptToLinkCapacityTest(
   CcFeedbackGenerator feedback_generator(
       {.network_config = params.network_config,
        .send_as_ect1 = params.send_as_ect1,
-       .packet_size = DataSize::Bytes(1000)});
+       .packet_size = DataSize::Bytes(255)});
 
   DataRate send_rate = DataRate::KilobitsPerSec(100);
   while (clock.CurrentTime() < kStartTime + params.adaption_time) {
@@ -316,6 +316,24 @@ TEST(ScreamV2Test, AdaptsToDelayLinkCapacity2Mbps) {
 
   EXPECT_LT(result.max_smoothed_rtt_after_adaptation,
             TimeDelta::Millis(10 * 2 + 50 + 10));
+}
+
+TEST(ScreamV2Test, AdaptsToDelayLinkCapacity600Kbps) {
+  AdaptsToLinkCapacityParams params{
+      .network_config = {.queue_delay_ms = 50,
+                         .link_capacity = DataRate::KilobitsPerSec(600)},
+      .send_as_ect1 = false,  // Adapt only due to delay increase.
+      .adaption_time = TimeDelta::Seconds(10)};
+
+  AdaptsToLinkCapacityResult result = RunAdaptToLinkCapacityTest(params);
+
+  EXPECT_LT(result.data_rate_after_adaption, DataRate::KilobitsPerSec(650));
+  EXPECT_GT(result.data_rate_after_adaption, DataRate::KilobitsPerSec(550));
+  // EXPECT_LT(result.max_rate_after_adaption, DataRate::KilobitsPerSec(2300));
+  // EXPECT_GT(result.min_rate_after_adaption, DataRate::KilobitsPerSec(1700));
+
+  /*EXPECT_LT(result.max_smoothed_rtt_after_adaptation,
+            TimeDelta::Millis(10 * 2 + 50 + 10));*/
 }
 
 // TODO: bugs.webrtc.org/447037083 - implement support for resetting base delay

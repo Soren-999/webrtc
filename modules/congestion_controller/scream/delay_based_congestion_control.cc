@@ -16,6 +16,7 @@
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "modules/congestion_controller/scream/scream_v2_parameters.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 
@@ -70,6 +71,11 @@ void DelayBasedCongestionControl::UpdateQueueDelayAverage(
         params_.queue_delay_avg_g.Get() * current_qdelay +
         (1.0 - params_.queue_delay_avg_g.Get()) * queue_delay_avg_;
   }
+  queue_delay_dev_norm_ =
+      params_.queue_delay_dev_avg_g.Get() *
+          (current_qdelay - queue_delay_avg_) / params_.virtual_rtt.Get() +
+      (1.0 - params_.queue_delay_dev_avg_g.Get()) * queue_delay_dev_norm_;
+  RTC_DCHECK(queue_delay_dev_norm_ >= 0.0);
 }
 
 bool DelayBasedCongestionControl::IsQueueDelayDetected() const {
@@ -84,8 +90,7 @@ bool DelayBasedCongestionControl::ShouldReduceReferenceWindow() const {
 
 DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
     DataSize ref_window,
-    double ref_window_mss_ratio,
-    double virtual_alpha_lim) const {
+    double ref_window_mss_ratio) const {
   // `min_delay_based_bwe_`put a lower bound on the reference window.
   DataSize min_allowed_reference_window =
       min_delay_based_bwe_ * last_smoothed_rtt_;
@@ -94,15 +99,21 @@ DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
     return min_allowed_reference_window;
   }
   double l4s_alpha_v = std::clamp(
-      2.0 * virtual_alpha_lim *
+      2.0 *
           (queue_delay_avg_ - params_.queue_delay_target.Get() *
                                   params_.queue_delay_threshold.Get()) /
           (params_.queue_delay_target.Get() *
            params_.queue_delay_threshold.Get()),
       0.0, 1.0);
   double backoff = l4s_alpha_v * params_.queue_delay_threshold.Get();
+  // also limit decrease if RTT is oscillating?
+  // backoff *= std::max(0.1, (TimeDelta::Millis(100) - queue_delay_dev_norm())
+  // /
+  //                           TimeDelta::Millis(100));
+
   backoff /= std::max(1.0, last_smoothed_rtt_ / params_.virtual_rtt);
   backoff *= std::max(0.5, 1.0 - ref_window_mss_ratio);
+  RTC_LOG(LS_INFO) << " rtt based backoff " << backoff;
 
   return std::max(min_allowed_reference_window, (1 - backoff) * ref_window);
 }

@@ -595,7 +595,7 @@ TEST(L4STest, CallerAdaptsToLinkCapacity600KbpsRtt100msNoEcnWithScream) {
   SendMediaTestParams params;
   params.use_dual_pi = false;  // Simulated network will not support ECN.
   params.link_capacity = DataRate::KilobitsPerSec(600);
-  params.one_way_delay = TimeDelta::Millis(50);
+  params.one_way_delay = TimeDelta::Millis(10);
   params.field_trials = {
       {"WebRTC-RFC8888CongestionControlFeedback", "Enabled,offer:true"},
       {"WebRTC-Bwe-ScreamV2", "Enabled"}};

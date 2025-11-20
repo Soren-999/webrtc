@@ -41,6 +41,10 @@ class ScreamV2 {
   // Returns target send rate given feedback.
   DataRate OnTransportPacketsFeedback(const TransportPacketsFeedback& msg);
 
+  DataSize send_window() const { return send_window_; }
+
+  DataRate target_rate() const { return target_rate_; }
+
   // Target for the upper limit of the number of bytes that can be in
   // flight (transmitted but not yet acknowledged)
   DataSize ref_window() const { return ref_window_; }
@@ -84,9 +88,12 @@ class ScreamV2 {
   DataRate min_target_bitrate_ = DataRate::Zero();
   DataRate target_rate_ = DataRate::Zero();
 
-  // Upper limit on the number of bytes that can be in
+  // Upper limit on the number of bytes that should be in
   // flight (transmitted but not yet acknowledged)
   DataSize ref_window_;
+  // Upper limit on the number of bytes that can be in flight without that
+  // pacing stops.
+  DataSize send_window_;
   // Reference window inflection point. I.e, `ref_window_` when congestion was
   // noticed. Increase and decrease of `ref_window_` is scaled down around
   // `ref_window_i_`.

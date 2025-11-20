@@ -121,6 +121,11 @@ NetworkControlUpdate ScreamNetworkController::OnRoundTripTimeUpdate(
 }
 
 NetworkControlUpdate ScreamNetworkController::OnSentPacket(SentPacket msg) {
+  if (scream_->send_window() < msg.data_in_flight) {
+    RTC_LOG(LS_WARNING) << " send window full!!";
+
+    // ??? How to react? Target rate zero? Pacing rate zero?
+  }
   // Scream does not have to know about sent packets.
   return NetworkControlUpdate();
 }
@@ -227,8 +232,8 @@ PacerConfig ScreamNetworkController::CreatePacerConfig(DataRate target_rate) {
       target_rate < max_needed_rate &&
       scream_->l4s_alpha() > kL4sAlphaThreshold) {
     // Do stricter pacing if target rate is lower than what is needed and it
-    // seems like L4S is enabled. Note that once stricter pacing is enabled, it
-    // is not stopped.
+    // seems like L4S is enabled. Note that once stricter pacing is enabled,
+    // it is not stopped.
     current_pacing_window_ =
         std::min(default_pacing_window_, kReducedPacingWindow);
   }
