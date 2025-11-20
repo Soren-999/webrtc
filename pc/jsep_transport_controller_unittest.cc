@@ -294,9 +294,9 @@ class JsepTransportControllerTest : public JsepTransportController::Observer,
         transport_controller_
             ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
             .ok());
+    transport_controller_->MaybeStartGathering();
 
     SendTask(network_thread_.get(), [this] {
-      transport_controller_->MaybeStartGathering();
       auto fake_audio_dtls = static_cast<FakeDtlsTransport*>(
           transport_controller_->GetDtlsTransport(kAudioMid1));
       auto fake_video_dtls = static_cast<FakeDtlsTransport*>(
