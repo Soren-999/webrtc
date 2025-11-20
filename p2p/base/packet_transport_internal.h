@@ -23,10 +23,8 @@
 #include "rtc_base/network/received_packet.h"
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
-#include "rtc_base/sigslot_trampoline.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/system/rtc_export.h"
-#include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
@@ -116,7 +114,6 @@ class RTC_EXPORT PacketTransportInternal {
     sent_packet_trampoline_.Unsubscribe(tag);
   }
   // Signalled when the current network route has changed.
-  sigslot::signal1<std::optional<NetworkRoute>> SignalNetworkRouteChanged;
   void SubscribeNetworkRouteChanged(
       void* tag,
       absl::AnyInvocable<void(std::optional<NetworkRoute>)> callback);
@@ -137,6 +134,7 @@ class RTC_EXPORT PacketTransportInternal {
   SequenceChecker network_checker_{SequenceChecker::kDetached};
 
  private:
+  sigslot::signal1<std::optional<NetworkRoute>> SignalNetworkRouteChanged;
   sigslot::signal2<PacketTransportInternal*, const SentPacketInfo&>
       SignalSentPacket;
 
