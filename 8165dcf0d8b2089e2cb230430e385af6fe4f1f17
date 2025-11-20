@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a52f1a_da0f44c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-20T13:25:14Z",
+      "side": 1,
+      "message": "are any gn or iwyu related updates needed?",
+      "revId": "8165dcf0d8b2089e2cb230430e385af6fe4f1f17",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
