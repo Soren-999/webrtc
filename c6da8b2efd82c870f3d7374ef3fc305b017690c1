@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639eed3d_d4e194b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-20T12:29:59Z",
+      "side": 1,
+      "message": "Yeah, that should come later, but it does require a lot of app-level machinery, eg a JS sample app running on top of Chromium, calling this API, that does the SDP negotiation \u0026 handles RTP/RTCP. Getting there is definitely the aim!",
+      "parentUuid": "de68903b_8a2afda2",
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4483c70_418bf761",
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec2d5e4_0c9f95da",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-20T12:29:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c4483c70_418bf761",
       "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -118,6 +154,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd167f3_2cb6c4c6",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-20T12:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67cd3051_f702e224",
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a14c1068_923a843b",
@@ -159,6 +213,42 @@
           ]
         }
       ],
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78836357_beb2c4d9",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-20T12:29:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a14c1068_923a843b",
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d100d37_1ddbe307",
+        "filename": "pc/datagram_connection_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-20T12:29:59Z",
+      "side": 1,
+      "message": "Fix applied",
+      "parentUuid": "a14c1068_923a843b",
       "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
