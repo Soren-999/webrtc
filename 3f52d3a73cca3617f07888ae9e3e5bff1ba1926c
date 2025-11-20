@@ -86,6 +86,24 @@
       "parentUuid": "fca8ffa8_e269330f",
       "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00b8686_3e95c7b8",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-20T10:01:40Z",
+      "side": 1,
+      "message": "I added a test that should cover that sequence. I also added a comment to SLD that explains how DetermineIceRole() is still one of the steps that ApplyDescription_n() uses to make sure the ice role follows the spec.",
+      "parentUuid": "bb2a5ae7_2f8286c1",
+      "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
