@@ -16,6 +16,24 @@
       "message": "Rarely a bad thing to do, but this is most often done in response to a crash report. Are you sure the bug# is right?",
       "revId": "35fd322a0d064ed71f5757b492084464e2d211e2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80b319f_b3df8476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-11-20T10:16:35Z",
+      "side": 1,
+      "message": "The bug# is the one introducing the PostTask, think it makes sense to add this commit in the same bug",
+      "parentUuid": "540abe34_d7330d1d",
+      "revId": "35fd322a0d064ed71f5757b492084464e2d211e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
