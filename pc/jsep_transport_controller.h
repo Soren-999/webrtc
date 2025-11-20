@@ -258,61 +258,60 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // Must be called on the signaling thread.
   RTCError RollbackTransports();
 
-  // F: void(const std::string&, const std::vector<webrtc::Candidate>&)
-  template <typename F>
-  void SubscribeIceCandidateGathered(F&& callback) {
+  void SubscribeIceCandidateGathered(
+      absl::AnyInvocable<void(const std::string&,
+                              const std::vector<webrtc::Candidate>&)>
+          callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidates_gathered_.AddReceiver(std::forward<F>(callback));
+    signal_ice_candidates_gathered_.AddReceiver(std::move(callback));
   }
 
-  // F: void(webrtc::IceConnectionState)
-  template <typename F>
-  void SubscribeIceConnectionState(F&& callback) {
+  void SubscribeIceConnectionState(
+      absl::AnyInvocable<void(webrtc::IceConnectionState)> callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_connection_state_.AddReceiver(std::forward<F>(callback));
+    signal_ice_connection_state_.AddReceiver(std::move(callback));
   }
 
-  // F: void(PeerConnectionInterface::PeerConnectionState)
-  template <typename F>
-  void SubscribeConnectionState(F&& callback) {
+  void SubscribeConnectionState(
+      absl::AnyInvocable<void(PeerConnectionInterface::PeerConnectionState)>
+          callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_connection_state_.AddReceiver(std::forward<F>(callback));
+    signal_connection_state_.AddReceiver(std::move(callback));
   }
 
-  // F: void(PeerConnectionInterface::IceConnectionState)
-  template <typename F>
-  void SubscribeStandardizedIceConnectionState(F&& callback) {
+  void SubscribeStandardizedIceConnectionState(
+      absl::AnyInvocable<void(PeerConnectionInterface::IceConnectionState)>
+          callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_standardized_ice_connection_state_.AddReceiver(
-        std::forward<F>(callback));
+    signal_standardized_ice_connection_state_.AddReceiver(std::move(callback));
   }
 
-  // F: void(webrtc::IceGatheringState)
-  template <typename F>
-  void SubscribeIceGatheringState(F&& callback) {
+  void SubscribeIceGatheringState(
+      absl::AnyInvocable<void(webrtc::IceGatheringState)> callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_gathering_state_.AddReceiver(std::forward<F>(callback));
+    signal_ice_gathering_state_.AddReceiver(std::move(callback));
   }
 
-  // F: void(const webrtc::IceCandidateErrorEvent&)
-  template <typename F>
-  void SubscribeIceCandidateError(F&& callback) {
+  void SubscribeIceCandidateError(
+      absl::AnyInvocable<void(const webrtc::IceCandidateErrorEvent&)>
+          callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidate_error_.AddReceiver(std::forward<F>(callback));
+    signal_ice_candidate_error_.AddReceiver(std::move(callback));
   }
 
-  // F: void(const std::vector<webrtc::Candidate>&)
-  template <typename F>
-  void SubscribeIceCandidatesRemoved(F&& callback) {
+  void SubscribeIceCandidatesRemoved(
+      absl::AnyInvocable<void(IceTransportInternal*,
+                              const std::vector<webrtc::Candidate>&)>
+          callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidates_removed_.AddReceiver(std::forward<F>(callback));
+    signal_ice_candidates_removed_.AddReceiver(std::move(callback));
   }
 
-  // F: void(const webrtc::CandidatePairChangeEvent&)
-  template <typename F>
-  void SubscribeIceCandidatePairChanged(F&& callback) {
+  void SubscribeIceCandidatePairChanged(
+      absl::AnyInvocable<void(const webrtc::CandidatePairChangeEvent&)>
+          callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidate_pair_changed_.AddReceiver(std::forward<F>(callback));
+    signal_ice_candidate_pair_changed_.AddReceiver(std::move(callback));
   }
 
  private:
