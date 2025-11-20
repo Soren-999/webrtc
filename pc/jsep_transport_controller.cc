@@ -440,11 +440,14 @@ RTCError JsepTransportController::AddRemoteCandidates(
 }
 
 bool JsepTransportController::RemoveRemoteCandidate(const IceCandidate* c) {
-  if (!network_thread_->IsCurrent()) {
-    return network_thread_->BlockingCall(
-        [&] { return RemoveRemoteCandidate(c); });
-  }
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    return RemoveRemoteCandidate_n(c);
+  });
+}
 
+bool JsepTransportController::RemoveRemoteCandidate_n(const IceCandidate* c) {
   RTC_DCHECK_RUN_ON(network_thread_);
   std::string mid = c->sdp_mid();
   if (!VerifyCandidate(c->candidate()).ok() || mid.empty()) {
@@ -491,11 +494,14 @@ void JsepTransportController::SetActiveResetSrtpParams(
 }
 
 RTCError JsepTransportController::RollbackTransports() {
-  if (!network_thread_->IsCurrent()) {
-    return network_thread_->BlockingCall(
-        [this] { return RollbackTransports(); });
-  }
-  RTC_DCHECK_RUN_ON(network_thread_);
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    return RollbackTransports_n();
+  });
+}
+
+RTCError JsepTransportController::RollbackTransports_n() {
   bundles_.Rollback();
   if (!transports_.RollbackTransports()) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INTERNAL_ERROR,
