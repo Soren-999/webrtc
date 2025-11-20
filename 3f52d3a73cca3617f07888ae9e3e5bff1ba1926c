@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa9dfca_f8cd5908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T07:45:05Z",
+      "side": 1,
+      "message": "Looks good, it will ensure that we never get a call from anywhere but the signaling thread.\n\nHowever, I wonder if the ICE role determination is too simplistic - see comment.",
+      "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7559e2_c0c1b893",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T07:45:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is right.\nThe purpose of the initial_offerer_ variable was to make ICE controller state sticky; in particular, the sequence\n\nsend offer\nreceive answer\nreceive offer\nsend answer\n\nshould still end up with the ICE role as \"controlling\" (unless an ICE restart causes a role conflict).\n\nSee https://www.rfc-editor.org/rfc/rfc8445.html#section-6.1.1 - libwebrtc is always a Full implementation, but may talk to Lite implementations.\n\nThe role *seems* to be covered by several unittests in jsep_transport_controller_unittest, but I have a hard time figuring out if this precise scenario is tested.",
+      "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
