@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b30ee7_30a97a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T16:19:15Z",
+      "side": 1,
+      "message": "Not really that hard - a PeerConnection is available in pc/test/integration_test_helpers that allows you to run a connection between two PCs without any call-up to Javascript land.",
+      "parentUuid": "639eed3d_d4e194b4",
+      "revId": "c6da8b2efd82c870f3d7374ef3fc305b017690c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4483c70_418bf761",
