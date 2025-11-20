@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4f19e1_f0ac2b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T10:04:18Z",
+      "side": 1,
+      "message": "Thank you for addressing my worry!",
+      "revId": "cf4996ae8412225af9f9c9bc72f38ecd017bcf6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8e867d_291c5eb7",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T10:04:18Z",
+      "side": 1,
+      "message": "nit: duplicated word",
+      "fixSuggestions": [
+        {
+          "fixId": "72dd45c3_7fb63a8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "    // side takes the controlling role. See \"Section 5.1.1\" below.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cf4996ae8412225af9f9c9bc72f38ecd017bcf6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
