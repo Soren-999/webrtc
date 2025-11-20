@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/str_cat.h"
 #include "api/array_view.h"
 #include "api/crypto/frame_decryptor_interface.h"
@@ -997,7 +998,6 @@ int VideoReceiveStream2::DecodeAndMaybeDispatchEncodedFrame(
         << ", temporal idx: " << frame_ptr->TemporalIndex().value_or(-1)
         << ", id: " << frame_ptr->Id();
   }
-
   if (encoded_frame_output_enabled) {
     std::optional<RecordableEncodedFrame::EncodedResolution> pending_resolution;
     {
@@ -1023,6 +1023,21 @@ int VideoReceiveStream2::DecodeAndMaybeDispatchEncodedFrame(
       buffered_encoded_frames_.clear();
     }
   }
+  if (decode_result == WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE) {
+    // Maybe this one is easier than doing all the plumbing...
+    // But we only get the error, not the reason for the error and
+    // curios minds want to know!
+    // TODO: get the DecoderInfo from the stats proxy (power efficient)
+    // and get the RTP PT too. We might get the keyframe flag too!
+    RTC_LOG(LS_ERROR) << "FIPPO SW FALLBACK IN RECEIVE STREAM "
+                      << frame_ptr->RtpTimestamp() << " " << config_.ToString();
+    // Hack to make it work with SW decoders.
+    callback_probably_not_needed_(
+        {.reason = VideoDecoderFallbackReason::kMaxValue,
+         .rtp_timestamp = frame_ptr->RtpTimestamp(),
+         .decoder_implementation = "probablynotneeded"});
+  }
+
   return decode_result;
 }
 
@@ -1191,6 +1206,19 @@ void VideoReceiveStream2::GenerateKeyFrame() {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
   RequestKeyFrame(env_.clock().CurrentTime());
   keyframe_generation_requested_ = true;
+}
+
+void VideoReceiveStream2::RegisterDecoderFallbackCallback(
+    DecodedImageCallback::DecoderFallbackCallback callback) {
+  // Here or above we need to augment the data in the callback with
+  // SdpVideoFormat (based on payload type?)
+  callback_probably_not_needed_ = std::move(callback);
+  video_receiver_.RegisterDecoderFallbackCallback(
+      [this](const DecoderFallbackArgs& args) {
+        if (callback_probably_not_needed_) {
+          callback_probably_not_needed_(args);
+        }
+      });
 }
 
 void VideoReceiveStream2::UpdateRtxSsrc(uint32_t ssrc) {

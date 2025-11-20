@@ -25,6 +25,7 @@
 #include "api/media_stream_interface.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/media_channel.h"
 
 namespace webrtc {
@@ -80,6 +81,11 @@ class RtpReceiverInternal : public RtpReceiverInterface {
   // otherwise remains constant. Used to generate IDs for stats.
   // The special value zero means that no track is attached.
   virtual int AttachmentId() const = 0;
+
+  virtual void RegisterDecoderFallbackCallback(
+      DecodedImageCallback::DecoderFallbackCallback
+          softwarefallback_callback) = 0;
+  virtual void OnFallbackCallback(const DecoderFallbackArgs& args) = 0;
 
  protected:
   static int GenerateUniqueId();

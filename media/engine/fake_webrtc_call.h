@@ -52,6 +52,7 @@
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_source_interface.h"
 #include "api/video_codecs/video_codec.h"
+#include "api/video_codecs/video_decoder.h"
 #include "call/audio_receive_stream.h"
 #include "call/audio_send_stream.h"
 #include "call/call.h"
@@ -304,6 +305,9 @@ class FakeVideoReceiveStream final : public VideoReceiveStreamInterface {
     return RecordingState();
   }
   void GenerateKeyFrame() override {}
+  void RegisterDecoderFallbackCallback(
+      webrtc::DecodedImageCallback::DecoderFallbackCallback callback) override {
+  }
 
   void SetRtcpMode(RtcpMode mode) override { config_.rtp.rtcp_mode = mode; }
 

@@ -29,6 +29,7 @@
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/video/video_bitrate_allocator_factory.h"
+#include "api/video_codecs/video_decoder.h"
 #include "call/audio_state.h"
 #include "media/base/codec.h"
 #include "media/base/media_channel.h"
@@ -163,7 +164,9 @@ class VideoEngineInterface : public RtpHeaderExtensionQueryInterface {
                        Call* call,
                        const MediaConfig& config,
                        const VideoOptions& options,
-                       const CryptoOptions& crypto_options) = 0;
+                       const webrtc::CryptoOptions& crypto_options,
+                       webrtc::DecodedImageCallback::DecoderFallbackCallback
+                           softwarefallback_callback) = 0;
 
   // Legacy: Retrieve list of supported codecs.
   // + protection codecs, and assigns PT numbers that may have to be

@@ -28,6 +28,7 @@
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/transport/rtp/rtp_source.h"
+#include "api/video_codecs/video_decoder.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -130,6 +131,9 @@ class RTC_EXPORT RtpReceiverInterface : public RefCountInterface,
   // TODO: bugs.webrtc.org/15929 - Make pure virtual.
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
+
+  virtual void RegisterDecoderFallbackCallback(
+      DecodedImageCallback::DecoderFallbackCallback callback) = 0;
 
  protected:
   ~RtpReceiverInterface() override = default;

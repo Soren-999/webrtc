@@ -569,6 +569,7 @@ rtc_source_set("rtp_receiver_proxy") {
     "../api:scoped_refptr",
     "../api/crypto:frame_decryptor_interface",
     "../api/transport/rtp:rtp_source",
+    "../api/video_codecs:video_codecs_api",
   ]
 }
 
@@ -1675,6 +1676,7 @@ rtc_library("rtp_transceiver") {
     "../api/task_queue:pending_task_safety_flag",
     "../api/video:video_bitrate_allocator_factory",
     "../api/video_codecs:scalability_mode",
+    "../api/video_codecs:video_codecs_api",
     "../media:codec",
     "../media:media_channel",
     "../media:media_engine",
@@ -1764,6 +1766,7 @@ rtc_library("rtp_receiver") {
     "../api:libjingle_peerconnection_api",
     "../api:media_stream_interface",
     "../api:scoped_refptr",
+    "../api/video_codecs:video_codecs_api",
     "../media:media_channel",
     "../rtc_base:threading",
   ]
@@ -1792,6 +1795,7 @@ rtc_library("audio_rtp_receiver") {
     "../api/crypto:frame_decryptor_interface",
     "../api/task_queue:pending_task_safety_flag",
     "../api/transport/rtp:rtp_source",
+    "../api/video_codecs:video_codecs_api",
     "../media:media_channel",
     "../rtc_base:checks",
     "../rtc_base:macromagic",
@@ -1824,12 +1828,14 @@ rtc_library("video_rtp_receiver") {
     "../api/transport/rtp:rtp_source",
     "../api/video:recordable_encoded_frame",
     "../api/video:video_frame",
+    "../api/video_codecs:video_codecs_api",
     "../media:media_channel",
     "../rtc_base:checks",
     "../rtc_base:logging",
     "../rtc_base:macromagic",
     "../rtc_base:threading",
     "../rtc_base/system:no_unique_address",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
   ]
 }
 

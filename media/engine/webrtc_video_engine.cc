@@ -58,6 +58,7 @@
 #include "api/video_codecs/scalability_mode.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_codec.h"
+#include "api/video_codecs/video_decoder.h"
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder.h"
 #include "api/video_codecs/video_encoder_factory.h"
@@ -836,13 +837,16 @@ WebRtcVideoEngine::CreateSendChannel(
       video_bitrate_allocator_factory);
 }
 std::unique_ptr<VideoMediaReceiveChannelInterface>
-WebRtcVideoEngine::CreateReceiveChannel(const Environment& env,
-                                        Call* call,
-                                        const MediaConfig& config,
-                                        const VideoOptions& options,
-                                        const CryptoOptions& crypto_options) {
+WebRtcVideoEngine::CreateReceiveChannel(
+    const Environment& env,
+    Call* call,
+    const MediaConfig& config,
+    const VideoOptions& options,
+    const CryptoOptions& crypto_options,
+    DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback) {
   return std::make_unique<WebRtcVideoReceiveChannel>(
-      env, call, config, options, crypto_options, decoder_factory_.get());
+      env, call, config, options, crypto_options, decoder_factory_.get(),
+      std::move(softwarefallback_callback));
 }
 
 std::vector<Codec> WebRtcVideoEngine::LegacySendCodecs(bool include_rtx) const {
@@ -859,10 +863,10 @@ std::vector<Codec> WebRtcVideoEngine::LegacyRecvCodecs(bool include_rtx) const {
 
 std::vector<RtpHeaderExtensionCapability>
 WebRtcVideoEngine::GetRtpHeaderExtensions(
-    const webrtc::FieldTrialsView* field_trials) const {
+    const FieldTrialsView* field_trials) const {
   // Use field trials from PeerConnection `field_trials` or from
   // PeerConnectionFactory `trials_`.
-  const webrtc::FieldTrialsView& trials =
+  const FieldTrialsView& trials =
       (field_trials != nullptr ? *field_trials : trials_);
 
   std::vector<RtpHeaderExtensionCapability> result;
@@ -2769,7 +2773,8 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveChannel(
     const MediaConfig& config,
     const VideoOptions& options,
     const CryptoOptions& crypto_options,
-    VideoDecoderFactory* decoder_factory)
+    VideoDecoderFactory* decoder_factory,
+    DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback)
     : MediaChannelUtil(call->network_thread(), config.enable_dscp),
       env_(env),
       worker_thread_(call->worker_thread()),
@@ -2783,7 +2788,8 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveChannel(
       discard_unknown_ssrc_packets_(env_.field_trials().IsEnabled(
           "WebRTC-Video-DiscardPacketsWithUnknownSsrc")),
       crypto_options_(crypto_options),
-      receive_buffer_size_(ParseReceiveBufferSize(env_.field_trials())) {
+      receive_buffer_size_(ParseReceiveBufferSize(env_.field_trials())),
+      softwarefallback_callback_(std::move(softwarefallback_callback)) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   rtcp_receiver_report_ssrc_ = kDefaultRtcpReceiverReportSsrc;
   // Crash if MapCodecs fails.
@@ -3055,7 +3061,7 @@ bool WebRtcVideoReceiveChannel::AddRecvStream(const StreamParams& sp,
 
   auto receive_stream = new WebRtcVideoReceiveStream(
       env_, call_, sp, std::move(config), default_stream, recv_codecs_,
-      flexfec_config);
+      flexfec_config, std::move(softwarefallback_callback_));
   if (receiving_) {
     receive_stream->StartReceiveStream();
   }
@@ -3438,7 +3444,8 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::WebRtcVideoReceiveStream(
     VideoReceiveStreamInterface::Config config,
     bool default_stream,
     const std::vector<VideoCodecSettings>& recv_codecs,
-    const FlexfecReceiveStream::Config& flexfec_config)
+    const FlexfecReceiveStream::Config& flexfec_config,
+    DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback)
     : env_(env),
       call_(call),
       stream_params_(sp),
@@ -3450,7 +3457,8 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::WebRtcVideoReceiveStream(
       sink_(nullptr),
       first_frame_timestamp_(-1),
       estimated_remote_start_ntp_time_ms_(0),
-      receiving_(false) {
+      receiving_(false),
+      softwarefallback_callback_(std::move(softwarefallback_callback)) {
   RTC_DCHECK(config_.decoder_factory);
   RTC_DCHECK(config_.decoders.empty())
       << "Decoder info is supplied via `recv_codecs`";
@@ -3681,7 +3689,6 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::
     call_->DestroyFlexfecReceiveStream(flexfec_stream_);
     flexfec_stream_ = nullptr;
   }
-
   CreateReceiveStream();
 
   if (base_minimum_playout_delay_ms) {
@@ -3709,6 +3716,8 @@ void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::
   config.rtp.protected_by_flexfec = (flexfec_stream_ != nullptr);
   config.rtp.packet_sink_ = flexfec_stream_;
   stream_ = call_->CreateVideoReceiveStream(std::move(config));
+  stream_->RegisterDecoderFallbackCallback(
+      std::move(softwarefallback_callback_));
 }
 
 void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::StartReceiveStream() {

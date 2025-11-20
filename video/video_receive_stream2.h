@@ -39,6 +39,7 @@
 #include "api/video/video_content_type.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
+#include "api/video_codecs/video_decoder.h"
 #include "call/call.h"
 #include "call/rtp_packet_sink_interface.h"
 #include "call/syncable.h"
@@ -209,6 +210,8 @@ class VideoReceiveStream2
   RecordingState SetAndGetRecordingState(RecordingState state,
                                          bool generate_key_frame) override;
   void GenerateKeyFrame() override;
+  void RegisterDecoderFallbackCallback(
+      DecodedImageCallback::DecoderFallbackCallback callback) override;
 
   void UpdateRtxSsrc(uint32_t ssrc) override;
 
@@ -380,6 +383,9 @@ class VideoReceiveStream2
   std::unique_ptr<TaskQueueBase, TaskQueueDeleter> decode_queue_;
 
   std::optional<uint32_t> last_decoded_rtp_timestamp_;
+
+  // Hack to make it work with SW decoders.
+  DecodedImageCallback::DecoderFallbackCallback callback_probably_not_needed_;
 };
 
 }  // namespace internal

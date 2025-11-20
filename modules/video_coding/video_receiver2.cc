@@ -10,7 +10,6 @@
 
 #include "modules/video_coding/video_receiver2.h"
 
-#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <utility>
@@ -25,6 +24,7 @@
 #include "modules/video_coding/include/video_coding_defines.h"
 #include "modules/video_coding/timing/timing.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/trace_event.h"
 #include "system_wrappers/include/clock.h"
 
@@ -89,6 +89,20 @@ int32_t VideoReceiver2::Decode(const EncodedFrame* frame) {
     return VCM_NO_CODEC_REGISTERED;
   }
   return decoder->Decode(*frame, clock_->CurrentTime());
+}
+
+void VideoReceiver2::RegisterDecoderFallbackCallback(
+    DecodedImageCallback::DecoderFallbackCallback callback) {
+  softwarefallback_callback_ = std::move(callback);
+}
+
+void VideoReceiver2::OnFallback(const DecoderFallbackArgs& args) {
+  if (softwarefallback_callback_) {
+    RTC_LOG(LS_ERROR) << "FIPPO callback set";
+    softwarefallback_callback_(args);
+  } else {
+    RTC_LOG(LS_ERROR) << "FIPPO callback not set";
+  }
 }
 
 // Register possible receive codecs, can be called multiple times.

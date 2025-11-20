@@ -29,6 +29,7 @@
 #include "api/transport/rtp/rtp_source.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/media_channel.h"
 #include "pc/jitter_buffer_delay.h"
 #include "pc/media_stream_track_proxy.h"
@@ -108,6 +109,9 @@ class VideoRtpReceiver : public RtpReceiverInternal {
   // SetupUnsignaledMediaChannel.
   void SetupMediaChannel(std::optional<uint32_t> ssrc,
                          MediaReceiveChannelInterface* media_channel);
+  void RegisterDecoderFallbackCallback(
+      DecodedImageCallback::DecoderFallbackCallback callback) override;
+  void OnFallbackCallback(const DecoderFallbackArgs& args) override;
 
  private:
   void RestartMediaChannel(std::optional<uint32_t> ssrc)
@@ -171,6 +175,8 @@ class VideoRtpReceiver : public RtpReceiverInternal {
   // or switched.
   bool saved_generate_keyframe_ RTC_GUARDED_BY(worker_thread_) = false;
   bool saved_encoded_sink_enabled_ RTC_GUARDED_BY(worker_thread_) = false;
+
+  DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback_;
 };
 
 }  // namespace webrtc

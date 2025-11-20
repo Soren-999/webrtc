@@ -49,6 +49,7 @@
 #include "api/video/video_source_interface.h"
 #include "api/video/video_stream_encoder_settings.h"
 #include "api/video_codecs/sdp_video_format.h"
+#include "api/video_codecs/video_decoder.h"
 #include "api/video_codecs/video_encoder_factory.h"
 #include "call/call.h"
 #include "call/flexfec_receive_stream.h"
@@ -114,7 +115,9 @@ class WebRtcVideoEngine : public VideoEngineInterface {
       Call* call,
       const MediaConfig& config,
       const VideoOptions& options,
-      const CryptoOptions& crypto_options) override;
+      const CryptoOptions& crypto_options,
+      DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback)
+      override;
 
   // TODO: https://issues.webrtc.org/360058654 - remove Legacy functions.
   std::vector<Codec> LegacySendCodecs() const override {
@@ -129,7 +132,7 @@ class WebRtcVideoEngine : public VideoEngineInterface {
   std::vector<RtpHeaderExtensionCapability> GetRtpHeaderExtensions(
       /* optional field trials from PeerConnection that override those from
          PeerConnectionFactory */
-      const webrtc::FieldTrialsView* field_trials) const override;
+      const FieldTrialsView* field_trials) const override;
 
  private:
   const std::unique_ptr<VideoDecoderFactory> decoder_factory_;
@@ -543,12 +546,14 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
 class WebRtcVideoReceiveChannel : public MediaChannelUtil,
                                   public VideoMediaReceiveChannelInterface {
  public:
-  WebRtcVideoReceiveChannel(const Environment& env,
-                            Call* call,
-                            const MediaConfig& config,
-                            const VideoOptions& options,
-                            const CryptoOptions& crypto_options,
-                            VideoDecoderFactory* decoder_factory);
+  WebRtcVideoReceiveChannel(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& config,
+      const VideoOptions& options,
+      const CryptoOptions& crypto_options,
+      VideoDecoderFactory* decoder_factory,
+      DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback);
   ~WebRtcVideoReceiveChannel() override;
 
  public:
@@ -655,14 +660,15 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   // reconstruct the underlying VideoReceiveStreamInterface.
   class WebRtcVideoReceiveStream : public VideoSinkInterface<VideoFrame> {
    public:
-    WebRtcVideoReceiveStream(
-        const Environment& env,
-        Call* call,
-        const StreamParams& sp,
-        VideoReceiveStreamInterface::Config config,
-        bool default_stream,
-        const std::vector<VideoCodecSettings>& recv_codecs,
-        const FlexfecReceiveStream::Config& flexfec_config);
+    WebRtcVideoReceiveStream(const Environment& env,
+                             Call* call,
+                             const StreamParams& sp,
+                             VideoReceiveStreamInterface::Config config,
+                             bool default_stream,
+                             const std::vector<VideoCodecSettings>& recv_codecs,
+                             const FlexfecReceiveStream::Config& flexfec_config,
+                             DecodedImageCallback::DecoderFallbackCallback
+                                 softwarefallback_callback);
     ~WebRtcVideoReceiveStream();
 
     VideoReceiveStreamInterface& stream();
@@ -747,6 +753,8 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
 
     RTC_NO_UNIQUE_ADDRESS SequenceChecker thread_checker_;
     bool receiving_ RTC_GUARDED_BY(&thread_checker_);
+
+    DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback_;
   };
   bool GetChangedReceiverParameters(const VideoReceiverParameters& params,
                                     ChangedReceiverParameters* changed_params)
@@ -852,6 +860,8 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
       ssrc_list_changed_callback_;
 
   const int receive_buffer_size_;
+
+  DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback_;
 };
 
 // Keeping the old name "WebRtcVideoChannel" around because some external

@@ -17,6 +17,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/dtls_transport_interface.h"
 #include "api/frame_transformer_interface.h"
@@ -30,6 +31,7 @@
 #include "api/video/recordable_encoded_frame.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_sink_interface.h"
+#include "api/video_codecs/video_decoder.h"
 #include "media/base/media_channel.h"
 #include "pc/media_stream_track_proxy.h"
 #include "pc/video_rtp_track_source.h"
@@ -400,6 +402,17 @@ void VideoRtpReceiver::SetEncodedSinkEnabled(bool enable) {
         });
   } else {
     media_channel_->ClearRecordableEncodedFrameCallback(ssrc);
+  }
+}
+
+void VideoRtpReceiver::RegisterDecoderFallbackCallback(
+    DecodedImageCallback::DecoderFallbackCallback softwarefallback_callback) {
+  softwarefallback_callback_ = std::move(softwarefallback_callback);
+}
+
+void VideoRtpReceiver::OnFallbackCallback(const DecoderFallbackArgs& args) {
+  if (softwarefallback_callback_) {
+    softwarefallback_callback_(args);
   }
 }
 

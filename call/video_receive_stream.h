@@ -35,6 +35,7 @@
 #include "api/video/video_sink_interface.h"
 #include "api/video/video_timing.h"
 #include "api/video_codecs/sdp_video_format.h"
+#include "api/video_codecs/video_decoder.h"
 #include "call/receive_stream.h"
 #include "call/rtp_config.h"
 #include "common_video/frame_counts.h"
@@ -320,6 +321,10 @@ class VideoReceiveStreamInterface : public MediaReceiveStreamInterface {
 
   // Cause eventual generation of a key frame from the sender.
   virtual void GenerateKeyFrame() = 0;
+
+  // TODO: make pure virtual
+  virtual void RegisterDecoderFallbackCallback(
+      DecodedImageCallback::DecoderFallbackCallback callback) = 0;
 
   // Sets or clears a flexfec RTP sink. This affects `rtp.packet_sink_` and
   // `rtp.protected_by_flexfec` parts of the configuration. Must be called on
