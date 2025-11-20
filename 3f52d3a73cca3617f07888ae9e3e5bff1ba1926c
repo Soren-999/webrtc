@@ -33,6 +33,24 @@
       "message": "I\u0027m not sure this is right.\nThe purpose of the initial_offerer_ variable was to make ICE controller state sticky; in particular, the sequence\n\nsend offer\nreceive answer\nreceive offer\nsend answer\n\nshould still end up with the ICE role as \"controlling\" (unless an ICE restart causes a role conflict).\n\nSee https://www.rfc-editor.org/rfc/rfc8445.html#section-6.1.1 - libwebrtc is always a Full implementation, but may talk to Lite implementations.\n\nThe role *seems* to be covered by several unittests in jsep_transport_controller_unittest, but I have a hard time figuring out if this precise scenario is tested.",
       "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca8ffa8_e269330f",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-20T07:56:46Z",
+      "side": 1,
+      "message": "Is it the sequence that\u0027s covered by the  JsepTransportControllerTest.IceRoleNotRedetermined test?\nIn that case, the role with first offer will be \u0027controlling\u0027 (on the peer that calls SLD) while the second offer will be \u0027controlled\u0027 (on the peer that calls SLD).\n\nAssuming that\u0027s the same sequence, then I made sure that that situation still works the same. Initially I had added an additional parameter to SetLocalDescription and pass the initial_offerer_ variable that\u0027s already in SdpOfferAnswerHandler, but since that required quite a bit of changes to other call sites, I took a closer look at the flow and decided it wasn\u0027t needed and also that the controller doesn\u0027t need such a variable.\n\nIn the above sequence, for the second offer, the ice role will have been set to \u0027controlled\u0027, and that\u0027s the first thing this condition tests. If it has been set to something else than the initialized value, we don\u0027t touch it.",
+      "parentUuid": "9e7559e2_c0c1b893",
+      "revId": "3f52d3a73cca3617f07888ae9e3e5bff1ba1926c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
