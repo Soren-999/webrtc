@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '013ae87e2a42b041bda654a94ab2f5c218cf6499',
+  'chromium_revision': 'b4bafc0577a49b0c019161aad432451f33f18fba',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@2badee6987646d48d95e9db90caf8a91cc2719bd',
+    'https://chromium.googlesource.com/chromium/src/build@fcfab0c8243b49a51aac1d79fa88d430f05d3978',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@1f926da26a473213dc505e025763eb78dc0388cd',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -84,7 +84,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@76e65d526dfce7b6244e9d5bd4b509741dce9678',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@218c3fcf42169f4b54c69b16505f2d11285f254c',
+    'https://chromium.googlesource.com/chromium/src/third_party@580408389f0a7d9e7a60095cf457c45460d90947',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@ad795e87acedd9cebd4753c819bed7b647ce3f6b',
+    'https://chromium.googlesource.com/chromium/src/tools@eb488671066c3b26479ac06d681376063e0f15c1',
 
   'src/third_party/espresso': {
       'packages': [
