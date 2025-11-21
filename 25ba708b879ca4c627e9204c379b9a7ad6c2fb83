@@ -16,6 +16,23 @@
       "message": "Since this file was added in https://webrtc-review.googlesource.com/c/src/+/397760, adding the same reviewer set as that CL.",
       "revId": "25ba708b879ca4c627e9204c379b9a7ad6c2fb83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049d7da7_9f7cd61b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7529
+      },
+      "writtenOn": "2025-11-21T18:39:46Z",
+      "side": 1,
+      "message": "Requesting a second +1 before committing (whenever is convenient)",
+      "revId": "25ba708b879ca4c627e9204c379b9a7ad6c2fb83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
