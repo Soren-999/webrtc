@@ -16,6 +16,101 @@
       "message": "are any gn or iwyu related updates needed?",
       "revId": "8165dcf0d8b2089e2cb230430e385af6fe4f1f17",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abb0b6d_04c6d149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T07:56:56Z",
+      "side": 1,
+      "message": "this is probably the problem",
+      "revId": "8165dcf0d8b2089e2cb230430e385af6fe4f1f17",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2aafb03_d6bcca09",
+        "filename": "p2p/base/ice_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T07:56:56Z",
+      "side": 1,
+      "message": "these need to be updated as well to use the new variables",
+      "range": {
+        "startLine": 355,
+        "startChar": 23,
+        "endLine": 355,
+        "endChar": 32
+      },
+      "revId": "8165dcf0d8b2089e2cb230430e385af6fe4f1f17",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe90456_6fa15d8e",
+        "filename": "p2p/base/ice_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T07:56:56Z",
+      "side": 1,
+      "message": "these need to be updated as well to use the new variables",
+      "fixSuggestions": [
+        {
+          "fixId": "ad9f8625_82faaafb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/ice_transport_internal.h",
+              "range": {
+                "startLine": 355,
+                "startChar": 0,
+                "endLine": 356,
+                "endChar": 0
+              },
+              "replacement": "    role_conflict_callbacks_.Send(transport);\n"
+            },
+            {
+              "path": "p2p/base/ice_transport_internal.h",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": "    ice_transport_state_changed_callbacks_.Send(transport);\n"
+            },
+            {
+              "path": "p2p/base/ice_transport_internal.h",
+              "range": {
+                "startLine": 417,
+                "startChar": 0,
+                "endLine": 419,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8165dcf0d8b2089e2cb230430e385af6fe4f1f17",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
