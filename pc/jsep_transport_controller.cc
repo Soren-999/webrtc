@@ -1314,8 +1314,10 @@ void JsepTransportController::OnTransportCandidateGathered_n(
     return;
   }
 
-  signal_ice_candidates_gathered_.Send(transport->transport_name(),
-                                       std::vector<Candidate>{candidate});
+  if (config_.signal_ice_candidates_gathered) {
+    config_.signal_ice_candidates_gathered(transport->transport_name(),
+                                           std::vector<Candidate>{candidate});
+  }
 }
 
 void JsepTransportController::OnTransportCandidateError_n(
@@ -1405,7 +1407,9 @@ void JsepTransportController::UpdateAggregateStates_n() {
   if (ice_connection_state_ != new_connection_state) {
     ice_connection_state_ = new_connection_state;
 
-    signal_ice_connection_state_.Send(new_connection_state);
+    if (config_.signal_ice_connection_state) {
+      config_.signal_ice_connection_state(new_connection_state);
+    }
   }
 
   // Compute the current RTCIceConnectionState as described in
