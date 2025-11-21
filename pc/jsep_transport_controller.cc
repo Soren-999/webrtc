@@ -1314,8 +1314,10 @@ void JsepTransportController::OnTransportCandidateGathered_n(
     return;
   }
 
-  signal_ice_candidates_gathered_.Send(transport->transport_name(),
-                                       std::vector<Candidate>{candidate});
+  if (config_.signal_ice_candidates_gathered) {
+    config_.signal_ice_candidates_gathered(transport->transport_name(),
+                                           std::vector<Candidate>{candidate});
+  }
 }
 
 void JsepTransportController::OnTransportCandidateError_n(
