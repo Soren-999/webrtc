@@ -16,6 +16,24 @@
       "message": "this means that a remote answer which has sctp_init even though the offer does not have one will be silently ignored. Which seems ok for everything but metrics (in the next CL).\n\nWe could check for this condition above and return an error.",
       "revId": "25759aaed4994ec8ff4f032d65e3b044f299f058",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49870f83_95b26934",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-21T11:56:16Z",
+      "side": 1,
+      "message": "Ignoring seems appropriate here, on the general principle of \"people who implement or use stuff we\u0027re not using shouldn\u0027t notice anything\".",
+      "parentUuid": "084d5a95_a8b9f3fe",
+      "revId": "25759aaed4994ec8ff4f032d65e3b044f299f058",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
