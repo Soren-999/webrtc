@@ -1028,7 +1028,6 @@ rtc_library("threading") {
     "synchronization:mutex",
     "system:no_unique_address",
     "system:rtc_export",
-    "third_party/sigslot",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/cleanup",
@@ -1451,7 +1450,6 @@ if (rtc_include_tests) {
       ":socket",
       "../test:create_test_environment",
       "../test:test_support",
-      "third_party/sigslot",
     ]
   }
 }
@@ -1774,7 +1772,6 @@ rtc_library("testclient") {
     "../test:wait_until",
     "network:received_packet",
     "synchronization:mutex",
-    "third_party/sigslot",
   ]
 }
 

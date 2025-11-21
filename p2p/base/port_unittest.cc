@@ -278,7 +278,7 @@ static void SendPingAndReceiveResponse(Connection* lconn,
       ReceivedIpPacket(rport->last_stun_buf(), SocketAddress(), std::nullopt));
 }
 
-class TestChannel : public sigslot::has_slots<> {
+class TestChannel {
  public:
   // Takes ownership of `p1` (but not `p2`).
   explicit TestChannel(std::unique_ptr<Port> p1) : port_(std::move(p1)) {
@@ -293,7 +293,7 @@ class TestChannel : public sigslot::has_slots<> {
         [this](PortInterface* port) { OnSrcPortDestroyed(port); });
   }
 
-  ~TestChannel() override { Stop(); }
+  ~TestChannel() { Stop(); }
 
   int complete_count() { return complete_count_; }
   Connection* conn() { return conn_; }
