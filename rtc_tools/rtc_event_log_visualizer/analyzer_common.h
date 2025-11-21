@@ -58,7 +58,7 @@ class AnalyzerConfig {
   // The generated data points will be `step_.ms()` milliseconds apart.
   // Only events occurring at most `window_duration_.ms()` milliseconds before
   // the current data point will be part of the average.
-  TimeDelta window_duration_ = TimeDelta::Millis(250);
+  TimeDelta window_duration_ = TimeDelta::Millis(50);
   TimeDelta step_ = TimeDelta::Millis(10);
 
   // First and last events of the log.

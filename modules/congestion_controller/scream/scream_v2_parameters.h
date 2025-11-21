@@ -64,11 +64,11 @@ struct ScreamV2Parameters {
 
   // Excessive data in flight correction
   FieldTrialParameter<double> data_in_flight_limit;
-  FieldTrialParameter<double> max_data_in_flight_limit_compensation;
 
   // Exponentially Weighted Moving Average (EWMA) factor for updating queue
   // delay.
   FieldTrialParameter<double> queue_delay_avg_g;
+  FieldTrialParameter<double> queue_delay_dev_avg_g;
 
   // Determines the length of the base delay history when estimating one way
   // delay (owd)
@@ -88,13 +88,6 @@ struct ScreamV2Parameters {
   // Reference window should be reduced if average queue delay is above
   // `queue_delay_target`* `queue_delay_threshold`
   FieldTrialParameter<double> queue_delay_threshold;
-
-  // Use all packets when calculating `queue_delay_average`. This is per default
-  // true. This is in contrast with
-  // https://datatracker.ietf.org/doc/draft-johansson-ccwg-rfc8298bis-screamv2/
-  // that specifies that only the last packet reported in a feedback packet
-  // received every min(virtual_rtt, smoothed rtt) is used.
-  FieldTrialParameter<bool> use_all_packets_when_calculating_queue_delay;
 
   // Padding is periodically used in order to increase target rate even if a
   // stream does not produce a high enough rate.
