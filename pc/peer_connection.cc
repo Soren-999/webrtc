@@ -706,18 +706,28 @@ PeerConnection::~PeerConnection() {
   }
 
   // port_allocator_ and transport_controller_ live on the network thread and
-  // should be destroyed there.
-  transport_controller_copy_ = nullptr;
-  network_thread()->BlockingCall([this] {
-    RTC_DCHECK_RUN_ON(network_thread());
-    TeardownDataChannelTransport_n(RTCError::OK());
-    transport_controller_.reset();
-    port_allocator_.reset();
-    if (network_thread_safety_)
-      network_thread_safety_->SetNotAlive();
-  });
-  sctp_mid_s_.reset();
-  SetSctpTransportName("");
+  // should be destroyed there. Note that this likely has already been done via
+  // a call to Close();
+  // TODO(tommi): Move this into a separate function that's called from here and
+  // from Close().
+  if (transport_controller_copy_) {
+    transport_controller_copy_ = nullptr;
+    network_thread()->BlockingCall([this] {
+      RTC_DCHECK_RUN_ON(network_thread());
+      if (!network_thread_safety_->alive()) {
+        return;  // Step already done.
+      }
+      TeardownDataChannelTransport_n(RTCError::OK());
+      transport_controller_.reset();
+      port_allocator_.reset();
+      if (network_thread_safety_)
+        network_thread_safety_->SetNotAlive();
+    });
+    sctp_mid_s_.reset();
+    SetSctpTransportName("");
+  } else {
+    RTC_DCHECK(!sctp_mid_s_.has_value()) << "Should already be reset.";
+  }
 
   // call_ must be destroyed on the worker thread.
   worker_thread()->BlockingCall([this] {
@@ -1927,11 +1937,13 @@ void PeerConnection::Close() {
     rtp_manager_->Close();
   }
 
+  transport_controller_copy_ = nullptr;
   network_thread()->BlockingCall([this] {
     RTC_DCHECK_RUN_ON(network_thread());
     TeardownDataChannelTransport_n({});
     transport_controller_.reset();
     port_allocator_->DiscardCandidatePool();
+    port_allocator_.reset();  // TODO(tommi): Check if this is safe.
     if (network_thread_safety_) {
       network_thread_safety_->SetNotAlive();
     }

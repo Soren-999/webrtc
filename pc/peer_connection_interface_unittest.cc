@@ -2326,6 +2326,8 @@ TEST_P(PeerConnectionInterfaceTest, PooledSessionsDiscardedAfterClose) {
   pc_->Close();
 
   // Expect no pooled sessions to be left.
+  // TODO(tommi): This is a dangling pointer. `port_allocator_` will be deleted
+  // by this time.
   const PortAllocatorSession* session = port_allocator_->GetPooledSession();
   EXPECT_EQ(nullptr, session);
 }
