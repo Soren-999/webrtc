@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214f278b_251ac5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T16:00:33Z",
+      "side": 1,
+      "message": "To explain the background to this, consider this code that essentially does the same thing but there\u0027s a subtle difference:\n\nPeerConnection destructor:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/peer_connection.cc;l\u003d1933?q\u003dpeer_connection.cc\u0026ss\u003dchromium\n\nPeerConnection::Close()\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/peer_connection.cc;drc\u003d09d2d1482fa52afd3fe2ece2784aababd599e2b4;l\u003d710\n\nThis is essentially copy/paste of the same network thread teardown, but today both blocking calls are always run because of the slight differences.\n\nIf we were to refactor this to be one function, then it would delete the port allocator from within Close(). That reveals this dangling pointer in the tests, so I\u0027m fixing the tests to start with.",
+      "revId": "6c9244db0ab23fade1e5c1cd29179b4d3ddd97c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
