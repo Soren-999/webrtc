@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4290e2_265589ba",
+        "filename": "sdk/objc/components/renderer/metal/RTCMTLRenderer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-21T08:47:51Z",
+      "side": 1,
+      "message": "`git cl format` wants to indent this by four spaces. I\u0027ve seen this before and it did not look correct so I reverted the change manually and skipped the check during `git cl upload`. Looks like presubmit is ok with it.",
+      "revId": "932c776f24a0563dc79d35ac0770f9e3278aa9ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
