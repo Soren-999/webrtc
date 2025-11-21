@@ -132,6 +132,17 @@ class JsepTransportController final : public PayloadTypeSuggester {
     // Factory for SCTP transports.
     SctpTransportFactoryInterface* sctp_factory = nullptr;
     std::function<void(SSLHandshakeError)> on_dtls_handshake_error_;
+    mutable absl::AnyInvocable<void(absl::string_view,
+                                    const std::vector<Candidate>&)>
+        signal_ice_candidates_gathered;
+    mutable absl::AnyInvocable<void(IceConnectionState)>
+        signal_ice_connection_state;
+    mutable absl::AnyInvocable<void(
+        PeerConnectionInterface::PeerConnectionState)>
+        signal_connection_state;
+    mutable absl::AnyInvocable<void(
+        PeerConnectionInterface::IceConnectionState)>
+        signal_standardized_ice_connection_state;
   };
 
   // The ICE related events are fired on the `network_thread`.
@@ -258,61 +269,29 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // Must be called on the signaling thread.
   RTCError RollbackTransports();
 
-  // F: void(const std::string&, const std::vector<webrtc::Candidate>&)
-  template <typename F>
-  void SubscribeIceCandidateGathered(F&& callback) {
+  void SubscribeIceGatheringState(
+      absl::AnyInvocable<void(IceGatheringState)> callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidates_gathered_.AddReceiver(std::forward<F>(callback));
+    signal_ice_gathering_state_.AddReceiver(std::move(callback));
   }
 
-  // F: void(webrtc::IceConnectionState)
-  template <typename F>
-  void SubscribeIceConnectionState(F&& callback) {
+  void SubscribeIceCandidateError(
+      absl::AnyInvocable<void(const IceCandidateErrorEvent&)> callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_connection_state_.AddReceiver(std::forward<F>(callback));
+    signal_ice_candidate_error_.AddReceiver(std::move(callback));
   }
 
-  // F: void(PeerConnectionInterface::PeerConnectionState)
-  template <typename F>
-  void SubscribeConnectionState(F&& callback) {
+  void SubscribeIceCandidatesRemoved(
+      absl::AnyInvocable<void(IceTransportInternal*,
+                              const std::vector<Candidate>&)> callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_connection_state_.AddReceiver(std::forward<F>(callback));
+    signal_ice_candidates_removed_.AddReceiver(std::move(callback));
   }
 
-  // F: void(PeerConnectionInterface::IceConnectionState)
-  template <typename F>
-  void SubscribeStandardizedIceConnectionState(F&& callback) {
+  void SubscribeIceCandidatePairChanged(
+      absl::AnyInvocable<void(const CandidatePairChangeEvent&)> callback) {
     RTC_DCHECK_RUN_ON(network_thread_);
-    signal_standardized_ice_connection_state_.AddReceiver(
-        std::forward<F>(callback));
-  }
-
-  // F: void(webrtc::IceGatheringState)
-  template <typename F>
-  void SubscribeIceGatheringState(F&& callback) {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_gathering_state_.AddReceiver(std::forward<F>(callback));
-  }
-
-  // F: void(const webrtc::IceCandidateErrorEvent&)
-  template <typename F>
-  void SubscribeIceCandidateError(F&& callback) {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidate_error_.AddReceiver(std::forward<F>(callback));
-  }
-
-  // F: void(const std::vector<webrtc::Candidate>&)
-  template <typename F>
-  void SubscribeIceCandidatesRemoved(F&& callback) {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidates_removed_.AddReceiver(std::forward<F>(callback));
-  }
-
-  // F: void(const webrtc::CandidatePairChangeEvent&)
-  template <typename F>
-  void SubscribeIceCandidatePairChanged(F&& callback) {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    signal_ice_candidate_pair_changed_.AddReceiver(std::forward<F>(callback));
+    signal_ice_candidate_pair_changed_.AddReceiver(std::move(callback));
   }
 
  private:
@@ -523,24 +502,11 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // Else if all completed => completed,
   // Else if all connected => connected,
   // Else => connecting
-  CallbackList<IceConnectionState> signal_ice_connection_state_
-      RTC_GUARDED_BY(network_thread_);
-
-  CallbackList<PeerConnectionInterface::PeerConnectionState>
-      signal_connection_state_ RTC_GUARDED_BY(network_thread_);
-
-  CallbackList<PeerConnectionInterface::IceConnectionState>
-      signal_standardized_ice_connection_state_ RTC_GUARDED_BY(network_thread_);
-
   // If all transports done gathering => complete,
   // Else if any are gathering => gathering,
   // Else => new
   CallbackList<IceGatheringState> signal_ice_gathering_state_
       RTC_GUARDED_BY(network_thread_);
-
-  // [mid, candidates]
-  CallbackList<const std::string&, const std::vector<Candidate>&>
-      signal_ice_candidates_gathered_ RTC_GUARDED_BY(network_thread_);
 
   CallbackList<const IceCandidateErrorEvent&> signal_ice_candidate_error_
       RTC_GUARDED_BY(network_thread_);
