@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5520701e_0d373d45",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T16:43:17Z",
+      "side": 1,
+      "message": "remove before check-in?",
+      "fixSuggestions": [
+        {
+          "fixId": "c6e6dbda_ac5047bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/packet_transport_internal.h",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ab7d87c17f262a88f147ef6523ae386552f849a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
