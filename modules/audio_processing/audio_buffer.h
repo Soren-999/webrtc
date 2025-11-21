@@ -21,6 +21,7 @@
 #include "api/audio/audio_view.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
+#include "modules/audio_processing/stereo_remixer/stereo_remixer.h"
 #include "rtc_base/gtest_prod_util.h"
 
 namespace webrtc {
@@ -29,6 +30,7 @@ class PushSincResampler;
 class SplittingFilter;
 
 enum Band { kBand0To8kHz = 0, kBand8To16kHz = 1, kBand16To24kHz = 2 };
+enum class RemixingMethod { kFixed, kAdaptive };
 
 // Stores any audio data in a way that allows the audio processing module to
 // operate on it in a controlled manner.
@@ -42,7 +44,7 @@ class AudioBuffer {
               size_t buffer_rate,
               size_t buffer_num_channels,
               size_t output_rate,
-              size_t output_num_channels);
+              RemixingMethod remixing_method = RemixingMethod::kFixed);
 
   virtual ~AudioBuffer();
 
@@ -52,7 +54,7 @@ class AudioBuffer {
   // Specify that downmixing should be done by selecting a single channel.
   void set_downmixing_to_specific_channel(size_t channel);
 
-  // Specify that downmixing should be done by averaging all channels,.
+  // Specify that downmixing should be done by averaging all channels.
   void set_downmixing_by_averaging();
 
   // Set the number of channels in the buffer. The specified number of channels
@@ -130,6 +132,12 @@ class AudioBuffer {
   // Recombines the frequency bands into a full-band signal.
   void MergeFrequencyBands();
 
+  // Returns whether the data is band-split. True is returned if
+  // `SplitIntoFrequencyBands` but not `MergeFrequencyBands` has been called,
+  // otherwise false is returned.  False is also returned if `CopyFrom` has been
+  // called since the last call to `SplitIntoFrequencyBands`.
+  bool IsBandSplit() const { return is_band_split; }
+
   // Copies the split bands data into the integer two-dimensional array.
   void ExportSplitChannelData(size_t channel,
                               int16_t* const* split_band_data) const;
@@ -158,12 +166,13 @@ class AudioBuffer {
                            SetNumChannelsSetsChannelBuffersNumChannels);
   void RestoreNumChannels();
 
+  const RemixingMethod remixing_method_;
   const size_t input_num_frames_;
   const size_t input_num_channels_;
   const size_t buffer_num_frames_;
   const size_t buffer_num_channels_;
+  const size_t buffer_internal_num_channels_;
   const size_t output_num_frames_;
-  const size_t output_num_channels_;
 
   size_t num_channels_;
   size_t num_bands_;
@@ -176,6 +185,8 @@ class AudioBuffer {
   std::vector<std::unique_ptr<PushSincResampler>> output_resamplers_;
   bool downmix_by_averaging_ = true;
   size_t channel_for_downmixing_ = 0;
+  bool is_band_split = false;
+  StereoRemixer stereo_remixer_;
 };
 
 }  // namespace webrtc

@@ -331,6 +331,9 @@ void SetDownmixMethod(AudioBuffer& buffer, DownmixMethod method) {
     case DownmixMethod::kUseFirstChannel:
       buffer.set_downmixing_to_specific_channel(/*channel=*/0);
       break;
+    case DownmixMethod::kAdaptive:
+      RTC_DCHECK(false);
+      break;
   }
 }
 
@@ -567,8 +570,7 @@ void AudioProcessingImpl::InitializeLocked() {
         formats_.api_format.reverse_input_stream().num_channels(),
         formats_.render_processing_format.sample_rate_hz(),
         formats_.render_processing_format.num_channels(),
-        render_audiobuffer_sample_rate_hz,
-        formats_.render_processing_format.num_channels()));
+        render_audiobuffer_sample_rate_hz));
     if (formats_.api_format.reverse_input_stream() !=
         formats_.api_format.reverse_output_stream()) {
       render_.render_converter = AudioConverter::Create(
@@ -589,8 +591,7 @@ void AudioProcessingImpl::InitializeLocked() {
       formats_.api_format.input_stream().num_channels(),
       capture_nonlocked_.capture_processing_format.sample_rate_hz(),
       formats_.api_format.output_stream().num_channels(),
-      formats_.api_format.output_stream().sample_rate_hz(),
-      formats_.api_format.output_stream().num_channels()));
+      formats_.api_format.output_stream().sample_rate_hz()));
   SetDownmixMethod(*capture_.capture_audio,
                    config_.pipeline.capture_downmix_method);
 
@@ -602,8 +603,7 @@ void AudioProcessingImpl::InitializeLocked() {
                         formats_.api_format.input_stream().num_channels(),
                         formats_.api_format.output_stream().sample_rate_hz(),
                         formats_.api_format.output_stream().num_channels(),
-                        formats_.api_format.output_stream().sample_rate_hz(),
-                        formats_.api_format.output_stream().num_channels()));
+                        formats_.api_format.output_stream().sample_rate_hz()));
     SetDownmixMethod(*capture_.capture_fullband_audio,
                      config_.pipeline.capture_downmix_method);
   } else {
@@ -1946,7 +1946,7 @@ void AudioProcessingImpl::InitializeEchoController() {
       constexpr int kLinearOutputRateHz = 16000;
       capture_.linear_aec_output = std::make_unique<AudioBuffer>(
           kLinearOutputRateHz, num_proc_channels(), kLinearOutputRateHz,
-          num_proc_channels(), kLinearOutputRateHz, num_proc_channels());
+          num_proc_channels(), kLinearOutputRateHz);
     }
 
     if (!env_.field_trials().IsEnabled("WebRTC-PostFilterKillSwitch")) {

@@ -106,7 +106,7 @@ class AecState {
   bool SaturatedCapture() const { return capture_signal_saturation_; }
 
   // Returns whether the echo signal is saturated.
-  bool SaturatedEcho() const { return saturation_detector_.SaturatedEcho(); }
+  bool SaturatedEcho() const { return saturation_estimator_.SaturatedEcho(); }
 
   // Updates the capture signal saturation.
   void UpdateCaptureSaturation(bool capture_signal_saturation) {
@@ -292,7 +292,7 @@ class AecState {
 
    private:
     bool saturated_echo_ = false;
-  } saturation_detector_;
+  } saturation_estimator_;
 
   ErlEstimator erl_estimator_;
   ErleEstimator erle_estimator_;

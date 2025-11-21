@@ -85,7 +85,7 @@ TEST_P(CaptureLevelsAdjusterTest, InitialGainIsInstantlyAchieved) {
                                  post_gain());
 
   AudioBuffer audio_buffer(sample_rate_hz(), num_channels(), sample_rate_hz(),
-                           num_channels(), sample_rate_hz(), num_channels());
+                           num_channels(), sample_rate_hz());
 
   const float expected_signal_gain_after_pre_gain =
       ComputeExpectedSignalGainAfterApplyPreLevelAdjustment(
@@ -135,7 +135,7 @@ TEST_P(CaptureLevelsAdjusterTest, NewGainsAreAchieved) {
                                  lower_pre_gain, lower_post_gain);
 
   AudioBuffer audio_buffer(sample_rate_hz(), num_channels(), sample_rate_hz(),
-                           num_channels(), sample_rate_hz(), num_channels());
+                           num_channels(), sample_rate_hz());
 
   const float expected_signal_gain_after_pre_gain =
       ComputeExpectedSignalGainAfterApplyPreLevelAdjustment(

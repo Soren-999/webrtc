@@ -130,7 +130,7 @@ void CallPreProcessAudioBuffer(int num_calls,
                                AgcManagerDirect& manager) {
   RTC_DCHECK_LE(peak_ratio, 1.0f);
   AudioBuffer audio_buffer(kSampleRateHz, kNumChannels, kSampleRateHz,
-                           kNumChannels, kSampleRateHz, kNumChannels);
+                           kNumChannels, kSampleRateHz);
   const int num_channels = audio_buffer.num_channels();
   const int num_frames = audio_buffer.num_frames();
 
@@ -243,8 +243,7 @@ class SpeechSamplesReader {
                       kPcmNumChannels,
                       kPcmSampleRateHz,
                       kPcmNumChannels,
-                      kPcmSampleRateHz,
-                      kPcmNumChannels),
+                      kPcmSampleRateHz),
         buffer_(audio_buffer_.num_frames()),
         buffer_num_bytes_(buffer_.size() * kPcmBytesPerSamples) {
     RTC_CHECK(is_);
@@ -356,8 +355,7 @@ class AgcManagerDirectTestHelper {
                      kNumChannels,
                      kSampleRateHz,
                      kNumChannels,
-                     kSampleRateHz,
-                     kNumChannels),
+                     kSampleRateHz),
         mock_agc(new ::testing::NiceMock<MockAgc>()),
         manager(env, GetAnalogAgcTestConfig(), mock_agc) {
     manager.Initialize();
@@ -498,8 +496,7 @@ TEST_P(AgcManagerDirectParametrizedTest,
   manager_with_analog_agc.Initialize();
 
   AudioBuffer audio_buffer(kSampleRateHz, kNumChannels, kSampleRateHz,
-                           kNumChannels, kSampleRateHz, kNumChannels);
-
+                           kNumChannels, kSampleRateHz);
   constexpr int kAnalogLevel = 250;
   static_assert(kAnalogLevel > kInitialInputVolume, "Increase `kAnalogLevel`.");
   manager_no_analog_agc.set_stream_analog_level(kAnalogLevel);
@@ -1519,8 +1516,7 @@ TEST(AgcManagerDirectTest, AgcMinMicLevelExperimentCheckMinLevelWithClipping) {
                kMinMicLevelOverride)});
 
   // Create a test input signal which containts 80% of clipped samples.
-  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz,
-                           1);
+  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz);
   WriteAudioBufferSamples(/*samples_value=*/4000.0f, /*clipped_ratio=*/0.8f,
                           audio_buffer);
 
@@ -1566,8 +1562,7 @@ TEST(AgcManagerDirectTest,
                kMinMicLevelOverride)});
 
   // Create a test input signal which containts 80% of clipped samples.
-  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz,
-                           1);
+  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz);
   WriteAudioBufferSamples(/*samples_value=*/4000.0f, /*clipped_ratio=*/0.8f,
                           audio_buffer);
 
@@ -1625,8 +1620,7 @@ TEST(AgcManagerDirectTest,
       });
 
   // Create a test input signal which containts 80% of clipped samples.
-  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz,
-                           1);
+  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz);
   WriteAudioBufferSamples(/*samples_value=*/4000.0f, /*clipped_ratio=*/0.8f,
                           audio_buffer);
 
@@ -1683,8 +1677,7 @@ TEST(AgcManagerDirectTest,
       });
 
   // Create a test input signal which containts 80% of clipped samples.
-  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz,
-                           1);
+  AudioBuffer audio_buffer(kSampleRateHz, 1, kSampleRateHz, 1, kSampleRateHz);
   WriteAudioBufferSamples(/*samples_value=*/4000.0f, /*clipped_ratio=*/0.8f,
                           audio_buffer);
 
@@ -1772,8 +1765,7 @@ TEST_P(AgcManagerDirectParametrizedTest,
 TEST_P(AgcManagerDirectParametrizedTest,
        DisableClippingPredictorDoesNotLowerVolume) {
   AudioBuffer audio_buffer(kSampleRateHz, kNumChannels, kSampleRateHz,
-                           kNumChannels, kSampleRateHz, kNumChannels);
-
+                           kNumChannels, kSampleRateHz);
   AnalogAgcConfig config = GetAnalogAgcTestConfig();
   config.clipping_predictor.enabled = false;
   AgcManagerDirect manager(env_, config, new ::testing::NiceMock<MockAgc>());
@@ -1795,8 +1787,7 @@ TEST_P(AgcManagerDirectParametrizedTest,
 TEST_P(AgcManagerDirectParametrizedTest,
        UsedClippingPredictionsProduceLowerAnalogLevels) {
   AudioBuffer audio_buffer(kSampleRateHz, kNumChannels, kSampleRateHz,
-                           kNumChannels, kSampleRateHz, kNumChannels);
-
+                           kNumChannels, kSampleRateHz);
   AnalogAgcConfig config_with_prediction = GetAnalogAgcTestConfig();
   config_with_prediction.clipping_predictor.enabled = true;
   config_with_prediction.clipping_predictor.use_predicted_step = true;
@@ -1903,8 +1894,7 @@ TEST_P(AgcManagerDirectParametrizedTest,
 TEST_P(AgcManagerDirectParametrizedTest,
        UnusedClippingPredictionsProduceEqualAnalogLevels) {
   AudioBuffer audio_buffer(kSampleRateHz, kNumChannels, kSampleRateHz,
-                           kNumChannels, kSampleRateHz, kNumChannels);
-
+                           kNumChannels, kSampleRateHz);
   AnalogAgcConfig config_with_prediction = GetAnalogAgcTestConfig();
   config_with_prediction.clipping_predictor.enabled = true;
   config_with_prediction.clipping_predictor.use_predicted_step = false;
@@ -2087,7 +2077,7 @@ TEST_P(AgcManagerDirectChannelSampleRateTest, CheckIsAlive) {
   AgcManagerDirect manager(CreateEnvironment(), num_channels, kConfig);
   manager.Initialize();
   AudioBuffer buffer(sample_rate_hz, num_channels, sample_rate_hz, num_channels,
-                     sample_rate_hz, num_channels);
+                     sample_rate_hz);
 
   constexpr int kStartupVolume = 100;
   int applied_initial_volume = kStartupVolume;

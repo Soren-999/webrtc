@@ -64,6 +64,7 @@ rtc_library("audio_buffer") {
     "../../common_audio:common_audio_c",
     "../../rtc_base:checks",
     "../../rtc_base:gtest_prod",
+    "stereo_remixer",
   ]
 }
 
@@ -218,6 +219,7 @@ rtc_library("audio_processing") {
     "agc2:input_volume_stats_reporter",
     "capture_levels_adjuster",
     "ns",
+    "stereo_remixer",
     "vad",
     "//third_party/abseil-cpp/absl/base:nullability",
     "//third_party/abseil-cpp/absl/strings:string_view",
@@ -425,6 +427,8 @@ if (rtc_include_tests) {
         "agc2/rnn_vad:unittests",
         "capture_levels_adjuster",
         "capture_levels_adjuster:capture_levels_adjuster_unittests",
+        "stereo_remixer",
+        "stereo_remixer:stereo_remixer_unittests",
         "test/conversational_speech:unittest",
         "utility:cascaded_biquad_filter_unittest",
         "utility:legacy_delay_estimator_unittest",

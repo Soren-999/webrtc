@@ -272,11 +272,11 @@ void AecState::Update(
 
   // Detect and flag echo saturation.
   if (config_.ep_strength.echo_can_saturate) {
-    saturation_detector_.Update(aligned_render_block, SaturatedCapture(),
-                                UsableLinearEstimate(), subtractor_output,
-                                max_echo_path_gain);
+    saturation_estimator_.Update(aligned_render_block, SaturatedCapture(),
+                                 UsableLinearEstimate(), subtractor_output,
+                                 max_echo_path_gain);
   } else {
-    RTC_DCHECK(!saturation_detector_.SaturatedEcho());
+    RTC_DCHECK(!saturation_estimator_.SaturatedEcho());
   }
 
   // Update the decision on whether to use the initial state parameter set.
