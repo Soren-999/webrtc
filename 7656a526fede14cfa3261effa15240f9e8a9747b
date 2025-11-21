@@ -33,6 +33,24 @@
       "message": "we could avoid all these if guards by initializing the callbacks to `[]()` rather than \"null\" in the config declaration. Is that a good idea?",
       "revId": "7656a526fede14cfa3261effa15240f9e8a9747b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5545b2_89d9ceb7",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T13:06:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b4efe9_5b527d13",
+      "revId": "7656a526fede14cfa3261effa15240f9e8a9747b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
