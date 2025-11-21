@@ -16,6 +16,23 @@
       "message": "Closer....",
       "revId": "571166482bb1e9fb591de8fb50ce403e99cc2968",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d6718f_b033b454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T22:55:10Z",
+      "side": 1,
+      "message": "lgtm when downstream has been fixed",
+      "revId": "571166482bb1e9fb591de8fb50ce403e99cc2968",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
