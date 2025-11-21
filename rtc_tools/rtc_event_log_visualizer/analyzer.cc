@@ -470,7 +470,7 @@ std::map<uint32_t, std::string> BuildCandidateIdLogDescriptionMap(
 EventLogAnalyzer::EventLogAnalyzer(const ParsedRtcEventLog& log,
                                    bool normalize_time)
     : env_(CreateEnvironment()), parsed_log_(log) {
-  config_.window_duration_ = TimeDelta::Millis(250);
+  config_.window_duration_ = TimeDelta::Millis(5000);
   config_.step_ = TimeDelta::Millis(10);
   if (!log.start_log_events().empty()) {
     config_.rtc_to_utc_offset_ = log.start_log_events()[0].utc_time() -
@@ -1198,6 +1198,8 @@ void EventLogAnalyzer::CreateTotalIncomingBitrateGraph(Plot* plot) const {
   auto window_begin = packets_in_order.begin();
   auto window_end = packets_in_order.begin();
   size_t bytes_in_window = 0;
+  auto config = config_;
+  config.window_duration_ = TimeDelta::Millis(50);
 
   if (!packets_in_order.empty()) {
     // Calculate a moving average of the bitrate and store in a TimeSeries.
@@ -1209,13 +1211,13 @@ void EventLogAnalyzer::CreateTotalIncomingBitrateGraph(Plot* plot) const {
         ++window_end;
       }
       while (window_begin != packets_in_order.end() &&
-             window_begin->first < time - config_.window_duration_) {
+             window_begin->first < time - config.window_duration_) {
         RTC_DCHECK_LE(window_begin->second, bytes_in_window);
         bytes_in_window -= window_begin->second;
         ++window_begin;
       }
       float window_duration_in_seconds =
-          static_cast<float>(config_.window_duration_.us()) /
+          static_cast<float>(config.window_duration_.us()) /
           kNumMicrosecsPerSec;
       float x = config_.GetCallTimeSec(time);
       float y = bytes_in_window * 8 / window_duration_in_seconds / 1000;
@@ -1250,12 +1252,14 @@ void EventLogAnalyzer::CreateTotalOutgoingBitrateGraph(
   for (const auto& stream : parsed_log_.outgoing_rtp_packets_by_ssrc()) {
     for (const LoggedRtpPacketOutgoing& packet : stream.outgoing_packets)
       packets_in_order.insert(
-          std::make_pair(packet.rtp.log_time(), packet.rtp.total_length));
+          std::make_pair(packet.rtp.log_time(), packet.rtp.total_length + 38));
   }
 
   auto window_begin = packets_in_order.begin();
   auto window_end = packets_in_order.begin();
   size_t bytes_in_window = 0;
+  auto config = config_;
+  config.window_duration_ = TimeDelta::Millis(100);
 
   if (!packets_in_order.empty()) {
     // Calculate a moving average of the bitrate and store in a TimeSeries.
@@ -1267,13 +1271,13 @@ void EventLogAnalyzer::CreateTotalOutgoingBitrateGraph(
         ++window_end;
       }
       while (window_begin != packets_in_order.end() &&
-             window_begin->first < time - config_.window_duration_) {
+             window_begin->first < time - config.window_duration_) {
         RTC_DCHECK_LE(window_begin->second, bytes_in_window);
         bytes_in_window -= window_begin->second;
         ++window_begin;
       }
       float window_duration_in_seconds =
-          static_cast<float>(config_.window_duration_.us()) /
+          static_cast<float>(config.window_duration_.us()) /
           kNumMicrosecsPerSec;
       float x = config_.GetCallTimeSec(time);
       float y = bytes_in_window * 8 / window_duration_in_seconds / 1000;
