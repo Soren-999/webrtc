@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbe13f8_1d236f10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-21T18:00:08Z",
+      "side": 1,
+      "message": "Makes sense, as long as we can\u0027t make hard requirements about the PortAllocator lifetime.",
+      "revId": "7d4a9b25a69d009470b37fa48facb0d5d56631c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e3391d_a346c4e6",
+        "filename": "p2p/test/fake_port_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-21T18:00:08Z",
+      "side": 1,
+      "message": "Does the use of std::move here mean that if DiscardCandidatePool is called twice without SetOnDiscardCandidatePool between them, we crash?\n\nThe candidate pool (per spec) was envisioned as being filled before offer/answer and discarded once O/A had completed - but I\u0027m not sure there\u0027s anything preventing it from being called twice.",
+      "revId": "7d4a9b25a69d009470b37fa48facb0d5d56631c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
