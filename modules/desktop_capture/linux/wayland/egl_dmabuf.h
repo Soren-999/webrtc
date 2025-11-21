@@ -14,9 +14,10 @@
 #include <EGL/egl.h>
 #include <EGL/eglplatform.h>
 #include <GL/gl.h>
-#include <gbm.h>
 
 #include <cstdint>
+#include <map>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -25,7 +26,9 @@
 
 namespace webrtc {
 
-class EglDmaBuf {
+#define DEVICE_ID_INVALID ((dev_t)0)
+
+class EglDrmDevice {
  public:
   struct EGLStruct {
     std::vector<std::string> extensions;
@@ -39,11 +42,11 @@ class EglDmaBuf {
     uint32_t offset;
   };
 
-  EglDmaBuf();
-  ~EglDmaBuf();
+  EglDrmDevice(EGLDisplay display);
+  ~EglDrmDevice();
 
-  // Returns whether the image was successfully imported from
-  // given DmaBuf and its parameters
+  bool IsInitialized() const { return initialized_; }
+
   bool ImageFromDmaBuf(const DesktopSize& size,
                        uint32_t format,
                        const std::vector<PlaneData>& plane_datas,
@@ -53,21 +56,34 @@ class EglDmaBuf {
                        uint8_t* data);
   std::vector<uint64_t> QueryDmaBufModifiers(uint32_t format);
 
-  bool IsEglInitialized() const { return egl_initialized_; }
-
  private:
-  bool GetClientExtensions(EGLDisplay dpy, EGLint name);
+  bool EnsureInitialized();
 
-  bool egl_initialized_ = false;
+  EGLStruct egl_;
+  bool initialized_ = false;
   bool has_image_dma_buf_import_ext_ = false;
-  int32_t drm_fd_ = -1;               // for GBM buffer mmap
-  gbm_device* gbm_device_ = nullptr;  // for passed GBM buffer retrieval
+  int32_t drm_fd_ = -1;
 
   GLuint fbo_ = 0;
   GLuint texture_ = 0;
-  EGLStruct egl_;
+};
 
-  std::optional<std::string> GetRenderNode();
+class EglDmaBuf {
+ public:
+  EglDmaBuf(bool create_only_default_device = true);
+  ~EglDmaBuf() = default;
+
+  EglDrmDevice* GetRenderDevice();
+  const std::map<dev_t, std::unique_ptr<EglDrmDevice>>& GetDevices() const;
+  bool SetPreferredRenderDevice(dev_t device_id);
+
+ private:
+  bool CreateDefaultPlatformDrmDevice();
+  void CreateDrmDevices();
+
+  std::map<dev_t, std::unique_ptr<EglDrmDevice>> devices_;
+  std::unique_ptr<EglDrmDevice> default_platform_device_;
+  dev_t preferred_render_device_id_ = DEVICE_ID_INVALID;
 };
 
 }  // namespace webrtc

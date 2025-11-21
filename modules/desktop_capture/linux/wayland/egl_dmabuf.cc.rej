@@ -1,0 +1,171 @@
+--- modules/desktop_capture/linux/wayland/egl_dmabuf.cc
++++ modules/desktop_capture/linux/wayland/egl_dmabuf.cc
+@@ -18,10 +18,11 @@
+ #include <asm/ioctl.h>
+ #include <dlfcn.h>
+ #include <fcntl.h>
+-#include <gbm.h>
+ #include <gdk/gdk.h>
+ #include <libdrm/drm_fourcc.h>
+ #include <spa/param/video/format-utils.h>
++#include <sys/stat.h>
++#include <sys/types.h>
+ #include <unistd.h>
+ #include <xf86drm.h>
+ 
+@@ -405,101 +455,86 @@ static bool LoadGL() {
+ }
+ 
+ RTC_NO_SANITIZE("cfi-icall")
+-EglDmaBuf::EglDmaBuf() {
+-  if (!LoadEGL()) {
+-    RTC_LOG(LS_ERROR) << "Unable to load EGL entry functions.";
+-    CloseLibrary(g_lib_egl);
+-    return;
++static std::optional<dev_t> GetDrmDeviceId(EGLDeviceEXT egl_device,
++                                           std::string& render_node_out) {
++  const char* egl_extensions = EglQueryDeviceStringEXT(egl_device, EGL_EXTENSIONS);
++  if (!egl_extensions) {
++    RTC_LOG(LS_ERROR) << "Failed to retrieve EGL device extensions";
++    return std::nullopt;
+   }
+ 
+-  if (!LoadGL()) {
+-    RTC_LOG(LS_ERROR) << "Failed to load OpenGL entry functions.";
+-    CloseLibrary(g_lib_gl);
+-    return;
++  if (!strstr(egl_extensions, "EGL_EXT_device_drm_render_node")) {
++    RTC_LOG(LS_ERROR) << "Missing extension 'EGL_EXT_device_drm_render_node'";
++    return std::nullopt;
+   }
+ 
+-  if (!GetClientExtensions(EGL_NO_DISPLAY, EGL_EXTENSIONS)) {
+-    return;
++  const char* drm_render_node = EglQueryDeviceStringEXT(egl_device, EGL_DRM_RENDER_NODE_FILE_EXT);
++  if (!drm_render_node) {
++    RTC_LOG(LS_ERROR) << "Failed to retrieve DRM render node path";
++    return std::nullopt;
+   }
+ 
+-  bool has_platform_base_ext = false;
+-  bool has_platform_gbm_ext = false;
+-  bool has_khr_platform_gbm_ext = false;
+-
+-  for (const auto& extension : egl_.extensions) {
+-    if (extension == "EGL_EXT_platform_base") {
+-      has_platform_base_ext = true;
+-      continue;
+-    } else if (extension == "EGL_MESA_platform_gbm") {
+-      has_platform_gbm_ext = true;
+-      continue;
+-    } else if (extension == "EGL_KHR_platform_gbm") {
+-      has_khr_platform_gbm_ext = true;
+-      continue;
+-    }
++  struct stat device_stat;
++  if (stat(drm_render_node, &device_stat) != 0) {
++    RTC_LOG(LS_ERROR) << "Failed to fetch device file ID for "
++                      << drm_render_node << ": " << strerror(errno);
++    return std::nullopt;
+   }
+ 
+-  if (!has_platform_base_ext || !has_platform_gbm_ext ||
+-      !has_khr_platform_gbm_ext) {
+-    RTC_LOG(LS_ERROR) << "One of required EGL extensions is missing";
+-    return;
+-  }
++  render_node_out = drm_render_node;
+ 
+-  if (IsWaylandDisplay()) {
+-    egl_.display = EglGetPlatformDisplay(EGL_PLATFORM_WAYLAND_KHR,
+-                                         (void*)EGL_DEFAULT_DISPLAY, nullptr);
+-  } else if (IsX11Display()) {
+-    egl_.display = EglGetPlatformDisplay(EGL_PLATFORM_X11_KHR,
+-                                         (void*)EGL_DEFAULT_DISPLAY, nullptr);
+-  }
++  return device_stat.st_rdev;
++}
+ 
+-  if (egl_.display == EGL_NO_DISPLAY) {
+-    RTC_LOG(LS_ERROR) << "Failed to obtain default EGL display: "
+-                      << FormatEGLError(EglGetError()) << "\n"
+-                      << "Defaulting to using first available render node";
+-    std::optional<std::string> render_node = GetRenderNode();
+-    if (!render_node) {
+-      return;
+-    }
++RTC_NO_SANITIZE("cfi-icall")
++EglDrmDevice::EglDrmDevice(EGLDisplay display) {
++  egl_.display = display;
++}
+ 
+-    drm_fd_ = open(render_node->c_str(), O_RDWR);
++EglDrmDevice::~EglDrmDevice() {
++  if (drm_fd_ >= 0) {
++    close(drm_fd_);
++  }
+ 
+-    if (drm_fd_ < 0) {
+-      RTC_LOG(LS_ERROR) << "Failed to open drm render node: "
+-                        << strerror(errno);
+-      return;
+-    }
++  if (fbo_) {
++    GlDeleteFramebuffers(1, &fbo_);
++  }
++
++  if (texture_) {
++    GlDeleteTextures(1, &texture_);
++  }
+ 
+-    gbm_device_ = gbm_create_device(drm_fd_);
++  if (egl_.display != EGL_NO_DISPLAY) {
++    EglMakeCurrent(egl_.display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
++  }
+ 
+-    if (!gbm_device_) {
+-      RTC_LOG(LS_ERROR) << "Cannot create GBM device: " << strerror(errno);
+-      close(drm_fd_);
+-      return;
+-    }
++  if (egl_.context != EGL_NO_CONTEXT) {
++    EglDestroyContext(egl_.display, egl_.context);
++  }
++}
+ 
+-    // Use eglGetPlatformDisplayEXT() to get the display pointer
+-    // if the implementation supports it.
+-    egl_.display =
+-        EglGetPlatformDisplayEXT(EGL_PLATFORM_GBM_KHR, gbm_device_, nullptr);
++bool EglDrmDevice::EnsureInitialized() {
++  if (initialized_) {
++    return true;
+   }
+ 
+   if (egl_.display == EGL_NO_DISPLAY) {
+-    RTC_LOG(LS_ERROR) << "Error during obtaining EGL display: "
+-                      << FormatEGLError(EglGetError());
+-    return;
++    RTC_LOG(LS_ERROR) << "Invalid EGL display";
++    return false;
+   }
+ 
+   EGLint major, minor;
+   if (EglInitialize(egl_.display, &major, &minor) == EGL_FALSE) {
+-    RTC_LOG(LS_ERROR) << "Error during eglInitialize: "
++    RTC_LOG(LS_ERROR) << "Failed to initialize EGL display: "
+                       << FormatEGLError(EglGetError());
+-    return;
++    EglTerminate(egl_.display);
++    return false;
+   }
+ 
+   if (EglBindAPI(EGL_OPENGL_API) == EGL_FALSE) {
+-    RTC_LOG(LS_ERROR) << "bind OpenGL API failed";
+-    return;
++    RTC_LOG(LS_ERROR) << "Failed to bind OpenGL API";
++    EglTerminate(egl_.display);
++    return false;
+   }
+ 
+   egl_.context =
