@@ -33,6 +33,24 @@
       "message": "Does the use of std::move here mean that if DiscardCandidatePool is called twice without SetOnDiscardCandidatePool between them, we crash?\n\nThe candidate pool (per spec) was envisioned as being filled before offer/answer and discarded once O/A had completed - but I\u0027m not sure there\u0027s anything preventing it from being called twice.",
       "revId": "7d4a9b25a69d009470b37fa48facb0d5d56631c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f706b78f_be59ebed",
+        "filename": "p2p/test/fake_port_allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-21T18:11:22Z",
+      "side": 1,
+      "message": "yes it would probably do that. I can look into it and either set the callback to nullptr explicitly or change it so that it isn\u0027t move only. In a way this is convenient right now from a testing perspective since DiscardCandidatePool shouldn\u0027t be called twice in the only case where this callback is set, but for more flexibility I\u0027ll fix it.",
+      "parentUuid": "10e3391d_a346c4e6",
+      "revId": "7d4a9b25a69d009470b37fa48facb0d5d56631c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
