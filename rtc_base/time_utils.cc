@@ -14,6 +14,9 @@
 #if defined(WEBRTC_POSIX)
 #include <sys/time.h>
 #endif
+#if defined(WEBRTC_WIN)
+#include <minwinbase.h>
+#endif
 
 #include "rtc_base/checks.h"
 #include "rtc_base/system_time.h"
@@ -21,8 +24,8 @@
 #if defined(WEBRTC_WIN)
 #include "rtc_base/win32.h"
 #endif
-#if defined(WEBRTC_WIN)
-#include <minwinbase.h>
+#if defined(WIN_UWP)
+#include "rtc_base/numerics/safe_conversions.h"
 #endif
 
 namespace webrtc {
