@@ -16,6 +16,24 @@
       "message": "I think this broke the Chromium roll, e.g. https://ci.chromium.org/ui/p/chromium/builders/try/linux_chromium_compile_dbg_ng/2630410/overview",
       "revId": "7a56759ba5e8d5f8c8a84c3417b12304ebafbf67",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7725b37_b3e67867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-22T08:41:53Z",
+      "side": 1,
+      "message": "thanks - I\u0027ll add weak_ptr is a dependency in webrtc_overrides:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/7191197",
+      "parentUuid": "c9daf9fd_afe57991",
+      "revId": "7a56759ba5e8d5f8c8a84c3417b12304ebafbf67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
