@@ -34,6 +34,24 @@
       "parentUuid": "fa06b162_a13a8a62",
       "revId": "490d659e0107d08284c5ab0344d8b5e588f7a715",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc13b7c2_99a3c8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-11-22T20:31:58Z",
+      "side": 1,
+      "message": "Thank you for merging.\nI didn’t know that I could click the Submit CQ button myself. I’ll do that from now on. Thank you for the advice.",
+      "parentUuid": "3d08e2f7_9fc572d1",
+      "revId": "490d659e0107d08284c5ab0344d8b5e588f7a715",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
