@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e428035b_5013b545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-22T08:40:46Z",
+      "side": 1,
+      "message": "chromium side CL:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/7191197",
+      "revId": "f6a1875c54c297a43de57ff112af9480630c10ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
