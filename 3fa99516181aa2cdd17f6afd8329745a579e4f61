@@ -33,6 +33,24 @@
       "message": "Small bikeshed on the name - \"UninitializeNetworkThread\" seems a bit like you\u0027re stopping the network thread, which isn\u0027t what\u0027s happening.\n\nWhat about calling it CloseOnNetworkThread or CleanupNetworkThread instead?",
       "revId": "3fa99516181aa2cdd17f6afd8329745a579e4f61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4b6d9f_429f801f",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-22T19:00:41Z",
+      "side": 1,
+      "message": "Done - renamed to CloseOnNetworkThread",
+      "parentUuid": "e6e5b82b_79226048",
+      "revId": "3fa99516181aa2cdd17f6afd8329745a579e4f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
