@@ -16,6 +16,23 @@
       "message": "chromium side CL:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/7191197",
       "revId": "f6a1875c54c297a43de57ff112af9480630c10ce",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c67d9e_e804b037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-22T08:44:06Z",
+      "side": 1,
+      "message": "The chromium side pending and I have a way to verify the failure on a trybot.\nWith lgtm I can reland the change once that bot goes green after landing the chromium side change.",
+      "revId": "f6a1875c54c297a43de57ff112af9480630c10ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
