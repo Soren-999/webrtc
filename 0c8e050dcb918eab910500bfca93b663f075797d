@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf13666_820deddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-22T09:22:12Z",
+      "side": 1,
+      "message": "The local run has the new tests at 160/120/220/120ms vs 260/300/320/320 with a RTT of 100ms. \nWe should see the actual results on\nhttps://webrtc-perf.luci.app/e/?enable_chart_tooltip\u003dtrue\u0026enable_favorites\u003dtrue\u0026plotSummary\u003dtrue\u0026queries\u003dbot%3Dwebrtc-linux-tests-bionic%26test%3DTimeToOpenDataChannel\u0026showZero\u003dfalse\u0026show_google_plot\u003dtrue\u0026use_titles\u003dtrue\u0026request_type\u003d0",
+      "revId": "0c8e050dcb918eab910500bfca93b663f075797d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
