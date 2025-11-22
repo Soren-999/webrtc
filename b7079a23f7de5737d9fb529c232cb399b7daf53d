@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a777a8e_6b5623f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-22T10:16:42Z",
+      "side": 1,
+      "message": "Running internal tests before approving.\nhttps://webrtc-review.googlesource.com/c/src/+/427760 is the test run (internal results only shown to internal users).",
+      "revId": "b7079a23f7de5737d9fb529c232cb399b7daf53d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
