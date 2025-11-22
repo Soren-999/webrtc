@@ -16,6 +16,23 @@
       "message": "Could you add a specific test case (or update an existing one) that attempts to send a message exceeding the limit to verify it now returns false?\nJust so that we explicitly cover the `INVALID_RANGE` scenario highlighted in the description.",
       "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0873397_10336025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-22T16:30:01Z",
+      "side": 1,
+      "message": "I always want Victor to have an opinion when we touch datachannels (although this is probably not relevant to the dcSCTP state machine).",
+      "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
