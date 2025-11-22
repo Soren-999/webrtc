@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9daf9fd_afe57991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-22T06:32:15Z",
+      "side": 1,
+      "message": "I think this broke the Chromium roll, e.g. https://ci.chromium.org/ui/p/chromium/builders/try/linux_chromium_compile_dbg_ng/2630410/overview",
+      "revId": "7a56759ba5e8d5f8c8a84c3417b12304ebafbf67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
