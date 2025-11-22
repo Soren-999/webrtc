@@ -55,7 +55,6 @@
 #include "p2p/base/port.h"
 #include "p2p/base/port_allocator.h"
 #include "p2p/base/port_interface.h"
-#include "p2p/base/regathering_controller.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/base/wrapping_active_ice_controller.h"
 #include "p2p/dtls/dtls_stun_piggyback_callbacks.h"
@@ -74,6 +73,7 @@
 #include "rtc_base/network_route.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/task_utils/repeating_task.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/trace_event.h"
 #include "system_wrappers/include/metrics.h"
@@ -201,11 +201,6 @@ P2PTransportChannel::P2PTransportChannel(
   // Validate IceConfig even for mostly built-in constant default values in case
   // we change them.
   RTC_DCHECK(config_.IsValid().ok());
-  BasicRegatheringController::Config regathering_config;
-  regathering_config.regather_on_failed_networks_interval =
-      config_.regather_on_failed_networks_interval_or_default().ms();
-  regathering_controller_ = std::make_unique<BasicRegatheringController>(
-      regathering_config, this, network_thread_);
   // We populate the change in the candidate filter to the session taken by
   // the transport.
   allocator_->SubscribeCandidateFilterChanged(
@@ -242,6 +237,7 @@ P2PTransportChannel::P2PTransportChannel(
 P2PTransportChannel::~P2PTransportChannel() {
   TRACE_EVENT0("webrtc", "P2PTransportChannel::~P2PTransportChannel");
   RTC_DCHECK_RUN_ON(network_thread_);
+  regathering_task_handle_.Stop();
   std::vector<Connection*> copy(connections_.begin(), connections_.end());
   for (Connection* connection : copy) {
     connection->UnsubscribeDestroyed(this);
@@ -292,7 +288,6 @@ void P2PTransportChannel::AddAllocatorSession(
     allocator_session()->PruneAllPorts();
   }
   allocator_sessions_.push_back(std::move(session));
-  regathering_controller_->set_allocator_session(allocator_session());
 
   // We now only want to apply new candidates that we receive to the ports
   // created by this new session because these are replacing those of the
@@ -629,6 +624,18 @@ void P2PTransportChannel::SetIceConfig(const IceConfig& config) {
     RTC_LOG(LS_INFO)
         << "Set regather_on_failed_networks_interval to "
         << config_.regather_on_failed_networks_interval_or_default();
+    if (regathering_task_handle_.Running()) {
+      regathering_task_handle_.Stop();
+      regathering_task_handle_ = RepeatingTaskHandle::DelayedStart(
+          network_thread_,
+          config_.regather_on_failed_networks_interval_or_default(), [this]() {
+            RTC_DCHECK_RUN_ON(network_thread_);
+            if (allocator_session() && allocator_session()->IsCleared()) {
+              allocator_session()->RegatherOnFailedNetworks();
+            }
+            return config_.regather_on_failed_networks_interval_or_default();
+          });
+    }
   }
 
   if (config_.receiving_switching_delay != config.receiving_switching_delay) {
@@ -714,11 +721,6 @@ void P2PTransportChannel::SetIceConfig(const IceConfig& config) {
     RTC_LOG(LS_INFO) << "Set STUN keepalive interval to "
                      << config.stun_keepalive_interval_or_default();
   }
-
-  BasicRegatheringController::Config regathering_config;
-  regathering_config.regather_on_failed_networks_interval =
-      config_.regather_on_failed_networks_interval_or_default().ms();
-  regathering_controller_->SetConfig(regathering_config);
 
   config_.vpn_preference = config.vpn_preference;
   allocator_->SetVpnPreference(config_.vpn_preference);
@@ -1758,7 +1760,16 @@ void P2PTransportChannel::OnStartedPinging() {
   RTC_LOG(LS_INFO) << ToString()
                    << ": Have a pingable connection for the first time; "
                       "starting to ping.";
-  regathering_controller_->Start();
+  regathering_task_handle_.Stop();
+  regathering_task_handle_ = RepeatingTaskHandle::DelayedStart(
+      network_thread_,
+      config_.regather_on_failed_networks_interval_or_default(), [this]() {
+        RTC_DCHECK_RUN_ON(network_thread_);
+        if (allocator_session() && allocator_session()->IsCleared()) {
+          allocator_session()->RegatherOnFailedNetworks();
+        }
+        return config_.regather_on_failed_networks_interval_or_default();
+      });
 }
 
 bool P2PTransportChannel::IsPortPruned(const PortInterface* port) const {
