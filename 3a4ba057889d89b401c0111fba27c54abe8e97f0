@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e860f191_d4e13b32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-22T10:43:35Z",
+      "side": 1,
+      "message": "RTC_EXPORT was indeed also needed. Build passes now.",
+      "revId": "3a4ba057889d89b401c0111fba27c54abe8e97f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
