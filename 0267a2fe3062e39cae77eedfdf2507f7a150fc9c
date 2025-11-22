@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ae087e_b883162a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-22T10:08:25Z",
+      "side": 1,
+      "message": "I don\u0027t think this CL considers the case of an ICE restart, which updates the ufrag and password.",
+      "revId": "0267a2fe3062e39cae77eedfdf2507f7a150fc9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39297c2_adf51365",
+        "filename": "pc/datagram_connection_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-22T10:08:25Z",
+      "side": 1,
+      "message": "use absl::string_view. see go/webrtc-string-view and https://issues.webrtc.org/issues/42225436#comment4",
+      "fixSuggestions": [
+        {
+          "fixId": "46d4deff_71528f1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/datagram_connection_internal.h",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  absl::string_view IceUsernameFragment() override {\n"
+            },
+            {
+              "path": "pc/datagram_connection_internal.h",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  absl::string_view IcePassword() override { return ice_password_; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0267a2fe3062e39cae77eedfdf2507f7a150fc9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
