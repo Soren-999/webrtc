@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a69d570_3a04cfd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-22T09:59:55Z",
+      "side": 1,
+      "message": "Deduplication is nice!",
+      "revId": "3fa99516181aa2cdd17f6afd8329745a579e4f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e5b82b_79226048",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-22T09:59:55Z",
+      "side": 1,
+      "message": "Small bikeshed on the name - \"UninitializeNetworkThread\" seems a bit like you\u0027re stopping the network thread, which isn\u0027t what\u0027s happening.\n\nWhat about calling it CloseOnNetworkThread or CleanupNetworkThread instead?",
+      "revId": "3fa99516181aa2cdd17f6afd8329745a579e4f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
