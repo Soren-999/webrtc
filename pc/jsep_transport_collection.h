@@ -11,7 +11,6 @@
 #ifndef PC_JSEP_TRANSPORT_COLLECTION_H_
 #define PC_JSEP_TRANSPORT_COLLECTION_H_
 
-#include <map>
 #include <memory>
 #include <string>
 #include <utility>
@@ -24,6 +23,7 @@
 #include "api/sequence_checker.h"
 #include "pc/jsep_transport.h"
 #include "pc/session_description.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/system/no_unique_address.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -78,7 +78,7 @@ class BundleManager {
       RTC_GUARDED_BY(sequence_checker_);
   std::vector<std::unique_ptr<ContentGroup>> stable_bundle_groups_
       RTC_GUARDED_BY(sequence_checker_);
-  std::map<std::string, ContentGroup*> established_bundle_groups_by_mid_;
+  flat_map<std::string, ContentGroup*> established_bundle_groups_by_mid_;
 };
 
 // This class keeps the mapping of MIDs to transports.
@@ -145,16 +145,16 @@ class JsepTransportCollection {
   RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_{
       SequenceChecker::kDetached};
   // This member owns the JSEP transports.
-  std::map<std::string, std::unique_ptr<JsepTransport>> jsep_transports_by_name_
+  flat_map<std::string, std::unique_ptr<JsepTransport>> jsep_transports_by_name_
       RTC_GUARDED_BY(sequence_checker_);
 
   // This keeps track of the mapping between media section
   // (BaseChannel/SctpTransport) and the JsepTransport underneath.
-  std::map<std::string, JsepTransport*> mid_to_transport_
+  flat_map<std::string, JsepTransport*> mid_to_transport_
       RTC_GUARDED_BY(sequence_checker_);
   // A snapshot of mid_to_transport_ at the last stable state. Used for
   // rollback.
-  std::map<std::string, JsepTransport*> stable_mid_to_transport_
+  flat_map<std::string, JsepTransport*> stable_mid_to_transport_
       RTC_GUARDED_BY(sequence_checker_);
   // Callback used to inform subscribers of altered transports.
   absl::AnyInvocable<bool(const std::string& mid,
