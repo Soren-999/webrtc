@@ -378,7 +378,7 @@ IceTransportState P2PTransportChannel::GetIceTransportState() const {
   return standardized_state_;
 }
 
-const std::string& P2PTransportChannel::transport_name() const {
+absl::string_view P2PTransportChannel::transport_name() const {
   RTC_DCHECK_RUN_ON(&network_thread_);
   return transport_name_;
 }
@@ -1900,7 +1900,7 @@ void P2PTransportChannel::SwitchSelectedConnectionInternal(
   // Create event for candidate pair change.
   if (selected_connection_ && candidate_pair_change_callback_) {
     CandidatePairChangeEvent pair_change = {
-        .transport_name = transport_name(),
+        .transport_name = std::string(transport_name()),
         .selected_candidate_pair = *GetSelectedCandidatePair(),
         .last_data_received_ms = selected_connection_->LastDataReceived().ms(),
         .reason = IceSwitchReasonToString(reason),

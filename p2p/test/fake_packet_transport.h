@@ -16,6 +16,7 @@
 #include <optional>
 #include <string>
 
+#include "absl/strings/string_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/transport/ecn_marking.h"
@@ -66,7 +67,7 @@ class FakePacketTransport : public PacketTransportInternal {
   }
 
   // Fake PacketTransportInternal implementation.
-  const std::string& transport_name() const override { return transport_name_; }
+  absl::string_view transport_name() const override { return transport_name_; }
   bool writable() const override { return writable_; }
   bool receiving() const override { return receiving_; }
   int SendPacket(const char* data,
