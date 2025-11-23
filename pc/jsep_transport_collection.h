@@ -11,6 +11,7 @@
 #ifndef PC_JSEP_TRANSPORT_COLLECTION_H_
 #define PC_JSEP_TRANSPORT_COLLECTION_H_
 
+#include <functional>  // for std::less
 #include <map>
 #include <memory>
 #include <string>
@@ -78,7 +79,8 @@ class BundleManager {
       RTC_GUARDED_BY(sequence_checker_);
   std::vector<std::unique_ptr<ContentGroup>> stable_bundle_groups_
       RTC_GUARDED_BY(sequence_checker_);
-  std::map<std::string, ContentGroup*> established_bundle_groups_by_mid_;
+  std::map<std::string, ContentGroup*, std::less<>>
+      established_bundle_groups_by_mid_;
 };
 
 // This class keeps the mapping of MIDs to transports.
@@ -107,8 +109,6 @@ class JsepTransportCollection {
   JsepTransport* GetTransportByName(const std::string& mid);
   const JsepTransport* GetTransportByName(const std::string& mid) const;
   // Lookup a JsepTransport by any MID that refers to it.
-  JsepTransport* GetTransportForMid(const std::string& mid);
-  const JsepTransport* GetTransportForMid(const std::string& mid) const;
   JsepTransport* GetTransportForMid(absl::string_view mid);
   const JsepTransport* GetTransportForMid(absl::string_view mid) const;
   // Set transport for a MID. This may destroy a transport if it is no
@@ -145,16 +145,20 @@ class JsepTransportCollection {
   RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_{
       SequenceChecker::kDetached};
   // This member owns the JSEP transports.
-  std::map<std::string, std::unique_ptr<JsepTransport>> jsep_transports_by_name_
-      RTC_GUARDED_BY(sequence_checker_);
+  // The key is the mid, aka transport_name, of the transport.
+  // TODO(tommi): Shouldn't this just be a std::vector (JsepTransport)
+  // has a mid() property which also should map directly to the
+  // transport_name() of the underlying transport.
+  std::map<std::string, std::unique_ptr<JsepTransport>, std::less<>>
+      jsep_transports_by_name_ RTC_GUARDED_BY(sequence_checker_);
 
   // This keeps track of the mapping between media section
   // (BaseChannel/SctpTransport) and the JsepTransport underneath.
-  std::map<std::string, JsepTransport*> mid_to_transport_
+  std::map<std::string, JsepTransport*, std::less<>> mid_to_transport_
       RTC_GUARDED_BY(sequence_checker_);
   // A snapshot of mid_to_transport_ at the last stable state. Used for
   // rollback.
-  std::map<std::string, JsepTransport*> stable_mid_to_transport_
+  std::map<std::string, JsepTransport*, std::less<>> stable_mid_to_transport_
       RTC_GUARDED_BY(sequence_checker_);
   // Callback used to inform subscribers of altered transports.
   absl::AnyInvocable<bool(const std::string& mid,

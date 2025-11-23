@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
 #include "api/ice_transport_interface.h"
 #include "api/jsep.h"
 #include "api/rtc_error.h"
@@ -75,10 +76,11 @@ struct JsepTransportDescription {
 // so its methods should only be called on the network thread.
 class JsepTransport {
  public:
-  // `mid` is just used for log statements in order to identify the Transport.
+  // `mid` is used for log statements in order to identify the Transport as well
+  // as reporting transport stats.
   // Note that `local_certificate` is allowed to be null since a remote
   // description may be set before a local certificate is generated.
-  JsepTransport(const std::string& mid,
+  JsepTransport(absl::string_view mid,
                 const scoped_refptr<RTCCertificate>& local_certificate,
                 scoped_refptr<IceTransportInterface> ice_transport,
                 scoped_refptr<IceTransportInterface> rtcp_ice_transport,
@@ -95,8 +97,12 @@ class JsepTransport {
   JsepTransport(const JsepTransport&) = delete;
   JsepTransport& operator=(const JsepTransport&) = delete;
 
-  // Returns the MID of this transport. This is only used for logging.
-  const std::string& mid() const { return mid_; }
+  // Returns the MID of this transport. This is used for uniquely identifying
+  // the transport, logging and transport stats (i.e. transport_name).
+  absl::string_view mid() const {
+    RTC_DCHECK_EQ(mid_, ice_transport_->internal()->transport_name());
+    return mid_;
+  }
 
   // Must be called before applying local session description.
   // Needed in order to verify the local fingerprint.
