@@ -155,7 +155,6 @@ class JsepTransportCollection {
   // This member owns the JSEP transports.
   std::vector<std::unique_ptr<JsepTransport>> transports_
       RTC_GUARDED_BY(sequence_checker_);
-
   // This keeps track of the mapping between media section
   // (BaseChannel/SctpTransport) and the JsepTransport underneath.
   flat_map<std::string, JsepTransport*> mid_to_transport_

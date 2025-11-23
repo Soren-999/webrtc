@@ -198,6 +198,17 @@ const JsepTransport* JsepTransportCollection::GetTransportByName(
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = absl::c_find_if(
       transports_, [&](const auto& t) { return t->name() == transport_name; });
+#if RTC_DCHECK_IS_ON
+  const JsepTransport* found = (it == transports_.end()) ? nullptr : it->get();
+  // The `mid` in the `mid_to_transport_` map and `transport_name` actually come
+  // from the same source. Check if the values are equal if they're both
+  // registered'
+  if (found) {
+    const JsepTransport* by_mid = GetTransportForMid(transport_name);
+    RTC_DCHECK(by_mid == nullptr || by_mid == found);
+    RTC_DCHECK_EQ(transport_name, found->name());
+  }
+#endif
   return (it == transports_.end()) ? nullptr : it->get();
 }
 
@@ -213,6 +224,26 @@ JsepTransport* JsepTransportCollection::GetTransportForMid(
     absl::string_view mid) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = mid_to_transport_.find(mid);
+#if RTC_DCHECK_IS_ON
+  if (it != mid_to_transport_.end()) {
+    JsepTransport* found = it->second;
+    if (mid != found->name()) {
+      RTC_LOG(LS_ERROR) << "*** Looking up mid=" << mid
+                        << " for transport=" << found->name();
+      // Sanity check that the mid for this supposedly valid transport
+      // is also registered.
+      auto also = mid_to_transport_.find(found->name());
+      if (also == mid_to_transport_.end()) {
+        // TODO(tommi): This fails when (presumably) the transport's mid has
+        // been removed from the map while other mids are registered.
+        // Alternatively, multiple mids for the same transport.
+        RTC_LOG(LS_ERROR) << "Error: Returning a supposedly valid transport "
+                             "that is not registered.";
+        // RTC_DCHECK_NOTREACHED();
+      }
+    }
+  }
+#endif
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
@@ -220,6 +251,14 @@ const JsepTransport* JsepTransportCollection::GetTransportForMid(
     absl::string_view mid) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = mid_to_transport_.find(mid);
+#if RTC_DCHECK_IS_ON
+  if (it != mid_to_transport_.end()) {
+    if (mid != it->second->name()) {
+      auto also = mid_to_transport_.find(it->second->name());
+      RTC_DCHECK(also != mid_to_transport_.end());
+    }
+  }
+#endif
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
@@ -232,6 +271,13 @@ bool JsepTransportCollection::SetTransportForMid(
   auto it = mid_to_transport_.find(mid);
   if (it != mid_to_transport_.end() && it->second == jsep_transport)
     return true;
+
+#if RTC_DCHECK_IS_ON
+  if (mid != jsep_transport->name()) {
+    auto also = mid_to_transport_.find(jsep_transport->name());
+    RTC_DCHECK(also != mid_to_transport_.end());
+  }
+#endif
 
   // The map_change_callback must be called before destroying the
   // transport, because it removes references to the transport
@@ -259,6 +305,7 @@ void JsepTransportCollection::RemoveTransportForMid(absl::string_view mid) {
 
   auto old_transport = GetTransportForMid(mid);
   if (old_transport) {
+    RTC_LOG(LS_ERROR) << "*** Removing transport for mid: " << mid;
     mid_to_transport_.erase(mid);
     MaybeDestroyJsepTransport(old_transport);
   }
@@ -303,9 +350,35 @@ void JsepTransportCollection::CommitTransports() {
 bool JsepTransportCollection::TransportInUse(
     JsepTransport* jsep_transport) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  return absl::c_any_of(mid_to_transport_, [&](const auto& kv) {
+  bool in_use = absl::c_any_of(mid_to_transport_, [&](const auto& kv) {
     return kv.second == jsep_transport;
   });
+#if RTC_DCHECK_IS_ON
+  if (in_use) {
+    // Sanity check to make sure that in-use transports, are also registered
+    // with their own mid.
+    const JsepTransport* still_registered =
+        GetTransportForMid(jsep_transport->name());
+    if (!still_registered) {
+      std::string mids;
+      absl::c_for_each(mid_to_transport_, [&](const auto& kv) {
+        if (kv.second == jsep_transport) {
+          if (!mids.empty())
+            mids += ", ";
+          mids += kv.first;
+        }
+      });
+      // This should really be a RTC_DCHECK statement.
+      // This error currently happens in these peerconnection tests:
+      // *.StoppedRemoteTransceiversRemovesMediaChannels
+      // *.StoppedLocalTransceiversRemovesMediaChannels
+      RTC_LOG(LS_ERROR) << "Error: Transport " << jsep_transport->name()
+                        << "not registered but still in use for mid {" << mids
+                        << "}";
+    }
+  }
+#endif
+  return in_use;
 }
 
 bool JsepTransportCollection::TransportNeededForRollback(
@@ -319,8 +392,8 @@ bool JsepTransportCollection::TransportNeededForRollback(
 void JsepTransportCollection::MaybeDestroyJsepTransport(
     JsepTransport* transport) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  // Don't destroy the JsepTransport if there are still media sections referring
-  // to it, or if it will be needed in case of rollback.
+  // Don't destroy the JsepTransport if there are still media sections
+  // referring to it, or if it will be needed in case of rollback.
   if (TransportInUse(transport)) {
     return;
   }
