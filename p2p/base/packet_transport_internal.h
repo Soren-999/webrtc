@@ -17,6 +17,7 @@
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
 #include "api/sequence_checker.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/callback_list.h"
@@ -31,7 +32,7 @@ namespace webrtc {
 
 class RTC_EXPORT PacketTransportInternal {
  public:
-  virtual const std::string& transport_name() const = 0;
+  virtual absl::string_view transport_name() const = 0;
 
   // The transport has been established.
   virtual bool writable() const = 0;

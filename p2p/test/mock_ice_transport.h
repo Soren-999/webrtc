@@ -15,6 +15,7 @@
 #include <optional>
 #include <string>
 
+#include "absl/strings/string_view.h"
 #include "api/candidate.h"
 #include "api/transport/enums.h"
 #include "p2p/base/candidate_pair_interface.h"
@@ -51,7 +52,7 @@ class MockIceTransport : public IceTransportInternal {
   MOCK_METHOD(IceTransportStateInternal, GetState, (), (const override));
   MOCK_METHOD(IceTransportState, GetIceTransportState, (), (const override));
 
-  MOCK_METHOD(const std::string&, transport_name, (), (const override));
+  MOCK_METHOD(absl::string_view, transport_name, (), (const override));
   MOCK_METHOD(int, component, (), (const override));
   MOCK_METHOD(void, SetIceRole, (IceRole), (override));
   // The ufrag and pwd in `ice_params` must be set

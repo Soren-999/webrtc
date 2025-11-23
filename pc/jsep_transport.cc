@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/ice_transport_interface.h"
@@ -120,7 +121,9 @@ JsepTransport::JsepTransport(
       remote_payload_types_(suggester),
       local_payload_types_(suggester) {
   TRACE_EVENT0("webrtc", "JsepTransport::JsepTransport");
+  RTC_DCHECK(!mid_.empty());
   RTC_DCHECK(ice_transport_);
+  RTC_DCHECK_EQ(ice_transport_->internal()->transport_name(), mid_);
   RTC_DCHECK(rtp_dtls_transport_);
   // `rtcp_ice_transport_` must be present iff `rtcp_dtls_transport_` is
   // present.
