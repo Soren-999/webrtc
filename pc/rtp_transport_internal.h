@@ -16,6 +16,7 @@
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/timestamp.h"
@@ -42,7 +43,7 @@ class RtpTransportInternal {
 
   virtual void SetRtcpMuxEnabled(bool enable) = 0;
 
-  virtual const std::string& transport_name() const = 0;
+  virtual absl::string_view transport_name() const = 0;
 
   // Sets socket options on the underlying RTP or RTCP transports.
   virtual int SetRtpOption(Socket::Option opt, int value) = 0;

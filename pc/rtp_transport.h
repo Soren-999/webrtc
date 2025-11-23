@@ -17,6 +17,7 @@
 #include <optional>
 #include <string>
 
+#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/ecn_marking.h"
@@ -50,7 +51,7 @@ class RtpTransport : public RtpTransportInternal {
   bool rtcp_mux_enabled() const override { return rtcp_mux_enabled_; }
   void SetRtcpMuxEnabled(bool enable) override;
 
-  const std::string& transport_name() const override;
+  absl::string_view transport_name() const override;
 
   int SetRtpOption(Socket::Option opt, int value) override;
   int SetRtcpOption(Socket::Option opt, int value) override;
