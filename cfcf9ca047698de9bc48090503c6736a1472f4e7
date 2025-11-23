@@ -1,0 +1,381 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd37e958_51eed36c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-23T21:23:09Z",
+      "side": 1,
+      "message": "Just nits.",
+      "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a85dfb_279ccfe3",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-23T21:23:09Z",
+      "side": 1,
+      "message": "using std::string or absl::string_view for what\u0027s really a lookup table of 2 elements seems abusive. Can we make this into std::vector\u003cchar\u003e instead? Or what AI suggests below - \"const char\"?",
+      "fixSuggestions": [
+        {
+          "fixId": "18eefdd1_9560ca1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "    const char* const RECEIVING_ABBREV[2] \u003d {\"_\", \"R\"};\n    const char* const WRITABLE_ABBREV[2] \u003d {\"_\", \"W\"};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f209a3d7_2ecb6b78",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-23T21:23:09Z",
+      "side": 1,
+      "message": "Feels wrong to call this a thread when it\u0027s a sequence checker. But it may be a PITA to replace them all, even though this CL already touches all of them.",
+      "fixSuggestions": [
+        {
+          "fixId": "b6cb2493_5966db58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 176,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 219,
+                "startChar": 0,
+                "endLine": 220,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 311,
+                "startChar": 0,
+                "endLine": 312,
+                "endChar": 0
+              },
+              "replacement": "  void OnSelectedConnectionDestroyed() RTC_RUN_ON(network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 384,
+                "startChar": 0,
+                "endLine": 385,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_RUN_ON(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 438,
+                "startChar": 0,
+                "endLine": 441,
+                "endChar": 0
+              },
+              "replacement": "  const std::string transport_name_ RTC_GUARDED_BY(\u0026network_sequence_);\n  int component_ RTC_GUARDED_BY(\u0026network_sequence_);\n  PortAllocator* const allocator_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 442,
+                "startChar": 0,
+                "endLine": 443,
+                "endChar": 0
+              },
+              "replacement": "      RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 446,
+                "startChar": 0,
+                "endLine": 450,
+                "endChar": 0
+              },
+              "replacement": "      RTC_GUARDED_BY(\u0026network_sequence_);\n  RTC_NO_UNIQUE_ADDRESS SequenceChecker network_sequence_;\n  bool incoming_only_ RTC_GUARDED_BY(\u0026network_sequence_);\n  int error_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 451,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "      RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 454,
+                "startChar": 0,
+                "endLine": 455,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cPortInterface*\u003e ports_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 459,
+                "startChar": 0,
+                "endLine": 460,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cPortInterface*\u003e pruned_ports_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 461,
+                "startChar": 0,
+                "endLine": 463,
+                "endChar": 0
+              },
+              "replacement": "  Connection* selected_connection_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d nullptr;\n  std::vector\u003cConnection*\u003e connections_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 465,
+                "startChar": 0,
+                "endLine": 467,
+                "endChar": 0
+              },
+              "replacement": "      RTC_GUARDED_BY(\u0026network_sequence_);\n  bool had_connection_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 469,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": "  OptionMap options_ RTC_GUARDED_BY(\u0026network_sequence_);\n  IceParameters ice_parameters_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 472,
+                "startChar": 0,
+                "endLine": 478,
+                "endChar": 0
+              },
+              "replacement": "      RTC_GUARDED_BY(\u0026network_sequence_);\n  IceMode remote_ice_mode_ RTC_GUARDED_BY(\u0026network_sequence_);\n  IceRole ice_role_ RTC_GUARDED_BY(\u0026network_sequence_);\n  IceGatheringState gathering_state_ RTC_GUARDED_BY(\u0026network_sequence_);\n  RepeatingTaskHandle regathering_task_handle_ RTC_GUARDED_BY(\u0026network_sequence_);\n  Timestamp last_ping_sent_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 479,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "  int weak_ping_interval_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 483,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "  IceTransportStateInternal state_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 485,
+                "startChar": 0,
+                "endLine": 486,
+                "endChar": 0
+              },
+              "replacement": "  IceTransportState standardized_state_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 487,
+                "startChar": 0,
+                "endLine": 489,
+                "endChar": 0
+              },
+              "replacement": "  IceConfig config_ RTC_GUARDED_BY(\u0026network_sequence_);\n  int last_sent_packet_id_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 492,
+                "startChar": 0,
+                "endLine": 496,
+                "endChar": 0
+              },
+              "replacement": "  uint32_t nomination_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d 0;\n  bool receiving_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d false;\n  bool writable_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d false;\n  bool has_been_writable_ RTC_GUARDED_BY(\u0026network_sequence_) \u003d\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 498,
+                "startChar": 0,
+                "endLine": 500,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cNetworkRoute\u003e network_route_ RTC_GUARDED_BY(\u0026network_sequence_);\n  IceEventLog ice_event_log_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 502,
+                "startChar": 0,
+                "endLine": 503,
+                "endChar": 0
+              },
+              "replacement": "      RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 504,
+                "startChar": 0,
+                "endLine": 505,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cCandidateAndResolver\u003e resolvers_ RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            },
+            {
+              "path": "p2p/base/p2p_transport_channel.h",
+              "range": {
+                "startLine": 507,
+                "startChar": 0,
+                "endLine": 508,
+                "endChar": 0
+              },
+              "replacement": "      RTC_GUARDED_BY(\u0026network_sequence_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
