@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d914ccd_843d5ff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-23T20:09:33Z",
+      "side": 1,
+      "message": "fixing in\nhttps://webrtc-review.googlesource.com/c/src/+/427202",
+      "revId": "40c92f3fdc3d816d73fd63356efe0edfd84e22ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6390192_e1a1808f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-23T20:09:33Z",
+      "side": 1,
+      "message": "this isn\u0027t safe either 😊",
+      "revId": "40c92f3fdc3d816d73fd63356efe0edfd84e22ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
