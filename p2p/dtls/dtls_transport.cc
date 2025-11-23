@@ -251,7 +251,7 @@ DtlsTransportState DtlsTransportInternalImpl::dtls_state() const {
   return dtls_state_;
 }
 
-const std::string& DtlsTransportInternalImpl::transport_name() const {
+absl::string_view DtlsTransportInternalImpl::transport_name() const {
   return ice_transport_->transport_name();
 }
 
