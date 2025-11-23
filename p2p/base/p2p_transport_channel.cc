@@ -1900,7 +1900,7 @@ void P2PTransportChannel::SwitchSelectedConnectionInternal(
   // Create event for candidate pair change.
   if (selected_connection_ && candidate_pair_change_callback_) {
     CandidatePairChangeEvent pair_change = {
-        .transport_name = transport_name(),
+        .transport_name = std::string(transport_name()),
         .selected_candidate_pair = *GetSelectedCandidatePair(),
         .last_data_received_ms = selected_connection_->LastDataReceived().ms(),
         .reason = IceSwitchReasonToString(reason),

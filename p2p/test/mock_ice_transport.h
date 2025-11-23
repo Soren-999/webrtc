@@ -15,6 +15,7 @@
 #include <optional>
 #include <string>
 
+#include "absl/strings/string_view.h"
 #include "api/candidate.h"
 #include "api/transport/enums.h"
 #include "p2p/base/candidate_pair_interface.h"
