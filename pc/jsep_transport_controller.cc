@@ -1013,11 +1013,15 @@ void JsepTransportController::HandleRejectedContent(
     // Rejecting a BUNDLE group's first mid means we are rejecting the entire
     // group.
     for (const auto& content_name : bundle_group->content_names()) {
+      RTC_LOG(LS_ERROR) << "*** [dbg] rejecting the entire group: "
+                        << content_name;
       transports_.RemoveTransportForMid(content_name);
     }
     // Delete the BUNDLE group.
     bundles_.DeleteGroup(bundle_group);
   } else {
+    RTC_LOG(LS_ERROR) << "*** " << (bundle_group ? "with" : "without")
+                      << " bundle: " << content_info.mid();
     transports_.RemoveTransportForMid(content_info.mid());
     if (bundle_group) {
       // Remove the rejected content from the `bundle_group`.
@@ -1356,8 +1360,8 @@ void JsepTransportController::OnTransportRoleConflict_n(
 
 void JsepTransportController::OnTransportStateChanged_n(
     IceTransportInternal* transport) {
-  RTC_LOG(LS_INFO) << transport->transport_name() << " Transport "
-                   << transport->component()
+  RTC_LOG(LS_INFO) << "transport '" << transport->transport_name()
+                   << "' component=" << transport->component()
                    << " state changed. Check if state is complete.";
   UpdateAggregateStates_n();
 }
