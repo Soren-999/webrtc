@@ -11,7 +11,6 @@
 #include "pc/jsep_transport_collection.h"
 
 #include <algorithm>
-#include <map>
 #include <memory>
 #include <set>
 #include <string>
@@ -229,16 +228,14 @@ const JsepTransport* JsepTransportCollection::GetTransportForMid(
 JsepTransport* JsepTransportCollection::GetTransportForMid(
     absl::string_view mid) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  // TODO(hta): should be a better way.
-  auto it = mid_to_transport_.find(std::string(mid));
+  auto it = mid_to_transport_.find(mid);
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
 const JsepTransport* JsepTransportCollection::GetTransportForMid(
     absl::string_view mid) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  // TODO(hta): Should be a better way
-  auto it = mid_to_transport_.find(std::string(mid));
+  auto it = mid_to_transport_.find(mid);
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
