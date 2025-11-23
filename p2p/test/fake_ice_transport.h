@@ -190,7 +190,7 @@ class FakeIceTransport : public IceTransportInternal {
   }
 
   // Fake IceTransportInternal implementation.
-  const std::string& transport_name() const override { return name_; }
+  absl::string_view transport_name() const override { return name_; }
   int component() const override { return component_; }
   IceMode remote_ice_mode() const {
     RTC_DCHECK_RUN_ON(network_thread_);
