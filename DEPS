@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'cb510764022724593771cb178e1dc5e986c82854',
+  'chromium_revision': '53d645c68303df37b687419b1ec55193896f1019',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@a1bd5003d085517542c8e6853b047ae9fa2443f5',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@2cd07e3fe738cba0cac76db97a30972b4bcef815',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@5081953b29c7c64996c19c3fb4fbfe11e44ede51',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@1d23f222c541f1e398d278552e0692510ada49ce',
+    'https://chromium.googlesource.com/chromium/src/third_party@4c09a09349bc42aca9918fd65a5b5a103653279d',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -331,7 +331,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@c2725e0622e1a86d55f14514f2177a39efea4a0e',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@553af1549bcef8047b5a87d64e00f1afa02c1d9d',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@e056a80c98d53a209920acc7493a3c11c46e9162',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@99d9ab2603b02b6fb974cf19be99777f5cd99e7a',
   'src/third_party/libc++abi/src':
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'C387JikcW3T2k1ziXlpju-cWN__-5rzinwR9wLGI-9cC',
+          'version': 'IzwpvWNdSUtzHmFGeMtjltBT2V3z4QxwQDQmAUuumN8C',
       },
     ],
     'condition': 'checkout_android and non_git_source',
