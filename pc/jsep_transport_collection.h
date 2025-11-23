@@ -107,8 +107,6 @@ class JsepTransportCollection {
   JsepTransport* GetTransportByName(const std::string& mid);
   const JsepTransport* GetTransportByName(const std::string& mid) const;
   // Lookup a JsepTransport by any MID that refers to it.
-  JsepTransport* GetTransportForMid(const std::string& mid);
-  const JsepTransport* GetTransportForMid(const std::string& mid) const;
   JsepTransport* GetTransportForMid(absl::string_view mid);
   const JsepTransport* GetTransportForMid(absl::string_view mid) const;
   // Set transport for a MID. This may destroy a transport if it is no
@@ -145,6 +143,7 @@ class JsepTransportCollection {
   RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_{
       SequenceChecker::kDetached};
   // This member owns the JSEP transports.
+  // The key is the mid, aka transport_name, of the transport.
   std::map<std::string, std::unique_ptr<JsepTransport>> jsep_transports_by_name_
       RTC_GUARDED_BY(sequence_checker_);
 
