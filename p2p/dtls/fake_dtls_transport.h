@@ -164,7 +164,7 @@ class FakeDtlsTransport : public DtlsTransportInternal {
 
   // Fake DtlsTransportInternal implementation.
   DtlsTransportState dtls_state() const override { return dtls_state_; }
-  const std::string& transport_name() const override { return transport_name_; }
+  absl::string_view transport_name() const override { return transport_name_; }
   int component() const override { return component_; }
   const SSLFingerprint& dtls_fingerprint() const { return dtls_fingerprint_; }
   RTCError SetRemoteParameters(absl::string_view alg,

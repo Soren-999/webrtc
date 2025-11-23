@@ -95,8 +95,12 @@ class JsepTransport {
   JsepTransport(const JsepTransport&) = delete;
   JsepTransport& operator=(const JsepTransport&) = delete;
 
-  // Returns the MID of this transport. This is only used for logging.
-  const std::string& mid() const { return mid_; }
+  // Returns the MID of this transport. This is used for uniquely identifying
+  // the transport, logging and transport stats (i.e. transport_name).
+  const std::string& mid() const {
+    RTC_DCHECK_EQ(mid_, ice_transport_->internal()->transport_name());
+    return mid_;
+  }
 
   // Must be called before applying local session description.
   // Needed in order to verify the local fingerprint.

@@ -567,6 +567,7 @@ rtc_library("packet_transport_internal") {
     "../rtc_base/network:sent_packet",
     "../rtc_base/system:rtc_export",
     "//third_party/abseil-cpp/absl/functional:any_invocable",
+    "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
 

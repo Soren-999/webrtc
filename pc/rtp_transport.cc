@@ -44,8 +44,13 @@ void RtpTransport::SetRtcpMuxEnabled(bool enable) {
   MaybeSignalReadyToSend();
 }
 
-const std::string& RtpTransport::transport_name() const {
-  return rtp_packet_transport_->transport_name();
+absl::string_view RtpTransport::transport_name() const {
+  if (rtp_packet_transport_) {
+    return rtp_packet_transport_->transport_name();
+  }
+  // TODO(https://bugs.webrtc.org/362277533): Make sure this never happens and
+  // return a valid string view.
+  return "";
 }
 
 int RtpTransport::SetRtpOption(Socket::Option opt, int value) {

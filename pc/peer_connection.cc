@@ -825,7 +825,7 @@ JsepTransportController* PeerConnection::InitializeNetworkThread(
   config.signal_ice_candidates_removed =
       [this](IceTransportInternal* transport, const std::vector<Candidate>& c) {
         RTC_DCHECK_RUN_ON(network_thread());
-        std::string mid = transport->transport_name();
+        std::string mid(transport->transport_name());
         signaling_thread()->PostTask(SafeTask(
             signaling_thread_safety_.flag(), [this, mid = mid, c = c]() {
               RTC_DCHECK_RUN_ON(signaling_thread());
@@ -2408,10 +2408,19 @@ std::vector<DataChannelStats> PeerConnection::GetDataChannelStats() const {
 }
 
 std::optional<std::string> PeerConnection::sctp_transport_name() const {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  if (sctp_mid_s_ && transport_controller_copy_)
-    return sctp_transport_name_s_;
-  return std::optional<std::string>();
+  RTC_DCHECK_RUN_ON(network_thread());
+
+  if (sctp_mid_n_ && transport_controller_) {
+    auto dtls_transport =
+
+        transport_controller_->GetDtlsTransport(*sctp_mid_n_);
+
+    if (dtls_transport) {
+      return std::string(dtls_transport->transport_name());
+    }
+  }
+
+  return std::nullopt;
 }
 
 void PeerConnection::SetSctpTransportName(std::string sctp_transport_name) {
@@ -2889,8 +2898,9 @@ void PeerConnection::ReportTransportStats(
     DtlsTransportInternal* dtls_transport =
         transport_controller_->GetDtlsTransport(*sctp_mid_n_);
     if (dtls_transport) {
-      media_types_by_transport_name[dtls_transport->transport_name()].insert(
-          webrtc::MediaType::DATA);
+      media_types_by_transport_name[std::string(
+                                        dtls_transport->transport_name())]
+          .insert(webrtc::MediaType::DATA);
     }
   }
 
