@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15032b4_10822d9b",
+        "filename": ".gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 21539
+      },
+      "writtenOn": "2025-11-24T16:02:31Z",
+      "side": 1,
+      "message": "TIL. This is actually better than what I did in https://crrev.com/c/7185708, it doesn\u0027t require the defined(use_cxx23) check in //build",
+      "revId": "d1a308dc0d895331db403a22d3be2e518a79cecc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71634c3_fa17c784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21539
+      },
+      "writtenOn": "2025-11-24T16:02:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d1a308dc0d895331db403a22d3be2e518a79cecc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
