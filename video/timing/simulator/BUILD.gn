@@ -10,8 +10,6 @@ import("../../../webrtc.gni")
 
 if (rtc_enable_protobuf) {
   rtc_library("simulator") {
-    # TODO: b/423646186 - Remove testonly when time controller is not testonly.
-    testonly = true
     sources = [
       "assembler.cc",
       "assembler.h",
@@ -60,7 +58,7 @@ if (rtc_enable_protobuf) {
       "../../../rtc_base:logging",
       "../../../rtc_base:macromagic",
       "../../../rtc_base:rtc_numerics",
-      "../../../test/time_controller",
+      "../../../test/time_controller:simulated_time_controller",
       "../../../video",
       "../../../video:task_queue_frame_decode_scheduler",
       "../../../video:video_stream_buffer_controller",

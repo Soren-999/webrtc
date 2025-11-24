@@ -30,7 +30,7 @@
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
-#include "test/time_controller/simulated_time_controller.h"
+#include "test/time_controller/simulated_time_controller_local.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -39,7 +39,7 @@ RtcEventLogDriver::RtcEventLogDriver(
     absl::string_view field_trials_string,
     RtcEventLogDriver::StreamInterfaceFactory stream_factory)
     : time_controller_(
-          std::make_unique<GlobalSimulatedTimeController>(Timestamp::Zero())),
+          std::make_unique<SimulatedTimeController>(Timestamp::Zero())),
       env_(CreateEnvironment(
           std::make_unique<webrtc::FieldTrials>(field_trials_string),
           time_controller_->GetClock(),
