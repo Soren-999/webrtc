@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8ae3eb_1a6bd216",
+        "filename": "pc/jsep_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-24T10:56:27Z",
+      "side": 1,
+      "message": "multi-parameter absl::StrCat is not allowed in WebRTC in favor of the webrtc::(Simple)StringBuilder\n\nhttps://webrtc.googlesource.com/src/+/HEAD/g3doc/abseil-in-webrtc.md#disallowed",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ed6597c6_955257e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/jsep_transport.cc",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "    StringBuilder sb;\n    sb \u003c\u003c name()\n       \u003c\u003c \" is not ready to use the remote candidate because the \"\n          \"remote description is not set.\";\n    return RTCError(RTCErrorType::INVALID_STATE, sb.Release());\n"
+            },
+            {
+              "path": "pc/jsep_transport.cc",
+              "range": {
+                "startLine": 294,
+                "startChar": 0,
+                "endLine": 298,
+                "endChar": 0
+              },
+              "replacement": "      StringBuilder sb;\n      sb \u003c\u003c \"Candidate has an unknown component: \"\n         \u003c\u003c candidate.ToSensitiveString() \u003c\u003c \" for mid \" \u003c\u003c name();\n      return RTCError(RTCErrorType::INVALID_PARAMETER, sb.Release());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2df365aecaf7dffcfe8660e464936ae28521603b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
