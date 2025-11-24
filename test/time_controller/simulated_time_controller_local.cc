@@ -17,15 +17,19 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/task_queue/task_queue_factory.h"
+#include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/socket_server.h"
 #include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/synchronization/yield_policy.h"
 #include "rtc_base/thread.h"
+#include "system_wrappers/include/clock.h"
 #include "test/time_controller/simulated_task_queue.h"
 #include "test/time_controller/simulated_thread.h"
 
@@ -171,5 +175,64 @@ void SimulatedTimeControllerImpl::StopYield(TaskQueueBase* yielding_from) {
 }
 
 }  // namespace sim_time_impl
+
+SimulatedTimeController::SimulatedTimeController(Timestamp start_time)
+    : sim_clock_(start_time.us()), impl_(start_time), yield_policy_(&impl_) {
+  auto main_thread = std::make_unique<SimulatedMainThread>(&impl_);
+  impl_.Register(main_thread.get());
+  main_thread_ = std::move(main_thread);
+}
+
+SimulatedTimeController::~SimulatedTimeController() = default;
+
+Clock* SimulatedTimeController::GetClock() {
+  return &sim_clock_;
+}
+
+TaskQueueFactory* SimulatedTimeController::GetTaskQueueFactory() {
+  return &impl_;
+}
+
+std::unique_ptr<Thread> SimulatedTimeController::CreateThread(
+    const std::string& name,
+    std::unique_ptr<SocketServer> socket_server) {
+  return impl_.CreateThread(name, std::move(socket_server));
+}
+
+Thread* SimulatedTimeController::GetMainThread() {
+  return main_thread_.get();
+}
+
+void SimulatedTimeController::AdvanceTime(
+    TimeDelta duration,
+    absl::AnyInvocable<void(TimeDelta)> tick) {
+  ScopedYieldPolicy yield_policy(&impl_);
+  Timestamp current_time = impl_.CurrentTime();
+  Timestamp target_time = current_time + duration;
+  while (current_time < target_time) {
+    impl_.RunReadyRunners();
+    Timestamp next_time = std::min(impl_.NextRunTime(), target_time);
+    impl_.AdvanceTime(next_time);
+    auto delta = next_time - current_time;
+    current_time = next_time;
+    sim_clock_.AdvanceTimeMicroseconds(delta.us());
+    tick(delta);
+  }
+  // After time has been simulated up until `target_time` we also need to run
+  // tasks meant to be executed at `target_time`.
+  impl_.RunReadyRunners();
+}
+
+void SimulatedTimeController::AdvanceTime(TimeDelta duration) {
+  AdvanceTime(duration, nullptr);
+}
+
+void SimulatedTimeController::SkipForwardBy(TimeDelta duration) {
+  ScopedYieldPolicy yield_policy(&impl_);
+  Timestamp current_time = impl_.CurrentTime();
+  Timestamp target_time = current_time + duration;
+  impl_.AdvanceTime(target_time);
+  sim_clock_.AdvanceTimeMicroseconds(duration.us());
+}
 
 }  // namespace webrtc

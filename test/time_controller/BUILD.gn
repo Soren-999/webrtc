@@ -20,6 +20,7 @@ rtc_library("simulated_time_controller") {
   deps = [
     "../../api:function_view",
     "../../api:location",
+    "../../api:time_controller",
     "../../api/task_queue",
     "../../api/units:time_delta",
     "../../api/units:timestamp",
@@ -32,6 +33,7 @@ rtc_library("simulated_time_controller") {
     "../../rtc_base:timeutils",
     "../../rtc_base/synchronization:mutex",
     "../../rtc_base/synchronization:yield_policy",
+    "../../system_wrappers",
     "//third_party/abseil-cpp/absl/functional:any_invocable",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
