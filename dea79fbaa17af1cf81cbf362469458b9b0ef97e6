@@ -16,6 +16,76 @@
       "message": "Realized that we don\u0027t have visible documentation of this choice (webrtc-core minutes are not documentation).",
       "revId": "dea79fbaa17af1cf81cbf362469458b9b0ef97e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3502ed_f16c7a55",
+        "filename": "g3doc/abseil-in-webrtc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-24T10:08:45Z",
+      "side": 1,
+      "message": "may be extend this line instead (e.g. add short \u0027preferred over `std::string_view`, see issues.webrtc.org/42225436 for details)",
+      "fixSuggestions": [
+        {
+          "fixId": "724b9cc5_9f40ec6e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/abseil-in-webrtc.md",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "* `absl::string_view` preferred over `std::string_view`, see issues.webrtc.org/42225436 for details.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dea79fbaa17af1cf81cbf362469458b9b0ef97e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab41cb7f_d1603bac",
+        "filename": "g3doc/style-guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-24T10:08:45Z",
+      "side": 1,
+      "message": "may be refer to bugs.webrtc.org/42225436.",
+      "fixSuggestions": [
+        {
+          "fixId": "255e2b8d_6663e968",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/style-guide.md",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "two are different. Eventual conversion will be easiest if usage is consistent\n(see bugs.webrtc.org/42225436).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dea79fbaa17af1cf81cbf362469458b9b0ef97e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
