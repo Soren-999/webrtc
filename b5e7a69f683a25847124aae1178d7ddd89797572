@@ -51,6 +51,24 @@
       ],
       "revId": "b5e7a69f683a25847124aae1178d7ddd89797572",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc92438b_e727753d",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-24T13:39:56Z",
+      "side": 1,
+      "message": "I added this check for posterity, catch errors during development since there is a more explicit check in the only place where the function is called:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/jsep_transport_controller.cc;l\u003d1166?q\u003dMaybeCreateJsepTransport\u0026ss\u003dchromium\n\nIf a redundant transport will get added, the first one will be used, but IsConsistent() will continue to trigger dchecks.",
+      "parentUuid": "20d2d5b4_e4327bf9",
+      "revId": "b5e7a69f683a25847124aae1178d7ddd89797572",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
