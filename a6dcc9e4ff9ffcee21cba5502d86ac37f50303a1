@@ -16,6 +16,52 @@
       "message": "Sorry, I\u0027m not comfortable reviewing this. You need someone with more domain expertise.",
       "revId": "a6dcc9e4ff9ffcee21cba5502d86ac37f50303a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ecdcfb9_a27c9ec8",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-11-24T23:49:36Z",
+      "side": 1,
+      "message": "NIT: display",
+      "range": {
+        "startLine": 245,
+        "startChar": 63,
+        "endLine": 245,
+        "endChar": 66
+      },
+      "revId": "a6dcc9e4ff9ffcee21cba5502d86ac37f50303a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ec8215_aba005a9",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-11-24T23:49:36Z",
+      "side": 1,
+      "message": "Why is this not `GetClientExtensions` ?",
+      "range": {
+        "startLine": 374,
+        "startChar": 2,
+        "endLine": 375,
+        "endChar": 58
+      },
+      "revId": "a6dcc9e4ff9ffcee21cba5502d86ac37f50303a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
