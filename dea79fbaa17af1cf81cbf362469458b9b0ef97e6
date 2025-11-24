@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2a8dc0d8_f698046a",
+        "filename": "g3doc/abseil-in-webrtc.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T10:16:08Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1e3502ed_f16c7a55",
+      "revId": "dea79fbaa17af1cf81cbf362469458b9b0ef97e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab41cb7f_d1603bac",
         "filename": "g3doc/style-guide.md",
         "patchSetId": 1
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "dea79fbaa17af1cf81cbf362469458b9b0ef97e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be92f016_a032c158",
+        "filename": "g3doc/style-guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T10:16:08Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "ab41cb7f_d1603bac",
       "revId": "dea79fbaa17af1cf81cbf362469458b9b0ef97e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
