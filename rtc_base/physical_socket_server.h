@@ -251,7 +251,7 @@ class PhysicalSocket : public Socket, public sigslot::has_slots<> {
   uint8_t dscp_ = 0;  // 6bit.
   uint8_t ecn_ = 0;   // 2bits.
 
-#if !defined(NDEBUG)
+#if RTC_DCHECK_IS_ON
   std::string dbg_addr_;
 #endif
 
