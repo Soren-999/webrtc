@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5a4630_d4b13b3b",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T09:22:44Z",
+      "side": 1,
+      "message": "I tried to ask Duckie about the whole function. Result at https://screenshot.googleplex.com/5xVZMrwTADwYVfS - it suggests using the ?: operator instead.",
+      "parentUuid": "dcb82c4a_545430f6",
+      "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f209a3d7_2ecb6b78",
