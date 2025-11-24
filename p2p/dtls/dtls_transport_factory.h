@@ -14,11 +14,11 @@
 #include <memory>
 
 #include "api/crypto/crypto_options.h"
-#include "p2p/base/ice_transport_internal.h"
-#include "p2p/dtls/dtls_transport_internal.h"
 #include "rtc_base/ssl_stream_adapter.h"
 
 namespace webrtc {
+class IceTransportInternal;
+class DtlsTransportInternal;
 
 // This interface is used to create DTLS transports. The external transports
 // can be injected into the JsepTransportController through it.
