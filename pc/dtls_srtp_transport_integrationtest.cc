@@ -18,6 +18,7 @@
 #include "api/crypto/crypto_options.h"
 #include "api/dtls_transport_interface.h"
 #include "api/environment/environment.h"
+#include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
@@ -28,6 +29,7 @@
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "p2p/test/fake_ice_transport.h"
 #include "pc/dtls_srtp_transport.h"
+#include "pc/ice_transport.h"
 #include "pc/srtp_transport.h"
 #include "pc/test/rtp_transport_test_util.h"
 #include "rtc_base/async_packet_socket.h"
@@ -87,8 +89,8 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
   scoped_refptr<RTCCertificate> MakeCertificate() {
     return RTCCertificate::Create(SSLIdentity::Create("test", KT_DEFAULT));
   }
-  std::unique_ptr<FakeIceTransport> MakeIceTransport(IceRole role) {
-    auto ice_transport = std::make_unique<FakeIceTransport>(
+  std::unique_ptr<FakeIceTransportInternal> MakeIceTransport(IceRole role) {
+    auto ice_transport = std::make_unique<FakeIceTransportInternal>(
         "fake_" + absl::StrCat(static_cast<int>(role)), 0);
     ice_transport->SetAsync(true);
     ice_transport->SetAsyncDelay(0);
@@ -97,9 +99,10 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
   }
 
   std::unique_ptr<DtlsTransportInternalImpl> MakeDtlsTransport(
-      FakeIceTransport* ice_transport) {
+      FakeIceTransportInternal* ice_transport) {
     return std::make_unique<DtlsTransportInternalImpl>(
-        env_, ice_transport, CryptoOptions(), SSL_PROTOCOL_DTLS_12);
+        env_, make_ref_counted<IceTransportWithPointer>(ice_transport),
+        CryptoOptions(), SSL_PROTOCOL_DTLS_12);
   }
   void SetRemoteFingerprintFromCert(DtlsTransportInternalImpl* transport,
                                     const scoped_refptr<RTCCertificate>& cert) {
@@ -221,8 +224,8 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
   ScopedFakeClock fake_clock_;
   const Environment env_ = CreateTestEnvironment();
 
-  std::unique_ptr<FakeIceTransport> client_ice_transport_;
-  std::unique_ptr<FakeIceTransport> server_ice_transport_;
+  std::unique_ptr<FakeIceTransportInternal> client_ice_transport_;
+  std::unique_ptr<FakeIceTransportInternal> server_ice_transport_;
 
   std::unique_ptr<DtlsTransportInternalImpl> client_dtls_transport_;
   std::unique_ptr<DtlsTransportInternalImpl> server_dtls_transport_;
