@@ -16,6 +16,24 @@
       "message": "Adding Danil as some of this was refactored in https://webrtc-review.googlesource.com/c/src/+/406361",
       "revId": "953a56a71ec14b653fb0e3eb1bd38a42d74d6c5f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32f17ba_c036c465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-24T10:19:10Z",
+      "side": 1,
+      "message": "In those refactorings I usually didn\u0027t investigate if a field trial is actually used or not.\nThank you for cleaning up an unused one.",
+      "parentUuid": "0eba5a0b_f8e31c25",
+      "revId": "953a56a71ec14b653fb0e3eb1bd38a42d74d6c5f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
