@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb82c4a_545430f6",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-24T00:09:49Z",
+      "side": 1,
+      "message": "std::string and absl::string_view are very different things. `std::string` is overkill, which is why I changed this, but string_view is the right tool for this job.\n\nabsl::string_view is recommended over const char (both char* and char[]). It\u0027s constexpr compatible and is suitable for this. The AI suggestion is going by your comment to use something else because you called use of string_view abusive. AI is not going to argue with you 😊 \n\nHere\u0027s another AI answer where the prompt doesn\u0027t have subjective language:\nhttps://screenshot.googleplex.com/AbGGvm7mv8fLwAb\n\nUse of string_view is a part of the C++ style guide and even \"tip of the week #1\": go/totw/1\n\nstd::vector would both be overkill for the same reasons as std::string (it also copies) and and an abusive use for null terminated strings. Moreover a vector of two vectors would be ... three vectors (three heap allocations, copies for static data).",
+      "parentUuid": "33a85dfb_279ccfe3",
+      "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f209a3d7_2ecb6b78",
@@ -374,6 +392,24 @@
           ]
         }
       ],
+      "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c355c0f_2119984c",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-24T00:09:49Z",
+      "side": 1,
+      "message": "Yes, the plan is to change this in a follow up CL. At the moment, since we do have a network thread, it is good for purposes of documentation and guidance for any AI code writing assistant, since it\u0027ll help with association.",
+      "parentUuid": "f209a3d7_2ecb6b78",
       "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
