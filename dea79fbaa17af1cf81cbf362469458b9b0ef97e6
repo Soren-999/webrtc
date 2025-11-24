@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b956150_b44939d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T07:28:18Z",
+      "side": 1,
+      "message": "Realized that we don\u0027t have visible documentation of this choice (webrtc-core minutes are not documentation).",
+      "revId": "dea79fbaa17af1cf81cbf362469458b9b0ef97e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
