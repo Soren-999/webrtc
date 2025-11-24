@@ -216,7 +216,9 @@ void SimulatedTimeController::AdvanceTime(
     auto delta = next_time - current_time;
     current_time = next_time;
     sim_clock_.AdvanceTimeMicroseconds(delta.us());
-    tick(delta);
+    if (tick) {
+      tick(delta);
+    }
   }
   // After time has been simulated up until `target_time` we also need to run
   // tasks meant to be executed at `target_time`.
