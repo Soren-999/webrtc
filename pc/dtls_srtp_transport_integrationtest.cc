@@ -18,6 +18,7 @@
 #include "api/crypto/crypto_options.h"
 #include "api/dtls_transport_interface.h"
 #include "api/environment/environment.h"
+#include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
@@ -28,6 +29,7 @@
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "p2p/test/fake_ice_transport.h"
 #include "pc/dtls_srtp_transport.h"
+#include "pc/ice_transport.h"
 #include "pc/srtp_transport.h"
 #include "pc/test/rtp_transport_test_util.h"
 #include "rtc_base/async_packet_socket.h"
@@ -99,8 +101,10 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
   std::unique_ptr<webrtc::DtlsTransportInternalImpl> MakeDtlsTransport(
       webrtc::FakeIceTransport* ice_transport) {
     return std::make_unique<webrtc::DtlsTransportInternalImpl>(
-        env_, ice_transport, webrtc::CryptoOptions(),
-        webrtc::SSL_PROTOCOL_DTLS_12);
+        env_,
+        webrtc::make_ref_counted<webrtc::IceTransportWithPointer>(
+            ice_transport),
+        webrtc::CryptoOptions(), webrtc::SSL_PROTOCOL_DTLS_12);
   }
   void SetRemoteFingerprintFromCert(
       webrtc::DtlsTransportInternalImpl* transport,

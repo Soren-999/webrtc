@@ -139,7 +139,7 @@ class DtlsTransportInternalImpl : public DtlsTransportInternal {
   // whether GCM crypto suites are negotiated.
   DtlsTransportInternalImpl(
       const Environment& env,
-      IceTransportInternal* ice_transport,
+      scoped_refptr<IceTransportInterface> ice_transport,
       const CryptoOptions& crypto_options,
       SSLProtocolVersion max_version = SSL_PROTOCOL_DTLS_12,
       SslStreamFactory ssl_stream_factory = nullptr);
@@ -291,8 +291,8 @@ class DtlsTransportInternalImpl : public DtlsTransportInternal {
 
   const int component_;
   DtlsTransportState dtls_state_ = DtlsTransportState::kNew;
-  // Underlying ice_transport, not owned by this class.
-  IceTransportInternal* const ice_transport_;
+  // Underlying ice_transport.
+  const scoped_refptr<IceTransportInterface> ice_transport_;
   std::unique_ptr<SSLStreamAdapter> dtls_;  // The DTLS stream
   StreamInterfaceChannel*
       downward_;  // Wrapper for ice_transport_, owned by dtls_.

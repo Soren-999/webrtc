@@ -14,6 +14,8 @@
 #include <memory>
 
 #include "api/crypto/crypto_options.h"
+#include "api/ice_transport_interface.h"
+#include "api/scoped_refptr.h"
 #include "p2p/base/ice_transport_internal.h"
 #include "p2p/dtls/dtls_transport_internal.h"
 #include "rtc_base/ssl_stream_adapter.h"
@@ -31,7 +33,7 @@ class DtlsTransportFactory {
   virtual ~DtlsTransportFactory() = default;
 
   virtual std::unique_ptr<DtlsTransportInternal> CreateDtlsTransport(
-      IceTransportInternal* ice,
+      scoped_refptr<IceTransportInterface> ice,
       const CryptoOptions& crypto_options,
       SSLProtocolVersion max_version) = 0;
 };
