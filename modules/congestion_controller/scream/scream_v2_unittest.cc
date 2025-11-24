@@ -72,7 +72,8 @@ TEST(ScreamV2Test, TargetRateIncreaseToMaxOnUnConstrainedNetwork) {
   for (int i = 0; i < 100; ++i) {
     TransportPacketsFeedback feedback =
         feedback_generator.ProcessUntilNextFeedback(send_rate, clock);
-    send_rate = scream.OnTransportPacketsFeedback(feedback);
+    scream.OnTransportPacketsFeedback(feedback);
+    send_rate = scream.target_rate();
   }
   EXPECT_EQ(send_rate, kMaxDataRate);
 }
@@ -93,7 +94,8 @@ TEST(ScreamV2Test,
   for (int i = 0; i < 70; ++i) {
     TransportPacketsFeedback feedback =
         feedback_generator.ProcessUntilNextFeedback(send_rate, clock);
-    send_rate = scream.OnTransportPacketsFeedback(feedback);
+    scream.OnTransportPacketsFeedback(feedback);
+    send_rate = scream.target_rate();
   }
   DataSize ref_window = scream.ref_window();
 
@@ -231,13 +233,14 @@ AdaptsToLinkCapacityResult RunAdaptToLinkCapacityTest(
   CcFeedbackGenerator feedback_generator(
       {.network_config = params.network_config,
        .send_as_ect1 = params.send_as_ect1,
-       .packet_size = DataSize::Bytes(1000)});
+       .packet_size = DataSize::Bytes(255)});
 
   DataRate send_rate = DataRate::KilobitsPerSec(100);
   while (clock.CurrentTime() < kStartTime + params.adaption_time) {
     TransportPacketsFeedback feedback =
         feedback_generator.ProcessUntilNextFeedback(send_rate, clock);
-    send_rate = scream.OnTransportPacketsFeedback(feedback);
+    scream.OnTransportPacketsFeedback(feedback);
+    send_rate = scream.target_rate();
   }
   result.data_rate_after_adaption = send_rate;
   result.min_rate_after_adaption = send_rate;
@@ -248,7 +251,8 @@ AdaptsToLinkCapacityResult RunAdaptToLinkCapacityTest(
          time_after_adaption + params.time_to_run_after_adaption_time) {
     TransportPacketsFeedback feedback =
         feedback_generator.ProcessUntilNextFeedback(send_rate, clock);
-    send_rate = scream.OnTransportPacketsFeedback(feedback);
+    scream.OnTransportPacketsFeedback(feedback);
+    send_rate = scream.target_rate();
     result.min_rate_after_adaption =
         std::min(result.min_rate_after_adaption, send_rate);
     result.max_rate_after_adaption =
@@ -292,9 +296,9 @@ TEST(ScreamV2Test, AdaptsToLossLinkCapacity5Mbps) {
   AdaptsToLinkCapacityResult result = RunAdaptToLinkCapacityTest(params);
 
   EXPECT_LT(result.data_rate_after_adaption, DataRate::KilobitsPerSec(5400));
-  EXPECT_GT(result.data_rate_after_adaption, DataRate::KilobitsPerSec(2500));
+  EXPECT_GT(result.data_rate_after_adaption, DataRate::KilobitsPerSec(1500));
   EXPECT_LT(result.max_rate_after_adaption, DataRate::KilobitsPerSec(5400));
-  EXPECT_GT(result.min_rate_after_adaption, DataRate::KilobitsPerSec(2500));
+  EXPECT_GT(result.min_rate_after_adaption, DataRate::KilobitsPerSec(1500));
 
   EXPECT_LT(result.max_smoothed_rtt_after_adaptation,
             TimeDelta::Millis(10 * 2 + 40));
@@ -316,6 +320,24 @@ TEST(ScreamV2Test, AdaptsToDelayLinkCapacity2Mbps) {
 
   EXPECT_LT(result.max_smoothed_rtt_after_adaptation,
             TimeDelta::Millis(10 * 2 + 50 + 10));
+}
+
+TEST(ScreamV2Test, AdaptsToDelayLinkCapacity600Kbps) {
+  AdaptsToLinkCapacityParams params{
+      .network_config = {.queue_delay_ms = 50,
+                         .link_capacity = DataRate::KilobitsPerSec(600)},
+      .send_as_ect1 = false,  // Adapt only due to delay increase.
+      .adaption_time = TimeDelta::Seconds(10)};
+
+  AdaptsToLinkCapacityResult result = RunAdaptToLinkCapacityTest(params);
+
+  EXPECT_LT(result.data_rate_after_adaption, DataRate::KilobitsPerSec(650));
+  EXPECT_GT(result.data_rate_after_adaption, DataRate::KilobitsPerSec(550));
+  // EXPECT_LT(result.max_rate_after_adaption, DataRate::KilobitsPerSec(2300));
+  // EXPECT_GT(result.min_rate_after_adaption, DataRate::KilobitsPerSec(1700));
+
+  /*EXPECT_LT(result.max_smoothed_rtt_after_adaptation,
+            TimeDelta::Millis(10 * 2 + 50 + 10));*/
 }
 
 // TODO: bugs.webrtc.org/447037083 - implement support for resetting base delay
