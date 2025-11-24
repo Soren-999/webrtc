@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56009040_4ede3af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T07:22:02Z",
+      "side": 1,
+      "message": "OK. You might want to document the fact that DatagramConnection does not support ICE restart somewhere.",
+      "revId": "eb2cd50c4ccd7e5c9dfad9f2fb52382995b54dbf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
