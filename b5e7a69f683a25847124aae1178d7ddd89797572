@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "251fafad_109b636f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T12:56:59Z",
+      "side": 1,
+      "message": "Would like to retain or strengthen one property of the map, though...",
+      "revId": "b5e7a69f683a25847124aae1178d7ddd89797572",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d2d5b4_e4327bf9",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T12:56:59Z",
+      "side": 1,
+      "message": "Worry ... if duplicate transport names were entered in the previous implementation (not in a debug build), the result would be that the old element is retained.\nUnder the new implementation, two transports with the same name are entered.\n\nThe extra transports will be invisible to GetTransportByName, but will be visible to ForEachTransport. Suggest CHECK rather than DCHECK here.\n\n(This is almost a theoretical concern. 99.9% of our connections use only one transport.)",
+      "fixSuggestions": [
+        {
+          "fixId": "8cddabf6_16b496b6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_collection.cc",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "  RTC_CHECK(!GetTransportByName(transport-\u003ename()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b5e7a69f683a25847124aae1178d7ddd89797572",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
