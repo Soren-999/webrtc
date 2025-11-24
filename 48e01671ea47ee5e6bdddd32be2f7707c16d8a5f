@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f4160d_344ef343",
+        "filename": "modules/congestion_controller/scream/scream_v2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-24T09:04:36Z",
+      "side": 1,
+      "message": "move to scream_params",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9cb8c9b2_e374eec4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/congestion_controller/scream/scream_v2.cc",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 291,
+                "endChar": 0
+              },
+              "replacement": "      params_.ref_window_overhead_min.Get() +\n      (params_.ref_window_overhead_max.Get() -\n       params_.ref_window_overhead_min.Get()) *\n"
+            }
+          ]
+        }
+      ],
+      "revId": "48e01671ea47ee5e6bdddd32be2f7707c16d8a5f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
