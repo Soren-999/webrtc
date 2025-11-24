@@ -21,6 +21,7 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/dtls_transport_interface.h"
+#include "api/ice_transport_interface.h"
 #include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
 #include "p2p/base/ice_transport_internal.h"
@@ -48,6 +49,25 @@ namespace webrtc {
 // sending packets.
 class FakeDtlsTransport : public DtlsTransportInternal {
  public:
+  explicit FakeDtlsTransport(scoped_refptr<IceTransportInterface> ice_transport)
+      : ice_transport_wrapper_(std::move(ice_transport)),
+        ice_transport_(static_cast<FakeIceTransportInternal*>(
+            ice_transport_wrapper_->internal())),
+        transport_name_(ice_transport_->transport_name()),
+        component_(ice_transport_->component()),
+        dtls_fingerprint_("", nullptr) {
+    RTC_DCHECK(ice_transport_);
+    ice_transport_->RegisterReceivedPacketCallback(
+        this, [&](PacketTransportInternal* transport,
+                  const ReceivedIpPacket& packet) {
+          OnIceTransportReadPacket(transport, packet);
+        });
+    ice_transport_->SubscribeNetworkRouteChanged(
+        this, [this](std::optional<NetworkRoute> network_route) {
+          OnNetworkRouteChanged(network_route);
+        });
+  }
+
   explicit FakeDtlsTransport(FakeIceTransportInternal* ice_transport)
       : ice_transport_(ice_transport),
         transport_name_(ice_transport->transport_name()),
@@ -315,6 +335,7 @@ class FakeDtlsTransport : public DtlsTransportInternal {
     NotifyNetworkRouteChanged(network_route);
   }
 
+  scoped_refptr<IceTransportInterface> ice_transport_wrapper_;
   FakeIceTransportInternal* ice_transport_;
   std::unique_ptr<FakeIceTransportInternal> owned_ice_transport_;
   std::string transport_name_;
