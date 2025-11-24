@@ -33,6 +33,23 @@
       "message": "The CL looks good to me, but let\u0027s run the CQ on the latest PS and see if it passes",
       "revId": "3c93a3341651998e76896302940927b0ed039f18",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0982e0a2_6f4ef4a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-24T19:01:51Z",
+      "side": 1,
+      "message": "All the internal bots passed the CL. Let\u0027s try again.",
+      "revId": "3c93a3341651998e76896302940927b0ed039f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
