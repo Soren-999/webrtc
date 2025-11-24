@@ -9,7 +9,6 @@
  */
 #include "test/time_controller/simulated_time_controller.h"
 
-#include <algorithm>
 #include <memory>
 #include <string>
 #include <utility>
@@ -19,70 +18,56 @@
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/socket_server.h"
-#include "rtc_base/synchronization/yield_policy.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
 #include "system_wrappers/include/clock.h"
-#include "test/time_controller/simulated_thread.h"
 #include "test/time_controller/simulated_time_controller_local.h"
 
 namespace webrtc {
 
 GlobalSimulatedTimeController::GlobalSimulatedTimeController(
     Timestamp start_time)
-    : sim_clock_(start_time.us()), impl_(start_time), yield_policy_(&impl_) {
+    : local_simulated_time_controller_(start_time) {
   global_clock_.SetTime(start_time);
-  auto main_thread = std::make_unique<SimulatedMainThread>(&impl_);
-  impl_.Register(main_thread.get());
-  main_thread_ = std::move(main_thread);
 }
 
 GlobalSimulatedTimeController::~GlobalSimulatedTimeController() = default;
 
 Clock* GlobalSimulatedTimeController::GetClock() {
-  return &sim_clock_;
+  return local_simulated_time_controller_.GetClock();
 }
 
 TaskQueueFactory* GlobalSimulatedTimeController::GetTaskQueueFactory() {
-  return &impl_;
+  return local_simulated_time_controller_.GetTaskQueueFactory();
 }
 
 std::unique_ptr<Thread> GlobalSimulatedTimeController::CreateThread(
     const std::string& name,
     std::unique_ptr<SocketServer> socket_server) {
-  return impl_.CreateThread(name, std::move(socket_server));
+  return local_simulated_time_controller_.CreateThread(
+      name, std::move(socket_server));
 }
 
 Thread* GlobalSimulatedTimeController::GetMainThread() {
-  return main_thread_.get();
+  return local_simulated_time_controller_.GetMainThread();
 }
 
 void GlobalSimulatedTimeController::AdvanceTime(TimeDelta duration) {
-  ScopedYieldPolicy yield_policy(&impl_);
-  Timestamp current_time = impl_.CurrentTime();
-  Timestamp target_time = current_time + duration;
-  RTC_DCHECK_EQ(current_time.us(), TimeMicros());
-  while (current_time < target_time) {
-    impl_.RunReadyRunners();
-    Timestamp next_time = std::min(impl_.NextRunTime(), target_time);
-    impl_.AdvanceTime(next_time);
-    auto delta = next_time - current_time;
-    current_time = next_time;
-    sim_clock_.AdvanceTimeMicroseconds(delta.us());
-    global_clock_.AdvanceTime(delta);
-  }
-  // After time has been simulated up until `target_time` we also need to run
-  // tasks meant to be executed at `target_time`.
-  impl_.RunReadyRunners();
+  local_simulated_time_controller_.AdvanceTime(
+      duration, [this](TimeDelta delta) {
+        global_clock_.AdvanceTime(delta);
+        RTC_DCHECK_EQ(
+            local_simulated_time_controller_.GetClock()->TimeInMicroseconds(),
+            TimeMicros());
+      });
 }
 
 void GlobalSimulatedTimeController::SkipForwardBy(TimeDelta duration) {
-  ScopedYieldPolicy yield_policy(&impl_);
-  Timestamp current_time = impl_.CurrentTime();
-  Timestamp target_time = current_time + duration;
-  impl_.AdvanceTime(target_time);
-  sim_clock_.AdvanceTimeMicroseconds(duration.us());
+  local_simulated_time_controller_.SkipForwardBy(duration);
   global_clock_.AdvanceTime(duration);
+  RTC_DCHECK_EQ(
+      local_simulated_time_controller_.GetClock()->TimeInMicroseconds(),
+      TimeMicros());
 }
 
 }  // namespace webrtc

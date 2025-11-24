@@ -22,6 +22,7 @@
 #include "api/location.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/task_queue/task_queue_factory.h"
+#include "api/test/time_controller.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
@@ -31,6 +32,7 @@
 #include "rtc_base/synchronization/yield_policy.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
+#include "system_wrappers/include/clock.h"
 
 // TODO(brandtr): Rename this file to `simulated_time_controller`.
 
@@ -127,6 +129,33 @@ class TokenTaskQueue : public TaskQueueBase {
                            const Location& location) override {
     RTC_DCHECK_NOTREACHED();
   }
+};
+
+class SimulatedTimeController : public TimeController {
+ public:
+  explicit SimulatedTimeController(Timestamp start_time);
+  ~SimulatedTimeController() override;
+
+  Clock* GetClock() override;
+  TaskQueueFactory* GetTaskQueueFactory() override;
+  std::unique_ptr<Thread> CreateThread(
+      const std::string& name,
+      std::unique_ptr<SocketServer> socket_server) override;
+  Thread* GetMainThread() override;
+
+  // Advances time for `duration`, in run time steps. Calls `tick` for every
+  // run time step.
+  void AdvanceTime(TimeDelta duration,
+                   absl::AnyInvocable<void(TimeDelta)> tick);
+  void AdvanceTime(TimeDelta duration) override;
+
+  void SkipForwardBy(TimeDelta duration);
+
+ private:
+  SimulatedClock sim_clock_;
+  sim_time_impl::SimulatedTimeControllerImpl impl_;
+  ScopedYieldPolicy yield_policy_;
+  std::unique_ptr<Thread> main_thread_;
 };
 
 }  // namespace webrtc

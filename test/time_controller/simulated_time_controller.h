@@ -19,7 +19,6 @@
 #include "api/units/timestamp.h"
 #include "rtc_base/fake_clock.h"
 #include "rtc_base/socket_server.h"
-#include "rtc_base/synchronization/yield_policy.h"
 #include "rtc_base/thread.h"
 #include "system_wrappers/include/clock.h"
 #include "test/time_controller/simulated_time_controller_local.h"
@@ -52,12 +51,8 @@ class GlobalSimulatedTimeController : public TimeController {
   void SkipForwardBy(TimeDelta duration);
 
  private:
+  SimulatedTimeController local_simulated_time_controller_;
   ScopedBaseFakeClock global_clock_;
-  // Provides simulated CurrentNtpInMilliseconds()
-  SimulatedClock sim_clock_;
-  sim_time_impl::SimulatedTimeControllerImpl impl_;
-  ScopedYieldPolicy yield_policy_;
-  std::unique_ptr<Thread> main_thread_;
 };
 
 }  // namespace webrtc
