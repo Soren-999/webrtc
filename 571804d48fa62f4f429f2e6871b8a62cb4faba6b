@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77640a1a_cbda9d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-24T09:38:23Z",
+      "side": 1,
+      "message": "Seems unused to me. Thanks for removing it.",
+      "revId": "571804d48fa62f4f429f2e6871b8a62cb4faba6b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
