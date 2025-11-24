@@ -23,6 +23,8 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
+#include "api/ice_transport_interface.h"
+#include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "api/test/create_network_emulation_manager.h"
 #include "api/test/network_emulation_manager.h"
@@ -67,6 +69,18 @@ ABSL_FLAG(bool, long_running_send_data, false, "");
 
 namespace {
 constexpr int kDefaultTimeout = 30000;
+
+class IceTransportWrapperForTest : public webrtc::IceTransportInterface {
+ public:
+  explicit IceTransportWrapperForTest(webrtc::IceTransportInternal* internal)
+      : internal_(internal) {}
+
+  webrtc::IceTransportInternal* internal() override { return internal_; }
+
+ private:
+  webrtc::IceTransportInternal* internal_;
+};
+
 }  // namespace
 
 namespace webrtc {
@@ -184,7 +198,8 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
             &field_trials);
       }
       ep.dtls = std::make_unique<DtlsTransportInternalImpl>(
-          ep.env, ep.ice.get(), crypto_options, std::get<2>(GetParam()));
+          ep.env, make_ref_counted<IceTransportWrapperForTest>(ep.ice.get()),
+          crypto_options, std::get<2>(GetParam()));
 
       // Enable(or disable) the dtls_in_stun parameter before
       // DTLS is negotiated.
