@@ -25,9 +25,6 @@ if ((is_linux || is_chromeos) && rtc_use_pipewire) {
     }
   }
 
-  pkg_config("gbm") {
-    packages = [ "gbm" ]
-  }
   pkg_config("gl") {
     packages = [ "gl" ]
     ignore_libs = true
@@ -72,7 +69,6 @@ if ((is_linux || is_chromeos) && rtc_use_pipewire) {
   config("pipewire_all") {
     configs = [
       ":pipewire_base",
-      ":gbm",
       ":gl",
       ":egl",
       ":libdrm",
