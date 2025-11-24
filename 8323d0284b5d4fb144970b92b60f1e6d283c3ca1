@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f0a179_7903fe5e",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-24T12:00:52Z",
+      "side": 1,
+      "message": "Yes, the name is enough in this case. The more useful change for the consistency check is to continue to iterate and list all the transports that are not in use.",
+      "parentUuid": "22fb3360_7f997db0",
+      "revId": "8323d0284b5d4fb144970b92b60f1e6d283c3ca1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da59e101_0a45cf15",
@@ -79,6 +97,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39ea1c5_9235cc3a",
+        "filename": "pc/jsep_transport_collection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-24T12:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da59e101_0a45cf15",
+      "range": {
+        "startLine": 103,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 64
+      },
+      "revId": "8323d0284b5d4fb144970b92b60f1e6d283c3ca1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaa708d9_fb39e79e",
@@ -92,6 +134,30 @@
       "writtenOn": "2025-11-24T11:08:30Z",
       "side": 1,
       "message": "here you assume that \u0027t\u0027 can\u0027t be nullptr.\nIt might be cleaner to update `ForEachTransport` signature to refelect that and take callback that takes references rather than pointer",
+      "range": {
+        "startLine": 239,
+        "startChar": 9,
+        "endLine": 239,
+        "endChar": 25
+      },
+      "revId": "8323d0284b5d4fb144970b92b60f1e6d283c3ca1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35728fa_2437fe1c",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-24T12:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa708d9_fb39e79e",
       "range": {
         "startLine": 239,
         "startChar": 9,
