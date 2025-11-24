@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ada127a_1743c505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-24T07:11:56Z",
+      "side": 1,
+      "message": "Right, as implemented DatagramConnections (ie RtcTransport instances) don\u0027t currently have a concept of ICE restarts - you have to create an entirely new connection and do the DTLS roundtrips. As it\u0027s just the transport, you\u0027re at least not throwing away much state.\n\nThe drafts of the API we have in the RtcTransport doc (https://docs.google.com/document/d/1RGiuxcnvFVW9rKuFPRuc_sOk8JlrDZuh4Syn0JjFPc4/edit?tab\u003dt.0#heading\u003dh.xqxuy1js78tn) and Peter\u0027s in the older PeerDatagram doc (https://docs.google.com/document/d/1xSdCDlVibKBPLzW0jW8_2sB16sbVjErqDMGdyeIizuk/edit?tab\u003dt.0) do something that\u0027s pretty much continuous renomination (if I understand ICE correctly). So yeah, the final outcome is still up for debate 😊",
+      "parentUuid": "14ae087e_b883162a",
+      "revId": "0267a2fe3062e39cae77eedfdf2507f7a150fc9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f39297c2_adf51365",
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "0267a2fe3062e39cae77eedfdf2507f7a150fc9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4fe80a8_9e5d1b3f",
+        "filename": "pc/datagram_connection_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-24T07:11:56Z",
+      "side": 1,
+      "message": "Fix applied. Thanks for the context links!",
+      "parentUuid": "f39297c2_adf51365",
       "revId": "0267a2fe3062e39cae77eedfdf2507f7a150fc9c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
