@@ -44,6 +44,9 @@ on a monolithic Abseil build target that will generate a shared library.
 
 * ABSL_FLAG is allowed in tests and tools, but disallowed in in non-test code.
 
+`absl::string_view` is preferred over `std::string_view`. See the
+[style guide](style-guide.md) for details on why.
+
 [abseil-containers]: https://abseil.io/docs/cpp/guides/container
 
 ## **Disallowed**
