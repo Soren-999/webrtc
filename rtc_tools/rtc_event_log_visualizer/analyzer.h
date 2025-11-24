@@ -151,6 +151,8 @@ class EventLogAnalyzer {
                                           const IterableType& packets,
                                           const std::string& label) const;
   void CreateEcnFeedbackGraph(Plot* plot, PacketDirection direction) const;
+  void CreateVideoFrameSimulatorGraphs(Plot* plot) const;
+  void CreateVideoFrameSimulatorGraphs2(Plot* plot) const;
 
   const Environment env_;
   const ParsedRtcEventLog& parsed_log_;

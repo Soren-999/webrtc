@@ -16,6 +16,7 @@
 #include <optional>
 #include <string>
 
+#include "absl/functional/any_invocable.h"
 #include "api/function_view.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -159,10 +160,13 @@ void AccumulatePairs(
 // to `end_time`. The value of each data point is the average of the data
 // during the preceding `window_duration_us` microseconds.
 template <typename DataType, typename ResultType, typename IterableType>
-void MovingAverage(FunctionView<std::optional<ResultType>(const DataType&)> fy,
-                   const IterableType& data_view,
-                   AnalyzerConfig config,
-                   TimeSeries* result) {
+void MovingAverage(
+    FunctionView<std::optional<ResultType>(const DataType&)> fy,
+    const IterableType& data_view,
+    AnalyzerConfig config,
+    TimeSeries* result,
+    absl::AnyInvocable<Timestamp(const DataType&) const> z =
+        [](const DataType& a) { return a.log_time(); }) {
   size_t window_index_begin = 0;
   size_t window_index_end = 0;
   ResultType sum_in_window = 0;
@@ -170,15 +174,14 @@ void MovingAverage(FunctionView<std::optional<ResultType>(const DataType&)> fy,
   for (Timestamp t = config.begin_time_; t < config.end_time_ + config.step_;
        t += config.step_) {
     while (window_index_end < data_view.size() &&
-           data_view[window_index_end].log_time() < t) {
+           z(data_view[window_index_end]) < t) {
       std::optional<ResultType> value = fy(data_view[window_index_end]);
       if (value)
         sum_in_window += *value;
       ++window_index_end;
     }
     while (window_index_begin < data_view.size() &&
-           data_view[window_index_begin].log_time() <
-               t - config.window_duration_) {
+           z(data_view[window_index_begin]) < t - config.window_duration_) {
       std::optional<ResultType> value = fy(data_view[window_index_begin]);
       if (value)
         sum_in_window -= *value;
