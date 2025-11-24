@@ -1,0 +1,105 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fb3360_7f997db0",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-24T11:08:30Z",
+      "side": 1,
+      "message": "you are not logging transport pointer address. Intended?",
+      "revId": "8323d0284b5d4fb144970b92b60f1e6d283c3ca1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da59e101_0a45cf15",
+        "filename": "pc/jsep_transport_collection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-24T11:08:30Z",
+      "side": 1,
+      "message": "because you do not need to store this callable (or pass it to another thread),\nuse FunctionView instead.\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/function_view.h",
+      "range": {
+        "startLine": 103,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89b9866b_98510271",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_collection.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \"api/function_view.h\"\n"
+            },
+            {
+              "path": "pc/jsep_transport_collection.h",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "  void ForEachTransport(rtc::FunctionView\u003cvoid(JsepTransport*)\u003e callback);\n"
+            },
+            {
+              "path": "pc/jsep_transport_collection.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "  void ForEachActiveTransport(rtc::FunctionView\u003cvoid(JsepTransport*)\u003e callback);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8323d0284b5d4fb144970b92b60f1e6d283c3ca1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa708d9_fb39e79e",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-24T11:08:30Z",
+      "side": 1,
+      "message": "here you assume that \u0027t\u0027 can\u0027t be nullptr.\nIt might be cleaner to update `ForEachTransport` signature to refelect that and take callback that takes references rather than pointer",
+      "range": {
+        "startLine": 239,
+        "startChar": 9,
+        "endLine": 239,
+        "endChar": 25
+      },
+      "revId": "8323d0284b5d4fb144970b92b60f1e6d283c3ca1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
