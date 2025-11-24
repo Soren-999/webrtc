@@ -16,6 +16,24 @@
       "message": "The spec referred to is https://w3c.github.io/webrtc-pc/#datachannel-send - other errors than the ones listed are supposed to result in the data being queued and retransmitted later.",
       "revId": "7ff6509f6762bfba2ff12a4377bfde1d88dbb628",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3689b8f5_27242d3a",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-24T17:30:28Z",
+      "side": 0,
+      "message": "@hta@webrtc.org I am not sure we have logic to queue and retransmit a message exceeding the max_message_size from the socket option yet.",
+      "parentUuid": "a0165fed_2f6225e3",
+      "revId": "7ff6509f6762bfba2ff12a4377bfde1d88dbb628",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

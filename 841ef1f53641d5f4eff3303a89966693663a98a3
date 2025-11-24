@@ -33,6 +33,24 @@
       "message": "I always want Victor to have an opinion when we touch datachannels (although this is probably not relevant to the dcSCTP state machine).",
       "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bece9124_349f1906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-24T17:30:28Z",
+      "side": 1,
+      "message": "@tommi@webrtc.org I assume this requires a test case in data_channel_integrationtest.cc, right?",
+      "parentUuid": "8bbfe35e_e7a0e920",
+      "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
