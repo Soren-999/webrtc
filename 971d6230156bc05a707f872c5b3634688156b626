@@ -211,6 +211,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87822cdb_2bae27e2",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-25T09:50:30Z",
+      "side": 1,
+      "message": "Cool, the reasoning sounds... reasonable 😊",
+      "parentUuid": "c7c0ae72_ba48bdef",
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0678c517_04c666f6",
         "filename": "pc/jsep_transport_controller.cc",
         "patchSetId": 24
