@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb650fb_105fcf1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-25T11:03:27Z",
+      "side": 1,
+      "message": "Change looks good and safe to me. Can you please file a bug on bugs.webrtc.org and add it to this cl description.",
+      "revId": "9f2da62c0ccb46c894ad60d57de9cba45cb1fe4e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
