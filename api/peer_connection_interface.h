@@ -336,7 +336,7 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
     // methods for all settings which are of interest to applications,
     // Chrome in particular.
 
-    RTCConfiguration();
+    RTCConfiguration() = default;
     RTCConfiguration(const RTCConfiguration&);
     explicit RTCConfiguration(RTCConfigurationType type);
     ~RTCConfiguration();
@@ -646,7 +646,8 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
     // This is only intended to be a workaround for crbug.com/835958
     // WARNING: This would cause RTP/RTCP packets decryption failure if not used
     // correctly. This flag will be deprecated soon. Do not rely on it.
-    bool active_reset_srtp_params = false;
+    bool active_reset_srtp_params
+        [[deprecated("Setting this property has no effect.")]] = false;
 
     // Defines advanced optional cryptographic settings related to SRTP and
     // frame encryption for native WebRTC.
