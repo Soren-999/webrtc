@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c63c54c_fcf4d352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T15:31:31Z",
+      "side": 1,
+      "message": "The issue hit a DCHECK in opus decoder:\n# Fatal error in: ../../modules/audio_coding/codecs/opus/audio_decoder_opus.cc, line 72\n# last system error: 0\n# Check failed: sample_rate_hz \u003d\u003d sample_rate_hz_ (32000 vs. 48000)\n\nThat doesn\u0027t smell like real prod issue, but more like some inconsistency in the fuzzer setup. So reverting part of the change that chromium issue rightfully put into the blame list. In particular that change made the audio generator meaningless by always overwriting all of the RTP payload.",
+      "revId": "3b2225ada8fbe814cff0e676a1ee93d10113c4d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
