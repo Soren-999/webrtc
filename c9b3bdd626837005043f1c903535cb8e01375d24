@@ -1,0 +1,759 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0ae497_9738f9a6",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n\n“input/output parameters should usually be references (which cannot be null)”",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb1c8d15_3694c325",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "                         std::ostream\u0026 os) {\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "      os \u003c\u003c static_cast\u003cint\u003e(data[i * width + j]) \u003c\u003c \",\";\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    os \u003c\u003c \"\\n\";\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer-\u003eDataY(), width_, height_, *os);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "                        *os);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "                        *os);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer-\u003eDataY(), width_, height_, *os);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "                        *os);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "                        *os);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98d831c_4ee1d035",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Enumerator_Names\n\n“Enumerators (for both scoped and unscoped enums) should be named like constants, not like macros. That is, use kEnumName not ENUM_NAME.”",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec6e40f5_1530a39b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "enum class SampleType { kY, kU, kV };\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    case SampleType::kY:\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    case SampleType::kU:\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "    case SampleType::kV:\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "                                    height_, SampleType::kY, listener);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "                                    height_ / 2, SampleType::kU, listener);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": "                                    height_ / 2, SampleType::kV, listener);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547af5b5_c1a571d1",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "it looks strange for matcher to make such assupmtions.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3992a14c_2dcb0d3c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "    if (actual_frame.width() !\u003d width_ || actual_frame.height() !\u003d height_) {\n      *listener \u003c\u003c \"which has dimensions \" \u003c\u003c actual_frame.width() \u003c\u003c \"x\"\n                \u003c\u003c actual_frame.height() \u003c\u003c \", but expected dimensions are \"\n                \u003c\u003c width_ \u003c\u003c \"x\" \u003c\u003c height_;\n      return false;\n    }\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "\n    if (actual_frame_buffer-\u003eChromaWidth() !\u003d\n            expected_frame_buffer-\u003eChromaWidth() ||\n        actual_frame_buffer-\u003eChromaHeight() !\u003d\n            expected_frame_buffer-\u003eChromaHeight()) {\n      *listener \u003c\u003c \"which has chroma dimensions \"\n                \u003c\u003c actual_frame_buffer-\u003eChromaWidth() \u003c\u003c \"x\"\n                \u003c\u003c actual_frame_buffer-\u003eChromaHeight()\n                \u003c\u003c \", but expected chroma dimensions are \"\n                \u003c\u003c expected_frame_buffer-\u003eChromaWidth() \u003c\u003c \"x\"\n                \u003c\u003c expected_frame_buffer-\u003eChromaHeight();\n      return false;\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794de28a_f7547d29",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "or\n\n(when expectation is negatated, then it is enough for any of the planes to mismatch)",
+      "range": {
+        "startLine": 137,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2fae56df_6fc0d795",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "    *os \u003c\u003c \"or the actual frame to not have the following V channel:\\n\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d99c396_68570655",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "These probably should be checks rather than expects - if they fail, you do not want to continue and dereference `listener`",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0edd18a5_300adf5b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/log/check.h\"\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "    CHECK_LE(width, width_);\n    CHECK_LE(height, height_);\n    CHECK(listener !\u003d nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4850ba_52ab3754",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "this variable used once, consider inlining.",
+      "range": {
+        "startLine": 154,
+        "startChar": 26,
+        "endLine": 154,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50de9bcc_c16e9552",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "                  \u003c\u003c SampleTypeToString(sample_type)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6068cc82_b959c187",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "saving by reference is brittle.\nI strongly suspect code like this one would trigger use after free:\n\n```\nObjectUnderTest t;\nEXPECT_CALL(t, CallMe(CreateVideoFrame());\nt.DoSomeThingTriggeringCallMe();\n\n```\n\nlooking through the functions above it seems you only need \u0027expected_frame_buffer\u0027 from the VideoFrame - may be save just that one.",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "26f37ba5_f0c7b0bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "      : expected_frame_buffer_(expected_frame.video_frame_buffer()-\u003eToI420()),\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "              expected_frame_buffer_-\u003eChromaWidth());\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "              expected_frame_buffer_-\u003eChromaHeight());\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    is_same \u0026\u003d DataMatricesAreEqual(expected_frame_buffer_-\u003eDataY(),\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "    is_same \u0026\u003d DataMatricesAreEqual(expected_frame_buffer_-\u003eDataU(),\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "    is_same \u0026\u003d DataMatricesAreEqual(expected_frame_buffer_-\u003eDataV(),\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer_-\u003eDataY(), width_, height_, os);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer_-\u003eDataU(), width_ / 2, height_ / 2,\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer_-\u003eDataV(), width_ / 2, height_ / 2,\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 132,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer_-\u003eDataY(), width_, height_, os);\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer_-\u003eDataU(), width_ / 2, height_ / 2,\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    PrintOneChannelToOs(expected_frame_buffer_-\u003eDataV(), width_ / 2, height_ / 2,\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 174,
+                "endChar": 0
+              },
+              "replacement": "  const scoped_refptr\u003cI420BufferInterface\u003e expected_frame_buffer_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbda78cb_32edcc88",
+        "filename": "test/video_frame_matcher.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "can you please put some documentation what this matcher checks",
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c63ccd0_14b16c3b",
+        "filename": "test/video_frame_matcher_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "it is not easy to compare this with `kFrameYContent` and spot the difference.\nmay be reformat differently,\nor copy from the `kFrameYContent and manually modify one of the bytes.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a75bf8_73a6131a",
+        "filename": "test/video_frame_matcher_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#single-use-vars\n\n“Don\u0027t define a local variable just to use it, once, in a test assertion.”",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2e96696f_bff98428",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "          .build(),\n      Not(PixelValuesEqual(CreateTestFrameWithData())));\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "          .build(),\n      Not(PixelValuesEqual(CreateTestFrameWithData())));\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "          .build(),\n      Not(PixelValuesEqual(CreateTestFrameWithData())));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d63357_e3584dc3",
+        "filename": "test/video_frame_matcher_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-25T12:28:32Z",
+      "side": 1,
+      "message": "why rtp timestamp matter for these tests?",
+      "revId": "c9b3bdd626837005043f1c903535cb8e01375d24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
