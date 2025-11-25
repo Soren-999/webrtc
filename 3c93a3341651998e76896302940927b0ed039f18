@@ -50,6 +50,23 @@
       "message": "All the internal bots passed the CL. Let\u0027s try again.",
       "revId": "3c93a3341651998e76896302940927b0ed039f18",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6ca7dd_01af8585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-25T07:57:21Z",
+      "side": 1,
+      "message": "Alright let\u0027s hope it sticks!",
+      "revId": "3c93a3341651998e76896302940927b0ed039f18",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
