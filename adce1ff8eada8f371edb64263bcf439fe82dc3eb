@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72608a6c_7d3b1c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-25T07:20:08Z",
+      "side": 1,
+      "message": "The CL seems straightforward, but the circular dependency is a bad code smell.",
+      "revId": "adce1ff8eada8f371edb64263bcf439fe82dc3eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525decfd_c916e5d0",
+        "filename": "p2p/dtls/dtls_transport_factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-25T07:20:08Z",
+      "side": 1,
+      "message": "This is a sign that something is not happy-making. What are the members of the circle that lead to this not being possible?\n\n(There\u0027s a long hierarchy of classes leading down to PeerConnection, many pieces of which were introduced in order to avoid circular dependencies). If it\u0027s not possible to avoid the loop, I would prefer to have the forward declarations in peer_connection_interface if that solves the loop.",
+      "revId": "adce1ff8eada8f371edb64263bcf439fe82dc3eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
