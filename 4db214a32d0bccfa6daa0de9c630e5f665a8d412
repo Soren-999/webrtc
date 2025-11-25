@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741d07a6_724fa2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-25T17:33:56Z",
+      "side": 1,
+      "message": "Written by gemini, not pretty but it does the job (but we might have to instruct to to follow Google python style). Example CL in the chain.\n\nThe results are not perfect but look like a good starting point. E.g. when applied to test/ one could easily spot which changes were \"too aggressive\" (conditional deps typically) and undo them.",
+      "revId": "4db214a32d0bccfa6daa0de9c630e5f665a8d412",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
