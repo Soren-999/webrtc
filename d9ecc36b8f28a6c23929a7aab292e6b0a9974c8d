@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c24cec_13c5e95d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-25T19:46:23Z",
+      "side": 1,
+      "message": "note - I just revised the dependencies in api/ a bit, including dependencies in api:peer_connection_interface. The CL might have raced this one.",
+      "revId": "d9ecc36b8f28a6c23929a7aab292e6b0a9974c8d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
