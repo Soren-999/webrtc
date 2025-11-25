@@ -89,6 +89,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc218569_57a2f5d1",
+        "filename": "p2p/base/p2p_transport_channel.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-25T10:50:45Z",
+      "side": 1,
+      "message": "yes - that\u0027s a much more appropriate way to do this (strange implementation)\nhttps://webrtc-review.googlesource.com/c/src/+/428580",
+      "parentUuid": "ea5a4630_d4b13b3b",
+      "revId": "cfcf9ca047698de9bc48090503c6736a1472f4e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f209a3d7_2ecb6b78",
