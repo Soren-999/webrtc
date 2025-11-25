@@ -896,4 +896,9 @@ bool EglDmaBuf::SetPreferredRenderDevice(dev_t device_id) {
   return true;
 }
 
+const std::map<dev_t, std::unique_ptr<EglDrmDevice>>& EglDmaBuf::GetDevices()
+    const {
+  return devices_;
+}
+
 }  // namespace webrtc

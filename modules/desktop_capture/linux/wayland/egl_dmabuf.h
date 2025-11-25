@@ -80,6 +80,7 @@ class EglDmaBuf {
   //    uses EGL device enumeration to discover available DRM devices
   // 3. nullptr - if no devices are available
   EglDrmDevice* GetRenderDevice();
+  const std::map<dev_t, std::unique_ptr<EglDrmDevice>>& GetDevices() const;
 
   bool SetPreferredRenderDevice(dev_t device_id);
 
