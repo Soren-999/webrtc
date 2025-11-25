@@ -22,10 +22,11 @@ PeerConnectionInterface::IceServer::IceServer() = default;
 PeerConnectionInterface::IceServer::IceServer(const IceServer& rhs) = default;
 PeerConnectionInterface::IceServer::~IceServer() = default;
 
-PeerConnectionInterface::RTCConfiguration::RTCConfiguration() = default;
-
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 PeerConnectionInterface::RTCConfiguration::RTCConfiguration(
     const RTCConfiguration& rhs) = default;
+#pragma clang diagnostic pop
 
 PeerConnectionInterface::RTCConfiguration::RTCConfiguration(
     RTCConfigurationType type) {
