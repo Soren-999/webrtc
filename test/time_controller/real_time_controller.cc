@@ -40,8 +40,8 @@ class MainThread : public Thread {
   CurrentThreadSetter current_setter_;
 };
 }  // namespace
-RealTimeController::RealTimeController(const FieldTrialsView* field_trials)
-    : task_queue_factory_(CreateDefaultTaskQueueFactory(field_trials)),
+RealTimeController::RealTimeController()
+    : task_queue_factory_(CreateDefaultTaskQueueFactory()),
       main_thread_(std::make_unique<MainThread>()) {
   main_thread_->SetName("Main", this);
 }
