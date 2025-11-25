@@ -35,6 +35,7 @@
 namespace webrtc::video_timing_simulator {
 
 RtcEventLogDriver::RtcEventLogDriver(
+    const Config& config,
     const ParsedRtcEventLog* absl_nonnull parsed_log,
     absl::string_view field_trials_string,
     RtcEventLogDriver::StreamInterfaceFactory stream_factory)
@@ -44,6 +45,7 @@ RtcEventLogDriver::RtcEventLogDriver(
           std::make_unique<webrtc::FieldTrials>(field_trials_string),
           time_controller_->GetClock(),
           time_controller_->GetTaskQueueFactory())),
+      config_(config),
       parsed_log_(*parsed_log),
       stream_factory_(std::move(stream_factory)),
       prev_log_timestamp_(std::nullopt),
@@ -140,11 +142,19 @@ void RtcEventLogDriver::OnLoggedVideoRecvConfig(
     RTC_LOG(LS_INFO) << "OnLoggedVideoRecvConfig for ssrc=" << ssrc
                      << " (simulated_ts=" << env_.clock().CurrentTime() << ")";
     if (auto it = streams_.find(ssrc); it != streams_.end()) {
-      RTC_LOG(LS_WARNING) << "Video receive stream for ssrc=" << ssrc
-                          << " already existed. Overwriting it."
-                          << " (simulated_ts=" << env_.clock().CurrentTime()
-                          << ")";
-      it->second->Close();
+      if (config_.reuse_streams) {
+        RTC_LOG(LS_WARNING)
+            << "Video receive stream for ssrc=" << ssrc
+            << " already existed. Reusing it."
+            << " (simulated_ts=" << env_.clock().CurrentTime() << ")";
+        return;
+      } else {
+        RTC_LOG(LS_WARNING)
+            << "Video receive stream for ssrc=" << ssrc
+            << " already existed. Overwriting it."
+            << " (simulated_ts=" << env_.clock().CurrentTime() << ")";
+        it->second->Close();
+      }
     }
     std::unique_ptr<StreamInterface> stream = stream_factory_(env_, ssrc);
     RTC_DCHECK(stream);
