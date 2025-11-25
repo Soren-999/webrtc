@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "928fa98e_c235dc43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-11-25T07:42:30Z",
+      "side": 1,
+      "message": "Hi, We found Loss Based BWE V2 was blocked by missing RR RTCP feedback check, even though V2 uses transport-wide CC feedback and doesn\u0027t need RR RTCP. We\u0027ve implemented a fix， could you please review it? Thank you very much.",
+      "revId": "9b138b480e1822372a790abbad389a7f9ebb6d06",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
