@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4836571_cc980d54",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-25T08:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ecdcfb9_a27c9ec8",
+      "range": {
+        "startLine": 245,
+        "startChar": 63,
+        "endLine": 245,
+        "endChar": 66
+      },
+      "revId": "a6dcc9e4ff9ffcee21cba5502d86ac37f50303a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ec8215_aba005a9",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-11-24T23:49:36Z",
       "side": 1,
       "message": "Why is this not `GetClientExtensions` ?",
+      "range": {
+        "startLine": 374,
+        "startChar": 2,
+        "endLine": 375,
+        "endChar": 58
+      },
+      "revId": "a6dcc9e4ff9ffcee21cba5502d86ac37f50303a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abb8979_f2a52e95",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2025-11-25T08:29:26Z",
+      "side": 1,
+      "message": "Because it\u0027s `EglQueryString` vs `EglQueryDeviceStringEXT`. One queries extensions on `EGLDisplay` and the other on `EGLDeviceEXT`.",
+      "parentUuid": "84ec8215_aba005a9",
       "range": {
         "startLine": 374,
         "startChar": 2,
