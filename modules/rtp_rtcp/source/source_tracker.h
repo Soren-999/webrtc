@@ -44,11 +44,7 @@ class SourceTracker {
   // https://w3c.github.io/webrtc-pc/#dom-rtcrtpreceiver-getcontributingsources
   static constexpr TimeDelta kTimeout = TimeDelta::Seconds(10);
 
-  // TODO(https://crbug.com/463591201): Consider deleting when the version that
-  // takes a callback has been wired up to upper layers.
   explicit SourceTracker(Clock* clock);
-  SourceTracker(Clock* clock,
-                absl::AnyInvocable<void(bool, bool)> on_source_changed);
 
   SourceTracker(const SourceTracker& other) = delete;
   SourceTracker(SourceTracker&& other) = delete;
@@ -59,6 +55,9 @@ class SourceTracker {
   // RTCRtpReceiver's MediaStreamTrack.
   void OnFrameDelivered(const RtpPacketInfos& packet_infos,
                         Timestamp delivery_time = Timestamp::MinusInfinity());
+
+  void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed);
 
   // Returns an `RtpSource` for each unique SSRC and CSRC identifier updated in
   // the last `kTimeoutMs` milliseconds. Entries appear in reverse chronological
