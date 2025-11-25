@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd5a405_8f771567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-25T09:16:56Z",
+      "side": 1,
+      "message": "yes indeed - very confusing. I\u0027ll do the same for the other objects that JsepTransport still holds onto obo other objects. Doesn\u0027t feel right to be keeping raw pointers there 😊\n\nThe longer term ideal goal though is for all of these objects to be constructed+configured in one step so that a lot of this can move to the signaling thread, which would remove a lot of thread thrashing.",
+      "parentUuid": "df6f7c5a_dff1eeec",
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75b23c4e_408aa002",
@@ -103,6 +121,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ce3c33_7fe814f9",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-25T09:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b23c4e_408aa002",
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f4f894_a15caa86",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-25T09:16:56Z",
+      "side": 1,
+      "message": "I had no idea we had this `IceTransportWithPointer` class and I think we should eventually get rid of it. What it\u0027s meant to do however, matches the pattern of this code. We could though change this code to be closer to what FakeIceTransport does (i.e. not have a raw pointer in the transport. Maybe we could upgrade FakeIceTransport to rather be `SimpleIceTransport`, since the implementation is technically not faking anything.",
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbe40b20_7af9de0d",
@@ -134,6 +187,41 @@
           ]
         }
       ],
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c0ae72_ba48bdef",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-25T09:16:56Z",
+      "side": 1,
+      "message": "My reasoning is that this is _basically_ safe because the ownership of the internal transport is within the scope of the JsepTransport object, which in turn is owned by the JsepTransportController. So, when `this` goes out of scope, the transports will have been destroyed.\n\nOtoh IceTransportInterface is reference counted, so in theory there might be an outstanding reference somewhere. So, yes, it\u0027s not obvious or super safe.\n\nGiven that establishing, initializing the object hierarchy is quite complex and also that the teardown is complex, we could do this, at least until we have RAII in place:\n\n* Make sure that `IceTransportInternal` is only used within webrtc 😊\n* Add a method `IceTransportInternal::OnConstructionDone()`\n  Here we would detach any internal `SequenceChecker` objects that may have been\n  attached to the construction thread/tq. That in turn allows things like callbacks\n  to be used on a different thread/tq.\n* Call `IceTransportInternal::OnConstructionDone()` from within\n  `MaybeCreateJsepTransport()` after constructing the new JsepTransport.\n* Add a method `IceTransportInternal::TearDown()`\n  This method, called in the context where the callbacks have been used,\n  clears all callback objects and destroys any state, should be functionally\n  equivalent to deleting the `IceTransportInternal` except that the object needs\n  to stick around until the surrogate IceTransportInterface object goes out\n  of scope.",
+      "parentUuid": "dbe40b20_7af9de0d",
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0678c517_04c666f6",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-25T09:16:56Z",
+      "side": 1,
+      "message": "I had forgotten about this comment block, but I think I\u0027ll keep it in here as a note to self throughout this little exercise.",
       "revId": "971d6230156bc05a707f872c5b3634688156b626",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
