@@ -490,6 +490,59 @@ TEST(SourceTrackerTest, OnFrameDeliveredUpdatesSources) {
                                     kRtpTimestamp0, extensions0)));
 }
 
+TEST(SourceTrackerTest, OnSourceChangedEvent) {
+  constexpr uint32_t kSsrc1 = 10;
+  constexpr uint32_t kSsrc2 = 11;
+  constexpr uint32_t kCsrcs1 = 21;
+  constexpr uint32_t kCsrcs2 = 22;
+  // Timestamps are not important in this test (as long as delivery time is not
+  // older than 10 seconds). Whatever frame was last delivered has by definition
+  // the "latest" SSRC/CSRC information.
+  constexpr uint32_t kRtpTimestamp = 123;
+  constexpr Timestamp kReceiveTime = Timestamp::Millis(321);
+
+  int fired_count = 0;
+  int ssrc_change_count = 0;
+  int csrc_change_count = 0;
+  GlobalSimulatedTimeController time_controller(Timestamp::Seconds(1000));
+  SourceTracker tracker(time_controller.GetClock(),
+                        [&](bool ssrc_changed, bool csrc_changed) {
+                          ++fired_count;
+                          if (ssrc_changed) {
+                            ++ssrc_change_count;
+                          }
+                          if (csrc_changed) {
+                            ++csrc_change_count;
+                          }
+                        });
+
+  // First packet always fires.
+  tracker.OnFrameDelivered(
+      RtpPacketInfos({RtpPacketInfo(kSsrc1, {}, kRtpTimestamp, kReceiveTime)}));
+  EXPECT_EQ(fired_count, 1);
+  EXPECT_EQ(ssrc_change_count, 1);
+  EXPECT_EQ(csrc_change_count, 0);
+
+  // Change SSRC and add CSRC in the same frame.
+  tracker.OnFrameDelivered(RtpPacketInfos(
+      {RtpPacketInfo(kSsrc2, {kCsrcs1}, kRtpTimestamp, kReceiveTime)}));
+  EXPECT_EQ(fired_count, 2);
+  EXPECT_EQ(ssrc_change_count, 2);
+  EXPECT_EQ(csrc_change_count, 1);
+
+  // Change CSRC list.
+  tracker.OnFrameDelivered(RtpPacketInfos({RtpPacketInfo(
+      kSsrc2, {kCsrcs1, kCsrcs2}, kRtpTimestamp, kReceiveTime)}));
+  EXPECT_EQ(fired_count, 3);
+  EXPECT_EQ(ssrc_change_count, 2);
+  EXPECT_EQ(csrc_change_count, 2);
+
+  // Receive same SSRC/CSRC information as before and the event does not fire.
+  tracker.OnFrameDelivered(RtpPacketInfos({RtpPacketInfo(
+      kSsrc2, {kCsrcs1, kCsrcs2}, kRtpTimestamp, kReceiveTime)}));
+  EXPECT_EQ(fired_count, 3);
+}
+
 TEST(SourceTrackerTest, TimedOutSourcesAreRemoved) {
   constexpr uint32_t kSsrc = 10;
   constexpr uint32_t kCsrcs0 = 20;
