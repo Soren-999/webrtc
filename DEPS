@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '283986d1d30dfc841c10d6c2347dc632318f3205',
+  'chromium_revision': 'cb5b465f1c35dc6070d5696d1d9fd38f6d2b6795',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,19 +78,19 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@fcea22aa3ee7ca2a06fae10a2e80aed9edb61f99',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@7dcf6a289a8469e888ed6477c91ba0d973ac6cce',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@1ac2980f685b581c7b99e2e53bf7935a93076934',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@47802bed256816b1346cc1a94add5221013e8844',
+    'https://chromium.googlesource.com/chromium/src/third_party@ba93e7a532116ecbaa6162845ab73be211099f82',
 
   'src/buildtools/linux64': {
     'packages': [
       {
         'package': 'gn/gn/linux-${{arch}}',
-        'version': 'git_revision:fb3b73df3c0d2ad7f41ebc91c6905e90dcb518ba',
+        'version': 'git_revision:4619125bd337d259c0dc9f958d0102adc99d2543',
       }
     ],
     'dep_type': 'cipd',
@@ -100,7 +100,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/mac-${{arch}}',
-        'version': 'git_revision:fb3b73df3c0d2ad7f41ebc91c6905e90dcb518ba',
+        'version': 'git_revision:4619125bd337d259c0dc9f958d0102adc99d2543',
       }
     ],
     'dep_type': 'cipd',
@@ -110,7 +110,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/windows-amd64',
-        'version': 'git_revision:fb3b73df3c0d2ad7f41ebc91c6905e90dcb518ba',
+        'version': 'git_revision:4619125bd337d259c0dc9f958d0102adc99d2543',
       }
     ],
     'dep_type': 'cipd',
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@187240970746d00bbd26b0f5873ed54d2477f9f3',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@780017a06e452499078b58e52df82572bf31174c',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@018234f5a76f26d5437e2033b712d1c99a3b5520',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -631,7 +631,7 @@ deps = {
 
   # Used by boringssl.
   'src/third_party/nasm': {
-      'url': 'https://chromium.googlesource.com/chromium/deps/nasm.git@e2c93c34982b286b27ce8b56dd7159e0b90869a2'
+      'url': 'https://chromium.googlesource.com/chromium/deps/nasm.git@af5eeeb054bebadfbb79c7bcd100a95e2ad4525f'
   },
 
   'src/third_party/openh264/src':
