@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "55ef0d54_7c466ac2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2025-11-25T11:28:03Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "932c776f24a0563dc79d35ac0770f9e3278aa9ce",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2e4290e2_265589ba",
         "filename": "sdk/objc/components/renderer/metal/RTCMTLRenderer.h",
         "patchSetId": 1
