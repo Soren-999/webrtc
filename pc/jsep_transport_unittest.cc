@@ -112,11 +112,11 @@ class JsepTransport2Test : public ::testing::Test {
 
   std::unique_ptr<DtlsSrtpTransport> CreateDtlsSrtpTransport(
       DtlsTransportInternal* rtp_dtls_transport,
-      DtlsTransportInternal* rtcp_dtls_transport) {
+      std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport) {
     auto dtls_srtp_transport = std::make_unique<DtlsSrtpTransport>(
         rtcp_dtls_transport == nullptr, field_trials_);
     dtls_srtp_transport->SetDtlsTransports(rtp_dtls_transport,
-                                           rtcp_dtls_transport);
+                                           std::move(rtcp_dtls_transport));
     return dtls_srtp_transport;
   }
 
@@ -140,13 +140,12 @@ class JsepTransport2Test : public ::testing::Test {
 
     std::unique_ptr<RtpTransport> unencrypted_rtp_transport;
     std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport;
-    dtls_srtp_transport = CreateDtlsSrtpTransport(rtp_dtls_transport.get(),
-                                                  rtcp_dtls_transport.get());
+    dtls_srtp_transport = CreateDtlsSrtpTransport(
+        rtp_dtls_transport.get(), std::move(rtcp_dtls_transport));
 
     auto jsep_transport = std::make_unique<JsepTransport>(
         /*local_certificate=*/nullptr, std::move(unencrypted_rtp_transport),
         std::move(dtls_srtp_transport), std::move(rtp_dtls_transport),
-        std::move(rtcp_dtls_transport),
         /*sctp_transport=*/nullptr,
         /*rtcp_mux_active_callback=*/[&]() { OnRtcpMuxActive(); },
         payload_type_picker_);

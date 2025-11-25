@@ -11,6 +11,7 @@
 #include "pc/rtp_transport.h"
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
@@ -106,6 +107,12 @@ void RtpTransport::ChangePacketTransport(
   transport_to_change = new_packet_transport;
 }
 
+void RtpTransport::SetRtcpPacketTransport(
+    std::unique_ptr<PacketTransportInternal> new_packet_transport) {
+  SetRtcpPacketTransport(new_packet_transport.get());
+  owned_rtcp_packet_transport_ = std::move(new_packet_transport);
+}
+
 void RtpTransport::SetRtpPacketTransport(
     PacketTransportInternal* new_packet_transport) {
   ChangePacketTransport(new_packet_transport, rtp_packet_transport_);
@@ -115,6 +122,9 @@ void RtpTransport::SetRtpPacketTransport(
 
 void RtpTransport::SetRtcpPacketTransport(
     PacketTransportInternal* new_packet_transport) {
+  if (new_packet_transport != owned_rtcp_packet_transport_.get()) {
+    owned_rtcp_packet_transport_.reset();
+  }
   ChangePacketTransport(new_packet_transport, rtcp_packet_transport_);
   // Assumes the transport is ready to send if it is writable.
   SetReadyToSend(/* rtcp= */ true,
