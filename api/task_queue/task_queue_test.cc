@@ -51,13 +51,13 @@ std::unique_ptr<TaskQueueBase, TaskQueueDeleter> CreateTaskQueue(
 }
 
 TEST_P(TaskQueueTest, Construct) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   auto queue = CreateTaskQueue(factory, "Construct");
   EXPECT_FALSE(queue->IsCurrent());
 }
 
 TEST_P(TaskQueueTest, PostAndCheckCurrent) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event event;
   auto queue = CreateTaskQueue(factory, "PostAndCheckCurrent");
 
@@ -75,7 +75,7 @@ TEST_P(TaskQueueTest, PostAndCheckCurrent) {
 }
 
 TEST_P(TaskQueueTest, PostCustomTask) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event ran;
   auto queue = CreateTaskQueue(factory, "PostCustomImplementation");
 
@@ -94,7 +94,7 @@ TEST_P(TaskQueueTest, PostCustomTask) {
 }
 
 TEST_P(TaskQueueTest, PostDelayedZero) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event event;
   auto queue = CreateTaskQueue(factory, "PostDelayedZero");
 
@@ -103,7 +103,7 @@ TEST_P(TaskQueueTest, PostDelayedZero) {
 }
 
 TEST_P(TaskQueueTest, PostFromQueue) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event event;
   auto queue = CreateTaskQueue(factory, "PostFromQueue");
 
@@ -113,7 +113,7 @@ TEST_P(TaskQueueTest, PostFromQueue) {
 }
 
 TEST_P(TaskQueueTest, PostDelayed) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event event;
   auto queue =
       CreateTaskQueue(factory, "PostDelayed", TaskQueueFactory::Priority::HIGH);
@@ -135,7 +135,7 @@ TEST_P(TaskQueueTest, PostDelayed) {
 }
 
 TEST_P(TaskQueueTest, PostMultipleDelayed) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   auto queue = CreateTaskQueue(factory, "PostMultipleDelayed");
 
   std::vector<Event> events(100);
@@ -154,7 +154,7 @@ TEST_P(TaskQueueTest, PostMultipleDelayed) {
 }
 
 TEST_P(TaskQueueTest, PostDelayedAfterDestruct) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event run;
   Event deleted;
   auto queue = CreateTaskQueue(factory, "PostDelayedAfterDestruct");
@@ -169,7 +169,7 @@ TEST_P(TaskQueueTest, PostDelayedAfterDestruct) {
 }
 
 TEST_P(TaskQueueTest, PostDelayedHighPrecisionAfterDestruct) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event run;
   Event deleted;
   auto queue =
@@ -186,7 +186,7 @@ TEST_P(TaskQueueTest, PostDelayedHighPrecisionAfterDestruct) {
 }
 
 TEST_P(TaskQueueTest, PostedUnexecutedClosureDestroyedOnTaskQueue) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   auto queue =
       CreateTaskQueue(factory, "PostedUnexecutedClosureDestroyedOnTaskQueue");
   TaskQueueBase* queue_ptr = queue.get();
@@ -206,7 +206,7 @@ TEST_P(TaskQueueTest, PostedUnexecutedClosureDestroyedOnTaskQueue) {
 }
 
 TEST_P(TaskQueueTest, PostedClosureDestroyedOnTaskQueue) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   auto queue = CreateTaskQueue(factory, "PostedClosureDestroyedOnTaskQueue");
   TaskQueueBase* queue_ptr = queue.get();
   Event finished;
@@ -223,7 +223,7 @@ TEST_P(TaskQueueTest, PostedClosureDestroyedOnTaskQueue) {
 }
 
 TEST_P(TaskQueueTest, PostedExecutedClosureDestroyedOnTaskQueue) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   auto queue =
       CreateTaskQueue(factory, "PostedExecutedClosureDestroyedOnTaskQueue");
   TaskQueueBase* queue_ptr = queue.get();
@@ -237,7 +237,7 @@ TEST_P(TaskQueueTest, PostedExecutedClosureDestroyedOnTaskQueue) {
 }
 
 TEST_P(TaskQueueTest, PostAndReuse) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event event;
   auto post_queue = CreateTaskQueue(factory, "PostQueue");
   auto reply_queue = CreateTaskQueue(factory, "ReplyQueue");
@@ -293,7 +293,7 @@ TEST_P(TaskQueueTest, PostALot) {
     Event event_;
   };
 
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   static constexpr int kTaskCount = 0xffff;
   Event posting_done;
   BlockingCounter all_destroyed(kTaskCount);
@@ -337,7 +337,7 @@ TEST_P(TaskQueueTest, PostALot) {
 // unit test, run it under TSan or some other tool that is able to
 // directly detect data races.
 TEST_P(TaskQueueTest, PostTwoWithSharedUnprotectedState) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   struct SharedState {
     // First task will set this value to 1 and second will assert it.
     int state = 0;
@@ -419,7 +419,7 @@ TaskQueueCoTask ActuallySynchronous(absl::AnyInvocable<void() &&> done_cb) {
 }
 
 TEST_P(TaskQueueTest, Coroutine) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event event;
   auto queue1 = CreateTaskQueue(factory, "CoroutineTQ1");
   auto queue2 = CreateTaskQueue(factory, "CoroutineTQ2");
@@ -452,7 +452,7 @@ TEST_P(TaskQueueTest, Coroutine) {
 // covers the synchronous aspect of that pattern whereas the `Coroutine` test
 // above covers the async part.
 TEST_P(TaskQueueTest, CoroutineSynchronous) {
-  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()();
   Event event;
   auto q = CreateTaskQueue(factory, "TQ");
   q->PostTask([&event] {

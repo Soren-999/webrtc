@@ -24,7 +24,7 @@
 namespace webrtc {
 class RealTimeController : public TimeController {
  public:
-  RealTimeController(const FieldTrialsView* field_trials = nullptr);
+  RealTimeController();
 
   Clock* GetClock() override;
   TaskQueueFactory* GetTaskQueueFactory() override;

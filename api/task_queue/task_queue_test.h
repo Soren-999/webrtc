@@ -42,9 +42,9 @@ namespace webrtc {
 // INSTANTIATE_TEST_SUITE_P(My, TaskQueueTest, Values(CreateMyFactory));
 //
 // }  // namespace
-class TaskQueueTest
-    : public ::testing::TestWithParam<std::function<
-          std::unique_ptr<TaskQueueFactory>(const FieldTrialsView*)>> {};
+class TaskQueueTest : public ::testing::TestWithParam<
+                          std::function<std::unique_ptr<TaskQueueFactory>()>> {
+};
 
 }  // namespace webrtc
 

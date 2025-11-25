@@ -106,7 +106,7 @@ Environment EnvironmentFactory::CreateWithDefaults() && {
     Set(Clock::GetRealTimeClock());
   }
   if (task_queue_factory_ == nullptr) {
-    Set(CreateDefaultTaskQueueFactory(field_trials_));
+    Set(CreateDefaultTaskQueueFactory());
   }
   if (event_log_ == nullptr) {
     Set(std::make_unique<RtcEventLogNull>());

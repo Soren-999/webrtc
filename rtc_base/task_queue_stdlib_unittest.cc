@@ -26,8 +26,7 @@
 namespace webrtc {
 namespace {
 
-std::unique_ptr<TaskQueueFactory> CreateTaskQueueFactory(
-    const FieldTrialsView*) {
+std::unique_ptr<TaskQueueFactory> CreateTaskQueueFactory() {
   return CreateTaskQueueStdlibFactory();
 }
 
