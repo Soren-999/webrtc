@@ -880,11 +880,9 @@ class ThreadFactory : public TaskQueueFactory {
   }
 };
 
-std::unique_ptr<TaskQueueFactory> CreateDefaultThreadFactory(
-    const FieldTrialsView*) {
+std::unique_ptr<TaskQueueFactory> CreateDefaultThreadFactory() {
   return std::make_unique<ThreadFactory>();
 }
-
 
 INSTANTIATE_TEST_SUITE_P(RtcThread,
                          TaskQueueTest,

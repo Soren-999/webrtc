@@ -53,12 +53,10 @@ constexpr uint32_t kMinIPv4Address = 0xC0A80000;
 // uint32_t representation of 192.168.255.255 address
 constexpr uint32_t kMaxIPv4Address = 0xC0A8FFFF;
 
-std::unique_ptr<TimeController> CreateTimeController(
-    TimeMode mode,
-    const FieldTrialsView* field_trials) {
+std::unique_ptr<TimeController> CreateTimeController(TimeMode mode) {
   switch (mode) {
     case TimeMode::kRealTime:
-      return std::make_unique<RealTimeController>(field_trials);
+      return std::make_unique<RealTimeController>();
     case TimeMode::kSimulated:
       // Using an offset of 100000 to get nice fixed width and readable
       // timestamps in typical test scenarios.
@@ -73,8 +71,7 @@ NetworkEmulationManagerImpl::NetworkEmulationManagerImpl(
     NetworkEmulationManagerConfig config)
     : time_mode_(config.time_mode),
       stats_gathering_mode_(config.stats_gathering_mode),
-      time_controller_(
-          CreateTimeController(config.time_mode, config.field_trials)),
+      time_controller_(CreateTimeController(config.time_mode)),
       env_(CreateTestEnvironment({.field_trials = config.field_trials,
                                   .time = time_controller_.get()})),
       fake_dtls_handshake_sizes_(config.fake_dtls_handshake_sizes),
