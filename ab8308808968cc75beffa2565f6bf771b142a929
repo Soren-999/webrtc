@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483947ca_6d2eda2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-25T15:41:47Z",
+      "side": 1,
+      "message": "Wrote a tool for debugging payload type picker issues.",
+      "revId": "ab8308808968cc75beffa2565f6bf771b142a929",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
