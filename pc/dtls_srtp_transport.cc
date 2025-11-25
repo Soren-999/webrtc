@@ -35,46 +35,28 @@ DtlsSrtpTransport::DtlsSrtpTransport(bool rtcp_mux_enabled,
 void DtlsSrtpTransport::SetDtlsTransports(
     DtlsTransportInternal* rtp_dtls_transport,
     DtlsTransportInternal* rtcp_dtls_transport) {
-  // Transport names should be the same.
-  if (rtp_dtls_transport && rtcp_dtls_transport) {
-    RTC_DCHECK(rtp_dtls_transport->transport_name() ==
-               rtcp_dtls_transport->transport_name());
-  }
-
-  // When using DTLS-SRTP, we must reset the SrtpTransport every time the
-  // DtlsTransport changes and wait until the DTLS handshake is complete to set
-  // the newly negotiated parameters.
-  // If `active_reset_srtp_params_` is true, intentionally reset the SRTP
-  // parameter even though the DtlsTransport may not change.
-  if (IsSrtpActive() && (rtp_dtls_transport != rtp_dtls_transport_ ||
-                         active_reset_srtp_params_)) {
-    ResetParams();
-  }
-
-  const std::string transport_name =
-      rtp_dtls_transport ? rtp_dtls_transport->transport_name() : "null";
-
-  if (rtcp_dtls_transport && rtcp_dtls_transport != rtcp_dtls_transport_) {
-    // This would only be possible if using BUNDLE but not rtcp-mux, which isn't
-    // allowed according to the BUNDLE spec.
-    RTC_CHECK(!(IsSrtpActive()))
-        << "Setting RTCP for DTLS/SRTP after the DTLS is active "
-           "should never happen.";
-  }
-
-  if (rtcp_dtls_transport) {
-    RTC_LOG(LS_INFO) << "Setting RTCP Transport on " << transport_name
-                     << " transport " << rtcp_dtls_transport;
-  }
-  SetRtcpDtlsTransport(rtcp_dtls_transport);
+  // Pass the RTP transport to the base class (RtpTransport), which will
+  // assume ownership if it was passed via the unique_ptr overload, or just
+  // usage if passed via the raw pointer overload.
+  // For RTCP we only set the raw pointer here.
+  SetRtpPacketTransport(rtp_dtls_transport);
   SetRtcpPacketTransport(rtcp_dtls_transport);
 
-  RTC_LOG(LS_INFO) << "Setting RTP Transport on " << transport_name
-                   << " transport " << rtp_dtls_transport;
   SetRtpDtlsTransport(rtp_dtls_transport);
-  SetRtpPacketTransport(rtp_dtls_transport);
+  SetRtcpDtlsTransport(rtcp_dtls_transport);
+}
 
-  MaybeSetupDtlsSrtp();
+void DtlsSrtpTransport::SetDtlsTransports(
+    DtlsTransportInternal* rtp_dtls_transport,
+    std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport) {
+  SetRtpPacketTransport(rtp_dtls_transport);
+  // Transfer ownership of the RTCP transport to the base class.
+  SetRtcpPacketTransport(std::move(rtcp_dtls_transport));
+
+  SetRtpDtlsTransport(rtp_dtls_transport);
+  // The raw pointer is still valid because the base class now owns the object.
+  SetRtcpDtlsTransport(
+      static_cast<DtlsTransportInternal*>(rtcp_packet_transport()));
 }
 
 void DtlsSrtpTransport::SetRtcpMuxEnabled(bool enable) {
@@ -283,6 +265,21 @@ void DtlsSrtpTransport::SetDtlsTransport(
         [this](DtlsTransportInternal* transport, DtlsTransportState state) {
           OnDtlsState(transport, state);
         });
+    // Check initial state!
+    if (new_dtls_transport->dtls_state() == DtlsTransportState::kConnected) {
+      OnDtlsState(new_dtls_transport, DtlsTransportState::kConnected);
+    } else {
+      OnDtlsState(new_dtls_transport, new_dtls_transport->dtls_state());
+    }
+  } else {
+    // When the transport is removed, we usually reset the SRTP parameters.
+    // However, if the RTCP transport is removed because we are enabling RTCP
+    // muxing, we should not reset the parameters because the SRTP session
+    // will be maintained by the RTP transport.
+    if (old_dtls_transport == &rtcp_dtls_transport_ && rtcp_mux_enabled()) {
+      return;
+    }
+    OnDtlsState(nullptr, DtlsTransportState::kNew);
   }
 }
 
@@ -307,7 +304,6 @@ void DtlsSrtpTransport::OnDtlsState(DtlsTransportInternal* transport,
 
   if (state != DtlsTransportState::kConnected) {
     ResetParams();
-    return;
   }
 
   MaybeSetupDtlsSrtp();

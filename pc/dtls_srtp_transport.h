@@ -12,6 +12,7 @@
 #define PC_DTLS_SRTP_TRANSPORT_H_
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <vector>
 
@@ -36,6 +37,9 @@ class DtlsSrtpTransport : public SrtpTransport {
   // `rtcp_dtls_transport` is null.
   void SetDtlsTransports(DtlsTransportInternal* rtp_dtls_transport,
                          DtlsTransportInternal* rtcp_dtls_transport);
+  void SetDtlsTransports(
+      DtlsTransportInternal* rtp_dtls_transport,
+      std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport);
 
   void SetRtcpMuxEnabled(bool enable) override;
 
