@@ -569,8 +569,12 @@ TEST_F(DtlsSrtpTransportTest, ActivelyResetSrtpParams) {
 
   // Only set the `active_reset_srtp_params_` flag to be true one side.
   dtls_srtp_transport1_->SetActiveResetSrtpParams(true);
-  // Set RTCP transport to null to trigger the SRTP parameters update.
-  dtls_srtp_transport1_->SetDtlsTransports(rtp_dtls1.get(), nullptr);
+  // Set RTCP transport to a new dummy transport to trigger the SRTP parameters
+  // update. We cannot just set it to nullptr because that would be interpreted
+  // as enabling RTCP muxing, which avoids resetting the parameters.
+  dtls_srtp_transport1_->SetDtlsTransports(
+      rtp_dtls1.get(),
+      CreateFakeDtlsTransport("dummy", ICE_CANDIDATE_COMPONENT_RTCP));
   dtls_srtp_transport2_->SetDtlsTransports(rtp_dtls2.get(), nullptr);
 
   // Sending some RTCP packets.
@@ -589,7 +593,9 @@ TEST_F(DtlsSrtpTransportTest, ActivelyResetSrtpParams) {
   dtls_srtp_transport2_->SetActiveResetSrtpParams(true);
   // Set RTCP transport to null to trigger the SRTP parameters update.
   dtls_srtp_transport1_->SetDtlsTransports(rtp_dtls1.get(), nullptr);
-  dtls_srtp_transport2_->SetDtlsTransports(rtp_dtls2.get(), nullptr);
+  dtls_srtp_transport2_->SetDtlsTransports(
+      rtp_dtls2.get(),
+      CreateFakeDtlsTransport("dummy", ICE_CANDIDATE_COMPONENT_RTCP));
 
   // RTCP packets flow is expected to work just fine.
   SendRecvRtcpPackets();
