@@ -111,47 +111,74 @@ class JsepTransport2Test : public ::testing::Test {
   }
 
   std::unique_ptr<DtlsSrtpTransport> CreateDtlsSrtpTransport(
-      DtlsTransportInternal* rtp_dtls_transport,
-      DtlsTransportInternal* rtcp_dtls_transport) {
+
+      std::unique_ptr<DtlsTransportInternal> rtp_dtls_transport,
+
+      std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport) {
     auto dtls_srtp_transport = std::make_unique<DtlsSrtpTransport>(
+
         rtcp_dtls_transport == nullptr, field_trials_);
-    dtls_srtp_transport->SetDtlsTransports(rtp_dtls_transport,
-                                           rtcp_dtls_transport);
+
+    dtls_srtp_transport->SetDtlsTransportsOwned(std::move(rtp_dtls_transport),
+
+                                                std::move(rtcp_dtls_transport));
+
     return dtls_srtp_transport;
   }
 
   // Create a new JsepTransport with a FakeDtlsTransport and a
+
   // FakeIceTransportInternal.
+
   std::unique_ptr<JsepTransport> CreateJsepTransport2(bool rtcp_mux_enabled) {
     auto ice_internal = std::make_unique<FakeIceTransportInternal>(
+
         kTransportName, ICE_CANDIDATE_COMPONENT_RTP);
+
     auto ice = CreateIceTransport(std::move(ice_internal));
+
     auto rtp_dtls_transport = std::make_unique<FakeDtlsTransport>(ice);
 
     std::unique_ptr<FakeIceTransportInternal> rtcp_ice_internal;
+
     std::unique_ptr<FakeDtlsTransport> rtcp_dtls_transport;
+
     scoped_refptr<IceTransportInterface> rtcp_ice;
+
     if (!rtcp_mux_enabled) {
       rtcp_ice_internal = std::make_unique<FakeIceTransportInternal>(
+
           kTransportName, ICE_CANDIDATE_COMPONENT_RTCP);
+
       rtcp_ice = CreateIceTransport(std::move(rtcp_ice_internal));
+
       rtcp_dtls_transport = std::make_unique<FakeDtlsTransport>(rtcp_ice);
     }
 
     std::unique_ptr<RtpTransport> unencrypted_rtp_transport;
+
     std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport;
-    dtls_srtp_transport = CreateDtlsSrtpTransport(rtp_dtls_transport.get(),
-                                                  rtcp_dtls_transport.get());
+
+    auto rtp_dtls_transport_ptr = rtp_dtls_transport.get();
+
+    dtls_srtp_transport = CreateDtlsSrtpTransport(
+
+        std::move(rtp_dtls_transport), std::move(rtcp_dtls_transport));
 
     auto jsep_transport = std::make_unique<JsepTransport>(
+
         /*local_certificate=*/nullptr, std::move(unencrypted_rtp_transport),
-        std::move(dtls_srtp_transport), std::move(rtp_dtls_transport),
-        std::move(rtcp_dtls_transport),
+
+        std::move(dtls_srtp_transport), rtp_dtls_transport_ptr,
+
         /*sctp_transport=*/nullptr,
+
         /*rtcp_mux_active_callback=*/[&]() { OnRtcpMuxActive(); },
+
         payload_type_picker_);
 
     signal_rtcp_mux_active_received_ = false;
+
     return jsep_transport;
   }
 

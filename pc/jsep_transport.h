@@ -80,8 +80,7 @@ class JsepTransport {
   JsepTransport(const scoped_refptr<RTCCertificate>& local_certificate,
                 std::unique_ptr<RtpTransport> unencrypted_rtp_transport,
                 std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport,
-                std::unique_ptr<DtlsTransportInternal> rtp_dtls_transport,
-                std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport,
+                DtlsTransportInternal* rtp_dtls_transport,
                 std::unique_ptr<SctpTransportInternal> sctp_transport,
                 absl::AnyInvocable<void()> rtcp_mux_active_callback,
                 PayloadTypePicker& suggester);
@@ -176,18 +175,28 @@ class JsepTransport {
     return nullptr;
   }
 
-  const DtlsTransportInternal* rtcp_dtls_transport() const {
+  DtlsTransportInternal* rtcp_dtls_transport() const {
     RTC_DCHECK_RUN_ON(&transport_sequence_);
-    if (rtcp_dtls_transport_) {
-      return rtcp_dtls_transport_->internal();
+    if (dtls_srtp_transport_) {
+      return static_cast<DtlsTransportInternal*>(
+          dtls_srtp_transport_->rtcp_packet_transport());
+    }
+    if (unencrypted_rtp_transport_) {
+      return static_cast<DtlsTransportInternal*>(
+          unencrypted_rtp_transport_->rtcp_packet_transport());
     }
     return nullptr;
   }
 
   DtlsTransportInternal* rtcp_dtls_transport() {
     RTC_DCHECK_RUN_ON(&transport_sequence_);
-    if (rtcp_dtls_transport_) {
-      return rtcp_dtls_transport_->internal();
+    if (dtls_srtp_transport_) {
+      return static_cast<DtlsTransportInternal*>(
+          dtls_srtp_transport_->rtcp_packet_transport());
+    }
+    if (unencrypted_rtp_transport_) {
+      return static_cast<DtlsTransportInternal*>(
+          unencrypted_rtp_transport_->rtcp_packet_transport());
     }
     return nullptr;
   }
@@ -288,8 +297,6 @@ class JsepTransport {
   const scoped_refptr<DtlsTransport> rtp_dtls_transport_;
   // The RTCP transport is const for all usages, except that it is cleared
   // when RTCP multiplexing is turned on; this happens on the network thread.
-  scoped_refptr<DtlsTransport> rtcp_dtls_transport_
-      RTC_GUARDED_BY(transport_sequence_);
 
   const scoped_refptr<::webrtc::SctpTransport> sctp_transport_;
 
