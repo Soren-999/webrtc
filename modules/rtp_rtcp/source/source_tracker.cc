@@ -26,13 +26,7 @@
 
 namespace webrtc {
 
-SourceTracker::SourceTracker(Clock* clock)
-    : SourceTracker(clock, absl::AnyInvocable<void(bool, bool)>()) {}
-
-SourceTracker::SourceTracker(
-    Clock* clock,
-    absl::AnyInvocable<void(bool, bool)> on_source_changed)
-    : clock_(clock), on_source_changed_(std::move(on_source_changed)) {
+SourceTracker::SourceTracker(Clock* clock) : clock_(clock) {
   RTC_DCHECK(clock_);
 }
 
@@ -80,6 +74,18 @@ void SourceTracker::OnFrameDelivered(const RtpPacketInfos& packet_infos,
   bool fire_csrc_change = last_received_csrcs_ != prev_csrcs;
   if ((fire_ssrc_change || fire_csrc_change) && on_source_changed_) {
     on_source_changed_(fire_ssrc_change, fire_csrc_change);
+  }
+}
+
+void SourceTracker::SetOnSourceChangedCallback(
+    absl::AnyInvocable<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK(!on_source_changed_);
+  on_source_changed_ = std::move(on_source_changed);
+  // Fire on set if a frame was received before the caller had a chance to add
+  // its callback.
+  if (last_received_ssrc_ || !last_received_csrcs_.empty()) {
+    on_source_changed_(last_received_ssrc_.has_value(),
+                       !last_received_csrcs_.empty());
   }
 }
 
