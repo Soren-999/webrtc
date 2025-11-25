@@ -37,6 +37,7 @@ rtc_library("media_constraints") {
   deps = [
     "../api:audio_options_api",
     "../api:libjingle_peerconnection_api",
+    "../api:peer_connection_interface",
     "../rtc_base:stringutils",
   ]
 }
@@ -47,6 +48,7 @@ rtc_library("sdk_tests") {
   deps = [
     ":media_constraints",
     "../api:libjingle_peerconnection_api",
+    "../api:peer_connection_interface",
     "../test:test_support",
   ]
 }
@@ -1113,8 +1115,8 @@ if (is_ios || is_mac) {
         "../api:enable_media",
         "../api:field_trials_view",
         "../api:jsep",
-        "../api:libjingle_peerconnection_api",
         "../api:media_stream_interface",
+        "../api:peer_connection_interface",
         "../api:rtc_event_log_output_file",
         "../api:rtc_stats_api",
         "../api:rtp_parameters",
