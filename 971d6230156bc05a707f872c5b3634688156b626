@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6f7c5a_dff1eeec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-25T08:13:14Z",
+      "side": 1,
+      "message": "Nice! I was only yesterday trying to work through these ownership structures and thinking that it didn\u0027t make much sense for JsepTransport to own all the layers directly! 😄",
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b23c4e_408aa002",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-25T08:13:14Z",
+      "side": 1,
+      "message": "ice_transport_ is const and we DCHECK it\u0027s set, so we can drop this if() and the RTC_DCHECK(ice_transport_)s elsewhere, right?",
+      "fixSuggestions": [
+        {
+          "fixId": "6e792f05_8efc8d7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": "  ice_transport()-\u003eResetDtlsStunPiggybackCallbacks();\n  ice_transport()-\u003eDeregisterReceivedPacketCallback(this);\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 661,
+                "startChar": 0,
+                "endLine": 662,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 987,
+                "startChar": 0,
+                "endLine": 988,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 1131,
+                "startChar": 0,
+                "endLine": 1132,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 1138,
+                "startChar": 0,
+                "endLine": 1139,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe40b20_7af9de0d",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-11-25T08:13:14Z",
+      "side": 1,
+      "message": "Is capturing `this` safe here? I\u0027ve not fully got my head around the lifecycle of the returned transport yet, but it\u0027s definitely not obvious here.",
+      "fixSuggestions": [
+        {
+          "fixId": "8d5ac277_56d05935",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 533,
+                "startChar": 0,
+                "endLine": 533,
+                "endChar": 0
+              },
+              "replacement": "  // Capturing \"this\" is safe because the IceTransportInternal is owned\n  // by the JsepTransport, which is managed by the JsepTransportController.\n  // The callbacks are automatically unsubscribed when the JsepTransportController\n  // is destroyed, as \"this\" is passed as the owner to AddGatheringStateCallback.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "971d6230156bc05a707f872c5b3634688156b626",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
