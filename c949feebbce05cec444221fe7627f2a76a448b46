@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d230ca3d_54f26ab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-26T09:57:56Z",
+      "side": 1,
+      "message": "If the caller is conscious of the possibility of a sync callback, that may be OK, but I\u0027m a bit afraid of first frame arrival racing with the setting of the callback, leading to flaky behavior - your decision on whether to do it one way or the other way.",
+      "revId": "c949feebbce05cec444221fe7627f2a76a448b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1a9a32_40c57d8d",
+        "filename": "modules/rtp_rtcp/source/source_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-26T09:57:56Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried about this one. If the caller sets the callback within a scope that holds a lock (for instance), the immediate firing of the callback may come as a surprise. It may be better to fire the callback in a PostTask().",
+      "fixSuggestions": [
+        {
+          "fixId": "f64ece9e_f0b43707",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/source_tracker.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/thread.h\"\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/source_tracker.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "    bool has_ssrc \u003d last_received_ssrc_.has_value();\n    bool has_csrcs \u003d !last_received_csrcs_.empty();\n    // Post the callback to avoid reentrancy issues if called while holding a\n    // lock.\n    rtc::Thread::Current()-\u003ePostTask([this, has_ssrc, has_csrcs]() {\n      if (on_source_changed_) {\n        on_source_changed_(has_ssrc, has_csrcs);\n      }\n    });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c949feebbce05cec444221fe7627f2a76a448b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
