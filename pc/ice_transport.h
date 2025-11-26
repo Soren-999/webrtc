@@ -12,6 +12,8 @@
 #define PC_ICE_TRANSPORT_H_
 
 #include "api/ice_transport_interface.h"
+#include "api/sequence_checker.h"
+#include "p2p/base/ice_transport_internal.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
@@ -38,6 +40,13 @@ class IceTransportWithPointer : public IceTransportInterface {
   // no longer in use by this object. Later calls to internal() will return
   // null.
   void Clear();
+
+  void ResetDtlsStunPiggybackCallbacks() override {
+    RTC_DCHECK_RUN_ON(creator_thread_);
+    if (internal_) {
+      internal_->ResetDtlsStunPiggybackCallbacks();
+    }
+  }
 
  protected:
   ~IceTransportWithPointer() override;

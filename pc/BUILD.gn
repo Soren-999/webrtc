@@ -199,6 +199,7 @@ rtc_library("ice_transport") {
   deps = [
     "../api:ice_transport_interface",
     "../api:sequence_checker",
+    "../p2p:ice_transport_internal",
     "../rtc_base:checks",
     "../rtc_base:macromagic",
     "../rtc_base:threading",

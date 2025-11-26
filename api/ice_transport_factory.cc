@@ -44,6 +44,11 @@ class IceTransportWithTransportChannel : public IceTransportInterface {
     return internal_.get();
   }
 
+  void ResetDtlsStunPiggybackCallbacks() override {
+    RTC_DCHECK_RUN_ON(&thread_checker_);
+    internal_->ResetDtlsStunPiggybackCallbacks();
+  }
+
  private:
   const SequenceChecker thread_checker_{};
   const std::unique_ptr<IceTransportInternal> internal_

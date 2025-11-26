@@ -1358,6 +1358,8 @@ class MockIceTransport : public IceTransportInterface {
   ~MockIceTransport() = default;
   IceTransportInternal* internal() override { return internal_.get(); }
 
+  void ResetDtlsStunPiggybackCallbacks() override {}
+
  private:
   std::unique_ptr<FakeIceTransportInternal> internal_;
 };
