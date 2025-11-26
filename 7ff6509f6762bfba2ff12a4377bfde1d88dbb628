@@ -52,6 +52,24 @@
       "parentUuid": "3689b8f5_27242d3a",
       "revId": "7ff6509f6762bfba2ff12a4377bfde1d88dbb628",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa24320_37c93d83",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-26T08:43:03Z",
+      "side": 0,
+      "message": "Note that this CL only affects `Send`. That method is sort of deprecated since `SendAsync` is what should be used. Chrome uses SendAsync for the api implementation but there is some code that still uses `Send`.",
+      "parentUuid": "3c4204d7_81c36345",
+      "revId": "7ff6509f6762bfba2ff12a4377bfde1d88dbb628",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
