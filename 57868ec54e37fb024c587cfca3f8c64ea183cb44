@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb8c4ab_413f8b1a",
+        "filename": "modules/congestion_controller/rtp/transport_feedback_adapter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-11-26T16:34:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d5876760_36663b66",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 11
+      },
+      "revId": "57868ec54e37fb024c587cfca3f8c64ea183cb44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c291ba0_64d11b86",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Found - https://issues.webrtc.org/442860748 - complete removal",
       "parentUuid": "0c291ba0_64d11b86",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 72
+      },
+      "revId": "57868ec54e37fb024c587cfca3f8c64ea183cb44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b32c9fa_c2c82ce2",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-11-26T16:34:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6bbd9aee_df020f61",
       "range": {
         "startLine": 190,
         "startChar": 0,
@@ -142,6 +190,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca48006_a76406a4",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-11-26T16:34:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22306843_12fb974b",
+      "range": {
+        "startLine": 194,
+        "startChar": 68,
+        "endLine": 194,
+        "endChar": 74
+      },
+      "revId": "57868ec54e37fb024c587cfca3f8c64ea183cb44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63f1cbea_33735a4e",
@@ -179,6 +251,30 @@
       "side": 1,
       "message": "removed.",
       "parentUuid": "63f1cbea_33735a4e",
+      "range": {
+        "startLine": 295,
+        "startChar": 24,
+        "endLine": 295,
+        "endChar": 29
+      },
+      "revId": "57868ec54e37fb024c587cfca3f8c64ea183cb44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034dc704_f8259b70",
+        "filename": "modules/congestion_controller/scream/scream_network_controller_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-11-26T16:34:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fbe60291_25fa1031",
       "range": {
         "startLine": 295,
         "startChar": 24,
