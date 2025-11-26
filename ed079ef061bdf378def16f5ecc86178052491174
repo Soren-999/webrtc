@@ -39,6 +39,30 @@
       },
       "revId": "ed079ef061bdf378def16f5ecc86178052491174",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a890b6b_3c767aad",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-11-26T16:05:46Z",
+      "side": 1,
+      "message": "Done, sorry",
+      "parentUuid": "17fc8c1b_d147e0fc",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 3
+      },
+      "revId": "ed079ef061bdf378def16f5ecc86178052491174",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
