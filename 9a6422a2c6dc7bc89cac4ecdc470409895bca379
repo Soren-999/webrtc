@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cba046_215b423b",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-11-26T08:06:30Z",
+      "side": 1,
+      "message": "Looks like Chromium\u0027s bots wants also \"../p2p:dtls_transport_factory\" as a dep.",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 42
+      },
+      "revId": "9a6422a2c6dc7bc89cac4ecdc470409895bca379",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
