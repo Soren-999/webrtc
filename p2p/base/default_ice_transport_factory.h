@@ -36,6 +36,11 @@ class DefaultIceTransport : public IceTransportInterface {
     return internal_.get();
   }
 
+  void ResetDtlsStunPiggybackCallbacks() override {
+    RTC_DCHECK_RUN_ON(&thread_checker_);
+    internal_->ResetDtlsStunPiggybackCallbacks();
+  }
+
  private:
   const SequenceChecker thread_checker_{};
   std::unique_ptr<P2PTransportChannel> internal_

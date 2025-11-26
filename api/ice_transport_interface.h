@@ -39,6 +39,8 @@ class IceTransportInterface : public RefCountInterface {
   // be exposed to clients, and stop allowing access to the
   // IceTransportInternal API.
   virtual IceTransportInternal* internal() = 0;
+
+  virtual void ResetDtlsStunPiggybackCallbacks() = 0;
 };
 
 class IceTransportInit final {
