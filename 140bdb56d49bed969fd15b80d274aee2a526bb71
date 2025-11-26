@@ -16,6 +16,24 @@
       "message": "Note that RFC 6336 says that this registry is \"specification required\".\nWhere\u0027s the spec?",
       "revId": "140bdb56d49bed969fd15b80d274aee2a526bb71",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb21d27_6cf9216c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-26T13:23:22Z",
+      "side": 1,
+      "message": "that is the one we need to write!",
+      "parentUuid": "84c5253e_9c4ae846",
+      "revId": "140bdb56d49bed969fd15b80d274aee2a526bb71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
