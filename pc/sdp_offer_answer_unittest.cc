@@ -1965,6 +1965,19 @@ TEST_F(SdpOfferAnswerTest,
   EXPECT_TRUE(callee_transceiver->receptive());
 }
 
+TEST_F(SdpOfferAnswerTest, IceOptionsDtlsInStun) {
+  auto pc1 = CreatePeerConnection("WebRTC-IceHandshakeDtls/Enabled/");
+  EXPECT_TRUE(pc1->pc()->CreateDataChannelOrError("dc", nullptr).ok());
+
+  auto offer = pc1->CreateOfferAndSetAsLocal();
+  ASSERT_NE(offer, nullptr);
+
+  const auto& transport_infos = offer->description()->transport_infos();
+  ASSERT_THAT(transport_infos, SizeIs(1));
+  const auto& transport_description = transport_infos[0].description;
+  EXPECT_TRUE(transport_description.HasOption("sped"));
+}
+
 #ifdef WEBRTC_HAVE_SCTP
 TEST_F(SdpOfferAnswerTest, SctpInitDisabled) {
   auto pc1 = CreatePeerConnection("WebRTC-Sctp-Snap/Disabled/");

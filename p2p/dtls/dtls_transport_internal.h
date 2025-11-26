@@ -90,6 +90,9 @@ class DtlsTransportInternal : public PacketTransportInternal {
   virtual bool ExportSrtpKeyingMaterial(
       ZeroOnFreeBuffer<uint8_t>& keying_material) = 0;
 
+  // Disable DTLS-in-STUN.
+  virtual void DisableDtlsInStun() = 0;
+
   // Set DTLS remote fingerprint and role. Must be after local identity set.
   virtual RTCError SetRemoteParameters(absl::string_view digest_alg,
                                        const uint8_t* digest,
