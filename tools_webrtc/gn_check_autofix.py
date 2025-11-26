@@ -162,6 +162,133 @@ def rebase(base_path, dependency_path, dependency):
     return rebased + ':' + dependency
 
 
+def extract_all_dependencies_from_block(block_lines):
+    """Extracts all dependency strings from a list of lines representing a deps
+        block."""
+    all_deps = []
+    for dep_line in block_lines:
+        # Find all strings enclosed in double quotes on the line
+        matches = re.findall(r'"([^"]*)"', dep_line)
+        for match in matches:
+            all_deps.append(match)
+    return all_deps
+
+
+def _finalize_deps_block(new_lines, current_deps_lines_content, block_type,
+                         indentation):
+    """Helper to finalize and append a processed deps block to new_lines."""
+    all_deps_in_block = extract_all_dependencies_from_block(
+        current_deps_lines_content)
+    absolute_deps_in_block = [
+        dep for dep in all_deps_in_block if dep.startswith('//')
+    ]
+
+    if absolute_deps_in_block:
+        if block_type == 'deps=':
+            new_lines.append(indentation + '    deps = [\n')
+        elif block_type == 'deps+=':
+            new_lines.append(indentation + '    deps += [\n')
+
+        for dep in absolute_deps_in_block:
+            new_lines.append(indentation + '      "' + dep + '",\n')
+        new_lines.append(indentation + '    ]\n')
+    else:
+        if block_type == 'deps=':
+            new_lines.append(indentation + '    deps = []\n')
+
+    # Reset for next block
+    return [], '', None  # Return empty list, empty string, None for reset
+
+
+def _process_single_line_deps_block(new_lines, line, block_type):
+    """Helper to process a single-line deps block."""
+    indentation = line[:line.find('d')]
+    all_deps_in_block = extract_all_dependencies_from_block([line])
+    absolute_deps_in_block = [
+        dep for dep in all_deps_in_block if dep.startswith('//')
+    ]
+
+    if not absolute_deps_in_block:
+        if block_type == 'deps=':
+            new_lines.append(indentation + 'deps = []\n')
+        return None  # Reset state
+
+    # If we reach here, there are absolute_deps_in_block
+    if block_type == 'deps=':
+        new_lines.append(indentation + 'deps = [\n')
+    elif block_type == 'deps+=':
+        new_lines.append(indentation + 'deps += [\n')
+
+    for dep in absolute_deps_in_block:
+        new_lines.append(indentation + '  "' + dep + '",\n')
+    new_lines.append(indentation + ']\n')
+    return None  # Reset state
+
+
+def remove_all_dependencies(filename):
+    """
+    Removes non-absolute dependencies from all targets in a BUILD.gn file.
+    It preserves `deps = [...]` and `deps += [...]` blocks if they contain
+    absolute dependencies (starting with '//'), otherwise it removes them
+    or replaces with `deps = []`.
+    """
+    with open(filename, 'r') as file:
+        lines = file.readlines()
+
+    new_lines = []
+    in_deps_block = False
+    block_type = None  # 'deps=' or 'deps+='
+    bracket_level = 0
+    current_deps_lines_content = []  # Stores content of deps block
+    indentation = ''
+
+    for line in lines:
+        stripped_line = line.strip()
+        no_comments_line = stripped_line.split('#', 1)[0]
+
+        if in_deps_block:
+            current_deps_lines_content.append(line)
+            bracket_level += no_comments_line.count('[')
+            bracket_level -= no_comments_line.count(']')
+
+            if bracket_level <= 0:  # End of the deps block
+                in_deps_block = False
+                current_deps_lines_content, indentation, block_type = \
+                    _finalize_deps_block(new_lines,
+                                         current_deps_lines_content,
+                                         block_type,
+                                         indentation)
+
+        else:  # Not in a deps block
+            if no_comments_line.startswith('deps = ['):
+                block_type = 'deps='
+                bracket_level = no_comments_line.count(
+                    '[') - no_comments_line.count(']')
+                if bracket_level <= 0:  # Handle single-line deps = [...]
+                    _process_single_line_deps_block(new_lines, line,
+                                                    block_type)
+                else:  # Multi-line block, start collecting content
+                    in_deps_block = True
+                    indentation = line[:line.find('d')]  # Capture indentation
+                    current_deps_lines_content.append(line)
+            elif no_comments_line.startswith('deps += ['):
+                block_type = 'deps+='
+                bracket_level = no_comments_line.count(
+                    '[') - no_comments_line.count(']')
+                if bracket_level <= 0:  # Handle single-line deps += [...]
+                    _process_single_line_deps_block(new_lines, line,
+                                                    block_type)
+                else:  # Multi-line block, start collecting content
+                    in_deps_block = True
+                    indentation = line[:line.find('d')]
+                    current_deps_lines_content.append(line)
+            else:  # Not a deps line, just append it.
+                new_lines.append(line)
+
+    with open(filename, 'w') as file:
+        file.writelines(new_lines)
+
+
 def main():
     helptext = """
 This tool tries to fix (some) errors reported by `gn gen --check`.
@@ -174,10 +301,30 @@ useful to check for different configurations."""
     parser = argparse.ArgumentParser(
         description=helptext,
         formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(
+        '-r',
+        '--remove-all-dependencies',
+        dest='remove_deps_file_paths',
+        nargs='+',
+        metavar='FILE_PATH',
+        help='Remove all dependencies from the specified BUILD.gn files.')
     parser.add_argument('-C',
                         dest='local_build_dir',
                         help='Path lo a local build dir, e.g. out/Default')
     (flags, argv_to_forward) = parser.parse_known_args(sys.argv[1:])
+
+    if flags.remove_deps_file_paths:
+        for file_path_to_process in flags.remove_deps_file_paths:
+            if not os.path.exists(file_path_to_process):
+                print(
+                    'Error: File "{}" not found.'.format(file_path_to_process),
+                    file=sys.stderr)
+                return 1
+            remove_all_dependencies(file_path_to_process)
+            Run(['gn', 'format', file_path_to_process])
+            print("Removed all dependencies from {}.".format(
+                file_path_to_process))
+        return 0
 
     deleted_sources = set()
     errors_by_file = defaultdict(lambda: defaultdict(set))
