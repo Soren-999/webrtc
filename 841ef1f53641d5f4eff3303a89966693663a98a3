@@ -69,6 +69,24 @@
       "parentUuid": "bece9124_349f1906",
       "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135de69a_3cb549dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-26T16:34:00Z",
+      "side": 1,
+      "message": "I added one test case and updated one test case to clearly show the send behavior around the default limit kSctpSendBufferSize. It is set during the SDP exchange. Let me know if you would like to have it set explicitly in the test. I might need to change some of the helper methods to get there.",
+      "parentUuid": "4d3042f3_ed51bd94",
+      "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
