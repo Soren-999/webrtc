@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5825a8a0_6c07e468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-26T10:43:15Z",
+      "side": 1,
+      "message": "Chromium seems to compile this now.",
+      "revId": "9a6422a2c6dc7bc89cac4ecdc470409895bca379",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3cba046_215b423b",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-11-26T08:06:30Z",
       "side": 1,
       "message": "Looks like Chromium\u0027s bots wants also \"../p2p:dtls_transport_factory\" as a dep.",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 42
+      },
+      "revId": "9a6422a2c6dc7bc89cac4ecdc470409895bca379",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e165729e_d141e4c8",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-26T10:43:15Z",
+      "side": 1,
+      "message": "Yes, that\u0027s Tony\u0027s change - the one that raced the previous one. Seems to be good now.",
+      "parentUuid": "f3cba046_215b423b",
       "range": {
         "startLine": 402,
         "startChar": 0,
