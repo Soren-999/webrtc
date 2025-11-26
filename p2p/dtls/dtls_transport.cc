@@ -66,6 +66,7 @@ class SimpleIceTransport : public IceTransportInterface {
   explicit SimpleIceTransport(IceTransportInternal* internal)
       : internal_(internal) {}
   IceTransportInternal* internal() override { return internal_; }
+
   IceTransportInternal* const internal_;
 };
 }  // namespace
@@ -644,6 +645,16 @@ int DtlsTransportInternalImpl::SendPacket(
     default:
       RTC_DCHECK_NOTREACHED();
       return -1;
+  }
+}
+
+void DtlsTransportInternalImpl::DisableDtlsInStun() {
+  dtls_in_stun_ = false;
+  if (ice_transport_) {
+    ice_transport_->internal()->ResetDtlsStunPiggybackCallbacks();
+  }
+  if (downward_) {
+    downward_->SetDtlsStunPiggybackController(nullptr);
   }
 }
 
