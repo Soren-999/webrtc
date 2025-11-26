@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312b6175_4b9bbc3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-26T12:39:47Z",
+      "side": 1,
+      "message": "Simplification is good. I wonder if this was a leftover from SDES, where the SRTP key could be changed in an offer/answer negotiation....",
+      "revId": "1dacc4ed219babe80c06e4746f87cefc2448ccf0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
