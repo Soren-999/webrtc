@@ -1169,19 +1169,18 @@ RTCError JsepTransportController::MaybeCreateJsepTransport(
     rtcp_dtls_transport = CreateDtlsTransport(content_info, /*rtcp=*/true);
   }
 
-  std::unique_ptr<RtpTransport> unencrypted_rtp_transport;
-  std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport;
+  std::unique_ptr<RtpTransport> rtp_transport;
   if (config_.disable_encryption) {
     RTC_LOG(LS_INFO)
         << "Creating UnencryptedRtpTransport, becayse encryption is disabled.";
-    unencrypted_rtp_transport = CreateUnencryptedRtpTransport(
+    rtp_transport = CreateUnencryptedRtpTransport(
         content_info.mid(), std::move(rtp_dtls_transport),
         std::move(rtcp_dtls_transport));
   } else {
     RTC_LOG(LS_INFO) << "Creating DtlsSrtpTransport.";
-    dtls_srtp_transport = CreateDtlsSrtpTransport(
-        content_info.mid(), std::move(rtp_dtls_transport),
-        std::move(rtcp_dtls_transport));
+    rtp_transport = CreateDtlsSrtpTransport(content_info.mid(),
+                                            std::move(rtp_dtls_transport),
+                                            std::move(rtcp_dtls_transport));
   }
 
   std::unique_ptr<SctpTransportInternal> sctp_transport;
@@ -1195,8 +1194,7 @@ RTCError JsepTransportController::MaybeCreateJsepTransport(
 
   std::unique_ptr<JsepTransport> jsep_transport =
       std::make_unique<JsepTransport>(
-          certificate_, std::move(unencrypted_rtp_transport),
-          std::move(dtls_srtp_transport), std::move(dtls_transport),
+          certificate_, std::move(rtp_transport), std::move(dtls_transport),
           std::move(sctp_transport),
           [&]() {
             RTC_DCHECK_RUN_ON(network_thread_);
