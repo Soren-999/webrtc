@@ -670,6 +670,9 @@ class FakeIceTransport : public IceTransportInterface {
       : internal_(std::move(internal)) {}
 
   IceTransportInternal* internal() override { return internal_.get(); }
+  void ResetDtlsStunPiggybackCallbacks() override {
+    internal_->ResetDtlsStunPiggybackCallbacks();
+  }
 
  private:
   std::unique_ptr<IceTransportInternal> internal_;
