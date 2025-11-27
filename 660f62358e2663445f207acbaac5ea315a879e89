@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe079249_9e9ffd2e",
+        "filename": "test/peer_scenario/bwe_integration_tests/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T15:06:35Z",
+      "side": 1,
+      "message": "Ah, missed that line.",
+      "parentUuid": "832a06f9_8cc0a406",
+      "revId": "660f62358e2663445f207acbaac5ea315a879e89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16597c4c_8e75912c",
