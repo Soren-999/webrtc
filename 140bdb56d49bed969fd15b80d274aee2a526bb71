@@ -34,6 +34,23 @@
       "parentUuid": "84c5253e_9c4ae846",
       "revId": "140bdb56d49bed969fd15b80d274aee2a526bb71",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d41ddc8_87313b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T10:40:01Z",
+      "side": 1,
+      "message": "I see it as quite possible that a discussion of the new SDP attribute will result in \"never mind, we don\u0027t need it, just send and see if you get a response\".\n\nSo I\u0027d like to have a separate flag for negotiating SPED in IceOptions in SDP; it\u0027s OK to test it, but if it\u0027s not needed, it\u0027s clutter.",
+      "revId": "140bdb56d49bed969fd15b80d274aee2a526bb71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
