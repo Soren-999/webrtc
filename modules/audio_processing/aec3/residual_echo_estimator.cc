@@ -224,8 +224,8 @@ void ResidualEchoEstimator::Estimate(
       headroom_blocks =
           std::min(headroom_render_buffer - 1, kNeuralDelayHeadroomBlocks);
     }
-    ArrayView<const float> render =
-        render_buffer.GetBlock(headroom_blocks).View(/*band=*/0, /*ch=*/0);
+
+    const Block& render = render_buffer.GetBlock(headroom_blocks);
     neural_residual_echo_estimator_->Estimate(render, capture,
                                               linear_aec_output, S2_linear, Y2,
                                               E2, R2, R2_unbounded);
