@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761f29d5_4c108381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T13:22:46Z",
+      "side": 1,
+      "message": "I think this reproduces the Nvidia interaction. WDYT of the logic?\n\n(Written by Gemini)",
+      "revId": "75cb4c1af0dbc3d77e0f84dbf7d928fc42a0ddbf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
