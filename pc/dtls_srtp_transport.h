@@ -55,11 +55,11 @@ class DtlsSrtpTransport : public SrtpTransport {
   void SetOnDtlsStateChange(absl::AnyInvocable<void()> callback);
 
   DtlsTransportInternal* rtp_dtls_transport() const {
-    return rtp_dtls_transport_;
+    return static_cast<DtlsTransportInternal*>(rtp_packet_transport());
   }
 
   DtlsTransportInternal* rtcp_dtls_transport() const {
-    return rtcp_dtls_transport_;
+    return static_cast<DtlsTransportInternal*>(rtcp_packet_transport());
   }
 
  private:
@@ -75,24 +75,15 @@ class DtlsSrtpTransport : public SrtpTransport {
                      ZeroOnFreeBuffer<uint8_t>* send_key,
                      ZeroOnFreeBuffer<uint8_t>* recv_key);
   // Updates the DTLS transport and manages the state subscription.
-  // The `old_dtls_transport` parameter is a reference to the member variable
-  // that holds the transport. It is updated in-place because `OnDtlsState`
-  // (called internally) requires the member variable to be updated to the new
-  // transport to verify state.
   void ConfigureDtlsTransport(DtlsTransportInternal* new_dtls_transport,
-                              DtlsTransportInternal*& old_dtls_transport);
-  void SetRtpDtlsTransport(DtlsTransportInternal* rtp_dtls_transport);
-  void SetRtcpDtlsTransport(DtlsTransportInternal* rtcp_dtls_transport);
+                              DtlsTransportInternal* old_dtls_transport,
+                              bool is_rtcp);
 
   void OnDtlsState(DtlsTransportInternal* dtls_transport,
                    DtlsTransportState state);
 
   // Override the SrtpTransport::OnWritableState.
   void OnWritableState(PacketTransportInternal* packet_transport) override;
-
-  // Owned by the TransportController.
-  DtlsTransportInternal* rtp_dtls_transport_ = nullptr;
-  DtlsTransportInternal* rtcp_dtls_transport_ = nullptr;
 
   // The encrypted header extension IDs.
   std::optional<std::vector<int>> send_extension_ids_;
