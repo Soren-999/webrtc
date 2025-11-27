@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80e47ea_33f317e3",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 0,
+      "message": "I\u0027d like to preserve this RTC_CHECK somewhere.",
+      "revId": "3b88aae44224424324f8b2709399e614eb7d40a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

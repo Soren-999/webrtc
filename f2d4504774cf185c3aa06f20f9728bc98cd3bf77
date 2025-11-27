@@ -1,0 +1,281 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e7b309_52ad1cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "I\u0027m worried about the continuing exposure of a raw-pointer interface in parallel with the owned-pointer one, and especially the ability to jump from owned-pointer to raw-pointer with a Replace() call.\n\nTo me, this seems like a halfway point - it\u0027s OK to have halfway points, but we should mark it up as such, so that readers know which old interfaces to avoid.",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1235b01_7e87acc6",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "This check doesn\u0027t belong inside a function named Log....",
+      "fixSuggestions": [
+        {
+          "fixId": "42c8670f_6278127f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  if (rtcp_dtls_transport \u0026\u0026 rtp_dtls_transport) {\n    RTC_DCHECK_EQ(rtcp_dtls_transport-\u003etransport_name(),\n                  rtp_dtls_transport-\u003etransport_name());\n  }\n"
+            },
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "  if (rtcp_dtls_transport \u0026\u0026 rtp_dtls_transport) {\n    RTC_DCHECK_EQ(rtcp_dtls_transport-\u003etransport_name(),\n                  rtp_dtls_transport-\u003etransport_name());\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee837e60_ffd15fff",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "This is a weird signature - replacing the pointed-to object. I\u0027d prefer to have it return the old transport, the caller can store it back if it wants that semantic.",
+      "fixSuggestions": [
+        {
+          "fixId": "1d751e40_b2bda9d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "DtlsTransportInternal* DtlsSrtpTransport::ReplaceDtlsTransport(\n"
+            },
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 274,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "  DtlsTransportInternal* previous_dtls_transport \u003d old_dtls_transport;\n\n"
+            },
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 276,
+                "endChar": 0
+              },
+              "replacement": "    return previous_dtls_transport;\n"
+            },
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 297,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "    if (\u0026old_dtls_transport \u003d\u003d \u0026rtcp_dtls_transport_ \u0026\u0026 rtcp_mux_enabled()) {\n      // Do not call OnDtlsState(nullptr, ...) in this specific case.\n    } else {\n      OnDtlsState(nullptr, DtlsTransportState::kNew);\n"
+            },
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 300,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 302,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "  return previous_dtls_transport;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702aef59_27f5e6dc",
+        "filename": "pc/dtls_srtp_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "Just looking at the API, not using unique_ptr here seems dangerous.",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed2e8fb_6f04bb30",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "I don\u0027t like the double pointer solution, it\u0027s too easy to forget to update one of them - the AlwaysValidPointer was invented to encapsulate this case.",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f83228_af5aca7b",
+        "filename": "pc/dtls_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "What\u0027s the argument for allowing a non-owned transport here? This seems dangerous to me, given that the reason for the existence of this level of DtlsTransport is that it\u0027s referenced by Blink-level objects that we don\u0027t control the lifetime of.\n\nI can see the argument for changing it to be a shared_refptr, or having something guarded by a scoped task safety flag, but a raw pointer seems dangerous.",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f05680_8289c858",
+        "filename": "pc/jsep_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "This means that we\u0027re bundling RTP and RTCP into one DtlsTransport object. I approve.",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea931e4f_9a6e77ac",
+        "filename": "pc/jsep_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "Can we find some way to avoid the static_cast? For instance returning a PacketTransportInternal* pointer?",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b614bfe3_14796fd6",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T07:09:19Z",
+      "side": 1,
+      "message": "Should the second rtcp_packet_transport_ be rtp_packet_transport_?\nAs written, this does not make sense.",
+      "fixSuggestions": [
+        {
+          "fixId": "f9ffba6a_48cf6e31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transport.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "    // rtcp_packet_transport_ might still point to owned_rtcp_packet_transport_, so\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
