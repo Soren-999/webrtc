@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac315c98_20d5e5e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T19:26:43Z",
+      "side": 1,
+      "message": "Seems like we\u0027ve uncovered a wrong error code..?",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491800b2_694a42e9",
@@ -136,6 +153,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdd887f1_1be5c7a8",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T19:26:43Z",
+      "side": 1,
+      "message": "NETWORK_ERROR is a surprising result here. It should be INVALID_RANGE, I think. Why do we end up in NETWORK_ERROR?",
+      "fixSuggestions": [
+        {
+          "fixId": "470c7155_1f9de345",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 378,
+                "startChar": 0,
+                "endLine": 380,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(RTCErrorType::INVALID_PARAMETER, last_error.type());\n  EXPECT_EQ(std::string(last_error.message()), \"Message too large\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b018c61_5232f787",
         "filename": "pc/data_channel_integrationtest.cc",
         "patchSetId": 2
@@ -193,6 +245,41 @@
       "side": 1,
       "message": "Fix applied.",
       "parentUuid": "5b018c61_5232f787",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d1c6ba_975cb633",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T19:26:43Z",
+      "side": 1,
+      "message": "For conservatism, suggest adding \"if err.type !\u003d INVALID_STATE / RESOURCE_EXHAUSTED / NETWORK_ERROR then RTC_LOG(LS_INFO) \u003c\u003c \"Unexpected error code: \" \u003c\u003c err;",
+      "fixSuggestions": [
+        {
+          "fixId": "f2c4030b_c6d60676",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sctp_data_channel.cc",
+              "range": {
+                "startLine": 580,
+                "startChar": 0,
+                "endLine": 580,
+                "endChar": 0
+              },
+              "replacement": "  if (!err.ok() \u0026\u0026 err.type() !\u003d RTCErrorType::INVALID_STATE \u0026\u0026\n      err.type() !\u003d RTCErrorType::RESOURCE_EXHAUSTED \u0026\u0026\n      err.type() !\u003d RTCErrorType::NETWORK_ERROR) {\n    RTC_LOG(LS_INFO) \u003c\u003c \"Unexpected error code: \" \u003c\u003c err;\n  }\n"
+            }
+          ]
+        }
+      ],
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
