@@ -63,6 +63,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e4323a_524dd26b",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-27T16:50:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "491800b2_694a42e9",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bb5dfbb_841c9c74",
@@ -94,6 +112,24 @@
           ]
         }
       ],
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b112fb_eeb43ea0",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-27T16:50:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5bb5dfbb_841c9c74",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -139,6 +175,24 @@
           ]
         }
       ],
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911b9901_1529b141",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-27T16:50:38Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5b018c61_5232f787",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
