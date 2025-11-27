@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5b6f18_e3b47cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "Yes this is a step towards not having these raw pointers. In order to not have them completely, some more steps need to be taken.\n\nIn addition to the issue of many classes having raw pointers, the DtlsSrtpTransport (4 level) class hierarchy, actually has two pointers per internal transport objects (4 pointers total). Plenty to go around.",
+      "parentUuid": "f5e7b309_52ad1cc5",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1235b01_7e87acc6",
@@ -69,6 +87,24 @@
           ]
         }
       ],
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184d7386_137ed6ab",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "Done. I want to minimize the amount of copy/paste though so I\u0027ve instead renamed LogSetTransport to ValidateAndLogTransport.",
+      "parentUuid": "f1235b01_7e87acc6",
       "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -158,6 +194,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1356cc3_1b38e8bf",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "Agree that the way this is implemented is a bit strange, but what you suggest would break things (because of how this is currently implemented). Fully refactoring this would be a more substantial amount of work.\n\nSo, for now I\u0027ve renamed the function to ConfigureDtlsTransport to clarify it handles internal state configuration. We have to maintain the pass-by-reference pattern for the transport member variable though because OnDtlsState requires this-\u003ertp_dtls_transport_ (or rtcp) to already point to the new transport to verify the state change source. Because of this, the member variable needs to continue to be updated inside the function before any callbacks fire.",
+      "parentUuid": "ee837e60_ffd15fff",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "702aef59_27f5e6dc",
@@ -171,6 +225,24 @@
       "writtenOn": "2025-11-27T07:09:19Z",
       "side": 1,
       "message": "Just looking at the API, not using unique_ptr here seems dangerous.",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc905ec5_478c1a70",
+        "filename": "pc/dtls_srtp_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "This needs to stay as is for compatibility with existing call sites that haven\u0027t migrated to ownership passing yet. I\u0027ve added clarification however.",
+      "parentUuid": "702aef59_27f5e6dc",
       "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -194,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c27421ce_6de18bc7",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "I don\u0027t like the double pointer solution either and AlwaysValidPointer is a good suggestion. However AlwaysValidPointer cannot be cleared, so doesn\u0027t work here (and I don\u0027t think we can introduce a Clear() method to AlwaysValidPointer).\nBut, I\u0027d like to tackle the double pointer problem separately since and it is a problem that also applies to other related classes. Wdyt?",
+      "parentUuid": "1ed2e8fb_6f04bb30",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27f83228_af5aca7b",
         "filename": "pc/dtls_transport.h",
         "patchSetId": 16
@@ -205,6 +295,24 @@
       "writtenOn": "2025-11-27T07:09:19Z",
       "side": 1,
       "message": "What\u0027s the argument for allowing a non-owned transport here? This seems dangerous to me, given that the reason for the existence of this level of DtlsTransport is that it\u0027s referenced by Blink-level objects that we don\u0027t control the lifetime of.\n\nI can see the argument for changing it to be a shared_refptr, or having something guarded by a scoped task safety flag, but a raw pointer seems dangerous.",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1727853e_1c1d2ee1",
+        "filename": "pc/dtls_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "Here it is still the case that the object hierarchy still has a few raw pointers that need to be weeded out. Even with the other constructor, that accepts a std::unique_ptr, the ownership isn\u0027t 100% controlled by DtlsTransport. The reason for that is that there is a `Clear()` method which unsets the internal pointers, (including the unique_ptr) based on state in JsepTransport.\n\nSo, this addition of a raw pointer constructor is actually a step into the direction of clarifying the relationships between the objects. In the case where the raw pointer is used, where the true ownership is, will be automatically handled by the owner of the object.\n\nBtw I think you\u0027ve hit this issue before when introducing the IceTransportWithPointer class. That\u0027s in the same area of the code but the ownership is slightly clearer now, see e.g. recent changes to FakeIceTransport. But there is still more tbd.",
+      "parentUuid": "27f83228_af5aca7b",
       "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -226,6 +334,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cff89f1_642e5313",
+        "filename": "pc/jsep_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "89f05680_8289c858",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea931e4f_9a6e77ac",
@@ -239,6 +365,24 @@
       "writtenOn": "2025-11-27T07:09:19Z",
       "side": 1,
       "message": "Can we find some way to avoid the static_cast? For instance returning a PacketTransportInternal* pointer?",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73667e5_a55ea967",
+        "filename": "pc/jsep_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "Done. I added rtp_dtls_transport() and rtcp_dtls_transport() accessors to DtlsSrtpTransport which return DtlsTransportInternal*. JsepTransport now uses these accessors when dtls_srtp_transport_ is active.\n\nThis topic will pop up again though when addressing double pointer situation.",
+      "parentUuid": "ea931e4f_9a6e77ac",
       "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -274,6 +418,24 @@
           ]
         }
       ],
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f91509_b7571649",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T11:28:51Z",
+      "side": 1,
+      "message": "Yes - Done",
+      "parentUuid": "b614bfe3_14796fd6",
       "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
