@@ -53,7 +53,7 @@ TEST_P(AudioSamplesScalerTest, InitialGainIsRespected) {
   AudioSamplesScaler scaler(initial_gain());
 
   AudioBuffer audio_buffer(sample_rate_hz(), num_channels(), sample_rate_hz(),
-                           num_channels(), sample_rate_hz(), num_channels());
+                           num_channels(), sample_rate_hz());
 
   for (int frame = 0; frame < kNumFramesToProcess; ++frame) {
     PopulateBuffer(audio_buffer);
@@ -74,7 +74,7 @@ TEST_P(AudioSamplesScalerTest, VerifyGainAdjustment) {
   AudioSamplesScaler scaler(lower_gain);
 
   AudioBuffer audio_buffer(sample_rate_hz(), num_channels(), sample_rate_hz(),
-                           num_channels(), sample_rate_hz(), num_channels());
+                           num_channels(), sample_rate_hz());
 
   // Allow the intial, lower, gain to take effect.
   PopulateBuffer(audio_buffer);
@@ -153,7 +153,7 @@ TEST(AudioSamplesScaler, UpwardsClamping) {
   AudioSamplesScaler scaler(kGain);
 
   AudioBuffer audio_buffer(kSampleRateHz, kNumChannels, kSampleRateHz,
-                           kNumChannels, kSampleRateHz, kNumChannels);
+                           kNumChannels, kSampleRateHz);
 
   for (int frame = 0; frame < kNumFramesToProcess; ++frame) {
     for (size_t ch = 0; ch < audio_buffer.num_channels(); ++ch) {
@@ -182,7 +182,7 @@ TEST(AudioSamplesScaler, DownwardsClamping) {
   AudioSamplesScaler scaler(kGain);
 
   AudioBuffer audio_buffer(kSampleRateHz, kNumChannels, kSampleRateHz,
-                           kNumChannels, kSampleRateHz, kNumChannels);
+                           kNumChannels, kSampleRateHz);
 
   for (int frame = 0; frame < kNumFramesToProcess; ++frame) {
     for (size_t ch = 0; ch < audio_buffer.num_channels(); ++ch) {

@@ -76,8 +76,7 @@ TEST_P(BlockDelayBufferTest, CorrectDelayApplied) {
   static constexpr size_t kNumFramesToProcess = 20;
   for (size_t frame_index = 0; frame_index < kNumFramesToProcess;
        ++frame_index) {
-    AudioBuffer audio_buffer(rate, num_channels, rate, num_channels, rate,
-                             num_channels);
+    AudioBuffer audio_buffer(rate, num_channels, rate, num_channels, rate);
     if (rate > 16000) {
       audio_buffer.SplitIntoFrequencyBands();
     }
