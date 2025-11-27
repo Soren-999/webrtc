@@ -61,6 +61,24 @@
       ],
       "revId": "c949feebbce05cec444221fe7627f2a76a448b46",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29d9b43_d7c46d9f",
+        "filename": "modules/rtp_rtcp/source/source_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-27T09:37:27Z",
+      "side": 1,
+      "message": "Makes sense to always fire async unless there is a strong reason not to, which here there is not. Updated code to PostTask. Addad AdvanceTime(TimeDelta.Zero()) to tests to allow posted task to execute.",
+      "parentUuid": "ff1a9a32_40c57d8d",
+      "revId": "c949feebbce05cec444221fe7627f2a76a448b46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
