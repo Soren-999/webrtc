@@ -16,6 +16,110 @@
       "message": "Please",
       "revId": "660f62358e2663445f207acbaac5ea315a879e89",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb7348f_2309c2f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T14:56:11Z",
+      "side": 1,
+      "message": "I\u0027m assuming that the basic test logic is unchanged, so only drive-by commenting on spelling issues there. But the BUILD changes seem incomplete.",
+      "revId": "660f62358e2663445f207acbaac5ea315a879e89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a931e9_1159ffde",
+        "filename": "test/peer_scenario/bwe_integration_tests/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T14:56:11Z",
+      "side": 1,
+      "message": "but where is this target being linked into a binary? I don\u0027t see a BUILD.gn change that will compile this one.",
+      "revId": "660f62358e2663445f207acbaac5ea315a879e89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16597c4c_8e75912c",
+        "filename": "test/peer_scenario/bwe_integration_tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T14:56:11Z",
+      "side": 1,
+      "message": "AndCallerCaches",
+      "fixSuggestions": [
+        {
+          "fixId": "d46396af_c68d123e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/bwe_integration_tests/l4s_test.cc",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "TEST(L4STest, NoCcfbSentAfterRenegotiationAndCallerCachesLocalDescription) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "660f62358e2663445f207acbaac5ea315a879e89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e016039_8f937831",
+        "filename": "test/peer_scenario/bwe_integration_tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T14:56:11Z",
+      "side": 1,
+      "message": "caller\u0027s local description",
+      "fixSuggestions": [
+        {
+          "fixId": "22382081_7f996606",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/bwe_integration_tests/l4s_test.cc",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  // even if the local description is cached. The caller\u0027s local description\n"
+            }
+          ]
+        }
+      ],
+      "revId": "660f62358e2663445f207acbaac5ea315a879e89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
