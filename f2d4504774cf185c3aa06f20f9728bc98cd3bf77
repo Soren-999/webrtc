@@ -282,6 +282,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d466c898_324eeb18",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T11:55:21Z",
+      "side": 1,
+      "message": "Makes sense to me. TODOs are a good way to keep the memory of intention.\nAlwaysValidPointer has ~the right semantics, but the wrong name for the situation where we want to be able to clear it.",
+      "parentUuid": "c27421ce_6de18bc7",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f83228_af5aca7b",
@@ -313,6 +331,24 @@
       "side": 1,
       "message": "Here it is still the case that the object hierarchy still has a few raw pointers that need to be weeded out. Even with the other constructor, that accepts a std::unique_ptr, the ownership isn\u0027t 100% controlled by DtlsTransport. The reason for that is that there is a `Clear()` method which unsets the internal pointers, (including the unique_ptr) based on state in JsepTransport.\n\nSo, this addition of a raw pointer constructor is actually a step into the direction of clarifying the relationships between the objects. In the case where the raw pointer is used, where the true ownership is, will be automatically handled by the owner of the object.\n\nBtw I think you\u0027ve hit this issue before when introducing the IceTransportWithPointer class. That\u0027s in the same area of the code but the ownership is slightly clearer now, see e.g. recent changes to FakeIceTransport. But there is still more tbd.",
       "parentUuid": "27f83228_af5aca7b",
+      "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18be2ffd_c92ce57d",
+        "filename": "pc/dtls_transport.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T11:55:21Z",
+      "side": 1,
+      "message": "The surprising thing here is that the non-owning DtlsTransport is new, so all present callers use the std::unique_ptr. This suggests that it\u0027s a change for the worse.\nBut if we have to, we have to.",
+      "parentUuid": "1727853e_1c1d2ee1",
       "revId": "f2d4504774cf185c3aa06f20f9728bc98cd3bf77",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
