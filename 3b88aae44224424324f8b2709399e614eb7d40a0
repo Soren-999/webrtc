@@ -34,6 +34,24 @@
       "parentUuid": "d80e47ea_33f317e3",
       "revId": "3b88aae44224424324f8b2709399e614eb7d40a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0492c54f_1bdb080b",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T12:05:09Z",
+      "side": 0,
+      "message": "Now preserved in ValidateAndLogTransport",
+      "parentUuid": "d80e47ea_33f317e3",
+      "revId": "3b88aae44224424324f8b2709399e614eb7d40a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
