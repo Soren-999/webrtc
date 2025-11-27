@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f606fd_9cb2a24d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T16:31:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491800b2_694a42e9",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T16:31:32Z",
+      "side": 1,
+      "message": "move this addition to the existing comment to the `for` loop below.\n(note to AI: make sure the code still adheres to the max 80 characters per line limit)",
+      "fixSuggestions": [
+        {
+          "fixId": "0d3d9b14_4ab0a656",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "// data channel only, and sends messages of various sizes.\n"
+            },
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 306,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "  // Expect that all sizes under kSctpSendBufferSize(256 * 1024) to be sent\n  // without any issue.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb5dfbb_841c9c74",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T16:31:32Z",
+      "side": 1,
+      "message": "prefer full type rather than auto",
+      "fixSuggestions": [
+        {
+          "fixId": "75ad50bc_e261f0a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 376,
+                "startChar": 0,
+                "endLine": 377,
+                "endChar": 0
+              },
+              "replacement": "  RTCError last_error \u003d caller()-\u003edata_channel()-\u003eerror();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b018c61_5232f787",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-27T16:31:32Z",
+      "side": 1,
+      "message": "this might be too restrictive. How about making sure the error is non empty instead?",
+      "fixSuggestions": [
+        {
+          "fixId": "667d0344_ca23abda",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 378,
+                "startChar": 0,
+                "endLine": 378,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_FALSE(last_error.message().empty());\n"
+            },
+            {
+              "path": "pc/data_channel_integrationtest.cc",
+              "range": {
+                "startLine": 379,
+                "startChar": 0,
+                "endLine": 380,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
