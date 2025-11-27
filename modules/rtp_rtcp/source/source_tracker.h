@@ -60,6 +60,9 @@ class SourceTracker {
   void OnFrameDelivered(const RtpPacketInfos& packet_infos,
                         Timestamp delivery_time = Timestamp::MinusInfinity());
 
+  void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed);
+
   // Returns an `RtpSource` for each unique SSRC and CSRC identifier updated in
   // the last `kTimeoutMs` milliseconds. Entries appear in reverse chronological
   // order (i.e. with the most recently updated entries appearing first).

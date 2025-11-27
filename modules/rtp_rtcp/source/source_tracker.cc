@@ -83,6 +83,18 @@ void SourceTracker::OnFrameDelivered(const RtpPacketInfos& packet_infos,
   }
 }
 
+void SourceTracker::SetOnSourceChangedCallback(
+    absl::AnyInvocable<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK(!on_source_changed_);
+  on_source_changed_ = std::move(on_source_changed);
+  // Fire on set if a frame was received before the caller had a chance to add
+  // its callback.
+  if (last_received_ssrc_ || !last_received_csrcs_.empty()) {
+    on_source_changed_(last_received_ssrc_.has_value(),
+                       !last_received_csrcs_.empty());
+  }
+}
+
 std::vector<RtpSource> SourceTracker::GetSources() const {
   PruneEntries(clock_->CurrentTime());
 
