@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74e1075_5a14910f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T22:31:42Z",
+      "side": 1,
+      "message": "Follow-up question: In what situation did you encounter a session where RR feedback was not forthcoming?\n\nThis is a violation of basic RTP standards, so it seems unusual to say the least - if we are the ones not giving RRs, we should fix the bug!",
+      "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
