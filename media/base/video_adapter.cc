@@ -100,9 +100,17 @@ Fraction FindScale(int input_width,
   // effectively scalable. For instance, starting at 1280x720 will result in
   // the series (3/4) => 960x540, (1/2) => 640x360, (3/8) => 480x270,
   // (1/4) => 320x180, (3/16) => 240x125, (1/8) => 160x90.
+  // Adding (2/3) => 853x480 resolution since our most common screen resolution
+  // is 1080p and our most common stream resolution is 720p
   while (current_scale.scale_pixel_count(input_pixels) > target_pixels) {
-    if (current_scale.numerator % 3 == 0 &&
-        current_scale.denominator % 2 == 0) {
+    if (current_scale.numerator == 3 && current_scale.denominator == 4) {
+      current_scale.numerator = 2;
+      current_scale.denominator = 3;
+    } else if (current_scale.numerator == 2 && current_scale.denominator == 3) {
+      current_scale.numerator = 1;
+      current_scale.denominator = 2;
+    } else if (current_scale.numerator % 3 == 0 &&
+               current_scale.denominator % 2 == 0) {
       // Multiply by 2/3.
       current_scale.numerator /= 3;
       current_scale.denominator /= 2;
