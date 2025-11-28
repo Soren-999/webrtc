@@ -13,15 +13,19 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "api/call/transport.h"
 #include "api/candidate.h"
 #include "api/datagram_connection.h"
 #include "api/environment/environment.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/transport/bitrate_settings.h"
+#include "api/transport/network_control.h"
 #include "api/units/timestamp.h"
 #include "call/rtp_packet_sink_interface.h"
 #include "p2p/base/ice_transport_internal.h"
@@ -35,6 +39,7 @@
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/system/rtc_export.h"
+#include "rtc_base/task_utils/repeating_task.h"
 #include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
@@ -42,6 +47,8 @@ namespace webrtc {
 class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
                                               public RtpPacketSinkInterface {
  public:
+  class RtpRtcpController;
+
   DatagramConnectionInternal(const Environment& env,
                              std::unique_ptr<PortAllocator> port_allocator,
                              absl::string_view transport_name,
@@ -74,6 +81,8 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   // RtpPacketSinkInterface
   void OnRtpPacket(const RtpPacketReceived& packet) override;
 
+  void OnRtcpPacket(CopyOnWriteBuffer* packet, int64_t packet_time_us);
+
   void OnDtlsPacket(CopyOnWriteBuffer packet, Timestamp receive_time);
 
   void OnSentPacket(const SentPacketInfo& packet);
@@ -105,8 +114,8 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 
   bool last_writable_state_ = false;
   const SequenceChecker sequence_checker_;
-  uint16_t next_seq_num_ RTC_GUARDED_BY(sequence_checker_) = 0;
-  uint32_t next_ts_ RTC_GUARDED_BY(sequence_checker_) = 10000;
+
+  raw_ptr<RtpRtcpController> rtp_rtcp_controller_;
 };
 
 }  // namespace webrtc
