@@ -188,6 +188,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18eb3673_23e2c15a",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-28T12:59:11Z",
+      "side": 1,
+      "message": "@hta@webrtc.org This is because SctpDataChannel::SendDataMessage(around Line 945 in sctp_data_channel.cc) converts all the underlying errors to be NETWORK_ERROR. This applies to both Send and SendAysnc. I thought about keeping the underlying error type in CloseAbruptlyWithError, but decided not to change it. I am not sure how data channel error is used.\n\nThe underlying transport would return INVALID_RANAGE if the message exceeds the max_message_size. The logic is in DcSctpTransport::SendData (around Line 318 in dcsctp_transport.cc). This would show up in the log of my integration test case.",
+      "parentUuid": "bdd887f1_1be5c7a8",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b018c61_5232f787",
         "filename": "pc/data_channel_integrationtest.cc",
         "patchSetId": 2
@@ -280,6 +298,24 @@
           ]
         }
       ],
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7de173_ccc14645",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-11-28T12:59:11Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "17d1c6ba_975cb633",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
