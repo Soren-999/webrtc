@@ -71,6 +71,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68efb73b_a24f8d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T20:40:51Z",
+      "side": 1,
+      "message": "FYI - I was curious to see the performance improvement from this - which there are, so I ran some tests. It also appears that stability is worse. With the change, we\u0027re more likely to have much more flake in the \"*RenegotiateMany*\" tests with errors like this:\n\n(codec_vendor.cc:241): RED codec with no associated codecs found: [119:video/red/90000/0]",
+      "revId": "3ce3d14189669070663ef24c71942a2b2312f657",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be827ad0_f1f2c0ea",
