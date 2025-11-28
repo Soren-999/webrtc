@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd10ac79_afa5b320",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T16:38:23Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s good practice to band aid already long functions with more little special case code blocks. We should avoid it, especially when it involves copy/paste code. Can we improve this a bit?\n\nA similar code block is just a few lines below. Consider if it is a necessary step in this loop to have the JsepTransport object for every iteration. If so, this should be done only once. Also consider if different parts of this loop are unrelated to the other ones (e.g. indicated by the `continue` in this block. If so, it would be better to factor that case out into an isolated function. That will make both the loop itself easier to grasp as well as understand each specific action in isolation from all the other things that are going on.",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52bf4456_04c6f6e5",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T16:38:23Z",
+      "side": 1,
+      "message": "why are these CHECK and not DCHECK? wouldn\u0027t this be programmer error rather than injection of unprocessed external data?",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a3e84e_9a8f8388",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T16:38:23Z",
+      "side": 1,
+      "message": "multiple RTC_LOGs mean more generated code and runtime overhead. combine into one.",
+      "fixSuggestions": [
+        {
+          "fixId": "191503de_14bd6fce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "        RTC_LOG(LS_ERROR) \u003c\u003c \"Disagreement in PT on codec \" \u003c\u003c codec\n                          \u003c\u003c \"\\nPicker 1 status: \"\n                          \u003c\u003c first_()-\u003ePayloadTypePickerForTesting()\n                          \u003c\u003c \"\\nPicker 2 status: \"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3c4ccb_0b25e647",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T16:38:23Z",
+      "side": 1,
+      "message": "nit: add new line before this one for readability",
+      "fixSuggestions": [
+        {
+          "fixId": "cac51019_1ef879ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05717650_f18631ad",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T16:38:23Z",
+      "side": 1,
+      "message": "seems like this should be DCHECK too as well as the one two lines below.",
+      "fixSuggestions": [
+        {
+          "fixId": "18bb5c2c_2200db71",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_EQ(first_result.ok(), second_result.ok());\n"
+            },
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 174,
+                "startChar": 0,
+                "endLine": 175,
+                "endChar": 0
+              },
+              "replacement": "      RTC_DCHECK_EQ(first_result.type(), second_result.type());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78c468e_eca0fc5d",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T16:38:23Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5c3e6c_0f16b85a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T16:38:23Z",
+      "side": 1,
+      "message": "nice to see this - gives confidence",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
