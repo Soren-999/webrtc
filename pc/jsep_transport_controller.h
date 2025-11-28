@@ -281,13 +281,15 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // Always called via a blocking call from the signaling thread.
   RTCError SetLocalDescription_n(SdpType type,
                                  const SessionDescription* local_desc,
-                                 const SessionDescription* remote_desc)
+                                 const SessionDescription* remote_desc,
+                                 BundleManager& bundles)
       RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
   RTCError SetRemoteDescription_n(SdpType type,
                                   const SessionDescription* local_desc,
-                                  const SessionDescription* remote_desc)
+                                  const SessionDescription* remote_desc,
+                                  BundleManager& bundles)
       RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
@@ -322,16 +324,18 @@ class JsepTransportController final : public PayloadTypeSuggester {
   RTCError ApplyDescription_n(bool local,
                               SdpType type,
                               const SessionDescription* local_desc,
-                              const SessionDescription* remote_desc)
+                              const SessionDescription* remote_desc,
+                              BundleManager& bundles)
       RTC_RUN_ON(network_thread_);
   RTCError ValidateAndMaybeUpdateBundleGroups(
       bool local,
       SdpType type,
       const SessionDescription* local_desc,
-      const SessionDescription* remote_desc) RTC_RUN_ON(network_thread_);
+      const SessionDescription* remote_desc) RTC_RUN_ON(signaling_thread_);
   RTCError ValidateContent(const ContentInfo& content_info);
 
-  void HandleRejectedContent(const ContentInfo& content_info)
+  void HandleRejectedContent(const ContentInfo& content_info,
+                             BundleManager& bundles)
       RTC_RUN_ON(network_thread_);
   bool HandleBundledContent(const ContentInfo& content_info,
                             const ContentGroup& bundle_group)
@@ -345,7 +349,8 @@ class JsepTransportController final : public PayloadTypeSuggester {
 
   std::map<const ContentGroup*, std::vector<int>>
   MergeEncryptedHeaderExtensionIdsForBundles(
-      const SessionDescription* description);
+      const SessionDescription* description,
+      BundleManager& bundles);
   std::vector<int> GetEncryptedHeaderExtensionIds(
       const ContentInfo& content_info);
 
