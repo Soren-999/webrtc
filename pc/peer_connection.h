@@ -279,6 +279,11 @@ class PeerConnection : public PeerConnectionInternal,
     return sdp_handler_->initial_offerer();
   }
 
+  PayloadTypeSuggester* pt_suggester() const {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    return sdp_handler_->pt_suggester();
+  }
+
   std::vector<scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
   GetTransceiversInternal() const override {
     RTC_DCHECK_RUN_ON(signaling_thread());

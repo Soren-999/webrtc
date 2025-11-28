@@ -988,6 +988,156 @@ void UpdateRtpHeaderExtensionPreferencesFromSdpMunging(
   }
 }
 
+// Implementation of the SdpPayloadTypeSuggester
+RTCErrorOr<PayloadType> SdpPayloadTypeSuggester::SuggestPayloadType(
+    absl::string_view mid,
+    const Codec& codec) {
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  RTC_LOG(LS_ERROR)
+      << "DEBUG: SdpPayloadTypeSuggester::SuggestPayloadType for mid: " << mid
+      << ", codec: " << codec;
+  RTCErrorOr<BundleTypeRecorder*> recorder = LookupRecorder(mid);
+  if (recorder.ok()) {
+    {  // Local scope to limit lifetime of local_result.
+      RTC_LOG(LS_ERROR) << "DEBUG: Looking up local PT for " << codec << " mid "
+                        << mid << " in recorder " << recorder.value();
+      RTCErrorOr<PayloadType> local_result =
+          recorder.value()->local_payload_types().LookupPayloadType(codec);
+      if (local_result.ok()) {
+        RTC_LOG(LS_ERROR) << "DEBUG: SDP: Found local match for " << codec
+                          << ": " << static_cast<int>(local_result.value());
+        return local_result;
+      } else {
+        RTC_LOG(LS_ERROR) << "DEBUG: SDP: No local match for " << codec
+                          << ", error: " << local_result.error().message();
+      }
+    }
+    RTCErrorOr<PayloadType> remote_result =
+        recorder.value()->remote_payload_types().LookupPayloadType(codec);
+    if (remote_result.ok()) {
+      RTC_LOG(LS_ERROR) << "DEBUG: SDP: Found remote match for " << codec
+                        << ": " << static_cast<int>(remote_result.value());
+      RTCErrorOr<Codec> local_codec =
+          recorder.value()->local_payload_types().LookupCodec(
+              remote_result.value());
+      if (local_codec.ok()) {
+        // Already in use, possibly for something else.
+        // Fall through to SuggestMapping.
+        RTC_LOG(LS_ERROR) << "DEBUG: SDP: Ignoring remote suggestion of PT "
+                          << static_cast<int>(remote_result.value()) << " for "
+                          << codec << "; already in use"
+                          << " for " << local_codec.value();
+      } else {
+        // Tell the local payload type registry that we've taken this
+        RTC_DCHECK(local_codec.error().type() ==
+                   RTCErrorType::INVALID_PARAMETER);
+        AddLocalMapping(mid, remote_result.value(), codec);
+        return remote_result;
+      }
+    } else {
+      RTC_LOG(LS_ERROR) << "DEBUG: SDP: No remote match for " << codec
+                        << ", error: " << remote_result.error().message();
+    }
+    return payload_type_picker_.SuggestMapping(
+        codec, &recorder.value()->local_payload_types());
+  }
+  // If there is no recorder found, there are no exclusions.
+  RTC_LOG(LS_ERROR) << "DEBUG: SDP: No recorder for " << mid
+                    << ", suggesting fallback mapping for codec " << codec;
+  return payload_type_picker_.SuggestMapping(codec, nullptr);
+}
+
+RTCError SdpPayloadTypeSuggester::AddLocalMapping(absl::string_view mid,
+                                                  PayloadType payload_type,
+                                                  const Codec& codec) {
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  RTC_LOG(LS_ERROR) << "SdpPayloadTypeSuggester::AddLocalMapping " << mid << " "
+                    << payload_type;
+  RTCErrorOr<BundleTypeRecorder*> recorder = LookupRecorder(mid);
+  if (!recorder.ok()) {
+    return recorder.MoveError();
+  }
+  return recorder.value()->local_payload_types().AddMapping(payload_type,
+                                                            codec);
+}
+
+RTCError SdpPayloadTypeSuggester::Update(const SessionDescription* description,
+                                         bool local,
+                                         SdpType type) {
+  RTC_LOG(LS_ERROR) << "DEBUG: Updating with " << (local ? "local " : "remote ")
+                    << type;
+  bundle_manager_.Update(description, type);
+  if (type == SdpType::kAnswer) {
+    bundle_manager_.Commit();
+  }
+  RTC_LOG(LS_ERROR) << "DEBUG: Bundle groups are " << bundle_manager_;
+  for (const ContentInfo& content : description->contents()) {
+    if (content.rejected) {
+      continue;
+    }
+    // Note - failure to lookup here is an internal error,
+    // since Update() is supposed to ensure that the MID is present.
+    RTC_LOG(LS_ERROR) << "DEBUG: Looking up recorder for " << content.mid();
+    auto recorder = LookupRecorder(content.mid()).value();
+    RTC_LOG(LS_ERROR) << "DEBUG: recorder for " << content.mid() << " is "
+                      << recorder;
+    RTC_CHECK(recorder);
+    if (local) {
+      recorder->local_payload_types().DisallowRedefinition();
+    } else {
+      recorder->remote_payload_types().DisallowRedefinition();
+    }
+    RTCError error;
+    for (auto codec : content.media_description()->codecs()) {
+      RTC_LOG(LS_ERROR) << "DEBUG: SdpPayloadTypeSuggester::AddMapping "
+                        << (local ? "local" : "remote") << " " << content.mid()
+                        << " " << codec << " recorder " << recorder;
+      if (local) {
+        error = recorder->local_payload_types().AddMapping(codec.id, codec);
+      } else {
+        error = recorder->remote_payload_types().AddMapping(codec.id, codec);
+      }
+      if (!error.ok()) {
+        break;
+      }
+    }
+    if (local) {
+      recorder->local_payload_types().ReallowRedefinition();
+    } else {
+      recorder->remote_payload_types().ReallowRedefinition();
+    }
+    if (!error.ok()) {
+      return error;
+    }
+  }
+  return RTCError::OK();
+}
+
+RTCErrorOr<SdpPayloadTypeSuggester::BundleTypeRecorder*>
+SdpPayloadTypeSuggester::LookupRecorder(absl::string_view mid) {
+  const ContentGroup* group = bundle_manager_.LookupGroupByMid(mid);
+  std::string transport_mapped_name;
+  if (group) {
+    const std::string* group_name = group->FirstContentName();
+    RTC_CHECK(group_name);  // empty groups should be impossible here
+    transport_mapped_name = *group_name;
+  } else {
+    // Not in a group.
+    RTC_LOG(LS_ERROR) << "DEBUG: " << mid << " is not in a BUNDLE group";
+    transport_mapped_name = mid;
+  }
+  if (!recorder_by_mid_.contains(transport_mapped_name)) {
+    recorder_by_mid_.emplace(std::make_pair(
+        transport_mapped_name, BundleTypeRecorder(payload_type_picker_)));
+    RTC_LOG(LS_ERROR) << "DEBUG: Inserting recorder "
+                      << &recorder_by_mid_.at(transport_mapped_name) << " for "
+                      << transport_mapped_name << " in " << this;
+  }
+  return &recorder_by_mid_.at(transport_mapped_name);
+}
+
+// End of implementation of SdpPayloadTypeSuggester
+
 // This class stores state related to a SetRemoteDescription operation, captures
 // and reports potential errors that might occur and makes sure to notify the
 // observer of the operation and the operations chain of completion.
@@ -1471,6 +1621,7 @@ SdpOfferAnswerHandler::SdpOfferAnswerHandler(const Environment& env,
       operations_chain_(OperationsChain::Create()),
       rtcp_cname_(GenerateRtcpCname()),
       local_ice_credentials_to_replace_(new LocalIceCredentialsToReplace()),
+      pt_suggester_(pc_->configuration()->bundle_policy),
       weak_ptr_factory_(this) {
   operations_chain_->SetOnChainEmptyCallback(
       [this_weak_ptr = weak_ptr_factory_.GetWeakPtr()]() {
@@ -2198,6 +2349,11 @@ void SdpOfferAnswerHandler::ApplyRemoteDescription(
 
   if (operation->HaveSessionError())
     return;
+
+  // We have now decided that the operation will be applied.
+  RTC_LOG(LS_ERROR) << "DEBUG: Update suggester in ApplyRemoteDescription";
+  pt_suggester_.Update(remote_description()->description(),
+                       /* local= */ false, remote_description()->GetType());
 
   // Set the the ICE connection state to connecting since the connection may
   // become writable with peer reflexive candidates before any remote candidate
@@ -5276,12 +5432,16 @@ RTCError SdpOfferAnswerHandler::PushdownTransportDescription(
   if (source == CS_LOCAL) {
     const SessionDescriptionInterface* sdesc = local_description();
     RTC_DCHECK(sdesc);
+    // Inform our local bundle manager of the changes
+    pt_suggester_.Update(sdesc->description(), /* local= */ true, type);
     const auto* remote = remote_description();
     return transport_controller_s()->SetLocalDescription(
         type, sdesc->description(), remote ? remote->description() : nullptr);
   } else {
     const SessionDescriptionInterface* sdesc = remote_description();
     RTC_DCHECK(sdesc);
+    // Inform our local bundle manager of the changes
+    pt_suggester_.Update(sdesc->description(), /* local= */ false, type);
     const auto* local = local_description();
     return transport_controller_s()->SetRemoteDescription(
         type, local ? local->description() : nullptr, sdesc->description());

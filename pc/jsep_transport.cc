@@ -348,6 +348,7 @@ RTCError JsepTransport::VerifyCertificateFingerprint(
 RTCError JsepTransport::RecordPayloadTypes(bool local,
                                            SdpType type,
                                            const ContentInfo& content) {
+  RTC_LOG(LS_ERROR) << "DEBUG: RecordPayloadTypes";
   RTC_DCHECK_RUN_ON(&transport_sequence_);
   if (local) {
     local_payload_types_.DisallowRedefinition();

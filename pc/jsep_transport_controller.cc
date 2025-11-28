@@ -732,6 +732,16 @@ RTCError JsepTransportController::ApplyDescription_n(
                         "mid='" +
                             content_info.mid() + "'.");
       }
+      JsepTransport* transport = GetJsepTransportForMid(content_info.mid());
+      if (transport) {
+        error = transport->RecordPayloadTypes(local, type, content_info);
+        if (!error.ok()) {
+          RTC_LOG(LS_ERROR)
+              << "RecordPayloadTypes failed: " << ToString(error.type())
+              << " - " << error.message();
+          return error;
+        }
+      }
       continue;
     }
 

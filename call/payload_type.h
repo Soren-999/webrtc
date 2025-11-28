@@ -21,6 +21,8 @@
 
 namespace webrtc {
 
+class PayloadTypePicker;
+
 class PayloadType : public StrongAlias<class PayloadTypeTag, uint8_t> {
  public:
   // Non-explicit conversions from and to ints are to be deprecated and
@@ -57,6 +59,7 @@ class PayloadTypeSuggester {
   virtual RTCError AddLocalMapping(absl::string_view mid,
                                    PayloadType payload_type,
                                    const Codec& codec) = 0;
+  virtual const PayloadTypePicker& PayloadTypePickerForTesting() const = 0;
 };
 
 }  // namespace webrtc

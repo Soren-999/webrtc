@@ -33,6 +33,8 @@ namespace webrtc {
 
 void BundleManager::Update(const SessionDescription* description,
                            SdpType type) {
+  RTC_LOG(LS_ERROR) << "DEBUG: BundleManager::Update called on " << this
+                    << " with type " << type;
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // Rollbacks should call Rollback, not Update.
   RTC_DCHECK(type != SdpType::kRollback);
@@ -69,6 +71,8 @@ void BundleManager::Update(const SessionDescription* description,
         if (it != established_bundle_groups_by_mid_.end()) {
           *it->second = *new_bundle_group;
           bundle_groups_changed = true;
+          RTC_LOG(LS_ERROR)
+              << "DEBUG: Adding bundle group " << new_bundle_group->ToString();
           RTC_DLOG(LS_VERBOSE)
               << "Establishing bundle group " << new_bundle_group->ToString();
           break;
@@ -101,6 +105,7 @@ ContentGroup* BundleManager::LookupGroupByMid(absl::string_view mid) {
 
 void BundleManager::DeleteMid(const ContentGroup* bundle_group,
                               absl::string_view mid) {
+  RTC_LOG(LS_ERROR) << "DEBUG: BundleManager::DeleteMid called on " << this;
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_LOG(LS_VERBOSE) << "Deleting mid " << mid << " from bundle group "
                       << bundle_group->ToString();
@@ -119,6 +124,7 @@ void BundleManager::DeleteMid(const ContentGroup* bundle_group,
 }
 
 void BundleManager::DeleteGroup(const ContentGroup* bundle_group) {
+  RTC_LOG(LS_ERROR) << "DEBUG: BundleManager::DeleteGroup called on " << this;
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DLOG(LS_VERBOSE) << "Deleting bundle group " << bundle_group->ToString();
 
@@ -136,6 +142,7 @@ void BundleManager::DeleteGroup(const ContentGroup* bundle_group) {
 }
 
 void BundleManager::Rollback() {
+  RTC_LOG(LS_ERROR) << "DEBUG: BundleManager::Rollback called on " << this;
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   bundle_groups_.clear();
   for (const auto& bundle_group : stable_bundle_groups_) {
@@ -145,6 +152,7 @@ void BundleManager::Rollback() {
 }
 
 void BundleManager::Commit() {
+  RTC_LOG(LS_ERROR) << "DEBUG: BundleManager::Commit called on " << this;
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   stable_bundle_groups_.clear();
   for (const auto& bundle_group : bundle_groups_) {
