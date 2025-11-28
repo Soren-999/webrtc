@@ -2258,6 +2258,7 @@ bool WebRtcVoiceReceiveChannel::SetRecvCodecs(
   RTC_DCHECK_RUN_ON(worker_thread_);
 
   auto codecs = codecs_in;
+#if 0
   // Record the payload types used in the payload type suggester.
   RTC_LOG(LS_INFO) << "Setting receive voice codecs. Mid is " << mid_;
   for (auto& codec : codecs) {
@@ -2268,6 +2269,7 @@ bool WebRtcVoiceReceiveChannel::SetRecvCodecs(
       return false;
     }
   }
+#endif
 
   if (!VerifyUniquePayloadTypes(codecs)) {
     RTC_LOG(LS_ERROR) << "Codec payload types overlap.";
