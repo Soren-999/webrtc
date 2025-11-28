@@ -143,8 +143,7 @@ class SpeechSamplesReader {
                       kPcmNumChannels,
                       kPcmSampleRateHz,
                       kPcmNumChannels,
-                      kPcmSampleRateHz,
-                      kPcmNumChannels),
+                      kPcmSampleRateHz),
         buffer_(audio_buffer_.num_frames()),
         buffer_num_bytes_(buffer_.size() * kPcmBytesPerSamples) {
     RTC_CHECK(is_);
@@ -247,8 +246,7 @@ class InputVolumeControllerTestHelper {
                      kNumChannels,
                      kSampleRateHz,
                      kNumChannels,
-                     kSampleRateHz,
-                     kNumChannels),
+                     kSampleRateHz),
         controller(/*num_capture_channels=*/1, config) {
     controller.Initialize();
     WriteAudioBufferSamples(/*samples_value=*/0.0f, /*clipped_ratio=*/0.0f,
@@ -346,7 +344,7 @@ TEST_P(InputVolumeControllerChannelSampleRateTest, CheckIsAlive) {
   InputVolumeController controller(num_channels, kConfig);
   controller.Initialize();
   AudioBuffer buffer(sample_rate_hz, num_channels, sample_rate_hz, num_channels,
-                     sample_rate_hz, num_channels);
+                     sample_rate_hz);
 
   constexpr int kStartupVolume = 100;
   int applied_initial_volume = kStartupVolume;

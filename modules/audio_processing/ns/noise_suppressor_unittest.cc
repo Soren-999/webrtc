@@ -73,8 +73,7 @@ TEST(NoiseSuppressor, IdenticalChannelEffects) {
 
         const size_t num_bands = rate / 16000;
         // const int frame_length = CheckedDivExact(rate, 100);
-        AudioBuffer audio(rate, num_channels, rate, num_channels, rate,
-                          num_channels);
+        AudioBuffer audio(rate, num_channels, rate, num_channels, rate);
         NsConfig cfg;
         NoiseSuppressor ns(cfg, rate, num_channels);
         for (size_t frame_index = 0; frame_index < 1000; ++frame_index) {

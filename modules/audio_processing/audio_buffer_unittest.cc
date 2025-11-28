@@ -33,8 +33,7 @@ void ExpectNumChannels(const AudioBuffer& ab, size_t num_channels) {
 }  // namespace
 
 TEST(AudioBufferTest, SetNumChannelsSetsChannelBuffersNumChannels) {
-  AudioBuffer ab(kSampleRateHz, kStereo, kSampleRateHz, kStereo, kSampleRateHz,
-                 kStereo);
+  AudioBuffer ab(kSampleRateHz, kStereo, kSampleRateHz, kStereo, kSampleRateHz);
   ExpectNumChannels(ab, kStereo);
   ab.set_num_channels(1);
   ExpectNumChannels(ab, kMono);
@@ -44,15 +43,14 @@ TEST(AudioBufferTest, SetNumChannelsSetsChannelBuffersNumChannels) {
 
 #if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 TEST(AudioBufferDeathTest, SetNumChannelsDeathTest) {
-  AudioBuffer ab(kSampleRateHz, kMono, kSampleRateHz, kMono, kSampleRateHz,
-                 kMono);
+  AudioBuffer ab(kSampleRateHz, kMono, kSampleRateHz, kMono, kSampleRateHz);
   RTC_EXPECT_DEATH(ab.set_num_channels(kStereo), "num_channels");
 }
 #endif
 
 TEST(AudioBufferTest, CopyWithoutResampling) {
-  AudioBuffer ab1(32000, 2, 32000, 2, 32000, 2);
-  AudioBuffer ab2(32000, 2, 32000, 2, 32000, 2);
+  AudioBuffer ab1(32000, 2, 32000, 2, 32000);
+  AudioBuffer ab2(32000, 2, 32000, 2, 32000);
   // Fill first buffer.
   for (size_t ch = 0; ch < ab1.num_channels(); ++ch) {
     for (size_t i = 0; i < ab1.num_frames(); ++i) {
@@ -70,8 +68,8 @@ TEST(AudioBufferTest, CopyWithoutResampling) {
 }
 
 TEST(AudioBufferTest, CopyWithResampling) {
-  AudioBuffer ab1(32000, 2, 32000, 2, 48000, 2);
-  AudioBuffer ab2(48000, 2, 48000, 2, 48000, 2);
+  AudioBuffer ab1(32000, 2, 32000, 2, 48000);
+  AudioBuffer ab2(48000, 2, 48000, 2, 48000);
   float energy_ab1 = 0.f;
   float energy_ab2 = 0.f;
   const float pi = std::acos(-1.f);
@@ -95,7 +93,7 @@ TEST(AudioBufferTest, CopyWithResampling) {
 }
 
 TEST(AudioBufferTest, DeinterleavedView) {
-  AudioBuffer ab(48000, 2, 48000, 2, 48000, 2);
+  AudioBuffer ab(48000, 2, 48000, 2, 48000);
   // Fill the buffer with data.
   const float pi = std::acos(-1.f);
   float* const* channels = ab.channels();

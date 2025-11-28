@@ -97,7 +97,7 @@ void FuzzGainController(test::FuzzDataHelper* fuzz_data, GainControlImpl* gci) {
 
   // The audio buffer is used for both capture and render.
   AudioBuffer audio(sample_rate_hz, num_channels, sample_rate_hz, num_channels,
-                    sample_rate_hz, num_channels);
+                    sample_rate_hz;
 
   std::vector<int16_t> packed_render_audio(samples_per_frame);
 

@@ -235,14 +235,12 @@ class EchoCanceller3Tester {
                         1,
                         fullband_frame_length_ * 100,
                         1,
-                        fullband_frame_length_ * 100,
-                        1),
+                        fullband_frame_length_ * 100),
         render_buffer_(fullband_frame_length_ * 100,
                        1,
                        fullband_frame_length_ * 100,
                        1,
-                       fullband_frame_length_ * 100,
-                       1) {}
+                       fullband_frame_length_ * 100) {}
 
   EchoCanceller3Tester() = delete;
   EchoCanceller3Tester(const EchoCanceller3Tester&) = delete;
@@ -966,8 +964,7 @@ TEST(EchoCanceller3, DetectionOfProperStereo) {
                      /*input_num_channels=*/kNumChannels,
                      /*input_rate=*/kSampleRateHz,
                      /*buffer_num_channels=*/kNumChannels,
-                     /*output_rate=*/kSampleRateHz,
-                     /*output_num_channels=*/kNumChannels);
+                     /*output_rate=*/kSampleRateHz);
 
   constexpr size_t kNumBlocksForMonoConfig = 1;
   constexpr size_t kNumBlocksForSurroundConfig = 2;
@@ -1013,8 +1010,7 @@ TEST(EchoCanceller3, DetectionOfProperStereoUsingThreshold) {
                      /*input_num_channels=*/kNumChannels,
                      /*input_rate=*/kSampleRateHz,
                      /*buffer_num_channels=*/kNumChannels,
-                     /*output_rate=*/kSampleRateHz,
-                     /*output_num_channels=*/kNumChannels);
+                     /*output_rate=*/kSampleRateHz);
 
   constexpr size_t kNumBlocksForMonoConfig = 1;
   constexpr size_t kNumBlocksForSurroundConfig = 2;
@@ -1064,8 +1060,7 @@ TEST(EchoCanceller3, DetectionOfProperStereoUsingHysteresis) {
                      /*input_num_channels=*/kNumChannels,
                      /*input_rate=*/kSampleRateHz,
                      /*buffer_num_channels=*/kNumChannels,
-                     /*output_rate=*/kSampleRateHz,
-                     /*output_num_channels=*/kNumChannels);
+                     /*output_rate=*/kSampleRateHz);
 
   constexpr size_t kNumBlocksForMonoConfig = 1;
   constexpr size_t kNumBlocksForSurroundConfig = 2;
@@ -1123,8 +1118,7 @@ TEST(EchoCanceller3, StereoContentDetectionForMonoSignals) {
                      /*input_num_channels=*/kNumChannels,
                      /*input_rate=*/kSampleRateHz,
                      /*buffer_num_channels=*/kNumChannels,
-                     /*output_rate=*/kSampleRateHz,
-                     /*output_num_channels=*/kNumChannels);
+                     /*output_rate=*/kSampleRateHz);
 
   constexpr size_t kNumBlocksForMonoConfig = 1;
   constexpr size_t kNumBlocksForSurroundConfig = 2;
@@ -1143,8 +1137,7 @@ TEST(EchoCanceller3, StereoContentDetectionForMonoSignals) {
                             /*input_num_channels=*/1,
                             /*input_rate=*/kSampleRateHz,
                             /*buffer_num_channels=*/1,
-                            /*output_rate=*/kSampleRateHz,
-                            /*output_num_channels=*/1);
+                            /*output_rate=*/kSampleRateHz);
 
     EchoCanceller3 aec3(env, mono_config, multichannel_config,
                         /*neural_residual_echo_estimator=*/nullptr,
@@ -1207,8 +1200,7 @@ TEST(EchoCanceller3, InjectedNeuralResidualEchoEstimatorIsUsed) {
                      /*input_num_channels=*/kNumChannels,
                      /*buffer_rate=*/kSampleRateHz,
                      /*buffer_num_channels=*/kNumChannels,
-                     /*output_rate=*/kSampleRateHz,
-                     /*output_num_channels=*/kNumChannels);
+                     /*output_rate=*/kSampleRateHz);
   EchoCanceller3 aec3(env, config, /*multichannel_config=*/std::nullopt,
                       &neural_residual_echo_estimator,
                       /*sample_rate_hz=*/kSampleRateHz,
