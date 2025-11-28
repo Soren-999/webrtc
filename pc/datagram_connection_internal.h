@@ -52,6 +52,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
                              WireProtocol wire_protocol,
                              std::unique_ptr<IceTransportInternal>
                                  custom_ice_transport_internal = nullptr);
+  ~DatagramConnectionInternal() override;
 
   void SetRemoteIceParameters(const IceParameters& ice_parameters) override;
   void AddRemoteCandidate(const Candidate& candidate) override;
@@ -107,6 +108,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   // Note the destruction order of these transport objects must be preserved.
   const std::unique_ptr<PortAllocator> port_allocator_;
   const std::unique_ptr<IceTransportInternal> transport_channel_;
+  const std::unique_ptr<DtlsTransportInternal> internal_transport_;
   const scoped_refptr<DtlsTransport> dtls_transport_;
   const std::unique_ptr<DtlsSrtpTransport> dtls_srtp_transport_;
 
