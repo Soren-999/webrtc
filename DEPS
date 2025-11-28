@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'bbb835889cf80866318ad9db1c6ebe31991259be',
+  'chromium_revision': 'dd23e318177070c98cc888af774ac394f47e7993',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@264f72995c8497ee70d8384e6a53bc36deabc383',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@aa76b00e668ed998f34ff9fdc560831848103236',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@e1aee0f6d933794e3789053f74bb2578e7f13cdf',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@e85f4cbcb759d8fd4c642ac5e3fe6edfd8443e1d',
+    'https://chromium.googlesource.com/chromium/src/third_party@bf23bdc48c1916183e726ac18b6ce162352d77e4',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -331,13 +331,13 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@c2725e0622e1a86d55f14514f2177a39efea4a0e',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@a8d369844a9bcb6b39c491d4ac8b1f9d614e0444',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@76bee45cd32abe47410b7e840a5ce51010289aef',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@878734a6161d2847e029f06662b5b1c3644fd2f0',
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@83a852080747b9a362e8f9e361366b7a601f302c',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@c959effd96e5f33412ff10a31a79444e98ff18dc',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@f950018bf8a84246c899b9ac360a271064577d42',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@7ff36f1e358ffb63e25f27a1b5e8e0c52e15c49c',
 
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@187240970746d00bbd26b0f5873ed54d2477f9f3',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@6fefbbef23fcaa3c2c683cf2f40218b7e082359a',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@d726db68d5814098e072d712b369213081381c14',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '1080b685279e03e766358ef64f7e3b2d2465bdc3',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'd0f72aa69da3925ee85e1e781ee1ad4d0ee998f3',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@3ee51667c82801add1b751aed351b889025859d7',
+    'https://chromium.googlesource.com/chromium/src/tools@69fb540edbd3867c8105c5f6f4e42cdf0def11d4',
 
   'src/third_party/espresso': {
       'packages': [
