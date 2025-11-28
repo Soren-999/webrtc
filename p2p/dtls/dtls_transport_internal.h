@@ -28,6 +28,7 @@
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_stream_adapter.h"
+#include "rtc_base/weak_ptr.h"
 
 namespace webrtc {
 
@@ -131,6 +132,10 @@ class DtlsTransportInternal : public PacketTransportInternal {
     dtls_handshake_error_callback_list_.Send(error);
   }
 
+  WeakPtr<DtlsTransportInternal> GetWeakPtr() {
+    return weak_ptr_factory_.GetWeakPtr();
+  }
+
  protected:
   DtlsTransportInternal();
 
@@ -138,6 +143,7 @@ class DtlsTransportInternal : public PacketTransportInternal {
   CallbackList<const SSLHandshakeError> dtls_handshake_error_callback_list_;
   CallbackList<DtlsTransportInternal*, const DtlsTransportState>
       dtls_transport_state_callback_list_;
+  WeakPtrFactory<DtlsTransportInternal> weak_ptr_factory_{this};
 };
 
 }  //  namespace webrtc

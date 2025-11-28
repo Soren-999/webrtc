@@ -3046,8 +3046,7 @@ bool PeerConnection::OnTransportChanged(
     if (dtls_transport) {
       signaling_thread()->PostTask(SafeTask(
           signaling_thread_safety_.flag(),
-          [this,
-           name = std::string(dtls_transport->internal()->transport_name())] {
+          [this, name = std::string(rtp_transport->transport_name())] {
             RTC_DCHECK_RUN_ON(signaling_thread());
             SetSctpTransportName(std::move(name));
           }));

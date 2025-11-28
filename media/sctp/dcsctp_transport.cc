@@ -185,12 +185,9 @@ void DcSctpTransport::SetDataChannelSink(DataChannelSink* sink) {
   }
 }
 
-void DcSctpTransport::SetDtlsTransport(DtlsTransportInternal* transport) {
+DtlsTransportInternal* DcSctpTransport::dtls_transport() const {
   RTC_DCHECK_RUN_ON(network_thread_);
-  DisconnectTransportSignals();
-  transport_ = transport;
-  ConnectTransportSignals();
-  MaybeConnectSocket();
+  return transport_;
 }
 
 bool DcSctpTransport::Start(const SctpOptions& options) {

@@ -355,6 +355,7 @@ rtc_library("dtls_transport_internal") {
     "../rtc_base:callback_list",
     "../rtc_base:ssl",
     "../rtc_base:ssl_adapter",
+    "../rtc_base:weak_ptr",
     "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
