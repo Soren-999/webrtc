@@ -128,9 +128,24 @@ RTCError JsepTransportController::SetLocalDescription(
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(local_desc);
   TRACE_EVENT0("webrtc", "JsepTransportController::SetLocalDescription");
+
+  RTCError error =
+      ValidateAndMaybeUpdateBundleGroups(true, type, local_desc, remote_desc);
+  if (!error.ok()) {
+    return error;
+  }
+
+  std::map<const ContentGroup*, std::vector<int>>
+      merged_encrypted_extension_ids;
+  if (!bundles_.bundle_groups().empty()) {
+    merged_encrypted_extension_ids =
+        MergeEncryptedHeaderExtensionIdsForBundles(local_desc, bundles_);
+  }
+
   return network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
-    return SetLocalDescription_n(type, local_desc, remote_desc);
+    return SetLocalDescription_n(type, local_desc, remote_desc, bundles_,
+                                 merged_encrypted_extension_ids);
   });
 }
 
@@ -138,7 +153,10 @@ RTCError JsepTransportController::SetLocalDescription(
 RTCError JsepTransportController::SetLocalDescription_n(
     SdpType type,
     const SessionDescription* local_desc,
-    const SessionDescription* remote_desc) {
+    const SessionDescription* remote_desc,
+    BundleManager& bundles,
+    const std::map<const ContentGroup*, std::vector<int>>&
+        merged_encrypted_extension_ids) {
   // ice_role_ is initialized to ICEROLE_CONTROLLING. Check if we still have the
   // initialized value and might need to set the role. For a non-offer, we'll
   // set the ice role to `controlled`. In the case where `type` is kOffer and
@@ -152,7 +170,8 @@ RTCError JsepTransportController::SetLocalDescription_n(
     // side takes the controlling role. See "Section 5.1.1" below.
     SetIceRole_n(role);
   }
-  return ApplyDescription_n(/*local=*/true, type, local_desc, remote_desc);
+  return ApplyDescription_n(/*local=*/true, type, local_desc, remote_desc,
+                            bundles, merged_encrypted_extension_ids);
 }
 
 RTCError JsepTransportController::SetRemoteDescription(
@@ -162,17 +181,36 @@ RTCError JsepTransportController::SetRemoteDescription(
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(remote_desc);
   TRACE_EVENT0("webrtc", "JsepTransportController::SetRemoteDescription");
+
+  RTCError error =
+      ValidateAndMaybeUpdateBundleGroups(false, type, local_desc, remote_desc);
+  if (!error.ok()) {
+    return error;
+  }
+
+  std::map<const ContentGroup*, std::vector<int>>
+      merged_encrypted_extension_ids;
+  if (!bundles_.bundle_groups().empty()) {
+    merged_encrypted_extension_ids =
+        MergeEncryptedHeaderExtensionIdsForBundles(remote_desc, bundles_);
+  }
+
   return network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
-    return SetRemoteDescription_n(type, local_desc, remote_desc);
+    return SetRemoteDescription_n(type, local_desc, remote_desc, bundles_,
+                                  merged_encrypted_extension_ids);
   });
 }
 
 RTCError JsepTransportController::SetRemoteDescription_n(
     SdpType type,
     const SessionDescription* local_desc,
-    const SessionDescription* remote_desc) {
-  return ApplyDescription_n(/*local=*/false, type, local_desc, remote_desc);
+    const SessionDescription* remote_desc,
+    BundleManager& bundles,
+    const std::map<const ContentGroup*, std::vector<int>>&
+        merged_encrypted_extension_ids) {
+  return ApplyDescription_n(/*local=*/false, type, local_desc, remote_desc,
+                            bundles, merged_encrypted_extension_ids);
 }
 
 RtpTransportInternal* JsepTransportController::GetRtpTransport(
@@ -493,6 +531,7 @@ bool JsepTransportController::GetStats(absl::string_view transport_name,
 
 RTCError JsepTransportController::RollbackTransports() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+  bundles_.Rollback();
   return network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
     return RollbackTransports_n();
@@ -500,7 +539,6 @@ RTCError JsepTransportController::RollbackTransports() {
 }
 
 RTCError JsepTransportController::RollbackTransports_n() {
-  bundles_.Rollback();
   if (!transports_.RollbackTransports()) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INTERNAL_ERROR,
                          "Failed to roll back transport state.");
@@ -713,7 +751,10 @@ RTCError JsepTransportController::ApplyDescription_n(
     bool local,
     SdpType type,
     const SessionDescription* local_desc,
-    const SessionDescription* remote_desc) {
+    const SessionDescription* remote_desc,
+    BundleManager& bundles,
+    const std::map<const ContentGroup*, std::vector<int>>&
+        merged_encrypted_extension_ids) {
   TRACE_EVENT0("webrtc", "JsepTransportController::ApplyDescription_n");
 
   // Stash away the description object that we'll be applying (since this
@@ -723,23 +764,10 @@ RTCError JsepTransportController::ApplyDescription_n(
   RTC_DCHECK(description);
 
   RTCError error;
-  error =
-      ValidateAndMaybeUpdateBundleGroups(local, type, local_desc, remote_desc);
-  if (!error.ok()) {
-    return error;
-  }
-
-  std::map<const ContentGroup*, std::vector<int>>
-      merged_encrypted_extension_ids_by_bundle;
-  if (!bundles_.bundle_groups().empty()) {
-    merged_encrypted_extension_ids_by_bundle =
-        MergeEncryptedHeaderExtensionIdsForBundles(description);
-  }
-
   for (const ContentInfo& content_info : description->contents()) {
     // Don't create transports for rejected m-lines and bundled m-lines.
     if (content_info.rejected ||
-        !bundles_.IsFirstMidInGroup(content_info.mid())) {
+        !bundles.IsFirstMidInGroup(content_info.mid())) {
       continue;
     }
     error = MaybeCreateJsepTransport(local, content_info, *description);
@@ -755,13 +783,13 @@ RTCError JsepTransportController::ApplyDescription_n(
     const TransportInfo& transport_info = description->transport_infos()[i];
 
     if (content_info.rejected) {
-      // This may cause groups to be removed from |bundles_.bundle_groups()|.
-      HandleRejectedContent(content_info);
+      // This may cause groups to be removed from |bundles.bundle_groups()|.
+      HandleRejectedContent(content_info, bundles);
       continue;
     }
 
     const ContentGroup* established_bundle_group =
-        bundles_.LookupGroupByMid(content_info.mid());
+        bundles.LookupGroupByMid(content_info.mid());
 
     // For bundle members that are not BUNDLE-tagged (not first in the group),
     // configure their transport to be the same as the BUNDLE-tagged transport.
@@ -785,9 +813,9 @@ RTCError JsepTransportController::ApplyDescription_n(
     // Is BUNDLE-tagged (first in the group)?
     if (established_bundle_group &&
         content_info.mid() == *established_bundle_group->FirstContentName()) {
-      auto it = merged_encrypted_extension_ids_by_bundle.find(
+      auto it = merged_encrypted_extension_ids.find(
           established_bundle_group);
-      RTC_DCHECK(it != merged_encrypted_extension_ids_by_bundle.end());
+      RTC_DCHECK(it != merged_encrypted_extension_ids.end());
       extension_ids = it->second;
     } else {
       extension_ids = GetEncryptedHeaderExtensionIds(content_info);
@@ -831,7 +859,7 @@ RTCError JsepTransportController::ApplyDescription_n(
   }
   if (type == SdpType::kAnswer) {
     transports_.CommitTransports();
-    bundles_.Commit();
+    bundles.Commit();
   }
   return RTCError::OK();
 }
@@ -841,6 +869,7 @@ RTCError JsepTransportController::ValidateAndMaybeUpdateBundleGroups(
     SdpType type,
     const SessionDescription* local_desc,
     const SessionDescription* remote_desc) {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   const SessionDescription* description = local ? local_desc : remote_desc;
 
   RTC_DCHECK(description);
@@ -1034,11 +1063,12 @@ RTCError JsepTransportController::ValidateContent(
 }
 
 void JsepTransportController::HandleRejectedContent(
-    const ContentInfo& content_info) {
+    const ContentInfo& content_info,
+    BundleManager& bundles) {
   // If the content is rejected, let the
   // BaseChannel/SctpTransport change the RtpTransport/DtlsTransport first,
   // then destroy the JsepTransport.
-  ContentGroup* bundle_group = bundles_.LookupGroupByMid(content_info.mid());
+  ContentGroup* bundle_group = bundles.LookupGroupByMid(content_info.mid());
   if (bundle_group && !bundle_group->content_names().empty() &&
       content_info.mid() == *bundle_group->FirstContentName()) {
     // Rejecting a BUNDLE group's first mid means we are rejecting the entire
@@ -1047,12 +1077,12 @@ void JsepTransportController::HandleRejectedContent(
       transports_.RemoveTransportForMid(content_name);
     }
     // Delete the BUNDLE group.
-    bundles_.DeleteGroup(bundle_group);
+    bundles.DeleteGroup(bundle_group);
   } else {
     transports_.RemoveTransportForMid(content_info.mid());
     if (bundle_group) {
       // Remove the rejected content from the `bundle_group`.
-      bundles_.DeleteMid(bundle_group, content_info.mid());
+      bundles.DeleteMid(bundle_group, content_info.mid());
     }
   }
 }
@@ -1118,14 +1148,15 @@ std::vector<int> JsepTransportController::GetEncryptedHeaderExtensionIds(
 
 std::map<const ContentGroup*, std::vector<int>>
 JsepTransportController::MergeEncryptedHeaderExtensionIdsForBundles(
-    const SessionDescription* description) {
+    const SessionDescription* description,
+    const BundleManager& bundles) {
   RTC_DCHECK(description);
-  RTC_DCHECK(!bundles_.bundle_groups().empty());
+  RTC_DCHECK(!bundles.bundle_groups().empty());
   std::map<const ContentGroup*, std::vector<int>>
       merged_encrypted_extension_ids_by_bundle;
   // Union the encrypted header IDs in the group when bundle is enabled.
   for (const ContentInfo& content_info : description->contents()) {
-    auto group = bundles_.LookupGroupByMid(content_info.mid());
+    auto group = bundles.LookupGroupByMid(content_info.mid());
     if (!group)
       continue;
     // Get or create list of IDs for the BUNDLE group.
