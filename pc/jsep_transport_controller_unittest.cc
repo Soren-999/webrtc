@@ -423,21 +423,21 @@ TEST_F(JsepTransportControllerTest, GetDtlsTransport) {
           .ok());
   EXPECT_NE(nullptr, transport_controller_->GetDtlsTransport(kAudioMid1));
   EXPECT_NE(nullptr,
-            transport_controller_->LookupDtlsTransportByMid(kAudioMid1));
+            transport_controller_->LookupDtlsTransportByMid_n(kAudioMid1));
   EXPECT_NE(nullptr, transport_controller_->GetDtlsTransport(kVideoMid1));
   EXPECT_NE(nullptr,
-            transport_controller_->LookupDtlsTransportByMid(kVideoMid1));
+            transport_controller_->LookupDtlsTransportByMid_n(kVideoMid1));
   // Lookup for all MIDs should return different transports (no bundle)
-  EXPECT_NE(transport_controller_->LookupDtlsTransportByMid(kAudioMid1),
-            transport_controller_->LookupDtlsTransportByMid(kVideoMid1));
+  EXPECT_NE(transport_controller_->LookupDtlsTransportByMid_n(kAudioMid1),
+            transport_controller_->LookupDtlsTransportByMid_n(kVideoMid1));
   // Return nullptr for non-existing ones.
   EXPECT_EQ(nullptr, transport_controller_->GetDtlsTransport(kVideoMid2));
   EXPECT_EQ(nullptr,
-            transport_controller_->LookupDtlsTransportByMid(kVideoMid2));
+            transport_controller_->LookupDtlsTransportByMid_n(kVideoMid2));
   // Take a pointer to a transport, shut down the transport controller,
   // and verify that the resulting container is empty.
   auto dtls_transport =
-      transport_controller_->LookupDtlsTransportByMid(kVideoMid1);
+      transport_controller_->LookupDtlsTransportByMid_n(kVideoMid1);
   DtlsTransport* my_transport =
       static_cast<DtlsTransport*>(dtls_transport.get());
   EXPECT_NE(nullptr, my_transport->internal());
@@ -1280,8 +1280,8 @@ TEST_F(JsepTransportControllerTest, MultipleMediaSectionsOfSameTypeWithBundle) {
   EXPECT_EQ(transport1, transport3);
   EXPECT_EQ(transport1, transport4);
 
-  EXPECT_EQ(transport_controller_->LookupDtlsTransportByMid(kAudioMid1),
-            transport_controller_->LookupDtlsTransportByMid(kVideoMid1));
+  EXPECT_EQ(transport_controller_->LookupDtlsTransportByMid_n(kAudioMid1),
+            transport_controller_->LookupDtlsTransportByMid_n(kVideoMid1));
 
   // Verify the OnRtpTransport/DtlsTransportChanged signals are fired correctly.
   auto it = changed_rtp_transport_by_mid_.find(kAudioMid2);

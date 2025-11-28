@@ -927,8 +927,9 @@ scoped_refptr<DtlsTransport> LookupDtlsTransportByMid(
   // the network thread and then update the implementation to check that
   // the set_ and relevant get methods are always called on the network
   // thread (we'll need to update proxy maps).
-  return network_thread->BlockingCall(
-      [controller, &mid] { return controller->LookupDtlsTransportByMid(mid); });
+  return network_thread->BlockingCall([controller, &mid] {
+    return controller->LookupDtlsTransportByMid_n(mid);
+  });
 }
 
 bool ContentHasHeaderExtension(const ContentInfo& content_info,
