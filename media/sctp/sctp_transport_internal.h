@@ -36,9 +36,7 @@ class SctpTransportInternal {
   virtual void SetOnConnectedCallback(std::function<void()> callback) = 0;
   virtual void SetDataChannelSink(DataChannelSink* sink) = 0;
 
-  // Changes what underlying DTLS transport is uses. Used when switching which
-  // bundled transport the SctpTransport uses.
-  virtual void SetDtlsTransport(DtlsTransportInternal* transport) = 0;
+  virtual DtlsTransportInternal* dtls_transport() const = 0;
 
   // When Start is called, connects as soon as possible; this can be called
   // before DTLS completes, in which case the connection will begin when DTLS
