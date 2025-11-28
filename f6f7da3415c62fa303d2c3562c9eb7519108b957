@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e948b814_3bd0dd29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-28T08:50:43Z",
+      "side": 1,
+      "message": "Approved with pleasure.",
+      "revId": "f6f7da3415c62fa303d2c3562c9eb7519108b957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2c08f1_f50e1d1b",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-28T08:50:43Z",
+      "side": 1,
+      "message": "Nice to see this change!",
+      "revId": "f6f7da3415c62fa303d2c3562c9eb7519108b957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
