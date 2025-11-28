@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5d8dd9_00c8863d",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_feature_extractor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-11-28T13:04:28Z",
+      "side": 1,
+      "message": "Thanks, that comment is really needed. It is not fully true that [ModelInputEnum][channel] never contains nullptr. It is just for the first channel that it is created at the constructor.",
+      "parentUuid": "4fc25435_2cf83101",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "49b42c02e89fdca959e831391d12e9a65f59e446",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a531d324_d78d8bd1",
@@ -64,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688fefb8_f6615221",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-11-28T13:04:28Z",
+      "side": 1,
+      "message": "A Reset might be good to do and connected to the aec3 reset. \nLet\u0027s do the whole thing on a follow up.",
+      "parentUuid": "a531d324_d78d8bd1",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 3
+      },
+      "revId": "49b42c02e89fdca959e831391d12e9a65f59e446",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "447e669d_696d5821",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-11-28T10:32:52Z",
       "side": 1,
       "message": "Is this still called anywhere? the call on L319 was removed, I can\u0027t find any other call",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 387,
+        "endChar": 1
+      },
+      "revId": "49b42c02e89fdca959e831391d12e9a65f59e446",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "572bc2cb_7f7ba036",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-11-28T13:04:28Z",
+      "side": 1,
+      "message": "Thanks, I missed it.",
+      "parentUuid": "447e669d_696d5821",
       "range": {
         "startLine": 379,
         "startChar": 0,
