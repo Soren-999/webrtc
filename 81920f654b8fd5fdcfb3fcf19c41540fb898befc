@@ -16,6 +16,24 @@
       "message": "which AppRTCMobile_ios_test was that?",
       "revId": "81920f654b8fd5fdcfb3fcf19c41540fb898befc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d3c239_70cdf7d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-28T08:28:57Z",
+      "side": 1,
+      "message": "and would adding RTC_OBJC_EXPORT fix the issue? (unrelated, RTCMacros.h has an annoying typo RCT_OBJC_TYPE!)",
+      "parentUuid": "a939d671_366e313b",
+      "revId": "81920f654b8fd5fdcfb3fcf19c41540fb898befc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
