@@ -38,7 +38,7 @@ std::vector<float> ProcessOneFrameAsAudioBuffer(
   AudioBuffer audio_buffer(
       stream_config.sample_rate_hz(), stream_config.num_channels(),
       stream_config.sample_rate_hz(), stream_config.num_channels(),
-      stream_config.sample_rate_hz(), stream_config.num_channels());
+      stream_config.sample_rate_hz());
 
   test::CopyVectorToAudioBuffer(stream_config, frame_input, &audio_buffer);
   filter->Process(audio_buffer);

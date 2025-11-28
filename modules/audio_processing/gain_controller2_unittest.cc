@@ -55,7 +55,7 @@ float RunAgc2WithConstantInput(GainController2& agc2,
                                int applied_initial_volume = 0) {
   const int num_samples = CheckedDivExact(sample_rate_hz, 100);
   AudioBuffer ab(sample_rate_hz, num_channels, sample_rate_hz, num_channels,
-                 sample_rate_hz, num_channels);
+                 sample_rate_hz);
 
   // Give time to the level estimator to converge.
   for (int i = 0; i < num_frames + 1; ++i) {
@@ -433,7 +433,7 @@ TEST(GainController2, CheckFinalGainWithAdaptiveDigitalController) {
   constexpr int kFrameDurationMs = 10;
   std::vector<float> frame(kStereo * stream_config.num_frames());
   AudioBuffer audio_buffer(kSampleRateHz, kStereo, kSampleRateHz, kStereo,
-                           kSampleRateHz, kStereo);
+                           kSampleRateHz);
 
   // Simulate.
   constexpr float kGainDb = -6.0f;

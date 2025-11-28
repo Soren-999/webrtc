@@ -66,7 +66,7 @@ void FuzzOneInput(const uint8_t* data, size_t size) {
 
   AudioBuffer capture_audio(sample_rate_hz, num_capture_channels,
                             sample_rate_hz, num_capture_channels,
-                            sample_rate_hz, num_capture_channels);
+                            sample_rate_hz);
   AudioBuffer render_audio(sample_rate_hz, num_render_channels, sample_rate_hz,
                            num_render_channels, sample_rate_hz,
                            num_render_channels);
