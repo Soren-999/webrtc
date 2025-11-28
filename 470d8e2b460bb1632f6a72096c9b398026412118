@@ -16,6 +16,57 @@
       "message": "This move seems to be functional. If direction is OK: Suggest landing on Monday and cleaning out the old stuff on Tuesday. (Will upload cleanup shortly)",
       "revId": "470d8e2b460bb1632f6a72096c9b398026412118",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520ffd1a_01d78ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-28T14:02:30Z",
+      "side": 1,
+      "message": "Adding some commentary as part of self-review.",
+      "revId": "470d8e2b460bb1632f6a72096c9b398026412118",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819bca8c_b8e3ae5a",
+        "filename": "call/call.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-28T14:02:30Z",
+      "side": 1,
+      "message": "This will go away as part of the cleanup.",
+      "revId": "470d8e2b460bb1632f6a72096c9b398026412118",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c30ebda_a281ba9b",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-28T14:02:30Z",
+      "side": 1,
+      "message": "This seems to be fixing an error in the old algorithm - the \"continue\" below prevented the PT from being registered for non-leading sections of bundles. That seemed wrong.",
+      "revId": "470d8e2b460bb1632f6a72096c9b398026412118",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
