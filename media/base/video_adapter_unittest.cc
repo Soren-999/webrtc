@@ -625,6 +625,17 @@ TEST_P(VideoAdapterTest, TestOnResolutionRequestInSmallSteps) {
   EXPECT_TRUE(adapter_.AdaptFrameResolution(1280, 720, 0, &cropped_width_,
                                             &cropped_height_, &out_width_,
                                             &out_height_));
+  EXPECT_EQ(1278, cropped_width_);
+  EXPECT_EQ(720, cropped_height_);
+  EXPECT_EQ(852, out_width_);
+  EXPECT_EQ(480, out_height_);
+
+  // Adapt down one step more.
+  adapter_.OnSinkWants(BuildSinkWants(std::nullopt, 852 * 480 - 1,
+                                      std::numeric_limits<int>::max()));
+  EXPECT_TRUE(adapter_.AdaptFrameResolution(1280, 720, 0, &cropped_width_,
+                                            &cropped_height_, &out_width_,
+                                            &out_height_));
   EXPECT_EQ(1280, cropped_width_);
   EXPECT_EQ(720, cropped_height_);
   EXPECT_EQ(640, out_width_);
@@ -1095,10 +1106,10 @@ TEST(VideoAdapterTestMultipleOrientation, TestForcePortrait) {
 TEST_P(VideoAdapterTest, AdaptResolutionInStepsFirst3_4) {
   OnOutputFormatRequest(kWidth, kHeight, std::nullopt);  // 16:9 aspect.
 
-  // Scale factors: 3/4, 2/3, 3/4, 2/3, ...
-  // Scale        : 3/4, 1/2, 3/8, 1/4, 3/16, 1/8.
-  const int kExpectedWidths[] = {960, 640, 480, 320, 240, 160};
-  const int kExpectedHeights[] = {540, 360, 270, 180, 135, 90};
+  // Scale factors: 3/4, 8/9, 3/4, 3/4, 2/3, ...
+  // Scale        : 3/4, 2/3, 1/2, 3/8, 1/4, 3/16, 1/8.
+  const int kExpectedWidths[] = {960, 852, 640, 480, 320, 240, 160};
+  const int kExpectedHeights[] = {540, 480, 360, 270, 180, 135, 90};
 
   int request_width = kWidth;
   int request_height = kHeight;
@@ -1124,10 +1135,10 @@ TEST_P(VideoAdapterTest, AdaptResolutionInStepsFirst2_3) {
   OnOutputFormatRequest(kWidth1080p, kHeight1080p,
                         std::nullopt);  // 16:9 aspect.
 
-  // Scale factors: 2/3, 3/4, 2/3, 3/4, ...
-  // Scale:         2/3, 1/2, 1/3, 1/4, 1/6, 1/8, 1/12.
-  const int kExpectedWidths[] = {1280, 960, 640, 480, 320, 240, 160};
-  const int kExpectedHeights[] = {720, 540, 360, 270, 180, 135, 90};
+  // Scale factors: 2/3, 3/4, 8/9, 3/4, 3/4, 2/3 ...
+  // Scale:         2/3, 1/2, 4/9, 1/3, 1/4, 1/6, 1/8, 1/12.
+  const int kExpectedWidths[] = {1280, 960, 852, 640, 480, 320, 240, 160};
+  const int kExpectedHeights[] = {720, 540, 480, 360, 270, 180, 135, 90};
 
   int request_width = kWidth1080p;
   int request_height = kHeight1080p;

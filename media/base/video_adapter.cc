@@ -96,6 +96,18 @@ Fraction FindScale(int input_width,
     min_pixel_diff = std::abs(input_pixels - target_pixels);
   }
 
+  // The algorithm below will create a large gap between 540p and 360p.
+  // This fix adds 480p if target_pixels allow, because this is a common case
+  // for Discord. Since the most common input resolutions are 1080p and 720p we
+  // only calculate fractions for these.
+  if (target_pixels < 960 * 540 && target_pixels >= 852 * 480) {
+    if (input_height == 1080) {
+      return Fraction{.numerator = 4, .denominator = 9};
+    } else if (input_height == 720) {
+      return Fraction{.numerator = 2, .denominator = 3};
+    }
+  }
+
   // Alternately scale down by 3/4 and 2/3. This results in fractions which are
   // effectively scalable. For instance, starting at 1280x720 will result in
   // the series (3/4) => 960x540, (1/2) => 640x360, (3/8) => 480x270,
