@@ -30,33 +30,14 @@
 namespace webrtc {
 
 // Implementation of DtlsTransportInterface
-DtlsTransport::DtlsTransport(std::unique_ptr<DtlsTransportInternal> internal)
-    : owner_thread_(Thread::Current()),
-      info_(DtlsTransportState::kNew),
-      owned_internal_dtls_transport_(std::move(internal)),
-      internal_dtls_transport_(owned_internal_dtls_transport_.get()),
-      ice_transport_(make_ref_counted<IceTransportWithPointer>(
-          internal_dtls_transport_->ice_transport())) {
-  RTC_DCHECK(internal_dtls_transport_);
-  internal_dtls_transport_->SubscribeDtlsTransportState(
-      [this](DtlsTransportInternal* transport, DtlsTransportState state) {
-        OnInternalDtlsState(transport, state);
-      });
-  UpdateInformation();
-}
-
 DtlsTransport::DtlsTransport(DtlsTransportInternal* internal)
     : owner_thread_(Thread::Current()),
       info_(DtlsTransportState::kNew),
-      internal_dtls_transport_(internal),
+      internal_dtls_transport_(internal->GetWeakPtr()),
       ice_transport_(make_ref_counted<IceTransportWithPointer>(
           internal_dtls_transport_->ice_transport())) {
   RTC_DCHECK(internal_dtls_transport_);
-  internal_dtls_transport_->SubscribeDtlsTransportState(
-      [this](DtlsTransportInternal* transport, DtlsTransportState state) {
-        OnInternalDtlsState(transport, state);
-      });
-  UpdateInformation();
+  UpdateInformation(internal_dtls_transport_.get());
 }
 
 DtlsTransport::~DtlsTransport() {
@@ -72,7 +53,7 @@ DtlsTransport::~DtlsTransport() {
   // references are the last ones released, we depend on Clear() having been
   // called from the owner_thread before the last reference is deleted.
   // `Clear()` is currently called from `JsepTransport::~JsepTransport`.
-  RTC_DCHECK(owner_thread_->IsCurrent() || !internal_dtls_transport_);
+  RTC_DCHECK(!internal_dtls_transport_);
 }
 
 DtlsTransportInformation DtlsTransport::Information() {
@@ -96,43 +77,39 @@ scoped_refptr<IceTransportInterface> DtlsTransport::ice_transport() {
 }
 
 // Internal functions
-void DtlsTransport::Clear() {
+void DtlsTransport::Clear(DtlsTransportInternal* internal) {
   RTC_DCHECK_RUN_ON(owner_thread_);
-  RTC_DCHECK(internal());
-  bool must_send_event =
-      (internal()->dtls_state() != DtlsTransportState::kClosed);
-  owned_internal_dtls_transport_.reset();
-  internal_dtls_transport_ = nullptr;
+  RTC_DCHECK(internal);
+  DtlsTransportState state = internal->dtls_state();
+  bool must_send_event = (state != DtlsTransportState::kClosed);
+  internal_dtls_transport_.reset();
   ice_transport_->Clear();
-  UpdateInformation();
+  UpdateInformation(nullptr);
   if (observer_ && must_send_event) {
     observer_->OnStateChange(Information());
   }
 }
 
-void DtlsTransport::OnInternalDtlsState(DtlsTransportInternal* transport,
-                                        DtlsTransportState state) {
+void DtlsTransport::OnInternalDtlsState(DtlsTransportInternal* transport) {
   RTC_DCHECK_RUN_ON(owner_thread_);
-  RTC_DCHECK(transport == internal());
-  RTC_DCHECK(state == internal()->dtls_state());
-  UpdateInformation();
+  RTC_DCHECK(transport == internal_dtls_transport_.get());
+  UpdateInformation(transport);
   if (observer_) {
     observer_->OnStateChange(Information());
   }
 }
 
-void DtlsTransport::UpdateInformation() {
+void DtlsTransport::UpdateInformation(DtlsTransportInternal* internal) {
   RTC_DCHECK_RUN_ON(owner_thread_);
-  if (internal_dtls_transport_) {
-    if (internal_dtls_transport_->dtls_state() ==
-        DtlsTransportState::kConnected) {
+  if (internal) {
+    if (internal->dtls_state() == DtlsTransportState::kConnected) {
       bool success = true;
       SSLRole internal_role;
       std::optional<DtlsTransportTlsRole> role;
       int ssl_cipher_suite;
       int tls_version;
       int srtp_cipher;
-      success &= internal_dtls_transport_->GetDtlsRole(&internal_role);
+      success &= internal->GetDtlsRole(&internal_role);
       if (success) {
         switch (internal_role) {
           case SSL_CLIENT:
@@ -143,27 +120,24 @@ void DtlsTransport::UpdateInformation() {
             break;
         }
       }
-      success &= internal_dtls_transport_->GetSslVersionBytes(&tls_version);
-      success &= internal_dtls_transport_->GetSslCipherSuite(&ssl_cipher_suite);
-      success &= internal_dtls_transport_->GetSrtpCryptoSuite(&srtp_cipher);
+      success &= internal->GetSslVersionBytes(&tls_version);
+      success &= internal->GetSslCipherSuite(&ssl_cipher_suite);
+      success &= internal->GetSrtpCryptoSuite(&srtp_cipher);
       if (success) {
         set_info(DtlsTransportInformation(
-            internal_dtls_transport_->dtls_state(), role, tls_version,
-            ssl_cipher_suite, srtp_cipher,
-            internal_dtls_transport_->GetRemoteSSLCertChain(),
-            internal_dtls_transport_->GetSslGroupId()));
+            internal->dtls_state(), role, tls_version, ssl_cipher_suite,
+            srtp_cipher, internal->GetRemoteSSLCertChain(),
+            internal->GetSslGroupId()));
       } else {
         RTC_LOG(LS_ERROR) << "DtlsTransport in connected state has incomplete "
                              "TLS information";
         set_info(DtlsTransportInformation(
-            internal_dtls_transport_->dtls_state(), role, std::nullopt,
-            std::nullopt, std::nullopt,
-            internal_dtls_transport_->GetRemoteSSLCertChain(),
+            internal->dtls_state(), role, std::nullopt, std::nullopt,
+            std::nullopt, internal->GetRemoteSSLCertChain(),
             /* ssl_group_id= */ std::nullopt));
       }
     } else {
-      set_info(
-          DtlsTransportInformation(internal_dtls_transport_->dtls_state()));
+      set_info(DtlsTransportInformation(internal->dtls_state()));
     }
   } else {
     set_info(DtlsTransportInformation(DtlsTransportState::kClosed));

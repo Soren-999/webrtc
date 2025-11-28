@@ -171,6 +171,7 @@ rtc_library("dtls_transport") {
     "../rtc_base:macromagic",
     "../rtc_base:ssl_adapter",
     "../rtc_base:threading",
+    "../rtc_base:weak_ptr",
     "../rtc_base/synchronization:mutex",
   ]
 }

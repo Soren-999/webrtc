@@ -23,6 +23,7 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
+#include "rtc_base/weak_ptr.h"
 
 namespace webrtc {
 
@@ -37,7 +38,6 @@ class DtlsTransport : public DtlsTransportInterface {
   // lives on.
   // The Information() function can be called from a different thread,
   // such as the signalling thread.
-  explicit DtlsTransport(std::unique_ptr<DtlsTransportInternal> internal);
   explicit DtlsTransport(DtlsTransportInternal* internal);
 
   scoped_refptr<IceTransportInterface> ice_transport() override;
@@ -48,25 +48,15 @@ class DtlsTransport : public DtlsTransportInterface {
 
   void RegisterObserver(DtlsTransportObserverInterface* observer) override;
   void UnregisterObserver() override;
-  void Clear();
+  void Clear(DtlsTransportInternal* internal);
 
-  DtlsTransportInternal* internal() {
-    RTC_DCHECK_RUN_ON(owner_thread_);
-    return internal_dtls_transport_;
-  }
-
-  const DtlsTransportInternal* internal() const {
-    RTC_DCHECK_RUN_ON(owner_thread_);
-    return internal_dtls_transport_;
-  }
+  void OnInternalDtlsState(DtlsTransportInternal* transport);
 
  protected:
   ~DtlsTransport();
 
  private:
-  void OnInternalDtlsState(DtlsTransportInternal* transport,
-                           DtlsTransportState state);
-  void UpdateInformation();
+  void UpdateInformation(DtlsTransportInternal* transport);
 
   // Called when changing `info_`. We only change the values from the
   // `owner_thread_` (a.k.a. the network thread).
@@ -79,9 +69,8 @@ class DtlsTransport : public DtlsTransportInterface {
   Thread* owner_thread_;
   mutable Mutex lock_;
   DtlsTransportInformation info_ RTC_GUARDED_BY(lock_);
-  std::unique_ptr<DtlsTransportInternal> owned_internal_dtls_transport_
+  WeakPtr<DtlsTransportInternal> internal_dtls_transport_
       RTC_GUARDED_BY(owner_thread_);
-  DtlsTransportInternal* internal_dtls_transport_ RTC_GUARDED_BY(owner_thread_);
   const scoped_refptr<IceTransportWithPointer> ice_transport_;
 };
 
