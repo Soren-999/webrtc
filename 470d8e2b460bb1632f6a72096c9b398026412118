@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdce0062_bc85bd54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-28T13:54:46Z",
+      "side": 1,
+      "message": "This move seems to be functional. If direction is OK: Suggest landing on Monday and cleaning out the old stuff on Tuesday. (Will upload cleanup shortly)",
+      "revId": "470d8e2b460bb1632f6a72096c9b398026412118",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
