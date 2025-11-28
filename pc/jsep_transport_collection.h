@@ -47,7 +47,6 @@ class BundleManager {
   explicit BundleManager(PeerConnectionInterface::BundlePolicy bundle_policy)
       : bundle_policy_(bundle_policy) {}
   const std::vector<std::unique_ptr<ContentGroup>>& bundle_groups() const {
-    RTC_DCHECK_RUN_ON(&sequence_checker_);
     return bundle_groups_;
   }
   // Lookup a bundle group by a member mid name.
@@ -70,15 +69,11 @@ class BundleManager {
 
  private:
   // Recalculate established_bundle_groups_by_mid_ from bundle_groups_.
-  void RefreshEstablishedBundleGroupsByMid() RTC_RUN_ON(sequence_checker_);
+  void RefreshEstablishedBundleGroupsByMid();
 
-  RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_{
-      SequenceChecker::kDetached};
   PeerConnectionInterface::BundlePolicy bundle_policy_;
-  std::vector<std::unique_ptr<ContentGroup>> bundle_groups_
-      RTC_GUARDED_BY(sequence_checker_);
-  std::vector<std::unique_ptr<ContentGroup>> stable_bundle_groups_
-      RTC_GUARDED_BY(sequence_checker_);
+  std::vector<std::unique_ptr<ContentGroup>> bundle_groups_;
+  std::vector<std::unique_ptr<ContentGroup>> stable_bundle_groups_;
   flat_map<std::string, ContentGroup*> established_bundle_groups_by_mid_;
 };
 
