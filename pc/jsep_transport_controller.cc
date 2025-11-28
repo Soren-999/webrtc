@@ -118,7 +118,9 @@ JsepTransportController::~JsepTransportController() {
   // Channel destructors may try to send packets, so this needs to happen on
   // the network thread.
   RTC_DCHECK_RUN_ON(network_thread_);
-  DestroyAllJsepTransports_n();
+  // DestroyAllJsepTransports_n();
+  transports_.ForEachTransport(
+      [](JsepTransport& t) { t.SetNeedsIceRestartFlag(); });
 }
 
 RTCError JsepTransportController::SetLocalDescription(
@@ -128,10 +130,14 @@ RTCError JsepTransportController::SetLocalDescription(
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(local_desc);
   TRACE_EVENT0("webrtc", "JsepTransportController::SetLocalDescription");
-  return network_thread_->BlockingCall([&] {
+  auto result = network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
     return SetLocalDescription_n(type, local_desc, remote_desc);
   });
+  if (result.ok()) {
+    UpdateNeedsIceRestartCache();
+  }
+  return result;
 }
 
 // RTC_RUN_ON(network_thread_)
@@ -162,10 +168,14 @@ RTCError JsepTransportController::SetRemoteDescription(
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(remote_desc);
   TRACE_EVENT0("webrtc", "JsepTransportController::SetRemoteDescription");
-  return network_thread_->BlockingCall([&] {
+  auto result = network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
     return SetRemoteDescription_n(type, local_desc, remote_desc);
   });
+  if (result.ok()) {
+    UpdateNeedsIceRestartCache();
+  }
+  return result;
 }
 
 RTCError JsepTransportController::SetRemoteDescription_n(
@@ -234,6 +244,15 @@ void JsepTransportController::SetIceConfig(const IceConfig& config) {
 }
 
 void JsepTransportController::SetNeedsIceRestartFlag() {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    SetNeedsIceRestartFlag_n();
+  });
+  UpdateNeedsIceRestartCache();
+}
+
+void JsepTransportController::SetNeedsIceRestartFlag_n() {
   RTC_DCHECK_RUN_ON(network_thread_);
   transports_.ForEachTransport(
       [](JsepTransport& t) { t.SetNeedsIceRestartFlag(); });
@@ -242,17 +261,23 @@ void JsepTransportController::SetNeedsIceRestartFlag() {
 bool JsepTransportController::NeedsIceRestart(
     const std::string& transport_name) const {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  return network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return NeedsIceRestart_n(transport_name);
-  });
+  auto it = needs_ice_restart_cache_.find(transport_name);
+  if (it != needs_ice_restart_cache_.end()) {
+    return it->second;
+  }
+  return false;
 }
 
-bool JsepTransportController::NeedsIceRestart_n(
-    const std::string& transport_name) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
-  const JsepTransport* transport = GetJsepTransportByName(transport_name);
-  return transport ? transport->needs_ice_restart() : false;
+void JsepTransportController::UpdateNeedsIceRestartCache() {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  needs_ice_restart_cache_ = network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    flat_map<std::string, bool> cache;
+    transports_.ForEachTransport([&](JsepTransport& t) {
+      cache.insert_or_assign(std::string(t.name()), t.needs_ice_restart());
+    });
+    return cache;
+  });
 }
 
 std::optional<SSLRole> JsepTransportController::GetDtlsRole(
@@ -484,10 +509,14 @@ bool JsepTransportController::GetStats(absl::string_view transport_name,
 
 RTCError JsepTransportController::RollbackTransports() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  return network_thread_->BlockingCall([&] {
+  auto result = network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
     return RollbackTransports_n();
   });
+  if (result.ok()) {
+    UpdateNeedsIceRestartCache();
+  }
+  return result;
 }
 
 RTCError JsepTransportController::RollbackTransports_n() {
