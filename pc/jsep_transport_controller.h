@@ -279,16 +279,22 @@ class JsepTransportController final : public PayloadTypeSuggester {
 
  private:
   // Always called via a blocking call from the signaling thread.
-  RTCError SetLocalDescription_n(SdpType type,
-                                 const SessionDescription* local_desc,
-                                 const SessionDescription* remote_desc)
-      RTC_RUN_ON(network_thread_);
+  RTCError SetLocalDescription_n(
+      SdpType type,
+      const SessionDescription* local_desc,
+      const SessionDescription* remote_desc,
+      BundleManager& bundles,
+      const std::map<const ContentGroup*, std::vector<int>>&
+          merged_encrypted_extension_ids) RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
-  RTCError SetRemoteDescription_n(SdpType type,
-                                  const SessionDescription* local_desc,
-                                  const SessionDescription* remote_desc)
-      RTC_RUN_ON(network_thread_);
+  RTCError SetRemoteDescription_n(
+      SdpType type,
+      const SessionDescription* local_desc,
+      const SessionDescription* remote_desc,
+      BundleManager& bundles,
+      const std::map<const ContentGroup*, std::vector<int>>&
+          merged_encrypted_extension_ids) RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
   bool NeedsIceRestart_n(const std::string& mid) const
@@ -319,29 +325,27 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // to the one that's being applied, may be nullptr but when it's supplied
   // the counterpart description's content groups will  be kept up to date for
   // `type == SdpType::kAnswer`.
-  RTCError ApplyDescription_n(bool local,
-                              SdpType type,
-                              const SessionDescription* local_desc,
-                              const SessionDescription* remote_desc)
-      RTC_RUN_ON(network_thread_);
+  RTCError ApplyDescription_n(
+      bool local,
+      SdpType type,
+      const SessionDescription* local_desc,
+      const SessionDescription* remote_desc,
+      BundleManager& bundles,
+      const std::map<const ContentGroup*, std::vector<int>>&
+          merged_encrypted_extension_ids) RTC_RUN_ON(network_thread_);
   RTCError ValidateAndMaybeUpdateBundleGroups(
       bool local,
       SdpType type,
       const SessionDescription* local_desc,
-      const SessionDescription* remote_desc) RTC_RUN_ON(network_thread_);
+      const SessionDescription* remote_desc) RTC_RUN_ON(signaling_thread_);
   RTCError ValidateContent(const ContentInfo& content_info);
 
-  void HandleRejectedContent(const ContentInfo& content_info)
+  void HandleRejectedContent(const ContentInfo& content_info,
+                             BundleManager& bundles)
       RTC_RUN_ON(network_thread_);
   bool HandleBundledContent(const ContentInfo& content_info,
                             const ContentGroup& bundle_group)
       RTC_RUN_ON(network_thread_);
-
-  JsepTransportDescription CreateJsepTransportDescription(
-      const ContentInfo& content_info,
-      const TransportInfo& transport_info,
-      const std::vector<int>& encrypted_extension_ids,
-      int rtp_abs_sendtime_extn_id);
 
   std::map<const ContentGroup*, std::vector<int>>
   MergeEncryptedHeaderExtensionIdsForBundles(
