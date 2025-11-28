@@ -1634,16 +1634,9 @@ RTCError PeerConnection::SetConfiguration(
   // Apply part of the configuration on the network thread.  In theory this
   // shouldn't fail.
   if (!network_thread()->BlockingCall(
-          [this, needs_ice_restart, &ice_config, &stun_servers, &turn_servers,
-           &modified_config, has_local_description] {
+          [this, &ice_config, &stun_servers, &turn_servers, &modified_config,
+           has_local_description] {
             RTC_DCHECK_RUN_ON(network_thread());
-            // As described in JSEP, calling setConfiguration with new ICE
-            // servers or candidate policy must set a "needs-ice-restart" bit so
-            // that the next offer triggers an ICE restart which will pick up
-            // the changes.
-            if (needs_ice_restart)
-              transport_controller_->SetNeedsIceRestartFlag();
-
             transport_controller_->SetIceConfig(ice_config);
             return ReconfigurePortAllocator_n(
                 stun_servers, turn_servers, modified_config.type,
@@ -1653,8 +1646,12 @@ RTCError PeerConnection::SetConfiguration(
                 modified_config.stun_candidate_keepalive_interval,
                 has_local_description);
           })) {
-    LOG_AND_RETURN_ERROR(RTCErrorType::INTERNAL_ERROR,
-                         "Failed to apply configuration to PortAllocator.");
+    return RTCError(RTCErrorType::INTERNAL_ERROR,
+                    "Failed to apply configuration to port allocator.");
+  }
+
+  if (needs_ice_restart) {
+    transport_controller_copy_->SetNeedsIceRestartFlag();
   }
 
   configuration_ = modified_config;

@@ -58,6 +58,7 @@
 #include "pc/sctp_transport.h"
 #include "pc/session_description.h"
 #include "pc/transport_stats.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/ssl_certificate.h"
@@ -220,6 +221,8 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // Set the "needs-ice-restart" flag as described in JSEP. After the flag is
   // set, offers should generate new ufrags/passwords until an ICE restart
   // occurs.
+  //
+  // Must be called on the signaling thread.
   void SetNeedsIceRestartFlag();
   // Returns true if the ICE restart flag above was set, and no ICE restart has
   // occurred yet for this transport (by applying a local description with
@@ -277,6 +280,27 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // Must be called on the signaling thread.
   RTCError RollbackTransports();
 
+  // Methods that are called from the signaling thread and issue a BlockingCall
+  // to the network thread, but do NOT mutate the `transports_` collection:
+  // - NeedsIceRestart
+  // - GetDtlsRole
+  // - SuggestPayloadType
+  // - SetLocalCertificate
+  // - MaybeStartGathering
+  // - RemoveRemoteCandidate
+  //
+  // Methods that are called from the signaling thread and issue a BlockingCall
+  // to the network thread, and MAY mutate the `transports_` collection (add,
+  // remove, or remap transports):
+  // - SetLocalDescription (via ApplyDescription_n -> MaybeCreateJsepTransport,
+  //   HandleRejectedContent, HandleBundledContent)
+  // - SetRemoteDescription (via ApplyDescription_n -> ...)
+  // - RollbackTransports (via RollbackTransports_n)
+  //
+  // Methods called directly on the network thread (e.g. from destructor) that
+  // mutate the collection:
+  // - DestroyAllJsepTransports_n
+
  private:
   // Always called via a blocking call from the signaling thread.
   RTCError SetLocalDescription_n(SdpType type,
@@ -303,6 +327,9 @@ class JsepTransportController final : public PayloadTypeSuggester {
 
   // Always called via a blocking call from the signaling thread.
   void MaybeStartGathering_n() RTC_RUN_ON(network_thread_);
+
+  // Always called via a blocking call from the signaling thread.
+  void SetNeedsIceRestartFlag_n() RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
   bool SetLocalCertificate_n(const scoped_refptr<RTCCertificate>& certificate)
@@ -483,6 +510,11 @@ class JsepTransportController final : public PayloadTypeSuggester {
   BundleManager bundles_;
   // Reference to the SdpOfferAnswerHandler's payload type picker.
   PayloadTypePicker& payload_type_picker_;
+
+  flat_map<std::string, bool> needs_ice_restart_cache_
+      RTC_GUARDED_BY(signaling_thread_);
+  flat_map<std::string, std::optional<SSLRole>> dtls_role_cache_
+      RTC_GUARDED_BY(signaling_thread_);
 };
 
 }  // namespace webrtc
