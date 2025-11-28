@@ -16,6 +16,24 @@
       "message": "Follow-up question: In what situation did you encounter a session where RR feedback was not forthcoming?\n\nThis is a violation of basic RTP standards, so it seems unusual to say the least - if we are the ones not giving RRs, we should fix the bug!",
       "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60afe2c_bc892786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-11-28T03:06:25Z",
+      "side": 1,
+      "message": "Thank you for your important point regarding RTP standard compliance.\n\nYou are absolutely right; the lack of RR feedback does indeed violate the RTP standard. However, RR loss can occur due to network issues (e.g., RTCP packet loss during initial connection) or implementation complexities (e.g., RR sending dependencies on SSRC availability or timing).\n\nThe core issue is that Loss Based BWE V2 uses transport-wide congestion control feedback (which doesn\u0027t require RR RTCP) but is blocked by a check designed for traditional loss-based BWE that does require RR feedback.\n\nEven though missing RRs violate the RTP standard, Loss Based BWE V2 should be allowed to function using its own feedback mechanism rather than being unnecessarily blocked.\n\nThis change ensures that newer bandwidth estimation algorithms aren\u0027t hindered by checks designed for older algorithms. I completely agree that if we\u0027re not sending RRs properly, that should definitely be fixed separately.",
+      "parentUuid": "e74e1075_5a14910f",
+      "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
