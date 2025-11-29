@@ -18,6 +18,10 @@
 #include <utility>
 #include <vector>
 
+#if defined(WEBRTC_WIN)
+#include <windows.h>
+#endif
+
 #include "absl/cleanup/cleanup.h"
 #ifdef BUILD_EXPERIMENTAL_TASK_QUEUE_COROUTINE_TESTS
 #include "absl/functional/any_invocable.h"
@@ -358,6 +362,26 @@ TEST_P(TaskQueueTest, PostTwoWithSharedUnprotectedState) {
   });
   EXPECT_TRUE(done.Wait(TimeDelta::Seconds(1)));
 }
+
+#if defined(WEBRTC_WIN)
+void CALLBACK ApcProc(ULONG_PTR dwData) {
+  reinterpret_cast<Event*>(dwData)->Set();
+}
+
+// This currently works for TaskQueueWin, but not for
+// Thread or TaskQueueStdlib.
+TEST_P(TaskQueueTest, QueueUserAPC) {
+  std::unique_ptr<TaskQueueFactory> factory = GetParam()(nullptr);
+  auto queue = CreateTaskQueue(factory, "TestQueue");
+  Event done;
+  queue->PostTask([&done] {
+    QueueUserAPC(&ApcProc, GetCurrentThread(),
+                 reinterpret_cast<ULONG_PTR>(&done));
+  });
+  EXPECT_TRUE(done.Wait(TimeDelta::Seconds(1)));
+}
+
+#endif  // defined(WEBRTC_WIN)
 
 #ifdef BUILD_EXPERIMENTAL_TASK_QUEUE_COROUTINE_TESTS
 
