@@ -11,6 +11,7 @@
 #ifndef PC_JSEP_TRANSPORT_COLLECTION_H_
 #define PC_JSEP_TRANSPORT_COLLECTION_H_
 
+#include <map>
 #include <memory>
 #include <string>
 #include <utility>
@@ -87,9 +88,13 @@ class JsepTransportCollection {
       absl::AnyInvocable<bool(absl::string_view mid,
                               webrtc::JsepTransport* transport)>
           map_change_callback,
-      absl::AnyInvocable<void()> state_change_callback)
+      absl::AnyInvocable<void()> state_change_callback,
+      absl::AnyInvocable<void(std::unique_ptr<JsepTransport>)>
+          transport_destroyed_callback)
       : map_change_callback_(std::move(map_change_callback)),
-        state_change_callback_(std::move(state_change_callback)) {}
+        state_change_callback_(std::move(state_change_callback)),
+        transport_destroyed_callback_(std::move(transport_destroyed_callback)) {
+  }
 
   void RegisterTransport(std::unique_ptr<JsepTransport> transport);
 
@@ -101,6 +106,12 @@ class JsepTransportCollection {
   void ForEachActiveTransport(FunctionView<void(JsepTransport&)> callback);
 
   void DestroyAllTransports();
+
+  std::vector<std::unique_ptr<JsepTransport>> ExtractAllTransports();
+
+  void Detach() { sequence_checker_.Detach(); }
+
+  std::map<std::string, JsepTransport*> GetMidToTransportMap() const;
 
   // Lookup a JsepTransport by the MID that was used to register it.
   JsepTransport* GetTransportByName(absl::string_view transport_name);
@@ -117,15 +128,16 @@ class JsepTransportCollection {
 
   // Remove a transport for a MID. This may destroy a transport if it is
   // no longer in use.
-  void RemoveTransportForMid(absl::string_view mid);
+  std::unique_ptr<JsepTransport> RemoveTransportForMid(absl::string_view mid);
 
   // Roll back to previous stable mid-to-transport mappings.
-  bool RollbackTransports();
+  std::pair<bool, std::vector<std::unique_ptr<JsepTransport>>>
+  RollbackTransports();
 
   // Commit pending mid-transport mappings (rollback is no longer possible),
   // and destroy unused transports because we know now we'll never need them
   // again.
-  void CommitTransports();
+  std::vector<std::unique_ptr<JsepTransport>> CommitTransports();
 
  private:
   // Returns true if any mid currently maps to this transport.
@@ -137,10 +149,11 @@ class JsepTransportCollection {
 
   // Destroy a transport if it's no longer in use. This includes whether it
   // will be needed in case of rollback.
-  void MaybeDestroyJsepTransport(JsepTransport* transport);
+  std::unique_ptr<JsepTransport> MaybeDestroyJsepTransport(
+      JsepTransport* transport) RTC_RUN_ON(sequence_checker_);
 
   // Destroys all transports that are no longer in use.
-  void DestroyUnusedTransports();
+  std::vector<std::unique_ptr<JsepTransport>> ExtractUnusedTransports();
 
   bool IsConsistent();  // For testing only: Verify internal structure.
 
@@ -163,6 +176,8 @@ class JsepTransportCollection {
       map_change_callback_;
   // Callback used to inform subscribers of possibly altered state.
   absl::AnyInvocable<void()> state_change_callback_;
+  absl::AnyInvocable<void(std::unique_ptr<JsepTransport>)>
+      transport_destroyed_callback_;
 };
 
 }  // namespace webrtc

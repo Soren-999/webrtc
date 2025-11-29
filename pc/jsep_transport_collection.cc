@@ -180,23 +180,37 @@ void JsepTransportCollection::ForEachActiveTransport(
 
 void JsepTransportCollection::DestroyAllTransports() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  for (const auto& jsep_transport : transports_) {
-    map_change_callback_(jsep_transport->name(), nullptr);
-  }
   transports_.clear();
-  RTC_DCHECK(IsConsistent());
+  mid_to_transport_.clear();
+  stable_mid_to_transport_.clear();
 }
 
-const JsepTransport* JsepTransportCollection::GetTransportByName(
-    absl::string_view transport_name) const {
+std::vector<std::unique_ptr<JsepTransport>>
+JsepTransportCollection::ExtractAllTransports() {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  return std::move(transports_);
+}
+
+std::map<std::string, JsepTransport*>
+JsepTransportCollection::GetMidToTransportMap() const {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  std::map<std::string, JsepTransport*> map;
+  for (const auto& kv : mid_to_transport_) {
+    map[kv.first] = kv.second;
+  }
+  return map;
+}
+
+JsepTransport* JsepTransportCollection::GetTransportByName(
+    absl::string_view transport_name) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = absl::c_find_if(
       transports_, [&](const auto& t) { return t->name() == transport_name; });
   return (it == transports_.end()) ? nullptr : it->get();
 }
 
-JsepTransport* JsepTransportCollection::GetTransportByName(
-    absl::string_view transport_name) {
+const JsepTransport* JsepTransportCollection::GetTransportByName(
+    absl::string_view transport_name) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = absl::c_find_if(
       transports_, [&](const auto& t) { return t->name() == transport_name; });
@@ -237,29 +251,41 @@ bool JsepTransportCollection::SetTransportForMid(
   } else {
     auto old_transport = it->second;
     it->second = jsep_transport;
-    MaybeDestroyJsepTransport(old_transport);
+    auto destroyed = MaybeDestroyJsepTransport(old_transport);
+    if (destroyed && transport_destroyed_callback_) {
+      transport_destroyed_callback_(std::move(destroyed));
+    }
   }
   RTC_DCHECK(IsConsistent());
   return result;
 }
 
-void JsepTransportCollection::RemoveTransportForMid(absl::string_view mid) {
+std::unique_ptr<JsepTransport> JsepTransportCollection::RemoveTransportForMid(
+    absl::string_view mid) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  RTC_DCHECK(IsConsistent());
-  bool ret = map_change_callback_(mid, nullptr);
-  // Calling OnTransportChanged with nullptr should always succeed, since it is
-  // only expected to fail when adding media to a transport (not removing).
-  RTC_DCHECK(ret);
+  bool changed = false;
+  if (mid_to_transport_.count(mid)) {
+    changed = true;
+  }
+  if (changed) {
+    RTC_LOG(LS_INFO) << "Remove transport for mid=" << mid;
+    bool ret = map_change_callback_(mid, nullptr);
+    RTC_DCHECK(ret);
+  }
 
   auto old_transport = GetTransportForMid(mid);
   if (old_transport) {
     mid_to_transport_.erase(mid);
-    MaybeDestroyJsepTransport(old_transport);
+    auto result = MaybeDestroyJsepTransport(old_transport);
+    RTC_DCHECK(IsConsistent());
+    return result;
   }
   RTC_DCHECK(IsConsistent());
+  return nullptr;
 }
 
-bool JsepTransportCollection::RollbackTransports() {
+std::pair<bool, std::vector<std::unique_ptr<JsepTransport>>>
+JsepTransportCollection::RollbackTransports() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   bool ret = true;
   // First, remove any new mid->transport mappings.
@@ -279,19 +305,21 @@ bool JsepTransportCollection::RollbackTransports() {
   // Moving a transport back to mid_to_transport_ means it's now included in
   // the aggregate state if it wasn't previously.
   state_change_callback_();
-  DestroyUnusedTransports();
+  auto destroyed = ExtractUnusedTransports();
   RTC_DCHECK(IsConsistent());
-  return ret;
+  return {ret, std::move(destroyed)};
 }
 
-void JsepTransportCollection::CommitTransports() {
+std::vector<std::unique_ptr<JsepTransport>>
+JsepTransportCollection::CommitTransports() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   stable_mid_to_transport_ = mid_to_transport_;
-  DestroyUnusedTransports();
+  auto destroyed = ExtractUnusedTransports();
   absl::c_for_each(transports_, [](auto& t) { t->CommitPayloadTypes(); });
   RTC_HISTOGRAM_COUNTS_LINEAR("WebRTC.PeerConnection.RtpTransportCount",
                               transports_.size(), 1, 49, 50);
   RTC_DCHECK(IsConsistent());
+  return destroyed;
 }
 
 bool JsepTransportCollection::TransportInUse(
@@ -310,45 +338,40 @@ bool JsepTransportCollection::TransportNeededForRollback(
   });
 }
 
-void JsepTransportCollection::MaybeDestroyJsepTransport(
-    JsepTransport* transport) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
-  // Don't destroy the JsepTransport if there are still media sections
-  // referring to it, or if it will be needed in case of rollback.
-  if (TransportInUse(transport)) {
-    return;
+std::unique_ptr<JsepTransport>
+JsepTransportCollection::MaybeDestroyJsepTransport(JsepTransport* transport) {
+  bool in_use = TransportInUse(transport);
+  bool needed = TransportNeededForRollback(transport);
+  if (in_use || needed) {
+    return nullptr;
   }
-  // If this transport is needed for rollback, don't destroy it yet, but make
-  // sure the aggregate state is updated since this transport is no longer
-  // included in it.
-  if (TransportNeededForRollback(transport)) {
-    state_change_callback_();
-    return;
-  }
-  auto it = absl::c_find_if(
-      transports_, [&](const auto& t) { return t.get() == transport; });
+  auto it = std::find_if(transports_.begin(), transports_.end(),
+                         [transport](const std::unique_ptr<JsepTransport>& t) {
+                           return t.get() == transport;
+                         });
   if (it != transports_.end()) {
+    RTC_LOG(LS_INFO) << "Destroying transport " << transport->name();
+    auto t = std::move(*it);
     transports_.erase(it);
-    state_change_callback_();
+    return t;
   }
-  RTC_DCHECK(IsConsistent());
+  return nullptr;
 }
 
-void JsepTransportCollection::DestroyUnusedTransports() {
+std::vector<std::unique_ptr<JsepTransport>>
+JsepTransportCollection::ExtractUnusedTransports() {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-  bool need_state_change_callback = false;
+  std::vector<std::unique_ptr<JsepTransport>> removed_transports;
   auto it = transports_.begin();
   while (it != transports_.end()) {
-    if (TransportInUse(it->get()) || TransportNeededForRollback(it->get())) {
-      ++it;
-    } else {
+    if (!TransportInUse(it->get())) {
+      removed_transports.push_back(std::move(*it));
       it = transports_.erase(it);
-      need_state_change_callback = true;
+    } else {
+      ++it;
     }
   }
-  if (need_state_change_callback) {
-    state_change_callback_();
-  }
+  return removed_transports;
 }
 
 bool JsepTransportCollection::IsConsistent() {
