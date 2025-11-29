@@ -31,6 +31,7 @@
 #include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/transport/data_channel_transport_interface.h"
 #include "api/transport/ecn_marking.h"
@@ -203,8 +204,6 @@ class JsepTransportController final : public PayloadTypeSuggester {
   RtpTransportInternal* GetRtpTransport(absl::string_view mid) const;
   DtlsTransportInternal* GetDtlsTransport(const std::string& mid);
   // Gets the externally sharable version of the DtlsTransport.
-  scoped_refptr<DtlsTransport> LookupDtlsTransportByMid_n(
-      const std::string& mid);
   scoped_refptr<DtlsTransport> LookupDtlsTransportByMid(const std::string& mid);
   scoped_refptr<SctpTransport> GetSctpTransport(const std::string& mid) const;
 
@@ -280,30 +279,11 @@ class JsepTransportController final : public PayloadTypeSuggester {
  private:
   struct TransportPlan;
 
-  // Always called via a blocking call from the signaling thread.
-  RTCError SetLocalDescription_n(SdpType type,
-                                 const SessionDescription* local_desc,
-                                 const SessionDescription* remote_desc,
-                                 const TransportPlan& transport_plan)
-      RTC_RUN_ON(network_thread_);
 
-  // Always called via a blocking call from the signaling thread.
-  RTCError SetRemoteDescription_n(SdpType type,
-                                  const SessionDescription* local_desc,
-                                  const SessionDescription* remote_desc,
-                                  const TransportPlan& transport_plan)
-      RTC_RUN_ON(network_thread_);
-
-  // Always called via a blocking call from the signaling thread.
-  bool NeedsIceRestart_n(const std::string& mid) const
-      RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
   bool RemoveRemoteCandidate_n(const IceCandidate* candidate)
       RTC_RUN_ON(network_thread_);
-
-  // Always called via a blocking call from the signaling thread.
-  RTCError RollbackTransports_n() RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
   void MaybeStartGathering_n() RTC_RUN_ON(network_thread_);
@@ -313,7 +293,7 @@ class JsepTransportController final : public PayloadTypeSuggester {
       RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
-  RTCErrorOr<PayloadType> SuggestPayloadType_n(absl::string_view mid,
+  RTCErrorOr<PayloadType> SuggestPayloadType_n(JsepTransport* transport,
                                                const Codec& codec)
       RTC_RUN_ON(network_thread_);
 
@@ -323,12 +303,12 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // to the one that's being applied, may be nullptr but when it's supplied
   // the counterpart description's content groups will  be kept up to date for
   // `type == SdpType::kAnswer`.
-  RTCError ApplyDescription_n(bool local,
-                              SdpType type,
-                              const SessionDescription* local_desc,
-                              const SessionDescription* remote_desc,
-                              const TransportPlan& transport_plan)
-      RTC_RUN_ON(network_thread_);
+  RTCError ApplyDescription(bool local,
+                            SdpType type,
+                            const SessionDescription* local_desc,
+                            const SessionDescription* remote_desc,
+                            const TransportPlan& transport_plan)
+      RTC_RUN_ON(signaling_thread_);
 
   RTCError PreApplyDescription(bool local,
                                SdpType type,
@@ -369,30 +349,28 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // transports are bundled on (In current implementation, it is the first
   // content in the BUNDLE group).
   const JsepTransport* GetJsepTransportForMid(const std::string& mid) const
-      RTC_RUN_ON(network_thread_);
+      RTC_RUN_ON(signaling_thread_);
   JsepTransport* GetJsepTransportForMid(const std::string& mid)
-      RTC_RUN_ON(network_thread_);
+      RTC_RUN_ON(signaling_thread_);
   const JsepTransport* GetJsepTransportForMid(absl::string_view mid) const
-      RTC_RUN_ON(network_thread_);
+      RTC_RUN_ON(signaling_thread_);
   JsepTransport* GetJsepTransportForMid(absl::string_view mid)
-      RTC_RUN_ON(network_thread_);
+      RTC_RUN_ON(signaling_thread_);
 
   // Get the JsepTransport without considering the BUNDLE group. Return nullptr
   // if the JsepTransport is destroyed.
   const JsepTransport* GetJsepTransportByName(
-      absl::string_view transport_name) const RTC_RUN_ON(network_thread_);
+      absl::string_view transport_name) const RTC_RUN_ON(signaling_thread_);
   JsepTransport* GetJsepTransportByName(absl::string_view transport_name)
-      RTC_RUN_ON(network_thread_);
+      RTC_RUN_ON(signaling_thread_);
 
   // Creates jsep transport. Noop if transport is already created.
   // Transport is created either during SetLocalDescription or
   // during SetRemoteDescription.
   RTCError MaybeCreateJsepTransport(const ContentInfo& content_info)
-      RTC_RUN_ON(network_thread_);
+      RTC_RUN_ON(signaling_thread_);
 
-  void DestroyAllJsepTransports_n() RTC_RUN_ON(network_thread_);
-
-  void SetIceRole_n(IceRole ice_role) RTC_RUN_ON(network_thread_);
+  void DestroyAllJsepTransports() RTC_RUN_ON(signaling_thread_);
 
   IceRole DetermineIceRole(JsepTransport* jsep_transport,
                            const TransportInfo& transport_info,
@@ -411,7 +389,7 @@ class JsepTransportController final : public PayloadTypeSuggester {
       std::unique_ptr<PacketTransportInternal> rtcp_packet_transport);
 
   std::unique_ptr<JsepTransport> CreateJsepTransport(
-      const ContentInfo& content_info) RTC_RUN_ON(network_thread_);
+      const ContentInfo& content_info) RTC_RUN_ON(signaling_thread_);
 
   // Creates a DTLS SRTP transport.
   std::unique_ptr<DtlsSrtpTransport> CreateDtlsSrtpTransport(
@@ -431,7 +409,11 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // Same as the above, but doesn't include rollback transports.
   // JsepTransportController can iterate all the DtlsTransports and update the
   // aggregate states.
-  std::vector<DtlsTransportInternal*> GetActiveDtlsTransports();
+  std::vector<DtlsTransportInternal*> GetActiveDtlsTransports()
+      RTC_RUN_ON(network_thread_);
+
+  void SetIceRole(IceRole ice_role) RTC_RUN_ON(signaling_thread_);
+  void SetIceRole_n(IceRole ice_role) RTC_RUN_ON(network_thread_);
 
   // Handlers for signals from Transport.
   void OnTransportWritableState_n(PacketTransportInternal* transport)
@@ -468,6 +450,10 @@ class JsepTransportController final : public PayloadTypeSuggester {
   bool OnTransportChanged(absl::string_view mid, JsepTransport* transport);
 
   const Environment env_;
+  scoped_refptr<PendingTaskSafetyFlag> safety_flag_ =
+      PendingTaskSafetyFlag::Create();
+  scoped_refptr<PendingTaskSafetyFlag> network_safety_flag_ =
+      PendingTaskSafetyFlag::CreateDetached();
   TaskQueueBase* const signaling_thread_;
   Thread* const network_thread_;
   PortAllocator* const port_allocator_ = nullptr;
@@ -475,7 +461,25 @@ class JsepTransportController final : public PayloadTypeSuggester {
   LocalNetworkAccessPermissionFactoryInterface* const lna_permission_factory_ =
       nullptr;
 
-  JsepTransportCollection transports_ RTC_GUARDED_BY(network_thread_);
+  JsepTransportCollection transports_ RTC_GUARDED_BY(signaling_thread_);
+  std::vector<JsepTransport*> transports_n_ RTC_GUARDED_BY(network_thread_);
+  std::vector<JsepTransport*> active_transports_n_
+      RTC_GUARDED_BY(network_thread_);
+  std::map<std::string, JsepTransport*> mid_to_transport_n_
+      RTC_GUARDED_BY(network_thread_);
+
+  // Network thread copies of state for change detection.
+  IceConnectionState ice_connection_state_n_ RTC_GUARDED_BY(network_thread_) =
+      kIceConnectionConnecting;
+  PeerConnectionInterface::IceConnectionState
+      standardized_ice_connection_state_n_ RTC_GUARDED_BY(network_thread_) =
+          PeerConnectionInterface::kIceConnectionNew;
+  PeerConnectionInterface::PeerConnectionState combined_connection_state_n_
+      RTC_GUARDED_BY(network_thread_) =
+          PeerConnectionInterface::PeerConnectionState::kNew;
+  IceGatheringState ice_gathering_state_n_ RTC_GUARDED_BY(network_thread_) =
+      kIceGatheringNew;
+
   // Aggregate states for Transports.
   // standardized_ice_connection_state_ is intended to replace
   // ice_connection_state, see bugs.webrtc.org/9308
