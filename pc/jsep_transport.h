@@ -13,6 +13,7 @@
 
 #include <memory>
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
@@ -39,6 +40,7 @@
 #include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/system/no_unique_address.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
@@ -81,8 +83,8 @@ class JsepTransport {
                 scoped_refptr<DtlsTransport> rtp_dtls_transport,
                 std::unique_ptr<SctpTransportInternal> sctp_transport,
                 absl::AnyInvocable<void()> rtcp_mux_active_callback,
-                PayloadTypePicker& suggester);
-
+                PayloadTypePicker& suggester,
+                Thread* network_thread);
   ~JsepTransport();
 
   JsepTransport(const JsepTransport&) = delete;
@@ -90,21 +92,17 @@ class JsepTransport {
 
   // Returns the name of this transport. This is used for uniquely identifying
   // the transport, logging, error reporting and transport stats.
-  absl::string_view name() const {
-    return dtls_transport_internal()->ice_transport()->transport_name();
-  }
+  absl::string_view name() const { return mid_; }
 
   // Must be called before applying local session description.
   // Needed in order to verify the local fingerprint.
   void SetLocalCertificate(
       const scoped_refptr<RTCCertificate>& local_certificate) {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     local_certificate_ = local_certificate;
   }
 
   // Return the local certificate provided by SetLocalCertificate.
   scoped_refptr<RTCCertificate> GetLocalCertificate() const {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     return local_certificate_;
   }
 
@@ -128,7 +126,6 @@ class JsepTransport {
   // occurred yet for this transport (by applying a local description with
   // changed ufrag/password).
   bool needs_ice_restart() const {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     return needs_ice_restart_;
   }
 
@@ -139,12 +136,10 @@ class JsepTransport {
   bool GetStats(TransportStats* stats) const;
 
   const JsepTransportDescription* local_description() const {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     return local_description_.get();
   }
 
   const JsepTransportDescription* remote_description() const {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     return remote_description_.get();
   }
 
@@ -160,13 +155,11 @@ class JsepTransport {
   }
 
   DtlsTransportInternal* rtcp_dtls_transport() const {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     return static_cast<DtlsTransportInternal*>(
         rtp_transport_->rtcp_packet_transport());
   }
 
   DtlsTransportInternal* rtcp_dtls_transport() {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     return static_cast<DtlsTransportInternal*>(
         rtp_transport_->rtcp_packet_transport());
   }
@@ -209,7 +202,6 @@ class JsepTransport {
   }
   PayloadTypeRecorder& local_payload_types() { return local_payload_types_; }
   void CommitPayloadTypes() {
-    RTC_DCHECK_RUN_ON(&transport_sequence_);
     local_payload_types_.Commit();
     remote_payload_types_.Commit();
   }
@@ -217,7 +209,7 @@ class JsepTransport {
  private:
   bool SetRtcpMux(bool enable, SdpType type, ContentSource source);
 
-  void ActivateRtcpMux() RTC_RUN_ON(transport_sequence_);
+  void ActivateRtcpMux();
 
   // Negotiates and sets the DTLS parameters based on the current local and
   // remote transport description, such as the DTLS role to use, and whether
@@ -257,15 +249,11 @@ class JsepTransport {
   }
 
   // Owning thread, for safety checks
-  RTC_NO_UNIQUE_ADDRESS SequenceChecker transport_sequence_;
   // needs-ice-restart bit as described in JSEP.
-  bool needs_ice_restart_ RTC_GUARDED_BY(transport_sequence_) = false;
-  scoped_refptr<RTCCertificate> local_certificate_
-      RTC_GUARDED_BY(transport_sequence_);
-  std::unique_ptr<JsepTransportDescription> local_description_
-      RTC_GUARDED_BY(transport_sequence_);
-  std::unique_ptr<JsepTransportDescription> remote_description_
-      RTC_GUARDED_BY(transport_sequence_);
+  bool needs_ice_restart_ = false;
+  scoped_refptr<RTCCertificate> local_certificate_;
+  std::unique_ptr<JsepTransportDescription> local_description_;
+  std::unique_ptr<JsepTransportDescription> remote_description_;
 
   // To avoid downcasting and make it type safe, keep three unique pointers for
   // different SRTP mode and only one of these is non-nullptr.
@@ -277,13 +265,11 @@ class JsepTransport {
 
   const scoped_refptr<::webrtc::SctpTransport> sctp_transport_;
 
-  RtcpMuxFilter rtcp_mux_negotiator_ RTC_GUARDED_BY(transport_sequence_);
+  RtcpMuxFilter rtcp_mux_negotiator_;
 
   // Cache the encrypted header extension IDs
-  std::optional<std::vector<int>> send_extension_ids_
-      RTC_GUARDED_BY(transport_sequence_);
-  std::optional<std::vector<int>> recv_extension_ids_
-      RTC_GUARDED_BY(transport_sequence_);
+  std::optional<std::vector<int>> send_extension_ids_;
+  std::optional<std::vector<int>> recv_extension_ids_;
 
   // This is invoked when RTCP-mux becomes active and
   // `rtcp_dtls_transport_` is destroyed. The JsepTransportController will
@@ -291,9 +277,11 @@ class JsepTransport {
   absl::AnyInvocable<void()> rtcp_mux_active_callback_;
 
   // Assigned PTs from the remote description, used when sending.
-  PayloadTypeRecorder remote_payload_types_ RTC_GUARDED_BY(transport_sequence_);
+  PayloadTypeRecorder remote_payload_types_;
   // Assigned PTs from the local description, used when receiving.
-  PayloadTypeRecorder local_payload_types_ RTC_GUARDED_BY(transport_sequence_);
+  PayloadTypeRecorder local_payload_types_;
+  const std::string mid_;
+  Thread* const network_thread_;
 };
 
 }  //  namespace webrtc

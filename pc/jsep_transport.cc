@@ -93,7 +93,8 @@ JsepTransport::JsepTransport(
     scoped_refptr<DtlsTransport> rtp_dtls_transport,
     std::unique_ptr<SctpTransportInternal> sctp_transport,
     absl::AnyInvocable<void()> rtcp_mux_active_callback,
-    PayloadTypePicker& suggester)
+    PayloadTypePicker& suggester,
+    Thread* network_thread)
     : local_certificate_(local_certificate),
       rtp_transport_(std::move(rtp_transport)),
       rtp_dtls_transport_(std::move(rtp_dtls_transport)),
@@ -104,10 +105,13 @@ JsepTransport::JsepTransport(
                           : nullptr),
       rtcp_mux_active_callback_(std::move(rtcp_mux_active_callback)),
       remote_payload_types_(suggester),
-      local_payload_types_(suggester) {
+      local_payload_types_(suggester),
+      mid_(rtp_transport_->transport_name()),
+      network_thread_(network_thread) {
   TRACE_EVENT0("webrtc", "JsepTransport::JsepTransport");
   RTC_DCHECK(rtp_dtls_transport_);
   RTC_DCHECK(rtp_transport_);
+  RTC_DCHECK(network_thread_);
   dtls_transport_internal()->SubscribeDtlsTransportState(
       this, [this](DtlsTransportInternal* transport, DtlsTransportState state) {
         rtp_dtls_transport_->OnInternalDtlsState(transport);
@@ -134,7 +138,7 @@ RTCError JsepTransport::SetLocalJsepTransportDescription(
     SdpType type) {
   RTCError error;
   TRACE_EVENT0("webrtc", "JsepTransport::SetLocalJsepTransportDescription");
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
+  RTC_DCHECK_RUN_ON(network_thread_);
 
   IceParameters ice_parameters =
       jsep_description.transport_desc.GetIceParameters();
@@ -174,6 +178,7 @@ RTCError JsepTransport::SetLocalJsepTransportDescription(
       return error;
     }
   }
+
   RTC_DCHECK(dtls_transport_internal());
   dtls_transport_internal()->ice_transport()->SetIceParameters(ice_parameters);
 
@@ -181,6 +186,7 @@ RTCError JsepTransport::SetLocalJsepTransportDescription(
     RTC_DCHECK(rtcp_dtls_transport());
     rtcp_dtls_transport()->ice_transport()->SetIceParameters(ice_parameters);
   }
+
   // If PRANSWER/ANSWER is set, we should decide transport protocol type.
   if (type == SdpType::kPrAnswer || type == SdpType::kAnswer) {
     error = NegotiateAndSetDtlsParameters(type);
@@ -203,9 +209,8 @@ RTCError JsepTransport::SetRemoteJsepTransportDescription(
     const JsepTransportDescription& jsep_description,
     SdpType type) {
   TRACE_EVENT0("webrtc", "JsepTransport::SetLocalJsepTransportDescription");
+  RTC_DCHECK_RUN_ON(network_thread_);
   RTCError error;
-
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
 
   IceParameters ice_parameters =
       jsep_description.transport_desc.GetIceParameters();
@@ -251,7 +256,7 @@ RTCError JsepTransport::SetRemoteJsepTransportDescription(
 }
 
 RTCError JsepTransport::AddRemoteCandidates(const Candidates& candidates) {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
+  RTC_DCHECK_RUN_ON(network_thread_);
   if (!remote_description_) {
     StringBuilder sb;
     sb << name()
@@ -267,10 +272,11 @@ RTCError JsepTransport::AddRemoteCandidates(const Candidates& candidates) {
             : rtcp_dtls_transport();
 
     if (!dtls_transport) {
-      StringBuilder sb;
-      sb << "Candidate has an unknown component: "
-         << candidate.ToSensitiveString() << " for mid " << name();
-      return RTCError(RTCErrorType::INVALID_PARAMETER, sb.Release());
+      RTC_LOG(LS_ERROR) << "Candidate has an unknown component: "
+                        << candidate.ToSensitiveString() << " for mid "
+                        << name();
+      return RTCError(RTCErrorType::INTERNAL_ERROR,
+                      "Candidate has an unknown component");
     }
     RTC_DCHECK(dtls_transport->ice_transport());
     dtls_transport->ice_transport()->AddRemoteCandidate(candidate);
@@ -279,7 +285,6 @@ RTCError JsepTransport::AddRemoteCandidates(const Candidates& candidates) {
 }
 
 void JsepTransport::SetNeedsIceRestartFlag() {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
   if (!needs_ice_restart_) {
     needs_ice_restart_ = true;
     RTC_LOG(LS_VERBOSE) << "needs-ice-restart flag set for transport "
@@ -288,7 +293,7 @@ void JsepTransport::SetNeedsIceRestartFlag() {
 }
 
 std::optional<SSLRole> JsepTransport::GetDtlsRole() const {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
+  RTC_DCHECK_RUN_ON(network_thread_);
   RTC_DCHECK(rtp_dtls_transport_);
   RTC_DCHECK(dtls_transport_internal());
   SSLRole dtls_role;
@@ -301,7 +306,8 @@ std::optional<SSLRole> JsepTransport::GetDtlsRole() const {
 
 bool JsepTransport::GetStats(TransportStats* stats) const {
   TRACE_EVENT0("webrtc", "JsepTransport::GetStats");
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
+  RTC_DCHECK_RUN_ON(network_thread_);
+
   stats->transport_name = name();
   stats->channel_stats.clear();
   RTC_DCHECK(dtls_transport_internal());
@@ -319,7 +325,7 @@ RTCError JsepTransport::VerifyCertificateFingerprint(
     const RTCCertificate* certificate,
     const SSLFingerprint* fingerprint) const {
   TRACE_EVENT0("webrtc", "JsepTransport::VerifyCertificateFingerprint");
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
+
   if (!fingerprint) {
     return RTCError(RTCErrorType::INVALID_PARAMETER, "No fingerprint");
   }
@@ -344,7 +350,6 @@ RTCError JsepTransport::VerifyCertificateFingerprint(
 RTCError JsepTransport::RecordPayloadTypes(bool local,
                                            SdpType type,
                                            const ContentInfo& content) {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
   if (local) {
     local_payload_types_.DisallowRedefinition();
   } else {
@@ -373,7 +378,7 @@ void JsepTransport::SetRemoteIceParameters(
     const IceParameters& ice_parameters,
     IceTransportInternal* ice_transport) {
   TRACE_EVENT0("webrtc", "JsepTransport::SetRemoteIceParameters");
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
+
   RTC_DCHECK(ice_transport);
   RTC_DCHECK(remote_description_);
   ice_transport->SetRemoteIceParameters(ice_parameters);
@@ -393,7 +398,6 @@ RTCError JsepTransport::SetNegotiatedDtlsParameters(
 bool JsepTransport::SetRtcpMux(bool enable,
                                SdpType type,
                                ContentSource source) {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
   bool ret = false;
   switch (type) {
     case SdpType::kOffer:
@@ -424,7 +428,6 @@ bool JsepTransport::SetRtcpMux(bool enable,
 }
 
 void JsepTransport::ActivateRtcpMux() {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
   // If the transport is a DtlsSrtpTransport, it needs to know that RTCP mux
   // is active to clear its RTCP transport.
   if (auto* dtls_srtp_transport = rtp_transport_->AsDtlsSrtpTransport()) {
@@ -441,7 +444,6 @@ void JsepTransport::ActivateRtcpMux() {
 
 RTCError JsepTransport::NegotiateAndSetDtlsParameters(
     SdpType local_description_type) {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
   if (!local_description_ || !remote_description_) {
     return RTCError(RTCErrorType::INVALID_STATE,
                     "Applying an answer transport description "
@@ -603,7 +605,6 @@ RTCError JsepTransport::NegotiateDtlsRole(
 bool JsepTransport::GetTransportStats(DtlsTransportInternal* dtls_transport,
                                       int component,
                                       TransportStats* stats) const {
-  RTC_DCHECK_RUN_ON(&transport_sequence_);
   RTC_DCHECK(dtls_transport);
   TransportChannelStats substats;
   substats.component = component;

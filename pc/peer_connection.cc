@@ -1631,18 +1631,20 @@ RTCError PeerConnection::SetConfiguration(
   IceConfig ice_config(modified_config);
   ice_config.dtls_handshake_in_stun = CanAttemptDtlsStunPiggybacking();
 
+  // As described in JSEP, calling setConfiguration with new ICE
+  // servers or candidate policy must set a "needs-ice-restart" bit so
+  // that the next offer triggers an ICE restart which will pick up
+  // the changes.
+  if (needs_ice_restart) {
+    transport_controller_copy_->SetNeedsIceRestartFlag();
+  }
+
   // Apply part of the configuration on the network thread.  In theory this
   // shouldn't fail.
   if (!network_thread()->BlockingCall(
-          [this, needs_ice_restart, &ice_config, &stun_servers, &turn_servers,
-           &modified_config, has_local_description] {
+          [this, &ice_config, &stun_servers, &turn_servers, &modified_config,
+           has_local_description] {
             RTC_DCHECK_RUN_ON(network_thread());
-            // As described in JSEP, calling setConfiguration with new ICE
-            // servers or candidate policy must set a "needs-ice-restart" bit so
-            // that the next offer triggers an ICE restart which will pick up
-            // the changes.
-            if (needs_ice_restart)
-              transport_controller_->SetNeedsIceRestartFlag();
 
             transport_controller_->SetIceConfig(ice_config);
             return ReconfigurePortAllocator_n(
@@ -1811,7 +1813,7 @@ void PeerConnection::SetDataChannelEventObserver(
 scoped_refptr<DtlsTransportInterface> PeerConnection::LookupDtlsTransportByMid(
     const std::string& mid) {
   RTC_DCHECK_RUN_ON(network_thread());
-  return transport_controller_->LookupDtlsTransportByMid_n(mid);
+  return transport_controller_->LookupDtlsTransportByMid(mid);
 }
 
 scoped_refptr<SctpTransportInterface> PeerConnection::GetSctpTransport() const {

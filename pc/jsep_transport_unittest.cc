@@ -151,7 +151,7 @@ class JsepTransport2Test : public ::testing::Test {
         std::move(rtp_dtls_transport_wrapper),
         /*sctp_transport=*/nullptr,
         /*rtcp_mux_active_callback=*/[&]() { OnRtcpMuxActive(); },
-        payload_type_picker_);
+        payload_type_picker_, Thread::Current());
 
     signal_rtcp_mux_active_received_ = false;
     return jsep_transport;

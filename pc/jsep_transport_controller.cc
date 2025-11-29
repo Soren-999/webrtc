@@ -10,6 +10,7 @@
 
 #include "pc/jsep_transport_controller.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <map>
 #include <memory>
@@ -33,6 +34,7 @@
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/transport/data_channel_transport_interface.h"
 #include "api/transport/ecn_marking.h"
@@ -69,6 +71,7 @@
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/thread.h"
+#include "rtc_base/thread_annotations.h"
 #include "rtc_base/trace_event.h"
 
 namespace webrtc {
@@ -124,8 +127,36 @@ JsepTransportController::JsepTransportController(
             return OnTransportChanged(mid, transport);
           },
           [this]() {
-            RTC_DCHECK_RUN_ON(network_thread_);
-            UpdateAggregateStates_n();
+            network_thread_->PostTask(SafeTask(network_safety_flag_, [this] {
+              RTC_DCHECK_RUN_ON(network_thread_);
+              UpdateAggregateStates_n();
+            }));
+          },
+          [this](std::unique_ptr<JsepTransport> transport) {
+            RTC_LOG(LS_INFO)
+                << "Transport destruction callback for " << transport->name()
+                << " on thread " << Thread::Current();
+            JsepTransport* ptr = transport.release();
+            network_thread_->BlockingCall([this, ptr] {
+              RTC_DCHECK_RUN_ON(network_thread_);
+              RTC_LOG(LS_INFO) << "Destroying transport " << ptr->name()
+                               << " on network thread " << Thread::Current();
+              std::unique_ptr<JsepTransport> t(ptr);
+              auto it =
+                  std::remove(transports_n_.begin(), transports_n_.end(), ptr);
+              transports_n_.erase(it, transports_n_.end());
+              auto it2 = std::remove(active_transports_n_.begin(),
+                                     active_transports_n_.end(), ptr);
+              active_transports_n_.erase(it2, active_transports_n_.end());
+              for (auto it3 = mid_to_transport_n_.begin();
+                   it3 != mid_to_transport_n_.end();) {
+                if (it3->second == ptr) {
+                  it3 = mid_to_transport_n_.erase(it3);
+                } else {
+                  ++it3;
+                }
+              }
+            });
           }),
       config_(std::move(config)),
       bundles_(config_.bundle_policy),
@@ -148,10 +179,13 @@ JsepTransportController::JsepTransportController(
 }
 
 JsepTransportController::~JsepTransportController() {
+  signaling_thread_->PostTask([flag = safety_flag_] { flag->SetNotAlive(); });
+  network_safety_flag_->SetNotAlive();
   // Channel destructors may try to send packets, so this needs to happen on
   // the network thread.
   RTC_DCHECK_RUN_ON(network_thread_);
-  DestroyAllJsepTransports_n();
+  transports_.Detach();
+  DestroyAllJsepTransports();
 }
 
 RTCError JsepTransportController::SetLocalDescription(
@@ -172,39 +206,18 @@ RTCError JsepTransportController::SetLocalDescription(
     return error;
   }
 
-  error = network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return SetLocalDescription_n(type, local_desc, remote_desc, transport_plan);
-  });
+  if (ice_role_ == ICEROLE_CONTROLLING) {
+    const IceRole role =
+        (type == SdpType::kOffer) ? ICEROLE_CONTROLLING : ICEROLE_CONTROLLED;
+    SetIceRole(role);
+  }
+
+  error = ApplyDescription(true, type, local_desc, remote_desc, transport_plan);
 
   if (error.ok() && type == SdpType::kAnswer) {
     bundles_.Commit();
   }
   return error;
-}
-
-// RTC_RUN_ON(network_thread_)
-RTCError JsepTransportController::SetLocalDescription_n(
-    SdpType type,
-    const SessionDescription* local_desc,
-    const SessionDescription* remote_desc,
-    const TransportPlan& transport_plan) {
-  // ice_role_ is initialized to ICEROLE_CONTROLLING. Check if we still have
-  // the initialized value and might need to set the role. For a non-offer,
-  // we'll set the ice role to `controlled`. In the case where `type` is
-  // kOffer and the ice_role_ is already 'controlling' we'll still call
-  // `SetRole_n()`. That call will either will be a noop or initialization for
-  // the transports.
-  if (ice_role_ == ICEROLE_CONTROLLING) {
-    const IceRole role =
-        (type == SdpType::kOffer) ? ICEROLE_CONTROLLING : ICEROLE_CONTROLLED;
-    // Note that ApplyDescription_n() will always call DetermineIceRole()
-    // where SetIceRole_n() will be called again such as in the case where the
-    // answer side takes the controlling role. See "Section 5.1.1" below.
-    SetIceRole_n(role);
-  }
-  return ApplyDescription_n(/*local=*/true, type, local_desc, remote_desc,
-                            transport_plan);
 }
 
 RTCError JsepTransportController::SetRemoteDescription(
@@ -225,11 +238,8 @@ RTCError JsepTransportController::SetRemoteDescription(
     return error;
   }
 
-  error = network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return SetRemoteDescription_n(type, local_desc, remote_desc,
-                                  transport_plan);
-  });
+  error =
+      ApplyDescription(false, type, local_desc, remote_desc, transport_plan);
 
   if (error.ok() && type == SdpType::kAnswer) {
     bundles_.Commit();
@@ -237,18 +247,15 @@ RTCError JsepTransportController::SetRemoteDescription(
   return error;
 }
 
-RTCError JsepTransportController::SetRemoteDescription_n(
-    SdpType type,
-    const SessionDescription* local_desc,
-    const SessionDescription* remote_desc,
-    const TransportPlan& transport_plan) {
-  return ApplyDescription_n(/*local=*/false, type, local_desc, remote_desc,
-                            transport_plan);
-}
-
 RtpTransportInternal* JsepTransportController::GetRtpTransport(
     absl::string_view mid) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto it = mid_to_transport_n_.find(std::string(mid));
+    return it == mid_to_transport_n_.end() ? nullptr
+                                           : it->second->rtp_transport();
+  }
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   auto jsep_transport = GetJsepTransportForMid(mid);
   if (!jsep_transport) {
     return nullptr;
@@ -258,7 +265,14 @@ RtpTransportInternal* JsepTransportController::GetRtpTransport(
 
 DataChannelTransportInterface* JsepTransportController::GetDataChannelTransport(
     const std::string& mid) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto it = mid_to_transport_n_.find(mid);
+    return it == mid_to_transport_n_.end()
+               ? nullptr
+               : it->second->data_channel_transport();
+  }
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   auto jsep_transport = GetJsepTransportForMid(mid);
   if (!jsep_transport) {
     return nullptr;
@@ -268,7 +282,13 @@ DataChannelTransportInterface* JsepTransportController::GetDataChannelTransport(
 
 DtlsTransportInternal* JsepTransportController::GetDtlsTransport(
     const std::string& mid) {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto it = mid_to_transport_n_.find(mid);
+    return it == mid_to_transport_n_.end() ? nullptr
+                                           : it->second->rtp_dtls_transport();
+  }
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   auto jsep_transport = GetJsepTransportForMid(mid);
   if (!jsep_transport) {
     return nullptr;
@@ -276,9 +296,9 @@ DtlsTransportInternal* JsepTransportController::GetDtlsTransport(
   return jsep_transport->rtp_dtls_transport();
 }
 
-scoped_refptr<DtlsTransport>
-JsepTransportController::LookupDtlsTransportByMid_n(const std::string& mid) {
-  RTC_DCHECK_RUN_ON(network_thread_);
+scoped_refptr<DtlsTransport> JsepTransportController::LookupDtlsTransportByMid(
+    const std::string& mid) {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   auto jsep_transport = GetJsepTransportForMid(mid);
   if (!jsep_transport) {
     return nullptr;
@@ -286,18 +306,17 @@ JsepTransportController::LookupDtlsTransportByMid_n(const std::string& mid) {
   return jsep_transport->RtpDtlsTransport();
 }
 
-scoped_refptr<DtlsTransport> JsepTransportController::LookupDtlsTransportByMid(
-    const std::string& mid) {
-  RTC_DCHECK_RUN_ON(signaling_thread_);
-  return network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return LookupDtlsTransportByMid_n(mid);
-  });
-}
-
 scoped_refptr<SctpTransport> JsepTransportController::GetSctpTransport(
     const std::string& mid) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto it = mid_to_transport_n_.find(mid);
+    if (it == mid_to_transport_n_.end()) {
+      return nullptr;
+    }
+    return it->second->SctpTransport();
+  }
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   auto jsep_transport = GetJsepTransportForMid(mid);
   if (!jsep_transport) {
     return nullptr;
@@ -306,15 +325,24 @@ scoped_refptr<SctpTransport> JsepTransportController::GetSctpTransport(
 }
 
 void JsepTransportController::SetIceConfig(const IceConfig& config) {
-  RTC_DCHECK_RUN_ON(network_thread_);
   ice_config_ = config;
-  for (auto& dtls : GetDtlsTransports()) {
-    dtls->ice_transport()->SetIceConfig(ice_config_);
+  if (network_thread_->IsCurrent()) {
+    for (auto& dtls : GetDtlsTransports()) {
+      dtls->ice_transport()->SetIceConfig(config);
+    }
+    return;
   }
+  network_thread_->BlockingCall([&, config] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    for (auto& dtls : GetDtlsTransports()) {
+      dtls->ice_transport()->SetIceConfig(config);
+    }
+  });
 }
 
-void JsepTransportController::SetNeedsIceRestartFlag() {
-  RTC_DCHECK_RUN_ON(network_thread_);
+void JsepTransportController::SetNeedsIceRestartFlag()
+    RTC_NO_THREAD_SAFETY_ANALYSIS {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   transports_.ForEachTransport(
       [](JsepTransport& t) { t.SetNeedsIceRestartFlag(); });
 }
@@ -322,54 +350,50 @@ void JsepTransportController::SetNeedsIceRestartFlag() {
 bool JsepTransportController::NeedsIceRestart(
     const std::string& transport_name) const {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  return network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return NeedsIceRestart_n(transport_name);
-  });
-}
-
-bool JsepTransportController::NeedsIceRestart_n(
-    const std::string& transport_name) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
   const JsepTransport* transport = GetJsepTransportByName(transport_name);
-  return transport ? transport->needs_ice_restart() : false;
+  if (!transport) {
+    return false;
+  }
+  return transport->needs_ice_restart();
 }
 
 std::optional<SSLRole> JsepTransportController::GetDtlsRole(
     const std::string& mid) const {
-  // TODO(tommi): Remove this hop. Currently it's called from the signaling
-  // thread during negotiations, potentially multiple times.
-  // WebRtcSessionDescriptionFactory::InternalCreateAnswer is one example.
-  if (!network_thread_->IsCurrent()) {
-    return network_thread_->BlockingCall([&] { return GetDtlsRole(mid); });
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto it = mid_to_transport_n_.find(mid);
+    if (it == mid_to_transport_n_.end()) {
+      return std::nullopt;
+    }
+    DtlsTransportInternal* dtls = it->second->rtp_dtls_transport();
+    SSLRole role;
+    if (dtls && dtls->GetDtlsRole(&role)) {
+      return role;
+    }
+    return std::nullopt;
   }
 
-  RTC_DCHECK_RUN_ON(network_thread_);
-
-  const JsepTransport* t = GetJsepTransportForMid(mid);
-  if (!t) {
-    return std::optional<SSLRole>();
-  }
-  return t->GetDtlsRole();
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  return network_thread_->BlockingCall([&] { return GetDtlsRole(mid); });
 }
 
 RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType(
     absl::string_view mid,
     const Codec& codec) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+  JsepTransport* transport = GetJsepTransportForMid(mid);
   // Because SDP processing runs on the signal thread and Call processing
   // runs on the worker thread, we allow cross thread invocation until we
   // can clean up the thread work.
   return network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
-    return SuggestPayloadType_n(mid, codec);
+    return SuggestPayloadType_n(transport, codec);
   });
 }
 
 RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType_n(
-    absl::string_view mid,
+    JsepTransport* transport,
     const Codec& codec) {
-  const JsepTransport* transport = GetJsepTransportForMid(mid);
   if (!transport) {
     // If there is no transport, there are no exclusions.
     return payload_type_picker_.SuggestMapping(codec, nullptr);
@@ -383,12 +407,8 @@ RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType_n(
 
   RTCErrorOr<PayloadType> remote_result =
       transport->remote_payload_types().LookupPayloadType(codec);
-  if (!remote_result.ok()) {
-    return payload_type_picker_.SuggestMapping(
-        codec, &transport->local_payload_types());
-  }
-
   if (remote_result.ok()) {
+    // Try to use the remote payload type.
     RTCErrorOr<Codec> local_codec =
         transport->local_payload_types().LookupCodec(remote_result.value());
     if (local_codec.ok()) {
@@ -400,7 +420,7 @@ RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType_n(
     } else {
       // Tell the local payload type registry that we've taken this
       RTC_DCHECK(local_codec.error().type() == RTCErrorType::INVALID_PARAMETER);
-      AddLocalMapping(mid, remote_result.value(), codec);
+      transport->local_payload_types().AddMapping(remote_result.value(), codec);
       return remote_result;
     }
   }
@@ -411,59 +431,56 @@ RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType_n(
 RTCError JsepTransportController::AddLocalMapping(absl::string_view mid,
                                                   PayloadType payload_type,
                                                   const Codec& codec) {
-  // Because SDP processing runs on the signal thread and Call processing
-  // runs on the worker thread, we allow cross thread invocation until we
-  // can clean up the thread work.
-  if (!network_thread_->IsCurrent()) {
-    return network_thread_->BlockingCall([&] {
-      RTC_DCHECK_RUN_ON(network_thread_);
-      return AddLocalMapping(mid, payload_type, codec);
-    });
+  std::string mid_str(mid);
+  auto action = [this, mid_str, payload_type, codec]() -> RTCError {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto it = mid_to_transport_n_.find(mid_str);
+    if (it == mid_to_transport_n_.end()) {
+      return RTCError(RTCErrorType::INVALID_PARAMETER,
+                      "AddLocalMapping: no transport for mid");
+    }
+    return it->second->local_payload_types().AddMapping(payload_type, codec);
+  };
+
+  if (network_thread_->IsCurrent()) {
+    return action();
   }
-  RTC_DCHECK_RUN_ON(network_thread_);
-  JsepTransport* transport = GetJsepTransportForMid(mid);
-  if (!transport) {
-    return RTCError(RTCErrorType::INVALID_PARAMETER,
-                    "AddLocalMapping: no transport for mid");
-  }
-  return transport->local_payload_types().AddMapping(payload_type, codec);
+  return network_thread_->BlockingCall(action);
 }
 
 bool JsepTransportController::SetLocalCertificate(
     const scoped_refptr<RTCCertificate>& certificate) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  return network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return SetLocalCertificate_n(certificate);
-  });
-}
-
-bool JsepTransportController::SetLocalCertificate_n(
-    const scoped_refptr<RTCCertificate>& certificate) {
-  RTC_DCHECK_RUN_ON(network_thread_);
-
-  // Can't change a certificate, or set a null certificate.
   if (certificate_ || !certificate) {
     return false;
   }
   certificate_ = certificate;
 
-  // Set certificate for JsepTransport, which verifies it matches the
-  // fingerprint in SDP, and DTLS transport.
-  // Fallback from DTLS to SDES is not supported.
   transports_.ForEachTransport(
       [&](JsepTransport& t) { t.SetLocalCertificate(certificate_); });
 
-  for (auto& dtls : GetDtlsTransports()) {
-    bool set_cert_success = dtls->SetLocalCertificate(certificate_);
-    RTC_DCHECK(set_cert_success);
-  }
-  return true;
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    for (auto& dtls : GetDtlsTransports()) {
+      bool set_cert_success = dtls->SetLocalCertificate(certificate_);
+      RTC_DCHECK(set_cert_success);
+    }
+    return true;
+  });
 }
 
 scoped_refptr<RTCCertificate> JsepTransportController::GetLocalCertificate(
     const std::string& transport_name) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    for (auto* t : active_transports_n_) {
+      if (t->name() == transport_name) {
+        return t->GetLocalCertificate();
+      }
+    }
+    return nullptr;
+  }
+  RTC_DCHECK_RUN_ON(signaling_thread_);
 
   const JsepTransport* t = GetJsepTransportByName(transport_name);
   if (!t) {
@@ -474,25 +491,37 @@ scoped_refptr<RTCCertificate> JsepTransportController::GetLocalCertificate(
 
 std::unique_ptr<SSLCertChain> JsepTransportController::GetRemoteSSLCertChain(
     const std::string& transport_name) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    for (auto* t : active_transports_n_) {
+      if (t->name() == transport_name) {
+        auto dtls = t->rtp_dtls_transport();
+        if (dtls) {
+          return dtls->GetRemoteSSLCertChain();
+        }
+        return nullptr;
+      }
+    }
+    return nullptr;
+  }
+  RTC_DCHECK_RUN_ON(signaling_thread_);
 
-  // Get the certificate from the RTP transport's DTLS handshake. Should be
-  // identical to the RTCP transport's, since they were given the same remote
-  // fingerprint.
   auto jsep_transport = GetJsepTransportByName(transport_name);
   if (!jsep_transport) {
     return nullptr;
   }
-  auto dtls = jsep_transport->rtp_dtls_transport();
-  if (!dtls) {
-    return nullptr;
-  }
 
-  return dtls->GetRemoteSSLCertChain();
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto dtls = jsep_transport->rtp_dtls_transport();
+    if (!dtls) {
+      return std::unique_ptr<SSLCertChain>(nullptr);
+    }
+    return dtls->GetRemoteSSLCertChain();
+  });
 }
 
 void JsepTransportController::MaybeStartGathering() {
-  RTC_DCHECK_RUN_ON(signaling_thread_);
   network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
     MaybeStartGathering_n();
@@ -508,8 +537,21 @@ void JsepTransportController::MaybeStartGathering_n() {
 
 RTCError JsepTransportController::AddRemoteCandidates(
     const std::string& transport_name,
-    const Candidates& candidates) {
-  RTC_DCHECK_RUN_ON(network_thread_);
+    const Candidates& candidates) RTC_NO_THREAD_SAFETY_ANALYSIS {
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    RTC_DCHECK(VerifyCandidates(candidates).ok());
+    for (auto* t : active_transports_n_) {
+      if (t->name() == transport_name) {
+        return t->AddRemoteCandidates(candidates);
+      }
+    }
+    RTC_LOG(LS_WARNING) << "Not adding candidate because the JsepTransport "
+                           "doesn't exist. Ignore it.";
+    return RTCError::OK();
+  }
+
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(VerifyCandidates(candidates).ok());
   auto jsep_transport = GetJsepTransportByName(transport_name);
   if (!jsep_transport) {
@@ -517,64 +559,114 @@ RTCError JsepTransportController::AddRemoteCandidates(
                            "doesn't exist. Ignore it.";
     return RTCError::OK();
   }
-  return jsep_transport->AddRemoteCandidates(candidates);
-}
-
-bool JsepTransportController::RemoveRemoteCandidate(const IceCandidate* c) {
-  RTC_DCHECK_RUN_ON(signaling_thread_);
   return network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
-    return RemoveRemoteCandidate_n(c);
+    return jsep_transport->AddRemoteCandidates(candidates);
   });
 }
 
-bool JsepTransportController::RemoveRemoteCandidate_n(const IceCandidate* c) {
-  RTC_DCHECK_RUN_ON(network_thread_);
+bool JsepTransportController::RemoveRemoteCandidate(const IceCandidate* c)
+    RTC_NO_THREAD_SAFETY_ANALYSIS {
   std::string mid = c->sdp_mid();
   if (!VerifyCandidate(c->candidate()).ok() || mid.empty()) {
     RTC_LOG(LS_ERROR) << "Candidate invalid or missing sdp_mid: "
                       << c->candidate().ToSensitiveString();
     return false;
   }
+
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    auto it = mid_to_transport_n_.find(mid);
+    if (it == mid_to_transport_n_.end()) {
+      RTC_LOG(LS_WARNING) << "No Transport for mid=" << mid;
+      return false;
+    }
+    auto* jsep_transport = it->second;
+    DtlsTransportInternal* dtls =
+        c->candidate().component() == ICE_CANDIDATE_COMPONENT_RTP
+            ? jsep_transport->rtp_dtls_transport()
+            : jsep_transport->rtcp_dtls_transport();
+    if (dtls) {
+      dtls->ice_transport()->RemoveRemoteCandidate(c->candidate());
+    }
+    return true;
+  }
+
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   JsepTransport* jsep_transport = GetJsepTransportForMid(mid);
   if (!jsep_transport) {
     RTC_LOG(LS_WARNING) << "No Transport for mid=" << mid;
     return false;
   }
-  DtlsTransportInternal* dtls =
-      c->candidate().component() == ICE_CANDIDATE_COMPONENT_RTP
-          ? jsep_transport->rtp_dtls_transport()
-          : jsep_transport->rtcp_dtls_transport();
-  if (dtls) {
-    dtls->ice_transport()->RemoveRemoteCandidate(c->candidate());
-  }
-  return true;
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    DtlsTransportInternal* dtls =
+        c->candidate().component() == ICE_CANDIDATE_COMPONENT_RTP
+            ? jsep_transport->rtp_dtls_transport()
+            : jsep_transport->rtcp_dtls_transport();
+    if (dtls) {
+      dtls->ice_transport()->RemoveRemoteCandidate(c->candidate());
+    }
+    return true;
+  });
 }
 
 bool JsepTransportController::GetStats(absl::string_view transport_name,
                                        TransportStats* stats) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  if (network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    for (auto* t : active_transports_n_) {
+      if (t->name() == transport_name) {
+        return t->GetStats(stats);
+      }
+    }
+    return false;
+  }
+
+  RTC_DCHECK_RUN_ON(signaling_thread_);
 
   const JsepTransport* transport = GetJsepTransportByName(transport_name);
   if (!transport) {
     return false;
   }
-  return transport->GetStats(stats);
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    return transport->GetStats(stats);
+  });
 }
 
 RTCError JsepTransportController::RollbackTransports() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   bundles_.Rollback();
-  return network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return RollbackTransports_n();
-  });
-}
-
-RTCError JsepTransportController::RollbackTransports_n() {
-  if (!transports_.RollbackTransports()) {
+  auto result = transports_.RollbackTransports();
+  if (!result.first) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INTERNAL_ERROR,
                          "Failed to roll back transport state.");
+  }
+
+  std::vector<JsepTransport*> active_transports;
+  transports_.ForEachActiveTransport(
+      [&](JsepTransport& t) { active_transports.push_back(&t); });
+  std::vector<JsepTransport*> all_transports;
+  transports_.ForEachTransport(
+      [&](JsepTransport& t) { all_transports.push_back(&t); });
+
+  auto mid_to_transport = transports_.GetMidToTransportMap();
+
+  network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    active_transports_n_ = active_transports;
+    transports_n_ = all_transports;
+    mid_to_transport_n_ = mid_to_transport;
+    UpdateAggregateStates_n();
+  });
+
+  // Destruction on network thread. Can be async.
+  if (!result.second.empty()) {
+    network_thread_->BlockingCall([&] {
+      RTC_DCHECK_RUN_ON(network_thread_);
+      result.second.clear();
+    });
   }
   return RTCError::OK();
 }
@@ -722,6 +814,7 @@ std::unique_ptr<RtpTransport> JsepTransportController::CreateRtpTransport(
     const std::string& transport_name,
     std::unique_ptr<DtlsTransportInternal> rtp_dtls_transport,
     std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   std::unique_ptr<RtpTransport> rtp_transport;
   if (config_.disable_encryption) {
     RTC_LOG(LS_INFO)
@@ -754,14 +847,14 @@ std::vector<DtlsTransportInternal*>
 JsepTransportController::GetDtlsTransports() {
   RTC_DCHECK_RUN_ON(network_thread_);
   std::vector<DtlsTransportInternal*> dtls_transports;
-  transports_.ForEachTransport([&](JsepTransport& t) {
-    if (t.rtp_dtls_transport()) {
-      dtls_transports.push_back(t.rtp_dtls_transport());
+  for (auto* t : transports_n_) {
+    if (t->rtp_dtls_transport()) {
+      dtls_transports.push_back(t->rtp_dtls_transport());
     }
-    if (t.rtcp_dtls_transport()) {
-      dtls_transports.push_back(t.rtcp_dtls_transport());
+    if (t->rtcp_dtls_transport()) {
+      dtls_transports.push_back(t->rtcp_dtls_transport());
     }
-  });
+  }
   return dtls_transports;
 }
 
@@ -769,14 +862,14 @@ std::vector<DtlsTransportInternal*>
 JsepTransportController::GetActiveDtlsTransports() {
   RTC_DCHECK_RUN_ON(network_thread_);
   std::vector<DtlsTransportInternal*> dtls_transports;
-  transports_.ForEachActiveTransport([&](JsepTransport& t) {
-    if (t.rtp_dtls_transport()) {
-      dtls_transports.push_back(t.rtp_dtls_transport());
+  for (auto* t : active_transports_n_) {
+    if (t->rtp_dtls_transport()) {
+      dtls_transports.push_back(t->rtp_dtls_transport());
     }
-    if (t.rtcp_dtls_transport()) {
-      dtls_transports.push_back(t.rtcp_dtls_transport());
+    if (t->rtcp_dtls_transport()) {
+      dtls_transports.push_back(t->rtcp_dtls_transport());
     }
-  });
+  }
   return dtls_transports;
 }
 
@@ -848,19 +941,34 @@ RTCError JsepTransportController::PreApplyDescription(
   return RTCError::OK();
 }
 
-RTCError JsepTransportController::ApplyDescription_n(
+void JsepTransportController::SetIceRole(IceRole ice_role) {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  ice_role_ = ice_role;
+  network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
+    SetIceRole_n(ice_role);
+  });
+}
+
+RTCError JsepTransportController::ApplyDescription(
     bool local,
     SdpType type,
     const SessionDescription* local_desc,
     const SessionDescription* remote_desc,
     const TransportPlan& transport_plan) {
-  TRACE_EVENT0("webrtc", "JsepTransportController::ApplyDescription_n");
+  TRACE_EVENT0("webrtc", "JsepTransportController::ApplyDescription");
 
   const SessionDescription* description = local ? local_desc : remote_desc;
   RTC_DCHECK(description);
 
   for (const auto& mid : transport_plan.transports_to_remove) {
-    transports_.RemoveTransportForMid(mid);
+    auto destroyed = transports_.RemoveTransportForMid(mid);
+    if (destroyed) {
+      network_thread_->BlockingCall([&] {
+        RTC_DCHECK_RUN_ON(network_thread_);
+        destroyed = nullptr;
+      });
+    }
   }
 
   RTCError error;
@@ -869,6 +977,30 @@ RTCError JsepTransportController::ApplyDescription_n(
     if (!error.ok()) {
       return error;
     }
+  }
+
+  // Sync active and all transports to network thread before configuration.
+
+  {
+    std::vector<JsepTransport*> active_transports;
+
+    transports_.ForEachActiveTransport(
+        [&](JsepTransport& t) { active_transports.push_back(&t); });
+
+    std::vector<JsepTransport*> all_transports;
+
+    transports_.ForEachTransport(
+        [&](JsepTransport& t) { all_transports.push_back(&t); });
+
+    auto mid_to_transport = transports_.GetMidToTransportMap();
+
+    network_thread_->BlockingCall([&] {
+      RTC_DCHECK_RUN_ON(network_thread_);
+      active_transports_n_ = active_transports;
+      transports_n_ = all_transports;
+      mid_to_transport_n_ = mid_to_transport;
+      UpdateAggregateStates_n();
+    });
   }
 
   RTC_DCHECK(description->contents().size() ==
@@ -921,17 +1053,21 @@ RTCError JsepTransportController::ApplyDescription_n(
               content_info.mid() + "'");
     }
 
-    SetIceRole_n(DetermineIceRole(transport, transport_info, type, local));
+    SetIceRole(DetermineIceRole(transport, transport_info, type, local));
 
     JsepTransportDescription jsep_description = CreateJsepTransportDescription(
         content_info, transport_info, extension_ids, rtp_abs_sendtime_extn_id);
 
     if (local) {
-      error =
-          transport->SetLocalJsepTransportDescription(jsep_description, type);
+      error = network_thread_->BlockingCall([&] {
+        return transport->SetLocalJsepTransportDescription(jsep_description,
+                                                           type);
+      });
     } else {
-      error =
-          transport->SetRemoteJsepTransportDescription(jsep_description, type);
+      error = network_thread_->BlockingCall([&] {
+        return transport->SetRemoteJsepTransportDescription(jsep_description,
+                                                            type);
+      });
     }
 
     if (!error.ok()) {
@@ -940,7 +1076,9 @@ RTCError JsepTransportController::ApplyDescription_n(
           "Failed to apply the description for m= section with mid='" +
               content_info.mid() + "': " + error.message());
     }
-    error = transport->RecordPayloadTypes(local, type, content_info);
+    error = network_thread_->BlockingCall([&] {
+      return transport->RecordPayloadTypes(local, type, content_info);
+    });
     if (!error.ok()) {
       RTC_LOG(LS_ERROR) << "RecordPayloadTypes failed: "
                         << ToString(error.type()) << " - " << error.message();
@@ -948,7 +1086,33 @@ RTCError JsepTransportController::ApplyDescription_n(
     }
   }
   if (type == SdpType::kAnswer) {
-    transports_.CommitTransports();
+    auto destroyed = transports_.CommitTransports();
+    if (!destroyed.empty()) {
+      network_thread_->BlockingCall([&] {
+        RTC_DCHECK_RUN_ON(network_thread_);
+        destroyed.clear();
+      });
+    }
+  }
+
+  // Sync again.
+  {
+    std::vector<JsepTransport*> active_transports;
+    transports_.ForEachActiveTransport(
+        [&](JsepTransport& t) { active_transports.push_back(&t); });
+    std::vector<JsepTransport*> all_transports;
+    transports_.ForEachTransport(
+        [&](JsepTransport& t) { all_transports.push_back(&t); });
+
+    auto mid_to_transport = transports_.GetMidToTransportMap();
+
+    network_thread_->BlockingCall([&] {
+      RTC_DCHECK_RUN_ON(network_thread_);
+      active_transports_n_ = active_transports;
+      transports_n_ = all_transports;
+      mid_to_transport_n_ = mid_to_transport;
+      UpdateAggregateStates_n();
+    });
   }
   return RTCError::OK();
 }
@@ -1270,39 +1434,59 @@ JsepTransport* JsepTransportController::GetJsepTransportByName(
 }
 
 std::unique_ptr<JsepTransport> JsepTransportController::CreateJsepTransport(
+
     const ContentInfo& content_info) {
-  std::unique_ptr<DtlsTransportInternal> rtp_dtls_transport =
-      CreateDtlsTransport(content_info, /*rtcp=*/false);
-  DtlsTransportInternal* rtp_dtls_transport_ptr = rtp_dtls_transport.get();
+  RTC_DCHECK_RUN_ON(signaling_thread_);
 
-  std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport;
-  if (config_.rtcp_mux_policy !=
-          PeerConnectionInterface::kRtcpMuxPolicyRequire &&
-      content_info.type == MediaProtocolType::kRtp) {
-    rtcp_dtls_transport = CreateDtlsTransport(content_info, /*rtcp=*/true);
-  }
+  return network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread_);
 
-  std::unique_ptr<RtpTransport> rtp_transport =
-      CreateRtpTransport(content_info.mid(), std::move(rtp_dtls_transport),
-                         std::move(rtcp_dtls_transport));
+    std::unique_ptr<DtlsTransportInternal> rtp_dtls_transport =
 
-  std::unique_ptr<SctpTransportInternal> sctp_transport;
-  if (config_.sctp_factory) {
-    sctp_transport =
-        config_.sctp_factory->CreateSctpTransport(env_, rtp_dtls_transport_ptr);
-  }
+        CreateDtlsTransport(content_info, /*rtcp=*/false);
 
-  scoped_refptr<DtlsTransport> dtls_transport =
-      make_ref_counted<DtlsTransport>(rtp_dtls_transport_ptr);
+    DtlsTransportInternal* rtp_dtls_transport_ptr = rtp_dtls_transport.get();
 
-  return std::make_unique<JsepTransport>(
-      certificate_, std::move(rtp_transport), std::move(dtls_transport),
-      std::move(sctp_transport),
-      [&]() {
-        RTC_DCHECK_RUN_ON(network_thread_);
-        UpdateAggregateStates_n();
-      },
-      payload_type_picker_);
+    std::unique_ptr<DtlsTransportInternal> rtcp_dtls_transport;
+
+    if (config_.rtcp_mux_policy !=
+
+            PeerConnectionInterface::kRtcpMuxPolicyRequire &&
+
+        content_info.type == MediaProtocolType::kRtp) {
+      rtcp_dtls_transport = CreateDtlsTransport(content_info, /*rtcp=*/true);
+    }
+
+    std::unique_ptr<RtpTransport> rtp_transport = CreateRtpTransport(
+
+        content_info.mid(), std::move(rtp_dtls_transport),
+
+        std::move(rtcp_dtls_transport));
+
+    std::unique_ptr<SctpTransportInternal> sctp_transport;
+
+    if (config_.sctp_factory) {
+      sctp_transport = config_.sctp_factory->CreateSctpTransport(
+
+          env_, rtp_dtls_transport_ptr);
+    }
+
+    scoped_refptr<DtlsTransport> dtls_transport =
+
+        make_ref_counted<DtlsTransport>(rtp_dtls_transport_ptr);
+
+    auto jsep_transport = std::make_unique<JsepTransport>(
+        certificate_, std::move(rtp_transport), std::move(dtls_transport),
+        std::move(sctp_transport),
+        [this]() {
+          network_thread_->PostTask(SafeTask(network_safety_flag_, [this] {
+            RTC_DCHECK_RUN_ON(network_thread_);
+            UpdateAggregateStates_n();
+          }));
+        },
+        payload_type_picker_, network_thread_);
+    return jsep_transport;
+  });
 }
 
 RTCError JsepTransportController::MaybeCreateJsepTransport(
@@ -1340,12 +1524,19 @@ RTCError JsepTransportController::MaybeCreateJsepTransport(
   // called.
 
   transports_.RegisterTransport(std::move(jsep_transport));
-  UpdateAggregateStates_n();
   return RTCError::OK();
 }
 
-void JsepTransportController::DestroyAllJsepTransports_n() {
-  transports_.DestroyAllTransports();
+void JsepTransportController::DestroyAllJsepTransports() {
+  auto transports = transports_.ExtractAllTransports();
+  if (network_thread_->IsCurrent()) {
+    transports.clear();
+  } else {
+    network_thread_->BlockingCall([&] {
+      RTC_DCHECK_RUN_ON(network_thread_);
+      transports.clear();
+    });
+  }
 }
 
 void JsepTransportController::SetIceRole_n(IceRole ice_role) {
@@ -1403,6 +1594,7 @@ IceRole JsepTransportController::DetermineIceRole(
 
 void JsepTransportController::OnTransportWritableState_n(
     PacketTransportInternal* transport) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   RTC_LOG(LS_INFO) << " Transport " << transport->transport_name()
                    << " writability changed to " << transport->writable()
                    << ".";
@@ -1411,17 +1603,20 @@ void JsepTransportController::OnTransportWritableState_n(
 
 void JsepTransportController::OnTransportReceivingState_n(
     PacketTransportInternal* transport) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   UpdateAggregateStates_n();
 }
 
 void JsepTransportController::OnTransportGatheringState_n(
     IceTransportInternal* transport) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   UpdateAggregateStates_n();
 }
 
 void JsepTransportController::OnTransportCandidateGathered_n(
     IceTransportInternal* transport,
     const Candidate& candidate) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   // We should never signal peer-reflexive candidates.
   if (candidate.is_prflx()) {
     RTC_DCHECK_NOTREACHED();
@@ -1435,11 +1630,13 @@ void JsepTransportController::OnTransportCandidateGathered_n(
 void JsepTransportController::OnTransportCandidateError_n(
     IceTransportInternal* transport,
     const IceCandidateErrorEvent& event) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   config_.signal_ice_candidate_error(event);
 }
 void JsepTransportController::OnTransportCandidatesRemoved_n(
     IceTransportInternal* transport,
     const Candidates& candidates) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   config_.signal_ice_candidates_removed(transport, candidates);
 }
 void JsepTransportController::OnTransportCandidatePairChanged_n(
@@ -1450,21 +1647,26 @@ void JsepTransportController::OnTransportCandidatePairChanged_n(
 
 void JsepTransportController::OnTransportRoleConflict_n(
     IceTransportInternal* transport) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   // Note: since the role conflict is handled entirely on the network thread,
   // we don't need to worry about role conflicts occurring on two ports at
   // once. The first one encountered should immediately reverse the role.
-  IceRole reversed_role = (ice_role_ == ICEROLE_CONTROLLING)
-                              ? ICEROLE_CONTROLLED
-                              : ICEROLE_CONTROLLING;
-  RTC_LOG(LS_INFO) << "Got role conflict; switching to "
-                   << (reversed_role == ICEROLE_CONTROLLING ? "controlling"
-                                                            : "controlled")
-                   << " role.";
-  SetIceRole_n(reversed_role);
+  signaling_thread_->PostTask(SafeTask(safety_flag_, [this] {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
+    IceRole reversed_role = (ice_role_ == ICEROLE_CONTROLLING)
+                                ? ICEROLE_CONTROLLED
+                                : ICEROLE_CONTROLLING;
+    RTC_LOG(LS_INFO) << "Got role conflict; switching to "
+                     << (reversed_role == ICEROLE_CONTROLLING ? "controlling"
+                                                              : "controlled")
+                     << " role.";
+    SetIceRole(reversed_role);
+  }));
 }
 
 void JsepTransportController::OnTransportStateChanged_n(
     IceTransportInternal* transport) {
+  RTC_DCHECK_RUN_ON(network_thread_);
   RTC_LOG(LS_INFO) << transport->transport_name() << " Transport "
                    << transport->component()
                    << " state changed. Check if state is complete.";
@@ -1473,6 +1675,7 @@ void JsepTransportController::OnTransportStateChanged_n(
 
 void JsepTransportController::UpdateAggregateStates_n() {
   TRACE_EVENT0("webrtc", "JsepTransportController::UpdateAggregateStates_n");
+  RTC_DCHECK_RUN_ON(network_thread_);
   auto dtls_transports = GetActiveDtlsTransports();
   IceConnectionState new_connection_state = kIceConnectionConnecting;
   PeerConnectionInterface::IceConnectionState new_ice_connection_state =
@@ -1516,14 +1719,7 @@ void JsepTransportController::UpdateAggregateStates_n() {
   } else if (all_connected) {
     new_connection_state = kIceConnectionConnected;
   }
-  if (ice_connection_state_ != new_connection_state) {
-    ice_connection_state_ = new_connection_state;
-    config_.signal_ice_connection_state(new_connection_state);
-  }
 
-  // Compute the current RTCIceConnectionState as described in
-  // https://www.w3.org/TR/webrtc/#dom-rtciceconnectionstate.
-  // The PeerConnection is responsible for handling the "closed" state.
   int total_ice_checking = ice_state_counts[IceTransportState::kChecking];
   int total_ice_connected = ice_state_counts[IceTransportState::kConnected];
   int total_ice_completed = ice_state_counts[IceTransportState::kCompleted];
@@ -1535,58 +1731,24 @@ void JsepTransportController::UpdateAggregateStates_n() {
   int total_ice = dtls_transports.size();
 
   if (total_ice_failed > 0) {
-    // Any RTCIceTransports are in the "failed" state.
     new_ice_connection_state = PeerConnectionInterface::kIceConnectionFailed;
   } else if (total_ice_disconnected > 0) {
-    // None of the previous states apply and any RTCIceTransports are in the
-    // "disconnected" state.
     new_ice_connection_state =
         PeerConnectionInterface::kIceConnectionDisconnected;
   } else if (total_ice_new + total_ice_closed == total_ice) {
-    // None of the previous states apply and all RTCIceTransports are in the
-    // "new" or "closed" state, or there are no transports.
     new_ice_connection_state = PeerConnectionInterface::kIceConnectionNew;
   } else if (total_ice_new + total_ice_checking > 0) {
-    // None of the previous states apply and any RTCIceTransports are in the
-    // "new" or "checking" state.
     new_ice_connection_state = PeerConnectionInterface::kIceConnectionChecking;
   } else if (total_ice_completed + total_ice_closed == total_ice ||
              all_completed) {
-    // None of the previous states apply and all RTCIceTransports are in the
-    // "completed" or "closed" state.
-    //
-    // TODO(https://bugs.webrtc.org/10356): The all_completed condition is added
-    // to mimic the behavior of the old ICE connection state, and should be
-    // removed once we get end-of-candidates signaling in place.
     new_ice_connection_state = PeerConnectionInterface::kIceConnectionCompleted;
   } else if (total_ice_connected + total_ice_completed + total_ice_closed ==
              total_ice) {
-    // None of the previous states apply and all RTCIceTransports are in the
-    // "connected", "completed" or "closed" state.
     new_ice_connection_state = PeerConnectionInterface::kIceConnectionConnected;
   } else {
     RTC_DCHECK_NOTREACHED();
   }
 
-  if (standardized_ice_connection_state_ != new_ice_connection_state) {
-    if (standardized_ice_connection_state_ ==
-            PeerConnectionInterface::kIceConnectionChecking &&
-        new_ice_connection_state ==
-            PeerConnectionInterface::kIceConnectionCompleted) {
-      // Ensure that we never skip over the "connected" state.
-      config_.signal_standardized_ice_connection_state(
-          PeerConnectionInterface::kIceConnectionConnected);
-    }
-    standardized_ice_connection_state_ = new_ice_connection_state;
-    config_.signal_standardized_ice_connection_state(new_ice_connection_state);
-  }
-
-  // Compute the current RTCPeerConnectionState as described in
-  // https://www.w3.org/TR/webrtc/#dom-rtcpeerconnectionstate.
-  // The PeerConnection is responsible for handling the "closed" state.
-  // Note that "connecting" is only a valid state for DTLS transports while
-  // "checking", "completed" and "disconnected" are only valid for ICE
-  // transports.
   int total_connected =
       total_ice_connected + dtls_state_counts[DtlsTransportState::kConnected];
   int total_dtls_connecting =
@@ -1599,39 +1761,23 @@ void JsepTransportController::UpdateAggregateStates_n() {
   int total_transports = total_ice * 2;
 
   if (total_failed > 0) {
-    // Any of the RTCIceTransports or RTCDtlsTransports are in a "failed" state.
     new_combined_state = PeerConnectionInterface::PeerConnectionState::kFailed;
   } else if (total_ice_disconnected > 0) {
-    // None of the previous states apply and any RTCIceTransports or
-    // RTCDtlsTransports are in the "disconnected" state.
     new_combined_state =
         PeerConnectionInterface::PeerConnectionState::kDisconnected;
   } else if (total_new + total_closed == total_transports) {
-    // None of the previous states apply and all RTCIceTransports and
-    // RTCDtlsTransports are in the "new" or "closed" state, or there are no
-    // transports.
     new_combined_state = PeerConnectionInterface::PeerConnectionState::kNew;
   } else if (total_new + total_dtls_connecting + total_ice_checking > 0) {
-    // None of the previous states apply and all RTCIceTransports or
-    // RTCDtlsTransports are in the "new", "connecting" or "checking" state.
     new_combined_state =
         PeerConnectionInterface::PeerConnectionState::kConnecting;
   } else if (total_connected + total_ice_completed + total_closed ==
              total_transports) {
-    // None of the previous states apply and all RTCIceTransports and
-    // RTCDtlsTransports are in the "connected", "completed" or "closed" state.
     new_combined_state =
         PeerConnectionInterface::PeerConnectionState::kConnected;
   } else {
     RTC_DCHECK_NOTREACHED();
   }
 
-  if (combined_connection_state_ != new_combined_state) {
-    combined_connection_state_ = new_combined_state;
-    config_.signal_connection_state(new_combined_state);
-  }
-
-  // Compute the gathering state.
   if (dtls_transports.empty()) {
     new_gathering_state = kIceGatheringNew;
   } else if (all_done_gathering) {
@@ -1639,9 +1785,48 @@ void JsepTransportController::UpdateAggregateStates_n() {
   } else if (any_gathering) {
     new_gathering_state = kIceGatheringGathering;
   }
-  if (ice_gathering_state_ != new_gathering_state) {
-    ice_gathering_state_ = new_gathering_state;
+
+  if (ice_connection_state_n_ != new_connection_state) {
+    ice_connection_state_n_ = new_connection_state;
+    config_.signal_ice_connection_state(new_connection_state);
+  }
+
+  if (standardized_ice_connection_state_n_ != new_ice_connection_state) {
+    if (standardized_ice_connection_state_n_ ==
+            PeerConnectionInterface::kIceConnectionChecking &&
+        new_ice_connection_state ==
+            PeerConnectionInterface::kIceConnectionCompleted) {
+      // Ensure that we never skip over the "connected" state.
+      config_.signal_standardized_ice_connection_state(
+          PeerConnectionInterface::kIceConnectionConnected);
+    }
+    standardized_ice_connection_state_n_ = new_ice_connection_state;
+    config_.signal_standardized_ice_connection_state(new_ice_connection_state);
+  }
+
+  if (combined_connection_state_n_ != new_combined_state) {
+    combined_connection_state_n_ = new_combined_state;
+    config_.signal_connection_state(new_combined_state);
+  }
+
+  if (ice_gathering_state_n_ != new_gathering_state) {
+    ice_gathering_state_n_ = new_gathering_state;
     config_.signal_ice_gathering_state(new_gathering_state);
+  }
+
+  auto update_signaling = [this, new_connection_state, new_ice_connection_state,
+                           new_combined_state, new_gathering_state] {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
+    ice_connection_state_ = new_connection_state;
+    standardized_ice_connection_state_ = new_ice_connection_state;
+    combined_connection_state_ = new_combined_state;
+    ice_gathering_state_ = new_gathering_state;
+  };
+
+  if (signaling_thread_->IsCurrent()) {
+    update_signaling();
+  } else {
+    signaling_thread_->PostTask(SafeTask(safety_flag_, update_signaling));
   }
 }
 
@@ -1668,15 +1853,18 @@ bool JsepTransportController::OnTransportChanged(
     absl::string_view mid,
     JsepTransport* jsep_transport) {
   if (config_.transport_observer) {
-    if (jsep_transport) {
+    if (network_thread_->IsCurrent()) {
       return config_.transport_observer->OnTransportChanged(
-          mid, jsep_transport->rtp_transport(),
-          jsep_transport->RtpDtlsTransport(),
-          jsep_transport->data_channel_transport());
-    } else {
-      return config_.transport_observer->OnTransportChanged(mid, nullptr,
-                                                            nullptr, nullptr);
+          mid, jsep_transport ? jsep_transport->rtp_transport() : nullptr,
+          jsep_transport ? jsep_transport->RtpDtlsTransport() : nullptr,
+          jsep_transport ? jsep_transport->data_channel_transport() : nullptr);
     }
+    return network_thread_->BlockingCall([&] {
+      return config_.transport_observer->OnTransportChanged(
+          mid, jsep_transport ? jsep_transport->rtp_transport() : nullptr,
+          jsep_transport ? jsep_transport->RtpDtlsTransport() : nullptr,
+          jsep_transport ? jsep_transport->data_channel_transport() : nullptr);
+    });
   }
   return false;
 }
