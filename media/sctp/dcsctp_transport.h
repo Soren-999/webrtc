@@ -63,7 +63,7 @@ class DcSctpTransport : public SctpTransportInternal,
   // SctpTransportInternal
   void SetOnConnectedCallback(std::function<void()> callback) override;
   void SetDataChannelSink(DataChannelSink* sink) override;
-  void SetDtlsTransport(DtlsTransportInternal* transport) override;
+  DtlsTransportInternal* dtls_transport() const override;
   bool Start(const SctpOptions& options) override;
   bool OpenStream(int sid, PriorityValue priority) override;
   bool ResetStream(int sid) override;
@@ -114,8 +114,8 @@ class DcSctpTransport : public SctpTransportInternal,
                             DtlsTransportState);
   void MaybeConnectSocket();
 
-  Thread* network_thread_;
-  DtlsTransportInternal* transport_;
+  Thread* const network_thread_;
+  DtlsTransportInternal* const transport_;
   Environment env_;
   Random random_;
 
