@@ -203,6 +203,8 @@ class JsepTransportController final : public PayloadTypeSuggester {
   RtpTransportInternal* GetRtpTransport(absl::string_view mid) const;
   DtlsTransportInternal* GetDtlsTransport(const std::string& mid);
   // Gets the externally sharable version of the DtlsTransport.
+  scoped_refptr<DtlsTransport> LookupDtlsTransportByMid_n(
+      const std::string& mid);
   scoped_refptr<DtlsTransport> LookupDtlsTransportByMid(const std::string& mid);
   scoped_refptr<SctpTransport> GetSctpTransport(const std::string& mid) const;
 
@@ -276,17 +278,32 @@ class JsepTransportController final : public PayloadTypeSuggester {
   RTCError RollbackTransports();
 
  private:
-  // Always called via a blocking call from the signaling thread.
-  RTCError SetLocalDescription_n(SdpType type,
-                                 const SessionDescription* local_desc,
-                                 const SessionDescription* remote_desc)
-      RTC_RUN_ON(network_thread_);
+  struct TransportPlan {
+    std::vector<const ContentInfo*> transports_to_create;
+    std::map<std::string, std::string> bundle_mappings;
+    std::vector<std::string> transports_to_remove;
+    std::vector<const ContentInfo*> active_contents;
+  };
 
   // Always called via a blocking call from the signaling thread.
-  RTCError SetRemoteDescription_n(SdpType type,
-                                  const SessionDescription* local_desc,
-                                  const SessionDescription* remote_desc)
-      RTC_RUN_ON(network_thread_);
+  RTCError SetLocalDescription_n(
+      SdpType type,
+      const SessionDescription* local_desc,
+      const SessionDescription* remote_desc,
+      BundleManager& bundles,
+      const std::map<const ContentGroup*, std::vector<int>>&
+          merged_encrypted_extension_ids,
+      const TransportPlan& transport_plan) RTC_RUN_ON(network_thread_);
+
+  // Always called via a blocking call from the signaling thread.
+  RTCError SetRemoteDescription_n(
+      SdpType type,
+      const SessionDescription* local_desc,
+      const SessionDescription* remote_desc,
+      BundleManager& bundles,
+      const std::map<const ContentGroup*, std::vector<int>>&
+          merged_encrypted_extension_ids,
+      const TransportPlan& transport_plan) RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
   bool NeedsIceRestart_n(const std::string& mid) const
@@ -317,33 +334,42 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // to the one that's being applied, may be nullptr but when it's supplied
   // the counterpart description's content groups will  be kept up to date for
   // `type == SdpType::kAnswer`.
-  RTCError ApplyDescription_n(bool local,
+  RTCError ApplyDescription_n(
+      bool local,
+      SdpType type,
+      const SessionDescription* local_desc,
+      const SessionDescription* remote_desc,
+      BundleManager& bundles,
+      const std::map<const ContentGroup*, std::vector<int>>&
+          merged_encrypted_extension_ids,
+      const TransportPlan& transport_plan) RTC_RUN_ON(network_thread_);
+
+  RTCError PrepareDescription(bool local,
                               SdpType type,
                               const SessionDescription* local_desc,
-                              const SessionDescription* remote_desc)
-      RTC_RUN_ON(network_thread_);
+                              const SessionDescription* remote_desc,
+                              std::map<const ContentGroup*, std::vector<int>>&
+                                  merged_encrypted_extension_ids,
+                              TransportPlan& transport_plan)
+      RTC_RUN_ON(signaling_thread_);
+
+  TransportPlan CalculateTransportPlan(const SessionDescription* description)
+      RTC_RUN_ON(signaling_thread_);
+
   RTCError ValidateAndMaybeUpdateBundleGroups(
       bool local,
       SdpType type,
       const SessionDescription* local_desc,
-      const SessionDescription* remote_desc) RTC_RUN_ON(network_thread_);
+      const SessionDescription* remote_desc) RTC_RUN_ON(signaling_thread_);
   RTCError ValidateContent(const ContentInfo& content_info);
 
-  void HandleRejectedContent(const ContentInfo& content_info)
-      RTC_RUN_ON(network_thread_);
-  bool HandleBundledContent(const ContentInfo& content_info,
-                            const ContentGroup& bundle_group)
-      RTC_RUN_ON(network_thread_);
-
-  JsepTransportDescription CreateJsepTransportDescription(
-      const ContentInfo& content_info,
-      const TransportInfo& transport_info,
-      const std::vector<int>& encrypted_extension_ids,
-      int rtp_abs_sendtime_extn_id);
+  void UpdateBundlesForRejection(const ContentInfo& content_info,
+                                 std::vector<std::string>& transports_to_remove)
+      RTC_RUN_ON(signaling_thread_);
 
   std::map<const ContentGroup*, std::vector<int>>
   MergeEncryptedHeaderExtensionIdsForBundles(
-      const SessionDescription* description);
+      const SessionDescription* description) RTC_RUN_ON(signaling_thread_);
   std::vector<int> GetEncryptedHeaderExtensionIds(
       const ContentInfo& content_info);
 
@@ -370,12 +396,9 @@ class JsepTransportController final : public PayloadTypeSuggester {
       RTC_RUN_ON(network_thread_);
 
   // Creates jsep transport. Noop if transport is already created.
-  // Transport is created either during SetLocalDescription (`local` == true) or
-  // during SetRemoteDescription (`local` == false). Passing `local` helps to
-  // differentiate initiator (caller) from answerer (callee).
-  RTCError MaybeCreateJsepTransport(bool local,
-                                    const ContentInfo& content_info,
-                                    const SessionDescription& description)
+  // Transport is created either during SetLocalDescription or
+  // during SetRemoteDescription.
+  RTCError MaybeCreateJsepTransport(const ContentInfo& content_info)
       RTC_RUN_ON(network_thread_);
 
   void DestroyAllJsepTransports_n() RTC_RUN_ON(network_thread_);
@@ -397,6 +420,9 @@ class JsepTransportController final : public PayloadTypeSuggester {
       const std::string& transport_name,
       std::unique_ptr<PacketTransportInternal> rtp_packet_transport,
       std::unique_ptr<PacketTransportInternal> rtcp_packet_transport);
+
+  std::unique_ptr<JsepTransport> CreateJsepTransport(
+      const ContentInfo& content_info) RTC_RUN_ON(network_thread_);
 
   // Creates a DTLS SRTP transport.
   std::unique_ptr<DtlsSrtpTransport> CreateDtlsSrtpTransport(
