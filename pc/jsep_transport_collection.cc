@@ -33,7 +33,6 @@ namespace webrtc {
 
 void BundleManager::Update(const SessionDescription* description,
                            SdpType type) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
   // Rollbacks should call Rollback, not Update.
   RTC_DCHECK(type != SdpType::kRollback);
   bool bundle_groups_changed = false;
@@ -101,7 +100,6 @@ ContentGroup* BundleManager::LookupGroupByMid(absl::string_view mid) {
 
 void BundleManager::DeleteMid(const ContentGroup* bundle_group,
                               absl::string_view mid) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_LOG(LS_VERBOSE) << "Deleting mid " << mid << " from bundle group "
                       << bundle_group->ToString();
   // Remove the rejected content from the `bundle_group`.
@@ -119,7 +117,6 @@ void BundleManager::DeleteMid(const ContentGroup* bundle_group,
 }
 
 void BundleManager::DeleteGroup(const ContentGroup* bundle_group) {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DLOG(LS_VERBOSE) << "Deleting bundle group " << bundle_group->ToString();
 
   auto bundle_group_it =
@@ -136,7 +133,6 @@ void BundleManager::DeleteGroup(const ContentGroup* bundle_group) {
 }
 
 void BundleManager::Rollback() {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
   bundle_groups_.clear();
   for (const auto& bundle_group : stable_bundle_groups_) {
     bundle_groups_.push_back(std::make_unique<ContentGroup>(*bundle_group));
@@ -145,7 +141,6 @@ void BundleManager::Rollback() {
 }
 
 void BundleManager::Commit() {
-  RTC_DCHECK_RUN_ON(&sequence_checker_);
   stable_bundle_groups_.clear();
   for (const auto& bundle_group : bundle_groups_) {
     stable_bundle_groups_.push_back(
