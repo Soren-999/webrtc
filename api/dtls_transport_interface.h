@@ -118,9 +118,6 @@ class DtlsTransportInterface : public RefCountInterface {
   // Returns information on the state of the DtlsTransport.
   // This function can be called from other threads.
   virtual DtlsTransportInformation Information() = 0;
-  // Observer management.
-  virtual void RegisterObserver(DtlsTransportObserverInterface* observer) = 0;
-  virtual void UnregisterObserver() = 0;
 };
 
 }  // namespace webrtc
