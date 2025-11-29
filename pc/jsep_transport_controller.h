@@ -13,7 +13,6 @@
 
 #include <stdint.h>
 
-#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -58,6 +57,7 @@
 #include "pc/sctp_transport.h"
 #include "pc/session_description.h"
 #include "pc/transport_stats.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/ssl_certificate.h"
@@ -278,23 +278,21 @@ class JsepTransportController final : public PayloadTypeSuggester {
   RTCError RollbackTransports();
 
  private:
-  // Always called via a blocking call from the signaling thread.
-  RTCError SetLocalDescription_n(
-      SdpType type,
-      const SessionDescription* local_desc,
-      const SessionDescription* remote_desc,
-      BundleManager& bundles,
-      const std::map<const ContentGroup*, std::vector<int>>&
-          merged_encrypted_extension_ids) RTC_RUN_ON(network_thread_);
+  struct TransportPlan;
 
   // Always called via a blocking call from the signaling thread.
-  RTCError SetRemoteDescription_n(
-      SdpType type,
-      const SessionDescription* local_desc,
-      const SessionDescription* remote_desc,
-      BundleManager& bundles,
-      const std::map<const ContentGroup*, std::vector<int>>&
-          merged_encrypted_extension_ids) RTC_RUN_ON(network_thread_);
+  RTCError SetLocalDescription_n(SdpType type,
+                                 const SessionDescription* local_desc,
+                                 const SessionDescription* remote_desc,
+                                 const TransportPlan& transport_plan)
+      RTC_RUN_ON(network_thread_);
+
+  // Always called via a blocking call from the signaling thread.
+  RTCError SetRemoteDescription_n(SdpType type,
+                                  const SessionDescription* local_desc,
+                                  const SessionDescription* remote_desc,
+                                  const TransportPlan& transport_plan)
+      RTC_RUN_ON(network_thread_);
 
   // Always called via a blocking call from the signaling thread.
   bool NeedsIceRestart_n(const std::string& mid) const
@@ -325,22 +323,27 @@ class JsepTransportController final : public PayloadTypeSuggester {
   // to the one that's being applied, may be nullptr but when it's supplied
   // the counterpart description's content groups will  be kept up to date for
   // `type == SdpType::kAnswer`.
-  RTCError ApplyDescription_n(
-      bool local,
-      SdpType type,
-      const SessionDescription* local_desc,
-      const SessionDescription* remote_desc,
-      BundleManager& bundles,
-      const std::map<const ContentGroup*, std::vector<int>>&
-          merged_encrypted_extension_ids) RTC_RUN_ON(network_thread_);
+  RTCError ApplyDescription_n(bool local,
+                              SdpType type,
+                              const SessionDescription* local_desc,
+                              const SessionDescription* remote_desc,
+                              const TransportPlan& transport_plan)
+      RTC_RUN_ON(network_thread_);
 
   RTCError PreApplyDescription(bool local,
                                SdpType type,
                                const SessionDescription* local_desc,
                                const SessionDescription* remote_desc,
-                               std::map<const ContentGroup*, std::vector<int>>&
-                                   merged_encrypted_extension_ids)
+                               flat_map<const ContentGroup*, std::vector<int>>&
+                                   merged_encrypted_extension_ids,
+                               TransportPlan& transport_plan)
       RTC_RUN_ON(signaling_thread_);
+
+  void CalculateTransportPlan(
+      const SessionDescription* description,
+      const flat_map<const ContentGroup*, std::vector<int>>&
+          merged_encrypted_extension_ids,
+      TransportPlan& transport_plan) RTC_RUN_ON(signaling_thread_);
 
   RTCError ValidateAndMaybeUpdateBundleGroups(
       bool local,
@@ -349,14 +352,11 @@ class JsepTransportController final : public PayloadTypeSuggester {
       const SessionDescription* remote_desc) RTC_RUN_ON(signaling_thread_);
   RTCError ValidateContent(const ContentInfo& content_info);
 
-  void HandleRejectedContent(const ContentInfo& content_info,
-                             BundleManager& bundles)
-      RTC_RUN_ON(network_thread_);
-  bool HandleBundledContent(const ContentInfo& content_info,
-                            const ContentGroup& bundle_group)
-      RTC_RUN_ON(network_thread_);
+  void UpdateBundlesForRejection(const ContentInfo& content_info,
+                                 std::vector<std::string>& transports_to_remove)
+      RTC_RUN_ON(signaling_thread_);
 
-  std::map<const ContentGroup*, std::vector<int>>
+  flat_map<const ContentGroup*, std::vector<int>>
   MergeEncryptedHeaderExtensionIdsForBundles(
       const SessionDescription* description) RTC_RUN_ON(signaling_thread_);
   std::vector<int> GetEncryptedHeaderExtensionIds(
