@@ -223,7 +223,7 @@ TEST(ThreadTest, CountBlockingCalls) {
   RTC_LOG_THREAD_BLOCK_COUNT();
 #if RTC_DCHECK_IS_ON
   Thread::ScopedCountBlockingCalls blocked_calls(
-      [&](uint32_t actual_block, uint32_t could_block) {
+      [&](uint32_t actual_block, uint32_t could_block, int64_t duration_us) {
         EXPECT_EQ(1u, actual_block);
         EXPECT_EQ(1u, could_block);
       });
@@ -262,7 +262,7 @@ TEST(ThreadTest, CountBlockingCallsOneCallback) {
   bool was_called_back = false;
   {
     Thread::ScopedCountBlockingCalls blocked_calls(
-        [&](uint32_t actual_block, uint32_t could_block) {
+        [&](uint32_t actual_block, uint32_t could_block, int64_t duration_us) {
           was_called_back = true;
         });
     current.BlockingCall([]() {});
@@ -275,10 +275,9 @@ TEST(ThreadTest, CountBlockingCallsSkipCallback) {
   bool was_called_back = false;
   {
     Thread::ScopedCountBlockingCalls blocked_calls(
-        [&](uint32_t actual_block, uint32_t could_block) {
+        [&](uint32_t actual_block, uint32_t could_block, int64_t duration_us) {
           was_called_back = true;
         });
-    // Changed `blocked_calls` to not issue the callback if there are 1 or
     // fewer blocking calls (i.e. we set the minimum required number to 2).
     blocked_calls.set_minimum_call_count_for_callback(2);
     current.BlockingCall([]() {});
