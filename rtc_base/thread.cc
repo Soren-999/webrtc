@@ -299,17 +299,19 @@ Thread::ScopedDisallowBlockingCalls::~ScopedDisallowBlockingCalls() {
 }
 
 Thread::ScopedCountBlockingCalls::ScopedCountBlockingCalls(
-    absl::AnyInvocable<void(uint32_t, uint32_t) &&> callback)
+    absl::AnyInvocable<void(uint32_t, uint32_t, int64_t) &&> callback)
     : thread_(Thread::Current()),
       base_blocking_call_count_(thread_ ? thread_->GetBlockingCallCount() : 0u),
       base_could_be_blocking_call_count_(
           thread_ ? thread_->GetCouldBeBlockingCallCount() : 0u),
-      result_callback_(std::move(callback)) {}
+      result_callback_(std::move(callback)),
+      start_time_us_(TimeMicros()) {}
 
 Thread::ScopedCountBlockingCalls::~ScopedCountBlockingCalls() {
   if (GetTotalBlockedCallCount() >= min_blocking_calls_for_callback_) {
+    int64_t duration_us = TimeMicros() - start_time_us_;
     std::move(result_callback_)(GetBlockingCallCount(),
-                                GetCouldBeBlockingCallCount());
+                                GetCouldBeBlockingCallCount(), duration_us);
   }
 }
 
