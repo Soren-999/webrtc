@@ -366,7 +366,7 @@ TEST_P(TaskQueueTest, PostTwoWithSharedUnprotectedState) {
   EXPECT_TRUE(done.Wait(TimeDelta::Seconds(1)));
 }
 
-#if defined(WEBRTC_WIN)
+#if !defined(WEBRTC_CHROMIUM_BUILD) && defined(WEBRTC_WIN)
 void CALLBACK ApcProc(ULONG_PTR data) {
   reinterpret_cast<Event*>(data)->Set();
 }
@@ -389,7 +389,7 @@ TEST(TaskQueueTest, QueueUserAPC) {
   EXPECT_TRUE(done.Wait(TimeDelta::Seconds(1)));
 }
 
-#endif  // defined(WEBRTC_WIN)
+#endif  // !defined(WEBRTC_CHROMIUM_BUILD) && defined(WEBRTC_WIN)
 
 #ifdef BUILD_EXPERIMENTAL_TASK_QUEUE_COROUTINE_TESTS
 
