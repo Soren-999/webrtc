@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2460009_b16fb46a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T21:41:57Z",
+      "side": 1,
+      "message": "Thanks! This seems to indicate that:\n- MinGW is a set of headers / SDK\n- You\u0027ll ensure that the WebRTC build continues to build with that, and upstream changes as needed as part of your Tor effort\n\nThis makes me happy. Approved.\n(You need a second +1)",
+      "parentUuid": "fbf319e4_f0a0a007",
+      "revId": "3f4cf5f98b96842feeb91010494cd6a5ddfb49d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c0d7dfa_fe9c270c",
         "filename": "rtc_base/platform_thread_types.cc",
         "patchSetId": 1
