@@ -1026,6 +1026,7 @@ class RTCStatsReportVerifier {
     verifier.TestAttributeIsIDReference(transport.remote_certificate_id,
                                         RTCCertificateStats::kType);
     verifier.TestAttributeIsDefined(transport.tls_version);
+    verifier.TestAttributeIsPositive<uint32_t>(transport.tls_group_identifier);
     verifier.TestAttributeIsDefined(transport.dtls_cipher);
     verifier.TestAttributeIsDefined(transport.dtls_role);
     verifier.TestAttributeIsDefined(transport.srtp_cipher);

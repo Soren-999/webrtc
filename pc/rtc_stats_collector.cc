@@ -2086,6 +2086,10 @@ void RTCStatsCollector::ProduceTransportStats_n(
         snprintf(bytes, sizeof(bytes), "%04X", channel_stats.ssl_version_bytes);
         channel_transport_stats->tls_version = bytes;
       }
+      if (channel_stats.tls_group_id) {
+        channel_transport_stats->tls_group_identifier =
+            *channel_stats.tls_group_id;
+      }
 
       if (channel_stats.dtls_role) {
         channel_transport_stats->dtls_role =
