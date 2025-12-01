@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d52912c_24439fce",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-01T12:06:47Z",
+      "side": 1,
+      "message": "Yes - removed the comment",
+      "parentUuid": "5626efc8_07a7d4e6",
+      "revId": "572b5fa46113ab58f8c3cc0c9ff1ee5bc55adc84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1c40eb8_ac2796f1",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "572b5fa46113ab58f8c3cc0c9ff1ee5bc55adc84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffd7f2f_84977f46",
+        "filename": "pc/dtls_transport.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-01T12:06:47Z",
+      "side": 1,
+      "message": "Yes, agree. I\u0027ll include it in an upcoming change.",
+      "parentUuid": "d1c40eb8_ac2796f1",
       "revId": "572b5fa46113ab58f8c3cc0c9ff1ee5bc55adc84",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
