@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "773a748f_56c32a95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-01T08:16:19Z",
+      "side": 1,
+      "message": "overall I think this needs some more work. here\u0027s some more feedback, but I haven\u0027t examined all the changes.",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71cca6fb_04097d3d",
@@ -215,6 +232,143 @@
       "writtenOn": "2025-11-28T16:38:23Z",
       "side": 1,
       "message": "nice to see this - gives confidence",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d014b2_c5149b06",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-01T08:16:19Z",
+      "side": 1,
+      "message": "liberal usage of RTC_CHECK doesn\u0027t feel good - is this moved code or new?",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e459268d_c2f358cf",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-01T08:16:19Z",
+      "side": 1,
+      "message": "this pattern is repeated several times which makes the code hard to read:\n\nif (local) {\n} else {\n}",
+      "fixSuggestions": [
+        {
+          "fixId": "26706c91_8db8dd89",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1055,
+                "startChar": 0,
+                "endLine": 1060,
+                "endChar": 0
+              },
+              "replacement": "    PayloadTypeRegistry\u0026 registry \u003d local ? recorder-\u003elocal_payload_types()\n                                          : recorder-\u003eremote_payload_types();\n    registry.DisallowRedefinition();\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1062,
+                "startChar": 0,
+                "endLine": 1067,
+                "endChar": 0
+              },
+              "replacement": "      error \u003d registry.AddMapping(codec.id, codec);\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1071,
+                "startChar": 0,
+                "endLine": 1076,
+                "endChar": 0
+              },
+              "replacement": "    registry.ReallowRedefinition();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4d4810_a9a54663",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-01T08:16:19Z",
+      "side": 1,
+      "message": "This break seems strange. The return just a few lines below after the call to ReallowRedefinition() seems to be there only because of this break.\n\nMust ReallowRedefinition() be called before returning? If not, I suggest:\n* Have `return error;` here\n* Remove the return statement below.\n* Move the RTCError variable into this loop.",
+      "fixSuggestions": [
+        {
+          "fixId": "5981f112_4bd664b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1060,
+                "startChar": 0,
+                "endLine": 1061,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1062,
+                "startChar": 0,
+                "endLine": 1062,
+                "endChar": 0
+              },
+              "replacement": "      RTCError error;\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1068,
+                "startChar": 0,
+                "endLine": 1069,
+                "endChar": 0
+              },
+              "replacement": "        return error;\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 1076,
+                "startChar": 0,
+                "endLine": 1079,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
