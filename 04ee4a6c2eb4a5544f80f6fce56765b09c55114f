@@ -16,6 +16,138 @@
       "message": "Please?",
       "revId": "04ee4a6c2eb4a5544f80f6fce56765b09c55114f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4f6484_914bfd05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T12:40:48Z",
+      "side": 1,
+      "message": "Actually this is a test that REMB continues to be functional. What happens if that\u0027s not supported?",
+      "revId": "04ee4a6c2eb4a5544f80f6fce56765b09c55114f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c9816c_4df3b15f",
+        "filename": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T12:40:48Z",
+      "side": 1,
+      "message": "nit: falls back",
+      "fixSuggestions": [
+        {
+          "fixId": "06c1b01e_d6221977",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "// estimation falls back to rely on RTCP REMB.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04ee4a6c2eb4a5544f80f6fce56765b09c55114f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4127aab_c72dccea",
+        "filename": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T12:40:48Z",
+      "side": 1,
+      "message": "what would happen here if you also removed support for REMB?",
+      "fixSuggestions": [
+        {
+          "fixId": "1cf1b331_f2ba129d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 98,
+                "endChar": 0
+              },
+              "replacement": "          // Dont offer ack type \"transport-cc\" or \"remb\".\n"
+            },
+            {
+              "path": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "            codec.feedback_params.Remove(FeedbackParam(kRtcpFbParamRemb));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04ee4a6c2eb4a5544f80f6fce56765b09c55114f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2d6a59_a615637f",
+        "filename": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T12:40:48Z",
+      "side": 1,
+      "message": "Suggest naming it CallerWithRembAdaptsToLinkCapacity600KbpsRtt100ms.\n\nIt would be tempting to suggest making this a TEST_P with the type of congestion control as a parameter (all but one disabled).\n\nI also wonder if there\u0027s a basic CC somewhere that solely depends on the loss count reported in RR blocks - no idea what the performance of such a CC would be if it existed.",
+      "fixSuggestions": [
+        {
+          "fixId": "9b64e9c4_56337c56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "TEST(ReceiveSideBweTest, CallerWithRembAdaptsToLinkCapacity600KbpsRtt100ms) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "04ee4a6c2eb4a5544f80f6fce56765b09c55114f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
