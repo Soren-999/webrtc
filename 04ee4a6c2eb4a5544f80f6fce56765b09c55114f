@@ -151,6 +151,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff0bdab_ff88d7ae",
+        "filename": "test/peer_scenario/bwe_integration_tests/receive_side_bwe_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T21:43:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d29dc0dc_cbe4bc06",
+      "revId": "04ee4a6c2eb4a5544f80f6fce56765b09c55114f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b2d6a59_a615637f",
