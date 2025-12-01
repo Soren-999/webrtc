@@ -88,6 +88,24 @@
       "parentUuid": "f9a93e18_71e283dd",
       "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb5aa9b_f148f96e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-12-01T15:41:18Z",
+      "side": 1,
+      "message": "Returning to this one after a while.\n\nThe actual `GenerateKeyFrame()` is  `WebRtcVideoSendChannel::WebRtcVideoSendStream::GenerateKeyFrame()` [1], which is called by:\n\n* `WebRtcVideoSendChannel::WebRtcVideoSendStream::SetRtpParameters()` [2], which goes through a couple of layers up to `RtpSenderBase::SetParameters()` [3], override of `RTCRtpSenderInterface::SetParameters()` [4].\n\nand\n\n* `WebRtcVideoSendChannel::GenerateSendKeyFrame()` [5], via `VideoRtpSender::GenerateKeyFrame()` [6], override of `RtpSender::GenerateKeyFrame()` [7]\n\nSo the two paths already exist and can already diverge. The only difference is that one is exposed up to RtpSenderInterface and the other one to RtpSender.\n\nSince the `generateKeyFrame()` we want to expose on the Web is precisely a thin layer over `RtpSender::GenerateKeyFrame()`, we should expose it in interface for easier implementation. Having to call `GetParametersInternal()` and `SetParameters()` in this case looks more complicated than just directly calling `GenerateKeyFrame()` without any extra benefits (unlike when you want to generate the key frame in the Web via setParameters where the extra complexity does have benefits).\n\n\n\n[1] https://crsrc.org/c/third_party/webrtc/media/engine/webrtc_video_engine.cc;l\u003d2729;drc\u003d237fe08c736982cdd1ab753ddc30ab92d0895f91;bpv\u003d1;bpt\u003d1\n\n[2] https://crsrc.org/c/third_party/webrtc/media/engine/webrtc_video_engine.cc;l\u003d2107;drc\u003d237fe08c736982cdd1ab753ddc30ab92d0895f91\n\n[3] https://crsrc.org/c/third_party/webrtc/pc/rtp_sender.cc;l\u003d382;drc\u003d237fe08c736982cdd1ab753ddc30ab92d0895f91    \n\n[4] https://crsrc.org/c/third_party/webrtc/api/rtp_sender_interface.h;drc\u003d237fe08c736982cdd1ab753ddc30ab92d0895f91;bpv\u003d1;bpt\u003d1;l\u003d97\n\n[5] https://crsrc.org/c/third_party/webrtc/media/engine/webrtc_video_engine.cc;l\u003d2740?q\u003dWebRtcVideoSendChannel::GenerateSendKeyFrame\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\n[6] https://crsrc.org/c/third_party/webrtc/pc/rtp_sender.cc;l\u003d877?q\u003dVideoRtpSender::GenerateKeyFrame\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\n[7] https://crsrc.org/c/third_party/webrtc/pc/rtp_sender.h;l\u003d299;drc\u003d237fe08c736982cdd1ab753ddc30ab92d0895f91;bpv\u003d1;bpt\u003d1?q\u003dRtpSender::GenerateKeyFrame\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "afae4b42_43e5fe1a",
+      "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
