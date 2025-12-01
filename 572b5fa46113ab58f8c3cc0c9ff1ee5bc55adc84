@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3fc24b_0608a01c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T09:33:19Z",
+      "side": 1,
+      "message": "I think this is an improvement.\n(DtlsTransportInternal used to be cricket::DtlsTransport, the current DtlsTransport was added to give Javascript access to the information in it.)",
+      "revId": "572b5fa46113ab58f8c3cc0c9ff1ee5bc55adc84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5626efc8_07a7d4e6",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T09:33:19Z",
+      "side": 1,
+      "message": "I think the comment is wrong.... and the commented-out check can\u0027t be commented back in; what happens here if Javascript holds references?\n\nGiven that this is basically an inter-thread info-buffer now, it doesn\u0027t matter too much where it\u0027s released, I think.\n\n(There\u0027s one in chrome: third_party/blink/renderer/modules/peerconnection/rtc_dtls_transport.h)",
+      "fixSuggestions": [
+        {
+          "fixId": "4013a5b7_cd5fa6bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_transport.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  // The destructor can be called on any thread, as the DtlsTransport object\n  // is reference counted and references can be held by various components,\n  // including JavaScript in Blink.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "572b5fa46113ab58f8c3cc0c9ff1ee5bc55adc84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c40eb8_ac2796f1",
+        "filename": "pc/dtls_transport.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T09:33:19Z",
+      "side": 1,
+      "message": "Larger question ... since DtlsTransportInterface is a RefCountedObject, should we add a TODO to hide the constructors and add a static Create method that returns a scoped_refptr\u003cDtlsTransportInterface\u003e?\n\nToday I feel like we have code that assumes it\u0027s an owned object and code that assumes it\u0027s a ref-counted object, and we should only have one of these assumptions.",
+      "fixSuggestions": [
+        {
+          "fixId": "dea7f6e3_3bf16948",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_transport.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(bugs.webrtc.org/15429): Hide constructors and add a static Create\n  // method that returns a scoped_refptr\u003cDtlsTransportInterface\u003e.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "572b5fa46113ab58f8c3cc0c9ff1ee5bc55adc84",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
