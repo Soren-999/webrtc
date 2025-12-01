@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8da290_bf11c2c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-01T08:58:42Z",
+      "side": 1,
+      "message": "This moves the explicit knowledge of the jump to the network thread from SdpOfferAnswer to PeerConnection. I think that\u0027s a Good Thing - the PC by its nature has to know about the threads - the SdpOfferAnswer doesn\u0027t have a real structural reason to know about it, being jump-conscious is the only reason to expose it there.",
+      "revId": "61d0aea8e1e1e0eb53b1d11fea66718d17f9b926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
