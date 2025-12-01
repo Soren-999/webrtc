@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbf319e4_f0a0a007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4458208
+      },
+      "writtenOn": "2025-12-01T15:42:35Z",
+      "side": 1,
+      "message": "Sorry for the slow reply on this.\n\n\u003e This should be OK if all the systems those includes are targeting use case-insensitive file systems. Are they?\n\nWhen building with clang-cl and the official Windows SDK targeting windows, the frontend makes the compilation case insensitive.  When building with clang and the MinGW SDK, the includes are case sensitive, and are all in lowercase.  We\u0027ve successfully made this change across multiple projects (including all of firefox and several third party libraries).\n\n\u003e What\u0027s a MinGW compiler, and how do you plan to keep the compliance with its requirements up to date, given that the project\u0027s bots don\u0027t run that compiler?\n\nmingw-w64 is a free-as-in-speech set of headers for compiling for Windows, as opposed to the Microsoft SDK which is not.  It is used by some projects for cross-compiling for Windows.  \n\nTor Browser builds reproducibly using the MinGW headers so that anyone can reproduce the build without needing to agree to Microsoft terms.  Recently it  started enabling WebRTC (for a long time it was disabled due to proxy leak concerns), and applies local patches to fix these sort of build breaks.  Upstreaming these patches reduces the work done downstream to maintain, apply, and rebase them.\n\nWhile Firefox does not build reproducibly (at least not in a way that anyone on the internet can realistically do so) - it _does_ maintain a MinGW CI build to aid Tor Browser downstream, catching MinGW build breaks as they occur.  I am a Mozilla developer by day, and Tor Browser volunteer by night - I\u0027m working to get the WebRTC build working with as few local patches as necessary.  If WebRTC makes a change that breaks the MinGW build, I - or someone from Tor Browser - will show up with a patch.",
+      "parentUuid": "f2774db4_4f668695",
+      "revId": "3f4cf5f98b96842feeb91010494cd6a5ddfb49d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c0d7dfa_fe9c270c",
         "filename": "rtc_base/platform_thread_types.cc",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-11-08T02:40:42Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"impelmented\" is a possible misspelling of \"implemented\".\n\nTo bypass Spellchecke...\n\n\"impelmented\" is a possible misspelling of \"implemented\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "3f4cf5f98b96842feeb91010494cd6a5ddfb49d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705c1e46_39f9e334",
+        "filename": "rtc_base/platform_thread_types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 4458208
+      },
+      "writtenOn": "2025-12-01T15:42:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c0d7dfa_fe9c270c",
       "range": {
         "startLine": 103,
         "startChar": 17,
