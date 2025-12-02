@@ -46,15 +46,17 @@
 #if RTC_DCHECK_IS_ON
 // Counts how many `Thread::BlockingCall` are made from within a scope and logs
 // the number of blocking calls at the end of the scope.
-#define RTC_LOG_THREAD_BLOCK_COUNT()                                        \
-  webrtc::Thread::ScopedCountBlockingCalls blocked_call_count_printer(      \
-      [func = __func__](uint32_t actual_block, uint32_t could_block) {      \
-        auto total = actual_block + could_block;                            \
-        if (total) {                                                        \
-          RTC_LOG(LS_WARNING) << "Blocking " << func << ": total=" << total \
-                              << " (actual=" << actual_block                \
-                              << ", could=" << could_block << ")";          \
-        }                                                                   \
+#define RTC_LOG_THREAD_BLOCK_COUNT()                                      \
+  webrtc::Thread::ScopedCountBlockingCalls blocked_call_count_printer(    \
+      [func = __func__](uint32_t actual_block, uint32_t could_block,      \
+                        int64_t duration_us) {                            \
+        auto total = actual_block + could_block;                          \
+        if (total) {                                                      \
+          RTC_LOG(LS_WARNING)                                             \
+              << "Blocking " << func << ": total=" << total               \
+              << " (actual=" << actual_block << ", could=" << could_block \
+              << ", duration=" << duration_us << "us)";                   \
+        }                                                                 \
       })
 
 // Adds an RTC_DCHECK_LE that checks that the number of blocking calls are
@@ -223,7 +225,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   class ScopedCountBlockingCalls {
    public:
     ScopedCountBlockingCalls(
-        absl::AnyInvocable<void(uint32_t, uint32_t) &&> callback);
+        absl::AnyInvocable<void(uint32_t, uint32_t, int64_t) &&> callback);
     ScopedCountBlockingCalls(const ScopedCountBlockingCalls&) = delete;
     ScopedCountBlockingCalls& operator=(const ScopedCountBlockingCalls&) =
         delete;
@@ -246,7 +248,8 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
     // tame log spam.
     // By default we always issue the callback, regardless of callback count.
     uint32_t min_blocking_calls_for_callback_ = 0;
-    absl::AnyInvocable<void(uint32_t, uint32_t) &&> result_callback_;
+    absl::AnyInvocable<void(uint32_t, uint32_t, int64_t) &&> result_callback_;
+    int64_t start_time_us_ = 0;
   };
 
   uint32_t GetBlockingCallCount() const;
