@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b98181_7b8c3eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T09:17:18Z",
+      "side": 1,
+      "message": "lgtm without the official +1 since I want to wait for everything to turn green. Will ping back when I know more",
+      "revId": "015034820afd64959597a5c40ef6a0055a63f71f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
