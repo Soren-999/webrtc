@@ -269,6 +269,7 @@ BasicPortAllocatorSession::BasicPortAllocatorSession(
   TRACE_EVENT0("webrtc",
                "BasicPortAllocatorSession::BasicPortAllocatorSession");
   allocator_->network_manager()->SubscribeNetworksChanged(
+      this,
       SafeInvocable(network_safety_.flag(), [this] { OnNetworksChanged(); }));
   allocator_->network_manager()->StartUpdating();
 }
@@ -278,6 +279,7 @@ BasicPortAllocatorSession::~BasicPortAllocatorSession() {
                "BasicPortAllocatorSession::~BasicPortAllocatorSession");
   RTC_DCHECK_RUN_ON(network_thread_);
   allocator_->network_manager()->StopUpdating();
+  allocator_->network_manager()->UnsubscribeNetworksChanged(this);
 
   for (uint32_t i = 0; i < sequences_.size(); ++i) {
     // AllocationSequence should clear it's map entry for turn ports before
