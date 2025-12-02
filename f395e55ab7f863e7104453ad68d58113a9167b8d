@@ -72,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd202d22_ef30261d",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-12-02T09:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab98959f_b40c2942",
+      "revId": "f395e55ab7f863e7104453ad68d58113a9167b8d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a3346483_987d793e",
         "filename": "g3doc/style-guide.md",
         "patchSetId": 1
