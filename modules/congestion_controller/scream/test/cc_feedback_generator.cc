@@ -148,7 +148,6 @@ CcFeedbackGenerator::MaybeSendFeedback(Timestamp time) {
       smoothed_rtt_ = rtt;
     }
     smoothed_rtt_ = (smoothed_rtt_ * 7 + rtt) / 8;  // RFC 6298, alpha = 1/8
-    feedback.smoothed_rtt = smoothed_rtt_;
     feedback.packet_feedbacks.push_back(packet_result);
   }
   if (feedback.packet_feedbacks.empty()) {

@@ -60,7 +60,6 @@ TEST(GoogCcScreamNetworkControllerTest, CreateWithScreamAfterCe) {
   // Send a feedback with ECN CE.
   TransportPacketsFeedback feedback;
   feedback.feedback_time = env.clock().CurrentTime();
-  feedback.smoothed_rtt = TimeDelta::Millis(10);
   PacketResult packet_result;
   packet_result.sent_packet.send_time = env.clock().CurrentTime();
   packet_result.sent_packet.sequence_number = 1;
@@ -84,7 +83,6 @@ TEST(GoogCcScreamNetworkControllerTest, CreateWithGoogCcWithEct1) {
   // Send a feedback with ECN CE.
   TransportPacketsFeedback feedback;
   feedback.feedback_time = env.clock().CurrentTime();
-  feedback.smoothed_rtt = TimeDelta::Millis(10);
   PacketResult packet_result;
   packet_result.sent_packet.send_time = env.clock().CurrentTime();
   packet_result.sent_packet.sequence_number = 1;
