@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7297e3e7_ad8965cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T09:39:44Z",
+      "side": 1,
+      "message": "This CL is rebased and improved. To be landed shortly after its parent (once we\u0027re sure the parent doesn\u0027t break much).",
+      "revId": "48a95f5d64e255e33d4812bbbf74ce8e3c14d0b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -106,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4e2eaf_873edea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T09:39:44Z",
+      "side": 1,
+      "message": "Ah - that warning line exists because I don\u0027t understand the point of it. I should remove the log. It\u0027s where you add a video RED codec but don\u0027t tell what you\u0027re going to encapsulate in it; in other places I\u0027ve just skipped over this, but seems I left this message undeleted.\n\nIt doesn\u0027t cause an error return. I\u0027ll make a CL to silence it.",
+      "parentUuid": "76f26be3_7fddc377",
+      "revId": "3ce3d14189669070663ef24c71942a2b2312f657",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be827ad0_f1f2c0ea",
@@ -137,6 +155,24 @@
           ]
         }
       ],
+      "revId": "3ce3d14189669070663ef24c71942a2b2312f657",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9786fb5e_34f95ccb",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T09:39:44Z",
+      "side": 1,
+      "message": "It\u0027s gone. (Removed in separate CL)",
+      "parentUuid": "be827ad0_f1f2c0ea",
       "revId": "3ce3d14189669070663ef24c71942a2b2312f657",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
