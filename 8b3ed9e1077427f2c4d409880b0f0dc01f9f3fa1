@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9797e4_3fa5487f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T11:45:00Z",
+      "side": 1,
+      "message": "Adding promise, but I don\u0027t like the AI suggestion for the second open comment.",
+      "revId": "8b3ed9e1077427f2c4d409880b0f0dc01f9f3fa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

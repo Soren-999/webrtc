@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9604e1_002d8bf8",
+        "filename": "call/payload_type.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T11:45:00Z",
+      "side": 1,
+      "message": "There are a couple of hundred occurences of \"ForTesting\" outside of tests, so the antipattern has patterned .... TODO added with promise.",
+      "parentUuid": "466e71fb_d8af89d2",
+      "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e156d85_bb4e8994",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-12-02T11:26:17Z",
       "side": 1,
       "message": "is the transport controller the right place to store `bundles_`? Seems like the transports and the controller are so tied to the network thread that tying the bundle logic to it just complicates things even more and likely contributes to threading problems.",
+      "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cb6124_87477e86",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T11:45:00Z",
+      "side": 1,
+      "message": "I want to change this to a pattern where the SdpOfferAnswerHandler computes the bundles and pushes the result down to the transport controller - the transport controller needs to know the mapping between mids and transports (I think), but should have no need to re-parse and re-verify the bundle description. But not in this CL.",
+      "parentUuid": "8e156d85_bb4e8994",
       "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
