@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71427476_fb45f5fe",
+        "filename": "call/payload_type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "This will be deleted in the removal CL; its purpose is to give clearer error messages if the assumption that the two pickers are identical is broken.",
+      "parentUuid": "71cca6fb_04097d3d",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd10ac79_afa5b320",
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc7d9a15_a0feeb17",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "Rearranging, the old code was obviously strange - it recorded payload types from the first media section in the bundle only. It is better structure to hoist the recording of payload types (which should rarely, if ever, fail) to before the \"continue\" statement that separates stuff we should do for every media section from stuff we should do only for the bundle leader.\n\nEdit: this rearranging provoked errors, so will revisit in next upload - want to get the other changes and comments out of the way.",
+      "parentUuid": "dd10ac79_afa5b320",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52bf4456_04c6f6e5",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 4
@@ -83,6 +119,24 @@
       "writtenOn": "2025-11-28T16:38:23Z",
       "side": 1,
       "message": "why are these CHECK and not DCHECK? wouldn\u0027t this be programmer error rather than injection of unprocessed external data?",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3030df_79b5a3a9",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "These are the statements that will be deleted in the subsequent CL, part of the strategy to verify that it\u0027s a work-a-like replacement.\nIf they disagree, that\u0027s a logic error that needs addressing; using DCHECK would prevent us from finding errors that only occur in production.",
+      "parentUuid": "52bf4456_04c6f6e5",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -122,6 +176,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b095ed_2489a6cc",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "Not code that will live long, but combining is easy. Done.",
+      "parentUuid": "33a3e84e_9a8f8388",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c3c4ccb_0b25e647",
@@ -153,6 +225,24 @@
           ]
         }
       ],
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1bc0bc_99a60f85",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c3c4ccb_0b25e647",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -204,6 +294,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4647bcc7_61af08dd",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "Same comment about detecting mismatches in production.",
+      "parentUuid": "05717650_f18631ad",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d78c468e_eca0fc5d",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 4
@@ -215,6 +323,24 @@
       "writtenOn": "2025-11-28T16:38:23Z",
       "side": 1,
       "message": "and here",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b90e92_4a8eb044",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "Same comment.",
+      "parentUuid": "d78c468e_eca0fc5d",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -249,6 +375,24 @@
       "writtenOn": "2025-12-01T08:16:19Z",
       "side": 1,
       "message": "liberal usage of RTC_CHECK doesn\u0027t feel good - is this moved code or new?",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c408bb2_760e459c",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "Actually this can be a reference. Check deleted.",
+      "parentUuid": "86d014b2_c5149b06",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -304,6 +448,24 @@
           ]
         }
       ],
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33172e8_7ffc726f",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "Rethought and fixed.",
+      "parentUuid": "e459268d_c2f358cf",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -369,6 +531,24 @@
           ]
         }
       ],
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2deef2_2efd0bd2",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T08:04:45Z",
+      "side": 1,
+      "message": "The DisallowRedefinition / ReallowRedefinition must occur in pairs, yes.\nThe larger context is that a single BUNDLE has to be consistent in its payload types, but because we have to allow redefinition of payload types in a case involving PR-answer and Answer coming from different endpoints, we can\u0027t ban redefinitions in general. So instead, we disallow them per bundle. It didn\u0027t seem worthwhile creating a ScopedRedefinitonAllowed pattern for this single usage.",
+      "parentUuid": "2a4d4810_a9a54663",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
