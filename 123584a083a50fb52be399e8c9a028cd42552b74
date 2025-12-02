@@ -142,6 +142,23 @@
       "parentUuid": "23093984_2fa71c12",
       "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "913405f0_ccc48d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-12-02T08:30:32Z",
+      "side": 1,
+      "message": "hbos@: can you stamp? For some reason I now need two +1s",
+      "revId": "123584a083a50fb52be399e8c9a028cd42552b74",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
