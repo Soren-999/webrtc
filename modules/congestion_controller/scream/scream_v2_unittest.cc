@@ -33,14 +33,12 @@ using ::testing::TestWithParam;
 constexpr DataSize kPacketSize = DataSize::Bytes(1000);
 
 TransportPacketsFeedback CreateFeedback(Timestamp feedback_time,
-                                        TimeDelta smoothed_rtt,
                                         int number_of_ect1_packets,
                                         int number_of_packets_in_flight) {
   int sequence_number = 0;
   TransportPacketsFeedback feedback;
   feedback.feedback_time = feedback_time;
-  feedback.smoothed_rtt = smoothed_rtt;
-  Timestamp send_time = feedback_time - smoothed_rtt;
+  Timestamp send_time = feedback_time - TimeDelta::Millis(10);
 
   feedback.data_in_flight = kPacketSize * number_of_packets_in_flight;
 
@@ -117,15 +115,12 @@ TEST(ScreamV2Test, ReferenceWindowIncreaseLessPerStepOnLowRtt) {
   ScreamV2 scream_2(env);
 
   TransportPacketsFeedback feedback =
-      CreateFeedback(clock.CurrentTime(), /*smoothed_rtt=*/
-                     TimeDelta::Millis(10),
-                     /*number_of_ect1_packets=*/20,
+      CreateFeedback(clock.CurrentTime(), /*number_of_ect1_packets=*/20,
                      /*number_of_packets_in_flight=*/20);
 
+  // TODO(perkj): Feed some packets to the delay based controller to get an RTT.
   TransportPacketsFeedback high_rtt_feedback = feedback;
-  high_rtt_feedback.smoothed_rtt = TimeDelta::Millis(100);
   TransportPacketsFeedback low_rtt_feedback = feedback;
-  low_rtt_feedback.smoothed_rtt = TimeDelta::Millis(1);
 
   scream_1.OnTransportPacketsFeedback(high_rtt_feedback);
   scream_2.OnTransportPacketsFeedback(low_rtt_feedback);
@@ -140,9 +135,7 @@ TEST(ScreamV2Test, ReferenceWindowIncreaseLessPerStepIfCeDetected) {
   ScreamV2 scream_2(env);
 
   TransportPacketsFeedback feedback =
-      CreateFeedback(clock.CurrentTime(), /*smoothed_rtt=*/
-                     TimeDelta::Millis(10),
-                     /*number_of_ect1_packets=*/20,
+      CreateFeedback(clock.CurrentTime(), /*number_of_ect1_packets=*/20,
                      /*number_of_packets_in_flight=*/20);
 
   TransportPacketsFeedback ce_detected_feedback = feedback;
@@ -163,9 +156,7 @@ TEST(ScreamV2Test, ReferenceWindowIncreaseToDataInflight) {
   TimeDelta feedback_interval = TimeDelta::Millis(25);
 
   TransportPacketsFeedback feedback =
-      CreateFeedback(clock.CurrentTime(), /*smoothed_rtt=*/
-                     TimeDelta::Millis(10),
-                     /*number_of_ect1_packets=*/20,
+      CreateFeedback(clock.CurrentTime(), /*number_of_ect1_packets=*/20,
                      /*number_of_packets_in_flight=*/10);
 
   while (clock.CurrentTime() < start_time + TimeDelta::Seconds(2)) {
@@ -189,9 +180,7 @@ TEST(ScreamV2Test, CalculatesL4sAlpha) {
   TimeDelta feedback_interval = TimeDelta::Millis(25);
 
   TransportPacketsFeedback feedback =
-      CreateFeedback(clock.CurrentTime(), /*smoothed_rtt=*/
-                     TimeDelta::Millis(10),
-                     /*number_of_ect1_packets=*/20,
+      CreateFeedback(clock.CurrentTime(), /*number_of_ect1_packets=*/20,
                      /*number_of_packets_in_flight=*/20);
   // CE mark 20% of packets.
   for (int i = 0; i < 4; ++i) {
@@ -257,8 +246,8 @@ AdaptsToLinkCapacityResult RunAdaptToLinkCapacityTest(
         std::min(result.min_rate_after_adaption, send_rate);
     result.max_rate_after_adaption =
         std::max(result.max_rate_after_adaption, send_rate);
-    result.max_smoothed_rtt_after_adaptation = std::max(
-        result.max_smoothed_rtt_after_adaptation, feedback.smoothed_rtt);
+    result.max_smoothed_rtt_after_adaptation =
+        std::max(result.max_smoothed_rtt_after_adaptation, scream.rtt());
   }
   RTC_LOG(LS_INFO) << " rate_after_adaption " << result.data_rate
                    << " max_rate_after_adaption: "

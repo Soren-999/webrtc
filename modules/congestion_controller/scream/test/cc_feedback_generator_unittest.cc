@@ -44,7 +44,6 @@ TEST(CcFeedbackGeneratorTest, BasicFeedback) {
           /*send_rate=*/DataRate::KilobitsPerSec(500), clock);
 
   EXPECT_EQ(feedback_1.feedback_time, clock.CurrentTime());
-  EXPECT_EQ(feedback_1.smoothed_rtt, TimeDelta::Millis(58));
   EXPECT_EQ(feedback_1.data_in_flight, 3 * kPacketSize);
   for (const PacketResult& packet : feedback_1.packet_feedbacks) {
     EXPECT_EQ((packet.receive_time - packet.sent_packet.send_time),
