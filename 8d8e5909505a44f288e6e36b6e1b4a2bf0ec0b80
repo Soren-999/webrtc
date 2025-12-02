@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8eb179_e77a9d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-02T09:07:20Z",
+      "side": 1,
+      "message": "Now the JsepTransport rewrite is passing all tests too.",
+      "revId": "8d8e5909505a44f288e6e36b6e1b4a2bf0ec0b80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
