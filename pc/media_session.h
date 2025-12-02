@@ -72,9 +72,25 @@ class MediaSessionDescriptionFactory {
     is_unified_plan_ = is_unified_plan;
   }
 
+  struct OfferCreationContext {
+    std::vector<RTCErrorOr<std::vector<Codec>>> media_codecs;
+  };
+
+  // Gathers the necessary information to create an offer, which may involve
+  // blocking calls.
+  OfferCreationContext GatherOfferCreationContext(
+      const MediaSessionOptions& options,
+      const SessionDescription* current_description) const;
+
   RTCErrorOr<std::unique_ptr<SessionDescription>> CreateOfferOrError(
       const MediaSessionOptions& options,
       const SessionDescription* current_description) const;
+
+  RTCErrorOr<std::unique_ptr<SessionDescription>> CreateOfferOrError(
+      const MediaSessionOptions& options,
+      const SessionDescription* current_description,
+      const OfferCreationContext& context) const;
+
   RTCErrorOr<std::unique_ptr<SessionDescription>> CreateAnswerOrError(
       const SessionDescription* offer,
       const MediaSessionOptions& options,
@@ -116,6 +132,7 @@ class MediaSessionDescriptionFactory {
       const ContentInfo* current_content,
       const SessionDescription* current_description,
       const RtpHeaderExtensions& header_extensions,
+      const RTCErrorOr<std::vector<Codec>>& codecs,
       StreamParamsVec* current_streams,
       SessionDescription* desc,
       IceCredentialsIterator* ice_credentials) const;

@@ -341,7 +341,7 @@ absl::AnyInvocable<void() &&> RtpTransceiver::GetClearChannelNetworkTask() {
   RTC_DCHECK_RUN_ON(thread_);
 
   if (!channel_) {
-    return nullptr;
+    return [] {};  // Don't return nullptr
   }
 
   RTC_LOG_THREAD_BLOCK_COUNT();
