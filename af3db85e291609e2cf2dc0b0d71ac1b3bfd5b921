@@ -141,6 +141,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f8e95a_801c6b4f",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:26:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d3030df_79b5a3a9",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33a3e84e_9a8f8388",
@@ -310,6 +328,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9266ead_dfbdaa0c",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:26:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4647bcc7_61af08dd",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78c468e_eca0fc5d",
@@ -393,6 +429,24 @@
       "side": 1,
       "message": "Actually this can be a reference. Check deleted.",
       "parentUuid": "86d014b2_c5149b06",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdcadbf_e9339c68",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:26:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c408bb2_760e459c",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -549,6 +603,24 @@
       "side": 1,
       "message": "The DisallowRedefinition / ReallowRedefinition must occur in pairs, yes.\nThe larger context is that a single BUNDLE has to be consistent in its payload types, but because we have to allow redefinition of payload types in a case involving PR-answer and Answer coming from different endpoints, we can\u0027t ban redefinitions in general. So instead, we disallow them per bundle. It didn\u0027t seem worthwhile creating a ScopedRedefinitonAllowed pattern for this single usage.",
       "parentUuid": "2a4d4810_a9a54663",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79680935_dc5fc6db",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:26:17Z",
+      "side": 1,
+      "message": "what about the code layout. See AI suggestion.",
+      "parentUuid": "4c2deef2_2efd0bd2",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

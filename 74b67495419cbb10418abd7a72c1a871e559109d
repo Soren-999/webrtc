@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b8ea38_01836f6c",
+        "filename": "call/call.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:26:17Z",
+      "side": 1,
+      "message": "I\u0027m assuming we\u0027ll remove this too in the follow up CL?",
+      "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466e71fb_d8af89d2",
+        "filename": "call/payload_type.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:26:17Z",
+      "side": 1,
+      "message": "Can you add a comment that says that this will be removed asap? This is a bad anti pattern, sort of a last resort type of thing.",
+      "fixSuggestions": [
+        {
+          "fixId": "85a3f6a0_735cbdfe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "call/payload_type.h",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  // This is a bad anti-pattern and will be removed asap.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e156d85_bb4e8994",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:26:17Z",
+      "side": 1,
+      "message": "is the transport controller the right place to store `bundles_`? Seems like the transports and the controller are so tied to the network thread that tying the bundle logic to it just complicates things even more and likely contributes to threading problems.",
+      "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
