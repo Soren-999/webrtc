@@ -138,6 +138,9 @@ class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
                       self_->trials()) {}
 
   webrtc::PayloadTypeSuggester* PayloadTypeSuggester() override {
+    if (self_->network_thread()->IsCurrent()) {
+      return self_->transport_controller_n();
+    }
     return self_->transport_controller_s();
   }
 

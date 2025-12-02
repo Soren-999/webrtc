@@ -285,14 +285,18 @@ std::optional<SSLRole> JsepTransportController::GetDtlsRole(
 RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType(
     absl::string_view mid,
     const Codec& codec) {
-  RTC_DCHECK_RUN_ON(signaling_thread_);
-  // Because SDP processing runs on the signal thread and Call processing
-  // runs on the worker thread, we allow cross thread invocation until we
-  // can clean up the thread work.
-  return network_thread_->BlockingCall([&] {
-    RTC_DCHECK_RUN_ON(network_thread_);
-    return SuggestPayloadType_n(mid, codec);
-  });
+  if (!network_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
+    // Because SDP processing runs on the signal thread and Call processing
+    // runs on the worker thread, we allow cross thread invocation until we
+    // can clean up the thread work.
+    return network_thread_->BlockingCall([&] {
+      RTC_DCHECK_RUN_ON(network_thread_);
+      return SuggestPayloadType_n(mid, codec);
+    });
+  }
+  RTC_DCHECK_RUN_ON(network_thread_);
+  return SuggestPayloadType_n(mid, codec);
 }
 
 RTCErrorOr<PayloadType> JsepTransportController::SuggestPayloadType_n(

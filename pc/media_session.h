@@ -76,6 +76,11 @@ class MediaSessionDescriptionFactory {
     std::vector<RTCErrorOr<std::vector<Codec>>> media_codecs;
   };
 
+  static OfferCreationContext GatherOfferCreationContext(
+      const MediaSessionOptions& options,
+      const SessionDescription* current_description,
+      CodecLookupHelper* codec_lookup_helper);
+
   // Gathers the necessary information to create an offer, which may involve
   // blocking calls.
   OfferCreationContext GatherOfferCreationContext(
@@ -95,6 +100,10 @@ class MediaSessionDescriptionFactory {
       const SessionDescription* offer,
       const MediaSessionOptions& options,
       const SessionDescription* current_description) const;
+
+  CodecLookupHelper* codec_lookup_helper() const {
+    return codec_lookup_helper_;
+  }
 
  private:
   struct AudioVideoRtpHeaderExtensions {

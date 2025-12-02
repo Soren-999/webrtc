@@ -61,6 +61,7 @@ class CodecVendor {
   CodecVendor(const MediaEngineInterface* absl_nullable media_engine,
               bool rtx_enabled,
               const FieldTrialsView& trials);
+  CodecVendor(const CodecVendor& other);
 
   RTCErrorOr<std::vector<Codec>> GetNegotiatedCodecsForOffer(
       const MediaDescriptionOptions& media_description_options,
