@@ -96,10 +96,26 @@ class MediaSessionDescriptionFactory {
       const SessionDescription* current_description,
       const OfferCreationContext& context) const;
 
+  struct AnswerCreationContext {
+    std::vector<RTCErrorOr<Codecs>> media_codecs;
+  };
+
+  static AnswerCreationContext GatherAnswerCreationContext(
+      const MediaSessionOptions& options,
+      const SessionDescription* local_description,
+      const SessionDescription* offer_description,
+      CodecLookupHelper* codec_lookup_helper);
+
   RTCErrorOr<std::unique_ptr<SessionDescription>> CreateAnswerOrError(
       const SessionDescription* offer,
       const MediaSessionOptions& options,
       const SessionDescription* current_description) const;
+
+  RTCErrorOr<std::unique_ptr<SessionDescription>> CreateAnswerOrError(
+      const SessionDescription* offer,
+      const MediaSessionOptions& options,
+      const SessionDescription* current_description,
+      const AnswerCreationContext& context) const;
 
   CodecLookupHelper* codec_lookup_helper() const {
     return codec_lookup_helper_;
@@ -172,6 +188,7 @@ class MediaSessionDescriptionFactory {
       const SessionDescription* current_description,
       const TransportInfo* bundle_transport,
       const RtpHeaderExtensions& header_extensions,
+      const RTCErrorOr<std::vector<Codec>>& codecs,
       StreamParamsVec* current_streams,
       SessionDescription* answer,
       bool include_ccfb_in_answer,
