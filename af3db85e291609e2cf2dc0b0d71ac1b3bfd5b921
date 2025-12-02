@@ -106,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b2cac1_ffac87fb",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:48:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fc7d9a15_a0feeb17",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52bf4456_04c6f6e5",
@@ -639,6 +657,24 @@
       "side": 1,
       "message": "The AI suggestion returns without executing ReallowRedefinition, so it would break the logic. Since we have to preserve the error until after ReallowRedefinition, it can\u0027t be inside the scope.\n\nThe alternative is to have ReallowRedefinition twice - once at exit, once at the premature return. I don\u0027t think that\u0027s an improvement.",
       "parentUuid": "79680935_dc5fc6db",
+      "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc5eb08_7ef928d0",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:48:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fbfdd8bb_70388084",
       "revId": "af3db85e291609e2cf2dc0b0d71ac1b3bfd5b921",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

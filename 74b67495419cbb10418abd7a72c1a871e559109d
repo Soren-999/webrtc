@@ -104,6 +104,24 @@
       "parentUuid": "8e156d85_bb4e8994",
       "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acee26a_228c297d",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-02T11:48:49Z",
+      "side": 1,
+      "message": "sounds good - if we could move to a model where we rather \"inform\" the controller about the bundle state from the signaling thread when needed, and not require direct access to the bundle manager from the network thread, then that seems like it would both simplify the controller and improve performance.",
+      "parentUuid": "f0cb6124_87477e86",
+      "revId": "74b67495419cbb10418abd7a72c1a871e559109d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
