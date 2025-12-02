@@ -196,7 +196,10 @@ class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
                       [&] { return self_->pt_suggester(); }) {}
 
   webrtc::PayloadTypeSuggester* PayloadTypeSuggester() override {
-    return &pt_suggester_;
+    if (self_->network_thread()->IsCurrent()) {
+      return self_->transport_controller_n();
+    }
+    return self_->transport_controller_s();
   }
 
   CodecVendor* GetCodecVendor() override { return &codec_vendor_; }
