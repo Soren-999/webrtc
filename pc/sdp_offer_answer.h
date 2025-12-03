@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/audio_options.h"
 #include "api/candidate.h"
@@ -224,6 +225,24 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   // Destroys all media BaseChannels.
   void DestroyMediaChannels();
 
+  class DestructionTasks {
+   public:
+    void PushNetworkTask(absl::AnyInvocable<void() &&> task);
+    void PushWorkerTask(absl::AnyInvocable<void() &&> task);
+    void Append(DestructionTasks& other);
+    void RunNetworkTasks();
+    void RunWorkerTasks();
+
+    bool HasNetworkTasks() const { return !network_tasks_.empty(); }
+    bool HasWorkerTasks() const { return !worker_tasks_.empty(); }
+
+   private:
+    friend class SdpOfferAnswerHandler;
+    std::vector<absl::AnyInvocable<void() &&>> network_tasks_;
+    std::vector<absl::AnyInvocable<void() &&>> worker_tasks_;
+  };
+  DestructionTasks GetDestroyMediaChannelsTasks();
+
   scoped_refptr<StreamCollectionInterface> local_streams();
   scoped_refptr<StreamCollectionInterface> remote_streams();
 
@@ -280,6 +299,7 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
 
   Thread* signaling_thread() const;
   Thread* network_thread() const;
+  Thread* worker_thread() const;
   // Non-const versions of local_description()/remote_description(), for use
   // internally.
   SessionDescriptionInterface* mutable_local_description()
