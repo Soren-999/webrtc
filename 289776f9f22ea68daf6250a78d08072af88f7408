@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5d13c8_f01af1f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-03T13:45:56Z",
+      "side": 1,
+      "message": "Yes - I\u0027m looking into applying this pattern a bit more in a separate CL, but still sticking to the PC::Close() scope for now.",
+      "parentUuid": "c47d29af_ab20f26e",
+      "revId": "289776f9f22ea68daf6250a78d08072af88f7408",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "539c348b_2b1adcc7",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "289776f9f22ea68daf6250a78d08072af88f7408",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ceff5f_a63bcd8c",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-03T13:45:56Z",
+      "side": 1,
+      "message": "Done. This was just a remanence of the moved code.",
+      "parentUuid": "539c348b_2b1adcc7",
       "revId": "289776f9f22ea68daf6250a78d08072af88f7408",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
