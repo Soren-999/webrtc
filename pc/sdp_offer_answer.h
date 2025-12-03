@@ -22,6 +22,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/audio_options.h"
 #include "api/candidate.h"
@@ -223,6 +224,49 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
 
   // Destroys all media BaseChannels.
   void DestroyMediaChannels();
+
+  class DestructionTasks {
+   public:
+    void PushNetworkTask(absl::AnyInvocable<void() &&> task) {
+      network_tasks_.push_back(std::move(task));
+    }
+
+    void PushWorkerTask(absl::AnyInvocable<void() &&> task) {
+      worker_tasks_.push_back(std::move(task));
+    }
+
+    void Append(DestructionTasks& other) {
+      network_tasks_.insert(
+          network_tasks_.end(),
+          std::make_move_iterator(other.network_tasks_.begin()),
+          std::make_move_iterator(other.network_tasks_.end()));
+      worker_tasks_.insert(
+          worker_tasks_.end(),
+          std::make_move_iterator(other.worker_tasks_.begin()),
+          std::make_move_iterator(other.worker_tasks_.end()));
+    }
+
+    void RunNetworkTasks() {
+      for (auto& task : network_tasks_) {
+        std::move(task)();
+      }
+    }
+
+    void RunWorkerTasks() {
+      for (auto& task : worker_tasks_) {
+        std::move(task)();
+      }
+    }
+
+    bool HasNetworkTasks() const { return !network_tasks_.empty(); }
+    bool HasWorkerTasks() const { return !worker_tasks_.empty(); }
+
+   private:
+    friend class SdpOfferAnswerHandler;
+    std::vector<absl::AnyInvocable<void() &&>> network_tasks_;
+    std::vector<absl::AnyInvocable<void() &&>> worker_tasks_;
+  };
+  DestructionTasks GetDestroyMediaChannelsTasks();
 
   scoped_refptr<StreamCollectionInterface> local_streams();
   scoped_refptr<StreamCollectionInterface> remote_streams();
