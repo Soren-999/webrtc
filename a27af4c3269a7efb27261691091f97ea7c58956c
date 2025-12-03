@@ -1,0 +1,138 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6820c8d_892553df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-03T07:24:58Z",
+      "side": 1,
+      "message": "A few questions wrt documentation and unit choice, otherwise seems good.",
+      "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847cfc05_57339c5e",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-03T07:24:58Z",
+      "side": 1,
+      "message": "This is the realtime clock, not any injected clock. That\u0027s deliberate.",
+      "fixSuggestions": [
+        {
+          "fixId": "87f0a876_f4a9316e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/thread.cc",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "      start_time_us_(TimeMicros()) {}  // This is the realtime clock, not any\n                                       // injected clock. That\u0027s deliberate.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4e0f01_1a03e505",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-03T07:24:58Z",
+      "side": 1,
+      "message": "This also logs the duration - need to document that this is the time from entering the block-counting scope until exiting it.\nThat number doesn\u0027t tell you if the time was spent in executing the calling thread, executing the called thread or in waiting - that\u0027s a nice caveat to put into the documentation.",
+      "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68eb8d3b_b647cd4f",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-03T07:24:58Z",
+      "side": 1,
+      "message": "Why using int64_t and not Timestamp here?\nif keeping int64_t, why not TimeNanos? the difference is one less integer division when reading the timestamp (not that it matters much either way).",
+      "fixSuggestions": [
+        {
+          "fixId": "339a844c_bd041d04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/thread.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "                        webrtc::TimeDelta duration) {                     \\\n"
+            },
+            {
+              "path": "rtc_base/thread.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "              \u003c\u003c \", duration\u003d\" \u003c\u003c duration.us() \u003c\u003c \"us)\";                 \\\n"
+            },
+            {
+              "path": "rtc_base/thread.h",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "        absl::AnyInvocable\u003cvoid(uint32_t, uint32_t, TimeDelta) \u0026\u0026\u003e callback);\n"
+            },
+            {
+              "path": "rtc_base/thread.h",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "    absl::AnyInvocable\u003cvoid(uint32_t, uint32_t, TimeDelta) \u0026\u0026\u003e result_callback_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
