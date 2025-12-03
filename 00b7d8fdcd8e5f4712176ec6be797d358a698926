@@ -69,6 +69,24 @@
       "parentUuid": "42a0656b_7a599441",
       "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180d8409_6ab45a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-12-03T13:41:52Z",
+      "side": 1,
+      "message": "I see nothing wrong with this cl, but a flaky behavior in delay_based_bwe makes the bandwidth estimate unable to increase, which results in the test ResolutionAdaptsToAvailableBandwidth to fail.\n\nWhile we are waiting for an update of delay_based_bwe, I send out https://webrtc-review.googlesource.com/c/src/+/430600 as a temporary solution to avoid the flakiness. After that, you can reland this cl.",
+      "parentUuid": "ade82b30_5b251ee4",
+      "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
