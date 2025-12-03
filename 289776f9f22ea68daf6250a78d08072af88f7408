@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47d29af_ab20f26e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-03T07:34:40Z",
+      "side": 1,
+      "message": "Looks like a powerful paradigm (collecting lambdas). I\u0027d watch the audio impact test in case these calls mean that the network/worker thread is blocked for longer stretches than before - but this \"should be fast\".",
+      "revId": "289776f9f22ea68daf6250a78d08072af88f7408",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539c348b_2b1adcc7",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-03T07:34:40Z",
+      "side": 1,
+      "message": "query - does the double move have any particular significance, or could we just return [this, channel \u003d std::move(channel_).... ? I assume that the capture argument construction happens when creating the lambda.",
+      "fixSuggestions": [
+        {
+          "fixId": "04860f2f_e48aca10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 370,
+                "startChar": 0,
+                "endLine": 372,
+                "endChar": 0
+              },
+              "replacement": "  return [this, channel \u003d std::move(channel_), senders \u003d senders_,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "289776f9f22ea68daf6250a78d08072af88f7408",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
