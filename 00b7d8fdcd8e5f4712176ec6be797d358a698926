@@ -34,6 +34,23 @@
       "parentUuid": "e74e1075_5a14910f",
       "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a0656b_7a599441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-12-03T08:07:48Z",
+      "side": 1,
+      "message": "Thank you for the revert. I understand the test failure in `VideoStreamTest.ResolutionAdaptsToAvailableBandwidth` where `num_vga_frames_` was 0 instead of \u003e 0 after stopping cross traffic.\n\nI\u0027ve tried running the test locally with:\n```\n./out/macosx/test_support_unittests --gtest_filter\u003d\"VideoStreamTest.ResolutionAdaptsToAvailableBandwidth\"\n```\n\nThe test passes on my local machine. After stopping cross traffic, the test successfully recovers to VGA resolution (961 VGA frames and 1159 QVGA frames were generated during the 70-second recovery phase). This confirms I\u0027m unable to reproduce the failure locally.\n\nThe change is theoretically correct: Loss Based BWE V2 uses transport-wide congestion control feedback (which doesn\u0027t require RR RTCP) but is blocked by a check designed for traditional loss-based BWE that does require RR feedback. Missing RR RTCP should not prevent LossBasedBweV2 logic from running.\n\nTo help debug this, could you provide:\n1. The exact field trial configuration used in CI\n2. Any logs showing what bandwidth estimates V2 returns during the recovery phase\n3. Steps to reproduce the failure locally\n\nAny additional information would be helpful. Thanks a lot.",
+      "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
