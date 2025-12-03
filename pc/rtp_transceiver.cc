@@ -644,7 +644,7 @@ void RtpTransceiver::set_receptive(bool receptive) {
   }
 }
 
-void RtpTransceiver::StopSendingAndReceiving() {
+absl::AnyInvocable<void() &&> RtpTransceiver::StopSendingAndReceiving() {
   // 1. Let sender be transceiver.[[Sender]].
   // 2. Let receiver be transceiver.[[Receiver]].
   //
@@ -661,14 +661,16 @@ void RtpTransceiver::StopSendingAndReceiving() {
   for (const auto& receiver : receivers_)
     receiver->internal()->Stop();
 
-  context()->worker_thread()->BlockingCall([&]() {
+  auto task = [receivers = receivers_] {
     // 5 Stop receiving media with receiver.
-    for (const auto& receiver : receivers_)
+    for (const auto& receiver : receivers)
       receiver->internal()->SetMediaChannel(nullptr);
-  });
+  };
 
   stopping_ = true;
   direction_ = RtpTransceiverDirection::kInactive;
+
+  return task;
 }
 
 RTCError RtpTransceiver::StopStandard() {
@@ -696,7 +698,10 @@ RTCError RtpTransceiver::StopStandard() {
 
   // 5. Stop sending and receiving given transceiver, and update the
   // negotiation-needed flag for connection.
-  StopSendingAndReceiving();
+  auto task = StopSendingAndReceiving();
+  if (task) {
+    context()->worker_thread()->BlockingCall([&] { std::move(task)(); });
+  }
   on_negotiation_needed_();
 
   return RTCError::OK();
@@ -709,11 +714,20 @@ void RtpTransceiver::StopInternal() {
 
 void RtpTransceiver::StopTransceiverProcedure() {
   RTC_DCHECK_RUN_ON(thread_);
+  auto task = GetStopTask();
+  if (task) {
+    context()->worker_thread()->BlockingCall([&] { std::move(task)(); });
+  }
+}
+
+absl::AnyInvocable<void() &&> RtpTransceiver::GetStopTask() {
+  RTC_DCHECK_RUN_ON(thread_);
+  absl::AnyInvocable<void() &&> task = nullptr;
   // As specified in the "Stop the RTCRtpTransceiver" procedure
   // 1. If transceiver.[[Stopping]] is false, stop sending and receiving given
   // transceiver.
   if (!stopping_)
-    StopSendingAndReceiving();
+    task = StopSendingAndReceiving();
 
   // 2. Set transceiver.[[Stopped]] to true.
   stopped_ = true;
@@ -726,6 +740,8 @@ void RtpTransceiver::StopTransceiverProcedure() {
   receptive_ = false;
   // 4. Set transceiver.[[CurrentDirection]] to null.
   current_direction_ = std::nullopt;
+
+  return task;
 }
 
 RTCError RtpTransceiver::SetCodecPreferences(

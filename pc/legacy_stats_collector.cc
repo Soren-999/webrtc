@@ -685,6 +685,10 @@ void LegacyStatsCollector::UpdateStats(
   cache_timestamp_ms_ = cache_now_ms;
   stats_gathering_started_ = GetTimeNow();
 
+  if (pc_->signaling_state() == PeerConnectionInterface::kClosed) {
+    return;
+  }
+
   // TODO(tommi): ExtractSessionInfo now has a single hop to the network thread
   // to fetch stats, then applies them on the signaling thread. See if we need
   // to do this synchronously or if updating the stats without blocking is safe.
