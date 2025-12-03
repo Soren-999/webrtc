@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20b306f_0867977c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-03T20:24:57Z",
+      "side": 1,
+      "message": "When relanding, can you include information about how the previous problem has been addressed?",
+      "revId": "d4f25dba6a5b514733c3452ed369ec77db7d2327",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
