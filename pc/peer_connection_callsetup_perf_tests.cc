@@ -243,4 +243,37 @@ INSTANTIATE_TEST_SUITE_P(
 
 #endif  // WEBRTC_HAVE_SCTP
 
+TEST_P(PeerConnectionDataChannelOpenTest, CloseTime) {
+  std::string trials = std::get<0>(GetParam());
+  bool skip_candidates_from_caller = std::get<1>(GetParam());
+  ConnectionRole role = std::get<2>(GetParam());
+  std::string role_string;
+  ASSERT_TRUE(ConnectionRoleToString(role, &role_string));
+
+  scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper = CreatePc(trials);
+  scoped_refptr<PeerConnectionTestWrapper> remote_pc_wrapper = CreatePc(trials);
+
+  if (!skip_candidates_from_caller) {
+    SignalIceCandidates(local_pc_wrapper, remote_pc_wrapper);
+  }
+  SignalIceCandidates(remote_pc_wrapper, local_pc_wrapper);
+
+  auto dc = local_pc_wrapper->CreateDataChannel("test", {});
+  Negotiate(local_pc_wrapper, remote_pc_wrapper, role);
+  EXPECT_TRUE(WaitForDataChannelOpen(dc));
+
+  Timestamp start_time = env_.clock().CurrentTime();
+  local_pc_wrapper->pc()->Close();
+  Timestamp end_time = env_.clock().CurrentTime();
+  TimeDelta close_time = end_time - start_time;
+
+  double close_time_millis = close_time.ms<double>();
+  std::string test_description =
+      "emulate_server=" + absl::StrCat(skip_candidates_from_caller) +
+      "/dtls_role=" + role_string + "/trials=" + trials;
+  GetGlobalMetricsLogger()->LogSingleValueMetric(
+      "TimeToClosePeerConnection", test_description, close_time_millis,
+      Unit::kMilliseconds, ImprovementDirection::kSmallerIsBetter);
+}
+
 }  // namespace webrtc
