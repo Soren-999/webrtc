@@ -34,6 +34,24 @@
       "parentUuid": "a939d671_366e313b",
       "revId": "81920f654b8fd5fdcfb3fcf19c41540fb898befc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b91c4b_abe6a0fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-12-03T13:19:56Z",
+      "side": 1,
+      "message": "One of the issues was from the building of the metal_objc library. The line `@interface RTCMTLRenderer : NSObject \u003cRTCMTLRenderer\u003e` was failing since there was no \"GOOG\" Prefix (added by default with RTC_OBJC_TYPE). I don\u0027t know this code well, but perhaps adding an RTC_OBJC_TYPE around that RTCMTLRenderer will fix things?",
+      "parentUuid": "b5d3c239_70cdf7d7",
+      "revId": "81920f654b8fd5fdcfb3fcf19c41540fb898befc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
