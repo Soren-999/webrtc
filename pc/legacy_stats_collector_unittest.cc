@@ -742,7 +742,7 @@ static scoped_refptr<MockRtpSenderInternal> CreateMockSender(
                      : MediaType::VIDEO));
   EXPECT_CALL(*sender, SetMediaChannel(_)).Times(AtMost(2));
   EXPECT_CALL(*sender, SetTransceiverAsStopped()).Times(AtMost(1));
-  EXPECT_CALL(*sender, Stop());
+
   return sender;
 }
 

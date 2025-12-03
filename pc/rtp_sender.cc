@@ -22,6 +22,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/functional/any_invocable.h"
 #include "api/audio_options.h"
 #include "api/crypto/frame_encryptor_interface.h"
 #include "api/dtmf_sender_interface.h"
@@ -492,7 +493,11 @@ bool RtpSenderBase::SetTrack(MediaStreamTrackInterface* track) {
     SetSend();
     AddTrackToStats();
   } else if (prev_can_send_track) {
-    ClearSend();
+    auto clear_send_task = GetClearSendTask();
+    if (clear_send_task) {
+      worker_thread_->BlockingCall(
+          [task = std::move(clear_send_task)]() mutable { std::move(task)(); });
+    }
   }
   attachment_id_ = (track_ ? GenerateUniqueId() : 0);
   return true;
@@ -506,7 +511,11 @@ void RtpSenderBase::SetSsrc(uint32_t ssrc) {
   }
   // If we are already sending with a particular SSRC, stop sending.
   if (can_send_track()) {
-    ClearSend();
+    auto clear_send_task = GetClearSendTask();
+    if (clear_send_task) {
+      worker_thread_->BlockingCall(
+          [task = std::move(clear_send_task)]() mutable { std::move(task)(); });
+    }
     RemoveTrackFromStats();
   }
   ssrc_ = ssrc;
@@ -560,23 +569,33 @@ void RtpSenderBase::SetSsrc(uint32_t ssrc) {
 }
 
 void RtpSenderBase::Stop() {
+  auto task = GetStopTask();
+  if (task) {
+    worker_thread_->BlockingCall(
+        [task = std::move(task)]() mutable { std::move(task)(); });
+  }
+}
+
+absl::AnyInvocable<void() &&> RtpSenderBase::GetStopTask() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  TRACE_EVENT0("webrtc", "RtpSenderBase::Stop");
+  TRACE_EVENT0("webrtc", "RtpSenderBase::GetStopTask");
   // TODO(deadbeef): Need to do more here to fully stop sending packets.
   if (stopped_) {
-    return;
+    return nullptr;
   }
   if (track_) {
     DetachTrack();
     track_->UnregisterObserver(this);
   }
+  absl::AnyInvocable<void() &&> clear_send_task = nullptr;
   if (can_send_track()) {
-    ClearSend();
+    clear_send_task = GetClearSendTask();
     RemoveTrackFromStats();
   }
   media_channel_ = nullptr;
   set_streams_observer_ = nullptr;
   stopped_ = true;
+  return clear_send_task;
 }
 
 RTCError RtpSenderBase::DisableEncodingLayers(
@@ -813,21 +832,20 @@ void AudioRtpSender::SetSend() {
   }
 }
 
-void AudioRtpSender::ClearSend() {
+absl::AnyInvocable<void() &&> AudioRtpSender::GetClearSendTask() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(ssrc_ != 0);
   RTC_DCHECK(!stopped_);
   if (!media_channel_) {
     RTC_LOG(LS_WARNING) << "ClearAudioSend: No audio channel exists.";
-    return;
+    return nullptr;
   }
-  AudioOptions options;
-  bool success = worker_thread_->BlockingCall([&] {
-    return voice_media_channel()->SetAudioSend(ssrc_, false, &options, nullptr);
-  });
-  if (!success) {
-    RTC_LOG(LS_WARNING) << "ClearAudioSend: ssrc is incorrect: " << ssrc_;
-  }
+  return [channel = voice_media_channel(), ssrc = ssrc_] {
+    AudioOptions options;
+    if (!channel->SetAudioSend(ssrc, false, &options, nullptr)) {
+      RTC_LOG(LS_WARNING) << "ClearAudioSend: ssrc is incorrect: " << ssrc;
+    }
+  };
 }
 
 scoped_refptr<VideoRtpSender> VideoRtpSender::Create(
@@ -935,19 +953,20 @@ void VideoRtpSender::SetSend() {
   RTC_DCHECK(success);
 }
 
-void VideoRtpSender::ClearSend() {
+absl::AnyInvocable<void() &&> VideoRtpSender::GetClearSendTask() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(ssrc_ != 0);
   RTC_DCHECK(!stopped_);
   if (!media_channel_) {
     RTC_LOG(LS_WARNING) << "SetVideoSend: No video channel exists.";
-    return;
+    return nullptr;
   }
   // Allow SetVideoSend to fail since `enable` is false and `source` is null.
   // This the normal case when the underlying media channel has already been
   // deleted.
-  worker_thread_->BlockingCall(
-      [&] { video_media_channel()->SetVideoSend(ssrc_, nullptr, nullptr); });
+  return [channel = video_media_channel(), ssrc = ssrc_] {
+    channel->SetVideoSend(ssrc, nullptr, nullptr);
+  };
 }
 
 }  // namespace webrtc
