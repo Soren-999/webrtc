@@ -19,7 +19,7 @@
 #include "third_party/jni_zero/jni_zero.h"
 
 namespace webrtc {
-using jni_zero::JavaParamRef;
+using JavaParamRef = jni_zero::JavaRef;
 using jni_zero::JavaRef;
 using jni_zero::ScopedJavaGlobalRef;
 using jni_zero::ScopedJavaLocalRef;
