@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02436ac_992802e0",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-03T12:42:00Z",
+      "side": 1,
+      "message": "Yes - for now at least following the convention in thread.cc (where `TimeMillis()` is currently what\u0027s used). In the future we could consider using an injected clock, but at the moment this is still useful as a realtime clock.",
+      "parentUuid": "847cfc05_57339c5e",
+      "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f4e0f01_1a03e505",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-12-03T07:24:58Z",
       "side": 1,
       "message": "This also logs the duration - need to document that this is the time from entering the block-counting scope until exiting it.\nThat number doesn\u0027t tell you if the time was spent in executing the calling thread, executing the called thread or in waiting - that\u0027s a nice caveat to put into the documentation.",
+      "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c902b336_a49c5771",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-03T12:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f4e0f01_1a03e505",
       "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -131,6 +167,24 @@
           ]
         }
       ],
+      "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb64782_2a1262c4",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-03T12:42:00Z",
+      "side": 1,
+      "message": "Done. Switched to Timestamp",
+      "parentUuid": "68eb8d3b_b647cd4f",
       "revId": "a27af4c3269a7efb27261691091f97ea7c58956c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
