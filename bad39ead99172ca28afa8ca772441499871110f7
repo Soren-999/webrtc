@@ -33,6 +33,24 @@
       "message": "hmm, Mirko, can us use Owners-Override, or should I get a root owner?",
       "revId": "bad39ead99172ca28afa8ca772441499871110f7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4560fa5e_aa3a393c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-12-03T15:40:27Z",
+      "side": 1,
+      "message": "We only allow Owners-Override for rollbacks. Even if this is a mechanical update, let\u0027s add tommi@ for review.\n\nLGTM from me, and thanks for sending the CL!",
+      "parentUuid": "e4b6510f_6971c66b",
+      "revId": "bad39ead99172ca28afa8ca772441499871110f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
