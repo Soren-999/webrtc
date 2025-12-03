@@ -23,6 +23,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/crypto/frame_encryptor_interface.h"
 #include "api/dtls_transport_interface.h"
 #include "api/dtmf_sender_interface.h"
@@ -72,6 +73,11 @@ class RtpSenderInternal : public RtpSenderInterface {
       scoped_refptr<DtlsTransportInterface> dtls_transport) = 0;
 
   virtual void Stop() = 0;
+
+  // Returns a task that must be run on the worker thread to stop sending.
+  // This allows batching of blocking calls. The caller is responsible for
+  // ensuring the task is executed.
+  virtual absl::AnyInvocable<void() &&> GetStopTask() = 0;
 
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
@@ -199,6 +205,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   }
 
   void Stop() override;
+  absl::AnyInvocable<void() &&> GetStopTask() override;
 
   // Returns an ID that changes every time SetTrack() is called, but
   // otherwise remains constant. Used to generate IDs for stats.
@@ -247,8 +254,10 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   // Enable sending on the media channel.
   virtual void SetSend() = 0;
-  // Disable sending on the media channel.
-  virtual void ClearSend() = 0;
+  // Disable sending on the media channel. Returns a task that must be run on
+  // the worker thread to complete the operation. The caller is responsible for
+  // ensuring the task is executed.
+  virtual absl::AnyInvocable<void() &&> GetClearSendTask() = 0;
 
   // Template method pattern to allow subclasses to add custom behavior for
   // when tracks are attached, detached, and for adding tracks to statistics.
@@ -379,7 +388,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
                  SetStreamsObserver* set_streams_observer);
 
   void SetSend() override;
-  void ClearSend() override;
+  absl::AnyInvocable<void() &&> GetClearSendTask() override;
 
   // Hooks to allow custom logic when tracks are attached and detached.
   void AttachTrack() override;
@@ -440,7 +449,7 @@ class VideoRtpSender : public RtpSenderBase {
                  SetStreamsObserver* set_streams_observer);
 
   void SetSend() override;
-  void ClearSend() override;
+  absl::AnyInvocable<void() &&> GetClearSendTask() override;
 
   // Hook to allow custom logic when tracks are attached.
   void AttachTrack() override;

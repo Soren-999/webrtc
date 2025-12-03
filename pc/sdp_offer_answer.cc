@@ -103,6 +103,7 @@
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/trace_event.h"
+#include "rtc_base/unique_id_generator.h"
 #include "rtc_base/weak_ptr.h"
 #include "system_wrappers/include/metrics.h"
 
@@ -120,6 +121,37 @@ using ::webrtc::StreamParams;
 using ::webrtc::TransportInfo;
 
 namespace webrtc {
+
+void SdpOfferAnswerHandler::DestructionTasks::PushNetworkTask(
+    absl::AnyInvocable<void() &&> task) {
+  network_tasks_.push_back(std::move(task));
+}
+
+void SdpOfferAnswerHandler::DestructionTasks::PushWorkerTask(
+    absl::AnyInvocable<void() &&> task) {
+  worker_tasks_.push_back(std::move(task));
+}
+
+void SdpOfferAnswerHandler::DestructionTasks::Append(DestructionTasks& other) {
+  network_tasks_.insert(network_tasks_.end(),
+                        std::make_move_iterator(other.network_tasks_.begin()),
+                        std::make_move_iterator(other.network_tasks_.end()));
+  worker_tasks_.insert(worker_tasks_.end(),
+                       std::make_move_iterator(other.worker_tasks_.begin()),
+                       std::make_move_iterator(other.worker_tasks_.end()));
+}
+
+void SdpOfferAnswerHandler::DestructionTasks::RunNetworkTasks() {
+  for (auto& task : network_tasks_) {
+    std::move(task)();
+  }
+}
+
+void SdpOfferAnswerHandler::DestructionTasks::RunWorkerTasks() {
+  for (auto& task : worker_tasks_) {
+    std::move(task)();
+  }
+}
 
 namespace {
 
@@ -1723,6 +1755,10 @@ Thread* SdpOfferAnswerHandler::signaling_thread() const {
 
 Thread* SdpOfferAnswerHandler::network_thread() const {
   return context_->network_thread();
+}
+
+Thread* SdpOfferAnswerHandler::worker_thread() const {
+  return context_->worker_thread();
 }
 
 void SdpOfferAnswerHandler::CreateOffer(
@@ -5701,52 +5737,49 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
   return RTCError::OK();
 }
 
-void SdpOfferAnswerHandler::DestroyMediaChannels() {
-  RTC_LOG_THREAD_BLOCK_COUNT();
+SdpOfferAnswerHandler::DestructionTasks
+SdpOfferAnswerHandler::GetDestroyMediaChannelsTasks() {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  DestructionTasks tasks;
   if (!transceivers()) {
-    return;
+    return tasks;
   }
 
   // Destroy video channels first since they may have a pointer to a voice
   // channel.
   auto list = transceivers()->List();
-  std::vector<absl::AnyInvocable<void() &&>> network_tasks;
-  std::vector<absl::AnyInvocable<void() &&>> worker_tasks;
 
   for (const auto& transceiver : list) {
     if (transceiver->media_type() == MediaType::VIDEO) {
       if (auto task = transceiver->internal()->GetClearChannelNetworkTask())
-        network_tasks.push_back(std::move(task));
+        tasks.PushNetworkTask(std::move(task));
       if (auto task = transceiver->internal()->GetDeleteChannelWorkerTask())
-        worker_tasks.push_back(std::move(task));
+        tasks.PushWorkerTask(std::move(task));
     }
   }
   for (const auto& transceiver : list) {
     if (transceiver->media_type() == MediaType::AUDIO) {
       if (auto task = transceiver->internal()->GetClearChannelNetworkTask())
-        network_tasks.push_back(std::move(task));
+        tasks.PushNetworkTask(std::move(task));
       if (auto task = transceiver->internal()->GetDeleteChannelWorkerTask())
-        worker_tasks.push_back(std::move(task));
+        tasks.PushWorkerTask(std::move(task));
     }
   }
+  return tasks;
+}
 
-  if (!network_tasks.empty()) {
-    network_thread()->BlockingCall([&network_tasks] {
-      for (auto& task : network_tasks) {
-        std::move(task)();
-        task = nullptr;
-      }
-    });
+void SdpOfferAnswerHandler::DestroyMediaChannels() {
+  RTC_LOG_THREAD_BLOCK_COUNT();
+  RTC_DCHECK_RUN_ON(signaling_thread());
+
+  auto tasks = GetDestroyMediaChannelsTasks();
+
+  if (tasks.HasNetworkTasks()) {
+    network_thread()->BlockingCall([&tasks] { tasks.RunNetworkTasks(); });
   }
 
-  if (!worker_tasks.empty()) {
-    context_->worker_thread()->BlockingCall([&worker_tasks] {
-      for (auto& task : worker_tasks) {
-        std::move(task)();
-        task = nullptr;
-      }
-    });
+  if (tasks.HasWorkerTasks()) {
+    worker_thread()->BlockingCall([&tasks] { tasks.RunWorkerTasks(); });
   }
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
