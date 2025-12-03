@@ -742,9 +742,13 @@ PeerConnection::~PeerConnection() {
   // Need to stop transceivers before destroying the stats collector because
   // AudioRtpSender has a reference to the LegacyStatsCollector it will update
   // when stopping.
+  SdpOfferAnswerHandler::DestructionTasks destruction_tasks;
   if (rtp_manager()) {
     for (const auto& transceiver : rtp_manager()->transceivers()->List()) {
-      transceiver->StopInternal();
+      auto task = transceiver->internal()->GetStopTask();
+      if (task) {
+        destruction_tasks.worker_tasks.push_back(std::move(task));
+      }
     }
   }
 
@@ -757,16 +761,47 @@ PeerConnection::~PeerConnection() {
   if (sdp_handler_) {
     // Don't destroy BaseChannels until after stats has been cleaned up so that
     // the last stats request can still read from the channels.
-    sdp_handler_->DestroyMediaChannels();
+    auto handler_tasks = sdp_handler_->GetDestroyMediaChannelsTasks();
+    destruction_tasks.network_tasks.insert(
+        destruction_tasks.network_tasks.end(),
+        std::make_move_iterator(handler_tasks.network_tasks.begin()),
+        std::make_move_iterator(handler_tasks.network_tasks.end()));
+    destruction_tasks.worker_tasks.insert(
+        destruction_tasks.worker_tasks.end(),
+        std::make_move_iterator(handler_tasks.worker_tasks.begin()),
+        std::make_move_iterator(handler_tasks.worker_tasks.end()));
+
     RTC_LOG(LS_INFO) << "Session: " << session_id() << " is destroyed.";
     sdp_handler_->ResetSessionDescFactory();
   }
 
-  CloseOnNetworkThread();
+  bool destroy_network_resources = transport_controller_ != nullptr;
+  transport_controller_copy_ = nullptr;
+  network_thread()->BlockingCall(
+      [this, &destruction_tasks, destroy_network_resources] {
+        RTC_DCHECK_RUN_ON(network_thread());
+        for (auto& task : destruction_tasks.network_tasks) {
+          std::move(task)();
+        }
+
+        if (destroy_network_resources) {
+          RTC_DCHECK(network_thread_safety_->alive());
+          TeardownDataChannelTransport_n(RTCError::OK());
+          if (port_allocator_)
+            port_allocator_->DiscardCandidatePool();
+          transport_controller_.reset();
+          port_allocator_.reset();
+          network_thread_safety_->SetNotAlive();
+        }
+      });
 
   // call_ must be destroyed on the worker thread.
-  worker_thread()->BlockingCall([this] {
+  worker_thread()->BlockingCall([this, &destruction_tasks] {
     RTC_DCHECK_RUN_ON(worker_thread());
+    for (auto& task : destruction_tasks.worker_tasks) {
+      std::move(task)();
+    }
+
     worker_thread_safety_->SetNotAlive();
     call_.reset();
     media_engine_ref_.reset();
@@ -906,28 +941,6 @@ JsepTransportController* PeerConnection::InitializeNetworkThread(
                               kPeerConnectionAddressFamilyCounter_Max);
     return InitializeTransportController_n(std::move(controller), *config);
   });
-}
-
-void PeerConnection::CloseOnNetworkThread() {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  if (!transport_controller_copy_) {
-    RTC_DCHECK(!sctp_mid_s_.has_value()) << "Should already be reset.";
-    return;
-  }
-  // port_allocator_ and transport_controller_ live on the network thread and
-  // should be destroyed there.
-  transport_controller_copy_ = nullptr;
-  network_thread()->BlockingCall([this] {
-    RTC_DCHECK_RUN_ON(network_thread());
-    RTC_DCHECK(network_thread_safety_->alive());
-    TeardownDataChannelTransport_n(RTCError::OK());
-    port_allocator_->DiscardCandidatePool();
-    transport_controller_.reset();
-    port_allocator_.reset();
-    network_thread_safety_->SetNotAlive();
-  });
-  sctp_mid_s_.reset();
-  SetSctpTransportName("");
 }
 
 JsepTransportController* PeerConnection::InitializeTransportController_n(
@@ -1928,6 +1941,9 @@ void PeerConnection::Close() {
   if (IsClosed()) {
     return;
   }
+
+  sdp_handler_->Close();
+
   // Update stats here so that we have the most recent stats for tracks and
   // streams before the channels are closed.
   legacy_stats_->UpdateStats(kStatsOutputLevelStandard);
@@ -1945,15 +1961,18 @@ void PeerConnection::Close() {
     observer->OnConnectionChange(connection_state_);
   });
 
-  sdp_handler_->Close();
-
   NoteUsageEvent(UsageEvent::CLOSE_CALLED);
 
+  SdpOfferAnswerHandler::DestructionTasks destruction_tasks;
   if (ConfiguredForMedia()) {
     for (const auto& transceiver : rtp_manager()->transceivers()->List()) {
       transceiver->internal()->SetPeerConnectionClosed();
-      if (!transceiver->stopped())
-        transceiver->StopInternal();
+      if (!transceiver->stopped()) {
+        auto task = transceiver->internal()->GetStopTask();
+        if (task) {
+          destruction_tasks.worker_tasks.push_back(std::move(task));
+        }
+      }
     }
   }
   // Ensure that all asynchronous stats requests are completed before destroying
@@ -1969,7 +1988,15 @@ void PeerConnection::Close() {
   // worker thread (see `PushNewMediaChannelAndDeleteChannel`) and then
   // eventually freed on the signaling thread.
   // It would be good to combine those steps with the teardown steps here.
-  sdp_handler_->DestroyMediaChannels();
+  auto handler_tasks = sdp_handler_->GetDestroyMediaChannelsTasks();
+  destruction_tasks.network_tasks.insert(
+      destruction_tasks.network_tasks.end(),
+      std::make_move_iterator(handler_tasks.network_tasks.begin()),
+      std::make_move_iterator(handler_tasks.network_tasks.end()));
+  destruction_tasks.worker_tasks.insert(
+      destruction_tasks.worker_tasks.end(),
+      std::make_move_iterator(handler_tasks.worker_tasks.begin()),
+      std::make_move_iterator(handler_tasks.worker_tasks.end()));
 
   // The event log is used in the transport controller, which must be outlived
   // by the former. CreateOffer by the peer connection is implemented
@@ -1981,10 +2008,39 @@ void PeerConnection::Close() {
     rtp_manager_->Close();
   }
 
-  CloseOnNetworkThread();
+  bool destroy_network_resources = (transport_controller_copy_ != nullptr);
+  if (destroy_network_resources) {
+    transport_controller_copy_ = nullptr;
+    sctp_mid_s_.reset();
+    SetSctpTransportName("");
+  } else {
+    RTC_DCHECK(!sctp_mid_s_.has_value()) << "Should already be reset.";
+  }
 
-  worker_thread()->BlockingCall([this] {
+  network_thread()->BlockingCall(
+      [this, &destruction_tasks, destroy_network_resources] {
+        RTC_DCHECK_RUN_ON(network_thread());
+        for (auto& task : destruction_tasks.network_tasks) {
+          std::move(task)();
+        }
+
+        if (destroy_network_resources) {
+          RTC_DCHECK(network_thread_safety_->alive());
+          TeardownDataChannelTransport_n(RTCError::OK());
+          if (port_allocator_)
+            port_allocator_->DiscardCandidatePool();
+          transport_controller_.reset();
+          port_allocator_.reset();
+          network_thread_safety_->SetNotAlive();
+        }
+      });
+
+  worker_thread()->BlockingCall([this, &destruction_tasks] {
     RTC_DCHECK_RUN_ON(worker_thread());
+    for (auto& task : destruction_tasks.worker_tasks) {
+      std::move(task)();
+    }
+
     worker_thread_safety_->SetNotAlive();
     call_.reset();
     StopRtcEventLog_w();
@@ -2000,6 +2056,8 @@ void PeerConnection::Close() {
   // The .h file says that observer can be discarded after close() returns.
   // Make sure this is true.
   observer_ = nullptr;
+
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
 }
 
 void PeerConnection::SetIceConnectionState(IceConnectionState new_state) {

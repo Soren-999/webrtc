@@ -5701,48 +5701,55 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
   return RTCError::OK();
 }
 
-void SdpOfferAnswerHandler::DestroyMediaChannels() {
-  RTC_LOG_THREAD_BLOCK_COUNT();
+SdpOfferAnswerHandler::DestructionTasks
+SdpOfferAnswerHandler::GetDestroyMediaChannelsTasks() {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  DestructionTasks tasks;
   if (!transceivers()) {
-    return;
+    return tasks;
   }
 
   // Destroy video channels first since they may have a pointer to a voice
   // channel.
   auto list = transceivers()->List();
-  std::vector<absl::AnyInvocable<void() &&>> network_tasks;
-  std::vector<absl::AnyInvocable<void() &&>> worker_tasks;
 
   for (const auto& transceiver : list) {
     if (transceiver->media_type() == MediaType::VIDEO) {
       if (auto task = transceiver->internal()->GetClearChannelNetworkTask())
-        network_tasks.push_back(std::move(task));
+        tasks.network_tasks.push_back(std::move(task));
       if (auto task = transceiver->internal()->GetDeleteChannelWorkerTask())
-        worker_tasks.push_back(std::move(task));
+        tasks.worker_tasks.push_back(std::move(task));
     }
   }
   for (const auto& transceiver : list) {
     if (transceiver->media_type() == MediaType::AUDIO) {
       if (auto task = transceiver->internal()->GetClearChannelNetworkTask())
-        network_tasks.push_back(std::move(task));
+        tasks.network_tasks.push_back(std::move(task));
       if (auto task = transceiver->internal()->GetDeleteChannelWorkerTask())
-        worker_tasks.push_back(std::move(task));
+        tasks.worker_tasks.push_back(std::move(task));
     }
   }
+  return tasks;
+}
 
-  if (!network_tasks.empty()) {
-    network_thread()->BlockingCall([&network_tasks] {
-      for (auto& task : network_tasks) {
+void SdpOfferAnswerHandler::DestroyMediaChannels() {
+  RTC_LOG_THREAD_BLOCK_COUNT();
+  RTC_DCHECK_RUN_ON(signaling_thread());
+
+  auto tasks = GetDestroyMediaChannelsTasks();
+
+  if (!tasks.network_tasks.empty()) {
+    network_thread()->BlockingCall([&tasks] {
+      for (auto& task : tasks.network_tasks) {
         std::move(task)();
         task = nullptr;
       }
     });
   }
 
-  if (!worker_tasks.empty()) {
-    context_->worker_thread()->BlockingCall([&worker_tasks] {
-      for (auto& task : worker_tasks) {
+  if (!tasks.worker_tasks.empty()) {
+    context_->worker_thread()->BlockingCall([&tasks] {
+      for (auto& task : tasks.worker_tasks) {
         std::move(task)();
         task = nullptr;
       }
