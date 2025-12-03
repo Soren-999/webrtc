@@ -293,6 +293,11 @@ class RtpTransceiver : public RtpTransceiverInterface {
   bool receptive() const override;
   RTCError StopStandard() override;
   void StopInternal() override;
+  // Returns a task that stops the transceiver.
+  // The task must be executed on the worker thread.
+  // This is used by PeerConnection::Close/Destructor to batch worker thread
+  // operations.
+  absl::AnyInvocable<void() &&> GetStopTask();
   RTCError SetCodecPreferences(ArrayView<RtpCodecCapability> codecs) override;
   // TODO(https://crbug.com/webrtc/391275081): Delete codec_preferences() in
   // favor of filtered_codec_preferences() because it's not used anywhere.
@@ -329,7 +334,11 @@ class RtpTransceiver : public RtpTransceiverInterface {
   void OnPacketReceived(scoped_refptr<PendingTaskSafetyFlag> safety)
       RTC_RUN_ON(context()->network_thread());
   void OnFirstPacketSent();
-  void StopSendingAndReceiving();
+  // Returns a task that stops the sender and receiver.
+  // The task must be executed on the worker thread.
+  // This is used by PeerConnection::Close/Destructor to batch worker thread
+  // operations.
+  absl::AnyInvocable<void() &&> StopSendingAndReceiving();
   // Tell the senders and receivers about possibly-new media channels
   // in a newly created `channel_`.
   void PushNewMediaChannel();

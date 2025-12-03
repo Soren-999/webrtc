@@ -2055,6 +2055,7 @@ rtc_library("rtp_sender") {
     "../rtc_base:threading",
     "../rtc_base/synchronization:mutex",
     "//third_party/abseil-cpp/absl/algorithm:container",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
   ]
 }
 
