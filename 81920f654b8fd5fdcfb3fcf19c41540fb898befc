@@ -52,6 +52,24 @@
       "parentUuid": "b5d3c239_70cdf7d7",
       "revId": "81920f654b8fd5fdcfb3fcf19c41540fb898befc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4703c032_a42c13b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-03T13:25:31Z",
+      "side": 1,
+      "message": "Thank you! RTCMTLRenderer+Private.h needs the same export likely, will check the others too.",
+      "parentUuid": "d2b91c4b_abe6a0fe",
+      "revId": "81920f654b8fd5fdcfb3fcf19c41540fb898befc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
