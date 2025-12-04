@@ -210,14 +210,14 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<std::tuple<
       }
       if (client) {
         ep.ice()->SubscribeCandidateGathered(
-            [this](IceTransportInternal* transport,
-                   const Candidate& candidate) {
+            this, [this](IceTransportInternal* transport,
+                         const Candidate& candidate) {
               CandidateC2S(transport, candidate);
             });
       } else {
         ep.ice()->SubscribeCandidateGathered(
-            [this](IceTransportInternal* transport,
-                   const Candidate& candidate) {
+            this, [this](IceTransportInternal* transport,
+                         const Candidate& candidate) {
               CandidateS2C(transport, candidate);
             });
       }
