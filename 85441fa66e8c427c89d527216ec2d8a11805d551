@@ -39,6 +39,30 @@
       },
       "revId": "85441fa66e8c427c89d527216ec2d8a11805d551",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7aa7679_96beab8e",
+        "filename": "test/peer_scenario/peer_scenario.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-12-04T16:40:14Z",
+      "side": 1,
+      "message": "Sure, but if you don not mind, I prefer this.",
+      "parentUuid": "252e570c_76c518bc",
+      "range": {
+        "startLine": 83,
+        "startChar": 34,
+        "endLine": 83,
+        "endChar": 59
+      },
+      "revId": "85441fa66e8c427c89d527216ec2d8a11805d551",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
