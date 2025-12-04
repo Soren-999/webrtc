@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59717d8d_c613fcb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-04T12:12:22Z",
+      "side": 1,
+      "message": "can you please give this a try with the test that broke?",
+      "revId": "8ec766aa3d4c9b31a2ca93e2f4f673483f386dbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e438a4b_0f4993ec",
+        "filename": "sdk/objc/components/renderer/metal/RTCMTLRenderer+Private.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-04T12:12:22Z",
+      "side": 1,
+      "message": "`git cl format` insisted on this.",
+      "revId": "8ec766aa3d4c9b31a2ca93e2f4f673483f386dbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
