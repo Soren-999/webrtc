@@ -50,6 +50,41 @@
       "message": "Such a method could be added to CallbackList while not removing/replacing the existing ones.",
       "revId": "abf67cb1d062a446c9e74349880bcf976cf2a020",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15968155_8a7a7a9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-04T15:33:36Z",
+      "side": 1,
+      "message": "Hm.\n\nSee webrtc-core thread wrt whether this makes sense in all cases.",
+      "revId": "abf67cb1d062a446c9e74349880bcf976cf2a020",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665f6e96_9234691d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-04T15:33:36Z",
+      "side": 1,
+      "message": "It seems somewhat like recreating the automatic unsubscription from Sigslot, which is part of the reason sigslot was complex. I\u0027d like to avoid imposing complexity.\n\nIf replacing the current pattern, such a pattern would also disallow the case where you really don\u0027t need to unsubscribe, because the lifetime of the callback target is known to be longer than the lifetime of the calling target - the subscription object would have to guard against the calling object going away, which is additional complexity.",
+      "parentUuid": "bcd7a45f_259e448f",
+      "revId": "abf67cb1d062a446c9e74349880bcf976cf2a020",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
