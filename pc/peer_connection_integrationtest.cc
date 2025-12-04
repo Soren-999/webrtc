@@ -89,6 +89,7 @@
 #include "rtc_base/string_encode.h"
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/test_certificate_verifier.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "system_wrappers/include/metrics.h"
 #include "test/gmock.h"
@@ -3295,7 +3296,8 @@ TEST_P(PeerConnectionIntegrationTest, DisableAndEnableAudioPlayout) {
               IsRtcOk());
 
   // Pump messages for a second.
-  WAIT(false, 1000);
+  ASSERT_TRUE(Thread::Current()->ProcessMessages(1000));
+
   // Since audio playout is disabled, the caller shouldn't have received
   // anything (at the playout level, at least).
   EXPECT_EQ(0, caller()->audio_frames_received());
@@ -3365,7 +3367,7 @@ TEST_P(PeerConnectionIntegrationTest, DisableAndEnableAudioRecording) {
               IsRtcOk());
 
   // Pump messages for a second.
-  WAIT(false, 1000);
+  ASSERT_TRUE(Thread::Current()->ProcessMessages(1000));
   // Since caller has disabled audio recording, the callee shouldn't have
   // received anything.
   EXPECT_EQ(0, callee()->audio_frames_received());

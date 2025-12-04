@@ -176,12 +176,17 @@ class PeerConnectionWrapperForUsageHistogramTest
       return false;
     }
     // Wait until the gathering completes before we signal the candidate.
-    WAIT(observer()->ice_gathering_complete_, kDefaultTimeout.ms());
-    WAIT(callee->observer()->ice_gathering_complete_, kDefaultTimeout.ms());
+    EXPECT_TRUE(WaitUntil([&] { return observer()->ice_gathering_complete_; },
+                          {.timeout = kDefaultTimeout}));
+    EXPECT_TRUE(
+        WaitUntil([&] { return callee->observer()->ice_gathering_complete_; },
+                  {.timeout = kDefaultTimeout}));
     AddBufferedIceCandidates();
     callee->AddBufferedIceCandidates();
-    WAIT(IsConnected(), kDefaultTimeout.ms());
-    WAIT(callee->IsConnected(), kDefaultTimeout.ms());
+    EXPECT_TRUE(
+        WaitUntil([&] { return IsConnected(); }, {.timeout = kDefaultTimeout}));
+    EXPECT_TRUE(WaitUntil([&] { return callee->IsConnected(); },
+                          {.timeout = kDefaultTimeout}));
     return IsConnected() && callee->IsConnected();
   }
 

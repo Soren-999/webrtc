@@ -50,6 +50,7 @@
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/task_queue_for_test.h"
+#include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -548,8 +549,12 @@ TEST_P(DataChannelIntegrationTest, EndToEndCallWithSctpDataChannelHarmfulMtu) {
     // Wait a very short time for the message to be delivered.
     // Note: Waiting only 10 ms is too short for Windows bots; they will
     // flakily fail at a random frame.
-    WAIT(callee()->data_observer()->received_message_count() > message_count,
-         100);
+    (void)WaitUntil(
+        [&] {
+          return callee()->data_observer()->received_message_count() >
+                 message_count;
+        },
+        {.timeout = TimeDelta::Millis(100)});
     if (callee()->data_observer()->received_message_count() == message_count) {
       ASSERT_EQ(kMessageSizeThatIsNotDelivered, message_size);
       failure_seen = true;
@@ -1024,7 +1029,7 @@ TEST_P(DataChannelIntegrationTest, ClosingConnectionStopsPacketFlow) {
   ClosePeerConnections();
   // Pump messages for a second, and ensure no new packets end up sent.
   uint32_t sent_packets_a = virtual_socket_server()->sent_packets();
-  WAIT(false, 1000);
+  Thread::Current()->ProcessMessages(1000);
   uint32_t sent_packets_b = virtual_socket_server()->sent_packets();
   EXPECT_EQ(sent_packets_a, sent_packets_b);
 }
@@ -1268,7 +1273,7 @@ TEST_P(DataChannelIntegrationTest, QueuedPacketsGetDroppedInUnreliableMode) {
   }
   // Nothing should be delivered during outage.
   // We do a short wait to verify that delivery count is still 1.
-  WAIT(false, 10);
+  Thread::Current()->ProcessMessages(10);
   EXPECT_EQ(1u, callee()->data_observer()->received_message_count());
   // Reverse the network outage.
   virtual_socket_server()->set_drop_probability(0.0);
@@ -1314,7 +1319,7 @@ TEST_P(DataChannelIntegrationTest,
   // Nothing should be delivered during outage.
   // We do a short wait to verify that delivery count is still 1,
   // and to make sure max packet lifetime (which is in ms) is exceeded.
-  WAIT(false, 10);
+  Thread::Current()->ProcessMessages(10);
   EXPECT_EQ(1u, callee()->data_observer()->received_message_count());
   // Reverse the network outage.
   virtual_socket_server()->set_drop_probability(0.0);
@@ -1372,7 +1377,7 @@ TEST_P(DataChannelIntegrationTest,
   }
   // Nothing should be delivered during outage.
   // We do a short wait to verify that delivery count is still 1.
-  WAIT(false, 10);
+  Thread::Current()->ProcessMessages(10);
   EXPECT_EQ(1u, callee()->data_observer()->received_message_count());
   // Reverse the network outage.
   virtual_socket_server()->set_drop_probability(0.0);
