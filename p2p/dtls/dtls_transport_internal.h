@@ -123,8 +123,9 @@ class DtlsTransportInternal : public PacketTransportInternal {
   // Emitted whenever the Dtls handshake failed on some transport channel.
   // F: void(SSLHandshakeError)
   template <typename F>
-  void SubscribeDtlsHandshakeError(F&& callback) {
-    dtls_handshake_error_callback_list_.AddReceiver(std::forward<F>(callback));
+  void SubscribeDtlsHandshakeError(void* tag, F&& callback) {
+    dtls_handshake_error_callback_list_.AddReceiver(tag,
+                                                    std::forward<F>(callback));
   }
 
   void SendDtlsHandshakeError(SSLHandshakeError error) {
