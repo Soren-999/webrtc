@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e73352_f587c4ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-04T11:56:47Z",
+      "side": 1,
+      "message": "These are the files where Chrome needs the tagged subscribe in order to migrate before I deprecate the untagged ones.",
+      "revId": "abf67cb1d062a446c9e74349880bcf976cf2a020",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
