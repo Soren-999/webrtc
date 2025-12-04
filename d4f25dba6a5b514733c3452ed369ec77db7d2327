@@ -16,6 +16,24 @@
       "message": "When relanding, can you include information about how the previous problem has been addressed?",
       "revId": "d4f25dba6a5b514733c3452ed369ec77db7d2327",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0269228d_860560a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-12-04T08:09:14Z",
+      "side": 1,
+      "message": "Acked. The reason was that delay_based_bwe works inconsistently when detecting kOverusing/kNormal. I made a temporary change at https://webrtc-review.googlesource.com/c/src/+/430600 to avoid it. We also should fix delay_based_bwe in the long term.",
+      "parentUuid": "f20b306f_0867977c",
+      "revId": "d4f25dba6a5b514733c3452ed369ec77db7d2327",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
