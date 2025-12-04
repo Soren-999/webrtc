@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe375a1_9b527303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-04T15:24:42Z",
+      "side": 1,
+      "message": "if we\u0027re cleaning this up (which is a good thing) I think we can come up with an alternative that doesn\u0027t call ProcessMessages directly from the tests.",
+      "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a82b4b0_61501e71",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-04T15:24:42Z",
+      "side": 1,
+      "message": "data_observer represents a test object. Can we instead modify that class to allow setting a callback when received_message_count() changes?\nThen here, use RunLoop::Run() to wait, call RunLoop::Quit() from the callback?",
+      "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ec8c1a_2e277e52",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-04T15:24:42Z",
+      "side": 1,
+      "message": "it would be really nice to not call ProcessMessages from tests. This is really an implementation detail of thread and using a fixed timeout for a success case seems non ideal. Is there a way to rather have a callback for when sent_packets() changes, have the condition in that callback? If so, then we could use RunLoop here, just call loop.Run() instead of the ProcessMessages() and `loop.Quit()` from the callback when the condition is met. If it\u0027s necessary to have a timeout, PostDelayedTask can be used to queue callback that raises an error condition and calls Quit().",
+      "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
