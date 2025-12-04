@@ -12,13 +12,13 @@
 #define VIDEO_TIMING_SIMULATOR_DECODABILITY_SIMULATOR_H_
 
 #include <cstdint>
-#include <optional>
 #include <vector>
 
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "video/timing/simulator/frame_metrics.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -27,7 +27,7 @@ namespace webrtc::video_timing_simulator {
 class DecodabilitySimulator {
  public:
   // Metadata about a single decodable frame.
-  struct Frame {
+  struct Frame : FrameMetricsBase<Frame> {
     // Frame information.
     int num_packets = -1;
     DataSize size = DataSize::Zero();
@@ -43,32 +43,8 @@ class DecodabilitySimulator {
       return decodable_timestamp < other.decodable_timestamp;
     }
 
-    std::optional<int> InterPacketCount(const Frame& prev) const {
-      if (num_packets <= 0 || prev.num_packets <= 0) {
-        return std::nullopt;
-      }
-      return num_packets - prev.num_packets;
-    }
-    std::optional<int64_t> InterFrameSizeBytes(const Frame& prev) const {
-      if (size.IsZero() || prev.size.IsZero()) {
-        return std::nullopt;
-      }
-      return size.bytes() - prev.size.bytes();
-    }
-    TimeDelta InterDepartureTime(const Frame& prev) const {
-      if (unwrapped_rtp_timestamp < 0 || prev.unwrapped_rtp_timestamp < 0) {
-        return TimeDelta::PlusInfinity();
-      }
-      constexpr int64_t kRtpTicksPerMs = 90;
-      int64_t inter_departure_time_ms =
-          (unwrapped_rtp_timestamp - prev.unwrapped_rtp_timestamp) /
-          kRtpTicksPerMs;
-      return TimeDelta::Millis(inter_departure_time_ms);
-    }
-    TimeDelta InterAssemblyTime(const Frame& prev) const {
-      return assembled_timestamp - prev.assembled_timestamp;
-    }
-    TimeDelta InterArrivalTime(const Frame& prev) const {
+    // Difference in decodable time (ms) between subsequent frames.
+    TimeDelta InterDecodableTime(const Frame& prev) const {
       return decodable_timestamp - prev.decodable_timestamp;
     }
   };

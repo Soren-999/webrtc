@@ -19,6 +19,7 @@ if (rtc_enable_protobuf) {
       "decodability_simulator.h",
       "decodability_tracker.cc",
       "decodability_tracker.h",
+      "frame_metrics.h",
       "rendering_simulator.cc",
       "rendering_simulator.h",
       "rendering_tracker.cc",
