@@ -14,7 +14,6 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -24,6 +23,7 @@
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "modules/video_coding/timing/timing.h"
+#include "video/timing/simulator/frame_metrics.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -46,7 +46,9 @@ class RenderingSimulator {
   };
 
   // Metadata about a single rendered frame.
-  struct Frame {
+  struct Frame : FrameMetricsBase<Frame> {
+    // -- Values --
+
     // Frame information.
     int num_packets = -1;
     DataSize size = DataSize::Zero();
@@ -79,35 +81,45 @@ class RenderingSimulator {
     TimeDelta jitter_buffer_target_delay = TimeDelta::MinusInfinity();
     TimeDelta jitter_buffer_delay = TimeDelta::MinusInfinity();
 
-    bool operator<(const Frame& other) const {
-      return rendered_timestamp < other.rendered_timestamp;
+    // -- Comparators --
+    static bool RenderOrder(const Frame& a, const Frame& b) {
+      return a.render_timestamp < b.render_timestamp;
+    }
+    static bool DecodedOrder(const Frame& a, const Frame& b) {
+      return a.decoded_timestamp < b.decoded_timestamp;
+    }
+    static bool RenderedOrder(const Frame& a, const Frame& b) {
+      return a.rendered_timestamp < b.rendered_timestamp;
     }
 
-    std::optional<int64_t> InterFrameSizeBytes(const Frame& prev) const {
-      if (size.IsZero() || prev.size.IsZero()) {
-        return std::nullopt;
-      }
-      return size.bytes() - prev.size.bytes();
+    // -- Metrics --
+
+    // Difference in render time (ms; target) between subsequent frames.
+    TimeDelta InterRenderTime(const Frame& prev) const {
+      return render_timestamp - prev.render_timestamp;
     }
-    TimeDelta InterDepartureTime(const Frame& prev) const {
-      if (unwrapped_rtp_timestamp < 0 || prev.unwrapped_rtp_timestamp < 0) {
-        return TimeDelta::PlusInfinity();
-      }
-      constexpr int64_t kRtpTicksPerMs = 90;
-      int64_t inter_departure_time_ms =
-          (unwrapped_rtp_timestamp - prev.unwrapped_rtp_timestamp) /
-          kRtpTicksPerMs;
-      return TimeDelta::Millis(inter_departure_time_ms);
+
+    // Difference in decoded time (ms; actual) between subsequent frames.
+    TimeDelta InterDecodedTime(const Frame& prev) const {
+      return decoded_timestamp - prev.decoded_timestamp;
     }
-    TimeDelta InterArrivalTime(const Frame& prev) const {
+
+    // Difference in rendered time (ms; actual) between subsequent frames.
+    TimeDelta InterRenderedTime(const Frame& prev) const {
       return rendered_timestamp - prev.rendered_timestamp;
     }
+
+    // Time spent waiting to be assembled.
     TimeDelta AssemblyDuration() const {
       return last_packet_arrival_timestamp - first_packet_arrival_timestamp;
     }
-    TimeDelta PreDecodeBufferDuration() const {
+
+    // Time spent waiting to be decoded (after assembly).
+    TimeDelta PreDecodeBufferMargin() const {
       return decoded_timestamp - assembled_timestamp;
     }
+
+    // Time spent waiting to be rendered (after decoding).
     TimeDelta PostDecodeMargin() const {
       return render_timestamp - rendered_timestamp -
              RenderingSimulator::kRenderDelay;

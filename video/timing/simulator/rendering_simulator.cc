@@ -151,7 +151,7 @@ class RenderedFrameCollector : public AssemblerEvents,
       RTC_DCHECK_EQ(key, value.frame_id);
       stream.frames.push_back(value);
     }
-    absl::c_sort(stream.frames);
+    absl::c_sort(stream.frames, RenderingSimulator::Frame::RenderedOrder);
     return stream;
   }
 

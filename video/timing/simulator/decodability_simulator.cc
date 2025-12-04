@@ -103,7 +103,7 @@ class DecodableFrameCollector : public AssemblerEvents,
     for (const auto& [key, value] : frames_) {
       stream.frames.push_back(value);
     }
-    absl::c_sort(stream.frames);
+    absl::c_sort(stream.frames, DecodabilitySimulator::Frame::DecodableOrder);
     return stream;
   }
 
