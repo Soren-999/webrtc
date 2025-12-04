@@ -85,6 +85,23 @@
       "parentUuid": "bcd7a45f_259e448f",
       "revId": "abf67cb1d062a446c9e74349880bcf976cf2a020",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4baeff90_592ce2e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-04T16:52:03Z",
+      "side": 1,
+      "message": "Note - this CL is just to update Chrome in order to unblock https://chromium-review.googlesource.com/c/chromium/src/+/7225399 which is required to unblock the quite large https://webrtc-review.googlesource.com/c/src/+/430322",
+      "revId": "abf67cb1d062a446c9e74349880bcf976cf2a020",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
