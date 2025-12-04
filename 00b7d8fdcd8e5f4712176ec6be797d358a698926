@@ -87,6 +87,24 @@
       "parentUuid": "ade82b30_5b251ee4",
       "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51e4b52_e2836c2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-12-04T01:44:57Z",
+      "side": 1,
+      "message": "Thanks Diep for relanding the CL:https://webrtc-review.googlesource.com/c/src/+/430721! I really appreciate your help.\n\nThe change allows LossBasedBweV2 to work independently of RR RTCP feedback, which is correct since V2 uses transport-wide congestion control feedback. After CL 430600 addresses the delay_based_bwe flakiness, this should work as expected.\n\nThanks again!",
+      "parentUuid": "180d8409_6ab45a51",
+      "revId": "00b7d8fdcd8e5f4712176ec6be797d358a698926",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
