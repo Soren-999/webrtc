@@ -658,6 +658,12 @@ std::unique_ptr<RtpTransport> JsepTransportController::CreateRtpTransport(
     rtp_transport = CreateUnencryptedRtpTransport(
         transport_name, std::move(rtp_dtls_transport),
         std::move(rtcp_dtls_transport));
+  } else if (config_.dtls_srtp_transport_factory) {
+    RTC_LOG(LS_INFO) << "Creating DtlsSrtpTransport from injected factory.";
+    rtp_transport =
+        config_.dtls_srtp_transport_factory->CreateDtlsSrtpTransport(
+            transport_name, rtp_dtls_transport.get(),
+            rtcp_dtls_transport.get());
   } else {
     RTC_LOG(LS_INFO) << "Creating DtlsSrtpTransport.";
     rtp_transport =

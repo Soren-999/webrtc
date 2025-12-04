@@ -24,6 +24,7 @@
 #include "api/async_dns_resolver.h"
 #include "api/candidate.h"
 #include "api/crypto/crypto_options.h"
+#include "api/dtls_srtp_transport_factory.h"
 #include "api/environment/environment.h"
 #include "api/ice_transport_interface.h"
 #include "api/jsep.h"
@@ -111,9 +112,10 @@ class JsepTransportController final : public PayloadTypeSuggester {
         PeerConnectionInterface::kRtcpMuxPolicyRequire;
     bool disable_encryption = false;
     bool enable_external_auth = false;
-    // Used to inject the ICE/DTLS transports created externally.
+    // Used to inject the ICE/DTLS/SRTP transports created externally.
     IceTransportFactory* ice_transport_factory = nullptr;
     DtlsTransportFactory* dtls_transport_factory = nullptr;
+    DtlsSrtpTransportFactory* dtls_srtp_transport_factory = nullptr;
     Observer* transport_observer = nullptr;
     // Must be provided and valid for the lifetime of the
     // JsepTransportController instance.

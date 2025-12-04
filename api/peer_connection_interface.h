@@ -90,6 +90,7 @@
 #include "api/crypto/crypto_options.h"
 #include "api/data_channel_event_observer_interface.h"
 #include "api/data_channel_interface.h"
+#include "api/dtls_srtp_transport_factory.h"
 #include "api/dtls_transport_interface.h"
 #include "api/environment/environment.h"
 #include "api/fec_controller.h"
@@ -1397,6 +1398,7 @@ struct RTC_EXPORT PeerConnectionDependencies final {
   std::unique_ptr<AsyncDnsResolverFactoryInterface> async_dns_resolver_factory;
   std::unique_ptr<IceTransportFactory> ice_transport_factory;
   std::unique_ptr<DtlsTransportFactory> dtls_transport_factory;
+  std::unique_ptr<DtlsSrtpTransportFactory> dtls_srtp_transport_factory;
   std::unique_ptr<RTCCertificateGeneratorInterface> cert_generator;
   std::unique_ptr<SSLCertificateVerifier> tls_cert_verifier;
   std::unique_ptr<VideoBitrateAllocatorFactory> video_bitrate_allocator_factory;
