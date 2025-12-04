@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cb9836_973a3f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-04T13:24:07Z",
+      "side": 1,
+      "message": "Please supply a test.\nOr ideally, prove that the pattern works by using it in the default case.",
+      "revId": "f94db318ed1b8364bb8e23818d81e5f2eccc3e6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02521f78_0ddd526b",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-04T13:24:07Z",
+      "side": 1,
+      "message": "I wonder if this if-then-else structure should be replaced by two potential factories?",
+      "revId": "f94db318ed1b8364bb8e23818d81e5f2eccc3e6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
