@@ -690,8 +690,7 @@ RTCError RtpTransceiver::StopStandard() {
   // transceiver.
   //
   // 3. If connection.[[IsClosed]] is true, throw an InvalidStateError.
-  // Note: Here we should rather be checking `stopped_`.
-  if (is_pc_closed_) {
+  if (stopped_) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_STATE,
                          "PeerConnection is closed.");
   }
@@ -957,11 +956,6 @@ void RtpTransceiver::OnNegotiationUpdate(
       header_extensions_to_negotiate_ = header_extensions_for_rollback_;
     }
   }
-}
-
-// This special casing shouldn't be needed. StopStandard()
-void RtpTransceiver::SetPeerConnectionClosed() {
-  is_pc_closed_ = true;
 }
 
 }  // namespace webrtc
