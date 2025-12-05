@@ -152,6 +152,7 @@ RtpTransceiver::RtpTransceiver(
   RTC_DCHECK(media_type_ == MediaType::AUDIO ||
              media_type_ == MediaType::VIDEO);
   RTC_DCHECK_EQ(sender->media_type(), receiver->media_type());
+  RTC_LOG_THREAD_BLOCK_COUNT();
   sender->internal()->SetSendCodecs(
       sender->media_type() == MediaType::VIDEO
           ? codec_vendor().video_send_codecs().codecs()
@@ -651,16 +652,21 @@ void RtpTransceiver::StopSendingAndReceiving() {
   //
   RTC_DCHECK_RUN_ON(thread_);
 
+  RTC_LOG_THREAD_BLOCK_COUNT();
+
   // 4. Send an RTCP BYE for each RTP stream that was being sent by sender, as
   // specified in [RFC3550].
   for (const auto& sender : senders_)
     sender->internal()->Stop();
+  // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
   // Signal to receiver sources that we're stopping.
   for (const auto& receiver : receivers_)
     receiver->internal()->Stop();
+  // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
   context()->worker_thread()->BlockingCall([&]() {
+    RTC_DCHECK_RUN_ON(context()->worker_thread());
     // 5 Stop receiving media with receiver.
     for (const auto& receiver : receivers_)
       receiver->internal()->SetMediaChannel(nullptr);
@@ -668,6 +674,8 @@ void RtpTransceiver::StopSendingAndReceiving() {
 
   stopping_ = true;
   direction_ = RtpTransceiverDirection::kInactive;
+
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(3);  // should be 1.
 }
 
 RTCError RtpTransceiver::StopStandard() {
@@ -952,6 +960,7 @@ void RtpTransceiver::OnNegotiationUpdate(
   }
 }
 
+// TODO(tommi): Is this needed?
 void RtpTransceiver::SetPeerConnectionClosed() {
   is_pc_closed_ = true;
 }
