@@ -16,6 +16,24 @@
       "message": "Could you add or update a test?",
       "revId": "cb7fb1a7886a1d710e55110c80847af83e7579d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d4955e_40068142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-12-05T15:51:09Z",
+      "side": 1,
+      "message": "This value is kind of empirical and if we want to test it I will need to update some code (e.g. this: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/video/corruption_detection/evaluation/utils.cc;l\u003d79;drc\u003d0f2d57cc711534c8468539298771a66204aa7caa) just to test this. So I think the test will be more complicated than the code itself and thus IMO unnecessary. Also internal tests should cover this case implicitly.",
+      "parentUuid": "fae80879_b28de08e",
+      "revId": "cb7fb1a7886a1d710e55110c80847af83e7579d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
