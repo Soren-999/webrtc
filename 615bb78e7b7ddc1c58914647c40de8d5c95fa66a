@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e60dccc_0e8a4476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-05T09:30:05Z",
+      "side": 1,
+      "message": "Does this seem like good coverage?",
+      "revId": "615bb78e7b7ddc1c58914647c40de8d5c95fa66a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
