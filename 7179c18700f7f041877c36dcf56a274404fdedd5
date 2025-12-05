@@ -16,6 +16,23 @@
       "message": "Ptal :) The context for the change should hopefully be clear from the commit message and the relation chain.",
       "revId": "7179c18700f7f041877c36dcf56a274404fdedd5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4dece1b_f50e307d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-12-05T08:47:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7179c18700f7f041877c36dcf56a274404fdedd5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
