@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f4bd86_a9ee07ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-05T14:40:21Z",
+      "side": 1,
+      "message": "apologies for the late review",
+      "revId": "21618aee6dd5548e0c046bcecf4e7ef18f9d308d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1e7b36_7dd73482",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-05T14:40:21Z",
+      "side": 1,
+      "message": "maybe we could could use block_type is None to know that we are not in a deps block ?",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 17
+      },
+      "revId": "21618aee6dd5548e0c046bcecf4e7ef18f9d308d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f69c78f_e430af76",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-05T14:40:21Z",
+      "side": 1,
+      "message": "is the indentation matters ? wouldn\u0027t it be handled by the call to gn format ?",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 15
+      },
+      "revId": "21618aee6dd5548e0c046bcecf4e7ef18f9d308d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76eee7d4_fdd7e9f9",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-05T14:40:21Z",
+      "side": 1,
+      "message": "is it possible that bracket_level \u003c 0 ? wouldn\u0027t it mean that the script messed up somewhere ?",
+      "range": {
+        "startLine": 254,
+        "startChar": 12,
+        "endLine": 254,
+        "endChar": 59
+      },
+      "revId": "21618aee6dd5548e0c046bcecf4e7ef18f9d308d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74f219a_9709771a",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-05T14:40:21Z",
+      "side": 1,
+      "message": "wouldn\u0027t use the return value of _finalize_deps_block to reset these variable, it makes the code harder to read",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 256,
+        "endChar": 67
+      },
+      "revId": "21618aee6dd5548e0c046bcecf4e7ef18f9d308d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ac725f_299aaef5",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-05T14:40:21Z",
+      "side": 1,
+      "message": "might be wrong but  I feel like this check could be moved before the \"if in_deps_block\" check so that the single line deps could be handled the same way as the multi line deps",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 36
+      },
+      "revId": "21618aee6dd5548e0c046bcecf4e7ef18f9d308d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
