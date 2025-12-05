@@ -19,6 +19,7 @@
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "video/timing/simulator/frame_base.h"
+#include "video/timing/simulator/stream_base.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -39,6 +40,9 @@ class DecodabilitySimulator {
     // Frame timestamps.
     Timestamp assembled_timestamp = Timestamp::PlusInfinity();
     Timestamp decodable_timestamp = Timestamp::PlusInfinity();
+
+    // -- Populated values --
+    TimeDelta frame_delay_variation = TimeDelta::PlusInfinity();
 
     // -- Comparators --
     static bool DecodableOrder(const Frame& a, const Frame& b) {
@@ -62,19 +66,10 @@ class DecodabilitySimulator {
   };
 
   // All frames in one stream.
-  struct Stream {
+  struct Stream : StreamBase<Frame, Stream> {
     Timestamp creation_timestamp = Timestamp::PlusInfinity();
     uint32_t ssrc = 0;
     std::vector<Frame> frames;
-
-    bool IsEmpty() const { return frames.empty(); }
-
-    bool operator<(const Stream& other) const {
-      if (creation_timestamp != other.creation_timestamp) {
-        return creation_timestamp < other.creation_timestamp;
-      }
-      return ssrc < other.ssrc;
-    }
   };
 
   // All streams.
