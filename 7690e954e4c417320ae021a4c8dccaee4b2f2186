@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccdf460_6ec6ffa5",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-12-05T11:32:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a82b4b0_61501e71",
+      "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58ec8c1a_2e277e52",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-04T15:24:42Z",
       "side": 1,
       "message": "it would be really nice to not call ProcessMessages from tests. This is really an implementation detail of thread and using a fixed timeout for a success case seems non ideal. Is there a way to rather have a callback for when sent_packets() changes, have the condition in that callback? If so, then we could use RunLoop here, just call loop.Run() instead of the ProcessMessages() and `loop.Quit()` from the callback when the condition is met. If it\u0027s necessary to have a timeout, PostDelayedTask can be used to queue callback that raises an error condition and calls Quit().",
+      "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831d7ea9_d8d02bd3",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-12-05T11:32:37Z",
+      "side": 1,
+      "message": "I added a little utility to RunLoop to cause it to wait. Additionally documenting the methods in RunLoop. I think this is likely how we want to do things with these sorts of async tests. However, it would be nice if that didn\u0027t rely on ProcessMessages internally.",
+      "parentUuid": "58ec8c1a_2e277e52",
       "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
