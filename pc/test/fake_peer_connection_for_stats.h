@@ -327,11 +327,11 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         std::move(voice_media_receive_channel), mid, kDefaultSrtpRequired,
         CryptoOptions(), context_->ssrc_generator(), transport_name);
     auto transceiver =
-        GetOrCreateFirstTransceiverOfType(webrtc::MediaType::AUDIO)->internal();
+        GetOrCreateFirstTransceiverOfType(webrtc::MediaType::AUDIO, mid)->internal();
     if (transceiver->channel()) {
       // This transceiver already has a channel, create a new one.
       transceiver =
-          CreateTransceiverOfType(webrtc::MediaType::AUDIO)->internal();
+          CreateTransceiverOfType(webrtc::MediaType::AUDIO, mid)->internal();
     }
     RTC_DCHECK(!transceiver->channel());
     transceiver->SetChannel(std::move(voice_channel),
@@ -359,11 +359,11 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
         std::move(video_media_receive_channel), mid, kDefaultSrtpRequired,
         CryptoOptions(), context_->ssrc_generator(), transport_name);
     auto transceiver =
-        GetOrCreateFirstTransceiverOfType(webrtc::MediaType::VIDEO)->internal();
+        GetOrCreateFirstTransceiverOfType(webrtc::MediaType::VIDEO, mid)->internal();
     if (transceiver->channel()) {
       // This transceiver already has a channel, create a new one.
       transceiver =
-          CreateTransceiverOfType(webrtc::MediaType::VIDEO)->internal();
+          CreateTransceiverOfType(webrtc::MediaType::VIDEO, mid)->internal();
     }
     RTC_DCHECK(!transceiver->channel());
     transceiver->SetChannel(std::move(video_channel),
@@ -533,23 +533,30 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
   }
 
   scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
-  GetOrCreateFirstTransceiverOfType(MediaType media_type) {
+  GetOrCreateFirstTransceiverOfType(MediaType media_type,
+                                    std::string mid = "") {
     for (auto transceiver : transceivers_) {
       if (transceiver->internal()->media_type() == media_type) {
+        if (!mid.empty() && !transceiver->internal()->mid()) {
+          transceiver->internal()->set_mid(mid);
+        }
         return transceiver;
       }
     }
-    return CreateTransceiverOfType(media_type);
+    return CreateTransceiverOfType(media_type, mid);
   }
 
   scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
-  CreateTransceiverOfType(MediaType media_type) {
+  CreateTransceiverOfType(MediaType media_type, std::string mid = "") {
     auto transceiver = RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
         signaling_thread_,
         make_ref_counted<RtpTransceiver>(env_, media_type, context_.get(),
                                          &codec_lookup_helper_));
     transceiver->internal()->set_current_direction(
         RtpTransceiverDirection::kSendRecv);
+    if (!mid.empty()) {
+      transceiver->internal()->set_mid(mid);
+    }
     transceivers_.push_back(transceiver);
     return transceiver;
   }
