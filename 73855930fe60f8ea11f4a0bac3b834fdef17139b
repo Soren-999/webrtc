@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60dc7c4_bb54500a",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T12:10:05Z",
+      "side": 1,
+      "message": "Thanks - that wasn\u0027t intended - moved `frame_encryptor_ \u003d std::move(frame_encryptor);` out from the condition. The intention was to set frame_encryptor_ on the worker thread, a step towards more consistent access to it.",
+      "parentUuid": "4d586997_8321986f",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 18
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a916560a_8a5689e1",
@@ -110,6 +134,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0979a22_13f56608",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T12:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4a1fec_60de50d3",
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "994d1851_a6292dd8",
@@ -161,6 +203,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97cbf87_3fdb36d1",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T12:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994d1851_a6292dd8",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 30
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc29f6a_5c29fea2",
@@ -180,6 +246,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cedca6ff_97c78eaf",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T12:10:05Z",
+      "side": 1,
+      "message": "yeah you\u0027re right. Changed this back to OK() but added a follow-up for myself since I\u0027ll take another look at this later.",
+      "parentUuid": "3bc29f6a_5c29fea2",
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32e92973_60400005",
         "filename": "pc/rtp_sender.cc",
         "patchSetId": 8
@@ -191,6 +275,30 @@
       "writtenOn": "2025-12-05T11:53:12Z",
       "side": 1,
       "message": "can it be null? (previously coded assumed it can)",
+      "range": {
+        "startLine": 938,
+        "startChar": 3,
+        "endLine": 938,
+        "endChar": 25
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af344016_7ecf231c",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T12:10:05Z",
+      "side": 1,
+      "message": "added a check for validity, replaced `\u0026` with `this` and put down a todo to look at this again and see if we don\u0027t need a SafeTask.",
+      "parentUuid": "32e92973_60400005",
       "range": {
         "startLine": 938,
         "startChar": 3,
@@ -242,6 +350,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a871947a_38c9138b",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T12:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7de2b79_ecc4a09e",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 6
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4017f7e2_24dd0c53",
@@ -255,6 +387,30 @@
       "writtenOn": "2025-12-05T11:53:12Z",
       "side": 1,
       "message": "do you have an issue to assign TODOs to?\nassigning TODO to a person is disocuraged.\n\nbtw, preferred style for TODO have changes few years ago,\nno it is \n\"TODO: $link - $comment\"\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#comments\nhttp://go/todo-style",
+      "range": {
+        "startLine": 961,
+        "startChar": 8,
+        "endLine": 961,
+        "endChar": 13
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbc2529_399135e0",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T12:10:05Z",
+      "side": 1,
+      "message": "I don\u0027t have an issue and don\u0027t think that this meets the bar as being a bug. The `is_pc_closed_` member variable seems a bit band-aidy to me, tailored for when PC::Close() has been called, but `StopStandard()` could be made to behave consistently the same way regardless of whether the transceiver has been stopped via PC::Close or otherwise.\n\nI know about the new recommended formatting for TODOs but it\u0027s restrictive in the sense that if we want to highlight things in the code that might be good for people to consider, possibly fix, as they\u0027re working in the code base. Perhaps TODO is not a good fit for this, but it can be helpful for that as well as pointing out who might have more context. Any suggestions?",
+      "parentUuid": "4017f7e2_24dd0c53",
       "range": {
         "startLine": 961,
         "startChar": 8,
