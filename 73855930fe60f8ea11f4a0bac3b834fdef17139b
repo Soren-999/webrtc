@@ -419,6 +419,30 @@
       },
       "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b1101d_1b7c4886",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T12:37:21Z",
+      "side": 1,
+      "message": "citing go/todo-style\n\"\"\"\nTODOs are most effective when they:\nAre clear about the problem and how (or when) to address it. This often means \"begins with an action\" (\"Replace this with the upstream proto after initial rollout\"), rather than merely being explanatory (\"This is not the best algorithm\").\n\"\"\"\n\nI think some of TODOs can be just rephrased\ne.g. instead of \"Should be RTC_GUARDED_BY\" write \"Add RTC_GUARDED_BY\"\nPreferably with a \u0027when\u0027: when certain methods is removed, when downstream provide such guarantee. Omitting \u0027when\u0027 cab be read either as \u0027when possible\u0027 or \u0027asap\u0027, and that ombiguity makes it harder to resolve the TODO.\n\nIn this case rather that briefly \u0027consider not using this\u0027 it might help to describe the problem this function causes. Without suggested action, that might be a regular comment.\n// If this function is removed, then code in bla can be simplified by bla....",
+      "parentUuid": "7bbc2529_399135e0",
+      "range": {
+        "startLine": 961,
+        "startChar": 8,
+        "endLine": 961,
+        "endChar": 13
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
