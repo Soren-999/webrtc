@@ -35,8 +35,10 @@
 #include <cerrno>
 #include <cstdint>
 #include <cstring>
+#include <map>
 #include <memory>
 #include <optional>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -60,6 +62,10 @@
 #include "rtc_base/thread_annotations.h"
 #include "rtc_base/time_utils.h"
 
+#if !PW_CHECK_VERSION(0, 3, 87)
+#define SPA_PARAM_Tag 17
+#endif
+
 namespace webrtc {
 
 const int kBytesPerPixel = 4;
@@ -77,6 +83,10 @@ constexpr PipeWireVersion kDmaBufModifierMinVersion = {.major = 0,
 constexpr PipeWireVersion kDropSingleModifierMinVersion = {.major = 0,
                                                            .minor = 3,
                                                            .micro = 40};
+// FIXME: change to 1.6.0 once released
+constexpr PipeWireVersion kDRMDeviceNegotiation = {.major = 1,
+                                                   .minor = 5,
+                                                   .micro = 0};
 
 class SharedScreenCastStreamPrivate {
  public:
@@ -128,8 +138,10 @@ class SharedScreenCastStreamPrivate {
 
   int64_t modifier_;
   std::unique_ptr<EglDmaBuf> egl_dmabuf_;
-  // List of modifiers we query as supported by the graphics card/driver
-  std::vector<uint64_t> modifiers_;
+  // Map of format -> failed modifiers that didn't work during import
+  Mutex failed_modifiers_lock_;
+  std::map<uint32_t, std::unordered_set<uint64_t>> failed_modifiers_
+      RTC_GUARDED_BY(failed_modifiers_lock_);
 
   // PipeWire types
   std::unique_ptr<PipeWireInitializer> pw_initializer_;
@@ -162,6 +174,9 @@ class SharedScreenCastStreamPrivate {
   // to embed cursor into the captured frames.
   bool is_cursor_embedded_ = false;
 
+  // Whether the stream still needs format to be negotiated
+  bool needs_format_negotiation = true;
+
   // event handlers
   pw_core_events pw_core_events_ = {};
   pw_stream_events pw_stream_events_ = {};
@@ -176,6 +191,9 @@ class SharedScreenCastStreamPrivate {
                         DesktopFrame& frame,
                         const DesktopVector& offset);
   void ConvertRGBxToBGRx(uint8_t* frame, uint32_t size);
+  std::vector<uint64_t> FilterOutFailedModifiers(
+      uint32_t format,
+      const std::vector<uint64_t>& modifiers);
   void UpdateFrameUpdatedRegions(const spa_buffer* spa_buffer,
                                  DesktopFrame& frame);
 
@@ -187,9 +205,12 @@ class SharedScreenCastStreamPrivate {
                           const char* message);
   static void OnCoreDone(void* user_data, uint32_t id, int seq);
   static void OnCoreInfo(void* user_data, const pw_core_info* info);
+  void OnNegotiateFormat();
+  void OnStreamFormatChanged(const struct spa_pod* format);
+  void OnStreamTagChanged(const struct spa_pod* tags);
   static void OnStreamParamChanged(void* data,
                                    uint32_t id,
-                                   const struct spa_pod* format);
+                                   const struct spa_pod* param);
   static void OnStreamStateChanged(void* data,
                                    pw_stream_state old_state,
                                    pw_stream_state state,
@@ -269,22 +290,11 @@ void SharedScreenCastStreamPrivate::OnStreamStateChanged(
   }
 }
 
-// static
-void SharedScreenCastStreamPrivate::OnStreamParamChanged(
-    void* data,
-    uint32_t id,
+void SharedScreenCastStreamPrivate::OnStreamFormatChanged(
     const struct spa_pod* format) {
-  SharedScreenCastStreamPrivate* that =
-      static_cast<SharedScreenCastStreamPrivate*>(data);
-  RTC_DCHECK(that);
-
   uint32_t media_subtype;
   uint32_t media_type;
   int result;
-
-  if (!format || id != SPA_PARAM_Format) {
-    return;
-  }
 
   result = spa_format_parse(format, &media_type, &media_subtype);
   if (result < 0) {
@@ -296,13 +306,12 @@ void SharedScreenCastStreamPrivate::OnStreamParamChanged(
     return;
   }
 
-  that->spa_video_format_ = {};
-  spa_format_video_raw_parse(format, &that->spa_video_format_);
+  spa_video_format_ = {};
+  spa_format_video_raw_parse(format, &spa_video_format_);
 
-  if (that->observer_ && that->spa_video_format_.max_framerate.denom) {
-    that->observer_->OnFrameRateChanged(
-        that->spa_video_format_.max_framerate.num /
-        that->spa_video_format_.max_framerate.denom);
+  if (observer_ && spa_video_format_.max_framerate.denom) {
+    observer_->OnFrameRateChanged(spa_video_format_.max_framerate.num /
+                                  spa_video_format_.max_framerate.denom);
   }
 
   // When SPA_FORMAT_VIDEO_modifier is present we can use DMA-BUFs as
@@ -310,25 +319,25 @@ void SharedScreenCastStreamPrivate::OnStreamParamChanged(
   // See https://github.com/PipeWire/pipewire/blob/master/doc/dma-buf.dox
   const bool has_modifier =
       spa_pod_find_prop(format, nullptr, SPA_FORMAT_VIDEO_modifier) != nullptr;
-  that->modifier_ =
-      has_modifier ? that->spa_video_format_.modifier : DRM_FORMAT_MOD_INVALID;
-  that->stream_size_ = DesktopSize(that->spa_video_format_.size.width,
-                                   that->spa_video_format_.size.height);
+  modifier_ =
+      has_modifier ? spa_video_format_.modifier : DRM_FORMAT_MOD_INVALID;
+  stream_size_ =
+      DesktopSize(spa_video_format_.size.width, spa_video_format_.size.height);
 
   if (RTC_LOG_CHECK_LEVEL(LS_INFO)) {
     StringBuilder sb;
     sb << "PipeWire stream format changed:\n";
-    sb << "    Format: " << that->spa_video_format_.format << " ("
+    sb << "    Format: " << spa_video_format_.format << " ("
        << spa_debug_type_find_name(spa_type_video_format,
-                                   that->spa_video_format_.format)
+                                   spa_video_format_.format)
        << ")\n";
     if (has_modifier) {
-      sb << "    Modifier: " << that->modifier_ << "\n";
+      sb << "    Modifier: " << modifier_ << "\n";
     }
-    sb << "    Size: " << that->spa_video_format_.size.width << " x "
-       << that->spa_video_format_.size.height << "\n";
-    sb << "    Framerate: " << that->spa_video_format_.framerate.num << "/"
-       << that->spa_video_format_.framerate.denom;
+    sb << "    Size: " << spa_video_format_.size.width << " x "
+       << spa_video_format_.size.height << "\n";
+    sb << "    Framerate: " << spa_video_format_.framerate.num << "/"
+       << spa_video_format_.framerate.denom;
     RTC_LOG(LS_INFO) << sb.str();
   }
 
@@ -364,7 +373,95 @@ void SharedScreenCastStreamPrivate::OnStreamParamChanged(
           sizeof(struct spa_meta_region) * 1,
           sizeof(struct spa_meta_region) * kVideoDamageRegionCount))));
 
-  pw_stream_update_params(that->pw_stream_, params.data(), params.size());
+  pw_stream_update_params(pw_stream_, params.data(), params.size());
+}
+
+std::vector<uint64_t> SharedScreenCastStreamPrivate::FilterOutFailedModifiers(
+    uint32_t format,
+    const std::vector<uint64_t>& modifiers) {
+  MutexLock lock(&failed_modifiers_lock_);
+
+  auto it = failed_modifiers_.find(format);
+  if (it == failed_modifiers_.end()) {
+    // No failed modifiers for this format, return all modifiers
+    return modifiers;
+  }
+
+  const auto& failed_set = it->second;
+
+  // Special case: if DRM_FORMAT_MOD_INVALID is in the failed set,
+  // it means all modifiers failed for this format (older PipeWire)
+  if (failed_set.count(DRM_FORMAT_MOD_INVALID) > 0) {
+    return {};
+  }
+
+  std::vector<uint64_t> filtered;
+  for (uint64_t modifier : modifiers) {
+    if (failed_set.count(modifier) == 0) {
+      filtered.push_back(modifier);
+    }
+  }
+
+  return filtered;
+}
+
+void SharedScreenCastStreamPrivate::OnNegotiateFormat() {
+  RTC_LOG(LS_INFO) << "Sending format negotiation params";
+
+  uint8_t buffer[4096] = {};
+  spa_pod_builder builder = spa_pod_builder{buffer, sizeof(buffer)};
+  std::vector<const spa_pod*> params;
+  std::vector<uint64_t> modifiers;
+  struct spa_fraction default_frame_rate = SPA_FRACTION(frame_rate_, 1);
+  for (uint32_t format : {SPA_VIDEO_FORMAT_BGRA, SPA_VIDEO_FORMAT_RGBA,
+                          SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_RGBx}) {
+    if (egl_dmabuf_) {
+      auto render_device = egl_dmabuf_->GetRenderDevice();
+      if (render_device) {
+        modifiers = render_device->QueryDmaBufModifiers(format);
+      }
+      if (!modifiers.empty()) {
+        params.push_back(BuildFormat(&builder, format, modifiers, nullptr,
+                                     &default_frame_rate));
+      }
+    }
+    params.push_back(BuildFormat(&builder, format, /*modifiers=*/{}, nullptr,
+                                 &default_frame_rate));
+  }
+
+  pw_stream_update_params(pw_stream_, params.data(), params.size());
+  pw_stream_set_active(pw_stream_, true);
+}
+
+void SharedScreenCastStreamPrivate::OnStreamTagChanged(
+    const struct spa_pod* tags) {
+  if (needs_format_negotiation) {
+    needs_format_negotiation = false;
+    OnNegotiateFormat();
+  }
+}
+
+// static
+void SharedScreenCastStreamPrivate::OnStreamParamChanged(
+    void* data,
+    uint32_t id,
+    const struct spa_pod* param) {
+  SharedScreenCastStreamPrivate* that =
+      static_cast<SharedScreenCastStreamPrivate*>(data);
+  RTC_DCHECK(that);
+
+  if (!param) {
+    return;
+  }
+
+  switch (id) {
+    case SPA_PARAM_Tag:
+      that->OnStreamTagChanged(param);
+      break;
+    case SPA_PARAM_Format:
+      that->OnStreamFormatChanged(param);
+      break;
+  }
 }
 
 // static
@@ -418,8 +515,7 @@ void SharedScreenCastStreamPrivate::OnRenegotiateFormat(void* data, uint64_t) {
 
     uint8_t buffer[4096] = {};
 
-    spa_pod_builder builder =
-        spa_pod_builder{.data = buffer, .size = sizeof(buffer)};
+    spa_pod_builder builder = spa_pod_builder{buffer, sizeof(buffer)};
 
     std::vector<const spa_pod*> params;
     struct spa_rectangle resolution =
@@ -428,9 +524,15 @@ void SharedScreenCastStreamPrivate::OnRenegotiateFormat(void* data, uint64_t) {
 
     for (uint32_t format : {SPA_VIDEO_FORMAT_BGRA, SPA_VIDEO_FORMAT_RGBA,
                             SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_RGBx}) {
-      if (!that->modifiers_.empty()) {
+      std::vector<uint64_t> modifiers;
+      auto render_device = that->egl_dmabuf_->GetRenderDevice();
+      if (render_device) {
+        modifiers = render_device->QueryDmaBufModifiers(format);
+        modifiers = that->FilterOutFailedModifiers(format, modifiers);
+      }
+      if (!modifiers.empty()) {
         params.push_back(
-            BuildFormat(&builder, format, that->modifiers_,
+            BuildFormat(&builder, format, modifiers,
                         that->width_ && that->height_ ? &resolution : nullptr,
                         &frame_rate));
       }
@@ -465,6 +567,7 @@ bool SharedScreenCastStreamPrivate::StartScreenCastStream(
     RTC_LOG(LS_ERROR) << "Unable to open PipeWire library";
     return false;
   }
+
   egl_dmabuf_ = std::make_unique<EglDmaBuf>();
 
   pw_stream_node_id_ = stream_node_id;
@@ -537,34 +640,44 @@ bool SharedScreenCastStreamPrivate::StartScreenCastStream(
 
     pw_stream_add_listener(pw_stream_, &spa_stream_listener_,
                            &pw_stream_events_, this);
-    uint8_t buffer[4096] = {};
 
-    spa_pod_builder builder =
-        spa_pod_builder{.data = buffer, .size = sizeof(buffer)};
-
-    std::vector<const spa_pod*> params;
-    const bool has_required_pw_client_version =
-        pw_client_version_ >= kDmaBufModifierMinVersion;
-    const bool has_required_pw_server_version =
+    // Modifiers can be used with PipeWire >= 0.3.33
+    const bool has_dmabuf_support =
+        egl_dmabuf_ && pw_client_version_ >= kDmaBufModifierMinVersion &&
         pw_server_version_ >= kDmaBufModifierMinVersion;
+    const bool has_drm_device_negotiation_support =
+        pw_client_version_ >= kDRMDeviceNegotiation &&
+        pw_server_version_ >= kDRMDeviceNegotiation;
+
+    struct spa_fraction default_frame_rate = SPA_FRACTION(frame_rate_, 1);
     struct spa_rectangle resolution;
     bool set_resolution = false;
     if (width && height) {
       resolution = SPA_RECTANGLE(width, height);
       set_resolution = true;
     }
-    struct spa_fraction default_frame_rate = SPA_FRACTION(frame_rate_, 1);
+
+    uint8_t buffer[4096] = {};
+    std::vector<const spa_pod*> params;
+    std::vector<uint64_t> modifiers;
+    spa_pod_builder builder =
+        spa_pod_builder{.data = buffer, .size = sizeof(buffer)};
+    RTC_LOG(LS_INFO) << "DRM negotiation "
+                     << (has_drm_device_negotiation_support ? "supported"
+                                                            : "not supported");
+    RTC_LOG(LS_INFO) << "DMABufs are "
+                     << (has_dmabuf_support ? "supported" : "not supported");
     for (uint32_t format : {SPA_VIDEO_FORMAT_BGRA, SPA_VIDEO_FORMAT_RGBA,
                             SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_RGBx}) {
-      // Modifiers can be used with PipeWire >= 0.3.33
-      if (has_required_pw_client_version && has_required_pw_server_version) {
+      // Without DRM device negotiation support, we can skip one cycle in
+      // stream negotiation and announce DMABuf modifiers immediately.
+      if (!has_drm_device_negotiation_support && has_dmabuf_support) {
         auto render_device = egl_dmabuf_->GetRenderDevice();
         if (render_device) {
-          modifiers_ = render_device->QueryDmaBufModifiers(format);
+          modifiers = render_device->QueryDmaBufModifiers(format);
         }
-
-        if (!modifiers_.empty()) {
-          params.push_back(BuildFormat(&builder, format, modifiers_,
+        if (!modifiers.empty()) {
+          params.push_back(BuildFormat(&builder, format, modifiers,
                                        set_resolution ? &resolution : nullptr,
                                        &default_frame_rate));
         }
@@ -575,9 +688,14 @@ bool SharedScreenCastStreamPrivate::StartScreenCastStream(
                                    &default_frame_rate));
     }
 
+    enum pw_stream_flags stream_flags = PW_STREAM_FLAG_AUTOCONNECT;
+    if (has_drm_device_negotiation_support) {
+      stream_flags = static_cast<pw_stream_flags>(PW_STREAM_FLAG_AUTOCONNECT |
+                                                  PW_STREAM_FLAG_INACTIVE);
+    }
+
     if (pw_stream_connect(pw_stream_, PW_DIRECTION_INPUT, pw_stream_node_id_,
-                          PW_STREAM_FLAG_AUTOCONNECT, params.data(),
-                          params.size()) != 0) {
+                          stream_flags, params.data(), params.size()) != 0) {
       RTC_LOG(LS_ERROR) << "Could not connect receiving stream";
       return false;
     }
@@ -674,6 +792,9 @@ void SharedScreenCastStreamPrivate::StopAndCleanupStream() {
 
   pw_thread_loop_destroy(pw_main_loop_);
   pw_main_loop_ = nullptr;
+
+  MutexLock lock(&failed_modifiers_lock_);
+  failed_modifiers_.clear();
 }
 
 std::unique_ptr<SharedDesktopFrame>
@@ -1033,13 +1154,24 @@ bool SharedScreenCastStreamPrivate::ProcessDMABuffer(
       stream_size_, spa_video_format_.format, plane_datas, modifier_, offset,
       frame.size(), frame.data());
   if (!imported) {
-    RTC_LOG(LS_ERROR) << "Dropping DMA-BUF modifier: " << modifier_
-                      << " and trying to renegotiate stream parameters";
+    RTC_LOG(LS_ERROR)
+        << "DMA-BUF modifier " << modifier_ << " failed for format "
+        << spa_video_format_.format << " ("
+        << spa_debug_type_find_name(spa_type_video_format,
+                                    spa_video_format_.format)
+        << "), marking as failed and renegotiating stream parameters";
 
-    if (pw_server_version_ >= kDropSingleModifierMinVersion) {
-      std::erase(modifiers_, modifier_);
-    } else {
-      modifiers_.clear();
+    {
+      MutexLock lock(&failed_modifiers_lock_);
+      auto& failed_set = failed_modifiers_[spa_video_format_.format];
+      if (pw_server_version_ >= kDropSingleModifierMinVersion) {
+        failed_set.insert(modifier_);
+      } else {
+        // For older PipeWire versions, mark all modifiers as failed for this
+        // format
+        failed_set.clear();
+        failed_set.insert(DRM_FORMAT_MOD_INVALID);
+      }
     }
 
     pw_loop_signal_event(pw_thread_loop_get_loop(pw_main_loop_), renegotiate_);
