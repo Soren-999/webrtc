@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94b6f9cd_42eb6b31",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-05T12:44:46Z",
+      "side": 1,
+      "message": "Drive-by: Zero is a legal value for ssrc (but since we generate a random 32-bit number for it, it is rare enough that we get away with using zero as \"unset\" .... 2^32-1/2^32 of the time....",
+      "parentUuid": "a916560a_8a5689e1",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e4a1fec_60de50d3",
         "filename": "pc/rtp_sender.cc",
         "patchSetId": 8
