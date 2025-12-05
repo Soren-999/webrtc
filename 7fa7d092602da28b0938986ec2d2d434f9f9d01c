@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4c7b5c_627d5d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-05T15:38:05Z",
+      "side": 1,
+      "message": "Looks good. Nits, but marking non-blocking in order to not delay submission unless it fails.",
+      "revId": "7fa7d092602da28b0938986ec2d2d434f9f9d01c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1090bfdd_2d091548",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-05T15:38:05Z",
+      "side": 1,
+      "message": "The words \"special case\" seem to have lost their meaning here. Delete comment?",
+      "revId": "7fa7d092602da28b0938986ec2d2d434f9f9d01c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4126d23_0ef75fd9",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-05T15:38:05Z",
+      "side": 1,
+      "message": "Seems the check on media_channel_  is delegated to the posted task (good, closes a window of opportunity for change). Dispatching a BlockingCall, but that\u0027s not expensive (I suppose).",
+      "revId": "7fa7d092602da28b0938986ec2d2d434f9f9d01c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64e8d7d_ffc5b6a6",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-05T15:38:05Z",
+      "side": 1,
+      "message": "currently webrtc-extensions specs generateKeyframe as part of setParameters (https://w3c.github.io/webrtc-extensions/#rtcrtpsender-setparameters-keyframe-encodingoptions-idl) but doesn\u0027t suggest rejecting on close - setParameters already rejects if s\"stopping\" is true. So this should never be reachable (but there have been multiple suggestions on how to generate keyframes).",
+      "revId": "7fa7d092602da28b0938986ec2d2d434f9f9d01c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
