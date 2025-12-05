@@ -4,5 +4,6 @@ specific_include_rules = {
     "+rtc_base/ip_address.h",
     "+rtc_base/random.h",
     "+rtc_base/copy_on_write_buffer.h",
+    "+rtc_base/synchronization/mutex.h",
   ],
 }

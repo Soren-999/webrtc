@@ -121,3 +121,47 @@ rtc_library("network_queue_unittests") {
     "../../units:timestamp",
   ]
 }
+
+rtc_library("token_bucket_network_behavior") {
+  sources = [
+    "token_bucket_network_behavior.cc",
+    "token_bucket_network_behavior.h",
+  ]
+
+  deps = [
+    ":network_queue",
+    "../..:function_view",
+    "../..:network_emulation_manager_api",
+    "../..:sequence_checker",
+    "../..:simulated_network_api",
+    "../../../rtc_base:checks",
+    "../../../rtc_base:logging",
+    "../../../rtc_base:macromagic",
+    "../../../rtc_base:random",
+    "../../../rtc_base/synchronization:mutex",
+    "../../transport:ecn_marking",
+    "../../units:data_rate",
+    "../../units:data_size",
+    "../../units:time_delta",
+    "../../units:timestamp",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
+  ]
+}
+
+rtc_library("token_bucket_network_behavior_unittest") {
+  sources = [ "token_bucket_network_behavior_unittest.cc" ]
+
+  testonly = true
+  deps = [
+    ":network_queue",
+    ":token_bucket_network_behavior",
+    "../..:create_network_emulation_manager",
+    "../..:network_emulation_manager_api",
+    "../..:simulated_network_api",
+    "../../../test:test_support",
+    "../../units:data_rate",
+    "../../units:data_size",
+    "../../units:time_delta",
+    "../../units:timestamp",
+  ]
+}
