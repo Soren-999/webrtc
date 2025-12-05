@@ -113,6 +113,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f426c4_68013a92",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T13:45:36Z",
+      "side": 1,
+      "message": "Yes, I\u0027d like to change this to use std::optional at some point. Perhaps the sender classes could be a good place to start that.",
+      "parentUuid": "94b6f9cd_42eb6b31",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e4a1fec_60de50d3",
@@ -286,6 +310,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12012508_a9114d11",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T13:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cedca6ff_97c78eaf",
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e92973_60400005",
@@ -323,6 +365,30 @@
       "side": 1,
       "message": "added a check for validity, replaced `\u0026` with `this` and put down a todo to look at this again and see if we don\u0027t need a SafeTask.",
       "parentUuid": "32e92973_60400005",
+      "range": {
+        "startLine": 938,
+        "startChar": 3,
+        "endLine": 938,
+        "endChar": 25
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e09d259_b4f1b012",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T13:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af344016_7ecf231c",
       "range": {
         "startLine": 938,
         "startChar": 3,
@@ -459,6 +525,30 @@
       "side": 1,
       "message": "citing go/todo-style\n\"\"\"\nTODOs are most effective when they:\nAre clear about the problem and how (or when) to address it. This often means \"begins with an action\" (\"Replace this with the upstream proto after initial rollout\"), rather than merely being explanatory (\"This is not the best algorithm\").\n\"\"\"\n\nI think some of TODOs can be just rephrased\ne.g. instead of \"Should be RTC_GUARDED_BY\" write \"Add RTC_GUARDED_BY\"\nPreferably with a \u0027when\u0027: when certain methods is removed, when downstream provide such guarantee. Omitting \u0027when\u0027 cab be read either as \u0027when possible\u0027 or \u0027asap\u0027, and that ombiguity makes it harder to resolve the TODO.\n\nIn this case rather that briefly \u0027consider not using this\u0027 it might help to describe the problem this function causes. Without suggested action, that might be a regular comment.\n// If this function is removed, then code in bla can be simplified by bla....",
       "parentUuid": "7bbc2529_399135e0",
+      "range": {
+        "startLine": 961,
+        "startChar": 8,
+        "endLine": 961,
+        "endChar": 13
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6181900e_d883e9db",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-05T13:45:36Z",
+      "side": 1,
+      "message": "TODOs updated",
+      "parentUuid": "a4b1101d_1b7c4886",
       "range": {
         "startLine": 961,
         "startChar": 8,
