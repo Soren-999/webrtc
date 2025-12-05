@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d586997_8321986f",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "what about non-special case?\n`frame_encryptor_` would no longer be set when media_channel_ \u003d\u003d nullptr\n\nIs it intended?",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 18
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a916560a_8a5689e1",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "ssrc_ \u003d\u003d 0\n\nhttps://abseil.io/tips/141\n“implicit conversions to bool can be unclear, so consider writing more explicit code”",
+      "range": {
+        "startLine": 212,
+        "startChar": 17,
+        "endLine": 212,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a2eb050_5d083e20",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "  if (stopped_ || ssrc_ \u003d\u003d 0)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4a1fec_60de50d3",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md\n\n“Use {} on all conditionals/loops.”",
+      "fixSuggestions": [
+        {
+          "fixId": "282c0869_b085fcdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "    if (media_channel_) {\n"
+            },
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994d1851_a6292dd8",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md\nhttps://abseil.io/tips/141\n\n\n“Use {} on all conditionals/loops.”\n“Compare pointer types to nullptr”",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd9b8a9d_e69e6c05",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "    if (media_channel_ \u003d\u003d nullptr) {\n"
+            },
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 240,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc29f6a_5c29fea2",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "previosuly function logged a warning, but returned ok.\nwhy change? (this change doesn\u0027t seem to be explained in the cl description.",
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e92973_60400005",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "can it be null? (previously coded assumed it can)",
+      "range": {
+        "startLine": 938,
+        "startChar": 3,
+        "endLine": 938,
+        "endChar": 25
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7de2b79_ecc4a09e",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "auto*",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3b9ab33_fd7737e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 970,
+                "startChar": 0,
+                "endLine": 971,
+                "endChar": 0
+              },
+              "replacement": "  auto* video_track \u003d static_cast\u003cVideoTrackInterface*\u003e(track_.get());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4017f7e2_24dd0c53",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-05T11:53:12Z",
+      "side": 1,
+      "message": "do you have an issue to assign TODOs to?\nassigning TODO to a person is disocuraged.\n\nbtw, preferred style for TODO have changes few years ago,\nno it is \n\"TODO: $link - $comment\"\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#comments\nhttp://go/todo-style",
+      "range": {
+        "startLine": 961,
+        "startChar": 8,
+        "endLine": 961,
+        "endChar": 13
+      },
+      "revId": "73855930fe60f8ea11f4a0bac3b834fdef17139b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
