@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89a7478_9edcf05d",
+        "filename": "video/timing/simulator/rtc_event_log_driver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-05T09:18:04Z",
+      "side": 1,
+      "message": "nice trick 😊",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "62105ed984b4bc20a6c80206a17237e5b741ac78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
