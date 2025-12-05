@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab145409_e339d3b4",
+        "filename": "sdk/android/tests/src/org/webrtc/CodecTestHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-12-05T08:57:23Z",
+      "side": 1,
+      "message": "You are missing a closing bracket here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 53,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3057f33_c30422e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/tests/src/org/webrtc/CodecTestHelper.java",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "     assertWithMessage(String.format(\"At index: %d\", i))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "350b23ea932cc1a42701e310ef1056389263dd57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
