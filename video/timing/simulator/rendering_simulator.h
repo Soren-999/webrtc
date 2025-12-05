@@ -19,12 +19,14 @@
 #include <vector>
 
 #include "api/environment/environment.h"
+#include "api/numerics/samples_stats_counter.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "modules/video_coding/timing/timing.h"
 #include "video/timing/simulator/frame_base.h"
+#include "video/timing/simulator/stream_base.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -86,6 +88,9 @@ class RenderingSimulator {
     TimeDelta jitter_buffer_target_delay = TimeDelta::MinusInfinity();
     // https://www.w3.org/TR/webrtc-stats/#dom-rtcinboundrtpstreamstats-jitterbufferdelay
     TimeDelta jitter_buffer_delay = TimeDelta::MinusInfinity();
+
+    // -- Populated values --
+    TimeDelta frame_delay_variation = TimeDelta::PlusInfinity();
 
     // -- Comparators --
     static bool RenderOrder(const Frame& a, const Frame& b) {
@@ -174,18 +179,20 @@ class RenderingSimulator {
   };
 
   // All frames in one stream.
-  struct Stream {
+  struct Stream : StreamBase<Frame, Stream> {
     Timestamp creation_timestamp = Timestamp::PlusInfinity();
     uint32_t ssrc = 0;
     std::vector<Frame> frames;
 
-    bool IsEmpty() const { return frames.empty(); }
-
-    bool operator<(const Stream& other) const {
-      if (creation_timestamp != other.creation_timestamp) {
-        return creation_timestamp < other.creation_timestamp;
+    // -- Per-stream metrics --
+    // TODO(brandtr): Generalize this using lambdas or templating.
+    SamplesStatsCounter FrameBufferDurationMs() const {
+      SamplesStatsCounter counter;
+      for (const auto& frame : frames) {
+        counter.AddSample({.value = frame.FrameBufferDuration().ms<double>(),
+                           .time = frame.DepartureTime()});
       }
-      return ssrc < other.ssrc;
+      return counter;
     }
   };
 
