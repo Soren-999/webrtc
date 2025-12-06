@@ -316,7 +316,9 @@ class VideoContentDescription : public RtpMediaContentDescription {
 
  private:
   VideoContentDescription* CloneInternal() const override {
-    return new VideoContentDescription(*this);
+    auto* clone = new VideoContentDescription(*this);
+    clone->set_rtp_header_extensions(rtp_header_extensions());
+    return clone;
   }
 };
 

@@ -567,17 +567,17 @@ RTCError ValidateBundledRtpHeaderExtensions(
   return RTCError::OK();
 }
 
-RTCError ValidateRtpHeaderExtensionsForSpecSimulcast(
+static RTCError ValidateRtpHeaderExtensionsForSpecSimulcast(
     const SessionDescription& description) {
   for (const ContentInfo& content : description.contents()) {
     if (content.type != MediaProtocolType::kRtp || content.rejected) {
       continue;
     }
     const auto media_description = content.media_description();
-    if (!media_description->HasSimulcast()) {
+    if (!media_description || !media_description->HasSimulcast()) {
       continue;
     }
-    auto extensions = media_description->rtp_header_extensions();
+    const auto& extensions = media_description->rtp_header_extensions();
     auto it = absl::c_find_if(extensions, [](const RtpExtension& ext) {
       return ext.uri == RtpExtension::kRidUri;
     });

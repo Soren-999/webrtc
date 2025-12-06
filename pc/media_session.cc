@@ -431,6 +431,7 @@ void MergeRtpHdrExts(const RtpHeaderExtensions& reference_extensions,
                      RtpHeaderExtensions* offered_extensions,
                      RtpHeaderExtensions* all_encountered_extensions,
                      UsedRtpHeaderExtensionIds* used_ids) {
+
   for (auto reference_extension : reference_extensions) {
     if (!RtpExtension::FindHeaderExtensionByUriAndEncryption(
             *offered_extensions, reference_extension.uri,
@@ -577,7 +578,6 @@ bool CreateMediaContentAnswer(
           ? RtpExtension::Filter::kPreferEncryptedExtension
           : RtpExtension::Filter::kDiscardEncryptedExtension;
 
-  // Filter local extensions by capabilities and direction.
   RtpHeaderExtensions local_rtp_extensions_to_reply_with;
   for (const auto& extension_with_id : local_rtp_extensions) {
     for (const auto& extension : media_description_options.header_extensions) {
