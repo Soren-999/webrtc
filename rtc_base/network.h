@@ -421,6 +421,9 @@ class RTC_EXPORT Network {
     SignalNetworkPreferenceChanged(this);
   }
 
+  NetworkSlice network_slice() const { return network_slice_; }
+  void set_network_slice(NetworkSlice slice) { network_slice_ = slice; }
+
   static std::pair<AdapterType, bool /* vpn */> GuessAdapterFromNetworkCost(
       int network_cost);
 
@@ -444,6 +447,7 @@ class RTC_EXPORT Network {
   bool active_ = true;
   uint16_t id_ = 0;
   NetworkPreference network_preference_ = NetworkPreference::NEUTRAL;
+  NetworkSlice network_slice_ = NetworkSlice::NO_SLICE;
   sigslot::signal1<const Network*> SignalTypeChanged;
   sigslot::signal1<const Network*> SignalNetworkPreferenceChanged;
   SignalTrampoline<Network, &Network::SignalTypeChanged>

@@ -98,7 +98,14 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
   class SimpleNetworkCallback extends NetworkCallback {
     @GuardedBy("availableNetworks") final Set<Network> availableNetworks;
 
-    SimpleNetworkCallback(Set<Network> availableNetworks) {
+    final String TAG;
+
+    SimpleNetworkCallback(String debugString, Set<Network> availableNetworks) {
+      if (!debugString.isEmpty()) {
+        this.TAG = NetworkMonitorAutoDetect.TAG + ";" + debugString;
+      } else {
+        this.TAG = NetworkMonitorAutoDetect.TAG;
+      }
       this.availableNetworks = availableNetworks;
     }
 
@@ -192,6 +199,9 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
           availableNetworks, fieldTrialsString);
     }
 
+    // TODO: Remove after this is defined in NetworkCapabilities.java
+    private static final int NET_CAPABILITY_PRIORITIZE_UNIFIED_COMMUNICATIONS = 38;
+
     @VisibleForTesting
     ConnectivityManagerDelegate(ConnectivityManager connectivityManager,
         Set<Network> availableNetworks, String fieldTrialsString) {
@@ -204,7 +214,7 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
           checkFieldTrial(fieldTrialsString, "includeOtherUidNetworks", false);
     }
 
-    private static boolean checkFieldTrial(
+    public static boolean checkFieldTrial(
         String fieldTrialsString, String key, boolean defaultValue) {
       if (fieldTrialsString.contains(key + ":true")) {
         return true;
@@ -387,6 +397,16 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
       return defaultNetId;
     }
 
+    @SuppressLint("WrongConstant")
+    private static NetworkChangeDetector.NetworkSlice getNetworkSlice(
+        NetworkCapabilities capabilities) {
+      if (capabilities.hasCapability(
+          NET_CAPABILITY_PRIORITIZE_UNIFIED_COMMUNICATIONS)) {
+        return NetworkChangeDetector.NetworkSlice.UNIFIED_COMMUNICATIONS;
+      }
+      return NetworkChangeDetector.NetworkSlice.NO_SLICE;
+    }
+
     @SuppressLint("NewApi")
     private @Nullable NetworkInformation networkToInfo(@Nullable Network network) {
       if (network == null || connectivityManager == null) {
@@ -426,9 +446,17 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
       ConnectionType underlyingConnectionTypeForVpn =
           getUnderlyingConnectionTypeForVpn(networkState);
 
-      NetworkInformation networkInformation = new NetworkInformation(
-          linkProperties.getInterfaceName(), connectionType, underlyingConnectionTypeForVpn,
-          networkToNetId(network), getIPAddresses(linkProperties));
+      final NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(network);
+      NetworkSlice slice = getNetworkSlice(capabilities);
+
+      NetworkInformation networkInformation =
+          new NetworkInformation(
+              linkProperties.getInterfaceName(),
+              connectionType,
+              underlyingConnectionTypeForVpn,
+              networkToNetId(network),
+              getIPAddresses(linkProperties),
+              slice);
       return networkInformation;
     }
 
@@ -442,8 +470,16 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
         return false;
       }
       final NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(network);
-      return capabilities != null
-          && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+      if (capabilities == null) {
+        return false;
+      }
+      if (capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
+        return true;
+      }
+      if (getNetworkSlice(capabilities) != NetworkChangeDetector.NetworkSlice.NO_SLICE) {
+        return true;
+      }
+      return false;
     }
 
     @SuppressLint("NewApi")
@@ -462,10 +498,23 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
       return builder.build();
     }
 
+    @SuppressLint("WrongConstant")
+    @VisibleForTesting
+    NetworkRequest createUnifiedCommunicationsNetworkRequest() {
+      return new NetworkRequest.Builder()
+          .addCapability(NET_CAPABILITY_PRIORITIZE_UNIFIED_COMMUNICATIONS)
+          .build();
+    }
+
     /** Only callable on Lollipop and newer releases. */
     @SuppressLint("NewApi")
     public void registerNetworkCallback(NetworkCallback networkCallback) {
       connectivityManager.registerNetworkCallback(createNetworkRequest(), networkCallback);
+    }
+
+    @SuppressLint("NewApi")
+    public void registerNetworkCallback(NetworkRequest request, NetworkCallback networkCallback) {
+      connectivityManager.registerNetworkCallback(request, networkCallback);
     }
 
     /** Only callable on Lollipop and newer releases. */
@@ -606,10 +655,14 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
         ipAddresses[i] = new IPAddress(interfaceAddresses.get(i).getAddress());
       }
 
-      wifiP2pNetworkInfo = new NetworkInformation(wifiP2pGroup.getInterface(),
-          NetworkChangeDetector.ConnectionType.CONNECTION_WIFI,
-          NetworkChangeDetector.ConnectionType.CONNECTION_NONE, WIFI_P2P_NETWORK_HANDLE,
-          ipAddresses);
+      wifiP2pNetworkInfo =
+          new NetworkInformation(
+              wifiP2pGroup.getInterface(),
+              NetworkChangeDetector.ConnectionType.CONNECTION_WIFI,
+              NetworkChangeDetector.ConnectionType.CONNECTION_NONE,
+              WIFI_P2P_NETWORK_HANDLE,
+              ipAddresses,
+              NetworkChangeDetector.NetworkSlice.NO_SLICE);
       observer.onNetworkConnect(wifiP2pNetworkInfo);
     }
 
@@ -634,6 +687,7 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
   @Nullable private final NetworkCallback mobileNetworkCallback;
   // Used to receive updates on all networks.
   @Nullable private final NetworkCallback allNetworkCallback;
+  @Nullable private final NetworkCallback unifiedCommunicationsCallback;
   // connectivityManagerDelegate and wifiManagerDelegate are only non-final for testing.
   private ConnectivityManagerDelegate connectivityManagerDelegate;
   private WifiManagerDelegate wifiManagerDelegate;
@@ -677,11 +731,27 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
         tempNetworkCallback = null;
       }
       mobileNetworkCallback = tempNetworkCallback;
-      allNetworkCallback = new SimpleNetworkCallback(availableNetworks);
+      allNetworkCallback = new SimpleNetworkCallback("", availableNetworks);
       connectivityManagerDelegate.registerNetworkCallback(allNetworkCallback);
+      final boolean unifiedCommunicationsDefaultValue = true;
+      if (ConnectivityManagerDelegate.checkFieldTrial(
+          fieldTrialsString, "unifiedCommunications", unifiedCommunicationsDefaultValue)) {
+        var callback = new SimpleNetworkCallback("slice", availableNetworks);
+        var request = connectivityManagerDelegate.createUnifiedCommunicationsNetworkRequest();
+        try {
+          connectivityManagerDelegate.registerNetworkCallback(request, callback);
+        } catch (Exception ex) {
+          System.err.println("Failed to registerNetworkCallback for unifiedCommunications");
+          callback = null;
+        }
+        unifiedCommunicationsCallback = callback;
+      } else {
+        unifiedCommunicationsCallback = null;
+      }
     } else {
       mobileNetworkCallback = null;
       allNetworkCallback = null;
+      unifiedCommunicationsCallback = null;
     }
   }
 
@@ -740,6 +810,9 @@ public class NetworkMonitorAutoDetect extends BroadcastReceiver implements Netwo
     }
     if (mobileNetworkCallback != null) {
       connectivityManagerDelegate.releaseCallback(mobileNetworkCallback);
+    }
+    if (unifiedCommunicationsCallback != null) {
+      connectivityManagerDelegate.releaseCallback(unifiedCommunicationsCallback);
     }
     if (wifiDirectManagerDelegate != null) {
       wifiDirectManagerDelegate.release();
