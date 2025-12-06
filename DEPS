@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '9cfd2ded4f33def903ed06497a2104d1b0a0c997',
+  'chromium_revision': '1d3bc3263c0f95dc52502ba3806a85e541348a54',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@1743f0a1eefe5f514dc4ae5e66be13e2a79e7d45',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@d24f80fe4febf5a2c2f799dfeddaf13ef70a4581',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@abc463ecac168d1e5288cb51b8fadf7d7851d24a',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@389d6e681734d78dbce25e029a4a02b20182c0f6',
+    'https://chromium.googlesource.com/chromium/src/third_party@45aad18a51fc4119af359da97048c34a4d33aba3',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -337,7 +337,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@83a852080747b9a362e8f9e361366b7a601f302c',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@3080c1ec72404221c64c3df7c393e00adad49323',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@a351f26463daf1887755e0cd622b0d8bf753cd9f',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@88fc07ed143a5b3bbf45d430b72a4617ee9e235f',
 
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '7adcb3f29ed5c493d217efcf4f5bf5e0de91c0c9',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '1a1a466088dd74f48e33c356d65b74bce8570831',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
