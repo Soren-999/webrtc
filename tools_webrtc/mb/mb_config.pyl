@@ -63,6 +63,7 @@
         'libstdcpp': 'libstdcpp_x64',
         'no_lld': 'no_lld_x64',
         'no_psnr': 'no_psnr_x64',
+        'cxx23': 'use_cxx23_x64',
       },
       'Linux Asan': 'asan_lsan_clang_release_bot_x64',
       'Linux MSan': 'msan_clang_release_bot_x64',
@@ -194,6 +195,7 @@
         'libstdcpp': 'libstdcpp_x64',
         'no_lld': 'no_lld_x64',
         'no_psnr': 'no_psnr_x64',
+        'cxx23': 'use_cxx23_x64',
       },
       'linux_msan': 'msan_clang_release_bot_x64',
       'linux_rel': 'release_bot_x64',
@@ -438,6 +440,7 @@
     ['ubsan', 'clang', 'openh264', 'pure_release_bot', 'x64', 'h265'],
     'ubsan_vptr_clang_release_bot_x64':
     ['ubsan_vptr', 'clang', 'openh264', 'pure_release_bot', 'x64', 'h265'],
+    'use_cxx23_x64': ['debug_bot', 'use_cxx23_flag', 'x64'],
     'win_asan_clang_release_bot_x64': [
       'asan',
       'clang',
@@ -640,6 +643,9 @@
     },
     'ubsan_vptr': {
       'gn_args': 'is_ubsan_vptr=true is_ubsan_no_recover=true',
+    },
+    'use_cxx23_flag': {
+      'gn_args': 'use_cxx23=true',
     },
     'win_undef_unicode': {
       'gn_args': 'rtc_win_undef_unicode=true',
