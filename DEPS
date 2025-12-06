@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '63ac73f6a0f0e5fce76fa82ebbb7bb2534b61f64',
+  'chromium_revision': '65d47e9839e9a98747dbfcd8453d3cae63e14bca',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -82,9 +82,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@da4cc9a27d6ffa166e6e0c6adf856dd807266ec2',
+    'https://chromium.googlesource.com/chromium/src/testing@abc463ecac168d1e5288cb51b8fadf7d7851d24a',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@979046955f6065ef82b6467943015058fdd057bd',
+    'https://chromium.googlesource.com/chromium/src/third_party@a072dd9cdb6da2373e84a0a0872fcd4ebe713487',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -505,7 +505,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@831334b2460ad86d4b9f2ecf1012a3e943fcdef7',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@360ca0918027da3637562b93334db9bd68a51f0c',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@583a135878d38065ef1e3d08cd80b7fbe76e0a7b',
   'src/third_party/flatbuffers/src':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@8ddde13dc1fcf88cb0aaf0f406c384697e574ee6',
+    'https://chromium.googlesource.com/chromium/src/tools@bd70f1bc010a900d41b33d9b3caaf8c40f3f13e6',
 
   'src/third_party/espresso': {
       'packages': [
