@@ -238,12 +238,6 @@ void AudioIngress::ReceivedRTCPPacket(ArrayView<const uint8_t> rtcp_packet) {
   // Deliver RTCP packet to RTP/RTCP module for parsing and processing.
   rtp_rtcp_->IncomingRtcpPacket(rtcp_packet);
 
-  std::optional<TimeDelta> rtt = rtp_rtcp_->LastRtt();
-  if (!rtt.has_value()) {
-    // Waiting for valid RTT.
-    return;
-  }
-
   std::optional<RtpRtcpInterface::SenderReportStats> last_sr =
       rtp_rtcp_->GetSenderReportStats();
   if (!last_sr.has_value()) {
@@ -251,9 +245,11 @@ void AudioIngress::ReceivedRTCPPacket(ArrayView<const uint8_t> rtcp_packet) {
     return;
   }
 
+  std::optional<TimeDelta> rtt = rtp_rtcp_->LastRtt();
   {
     MutexLock lock(&lock_);
-    ntp_estimator_.UpdateRtcpTimestamp(*rtt, last_sr->last_remote_ntp_timestamp,
+    ntp_estimator_.UpdateRtcpTimestamp(rtt.value_or(TimeDelta::Zero()),
+                                       last_sr->last_remote_ntp_timestamp,
                                        last_sr->last_remote_rtp_timestamp);
   }
 }
