@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469b69c8_15633784",
+        "filename": "GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-07T20:50:24Z",
+      "side": 0,
+      "message": "this one in particular caused all sort of chromium build related confusion which made it hard to control. E.g. what build directory we\u0027re working in (kept switching back to `out/Default` - but could also have modified the build config if it hit something unexpected).",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "16d94feaee09493dc1b7e4928a119f94cf8dbd6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69eb156f_727d4569",
+        "filename": "GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-07T20:50:24Z",
+      "side": 0,
+      "message": "removing these for now since they don\u0027t provide direct value, might just cause confusion.",
+      "revId": "16d94feaee09493dc1b7e4928a119f94cf8dbd6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
