@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312542a0_69a5943b",
+        "filename": "GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-07T20:52:28Z",
+      "side": 1,
+      "message": "I added this here for now since that file wasn\u0027t otherwise being picked up by antigravity. Will need to investigate that some more, but this workaround seems to have an effect.",
+      "revId": "72e66e39fb647eb76c725936e2d01073e97d6787",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
