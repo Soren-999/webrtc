@@ -26,6 +26,7 @@
 #include "api/crypto/crypto_options.h"
 #include "api/environment/environment.h"
 #include "api/jsep.h"
+#include "api/media_stream_interface.h"
 #include "api/media_types.h"
 #include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
@@ -44,6 +45,7 @@
 #include "pc/channel_interface.h"
 #include "pc/codec_vendor.h"
 #include "pc/connection_context.h"
+#include "pc/legacy_stats_collector_interface.h"
 #include "pc/proxy.h"
 #include "pc/rtp_receiver.h"
 #include "pc/rtp_receiver_proxy.h"
@@ -86,6 +88,9 @@ class PeerConnectionSdpMethods;
 // AudioRtpSenders, AudioRtpReceivers, and a VoiceChannel. Video RtpTransceivers
 // will have VideoRtpSenders, VideoRtpReceivers, and a VideoChannel.
 class RtpTransceiver : public RtpTransceiverInterface {
+  friend class RtpTransceiverTest;
+  friend class RtpTransceiverEarlyMediaTest;
+
  public:
   // Construct a Plan B-style RtpTransceiver with no senders, receivers, or
   // channel set.
@@ -102,11 +107,31 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // HeaderExtensionsToNegotiate().
   RtpTransceiver(
       const Environment& env,
-      scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender,
-      scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>> receiver,
+      RtpSenderProxyWithInternal<RtpSenderInternal>* sender,
+      RtpReceiverProxyWithInternal<RtpReceiverInternal>* receiver,
       ConnectionContext* context,
       CodecLookupHelper* codec_lookup_helper,
       std::vector<RtpHeaderExtensionCapability> HeaderExtensionsToNegotiate,
+      absl::AnyInvocable<void()> on_negotiation_needed);
+  RtpTransceiver(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& media_config,
+      absl::string_view sender_id,
+      absl::string_view receiver_id,
+      MediaType media_type,
+      scoped_refptr<MediaStreamTrackInterface> track,
+      std::vector<std::string> stream_ids,
+      std::vector<RtpEncodingParameters> init_send_encodings,
+      ConnectionContext* context,
+      CodecLookupHelper* codec_lookup_helper,
+      LegacyStatsCollectorInterface* legacy_stats,
+      RtpSenderBase::SetStreamsObserver* set_streams_observer,
+      const AudioOptions& audio_options,
+      const VideoOptions& video_options,
+      const CryptoOptions& crypto_options,
+      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
+      std::vector<RtpHeaderExtensionCapability> header_extensions_to_negotiate,
       absl::AnyInvocable<void()> on_negotiation_needed);
   ~RtpTransceiver() override;
 
@@ -387,6 +412,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
   RtpHeaderExtensions negotiated_header_extensions_ RTC_GUARDED_BY(thread_);
 
   absl::AnyInvocable<void()> on_negotiation_needed_;
+  std::unique_ptr<MediaSendChannelInterface> owned_send_channel_;
+  std::unique_ptr<MediaReceiveChannelInterface> owned_receive_channel_;
 };
 
 BEGIN_PRIMARY_PROXY_MAP(RtpTransceiver)
