@@ -192,10 +192,12 @@ class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {
       scoped_refptr<RtpReceiverInternal> receiver) {
     return make_ref_counted<RtpTransceiver>(
         env(),
-        RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
-            Thread::Current(), std::move(sender)),
+        RtpSenderProxyWithInternal<RtpSenderInternal>::Create(Thread::Current(),
+                                                              std::move(sender))
+            .get(),
         RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
-            Thread::Current(), Thread::Current(), std::move(receiver)),
+            Thread::Current(), Thread::Current(), std::move(receiver))
+            .get(),
         context(), codec_lookup_helper(),
         media_engine()->voice().GetRtpHeaderExtensions(&env().field_trials()),
         /* on_negotiation_needed= */ [] {});
@@ -579,11 +581,13 @@ class RtpTransceiverTestForHeaderExtensions
             env(),
             RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
                 Thread::Current(),
-                sender_),
+                sender_)
+                .get(),
             RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
                 Thread::Current(),
                 Thread::Current(),
-                receiver_),
+                receiver_)
+                .get(),
             context(),
             codec_lookup_helper(),
             extensions_,
@@ -873,9 +877,11 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   auto transceiver = make_ref_counted<RtpTransceiver>(
       env(),
       RtpSenderProxyWithInternal<RtpSenderInternal>::Create(Thread::Current(),
-                                                            sender),
+                                                            sender)
+          .get(),
       RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
-          Thread::Current(), Thread::Current(), receiver_),
+          Thread::Current(), Thread::Current(), receiver_)
+          .get(),
       context(), codec_lookup_helper(), extensions,
       /* on_negotiation_needed= */ [] {});
   std::vector<RtpHeaderExtensionCapability> header_extensions =
@@ -895,9 +901,11 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   auto simulcast_transceiver = make_ref_counted<RtpTransceiver>(
       env(),
       RtpSenderProxyWithInternal<RtpSenderInternal>::Create(Thread::Current(),
-                                                            simulcast_sender),
+                                                            simulcast_sender)
+          .get(),
       RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
-          Thread::Current(), Thread::Current(), receiver_),
+          Thread::Current(), Thread::Current(), receiver_)
+          .get(),
       context(), codec_lookup_helper(), extensions,
       /* on_negotiation_needed= */ [] {});
   auto simulcast_extensions =
@@ -923,9 +931,11 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   auto svc_transceiver = make_ref_counted<RtpTransceiver>(
       env(),
       RtpSenderProxyWithInternal<RtpSenderInternal>::Create(Thread::Current(),
-                                                            svc_sender),
+                                                            svc_sender)
+          .get(),
       RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
-          Thread::Current(), Thread::Current(), receiver_),
+          Thread::Current(), Thread::Current(), receiver_)
+          .get(),
       context(), codec_lookup_helper(), extensions,
       /* on_negotiation_needed= */ [] {});
   std::vector<RtpHeaderExtensionCapability> svc_extensions =
