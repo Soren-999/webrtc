@@ -17,6 +17,9 @@
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
+#include "api/audio_options.h"
+#include "api/crypto/crypto_options.h"
 #include "api/environment/environment.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
@@ -30,6 +33,7 @@
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "media/base/media_channel.h"
+#include "media/base/media_config.h"
 #include "media/base/media_engine.h"
 #include "pc/audio_rtp_receiver.h"
 #include "pc/channel_interface.h"
@@ -54,10 +58,17 @@ namespace {
 const char kDefaultAudioSenderId[] = "defaulta0";
 const char kDefaultVideoSenderId[] = "defaultv0";
 
+template <typename T>
+MediaType TrackType(T& track) {
+  return track->kind() == MediaStreamTrackInterface::kAudioKind
+             ? MediaType::AUDIO
+             : MediaType::VIDEO;
+}
 }  // namespace
 
 RtpTransmissionManager::RtpTransmissionManager(
     const Environment& env,
+    Call* call,
     bool is_unified_plan,
     ConnectionContext* context,
     CodecLookupHelper* codec_lookup_helper,
@@ -67,6 +78,7 @@ RtpTransmissionManager::RtpTransmissionManager(
     absl::AnyInvocable<void()> on_negotiation_needed)
     : env_(env),
       is_unified_plan_(is_unified_plan),
+      call_(call),
       context_(context),
       codec_lookup_helper_(codec_lookup_helper),
       usage_pattern_(usage_pattern),
@@ -90,6 +102,15 @@ void RtpTransmissionManager::OnSetStreams() {
 // Function to call back to the PeerConnection when negotiation is needed
 void RtpTransmissionManager::OnNegotiationNeeded() {
   on_negotiation_needed_();
+}
+
+std::vector<RtpHeaderExtensionCapability>
+RtpTransmissionManager::GetDefaultHeaderExtensions(MediaType media_type) {
+  if (media_type == MediaType::AUDIO) {
+    return media_engine()->voice().GetRtpHeaderExtensions(&env_.field_trials());
+  }
+  RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
+  return media_engine()->video().GetRtpHeaderExtensions(&env_.field_trials());
 }
 
 void RtpTransmissionManager::RunWithObserver(
@@ -146,15 +167,34 @@ RtpTransmissionManager::video_media_receive_channel() const {
   }
 }
 
-RTCErrorOr<scoped_refptr<RtpSenderInterface>> RtpTransmissionManager::AddTrack(
+RTCErrorOr<scoped_refptr<RtpSenderInterface>>
+RtpTransmissionManager::AddAudioTrack(
+    const MediaConfig& media_config,
+    const AudioOptions& audio_options,
     scoped_refptr<MediaStreamTrackInterface> track,
     const std::vector<std::string>& stream_ids,
     const std::vector<RtpEncodingParameters>* init_send_encodings) {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  RTC_DCHECK(IsUnifiedPlan());
+  return AddTrackUnifiedPlan(media_config, audio_options, VideoOptions(),
+                             CryptoOptions(), nullptr, track, stream_ids,
+                             init_send_encodings);
+}
 
-  return (IsUnifiedPlan()
-              ? AddTrackUnifiedPlan(track, stream_ids, init_send_encodings)
-              : AddTrackPlanB(track, stream_ids, init_send_encodings));
+RTCErrorOr<scoped_refptr<RtpSenderInterface>>
+RtpTransmissionManager::AddVideoTrack(
+    const MediaConfig& media_config,
+    const VideoOptions& video_options,
+    const CryptoOptions& crypto_options,
+    VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
+    scoped_refptr<MediaStreamTrackInterface> track,
+    const std::vector<std::string>& stream_ids,
+    const std::vector<RtpEncodingParameters>* init_send_encodings) {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  RTC_DCHECK(IsUnifiedPlan());
+  return AddTrackUnifiedPlan(media_config, AudioOptions(), video_options,
+                             crypto_options, video_bitrate_allocator_factory,
+                             track, stream_ids, init_send_encodings);
 }
 
 RTCErrorOr<scoped_refptr<RtpSenderInterface>>
@@ -172,20 +212,15 @@ RtpTransmissionManager::AddTrackPlanB(
   if (adjusted_stream_ids.empty()) {
     adjusted_stream_ids.push_back(CreateRandomUuid());
   }
-  MediaType media_type = (track->kind() == MediaStreamTrackInterface::kAudioKind
-                              ? MediaType::AUDIO
-                              : MediaType::VIDEO);
-  auto new_sender = CreateSender(
-      media_type, track->id(), track, adjusted_stream_ids,
-      init_send_encodings
-          ? *init_send_encodings
-          : std::vector<RtpEncodingParameters>(1, RtpEncodingParameters{}),
-      media_type == MediaType::AUDIO
-          ? static_cast<MediaSendChannelInterface*>(voice_media_send_channel())
-          : static_cast<MediaSendChannelInterface*>(
-                video_media_send_channel()));
-  if (track->kind() == MediaStreamTrackInterface::kAudioKind) {
-    GetAudioTransceiver()->internal()->AddSender(new_sender);
+  MediaType media_type = TrackType(track);
+  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> new_sender;
+  if (media_type == MediaType::AUDIO) {
+    new_sender = GetAudioTransceiver()->internal()->AddSender(
+        track, track->id(), adjusted_stream_ids,
+        init_send_encodings ? *init_send_encodings
+                            : std::vector<RtpEncodingParameters>(1),
+        nullptr);
+    NoteUsageEvent(UsageEvent::AUDIO_ADDED);
     const RtpSenderInfo* sender_info =
         FindSenderInfo(local_audio_sender_infos_,
                        new_sender->internal()->stream_ids()[0], track->id());
@@ -193,8 +228,13 @@ RtpTransmissionManager::AddTrackPlanB(
       new_sender->internal()->SetSsrc(sender_info->first_ssrc);
     }
   } else {
-    RTC_DCHECK_EQ(MediaStreamTrackInterface::kVideoKind, track->kind());
-    GetVideoTransceiver()->internal()->AddSender(new_sender);
+    RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
+    new_sender = GetVideoTransceiver()->internal()->AddSender(
+        track, track->id(), adjusted_stream_ids,
+        init_send_encodings ? *init_send_encodings
+                            : std::vector<RtpEncodingParameters>(1),
+        nullptr);
+    NoteUsageEvent(UsageEvent::VIDEO_ADDED);
     const RtpSenderInfo* sender_info =
         FindSenderInfo(local_video_sender_infos_,
                        new_sender->internal()->stream_ids()[0], track->id());
@@ -207,6 +247,11 @@ RtpTransmissionManager::AddTrackPlanB(
 
 RTCErrorOr<scoped_refptr<RtpSenderInterface>>
 RtpTransmissionManager::AddTrackUnifiedPlan(
+    const MediaConfig& media_config,
+    const AudioOptions& audio_options,
+    const VideoOptions& video_options,
+    const CryptoOptions& crypto_options,
+    VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
     scoped_refptr<MediaStreamTrackInterface> track,
     const std::vector<std::string>& stream_ids,
     const std::vector<RtpEncodingParameters>* init_send_encodings) {
@@ -232,10 +277,7 @@ RtpTransmissionManager::AddTrackUnifiedPlan(
     transceiver->internal()->sender_internal()->set_stream_ids(stream_ids);
     transceiver->internal()->set_reused_for_addtrack(true);
   } else {
-    MediaType media_type =
-        (track->kind() == MediaStreamTrackInterface::kAudioKind
-             ? MediaType::AUDIO
-             : MediaType::VIDEO);
+    MediaType media_type = TrackType(track);
     RTC_LOG(LS_INFO) << "Adding " << MediaTypeToString(media_type)
                      << " transceiver in response to a call to AddTrack.";
     std::string sender_id = track->id();
@@ -245,113 +287,65 @@ RtpTransmissionManager::AddTrackUnifiedPlan(
     if (FindSenderById(sender_id)) {
       sender_id = CreateRandomUuid();
     }
-    auto sender = CreateSender(
-        media_type, sender_id, track, stream_ids,
+    transceiver = CreateAndAddTransceiver(
+        media_config, audio_options, video_options, crypto_options,
+        video_bitrate_allocator_factory, media_type, track, stream_ids,
         init_send_encodings
             ? *init_send_encodings
             : std::vector<RtpEncodingParameters>(1, RtpEncodingParameters{}),
-        /*media_channel=*/nullptr);
-    auto receiver = CreateReceiver(media_type, CreateRandomUuid());
-    transceiver = CreateAndAddTransceiver(sender, receiver);
+        /*header_extensions_to_negotiate=*/{}, sender_id, /*receiver_id=*/"");
     transceiver->internal()->set_created_by_addtrack(true);
     transceiver->internal()->set_direction(RtpTransceiverDirection::kSendRecv);
   }
   return transceiver->sender();
 }
 
-scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
-RtpTransmissionManager::CreateSender(
-    MediaType media_type,
-    const std::string& id,
-    scoped_refptr<MediaStreamTrackInterface> track,
-    const std::vector<std::string>& stream_ids,
-    const std::vector<RtpEncodingParameters>& send_encodings,
-    MediaSendChannelInterface* media_channel) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender;
-  if (media_type == MediaType::AUDIO) {
-    RTC_DCHECK(!track ||
-               (track->kind() == MediaStreamTrackInterface::kAudioKind));
-    sender = RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
-        signaling_thread(),
-        AudioRtpSender::Create(env_, worker_thread(), id, legacy_stats_, this,
-                               media_channel));
-    NoteUsageEvent(UsageEvent::AUDIO_ADDED);
-  } else {
-    RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
-    RTC_DCHECK(!track ||
-               (track->kind() == MediaStreamTrackInterface::kVideoKind));
-    sender = RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
-        signaling_thread(),
-        VideoRtpSender::Create(env_, worker_thread(), id, this, media_channel));
-    NoteUsageEvent(UsageEvent::VIDEO_ADDED);
-  }
-  bool set_track_succeeded = sender->SetTrack(track.get());
-  RTC_DCHECK(set_track_succeeded);
-  sender->internal()->set_stream_ids(stream_ids);
-  sender->internal()->set_init_send_encodings(send_encodings);
-  return sender;
-}
-
-scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
-RtpTransmissionManager::CreateReceiver(MediaType media_type,
-                                       const std::string& receiver_id) {
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>> receiver;
-  if (media_type == MediaType::AUDIO) {
-    receiver = RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
-        signaling_thread(), worker_thread(),
-        make_ref_counted<AudioRtpReceiver>(worker_thread(), receiver_id,
-                                           std::vector<std::string>({}),
-                                           IsUnifiedPlan()));
-    NoteUsageEvent(UsageEvent::AUDIO_ADDED);
-  } else {
-    RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
-    receiver = RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
-        signaling_thread(), worker_thread(),
-        make_ref_counted<VideoRtpReceiver>(worker_thread(), receiver_id,
-                                           std::vector<std::string>({})));
-    NoteUsageEvent(UsageEvent::VIDEO_ADDED);
-  }
-  return receiver;
-}
-
 scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
 RtpTransmissionManager::CreateAndAddTransceiver(
-    scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender,
-    scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>> receiver) {
+    const MediaConfig& media_config,
+    const AudioOptions& audio_options,
+    const VideoOptions& video_options,
+    const CryptoOptions& crypto_options,
+    VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
+    MediaType media_type,
+    scoped_refptr<MediaStreamTrackInterface> track,
+    const std::vector<std::string>& stream_ids,
+    const std::vector<RtpEncodingParameters>& init_send_encodings,
+    const std::vector<RtpHeaderExtensionCapability>&
+        header_extensions_to_negotiate,
+    absl::string_view sender_id,
+    absl::string_view receiver_id) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   // Ensure that the new sender does not have an ID that is already in use by
   // another sender.
   // Allow receiver IDs to conflict since those come from remote SDP (which
   // could be invalid, but should not cause a crash).
-  RTC_DCHECK(!FindSenderById(sender->id()));
-  std::vector<RtpHeaderExtensionCapability> header_extensions;
+  RTC_DCHECK(!FindSenderById(sender_id));
+  std::vector<RtpHeaderExtensionCapability> header_extensions =
+      std::move(header_extensions_to_negotiate);
   if (!env_.field_trials().IsDisabled(
           "WebRTC-HeaderExtensionNegotiateMemory")) {
     // If we have already negotiated header extensions for this type,
     // reuse the negotiated state for new transceivers of the same type.
     for (const auto& transceiver : transceivers()->List()) {
-      if (transceiver->media_type() == sender->media_type()) {
+      if (transceiver->media_type() == media_type) {
         header_extensions = transceiver->GetHeaderExtensionsToNegotiate();
         break;
       }
     }
   }
   if (header_extensions.empty()) {
-    if (sender->media_type() == MediaType::AUDIO) {
-      header_extensions =
-          media_engine()->voice().GetRtpHeaderExtensions(&env_.field_trials());
-    } else {
-      header_extensions =
-          media_engine()->video().GetRtpHeaderExtensions(&env_.field_trials());
-    }
+    header_extensions = GetDefaultHeaderExtensions(media_type);
   }
 
+  RtpSenderBase::SetStreamsObserver* observer = this;
   auto transceiver = RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
       signaling_thread(),
       make_ref_counted<RtpTransceiver>(
-          env_, sender, receiver, context_, codec_lookup_helper_,
+          env_, call_, media_config, sender_id, receiver_id, media_type, track,
+          stream_ids, std::move(init_send_encodings), context_,
+          codec_lookup_helper_, legacy_stats_, observer, audio_options,
+          video_options, crypto_options, video_bitrate_allocator_factory,
           std::move(header_extensions),
           [this_weak_ptr = weak_ptr_factory_.GetWeakPtr()]() {
             if (this_weak_ptr) {
@@ -359,6 +353,8 @@ RtpTransmissionManager::CreateAndAddTransceiver(
             }
           }));
   transceivers()->Add(transceiver);
+  NoteUsageEvent(media_type == MediaType::AUDIO ? UsageEvent::AUDIO_ADDED
+                                                : UsageEvent::VIDEO_ADDED);
   return transceiver;
 }
 
@@ -457,10 +453,10 @@ void RtpTransmissionManager::AddAudioTrack(AudioTrackInterface* track,
   }
 
   // Normal case; we've never seen this track before.
-  auto new_sender = CreateSender(
-      MediaType::AUDIO, track->id(), scoped_refptr<AudioTrackInterface>(track),
-      {stream->id()}, {{}}, voice_media_send_channel());
-  GetAudioTransceiver()->internal()->AddSender(new_sender);
+  auto new_sender = GetAudioTransceiver()->internal()->AddSender(
+      scoped_refptr<AudioTrackInterface>(track), track->id(), {stream->id()},
+      {}, nullptr);
+  NoteUsageEvent(UsageEvent::AUDIO_ADDED);
   // If the sender has already been configured in SDP, we call SetSsrc,
   // which will connect the sender to the underlying transport. This can
   // occur if a local session description that contains the ID of the sender
@@ -503,10 +499,10 @@ void RtpTransmissionManager::AddVideoTrack(VideoTrackInterface* track,
   }
 
   // Normal case; we've never seen this track before.
-  auto new_sender = CreateSender(
-      MediaType::VIDEO, track->id(), scoped_refptr<VideoTrackInterface>(track),
-      {stream->id()}, {{}}, video_media_send_channel());
-  GetVideoTransceiver()->internal()->AddSender(new_sender);
+  auto new_sender = GetVideoTransceiver()->internal()->AddSender(
+      scoped_refptr<VideoTrackInterface>(track), track->id(), {stream->id()},
+      {}, nullptr);
+  NoteUsageEvent(UsageEvent::VIDEO_ADDED);
   const RtpSenderInfo* sender_info =
       FindSenderInfo(local_video_sender_infos_, stream->id(), track->id());
   if (sender_info) {
@@ -741,7 +737,7 @@ RtpTransmissionManager::FindSenderForTrack(
 }
 
 scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
-RtpTransmissionManager::FindSenderById(const std::string& sender_id) const {
+RtpTransmissionManager::FindSenderById(absl::string_view sender_id) const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   for (const auto& transceiver : transceivers_.List()) {
     for (auto sender : transceiver->internal()->senders()) {
