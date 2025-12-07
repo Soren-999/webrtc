@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f03149_4ec27fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-07T05:26:08Z",
+      "side": 1,
+      "message": "This runs straight into Youenn\u0027s drive for using network slicing without telling the API which slice it\u0027s using - see https://github.com/w3c/webrtc-extensions/pull/247\n\nis this a different network slice from Deutsche Telekom\u0027s \"gaming\" slice (the one that does L4S), or the same one? Can anyone tell?",
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
