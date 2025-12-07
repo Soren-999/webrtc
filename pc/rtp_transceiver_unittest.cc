@@ -55,6 +55,7 @@
 using ::testing::_;
 using ::testing::ElementsAre;
 using ::testing::Field;
+using ::testing::IsNull;
 using ::testing::NiceMock;
 using ::testing::Optional;
 using ::testing::Property;
@@ -590,7 +591,8 @@ class RtpTransceiverTestForHeaderExtensions
             /* on_negotiation_needed= */ [] {})) {}
 
   void ClearChannel() {
-    EXPECT_CALL(*sender_.get(), SetMediaChannel(_));
+    EXPECT_CALL(*sender_.get(), SetMediaChannel(IsNull()))
+        .WillRepeatedly(Return());
     transceiver_->ClearChannel();
   }
 

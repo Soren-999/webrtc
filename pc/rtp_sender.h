@@ -23,6 +23,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/strings/string_view.h"
 #include "api/crypto/frame_encryptor_interface.h"
 #include "api/dtls_transport_interface.h"
 #include "api/dtmf_sender_interface.h"
@@ -237,7 +238,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // null, it must be valid at least until this sender becomes stopped.
   RtpSenderBase(const Environment& env,
                 Thread* worker_thread,
-                const std::string& id,
+                absl::string_view id,
                 SetStreamsObserver* set_streams_observer,
                 MediaSendChannelInterface* media_channel);
   // TODO(bugs.webrtc.org/8694): Since SSRC == 0 is technically valid, figure
@@ -252,6 +253,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   virtual void SetSend() = 0;
   // Disable sending on the media channel.
   virtual void ClearSend() = 0;
+  virtual void ClearSend_w(uint32_t ssrc) RTC_RUN_ON(worker_thread_) = 0;
 
   // Template method pattern to allow subclasses to add custom behavior for
   // when tracks are attached, detached, and for adding tracks to statistics.
@@ -357,7 +359,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
   static scoped_refptr<AudioRtpSender> Create(
       const Environment& env,
       Thread* worker_thread,
-      const std::string& id,
+      absl::string_view id,
       LegacyStatsCollectorInterface* stats,
       SetStreamsObserver* set_streams_observer,
       MediaSendChannelInterface* media_channel);
@@ -383,13 +385,14 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
  protected:
   AudioRtpSender(const Environment& env,
                  Thread* worker_thread,
-                 const std::string& id,
+                 absl::string_view id,
                  LegacyStatsCollectorInterface* legacy_stats,
                  SetStreamsObserver* set_streams_observer,
                  MediaSendChannelInterface* media_channel);
 
   void SetSend() override;
   void ClearSend() override;
+  void ClearSend_w(uint32_t ssrc) RTC_RUN_ON(worker_thread_) override;
 
   // Hooks to allow custom logic when tracks are attached and detached.
   void AttachTrack() RTC_RUN_ON(signaling_thread_) override;
@@ -428,7 +431,7 @@ class VideoRtpSender : public RtpSenderBase {
   static scoped_refptr<VideoRtpSender> Create(
       const Environment& env,
       Thread* worker_thread,
-      const std::string& id,
+      absl::string_view id,
       SetStreamsObserver* set_streams_observer,
       MediaSendChannelInterface* media_channel);
   virtual ~VideoRtpSender();
@@ -449,12 +452,13 @@ class VideoRtpSender : public RtpSenderBase {
  protected:
   VideoRtpSender(const Environment& env,
                  Thread* worker_thread,
-                 const std::string& id,
+                 absl::string_view id,
                  SetStreamsObserver* set_streams_observer,
                  MediaSendChannelInterface* media_channel);
 
   void SetSend() override;
   void ClearSend() override;
+  void ClearSend_w(uint32_t ssrc) RTC_RUN_ON(worker_thread_) override;
 
   // Hook to allow custom logic when tracks are attached.
   void AttachTrack() RTC_RUN_ON(signaling_thread_) override;
