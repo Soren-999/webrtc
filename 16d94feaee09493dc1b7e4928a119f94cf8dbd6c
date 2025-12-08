@@ -56,6 +56,24 @@
       "message": "I\u0027d like to keep this around if we can make Gemini understand it. We don\u0027t want Gemini to grow targets any bigger.",
       "revId": "16d94feaee09493dc1b7e4928a119f94cf8dbd6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5ffeea_bbcd59e3",
+        "filename": "GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T00:21:49Z",
+      "side": 0,
+      "message": "We\u0027ll continue to iterate on this file. The initial step was a bit too large and reduces the effectiveness of agents. Removing this line just takes it out of Gemini\u0027s context, but the file is still there - we can always include it (and more) here later. I haven\u0027t seen any indications that this file provides benefit over what gemini already does and knows. There\u0027s already quite a bit of knowledge from chromium and webrtc built into the model from open source. For example, unless instructed otherwise, it keeps getting surprised that a type isn\u0027t in the `cricket` namespace.",
+      "parentUuid": "82f651fe_34b88360",
+      "revId": "16d94feaee09493dc1b7e4928a119f94cf8dbd6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
