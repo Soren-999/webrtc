@@ -442,6 +442,24 @@
       "parentUuid": "b675dfdc_a3e5ec59",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee082445_c91126a1",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-08T16:58:11Z",
+      "side": 1,
+      "message": "@hta@webrtc.org It seems to me that the \"Comments\" tab does not show the fixes applied but the \"Files\" tab does.",
+      "parentUuid": "b675dfdc_a3e5ec59",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
