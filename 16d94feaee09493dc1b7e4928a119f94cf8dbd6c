@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d3b5e725_bcf8525c",
+        "filename": "GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T08:36:10Z",
+      "side": 0,
+      "message": "nope, I\u0027ve used `out/default` for years. This seems to me to be something that should be a part of the user\u0027s configuration, not the repo. But besides that, there may be multiple build directories (linux, android, asan, tsan). Having antigravity hop to \"out/Default\" in the middle of working on something can mess things up.",
+      "parentUuid": "82016fa9_9e2fbfd4",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "16d94feaee09493dc1b7e4928a119f94cf8dbd6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "69eb156f_727d4569",
         "filename": "GEMINI.md",
         "patchSetId": 1
@@ -114,6 +138,24 @@
       "side": 0,
       "message": "I\u0027ll add sprang@ to comment on this as well - this list was per his suggestion actually, so would be interesting to hear about his experiences.\n\nBTW, there\u0027s a line in agents/prompts/knowledge_base.md about the namespaces. Maybe that needs to have more emphasis?",
       "parentUuid": "8c5ffeea_bbcd59e3",
+      "revId": "16d94feaee09493dc1b7e4928a119f94cf8dbd6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f463aa4_a6b1e846",
+        "filename": "GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T08:36:10Z",
+      "side": 0,
+      "message": "The point about namespaces was about pointing out that some of this is built into the training and is redundant and potentially conflicting to also have in .md files.\n\nCurious to hear what exact benefit there is for `h-cc-pairs` since I\u0027ve not seen an issue with that without that file in the context.",
+      "parentUuid": "4cfc6f96_29542c80",
       "revId": "16d94feaee09493dc1b7e4928a119f94cf8dbd6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
