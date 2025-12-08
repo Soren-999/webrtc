@@ -4232,22 +4232,34 @@ SdpOfferAnswerHandler::AssociateTransceiver(
                        << " transceiver for MID=" << content.mid()
                        << " at i=" << mline_index
                        << " in response to the remote description.";
+      // Create the transceiver.
       std::string sender_id = CreateRandomUuid();
       std::vector<RtpEncodingParameters> send_encodings =
           GetSendEncodingsFromRemoteDescription(*media_desc);
-      auto sender = rtp_manager()->CreateSender(
-          media_desc->type(), sender_id, nullptr, {}, send_encodings, nullptr);
       std::string receiver_id;
       if (!media_desc->streams().empty()) {
         receiver_id = media_desc->streams()[0].id;
       } else {
         receiver_id = CreateRandomUuid();
       }
-      auto receiver =
-          rtp_manager()->CreateReceiver(media_desc->type(), receiver_id);
-      transceiver = rtp_manager()->CreateAndAddTransceiver(sender, receiver);
-      transceiver->internal()->set_direction(
-          RtpTransceiverDirection::kRecvOnly);
+      transceiver = rtp_manager()->CreateAndAddTransceiver(
+          RtpTransceiver::InitInternal{
+              .sender_id = sender_id,
+              .receiver_id = receiver_id,
+              .media_type = media_desc->type(),
+              .stream_ids = {},
+              .receiver_stream_ids = {},
+              .init_send_encodings = send_encodings,
+              .direction = RtpTransceiverDirection::kRecvOnly},
+          RtpTransceiver::Config{
+              .media_config = pc_->configuration()->media_config,
+              .audio_options = audio_options_,
+              .video_options = video_options_,
+              .crypto_options = pc_->GetCryptoOptions()},
+          video_bitrate_allocator_factory_.get());
+      RTC_LOG(LS_ERROR) << "Created transceiver for remote offer. Direction="
+                        << RtpTransceiverDirectionToString(
+                               transceiver->direction());
       if (type == SdpType::kOffer) {
         transceivers()->StableState(transceiver)->set_newly_created();
       }
