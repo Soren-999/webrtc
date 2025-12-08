@@ -45,9 +45,16 @@ class RTC_EXPORT BasicPacketSocketFactory : public PacketSocketFactory {
       const Environment& env,
       const SocketAddress& local_address,
       const SocketAddress& remote_address,
-      const PacketSocketTcpOptions& tcp_options) override;
-
+      const PacketSocketOptions& tcp_options) override;
+  
   std::unique_ptr<AsyncDnsResolverInterface> CreateAsyncDnsResolver() override;
+
+  AsyncPacketSocket* CreateClientUdpSocket(
+      const SocketAddress& local_address,
+      const SocketAddress& remote_address,
+      uint16_t min_port,
+      uint16_t max_port,
+      const PacketSocketOptions& options) override;
 
  private:
   int BindSocket(Socket& socket,

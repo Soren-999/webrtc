@@ -81,6 +81,35 @@ const int kPortTimeoutDelay = STUN_TOTAL_TIMEOUT + 5000;
 }  // namespace
 
 Port::Port(const PortParametersRef& args, IceCandidateType type)
+
+static const char* const PROTO_NAMES[] = {
+    UDP_PROTOCOL_NAME, DTLS_PROTOCOL_NAME, TCP_PROTOCOL_NAME,
+    SSLTCP_PROTOCOL_NAME, TLS_PROTOCOL_NAME};
+
+static_assert(sizeof(PROTO_NAMES) / sizeof(PROTO_NAMES[0]) == PROTO_LAST + 1,
+              "PROTO_NAMES must have an entry for each ProtocolType");
+
+const char* ProtoToString(ProtocolType proto) {
+  return PROTO_NAMES[proto];
+}
+
+std::optional<ProtocolType> StringToProto(absl::string_view proto_name) {
+  for (size_t i = 0; i <= PROTO_LAST; ++i) {
+    if (absl::EqualsIgnoreCase(PROTO_NAMES[i], proto_name)) {
+      return static_cast<ProtocolType>(i);
+    }
+  }
+  return std::nullopt;
+}
+
+// RFC 6544, TCP candidate encoding rules.
+const int DISCARD_PORT = 9;
+const char TCPTYPE_ACTIVE_STR[] = "active";
+const char TCPTYPE_PASSIVE_STR[] = "passive";
+const char TCPTYPE_SIMOPEN_STR[] = "so";
+
+Port::Port(const PortParametersRef& args, webrtc::IceCandidateType type)
+>>>>>>> f0259a7bf5 (turns UDP + DTLS case implementation)
     : Port(args, type, 0, 0, true) {}
 
 Port::Port(const PortParametersRef& args,
