@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbac5f72_a0f4382c",
+        "filename": "GEMINI.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-08T13:05:31Z",
+      "side": 0,
+      "message": "Does this really cause confusion? I\u0027ve had it included in my context and it\u0027s done the right thing and e.g. updated the python registry file.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "bfe531707560d16644de452e51e2c4fe40c46b91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
