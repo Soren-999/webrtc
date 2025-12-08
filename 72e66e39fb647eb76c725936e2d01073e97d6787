@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b184af0d_27d33891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T11:09:01Z",
+      "side": 1,
+      "message": "any objections to landing this? I have clear repros for why this can cause problems but from what I can tell, the opposite isn\u0027t true.\n\nWe just landed this file and I was hoping to be able to quickly iterate. The current configuration is unhelpful and the push-back doesn\u0027t point to there being value in those .md files.",
+      "revId": "72e66e39fb647eb76c725936e2d01073e97d6787",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "312542a0_69a5943b",
         "filename": "GEMINI.md",
         "patchSetId": 1
