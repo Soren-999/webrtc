@@ -16,6 +16,23 @@
       "message": "Applying a second stamp to the latest patchset.",
       "revId": "bfe531707560d16644de452e51e2c4fe40c46b91",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a55661_1b1a38cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-08T12:54:21Z",
+      "side": 1,
+      "message": "side-experiment: chromiumdash sadly parses *neither* b/ nor b:\n  https://chromiumdash.appspot.com/commit/bfe531707560d16644de452e51e2c4fe40c46b91\nshows \"none\" for bugs.",
+      "revId": "bfe531707560d16644de452e51e2c4fe40c46b91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
