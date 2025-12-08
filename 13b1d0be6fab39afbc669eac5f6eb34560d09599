@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990a598c_4dbc9073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-08T12:16:27Z",
+      "side": 1,
+      "message": "Like that? Should we can atomic in the style guide?",
+      "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
