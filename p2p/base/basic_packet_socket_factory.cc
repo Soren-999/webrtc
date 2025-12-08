@@ -58,6 +58,57 @@ std::unique_ptr<AsyncPacketSocket> BasicPacketSocketFactory::CreateUdpSocket(
   return std::make_unique<AsyncUDPSocket>(env, std::move(socket));
 }
 
+std::unique_ptr<AsyncPacketSocket> BasicPacketSocketFactory::CreateClientUdpSocket(
+    const Environment& env,
+    const SocketAddress& local_address,
+    const SocketAddress& remote_address,
+    uint16_t min_port,
+    uint16_t max_port,
+    const PacketSocketTcpOptions& udp_options) {
+  std::unique_ptr<Socket> socket =
+      absl::WrapUnique(socket_factory_->CreateSocket(local_address.family(), SOCK_DGRAM));
+  if (!socket) {
+    return NULL;
+  }
+  if (BindSocket(*socket, local_address, min_port, max_port) < 0) {
+    RTC_LOG(LS_ERROR) << "UDP bind failed with error " << socket->GetError();
+    socket.reset();
+    return NULL;
+  }
+  // Assert that at most one DTLS option is used.
+  int udpOpts = udp_options.opts & (PacketSocketFactory::OPT_DTLS |
+                                    PacketSocketFactory::OPT_DTLS_INSECURE);
+
+  RTC_DCHECK(!((udpOpts & PacketSocketFactory::OPT_DTLS) &&
+               (udpOpts & PacketSocketFactory::OPT_DTLS_INSECURE)));
+  if ((udpOpts & PacketSocketFactory::OPT_DTLS) ||
+      (udpOpts & PacketSocketFactory::OPT_DTLS_INSECURE)) {
+    if (socket->Connect(remote_address) < 0) {
+      RTC_LOG(LS_ERROR) << "UDP connect failed with error "
+                        << socket->GetError();
+      return NULL;
+    }
+    // Using TLS, wrap the socket in an SSL adapter.
+    SSLAdapter* ssl_adapter = SSLAdapter::Create(socket.release(), true);
+    if (!ssl_adapter) {
+      return NULL;
+    }
+
+    if (udpOpts & PacketSocketFactory::OPT_DTLS_INSECURE) {
+      ssl_adapter->SetIgnoreBadCert(true);
+    }
+
+    ssl_adapter->SetAlpnProtocols(udp_options.tls_alpn_protocols);
+    ssl_adapter->SetEllipticCurves(udp_options.tls_elliptic_curves);
+    ssl_adapter->SetCertVerifier(udp_options.tls_cert_verifier);
+    socket = absl::WrapUnique(ssl_adapter);
+    if (ssl_adapter->StartSSL(remote_address.hostname().c_str()) != 0) {
+      return NULL;
+    }
+  }
+  return std::make_unique<AsyncUDPSocket>(env, std::move(socket));
+}
+
 std::unique_ptr<AsyncListenSocket>
 BasicPacketSocketFactory::CreateServerTcpSocket(
     const Environment& env,
