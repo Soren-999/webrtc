@@ -141,6 +141,24 @@
       "parentUuid": "e0873397_10336025",
       "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d9f6a0_d2e6cd06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-08T15:21:10Z",
+      "side": 1,
+      "message": "@hta@webrtc.org It does not seem @boivie@webrtc.org is available for this code review. Is the approval from @boivie@webrtc.org mandatory? Or shall we add another reviewer?",
+      "parentUuid": "00d40308_8eb02ac9",
+      "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
