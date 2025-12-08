@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "318ac54e_59a1259e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T16:52:10Z",
+      "side": 1,
+      "message": "With the atomic flag, it was also possible for packets to arrive after setting receptive_ to false.\n\nIt is possible to implement set_receptive asynchronously and issue a callback once the flag has been set on the network thread.",
+      "parentUuid": "85b6a35b_b3ff098c",
+      "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3721bdc3_2e429986",
