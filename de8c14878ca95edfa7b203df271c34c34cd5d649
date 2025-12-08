@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654657c4_5aaa7bf5",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-08T08:17:18Z",
+      "side": 1,
+      "message": "let\u0027s remove this temporary variable",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "de8c14878ca95edfa7b203df271c34c34cd5d649",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ce3170_d2ce6be2",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-08T08:17:18Z",
+      "side": 1,
+      "message": "isn\u0027t this is the same code written a bit differently ?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "de8c14878ca95edfa7b203df271c34c34cd5d649",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407033a9_2d310c7b",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-08T08:17:18Z",
+      "side": 1,
+      "message": "```\n  for line in lines:\n    stripped_line \u003d line.split(\u0027#\u0027, 1)[0].strip()\n    if block_type is None:  # Not in a deps block\n      if stripped_line.startswith(\u0027deps \u003d [\u0027):\n        block_type \u003d \u0027deps_set\u0027\n      elif stripped_line.startswith(\u0027deps +\u003d [\u0027):\n        block_type \u003d \u0027deps_add\u0027\n      else:  # Not a deps line, just append it.\n        new_lines.append(line)\n\n    if block_type is not None:  # Inside a deps block.\n      current_deps_lines_content.append(line)\n      bracket_level +\u003d stripped_line.count(\u0027[\u0027)\n      bracket_level -\u003d stripped_line.count(\u0027]\u0027)\n      if bracket_level \u003c 0:\n        print(\n            \u0027Error: Unbalanced [] found in\u0027,\n            file\u003dsys.stderr,\n        )\n        return\n\n      if bracket_level \u003d\u003d 0:  # End of a deps block\n        _finalize_deps_block(new_lines, current_deps_lines_content, block_type)\n        block_type \u003d None\n        current_deps_lines_content \u003d []\n```",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 55
+      },
+      "revId": "de8c14878ca95edfa7b203df271c34c34cd5d649",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
