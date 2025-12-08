@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffac5e8b_43552320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T18:03:21Z",
+      "side": 1,
+      "message": "one question...",
+      "revId": "473a15f978998cba07d9605c24f248ad7bc6d503",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2c5838_4e129b95",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T18:03:21Z",
+      "side": 1,
+      "message": "should these be initalized to `true`?",
+      "fixSuggestions": [
+        {
+          "fixId": "a6b760b7_36c5f7ad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "  bool receptive_ RTC_GUARDED_BY(thread_) \u003d true;\n  bool receptive_n_ RTC_GUARDED_BY(context()-\u003enetwork_thread()) \u003d true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "473a15f978998cba07d9605c24f248ad7bc6d503",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
