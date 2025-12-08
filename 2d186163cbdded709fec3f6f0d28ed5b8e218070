@@ -88,6 +88,24 @@
       "parentUuid": "da322b26_ae8b6e9f",
       "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952c27b3_212a7fe4",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-12-08T09:34:39Z",
+      "side": 1,
+      "message": "Ack sgtm.",
+      "parentUuid": "763811b9_603fe957",
+      "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
