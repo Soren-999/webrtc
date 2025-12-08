@@ -77,6 +77,15 @@ class PacketSocketFactoryWrapper : public webrtc::PacketSocketFactory {
     return nullptr;
   }
 
+  rtc::AsyncPacketSocket* CreateClientUdpSocket(
+      const rtc::SocketAddress& local_address,
+      const rtc::SocketAddress& remote_address,
+      uint16_t min_port,
+      uint16_t max_port,
+      const rtc::PacketSocketOptions& udp_options) override {
+    return nullptr;
+  }
+
  private:
   webrtc::test::EmulatedTURNServer* turn_server_;
 };
