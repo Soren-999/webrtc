@@ -21,7 +21,9 @@
 
 #include "absl/algorithm/container.h"
 #include "absl/functional/any_invocable.h"
+#include "absl/container/flat_hash_map.h"
 #include "absl/memory/memory.h"
+#include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/candidate.h"
@@ -54,6 +56,7 @@
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/trace_event.h"
 #include "rtc_base/weak_ptr.h"
+#include "util/gtl/flat_map.h"
 
 namespace webrtc {
 namespace {
@@ -81,6 +84,40 @@ const int kPortTimeoutDelay = STUN_TOTAL_TIMEOUT + 5000;
 }  // namespace
 
 Port::Port(const PortParametersRef& args, IceCandidateType type)
+
+static constexpr auto kProtoNames =
+    gtl::fixed_flat_map_of<ProtocolType, absl::string_view>(
+        {{ProtocolType::PROTO_UDP, UDP_PROTOCOL_NAME},
+         {ProtocolType::PROTO_DTLS, DTLS_PROTOCOL_NAME},
+         {ProtocolType::PROTO_TCP, TCP_PROTOCOL_NAME},
+         {ProtocolType::PROTO_SSLTCP, SSLTCP_PROTOCOL_NAME},
+         {ProtocolType::PROTO_TLS, TLS_PROTOCOL_NAME}});
+
+const char* ProtoToString(ProtocolType proto) {
+  auto it = kProtoNames.find(proto);
+  if (it != kProtoNames.end()) {
+    return std::string(it->second).c_str();
+  }
+  return "";
+}
+
+std::optional<ProtocolType> StringToProto(absl::string_view proto_name) {
+
+    for (const auto& pair : kProtoNames) {
+    if (absl::EqualsIgnoreCase(pair.second, proto_name)) {
+      return pair.first;	
+    }
+  }
+  return std::nullopt;
+}
+
+// RFC 6544, TCP candidate encoding rules.
+const int DISCARD_PORT = 9;
+const char TCPTYPE_ACTIVE_STR[] = "active";
+const char TCPTYPE_PASSIVE_STR[] = "passive";
+const char TCPTYPE_SIMOPEN_STR[] = "so";
+
+Port::Port(const PortParametersRef& args, webrtc::IceCandidateType type)
     : Port(args, type, 0, 0, true) {}
 
 Port::Port(const PortParametersRef& args,
