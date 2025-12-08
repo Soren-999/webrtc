@@ -18,6 +18,7 @@
 namespace webrtc {
 
 const char UDP_PROTOCOL_NAME[] = "udp";
+const char DTLS_PROTOCOL_NAME[] = "dtls";
 const char TCP_PROTOCOL_NAME[] = "tcp";
 const char SSLTCP_PROTOCOL_NAME[] = "ssltcp";
 const char TLS_PROTOCOL_NAME[] = "tls";
@@ -28,7 +29,8 @@ int GetProtocolOverhead(absl::string_view protocol) {
   } else if (protocol == UDP_PROTOCOL_NAME) {
     return kUdpHeaderSize;
   } else {
-    // TODO(srte): We should crash on unexpected input and handle TLS correctly.
+    // TODO(srte): We should crash on unexpected input and handle DTLS and TLS
+    // correctly.
     return 8;
   }
 }
