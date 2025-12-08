@@ -40,6 +40,15 @@ class IceMessage;
 class StunMessage;
 class StunStats;
 
+enum ProtocolType {
+  PROTO_UDP,
+  PROTO_DTLS,
+  PROTO_TCP,
+  PROTO_SSLTCP,  // Pseudo-TLS.
+  PROTO_TLS,
+  PROTO_LAST = PROTO_TLS
+};
+
 // Defines the interface for a port, which represents a local communication
 // mechanism that can be used to create connections to similar mechanisms of
 // the other client. Various types of ports will implement this interface.
