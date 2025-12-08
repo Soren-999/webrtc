@@ -52,6 +52,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01aa6808_8b0287bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-08T16:02:03Z",
+      "side": 1,
+      "message": "Kun Wu, no single reviewer\u0027s approval is mandatory. But you need to actually upload the fixes you claim to have made.",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491800b2_694a42e9",
@@ -351,6 +368,24 @@
       "side": 1,
       "message": "Fix applied.",
       "parentUuid": "17d1c6ba_975cb633",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552486e0_5111bef2",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-08T16:02:03Z",
+      "side": 1,
+      "message": "This fix has not been applied.",
+      "parentUuid": "de7de173_ccc14645",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
