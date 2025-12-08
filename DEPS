@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '87161b5ae3edce77f76d1acf55639533177535d0',
+  'chromium_revision': 'f65da165764d00ff9d1b52493bb9052c1fa11aff',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@d1bf74caea2fa7a0c880e886fa9225f67f73a615',
+    'https://chromium.googlesource.com/chromium/src/build@cf9d55d66194cd6ec9d8f7e61b4d6d96ee52994e',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@3785ab4ac4cffd260875561ec43e580f8a3414e8',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@430366f5805b3081a82b1fb4dffda6a3217a51c4',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@45ee7c06b049f5565b6643b0e53478801cbcb4b7',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@d8eb9c95f3aadddb6db4bc94cd16ee377c1cc6cd',
+    'https://chromium.googlesource.com/chromium/src/testing@f480856a0f9725820f848822a2427e92dacbda30',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@e9cda204cb64676bed1d87c60f151a185ce6feba',
+    'https://chromium.googlesource.com/chromium/src/third_party@a44954a7e894e66c5efd9201aa8d2c1ac7960d98',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -469,7 +469,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/nullaway',
-               'version': 'dhMJZGrjo_SN_MAYcQkEz81N-RrWqhM1pi5967oH9kAC',
+               'version': 'O_Zf07-x9h-o0nBYfdu032C5xXGXwCAD1lwZG1ZS9QEC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
@@ -488,7 +488,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@7f448d35a3d7ab4e7a39f84fe20c50f89b3031fb',
+    'https://boringssl.googlesource.com/boringssl.git@8f2c220dc31ba2bf5c01a08272fb713632b8a5eb',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@d0b41ca2a38c7b14c4b7853254eb5bf3b4039691',
   'src/third_party/catapult':
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@187240970746d00bbd26b0f5873ed54d2477f9f3',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@da679f96fb5726fe95ab5f21317b240fd70a9a32',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@cb2db8fc21b31ac322d463dff5b7eff9fbbab97d',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '46644e5dfbad39286dbb24876d2b0d29fc83fb22',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'cd2f84b10e710318b510f769286138f8f6dcd6c9',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@5a88c30e9952dc848263b9a20a706c0d15db0e93',
+    'https://chromium.googlesource.com/chromium/src/tools@0a123e5199c6a8d815e875cc143411c9238454c2',
 
   'src/third_party/espresso': {
       'packages': [
