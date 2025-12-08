@@ -525,7 +525,7 @@ void RtpTransceiver::OnFirstPacketReceived() {
 // RTC_RUN_ON(context()->network_thread())
 void RtpTransceiver::OnPacketReceived(
     scoped_refptr<PendingTaskSafetyFlag> safety) {
-  if (!receptive_) {
+  if (!receptive_n_) {
     return;
   }
   if (packet_notified_after_receptive_) {
@@ -630,15 +630,16 @@ std::optional<RtpTransceiverDirection> RtpTransceiver::fired_direction() const {
 }
 
 bool RtpTransceiver::receptive() const {
+  RTC_DCHECK_RUN_ON(thread_);
   return receptive_;
 }
 
 void RtpTransceiver::set_receptive(bool receptive) {
   RTC_DCHECK_RUN_ON(thread_);
-  bool old_receptive = receptive_.exchange(receptive);
-  if (receptive && !old_receptive) {
+  if (receptive && receptive_) {
     context()->network_thread()->PostTask([&]() {
       RTC_DCHECK_RUN_ON(context()->network_thread());
+      receptive_n_ = receptive;
       packet_notified_after_receptive_ = false;
     });
   }
@@ -729,7 +730,7 @@ void RtpTransceiver::StopTransceiverProcedure() {
     sender->internal()->SetTransceiverAsStopped();
 
   // 3. Set transceiver.[[Receptive]] to false.
-  receptive_ = false;
+  set_receptive(false);
   // 4. Set transceiver.[[CurrentDirection]] to null.
   current_direction_ = std::nullopt;
 }
