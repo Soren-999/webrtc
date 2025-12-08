@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f556e0c_8a73f393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T13:13:47Z",
+      "side": 1,
+      "message": "great!",
+      "revId": "860e749dba52116113b5513ba0517ba74f6f8994",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e746bbf7_1f22630c",
+        "filename": "test/run_loop.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T13:13:47Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "860e749dba52116113b5513ba0517ba74f6f8994",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

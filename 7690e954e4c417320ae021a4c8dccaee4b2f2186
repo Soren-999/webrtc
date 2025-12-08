@@ -86,6 +86,24 @@
       "parentUuid": "58ec8c1a_2e277e52",
       "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1123c1ae_38a29d45",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T13:13:47Z",
+      "side": 1,
+      "message": "Yes, I\u0027d like to remove that dependency from there and at some point the socket server.",
+      "parentUuid": "831d7ea9_d8d02bd3",
+      "revId": "7690e954e4c417320ae021a4c8dccaee4b2f2186",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
