@@ -70,6 +70,24 @@
       "parentUuid": "73c5fc5d_52182c4b",
       "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763811b9_603fe957",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T09:30:39Z",
+      "side": 1,
+      "message": "Thanks, yes at this level I think the added complexity isn\u0027t worth it. I added a note that says that the IsClosed() check is done by the user agent.",
+      "parentUuid": "da322b26_ae8b6e9f",
+      "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
