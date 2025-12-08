@@ -424,6 +424,24 @@
       "parentUuid": "552486e0_5111bef2",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d73cda_5ad80a62",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T16:54:51Z",
+      "side": 1,
+      "message": "Do you see a \"publish\" button somewhere? That may be the missing step.",
+      "parentUuid": "b675dfdc_a3e5ec59",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
