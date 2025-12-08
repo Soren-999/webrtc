@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "593d9b571ddbdfe5db917173a2842892ec6515c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc99fd5_20182ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-12-08T11:04:34Z",
+      "side": 1,
+      "message": "Oh, btw, changed to inject just a plain RtcTransport instance, thanks to the recent refactoring in https://webrtc-review.googlesource.com/c/src/+/429040",
+      "revId": "593d9b571ddbdfe5db917173a2842892ec6515c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
