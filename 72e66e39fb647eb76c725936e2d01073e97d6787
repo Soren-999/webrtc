@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f0140903_89fde832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2025-12-08T08:28:16Z",
+      "side": 1,
+      "message": "Erik, PTAL at the base set of .md files included from GEMINI.md - Tommi is getting some confusing results it seems, but they were included from the script you shared with me.",
+      "revId": "72e66e39fb647eb76c725936e2d01073e97d6787",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "312542a0_69a5943b",
         "filename": "GEMINI.md",
         "patchSetId": 1
