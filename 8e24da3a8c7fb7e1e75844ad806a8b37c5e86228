@@ -16,6 +16,23 @@
       "message": "we\u0027ll know better where to look in the next bug at least! ;-)",
       "revId": "8e24da3a8c7fb7e1e75844ad806a8b37c5e86228",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc4f27c_6948beee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-12-08T07:37:56Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "revId": "8e24da3a8c7fb7e1e75844ad806a8b37c5e86228",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
