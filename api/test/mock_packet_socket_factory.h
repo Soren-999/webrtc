@@ -34,16 +34,25 @@ class MockPacketSocketFactory : public PacketSocketFactory {
       CreateServerTcpSocket,
       (const Environment&, const SocketAddress&, uint16_t, uint16_t, int opts),
       (override));
-  MOCK_METHOD(std::unique_ptr<AsyncPacketSocket>,
+  MOCK_METHOD(AsyncPacketSocket*,
               CreateClientTcpSocket,
               (const Environment&,
                const SocketAddress& local_address,
                const SocketAddress&,
-               const PacketSocketTcpOptions&),
+               const PacketSocketOptions&),
               (override));
   MOCK_METHOD(std::unique_ptr<AsyncDnsResolverInterface>,
               CreateAsyncDnsResolver,
               (),
+              (override));
+
+ MOCK_METHOD(AsyncPacketSocket*,
+              CreateClientUdpSocket,
+              (const SocketAddress&,
+               const SocketAddress&,
+               uint16_t,
+               uint16_t,
+               const PacketSocketOptions&),
               (override));
 };
 
