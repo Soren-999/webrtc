@@ -406,6 +406,24 @@
       "parentUuid": "de7de173_ccc14645",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b675dfdc_a3e5ec59",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-08T16:52:26Z",
+      "side": 1,
+      "message": "I am a bit confused... From the Gerrit page on my side, the susggested log lines do show up in the new file pc/sctp_data_channel.cc(Line 580 to Line 584). I click \"Apply Edit\" form you first comment and the \"Fix applied\" was added automatically.\n\nIs this the only place where you see change not applied or other \"Fixed applied\" all have the same issue. I might have missed some operations on the page.",
+      "parentUuid": "552486e0_5111bef2",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
