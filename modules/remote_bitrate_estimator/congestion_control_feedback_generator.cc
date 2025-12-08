@@ -44,10 +44,11 @@ CongestionControlFeedbackGenerator::CongestionControlFeedbackGenerator(
       min_time_between_feedback_("min_send_delta", TimeDelta::Millis(25)),
       max_time_to_wait_for_packet_with_marker_("max_wait_for_marker",
                                                TimeDelta::Millis(25)),
+      min_wait_time_after_first_packet("min_wait", TimeDelta::Millis(10)),
       max_time_between_feedback_("max_send_delta", TimeDelta::Millis(500)) {
   ParseFieldTrial(
       {&min_time_between_feedback_, &max_time_to_wait_for_packet_with_marker_,
-       &max_time_between_feedback_},
+       &min_wait_time_after_first_packet, &max_time_between_feedback_},
       env.field_trials().Lookup("WebRTC-RFC8888CongestionControlFeedback"));
 }
 
@@ -68,11 +69,20 @@ void CongestionControlFeedbackGenerator::OnReceivedPacket(
 }
 
 Timestamp CongestionControlFeedbackGenerator::NextFeedbackTime() const {
-  if (!first_arrival_time_since_feedback_) {
+  if (!first_arrival_time_since_feedback_.has_value()) {
     return std::max(env_.clock().CurrentTime() + min_time_between_feedback_,
                     next_possible_feedback_send_time_);
   }
 
+  // Ensure at least `min_wait_time_after_first_packet` since first packet after
+  // feedback has passed.
+  if (env_.clock().CurrentTime() - *first_arrival_time_since_feedback_ <
+      min_wait_time_after_first_packet.Get()) {
+    return std::max(next_possible_feedback_send_time_,
+                    *first_arrival_time_since_feedback_ +
+                        min_wait_time_after_first_packet.Get());
+  }
+  // If still no marker bit has been see, wait a bit longer.
   if (!marker_bit_seen_) {
     return std::max(next_possible_feedback_send_time_,
                     *first_arrival_time_since_feedback_ +

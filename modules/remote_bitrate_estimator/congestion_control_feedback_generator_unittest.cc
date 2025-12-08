@@ -54,10 +54,10 @@ RtpPacketReceived CreatePacket(Timestamp arrival_time,
 
 // If possible feedback should  be sent when a packet with marker bit is
 // received in order to provide feedback as soon as possible after receiving a
-// complete frame. On good networks, this means that a sender may receive
-// feedback for every sent frame.
+// complete frame. However, if packets are received in a burst, we want the last
+// packet of the burst to be included in the feedback.
 TEST(CongestionControlFeedbackGeneratorTest,
-     SendsFeedbackAfterPacketWithMarkerBitReceived) {
+     SendsFeedbackAfterTwoPacketsAndMarkerBitReceived) {
   MockFunction<void(std::vector<std::unique_ptr<rtcp::RtcpPacket>>)>
       rtcp_sender;
   SimulatedClock clock(123456);
@@ -70,8 +70,35 @@ TEST(CongestionControlFeedbackGeneratorTest,
   EXPECT_CALL(rtcp_sender, Call);
   generator.OnReceivedPacket(
       CreatePacket(clock.CurrentTime(), /*marker=*/false));
+  clock.AdvanceTime(TimeDelta::Millis(11));
   generator.OnReceivedPacket(
       CreatePacket(clock.CurrentTime(), /*marker=*/true));
+}
+
+TEST(CongestionControlFeedbackGeneratorTest,
+     SendsFeedbackDelayedIfNotAtLest10MsPassedSinceFirstPacket) {
+  MockFunction<void(std::vector<std::unique_ptr<rtcp::RtcpPacket>>)>
+      rtcp_sender;
+  SimulatedClock clock(123456);
+  CongestionControlFeedbackGenerator generator(CreateEnvironment(&clock),
+                                               rtcp_sender.AsStdFunction());
+
+  TimeDelta time_to_next = generator.Process(clock.CurrentTime());
+  EXPECT_EQ(time_to_next, TimeDelta::Millis(25));
+  clock.AdvanceTimeMilliseconds(10);
+  generator.OnReceivedPacket(
+      CreatePacket(clock.CurrentTime(), /*marker=*/true));
+  // Expect feedback to be delayed 10ms since the first packet.
+  time_to_next = generator.Process(clock.CurrentTime());
+  EXPECT_EQ(time_to_next, TimeDelta::Millis(10));
+
+  Timestamp expected_feedback_time =
+      clock.CurrentTime() + TimeDelta::Millis(10);
+  EXPECT_CALL(rtcp_sender, Call).WillOnce(WithoutArgs([&] {
+    EXPECT_EQ(clock.CurrentTime(), expected_feedback_time);
+  }));
+  clock.AdvanceTime(time_to_next);
+  time_to_next = generator.Process(clock.CurrentTime());
 }
 
 TEST(CongestionControlFeedbackGeneratorTest,
@@ -98,36 +125,6 @@ TEST(CongestionControlFeedbackGeneratorTest,
   time_to_next = generator.Process(clock.CurrentTime());
   clock.AdvanceTime(time_to_next);
   time_to_next = generator.Process(clock.CurrentTime());
-}
-
-TEST(CongestionControlFeedbackGeneratorTest,
-     SendsFeedbackAfterMinTimeIfPacketsWithMarkerBitReceived) {
-  MockFunction<void(std::vector<std::unique_ptr<rtcp::RtcpPacket>>)>
-      rtcp_sender;
-  constexpr TimeDelta kSmallTimeInterval = TimeDelta::Millis(2);
-  SimulatedClock clock(123456);
-  CongestionControlFeedbackGenerator generator(CreateEnvironment(&clock),
-                                               rtcp_sender.AsStdFunction());
-
-  TimeDelta time_to_next_process = generator.Process(clock.CurrentTime());
-  Timestamp expected_feedback_time = clock.CurrentTime();
-  EXPECT_CALL(rtcp_sender, Call).Times(2).WillRepeatedly(WithoutArgs([&] {
-    EXPECT_EQ(clock.CurrentTime(), expected_feedback_time);
-    // Next feedback can not be sent until 25ms after the previouse
-    expected_feedback_time += TimeDelta::Millis(25);
-  }));
-
-  // 3 packets are received, with an interval kSmallTimeInterval.
-  for (int i = 0; i < 3; ++i) {
-    generator.OnReceivedPacket(
-        CreatePacket(clock.CurrentTime(), /*marker=*/true));
-    clock.AdvanceTime(kSmallTimeInterval);
-    time_to_next_process -= kSmallTimeInterval;
-  }
-  clock.AdvanceTime(time_to_next_process);
-  time_to_next_process = generator.Process(clock.CurrentTime());
-  clock.AdvanceTime(time_to_next_process);
-  time_to_next_process = generator.Process(clock.CurrentTime());
 }
 
 TEST(CongestionControlFeedbackGeneratorTest,
@@ -168,7 +165,7 @@ TEST(CongestionControlFeedbackGeneratorTest,
 
   EXPECT_LE(total_feedback_size / TimeDelta::Seconds(1),
             DataRate::KilobitsPerSec(500));
-  EXPECT_EQ(number_of_feedback_packets, 40);
+  EXPECT_GT(number_of_feedback_packets, 35);
 }
 
 TEST(CongestionControlFeedbackGeneratorTest,

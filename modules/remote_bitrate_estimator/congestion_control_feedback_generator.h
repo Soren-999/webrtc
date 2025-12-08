@@ -81,6 +81,7 @@ class CongestionControlFeedbackGenerator
 
   FieldTrialParameter<TimeDelta> min_time_between_feedback_;
   FieldTrialParameter<TimeDelta> max_time_to_wait_for_packet_with_marker_;
+  FieldTrialParameter<TimeDelta> min_wait_time_after_first_packet;
   FieldTrialParameter<TimeDelta> max_time_between_feedback_;
 
   DataSize packet_overhead_ = DataSize::Zero();
@@ -89,7 +90,6 @@ class CongestionControlFeedbackGenerator
   std::map</*ssrc=*/uint32_t, CongestionControlFeedbackTracker>
       feedback_trackers_;
 
-  // std::vector<PacketInfo> packets_;
   Timestamp last_feedback_sent_time_ = Timestamp::Zero();
   std::optional<Timestamp> first_arrival_time_since_feedback_;
   bool marker_bit_seen_ = false;
