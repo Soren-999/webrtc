@@ -16,6 +16,23 @@
       "message": "Like that? Should we can atomic in the style guide?",
       "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecbf0fc_a1f5a2bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-08T16:04:35Z",
+      "side": 1,
+      "message": "There\u0027s a question of what the implication is of having a packet arrive between the time receptive_ is set and the time receptive_n_ is set. As I read it, it will be ignored, and the next RTP packet will be delivered, which doesn\u0027t seem terribly harmful.\n\nGo for it.",
+      "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
