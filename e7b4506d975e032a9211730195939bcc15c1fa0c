@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649fae8c_0bc16368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-08T09:34:09Z",
+      "side": 1,
+      "message": "Why having inaccurate value is better than postponing estimation?\n\nWhat is a bigger reason to do this change? (there is no issue attached, and description detailed on what is different, but haven\u0027t go into details why to do the change)\n\nhttps://google.github.io/eng-practices/review/developer/cl-descriptions.html\n“A CL description is a public record of change, and it is important that it communicates:”\n“2. Why are these changes being made?”",
+      "revId": "e7b4506d975e032a9211730195939bcc15c1fa0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
