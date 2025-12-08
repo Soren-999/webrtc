@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af6b210_5b4859b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-08T08:32:10Z",
+      "side": 1,
+      "message": "Please ensure you follow the rules of committing:\n- Add content to the commit!\n- Add a meaningful description\n- Add a Bug: line\n- Make sure you or your org has signed the CLA (Contributor License Agreement)\n- If this is your first contribution, add yourself to AUTHORS",
+      "revId": "7bb6566baf504d726b5fdb56dfcd6c4203f7e5d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
