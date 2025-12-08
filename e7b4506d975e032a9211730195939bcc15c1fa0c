@@ -16,6 +16,41 @@
       "message": "Why having inaccurate value is better than postponing estimation?\n\nWhat is a bigger reason to do this change? (there is no issue attached, and description detailed on what is different, but haven\u0027t go into details why to do the change)\n\nhttps://google.github.io/eng-practices/review/developer/cl-descriptions.html\n“A CL description is a public record of change, and it is important that it communicates:”\n“2. Why are these changes being made?”",
       "revId": "e7b4506d975e032a9211730195939bcc15c1fa0c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451166a0_4ad934e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T11:04:40Z",
+      "side": 1,
+      "message": "Hmm, I think I\u0027ll abandon this. I was hitting an error in a ChannelReceive test that seemed to indicate that the RemoteNtpTimeEstimator needed this initialization in a specific case, but now I can\u0027t reproduce the error.",
+      "parentUuid": "649fae8c_0bc16368",
+      "revId": "e7b4506d975e032a9211730195939bcc15c1fa0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24ed282_52fd4517",
+        "filename": "audio/channel_receive.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T11:04:40Z",
+      "side": 1,
+      "message": "defaulting to zero if RTT is not available.",
+      "revId": "e7b4506d975e032a9211730195939bcc15c1fa0c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
