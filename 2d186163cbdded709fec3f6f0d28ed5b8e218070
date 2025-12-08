@@ -34,6 +34,24 @@
       "parentUuid": "5f564efc_75e52295",
       "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c5fc5d_52182c4b",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T08:30:33Z",
+      "side": 1,
+      "message": "how about keeping the one that\u0027s in blink and return RTCError::OK() here?\nI.e. merge this behavior with the check that\u0027s below for `stopping_`?",
+      "parentUuid": "c662217b_5da0f8e2",
+      "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
