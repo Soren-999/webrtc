@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d52a9a5_5845d941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-12-08T10:15:51Z",
+      "side": 1,
+      "message": "Added a test. See other comment re default usage.",
+      "parentUuid": "53cb9836_973a3f1c",
+      "revId": "f94db318ed1b8364bb8e23818d81e5f2eccc3e6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02521f78_0ddd526b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-04T13:24:07Z",
       "side": 1,
       "message": "I wonder if this if-then-else structure should be replaced by two potential factories?",
+      "revId": "f94db318ed1b8364bb8e23818d81e5f2eccc3e6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a63904c_7550b728",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-12-08T10:15:51Z",
+      "side": 1,
+      "message": "It would be nice, but I ran the issue that we would need the caller, PeerConnection, to know the details of creating an UnencryptedRtpTransport and a DtlsSrtpTransport to own and supply the appropriate factory.\n\nThere\u0027s no nice way to have default factory impls in JsepTransportController, as the factories in config_ are raw pointers to instances owned by the caller - I\u0027d need to make the factory a ref counted object or similar which felt like more work than it was worth (and breaks from the pattern of the other factories)",
+      "parentUuid": "02521f78_0ddd526b",
       "revId": "f94db318ed1b8364bb8e23818d81e5f2eccc3e6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
