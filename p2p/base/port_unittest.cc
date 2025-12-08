@@ -2962,9 +2962,12 @@ TEST_F(PortTest, TestConnectionPriority) {
   lport->AddCandidateAddress(SocketAddress("192.168.1.4", 1234));
   rport->set_component(23);
   rport->AddCandidateAddress(SocketAddress("10.1.1.100", 1234));
+  rport->set_type_preference(ICE_TYPE_PREFERENCE_RELAY_DTLS);
+  rport->AddCandidateAddress(SocketAddress("10.1.1.100", 1234));
 
   EXPECT_EQ(0x7E001E85U, lport->Candidates()[0].priority());
   EXPECT_EQ(0x2001EE9U, rport->Candidates()[0].priority());
+  EXPECT_EQ(0x3001EE9U, rport->Candidates()[1].priority());
 
   // RFC 5245
   // pair priority = 2^32*MIN(G,D) + 2*MAX(G,D) + (G>D?1:0)
@@ -2976,6 +2979,13 @@ TEST_F(PortTest, TestConnectionPriority) {
   EXPECT_EQ(0x2001EE9FC003D0BU, lconn->priority());
 #else
   EXPECT_EQ(0x2001EE9FC003D0BLLU, lconn->priority());
+#endif
+
+  lconn = lport->CreateConnection(rport->Candidates()[1], Port::ORIGIN_MESSAGE);
+#if defined(WEBRTC_WIN)
+  EXPECT_EQ(0x3001EE9FC003D0BU, lconn->priority());
+#else
+  EXPECT_EQ(0x3001EE9FC003D0BLLU, lconn->priority());
 #endif
 
   lport->SetIceRole(ICEROLE_CONTROLLED);
