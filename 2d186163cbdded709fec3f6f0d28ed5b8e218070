@@ -52,6 +52,24 @@
       "parentUuid": "c662217b_5da0f8e2",
       "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da322b26_ae8b6e9f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-12-08T08:47:55Z",
+      "side": 1,
+      "message": "If you think simplifying the code is worth it I\u0027m OK with that, in which case you can just delete this check altogether because if `stopped_` is true then `stopping_` is necessarily also true so the `if (stopping_)` condition below will get the job done already.\n\nHowever that does mean that we have just created this edge case divergence between the C++ and JavaScript layers. So I\u0027m not sure it is worth it, but I also don\u0027t think anyone would notice or care about this edge case... so you can decide.",
+      "parentUuid": "73c5fc5d_52182c4b",
+      "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
