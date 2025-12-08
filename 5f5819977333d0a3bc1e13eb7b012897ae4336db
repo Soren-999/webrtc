@@ -460,6 +460,24 @@
       "parentUuid": "b675dfdc_a3e5ec59",
       "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d060815d_67f1f407",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-08T17:05:33Z",
+      "side": 1,
+      "message": "@tommi@webrtc.org @hta@webrtc.org Just clicked the \"publish\" button and it does seem to undo both LGTMs. Now I assume you can see the suggested patches truly patched?",
+      "parentUuid": "ee082445_c91126a1",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
