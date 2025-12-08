@@ -22,6 +22,30 @@
       },
       "revId": "bfe531707560d16644de452e51e2c4fe40c46b91",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9cb848c_5c31aed7",
+        "filename": "GEMINI.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T13:10:59Z",
+      "side": 0,
+      "message": "Let\u0027s add it back then. Perhaps we can include meta data as we do so for things that we know both add value and don\u0027t subtract?",
+      "parentUuid": "cbac5f72_a0f4382c",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "bfe531707560d16644de452e51e2c4fe40c46b91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
