@@ -69,6 +69,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87430393_4c1e88a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-08T16:35:39Z",
+      "side": 1,
+      "message": "@tommi@webrtc.org @boivie@webrtc.org I assume after two LGTMs this change can be put into the commit queue? Or is there something else required from me? This might sound dumb but as a first-timer here I really have no idea.",
+      "parentUuid": "24f606fd_9cb2a24d",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491800b2_694a42e9",
