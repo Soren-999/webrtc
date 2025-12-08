@@ -77,6 +77,16 @@ class PacketSocketFactoryWrapper : public webrtc::PacketSocketFactory {
     return nullptr;
   }
 
+  std::unique_ptr<webrtc::AsyncPacketSocket> CreateClientUdpSocket(
+      const webrtc::Environment& env,
+      const webrtc::SocketAddress& local_address,
+      const webrtc::SocketAddress& remote_address,
+      uint16_t min_port,
+      uint16_t max_port,
+      const webrtc::PacketSocketTcpOptions& udp_options) override {
+    return nullptr;
+  }
+
  private:
   webrtc::test::EmulatedTURNServer* turn_server_;
 };
