@@ -51,6 +51,51 @@
       "parentUuid": "2ecbf0fc_a1f5a2bf",
       "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3721bdc3_2e429986",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-08T16:43:05Z",
+      "side": 1,
+      "message": "ah, yes you need a SafeTask for the signaling thread.",
+      "fixSuggestions": [
+        {
+          "fixId": "af8e4ec8_03e32f4a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 641,
+                "startChar": 0,
+                "endLine": 642,
+                "endChar": 0
+              },
+              "replacement": "    context()-\u003enetwork_thread()-\u003ePostTask(SafeTask(\n        signaling_thread_safety_, [\u0026, receptive \u003d receptive]() {\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 645,
+                "startChar": 0,
+                "endLine": 646,
+                "endChar": 0
+              },
+              "replacement": "    }));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
