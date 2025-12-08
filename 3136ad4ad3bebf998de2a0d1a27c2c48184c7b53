@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a06a5b_8ec95f78",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-08T09:13:10Z",
+      "side": 1,
+      "message": "\u0027all_deps\u0027 is not used, maybe directly construct \u0027absolute_deps_in_block\u0027 by adding this to the re.findall filter",
+      "range": {
+        "startLine": 173,
+        "startChar": 57,
+        "endLine": 173,
+        "endChar": 77
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d1e182_99eb7f47",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-08T09:13:10Z",
+      "side": 1,
+      "message": "personnaly preffered the way it was written in _process_single_line_deps_block:\n\n```\n    if block_type \u003d\u003d \u0027deps_set\u0027:\n        new_lines.append(\u0027deps \u003d [\\n\u0027)\n    elif block_type \u003d\u003d \u0027deps_add\u0027:\n        new_lines.append(\u0027deps +\u003d [\\n\u0027)\n\n    for dep in absolute_deps_in_block:\n        new_lines.append(\u0027\"\u0027 + dep + \u0027\",\\n\u0027)\n    new_lines.append(\u0027]\\n\u0027)\n```",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 39
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2051cf6_6dab1e4d",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-08T09:13:10Z",
+      "side": 1,
+      "message": "probably cleaner to use an enum here",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 14
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403dbbe7_84b6ca4b",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-08T09:13:10Z",
+      "side": 1,
+      "message": "move this check inside remove_all_dependencies ?",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 24
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
