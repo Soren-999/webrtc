@@ -16,6 +16,24 @@
       "message": "wrong Bug tag, that one is transport sequence number? Also in other CLs",
       "revId": "9643c81137cc96167156fe8fb2cabf3b3aef1d7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ce10ce_b9054bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-12-08T07:38:34Z",
+      "side": 1,
+      "message": "Thanks for noticing this.",
+      "parentUuid": "6e50167d_3a279181",
+      "revId": "9643c81137cc96167156fe8fb2cabf3b3aef1d7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
