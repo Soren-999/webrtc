@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f564efc_75e52295",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-12-08T08:07:57Z",
+      "side": 1,
+      "message": "You can also get to `stopped_ \u003d\u003d true` by re-negotiating after calling `transceiver.stop()`, even though you never called `pc.close()`, as per fiddle: https://jsfiddle.net/oq5zhb1t/\n\nCalling `stop()` multiple times (while `pc` is not closed) should simply be a NO-OP (\"abort these steps\", i.e. without throwing): https://screenshot.googleplex.com/3M2RTd9vFxRapCi\n\nBut this CL causes exceptions to be thrown, and with an error message claiming the `pc` is closed even though it isn\u0027t.\n\nYou could replace the `stopped_` check with a `pc_-\u003eIsClosed()` check but then you have circular references and would need to remember to clear that reference on close to avoid memory leak",
+      "revId": "2d186163cbdded709fec3f6f0d28ed5b8e218070",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
