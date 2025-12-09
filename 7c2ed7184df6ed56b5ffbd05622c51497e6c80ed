@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aaa38b4e_f70d98fc",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-09T12:53:21Z",
+      "side": 1,
+      "message": "sure np. More clarity sounds useful here",
+      "parentUuid": "6307e4df_47079dfb",
+      "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f981274_170d1b86",
         "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2025-12-09T11:19:43Z",
       "side": 1,
       "message": "Is it physically possible to signal a NaN packet loss across the link, or is this a theoretical defense against programming errors?",
+      "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c0ce0e_fb923e20",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-09T12:53:21Z",
+      "side": 1,
+      "message": "This is mainly against programming errors. I don\u0027t think it is NaN is possible to signal. But if my memory serves right, we did observe a case of bogus value for both cases. I\u0027ll double check",
+      "parentUuid": "2f981274_170d1b86",
       "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
