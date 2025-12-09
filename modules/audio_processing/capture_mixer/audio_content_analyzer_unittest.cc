@@ -1,0 +1,61 @@
+/*
+ *  Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+ *
+ *  Use of this source code is governed by a BSD-style license
+ *  that can be found in the LICENSE file in the root of the source
+ *  tree. An additional intellectual property rights grant can be found
+ *  in the file PATENTS.  All contributing project authors may
+ *  be found in the AUTHORS file in the root of the source tree.
+ */
+#include "modules/audio_processing/capture_mixer/audio_content_analyzer.h"
+
+#include <algorithm>
+#include <tuple>
+
+#include "api/array_view.h"
+#include "test/gtest.h"
+
+namespace webrtc {
+namespace {
+
+std::vector<float> CreateAndPopulateChannel(int num_samples_per_channel) {
+  std::vector<float> x(num_samples_per_channel);
+
+  for (size_t k = 0; k < x.size(); ++k) {
+    x[k] = 100.0f * (k % 2 == 0 ? 1 : -1);
+  }
+  return x;
+}
+
+}  // namespace
+
+class AudioContentAnalyzerParametrizedTest
+    : public ::testing::Test,
+      public ::testing::WithParamInterface<int> {};
+
+INSTANTIATE_TEST_SUITE_P(MultiParameters,
+                         AudioContentAnalyzerParametrizedTest,
+                         ::testing::Values(16000, 32000, 48000));
+
+TEST_P(AudioContentAnalyzerParametrizedTest, VerifyEstimates) {
+  const int sample_rate_hz = GetParam();
+
+  constexpr int kFrameSizeMs = 10;
+  const int num_samples_per_channel = sample_rate_hz * kFrameSizeMs / 1000;
+
+  AudioContentAnalyzer analyzer(num_samples_per_channel);
+
+  const std::vector<float> channel =
+      CreateAndPopulateChannel(num_samples_per_channel);
+
+  bool reliable_estimates = analyzer.Analyze(channel, channel);
+  EXPECT_FALSE(reliable_estimates);
+
+  constexpr int kNumFramesToAnalyze = 400;
+  for (int k = 0; k < kNumFramesToAnalyze; ++k) {
+    reliable_estimates = analyzer.Analyze(channel, channel);
+  }
+  EXPECT_TRUE(reliable_estimates);
+}
+
+}  // namespace webrtc
