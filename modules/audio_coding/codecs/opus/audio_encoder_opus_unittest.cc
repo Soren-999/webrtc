@@ -388,6 +388,26 @@ TEST_P(AudioEncoderOpusTest, PacketLossRateUpperBounded) {
   EXPECT_FLOAT_EQ(0.2f, states->encoder->packet_loss_rate());
 }
 
+TEST_P(AudioEncoderOpusTest, PacketLossSmootherIgnoresInvalidSamples) {
+  auto states = CreateCodec(sample_rate_hz_, 2);
+
+  constexpr float kFirstLoss = 0.05f;
+  states->encoder->OnReceivedUplinkPacketLossFraction(kFirstLoss);
+  EXPECT_FLOAT_EQ(kFirstLoss, states->encoder->packet_loss_rate());
+
+  states->fake_clock->AdvanceTime(TimeDelta::Millis(1));
+  states->encoder->OnReceivedUplinkPacketLossFraction(
+      std::numeric_limits<float>::quiet_NaN());
+  // NaN sample should be discarded and the last good value preserved.
+  EXPECT_FLOAT_EQ(kFirstLoss, states->encoder->packet_loss_rate());
+
+  // Smoothing should still work after the bad sample.
+  states->fake_clock->AdvanceTime(TimeDelta::Millis(6931));  // alpha ≈ 0.5
+  constexpr float kSecondLoss = 0.2f;
+  states->encoder->OnReceivedUplinkPacketLossFraction(kSecondLoss);
+  EXPECT_NEAR(0.125f, states->encoder->packet_loss_rate(), 0.001f);
+}
+
 TEST_P(AudioEncoderOpusTest, DoNotInvokeSetTargetBitrateIfOverheadUnknown) {
   auto states = CreateCodec(sample_rate_hz_, 2);
 
