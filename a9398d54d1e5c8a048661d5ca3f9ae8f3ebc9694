@@ -124,6 +124,58 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd292334_36e5936d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T14:59:23Z",
+      "side": 1,
+      "message": "Skepticism remains. But since I couldn\u0027t find the frame encryptor setting, perhaps that doesn\u0027t need to be protected?\n\nI do think that this might be the wrong direction to go in anyway.",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd7f0a0_cec96148",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T14:59:23Z",
+      "side": 1,
+      "message": "Is this ever called with a non-null value? I couldn\u0027t find it.\nIf not, can we rip the whole thing out?",
+      "fixSuggestions": [
+        {
+          "fixId": "0a01725f_58a02685",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send.cc",
+              "range": {
+                "startLine": 943,
+                "startChar": 0,
+                "endLine": 943,
+                "endChar": 0
+              },
+              "replacement": "  // Note: In Google3, the `frame_encryptor` passed to the ChannelSend\n  // constructor via `CreateChannelSend` is currently always nullptr.\n  // This method allows updating the encryptor after creation.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac79dcef_0b2aba87",
@@ -155,6 +207,24 @@
       "side": 1,
       "message": "By \"another codebase\", do you mean ChannelSend? We could document that the callback may be called from another thread and that it is up to the user to handle it?",
       "parentUuid": "ac79dcef_0b2aba87",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989bc1f4_9b1e180f",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T14:59:23Z",
+      "side": 1,
+      "message": "It\u0027s passed in as a part of a configuration. The only place I could find that actually set it was only called from another call that set it to nullptr.\n\nIt used to be the hook for Duo e2e encryption (which meant that the actual callback stuff was in Duo, not in webrtc). But if our codesearch can\u0027t find any uses any more, perhaps we should delete it rather than polish it?",
+      "parentUuid": "61895822_7695bab6",
       "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
