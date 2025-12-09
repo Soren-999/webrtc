@@ -18,8 +18,10 @@
 namespace webrtc {
 
 RtcEventRtpPacketIncoming::RtcEventRtpPacketIncoming(
-    const RtpPacketReceived& packet)
-    : packet_(packet) {}
+    const RtpPacketReceived& packet,
+    std::optional<uint16_t> rtx_original_sequence_number)
+    : packet_(packet),
+      rtx_original_sequence_number_(rtx_original_sequence_number) {}
 
 RtcEventRtpPacketIncoming::~RtcEventRtpPacketIncoming() = default;
 

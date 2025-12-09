@@ -23,6 +23,7 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -121,7 +122,8 @@ ArrayView<T> Truncate(ArrayView<T> a, size_t drop) {
 
 TEST(RtxReceiveStreamTest, RestoresPacketPayload) {
   StrictMock<MockRtpPacketSink> media_sink;
-  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpPacketReceived rtx_packet;
   EXPECT_TRUE(rtx_packet.Parse(ArrayView<const uint8_t>(kRtxPacket)));
 
@@ -138,7 +140,8 @@ TEST(RtxReceiveStreamTest, RestoresPacketPayload) {
 
 TEST(RtxReceiveStreamTest, SetsRecoveredFlag) {
   StrictMock<MockRtpPacketSink> media_sink;
-  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpPacketReceived rtx_packet;
   EXPECT_TRUE(rtx_packet.Parse(ArrayView<const uint8_t>(kRtxPacket)));
   EXPECT_FALSE(rtx_packet.recovered());
@@ -155,7 +158,8 @@ TEST(RtxReceiveStreamTest, IgnoresUnknownPayloadType) {
   const std::map<int, int> payload_type_mapping = {
       {kUnknownPayloadType, kMediaPayloadType}};
 
-  RtxReceiveStream rtx_sink(&media_sink, payload_type_mapping, kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, payload_type_mapping, kMediaSSRC);
   RtpPacketReceived rtx_packet;
   EXPECT_TRUE(rtx_packet.Parse(ArrayView<const uint8_t>(kRtxPacket)));
   rtx_sink.OnRtpPacket(rtx_packet);
@@ -163,7 +167,8 @@ TEST(RtxReceiveStreamTest, IgnoresUnknownPayloadType) {
 
 TEST(RtxReceiveStreamTest, IgnoresTruncatedPacket) {
   StrictMock<MockRtpPacketSink> media_sink;
-  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpPacketReceived rtx_packet;
   EXPECT_TRUE(
       rtx_packet.Parse(Truncate(ArrayView<const uint8_t>(kRtxPacket), 2)));
@@ -172,7 +177,8 @@ TEST(RtxReceiveStreamTest, IgnoresTruncatedPacket) {
 
 TEST(RtxReceiveStreamTest, CopiesRtpHeaderExtensions) {
   StrictMock<MockRtpPacketSink> media_sink;
-  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpHeaderExtensionMap extension_map;
   extension_map.RegisterByType(3, kRtpExtensionVideoRotation);
   RtpPacketReceived rtx_packet(&extension_map);
@@ -198,7 +204,8 @@ TEST(RtxReceiveStreamTest, CopiesRtpHeaderExtensions) {
 
 TEST(RtxReceiveStreamTest, PropagatesArrivalTime) {
   StrictMock<MockRtpPacketSink> media_sink;
-  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpPacketReceived rtx_packet(nullptr);
   EXPECT_TRUE(rtx_packet.Parse(ArrayView<const uint8_t>(kRtxPacket)));
   rtx_packet.set_arrival_time(Timestamp::Millis(123));
@@ -209,7 +216,8 @@ TEST(RtxReceiveStreamTest, PropagatesArrivalTime) {
 
 TEST(RtxReceiveStreamTest, SupportsLargePacket) {
   StrictMock<MockRtpPacketSink> media_sink;
-  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpPacketReceived rtx_packet;
   constexpr int kRtxPacketSize = 2000;
   constexpr int kRtxPayloadOffset = 14;
@@ -237,7 +245,8 @@ TEST(RtxReceiveStreamTest, SupportsLargePacket) {
 
 TEST(RtxReceiveStreamTest, SupportsLargePacketWithPadding) {
   StrictMock<MockRtpPacketSink> media_sink;
-  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  Environment env = CreateTestEnvironment();
+  RtxReceiveStream rtx_sink(env, &media_sink, PayloadTypeMapping(), kMediaSSRC);
   RtpPacketReceived rtx_packet;
   constexpr int kRtxPacketSize = 2000;
   constexpr int kRtxPayloadOffset = 14;
