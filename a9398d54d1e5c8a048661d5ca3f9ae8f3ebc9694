@@ -195,6 +195,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b290f3c_595a788c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T16:47:20Z",
+      "side": 1,
+      "message": "I think frame encryptor is an early version of the more generic frame transformer, so it feels natural to make them mutually exclusive and eventually get rid of the frame encryptor.\n\nI do not expect issues with moving frame encryptor to the worker thread.",
+      "parentUuid": "af8950b8_b076420f",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd7f0a0_cec96148",
