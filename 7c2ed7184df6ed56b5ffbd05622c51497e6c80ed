@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfec4d9_d4c25d11",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-09T13:07:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aaa38b4e_f70d98fc",
+      "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f981274_170d1b86",
