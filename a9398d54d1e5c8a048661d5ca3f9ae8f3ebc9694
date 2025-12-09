@@ -33,6 +33,24 @@
       "message": "This looks opposite to general direction of preferring task queue over mutexes.\nIn particular doing lots of work (calling external interface) while holding `fame_encryptor_mutex_` looks worrying.\n\nare you trying to improve performance? In such case - do you have you some performance measurement to show this change improves it?",
       "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b29723_b9c8666d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T13:40:19Z",
+      "side": 1,
+      "message": "I think long-term vision for rtp_rtcp_ (and likely for rtp_sender_audio_) is to use them on a single task queue rather than keeping them thread safe.\nIn fact, one of the main blockers for such vision is already resolved (old ModuleRtpRtcp is removed, only ModuleRtpRtcp2 left)",
+      "parentUuid": "11dd1c56_f913cb08",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
