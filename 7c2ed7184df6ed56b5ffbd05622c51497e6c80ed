@@ -16,6 +16,57 @@
       "message": "Hey there. I went ahead and included a test for this as well. I hope you will have time to take a look at it.",
       "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e76766_9972f8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T11:19:43Z",
+      "side": 1,
+      "message": "makes sense to me, just a few questions",
+      "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6307e4df_47079dfb",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T11:19:43Z",
+      "side": 1,
+      "message": "Should you log the packet_loss_fraction here too, so that we can see what the bogus value was?",
+      "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f981274_170d1b86",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T11:19:43Z",
+      "side": 1,
+      "message": "Is it physically possible to signal a NaN packet loss across the link, or is this a theoretical defense against programming errors?",
+      "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
