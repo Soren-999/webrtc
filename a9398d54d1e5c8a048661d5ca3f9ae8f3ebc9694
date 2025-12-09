@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af8950b8_b076420f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T16:24:09Z",
+      "side": 1,
+      "message": "Alternative: https://webrtc-review.googlesource.com/c/src/+/432600\n\nI think the only risky thing with that cl is that the frame_encryptor moves to the worker thread. But maybe that\u0027s OK?\n\nWe could perhaps make frame encryptor and frame transformer mutually exclusive if not.",
+      "parentUuid": "93a1e54b_dd1b08fe",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fd7f0a0_cec96148",
         "filename": "audio/channel_send.cc",
         "patchSetId": 1
