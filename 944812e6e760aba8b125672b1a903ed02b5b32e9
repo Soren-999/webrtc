@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a08e2d_6ce78542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T17:38:50Z",
+      "side": 1,
+      "message": "This one was easy and only required a manual replace of libjingle_peerconnection_api with the proper build target.\n\nLots of red lines!",
+      "revId": "944812e6e760aba8b125672b1a903ed02b5b32e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
