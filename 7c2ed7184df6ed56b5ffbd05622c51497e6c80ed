@@ -121,6 +121,24 @@
       "parentUuid": "2f981274_170d1b86",
       "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a5add3_7f9a5b22",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-09T13:07:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a2c0ce0e_fb923e20",
+      "revId": "7c2ed7184df6ed56b5ffbd05622c51497e6c80ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
