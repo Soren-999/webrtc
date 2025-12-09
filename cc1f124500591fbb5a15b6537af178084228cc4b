@@ -85,6 +85,24 @@
       "message": "Not reviewed.....",
       "revId": "cc1f124500591fbb5a15b6537af178084228cc4b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984b24b8_fd5b65da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T15:03:19Z",
+      "side": 1,
+      "message": "all (enough?) STUN packets *after* ICE becomes writable which is why the plain DTLS resend works? That the ICE layer does not tell the DTLS layer when it gave up is a long standing issue.",
+      "parentUuid": "aeb52bf1_b892b18c",
+      "revId": "cc1f124500591fbb5a15b6537af178084228cc4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
