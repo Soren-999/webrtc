@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c305db4e_b7b2e2c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T12:48:03Z",
+      "side": 1,
+      "message": "Note that I included deprecating the tagless subscribe function in CallbackList.\nThat may be going too far; your opinion sought.",
+      "revId": "6e0ba6aad04e659d274a0ac54807b017952cdccf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
