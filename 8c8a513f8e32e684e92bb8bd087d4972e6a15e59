@@ -52,6 +52,24 @@
       "parentUuid": "41ed274e_28c1a408",
       "revId": "8c8a513f8e32e684e92bb8bd087d4972e6a15e59",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067be7f4_21c63883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-12-09T14:10:11Z",
+      "side": 1,
+      "message": "Would it not be simpler to just sanitize `packet_loss_fraction` at the beginning of `AudioEncoderOpusImpl::AddSample`? If the new value is out of bounds, just return early and skip updating the filter.",
+      "parentUuid": "41ed274e_28c1a408",
+      "revId": "8c8a513f8e32e684e92bb8bd087d4972e6a15e59",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
