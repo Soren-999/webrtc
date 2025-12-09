@@ -175,6 +175,8 @@ message IncomingRtpPackets {
   // Encodes all DD information in the batch, not just the base event.
   optional DependencyDescriptorsWireInfo dependency_descriptor = 21;
   // TODO(terelius): Add other header extensions like playout delay?
+  // optional - The RTX OSN value, only set for RTX packets.
+  optional uint32 rtx_original_sequence_number = 22;
 
   // Delta encodings.
   optional bytes timestamp_ms_deltas = 101;
@@ -187,7 +189,7 @@ message IncomingRtpPackets {
   optional bytes payload_size_deltas = 108;
   optional bytes header_size_deltas = 109;
   optional bytes padding_size_deltas = 110;
-  // Field number 111-114 reserved for future use.
+  // Field number 112-114 reserved for future use.
   optional bytes transport_sequence_number_deltas = 115;
   optional bytes transmission_time_offset_deltas = 116;
   optional bytes absolute_send_time_deltas = 117;
@@ -195,6 +197,7 @@ message IncomingRtpPackets {
   // `audio_level` and `voice_activity` are always used in conjunction.
   optional bytes audio_level_deltas = 119;
   optional bytes voice_activity_deltas = 120;
+  optional bytes rtx_original_sequence_number_deltas = 121;
 }
 
 message OutgoingRtpPackets {
@@ -245,6 +248,8 @@ message OutgoingRtpPackets {
   // TODO(terelius): Add other header extensions like playout delay?
   // Encodes all DD information in the batch, not just the base event.
   optional DependencyDescriptorsWireInfo dependency_descriptor = 21;
+  // optional - The RTX OSN value, only set for RTX packets.
+  optional uint32 rtx_original_sequence_number = 22;
 
   // Delta encodings.
   optional bytes timestamp_ms_deltas = 101;
@@ -257,7 +262,7 @@ message OutgoingRtpPackets {
   optional bytes payload_size_deltas = 108;
   optional bytes header_size_deltas = 109;
   optional bytes padding_size_deltas = 110;
-  // Field number 111-114 reserved for future use.
+  // Field number 112-114 reserved for future use.
   optional bytes transport_sequence_number_deltas = 115;
   optional bytes transmission_time_offset_deltas = 116;
   optional bytes absolute_send_time_deltas = 117;
@@ -265,6 +270,7 @@ message OutgoingRtpPackets {
   // `audio_level` and `voice_activity` are always used in conjunction.
   optional bytes audio_level_deltas = 119;
   optional bytes voice_activity_deltas = 120;
+  optional bytes rtx_original_sequence_number_deltas = 121;
 }
 
 message IncomingRtcpPackets {

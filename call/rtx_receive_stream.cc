@@ -54,15 +54,21 @@ void RtxReceiveStream::SetAssociatedPayloadTypes(
 
 void RtxReceiveStream::OnRtpPacket(const RtpPacketReceived& rtx_packet) {
   RTC_DCHECK_RUN_ON(&packet_checker_);
-  env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(rtx_packet));
   if (rtp_receive_statistics_) {
     rtp_receive_statistics_->OnRtpPacket(rtx_packet);
   }
   ArrayView<const uint8_t> payload = rtx_packet.payload();
 
   if (payload.size() < kRtxHeaderSize) {
+    // Log without RTX OSN.
+    env_.event_log().Log(
+        std::make_unique<RtcEventRtpPacketIncoming>(rtx_packet));
     return;
   }
+  uint16_t osn = (payload[0] << 8) + payload[1];
+  // Log with RTX OSN.
+  env_.event_log().Log(
+      std::make_unique<RtcEventRtpPacketIncoming>(rtx_packet, osn));
 
   auto it = associated_payload_types_.find(rtx_packet.PayloadType());
   if (it == associated_payload_types_.end()) {
@@ -75,7 +81,7 @@ void RtxReceiveStream::OnRtpPacket(const RtpPacketReceived& rtx_packet) {
   media_packet.CopyHeaderFrom(rtx_packet);
 
   media_packet.SetSsrc(media_ssrc_);
-  media_packet.SetSequenceNumber((payload[0] << 8) + payload[1]);
+  media_packet.SetSequenceNumber(osn);
   media_packet.SetPayloadType(it->second);
   media_packet.set_recovered(true);
   media_packet.set_arrival_time(rtx_packet.arrival_time());
