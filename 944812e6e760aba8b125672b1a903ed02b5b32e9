@@ -34,6 +34,24 @@
       "parentUuid": "e1a08e2d_6ce78542",
       "revId": "944812e6e760aba8b125672b1a903ed02b5b32e9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea5733d_3e979195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T19:28:02Z",
+      "side": 1,
+      "message": "Fixed, gerrit is somehow missing the \"eyes\" emoji but I am glad that it has emoji support!\n\nWill submit tomorrow.",
+      "parentUuid": "e2c257e7_e82975b3",
+      "revId": "944812e6e760aba8b125672b1a903ed02b5b32e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
