@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a5d1f7_6339960a",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T23:34:28Z",
+      "side": 0,
+      "message": "why remove this line? (looks unrelated to the rest of the change)",
+      "revId": "31492ede44313aafa4f1a7162f070f5e735e9d9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
