@@ -281,6 +281,24 @@
       "parentUuid": "989bc1f4_9b1e180f",
       "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d06541_b92ce777",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T15:20:52Z",
+      "side": 1,
+      "message": "It actually looks to me like both frame_encryptor and frame_transformer are always null in the constructor: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/media/engine/webrtc_voice_engine.cc;l\u003d1639;drc\u003d8bd3d24cc3bdbffe564eeeca112a6744e6766b17\n\nHowever, both setters are most definitely used.",
+      "parentUuid": "cf3ff763_cb455895",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
