@@ -30,6 +30,7 @@
 #include "api/test/mock_frame_transformer.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "logging/rtc_event_log/mock/mock_rtc_event_log.h"
 #include "modules/audio_device/include/mock_audio_device.h"
 #include "modules/rtp_rtcp/source/ntp_time_util.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/receiver_report.h"
@@ -48,6 +49,7 @@ namespace webrtc {
 namespace voe {
 namespace {
 
+using ::testing::_;
 using ::testing::NiceMock;
 using ::testing::NotNull;
 using ::testing::Return;
@@ -72,7 +74,7 @@ class ChannelReceiveTest : public Test {
   std::unique_ptr<ChannelReceiveInterface> CreateTestChannelReceive() {
     CryptoOptions crypto_options;
     auto channel = CreateChannelReceive(
-        CreateEnvironment(time_controller_.GetClock()),
+        CreateEnvironment(time_controller_.GetClock(), &log_),
         /* neteq_factory= */ nullptr, audio_device_module_.get(), &transport_,
         kLocalSsrc, kRemoteSsrc,
         /* jitter_buffer_max_packets= */ 0,
@@ -169,6 +171,7 @@ class ChannelReceiveTest : public Test {
 
  protected:
   GlobalSimulatedTimeController time_controller_;
+  NiceMock<MockRtcEventLog> log_;
   scoped_refptr<test::MockAudioDeviceModule> audio_device_module_;
   scoped_refptr<AudioDecoderFactory> audio_decoder_factory_;
   MockTransport transport_;
@@ -214,7 +217,6 @@ TEST_F(ChannelReceiveTest, CaptureStartTimeBecomesValid) {
   // Must start playout, otherwise packet is discarded.
   channel->StartPlayout();
   // Send one RTP packet. This causes registration of the SSRC.
-  channel->OnRtpPacket(CreateRtpPacket());
   EXPECT_EQ(ProbeCaptureStartNtpTime(*channel), -1);
 
   // Receive a sender report.
@@ -238,6 +240,16 @@ TEST_F(ChannelReceiveTest, CaptureStartTimeBecomesValid) {
   channel->ReceivedRTCPPacket(rtcp_packet_2.data(), rtcp_packet_2.size());
 
   EXPECT_NE(ProbeCaptureStartNtpTime(*channel), -1);
+}
+
+TEST_F(ChannelReceiveTest, LogsReceivedPacketToEventLog) {
+  auto channel = CreateTestChannelReceive();
+
+  RtpPacketReceived packet = CreateRtpPacket();
+
+  // Receive one RTP packet, this should be transformed.
+  EXPECT_CALL(log_, LogProxy(_));
+  channel->OnRtpPacket(packet);
 }
 
 TEST_F(ChannelReceiveTest, SettingFrameTransformer) {
