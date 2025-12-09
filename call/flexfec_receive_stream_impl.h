@@ -79,6 +79,8 @@ class FlexfecReceiveStreamImpl : public FlexfecReceiveStream {
  private:
   RTC_NO_UNIQUE_ADDRESS SequenceChecker packet_sequence_checker_;
 
+  const Environment env_;
+
   const uint32_t remote_ssrc_;
 
   // `payload_type_` is initially set to -1, indicating that FlexFec is

@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <map>
 
+#include "api/environment/environment.h"
 #include "api/sequence_checker.h"
 #include "call/rtp_packet_sink_interface.h"
 #include "rtc_base/system/no_unique_address.h"
@@ -27,7 +28,8 @@ class ReceiveStatistics;
 // are passed on to a sink representing the associated media stream.
 class RtxReceiveStream : public RtpPacketSinkInterface {
  public:
-  RtxReceiveStream(RtpPacketSinkInterface* media_sink,
+  RtxReceiveStream(const Environment& env,
+                   RtpPacketSinkInterface* media_sink,
                    std::map<int, int> associated_payload_types,
                    uint32_t media_ssrc,
                    // TODO(nisse): Delete this argument, and
@@ -46,6 +48,7 @@ class RtxReceiveStream : public RtpPacketSinkInterface {
 
  private:
   RTC_NO_UNIQUE_ADDRESS SequenceChecker packet_checker_;
+  const Environment env_;
   RtpPacketSinkInterface* const media_sink_;
   // Map from rtx payload type -> media payload type.
   std::map<int, int> associated_payload_types_ RTC_GUARDED_BY(&packet_checker_);

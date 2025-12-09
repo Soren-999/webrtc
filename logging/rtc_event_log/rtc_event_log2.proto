@@ -162,7 +162,10 @@ message IncomingRtpPackets {
   // optional - required if the batch contains delta encoded events.
   optional uint32 number_of_deltas = 11;
 
-  // Field numbers 12-14 reserved for future use.
+  // optional
+  optional uint32 rtx_original_sequence_number = 12;
+
+  // Field numbers 13-14 reserved for future use.
 
   // Optional header extensions.
   optional uint32 transport_sequence_number = 15;
@@ -187,7 +190,8 @@ message IncomingRtpPackets {
   optional bytes payload_size_deltas = 108;
   optional bytes header_size_deltas = 109;
   optional bytes padding_size_deltas = 110;
-  // Field number 111-114 reserved for future use.
+  optional bytes rtx_original_sequence_number_deltas = 111;
+  // Field number 112-114 reserved for future use.
   optional bytes transport_sequence_number_deltas = 115;
   optional bytes transmission_time_offset_deltas = 116;
   optional bytes absolute_send_time_deltas = 117;
@@ -232,7 +236,10 @@ message OutgoingRtpPackets {
   // optional - required if the batch contains delta encoded events.
   optional uint32 number_of_deltas = 11;
 
-  // Field numbers 12-14 reserved for future use.
+  // optional
+  optional uint32 rtx_original_sequence_number = 12;
+
+  // Field numbers 13-14 reserved for future use.
 
   // Optional header extensions.
   optional uint32 transport_sequence_number = 15;
@@ -257,7 +264,8 @@ message OutgoingRtpPackets {
   optional bytes payload_size_deltas = 108;
   optional bytes header_size_deltas = 109;
   optional bytes padding_size_deltas = 110;
-  // Field number 111-114 reserved for future use.
+  optional bytes rtx_original_sequence_number_deltas = 111;
+  // Field number 112-114 reserved for future use.
   optional bytes transport_sequence_number_deltas = 115;
   optional bytes transmission_time_offset_deltas = 116;
   optional bytes absolute_send_time_deltas = 117;

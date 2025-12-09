@@ -411,6 +411,11 @@ void RtcEventLogEncoderNewFormat::EncodeRtpPacket(const Batch& batch,
   proto_batch->set_payload_size(base_event->payload_length());
   proto_batch->set_header_size(base_event->header_length());
   proto_batch->set_padding_size(base_event->padding_length());
+  if (auto rtx_osn = base_event->rtx_original_sequence_number();
+      rtx_osn.has_value()) {
+    proto_batch->set_rtx_original_sequence_number(
+        static_cast<uint32_t>(*rtx_osn));
+  }
 
   // Add header extensions (base event).
   std::optional<uint64_t> base_transport_sequence_number;
@@ -583,6 +588,22 @@ void RtcEventLogEncoderNewFormat::EncodeRtpPacket(const Batch& batch,
   encoded_deltas = EncodeDeltas(base_event->padding_length(), values);
   if (!encoded_deltas.empty()) {
     proto_batch->set_padding_size_deltas(encoded_deltas);
+  }
+
+  // RTX original sequence number (RTP base)
+  for (size_t i = 0; i < values.size(); ++i) {
+    const EventType* event = batch[i + 1];
+    if (auto rtx_osn = event->rtx_original_sequence_number();
+        rtx_osn.has_value()) {
+      values[i] = *rtx_osn;
+    } else {
+      values[i].reset();
+    }
+  }
+  encoded_deltas =
+      EncodeDeltas(base_event->rtx_original_sequence_number(), values);
+  if (!encoded_deltas.empty()) {
+    proto_batch->set_rtx_original_sequence_number_deltas(encoded_deltas);
   }
 
   // transport_sequence_number (RTP extension)
