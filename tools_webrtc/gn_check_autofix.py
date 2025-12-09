@@ -297,7 +297,12 @@ useful to check for different configurations."""
         if error[index + 1] in ('is including a file from the target:',
                                 'The include file is in the target(s):'):
             path, target = error[index].strip().split(':')
-            dep = error[index + 2].strip()
+            # Ignore libjingle_peerconnection_api.
+            if error[index + 2].strip().strip(',').endswith(
+                    'libjingle_peerconnection_api'):
+                dep = error[index + 3].strip()
+            else:
+                dep = error[index + 2].strip()
             dep_path, dep = dep.split(':')
             dep = rebase(path, dep_path, dep)
             # Replacing /target:target with /target
