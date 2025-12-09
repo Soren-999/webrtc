@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db988b7_37975e0d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-09T12:09:48Z",
+      "side": 1,
+      "message": "hmm... what thread are you protecting? Here it sounds like it might actually be the signaling thread, but there\u0027s already a flag for that. See also the comment above about Android. This is guaranteed to crash in some cases.",
+      "revId": "9e5fb12717215fb5fbcd2faf2ab39dd5c856b9e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59285f38_c3615de6",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-09T12:09:48Z",
+      "side": 1,
+      "message": "ah, so the intention is to use this for the network thread? In that case, you must clear it on the network thread.",
+      "revId": "9e5fb12717215fb5fbcd2faf2ab39dd5c856b9e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2818efc8_026c144e",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-09T12:09:48Z",
+      "side": 1,
+      "message": "not a great name since it indicates a particular state.\nConsider:\n\nRTC_DCHECK(!alive-\u003ealive()); // must always be true!\n\nInstead, name it after the thread it\u0027s meant to protect, like `signaling_thread_safety_` does.",
+      "revId": "9e5fb12717215fb5fbcd2faf2ab39dd5c856b9e2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
