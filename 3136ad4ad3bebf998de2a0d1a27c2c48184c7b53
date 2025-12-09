@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc7ca03_e950492e",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T14:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a06a5b_8ec95f78",
+      "range": {
+        "startLine": 173,
+        "startChar": 57,
+        "endLine": 173,
+        "endChar": 77
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08d1e182_99eb7f47",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-12-08T09:13:10Z",
       "side": 1,
       "message": "personnaly preffered the way it was written in _process_single_line_deps_block:\n\n```\n    if block_type \u003d\u003d \u0027deps_set\u0027:\n        new_lines.append(\u0027deps \u003d [\\n\u0027)\n    elif block_type \u003d\u003d \u0027deps_add\u0027:\n        new_lines.append(\u0027deps +\u003d [\\n\u0027)\n\n    for dep in absolute_deps_in_block:\n        new_lines.append(\u0027\"\u0027 + dep + \u0027\",\\n\u0027)\n    new_lines.append(\u0027]\\n\u0027)\n```",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 39
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e8a587_e2f52148",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T14:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d1e182_99eb7f47",
       "range": {
         "startLine": 175,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a40ed0d_5d5840ef",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T14:26:35Z",
+      "side": 1,
+      "message": "But that doesn\u0027t let us say \"block type is None\" anymore would have to declare the enum \"far\" from its usage.",
+      "parentUuid": "c2051cf6_6dab1e4d",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 14
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "403dbbe7_84b6ca4b",
         "filename": "tools_webrtc/gn_check_autofix.py",
         "patchSetId": 10
@@ -83,6 +155,30 @@
       "writtenOn": "2025-12-08T09:13:10Z",
       "side": 1,
       "message": "move this check inside remove_all_dependencies ?",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 24
+      },
+      "revId": "3136ad4ad3bebf998de2a0d1a27c2c48184c7b53",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662e438f_4169647c",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T14:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "403dbbe7_84b6ca4b",
       "range": {
         "startLine": 261,
         "startChar": 0,
