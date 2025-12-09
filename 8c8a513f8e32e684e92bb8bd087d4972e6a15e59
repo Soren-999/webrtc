@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32bc39e_f44031c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T13:38:34Z",
+      "side": 1,
+      "message": "Is it even possible to trigger this? Isn\u0027t packet_loss_fraction always between 0-1?",
+      "revId": "8c8a513f8e32e684e92bb8bd087d4972e6a15e59",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
