@@ -392,6 +392,26 @@ TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcnWithGoogCC) {
                                             DataRate::KilobitsPerSec(2600)));
 }
 
+TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcnWithTwcc) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  SendMediaTestParams params;
+  params.callee_to_caller_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(2000), TimeDelta::Millis(25));
+  params.caller_to_callee_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(2000), TimeDelta::Millis(25));
+  params.field_trials = {
+      {"WebRTC-RFC8888CongestionControlFeedback", "Disabled"},
+      {"WebRTC-Bwe-ScreamV2", "mode:always"},
+  };
+
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+  EXPECT_THAT(result.caller_stats.back(),
+              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(1000),
+                                            DataRate::KilobitsPerSec(2600)));
+}
+
 TEST(ScreamTest, CallerPauseSendingVideoIfFeedbackNotReceived) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;
