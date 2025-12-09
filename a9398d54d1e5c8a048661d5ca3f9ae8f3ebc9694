@@ -69,6 +69,24 @@
       "parentUuid": "f0b29723_b9c8666d",
       "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2f28b7_dfcc2fb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T13:46:40Z",
+      "side": 1,
+      "message": "It clearly removes an additional thread hop which does almost no work. So, yes it will improve \"performance\" (at least simplify the flow) and the cost is extremely low in complexity (the way I see it).\n\nRegarding the mutex, I have a very hard time seeing a use-case where the frame encryptor will change after it has been set.\n\nI\u0027m open to change it to the worker queue alternative that I wrote in the description, but I\u0027m not sure that there is much benefit.",
+      "parentUuid": "1270d6e1_02421d8e",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
