@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "29d309b6_0fb74dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T05:40:30Z",
+      "side": 1,
+      "message": "still fighting ASAN in another test CL ...",
+      "revId": "473a15f978998cba07d9605c24f248ad7bc6d503",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8b2c5838_4e129b95",
         "filename": "pc/rtp_transceiver.h",
         "patchSetId": 4
@@ -49,6 +66,24 @@
           ]
         }
       ],
+      "revId": "473a15f978998cba07d9605c24f248ad7bc6d503",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9b4232_f4eb9102",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T05:40:30Z",
+      "side": 1,
+      "message": "you can never receive RTP packets without the direction having been set (along with the crypto keys)",
+      "parentUuid": "8b2c5838_4e129b95",
       "revId": "473a15f978998cba07d9605c24f248ad7bc6d503",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

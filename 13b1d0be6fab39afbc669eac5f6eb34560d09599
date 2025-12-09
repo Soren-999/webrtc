@@ -89,6 +89,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67ece18_ac4ee604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T05:40:30Z",
+      "side": 1,
+      "message": "checking receptive_ again in NotifyFirstPacketReceivedAfterReceptiveChange too seems like a good idea. Now if you received a packet, posted to the main thread and then race to become unreceptive again you would miss the unmute and then get a mute but ...",
+      "parentUuid": "318ac54e_59a1259e",
+      "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3721bdc3_2e429986",
@@ -130,6 +148,24 @@
           ]
         }
       ],
+      "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a531e5_9b6a5f16",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T05:40:30Z",
+      "side": 1,
+      "message": "Wouldn\u0027t I need one for the networking thread? Decided to *not* use set_receptive() when closing down but still using the SafeTask.",
+      "parentUuid": "3721bdc3_2e429986",
       "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
