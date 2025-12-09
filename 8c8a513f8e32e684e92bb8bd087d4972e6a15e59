@@ -88,6 +88,24 @@
       "parentUuid": "067be7f4_21c63883",
       "revId": "8c8a513f8e32e684e92bb8bd087d4972e6a15e59",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69bcc46_31da8993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-12-09T14:47:31Z",
+      "side": 1,
+      "message": "I agree with Jakob that this is an internal class in WebRTC, and if WebRTC inserts invalid values that should be fixed. As Harald suggests, we can document the contract with an RTC_DCHECK at the start of the function. \n\nMy previous suggestion to sanitize the input should be a last resort. \n\nI\u0027m not a fan of the suggested fix to test and reset after the fact.",
+      "parentUuid": "7bb2d2bc_1bebc37c",
+      "revId": "8c8a513f8e32e684e92bb8bd087d4972e6a15e59",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
