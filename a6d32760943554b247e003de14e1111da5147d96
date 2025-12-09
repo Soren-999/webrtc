@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd66d52_46dcf795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c7d37f9_e2a0d22d",
@@ -48,6 +65,30 @@
       "writtenOn": "2025-12-09T11:57:06Z",
       "side": 1,
       "message": "Could this be `private`?\n\n```suggestion\n    private final String TAG;\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 21
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fee3b93_f25869bd",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c7d37f9_e2a0d22d",
       "range": {
         "startLine": 101,
         "startChar": 4,
@@ -123,6 +164,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e3db12_dd49fbe5",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b27193b8_4d35114e",
+      "range": {
+        "startLine": 202,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a30ce75_6d4b9b86",
@@ -136,6 +201,30 @@
       "writtenOn": "2025-12-09T11:57:06Z",
       "side": 1,
       "message": "nit: you could import `NetworkSlice` to simplify references",
+      "range": {
+        "startLine": 401,
+        "startChar": 19,
+        "endLine": 401,
+        "endChar": 53
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ba0d51_37bcb1a7",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4a30ce75_6d4b9b86",
       "range": {
         "startLine": 401,
         "startChar": 19,
@@ -169,6 +258,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d256705_73080082",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "yes, I see the \"other 2\" (prio bw and prio latency) coming shortly.",
+      "parentUuid": "ba4f483b_ec00557c",
+      "range": {
+        "startLine": 479,
+        "startChar": 10,
+        "endLine": 479,
+        "endChar": 86
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99ef9c8e_fd75d1af",
@@ -182,6 +295,30 @@
       "writtenOn": "2025-12-09T11:57:06Z",
       "side": 1,
       "message": "You don’t need this comment or the `@SuppressLint` (on the overload as well). WebRTC’s minSdk is Lollipop.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 27
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5000d6_1cfd3fd5",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99ef9c8e_fd75d1af",
       "range": {
         "startLine": 508,
         "startChar": 0,
@@ -215,6 +352,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78e7ee0_cc0f7cf6",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c312b2bb_34f238ee",
+      "range": {
+        "startLine": 512,
+        "startChar": 6,
+        "endLine": 512,
+        "endChar": 91
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1c05129_9e624469",
@@ -238,6 +399,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9fd3d1_83d8c737",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c05129_9e624469",
+      "range": {
+        "startLine": 736,
+        "startChar": 0,
+        "endLine": 738,
+        "endChar": 91
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50a5b7d4_927ba2a6",
@@ -251,6 +436,30 @@
       "writtenOn": "2025-12-09T11:57:06Z",
       "side": 1,
       "message": "```suggestion\n          Logging.e(TAG, \"Failed to registerNetworkCallback for unifiedCommunications\", ex);\n```",
+      "range": {
+        "startLine": 744,
+        "startChar": 10,
+        "endLine": 744,
+        "endChar": 92
+      },
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f46542_aede9449",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-09T16:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a5b7d4_927ba2a6",
       "range": {
         "startLine": 744,
         "startChar": 10,
