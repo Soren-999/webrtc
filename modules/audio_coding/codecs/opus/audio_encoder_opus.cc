@@ -337,8 +337,17 @@ class AudioEncoderOpusImpl::PacketLossFractionSmoother {
 
   // Add new observation to the packet loss fraction smoother.
   void AddSample(float packet_loss_fraction, Timestamp now) {
+    float old_average = smoother_.filtered();
     smoother_.Apply((now - last_sample_time_).ms<float>(),
                     packet_loss_fraction);
+    float new_average = GetAverage();
+    if (std::isnan(new_average) || new_average < 0.0f) {
+      smoother_.Reset(kAlphaForPacketLossFractionSmoother);
+      smoother_.Apply(1.0f, old_average);
+      RTC_LOG(LS_ERROR) << "Invalid smoothed packet loss fraction: "
+                        << new_average << ", old_average: " << old_average
+                        << ", time delta: " << now - last_sample_time_;
+    }
     last_sample_time_ = now;
   }
 
