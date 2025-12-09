@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11dd1c56_f913cb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T13:11:35Z",
+      "side": 1,
+      "message": "- Danil, do you mind looking at this (especially regarding my statement \"`rtp_rtcp_-\u003eOnSendingRtpFrame` and `rtp_sender_audio_-\u003eSendAudio` looks thread safe.\"\n- Guido, does this make make sense from a encoded transform perspective?",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
