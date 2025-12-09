@@ -16,6 +16,93 @@
       "message": "PTAL",
       "revId": "aab70078a48e20db2314e2bc64843b86d5b18dd5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c719f9_b3153a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T19:06:31Z",
+      "side": 1,
+      "message": "A couple of questions, but \"nice numbers\".\n(Yay for catching bugs before our customers do!)",
+      "revId": "aab70078a48e20db2314e2bc64843b86d5b18dd5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b4910b_879886c7",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T19:06:31Z",
+      "side": 1,
+      "message": "This function seems unused in this CL - coverage says it\u0027s not tested. Delete?",
+      "fixSuggestions": [
+        {
+          "fixId": "324ba584_9ef2f1c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 131,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "aab70078a48e20db2314e2bc64843b86d5b18dd5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0a2e97_8fbfbc28",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T19:06:31Z",
+      "side": 1,
+      "message": "why not test dtls_in_stun\u003dfalse and pqc \u003d true or vice versa? (the mixed cases)",
+      "fixSuggestions": [
+        {
+          "fixId": "382d026c_f408e7c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 817,
+                "startChar": 0,
+                "endLine": 825,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "aab70078a48e20db2314e2bc64843b86d5b18dd5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
