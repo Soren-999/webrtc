@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e6a000_1d71d373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T00:18:50Z",
+      "side": 1,
+      "message": "if it matters, we should have a test for that. I don\u0027t think it matters - from the user\u0027s perspective, it can\u0027t tell the difference between a packet that arrived in the gap between setting the two receptive_ flags and a packet that arrived just before set_receptive() was called.",
+      "parentUuid": "318ac54e_59a1259e",
+      "revId": "13b1d0be6fab39afbc669eac5f6eb34560d09599",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3721bdc3_2e429986",
