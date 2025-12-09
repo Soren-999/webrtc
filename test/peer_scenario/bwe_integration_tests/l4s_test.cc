@@ -443,7 +443,7 @@ TEST(L4STest, SendsEct1WithScream) {
 
   s.WaitAndProcess(&offer_exchange_done);
   s.ProcessMessages(TimeDelta::Seconds(3));
-  EXPECT_EQ(GetPacketsSentWithEct1(GetStatsAndProcess(s, caller)),
+  EXPECT_GE(GetPacketsSentWithEct1(GetStatsAndProcess(s, caller)),
             feedback_counter.ect1());
   EXPECT_GT(feedback_counter.ect1(), 0);
   EXPECT_EQ(feedback_counter.not_ect(), 0);

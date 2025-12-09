@@ -138,9 +138,11 @@ TEST(ReceiveSideCongestionControllerTest, SendsRfc8888FeedbackIfForced) {
   RtpPacketReceived packet;
   packet.set_arrival_time(clock.CurrentTime());
   controller.OnReceivedPacket(packet, MediaType::VIDEO);
-  TimeDelta next_process = controller.MaybeProcess();
-  clock.AdvanceTime(next_process);
-  next_process = controller.MaybeProcess();
+  for (int i = 0; i < 2; ++i) {
+    TimeDelta next_process = controller.MaybeProcess();
+    clock.AdvanceTime(next_process);
+  }
+  controller.MaybeProcess();
 }
 
 TEST(ReceiveSideCongestionControllerTest, SendsRfc8888FeedbackIfEnabled) {
@@ -165,9 +167,11 @@ TEST(ReceiveSideCongestionControllerTest, SendsRfc8888FeedbackIfEnabled) {
   RtpPacketReceived packet;
   packet.set_arrival_time(clock.CurrentTime());
   controller.OnReceivedPacket(packet, MediaType::VIDEO);
-  TimeDelta next_process = controller.MaybeProcess();
-  clock.AdvanceTime(next_process);
-  next_process = controller.MaybeProcess();
+  for (int i = 0; i < 2; ++i) {
+    TimeDelta next_process = controller.MaybeProcess();
+    clock.AdvanceTime(next_process);
+  }
+  controller.MaybeProcess();
 }
 
 TEST(ReceiveSideCongestionControllerTest,
