@@ -36,6 +36,12 @@ enum class NetworkPreference {
   NOT_PREFERRED = -1,
 };
 
+// Network slice is a property of a network.
+enum class NetworkSlice {
+  NO_SLICE = 0,
+  UNIFIED_COMMUNICATIONS = 1,
+};
+
 const char* NetworkPreferenceToString(NetworkPreference preference);
 
 // This interface is set onto a socket server,
@@ -92,6 +98,9 @@ class NetworkMonitorInterface {
     // cards, where attempting to use all interfaces returned from getifaddrs
     // caused the connection to be dropped.
     bool available = true;
+
+    // Is this network using network slicing.
+    NetworkSlice slice = NetworkSlice::NO_SLICE;
   };
 
   NetworkMonitorInterface();
