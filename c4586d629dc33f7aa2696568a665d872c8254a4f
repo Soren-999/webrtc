@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0308fe6e_a80ee6f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T16:45:28Z",
+      "side": 1,
+      "message": "in a follow up it would be possible to change SendData signature to take Buffer (or CopyOnWriteBuffer) by value, thus avoiding this copy.",
+      "revId": "c4586d629dc33f7aa2696568a665d872c8254a4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89f87e9_d1b6c34a",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T16:45:28Z",
+      "side": 1,
+      "message": "csrcs \u003d csrcs_;\n\nhttps://abseil.io/tips/88\n“Use assignment syntax when initializing directly with the intended literal value”",
+      "range": {
+        "startLine": 405,
+        "startChar": 24,
+        "endLine": 405,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "58d831c3_f6351577",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/channel_send.cc",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cuint32_t\u003e csrcs \u003d csrcs_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4586d629dc33f7aa2696568a665d872c8254a4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
