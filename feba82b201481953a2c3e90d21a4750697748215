@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db9e4d1_ff37a134",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T23:48:26Z",
+      "side": 1,
+      "message": "webrtc:42223790",
+      "revId": "feba82b201481953a2c3e90d21a4750697748215",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341e1486_897781e6",
+        "filename": "media/base/stream_params.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T23:48:26Z",
+      "side": 1,
+      "message": "alternatively use regular if - view type and ternary operator sometimes is tricky,",
+      "fixSuggestions": [
+        {
+          "fixId": "1db566f4_a4f615fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/stream_params.cc",
+              "range": {
+                "startLine": 239,
+                "startChar": 0,
+                "endLine": 240,
+                "endChar": 0
+              },
+              "replacement": "  if (stream_ids_.empty()) {\n    return \"\";\n  }\n  return stream_ids_[0];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "feba82b201481953a2c3e90d21a4750697748215",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
