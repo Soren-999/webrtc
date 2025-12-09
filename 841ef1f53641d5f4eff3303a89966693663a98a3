@@ -177,6 +177,24 @@
       "parentUuid": "51d9f6a0_d2e6cd06",
       "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60410330_00bf25b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-09T17:27:51Z",
+      "side": 1,
+      "message": "Turns out I did not use the Gerrit page properly. Now all fixes should be applied. Sorry for the confusion",
+      "parentUuid": "c94a57f3_f80187f6",
+      "revId": "841ef1f53641d5f4eff3303a89966693663a98a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
