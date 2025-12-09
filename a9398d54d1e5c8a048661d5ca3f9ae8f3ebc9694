@@ -245,6 +245,24 @@
       "parentUuid": "61895822_7695bab6",
       "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3ff763_cb455895",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T15:02:37Z",
+      "side": 1,
+      "message": "Ah, I see. You are referencing `frame_enryptor_` and not `send_frame_callback_` (the former was used for e2ee in native apps and the latter is used for the more general encoded transform). I can check",
+      "parentUuid": "989bc1f4_9b1e180f",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
