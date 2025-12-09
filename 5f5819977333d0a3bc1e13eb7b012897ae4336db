@@ -337,6 +337,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b9ab36_19917cff",
+        "filename": "pc/data_channel_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-09T17:36:40Z",
+      "side": 1,
+      "message": "last_error.message() returns a const char*, which does not support the empty method. I fixed it just so that the compilation goes through. However I do need to re-obtain the LGTMs again.",
+      "parentUuid": "911b9901_1529b141",
+      "revId": "5f5819977333d0a3bc1e13eb7b012897ae4336db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17d1c6ba_975cb633",
