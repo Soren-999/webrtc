@@ -25,7 +25,6 @@
 #include "api/test/mock_transformable_audio_frame.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
-#include "rtc_base/task_queue_for_test.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -33,7 +32,6 @@ namespace webrtc {
 namespace {
 
 using ::testing::_;
-using ::testing::ElementsAre;
 using ::testing::ElementsAreArray;
 using ::testing::NiceMock;
 using ::testing::Optional;
@@ -86,13 +84,12 @@ std::unique_ptr<TransformableAudioFrameInterface> CreateMockReceiverFrame(
 }
 
 std::unique_ptr<TransformableAudioFrameInterface> CreateFrame() {
-  TaskQueueForTest channel_queue("channel_queue");
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+          mock_channel.callback(), mock_frame_transformer);
 
   std::unique_ptr<TransformableFrameInterface> frame;
   ON_CALL(*mock_frame_transformer, Transform)
@@ -116,7 +113,7 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
           ChannelSendFrameTransformerDelegate::SendFrameCallback(),
-          mock_frame_transformer, nullptr);
+          mock_frame_transformer);
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback);
   delegate->Init();
 }
@@ -130,7 +127,7 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
           ChannelSendFrameTransformerDelegate::SendFrameCallback(),
-          mock_frame_transformer, nullptr);
+          mock_frame_transformer);
   EXPECT_CALL(*mock_frame_transformer, UnregisterTransformedFrameCallback);
   delegate->Reset();
 }
@@ -139,13 +136,12 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 // transformer, it passes it to the channel using the SendFrameCallback.
 TEST(ChannelSendFrameTransformerDelegateTest,
      TransformRunsChannelSendCallback) {
-  TaskQueueForTest channel_queue("channel_queue");
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+          mock_channel.callback(), mock_frame_transformer);
   scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
@@ -162,20 +158,18 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   delegate->Transform(AudioFrameType::kEmptyFrame, 0, 0, data, sizeof(data), 0,
                       /*ssrc=*/0, /*mimeType=*/"audio/opus",
                       /*audio_level_dbov=*/31);
-  channel_queue.WaitForPreviouslyPostedTasks();
 }
 
 // Test that when the delegate receives a Incoming frame from the frame
 // transformer, it passes it to the channel using the SendFrameCallback.
 TEST(ChannelSendFrameTransformerDelegateTest,
      TransformRunsChannelSendCallbackForIncomingFrame) {
-  TaskQueueForTest channel_queue("channel_queue");
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+          mock_channel.callback(), mock_frame_transformer);
   scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
@@ -198,20 +192,18 @@ TEST(ChannelSendFrameTransformerDelegateTest,
                       sizeof(mock_data), 0,
                       /*ssrc=*/0, /*mimeType=*/"audio/opus",
                       /*audio_level_dbov=*/std::nullopt);
-  channel_queue.WaitForPreviouslyPostedTasks();
 }
 
 // Test that CSRCs are propagated correctly from the Transform call to the frame
 // transformer.
 TEST(ChannelSendFrameTransformerDelegateTest,
      TransformForwardsCsrcsViaFrameTransformer) {
-  TaskQueueForTest channel_queue("channel_queue");
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+          mock_channel.callback(), mock_frame_transformer);
   scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameCallback)
       .WillOnce(SaveArg<0>(&callback));
@@ -229,20 +221,18 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   delegate->Transform(
       AudioFrameType::kEmptyFrame, 0, 0, mock_data, sizeof(mock_data), 0,
       /*ssrc=*/0, /*mimeType=*/"audio/opus", /*audio_level_dbov=*/31, csrcs);
-  channel_queue.WaitForPreviouslyPostedTasks();
 }
 
 // Test that CSRCs are propagated correctly from the Transform call to the send
 // frame callback when short circuiting is enabled.
 TEST(ChannelSendFrameTransformerDelegateTest,
      TransformForwardsCsrcsViaShortCircuiting) {
-  TaskQueueForTest channel_queue("channel_queue");
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<testing::NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+          mock_channel.callback(), mock_frame_transformer);
 
   std::vector<uint32_t> csrcs = {123, 234, 345, 456};
   delegate->StartShortCircuiting();
@@ -251,7 +241,6 @@ TEST(ChannelSendFrameTransformerDelegateTest,
   delegate->Transform(
       AudioFrameType::kEmptyFrame, 0, 0, mock_data, sizeof(mock_data), 0,
       /*ssrc=*/0, /*mimeType=*/"audio/opus", /*audio_level_dbov=*/31, csrcs);
-  channel_queue.WaitForPreviouslyPostedTasks();
 }
 
 // Test that if the delegate receives a transformed frame after it has been
@@ -259,28 +248,25 @@ TEST(ChannelSendFrameTransformerDelegateTest,
 // after resetting the delegate.
 TEST(ChannelSendFrameTransformerDelegateTest,
      OnTransformedDoesNotRunChannelSendCallbackAfterReset) {
-  TaskQueueForTest channel_queue("channel_queue");
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<testing::NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+          mock_channel.callback(), mock_frame_transformer);
 
   delegate->Reset();
   EXPECT_CALL(mock_channel, SendFrame).Times(0);
   delegate->OnTransformedFrame(std::make_unique<MockTransformableAudioFrame>());
-  channel_queue.WaitForPreviouslyPostedTasks();
 }
 
 TEST(ChannelSendFrameTransformerDelegateTest, ShortCircuitingSkipsTransform) {
-  TaskQueueForTest channel_queue("channel_queue");
   scoped_refptr<MockFrameTransformer> mock_frame_transformer =
       make_ref_counted<testing::NiceMock<MockFrameTransformer>>();
   MockChannelSend mock_channel;
   scoped_refptr<ChannelSendFrameTransformerDelegate> delegate =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          mock_channel.callback(), mock_frame_transformer, channel_queue.Get());
+          mock_channel.callback(), mock_frame_transformer);
 
   delegate->StartShortCircuiting();
 

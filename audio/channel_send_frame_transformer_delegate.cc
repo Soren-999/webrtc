@@ -21,8 +21,6 @@
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
 #include "api/scoped_refptr.h"
-#include "api/sequence_checker.h"
-#include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
@@ -170,11 +168,9 @@ class TransformableOutgoingAudioFrame
 
 ChannelSendFrameTransformerDelegate::ChannelSendFrameTransformerDelegate(
     SendFrameCallback send_frame_callback,
-    scoped_refptr<FrameTransformerInterface> frame_transformer,
-    TaskQueueBase* encoder_queue)
+    scoped_refptr<FrameTransformerInterface> frame_transformer)
     : send_frame_callback_(send_frame_callback),
-      frame_transformer_(std::move(frame_transformer)),
-      encoder_queue_(encoder_queue) {}
+      frame_transformer_(std::move(frame_transformer)) {}
 
 void ChannelSendFrameTransformerDelegate::Init() {
   frame_transformer_->RegisterTransformedFrameCallback(
@@ -222,24 +218,6 @@ void ChannelSendFrameTransformerDelegate::OnTransformedFrame(
   MutexLock lock(&send_lock_);
   if (!send_frame_callback_)
     return;
-  scoped_refptr<ChannelSendFrameTransformerDelegate> delegate(this);
-  encoder_queue_->PostTask(
-      [delegate = std::move(delegate), frame = std::move(frame)]() mutable {
-        delegate->SendFrame(std::move(frame));
-      });
-}
-
-void ChannelSendFrameTransformerDelegate::StartShortCircuiting() {
-  MutexLock lock(&send_lock_);
-  short_circuit_ = true;
-}
-
-void ChannelSendFrameTransformerDelegate::SendFrame(
-    std::unique_ptr<TransformableFrameInterface> frame) const {
-  MutexLock lock(&send_lock_);
-  RTC_DCHECK_RUN_ON(encoder_queue_);
-  if (!send_frame_callback_)
-    return;
   auto* transformed_frame =
       static_cast<TransformableAudioFrameInterface*>(frame.get());
   send_frame_callback_(
@@ -251,6 +229,11 @@ void ChannelSendFrameTransformerDelegate::SendFrame(
           : 0,
       transformed_frame->GetContributingSources(),
       transformed_frame->AudioLevel());
+}
+
+void ChannelSendFrameTransformerDelegate::StartShortCircuiting() {
+  MutexLock lock(&send_lock_);
+  short_circuit_ = true;
 }
 
 std::unique_ptr<TransformableAudioFrameInterface> CloneSenderAudioFrame(

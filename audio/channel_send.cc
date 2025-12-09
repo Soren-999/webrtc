@@ -245,8 +245,7 @@ class ChannelSend : public ChannelSendInterface,
                        ArrayView<const uint8_t> payload,
                        int64_t absolute_capture_timestamp_ms,
                        ArrayView<const uint32_t> csrcs,
-                       std::optional<uint8_t> audio_level_dbov)
-      RTC_RUN_ON(encoder_queue_checker_);
+                       std::optional<uint8_t> audio_level_dbov);
 
   void OnReceivedRtt(int64_t rtt_ms);
 
@@ -300,8 +299,9 @@ class ChannelSend : public ChannelSendInterface,
   std::atomic<bool> first_frame_ = true;
 
   // E2EE Audio Frame Encryption
+  Mutex frame_encryptor_mutex_;
   scoped_refptr<FrameEncryptorInterface> frame_encryptor_
-      RTC_GUARDED_BY(encoder_queue_checker_);
+      RTC_GUARDED_BY(frame_encryptor_mutex_);
   // E2EE Frame Encryption Options
   const CryptoOptions crypto_options_;
 
@@ -420,6 +420,7 @@ int32_t ChannelSend::SendRtpAudio(AudioFrameType frameType,
   // TODO(minyue): see whether DTMF packets should be encrypted or not. In
   // current implementation, they are not.
   if (!payload.empty()) {
+    MutexLock lock(&frame_encryptor_mutex_);
     if (frame_encryptor_ != nullptr) {
       // TODO(benwright@webrtc.org) - Allocate enough to always encrypt inline.
       // Allocate a buffer to hold the maximum possible encrypted payload.
@@ -939,10 +940,8 @@ RtpRtcpInterface* ChannelSend::GetRtpRtcp() const {
 void ChannelSend::SetFrameEncryptor(
     scoped_refptr<FrameEncryptorInterface> frame_encryptor) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  encoder_queue_->PostTask([this, frame_encryptor]() mutable {
-    RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
-    frame_encryptor_ = std::move(frame_encryptor);
-  });
+  MutexLock lock(&frame_encryptor_mutex_);
+  frame_encryptor_ = std::move(frame_encryptor);
 }
 
 void ChannelSend::SetEncoderToPacketizerFrameTransformer(
@@ -978,7 +977,6 @@ void ChannelSend::InitFrameTransformerDelegate(
              int64_t absolute_capture_timestamp_ms,
              ArrayView<const uint32_t> csrcs,
              std::optional<uint8_t> audio_level_dbov) {
-        RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
         return SendRtpAudio(
             frameType, payloadType,
             rtp_timestamp_with_offset - rtp_rtcp_->StartTimestamp(), payload,
@@ -986,8 +984,7 @@ void ChannelSend::InitFrameTransformerDelegate(
       };
   frame_transformer_delegate_ =
       make_ref_counted<ChannelSendFrameTransformerDelegate>(
-          std::move(send_audio_callback), std::move(frame_transformer),
-          encoder_queue_.get());
+          std::move(send_audio_callback), std::move(frame_transformer));
   frame_transformer_delegate_->Init();
 }
 

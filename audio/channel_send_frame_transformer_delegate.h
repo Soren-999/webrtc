@@ -22,7 +22,6 @@
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
 #include "api/scoped_refptr.h"
-#include "api/task_queue/task_queue_base.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
@@ -30,10 +29,7 @@
 namespace webrtc {
 
 // Delegates calls to FrameTransformerInterface to transform frames, and to
-// ChannelSend to send the transformed frames using `send_frame_callback_` on
-// the `encoder_queue_`.
-// OnTransformedFrame() can be called from any thread, the delegate ensures
-// thread-safe access to the ChannelSend callback.
+// ChannelSend to send the transformed frames using `send_frame_callback_`.
 class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
  public:
   using SendFrameCallback =
@@ -46,8 +42,7 @@ class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
                             std::optional<uint8_t> audio_level_dbov)>;
   ChannelSendFrameTransformerDelegate(
       SendFrameCallback send_frame_callback,
-      scoped_refptr<FrameTransformerInterface> frame_transformer,
-      TaskQueueBase* encoder_queue);
+      scoped_refptr<FrameTransformerInterface> frame_transformer);
 
   // Registers `this` as callback for `frame_transformer_`, to get the
   // transformed frames.
@@ -77,10 +72,6 @@ class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
 
   void StartShortCircuiting() override;
 
-  // Delegates the call to ChannelSend::SendRtpAudio on the `encoder_queue_`,
-  // by calling `send_audio_callback_`.
-  void SendFrame(std::unique_ptr<TransformableFrameInterface> frame) const;
-
  protected:
   ~ChannelSendFrameTransformerDelegate() override = default;
 
@@ -88,7 +79,6 @@ class ChannelSendFrameTransformerDelegate : public TransformedFrameCallback {
   mutable Mutex send_lock_;
   SendFrameCallback send_frame_callback_ RTC_GUARDED_BY(send_lock_);
   scoped_refptr<FrameTransformerInterface> frame_transformer_;
-  TaskQueueBase* const encoder_queue_;
   bool short_circuit_ RTC_GUARDED_BY(send_lock_) = false;
 };
 
