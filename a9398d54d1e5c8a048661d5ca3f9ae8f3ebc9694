@@ -106,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36c846b_0a80afaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T14:49:55Z",
+      "side": 1,
+      "message": "I don\u0027t really see a use-case where frame_encryptor_ will be updated after it is set? So I\u0027m not sure if there is an issue in practice.",
+      "parentUuid": "2e926fd7_90882d2e",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac79dcef_0b2aba87",
@@ -119,6 +137,24 @@
       "writtenOn": "2025-12-09T14:12:44Z",
       "side": 1,
       "message": "Color me skeptical. send_frame_callback_ is an injection from another codebase, and at this place we have absolutely no way to verify whether or not *that* function can be called on multiple threads.",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61895822_7695bab6",
+        "filename": "audio/channel_send_frame_transformer_delegate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-09T14:49:55Z",
+      "side": 1,
+      "message": "By \"another codebase\", do you mean ChannelSend? We could document that the callback may be called from another thread and that it is up to the user to handle it?",
+      "parentUuid": "ac79dcef_0b2aba87",
       "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
