@@ -16,6 +16,64 @@
       "message": "This runs straight into Youenn\u0027s drive for using network slicing without telling the API which slice it\u0027s using - see https://github.com/w3c/webrtc-extensions/pull/247\n\nis this a different network slice from Deutsche Telekom\u0027s \"gaming\" slice (the one that does L4S), or the same one? Can anyone tell?",
       "revId": "a6d32760943554b247e003de14e1111da5147d96",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422cce2e_9c27dbdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-12-09T09:44:20Z",
+      "side": 1,
+      "message": "A bit sparse on unit tests this directory to begin with :(",
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359c57c3_5c1fbf26",
+        "filename": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2025-12-09T09:44:20Z",
+      "side": 1,
+      "message": "Nit: TODO(webrtc:466507512)",
+      "range": {
+        "startLine": 202,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "acb4e597_50b9d15c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/api/org/webrtc/NetworkMonitorAutoDetect.java",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 203,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(webrtc:466507512): Remove after this is defined in NetworkCapabilities.java\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a6d32760943554b247e003de14e1111da5147d96",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
