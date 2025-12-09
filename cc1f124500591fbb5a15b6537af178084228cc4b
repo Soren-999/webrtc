@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7a72c0_12775515",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T15:00:08Z",
+      "side": 1,
+      "message": "```suggestion\nCreate a simulated time benchmark (with packet loss) for DtlsInStun and PQC\n```",
+      "revId": "cc1f124500591fbb5a15b6537af178084228cc4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e830dfb_c8758425",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T15:00:08Z",
+      "side": 1,
+      "message": "Not clear to me what this means. Is the benchmark sometimes run automatically, or is it not?",
+      "revId": "cc1f124500591fbb5a15b6537af178084228cc4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0b03e302_572c9afd",
@@ -32,6 +66,23 @@
       "side": 1,
       "message": "1) i didn\u0027t really look at how server candidates affect stuff yet...\n\n2) due to \"the bug\",\na) your interpretation (aka guess) is incorrect, not all stun packets get lossed\nb) but it indeed kDisabledHandshakeTimeoutMs, and there is a bug in our impl.\nc) I have a fix...with a modification in boringssl...",
       "parentUuid": "0b03e302_572c9afd",
+      "revId": "cc1f124500591fbb5a15b6537af178084228cc4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df04d9f_a1efb767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T15:00:08Z",
+      "side": 1,
+      "message": "Not reviewed.....",
       "revId": "cc1f124500591fbb5a15b6537af178084228cc4b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
