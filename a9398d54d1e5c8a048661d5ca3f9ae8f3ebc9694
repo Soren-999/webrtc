@@ -16,6 +16,23 @@
       "message": "- Danil, do you mind looking at this (especially regarding my statement \"`rtp_rtcp_-\u003eOnSendingRtpFrame` and `rtp_sender_audio_-\u003eSendAudio` looks thread safe.\"\n- Guido, does this make make sense from a encoded transform perspective?",
       "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1270d6e1_02421d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-09T13:37:37Z",
+      "side": 1,
+      "message": "This looks opposite to general direction of preferring task queue over mutexes.\nIn particular doing lots of work (calling external interface) while holding `fame_encryptor_mutex_` looks worrying.\n\nare you trying to improve performance? In such case - do you have you some performance measurement to show this change improves it?",
+      "revId": "a9398d54d1e5c8a048661d5ca3f9ae8f3ebc9694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
