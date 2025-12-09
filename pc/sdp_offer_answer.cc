@@ -3497,10 +3497,19 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
     // newly created (newly_created) or if remote streams were not set.
 
     RTC_DCHECK(transceiver->internal()->mid().has_value());
-    transceiver->internal()->ClearChannel();
+    if (transceiver->mid() != stable_state.mid()) {
+      transceiver->internal()->ClearChannel();
+    }
+
+    bool was_receiving = false;
+    if (stable_state.did_set_fired_direction()) {
+      was_receiving =
+          stable_state.fired_direction() &&
+          RtpTransceiverDirectionHasRecv(*stable_state.fired_direction());
+    }
 
     if (signaling_state() == PeerConnectionInterface::kHaveRemoteOffer &&
-        transceiver->receiver()) {
+        transceiver->receiver() && !was_receiving) {
       removed_receivers.push_back(transceiver->receiver());
     }
     if (stable_state.newly_created()) {
@@ -3515,8 +3524,10 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
       transceiver->internal()->sender_internal()->set_init_send_encodings(
           stable_state.init_send_encodings().value());
     }
-    transceiver->internal()->sender_internal()->set_transport(nullptr);
-    transceiver->internal()->receiver_internal()->set_transport(nullptr);
+    if (transceiver->mid() != stable_state.mid()) {
+      transceiver->internal()->sender_internal()->set_transport(nullptr);
+      transceiver->internal()->receiver_internal()->set_transport(nullptr);
+    }
     if (stable_state.has_m_section()) {
       transceiver->internal()->set_mid(stable_state.mid());
       transceiver->internal()->set_mline_index(stable_state.mline_index());
@@ -4232,22 +4243,31 @@ SdpOfferAnswerHandler::AssociateTransceiver(
                        << " transceiver for MID=" << content.mid()
                        << " at i=" << mline_index
                        << " in response to the remote description.";
+      // Create the transceiver.
       std::string sender_id = CreateRandomUuid();
       std::vector<RtpEncodingParameters> send_encodings =
           GetSendEncodingsFromRemoteDescription(*media_desc);
-      auto sender = rtp_manager()->CreateSender(
-          media_desc->type(), sender_id, nullptr, {}, send_encodings, nullptr);
       std::string receiver_id;
       if (!media_desc->streams().empty()) {
         receiver_id = media_desc->streams()[0].id;
       } else {
         receiver_id = CreateRandomUuid();
       }
-      auto receiver =
-          rtp_manager()->CreateReceiver(media_desc->type(), receiver_id);
-      transceiver = rtp_manager()->CreateAndAddTransceiver(sender, receiver);
-      transceiver->internal()->set_direction(
-          RtpTransceiverDirection::kRecvOnly);
+      transceiver = rtp_manager()->CreateAndAddTransceiver(
+          RtpTransceiver::InitInternal{
+              .sender_id = sender_id,
+              .receiver_id = receiver_id,
+              .media_type = media_desc->type(),
+              .stream_ids = {},
+              .receiver_stream_ids = {},
+              .init_send_encodings = send_encodings,
+              .direction = RtpTransceiverDirection::kRecvOnly},
+          RtpTransceiver::Config{
+              .media_config = pc_->configuration()->media_config,
+              .audio_options = audio_options_,
+              .video_options = video_options_,
+              .crypto_options = pc_->GetCryptoOptions()},
+          video_bitrate_allocator_factory_.get());
       if (type == SdpType::kOffer) {
         transceivers()->StableState(transceiver)->set_newly_created();
       }
@@ -4290,14 +4310,10 @@ SdpOfferAnswerHandler::AssociateTransceiver(
     }
   }
   if (type == SdpType::kOffer) {
-    bool state_changes = transceiver->internal()->mid() != content.mid() ||
-                         transceiver->internal()->mline_index() != mline_index;
-    if (state_changes) {
-      transceivers()
-          ->StableState(transceiver)
-          ->SetMSectionIfUnset(transceiver->internal()->mid(),
-                               transceiver->internal()->mline_index());
-    }
+    transceivers()
+        ->StableState(transceiver)
+        ->SetMSectionIfUnset(transceiver->internal()->mid(),
+                             transceiver->internal()->mline_index());
   }
   // Associate the found or created RtpTransceiver with the m= section by
   // setting the value of the RtpTransceiver's mid property to the MID of the m=
