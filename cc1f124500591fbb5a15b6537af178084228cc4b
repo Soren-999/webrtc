@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b03e302_572c9afd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-09T11:12:04Z",
+      "side": 1,
+      "message": "Nice (but one needs to view the commit in git, gerrit makes it unreadable)! And it spits out the numbers in a reproducible way too (yay deterministic seed)\nIt is surprising that two server candidates is harmful in this case? The average goes to 3.4568e+6 with `--bench_pct_loss\u003d5 --bench_server_candidates\u003d2` already.\n\nThis is a test that takes 8.64006e+07ms (from logging added below stats.AddSample) which is kDisabledHandshakeTimeoutMs. So my interpretation is that what happens is that all STUN packets get lost and all pairs are pruned and then after a very long time the DTLS timeout kicks in?",
+      "revId": "cc1f124500591fbb5a15b6537af178084228cc4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
