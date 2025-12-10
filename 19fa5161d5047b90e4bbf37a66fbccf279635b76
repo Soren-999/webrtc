@@ -16,6 +16,24 @@
       "message": "This file has a somewhat weird mix of rtc_executable and rtc_test. Can revert these changes, not sure whether they are an improvement or make this worse.",
       "revId": "19fa5161d5047b90e4bbf37a66fbccf279635b76",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995511ae_d9c77725",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-10T15:19:51Z",
+      "side": 0,
+      "message": "I like the overall direction of the change, seems wrong to have rtc_executable that depend on test_main",
+      "parentUuid": "dc0eab2d_939acf8d",
+      "revId": "19fa5161d5047b90e4bbf37a66fbccf279635b76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
