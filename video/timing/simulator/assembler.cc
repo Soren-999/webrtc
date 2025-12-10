@@ -78,8 +78,7 @@ void Assembler::InsertPacket(const RtpPacketReceived& rtp_packet) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   // Register all payload types as generic codec with raw packetization.
   uint8_t payload_type = rtp_packet.PayloadType();
-  if (registered_payload_types_.find(payload_type) ==
-      registered_payload_types_.end()) {
+  if (!registered_payload_types_.contains(payload_type)) {
     CodecParameterMap unused_map;
     rtp_video_stream_receiver2_.AddReceiveCodec(
         payload_type, VideoCodecType::kVideoCodecGeneric, unused_map,

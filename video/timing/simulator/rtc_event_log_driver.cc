@@ -64,9 +64,7 @@ RtcEventLogDriver::RtcEventLogDriver(
     bool is_video = parsed_log_.GetMediaType(
                         stream.ssrc, PacketDirection::kIncomingPacket) ==
                     ParsedRtcEventLog::MediaType::VIDEO;
-    bool is_rtx = parsed_log_.incoming_rtx_ssrcs().contains(stream.ssrc);
-    // TODO: b/423646186 - Handle RTX.
-    if (!is_video || is_rtx) {
+    if (!is_video) {
       continue;
     }
     processor_.AddEvents(stream.incoming_packets, [&](const auto& packet) {
