@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecbf64f_6c916823",
+        "filename": "pc/data_channel_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2025-12-10T16:06:18Z",
+      "side": 1,
+      "message": "Fixed include statements according to IWYU check.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 41
+      },
+      "revId": "adb72620d7989ecbd18130141cfd5feccff464dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
