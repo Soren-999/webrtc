@@ -19,8 +19,11 @@ namespace webrtc {
 
 RtcEventRtpPacketOutgoing::RtcEventRtpPacketOutgoing(
     const RtpPacketToSend& packet,
-    int probe_cluster_id)
-    : packet_(packet), probe_cluster_id_(probe_cluster_id) {}
+    int probe_cluster_id,
+    std::optional<uint16_t> rtx_original_sequence_number)
+    : packet_(packet),
+      probe_cluster_id_(probe_cluster_id),
+      rtx_original_sequence_number_(rtx_original_sequence_number) {}
 
 RtcEventRtpPacketOutgoing::~RtcEventRtpPacketOutgoing() = default;
 
