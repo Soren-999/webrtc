@@ -94,6 +94,30 @@
       },
       "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78453293_7e6ddb18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2025-12-10T16:22:12Z",
+      "side": 1,
+      "message": "I think it\u0027s ok to negotiate Constrained Baseline Profile and receive High Profile, as the decoder works based on the bitstream, but it technically breaks the codec negotiation.",
+      "parentUuid": "58f43e03_e512e74f",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
