@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f07b0b8_a31532a7",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-10T07:46:59Z",
+      "side": 1,
+      "message": "probably make this a constant, maybe make it a list of targets to ignore ?\n\ncan\u0027t we handle test_main the same way ?",
+      "range": {
+        "startLine": 302,
+        "startChar": 21,
+        "endLine": 302,
+        "endChar": 49
+      },
+      "revId": "0f46300c3cd44eab07ac7869014fe92eafbafa46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
