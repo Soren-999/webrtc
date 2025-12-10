@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d668930_0c44a0a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-12-10T14:35:36Z",
+      "side": 1,
+      "message": "Really cool you got this set up! Did you managed to get some initial testing setups working?",
+      "revId": "ffe23d4f0b50a913a6fd77ecde6a44088e51e2a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a54017f_4d336458",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-12-10T14:35:36Z",
+      "side": 1,
+      "message": "I\u0027m not that familiar with these classes - where is it that sending is suspended after overuse?\nIs it possible to add the kind of leniency to eg \"allow overuse for a short period\" behaviour that was discussed in yesterday\u0027s meeting on top of this interface?",
+      "revId": "ffe23d4f0b50a913a6fd77ecde6a44088e51e2a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f901e5a1_f462edb4",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-12-10T14:35:36Z",
+      "side": 1,
+      "message": "Is it possible to get this to work synched after https://webrtc-review.googlesource.com/c/src/+/421782 - ie if we\u0027re taking the RTP header fields from the application code? That was an implementation of the idea I\u0027d talked about at the October 28th design meeting (slides: https://docs.google.com/presentation/d/1N8SniS4MXspQt8B-JQQQq7E5X9cdLn_decdvZUXDQ_U/edit?usp\u003dsharing)\n\nWould we need to restrict the SSRCs used, or do more verification of the sequence numbers etc?",
+      "revId": "ffe23d4f0b50a913a6fd77ecde6a44088e51e2a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314fdcbd_95a4f31d",
+        "filename": "pc/datagram_connection_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-12-10T14:35:36Z",
+      "side": 1,
+      "message": "Ah, right, we\u0027ll have to demux received RTCP packets somehow to know which to provide to the application (as added in https://webrtc-review.googlesource.com/c/src/+/421782) vs which to consume here.",
+      "revId": "ffe23d4f0b50a913a6fd77ecde6a44088e51e2a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
