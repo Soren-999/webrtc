@@ -806,6 +806,9 @@ class SimpleVideoStreamEncoderFactory {
         const CodecSpecificInfo* codec_specific_info) override {
       return Result(EncodedImageCallback::Result::OK);
     }
+    void OnFrameDropped(uint32_t rtp_timestamp,
+                        int spatial_id,
+                        bool is_end_of_temporal_unit) override {}
   };
 
   FieldTrials field_trials_ = CreateTestFieldTrials();
@@ -1502,7 +1505,10 @@ class VideoStreamEncoderTest : public ::testing::Test {
     }
 
     void ExpectDroppedFrame() {
-      EXPECT_FALSE(WaitForFrame(TimeDelta::Millis(100)));
+      EXPECT_TRUE(WaitForFrame(TimeDelta::Millis(100)));
+      MutexLock lock(&mutex_);
+      EXPECT_EQ(0u, last_width_);
+      EXPECT_EQ(0u, last_height_);
     }
 
     bool WaitForFrame(TimeDelta timeout) {
@@ -1611,6 +1617,15 @@ class VideoStreamEncoderTest : public ::testing::Test {
       }
 
       return Result(Result::OK, last_timestamp_);
+    }
+    void OnFrameDropped(uint32_t rtp_timestamp,
+                        int spatial_id,
+                        bool is_end_of_temporal_unit) override {
+      MutexLock lock(&mutex_);
+      last_timestamp_ = rtp_timestamp;
+      last_width_ = 0;
+      last_height_ = 0;
+      encoded_frame_event_.Set();
     }
 
     void OnEncoderConfigurationChanged(

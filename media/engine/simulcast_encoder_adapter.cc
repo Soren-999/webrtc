@@ -31,6 +31,7 @@
 #include "api/field_trials_view.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/task_queue_base.h"
 #include "api/units/data_rate.h"
 #include "api/units/timestamp.h"
 #include "api/video/encoded_image.h"
@@ -51,6 +52,7 @@
 #include "api/video_codecs/video_encoder_software_fallback_wrapper.h"
 #include "common_video/framerate_controller.h"
 #include "media/base/sdp_video_format_utils.h"
+#include "modules/include/module_common_types_public.h"
 #include "modules/video_coding/include/video_error_codes.h"
 #include "modules/video_coding/include/video_error_codes_utils.h"
 #include "modules/video_coding/utility/simulcast_rate_allocator.h"
@@ -243,14 +245,48 @@ SimulcastEncoderAdapter::StreamContext::OnEncodedImage(
     const EncodedImage& encoded_image,
     const CodecSpecificInfo* codec_specific_info) {
   RTC_CHECK(parent_);  // If null, this method should never be called.
+  // If encoder is simulcast capable, it should be used in bypass mode and never
+  // end up here - so we expect all frame to always be end of temporal unit in
+  // this context.
+  RTC_DCHECK(encoded_image.is_end_of_temporal_unit().value_or(true));
+  MaybeCullOldTimestamps(encoded_image.RtpTimestamp());
   return parent_->OnEncodedImage(stream_idx_, encoded_image,
                                  codec_specific_info);
 }
 
-void SimulcastEncoderAdapter::StreamContext::OnDroppedFrame(
-    DropReason /*reason*/) {
+void SimulcastEncoderAdapter::StreamContext::OnFrameDropped(
+    uint32_t rtp_timestamp,
+    int spatial_id,
+    bool is_end_of_temporal_unit) {
   RTC_CHECK(parent_);  // If null, this method should never be called.
-  parent_->OnDroppedFrame(stream_idx_);
+  // If encoder is simulcast capable, it should be used in bypass mode and never
+  // end up here - so we expect all frame to always be end of temporal unit in
+  // this context.
+  RTC_DCHECK(is_end_of_temporal_unit);
+  MaybeCullOldTimestamps(rtp_timestamp);
+  parent_->OnFrameDropped(rtp_timestamp, stream_idx_ + spatial_id);
+}
+
+int SimulcastEncoderAdapter::StreamContext::Encode(
+    const VideoFrame& frame,
+    const std::vector<VideoFrameType>* frame_types) {
+  pending_rtp_timestamps_.push_back(frame.rtp_timestamp());
+  int ret = encoder().Encode(frame, frame_types);
+  if (ret != WEBRTC_VIDEO_CODEC_OK) {
+    RTC_DCHECK_EQ(pending_rtp_timestamps_.back(), frame.rtp_timestamp());
+    pending_rtp_timestamps_.pop_back();
+  }
+  return ret;
+}
+
+void SimulcastEncoderAdapter::StreamContext::MaybeCullOldTimestamps(
+    uint32_t new_rtp_timestamp) {
+  while (
+      !pending_rtp_timestamps_.empty() &&
+      !IsNewerTimestamp(new_rtp_timestamp, pending_rtp_timestamps_.front())) {
+    parent_->OnFrameDropped(pending_rtp_timestamps_.front(), stream_idx_);
+    pending_rtp_timestamps_.pop_front();
+  }
 }
 
 SimulcastEncoderAdapter::SimulcastEncoderAdapter(
@@ -266,6 +302,7 @@ SimulcastEncoderAdapter::SimulcastEncoderAdapter(
       total_streams_count_(0),
       bypass_mode_(false),
       encoded_complete_callback_(nullptr),
+      encoder_queue_(TaskQueueBase::Current()),
       boost_base_layer_quality_(
           RateControlSettings(env_.field_trials()).Vp8BoostBaseLayerQuality()),
       prefer_temporal_support_on_base_layer_(env_.field_trials().IsEnabled(
@@ -278,11 +315,11 @@ SimulcastEncoderAdapter::SimulcastEncoderAdapter(
 
   // The adapter is typically created on the worker thread, but operated on
   // the encoder task queue.
-  encoder_queue_.Detach();
+  encoder_queue_checker_.Detach();
 }
 
 SimulcastEncoderAdapter::~SimulcastEncoderAdapter() {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
   RTC_DCHECK(!Initialized());
   DestroyStoredEncoders();
 }
@@ -293,7 +330,7 @@ void SimulcastEncoderAdapter::SetFecControllerOverride(
 }
 
 int SimulcastEncoderAdapter::Release() {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
 
   while (!stream_contexts_.empty()) {
     // Move the encoder instances and put it on the `cached_encoder_contexts_`
@@ -306,7 +343,7 @@ int SimulcastEncoderAdapter::Release() {
   bypass_mode_ = false;
 
   // It's legal to move the encoder to another queue now.
-  encoder_queue_.Detach();
+  encoder_queue_checker_.Detach();
 
   inited_.store(0);
 
@@ -316,7 +353,7 @@ int SimulcastEncoderAdapter::Release() {
 int SimulcastEncoderAdapter::InitEncode(
     const VideoCodec* codec_settings,
     const VideoEncoder::Settings& settings) {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
 
   if (settings.number_of_cores < 1) {
     return WEBRTC_VIDEO_CODEC_ERR_PARAMETER;
@@ -469,7 +506,7 @@ int SimulcastEncoderAdapter::InitEncode(
 int SimulcastEncoderAdapter::Encode(
     const VideoFrame& input_image,
     const std::vector<VideoFrameType>* frame_types) {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
 
   if (!Initialized()) {
     return WEBRTC_VIDEO_CODEC_UNINITIALIZED;
@@ -518,6 +555,20 @@ int SimulcastEncoderAdapter::Encode(
   int src_width = input_image.width();
   int src_height = input_image.height();
 
+  if (!bypass_mode_) {
+    size_t num_active_stream = 0;
+    for (const auto& layer : stream_contexts_) {
+      if (!layer.is_paused()) {
+        ++num_active_stream;
+      }
+    }
+    // TODO: Sanity check that this does not grow too large.
+    pending_frames_.push_back({
+        .rtp_timestamp = input_image.rtp_timestamp(),
+        .num_pending_results = num_active_stream,
+    });
+  }
+
   for (auto& layer : stream_contexts_) {
     // Don't encode frames in resolutions that we don't intend to send.
     if (layer.is_paused()) {
@@ -563,6 +614,10 @@ int SimulcastEncoderAdapter::Encode(
     if (keyframe_requested) {
       layer.OnKeyframe(frame_timestamp);
     } else if (layer.ShouldDropFrame(frame_timestamp)) {
+      encoded_complete_callback_->OnFrameDropped(
+          input_image.rtp_timestamp(), layer.stream_idx(),
+          bypass_mode_ ||
+              MaybeDecrementPendingFrames(input_image.rtp_timestamp()));
       continue;
     }
 
@@ -580,8 +635,12 @@ int SimulcastEncoderAdapter::Encode(
         (input_image.video_frame_buffer()->type() ==
              VideoFrameBuffer::Type::kNative &&
          layer.encoder().GetEncoderInfo().supports_native_handle)) {
-      int ret = layer.encoder().Encode(input_image, &stream_frame_types);
+      int ret = layer.Encode(input_image, &stream_frame_types);
       if (ret != WEBRTC_VIDEO_CODEC_OK) {
+        if (!bypass_mode_) {
+          pending_frames_.pop_back();
+        }
+        MaybeDecrementPendingFrames(input_image.rtp_timestamp());
         return ret;
       }
     } else {
@@ -604,7 +663,8 @@ int SimulcastEncoderAdapter::Encode(
                                                    .offset_y = 0,
                                                    .width = frame.width(),
                                                    .height = frame.height()});
-      int ret = layer.encoder().Encode(frame, &stream_frame_types);
+
+      int ret = layer.Encode(frame, &stream_frame_types);
       if (ret != WEBRTC_VIDEO_CODEC_OK) {
         return ret;
       }
@@ -616,7 +676,7 @@ int SimulcastEncoderAdapter::Encode(
 
 int SimulcastEncoderAdapter::RegisterEncodeCompleteCallback(
     EncodedImageCallback* callback) {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
   encoded_complete_callback_ = callback;
   if (!stream_contexts_.empty() && stream_contexts_.front().stream_idx() == 0) {
     // Bypass frame encode complete callback for the lowest layer since there is
@@ -628,7 +688,7 @@ int SimulcastEncoderAdapter::RegisterEncodeCompleteCallback(
 
 void SimulcastEncoderAdapter::SetRates(
     const RateControlParameters& parameters) {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
 
   if (!Initialized()) {
     RTC_LOG(LS_WARNING) << "SetRates while not initialized";
@@ -726,12 +786,43 @@ EncodedImageCallback::Result SimulcastEncoderAdapter::OnEncodedImage(
     stream_image.SetSpatialIndex(std::nullopt);
   }
 
+  if (!bypass_mode_) {
+    stream_image.set_end_of_temporal_unit(
+        MaybeDecrementPendingFrames(encodedImage.RtpTimestamp()));
+  }
+
   return encoded_complete_callback_->OnEncodedImage(stream_image,
                                                     &stream_codec_specific);
 }
 
-void SimulcastEncoderAdapter::OnDroppedFrame(size_t /* stream_idx */) {
-  // Not yet implemented.
+void SimulcastEncoderAdapter::OnFrameDropped(uint32_t rtp_timestamp,
+                                             int spatial_id) {
+  if (!encoder_queue_->IsCurrent()) {
+    encoder_queue_->PostTask([this, rtp_timestamp, spatial_id]() {
+      this->OnFrameDropped(rtp_timestamp, spatial_id);
+    });
+    return;
+  }
+
+  encoded_complete_callback_->OnFrameDropped(
+      rtp_timestamp, spatial_id, MaybeDecrementPendingFrames(rtp_timestamp));
+}
+
+bool SimulcastEncoderAdapter::MaybeDecrementPendingFrames(
+    uint32_t rtp_timestamp) {
+  if (bypass_mode_) {
+    return false;
+  }
+  for (auto it = pending_frames_.begin(); it != pending_frames_.end(); ++it) {
+    if (it->rtp_timestamp == rtp_timestamp) {
+      --it->num_pending_results;
+      if (it->num_pending_results == 0) {
+        pending_frames_.erase(it);
+      }
+      return true;
+    }
+  }
+  return false;
 }
 
 bool SimulcastEncoderAdapter::Initialized() const {
@@ -739,7 +830,7 @@ bool SimulcastEncoderAdapter::Initialized() const {
 }
 
 void SimulcastEncoderAdapter::DestroyStoredEncoders() {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
   while (!cached_encoder_contexts_.empty()) {
     cached_encoder_contexts_.pop_back();
   }
@@ -749,7 +840,7 @@ std::unique_ptr<SimulcastEncoderAdapter::EncoderContext>
 SimulcastEncoderAdapter::FetchOrCreateEncoderContext(
     bool is_lowest_quality_stream,
     std::optional<int> stream_idx) const {
-  RTC_DCHECK_RUN_ON(&encoder_queue_);
+  RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
   if (stream_idx) {
     RTC_CHECK_LT(*stream_idx, codec_.numberOfSimulcastStreams);
   }

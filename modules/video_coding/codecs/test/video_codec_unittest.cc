@@ -71,6 +71,11 @@ VideoCodecUnitTest::FakeEncodeCompleteCallback::OnEncodedImage(
   return Result(Result::OK);
 }
 
+void VideoCodecUnitTest::FakeEncodeCompleteCallback::OnFrameDropped(
+    uint32_t rtp_timestamp,
+    int spatial_id,
+    bool is_end_of_temporal_unit) {}
+
 void VideoCodecUnitTest::FakeDecodeCompleteCallback::Decoded(
     VideoFrame& frame,
     std::optional<int32_t> /* decode_time_ms */,

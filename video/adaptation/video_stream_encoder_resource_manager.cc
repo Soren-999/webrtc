@@ -495,10 +495,10 @@ void VideoStreamEncoderResourceManager::OnEncodeCompleted(
       encoded_image, time_sent_in_us, frame_size.bytes());
 }
 
-void VideoStreamEncoderResourceManager::OnFrameDropped(
-    EncodedImageCallback::DropReason reason) {
+void VideoStreamEncoderResourceManager::OnFrameDrop(
+    VideoStreamEncoderObserver::DropReason reason) {
   RTC_DCHECK_RUN_ON(encoder_queue_);
-  quality_scaler_resource_->OnFrameDropped(reason);
+  quality_scaler_resource_->OnFrameDrop(reason);
 }
 
 bool VideoStreamEncoderResourceManager::DropInitialFrames() const {

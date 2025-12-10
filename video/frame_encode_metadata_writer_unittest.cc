@@ -57,7 +57,11 @@ class FakeEncodedImageCallback : public EncodedImageCallback {
                         const CodecSpecificInfo* codec_specific_info) override {
     return Result(Result::OK);
   }
-  void OnDroppedFrame(DropReason reason) override { ++num_frames_dropped_; }
+  void OnFrameDropped(uint32_t rtp_timestamp,
+                      int spatial_id,
+                      bool is_end_of_temporal_unit) override {
+    ++num_frames_dropped_;
+  }
   size_t GetNumFramesDropped() { return num_frames_dropped_; }
 
  private:

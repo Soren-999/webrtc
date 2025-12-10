@@ -385,9 +385,7 @@ void DefaultVideoQualityAnalyzer::OnFrameEncoded(
   }
 }
 
-void DefaultVideoQualityAnalyzer::OnFrameDropped(
-    absl::string_view peer_name,
-    EncodedImageCallback::DropReason reason) {
+void DefaultVideoQualityAnalyzer::OnFrameDropped(absl::string_view peer_name) {
   // Here we do nothing, because we will see this drop on renderer side.
 }
 

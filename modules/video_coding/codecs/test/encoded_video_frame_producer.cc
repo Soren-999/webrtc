@@ -40,6 +40,9 @@ class EncoderCallback : public EncodedImageCallback {
     output_frames_.push_back({encoded_image, *codec_specific_info});
     return Result(Result::Error::OK);
   }
+  void OnFrameDropped(uint32_t rtp_timestamp,
+                      int spatial_id,
+                      bool is_end_of_temporal_unit) override {}
 
   std::vector<EncodedVideoFrameProducer::EncodedFrame>& output_frames_;
 };

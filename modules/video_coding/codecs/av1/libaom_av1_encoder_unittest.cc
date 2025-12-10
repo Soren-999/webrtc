@@ -505,6 +505,9 @@ TEST_P(LibaomAv1EncoderTest, AdheresToTargetBitrateDespiteUnevenFrameTiming) {
       bytes_encoded_ += DataSize::Bytes(encoded_image.size());
       return Result(Result::Error::OK);
     }
+    void OnFrameDropped(uint32_t rtp_timestamp,
+                        int spatial_id,
+                        bool is_end_of_temporal_unit) override {}
 
     DataSize bytes_encoded_ = DataSize::Zero();
   } callback;
@@ -611,6 +614,9 @@ TEST_P(LibaomAv1EncoderTest, PostEncodeFrameDrop) {
       frames_encoded_++;
       return Result(Result::Error::OK);
     }
+    void OnFrameDropped(uint32_t rtp_timestamp,
+                        int spatial_id,
+                        bool is_end_of_temporal_unit) override {}
 
     int frames_encoded_ = 0;
   } callback;

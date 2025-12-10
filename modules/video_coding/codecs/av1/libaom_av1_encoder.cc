@@ -954,7 +954,11 @@ int32_t LibaomAv1Encoder::Encode(
       }
 
       if (!output.encoded_image.has_value()) {
-        // Frame dropped, presumably by rate controller. This is not an error.
+        // Status code OK but no image - the encoder dropped the frame,
+        // presumable due to rate control. Add the empty encoded image to the
+        // queue so that encoded and dropped frames happen in order.
+        encoded_images.emplace_back(std::move(*output.encoded_image),
+                                    CodecSpecificInfo());
         continue;
       }
 
@@ -985,7 +989,10 @@ int32_t LibaomAv1Encoder::Encode(
       }
       if (!output.encoded_image.has_value()) {
         // Status code OK but no image - the encoder dropped the frame,
-        // presumable due to rate control. This is not an error.
+        // presumable due to rate control. Add the empty encoded image to the
+        // queue so that encoded and dropped frames happen in order.
+        encoded_images.emplace_back(std::move(*output.encoded_image),
+                                    CodecSpecificInfo());
         continue;
       }
 
@@ -1006,8 +1013,18 @@ int32_t LibaomAv1Encoder::Encode(
   if (!encoded_images.empty()) {
     encoded_images.back().second.end_of_picture = true;
   }
-  for (auto& [encoded_image, codec_specifics] : encoded_images) {
-    encoded_image_callback_->OnEncodedImage(encoded_image, &codec_specifics);
+  for (size_t i = 0; i < encoded_images.size(); ++i) {
+    auto& [encoded_image, codec_specifics] = encoded_images[i];
+    bool the_end_is_nigh = i == encoded_images.size() - 1;
+    encoded_image.set_end_of_temporal_unit(the_end_is_nigh);
+    codec_specifics.end_of_picture = the_end_is_nigh;
+    if (encoded_image.size() > 0) {
+      encoded_image_callback_->OnEncodedImage(encoded_image, &codec_specifics);
+    } else {
+      encoded_image_callback_->OnFrameDropped(encoded_image.RtpTimestamp(), i,
+                                              the_end_is_nigh);
+    }
+
     if (encoded_image.SpatialIndex().has_value()) {
       last_encoded_timestamp_by_sid_[*encoded_image.SpatialIndex()] =
           frame.rtp_timestamp();
