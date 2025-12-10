@@ -16,6 +16,76 @@
       "message": "ready after some rambling in https://webrtc-review.googlesource.com/c/src/+/432201 -- thanks Tommi!",
       "revId": "2903a35c85223d729ec8ca4b16d16fe07929b528",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d907d6c6_7ef3cff6",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-10T10:02:01Z",
+      "side": 1,
+      "message": "instead, use `network_thread_safety_` directly on the network thread and add `RTC_DCHECK_RUN_ON(context()-\u003enetwork_thread());` to the task.",
+      "fixSuggestions": [
+        {
+          "fixId": "a1c53a5a_5080b651",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 360,
+                "startChar": 0,
+                "endLine": 362,
+                "endChar": 0
+              },
+              "replacement": "  return [this, channel] {\n    RTC_DCHECK_RUN_ON(context()-\u003enetwork_thread());\n    network_thread_safety_-\u003eSetNotAlive();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2903a35c85223d729ec8ca4b16d16fe07929b528",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3db3cde_15c24922",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-10T10:02:01Z",
+      "side": 1,
+      "message": "make sure this is `RTC_GUARDED_BY(context()-\u003enetwork_thread())`.",
+      "fixSuggestions": [
+        {
+          "fixId": "df3ec86d_c1ee6076",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 351,
+                "startChar": 0,
+                "endLine": 352,
+                "endChar": 0
+              },
+              "replacement": "  scoped_refptr\u003cPendingTaskSafetyFlag\u003e network_thread_safety_\n      RTC_GUARDED_BY(context()-\u003enetwork_thread());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2903a35c85223d729ec8ca4b16d16fe07929b528",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
