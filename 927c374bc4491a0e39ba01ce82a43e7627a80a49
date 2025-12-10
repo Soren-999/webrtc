@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071ea86e_70a5f589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T07:28:41Z",
+      "side": 1,
+      "message": "With Gemini\u0027s help, this was at least possible. Let\u0027s see what the binary size growth is.",
+      "revId": "927c374bc4491a0e39ba01ce82a43e7627a80a49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
