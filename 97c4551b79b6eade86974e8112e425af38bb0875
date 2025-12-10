@@ -70,6 +70,30 @@
       },
       "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f43e03_e512e74f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2025-12-10T16:21:29Z",
+      "side": 1,
+      "message": "While the decoder operates on the received bitstream once created, the initial creation of a hardware decoder involves strict capability checks. Chrome\u0027s WebRTC integration enforces an exact match between the requested video profile and the capabilities reported by the underlying hardware driver.\nhttps://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/platform/peerconnection/rtc_video_decoder_factory.cc#280\nhttps://chromium.googlesource.com/chromium/src/+/refs/heads/main/media/mojo/clients/mojo_codec_factory.cc#92\nhttps://chromium.googlesource.com/chromium/src/media/+/refs/heads/main/base/video_decoder_config.cc#86\n\nMost (if not all) consumer GPUs lack support for High 4:4:4 Predictive Profile and consequently do not advertise it as a supported format, while they support and advertise High Profile.\n\nIf High 4:4:4 is negotiated, DecoderAdapter::Create tries to create a hardware decoder for High 4:4:4, the RTCVideoDecoderFactory rejects this because the GPU said no to that specific profile, then it creates a pure software decoder without instantiating a VideoDecoderSoftwareFallbackWrapper.\nhttps://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/platform/peerconnection/video_codec_factory.cc#173\n\nHowever, the runtime software fallback mechanism is implemented in the VideoDecoderSoftwareFallbackWrapper.\nhttps://chromium.googlesource.com/external/webrtc/+/master/api/video_codecs/video_decoder_software_fallback_wrapper.cc#213",
+      "parentUuid": "3329f881_d2d2e590",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
