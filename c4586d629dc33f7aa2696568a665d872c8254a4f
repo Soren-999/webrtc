@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be4e314_463da939",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-10T12:53:48Z",
+      "side": 1,
+      "message": "Actually, the buffer that is written to by the encoder is currently reused between calls. So I don\u0027t see any difference between this allocation/copy compared to allocating a new buffer for each encode call.\n\nAlternatively, I\u0027m not sure if it is feasible to move this buffer copy into RtpPacketToSend to avoid another copy, but that doesn\u0027t seem straightforward since it also includes the header. Maybe we can think about creating the RtpPacketToSend here instead.",
+      "parentUuid": "9ed74d04_5d2dc2c0",
+      "revId": "c4586d629dc33f7aa2696568a665d872c8254a4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a89f87e9_d1b6c34a",
