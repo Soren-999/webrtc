@@ -349,8 +349,11 @@ int RunClient() {
       return 1;
     }
 
-    // Wait for the data channel to be received
-    got_data_channel.Wait(webrtc::Event::kForever);
+    constexpr int kDataChannelTimeoutMs = 10000;  // 10 seconds timeout
+    if (!got_data_channel.Wait(kDataChannelTimeoutMs)) {
+      RTC_LOG(LS_ERROR) << "Timed out waiting for data channel";
+      return 1;
+    }
 
     absl::Cleanup unregister_observer(
         [data_channel] { data_channel->UnregisterObserver(); });
