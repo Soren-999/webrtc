@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d15d82_fa633cb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-10T14:02:01Z",
+      "side": 1,
+      "message": "We might tweak the logging since now it filters out the combinations where client and server disagree and fall back to another one.",
+      "revId": "84b790db98ece10c48dcbec48661e97390f0ff5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
