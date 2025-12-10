@@ -255,8 +255,7 @@ bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
   // Use `full_screen_window_detector_` to check if there is a corresponding
   // full screen window for the `selected_source_id_`.
   const DesktopCapturer::SourceId full_screen_source_id =
-      full_screen_window_detector_ &&
-              full_screen_window_detector_->UseHeuristicForWGC()
+      full_screen_window_detector_
           ? full_screen_window_detector_->FindFullScreenWindow(id)
           : 0;
 
