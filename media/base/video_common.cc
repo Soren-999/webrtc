@@ -80,16 +80,4 @@ std::string VideoFormat::ToString() const {
   return sb.str();
 }
 
-int GreatestCommonDivisor(int a, int b) {
-  RTC_DCHECK_GE(a, 0);
-  RTC_DCHECK_GT(b, 0);
-  return std::gcd(a, b);
-}
-
-int LeastCommonMultiple(int a, int b) {
-  RTC_DCHECK_GT(a, 0);
-  RTC_DCHECK_GT(b, 0);
-  return std::lcm(a, b);
-}
-
 }  // namespace webrtc
