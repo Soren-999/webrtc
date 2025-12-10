@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed74d04_5d2dc2c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-10T10:13:31Z",
+      "side": 1,
+      "message": "Right, good idea. Will do in a follow up cl.",
+      "parentUuid": "0308fe6e_a80ee6f5",
+      "revId": "c4586d629dc33f7aa2696568a665d872c8254a4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a89f87e9_d1b6c34a",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "c4586d629dc33f7aa2696568a665d872c8254a4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887c1260_2710c400",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2025-12-10T10:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89f87e9_d1b6c34a",
+      "range": {
+        "startLine": 405,
+        "startChar": 24,
+        "endLine": 405,
+        "endChar": 38
+      },
       "revId": "c4586d629dc33f7aa2696568a665d872c8254a4f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
