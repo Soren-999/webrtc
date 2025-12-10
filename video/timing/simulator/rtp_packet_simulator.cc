@@ -34,7 +34,10 @@ RtpPacketReceived RtpPacketSimulator::SimulateRtpPacketReceived(
   const RTPHeader& header = logged_packet.header;
   rtp_packet.SetMarker(header.markerBit);
   rtp_packet.SetPayloadType(header.payloadType);
-  rtp_packet.SetSequenceNumber(header.sequenceNumber);
+  // Fake RTX decapsulation.
+  uint16_t seq_num = logged_packet.rtx_original_sequence_number.value_or(
+      header.sequenceNumber);
+  rtp_packet.SetSequenceNumber(seq_num);
   rtp_packet.SetTimestamp(header.timestamp);
   rtp_packet.SetSsrc(header.ssrc);
 
