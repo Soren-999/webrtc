@@ -86,6 +86,24 @@
       ],
       "revId": "2903a35c85223d729ec8ca4b16d16fe07929b528",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf8e873_77c6c536",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-10T11:37:02Z",
+      "side": 1,
+      "message": "this gets called from thread_ in set_receptive hence can not be guarded (similar to what we see in peer_connection.cc)",
+      "parentUuid": "f3db3cde_15c24922",
+      "revId": "2903a35c85223d729ec8ca4b16d16fe07929b528",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
