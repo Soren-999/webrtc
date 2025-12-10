@@ -1,0 +1,263 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aeb215a_8db5b112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T10:07:33Z",
+      "side": 1,
+      "message": "Code review.\n\nI\u0027m still worried about the justification for adding this connectivity option, however - see comments in the bug.",
+      "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558a0c6a_176997b2",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T10:07:33Z",
+      "side": 1,
+      "message": "This area mostly uses raw pointers, but even in this scope, it seems better to do std::unique_ptr\u003cSocket\u003e socket \u003d absl::WrapUnique(socket_factory_-\u003eCreateSocket(local_address.family(), SOCK_DGRAM));\n\nThat will save you from having to delete the socket at every return.",
+      "fixSuggestions": [
+        {
+          "fixId": "affbb153_4b0725a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 69,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSocket\u003e socket \u003d\n      absl::WrapUnique(socket_factory_-\u003eCreateSocket(local_address.family(), SOCK_DGRAM));\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "  if (BindSocket(*socket, local_address, min_port, max_port) \u003c 0) {\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "    socket.reset();\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "      socket.reset();\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    SSLAdapter* ssl_adapter \u003d SSLAdapter::Create(socket.release(), true);\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "    socket \u003d absl::WrapUnique(ssl_adapter);\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 105,
+                "startChar": 0,
+                "endLine": 106,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  return new AsyncUDPSocket(socket.release());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbb97cf_e5991c71",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T10:07:33Z",
+      "side": 1,
+      "message": "what\u0027s 0x10 here? if checking two bits that not both are set, it\u0027s more obvious to use !((udpOpts \u0026 PacketSocketFactory::OPT_DTLS) \u0026\u0026 (udpOopts \u0026 PacketSocketFactory::OPT_DTLS_INSECURE)) instead.",
+      "fixSuggestions": [
+        {
+          "fixId": "f047139d_03278537",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK(!((udpOpts \u0026 PacketSocketFactory::OPT_DTLS) \u0026\u0026\n               (udpOpts \u0026 PacketSocketFactory::OPT_DTLS_INSECURE)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966a0f50_26b37973",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T10:07:33Z",
+      "side": 1,
+      "message": "It\u0027s prettier if you make this a map\u003cProtocolType, std::string\u003e instead.",
+      "fixSuggestions": [
+        {
+          "fixId": "e931390a_5bbb3c21",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/container/flat_hash_map.h\"\n"
+            },
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/strings/match.h\"\n"
+            },
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "#include \"util/gtl/flat_map.h\"\n"
+            },
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "static constexpr auto kProtoNames \u003d\n    gtl::fixed_flat_map_of\u003cProtocolType, absl::string_view\u003e(\n        {{ProtocolType::PROTO_UDP, UDP_PROTOCOL_NAME},\n         {ProtocolType::PROTO_DTLS, DTLS_PROTOCOL_NAME},\n         {ProtocolType::PROTO_TCP, TCP_PROTOCOL_NAME},\n         {ProtocolType::PROTO_SSLTCP, SSLTCP_PROTOCOL_NAME},\n         {ProtocolType::PROTO_TLS, TLS_PROTOCOL_NAME}});\n"
+            },
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "  auto it \u003d kProtoNames.find(proto);\n  if (it !\u003d kProtoNames.end()) {\n    return std::string(it-\u003esecond).c_str();\n  }\n  return \"\";\n"
+            },
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  for (const auto\u0026 pair : kProtoNames) {\n    if (absl::EqualsIgnoreCase(pair.second, proto_name)) {\n      return pair.first;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0588b744_41d5842d",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T10:07:33Z",
+      "side": 1,
+      "message": "What do you want to happen if the proto is PROTO_DTLS and SharedSocket() is true?\nAs coded, you will return false from line 484, with no error message; you might be better off adding an RTC_DCHECK.",
+      "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
