@@ -214,12 +214,6 @@ struct RTC_EXPORT VideoFormat : VideoFormatPod {
   std::string ToString() const;
 };
 
-// Returns the largest positive integer that divides both `a` and `b`.
-ABSL_DEPRECATE_AND_INLINE() int GreatestCommonDivisor(int a, int b);
-
-// Returns the smallest positive integer that is divisible by both `a` and `b`.
-ABSL_DEPRECATE_AND_INLINE() int LeastCommonMultiple(int a, int b);
-
 }  //  namespace webrtc
 
 
