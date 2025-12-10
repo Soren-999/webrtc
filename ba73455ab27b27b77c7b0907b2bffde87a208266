@@ -33,6 +33,42 @@
       "message": "Also, since this is AI doing much the work, I don\u0027t think it\u0027s reliably reviewable at this size. There are so many subtle details that might have gotten lost.",
       "revId": "ba73455ab27b27b77c7b0907b2bffde87a208266",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9bdc36_72be3298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T10:11:52Z",
+      "side": 1,
+      "message": "I caught some of them during refactoring. However, the test suite passing does give me a certain reassurance.",
+      "parentUuid": "d3651bd7_29bd54e1",
+      "revId": "ba73455ab27b27b77c7b0907b2bffde87a208266",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ccbe7a_b8fc7577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T10:11:52Z",
+      "side": 1,
+      "message": "We could go back in my git history .... there\u0027s one git commit that just adds the new classes and the switch between them, and subsequent git commits that do the stripping out of the unreachable code. Would that help?\n\nNot sure we can do much for wip branches. If they only modify Unified Plan code, they should be able to rebase with only a little difficulty - that code has basically just been differently indented. And they shouldn\u0027t be touching plan B.",
+      "parentUuid": "0f1814e6_cd1c2bbb",
+      "revId": "ba73455ab27b27b77c7b0907b2bffde87a208266",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
