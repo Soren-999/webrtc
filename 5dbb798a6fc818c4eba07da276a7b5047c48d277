@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80580f69_af671f6c",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-10T15:40:09Z",
+      "side": 1,
+      "message": "Should we do the same for scale_resolution_down_by?",
+      "range": {
+        "startLine": 986,
+        "startChar": 6,
+        "endLine": 986,
+        "endChar": 27
+      },
+      "revId": "5dbb798a6fc818c4eba07da276a7b5047c48d277",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
