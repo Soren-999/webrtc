@@ -122,6 +122,30 @@
       },
       "revId": "80702f193eb6d7156cc6290d82035dfab7f59ab6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a417bd7d_1218dcc6",
+        "filename": "api/test/network_emulation/token_bucket_network_behavior.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-12-10T11:41:47Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "333b1737_bad3c171",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "80702f193eb6d7156cc6290d82035dfab7f59ab6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
