@@ -16,6 +16,23 @@
       "message": "this might potentially be a significant merging challenge for wip branches out there. Could we land this in smaller increments?",
       "revId": "ba73455ab27b27b77c7b0907b2bffde87a208266",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3651bd7_29bd54e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-10T09:55:59Z",
+      "side": 1,
+      "message": "Also, since this is AI doing much the work, I don\u0027t think it\u0027s reliably reviewable at this size. There are so many subtle details that might have gotten lost.",
+      "revId": "ba73455ab27b27b77c7b0907b2bffde87a208266",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
