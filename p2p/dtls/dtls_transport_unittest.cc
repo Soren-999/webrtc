@@ -1576,6 +1576,7 @@ TEST_F(DtlsTransportInternalImplTest, TestRetransmissionSchedule) {
 }
 
 TEST_F(DtlsTransportInternalImplTest, DtlsConnectionTimeDeltaMetric) {
+  metrics::Reset();
   PrepareDtls(KT_DEFAULT);
   EXPECT_METRIC_EQ(
       metrics::NumSamples("WebRTC.PeerConnection.DtlsClientRoleConnectionTime"),
@@ -1590,6 +1591,20 @@ TEST_F(DtlsTransportInternalImplTest, DtlsConnectionTimeDeltaMetric) {
   EXPECT_METRIC_EQ(
       metrics::NumSamples("WebRTC.PeerConnection.DtlsServerRoleConnectionTime"),
       1);
+}
+
+TEST_F(DtlsTransportInternalImplTest, DtlsVersionMetric) {
+  metrics::Reset();
+  PrepareDtls(KT_DEFAULT);
+  EXPECT_METRIC_EQ(
+      metrics::NumSamples("WebRTC.PeerConnection.DtlsVersionClientRole"), 0);
+  EXPECT_METRIC_EQ(
+      metrics::NumSamples("WebRTC.PeerConnection.DtlsVersionServerRole"), 0);
+  ASSERT_TRUE(Connect());
+  EXPECT_METRIC_EQ(
+      metrics::NumSamples("WebRTC.PeerConnection.DtlsVersionClientRole"), 1);
+  EXPECT_METRIC_EQ(
+      metrics::NumSamples("WebRTC.PeerConnection.DtlsVersionServerRole"), 1);
 }
 
 // The following events can occur in many different orders:
