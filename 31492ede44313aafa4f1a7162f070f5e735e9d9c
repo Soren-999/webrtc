@@ -16,6 +16,24 @@
       "message": "why remove this line? (looks unrelated to the rest of the change)",
       "revId": "31492ede44313aafa4f1a7162f070f5e735e9d9c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b441ba_13122630",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-10T07:07:53Z",
+      "side": 0,
+      "message": "eh - yeah! Thanks, I missed this. Restored.",
+      "parentUuid": "34a5d1f7_6339960a",
+      "revId": "31492ede44313aafa4f1a7162f070f5e735e9d9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
