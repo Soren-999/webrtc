@@ -24,7 +24,6 @@
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/async_udp_socket.h"
 #include "rtc_base/fake_clock.h"
-#include "rtc_base/gunit.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helpers.h"
@@ -39,6 +38,7 @@
 #include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/wait_until.h"
 
 namespace webrtc {
 namespace {
@@ -704,9 +704,12 @@ class VirtualSocketServerTest : public ::testing::Test {
 
     // Allow the sender to run for 5 (simulated) seconds, then be stopped for 5
     // seconds.
-    SIMULATED_WAIT(false, 5000, fake_clock_);
+    // TODO(bugs.webrtc.org/467323015): Replace when RunLoop handles fake
+    // clocks.
+    (void)WaitUntil([&] { return false; },
+                    {.timeout = TimeDelta::Seconds(5), .clock = &fake_clock_});
     sender.periodic.Stop();
-    SIMULATED_WAIT(false, 5000, fake_clock_);
+    fake_clock_.AdvanceTime(TimeDelta::Millis(5000));
 
     // Ensure the observed bandwidth fell within a reasonable margin of error.
     EXPECT_TRUE(receiver.count >= 5 * 3 * bandwidth / 4);
@@ -748,7 +751,7 @@ class VirtualSocketServerTest : public ::testing::Test {
 
     // Simulate 10 seconds of packets being sent, then check the observed delay
     // distribution.
-    SIMULATED_WAIT(false, 10000, fake_clock_);
+    fake_clock_.AdvanceTime(TimeDelta::Millis(10000));
     sender.periodic.Stop();
     receiver.periodic.Stop();
     ss_.ProcessMessagesUntilIdle();

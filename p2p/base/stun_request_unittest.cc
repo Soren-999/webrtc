@@ -22,12 +22,11 @@
 #include "api/transport/stun.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/fake_clock.h"
-#include "rtc_base/gunit.h"
 #include "rtc_base/logging.h"
-#include "rtc_base/thread.h"
 #include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/wait_until.h"
 
 namespace webrtc {
@@ -56,7 +55,7 @@ class StunRequestTest : public ::testing::Test {
  public:
   StunRequestTest()
       : env_(CreateTestEnvironment()),
-        manager_(Thread::Current(),
+        manager_(run_loop_.task_queue(),
                  [this](const void* data, size_t size, StunRequest* request) {
                    OnSendPacket(data, size, request);
                  }),
@@ -83,7 +82,7 @@ class StunRequestTest : public ::testing::Test {
   virtual void OnTimeout() { timeout_ = true; }
 
  protected:
-  AutoThread main_thread_;
+  test::RunLoop run_loop_;
   const Environment env_;
   StunRequestManager manager_;
   int request_count_;
@@ -174,10 +173,10 @@ TEST_F(StunRequestTest, TestBackoff) {
   int64_t start = env_.clock().TimeInMilliseconds();
   manager_.Send(std::move(request));
   for (int i = 0; i < 9; ++i) {
-    EXPECT_THAT(WaitUntil([&] { return request_count_; }, Ne(i),
-                          {.timeout = TimeDelta::Millis(STUN_TOTAL_TIMEOUT),
-                           .clock = &fake_clock}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return request_count_; }, Ne(i),
+                  {.timeout = STUN_TOTAL_TIMEOUT, .clock = &fake_clock}),
+        IsRtcOk());
     int64_t elapsed = env_.clock().TimeInMilliseconds() - start;
     RTC_DLOG(LS_INFO) << "STUN request #" << (i + 1) << " sent at " << elapsed
                       << " ms";
@@ -199,7 +198,9 @@ TEST_F(StunRequestTest, TestTimeout) {
       request->CreateResponseMessage(STUN_BINDING_RESPONSE);
 
   manager_.Send(std::move(request));
-  SIMULATED_WAIT(false, STUN_TOTAL_TIMEOUT, fake_clock);
+  // TODO(bugs.webrtc.org/467323015): Replace when RunLoop handles fake clocks.
+  (void)WaitUntil([&] { return false; },
+                  {.timeout = STUN_TOTAL_TIMEOUT, .clock = &fake_clock});
 
   EXPECT_FALSE(manager_.CheckResponse(res.get()));
   EXPECT_TRUE(response_ == nullptr);

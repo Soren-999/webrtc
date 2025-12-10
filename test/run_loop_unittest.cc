@@ -18,6 +18,7 @@
 #include "test/gtest.h"
 
 namespace webrtc {
+namespace {
 
 TEST(RunLoopTest, TaskQueueOnThread) {
   test::RunLoop loop;
@@ -97,4 +98,5 @@ TEST(RunLoopTest, RunForQuitsEarlyAndCancelsQuitCalls) {
             TimeDelta::Millis(99));
 }
 
+}  // namespace
 }  // namespace webrtc

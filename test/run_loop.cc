@@ -9,6 +9,7 @@
  */
 #include "test/run_loop.h"
 
+#include "absl/base/nullability.h"
 #include "absl/functional/any_invocable.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
@@ -22,7 +23,8 @@
 namespace webrtc {
 namespace test {
 
-RunLoop::RunLoop() : weak_factory_(this) {
+RunLoop::RunLoop(SocketServer* absl_nullable ss)
+    : socket_server_(ss), weak_factory_(this) {
   worker_thread_.WrapCurrent();
 }
 
@@ -40,6 +42,9 @@ TaskQueueBase* RunLoop::task_queue() {
 }
 
 void RunLoop::Run() {
+  // TODO(bugs.webrtc.org/467323015): Replace when RunLoop handles fake clocks.
+  RTC_CHECK(GetClockForTesting() == nullptr)
+      << "RunLoop::Run will halt if there is a fake clock";
   worker_thread_.ProcessMessages(WorkerThread::kForever);
 }
 
@@ -77,7 +82,9 @@ void RunLoop::Flush() {
   worker_thread_.ProcessMessages(cms);
 }
 
-RunLoop::FakeSocketServer::FakeSocketServer() = default;
+RunLoop::FakeSocketServer::FakeSocketServer(SocketServer* absl_nullable ss)
+    : ss_(ss) {}
+
 RunLoop::FakeSocketServer::~FakeSocketServer() = default;
 
 void RunLoop::FakeSocketServer::FailNextWait() {
@@ -90,16 +97,26 @@ bool RunLoop::FakeSocketServer::Wait(TimeDelta max_wait_duration,
     fail_next_wait_ = false;
     return false;
   }
-  return true;
+  return ss_ ? ss_->Wait(max_wait_duration, process_io) : true;
 }
 
-void RunLoop::FakeSocketServer::WakeUp() {}
+void RunLoop::FakeSocketServer::WakeUp() {
+  if (ss_) {
+    ss_->WakeUp();
+  }
+}
+
+void RunLoop::FakeSocketServer::SetMessageQueue(Thread* queue) {
+  if (ss_) {
+    ss_->SetMessageQueue(queue);
+  }
+}
 
 Socket* RunLoop::FakeSocketServer::CreateSocket(int family, int type) {
-  return nullptr;
+  return ss_ ? ss_->CreateSocket(family, type) : nullptr;
 }
 
-RunLoop::WorkerThread::WorkerThread(SocketServer* ss)
+RunLoop::WorkerThread::WorkerThread(FakeSocketServer* ss)
     : Thread(ss), tq_setter_(this) {}
 
 }  // namespace test

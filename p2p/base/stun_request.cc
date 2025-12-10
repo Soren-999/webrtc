@@ -108,8 +108,10 @@ void StunRequestManager::Clear() {
 bool StunRequestManager::CheckResponse(StunMessage* msg) {
   RTC_DCHECK_RUN_ON(thread_);
   RequestMap::iterator iter = requests_.find(msg->transaction_id());
-  if (iter == requests_.end())
+  if (iter == requests_.end()) {
+    RTC_LOG(LS_WARNING) << "No response found.";
     return false;
+  }
 
   StunRequest* request = iter->second.get();
 

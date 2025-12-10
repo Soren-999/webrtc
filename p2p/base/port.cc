@@ -76,7 +76,7 @@ PacketInfoProtocolType ConvertProtocolTypeToPacketInfoProtocolType(
 
 // The delay before we begin checking if this port is useless. We set
 // it to a little higher than a total STUN timeout.
-const int kPortTimeoutDelay = STUN_TOTAL_TIMEOUT + 5000;
+const int kPortTimeoutDelay = STUN_TOTAL_TIMEOUT.ms() + 5000;
 
 }  // namespace
 

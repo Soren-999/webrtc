@@ -2157,6 +2157,7 @@ if (rtc_include_tests) {
         "../test:fileutils",
         "../test:test_main",
         "../test:test_support",
+        "../test:wait_until",
         "containers:flat_map",
         "containers:unittests",
         "memory:unittests",

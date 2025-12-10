@@ -12,6 +12,7 @@
 
 #include <utility>
 
+#include "absl/base/nullability.h"
 #include "absl/functional/any_invocable.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/pending_task_safety_flag.h"
@@ -31,7 +32,7 @@ namespace test {
 // without the complexity of managing real threads.
 class RunLoop {
  public:
-  RunLoop();
+  explicit RunLoop(SocketServer* absl_nullable ss = nullptr);
   ~RunLoop();
 
   // Returns a pointer to the task queue implementation managed by this RunLoop.
@@ -63,7 +64,7 @@ class RunLoop {
  private:
   class FakeSocketServer : public SocketServer {
    public:
-    FakeSocketServer();
+    FakeSocketServer(SocketServer* absl_nullable ss);
     ~FakeSocketServer();
 
     void FailNextWait();
@@ -71,16 +72,18 @@ class RunLoop {
    private:
     bool Wait(webrtc::TimeDelta max_wait_duration, bool process_io) override;
     void WakeUp() override;
+    void SetMessageQueue(Thread* queue) override;
 
     Socket* CreateSocket(int family, int type) override;
 
    private:
     bool fail_next_wait_ = false;
+    SocketServer* absl_nullable ss_;
   };
 
   class WorkerThread : public Thread {
    public:
-    explicit WorkerThread(SocketServer* ss);
+    explicit WorkerThread(FakeSocketServer* ss);
 
    private:
     CurrentTaskQueueSetter tq_setter_;

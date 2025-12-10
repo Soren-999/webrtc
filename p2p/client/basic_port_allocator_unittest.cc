@@ -77,62 +77,50 @@ using ::webrtc::SocketAddress;
     return;                                    \
   }
 
-static const SocketAddress kAnyAddr("0.0.0.0", 0);
-static const SocketAddress kClientAddr("11.11.11.11", 0);
-static const SocketAddress kClientAddr2("22.22.22.22", 0);
-static const SocketAddress kLoopbackAddr("127.0.0.1", 0);
-static const SocketAddress kPrivateAddr("192.168.1.11", 0);
-static const SocketAddress kPrivateAddr2("192.168.1.12", 0);
-static const SocketAddress kClientIPv6Addr("2401:fa00:4:1000:be30:5bff:fee5:c3",
-                                           0);
-static const SocketAddress kClientIPv6Addr2(
-    "2401:fa00:4:2000:be30:5bff:fee5:c3",
-    0);
-static const SocketAddress kClientIPv6Addr3(
-    "2401:fa00:4:3000:be30:5bff:fee5:c3",
-    0);
-static const SocketAddress kClientIPv6Addr4(
-    "2401:fa00:4:4000:be30:5bff:fee5:c3",
-    0);
-static const SocketAddress kClientIPv6Addr5(
-    "2401:fa00:4:5000:be30:5bff:fee5:c3",
-    0);
-static const SocketAddress kNatUdpAddr("77.77.77.77",
-                                       webrtc::NAT_SERVER_UDP_PORT);
-static const SocketAddress kNatTcpAddr("77.77.77.77",
-                                       webrtc::NAT_SERVER_TCP_PORT);
-static const SocketAddress kRemoteClientAddr("22.22.22.22", 0);
-static const SocketAddress kStunAddr("99.99.99.1", webrtc::STUN_SERVER_PORT);
-static const SocketAddress kTurnUdpIntAddr("99.99.99.4", 3478);
-static const SocketAddress kTurnUdpIntIPv6Addr(
-    "2402:fb00:4:1000:be30:5bff:fee5:c3",
-    3479);
-static const SocketAddress kTurnTcpIntAddr("99.99.99.5", 3478);
-static const SocketAddress kTurnTcpIntIPv6Addr(
-    "2402:fb00:4:2000:be30:5bff:fee5:c3",
-    3479);
-static const SocketAddress kTurnUdpExtAddr("99.99.99.6", 0);
+namespace webrtc {
+namespace {
+
+const SocketAddress kAnyAddr("0.0.0.0", 0);
+const SocketAddress kClientAddr("11.11.11.11", 0);
+const SocketAddress kClientAddr2("22.22.22.22", 0);
+const SocketAddress kLoopbackAddr("127.0.0.1", 0);
+const SocketAddress kPrivateAddr("192.168.1.11", 0);
+const SocketAddress kPrivateAddr2("192.168.1.12", 0);
+const SocketAddress kClientIPv6Addr("2401:fa00:4:1000:be30:5bff:fee5:c3", 0);
+const SocketAddress kClientIPv6Addr2("2401:fa00:4:2000:be30:5bff:fee5:c3", 0);
+const SocketAddress kClientIPv6Addr3("2401:fa00:4:3000:be30:5bff:fee5:c3", 0);
+const SocketAddress kClientIPv6Addr4("2401:fa00:4:4000:be30:5bff:fee5:c3", 0);
+const SocketAddress kClientIPv6Addr5("2401:fa00:4:5000:be30:5bff:fee5:c3", 0);
+const SocketAddress kNatUdpAddr("77.77.77.77", webrtc::NAT_SERVER_UDP_PORT);
+const SocketAddress kNatTcpAddr("77.77.77.77", webrtc::NAT_SERVER_TCP_PORT);
+const SocketAddress kRemoteClientAddr("22.22.22.22", 0);
+const SocketAddress kStunAddr("99.99.99.1", webrtc::STUN_SERVER_PORT);
+const SocketAddress kTurnUdpIntAddr("99.99.99.4", 3478);
+const SocketAddress kTurnUdpIntIPv6Addr("2402:fb00:4:1000:be30:5bff:fee5:c3",
+                                        3479);
+const SocketAddress kTurnTcpIntAddr("99.99.99.5", 3478);
+const SocketAddress kTurnTcpIntIPv6Addr("2402:fb00:4:2000:be30:5bff:fee5:c3",
+                                        3479);
+const SocketAddress kTurnUdpExtAddr("99.99.99.6", 0);
 
 // Minimum and maximum port for port range tests.
-static const int kMinPort = 10000;
-static const int kMaxPort = 10099;
+constexpr int kMinPort = 10000;
+constexpr int kMaxPort = 10099;
 
 // Based on ICE_UFRAG_LENGTH
-static const char kIceUfrag0[] = "UF00";
+constexpr char kIceUfrag0[] = "UF00";
 // Based on ICE_PWD_LENGTH
-static const char kIcePwd0[] = "TESTICEPWD00000000000000";
+constexpr char kIcePwd0[] = "TESTICEPWD00000000000000";
 
-static const char kContentName[] = "test content";
+constexpr char kContentName[] = "test content";
 
-static const int kDefaultAllocationTimeout = 3000;
-static const char kTurnUsername[] = "test";
-static const char kTurnPassword[] = "test";
+constexpr TimeDelta kDefaultAllocationTimeout = TimeDelta::Seconds(3);
+constexpr char kTurnUsername[] = "test";
+constexpr char kTurnPassword[] = "test";
 
 // STUN timeout (with all retries) is webrtc::STUN_TOTAL_TIMEOUT.
 // Add some margin of error for slow bots.
-static const int kStunTimeoutMs = webrtc::STUN_TOTAL_TIMEOUT;
-
-namespace {
+constexpr TimeDelta kStunTimeout = STUN_TOTAL_TIMEOUT;
 
 void CheckStunKeepaliveIntervalOfAllReadyPorts(
     const webrtc::PortAllocatorSession* allocator_session,
@@ -148,10 +136,6 @@ void CheckStunKeepaliveIntervalOfAllReadyPorts(
     }
   }
 }
-
-}  // namespace
-
-namespace webrtc {
 
 class BasicPortAllocatorTestBase : public ::testing::Test {
  public:
@@ -556,8 +540,7 @@ class BasicPortAllocatorTest : public FakeClockBase,
     session_->StartGettingPorts();
     EXPECT_THAT(
         WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                  {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                   .clock = &fake_clock}),
+                  {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
         IsRtcOk());
 
     uint32_t total_candidates = 0;
@@ -617,8 +600,7 @@ class BasicPortAllocatorTest : public FakeClockBase,
     session_->StartGettingPorts();
     EXPECT_THAT(
         WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                  {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                   .clock = &fake_clock}),
+                  {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
         IsRtcOk());
     // Three ports (one IPv4 STUN, one IPv6 STUN and one TURN) will be ready.
     EXPECT_EQ(3U, session_->ReadyPorts().size());
@@ -662,8 +644,7 @@ class BasicPortAllocatorTest : public FakeClockBase,
     session_->StartGettingPorts();
     EXPECT_THAT(
         WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                  {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                   .clock = &fake_clock}),
+                  {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
         IsRtcOk());
     // Only 2 ports (one STUN and one TURN) are actually being used.
     EXPECT_EQ(2U, session_->ReadyPorts().size());
@@ -722,8 +703,7 @@ class BasicPortAllocatorTest : public FakeClockBase,
     session_->StartGettingPorts();
     EXPECT_THAT(
         WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                  {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                   .clock = &fake_clock}),
+                  {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
         IsRtcOk());
     // 10 ports (4 STUN and 1 TURN ports on each interface) will be ready to
     // use.
@@ -805,8 +785,7 @@ TEST_F(BasicPortAllocatorTest, TestIgnoreOnlyLoopbackNetworkByDefault) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(4U, candidates_.size());
   for (const Candidate& candidate : candidates_) {
@@ -829,8 +808,7 @@ TEST_F(BasicPortAllocatorTest, TestIgnoreNetworksAccordingToIgnoreMask) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(1U, candidates_.size());
   EXPECT_EQ(0x12345602U, candidates_[0].address().ip());
@@ -852,8 +830,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Should only get one Wi-Fi candidate.
   EXPECT_EQ(1U, candidates_.size());
@@ -880,8 +857,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Should only get two candidates, none of which is cell.
   EXPECT_EQ(2U, candidates_.size());
@@ -912,8 +888,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Should only get one Wi-Fi candidate.
   EXPECT_EQ(1U, candidates_.size());
@@ -935,8 +910,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Make sure we got the cell candidate.
   EXPECT_EQ(1U, candidates_.size());
@@ -961,8 +935,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Make sure we got both wifi and cell candidates.
   EXPECT_EQ(2U, candidates_.size());
@@ -992,8 +965,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Make sure we got only wifi candidates.
   EXPECT_EQ(2U, candidates_.size());
@@ -1017,8 +989,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // The VPN tap0 network should be filtered out as a costly network, and we
   // should have a UDP port and a STUN port from the Ethernet eth0.
@@ -1045,8 +1016,7 @@ TEST_F(BasicPortAllocatorTest, MaxIpv6NetworksLimitEnforced) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(2U, candidates_.size());
   // Ensure the expected two interfaces (eth0 and eth1) were used.
@@ -1075,8 +1045,7 @@ TEST_F(BasicPortAllocatorTest, MaxIpv6NetworksLimitDoesNotImpactIpv4Networks) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   // Ensure that only one IPv6 interface was used, but both IPv4 interfaces
@@ -1099,8 +1068,7 @@ TEST_F(BasicPortAllocatorTest, TestLoopbackNetworkInterface) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(1U, candidates_.size());
 }
@@ -1112,8 +1080,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsWithMinimumStepDelay) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_EQ(3U, ports_.size());
@@ -1135,8 +1102,7 @@ TEST_F(BasicPortAllocatorTest, TestSameNetworkDownAndUpWhenSessionNotStopped) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_EQ(3U, ports_.size());
@@ -1150,7 +1116,7 @@ TEST_F(BasicPortAllocatorTest, TestSameNetworkDownAndUpWhenSessionNotStopped) {
   fss_->set_tcp_sockets_enabled(false);
   fss_->set_udp_sockets_enabled(false);
   RemoveInterface(kClientAddr);
-  SIMULATED_WAIT(false, 1000, fake_clock);
+  fake_clock.AdvanceTime(TimeDelta::Seconds(1));
   EXPECT_EQ(0U, candidates_.size());
   ports_.clear();
   candidate_allocation_done_ = false;
@@ -1162,8 +1128,7 @@ TEST_F(BasicPortAllocatorTest, TestSameNetworkDownAndUpWhenSessionNotStopped) {
   AddInterface(kClientAddr, if_name);
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_EQ(3U, ports_.size());
@@ -1179,8 +1144,7 @@ TEST_F(BasicPortAllocatorTest, TestSameNetworkDownAndUpWhenSessionStopped) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_EQ(3U, ports_.size());
@@ -1191,14 +1155,14 @@ TEST_F(BasicPortAllocatorTest, TestSameNetworkDownAndUpWhenSessionStopped) {
   RemoveInterface(kClientAddr);
   // Wait one (simulated) second and then verify no new candidates have
   // appeared.
-  SIMULATED_WAIT(false, 1000, fake_clock);
+  fake_clock.AdvanceTime(TimeDelta::Seconds(1));
   EXPECT_EQ(0U, candidates_.size());
   EXPECT_EQ(0U, ports_.size());
 
   // When the same interfaces are added again, new candidates/ports should not
   // be generated because the session has stopped.
   AddInterface(kClientAddr, if_name);
-  SIMULATED_WAIT(false, 1000, fake_clock);
+  fake_clock.AdvanceTime(TimeDelta::Seconds(1));
   EXPECT_EQ(0U, candidates_.size());
   EXPECT_EQ(0U, ports_.size());
 }
@@ -1220,8 +1184,7 @@ TEST_F(BasicPortAllocatorTest, CandidatesRegatheredAfterBindingFails) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Make sure we actually prevented candidates from being gathered (other than
   // a single TCP active candidate, since that doesn't require creating a
@@ -1238,8 +1201,7 @@ TEST_F(BasicPortAllocatorTest, CandidatesRegatheredAfterBindingFails) {
   AddInterface(kClientAddr, if_name);
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Should get UDP and TCP candidate.
   ASSERT_EQ(2U, candidates_.size());
@@ -1284,8 +1246,7 @@ TEST_F(BasicPortAllocatorTest, TestSetupVideoRtpPortsWithNormalSendBuffers) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   // If we Stop gathering now, we shouldn't get a second "done" callback.
@@ -1303,15 +1264,13 @@ TEST_F(BasicPortAllocatorTest, TestStopGetAllPorts) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(2U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(2U, ports_.size());
   session_->StopGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
 }
 
@@ -1330,8 +1289,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsPortRange) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_EQ(3U, ports_.size());
@@ -1360,8 +1318,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsNoAdapters) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(4U, ports_.size());
   EXPECT_EQ(1,
@@ -1506,8 +1463,7 @@ TEST_F(BasicPortAllocatorTest, TestDisableUdpTurn) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
 
   // Expect to see 2 ports and 2 candidates - TURN/TCP and TCP ports, TCP and
@@ -1545,8 +1501,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsNoUdpSockets) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(1U, candidates_.size());
   EXPECT_EQ(1U, ports_.size());
@@ -1565,8 +1520,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsNoUdpSocketsNoTcpListen) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(1U, candidates_.size());
   EXPECT_EQ(1U, ports_.size());
@@ -1596,8 +1550,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsNoUdpAllowed) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(2U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(2U, ports_.size());
   EXPECT_TRUE(
@@ -1607,8 +1560,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsNoUdpAllowed) {
   // We wait at least for a full STUN timeout, which
   // STUN_TOTAL_TIMEOUT seconds.
   EXPECT_THAT(WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(STUN_TOTAL_TIMEOUT),
-                         .clock = &fake_clock}),
+                        {.timeout = STUN_TOTAL_TIMEOUT, .clock = &fake_clock}),
               IsRtcOk());
   // No additional (STUN) candidates.
   EXPECT_EQ(2U, candidates_.size());
@@ -1625,8 +1577,7 @@ TEST_F(BasicPortAllocatorTest, TestCandidatePriorityOfMultipleInterfaces) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   ASSERT_EQ(2U, candidates_.size());
   EXPECT_EQ(2U, ports_.size());
@@ -1641,8 +1592,7 @@ TEST_F(BasicPortAllocatorTest, TestGetAllPortsRestarts) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_EQ(3U, ports_.size());
@@ -1663,8 +1613,7 @@ TEST_F(BasicPortAllocatorTest, TestSessionUsesOwnCandidateFilter) {
   // TestGetAllPorts* tests).
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_EQ(3U, ports_.size());
@@ -1684,8 +1633,7 @@ TEST_F(BasicPortAllocatorTest, TestCandidateFilterWithRelayOnly) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(HasCandidate(candidates_, IceCandidateType::kRelay, "udp",
                            SocketAddress(kTurnUdpExtAddr.ipaddr(), 0)));
@@ -1705,8 +1653,7 @@ TEST_F(BasicPortAllocatorTest, TestCandidateFilterWithHostOnly) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(2U, candidates_.size());  // Host UDP/TCP candidates only.
   EXPECT_EQ(2U, ports_.size());       // UDP/TCP ports only.
@@ -1726,8 +1673,7 @@ TEST_F(BasicPortAllocatorTest, TestCandidateFilterWithReflexiveOnly) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Host is behind NAT, no private address will be exposed. Hence only UDP
   // port with STUN candidate will be sent outside.
@@ -1747,8 +1693,7 @@ TEST_F(BasicPortAllocatorTest, TestCandidateFilterWithReflexiveOnlyAndNoNAT) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Host has a public address, both UDP and TCP candidates will be exposed.
   EXPECT_EQ(2U, candidates_.size());  // Local UDP + TCP candidate.
@@ -1765,8 +1710,7 @@ TEST_F(BasicPortAllocatorTest, TestEnableSharedUfrag) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_TRUE(
@@ -1794,16 +1738,14 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithoutNat) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(2U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(2U, ports_.size());
   EXPECT_TRUE(
       HasCandidate(candidates_, IceCandidateType::kHost, "udp", kClientAddr));
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
 }
 
@@ -1820,8 +1762,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithNat) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(3U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   ASSERT_EQ(2U, ports_.size());
   EXPECT_TRUE(
@@ -1830,8 +1771,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithNat) {
                            SocketAddress(kNatUdpAddr.ipaddr(), 0)));
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
 }
@@ -1855,8 +1795,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithoutNatUsingTurn) {
 
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   ASSERT_EQ(3U, candidates_.size());
   ASSERT_EQ(3U, ports_.size());
@@ -1994,10 +1933,9 @@ TEST_F(BasicPortAllocatorTestWithRealClock,
   ASSERT_TRUE(CreateSession(ICE_CANDIDATE_COMPONENT_RTP));
   session_->StartGettingPorts();
 
-  EXPECT_THAT(
-      WaitUntil([&] { return ports_.size(); }, Eq(2U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout)}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return ports_.size(); }, Eq(2U),
+                        {.timeout = kDefaultAllocationTimeout}),
+              IsRtcOk());
 }
 
 // Test that when PORTALLOCATOR_ENABLE_SHARED_SOCKET is enabled only one port
@@ -2018,8 +1956,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithNatUsingTurn) {
 
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   ASSERT_EQ(2U, ports_.size());
@@ -2031,8 +1968,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithNatUsingTurn) {
                            SocketAddress(kTurnUdpExtAddr.ipaddr(), 0)));
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Local port will be created first and then TURN port.
   // TODO(deadbeef): This isn't something the BasicPortAllocator API contract
@@ -2064,8 +2000,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithNatUsingTurnAsStun) {
 
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   EXPECT_TRUE(
@@ -2103,8 +2038,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithNatUsingTurnTcpOnly) {
 
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(2U, candidates_.size());
   ASSERT_EQ(2U, ports_.size());
@@ -2134,8 +2068,7 @@ TEST_F(BasicPortAllocatorTest, TestNonSharedSocketWithNatUsingTurnAsStun) {
 
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3U, candidates_.size());
   ASSERT_EQ(3U, ports_.size());
@@ -2177,8 +2110,7 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketWithNatUsingTurnAndStun) {
 
   ASSERT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(3U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(
       HasCandidate(candidates_, IceCandidateType::kHost, "udp", kClientAddr));
@@ -2207,16 +2139,14 @@ TEST_F(BasicPortAllocatorTest, TestSharedSocketNoUdpAllowed) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return ports_.size(); }, Eq(1U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(1U, candidates_.size());
   EXPECT_TRUE(
       HasCandidate(candidates_, IceCandidateType::kHost, "udp", kClientAddr));
   // STUN timeout is 9.5sec. We need to wait to get candidate done signal.
   EXPECT_THAT(WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kStunTimeoutMs),
-                         .clock = &fake_clock}),
+                        {.timeout = kStunTimeout, .clock = &fake_clock}),
               IsRtcOk());
   EXPECT_EQ(1U, candidates_.size());
 }
@@ -2239,8 +2169,7 @@ TEST_F(BasicPortAllocatorTest, TestNetworkPermissionBlocked) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return ports_.size(); }, Eq(1U),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(1U, candidates_.size());
   EXPECT_TRUE(
@@ -2260,8 +2189,7 @@ TEST_F(BasicPortAllocatorTest, TestEnableIPv6Addresses) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(4U, ports_.size());
   EXPECT_EQ(4U, candidates_.size());
@@ -2296,7 +2224,7 @@ TEST_F(BasicPortAllocatorTest, TestStopGettingPorts) {
   ports_.clear();
   candidate_allocation_done_ = false;
   network_manager_.AddInterface(kClientAddr2);
-  SIMULATED_WAIT(false, 1000, fake_clock);
+  fake_clock.AdvanceTime(TimeDelta::Seconds(1));
   EXPECT_EQ(0U, candidates_.size());
   EXPECT_EQ(0U, ports_.size());
 }
@@ -2328,8 +2256,7 @@ TEST_F(BasicPortAllocatorTest, TestClearGettingPorts) {
   EXPECT_EQ(2U, ports_.size());
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
 }
 
@@ -2345,8 +2272,7 @@ TEST_F(BasicPortAllocatorTest, TestTransportInformationUpdated) {
   EXPECT_THAT(
       WaitUntil([&] { return peeked_session->CandidatesAllocationDone(); },
                 IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   // Expect that when TakePooledSession is called,
   // UpdateTransportInformationInternal will be called and the
@@ -2385,8 +2311,7 @@ TEST_F(BasicPortAllocatorTest, TestSetCandidateFilterAfterCandidatesGathered) {
   EXPECT_THAT(
       WaitUntil([&] { return peeked_session->CandidatesAllocationDone(); },
                 IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   size_t initial_candidates_size = peeked_session->ReadyCandidates().size();
   size_t initial_ports_size = peeked_session->ReadyPorts().size();
@@ -2436,8 +2361,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.empty());
   EXPECT_TRUE(ports_.empty());
@@ -2446,8 +2370,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->SetCandidateFilter(CF_RELAY);
   ASSERT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(1u),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.back().is_relay());
   EXPECT_EQ(1u, ports_.size());
@@ -2456,8 +2379,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->SetCandidateFilter(CF_RELAY | CF_REFLEXIVE);
   ASSERT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(2u),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.back().is_stun());
   EXPECT_EQ(2u, ports_.size());
@@ -2466,8 +2388,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->SetCandidateFilter(CF_ALL);
   ASSERT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(3u),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.back().is_local());
   EXPECT_EQ(2u, ports_.size());
@@ -2498,8 +2419,7 @@ TEST_F(
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.empty());
   EXPECT_TRUE(ports_.empty());
@@ -2508,8 +2428,7 @@ TEST_F(
   session_->SetCandidateFilter(CF_RELAY);
   EXPECT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(1u),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.back().is_relay());
   EXPECT_EQ(1u, ports_.size());
@@ -2518,8 +2437,7 @@ TEST_F(
   session_->SetCandidateFilter(CF_REFLEXIVE);
   EXPECT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(2u),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.back().is_stun());
   EXPECT_EQ(2u, ports_.size());
@@ -2528,8 +2446,7 @@ TEST_F(
   session_->SetCandidateFilter(CF_HOST);
   EXPECT_THAT(
       WaitUntil([&] { return candidates_.size(); }, Eq(3u),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_TRUE(candidates_.back().is_local());
   // We use a shared socket and UDPPort handles the srflx candidate.
@@ -2555,8 +2472,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   auto test_invariants = [this]() {
     EXPECT_TRUE(candidates_.empty());
@@ -2568,15 +2484,15 @@ TEST_F(BasicPortAllocatorTest,
   session_->StopGettingPorts();
 
   session_->SetCandidateFilter(CF_RELAY);
-  SIMULATED_WAIT(false, kDefaultAllocationTimeout, fake_clock);
+  fake_clock.AdvanceTime(kDefaultAllocationTimeout);
   test_invariants();
 
   session_->SetCandidateFilter(CF_RELAY | CF_REFLEXIVE);
-  SIMULATED_WAIT(false, kDefaultAllocationTimeout, fake_clock);
+  fake_clock.AdvanceTime(kDefaultAllocationTimeout);
   test_invariants();
 
   session_->SetCandidateFilter(CF_ALL);
-  SIMULATED_WAIT(false, kDefaultAllocationTimeout, fake_clock);
+  fake_clock.AdvanceTime(kDefaultAllocationTimeout);
   test_invariants();
 }
 
@@ -2592,8 +2508,7 @@ TEST_F(BasicPortAllocatorTest, SetStunKeepaliveIntervalForPorts) {
   EXPECT_THAT(
       WaitUntil([&] { return pooled_session->CandidatesAllocationDone(); },
                 IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   CheckStunKeepaliveIntervalOfAllReadyPorts(pooled_session,
                                             expected_stun_keepalive_interval);
@@ -2611,8 +2526,7 @@ TEST_F(BasicPortAllocatorTest,
   EXPECT_THAT(
       WaitUntil([&] { return pooled_session->CandidatesAllocationDone(); },
                 IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   const int expected_stun_keepalive_interval = 321;
   allocator_->SetConfiguration(allocator_->stun_servers(),
@@ -2636,8 +2550,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   CheckStunKeepaliveIntervalOfAllReadyPorts(session_.get(),
                                             expected_stun_keepalive_interval);
@@ -2657,8 +2570,7 @@ TEST_F(BasicPortAllocatorTest,
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   CheckStunKeepaliveIntervalOfAllReadyPorts(session_.get(),
                                             expected_stun_keepalive_interval);
@@ -2683,8 +2595,7 @@ TEST_F(BasicPortAllocatorTest, HostCandidateAddressIsReplacedByHostname) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(5u, candidates_.size());
   int num_host_udp_candidates = 0;
@@ -2764,8 +2675,7 @@ TEST_F(BasicPortAllocatorTest, AssignsUniqueLocalPreferencetoRelayCandidates) {
   session_->StartGettingPorts();
   ASSERT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
   EXPECT_EQ(3u, candidates_.size());
   EXPECT_GT((candidates_[0].priority() >> 8) & 0xFFFF,
@@ -2915,8 +2825,7 @@ TEST_F(BasicPortAllocatorTest, Select2DifferentIntefaces) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
 
   EXPECT_EQ(2U, candidates_.size());
@@ -2945,8 +2854,7 @@ TEST_F(BasicPortAllocatorTest, Select3DifferentIntefaces) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
 
   EXPECT_EQ(3U, candidates_.size());
@@ -2977,8 +2885,7 @@ TEST_F(BasicPortAllocatorTest, Select4DifferentIntefaces) {
   session_->StartGettingPorts();
   EXPECT_THAT(
       WaitUntil([&] { return candidate_allocation_done_; }, IsTrue(),
-                {.timeout = TimeDelta::Millis(kDefaultAllocationTimeout),
-                 .clock = &fake_clock}),
+                {.timeout = kDefaultAllocationTimeout, .clock = &fake_clock}),
       IsRtcOk());
 
   EXPECT_EQ(4U, candidates_.size());
@@ -2993,4 +2900,5 @@ TEST_F(BasicPortAllocatorTest, Select4DifferentIntefaces) {
                            kClientIPv6Addr5));
 }
 
+}  // namespace
 }  // namespace webrtc

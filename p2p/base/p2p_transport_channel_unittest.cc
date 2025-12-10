@@ -1483,7 +1483,7 @@ TEST_F(P2PTransportChannelTest,
   ep2_ch1()->MaybeStartGathering();
 
   AddAddress(1, kAlternateAddrs[1]);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  clock.AdvanceTime(kDefaultTimeout);
   // ep2 has not enabled continual gathering.
   EXPECT_EQ(0, GetEndpoint(1)->GetIceRegatheringCountForReason(
                    IceRegatheringReason::NETWORK_CHANGE));
@@ -1512,8 +1512,8 @@ TEST_F(P2PTransportChannelTest,
 
   fw()->AddRule(false, FP_ANY, FD_ANY, kPublicAddrs[0]);
   // Timeout value such that all connections are deleted.
-  const int kNetworkFailureTimeout = 35000;
-  SIMULATED_WAIT(false, kNetworkFailureTimeout, clock);
+  constexpr TimeDelta kNetworkFailureTimeout = TimeDelta::Seconds(35);
+  clock.AdvanceTime(kNetworkFailureTimeout);
   EXPECT_LE(1, GetEndpoint(0)->GetIceRegatheringCountForReason(
                    IceRegatheringReason::NETWORK_FAILURE));
   EXPECT_EQ(0, GetEndpoint(1)->GetIceRegatheringCountForReason(
@@ -1797,7 +1797,7 @@ TEST_F(P2PTransportChannelTest, IncomingOnlyBlocked) {
   ep1_ch1()->set_incoming_only(true);
 
   // Pump for 1 second and verify that the channels are not connected.
-  SIMULATED_WAIT(false, kShortTimeout.ms(), clock);
+  clock.AdvanceTime(kShortTimeout);
 
   EXPECT_FALSE(ep1_ch1()->receiving());
   EXPECT_FALSE(ep1_ch1()->writable());
@@ -1915,7 +1915,7 @@ TEST_F(P2PTransportChannelTest, TestTcpConnectionTcptypeSet) {
 
   EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
                         {.timeout = kMediumTimeout, .clock = &clock}));
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  clock.AdvanceTime(kDefaultTimeout);
 
   EXPECT_EQ(RemoteCandidate(ep1_ch1())->tcptype(), "passive");
   EXPECT_EQ(LocalCandidate(ep1_ch1())->tcptype(), "active");
@@ -2902,7 +2902,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
   EXPECT_TRUE(WaitUntil([&] { return !selected_connection1->receiving(); },
                         {.timeout = kMediumTimeout, .clock = &clock}));
   // After a short while, the link recovers itself.
-  SIMULATED_WAIT(false, 10, clock);
+  clock.AdvanceTime(TimeDelta::Millis(10));
   fw()->ClearRules();
 
   // We should remain on the public address on both sides and no connection
@@ -2960,7 +2960,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
   EXPECT_TRUE(WaitUntil([&] { return !selected_connection1->receiving(); },
                         {.timeout = kMediumTimeout, .clock = &clock}));
   // The link recovers after a short while.
-  SIMULATED_WAIT(false, 10, clock);
+  clock.AdvanceTime(TimeDelta::Millis(10));
   fw()->ClearRules();
 
   // We should not switch to the alternate addr on both sides because of the
@@ -4617,7 +4617,7 @@ TEST_F(P2PTransportChannelPingTest,
   // conn2 receives data; it becomes selected.
   // Advance the clock by 1ms so that the last data receiving timestamp of
   // conn2 is larger.
-  SIMULATED_WAIT(false, 1, clock);
+  clock.AdvanceTime(TimeDelta::Millis(1));
 
   conn2->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
       "XYZ", 3, env.clock().TimeInMicroseconds()));
@@ -4632,7 +4632,7 @@ TEST_F(P2PTransportChannelPingTest,
 
   // conn2 received data more recently; it is selected now because it
   // received data more recently.
-  SIMULATED_WAIT(false, 1, clock);
+  clock.AdvanceTime(TimeDelta::Millis(1));
   // Need to become writable again because it was pruned.
   conn2->ReceivedPingResponse(kLowRtt, "id");
   conn2->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
@@ -4641,7 +4641,7 @@ TEST_F(P2PTransportChannelPingTest,
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 10, clock);
+  clock.AdvanceTime(TimeDelta::Millis(10));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
@@ -4666,7 +4666,7 @@ TEST_F(P2PTransportChannelPingTest,
 
   // conn1 received data; it is the selected connection.
   // Advance the clock to have a non-zero last-data-receiving time.
-  SIMULATED_WAIT(false, 1, clock);
+  clock.AdvanceTime(TimeDelta::Millis(1));
 
   conn1->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
       "XYZ", 3, env.clock().TimeInMicroseconds()));
@@ -4684,7 +4684,7 @@ TEST_F(P2PTransportChannelPingTest,
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 10, clock);
+  clock.AdvanceTime(TimeDelta::Millis(10));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
@@ -4733,7 +4733,7 @@ TEST_F(P2PTransportChannelPingTest,
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 100, clock);
+  clock.AdvanceTime(TimeDelta::Millis(100));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
@@ -4863,7 +4863,7 @@ TEST_F(P2PTransportChannelPingTest,
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 10, clock);
+  clock.AdvanceTime(TimeDelta::Millis(10));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
@@ -4968,7 +4968,7 @@ TEST_F(P2PTransportChannelPingTest, TestDontPruneHighPriorityConnections) {
   // Even if conn1 is writable, nominated, receiving data, it should not prune
   // conn2.
   NominateConnection(conn1);
-  SIMULATED_WAIT(false, 1, clock);
+  clock.AdvanceTime(TimeDelta::Millis(1));
   conn1->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
       "XYZ", 3, env.clock().TimeInMicroseconds()));
   SIMULATED_WAIT(conn2->pruned(), 100, clock);
@@ -6339,7 +6339,7 @@ TEST_F(P2PTransportChannelTest,
   // Loosen the candidate filter at ep1.
   ep1->allocator_->SetCandidateFilter(CF_ALL);
   // Wait for a period for any potential surfacing of new candidates.
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  clock.AdvanceTime(kDefaultTimeout);
   EXPECT_TRUE(ep1_ch1()->selected_connection()->local_candidate().is_relay());
 
   // Loosen the candidate filter at ep2.
@@ -6414,15 +6414,15 @@ TEST_F(P2PTransportChannelTest,
 
   // Set a more restrictive candidate filter at ep1.
   ep1->allocator_->SetCandidateFilter(CF_HOST | CF_REFLEXIVE);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  clock.AdvanceTime(kDefaultTimeout);
   test_invariants();
 
   ep1->allocator_->SetCandidateFilter(CF_HOST);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  clock.AdvanceTime(kDefaultTimeout);
   test_invariants();
 
   ep1->allocator_->SetCandidateFilter(CF_NONE);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  clock.AdvanceTime(kDefaultTimeout);
   test_invariants();
   DestroyChannels();
 }
@@ -6491,12 +6491,16 @@ TEST_F(P2PTransportChannelTest, SurfaceRequiresCoordination) {
 
   // Wait until the callee discards it's candidates
   // since they don't manage to connect.
-  SIMULATED_WAIT(false, 300000, clock);
+  // TODO(bugs.webrtc.org/467323015): Replace when RunLoop handles fake clocks.
+  (void)WaitUntil([&] { return false; },
+                  {.timeout = TimeDelta::Millis(300000), .clock = &clock});
 
   // And then loosen caller candidate filter.
   ep1->allocator_->SetCandidateFilter(CF_ALL);
 
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  // TODO(bugs.webrtc.org/467323015): Replace when RunLoop handles fake clocks.
+  (void)WaitUntil([&] { return false; },
+                  {.timeout = kDefaultTimeout, .clock = &clock});
 
   // No p2p connection will be made, it will remain on relay.
   EXPECT_TRUE(ep1_ch1()->selected_connection() != nullptr &&
