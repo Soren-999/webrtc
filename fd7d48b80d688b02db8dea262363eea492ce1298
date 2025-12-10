@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab706698_9274fa41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T06:35:40Z",
+      "side": 1,
+      "message": "Please follow the instructions at https://webrtc.org/support/contributing?hl\u003den about contributing code - you need to sign the CLA (electronically) and add yourself to the AUTHORS list.\n\nAlso add a Bug: line - either a bug number in the webrtc tracker with a \"webrtc:\" prefix, or \"Bug: None\".\n\nIf you know of a way to demonstrate that this change has an affect, add a test.",
+      "revId": "fd7d48b80d688b02db8dea262363eea492ce1298",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
