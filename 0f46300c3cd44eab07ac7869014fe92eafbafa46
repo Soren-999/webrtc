@@ -22,6 +22,30 @@
       },
       "revId": "0f46300c3cd44eab07ac7869014fe92eafbafa46",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23402d1_fbf7507a",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-10T08:08:44Z",
+      "side": 1,
+      "message": "Less crude!\n\ntest_main should go into the template of rtc_test. It is in every rtc_test and there is no way gn_check_autofix can detect this (gemini could but when trying to link... why bother a GPU with a deterministic problem). Will try in a separate CL.",
+      "parentUuid": "6f07b0b8_a31532a7",
+      "range": {
+        "startLine": 302,
+        "startChar": 21,
+        "endLine": 302,
+        "endChar": 49
+      },
+      "revId": "0f46300c3cd44eab07ac7869014fe92eafbafa46",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
