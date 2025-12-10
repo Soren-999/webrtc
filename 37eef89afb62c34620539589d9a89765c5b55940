@@ -16,6 +16,41 @@
       "message": "I think I fixed everything,\n@hta wdyt ?",
       "revId": "37eef89afb62c34620539589d9a89765c5b55940",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffd3149_2ffd1e71",
+        "filename": "rtc_base/network_monitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T11:39:28Z",
+      "side": 1,
+      "message": "Please specify what network - 3G/4G/5G/6G or \"it depends\".",
+      "fixSuggestions": [
+        {
+          "fixId": "b6c0d94c_24dc390e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/network_monitor.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "// Network slice is a property of a network, primarily used in 5G and beyond.\n// It allows for the creation of multiple logical networks on a shared physical\n// infrastructure, each optimized for specific use cases. This is not about\n// whether the network is 3G/4G/5G/6G, but rather a feature available within\n// some of those network generations (e.g., 5G).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "37eef89afb62c34620539589d9a89765c5b55940",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
