@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d44c064_8d853f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T13:46:42Z",
+      "side": 1,
+      "message": "Only nits now, but I still don\u0027t have a good answer to the \"why\".",
+      "revId": "6bc478d3293f39aeaa0e59632bf9ecfb585f0857",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9739025_34ac30ff",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T13:46:42Z",
+      "side": 1,
+      "message": "You don\u0027t even have to do that - it will reset when it goes out of scope (at \"return\").",
+      "fixSuggestions": [
+        {
+          "fixId": "1f9c54a8_309b3766",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6bc478d3293f39aeaa0e59632bf9ecfb585f0857",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619aa4f5_aff55a62",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T13:46:42Z",
+      "side": 1,
+      "message": "You can actually just say \"if kProtoNames.contains(proto) { return std::string(kProtoNames.at(proto)) } else { return \"\" }\nBut if you like iterators, you can use them, of course.",
+      "fixSuggestions": [
+        {
+          "fixId": "8cb3620e_f7156b9e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 97,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "  if (kProtoNames.contains(proto)) {\n    return kProtoNames.at(proto).data();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6bc478d3293f39aeaa0e59632bf9ecfb585f0857",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef80b3fb_2a02b11d",
+        "filename": "p2p/base/port.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T13:46:42Z",
+      "side": 1,
+      "message": "Trailing spaces are evil.",
+      "fixSuggestions": [
+        {
+          "fixId": "91d7c236_7e0b6111",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port.cc",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "      return pair.first;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6bc478d3293f39aeaa0e59632bf9ecfb585f0857",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

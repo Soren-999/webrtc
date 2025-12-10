@@ -330,6 +330,24 @@
       "parentUuid": "0588b744_41d5842d",
       "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d71775f_e10b13f6",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T13:46:42Z",
+      "side": 1,
+      "message": "What I was thinking was that if you don\u0027t want shared socket to occur here, you should do \"else if (server_address_.proto \u003d\u003d PROTO_DTLS) { RTC_DCHECK(!SharedSocket);\" like in the other branches.",
+      "parentUuid": "7f52ac82_ff5742cd",
+      "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
