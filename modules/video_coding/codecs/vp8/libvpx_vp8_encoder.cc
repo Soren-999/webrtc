@@ -1243,12 +1243,20 @@ int LibvpxVp8Encoder::GetEncodedPartitions(const VideoFrame& input_image,
                                            bool retransmission_allowed) {
   int stream_idx = static_cast<int>(encoders_.size()) - 1;
   int result = WEBRTC_VIDEO_CODEC_OK;
+  int num_streams_to_process = 0;
+  for (bool send_stream : send_stream_) {
+    if (send_stream) {
+      ++num_streams_to_process;
+    }
+  }
+
   for (size_t encoder_idx = 0; encoder_idx < encoders_.size();
        ++encoder_idx, --stream_idx) {
     vpx_codec_iter_t iter = nullptr;
-    encoded_images_[encoder_idx].set_size(0);
-    encoded_images_[encoder_idx].set_psnr(std::nullopt);
-    encoded_images_[encoder_idx]._frameType = VideoFrameType::kVideoFrameDelta;
+    EncodedImage& encoded_image = encoded_images_[encoder_idx];
+    encoded_image.set_size(0);
+    encoded_image.set_psnr(std::nullopt);
+    encoded_image._frameType = VideoFrameType::kVideoFrameDelta;
     CodecSpecificInfo codec_specific;
     const vpx_codec_cx_pkt_t* pkt = nullptr;
 
@@ -1276,7 +1284,7 @@ int LibvpxVp8Encoder::GetEncodedPartitions(const VideoFrame& input_image,
         }
         case VPX_CODEC_PSNR_PKT:
           // PSNR index: 0: total, 1: Y, 2: U, 3: V
-          encoded_images_[encoder_idx].set_psnr(
+          encoded_image.set_psnr(
               EncodedImage::Psnr({.y = pkt->data.psnr.psnr[1],
                                   .u = pkt->data.psnr.psnr[2],
                                   .v = pkt->data.psnr.psnr[3]}));
@@ -1289,70 +1297,75 @@ int LibvpxVp8Encoder::GetEncodedPartitions(const VideoFrame& input_image,
           (pkt->data.frame.flags & VPX_FRAME_IS_FRAGMENT) == 0) {
         // check if encoded frame is a key frame
         if (pkt->data.frame.flags & VPX_FRAME_IS_KEY) {
-          encoded_images_[encoder_idx]._frameType =
-              VideoFrameType::kVideoFrameKey;
+          encoded_image._frameType = VideoFrameType::kVideoFrameKey;
         }
-        encoded_images_[encoder_idx].SetEncodedData(buffer);
-        encoded_images_[encoder_idx].set_size(encoded_pos);
-        encoded_images_[encoder_idx].SetSimulcastIndex(stream_idx);
+        encoded_image.SetEncodedData(buffer);
+        encoded_image.set_size(encoded_pos);
+        encoded_image.SetSimulcastIndex(stream_idx);
         PopulateCodecSpecific(&codec_specific, *pkt, stream_idx, encoder_idx,
                               input_image.rtp_timestamp());
         if (codec_specific.codecSpecific.VP8.temporalIdx != kNoTemporalIdx) {
-          encoded_images_[encoder_idx].SetTemporalIndex(
+          encoded_image.SetTemporalIndex(
               codec_specific.codecSpecific.VP8.temporalIdx);
         }
         break;
       }
     }
-    encoded_images_[encoder_idx].SetRtpTimestamp(input_image.rtp_timestamp());
-    encoded_images_[encoder_idx].SetPresentationTimestamp(
+    encoded_image.SetRtpTimestamp(input_image.rtp_timestamp());
+    encoded_image.SetPresentationTimestamp(
         input_image.presentation_timestamp());
-    encoded_images_[encoder_idx].SetColorSpace(input_image.color_space());
-    encoded_images_[encoder_idx].SetRetransmissionAllowed(
-        retransmission_allowed);
+    encoded_image.SetColorSpace(input_image.color_space());
+    encoded_image.SetRetransmissionAllowed(retransmission_allowed);
 
     if (send_stream_[stream_idx]) {
-      if (encoded_images_[encoder_idx].size() > 0) {
+      encoded_image.set_end_of_temporal_unit(--num_streams_to_process == 0);
+      if (encoded_image.size() > 0) {
         TRACE_COUNTER_ID1("webrtc", "EncodedFrameSize", encoder_idx,
-                          encoded_images_[encoder_idx].size());
-        encoded_images_[encoder_idx]._encodedHeight =
+                          encoded_image.size());
+        encoded_image._encodedHeight =
             codec_.simulcastStream[stream_idx].height;
-        encoded_images_[encoder_idx]._encodedWidth =
-            codec_.simulcastStream[stream_idx].width;
+        encoded_image._encodedWidth = codec_.simulcastStream[stream_idx].width;
         int qp_128 = -1;
         libvpx_->codec_control(&encoders_[encoder_idx], VP8E_GET_LAST_QUANTIZER,
                                &qp_128);
-        encoded_images_[encoder_idx].qp_ = qp_128;
+        encoded_image.qp_ = qp_128;
         last_encoder_output_time_[stream_idx] =
             Timestamp::Micros(input_image.timestamp_us());
 
-        encoded_images_[encoder_idx].set_corruption_detection_filter_settings(
+        encoded_image.set_corruption_detection_filter_settings(
             corruption_detection_settings_generator_->OnFrame(
-                encoded_images_[encoder_idx].FrameType() ==
-                    VideoFrameType::kVideoFrameKey,
+                encoded_image.FrameType() == VideoFrameType::kVideoFrameKey,
                 qp_128));
 
-        encoded_complete_callback_->OnEncodedImage(encoded_images_[encoder_idx],
+        encoded_complete_callback_->OnEncodedImage(encoded_image,
                                                    &codec_specific);
         const size_t steady_state_size = SteadyStateSize(
             stream_idx, codec_specific.codecSpecific.VP8.temporalIdx);
         if (qp_128 > kVp8SteadyStateQpThreshold ||
-            encoded_images_[encoder_idx].size() > steady_state_size) {
+            encoded_image.size() > steady_state_size) {
           num_steady_state_frames_ = 0;
         } else {
           ++num_steady_state_frames_;
         }
-      } else if (!frame_buffer_controller_->SupportsEncoderFrameDropping(
-                     stream_idx)) {
-        result = WEBRTC_VIDEO_CODEC_TARGET_BITRATE_OVERSHOOT;
-        if (encoded_images_[encoder_idx].size() == 0) {
-          // Dropped frame that will be re-encoded.
-          frame_buffer_controller_->OnFrameDropped(stream_idx,
-                                                   input_image.rtp_timestamp());
+      } else {
+        encoded_complete_callback_->OnFrameDropped(
+            encoded_image.RtpTimestamp(),
+            encoded_image.SimulcastIndex().value_or(stream_idx),
+            *encoded_image.is_end_of_temporal_unit());
+        RTC_LOG(LS_WARNING) << "Frame drop on layer " << stream_idx;
+        if (!frame_buffer_controller_->SupportsEncoderFrameDropping(
+                stream_idx)) {
+          result = WEBRTC_VIDEO_CODEC_TARGET_BITRATE_OVERSHOOT;
+          if (encoded_image.size() == 0) {
+            // Dropped frame that will be re-encoded.
+            frame_buffer_controller_->OnFrameDropped(
+                stream_idx, input_image.rtp_timestamp());
+          }
         }
       }
     }
   }
+  RTC_DCHECK_EQ(num_streams_to_process, 0);
   return result;
 }
 

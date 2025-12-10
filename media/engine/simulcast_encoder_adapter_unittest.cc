@@ -517,6 +517,12 @@ class TestSimulcastEncoderAdapterFake : public ::testing::Test,
     return Result(Result::OK, encoded_image.RtpTimestamp());
   }
 
+  void OnFrameDropped(uint32_t rtp_timestamp,
+                      int spatial_id,
+                      bool is_end_of_temporal_unit) override {
+    // TODO: Implement
+  }
+
   bool GetLastEncodedImageInfo(std::optional<int>* out_width,
                                std::optional<int>* out_height,
                                std::optional<int>* out_simulcast_index) {

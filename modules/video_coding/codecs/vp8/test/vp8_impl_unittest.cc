@@ -948,6 +948,9 @@ TEST_P(TestVp8ImplWithMaxFrameDropTrial, EnforcesMaxFrameDropInterval) {
       last_callback_ = timestamp;
       return Result(Result::Error::OK);
     }
+    void OnFrameDropped(uint32_t rtp_timestamp,
+                        int spatial_id,
+                        bool is_end_of_temporal_unit) override {}
 
    private:
     std::vector<TimeDelta> callback_deltas_;

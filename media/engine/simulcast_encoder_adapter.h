@@ -15,6 +15,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <list>
 #include <memory>
 #include <optional>
@@ -119,10 +120,15 @@ class RTC_EXPORT SimulcastEncoderAdapter : public VideoEncoder {
     Result OnEncodedImage(
         const EncodedImage& encoded_image,
         const CodecSpecificInfo* codec_specific_info) override;
-    void OnDroppedFrame(DropReason reason) override;
+    void OnFrameDropped(uint32_t rtp_timestamp,
+                        int spatial_id,
+                        bool is_end_of_temporal_unit) override;
 
+    int Encode(const VideoFrame& frame,
+               const std::vector<VideoFrameType>* frame_types);
     VideoEncoder& encoder() { return encoder_context_->encoder(); }
     const VideoEncoder& encoder() const { return encoder_context_->encoder(); }
+
     int stream_idx() const { return stream_idx_; }
     uint16_t width() const { return width_; }
     uint16_t height() const { return height_; }
@@ -144,14 +150,22 @@ class RTC_EXPORT SimulcastEncoderAdapter : public VideoEncoder {
     bool ShouldDropFrame(Timestamp timestamp);
 
    private:
+    void MaybeCullOldTimestamps(uint32_t new_rtp_timestamp);
+
     SimulcastEncoderAdapter* const parent_;
     std::unique_ptr<EncoderContext> encoder_context_;
     std::unique_ptr<FramerateController> framerate_controller_;
+    std::deque<uint32_t> pending_rtp_timestamps_;
     const int stream_idx_;
     const uint16_t width_;
     const uint16_t height_;
     bool is_keyframe_needed_;
     bool is_paused_;
+  };
+
+  struct PendingFrame {
+    uint32_t rtp_timestamp;
+    size_t num_pending_results;
   };
 
   bool Initialized() const;
@@ -174,7 +188,11 @@ class RTC_EXPORT SimulcastEncoderAdapter : public VideoEncoder {
       const EncodedImage& encoded_image,
       const CodecSpecificInfo* codec_specific_info);
 
-  void OnDroppedFrame(size_t stream_idx);
+  void OnFrameDropped(uint32_t rtp_timestamp, int spatial_id);
+  // Decrements the number of pending callbacks for the given RTP timestamps.
+  // Returns true if this was the las pending callback for this timestamp,
+  // indicating it is the end of that temporal unit.
+  bool MaybeDecrementPendingFrames(uint32_t rtp_timestamp);
 
   void OverrideFromFieldTrial(VideoEncoder::EncoderInfo* info) const;
 
@@ -189,8 +207,16 @@ class RTC_EXPORT SimulcastEncoderAdapter : public VideoEncoder {
   std::vector<StreamContext> stream_contexts_;
   EncodedImageCallback* encoded_complete_callback_;
 
+  // A queue of pending frames for which we have not yet received a callback
+  // (either an encoded frame or frame drop notification), sorted by their
+  // RTP timestamp.
+  std::deque<PendingFrame> pending_frames_;
+
   // Used for checking the single-threaded access of the encoder interface.
-  RTC_NO_UNIQUE_ADDRESS SequenceChecker encoder_queue_;
+  RTC_NO_UNIQUE_ADDRESS SequenceChecker encoder_queue_checker_;
+
+  // Handle to the encoder queue, which this class is constructed on.
+  TaskQueueBase* const encoder_queue_;
 
   // Store previously created and released encoders , so they don't have to be
   // recreated. Remaining encoders are destroyed by the destructor.
