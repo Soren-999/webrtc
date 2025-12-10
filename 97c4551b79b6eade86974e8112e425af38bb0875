@@ -22,6 +22,30 @@
       },
       "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac06c7b_a2607c5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2025-12-10T14:40:16Z",
+      "side": 1,
+      "message": "Updated the commit message to clarify. The issue is that hardware decoders typically do not support Predictive High 4:4:4. If we negotiate Predictive High 4:4:4, it will default to the software decoder.",
+      "parentUuid": "20899d49_119521a7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
