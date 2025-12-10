@@ -561,14 +561,12 @@ scoped_refptr<PeerConnection> PeerConnection::Create(
   RTC_DCHECK(dependencies.async_dns_resolver_factory);
   RTC_DCHECK(dependencies.allocator);
 
-  bool is_unified_plan =
-      configuration.sdp_semantics == SdpSemantics::kUnifiedPlan;
   bool dtls_enabled = DtlsEnabled(configuration, options, dependencies);
 
   TRACE_EVENT0("webrtc", "PeerConnection::Create");
   return make_ref_counted<PeerConnection>(
-      configuration, env, context, options, is_unified_plan, std::move(call),
-      dependencies, stun_servers, turn_servers, dtls_enabled);
+      configuration, env, context, options, std::move(call), dependencies,
+      stun_servers, turn_servers, dtls_enabled);
 }
 
 PeerConnection::PeerConnection(
@@ -576,7 +574,6 @@ PeerConnection::PeerConnection(
     const Environment& env,
     scoped_refptr<ConnectionContext> context,
     const PeerConnectionFactoryInterface::Options& options,
-    bool is_unified_plan,
     std::unique_ptr<Call> call,
     PeerConnectionDependencies& dependencies,
     const ServerAddresses& stun_servers,
@@ -586,7 +583,6 @@ PeerConnection::PeerConnection(
       context_(context),
       options_(options),
       observer_(dependencies.observer),
-      is_unified_plan_(is_unified_plan),
       dtls_enabled_(dtls_enabled),
       configuration_(configuration),
       async_dns_resolver_factory_(
@@ -638,24 +634,11 @@ PeerConnection::PeerConnection(
       std::move(dependencies.video_bitrate_allocator_factory), context_.get(),
       codec_lookup_helper_.get());
   rtp_manager_ = std::make_unique<RtpTransmissionManager>(
-      env_, IsUnifiedPlan(), context_.get(), codec_lookup_helper_.get(),
+      env_, /*unified_plan=*/true, context_.get(), codec_lookup_helper_.get(),
       &usage_pattern_, observer_, legacy_stats_.get(), [this]() {
         RTC_DCHECK_RUN_ON(signaling_thread());
         sdp_handler_->UpdateNegotiationNeeded();
       });
-  // Add default audio/video transceivers for Plan B SDP.
-  if (!IsUnifiedPlan() && ConfiguredForMedia()) {
-    rtp_manager_->transceivers()->Add(
-        RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
-            signaling_thread(), make_ref_counted<RtpTransceiver>(
-                                    env_, MediaType::AUDIO, context_.get(),
-                                    codec_lookup_helper_.get())));
-    rtp_manager_->transceivers()->Add(
-        RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
-            signaling_thread(), make_ref_counted<RtpTransceiver>(
-                                    env_, MediaType::VIDEO, context_.get(),
-                                    codec_lookup_helper_.get())));
-  }
 
   const int delay_ms = configuration_.report_usage_pattern_delay_ms
                            ? *configuration_.report_usage_pattern_delay_ms
@@ -889,7 +872,7 @@ scoped_refptr<StreamCollectionInterface> PeerConnection::local_streams() {
   RTC_CHECK(!IsUnifiedPlan()) << "local_streams is not available with Unified "
                                  "Plan SdpSemantics. Please use GetSenders "
                                  "instead.";
-  return sdp_handler_->local_streams();
+  return nullptr;
 }
 
 scoped_refptr<StreamCollectionInterface> PeerConnection::remote_streams() {
@@ -897,19 +880,14 @@ scoped_refptr<StreamCollectionInterface> PeerConnection::remote_streams() {
   RTC_CHECK(!IsUnifiedPlan()) << "remote_streams is not available with Unified "
                                  "Plan SdpSemantics. Please use GetReceivers "
                                  "instead.";
-  return sdp_handler_->remote_streams();
+  return nullptr;
 }
 
 bool PeerConnection::AddStream(MediaStreamInterface* local_stream) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_CHECK(!IsUnifiedPlan()) << "AddStream is not available with Unified Plan "
                                  "SdpSemantics. Please use AddTrack instead.";
-  TRACE_EVENT0("webrtc", "PeerConnection::AddStream");
-  if (!ConfiguredForMedia()) {
-    RTC_LOG(LS_ERROR) << "AddStream: Not configured for media";
-    return false;
-  }
-  return sdp_handler_->AddStream(local_stream);
+  return false;
 }
 
 void PeerConnection::RemoveStream(MediaStreamInterface* local_stream) {
@@ -918,8 +896,6 @@ void PeerConnection::RemoveStream(MediaStreamInterface* local_stream) {
   RTC_CHECK(!IsUnifiedPlan()) << "RemoveStream is not available with Unified "
                                  "Plan SdpSemantics. Please use RemoveTrack "
                                  "instead.";
-  TRACE_EVENT0("webrtc", "PeerConnection::RemoveStream");
-  sdp_handler_->RemoveStream(local_stream);
 }
 
 RTCErrorOr<scoped_refptr<RtpSenderInterface>> PeerConnection::AddTrack(
@@ -985,34 +961,15 @@ RTCError PeerConnection::RemoveTrackOrError(
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_STATE,
                          "PeerConnection is closed.");
   }
-  if (IsUnifiedPlan()) {
-    auto transceiver = FindTransceiverBySender(sender);
-    if (!transceiver || !sender->track()) {
-      return RTCError::OK();
-    }
-    sender->SetTrack(nullptr);
-    if (transceiver->direction() == RtpTransceiverDirection::kSendRecv) {
-      transceiver->internal()->set_direction(
-          RtpTransceiverDirection::kRecvOnly);
-    } else if (transceiver->direction() == RtpTransceiverDirection::kSendOnly) {
-      transceiver->internal()->set_direction(
-          RtpTransceiverDirection::kInactive);
-    }
-  } else {
-    bool removed;
-    if (sender->media_type() == webrtc::MediaType::AUDIO) {
-      removed = rtp_manager()->GetAudioTransceiver()->internal()->RemoveSender(
-          sender.get());
-    } else {
-      RTC_DCHECK_EQ(webrtc::MediaType::VIDEO, sender->media_type());
-      removed = rtp_manager()->GetVideoTransceiver()->internal()->RemoveSender(
-          sender.get());
-    }
-    if (!removed) {
-      LOG_AND_RETURN_ERROR(
-          RTCErrorType::INVALID_PARAMETER,
-          "Couldn't find sender " + sender->id() + " to remove.");
-    }
+  auto transceiver = FindTransceiverBySender(sender);
+  if (!transceiver || !sender->track()) {
+    return RTCError::OK();
+  }
+  sender->SetTrack(nullptr);
+  if (transceiver->direction() == RtpTransceiverDirection::kSendRecv) {
+    transceiver->internal()->set_direction(RtpTransceiverDirection::kRecvOnly);
+  } else if (transceiver->direction() == RtpTransceiverDirection::kSendOnly) {
+    transceiver->internal()->set_direction(RtpTransceiverDirection::kInactive);
   }
   sdp_handler_->UpdateNegotiationNeeded();
   return RTCError::OK();
@@ -1035,15 +992,20 @@ PeerConnection::AddTransceiver(scoped_refptr<MediaStreamTrackInterface> track) {
 }
 
 RTCErrorOr<scoped_refptr<RtpTransceiverInterface>>
-PeerConnection::AddTransceiver(scoped_refptr<MediaStreamTrackInterface> track,
-                               const RtpTransceiverInit& init) {
+
+PeerConnection::AddTransceiver(
+
+    scoped_refptr<MediaStreamTrackInterface> track,
+
+    const RtpTransceiverInit& init) {
   RTC_DCHECK_RUN_ON(signaling_thread());
+
   if (!ConfiguredForMedia()) {
     LOG_AND_RETURN_ERROR(RTCErrorType::UNSUPPORTED_OPERATION,
+
                          "Not configured for media");
   }
-  RTC_CHECK(IsUnifiedPlan())
-      << "AddTransceiver is only available with Unified Plan SdpSemantics";
+
   if (!track) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER, "track is null");
   }
@@ -1072,8 +1034,6 @@ PeerConnection::AddTransceiver(webrtc::MediaType media_type,
     LOG_AND_RETURN_ERROR(RTCErrorType::UNSUPPORTED_OPERATION,
                          "Not configured for media");
   }
-  RTC_CHECK(IsUnifiedPlan())
-      << "AddTransceiver is only available with Unified Plan SdpSemantics";
   if (!(media_type == webrtc::MediaType::AUDIO ||
         media_type == webrtc::MediaType::VIDEO)) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
@@ -1223,46 +1183,7 @@ scoped_refptr<RtpSenderInterface> PeerConnection::CreateSender(
   RTC_CHECK(!IsUnifiedPlan()) << "CreateSender is not available with Unified "
                                  "Plan SdpSemantics. Please use AddTransceiver "
                                  "instead.";
-  TRACE_EVENT0("webrtc", "PeerConnection::CreateSender");
-  if (IsClosed()) {
-    return nullptr;
-  }
-
-  // Internally we need to have one stream with Plan B semantics, so we
-  // generate a random stream ID if not specified.
-  std::vector<std::string> stream_ids;
-  if (stream_id.empty()) {
-    stream_ids.push_back(CreateRandomUuid());
-    RTC_LOG(LS_INFO)
-        << "No stream_id specified for sender. Generated stream ID: "
-        << stream_ids[0];
-  } else {
-    stream_ids.push_back(stream_id);
-  }
-
-  // TODO(steveanton): Move construction of the RtpSenders to RtpTransceiver.
-  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> new_sender;
-  if (kind == MediaStreamTrackInterface::kAudioKind) {
-    auto audio_sender = AudioRtpSender::Create(
-        env_, worker_thread(), CreateRandomUuid(), legacy_stats_.get(),
-        rtp_manager(), rtp_manager()->voice_media_send_channel());
-    new_sender = RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
-        signaling_thread(), audio_sender);
-    rtp_manager()->GetAudioTransceiver()->internal()->AddSender(new_sender);
-  } else if (kind == MediaStreamTrackInterface::kVideoKind) {
-    auto video_sender = VideoRtpSender::Create(
-        env_, worker_thread(), CreateRandomUuid(), rtp_manager(),
-        rtp_manager()->video_media_send_channel());
-    new_sender = RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
-        signaling_thread(), video_sender);
-    rtp_manager()->GetVideoTransceiver()->internal()->AddSender(new_sender);
-  } else {
-    RTC_LOG(LS_ERROR) << "CreateSender called with invalid kind: " << kind;
-    return nullptr;
-  }
-  new_sender->internal()->set_stream_ids(stream_ids);
-
-  return new_sender;
+  return nullptr;
 }
 
 std::vector<scoped_refptr<RtpSenderInterface>> PeerConnection::GetSenders()
@@ -1292,8 +1213,6 @@ std::vector<scoped_refptr<RtpReceiverInterface>> PeerConnection::GetReceivers()
 std::vector<scoped_refptr<RtpTransceiverInterface>>
 PeerConnection::GetTransceivers() const {
   RTC_DCHECK_RUN_ON(signaling_thread());
-  RTC_CHECK(IsUnifiedPlan())
-      << "GetTransceivers is only supported with Unified Plan SdpSemantics.";
   std::vector<scoped_refptr<RtpTransceiverInterface>> all_transceivers;
   if (ConfiguredForMedia()) {
     for (const auto& transceiver : rtp_manager()->transceivers()->List()) {

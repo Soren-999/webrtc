@@ -307,13 +307,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   // Part of ApplyRemoteDescription steps specific to Unified Plan.
   void ApplyRemoteDescriptionUpdateTransceiverState(SdpType sdp_type);
 
-  // Part of ApplyRemoteDescription steps specific to plan b.
-  void PlanBUpdateSendersAndReceivers(
-      const ContentInfo* audio_content,
-      const AudioContentDescription* audio_desc,
-      const ContentInfo* video_content,
-      const VideoContentDescription* video_desc);
-
   // Implementation of the offer/answer exchange operations. These are chained
   // onto the `operations_chain_` when the public CreateOffer(), CreateAnswer(),
   // SetLocalDescription() and SetRemoteDescription() methods are invoked.
@@ -342,8 +335,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
       ContentSource source,
       const SessionDescription* description,
       const std::map<std::string, const ContentGroup*>& bundle_groups_by_mid);
-
-  bool IsUnifiedPlan() const;
 
   // Signals from MediaStreamObserver.
   void OnAudioTrackAdded(AudioTrackInterface* track,
@@ -444,10 +435,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   void GetOptionsForOffer(const PeerConnectionInterface::RTCOfferAnswerOptions&
                               offer_answer_options,
                           MediaSessionOptions* session_options);
-  void GetOptionsForPlanBOffer(
-      const PeerConnectionInterface::RTCOfferAnswerOptions&
-          offer_answer_options,
-      MediaSessionOptions* session_options) RTC_RUN_ON(signaling_thread());
   void GetOptionsForUnifiedPlanOffer(
       const PeerConnectionInterface::RTCOfferAnswerOptions&
           offer_answer_options,
@@ -458,10 +445,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   void GetOptionsForAnswer(const PeerConnectionInterface::RTCOfferAnswerOptions&
                                offer_answer_options,
                            MediaSessionOptions* session_options);
-  void GetOptionsForPlanBAnswer(
-      const PeerConnectionInterface::RTCOfferAnswerOptions&
-          offer_answer_options,
-      MediaSessionOptions* session_options) RTC_RUN_ON(signaling_thread());
   void GetOptionsForUnifiedPlanAnswer(
       const PeerConnectionInterface::RTCOfferAnswerOptions&
           offer_answer_options,
@@ -503,28 +486,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
       const std::vector<scoped_refptr<MediaStreamInterface>>& remote_streams,
       std::vector<scoped_refptr<MediaStreamInterface>>* removed_streams);
 
-  // Remove all local and remote senders of type `media_type`.
-  // Called when a media type is rejected (m-line set to port 0).
-  void RemoveSenders(webrtc::MediaType media_type);
-
-  // Loops through the vector of `streams` and finds added and removed
-  // StreamParams since last time this method was called.
-  // For each new or removed StreamParam, OnLocalSenderSeen or
-  // OnLocalSenderRemoved is invoked.
-  void UpdateLocalSenders(const std::vector<StreamParams>& streams,
-                          webrtc::MediaType media_type);
-
-  // Makes sure a MediaStreamTrack is created for each StreamParam in `streams`,
-  // and existing MediaStreamTracks are removed if there is no corresponding
-  // StreamParam. If `default_track_needed` is true, a default MediaStreamTrack
-  // is created if it doesn't exist; if false, it's removed if it exists.
-  // `media_type` is the type of the `streams` and can be either audio or video.
-  // If a new MediaStream is created it is added to `new_streams`.
-  void UpdateRemoteSendersList(const std::vector<StreamParams>& streams,
-                               bool default_track_needed,
-                               webrtc::MediaType media_type,
-                               StreamCollection* new_streams);
-
   // Enables media channels to allow sending of media.
   // This enables media to flow on all configured audio/video channels.
   void EnableSending();
@@ -538,14 +499,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   RTCError PushdownTransportDescription(ContentSource source, SdpType type);
   // Helper function to remove stopped transceivers.
   void RemoveStoppedTransceivers();
-  // Deletes the corresponding channel of contents that don't exist in `desc`.
-  // `desc` can be null. This means that all channels are deleted.
-  void RemoveUnusedChannels(const SessionDescription* desc);
-
-  // Finds remote MediaStreams without any tracks and removes them from
-  // `remote_streams_` and notifies the observer that the MediaStreams no longer
-  // exist.
-  void UpdateEndedRemoteMediaStreams();
 
   // Uses all remote candidates in the currently set remote_description().
   // If no remote description is currently set (nullptr), the return value will
@@ -569,11 +522,6 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   // Functions for dealing with transports.
   // Note that cricket code uses the term "channel" for what other code
   // refers to as "transport".
-
-  // Allocates media channels based on the `desc`. If `desc` doesn't have
-  // the BUNDLE option, this method will disable BUNDLE in PortAllocator.
-  // This method will also delete any existing media channels before creating.
-  RTCError CreateChannels(const SessionDescription& desc);
 
   // Generates MediaDescriptionOptions for the `session_opts` based on existing
   // local description or remote description.
