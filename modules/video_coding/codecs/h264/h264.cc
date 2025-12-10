@@ -116,8 +116,11 @@ std::vector<SdpVideoFormat> SupportedH264DecoderCodecs() {
 
   std::vector<SdpVideoFormat> supportedCodecs = SupportedH264Codecs();
 
-  // OpenH264 doesn't yet support High Predictive 4:4:4 encoding but it does
-  // support decoding.
+  // FFmpeg supports decoding H.264 up to High 4:4:4 Predictive profile.
+  supportedCodecs.push_back(
+      CreateH264Format(H264Profile::kProfileHigh, H264Level::kLevel3_1, "1"));
+  supportedCodecs.push_back(
+      CreateH264Format(H264Profile::kProfileHigh, H264Level::kLevel3_1, "0"));
   supportedCodecs.push_back(CreateH264Format(
       H264Profile::kProfilePredictiveHigh444, H264Level::kLevel3_1, "1"));
   supportedCodecs.push_back(CreateH264Format(
