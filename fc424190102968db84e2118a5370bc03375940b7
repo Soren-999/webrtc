@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c432936a_e4916750",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-10T07:34:26Z",
+      "side": 1,
+      "message": "crude but... does the job.",
+      "revId": "fc424190102968db84e2118a5370bc03375940b7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

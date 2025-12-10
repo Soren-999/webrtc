@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c8979c_71c7bf0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-10T07:34:26Z",
+      "side": 1,
+      "message": "hta: libjingle_peerconnection_api is on your list of targets to get rid of, right?",
+      "revId": "f8f0c475eb9432573798294f211d9e77aedd1146",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
