@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34f7316_3fa370c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-10T07:50:31Z",
+      "side": 1,
+      "message": "Merge conflict had to be manually resolved but ended up with no changes?!",
+      "revId": "491145d9a12edfd44b7c21ccbd6c9fd5dd46e434",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
