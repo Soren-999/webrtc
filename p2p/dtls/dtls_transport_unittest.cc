@@ -53,6 +53,7 @@
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
+#include "system_wrappers/include/metrics.h"
 #include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -1331,6 +1332,15 @@ TEST_F(DtlsTransportInternalImplTest, TestRetransmissionSchedule) {
     fake_clock_.AdvanceTime(TimeDelta::Millis(1));
     EXPECT_EQ(++expected_hellos, client1_.received_dtls_client_hellos());
   }
+}
+
+TEST_F(DtlsTransportInternalImplTest, DtlsConnectionTimeDeltaMetric) {
+  PrepareDtls(KT_DEFAULT);
+  EXPECT_METRIC_EQ(
+      metrics::NumSamples("WebRTC.PeerConnection.DtlsConnectionTimeDelta"), 0);
+  ASSERT_TRUE(Connect());
+  EXPECT_METRIC_EQ(
+      metrics::NumSamples("WebRTC.PeerConnection.DtlsConnectionTimeDelta"), 2);
 }
 
 // The following events can occur in many different orders:
