@@ -14,11 +14,10 @@
 #include <utility>
 
 #include "absl/base/nullability.h"
+#include "api/audio/audio_processing.h"
 #include "api/environment/environment.h"
 #include "api/peer_connection_interface.h"
 #include "api/scoped_refptr.h"
-#include "call/call.h"
-#include "call/call_config.h"
 #include "media/base/media_engine.h"
 #include "media/engine/webrtc_video_engine.h"
 #include "media/engine/webrtc_voice_engine.h"
@@ -33,10 +32,6 @@ class MediaFactoryImpl : public MediaFactory {
   MediaFactoryImpl(const MediaFactoryImpl&) = delete;
   MediaFactoryImpl& operator=(const MediaFactoryImpl&) = delete;
   ~MediaFactoryImpl() override = default;
-
-  std::unique_ptr<Call> CreateCall(CallConfig config) override {
-    return Call::Create(std::move(config));
-  }
 
   std::unique_ptr<MediaEngineInterface> CreateMediaEngine(
       const Environment& env,

@@ -14,8 +14,6 @@
 #include <memory>
 
 #include "api/environment/environment.h"
-#include "call/call.h"
-#include "call/call_config.h"
 #include "media/base/media_engine.h"
 
 namespace webrtc {
@@ -34,7 +32,6 @@ class MediaFactory {
  public:
   virtual ~MediaFactory() = default;
 
-  virtual std::unique_ptr<Call> CreateCall(CallConfig config) = 0;
   virtual std::unique_ptr<MediaEngineInterface> CreateMediaEngine(
       const Environment& env,
       PeerConnectionFactoryDependencies& dependencies) = 0;

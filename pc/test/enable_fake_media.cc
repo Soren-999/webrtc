@@ -16,8 +16,6 @@
 #include "absl/base/nullability.h"
 #include "api/environment/environment.h"
 #include "api/peer_connection_interface.h"
-#include "call/call.h"
-#include "call/call_config.h"
 #include "media/base/fake_media_engine.h"
 #include "media/base/media_engine.h"
 #include "pc/media_factory.h"
@@ -33,10 +31,6 @@ void EnableFakeMedia(
     explicit FakeMediaFactory(
         absl_nonnull std::unique_ptr<FakeMediaEngine> fake)
         : fake_(std::move(fake)) {}
-
-    std::unique_ptr<Call> CreateCall(CallConfig config) override {
-      return Call::Create(std::move(config));
-    }
 
     std::unique_ptr<MediaEngineInterface> CreateMediaEngine(
         const Environment& /*env*/,
