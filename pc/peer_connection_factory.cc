@@ -53,6 +53,7 @@
 #include "pc/media_stream_track_proxy.h"
 #include "pc/peer_connection.h"
 #include "pc/peer_connection_proxy.h"
+#include "pc/plan_b/peer_connection.h"
 #include "pc/rtp_parameters_conversion.h"
 #include "pc/video_track.h"
 #include "rtc_base/checks.h"
@@ -303,9 +304,17 @@ PeerConnectionFactory::CreatePeerConnectionOrError(
         return CreateCall_w(env, std::move(configuration));
       });
 
-  auto pc = PeerConnection::Create(env, context_, options_, std::move(call),
-                                   configuration, dependencies, stun_servers,
-                                   turn_servers);
+  scoped_refptr<PeerConnectionInternal> pc;
+  if (configuration.sdp_semantics == SdpSemantics::kUnifiedPlan) {
+    pc = PeerConnection::Create(env, context_, options_, std::move(call),
+                                configuration, dependencies, stun_servers,
+                                turn_servers);
+  } else {
+    pc = PlanBPeerConnection::Create(env, context_, options_, std::move(call),
+                                     configuration, dependencies, stun_servers,
+                                     turn_servers);
+  }
+
   // We configure the proxy with a pointer to the network thread for methods
   // that need to be invoked there rather than on the signaling thread.
   // Internally, the proxy object has a member variable named `worker_thread_`
