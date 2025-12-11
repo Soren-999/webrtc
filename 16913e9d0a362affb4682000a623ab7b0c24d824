@@ -22,6 +22,30 @@
       },
       "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbbe7b4_4cf175d0",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-11T09:13:46Z",
+      "side": 1,
+      "message": "Fundamentally, the functionality would still have to be in the encoder wrappers - since there can be a lot of fan-out under the hood. A higher layer can\u0027t reliably reason about which layers are being encoded or dropped (and in which order) for a variety of reasons. Just removing the `spatial_id` field doesn\u0027t solve that problem. Also not a fan of having to do at least two callbacks per frame.",
+      "parentUuid": "80c17f40_8f84e42b",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
