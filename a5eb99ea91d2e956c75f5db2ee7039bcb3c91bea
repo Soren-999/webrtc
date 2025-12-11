@@ -159,6 +159,24 @@
       "parentUuid": "579d1e83_e5c221a2",
       "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5238cdc0_47fe4f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-11T08:14:37Z",
+      "side": 1,
+      "message": "Thank you Fengdeng. I assume the latency improvement is mostly the metrics representing ground truth better now?\n\nJakob, WDYT?",
+      "parentUuid": "958add0f_e57afd02",
+      "revId": "a5eb99ea91d2e956c75f5db2ee7039bcb3c91bea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
