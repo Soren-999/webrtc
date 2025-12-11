@@ -32,6 +32,7 @@ rtc_library("enable_media") {
     "../media:rtc_audio_video",
     "../pc:media_factory",
     "../rtc_base/system:rtc_export",
+    "audio:audio_processing",
     "environment",
     "//third_party/abseil-cpp/absl/base:nullability",
   ]
