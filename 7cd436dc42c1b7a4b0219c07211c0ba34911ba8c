@@ -16,6 +16,23 @@
       "message": "Let me know if anything adjustments to this patch is needed to get it approved. I think it\u0027s a reasonable bug fix solution. Although I am curious about your awesome thoughts :)",
       "revId": "7cd436dc42c1b7a4b0219c07211c0ba34911ba8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0423e0e2_73801ba3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-11T15:00:23Z",
+      "side": 1,
+      "message": "Don\u0027t know this area, but fix seems like the right thing.\nI assume there\u0027s no reasonable way to have a test that covers it?",
+      "revId": "7cd436dc42c1b7a4b0219c07211c0ba34911ba8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
