@@ -16,6 +16,58 @@
       "message": "Getting things out of the way of the Plan B split.",
       "revId": "b2001d1d9ae6b8f6c5c2132a5bf4763726e86c38",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb364ba_d23f2a1d",
+        "filename": "pc/sdp_payload_type_suggester.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-11T22:21:14Z",
+      "side": 1,
+      "message": "nit: could simplify this by first doing the call to at() once and then `return local ? recorder.local_payload_types() : recorder.remote_payload_types();`",
+      "fixSuggestions": [
+        {
+          "fixId": "01d3368b_af8a3236",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_payload_type_suggester.cc",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "  BundleTypeRecorder\u0026 recorder \u003d recorder_by_mid_.at(transport_mapped_name);\n  return local ? recorder.local_payload_types() : recorder.remote_payload_types();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b2001d1d9ae6b8f6c5c2132a5bf4763726e86c38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9bf529_4fc4568b",
+        "filename": "pc/sdp_payload_type_suggester.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-11T22:21:14Z",
+      "side": 1,
+      "message": "perhaps this should be changed to a flat_map at some point?",
+      "revId": "b2001d1d9ae6b8f6c5c2132a5bf4763726e86c38",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
