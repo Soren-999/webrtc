@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a179658f_b8826265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-11T09:34:25Z",
+      "side": 1,
+      "message": "This is the halfway point - before we start to delete code. More reviewable?",
+      "revId": "f47f02275cd80a89862cf935ce3424e7acaf1f94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
