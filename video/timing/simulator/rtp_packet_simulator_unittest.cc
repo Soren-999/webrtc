@@ -38,10 +38,11 @@ TEST(RtpPacketSimulatorTest, SimulatesArrivalTimeFromEnvironmentClock) {
       /*timestamp=*/Timestamp::Millis(123456789), RTPHeader(),
       /*header_length=*/kBaseRtpHeaderSize,
       /*total_length=*/kBaseRtpHeaderSize);
-  RtpPacketReceived rtp_packet =
+  RtpPacketSimulator::SimulatedPacket simulated_packet =
       simulator.SimulateRtpPacketReceived(logged_packet);
 
-  EXPECT_EQ(rtp_packet.arrival_time(), Timestamp::Seconds(10000));
+  EXPECT_EQ(simulated_packet.rtp_packet.arrival_time(),
+            Timestamp::Seconds(10000));
 }
 
 TEST(RtpPacketSimulatorTest, SimulatesRtpHeader) {
@@ -60,9 +61,10 @@ TEST(RtpPacketSimulatorTest, SimulatesRtpHeader) {
       /*timestamp=*/Timestamp::Millis(123456789), logged_rtp_header,
       /*header_length=*/kBaseRtpHeaderSize,
       /*total_length=*/kBaseRtpHeaderSize);
-  RtpPacketReceived rtp_packet =
+  RtpPacketSimulator::SimulatedPacket simulated_packet =
       simulator.SimulateRtpPacketReceived(logged_packet);
 
+  const RtpPacketReceived& rtp_packet = simulated_packet.rtp_packet;
   EXPECT_TRUE(rtp_packet.Marker());
   EXPECT_THAT(rtp_packet.PayloadType(), Eq(98));
   EXPECT_THAT(rtp_packet.SequenceNumber(), Eq(123));
@@ -88,9 +90,10 @@ TEST(RtpPacketSimulatorTest, SimulatesBasicRtpHeaderExtensions) {
       /*timestamp=*/Timestamp::Millis(123456789), logged_rtp_header,
       /*header_length=*/kBaseRtpHeaderSize,
       /*total_length=*/kBaseRtpHeaderSize);
-  RtpPacketReceived rtp_packet =
+  RtpPacketSimulator::SimulatedPacket simulated_packet =
       simulator.SimulateRtpPacketReceived(logged_packet);
 
+  const RtpPacketReceived& rtp_packet = simulated_packet.rtp_packet;
   EXPECT_THAT(rtp_packet.GetExtension<TransportSequenceNumber>(), Eq(99));
   EXPECT_THAT(rtp_packet.GetExtension<TransmissionOffset>(), Eq(887766));
   EXPECT_THAT(rtp_packet.GetExtension<AbsoluteSendTime>(), Eq(11223344));
@@ -110,9 +113,10 @@ TEST(RtpPacketSimulatorTest, SimulatesSizes) {
       /*timestamp=*/Timestamp::Millis(123456789), logged_header,
       /*header_length=*/kBaseRtpHeaderSize,
       /*total_length=*/1200);
-  RtpPacketReceived rtp_packet =
+  RtpPacketSimulator::SimulatedPacket simulated_packet =
       simulator.SimulateRtpPacketReceived(logged_packet);
 
+  const RtpPacketReceived& rtp_packet = simulated_packet.rtp_packet;
   EXPECT_THAT(rtp_packet.size(), Eq(1200));
   EXPECT_THAT(rtp_packet.payload_size(), Eq(1088));
   EXPECT_THAT(rtp_packet.padding_size(), Eq(100));
