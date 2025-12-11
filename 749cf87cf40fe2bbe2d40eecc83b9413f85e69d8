@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f19465_6f5ef708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-11T15:47:22Z",
+      "side": 1,
+      "message": "Extra headscratcher:\nthe drive-by re-order of the platform-specific include did *not* cause `git cl format` or the presubmit to enforce include order?!",
+      "revId": "749cf87cf40fe2bbe2d40eecc83b9413f85e69d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
