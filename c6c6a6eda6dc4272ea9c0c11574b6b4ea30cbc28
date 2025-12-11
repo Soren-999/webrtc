@@ -348,6 +348,24 @@
       "parentUuid": "7f52ac82_ff5742cd",
       "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be578057_0a7c1dd0",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-11T03:17:46Z",
+      "side": 1,
+      "message": "I did not get it..Do I need to add RTC_DCHECK(!SharedSocket); inside else if {\n}\nI don\u0027t want to execute remaining code if SharedSocket TRUE..it will return from line 486",
+      "parentUuid": "0d71775f_e10b13f6",
+      "revId": "c6c6a6eda6dc4272ea9c0c11574b6b4ea30cbc28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
