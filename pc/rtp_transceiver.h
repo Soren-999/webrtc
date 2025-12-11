@@ -160,7 +160,7 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // ClearChannel() must be used before calling SetChannel() again.
   void SetChannel(
       std::unique_ptr<ChannelInterface> channel,
-      absl::AnyInvocable<RtpTransportInternal*(const std::string&) &&>
+      absl::AnyInvocable<RtpTransportInternal*(absl::string_view) &&>
           transport_lookup);
 
   // Clear the association between the transceiver and the channel.

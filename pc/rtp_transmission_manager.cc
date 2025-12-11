@@ -740,7 +740,7 @@ RtpTransmissionManager::FindSenderForTrack(
 }
 
 scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
-RtpTransmissionManager::FindSenderById(const std::string& sender_id) const {
+RtpTransmissionManager::FindSenderById(absl::string_view sender_id) const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   for (const auto& transceiver : transceivers_.List()) {
     for (auto sender : transceiver->internal()->senders()) {

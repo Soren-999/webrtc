@@ -292,7 +292,7 @@ RTCError RtpTransceiver::CreateChannel(
 
 void RtpTransceiver::SetChannel(
     std::unique_ptr<ChannelInterface> channel,
-    absl::AnyInvocable<RtpTransportInternal*(const std::string&) &&>
+    absl::AnyInvocable<RtpTransportInternal*(absl::string_view) &&>
         transport_lookup) {
   RTC_DCHECK_RUN_ON(thread_);
   RTC_DCHECK(channel);
@@ -893,7 +893,7 @@ RtpTransceiver::GetOfferedAndImplementedHeaderExtensions(
 // and https://w3c.github.io/webrtc-extensions/#rtcrtptransceiver-interface
 // Since BUNDLE is offered by default, MID is mandatory and can not be turned
 // off via this API.
-bool IsMandatoryHeaderExtension(const std::string& uri) {
+bool IsMandatoryHeaderExtension(absl::string_view uri) {
   return uri == RtpExtension::kMidUri;
 }
 

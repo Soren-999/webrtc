@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
@@ -50,8 +51,8 @@ namespace webrtc {
 // an RTPSender, used for things like looking it up by SSRC.
 struct RtpSenderInfo {
   RtpSenderInfo() : first_ssrc(0) {}
-  RtpSenderInfo(const std::string& stream_id,
-                const std::string& sender_id,
+  RtpSenderInfo(absl::string_view stream_id,
+                absl::string_view sender_id,
                 uint32_t ssrc)
       : stream_id(stream_id), sender_id(sender_id), first_ssrc(ssrc) {}
   bool operator==(const RtpSenderInfo& other) {
@@ -171,7 +172,7 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   // streams in the local SessionDescription can be mapped to a MediaStreamTrack
   // in a MediaStream in `local_streams_`
   void OnLocalSenderAdded(const RtpSenderInfo& sender_info,
-                          webrtc::MediaType media_type);
+                          MediaType media_type);
 
   // Triggered when a local sender has been removed from a local session
   // description.
@@ -179,11 +180,10 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   // has been removed from the local SessionDescription and the stream can be
   // mapped to a MediaStreamTrack in a MediaStream in `local_streams_`.
   void OnLocalSenderRemoved(const RtpSenderInfo& sender_info,
-                            webrtc::MediaType media_type);
+                            MediaType media_type);
 
-  std::vector<RtpSenderInfo>* GetRemoteSenderInfos(
-      webrtc::MediaType media_type);
-  std::vector<RtpSenderInfo>* GetLocalSenderInfos(webrtc::MediaType media_type);
+  std::vector<RtpSenderInfo>* GetRemoteSenderInfos(MediaType media_type);
+  std::vector<RtpSenderInfo>* GetLocalSenderInfos(MediaType media_type);
   const RtpSenderInfo* FindSenderInfo(const std::vector<RtpSenderInfo>& infos,
                                       const std::string& stream_id,
                                       const std::string& sender_id) const;
@@ -194,7 +194,7 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
 
   // Return the RtpSender with the given id, or null if none exists.
   scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> FindSenderById(
-      const std::string& sender_id) const;
+      absl::string_view sender_id) const;
 
   // Return the RtpReceiver with the given id, or null if none exists.
   scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
