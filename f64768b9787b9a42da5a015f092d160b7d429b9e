@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab2fb748_2302d9b6",
+        "filename": "pc/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-11T15:36:55Z",
+      "side": 0,
+      "message": "oh this is getting weird. Re-adding it in webrtc_perf_tests (which does not actually depend on it)  causes `gn check` to complain about the include in all threee media_session_unittest, peer_connection_data_channel_unitttest and peer_connection_jsep_unittest.\n\nRe-adding it in one place causes gn check to comlain about the other.",
+      "parentUuid": "ea830e9d_7413b1e8",
+      "revId": "f64768b9787b9a42da5a015f092d160b7d429b9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a66f48b1_8b8094ce",
         "filename": "pc/BUILD.gn",
         "patchSetId": 7

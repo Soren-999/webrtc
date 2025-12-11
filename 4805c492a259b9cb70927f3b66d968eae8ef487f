@@ -33,6 +33,41 @@
       "message": "I suspect the culprit is a source_set which includes a .h with code in it ...",
       "revId": "4805c492a259b9cb70927f3b66d968eae8ef487f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94865196_787e9258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-11T15:36:55Z",
+      "side": 1,
+      "message": "leaving notes, looks like gn check behaves in ways that do not make sense.",
+      "revId": "4805c492a259b9cb70927f3b66d968eae8ef487f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63afb50_1aee0f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-11T15:36:55Z",
+      "side": 1,
+      "message": "(nope)",
+      "parentUuid": "c1eacde1_8823b7d1",
+      "revId": "4805c492a259b9cb70927f3b66d968eae8ef487f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
