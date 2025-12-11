@@ -118,6 +118,30 @@
       },
       "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231c46c3_eaa1c5f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-11T08:30:30Z",
+      "side": 1,
+      "message": "Negotiating CBP but sending HP is not OK. Vice versa is totally fine (since CBP is s subset of HP).\n\nDon\u0027t you think that the right place to fix would be this code - \nhttps://source.chromium.org/chromium/chromium/src/+/main:media/base/video_decoder_config.cc;l\u003d87;drc\u003d59ae1c8b58319319199fab21814edfe80f90dc3a - that requires strict profile matching?",
+      "parentUuid": "78453293_7e6ddb18",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
