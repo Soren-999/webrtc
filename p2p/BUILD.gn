@@ -933,12 +933,17 @@ if (rtc_include_tests) {
     visibility = [ "*" ]
     sources = [
       "base/fake_ice_transport.h",
+      "test/fake_ice_lite_agent.h",
       "test/fake_ice_transport.h",
     ]
     deps = [
+      ":active_ice_controller_factory_interface",
+      ":active_ice_controller_interface",
       ":candidate_pair_interface",
+      ":connection",
       ":connection_info",
       ":dtls_stun_piggyback_controller",
+      ":ice_switch_reason",
       ":ice_transport_internal",
       ":port",
       ":transport_description",

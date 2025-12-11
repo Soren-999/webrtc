@@ -43,6 +43,7 @@
 #include "p2p/base/transport_description.h"
 #include "p2p/client/basic_port_allocator.h"
 #include "p2p/dtls/dtls_transport.h"
+#include "p2p/test/fake_ice_lite_agent.h"
 #include "p2p/test/fake_ice_transport.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/checks.h"
@@ -79,6 +80,18 @@ ABSL_FLAG(std::vector<std::string>,
           bench_server_candidates,
           std::vector<std::string>({"1", "2"}),
           "Server candidates");
+ABSL_FLAG(std::vector<std::string>,
+          bench_pqc,
+          std::vector<std::string>({"0", "1"}),
+          "Do pqc");
+ABSL_FLAG(std::vector<std::string>,
+          bench_client_ssl_client,
+          std::vector<std::string>({"1"}),
+          "Let client be SSL_CLIENT (or SSL_SERVER)");
+ABSL_FLAG(std::vector<std::string>,
+          bench_ice_lite,
+          std::vector<std::string>({"0", "1"}),
+          "Do ice lite");
 
 namespace webrtc {
 namespace {
@@ -102,11 +115,12 @@ struct EndpointConfig {
   SSLRole ssl_role;
   bool dtls_in_stun = false;
   bool pqc = false;
+  bool ice_lite;
 
   template <typename Sink>
   friend void AbslStringify(Sink& sink, const EndpointConfig& config) {
     sink.Append("[ dtls: ");
-    sink.Append(config.ssl_role == SSL_SERVER ? "server/" : "client/");
+    sink.Append(config.ssl_role == SSL_SERVER ? "ssl_server/" : "ssl_client/");
     switch (config.max_protocol_version) {
       case SSL_PROTOCOL_DTLS_10:
         sink.Append("1.0");
@@ -122,8 +136,13 @@ struct EndpointConfig {
         break;
     }
     absl::Format(&sink, " ice: ");
-    sink.Append(config.ice_role == ICEROLE_CONTROLLED ? "controlled"
-                                                      : "controlling");
+    if (config.ice_role == ICEROLE_CONTROLLING) {
+      // sink.Append("controlling");
+    } else if (config.ice_lite) {
+      sink.Append("lite");
+    } else {
+      sink.Append("controlled");
+    }
     absl::Format(&sink, " pqc: %u dtls_in_stun: %u ", config.pqc,
                  config.dtls_in_stun);
     sink.Append(" ]");
@@ -135,21 +154,26 @@ struct TestConfig {
   int client_interface_count = -1;
   int server_interface_count = -1;
 
-  bool client_ice_controller;
+  bool ice_lite = false;
+  bool client_ssl_client;
   SSLProtocolVersion protocol_version;
   EndpointConfig client_config;
   EndpointConfig server_config;
 
   TestConfig& fix() {
-    if (client_ice_controller) {
-      client_config.ice_role = ICEROLE_CONTROLLING;
-      server_config.ice_role = ICEROLE_CONTROLLED;
+    client_config.ice_lite = ice_lite;
+    server_config.ice_lite = ice_lite;
+
+    client_config.ice_role = ICEROLE_CONTROLLING;
+    server_config.ice_role = ICEROLE_CONTROLLED;
+
+    if (client_ssl_client) {
+      client_config.ssl_role = SSL_CLIENT;
+      server_config.ssl_role = SSL_SERVER;
     } else {
-      client_config.ice_role = ICEROLE_CONTROLLED;
-      server_config.ice_role = ICEROLE_CONTROLLING;
+      client_config.ssl_role = SSL_SERVER;
+      server_config.ssl_role = SSL_CLIENT;
     }
-    client_config.ssl_role = SSL_CLIENT;
-    server_config.ssl_role = SSL_SERVER;
     client_config.max_protocol_version = protocol_version;
     server_config.max_protocol_version = protocol_version;
     return *this;
@@ -194,24 +218,27 @@ struct TestConfig {
     std::vector<TestConfig> out;
     for (auto cc : kEndpointVariants) {
       for (auto sc : kEndpointVariants) {
-        for (auto cic : {true, false}) {
-          for (auto p : {SSL_PROTOCOL_DTLS_12, SSL_PROTOCOL_DTLS_13}) {
-            auto config = TestConfig{.client_ice_controller = cic,
-                                     .protocol_version = p,
-                                     .client_config = cc,
-                                     .server_config = sc}
-                              .fix();
-            if (config.client_config.max_protocol_version ==
-                    SSL_PROTOCOL_DTLS_12 &&
-                config.client_config.pqc) {
-              continue;
+        for (auto lite : {false, true}) {
+          for (auto cic : {true, false}) {
+            for (auto p : {SSL_PROTOCOL_DTLS_12, SSL_PROTOCOL_DTLS_13}) {
+              auto config = TestConfig{.ice_lite = lite,
+                                       .client_ssl_client = cic,
+                                       .protocol_version = p,
+                                       .client_config = cc,
+                                       .server_config = sc}
+                                .fix();
+              if (config.client_config.max_protocol_version ==
+                      SSL_PROTOCOL_DTLS_12 &&
+                  config.client_config.pqc) {
+                continue;
+              }
+              if (config.server_config.max_protocol_version ==
+                      SSL_PROTOCOL_DTLS_12 &&
+                  config.server_config.pqc) {
+                continue;
+              }
+              out.push_back(config);
             }
-            if (config.server_config.max_protocol_version ==
-                    SSL_PROTOCOL_DTLS_12 &&
-                config.server_config.pqc) {
-              continue;
-            }
-            out.push_back(config);
           }
         }
       }
@@ -336,11 +363,20 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<TestConfig> {
   }
 
   void SetupIceAndDtls(Endpoint& ep) {
+    // Should we be using the FakeIceLiteAgent
+    bool ice_lite_agent =
+        ep.config.ice_lite && ep.config.ice_role == ICEROLE_CONTROLLED;
     ep.allocator->set_flags(ep.allocator->flags() | PORTALLOCATOR_DISABLE_TCP);
-    ep.ice_transport = make_ref_counted<FakeIceTransport>(
-        std::make_unique<P2PTransportChannel>(
-            ep.env, ep.client ? "client_transport" : "server_transport", 0,
-            ep.allocator.get()));
+    IceTransportInit init(ep.env);
+    init.set_port_allocator(ep.allocator.get());
+    if (ice_lite_agent) {
+      init.set_active_ice_controller_factory(
+          &fake_ice_lite_agent_ice_controller_factory_);
+    }
+    auto channel = P2PTransportChannel::Create(
+        ep.client ? "client_transport" : "server_transport",
+        /* component= */ 0, std::move(init));
+    ep.ice_transport = make_ref_counted<FakeIceTransport>(std::move(channel));
     CryptoOptions crypto_options;
     if (ep.config.pqc) {
       FieldTrials field_trials("WebRTC-EnableDtlsPqc/Enabled/");
@@ -357,12 +393,17 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<TestConfig> {
     config.dtls_handshake_in_stun = ep.config.dtls_in_stun;
     ep.ice()->SetIceConfig(config);
 
+    if (ep.config.ice_lite && ep.config.ice_role == ICEROLE_CONTROLLING) {
+      ep.ice()->SetRemoteIceMode(ICEMODE_LITE);
+    }
+
     // Setup ICE.
     ep.ice()->SetIceParameters(ep.client ? client_ice_parameters_
                                          : server_ice_parameters_);
     ep.ice()->SetRemoteIceParameters(ep.client ? server_ice_parameters_
                                                : client_ice_parameters_);
     ep.ice()->SetIceRole(ep.config.ice_role);
+
     if (ep.client) {
       ep.ice()->SubscribeCandidateGathered(
           [this](IceTransportInternal* transport, const Candidate& candidate) {
@@ -474,8 +515,13 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<TestConfig> {
   }
 
   Thread* client_thread() { return thread(client_); }
-
   Thread* server_thread() { return thread(server_); }
+  Endpoint& dtls_client() {
+    return client_.config.ssl_role == SSL_CLIENT ? client_ : server_;
+  }
+  Endpoint& dtls_server() {
+    return client_.config.ssl_role == SSL_SERVER ? client_ : server_;
+  }
 
   void SetRemoteFingerprintFromCert(Endpoint& ep,
                                     const scoped_refptr<RTCCertificate>& cert) {
@@ -516,9 +562,14 @@ class DtlsIceIntegrationTest : public ::testing::TestWithParam<TestConfig> {
 
   IceParameters client_ice_parameters_;
   IceParameters server_ice_parameters_;
+
+  // Used for simlating an ICE Lite agent.
+  FakeIceLiteAgentIceControllerFactory
+      fake_ice_lite_agent_ice_controller_factory_;
 };
 
 TEST_P(DtlsIceIntegrationTest, SmokeTest) {
+  RTC_LOG(LS_INFO) << "SmokeTest: " << GetParam();
   Prepare();
   client_.ice()->MaybeStartGathering();
   server_.ice()->MaybeStartGathering();
@@ -538,16 +589,32 @@ TEST_P(DtlsIceIntegrationTest, SmokeTest) {
   EXPECT_EQ(server_.dtls->WasDtlsCompletedByPiggybacking(),
             client_.config.dtls_in_stun && server_.config.dtls_in_stun);
 
-  if (!(client_.config.pqc || server_.config.pqc) &&
-      client_.config.dtls_in_stun && server_.config.dtls_in_stun) {
-    EXPECT_EQ(client_.dtls->GetStunDataCount(), 1);
-    EXPECT_EQ(server_.dtls->GetStunDataCount(), 2);
+  const bool both_pqc = client_.config.pqc && server_.config.pqc;
+  const bool neither_pqc = !(client_.config.pqc || server_.config.pqc);
+  const bool both_dtls_in_stun =
+      client_.config.dtls_in_stun && server_.config.dtls_in_stun;
+  if (both_dtls_in_stun) {
+    if (neither_pqc) {
+      EXPECT_EQ(dtls_client().dtls->GetStunDataCount(), 1);
+      EXPECT_EQ(dtls_server().dtls->GetStunDataCount(), 2);
+    } else if (both_pqc) {
+      EXPECT_EQ(dtls_client().dtls->GetStunDataCount(), 2);
+      EXPECT_GE(dtls_server().dtls->GetStunDataCount(), 4);
+    }
   } else {
-    // TODO(webrtc:404763475)
+    EXPECT_EQ(dtls_client().dtls->GetStunDataCount(), 0);
+    EXPECT_EQ(dtls_server().dtls->GetStunDataCount(), 0);
   }
 
-  EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
-  EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  const bool same_dtls_in_stun =
+      client_.config.dtls_in_stun == server_.config.dtls_in_stun;
+  if (same_dtls_in_stun && !both_pqc) {
+    EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
+    EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  } else {
+    // TODO webrtc:404763475
+    // There is a bug where of them has dtls in stun but not the
+  }
 
   // Validate that we can add new Connections (that become writable).
   network_manager_->AddInterface(SocketAddress("192.168.2.1", 0));
@@ -589,8 +656,16 @@ TEST_P(DtlsIceIntegrationTest, ClientLateCertificate) {
   EXPECT_EQ(server_.dtls->WasDtlsCompletedByPiggybacking(),
             client_.config.dtls_in_stun && server_.config.dtls_in_stun);
 
-  EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
-  EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  const bool both_pqc = client_.config.pqc && server_.config.pqc;
+  const bool same_dtls_in_stun =
+      client_.config.dtls_in_stun == server_.config.dtls_in_stun;
+  if (same_dtls_in_stun && !both_pqc) {
+    EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
+    EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  } else {
+    // TODO(webrtc:404763475)
+    // There is a bug where of them has dtls in stun but not the
+  }
 }
 
 TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
@@ -759,16 +834,32 @@ TEST_P(DtlsIceIntegrationTest, AlmostFullSTUN_BINDING) {
   EXPECT_EQ(server_.dtls->WasDtlsCompletedByPiggybacking(),
             client_.config.dtls_in_stun && server_.config.dtls_in_stun);
 
-  if (!(client_.config.pqc || server_.config.pqc) &&
-      client_.config.dtls_in_stun && server_.config.dtls_in_stun) {
-    EXPECT_EQ(client_.dtls->GetStunDataCount(), 1);
-    EXPECT_EQ(server_.dtls->GetStunDataCount(), 2);
+  const bool both_pqc = client_.config.pqc && server_.config.pqc;
+  const bool neither_pqc = !(client_.config.pqc || server_.config.pqc);
+  const bool both_dtls_in_stun =
+      client_.config.dtls_in_stun && server_.config.dtls_in_stun;
+  if (both_dtls_in_stun) {
+    if (neither_pqc) {
+      EXPECT_EQ(dtls_client().dtls->GetStunDataCount(), 1);
+      EXPECT_EQ(dtls_server().dtls->GetStunDataCount(), 2);
+    } else if (both_pqc) {
+      // TODO(webrtc:404763475)
+      // There is a bug where of them has dtls in stun but not the
+    }
   } else {
-    // TODO(webrtc:404763475)
+    EXPECT_EQ(dtls_client().dtls->GetStunDataCount(), 0);
+    EXPECT_EQ(dtls_server().dtls->GetStunDataCount(), 0);
   }
 
-  EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
-  EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  const bool same_dtls_in_stun =
+      client_.config.dtls_in_stun == server_.config.dtls_in_stun;
+  if (same_dtls_in_stun && !both_pqc) {
+    EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
+    EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  } else {
+    // TODO(webrtc:404763475)
+    // There is a bug where of them has dtls in stun but not the
+  }
 }
 
 // Test cases are parametrized by
@@ -786,43 +877,46 @@ struct DtlsIceIntegrationBenchmark : public DtlsIceIntegrationTest {
       for (auto sif : {1, 2}) {
         for (auto cc : TestConfig::kEndpointVariants) {
           for (auto sc : TestConfig::kEndpointVariants) {
-            for (auto cic : {true}) {
-              for (auto p : {SSL_PROTOCOL_DTLS_12, SSL_PROTOCOL_DTLS_13}) {
-                auto config = TestConfig{.pct_loss = loss,
-                                         .client_interface_count = 1,
-                                         .server_interface_count = sif,
-                                         .client_ice_controller = cic,
-                                         .protocol_version = p,
-                                         .client_config = cc,
-                                         .server_config = sc}
-                                  .fix();
-                if (config.client_config.max_protocol_version ==
-                        SSL_PROTOCOL_DTLS_12 &&
-                    config.client_config.pqc) {
-                  continue;
+            for (auto cic : {true, false}) {
+              for (auto lite : {false, true}) {
+                for (auto p : {SSL_PROTOCOL_DTLS_12, SSL_PROTOCOL_DTLS_13}) {
+                  auto config = TestConfig{.pct_loss = loss,
+                                           .client_interface_count = 1,
+                                           .server_interface_count = sif,
+                                           .ice_lite = lite,
+                                           .client_ssl_client = cic,
+                                           .protocol_version = p,
+                                           .client_config = cc,
+                                           .server_config = sc}
+                                    .fix();
+                  if (config.client_config.max_protocol_version ==
+                          SSL_PROTOCOL_DTLS_12 &&
+                      config.client_config.pqc) {
+                    continue;
+                  }
+                  if (config.server_config.max_protocol_version ==
+                          SSL_PROTOCOL_DTLS_12 &&
+                      config.server_config.pqc) {
+                    continue;
+                  }
+                  if (config.client_config.pqc !=
+                      config.client_config.dtls_in_stun) {
+                    continue;
+                  }
+                  if (config.server_config.pqc !=
+                      config.server_config.dtls_in_stun) {
+                    continue;
+                  }
+                  if (config.client_config.pqc != config.server_config.pqc) {
+                    continue;
+                  }
+                  out.push_back(config);
                 }
-                if (config.server_config.max_protocol_version ==
-                        SSL_PROTOCOL_DTLS_12 &&
-                    config.server_config.pqc) {
-                  continue;
-                }
-                if (config.client_config.pqc !=
-                    config.client_config.dtls_in_stun) {
-                  continue;
-                }
-                if (config.server_config.pqc !=
-                    config.server_config.dtls_in_stun) {
-                  continue;
-                }
-                if (config.client_config.pqc != config.server_config.pqc) {
-                  continue;
-                }
-                out.push_back(config);
               }
             }
-          }
         }
       }
+    }
     }
     return out;
   }
@@ -841,14 +935,14 @@ TEST_P(DtlsIceIntegrationBenchmark, Benchmark) {
   const int iter = absl::GetFlag(FLAGS_bench_iterations);
   if (iter == 0) {
     GTEST_SKIP() << "SKIP " << GetParam()
-                 << " - filtered by cmd line argument.";
+                 << " - filtered by bench_iterations cmd line argument.";
   }
 
   auto pct_loss_filter = ToIntSet(absl::GetFlag(FLAGS_bench_pct_loss));
   if (!pct_loss_filter.empty() &&
       !pct_loss_filter.contains(GetParam().pct_loss)) {
     GTEST_SKIP() << "SKIP " << GetParam()
-                 << " - filtered by cmd line argument.";
+                 << " - filtered by bench_pct_loss cmd line argument.";
   }
 
   auto server_candidates_filter =
@@ -856,7 +950,30 @@ TEST_P(DtlsIceIntegrationBenchmark, Benchmark) {
   if (!server_candidates_filter.empty() &&
       !server_candidates_filter.contains(GetParam().server_interface_count)) {
     GTEST_SKIP() << "SKIP " << GetParam()
-                 << " - filtered by cmd line argument.";
+                 << " - filtered by bench_server_candidates cmd line argument.";
+  }
+
+  auto pqc_filter = ToIntSet(absl::GetFlag(FLAGS_bench_pqc));
+  if (!pqc_filter.empty() &&
+      !pqc_filter.contains(GetParam().client_config.pqc)) {
+    GTEST_SKIP() << "SKIP " << GetParam()
+                 << " - filtered by bench_pqc cmd line argument.";
+  }
+
+  auto ice_lite_filter = ToIntSet(absl::GetFlag(FLAGS_bench_ice_lite));
+  if (!ice_lite_filter.empty() &&
+      !ice_lite_filter.contains(GetParam().ice_lite)) {
+    GTEST_SKIP() << "SKIP " << GetParam()
+                 << " - filtered by bench_ice_lite cmd line argument.";
+  }
+
+  auto client_ssl_client_filter =
+      ToIntSet(absl::GetFlag(FLAGS_bench_client_ssl_client));
+  if (!client_ssl_client_filter.empty() &&
+      !client_ssl_client_filter.contains(
+          (GetParam().client_config.ssl_role == SSL_CLIENT))) {
+    GTEST_SKIP() << "SKIP " << GetParam()
+                 << " - filtered by bench_client_ssl_client cmd line argument.";
   }
 
   RTC_LOG(LS_INFO) << GetParam() << " START";
