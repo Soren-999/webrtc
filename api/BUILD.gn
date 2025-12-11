@@ -26,12 +26,11 @@ rtc_library("enable_media") {
   deps = [
     ":peer_connection_interface",
     ":scoped_refptr",
-    "../call",
-    "../call:call_interfaces",
     "../media:media_engine",
     "../media:rtc_audio_video",
     "../pc:media_factory",
     "../rtc_base/system:rtc_export",
+    "audio:audio_processing",
     "environment",
     "//third_party/abseil-cpp/absl/base:nullability",
   ]
