@@ -350,12 +350,36 @@ class Call final : public webrtc::Call,
         RTC_GUARDED_BY(destructor_sequence_checker_);
   };
 
+  // Information needed to event log received RTX OSNs.
+  struct RtxEventLoggingInfo {
+    std::set<int> rtx_payload_types = {};
+    uint32_t rtx_ssrc = 0;
+    VideoReceiveStream2* video_receive_stream = nullptr;
+
+    RtxEventLoggingInfo(const VideoReceiveStreamInterface::Config& config)
+        : rtx_ssrc(config.rtp.rtx_ssrc) {
+      for (const auto& [key, value] : config.rtp.rtx_associated_payload_types) {
+        rtx_payload_types.insert(key);
+      }
+    }
+    // RTX reception requires both a registered payload type and an SSRC.
+    bool IsEnabled() const {
+      return !rtx_payload_types.empty() && rtx_ssrc != 0;
+    }
+    // Each media payload type may have an associated RTX payload type.
+    bool IsRtxPayloadType(int payload_type) const {
+      return rtx_payload_types.contains(payload_type);
+    }
+  };
+
   void DeliverRtcp(MediaType media_type, CopyOnWriteBuffer packet)
       RTC_RUN_ON(network_thread_);
 
   AudioReceiveStreamImpl* FindAudioStreamForSyncGroup(
       absl::string_view sync_group) RTC_RUN_ON(worker_thread_);
   void ConfigureSync(absl::string_view sync_group) RTC_RUN_ON(worker_thread_);
+
+  void LogRtpPacketIncoming(const RtpPacketReceived& rtp_packet);
 
   void NotifyBweOfReceivedPacket(const RtpPacketReceived& packet,
                                  MediaType media_type)
@@ -431,6 +455,11 @@ class Call final : public webrtc::Call,
   using RtpStateMap = std::map<uint32_t, RtpState>;
   RtpStateMap suspended_audio_send_ssrcs_ RTC_GUARDED_BY(worker_thread_);
   RtpStateMap suspended_video_send_ssrcs_ RTC_GUARDED_BY(worker_thread_);
+
+  // `RtxEventLoggingInfo`s mapped by SSRC. Used for attempting to log RTX OSNs.
+  // Streams are registered for logging by `CreateVideoReceiveStream` and
+  // de-registered for logging by `DestroyVideoReceiveStream`.
+  std::map<uint32_t, RtxEventLoggingInfo> rtx_logging_infos_;
 
   using RtpPayloadStateMap = std::map<uint32_t, RtpPayloadState>;
   RtpPayloadStateMap suspended_video_payload_states_
@@ -746,6 +775,7 @@ Call::~Call() {
   RTC_CHECK(video_send_streams_.empty());
   RTC_CHECK(audio_receive_streams_.empty());
   RTC_CHECK(video_receive_streams_.empty());
+  RTC_DCHECK(rtx_logging_infos_.empty());
 
   receive_side_cc_periodic_task_.Stop();
   elastic_bandwidth_allocation_task_.Stop();
@@ -996,8 +1026,10 @@ webrtc::VideoReceiveStreamInterface* Call::CreateVideoReceiveStream(
 
   EnsureStarted();
 
+  // Event log stream info.
   env_.event_log().Log(std::make_unique<RtcEventVideoReceiveStreamConfig>(
       CreateRtcLogStreamConfig(configuration)));
+  RtxEventLoggingInfo rtx_logging_info(configuration);
 
   // TODO(bugs.webrtc.org/11993): Move the registration between `receive_stream`
   // and `video_receiver_controller_` out of VideoReceiveStream2 construction
@@ -1015,6 +1047,12 @@ webrtc::VideoReceiveStreamInterface* Call::CreateVideoReceiveStream(
   receive_stream->RegisterWithTransport(&video_receiver_controller_);
   video_receive_streams_.insert(receive_stream);
 
+  // Register for RTX OSN logging.
+  if (rtx_logging_info.IsEnabled()) {
+    rtx_logging_info.video_receive_stream = receive_stream;
+    rtx_logging_infos_[rtx_logging_info.rtx_ssrc] = rtx_logging_info;
+  }
+
   ConfigureSync(receive_stream->sync_group());
 
   receive_stream->SignalNetworkState(video_network_state_);
@@ -1029,6 +1067,10 @@ void Call::DestroyVideoReceiveStream(
   RTC_DCHECK(receive_stream != nullptr);
   VideoReceiveStream2* receive_stream_impl =
       static_cast<VideoReceiveStream2*>(receive_stream);
+  // De-register for RTX OSN logging.
+  std::erase_if(rtx_logging_infos_, [receive_stream_impl](const auto& kv) {
+    return kv.second.video_receive_stream == receive_stream_impl;
+  });
   // TODO(bugs.webrtc.org/11993): Unregister on the network thread.
   receive_stream_impl->UnregisterFromTransport();
   video_receive_streams_.erase(receive_stream_impl);
@@ -1400,7 +1442,7 @@ void Call::DeliverRtpPacket(
 
   NotifyBweOfReceivedPacket(packet, media_type);
 
-  env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
+  LogRtpPacketIncoming(packet);
   if (media_type != MediaType::AUDIO && media_type != MediaType::VIDEO) {
     return;
   }
@@ -1437,6 +1479,34 @@ void Call::DeliverRtpPacket(
   if (media_type == MediaType::VIDEO) {
     receive_stats_.AddReceivedVideoBytes(length, packet.arrival_time());
   }
+}
+
+void Call::LogRtpPacketIncoming(const RtpPacketReceived& rtp_packet) {
+  // Although RTX decapsulation conceptually belongs in the `RtxReceiveStream`,
+  // we choose to do it here in `Call` for robustness reasons: had we done it in
+  // the streams (audio, video, RTX, FlexFEC, undemuxable, ...?), we would run
+  // the risk of missing logging some packets in future refactorings. By keeping
+  // logging centralized to `Call`, that risk is minimized. The price to pay is
+  // that we need to look into the `payload()` of the packet here, which is not
+  // clean. Is is however in practice the same as is done in `RtxReceiveStream`.
+  auto rtx_logging_info_it = rtx_logging_infos_.find(rtp_packet.Ssrc());
+  if (rtx_logging_info_it != rtx_logging_infos_.end()) {
+    RTC_DCHECK_EQ(rtx_logging_info_it->second.rtx_ssrc, rtp_packet.Ssrc());
+    // This was an RTX SSRC. Check if it is an RTX payload type.
+    bool is_rtx_pt =
+        rtx_logging_info_it->second.IsRtxPayloadType(rtp_packet.PayloadType());
+    bool has_valid_rtx_header = rtp_packet.payload_size() >= kRtxHeaderSize;
+    if (is_rtx_pt && has_valid_rtx_header) {
+      ArrayView<const uint8_t> payload = rtp_packet.payload();
+      uint16_t rtx_osn = (payload[0] << 8) + payload[1];
+      // Log with RTX OSN.
+      env_.event_log().Log(
+          std::make_unique<RtcEventRtpPacketIncoming>(rtp_packet, rtx_osn));
+      return;
+    }
+  }
+  // Log without RTX OSN.
+  env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(rtp_packet));
 }
 
 void Call::NotifyBweOfReceivedPacket(const RtpPacketReceived& packet,
