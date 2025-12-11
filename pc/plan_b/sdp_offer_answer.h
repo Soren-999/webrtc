@@ -304,9 +304,6 @@ class PlanBSdpOfferAnswerHandler : public SdpStateProvider {
       std::unique_ptr<SessionDescriptionInterface>* replaced_description)
       RTC_RUN_ON(signaling_thread());
 
-  // Part of ApplyRemoteDescription steps specific to Unified Plan.
-  void ApplyRemoteDescriptionUpdateTransceiverState(SdpType sdp_type);
-
   // Part of ApplyRemoteDescription steps specific to plan b.
   void PlanBUpdateSendersAndReceivers(
       const ContentInfo* audio_content,
@@ -343,8 +340,6 @@ class PlanBSdpOfferAnswerHandler : public SdpStateProvider {
       const SessionDescription* description,
       const std::map<std::string, const ContentGroup*>& bundle_groups_by_mid);
 
-  bool IsUnifiedPlan() const;
-
   // Signals from MediaStreamObserver.
   void OnAudioTrackAdded(AudioTrackInterface* track,
                          MediaStreamInterface* stream)
@@ -359,8 +354,6 @@ class PlanBSdpOfferAnswerHandler : public SdpStateProvider {
                            MediaStreamInterface* stream)
       RTC_RUN_ON(signaling_thread());
 
-  // | desc_type | is the type of the description that caused the rollback.
-  RTCError Rollback(SdpType desc_type);
   void OnOperationsChainEmpty();
 
   // Runs the algorithm **set the associated remote streams** specified in
@@ -371,7 +364,6 @@ class PlanBSdpOfferAnswerHandler : public SdpStateProvider {
       std::vector<scoped_refptr<MediaStreamInterface>>* added_streams,
       std::vector<scoped_refptr<MediaStreamInterface>>* removed_streams);
 
-  bool CheckIfNegotiationIsNeeded();
   void GenerateNegotiationNeededEvent();
   // Helper method which verifies SDP.
   RTCError ValidateSessionDescription(
@@ -475,16 +467,6 @@ class PlanBSdpOfferAnswerHandler : public SdpStateProvider {
     return session_error_;
   }
   const std::string& session_error_desc() const { return session_error_desc_; }
-
-  RTCError HandleLegacyOfferOptions(
-      const PeerConnectionInterface::RTCOfferAnswerOptions& options);
-  void RemoveRecvDirectionFromReceivingTransceiversOfType(
-      webrtc::MediaType media_type) RTC_RUN_ON(signaling_thread());
-  void AddUpToOneReceivingTransceiverOfType(webrtc::MediaType media_type);
-
-  std::vector<scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
-  GetReceivingTransceiversOfType(webrtc::MediaType media_type)
-      RTC_RUN_ON(signaling_thread());
 
   // Runs the algorithm specified in
   // https://w3c.github.io/webrtc-pc/#process-remote-track-removal

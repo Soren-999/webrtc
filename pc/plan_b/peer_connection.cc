@@ -47,7 +47,6 @@
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/rtp_sender_interface.h"
-#include "api/rtp_transceiver_direction.h"
 #include "api/rtp_transceiver_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/sctp_transport_interface.h"
@@ -62,13 +61,11 @@
 #include "api/transport/enums.h"
 #include "api/turn_customizer.h"
 #include "api/uma_metrics.h"
-#include "api/units/time_delta.h"
 #include "api/video/video_codec_constants.h"
 #include "call/audio_state.h"
 #include "call/packet_receiver.h"
 #include "call/payload_type.h"
 #include "media/base/codec.h"
-#include "media/base/media_config.h"
 #include "media/base/media_engine.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
@@ -113,7 +110,6 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helper.h"
 #include "rtc_base/net_helpers.h"
-#include "rtc_base/network.h"
 #include "rtc_base/network_constants.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/socket_address.h"
@@ -440,14 +436,12 @@ scoped_refptr<PlanBPeerConnection> PlanBPeerConnection::Create(
   RTC_DCHECK(dependencies.async_dns_resolver_factory);
   RTC_DCHECK(dependencies.allocator);
 
-  bool is_unified_plan =
-      configuration.sdp_semantics == SdpSemantics::kUnifiedPlan;
   bool dtls_enabled = DtlsEnabled(configuration, options, dependencies);
 
   TRACE_EVENT0("webrtc", "PlanBPeerConnection::Create");
   return make_ref_counted<PlanBPeerConnection>(
-      configuration, env, context, options, is_unified_plan, std::move(call),
-      dependencies, stun_servers, turn_servers, dtls_enabled);
+      configuration, env, context, options, std::move(call), dependencies,
+      stun_servers, turn_servers, dtls_enabled);
 }
 
 PlanBPeerConnection::PlanBPeerConnection(
@@ -455,7 +449,6 @@ PlanBPeerConnection::PlanBPeerConnection(
     const Environment& env,
     scoped_refptr<ConnectionContext> context,
     const PeerConnectionFactoryInterface::Options& options,
-    bool is_unified_plan,
     std::unique_ptr<Call> call,
     PeerConnectionDependencies& dependencies,
     const ServerAddresses& stun_servers,
@@ -465,7 +458,6 @@ PlanBPeerConnection::PlanBPeerConnection(
       context_(context),
       options_(options),
       observer_(dependencies.observer),
-      is_unified_plan_(is_unified_plan),
       dtls_enabled_(dtls_enabled),
       configuration_(configuration),
       async_dns_resolver_factory_(
@@ -517,13 +509,13 @@ PlanBPeerConnection::PlanBPeerConnection(
       std::move(dependencies.video_bitrate_allocator_factory), context_.get(),
       codec_lookup_helper_.get());
   rtp_manager_ = std::make_unique<RtpTransmissionManager>(
-      env_, IsUnifiedPlan(), context_.get(), codec_lookup_helper_.get(),
+      env_, /*unified_plan=*/false, context_.get(), codec_lookup_helper_.get(),
       &usage_pattern_, observer_, legacy_stats_.get(), [this]() {
         RTC_DCHECK_RUN_ON(signaling_thread());
         sdp_handler_->UpdateNegotiationNeeded();
       });
   // Add default audio/video transceivers for Plan B SDP.
-  if (!IsUnifiedPlan() && ConfiguredForMedia()) {
+  if (ConfiguredForMedia()) {
     rtp_manager_->transceivers()->Add(
         RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
             signaling_thread(), make_ref_counted<RtpTransceiver>(
@@ -765,24 +757,16 @@ JsepTransportController* PlanBPeerConnection::InitializeTransportController_n(
 
 scoped_refptr<StreamCollectionInterface> PlanBPeerConnection::local_streams() {
   RTC_DCHECK_RUN_ON(signaling_thread());
-  RTC_CHECK(!IsUnifiedPlan()) << "local_streams is not available with Unified "
-                                 "Plan SdpSemantics. Please use GetSenders "
-                                 "instead.";
   return sdp_handler_->local_streams();
 }
 
 scoped_refptr<StreamCollectionInterface> PlanBPeerConnection::remote_streams() {
   RTC_DCHECK_RUN_ON(signaling_thread());
-  RTC_CHECK(!IsUnifiedPlan()) << "remote_streams is not available with Unified "
-                                 "Plan SdpSemantics. Please use GetReceivers "
-                                 "instead.";
   return sdp_handler_->remote_streams();
 }
 
 bool PlanBPeerConnection::AddStream(MediaStreamInterface* local_stream) {
   RTC_DCHECK_RUN_ON(signaling_thread());
-  RTC_CHECK(!IsUnifiedPlan()) << "AddStream is not available with Unified Plan "
-                                 "SdpSemantics. Please use AddTrack instead.";
   TRACE_EVENT0("webrtc", "PlanBPeerConnection::AddStream");
   if (!ConfiguredForMedia()) {
     RTC_LOG(LS_ERROR) << "AddStream: Not configured for media";
@@ -794,9 +778,6 @@ bool PlanBPeerConnection::AddStream(MediaStreamInterface* local_stream) {
 void PlanBPeerConnection::RemoveStream(MediaStreamInterface* local_stream) {
   RTC_DCHECK_RUN_ON(signaling_thread());
   RTC_DCHECK(ConfiguredForMedia());
-  RTC_CHECK(!IsUnifiedPlan()) << "RemoveStream is not available with Unified "
-                                 "Plan SdpSemantics. Please use RemoveTrack "
-                                 "instead.";
   TRACE_EVENT0("webrtc", "PlanBPeerConnection::RemoveStream");
   sdp_handler_->RemoveStream(local_stream);
 }
@@ -864,34 +845,19 @@ RTCError PlanBPeerConnection::RemoveTrackOrError(
     LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_STATE,
                          "PeerConnection is closed.");
   }
-  if (IsUnifiedPlan()) {
-    auto transceiver = FindTransceiverBySender(sender);
-    if (!transceiver || !sender->track()) {
-      return RTCError::OK();
-    }
-    sender->SetTrack(nullptr);
-    if (transceiver->direction() == RtpTransceiverDirection::kSendRecv) {
-      transceiver->internal()->set_direction(
-          RtpTransceiverDirection::kRecvOnly);
-    } else if (transceiver->direction() == RtpTransceiverDirection::kSendOnly) {
-      transceiver->internal()->set_direction(
-          RtpTransceiverDirection::kInactive);
-    }
+  bool removed;
+  if (sender->media_type() == webrtc::MediaType::AUDIO) {
+    removed = rtp_manager()->GetAudioTransceiver()->internal()->RemoveSender(
+        sender.get());
   } else {
-    bool removed;
-    if (sender->media_type() == webrtc::MediaType::AUDIO) {
-      removed = rtp_manager()->GetAudioTransceiver()->internal()->RemoveSender(
-          sender.get());
-    } else {
-      RTC_DCHECK_EQ(webrtc::MediaType::VIDEO, sender->media_type());
-      removed = rtp_manager()->GetVideoTransceiver()->internal()->RemoveSender(
-          sender.get());
-    }
-    if (!removed) {
-      LOG_AND_RETURN_ERROR(
-          RTCErrorType::INVALID_PARAMETER,
-          "Couldn't find sender " + sender->id() + " to remove.");
-    }
+    RTC_DCHECK_EQ(webrtc::MediaType::VIDEO, sender->media_type());
+    removed = rtp_manager()->GetVideoTransceiver()->internal()->RemoveSender(
+        sender.get());
+  }
+  if (!removed) {
+    LOG_AND_RETURN_ERROR(
+        RTCErrorType::INVALID_PARAMETER,
+        "Couldn't find sender " + sender->id() + " to remove.");
   }
   sdp_handler_->UpdateNegotiationNeeded();
   return RTCError::OK();
@@ -1102,9 +1068,6 @@ scoped_refptr<RtpSenderInterface> PlanBPeerConnection::CreateSender(
     RTC_LOG(LS_ERROR) << "Not configured for media";
     return nullptr;
   }
-  RTC_CHECK(!IsUnifiedPlan()) << "CreateSender is not available with Unified "
-                                 "Plan SdpSemantics. Please use AddTransceiver "
-                                 "instead.";
   TRACE_EVENT0("webrtc", "PlanBPeerConnection::CreateSender");
   if (IsClosed()) {
     return nullptr;
@@ -2698,7 +2661,7 @@ void PlanBPeerConnection::AddRemoteCandidate(absl::string_view mid,
                         PeerConnectionInterface::kIceConnectionDisconnected) {
                   // If state is New, then the session has just gotten its first
                   // remote ICE candidates, so go to Checking. If state is
-                  // Disconnected, the session is re-using old candidates or
+                  // Disconnected, the session is reusing old candidates or
                   // receiving additional ones, so go to Checking. If state is
                   // Connected, stay Connected.
                   // TODO(bemasc): If state is Connected, and the new candidates
@@ -3034,7 +2997,7 @@ PlanBPeerConnection::InitializeUnDemuxablePacketHandler() {
         SafeTask(worker_thread_safety_, [this, parsed_packet]() {
           // Deliver the packet anyway to Call to allow Call to do BWE.
           // Even if there is no media receiver, the packet has still
-          // been received on the network and has been correcly parsed.
+          // been received on the network and has been correctly parsed.
           call_ptr_->Receiver()->DeliverRtpPacket(
               MediaType::ANY, parsed_packet,
               /*undemuxable_packet_handler=*/

@@ -404,7 +404,7 @@ class PlanBPeerConnection : public PeerConnectionInternal,
   // to the user. If this is false, Plan B semantics are assumed.
   // TODO(bugs.webrtc.org/8530): Flip the default to be Unified Plan once
   // sufficient time has passed.
-  bool IsUnifiedPlan() const override { return is_unified_plan_; }
+  bool IsUnifiedPlan() const override { return false; }
   bool ValidateBundleSettings(const SessionDescription* desc,
                               const std::map<std::string, const ContentGroup*>&
                                   bundle_groups_by_mid) override;
@@ -471,7 +471,6 @@ class PlanBPeerConnection : public PeerConnectionInternal,
       const Environment& env,
       scoped_refptr<ConnectionContext> context,
       const PeerConnectionFactoryInterface::Options& options,
-      bool is_unified_plan,
       std::unique_ptr<Call> call,
       PeerConnectionDependencies& dependencies,
       const ServerAddresses& stun_servers,
@@ -647,7 +646,6 @@ class PlanBPeerConnection : public PeerConnectionInternal,
   PeerConnectionObserver* observer_ RTC_GUARDED_BY(signaling_thread()) =
       nullptr;
 
-  const bool is_unified_plan_;
   const bool dtls_enabled_;
   bool return_histogram_very_quickly_ RTC_GUARDED_BY(signaling_thread()) =
       false;

@@ -1611,6 +1611,7 @@ rtc_library("peer_connection_factory") {
     ":media_stream_proxy",
     ":media_stream_track_proxy",
     ":peer_connection",
+    ":peer_connection_internal",
     ":peer_connection_proxy",
     ":rtp_parameters_conversion",
     ":video_track",

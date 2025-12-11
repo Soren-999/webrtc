@@ -52,6 +52,7 @@
 #include "pc/media_stream_proxy.h"
 #include "pc/media_stream_track_proxy.h"
 #include "pc/peer_connection.h"
+#include "pc/peer_connection_internal.h"
 #include "pc/peer_connection_proxy.h"
 #include "pc/plan_b/peer_connection.h"
 #include "pc/rtp_parameters_conversion.h"
