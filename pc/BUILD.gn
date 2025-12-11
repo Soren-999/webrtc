@@ -42,7 +42,10 @@ if (rtc_build_libsrtp) {
 }
 
 group("pc") {
-  deps = [ ":rtc_pc" ]
+  deps = [
+    ":rtc_pc",
+    "plan_b:plan_b_peer_connection",
+  ]
 }
 
 rtc_source_set("proxy") {
@@ -109,7 +112,10 @@ rtc_library("channel") {
 }
 
 rtc_source_set("channel_interface") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [ "channel_interface.h" ]
   deps = [
     ":rtp_transport_internal",
@@ -147,6 +153,7 @@ rtc_library("dtls_transport") {
   visibility = [
     ":*",
     "../test/*",
+    "plan_b:*",
   ]
   sources = [
     "dtls_transport.cc",
@@ -245,7 +252,10 @@ rtc_library("jsep_transport") {
 }
 
 rtc_library("jsep_transport_collection") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "jsep_transport_collection.cc",
     "jsep_transport_collection.h",
@@ -274,6 +284,7 @@ rtc_library("jsep_transport_controller") {
   visibility = [
     ":*",
     "../test/peer_scenario:*",
+    "plan_b:*",
   ]
   sources = [
     "jsep_transport_controller.cc",
@@ -389,7 +400,10 @@ rtc_library("media_session") {
 }
 
 rtc_library("media_options") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "media_options.cc",
     "media_options.h",
@@ -409,7 +423,10 @@ rtc_library("media_options") {
 }
 
 rtc_library("codec_vendor") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "codec_vendor.cc",
     "codec_vendor.h",
@@ -466,7 +483,10 @@ rtc_library("typed_codec_vendor") {
 }
 
 rtc_source_set("media_stream_proxy") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [ "media_stream_proxy.h" ]
   deps = [
     ":proxy",
@@ -540,7 +560,10 @@ rtc_library("rtcp_mux_filter") {
 }
 
 rtc_library("rtp_media_utils") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "rtp_media_utils.cc",
     "rtp_media_utils.h",
@@ -552,7 +575,10 @@ rtc_library("rtp_media_utils") {
 }
 
 rtc_source_set("rtp_receiver_proxy") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [ "rtp_receiver_proxy.h" ]
   deps = [
     ":proxy",
@@ -568,7 +594,10 @@ rtc_source_set("rtp_receiver_proxy") {
 }
 
 rtc_source_set("rtp_sender_proxy") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [ "rtp_sender_proxy.h" ]
   deps = [
     ":proxy",
@@ -622,6 +651,7 @@ rtc_source_set("rtp_transport_internal") {
   visibility = [
     ":*",
     "../test/peer_scenario",
+    "plan_b:*",
   ]
   sources = [ "rtp_transport_internal.h" ]
   deps = [
@@ -641,7 +671,10 @@ rtc_source_set("rtp_transport_internal") {
 }
 
 rtc_library("sctp_transport") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "sctp_transport.cc",
     "sctp_transport.h",
@@ -741,7 +774,10 @@ rtc_library("srtp_transport") {
 }
 
 rtc_library("transport_stats") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "transport_stats.cc",
     "transport_stats.h",
@@ -844,7 +880,10 @@ rtc_library("media_protocol_names") {
 }
 
 rtc_library("sctp_data_channel") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "sctp_data_channel.cc",
     "sctp_data_channel.h",
@@ -921,7 +960,10 @@ rtc_library("connection_context") {
 }
 
 rtc_library("data_channel_controller") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "data_channel_controller.cc",
     "data_channel_controller.h",
@@ -957,7 +999,10 @@ rtc_library("data_channel_controller") {
 }
 
 rtc_source_set("peer_connection_internal") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [ "peer_connection_internal.h" ]
   deps = [
     ":data_channel_utils",
@@ -998,6 +1043,7 @@ rtc_library("rtc_stats_collector") {
   visibility = [
     ":*",
     "../api:*",
+    "plan_b:*",
   ]
   sources = [
     "rtc_stats_collector.cc",
@@ -1081,7 +1127,10 @@ rtc_library("rtc_stats_traversal") {
 }
 
 rtc_library("sdp_munging_detector") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "sdp_munging_detector.cc",
     "sdp_munging_detector.h",
@@ -1375,7 +1424,10 @@ rtc_library("sdp_utils") {
   ]
 }
 rtc_library("legacy_stats_collector") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "legacy_stats_collector.cc",
     "legacy_stats_collector.h",
@@ -1427,7 +1479,10 @@ rtc_library("legacy_stats_collector") {
   ]
 }
 rtc_source_set("stream_collection") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [ "stream_collection.h" ]
   deps = [
     "../api:make_ref_counted",
@@ -1464,7 +1519,10 @@ rtc_library("webrtc_sdp") {
 }
 
 rtc_library("webrtc_session_description_factory") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "webrtc_session_description_factory.cc",
     "webrtc_session_description_factory.h",
@@ -1594,13 +1652,17 @@ rtc_library("peer_connection_factory") {
     "../rtc_base:threading",
     "../rtc_base/experiments:field_trial_parser",
     "../rtc_base/system:file_wrapper",
+    "plan_b:plan_b_peer_connection",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
 
 rtc_library("peer_connection_message_handler") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "peer_connection_message_handler.cc",
     "peer_connection_message_handler.h",
@@ -1622,7 +1684,10 @@ rtc_library("peer_connection_message_handler") {
 }
 
 rtc_library("usage_pattern") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "usage_pattern.cc",
     "usage_pattern.h",
@@ -1635,7 +1700,10 @@ rtc_library("usage_pattern") {
 }
 
 rtc_library("rtp_transceiver") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "rtp_transceiver.cc",
     "rtp_transceiver.h",
@@ -1686,7 +1754,10 @@ rtc_library("rtp_transceiver") {
 }
 
 rtc_library("rtp_transmission_manager") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "rtp_transmission_manager.cc",
     "rtp_transmission_manager.h",
@@ -1730,7 +1801,10 @@ rtc_library("rtp_transmission_manager") {
 }
 
 rtc_library("transceiver_list") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "transceiver_list.cc",
     "transceiver_list.h",
@@ -1749,7 +1823,10 @@ rtc_library("transceiver_list") {
 }
 
 rtc_library("rtp_receiver") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "rtp_receiver.cc",
     "rtp_receiver.h",
@@ -1888,7 +1965,10 @@ rtc_library("video_track") {
 }
 
 rtc_source_set("sdp_state_provider") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [ "sdp_state_provider.h" ]
   deps = [
     "../api:jsep",
@@ -1935,7 +2015,10 @@ rtc_library("remote_audio_source") {
 }
 
 rtc_library("rtp_sender") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "rtp_sender.cc",
     "rtp_sender.h",
@@ -2013,7 +2096,10 @@ rtc_library("dtmf_sender") {
 }
 
 rtc_library("media_stream") {
-  visibility = [ ":*" ]
+  visibility = [
+    ":*",
+    "plan_b:*",
+  ]
   sources = [
     "media_stream.cc",
     "media_stream.h",
