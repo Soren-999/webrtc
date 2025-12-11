@@ -192,7 +192,8 @@ class RtpSenderReceiverTest
         std::make_unique<MockSetStreamsObserver>();
     audio_rtp_sender_ = AudioRtpSender::Create(
         CreateEnvironment(), worker_thread_, audio_track_->id(), nullptr,
-        set_streams_observer.get(), voice_media_send_channel_.get());
+        set_streams_observer.get(), voice_media_send_channel_.get(),
+        std::nullopt);
     ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()));
     EXPECT_CALL(*set_streams_observer, OnSetStreams());
     audio_rtp_sender_->SetStreams({local_stream_->id()});
@@ -203,7 +204,7 @@ class RtpSenderReceiverTest
   void CreateAudioRtpSenderWithNoTrack() {
     audio_rtp_sender_ = AudioRtpSender::Create(
         CreateEnvironment(), worker_thread_, /*id=*/"", nullptr, nullptr,
-        voice_media_send_channel_.get());
+        voice_media_send_channel_.get(), std::nullopt);
   }
 
   void CreateVideoRtpSender(uint32_t ssrc) {
@@ -251,7 +252,7 @@ class RtpSenderReceiverTest
         std::make_unique<MockSetStreamsObserver>();
     video_rtp_sender_ = VideoRtpSender::Create(
         CreateEnvironment(), worker_thread_, video_track_->id(),
-        set_streams_observer.get(), video_media_send_channel());
+        set_streams_observer.get(), video_media_send_channel(), std::nullopt);
     ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
     EXPECT_CALL(*set_streams_observer, OnSetStreams());
     video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -259,9 +260,9 @@ class RtpSenderReceiverTest
     VerifyVideoChannelInput(ssrc);
   }
   void CreateVideoRtpSenderWithNoTrack() {
-    video_rtp_sender_ =
-        VideoRtpSender::Create(CreateEnvironment(), worker_thread_, /*id=*/"",
-                               nullptr, video_media_send_channel());
+    video_rtp_sender_ = VideoRtpSender::Create(
+        CreateEnvironment(), worker_thread_, /*id=*/"", nullptr,
+        video_media_send_channel(), std::nullopt);
   }
 
   void DestroyAudioRtpSender() {
@@ -441,7 +442,7 @@ class RtpSenderReceiverTest
       const std::vector<std::string>& all_layers,
       const std::vector<std::string>& disabled_layers) {
     auto sender = VideoRtpSender::Create(CreateEnvironment(), Thread::Current(),
-                                         "1", nullptr, nullptr);
+                                         "1", nullptr, nullptr, std::nullopt);
     RtpParameters parameters;
     parameters.encodings.resize(all_layers.size());
     for (size_t i = 0; i < all_layers.size(); ++i) {
@@ -886,7 +887,7 @@ TEST_F(RtpSenderReceiverTest, AudioSenderCanSetParametersAsync) {
 TEST_F(RtpSenderReceiverTest, AudioSenderCanSetParametersBeforeNegotiation) {
   audio_rtp_sender_ =
       AudioRtpSender::Create(CreateEnvironment(), worker_thread_, /*id=*/"",
-                             nullptr, nullptr, nullptr);
+                             nullptr, nullptr, nullptr, std::nullopt);
 
   RtpParameters params = audio_rtp_sender_->GetParameters();
   ASSERT_EQ(1u, params.encodings.size());
@@ -904,7 +905,7 @@ TEST_F(RtpSenderReceiverTest,
        AudioSenderCanSetParametersAsyncBeforeNegotiation) {
   audio_rtp_sender_ =
       AudioRtpSender::Create(CreateEnvironment(), worker_thread_, /*id=*/"",
-                             nullptr, nullptr, nullptr);
+                             nullptr, nullptr, nullptr, std::nullopt);
 
   std::optional<RTCError> result;
   RtpParameters params = audio_rtp_sender_->GetParameters();
@@ -935,7 +936,7 @@ TEST_F(RtpSenderReceiverTest, AudioSenderInitParametersMovedAfterNegotiation) {
       std::make_unique<MockSetStreamsObserver>();
   audio_rtp_sender_ = AudioRtpSender::Create(
       CreateEnvironment(), worker_thread_, audio_track_->id(), nullptr,
-      set_streams_observer.get(), nullptr);
+      set_streams_observer.get(), nullptr, std::nullopt);
   ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   audio_rtp_sender_->SetStreams({local_stream_->id()});
@@ -967,7 +968,7 @@ TEST_F(RtpSenderReceiverTest,
        AudioSenderMustCallGetParametersBeforeSetParametersBeforeNegotiation) {
   audio_rtp_sender_ =
       AudioRtpSender::Create(CreateEnvironment(), worker_thread_, /*id=*/"",
-                             nullptr, nullptr, nullptr);
+                             nullptr, nullptr, nullptr, std::nullopt);
 
   RtpParameters params;
   RTCError result = audio_rtp_sender_->SetParameters(params);
@@ -1138,8 +1139,9 @@ TEST_F(RtpSenderReceiverTest, VideoSenderCanSetParametersAsync) {
 }
 
 TEST_F(RtpSenderReceiverTest, VideoSenderCanSetParametersBeforeNegotiation) {
-  video_rtp_sender_ = VideoRtpSender::Create(
-      CreateEnvironment(), worker_thread_, /*id=*/"", nullptr, nullptr);
+  video_rtp_sender_ =
+      VideoRtpSender::Create(CreateEnvironment(), worker_thread_, /*id=*/"",
+                             nullptr, nullptr, std::nullopt);
 
   RtpParameters params = video_rtp_sender_->GetParameters();
   ASSERT_EQ(1u, params.encodings.size());
@@ -1155,8 +1157,9 @@ TEST_F(RtpSenderReceiverTest, VideoSenderCanSetParametersBeforeNegotiation) {
 
 TEST_F(RtpSenderReceiverTest,
        VideoSenderCanSetParametersAsyncBeforeNegotiation) {
-  video_rtp_sender_ = VideoRtpSender::Create(
-      CreateEnvironment(), worker_thread_, /*id=*/"", nullptr, nullptr);
+  video_rtp_sender_ =
+      VideoRtpSender::Create(CreateEnvironment(), worker_thread_, /*id=*/"",
+                             nullptr, nullptr, std::nullopt);
 
   std::optional<RTCError> result;
   RtpParameters params = video_rtp_sender_->GetParameters();
@@ -1184,7 +1187,7 @@ TEST_F(RtpSenderReceiverTest, VideoSenderInitParametersMovedAfterNegotiation) {
       std::make_unique<MockSetStreamsObserver>();
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), worker_thread_, video_track_->id(),
-      set_streams_observer.get(), nullptr);
+      set_streams_observer.get(), nullptr, std::nullopt);
   ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -1226,7 +1229,7 @@ TEST_F(RtpSenderReceiverTest,
       std::make_unique<MockSetStreamsObserver>();
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), worker_thread_, video_track_->id(),
-      set_streams_observer.get(), nullptr);
+      set_streams_observer.get(), nullptr, std::nullopt);
   ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -1269,7 +1272,7 @@ TEST_F(RtpSenderReceiverDeathTest,
       std::make_unique<MockSetStreamsObserver>();
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), worker_thread_, video_track_->id(),
-      set_streams_observer.get(), nullptr);
+      set_streams_observer.get(), nullptr, std::nullopt);
   ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -1299,8 +1302,9 @@ TEST_F(RtpSenderReceiverDeathTest,
 
 TEST_F(RtpSenderReceiverTest,
        VideoSenderMustCallGetParametersBeforeSetParametersBeforeNegotiation) {
-  video_rtp_sender_ = VideoRtpSender::Create(
-      CreateEnvironment(), worker_thread_, /*id=*/"", nullptr, nullptr);
+  video_rtp_sender_ =
+      VideoRtpSender::Create(CreateEnvironment(), worker_thread_, /*id=*/"",
+                             nullptr, nullptr, std::nullopt);
 
   RtpParameters params;
   RTCError result = video_rtp_sender_->SetParameters(params);
@@ -1704,7 +1708,7 @@ TEST_F(RtpSenderReceiverTest,
   video_track_->set_content_hint(VideoTrackInterface::ContentHint::kDetailed);
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), worker_thread_, video_track_->id(),
-      set_streams_observer.get(), nullptr);
+      set_streams_observer.get(), nullptr, std::nullopt);
   ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -1896,9 +1900,9 @@ TEST_F(RtpSenderReceiverTest,
 // Checks that the senders SetStreams eliminates duplicate stream ids.
 TEST_F(RtpSenderReceiverTest, SenderSetStreamsEliminatesDuplicateIds) {
   AddVideoTrack();
-  video_rtp_sender_ =
-      VideoRtpSender::Create(CreateEnvironment(), worker_thread_,
-                             video_track_->id(), nullptr, nullptr);
+  video_rtp_sender_ = VideoRtpSender::Create(CreateEnvironment(),
+                                             worker_thread_, video_track_->id(),
+                                             nullptr, nullptr, std::nullopt);
   video_rtp_sender_->SetStreams({"1", "2", "1"});
   EXPECT_EQ(video_rtp_sender_->stream_ids().size(), 2u);
 }

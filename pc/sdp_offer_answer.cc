@@ -4235,17 +4235,16 @@ SdpOfferAnswerHandler::AssociateTransceiver(
       std::string sender_id = CreateRandomUuid();
       std::vector<RtpEncodingParameters> send_encodings =
           GetSendEncodingsFromRemoteDescription(*media_desc);
-      auto sender = rtp_manager()->CreateSender(
-          media_desc->type(), sender_id, nullptr, {}, send_encodings, nullptr);
-      std::string receiver_id;
-      if (!media_desc->streams().empty()) {
-        receiver_id = media_desc->streams()[0].id;
-      } else {
-        receiver_id = CreateRandomUuid();
-      }
-      auto receiver =
-          rtp_manager()->CreateReceiver(media_desc->type(), receiver_id);
-      transceiver = rtp_manager()->CreateAndAddTransceiver(sender, receiver);
+      std::string receiver_id = media_desc->streams().empty()
+                                    ? CreateRandomUuid()
+                                    : media_desc->streams()[0].id;
+      transceiver = rtp_manager()->CreateAndAddTransceiver(
+          sender_id, receiver_id, media_desc->type(), nullptr, {},
+          send_encodings, pc_->configuration()->media_config, audio_options(),
+          video_options(), pc_->GetCryptoOptions(),
+          video_bitrate_allocator_factory(),
+          std::vector<RtpHeaderExtensionCapability>(),
+          [this] { UpdateNegotiationNeeded(); });
       transceiver->internal()->set_direction(
           RtpTransceiverDirection::kRecvOnly);
       if (type == SdpType::kOffer) {

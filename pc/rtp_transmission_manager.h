@@ -18,6 +18,8 @@
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
+#include "api/audio_options.h"
+#include "api/crypto/crypto_options.h"
 #include "api/environment/environment.h"
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
@@ -28,11 +30,18 @@
 #include "api/rtp_sender_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/video/video_bitrate_allocator_factory.h"
 #include "media/base/media_channel.h"
+#include "media/base/media_config.h"
 #include "media/base/media_engine.h"
 #include "pc/codec_vendor.h"
 #include "pc/connection_context.h"
 #include "pc/legacy_stats_collector_interface.h"
+
+namespace webrtc {
+class Call;
+class RtpTransmissionManager;
+}  // namespace webrtc
 #include "pc/rtp_receiver.h"
 #include "pc/rtp_receiver_proxy.h"
 #include "pc/rtp_sender.h"
@@ -79,6 +88,7 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
                          UsagePattern* usage_pattern,
                          PeerConnectionObserver* observer,
                          LegacyStatsCollectorInterface* legacy_stats,
+                         Call* call,
                          absl::AnyInvocable<void()> on_negotiation_needed);
 
   // No move or copy permitted.
@@ -95,7 +105,15 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   RTCErrorOr<scoped_refptr<RtpSenderInterface>> AddTrack(
       scoped_refptr<MediaStreamTrackInterface> track,
       const std::vector<std::string>& stream_ids,
-      const std::vector<RtpEncodingParameters>* init_send_encodings);
+      const std::vector<RtpEncodingParameters>* init_send_encodings,
+      const MediaConfig& media_config,
+      const AudioOptions& audio_options,
+      const VideoOptions& video_options,
+      const CryptoOptions& crypto_options,
+      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory);
+
+  // Remove a track, removing transceiver if required.
+  RTCError RemoveTrack(scoped_refptr<RtpSenderInterface> sender);
 
   // Create a new RTP sender. Does not associate with a transceiver.
   scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
@@ -114,9 +132,19 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   // registered transceivers.
   scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>
   CreateAndAddTransceiver(
-      scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender,
-      scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
-          receiver);
+      absl::string_view sender_id,
+      absl::string_view receiver_id,
+      MediaType media_type,
+      scoped_refptr<MediaStreamTrackInterface> track,
+      const std::vector<std::string>& stream_ids,
+      const std::vector<RtpEncodingParameters>& init_send_encodings,
+      const MediaConfig& media_config,
+      const AudioOptions& audio_options,
+      const VideoOptions& video_options,
+      const CryptoOptions& crypto_options,
+      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
+      std::vector<RtpHeaderExtensionCapability> header_extensions_to_negotiate,
+      absl::AnyInvocable<void()> on_negotiation_needed);
 
   // Returns the first RtpTransceiver suitable for a newly added track, if such
   // transceiver is available.
@@ -222,12 +250,28 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   RTCErrorOr<scoped_refptr<RtpSenderInterface>> AddTrackUnifiedPlan(
       scoped_refptr<MediaStreamTrackInterface> track,
       const std::vector<std::string>& stream_ids,
-      const std::vector<RtpEncodingParameters>* init_send_encodings);
+      const std::vector<RtpEncodingParameters>* init_send_encodings,
+      const MediaConfig& media_config,
+      const AudioOptions& audio_options,
+      const VideoOptions& video_options,
+      const CryptoOptions& crypto_options,
+      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory);
+
   // AddTrack implementation when Plan B is specified.
   RTCErrorOr<scoped_refptr<RtpSenderInterface>> AddTrackPlanB(
       scoped_refptr<MediaStreamTrackInterface> track,
       const std::vector<std::string>& stream_ids,
-      const std::vector<RtpEncodingParameters>* init_send_encodings);
+      const std::vector<RtpEncodingParameters>* init_send_encodings,
+      const MediaConfig& media_config,
+      const AudioOptions& audio_options,
+      const VideoOptions& video_options,
+      const CryptoOptions& crypto_options,
+      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory);
+
+  // RemoveTrack implementation when Unified Plan is specified.
+  RTCError RemoveTrackUnifiedPlan(scoped_refptr<RtpSenderInterface> sender);
+  // RemoveTrack implementation when Plan B is specified.
+  RTCError RemoveTrackPlanB(scoped_refptr<RtpSenderInterface> sender);
 
   // Create an RtpReceiver that sources an audio track.
   void CreateAudioReceiver(MediaStreamInterface* stream,
@@ -271,6 +315,7 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   UsagePattern* usage_pattern_;
   PeerConnectionObserver* observer_;
   LegacyStatsCollectorInterface* const legacy_stats_;
+  Call* const call_;
   absl::AnyInvocable<void()> on_negotiation_needed_;
   WeakPtrFactory<RtpTransmissionManager> weak_ptr_factory_
       RTC_GUARDED_BY(signaling_thread());

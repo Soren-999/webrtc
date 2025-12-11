@@ -173,10 +173,12 @@ RtpSenderBase::RtpSenderBase(const Environment& env,
                              Thread* worker_thread,
                              absl::string_view id,
                              SetStreamsObserver* set_streams_observer,
-                             MediaSendChannelInterface* media_channel)
+                             MediaSendChannelInterface* media_channel,
+                             std::optional<uint32_t> ssrc)
     : env_(env),
       signaling_thread_(Thread::Current()),
       worker_thread_(worker_thread),
+      ssrc_(ssrc.value_or(0)),
       id_(id),
       media_channel_(media_channel),
       set_streams_observer_(set_streams_observer) {
@@ -702,9 +704,10 @@ scoped_refptr<AudioRtpSender> AudioRtpSender::Create(
     absl::string_view id,
     LegacyStatsCollectorInterface* stats,
     SetStreamsObserver* set_streams_observer,
-    MediaSendChannelInterface* media_channel) {
-  return make_ref_counted<AudioRtpSender>(env, worker_thread, id, stats,
-                                          set_streams_observer, media_channel);
+    MediaSendChannelInterface* media_channel,
+    std::optional<uint32_t> ssrc) {
+  return make_ref_counted<AudioRtpSender>(
+      env, worker_thread, id, stats, set_streams_observer, media_channel, ssrc);
 }
 
 AudioRtpSender::AudioRtpSender(const Environment& env,
@@ -712,12 +715,14 @@ AudioRtpSender::AudioRtpSender(const Environment& env,
                                absl::string_view id,
                                LegacyStatsCollectorInterface* stats,
                                SetStreamsObserver* set_streams_observer,
-                               MediaSendChannelInterface* media_channel)
+                               MediaSendChannelInterface* media_channel,
+                               std::optional<uint32_t> ssrc)
     : RtpSenderBase(env,
                     worker_thread,
                     id,
                     set_streams_observer,
-                    media_channel),
+                    media_channel,
+                    ssrc),
       legacy_stats_(stats),
       dtmf_sender_(DtmfSender::Create(Thread::Current(), this)),
       dtmf_sender_proxy_(
@@ -850,17 +855,17 @@ void AudioRtpSender::ClearSend() {
   RTC_DCHECK(ssrc_ != 0);
   RTC_DCHECK(!stopped_);
   if (!media_channel_) {
-    RTC_LOG(LS_WARNING) << "ClearAudioSend: No audio channel exists.";
     return;
   }
-  AudioOptions options;
-  bool success = worker_thread_->BlockingCall([&] {
+  worker_thread_->BlockingCall([&, ssrc = ssrc_] {
     RTC_DCHECK_RUN_ON(worker_thread_);
-    return voice_media_channel()->SetAudioSend(ssrc_, false, &options, nullptr);
+    ClearSend_w(ssrc);
   });
-  if (!success) {
-    RTC_LOG(LS_WARNING) << "ClearAudioSend: ssrc is incorrect: " << ssrc_;
-  }
+}
+
+void AudioRtpSender::ClearSend_w(uint32_t ssrc) {
+  AudioOptions options;
+  voice_media_channel()->SetAudioSend(ssrc, false, &options, nullptr);
 }
 
 scoped_refptr<VideoRtpSender> VideoRtpSender::Create(
@@ -868,21 +873,24 @@ scoped_refptr<VideoRtpSender> VideoRtpSender::Create(
     Thread* worker_thread,
     absl::string_view id,
     SetStreamsObserver* set_streams_observer,
-    MediaSendChannelInterface* media_channel) {
-  return make_ref_counted<VideoRtpSender>(env, worker_thread, id,
-                                          set_streams_observer, media_channel);
+    MediaSendChannelInterface* media_channel,
+    std::optional<uint32_t> ssrc) {
+  return make_ref_counted<VideoRtpSender>(
+      env, worker_thread, id, set_streams_observer, media_channel, ssrc);
 }
 
 VideoRtpSender::VideoRtpSender(const Environment& env,
                                Thread* worker_thread,
                                absl::string_view id,
                                SetStreamsObserver* set_streams_observer,
-                               MediaSendChannelInterface* media_channel)
+                               MediaSendChannelInterface* media_channel,
+                               std::optional<uint32_t> ssrc)
     : RtpSenderBase(env,
                     worker_thread,
                     id,
                     set_streams_observer,
-                    media_channel) {}
+                    media_channel,
+                    ssrc) {}
 
 VideoRtpSender::~VideoRtpSender() {
   Stop();
@@ -987,16 +995,19 @@ void VideoRtpSender::ClearSend() {
   RTC_DCHECK(ssrc_ != 0);
   RTC_DCHECK(!stopped_);
   if (!media_channel_) {
-    RTC_LOG(LS_WARNING) << "SetVideoSend: No video channel exists.";
     return;
   }
   // Allow SetVideoSend to fail since `enable` is false and `source` is null.
   // This the normal case when the underlying media channel has already been
   // deleted.
-  worker_thread_->BlockingCall([&] {
+  worker_thread_->BlockingCall([&, ssrc = ssrc_] {
     RTC_DCHECK_RUN_ON(worker_thread_);
-    video_media_channel()->SetVideoSend(ssrc_, nullptr, nullptr);
+    ClearSend_w(ssrc);
   });
+}
+
+void VideoRtpSender::ClearSend_w(uint32_t ssrc) {
+  video_media_channel()->SetVideoSend(ssrc, nullptr, nullptr);
 }
 
 }  // namespace webrtc

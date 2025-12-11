@@ -46,10 +46,12 @@
 #include "media/base/media_channel.h"
 #include "media/base/media_config.h"
 #include "media/base/media_engine.h"
+#include "pc/audio_rtp_receiver.h"
 #include "pc/channel.h"
 #include "pc/channel_interface.h"
 #include "pc/codec_vendor.h"
 #include "pc/connection_context.h"
+#include "pc/legacy_stats_collector_interface.h"
 #include "pc/rtp_media_utils.h"
 #include "pc/rtp_receiver.h"
 #include "pc/rtp_receiver_proxy.h"
@@ -57,7 +59,9 @@
 #include "pc/rtp_sender_proxy.h"
 #include "pc/rtp_transport_internal.h"
 #include "pc/session_description.h"
+#include "pc/video_rtp_receiver.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/crypto_random.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/thread.h"
 
@@ -112,18 +116,152 @@ TaskQueueBase* GetCurrentTaskQueueOrThread() {
   return current;
 }
 
+void ConfigureHeaderExtensions(
+    const std::vector<RtpEncodingParameters>& encodings,
+    std::vector<RtpHeaderExtensionCapability>& extensions_to_negotiate) {
+  // Set default header extensions depending on whether simulcast/SVC is used.
+  bool uses_simulcast = encodings.size() > 1;
+  bool uses_svc = !encodings.empty() &&
+                  encodings[0].scalability_mode.has_value() &&
+                  encodings[0].scalability_mode !=
+                      ScalabilityModeToString(ScalabilityMode::kL1T1);
+  if (uses_simulcast || uses_svc) {
+    // Enable DD and VLA extensions, can be deactivated by the API.
+    // Skip this if the GFD extension was enabled via field trial
+    // for backward compatibility reasons.
+    bool uses_gfd =
+        absl::c_find_if(
+            extensions_to_negotiate,
+            [](const RtpHeaderExtensionCapability& ext) {
+              return ext.uri == RtpExtension::kGenericFrameDescriptorUri00 &&
+                     ext.direction != RtpTransceiverDirection::kStopped;
+            }) != extensions_to_negotiate.end();
+    if (!uses_gfd) {
+      for (RtpHeaderExtensionCapability& ext : extensions_to_negotiate) {
+        if (ext.uri == RtpExtension::kVideoLayersAllocationUri ||
+            ext.uri == RtpExtension::kDependencyDescriptorUri) {
+          ext.direction = RtpTransceiverDirection::kSendRecv;
+        }
+      }
+    }
+  }
+
+  if (uses_simulcast) {
+    RTC_LOG(LS_INFO)
+        << "Simulcast detected in RtpTransceiver constructor. Encodings: "
+        << encodings.size();
+    for (RtpHeaderExtensionCapability& ext : extensions_to_negotiate) {
+      if (ext.uri == RtpExtension::kRidUri ||
+          ext.uri == RtpExtension::kRepairedRidUri) {
+        RTC_LOG(LS_INFO) << "Enabling RID extension: " << ext.uri;
+        ext.direction = RtpTransceiverDirection::kSendRecv;
+      }
+    }
+  } else {
+    RTC_LOG(LS_INFO)
+        << "No simulcast detected in RtpTransceiver constructor. Encodings: "
+        << encodings.size();
+  }
+}
+
+void ConfigureSendCodecs(CodecVendor& codec_vendor,
+                         MediaType media_type,
+                         RtpSenderInternal* sender) {
+  std::vector<Codec> send_codecs =
+      media_type == MediaType::VIDEO
+          ? codec_vendor.video_send_codecs().codecs()
+          : codec_vendor.audio_send_codecs().codecs();
+  sender->SetSendCodecs(send_codecs);
+}
+
+scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
+    MediaType media_type,
+    const Environment& env,
+    ConnectionContext* context,
+    LegacyStatsCollectorInterface* legacy_stats,
+    RtpSenderBase::SetStreamsObserver* set_streams_observer,
+    absl::string_view sender_id,
+    MediaSendChannelInterface* media_send_channel,
+    std::optional<uint32_t> ssrc) {
+  if (media_type == MediaType::AUDIO) {
+    return RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
+        context->signaling_thread(),
+        AudioRtpSender::Create(
+            env, context->worker_thread(), sender_id, legacy_stats,
+            set_streams_observer,
+            static_cast<VoiceMediaSendChannelInterface*>(media_send_channel),
+            ssrc));
+  }
+  RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
+  return RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
+      context->signaling_thread(),
+      VideoRtpSender::Create(
+          env, context->worker_thread(), sender_id, set_streams_observer,
+          static_cast<VideoMediaSendChannelInterface*>(media_send_channel),
+          ssrc));
+}
+
+std::pair<std::unique_ptr<MediaSendChannelInterface>,
+          std::unique_ptr<MediaReceiveChannelInterface>>
+CreateMediaContentChannels(
+    MediaType media_type,
+    const Environment& env,
+    MediaEngineInterface* media_engine,
+    Call* call,
+    const MediaConfig& media_config,
+    const AudioOptions& audio_options,
+    const VideoOptions& video_options,
+    const CryptoOptions& crypto_options,
+    VideoBitrateAllocatorFactory* video_bitrate_allocator_factory) {
+  if (media_type == MediaType::AUDIO) {
+    AudioCodecPairId codec_pair_id = AudioCodecPairId::Create();
+    auto send_channel = media_engine->voice().CreateSendChannel(
+        env, call, media_config, audio_options, crypto_options, codec_pair_id);
+    auto receive_channel = media_engine->voice().CreateReceiveChannel(
+        env, call, media_config, audio_options, crypto_options, codec_pair_id);
+    // Note that this is safe because both sending and
+    // receiving channels will be deleted at the same time.
+    send_channel->SetSsrcListChangedCallback(
+        [receive_channel =
+             receive_channel.get()](const std::set<uint32_t>& choices) {
+          receive_channel->ChooseReceiverReportSsrc(choices);
+        });
+    return {std::move(send_channel), std::move(receive_channel)};
+  } else {
+    RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
+    auto send_channel = media_engine->video().CreateSendChannel(
+        env, call, media_config, video_options, crypto_options,
+        video_bitrate_allocator_factory);
+    auto receive_channel = media_engine->video().CreateReceiveChannel(
+        env, call, media_config, video_options, crypto_options);
+    // Note that this is safe because both sending and
+    // receiving channels will be deleted at the same time.
+    send_channel->SetSsrcListChangedCallback(
+        [receive_channel =
+             receive_channel.get()](const std::set<uint32_t>& choices) {
+          receive_channel->ChooseReceiverReportSsrc(choices);
+        });
+    return {std::move(send_channel), std::move(receive_channel)};
+  }
+}
+
 }  // namespace
 
-RtpTransceiver::RtpTransceiver(const Environment& env,
-                               MediaType media_type,
-                               ConnectionContext* context,
-                               CodecLookupHelper* codec_lookup_helper)
+RtpTransceiver::RtpTransceiver(
+    const Environment& env,
+    MediaType media_type,
+    ConnectionContext* context,
+    CodecLookupHelper* codec_lookup_helper,
+    LegacyStatsCollectorInterface* legacy_stats,
+    RtpSenderBase::SetStreamsObserver* set_streams_observer)
     : env_(env),
       thread_(GetCurrentTaskQueueOrThread()),
       unified_plan_(false),
       media_type_(media_type),
       context_(context),
-      codec_lookup_helper_(codec_lookup_helper) {
+      codec_lookup_helper_(codec_lookup_helper),
+      legacy_stats_(legacy_stats),
+      set_streams_observer_(set_streams_observer) {
   RTC_DCHECK(media_type == MediaType::AUDIO || media_type == MediaType::VIDEO);
   RTC_DCHECK(context_);
   RTC_DCHECK(context_->is_configured_for_media());
@@ -144,6 +282,7 @@ RtpTransceiver::RtpTransceiver(
       media_type_(sender->media_type()),
       context_(context),
       codec_lookup_helper_(codec_lookup_helper),
+      legacy_stats_(nullptr),
       header_extensions_to_negotiate_(
           std::move(header_extensions_to_negotiate)),
       on_negotiation_needed_(std::move(on_negotiation_needed)) {
@@ -198,6 +337,12 @@ RtpTransceiver::~RtpTransceiver() {
     RTC_DCHECK_RUN_ON(thread_);
     StopInternal();
   }
+
+  // If `StopInternal` was called, it clears the channel references. However,
+  // if `stopped_` was already true, we still need to ensure that any owned
+  // channel references are cleared and destroyed on the worker thread.
+  // `ClearMediaChannelReferences` handles this safely.
+  ClearMediaChannelReferences();
 
   RTC_CHECK(!channel_) << "Missing call to ClearChannel?";
 }
@@ -385,7 +530,6 @@ absl::AnyInvocable<void() &&> RtpTransceiver::GetDeleteChannelWorkerTask() {
     // The channel is destroyed here, on the worker thread as it needs to
     // be.
     channel.reset();
-    media_engine_ref_.reset();
   };
 }
 
@@ -419,12 +563,28 @@ void RtpTransceiver::PushNewMediaChannel() {
     for (const auto& sender : senders_) {
       sender->internal()->SetMediaChannel(media_send_channel);
     }
-
     auto* media_receive_channel = channel_->media_receive_channel();
     for (const auto& receiver : receivers_) {
       receiver->internal()->SetMediaChannel(media_receive_channel);
     }
   });
+}
+
+// RTC_RUN_ON(context()->worker_thread());
+void RtpTransceiver::ClearMediaChannelReferences() {
+  RTC_DCHECK_RUN_ON(thread_);
+
+  auto send_channel_to_delete = std::move(owned_send_channel_);
+  auto receive_channel_to_delete = std::move(owned_receive_channel_);
+
+  context_->worker_thread()->BlockingCall(
+      [&, send_channel = std::move(send_channel_to_delete),
+       receive_channel = std::move(receive_channel_to_delete)]() mutable {
+        RTC_DCHECK_RUN_ON(context()->worker_thread());
+        send_channel = nullptr;
+        receive_channel = nullptr;
+        media_engine_ref_ = nullptr;
+      });
 }
 
 void RtpTransceiver::AddSender(
@@ -442,6 +602,125 @@ void RtpTransceiver::AddSender(
           : codec_vendor().audio_send_codecs().codecs();
   sender->internal()->SetSendCodecs(send_codecs);
   senders_.push_back(sender);
+}
+
+// TODO(tommi): fix the situation with the million params.
+RtpTransceiver::RtpTransceiver(
+    const Environment& env,
+    Call* call,
+    const MediaConfig& media_config,
+    absl::string_view sender_id,
+    absl::string_view receiver_id,
+    MediaType media_type,
+    scoped_refptr<MediaStreamTrackInterface> track,
+    const std::vector<std::string>& stream_ids,
+    const std::vector<RtpEncodingParameters>& init_send_encodings,
+    ConnectionContext* context,
+    CodecLookupHelper* codec_lookup_helper,
+    LegacyStatsCollectorInterface* legacy_stats,
+    RtpSenderBase::SetStreamsObserver* set_streams_observer,
+    const AudioOptions& audio_options,
+    const VideoOptions& video_options,
+    const CryptoOptions& crypto_options,
+    VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
+    std::vector<RtpHeaderExtensionCapability> header_extensions_to_negotiate,
+    absl::AnyInvocable<void()> on_negotiation_needed)
+    : env_(env),
+      thread_(GetCurrentTaskQueueOrThread()),
+      unified_plan_(true),
+      media_type_(media_type),
+      context_(context),
+      codec_lookup_helper_(codec_lookup_helper),
+      legacy_stats_(legacy_stats),
+      set_streams_observer_(set_streams_observer),
+      header_extensions_to_negotiate_(
+          std::move(header_extensions_to_negotiate)),
+      on_negotiation_needed_(std::move(on_negotiation_needed)) {
+  RTC_DCHECK(context_);
+  RTC_DCHECK(context_->is_configured_for_media());
+  RTC_DCHECK(media_type_ == MediaType::AUDIO ||
+             media_type_ == MediaType::VIDEO);
+
+  // TODO(tommi): See if this can be done without hopping to the worker.
+  // It will require access to non const `media_engine()` on the signaling
+  // thread though.
+  auto channels = context_->worker_thread()->BlockingCall([&]() mutable {
+    RTC_DCHECK_RUN_ON(this->context()->worker_thread());
+    ConnectionContext::MediaEngineReference media_ref(
+        (scoped_refptr<ConnectionContext>(context_)));
+    return CreateMediaContentChannels(
+        media_type_, env_, media_ref.media_engine(), call, media_config,
+        audio_options, video_options, crypto_options,
+        video_bitrate_allocator_factory);
+  });
+  owned_send_channel_ = std::move(channels.first);
+  owned_receive_channel_ = std::move(channels.second);
+
+  // TODO(tommi): Include the ssrc here instead of std::nullopt.
+  AddSender(std::move(track), std::string(sender_id), stream_ids,
+            init_send_encodings, owned_send_channel_.get(), std::nullopt);
+
+  ConfigureHeaderExtensions(init_send_encodings,
+                            header_extensions_to_negotiate_);
+
+  std::string receiver_id_str =
+      receiver_id.empty() ? CreateRandomUuid() : std::string(receiver_id);
+
+  if (media_type_ == MediaType::AUDIO) {
+    auto receiver = RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
+        context_->signaling_thread(), context_->worker_thread(),
+        make_ref_counted<AudioRtpReceiver>(
+            context_->worker_thread(), receiver_id_str,
+            std::vector<std::string>({}), true,
+            static_cast<VoiceMediaReceiveChannelInterface*>(
+                owned_receive_channel_.get())));
+    receivers_.push_back(receiver);
+  } else {
+    auto receiver = RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
+        context_->signaling_thread(), context_->worker_thread(),
+        make_ref_counted<VideoRtpReceiver>(
+            context_->worker_thread(), receiver_id_str,
+            std::vector<std::string>(),
+            static_cast<VideoMediaReceiveChannelInterface*>(
+                owned_receive_channel_.get())));
+    receivers_.push_back(receiver);
+  }
+}
+
+scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
+RtpTransceiver::AddSender(
+    scoped_refptr<MediaStreamTrackInterface> track,
+    absl::string_view sender_id,
+    const std::vector<std::string>& stream_ids,
+    const std::vector<RtpEncodingParameters>& send_encodings,
+    MediaSendChannelInterface* media_send_channel,
+    std::optional<uint32_t> ssrc) {
+  RTC_DCHECK_RUN_ON(thread_);
+  RTC_DCHECK(!stopped_);
+  RTC_DCHECK(media_type_ == MediaType::AUDIO ||
+             media_type_ == MediaType::VIDEO);
+  // TODO(tommi): `sender_id` is typically but not always set to
+  // `track->id()`. `track` can be set to nullptr, so in those cases, we need
+  // to rely on sender_id.
+
+  // For Plan B, we need to find the media channel.
+  if (!media_send_channel && channel_) {
+    media_send_channel = channel_->media_send_channel();
+  }
+
+  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender =
+      CreateSender(media_type_, env_, context_, legacy_stats_,
+                   set_streams_observer_, sender_id, media_send_channel, ssrc);
+
+  bool set_track_succeeded = sender->SetTrack(track.get());
+  RTC_DCHECK(set_track_succeeded);
+  sender->internal()->set_stream_ids(stream_ids);
+  sender->internal()->set_init_send_encodings(send_encodings);
+
+  ConfigureSendCodecs(codec_vendor(), media_type_, sender->internal());
+
+  senders_.push_back(sender);
+  return sender;
 }
 
 bool RtpTransceiver::RemoveSender(RtpSenderInterface* sender) {
@@ -958,6 +1237,91 @@ void RtpTransceiver::OnNegotiationUpdate(
       header_extensions_to_negotiate_ = header_extensions_for_rollback_;
     }
   }
+}
+
+void ConfigureHeaderExtensions(
+    const std::vector<RtpEncodingParameters>& encodings,
+    std::vector<RtpHeaderExtensionCapability>& extensions_to_negotiate) {
+  // Set default header extensions depending on whether simulcast/SVC is used.
+  bool uses_simulcast = encodings.size() > 1;
+  bool uses_svc = !encodings.empty() &&
+                  encodings[0].scalability_mode.has_value() &&
+                  encodings[0].scalability_mode !=
+                      ScalabilityModeToString(ScalabilityMode::kL1T1);
+  if (uses_simulcast || uses_svc) {
+    // Enable DD and VLA extensions, can be deactivated by the API.
+    // Skip this if the GFD extension was enabled via field trial
+    // for backward compatibility reasons.
+    bool uses_gfd =
+        absl::c_find_if(
+            extensions_to_negotiate,
+            [](const RtpHeaderExtensionCapability& ext) {
+              return ext.uri == RtpExtension::kGenericFrameDescriptorUri00 &&
+                     ext.direction != RtpTransceiverDirection::kStopped;
+            }) != extensions_to_negotiate.end();
+    if (!uses_gfd) {
+      for (RtpHeaderExtensionCapability& ext : extensions_to_negotiate) {
+        if (ext.uri == RtpExtension::kVideoLayersAllocationUri ||
+            ext.uri == RtpExtension::kDependencyDescriptorUri) {
+          ext.direction = RtpTransceiverDirection::kSendRecv;
+        }
+      }
+    }
+  }
+
+  if (uses_simulcast) {
+    RTC_LOG(LS_INFO)
+        << "Simulcast detected in RtpTransceiver constructor. Encodings: "
+        << encodings.size();
+    for (RtpHeaderExtensionCapability& ext : extensions_to_negotiate) {
+      if (ext.uri == RtpExtension::kRidUri ||
+          ext.uri == RtpExtension::kRepairedRidUri) {
+        RTC_LOG(LS_INFO) << "Enabling RID extension: " << ext.uri;
+        ext.direction = RtpTransceiverDirection::kSendRecv;
+      }
+    }
+  } else {
+    RTC_LOG(LS_INFO)
+        << "No simulcast detected in RtpTransceiver constructor. Encodings: "
+        << encodings.size();
+  }
+}
+
+void ConfigureSendCodecs(CodecVendor& codec_vendor,
+                         MediaType media_type,
+                         RtpSenderInternal* sender) {
+  std::vector<Codec> send_codecs =
+      media_type == MediaType::VIDEO
+          ? codec_vendor.video_send_codecs().codecs()
+          : codec_vendor.audio_send_codecs().codecs();
+  sender->SetSendCodecs(send_codecs);
+}
+
+scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
+    MediaType media_type,
+    const Environment& env,
+    ConnectionContext* context,
+    LegacyStatsCollectorInterface* legacy_stats,
+    RtpSenderBase::SetStreamsObserver* set_streams_observer,
+    absl::string_view sender_id,
+    MediaSendChannelInterface* media_send_channel,
+    std::optional<uint32_t> ssrc) {
+  if (media_type == MediaType::AUDIO) {
+    return RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
+        context->signaling_thread(),
+        AudioRtpSender::Create(
+            env, context->worker_thread(), sender_id, legacy_stats,
+            set_streams_observer,
+            static_cast<VoiceMediaSendChannelInterface*>(media_send_channel),
+            ssrc));
+  }
+  RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
+  return RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
+      context->signaling_thread(),
+      VideoRtpSender::Create(
+          env, context->worker_thread(), sender_id, set_streams_observer,
+          static_cast<VideoMediaSendChannelInterface*>(media_send_channel),
+          ssrc));
 }
 
 }  // namespace webrtc

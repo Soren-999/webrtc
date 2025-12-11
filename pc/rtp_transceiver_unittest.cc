@@ -110,8 +110,9 @@ class RtpTransceiverTest : public testing::Test {
 // Checks that a channel cannot be set on a stopped `RtpTransceiver`.
 TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   const std::string content_name("my_mid");
-  auto transceiver = make_ref_counted<RtpTransceiver>(
-      env(), MediaType::AUDIO, context(), codec_lookup_helper());
+  auto transceiver =
+      make_ref_counted<RtpTransceiver>(env(), MediaType::AUDIO, context(),
+                                       codec_lookup_helper(), nullptr, nullptr);
   transceiver->set_mid(content_name);
   auto channel1 = std::make_unique<NiceMock<MockChannelInterface>>();
   EXPECT_CALL(*channel1, media_type()).WillRepeatedly(Return(MediaType::AUDIO));
@@ -119,7 +120,7 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   EXPECT_CALL(*channel1, SetFirstPacketReceivedCallback(_));
   EXPECT_CALL(*channel1, SetRtpTransport(_)).WillRepeatedly(Return(true));
   auto channel1_ptr = channel1.get();
-  transceiver->SetChannel(std::move(channel1), [&](const std::string& mid) {
+  transceiver->SetChannel(std::move(channel1), [&](absl::string_view mid) {
     EXPECT_EQ(mid, content_name);
     return nullptr;
   });
@@ -138,15 +139,16 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   ASSERT_EQ(nullptr, transceiver->channel());
   // Channel can no longer be set, so this call should be a no-op.
   transceiver->SetChannel(std::move(channel2),
-                          [](const std::string&) { return nullptr; });
+                          [](absl::string_view) { return nullptr; });
   EXPECT_EQ(nullptr, transceiver->channel());
 }
 
 // Checks that a channel can be unset on a stopped `RtpTransceiver`
 TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
   const std::string content_name("my_mid");
-  auto transceiver = make_ref_counted<RtpTransceiver>(
-      env(), MediaType::VIDEO, context(), codec_lookup_helper());
+  auto transceiver =
+      make_ref_counted<RtpTransceiver>(env(), MediaType::VIDEO, context(),
+                                       codec_lookup_helper(), nullptr, nullptr);
   transceiver->set_mid(content_name);
   auto channel = std::make_unique<NiceMock<MockChannelInterface>>();
   EXPECT_CALL(*channel, media_type()).WillRepeatedly(Return(MediaType::VIDEO));
@@ -156,7 +158,7 @@ TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
   EXPECT_CALL(*channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
 
   auto channel_ptr = channel.get();
-  transceiver->SetChannel(std::move(channel), [&](const std::string& mid) {
+  transceiver->SetChannel(std::move(channel), [&](absl::string_view mid) {
     EXPECT_EQ(mid, content_name);
     return nullptr;
   });
@@ -702,7 +704,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   EXPECT_CALL(*mock_channel, mid()).WillRepeatedly(ReturnRef(content_name));
   EXPECT_CALL(*mock_channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
   transceiver_->SetChannel(std::move(mock_channel),
-                           [](const std::string&) { return nullptr; });
+                           [](absl::string_view) { return nullptr; });
   EXPECT_THAT(transceiver_->GetNegotiatedHeaderExtensions(),
               ElementsAre(Field(&RtpHeaderExtensionCapability::direction,
                                 RtpTransceiverDirection::kStopped),
@@ -734,7 +736,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions, ReturnsNegotiatedHdrExts) {
   transceiver_->OnNegotiationUpdate(SdpType::kAnswer, &description);
 
   transceiver_->SetChannel(std::move(mock_channel),
-                           [](const std::string&) { return nullptr; });
+                           [](absl::string_view) { return nullptr; });
 
   EXPECT_THAT(transceiver_->GetNegotiatedHeaderExtensions(),
               ElementsAre(Field(&RtpHeaderExtensionCapability::direction,
@@ -767,7 +769,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   transceiver_->OnNegotiationUpdate(SdpType::kPrAnswer, &description);
 
   transceiver_->SetChannel(std::move(mock_channel),
-                           [](const std::string&) { return nullptr; });
+                           [](absl::string_view) { return nullptr; });
 
   EXPECT_THAT(transceiver_->GetNegotiatedHeaderExtensions(),
               ElementsAre(Field(&RtpHeaderExtensionCapability::direction,
@@ -793,7 +795,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   EXPECT_CALL(*mock_channel, mid()).WillRepeatedly(ReturnRef(content_name));
   EXPECT_CALL(*mock_channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
   transceiver_->SetChannel(std::move(mock_channel),
-                           [](const std::string&) { return nullptr; });
+                           [](absl::string_view) { return nullptr; });
 
   AudioContentDescription description_pr_answer;
   description_pr_answer.set_rtp_header_extensions({RtpExtension("uri1", 1)});

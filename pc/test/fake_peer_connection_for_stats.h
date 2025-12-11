@@ -339,7 +339,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     RTC_DCHECK(!transceiver->channel());
     RTC_DCHECK(transceiver->mid());
     transceiver->SetChannel(std::move(voice_channel),
-                            [](const std::string&) { return nullptr; });
+                            [](absl::string_view) { return nullptr; });
     voice_media_send_channel_ptr->SetStats(initial_stats);
     voice_media_receive_channel_ptr->SetStats(initial_stats);
     return std::make_pair(voice_media_send_channel_ptr,
@@ -373,7 +373,7 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
     RTC_DCHECK(!transceiver->channel());
     RTC_DCHECK(transceiver->mid());
     transceiver->SetChannel(std::move(video_channel),
-                            [](const std::string&) { return nullptr; });
+                            [](absl::string_view) { return nullptr; });
     video_media_send_channel_ptr->SetStats(initial_stats);
     video_media_receive_channel_ptr->SetStats(initial_stats);
     return std::make_pair(video_media_send_channel_ptr,
@@ -558,8 +558,10 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase {
   CreateTransceiverOfType(MediaType media_type, absl::string_view mid = "") {
     auto transceiver = RtpTransceiverProxyWithInternal<RtpTransceiver>::Create(
         signaling_thread_,
-        make_ref_counted<RtpTransceiver>(env_, media_type, context_.get(),
-                                         &codec_lookup_helper_));
+        make_ref_counted<RtpTransceiver>(
+            env_, media_type, context_.get(), &codec_lookup_helper_,
+            static_cast<LegacyStatsCollectorInterface*>(nullptr),
+            static_cast<RtpSenderBase::SetStreamsObserver*>(nullptr)));
     transceiver->internal()->set_current_direction(
         RtpTransceiverDirection::kSendRecv);
     if (!mid.empty()) {
