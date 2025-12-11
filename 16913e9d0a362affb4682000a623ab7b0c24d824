@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c17f40_8f84e42b",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-11T08:43:52Z",
+      "side": 1,
+      "message": "Would `TemporalUnitComplete(rtp_timestamp)` be a simpler/better alternative? All complexity related to inferring which layer was dropped will be moved from encoder wrappers to an upper layer and can be done at one place for all codec types.",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
