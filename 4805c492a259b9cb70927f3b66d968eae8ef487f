@@ -16,6 +16,23 @@
       "message": "Oops....",
       "revId": "4805c492a259b9cb70927f3b66d968eae8ef487f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1eacde1_8823b7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-11T14:28:13Z",
+      "side": 1,
+      "message": "I suspect the culprit is a source_set which includes a .h with code in it ...",
+      "revId": "4805c492a259b9cb70927f3b66d968eae8ef487f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
