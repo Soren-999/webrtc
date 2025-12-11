@@ -41,14 +41,15 @@
 #include "pc/test/mock_peer_connection_observers.h"
 #include "rtc_base/thread.h"
 #include "test/gtest.h"
-#ifdef WEBRTC_ANDROID
-#include "pc/test/android_test_initializer.h"
-#endif
 #include "pc/test/fake_audio_capture_module.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "test/gmock.h"
 #include "test/pc/sctp/fake_sctp_transport.h"
 
+#ifdef WEBRTC_ANDROID
+#include "pc/test/android_test_initializer.h"
+#endif
+#
 // This file contains tests that ensure the PeerConnection's implementation of
 // CreateOffer/CreateAnswer/SetLocalDescription/SetRemoteDescription conform
 // to the JavaScript Session Establishment Protocol (JSEP).
