@@ -1,0 +1,128 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea32f85_a10873c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-11T14:52:37Z",
+      "side": 1,
+      "message": "I should have seen this before ... it\u0027s a basic problem that you\u0027re submitting code that you have not yourself compiled against the WebRTC tip of tree.\nThe WebRTC copy you are compiling against seems to be at least several months old.\n\nI\u0027m pausing this review until you have a compilable CL.",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4a3315_68689fdf",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-11T14:52:37Z",
+      "side": 1,
+      "message": "Same goes for renaming a struct like this - it\u0027s used downstream.\n\nSo you HAVE to add at least an \"using PacketSocketTcpOptions \u003d PacketSocketOptions\" and a TODO line to remove when downstream is updated.",
+      "fixSuggestions": [
+        {
+          "fixId": "bff34b43_ef7a8425",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/packet_socket_factory.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/268349122): Remove this alias once downstream code is updated.\nusing PacketSocketTcpOptions \u003d PacketSocketOptions;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b238351_1d8ee2e0",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-11T14:52:37Z",
+      "side": 1,
+      "message": "Should have caught this earlier - this class is extended by multiple other classes, some of which you can\u0027t see in open source.\n\nYou can\u0027t introduce new API this way. If you really have to do it, you should add a default implementation that does RTC_DCHECK_NOTREACHED() and add a TODO line - TODO: issues.webrtc.org/bugnumber - make pure virtual once downstream is updated.\n\nNew API is expensive.",
+      "fixSuggestions": [
+        {
+          "fixId": "814066a3_325e3919",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/packet_socket_factory.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/checks.h\"\n"
+            },
+            {
+              "path": "api/packet_socket_factory.h",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(issues.webrtc.org/XXXX): Make pure virtual once downstream is updated.\n"
+            },
+            {
+              "path": "api/packet_socket_factory.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "      const PacketSocketOptions\u0026 options) {\n    RTC_DCHECK_NOTREACHED();\n    return nullptr;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e05e64a_3ae13576",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-11T14:52:37Z",
+      "side": 1,
+      "message": "No rtc::",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
