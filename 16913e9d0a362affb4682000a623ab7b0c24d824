@@ -46,6 +46,30 @@
       },
       "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b884d4a_e4870596",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-11T09:45:45Z",
+      "side": 1,
+      "message": "Info about encoded layers + encode complete signal should be enough for upper layer to understand which layers were dropped. Why would user need to know order of drops? Is not communicating decode order (when important; when spatial scalability is used, for example) sufficient?\n\nAnother alternative could be calling OnEncodedImage() with EncodedImage.size()\u003d0 for drops. This way encoder can communicate all necessary frame metadata (timestamp, layer id, whatever would be needed) to upper layer. One callback per frame. Have you considered this?",
+      "parentUuid": "dcbbe7b4_4cf175d0",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
