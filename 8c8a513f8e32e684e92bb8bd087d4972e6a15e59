@@ -124,6 +124,24 @@
       "parentUuid": "f69bcc46_31da8993",
       "revId": "8c8a513f8e32e684e92bb8bd087d4972e6a15e59",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e839c00f_9598ef60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-12T14:11:25Z",
+      "side": 1,
+      "message": "The team and I believe we can make a better patch. One that actually tackles the root cause for this bug. But more debugging in needed. Until then I think its best to abandon this change and then make a new upload once we get there.",
+      "parentUuid": "9e3f48a7_f4a2a3e2",
+      "revId": "8c8a513f8e32e684e92bb8bd087d4972e6a15e59",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
