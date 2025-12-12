@@ -16,6 +16,23 @@
       "message": "I submitted with wrong default value of field trial.\nCauses problem in downstream test :(",
       "revId": "c736db9dc6f826a74df747760e99db5ceefe82e9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b921af_82924cd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-12-12T20:41:17Z",
+      "side": 1,
+      "message": "LGTM and Owners-Override since the field trial seems to be default enabled.\n\n```\nif (ConnectivityManagerDelegate.checkFieldTrial(\n          fieldTrialsString, \"unifiedCommunications\", /* defaultValue\u003d */ true))\n```",
+      "revId": "c736db9dc6f826a74df747760e99db5ceefe82e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
