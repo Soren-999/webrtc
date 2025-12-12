@@ -16,6 +16,113 @@
       "message": "Tidying up loose ends.",
       "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93158b99_371929a0",
+        "filename": "pc/sdp_payload_type_suggester_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-12T08:22:47Z",
+      "side": 1,
+      "message": "nit: absl::string_view",
+      "fixSuggestions": [
+        {
+          "fixId": "1b86cf4a_bb330f0b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_payload_type_suggester_unittest.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"third_party/absl/strings/string_view.h\"\n"
+            },
+            {
+              "path": "pc/sdp_payload_type_suggester_unittest.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "constexpr absl::string_view kAudioMid1 \u003d \"a1\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b88f4d_bb6a9f34",
+        "filename": "pc/sdp_payload_type_suggester_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-12T08:22:47Z",
+      "side": 1,
+      "message": "`kBundlePolicy`?",
+      "fixSuggestions": [
+        {
+          "fixId": "8070968a_ea359a0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_payload_type_suggester_unittest.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "const PeerConnectionInterface::BundlePolicy kBundlePolicy \u003d\n"
+            },
+            {
+              "path": "pc/sdp_payload_type_suggester_unittest.cc",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  SdpPayloadTypeSuggester suggester_{kBundlePolicy};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a329f6b_aa7a9934",
+        "filename": "pc/sdp_payload_type_suggester_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-12T08:22:47Z",
+      "side": 1,
+      "message": "observation - the way we\u0027ve implemented these classes, AudioContentDescription and VideoContentDescription, their constructors don\u0027t accept any arguments while several setters are subsequently required to be called in order to set the state. \n\nThat means we\u0027ve forced the logic of setting the content description state into the calling code and outside of those classes - making it impossible to set this state to const or have a solid idea about when the object is fully constructed and valid.",
+      "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
