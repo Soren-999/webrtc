@@ -538,7 +538,7 @@ TEST_F(SdpOfferAnswerTest, RejectedDataChannelsDoNotGetReoffered) {
       "a=sctp-port:5000\r\n"
       "a=max-message-size:262144\r\n"
       "a=mid:" +
-      mid + "\r\n";
+      std::string(mid) + "\r\n";
   std::unique_ptr<SessionDescriptionInterface> answer =
       CreateSessionDescription(SdpType::kAnswer, sdp);
   ASSERT_TRUE(pc->SetRemoteDescription(std::move(answer)));
@@ -574,7 +574,7 @@ TEST_F(SdpOfferAnswerTest, RejectedDataChannelsDoGetReofferedWhenActive) {
       "a=sctp-port:5000\r\n"
       "a=max-message-size:262144\r\n"
       "a=mid:" +
-      mid + "\r\n";
+      std::string(mid) + "\r\n";
   std::unique_ptr<SessionDescriptionInterface> answer =
       CreateSessionDescription(SdpType::kAnswer, sdp);
   ASSERT_TRUE(pc->SetRemoteDescription(std::move(answer)));
@@ -694,7 +694,7 @@ TEST_F(SdpOfferAnswerTest, SimulcastAnswerWithNoRidsIsRejected) {
       "c=IN IP4 0.0.0.0\r\n"
       "a=rtcp:9 IN IP4 0.0.0.0\r\n"
       "a=mid:" +
-      mid +
+      std::string(mid) +
       "\r\n"
       "a=recvonly\r\n"
       "a=rtcp-mux\r\n"
@@ -1195,7 +1195,8 @@ TEST_F(SdpOfferAnswerTest, RejectsAnswerWithInvalidTransport) {
   // But the remote answers with a non-rejected m-line which is not valid.
   auto bad_answer = CreateSessionDescription(
       SdpType::kAnswer,
-      absl::StrReplaceAll(sdp, {{"a=group:BUNDLE " + mid + "\r\n", ""}}));
+      absl::StrReplaceAll(
+          sdp, {{absl::StrCat("a=group:BUNDLE ", mid, "\r\n"), ""}}));
 
   RTCError error;
   pc1->SetRemoteDescription(std::move(bad_answer), &error);

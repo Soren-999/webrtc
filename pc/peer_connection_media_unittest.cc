@@ -1065,7 +1065,7 @@ void ReverseMediaContent(SessionDescription* desc) {
 }
 
 void ChangeMediaTypeAudioToVideo(SessionDescription* desc) {
-  auto audio_mid = GetFirstAudioContent(desc)->mid();
+  std::string audio_mid = std::string(GetFirstAudioContent(desc)->mid());
   desc->RemoveContentByName(audio_mid);
   auto* video_content = GetFirstVideoContent(desc);
   desc->AddContent(audio_mid, video_content->type,

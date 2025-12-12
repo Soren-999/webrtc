@@ -697,7 +697,8 @@ TEST_F(SdpMungingTest, RemoveContentRejected) {
   offer->ToString(&sdp);
   auto modified_offer = CreateSessionDescription(
       SdpType::kOffer,
-      absl::StrReplaceAll(sdp, {{"a=group:BUNDLE " + name, "a=group:BUNDLE"}}));
+      absl::StrReplaceAll(
+          sdp, {{absl::StrCat("a=group:BUNDLE ", name), "a=group:BUNDLE"}}));
 
   RTCError error;
   EXPECT_FALSE(pc->SetLocalDescription(std::move(modified_offer), &error));
@@ -752,8 +753,8 @@ TEST_F(SdpMungingTest, Mid) {
   offer->ToString(&sdp);
   auto modified_offer = CreateSessionDescription(
       SdpType::kOffer,
-      absl::StrReplaceAll(
-          sdp, {{"a=group:BUNDLE " + name, "a=group:BUNDLE amungedmid"}}));
+      absl::StrReplaceAll(sdp, {{absl::StrCat("a=group:BUNDLE ", name),
+                                 "a=group:BUNDLE amungedmid"}}));
 
   RTCError error;
   EXPECT_TRUE(pc->SetLocalDescription(std::move(modified_offer), &error));

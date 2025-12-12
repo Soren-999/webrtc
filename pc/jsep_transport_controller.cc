@@ -494,7 +494,7 @@ JsepTransportController::CreateDtlsTransport(const ContentInfo& content_info,
   RTC_DCHECK_RUN_ON(network_thread_);
 
   scoped_refptr<IceTransportInterface> ice =
-      CreateIceTransport(content_info.mid(), rtcp);
+      CreateIceTransport(std::string(content_info.mid()), rtcp);
   std::unique_ptr<DtlsTransportInternal> dtls =
       config_.dtls_transport_factory
           ? config_.dtls_transport_factory->CreateDtlsTransport(
@@ -663,7 +663,7 @@ RTCError JsepTransportController::ApplyDescription_n(
   for (const ContentInfo& content_info : description->contents()) {
     // Don't create transports for rejected m-lines and bundled m-lines.
     if (content_info.rejected ||
-        !bundles_.IsFirstMidInGroup(content_info.mid())) {
+        !bundles_.IsFirstMidInGroup(std::string(content_info.mid()))) {
       continue;
     }
     error = MaybeCreateJsepTransport(local, content_info, *description);
@@ -695,7 +695,7 @@ RTCError JsepTransportController::ApplyDescription_n(
         return RTCError(RTCErrorType::INVALID_PARAMETER,
                         "Failed to process the bundled m= section with "
                         "mid='" +
-                            content_info.mid() + "'.");
+                            std::string(content_info.mid()) + "'.");
       }
     }
 
@@ -704,7 +704,7 @@ RTCError JsepTransportController::ApplyDescription_n(
       LOG_AND_RETURN_ERROR(
           RTCErrorType::INVALID_PARAMETER,
           "Could not find transport for m= section with mid='" +
-              content_info.mid() + "'");
+              std::string(content_info.mid()) + "'");
     }
 
     if (established_bundle_group &&
@@ -750,7 +750,7 @@ RTCError JsepTransportController::ApplyDescription_n(
       LOG_AND_RETURN_ERROR(
           RTCErrorType::INVALID_PARAMETER,
           "Failed to apply the description for m= section with mid='" +
-              content_info.mid() + "': " + error.message());
+              std::string(content_info.mid()) + "': " + error.message());
     }
   }
   if (type == SdpType::kAnswer) {
@@ -950,7 +950,8 @@ RTCError JsepTransportController::ValidateContent(
       !content_info.bundle_only &&
       !content_info.media_description()->rtcp_mux()) {
     return RTCError(RTCErrorType::INVALID_PARAMETER,
-                    "The m= section with mid='" + content_info.mid() +
+                    "The m= section with mid='" +
+                        std::string(content_info.mid()) +
                         "' is invalid. RTCP-MUX is not "
                         "enabled when it is required.");
   }
@@ -962,7 +963,8 @@ void JsepTransportController::HandleRejectedContent(
   // If the content is rejected, let the
   // BaseChannel/SctpTransport change the RtpTransport/DtlsTransport first,
   // then destroy the JsepTransport.
-  ContentGroup* bundle_group = bundles_.LookupGroupByMid(content_info.mid());
+  ContentGroup* bundle_group =
+      bundles_.LookupGroupByMid(std::string(content_info.mid()));
   if (bundle_group && !bundle_group->content_names().empty() &&
       content_info.mid() == *bundle_group->FirstContentName()) {
     // Rejecting a BUNDLE group's first mid means we are rejecting the entire
@@ -976,7 +978,7 @@ void JsepTransportController::HandleRejectedContent(
     transports_.RemoveTransportForMid(content_info.mid());
     if (bundle_group) {
       // Remove the rejected content from the `bundle_group`.
-      bundles_.DeleteMid(bundle_group, content_info.mid());
+      bundles_.DeleteMid(bundle_group, std::string(content_info.mid()));
     }
   }
 }
@@ -1049,7 +1051,7 @@ JsepTransportController::MergeEncryptedHeaderExtensionIdsForBundles(
       merged_encrypted_extension_ids_by_bundle;
   // Union the encrypted header IDs in the group when bundle is enabled.
   for (const ContentInfo& content_info : description->contents()) {
-    auto group = bundles_.LookupGroupByMid(content_info.mid());
+    auto group = bundles_.LookupGroupByMid(std::string(content_info.mid()));
     if (!group)
       continue;
     // Get or create list of IDs for the BUNDLE group.
@@ -1134,9 +1136,9 @@ RTCError JsepTransportController::MaybeCreateJsepTransport(
     rtcp_dtls_transport = CreateDtlsTransport(content_info, /*rtcp=*/true);
   }
 
-  std::unique_ptr<RtpTransport> rtp_transport =
-      CreateRtpTransport(content_info.mid(), std::move(rtp_dtls_transport),
-                         std::move(rtcp_dtls_transport));
+  std::unique_ptr<RtpTransport> rtp_transport = CreateRtpTransport(
+      std::string(content_info.mid()), std::move(rtp_dtls_transport),
+      std::move(rtcp_dtls_transport));
 
   std::unique_ptr<SctpTransportInternal> sctp_transport;
   if (config_.sctp_factory) {

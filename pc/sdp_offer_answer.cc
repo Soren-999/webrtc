@@ -363,7 +363,7 @@ RTCError VerifyCrypto(
       continue;
     }
     const auto mid = content_info.mid();
-    auto it = bundle_groups_by_mid.find(mid);
+    auto it = bundle_groups_by_mid.find(std::string(mid));
     const ContentGroup* bundle =
         it != bundle_groups_by_mid.end() ? it->second : nullptr;
     if (bundle && mid != *(bundle->FirstContentName())) {
@@ -404,7 +404,7 @@ bool VerifyIceUfragPwdPresent(
       continue;
     }
     const auto mid = content_info.mid();
-    auto it = bundle_groups_by_mid.find(mid);
+    auto it = bundle_groups_by_mid.find(std::string(mid));
     const ContentGroup* bundle =
         it != bundle_groups_by_mid.end() ? it->second : nullptr;
     if (bundle && mid != *(bundle->FirstContentName())) {
@@ -443,9 +443,10 @@ RTCError ValidateMids(const SessionDescription& description) {
                            "The MID attribute exceeds the maximum supported "
                            "length of 16 characters.");
     }
-    if (!mids.insert(content.mid()).second) {
-      LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
-                           "Duplicate a=mid value '" + content.mid() + "'.");
+    if (!mids.insert(std::string(content.mid())).second) {
+      LOG_AND_RETURN_ERROR(
+          RTCErrorType::INVALID_PARAMETER,
+          absl::StrCat("Duplicate a=mid value '", content.mid(), "'."));
     }
   }
   return RTCError::OK();
@@ -582,10 +583,11 @@ RTCError ValidateRtpHeaderExtensionsForSpecSimulcast(
       return ext.uri == RtpExtension::kRidUri;
     });
     if (it == extensions.end()) {
-      LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
-                           "The media section with MID='" + content.mid() +
-                               "' negotiates simulcast but does not negotiate "
-                               "the RID RTP header extension.");
+      LOG_AND_RETURN_ERROR(
+          RTCErrorType::INVALID_PARAMETER,
+          absl::StrCat("The media section with MID='", content.mid(),
+                       "' negotiates simulcast but does not negotiate "
+                       "the RID RTP header extension."));
     }
   }
   return RTCError::OK();
@@ -606,11 +608,12 @@ RTCError ValidateSsrcGroups(const SessionDescription& description) {
              group.ssrcs.size() != 2) ||
             (group.semantics == kSimSsrcGroupSemantics &&
              group.ssrcs.size() > kMaxSimulcastStreams)) {
-          LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
-                               "The media section with MID='" + content.mid() +
-                                   "' has a ssrc-group with semantics " +
-                                   group.semantics +
-                                   " and an unexpected number of SSRCs.");
+          LOG_AND_RETURN_ERROR(
+              RTCErrorType::INVALID_PARAMETER,
+              absl::StrCat("The media section with MID='", content.mid(),
+                           "' has a ssrc-group with semantics ",
+                           group.semantics,
+                           " and an unexpected number of SSRCs."));
         }
       }
     }
@@ -635,10 +638,11 @@ RTCError ValidatePayloadTypes(const SessionDescription& description) {
         if (!PayloadType::IsValid(codec.id, media_description->rtcp_mux())) {
           LOG_AND_RETURN_ERROR(
               RTCErrorType::INVALID_PARAMETER,
-              "The media section with MID='" + content.mid() +
-                  "' used an invalid payload type " + absl::StrCat(codec.id) +
-                  " for codec '" + codec.name + ", rtcp-mux:" +
-                  (media_description->rtcp_mux() ? "enabled" : "disabled"));
+              absl::StrCat(
+                  "The media section with MID='", content.mid(),
+                  "' used an invalid payload type ", codec.id, " for codec '",
+                  codec.name, ", rtcp-mux:",
+                  (media_description->rtcp_mux() ? "enabled" : "disabled")));
         }
       }
     }
@@ -2271,9 +2275,10 @@ void SdpOfferAnswerHandler::ApplyRemoteDescription(
       // remote description, this should reset pending_ice_restarts and compare
       // against the current description.
       if (CheckForRemoteIceRestart(operation->old_remote_description(),
-                                   remote_description(), content.mid())) {
+                                   remote_description(),
+                                   std::string(content.mid()))) {
         if (operation->type() == SdpType::kOffer) {
-          pending_ice_restarts_.insert(content.mid());
+          pending_ice_restarts_.insert(std::string(content.mid()));
         }
       } else {
         // We retain all received candidates only if ICE is not restarted.
@@ -2284,7 +2289,7 @@ void SdpOfferAnswerHandler::ApplyRemoteDescription(
         // description plus any candidates added since then. We should remove
         // this once we're sure it won't break anything.
         WebRtcSessionDescriptionFactory::CopyCandidatesFromSessionDescription(
-            operation->old_remote_description(), content.mid(),
+            operation->old_remote_description(), std::string(content.mid()),
             mutable_remote_description());
       }
     }
@@ -4086,7 +4091,7 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
     const ContentInfo& new_content = new_contents[i];
     MediaType media_type = new_content.media_description()->type();
     mid_generator_.AddKnownId(new_content.mid());
-    auto it = bundle_groups_by_mid.find(new_content.mid());
+    auto it = bundle_groups_by_mid.find(std::string(new_content.mid()));
     const ContentGroup* bundle_group =
         it != bundle_groups_by_mid.end() ? it->second : nullptr;
     if (media_type == MediaType::AUDIO || media_type == MediaType::VIDEO) {
@@ -4303,7 +4308,7 @@ SdpOfferAnswerHandler::AssociateTransceiver(
   // setting the value of the RtpTransceiver's mid property to the MID of the m=
   // section, and establish a mapping between the transceiver and the index of
   // the m= section.
-  transceiver->internal()->set_mid(content.mid());
+  transceiver->internal()->set_mid(std::string(content.mid()));
   transceiver->internal()->set_mline_index(mline_index);
   return std::move(transceiver);
 }
@@ -4630,8 +4635,8 @@ void SdpOfferAnswerHandler::GetOptionsForUnifiedPlanOffer(
     bool had_been_rejected =
         (current_local_content && current_local_content->rejected) ||
         (current_remote_content && current_remote_content->rejected);
-    const std::string& mid =
-        (local_content ? local_content->mid() : remote_content->mid());
+    const std::string mid(local_content ? local_content->mid()
+                                        : remote_content->mid());
     MediaType media_type =
         (local_content ? local_content->media_description()->type()
                        : remote_content->media_description()->type());
@@ -4860,20 +4865,20 @@ void SdpOfferAnswerHandler::GetOptionsForUnifiedPlanAnswer(
       if (transceiver) {
         session_options->media_description_options.push_back(
             GetMediaDescriptionOptionsForTransceiver(
-                transceiver->internal(), content.mid(),
+                transceiver->internal(), std::string(content.mid()),
                 /*is_create_offer=*/false));
       } else {
         // This should only happen with rejected transceivers.
         RTC_DCHECK(content.rejected);
         session_options->media_description_options.push_back(
-            MediaDescriptionOptions(media_type, content.mid(),
+            MediaDescriptionOptions(media_type, std::string(content.mid()),
                                     RtpTransceiverDirection::kInactive,
                                     /*stopped=*/true));
       }
     } else if (media_type == MediaType::UNSUPPORTED) {
       RTC_DCHECK(content.rejected);
       session_options->media_description_options.push_back(
-          MediaDescriptionOptions(media_type, content.mid(),
+          MediaDescriptionOptions(media_type, std::string(content.mid()),
                                   RtpTransceiverDirection::kInactive,
                                   /*stopped=*/true));
     } else {
@@ -4885,10 +4890,12 @@ void SdpOfferAnswerHandler::GetOptionsForUnifiedPlanAnswer(
       if (content.rejected ||
           (sctp_mid.has_value() && content.mid() != *sctp_mid)) {
         session_options->media_description_options.push_back(
-            GetMediaDescriptionOptionsForRejectedData(content.mid()));
+            GetMediaDescriptionOptionsForRejectedData(
+                std::string(content.mid())));
       } else {
         session_options->media_description_options.push_back(
-            GetMediaDescriptionOptionsForActiveData(content.mid()));
+            GetMediaDescriptionOptionsForActiveData(
+                std::string(content.mid())));
       }
     }
   }
@@ -5766,14 +5773,16 @@ void SdpOfferAnswerHandler::GenerateMediaDescriptionOptions(
       // If we already have an audio m= section, reject this extra one.
       if (*audio_index) {
         session_options->media_description_options.push_back(
-            MediaDescriptionOptions(MediaType::AUDIO, content.mid(),
+            MediaDescriptionOptions(MediaType::AUDIO,
+                                    std::string(content.mid()),
                                     RtpTransceiverDirection::kInactive,
                                     /*stopped=*/true));
       } else {
         bool stopped = (audio_direction == RtpTransceiverDirection::kInactive);
         session_options->media_description_options.push_back(
-            MediaDescriptionOptions(MediaType::AUDIO, content.mid(),
-                                    audio_direction, stopped));
+            MediaDescriptionOptions(MediaType::AUDIO,
+                                    std::string(content.mid()), audio_direction,
+                                    stopped));
         *audio_index = session_options->media_description_options.size() - 1;
       }
       session_options->media_description_options.back().header_extensions =
@@ -5782,21 +5791,24 @@ void SdpOfferAnswerHandler::GenerateMediaDescriptionOptions(
       // If we already have an video m= section, reject this extra one.
       if (*video_index) {
         session_options->media_description_options.push_back(
-            MediaDescriptionOptions(MediaType::VIDEO, content.mid(),
+            MediaDescriptionOptions(MediaType::VIDEO,
+                                    std::string(content.mid()),
                                     RtpTransceiverDirection::kInactive,
                                     /*stopped=*/true));
       } else {
         bool stopped = (video_direction == RtpTransceiverDirection::kInactive);
         session_options->media_description_options.push_back(
-            MediaDescriptionOptions(MediaType::VIDEO, content.mid(),
-                                    video_direction, stopped));
+            MediaDescriptionOptions(MediaType::VIDEO,
+                                    std::string(content.mid()), video_direction,
+                                    stopped));
         *video_index = session_options->media_description_options.size() - 1;
       }
       session_options->media_description_options.back().header_extensions =
           media_engine()->video().GetRtpHeaderExtensions(&pc_->trials());
     } else if (IsUnsupportedContent(&content)) {
       session_options->media_description_options.push_back(
-          MediaDescriptionOptions(MediaType::UNSUPPORTED, content.mid(),
+          MediaDescriptionOptions(MediaType::UNSUPPORTED,
+                                  std::string(content.mid()),
                                   RtpTransceiverDirection::kInactive,
                                   /*stopped=*/true));
     } else {
@@ -5804,10 +5816,12 @@ void SdpOfferAnswerHandler::GenerateMediaDescriptionOptions(
       // If we already have an data m= section, reject this extra one.
       if (*data_index) {
         session_options->media_description_options.push_back(
-            GetMediaDescriptionOptionsForRejectedData(content.mid()));
+            GetMediaDescriptionOptionsForRejectedData(
+                std::string(content.mid())));
       } else {
         session_options->media_description_options.push_back(
-            GetMediaDescriptionOptionsForActiveData(content.mid()));
+            GetMediaDescriptionOptionsForActiveData(
+                std::string(content.mid())));
         *data_index = session_options->media_description_options.size() - 1;
       }
     }
@@ -5863,7 +5877,7 @@ bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
   bool mid_header_extension_missing_audio = false;
   bool mid_header_extension_missing_video = false;
   for (auto& content_info : sdesc->description()->contents()) {
-    auto it = bundle_groups_by_mid.find(content_info.mid());
+    auto it = bundle_groups_by_mid.find(std::string(content_info.mid()));
     const ContentGroup* bundle_group =
         it != bundle_groups_by_mid.end() ? it->second : nullptr;
     // If this m= section isn't bundled, it's safe to demux by payload type
@@ -5959,7 +5973,7 @@ bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
       local_direction = RtpTransceiverDirectionReversed(local_direction);
     }
 
-    auto bundle_it = bundle_groups_by_mid.find(content->mid());
+    auto bundle_it = bundle_groups_by_mid.find(std::string(content->mid()));
     const ContentGroup* bundle_group =
         bundle_it != bundle_groups_by_mid.end() ? bundle_it->second : nullptr;
     bool pt_demux_enabled = RtpTransceiverDirectionHasRecv(local_direction);

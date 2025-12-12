@@ -112,7 +112,7 @@ class PeerConnectionWrapperForBundleTest : public PeerConnectionWrapper {
       const auto& content = desc->contents()[i];
       if (content.media_description()->type() == media_type) {
         std::unique_ptr<IceCandidate> jsep_candidate =
-            CreateIceCandidate(content.mid(), i, *candidate);
+            CreateIceCandidate(std::string(content.mid()), i, *candidate);
         return pc()->AddIceCandidate(jsep_candidate.get());
       }
     }

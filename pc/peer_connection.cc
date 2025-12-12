@@ -2714,7 +2714,7 @@ bool PeerConnection::ValidateBundleSettings(
        citer != contents.end(); ++citer) {
     const ContentInfo* content = (&*citer);
     RTC_DCHECK(content != nullptr);
-    auto it = bundle_groups_by_mid.find(content->mid());
+    auto it = bundle_groups_by_mid.find(std::string(content->mid()));
     if (it != bundle_groups_by_mid.end() &&
         !(content->rejected || content->bundle_only) &&
         content->type == MediaProtocolType::kRtp) {

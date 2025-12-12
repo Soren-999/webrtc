@@ -3687,7 +3687,8 @@ TEST_P(PeerConnectionInterfaceTest, CreateOfferWithIceRestart) {
 
   std::unique_ptr<SessionDescriptionInterface> offer;
   CreateOfferWithOptionsAsLocalDescription(&offer, rtc_options);
-  auto mid = GetFirstAudioContent(offer->description())->mid();
+  std::string mid =
+      std::string(GetFirstAudioContent(offer->description())->mid());
   auto ufrag1 =
       offer->description()->GetTransportInfoByName(mid)->description.ice_ufrag;
   auto pwd1 =

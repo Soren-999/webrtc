@@ -139,7 +139,7 @@ void SignalingInterceptor::FillSimulcastContext(
       RTC_CHECK(media_desc->mutable_streams()[0].has_rids());
 
       // Create SimulcastSectionInfo for this video section.
-      SimulcastSectionInfo info(content.mid(), content.type,
+      SimulcastSectionInfo info(std::string(content.mid()), content.type,
                                 media_desc->mutable_streams()[0].rids());
 
       // Set new rids basing on created SimulcastSectionInfo.
@@ -184,7 +184,7 @@ LocalAndRemoteSdp SignalingInterceptor::PatchOffer(
     std::unique_ptr<SessionDescriptionInterface> offer,
     const VideoCodecConfig& first_codec) {
   for (auto& content : offer->description()->contents()) {
-    context_.mids_order.push_back(content.mid());
+    context_.mids_order.push_back(std::string(content.mid()));
     MediaContentDescription* media_desc = content.media_description();
     if (media_desc->type() != MediaType::VIDEO) {
       continue;
