@@ -538,7 +538,7 @@ TEST_F(SdpOfferAnswerTest, RejectedDataChannelsDoNotGetReoffered) {
       "a=sctp-port:5000\r\n"
       "a=max-message-size:262144\r\n"
       "a=mid:" +
-      mid + "\r\n";
+      std::string(mid) + "\r\n";
   std::unique_ptr<SessionDescriptionInterface> answer =
       CreateSessionDescription(SdpType::kAnswer, sdp);
   ASSERT_TRUE(pc->SetRemoteDescription(std::move(answer)));
@@ -574,7 +574,7 @@ TEST_F(SdpOfferAnswerTest, RejectedDataChannelsDoGetReofferedWhenActive) {
       "a=sctp-port:5000\r\n"
       "a=max-message-size:262144\r\n"
       "a=mid:" +
-      mid + "\r\n";
+      std::string(mid) + "\r\n";
   std::unique_ptr<SessionDescriptionInterface> answer =
       CreateSessionDescription(SdpType::kAnswer, sdp);
   ASSERT_TRUE(pc->SetRemoteDescription(std::move(answer)));
@@ -694,7 +694,7 @@ TEST_F(SdpOfferAnswerTest, SimulcastAnswerWithNoRidsIsRejected) {
       "c=IN IP4 0.0.0.0\r\n"
       "a=rtcp:9 IN IP4 0.0.0.0\r\n"
       "a=mid:" +
-      mid +
+      std::string(mid) +
       "\r\n"
       "a=recvonly\r\n"
       "a=rtcp-mux\r\n"
@@ -1177,7 +1177,7 @@ TEST_F(SdpOfferAnswerTest, RejectsAnswerWithInvalidTransport) {
 
   auto initial_offer = pc1->CreateOfferAndSetAsLocal();
   ASSERT_EQ(initial_offer->description()->contents().size(), 1u);
-  auto mid = initial_offer->description()->contents()[0].mid();
+  std::string mid(initial_offer->description()->contents()[0].mid());
 
   EXPECT_TRUE(pc2->SetRemoteDescription(std::move(initial_offer)));
   auto initial_answer = pc2->CreateAnswerAndSetAsLocal();

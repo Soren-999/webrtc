@@ -495,10 +495,9 @@ TEST_P(PeerConnectionIceTest, CannotAddCandidateWhenRemoteDescriptionNotSet) {
   std::unique_ptr<SessionDescriptionInterface> offer = caller->CreateOffer();
   ASSERT_THAT(offer, NotNull());
   ASSERT_THAT(offer->description()->contents(), SizeIs(2));
-  std::string mid = offer->description()->contents()[0].mid();
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
-  std::unique_ptr<IceCandidate> jsep_candidate =
-      CreateIceCandidate(mid, 0, candidate);
+  std::unique_ptr<IceCandidate> jsep_candidate = CreateIceCandidate(
+      offer->description()->contents()[0].mid(), 0, candidate);
 
   EXPECT_FALSE(caller->pc()->AddIceCandidate(jsep_candidate.get()));
 
@@ -862,7 +861,7 @@ TEST_P(PeerConnectionIceTest,
   std::unique_ptr<SessionDescriptionInterface> offer = caller->CreateOffer();
   ASSERT_THAT(offer, NotNull());
   ASSERT_THAT(offer->description()->contents(), SizeIs(2));
-  std::string mid = offer->description()->contents()[0].mid();
+  std::string mid(offer->description()->contents()[0].mid());
   std::unique_ptr<IceCandidate> jsep_candidate =
       CreateIceCandidate(mid, 0, candidate);
 
@@ -1612,10 +1611,10 @@ TEST_P(PeerConnectionIceTest, PrefersMidOverMLineIndex) {
   Candidate candidate = CreateLocalUdpCandidate(kCalleeAddress);
   auto* audio_content =
       GetFirstAudioContent(caller->pc()->local_description()->description());
-  std::unique_ptr<IceCandidate> ice_candidate =
+  std::unique_ptr<IceCandidate> jsep_candidate =
       CreateIceCandidate(audio_content->mid(), 65535, candidate);
-  EXPECT_TRUE(caller->pc()->AddIceCandidate(ice_candidate.get()));
-  EXPECT_TRUE(caller->pc()->RemoveIceCandidate(ice_candidate.get()));
+  EXPECT_TRUE(caller->pc()->AddIceCandidate(jsep_candidate.get()));
+  EXPECT_TRUE(caller->pc()->RemoveIceCandidate(jsep_candidate.get()));
 }
 
 }  // namespace webrtc

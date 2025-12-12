@@ -494,7 +494,7 @@ JsepTransportController::CreateDtlsTransport(const ContentInfo& content_info,
   RTC_DCHECK_RUN_ON(network_thread_);
 
   scoped_refptr<IceTransportInterface> ice =
-      CreateIceTransport(content_info.mid(), rtcp);
+      CreateIceTransport(std::string(content_info.mid()), rtcp);
   std::unique_ptr<DtlsTransportInternal> dtls =
       config_.dtls_transport_factory
           ? config_.dtls_transport_factory->CreateDtlsTransport(
@@ -695,7 +695,7 @@ RTCError JsepTransportController::ApplyDescription_n(
         return RTCError(RTCErrorType::INVALID_PARAMETER,
                         "Failed to process the bundled m= section with "
                         "mid='" +
-                            content_info.mid() + "'.");
+                            std::string(content_info.mid()) + "'.");
       }
     }
 
@@ -704,7 +704,7 @@ RTCError JsepTransportController::ApplyDescription_n(
       LOG_AND_RETURN_ERROR(
           RTCErrorType::INVALID_PARAMETER,
           "Could not find transport for m= section with mid='" +
-              content_info.mid() + "'");
+              std::string(content_info.mid()) + "'");
     }
 
     if (established_bundle_group &&
@@ -750,7 +750,7 @@ RTCError JsepTransportController::ApplyDescription_n(
       LOG_AND_RETURN_ERROR(
           RTCErrorType::INVALID_PARAMETER,
           "Failed to apply the description for m= section with mid='" +
-              content_info.mid() + "': " + error.message());
+              std::string(content_info.mid()) + "': " + error.message());
     }
   }
   if (type == SdpType::kAnswer) {
@@ -950,7 +950,8 @@ RTCError JsepTransportController::ValidateContent(
       !content_info.bundle_only &&
       !content_info.media_description()->rtcp_mux()) {
     return RTCError(RTCErrorType::INVALID_PARAMETER,
-                    "The m= section with mid='" + content_info.mid() +
+                    "The m= section with mid='" +
+                        std::string(content_info.mid()) +
                         "' is invalid. RTCP-MUX is not "
                         "enabled when it is required.");
   }
@@ -1134,9 +1135,9 @@ RTCError JsepTransportController::MaybeCreateJsepTransport(
     rtcp_dtls_transport = CreateDtlsTransport(content_info, /*rtcp=*/true);
   }
 
-  std::unique_ptr<RtpTransport> rtp_transport =
-      CreateRtpTransport(content_info.mid(), std::move(rtp_dtls_transport),
-                         std::move(rtcp_dtls_transport));
+  std::unique_ptr<RtpTransport> rtp_transport = CreateRtpTransport(
+      std::string(content_info.mid()), std::move(rtp_dtls_transport),
+      std::move(rtcp_dtls_transport));
 
   std::unique_ptr<SctpTransportInternal> sctp_transport;
   if (config_.sctp_factory) {
