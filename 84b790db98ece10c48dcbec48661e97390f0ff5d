@@ -16,6 +16,23 @@
       "message": "We might tweak the logging since now it filters out the combinations where client and server disagree and fall back to another one.",
       "revId": "84b790db98ece10c48dcbec48661e97390f0ff5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2831f44_d2955322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:26:20Z",
+      "side": 1,
+      "message": "Approve of doing tests.\nDon\u0027t like calling it an unittest binary with command line flags; it should be a perf test.",
+      "revId": "84b790db98ece10c48dcbec48661e97390f0ff5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
