@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc299a35_366e7b72",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T11:26:30Z",
+      "side": 1,
+      "message": "Would \"Ensure your branch is up to date\" be less prone to interpretation?",
+      "parentUuid": "d5cc21ee_4df64cbe",
+      "revId": "56b5a95b5ff41154f848aa66d14e009ddb79e75d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "096f8ee9_a6a22768",
         "filename": "g3doc/implementation_basics.md",
         "patchSetId": 4
