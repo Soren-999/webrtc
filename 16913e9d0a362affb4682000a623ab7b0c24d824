@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07485a2_aed0dbd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-12T10:48:40Z",
+      "side": 1,
+      "message": "Unblocking this. Seems that all reviewed solutions have drawbacks.",
+      "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c17f40_8f84e42b",
