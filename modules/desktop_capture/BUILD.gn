@@ -578,6 +578,7 @@ rtc_library("desktop_capture") {
     public_configs += [ "../portal:pipewire_config" ]
 
     deps += [
+      "../../rtc_base:base64",
       "../../rtc_base:sanitizer",
       "../portal",
     ]

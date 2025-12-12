@@ -19,7 +19,9 @@
 #include <spa/pod/iter.h>
 #include <spa/pod/pod.h>
 #include <spa/pod/vararg.h>
+#include <spa/utils/json.h>
 #include <spa/utils/type.h>
+#include <sys/sysmacros.h>
 
 #include <cstdint>
 #include <optional>
@@ -28,6 +30,9 @@
 
 #include "absl/strings/string_view.h"
 #include "modules/desktop_capture/linux/wayland/egl_dmabuf.h"
+#include "modules/desktop_capture/linux/wayland/pipewire_compat.h"
+#include "rtc_base/base64.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/string_encode.h"
 #include "rtc_base/string_to_number.h"
 
@@ -121,6 +126,14 @@ void BuildBaseFormatParams(spa_pod_builder* builder,
   }
 }
 
+static spa_pod* BuildCapabilityParam(spa_pod_builder* builder) {
+  const struct spa_dict_item items[] = {
+      {PW_CAPABILITY_DEVICE_ID_NEGOTIATION, "true"},
+  };
+  struct spa_dict dict = SPA_DICT_INIT(items, 1);
+  return spa_param_dict_build_dict(builder, SPA_PARAM_Capability, &dict);
+}
+
 void BuildBaseFormat(spa_pod_builder* builder,
                      const struct spa_rectangle* resolution,
                      const struct spa_fraction* frame_rate,
@@ -134,12 +147,15 @@ void BuildBaseFormat(spa_pod_builder* builder,
     params.push_back(
         static_cast<spa_pod*>(spa_pod_builder_pop(builder, &frame)));
   }
+
+  params.push_back(BuildCapabilityParam(builder));
 }
 
 void BuildFullFormat(spa_pod_builder* builder,
                      EglDrmDevice* render_device,
                      const struct spa_rectangle* resolution,
                      const struct spa_fraction* frame_rate,
+                     bool device_negotiation_supported,
                      std::vector<const spa_pod*>& params) {
   for (uint32_t format : {SPA_VIDEO_FORMAT_BGRA, SPA_VIDEO_FORMAT_RGBA,
                           SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_RGBx}) {
@@ -149,8 +165,16 @@ void BuildFullFormat(spa_pod_builder* builder,
                                 SPA_PARAM_EnumFormat);
     BuildBaseFormatParams(builder, format, resolution, frame_rate);
     if (render_device) {
-      auto modifiers = render_device->QueryDmaBufModifiers(format);
+      if (device_negotiation_supported) {
+        dev_t device_id = render_device->GetDeviceId();
+        if (device_id != DEVICE_ID_INVALID) {
+          spa_pod_builder_prop(builder, SPA_FORMAT_VIDEO_deviceId,
+                               SPA_POD_PROP_FLAG_MANDATORY);
+          spa_pod_builder_bytes(builder, &device_id, sizeof(device_id));
+        }
+      }
 
+      auto modifiers = render_device->QueryDmaBufModifiers(format);
       if (modifiers.size()) {
         if (modifiers.size() == 1 && modifiers[0] == DRM_FORMAT_MOD_INVALID) {
           spa_pod_builder_prop(builder, SPA_FORMAT_VIDEO_modifier,
@@ -193,6 +217,74 @@ void BuildFullFormat(spa_pod_builder* builder,
           static_cast<spa_pod*>(spa_pod_builder_pop(builder, &frame)));
     }
   }
+}
+
+void ParseDeviceIdsFromJson(const char* json_string,
+                            std::vector<dev_t>& device_ids) {
+  struct spa_json it;
+  int len;
+  const char* value;
+  struct spa_json sub;
+
+  spa_json_init(&it, json_string, strlen(json_string));
+  if ((len = spa_json_next(&it, &value)) <= 0) {
+    RTC_LOG(LS_ERROR) << "Invalid device IDs JSON value";
+    return;
+  }
+  if (!spa_json_is_array(value, len)) {
+    RTC_LOG(LS_ERROR) << "Device IDs not an array";
+    return;
+  }
+
+  spa_json_enter(&it, &sub);
+  while ((len = spa_json_next(&sub, &value)) > 0) {
+    if (!spa_json_is_string(value, len)) {
+      RTC_LOG(LS_ERROR) << "Device ID not a string";
+      continue;
+    }
+
+    std::vector<char> string_buf(len + 1);
+    if (spa_json_parse_string(value, len, string_buf.data()) <= 0) {
+      RTC_LOG(LS_ERROR) << "Invalid device ID string";
+      continue;
+    }
+
+    std::optional<std::string> decoded = Base64Decode(string_buf.data());
+    if (!decoded || decoded->size() < sizeof(dev_t)) {
+      RTC_LOG(LS_ERROR) << "Invalid base64-encoded device ID";
+      continue;
+    }
+
+    dev_t device_id;
+    memcpy(&device_id, decoded->data(), sizeof(dev_t));
+
+    RTC_LOG(LS_INFO) << "Discovered device ID " << major(device_id) << ":"
+                     << minor(device_id);
+    device_ids.push_back(device_id);
+  }
+}
+
+dev_t FindDeviceIdFromFormat(const struct spa_pod* format) {
+  const struct spa_pod_prop* device_prop;
+  const void* bytes;
+  uint32_t size;
+
+  device_prop = spa_pod_find_prop(format, NULL, SPA_FORMAT_VIDEO_deviceId);
+  if (device_prop == NULL) {
+    return DEVICE_ID_INVALID;
+  }
+
+  if (spa_pod_parse_object(format, SPA_TYPE_OBJECT_Format, NULL,
+                           SPA_FORMAT_VIDEO_deviceId,
+                           SPA_POD_OPT_Bytes(&bytes, &size)) < 0) {
+    return DEVICE_ID_INVALID;
+  }
+
+  if (size != sizeof(dev_t)) {
+    return DEVICE_ID_INVALID;
+  }
+
+  return *static_cast<const dev_t*>(bytes);
 }
 
 }  // namespace webrtc
