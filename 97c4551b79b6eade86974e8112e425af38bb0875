@@ -166,6 +166,30 @@
       },
       "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45b558a_e32e598d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-12T10:40:11Z",
+      "side": 1,
+      "message": "IIUC, each format returned by SupportedH264DecoderCodecs() ends up being advertised in SDP as a separate codec. Means it will need allocation of payload ID. payload_id is 7-bits field and some values are reserved. We can\u0027t advertise all combinations of profile and levels.\n\nI don\u0027t think we need workarounds like this. We have plenty of them. The right solution would be to relax requirements for strict profile/level matching (in WebRTC and blink/PC).\n\n@sprang@webrtc.org, @hbos@webrtc.org, FYI.",
+      "parentUuid": "5dc006e9_81739ff3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
