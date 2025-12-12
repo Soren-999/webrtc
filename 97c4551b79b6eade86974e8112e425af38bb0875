@@ -142,6 +142,30 @@
       },
       "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc006e9_81739ff3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2025-12-12T03:04:40Z",
+      "side": 1,
+      "message": "Sorry, I linked to the wrong Matches function, should be SupportedVideoDecoderConfig::Matches (https://chromium.googlesource.com/chromium/src/media/+/refs/heads/main/base/supported_video_decoder_config.cc#27), which performs a profile range check. This is for the hardware matching, which I was using to explain why High 4:4:4 Predictive Profile ends up being software-only.\n\nRegarding the software matching logic: making the software decoder (which supports High 4:4:4) match a request for High Profile would require altering the matching mechanism used across all codecs.\nCurrently, DecoderAdapter::Create (https://crsrc.org/third_party/blink/renderer/platform/peerconnection/video_codec_factory.cc?l\u003d60) calls IsFormatSupported, which checks whether it is in the list returned by InternalDecoderFactory::GetSupportedFormats() (https://crsrc.org/third_party/webrtc/media/engine/internal_decoder_factory.cc?l\u003d47).\nSince the capability check relies on this explicit list, adding High Profile here seems like the simplest way to enable the software fallback, minimizing the risk of regressions.",
+      "parentUuid": "231c46c3_eaa1c5f5",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "97c4551b79b6eade86974e8112e425af38bb0875",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
