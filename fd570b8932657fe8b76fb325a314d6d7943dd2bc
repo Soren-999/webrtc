@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2dbf749_757d5285",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-12T10:43:00Z",
+      "side": 0,
+      "message": "This class has been deleted.",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "fd570b8932657fe8b76fb325a314d6d7943dd2bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
