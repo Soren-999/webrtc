@@ -10,10 +10,13 @@
 
 #include "modules/rtp_rtcp/source/rtp_format.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <variant>
 #include <vector>
 
+#include "absl/base/nullability.h"
 #include "api/array_view.h"
 #include "modules/rtp_rtcp/source/rtp_format_h264.h"
 #include "modules/rtp_rtcp/source/rtp_format_video_generic.h"
@@ -29,8 +32,17 @@
 #endif
 
 namespace webrtc {
+namespace {
 
-std::unique_ptr<RtpPacketizer> RtpPacketizer::Create(
+class EmptyRtpPacketizer : public RtpPacketizer {
+ public:
+  size_t NumPackets() const override { return 0; }
+  bool NextPacket(RtpPacketToSend* packet) override { return false; }
+};
+
+}  // namespace
+
+absl_nonnull std::unique_ptr<RtpPacketizer> RtpPacketizer::Create(
     PacketizationFormat format,
     ArrayView<const uint8_t> payload,
     PayloadSizeLimits limits,
@@ -38,25 +50,33 @@ std::unique_ptr<RtpPacketizer> RtpPacketizer::Create(
     const RTPVideoHeader& rtp_video_header) {
   using enum PacketizationFormat;
   switch (format) {
-    case kRaw: {
+    case kRaw:
       return std::make_unique<RtpPacketizerGeneric>(payload, limits);
-    }
-    case kH264: {
-      const auto& h264 =
-          std::get<RTPVideoHeaderH264>(rtp_video_header.video_type_header);
-      return std::make_unique<RtpPacketizerH264>(payload, limits,
-                                                 h264.packetization_mode);
-    }
-    case kVP8: {
-      const auto& vp8 =
-          std::get<RTPVideoHeaderVP8>(rtp_video_header.video_type_header);
-      return std::make_unique<RtpPacketizerVp8>(payload, limits, vp8);
-    }
-    case kVP9: {
-      const auto& vp9 =
-          std::get<RTPVideoHeaderVP9>(rtp_video_header.video_type_header);
-      return std::make_unique<RtpPacketizerVp9>(payload, limits, vp9);
-    }
+    case kH264:
+      if (const auto* h264 = std::get_if<RTPVideoHeaderH264>(
+              &rtp_video_header.video_type_header);
+          h264 != nullptr) {
+        return std::make_unique<RtpPacketizerH264>(payload, limits,
+                                                   h264->packetization_mode);
+      } else {
+        return std::make_unique<EmptyRtpPacketizer>();
+      }
+    case kVP8:
+      if (const auto* vp8 = std::get_if<RTPVideoHeaderVP8>(
+              &rtp_video_header.video_type_header);
+          vp8 != nullptr) {
+        return std::make_unique<RtpPacketizerVp8>(payload, limits, *vp8);
+      } else {
+        return std::make_unique<EmptyRtpPacketizer>();
+      }
+    case kVP9:
+      if (const auto* vp9 = std::get_if<RTPVideoHeaderVP9>(
+              &rtp_video_header.video_type_header);
+          vp9 != nullptr) {
+        return std::make_unique<RtpPacketizerVp9>(payload, limits, *vp9);
+      } else {
+        return std::make_unique<EmptyRtpPacketizer>();
+      }
     case kAV1:
       return std::make_unique<RtpPacketizerAv1>(
           payload, limits, rtp_video_header.frame_type,

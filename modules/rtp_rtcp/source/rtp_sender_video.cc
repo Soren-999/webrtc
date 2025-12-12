@@ -705,8 +705,13 @@ bool RTPSenderVideo::SendVideo(int payload_type,
 
   const size_t num_packets = packetizer->NumPackets();
 
-  if (num_packets == 0)
+  if (num_packets == 0) {
+    if (first_fail_to_packetize_()) {
+      RTC_LOG(LS_WARNING)
+          << "Failed to packetize a video frame, frame is dropped."
+    }
     return false;
+  }
 
   bool first_frame = first_frame_sent_();
   std::vector<std::unique_ptr<RtpPacketToSend>> rtp_packets;
