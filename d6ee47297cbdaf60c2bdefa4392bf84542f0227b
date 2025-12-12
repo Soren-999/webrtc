@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8bf33f1_aacbb347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-12T10:41:46Z",
+      "side": 1,
+      "message": "still too much human brain involved for my liking but not that much.\n\nRule of thumb is that \"if it doesn\u0027t have sources or is a group, don\u0027t remove the deps\" which might be good enough for a LLM to understand.",
+      "revId": "d6ee47297cbdaf60c2bdefa4392bf84542f0227b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
