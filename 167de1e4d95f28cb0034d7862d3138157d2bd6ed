@@ -1,0 +1,786 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d97b3d_6f9723f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "A number of nits and questions. Biggest one (that may cause a redesign) is the decision to use command line flags to trigger testing - I think that\u0027s a Bad Idea. Either it tests something important (and should be run on CQ), or it doesn\u0027t (and shouldn\u0027t be here at all).",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09ec2d7_ef36621a",
+        "filename": "p2p/base/connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Nit: a connection",
+      "fixSuggestions": [
+        {
+          "fixId": "f1ba3942_be939195",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/connection.h",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 398,
+                "endChar": 0
+              },
+              "replacement": "  // to pretend that a Connection is writable so\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbc932b_fbd3cff5",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "If I understand the use of ABSL_FLAG correctly, tests depending on this will only be executed in manual runs. I don\u0027t think this is a good design; testing should be automatic and done in CQ.",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07476df_0c0044c4",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "This could do with some commentary.\nAs I understand it, the name of the endpoint config is client_config and server_config, and those names refer to their ICE role. The SSL role can be either the same or the opposite.\n\nSomeone trying to maintain this (or review it!) will have a hard time unless you explain this in commentary.",
+      "fixSuggestions": [
+        {
+          "fixId": "e7340e1a_56ffebd8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "  // Configuration for the endpoint acting as the ICE client.\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "  // Configuration for the endpoint acting as the ICE server.\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "    // The SSL role (client/server) is independent of the ICE role.\n    // `client_ssl_client` determines if the ICE client is also the DTLS client.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c4f0e4_b2650117",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Has anyone said that this is a lousy idea?\nHere you are not separating the concepts that are input to the configuration setup from the concepts that are its output. Thus, this becomes unreadable.\n\nSuggestion: Make TestConfig a class that takes the input config as constructor arguments, and does the fix() thing in the constructor. And then make everything const.",
+      "fixSuggestions": [
+        {
+          "fixId": "29f4674a_fcee2b4c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "class TestConfig {\n public:\n  TestConfig(int pct_loss,\n             int client_interface_count,\n             int server_interface_count,\n             bool ice_lite,\n             bool client_ssl_client,\n             SSLProtocolVersion protocol_version,\n             const EndpointConfig\u0026 client_endpoint_variant,\n             const EndpointConfig\u0026 server_endpoint_variant)\n      : pct_loss_(pct_loss),\n        client_interface_count_(client_interface_count),\n        server_interface_count_(server_interface_count),\n        ice_lite_(ice_lite),\n        client_config_([\u0026] {\n          EndpointConfig config \u003d client_endpoint_variant;\n          config.ice_lite \u003d ice_lite;\n          config.ice_role \u003d ICEROLE_CONTROLLING;\n          config.ssl_role \u003d client_ssl_client ? SSL_CLIENT : SSL_SERVER;\n          config.max_protocol_version \u003d protocol_version;\n          return config;\n        }()),\n        server_config_([\u0026] {\n          EndpointConfig config \u003d server_endpoint_variant;\n          config.ice_lite \u003d ice_lite;\n          config.ice_role \u003d ICEROLE_CONTROLLED;\n          config.ssl_role \u003d client_ssl_client ? SSL_SERVER : SSL_CLIENT;\n          config.max_protocol_version \u003d protocol_version;\n          return config;\n        }()) {}\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 158,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "  const int pct_loss_;\n  const int client_interface_count_;\n  const int server_interface_count_;\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 164,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "  const bool ice_lite_;\n  const EndpointConfig client_config_;\n  const EndpointConfig server_config_;\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "  int pct_loss() const { return pct_loss_; }\n  int client_interface_count() const { return client_interface_count_; }\n  int server_interface_count() const { return server_interface_count_; }\n  bool ice_lite() const { return ice_lite_; }\n  const EndpointConfig\u0026 client_config() const { return client_config_; }\n  const EndpointConfig\u0026 server_config() const { return server_config_; }\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "    if (config.pct_loss_ \u003e\u003d 0) {\n      absl::Format(\u0026sink, \"loss: %u \", config.pct_loss_);\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "    if (config.server_interface_count_ \u003e\u003d 0) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "                   config.server_interface_count_);\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "    AbslStringify(sink, config.client_config_);\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "    AbslStringify(sink, config.server_config_);\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 225,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "              TestConfig config(-1, -1, -1, lite, cic, p, cc, sc);\n              if (config.client_config().max_protocol_version \u003d\u003d\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "                  config.client_config().pqc) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "              if (config.server_config().max_protocol_version \u003d\u003d\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "                  config.server_config().pqc) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 314,
+                "endChar": 0
+              },
+              "replacement": "        client_(/* client\u003d */ true, GetParam().client_config()),\n        server_(/* client\u003d */ false, GetParam().server_config()),\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 598,
+                "startChar": 0,
+                "endLine": 599,
+                "endChar": 0
+              },
+              "replacement": "    if (GetParam().ice_lite()) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 679,
+                "startChar": 0,
+                "endLine": 680,
+                "endChar": 0
+              },
+              "replacement": "  if (GetParam().ice_lite() \u0026\u0026 client_.config.dtls_in_stun \u003d\u003d false \u0026\u0026\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 717,
+                "startChar": 0,
+                "endLine": 718,
+                "endChar": 0
+              },
+              "replacement": "  if (GetParam().ice_lite() \u0026\u0026 client_.config.dtls_in_stun \u003d\u003d false \u0026\u0026\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 722,
+                "startChar": 0,
+                "endLine": 723,
+                "endChar": 0
+              },
+              "replacement": "  if (GetParam().ice_lite() \u0026\u0026 client_.config.dtls_in_stun \u003d\u003d false \u0026\u0026\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 727,
+                "startChar": 0,
+                "endLine": 728,
+                "endChar": 0
+              },
+              "replacement": "  if (GetParam().ice_lite() \u0026\u0026 client_.config.dtls_in_stun \u003d\u003d true \u0026\u0026\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 868,
+                "startChar": 0,
+                "endLine": 869,
+                "endChar": 0
+              },
+              "replacement": "    if (GetParam().ice_lite()) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 911,
+                "startChar": 0,
+                "endLine": 921,
+                "endChar": 0
+              },
+              "replacement": "                  TestConfig config(loss, 1, sif, lite, cic, p, cc, sc);\n                  if (config.client_config().max_protocol_version \u003d\u003d\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 922,
+                "startChar": 0,
+                "endLine": 923,
+                "endChar": 0
+              },
+              "replacement": "                      config.client_config().pqc) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 925,
+                "startChar": 0,
+                "endLine": 926,
+                "endChar": 0
+              },
+              "replacement": "                  if (config.server_config().max_protocol_version \u003d\u003d\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 927,
+                "startChar": 0,
+                "endLine": 928,
+                "endChar": 0
+              },
+              "replacement": "                      config.server_config().pqc) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 930,
+                "startChar": 0,
+                "endLine": 932,
+                "endChar": 0
+              },
+              "replacement": "                  if (config.client_config().pqc !\u003d\n                      config.client_config().dtls_in_stun) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 934,
+                "startChar": 0,
+                "endLine": 936,
+                "endChar": 0
+              },
+              "replacement": "                  if (config.server_config().pqc !\u003d\n                      config.server_config().dtls_in_stun) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 938,
+                "startChar": 0,
+                "endLine": 939,
+                "endChar": 0
+              },
+              "replacement": "                  if (config.client_config().pqc !\u003d\n                      config.server_config().pqc) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 971,
+                "startChar": 0,
+                "endLine": 972,
+                "endChar": 0
+              },
+              "replacement": "      !pct_loss_filter.contains(GetParam().pct_loss())) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 979,
+                "startChar": 0,
+                "endLine": 980,
+                "endChar": 0
+              },
+              "replacement": "      !server_candidates_filter.contains(GetParam().server_interface_count())) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 986,
+                "startChar": 0,
+                "endLine": 987,
+                "endChar": 0
+              },
+              "replacement": "      !pqc_filter.contains(GetParam().client_config().pqc)) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 993,
+                "startChar": 0,
+                "endLine": 994,
+                "endChar": 0
+              },
+              "replacement": "      !ice_lite_filter.contains(GetParam().ice_lite())) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 1002,
+                "startChar": 0,
+                "endLine": 1003,
+                "endChar": 0
+              },
+              "replacement": "          (GetParam().client_config().ssl_role \u003d\u003d SSL_CLIENT))) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 1009,
+                "startChar": 0,
+                "endLine": 1012,
+                "endChar": 0
+              },
+              "replacement": "  ConfigureEmulatedNetwork(GetParam().pct_loss(),\n                           GetParam().client_interface_count(),\n                           GetParam().server_interface_count());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b459f690_c25e9e7e",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "If formulating a question, end with a question mark.",
+      "fixSuggestions": [
+        {
+          "fixId": "a6a4430d_12d905c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 367,
+                "startChar": 0,
+                "endLine": 368,
+                "endChar": 0
+              },
+              "replacement": "    // Should we be using the FakeIceLiteAgent?\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6b1571_1c7b421c",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "That\u0027s the PQC bug. What does this have to do with this particular config?",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9f0459_b1b6d5b2",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "I can\u0027t tell the difference between these 2 checks.",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf4e026_bbe49ce8",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Skipping the test with PQC and no dtls-in-stun. Why?",
+      "fixSuggestions": [
+        {
+          "fixId": "5d85bdd7_a17f0e77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 930,
+                "startChar": 0,
+                "endLine": 932,
+                "endChar": 0
+              },
+              "replacement": "                  // Skip if PQC is enabled but DTLS in STUN is not.\n                  if (config.client_config.pqc \u0026\u0026\n                      !config.client_config.dtls_in_stun) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integrationtest.cc",
+              "range": {
+                "startLine": 934,
+                "startChar": 0,
+                "endLine": 936,
+                "endChar": 0
+              },
+              "replacement": "                  if (config.server_config.pqc \u0026\u0026\n                      !config.server_config.dtls_in_stun) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed7d489_04700ae6",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Don\u0027t abbreviate \"command line argument\". It\u0027s a bad habit.",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf4ac30_4cde7a28",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "I think that should be \"switches the connection\".",
+      "fixSuggestions": [
+        {
+          "fixId": "f65ef8c9_fea2ff97",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/test/fake_ice_lite_agent.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  // Called when the transport switches the connection in active use.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea1c65a_d6797bf6",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Can use RTC_CHECK_NOTREACHED.",
+      "fixSuggestions": [
+        {
+          "fixId": "937a838c_099cd882",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/test/fake_ice_lite_agent.h",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    RTC_CHECK_NOTREACHED() \u003c\u003c \"We never send any STUN_BINDING_REQUEST !!\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7bb7b8_51c1aa96",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"enque\" is a possible misspelling of \"enqueue\".\n\nTo bypass Spellchecker, add a f...\n\n\"enque\" is a possible misspelling of \"enqueue\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfc5506_6bc82d9b",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Can this one happen in Ice-Lite? It is always on the controlled side, isn\u0027t it?",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7283e8b6_96b4e8ae",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "Are these not supposed to happen (RTC_CHECK_NOTREACHED) or just OK to ignore?",
+      "fixSuggestions": [
+        {
+          "fixId": "8be5ef87_242218cb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/test/fake_ice_lite_agent.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/notreached.h\"\n"
+            },
+            {
+              "path": "p2p/test/fake_ice_lite_agent.h",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": "        RTC_DCHECK_NOTREACHED();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c0b36e_2a57657c",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:24:39Z",
+      "side": 1,
+      "message": "So Mark / Mark / Unmark gives erasure. So what\u0027s the point in counting the calls?",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
