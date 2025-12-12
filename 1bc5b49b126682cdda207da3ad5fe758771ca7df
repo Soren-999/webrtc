@@ -16,6 +16,23 @@
       "message": "Most important change at the very bottom in webrtc.gni.",
       "revId": "1bc5b49b126682cdda207da3ad5fe758771ca7df",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ec8a42_0b25d493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-12T10:38:36Z",
+      "side": 1,
+      "message": "oh while we are at it... will try making gtest a dependency of rtc_test next and see how that goes.",
+      "revId": "1bc5b49b126682cdda207da3ad5fe758771ca7df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
