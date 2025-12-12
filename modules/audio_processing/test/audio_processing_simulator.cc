@@ -434,6 +434,11 @@ void AudioProcessingSimulator::ConfigureAudioProcessor() {
         *settings_.multi_channel_capture;
   }
 
+  if (settings_.use_adaptive_downmixing) {
+    apm_config.pipeline.capture_downmix_method =
+        AudioProcessing::Config::Pipeline::DownmixMethod::kAdaptive;
+  }
+
   if (settings_.use_agc2) {
     apm_config.gain_controller2.enabled = *settings_.use_agc2;
     if (settings_.agc2_fixed_gain_db) {
