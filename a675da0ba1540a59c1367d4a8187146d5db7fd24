@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e8bb15_c7ba36b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-12T19:41:09Z",
+      "side": 1,
+      "message": "something weird is going on when one changes from rtc_test to rtc_library, see the failure in PS1",
+      "revId": "a675da0ba1540a59c1367d4a8187146d5db7fd24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
