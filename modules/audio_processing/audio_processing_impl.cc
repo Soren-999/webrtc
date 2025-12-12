@@ -481,7 +481,9 @@ AudioProcessingImpl::AudioProcessingImpl(
               "WebRTC-ApmExperimentalMultiChannelCaptureKillSwitch"),
           EnforceSplitBandHpf(env.field_trials()),
           MinimizeProcessingForUnusedOutput(env.field_trials()),
-          env.field_trials().IsEnabled("WebRTC-ApmEnforce48kHzProcessingRate")),
+          env.field_trials().IsEnabled("WebRTC-ApmEnforce48kHzProcessingRate"),
+          !env.field_trials().IsEnabled(
+              "WebRTC-ApmAdaptiveCaptureMixingForStereoKillSwitch")),
       capture_(),
       capture_nonlocked_(),
       applied_input_volume_stats_reporter_(
@@ -571,13 +573,26 @@ void AudioProcessingImpl::InitializeLocked() {
     render_.render_converter.reset(nullptr);
   }
 
+  const bool use_echo_controller =
+      NeedEchoController(config_, !!echo_control_factory_);
+  const bool multi_channel_capture = config_.pipeline.multi_channel_capture &&
+                                     constants_.multi_channel_capture_support;
+  // Enforce adaptive downmixing when the echo canceller is active and
+  // multi-channel processing is used.
+  AudioProcessing::Config::Pipeline::DownmixMethod downmixing_method =
+      config_.pipeline.capture_downmix_method;
+  if (constants_.enforce_adaptive_mixing_with_echo_canceller &&
+      use_echo_controller && multi_channel_capture) {
+    downmixing_method =
+        AudioProcessing::Config::Pipeline::DownmixMethod::kAdaptive;
+  }
+
   capture_.capture_audio.reset(new AudioBuffer(
       formats_.api_format.input_stream().sample_rate_hz(),
       formats_.api_format.input_stream().num_channels(),
       capture_nonlocked_.capture_processing_format.sample_rate_hz(),
       formats_.api_format.output_stream().num_channels(),
-      formats_.api_format.output_stream().sample_rate_hz(),
-      config_.pipeline.capture_downmix_method));
+      formats_.api_format.output_stream().sample_rate_hz(), downmixing_method));
   if (capture_nonlocked_.capture_processing_format.sample_rate_hz() <
           formats_.api_format.output_stream().sample_rate_hz() &&
       formats_.api_format.output_stream().sample_rate_hz() == 48000) {
@@ -587,7 +602,7 @@ void AudioProcessingImpl::InitializeLocked() {
                         formats_.api_format.output_stream().sample_rate_hz(),
                         formats_.api_format.output_stream().num_channels(),
                         formats_.api_format.output_stream().sample_rate_hz(),
-                        config_.pipeline.capture_downmix_method));
+                        downmixing_method));
   } else {
     capture_.capture_fullband_audio.reset();
   }
