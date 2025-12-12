@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ff0bf15_48343abf",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-12T11:24:04Z",
+      "side": 1,
+      "message": "they take too long for CQ due to the outlier case. Doing a perf test similar to pc/peer_connection_callsetup_perf_tests.cc might be the answer.",
+      "parentUuid": "cdbc932b_fbd3cff5",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b07476df_0c0044c4",
         "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
         "patchSetId": 4
@@ -692,6 +710,24 @@
           ]
         }
       ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb9407f_0b53211e",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-12T11:24:04Z",
+      "side": 1,
+      "message": "I think this needs a rebase (and will get clearer with) https://webrtc-review.googlesource.com/c/src/+/432920",
+      "parentUuid": "ccf4e026_bbe49ce8",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
