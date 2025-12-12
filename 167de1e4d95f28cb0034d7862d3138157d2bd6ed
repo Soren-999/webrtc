@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8e6b57_25a5f024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Fixed comments\nSplit the integrationtest.cc into 3 files: fixture.h, test.cc, bench.cc\nMakes everything clearer I think.\n\nAlso more clearly annotated the *known* bugs in out implementation,\nthese must be fixed...but don\u0027t shoot the messenger.",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09ec2d7_ef36621a",
@@ -70,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4542980_96e3fb21",
+        "filename": "p2p/base/connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09ec2d7_ef36621a",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdbc932b_fbd3cff5",
@@ -101,6 +136,24 @@
       "side": 1,
       "message": "they take too long for CQ due to the outlier case. Doing a perf test similar to pc/peer_connection_callsetup_perf_tests.cc might be the answer.",
       "parentUuid": "cdbc932b_fbd3cff5",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eccdb5_17a7df47",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "split the bench part out to separate file.",
+      "parentUuid": "8ff0bf15_48343abf",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -156,6 +209,24 @@
           ]
         }
       ],
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b210bf4e_929e2b70",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07476df_0c0044c4",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -515,6 +586,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "132091eb_094e1b03",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "that only increases my LOC...adds virtually 0 value to anyone.",
+      "parentUuid": "99c4f0e4_b2650117",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7325103_862fe963",
@@ -528,6 +617,24 @@
       "writtenOn": "2025-12-12T10:29:23Z",
       "side": 1,
       "message": "The client can never be lite?",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e68cb43_de433029",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "the ice controlling needs to know that the peer is doing ice lite.",
+      "parentUuid": "c7325103_862fe963",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -567,6 +674,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8415e9f_a1ac3cac",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b459f690_c25e9e7e",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b13fec8_e31ce5bc",
@@ -580,6 +705,24 @@
       "writtenOn": "2025-12-12T10:29:23Z",
       "side": 1,
       "message": "nit: other",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a5a922_c954e42f",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b13fec8_e31ce5bc",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -601,6 +744,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d75101f_84353b5e",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "270f336e_28297cf8",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df6b1571_1c7b421c",
@@ -614,6 +775,24 @@
       "writtenOn": "2025-12-12T10:24:39Z",
       "side": 1,
       "message": "That\u0027s the PQC bug. What does this have to do with this particular config?",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abc879d_c487c327",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "df6b1571_1c7b421c",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -635,6 +814,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf2aa77_cd8b869a",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3c9f0459_b1b6d5b2",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd492969_c317ad57",
@@ -652,6 +849,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "820f94e5_1cc7261e",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd492969_c317ad57",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3665ae8_1d3e0426",
@@ -665,6 +880,24 @@
       "writtenOn": "2025-12-12T10:29:23Z",
       "side": 1,
       "message": "same same",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ca6001_9ad4de0f",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a3665ae8_1d3e0426",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -732,6 +965,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc239ab_ab0319d1",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb9407f_0b53211e",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed7d489_04700ae6",
@@ -745,6 +996,24 @@
       "writtenOn": "2025-12-12T10:24:39Z",
       "side": 1,
       "message": "Don\u0027t abbreviate \"command line argument\". It\u0027s a bad habit.",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc48597_5c62b979",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4ed7d489_04700ae6",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -784,6 +1053,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f260c8b_e978768b",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf4ac30_4cde7a28",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ea1c65a_d6797bf6",
@@ -819,6 +1106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ba958e_3464dc10",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done\nUndone. That does not support adding a string.",
+      "parentUuid": "1ea1c65a_d6797bf6",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f7bb7b8_51c1aa96",
@@ -842,6 +1147,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8cc512_d9a47761",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f7bb7b8_51c1aa96",
+      "range": {
+        "startLine": 88,
+        "startChar": 15,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bfc5506_6bc82d9b",
@@ -855,6 +1184,24 @@
       "writtenOn": "2025-12-12T10:24:39Z",
       "side": 1,
       "message": "Can this one happen in Ice-Lite? It is always on the controlled side, isn\u0027t it?",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a38c731_387be3a6",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "yes, i.e. it can happen :)",
+      "parentUuid": "5bfc5506_6bc82d9b",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -904,6 +1251,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ae92c1_b56de6bd",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7283e8b6_96b4e8ae",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1c0b36e_2a57657c",
@@ -917,6 +1282,24 @@
       "writtenOn": "2025-12-12T10:24:39Z",
       "side": 1,
       "message": "So Mark / Mark / Unmark gives erasure. So what\u0027s the point in counting the calls?",
+      "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360b666a_04ded509",
+        "filename": "p2p/test/fake_ice_lite_agent.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-12T19:47:24Z",
+      "side": 1,
+      "message": "mark+mark+unmark does *not* give erasure\nmark+mark+unmark+unmark gives erasure\nmark+mark+destroy gives erasure",
+      "parentUuid": "e1c0b36e_2a57657c",
       "revId": "167de1e4d95f28cb0034d7862d3138157d2bd6ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
