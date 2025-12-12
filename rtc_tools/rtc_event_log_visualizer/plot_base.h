@@ -157,6 +157,9 @@ class Plot {
   void SetId(const std::string& id);
   void SetId(absl::string_view id);
 
+  // Sets whether a grid should be shown on the plot.
+  void SetGrid(bool show_grid) { show_grid_ = show_grid; }
+
   // Add a new TimeSeries to the plot.
   void AppendTimeSeries(TimeSeries&& time_series);
 
@@ -186,6 +189,7 @@ class Plot {
   std::string id_;
   std::vector<TimeSeries> series_list_;
   std::vector<IntervalSeries> interval_list_;
+  bool show_grid_ = false;
 };
 
 class PlotCollection {
@@ -206,6 +210,7 @@ class PlotCollection {
   // Replaces PythonPlotCollection::Draw()
   void PrintPythonCode(
       bool shared_xaxis,
+      bool show_grid_on_all_plots,
       absl::string_view figure_output_path = absl::string_view()) const;
 
   // Replaces ProtobufPlotCollections::Draw()

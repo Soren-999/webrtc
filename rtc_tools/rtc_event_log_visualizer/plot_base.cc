@@ -231,6 +231,9 @@ void Plot::PrintPythonCode(absl::string_view figure_output_path) const {
   printf("plt.xlabel(\'%s\')\n", xaxis_label_.c_str());
   printf("plt.ylabel(\'%s\')\n", yaxis_label_.c_str());
   printf("plt.title(\'%s\')\n", title_.c_str());
+  if (show_grid_) {
+    printf("plt.grid(True)\n");
+  }
   printf("fig = plt.gcf()\n");
   printf("fig.canvas.manager.set_window_title(\'%s\')\n", id_.c_str());
   if (!yaxis_tick_labels_.empty()) {
@@ -308,6 +311,7 @@ void Plot::ExportProtobuf(analytics::Chart* chart) const {
 
 void PlotCollection::PrintPythonCode(
     bool shared_xaxis,
+    bool show_grid_on_all_plots,
     absl::string_view figure_output_path) const {
   printf("import matplotlib.pyplot as plt\n");
   printf("plt.rcParams.update({'figure.max_open_warning': 0})\n");
@@ -325,6 +329,9 @@ void PlotCollection::PrintPythonCode(
       } else {
         printf("plt.subplot(111, sharex=axis0)\n");
       }
+    }
+    if (show_grid_on_all_plots) {
+      plots_[i]->SetGrid(true);
     }
     plots_[i]->PrintPythonCode(figure_output_path);
   }
