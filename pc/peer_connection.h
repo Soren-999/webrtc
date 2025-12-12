@@ -408,7 +408,7 @@ class PeerConnection : public PeerConnectionInternal,
     return is_unified_plan_;
   }
   bool ValidateBundleSettings(const SessionDescription* desc,
-                              const std::map<std::string, const ContentGroup*>&
+                              const flat_map<std::string, const ContentGroup*>&
                                   bundle_groups_by_mid) override;
 
   bool CreateDataChannelTransport(absl::string_view mid) override;
