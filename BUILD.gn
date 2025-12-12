@@ -715,6 +715,7 @@ if (rtc_include_tests && !build_with_chromium) {
     rtc_test("benchmarks") {
       testonly = true
       deps = [
+        "rtc_base:base64_benchmark2",
         "rtc_base/synchronization:mutex_benchmark",
         "test:benchmark_main",
       ]
