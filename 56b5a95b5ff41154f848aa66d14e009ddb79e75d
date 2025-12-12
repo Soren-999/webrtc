@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a628bee_52bb6719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:46:42Z",
+      "side": 1,
+      "message": "Hmm... seems like spellchecker checks .cc files but not .md files.....",
+      "revId": "56b5a95b5ff41154f848aa66d14e009ddb79e75d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b426bd5e_d10240db",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:46:42Z",
+      "side": 1,
+      "message": "Nit: The `cricket` .... do not exist. Mention that they were removed in 2025?",
+      "fixSuggestions": [
+        {
+          "fixId": "5b7da778_881b9819",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/implementation_basics.md",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "`cricket` and `rtc` namespaces do not exist; they were removed in 2025. All WebRTC types are in the `webrtc` namespace.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "56b5a95b5ff41154f848aa66d14e009ddb79e75d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4416f5d0_09455695",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:46:42Z",
+      "side": 1,
+      "message": "Prepend: Sync your repository to tip of tree\n(I had a CL the other day that was based on a months-old checkout....)",
+      "revId": "56b5a95b5ff41154f848aa66d14e009ddb79e75d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096f8ee9_a6a22768",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T10:46:42Z",
+      "side": 1,
+      "message": "Nit: Check",
+      "fixSuggestions": [
+        {
+          "fixId": "49e3062e_9c5b09c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/implementation_basics.md",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "* Check for and fix any IWYU errors.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "56b5a95b5ff41154f848aa66d14e009ddb79e75d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
