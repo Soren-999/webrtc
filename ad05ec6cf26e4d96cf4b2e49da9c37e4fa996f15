@@ -63,6 +63,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98ed2d6_996382bf",
+        "filename": "pc/sdp_payload_type_suggester_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T08:36:06Z",
+      "side": 1,
+      "message": "Done. Required further tuning.",
+      "parentUuid": "93158b99_371929a0",
+      "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5b88f4d_bb6a9f34",
@@ -110,6 +128,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4dcb928e_567795a1",
+        "filename": "pc/sdp_payload_type_suggester_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T08:36:06Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a5b88f4d_bb6a9f34",
+      "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0a329f6b_aa7a9934",
         "filename": "pc/sdp_payload_type_suggester_unittest.cc",
         "patchSetId": 1
@@ -121,6 +157,24 @@
       "writtenOn": "2025-12-12T08:22:47Z",
       "side": 1,
       "message": "observation - the way we\u0027ve implemented these classes, AudioContentDescription and VideoContentDescription, their constructors don\u0027t accept any arguments while several setters are subsequently required to be called in order to set the state. \n\nThat means we\u0027ve forced the logic of setting the content description state into the calling code and outside of those classes - making it impossible to set this state to const or have a solid idea about when the object is fully constructed and valid.",
+      "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29172bf_c3d8ae0e",
+        "filename": "pc/sdp_payload_type_suggester_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-12T08:36:06Z",
+      "side": 1,
+      "message": "Ageeed. This is a very old design.\nNote that I have utterly failed to see the benefit in separating MediaDescription from ContentDescription - it seems to me that collapsing those two layers would make life simpler.\n\nBut collapsing both into the representation of a media section has to wait for Plan B to go away, since Plan B permits multiple contents per media section.",
+      "parentUuid": "0a329f6b_aa7a9934",
       "revId": "ad05ec6cf26e4d96cf4b2e49da9c37e4fa996f15",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
