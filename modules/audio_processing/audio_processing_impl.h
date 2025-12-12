@@ -427,7 +427,8 @@ class AudioProcessingImpl : public AudioProcessing {
                  bool multi_channel_capture_support,
                  bool enforce_split_band_hpf,
                  bool minimize_processing_for_unused_output,
-                 bool enforce_48_khz_max_internal_processing_rate)
+                 bool enforce_48_khz_max_internal_processing_rate,
+                 bool enforce_adaptive_mixing_with_echo_canceller)
         : multi_channel_render_support(multi_channel_render_support),
           multi_channel_capture_support(multi_channel_capture_support),
           enforce_split_band_hpf(enforce_split_band_hpf),
@@ -440,6 +441,7 @@ class AudioProcessingImpl : public AudioProcessing {
     bool enforce_split_band_hpf;
     bool minimize_processing_for_unused_output;
     bool enforce_48_khz_max_internal_processing_rate;
+    bool enforce_adaptive_mixing_with_echo_canceller;
   } constants_;
 
   struct ApmCaptureState {
