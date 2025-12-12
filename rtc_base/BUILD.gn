@@ -1948,11 +1948,11 @@ rtc_library("cpu_info") {
 
 if (rtc_include_tests) {
   if (rtc_enable_google_benchmarks) {
-    rtc_test("base64_benchmark") {
+    rtc_library("base64_benchmark") {
+      testonly = true
       sources = [ "base64_benchmark.cc" ]
       deps = [
         ":base64",
-        "../test:benchmark_main",
         "//third_party/google_benchmark",
       ]
     }
