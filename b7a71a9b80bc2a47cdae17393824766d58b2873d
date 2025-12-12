@@ -16,6 +16,29 @@
       "message": "Please?",
       "revId": "b7a71a9b80bc2a47cdae17393824766d58b2873d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9b9830_c760dd0a",
+        "filename": "rtc_tools/rtc_event_log_visualizer/plot_base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-12-12T14:36:00Z",
+      "side": 1,
+      "message": "I\u0027d rather not add it here. Whether there is a grid is a rendering/visualization decision whereas this class represents the data of the plot.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "b7a71a9b80bc2a47cdae17393824766d58b2873d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
