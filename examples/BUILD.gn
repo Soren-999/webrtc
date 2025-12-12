@@ -77,7 +77,6 @@ if (rtc_include_tests) {
     sources = [ "turnserver/read_auth_file_unittest.cc" ]
     deps = [
       ":read_auth_file",
-      "../test:test_main",
       "//test:test_support",
       "//testing/gtest",
     ]
@@ -640,7 +639,6 @@ if (is_ios || (is_mac && target_cpu != "x86")) {
       rtc_test("apprtcmobile_tests") {
         is_xctest = true
         info_plist = "objc/AppRTCMobile/ios/Info.plist"
-        sources = [ "objc/AppRTCMobile/tests/main.mm" ]
         deps = [
           ":AppRTCMobile_lib",
           ":apprtcmobile_test_sources",
