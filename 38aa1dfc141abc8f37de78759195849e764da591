@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ddf8e1f_ae7a27db",
+        "filename": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-12-12T15:42:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b06922c9_b86c6a56",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "38aa1dfc141abc8f37de78759195849e764da591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff6cbc66_0febc4d0",
