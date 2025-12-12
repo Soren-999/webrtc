@@ -651,6 +651,34 @@ TEST_F(AudioEncoderCopyRedTest, AvoidRedundantNonSpeechEncoding) {
   EXPECT_EQ(encoded_.size(), 5u + 100u + 200u);
 }
 
+TEST_F(AudioEncoderCopyRedTest, SingleRedundantPathNoIteratorUnderflow) {
+  const int primary_payload_type = red_payload_type_ + 1;
+  AudioEncoder::EncodedInfo info;
+  info.payload_type = primary_payload_type;
+  info.encoded_bytes = 10;
+  info.encoded_timestamp = timestamp_;
+
+  // Seed redundancy list with one payload.
+  EXPECT_CALL(*mock_encoder_, EncodeImpl(_, _, _))
+      .WillOnce(MockAudioEncoder::FakeEncoding(info));
+  Encode();
+
+  // Next encode creates exactly one redundant payload. Should not
+  // decrement past begin() in this case under debug iterators.
+  timestamp_ += 960;
+  info.encoded_timestamp = timestamp_;
+  EXPECT_CALL(*mock_encoder_, EncodeImpl(_, _, _))
+      .WillOnce(MockAudioEncoder::FakeEncoding(info));
+  Encode();
+
+  EXPECT_FALSE(encoded_.empty());
+  EXPECT_EQ(encoded_.size(), encoded_info_.encoded_bytes);
+  ASSERT_EQ(encoded_info_.redundant.size(), 2u);
+  EXPECT_EQ(encoded_info_.payload_type, red_payload_type_);
+  EXPECT_EQ(encoded_info_.redundant[0].payload_type, primary_payload_type);
+  EXPECT_EQ(encoded_info_.redundant[1].payload_type, primary_payload_type);
+}
+
 #if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 
 // This test fixture tests various error conditions that makes the
