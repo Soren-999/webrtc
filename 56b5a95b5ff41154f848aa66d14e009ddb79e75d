@@ -142,6 +142,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdabf942_f4484323",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-12T12:46:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4982ab_c9cc7d75",
+      "revId": "56b5a95b5ff41154f848aa66d14e009ddb79e75d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096f8ee9_a6a22768",
