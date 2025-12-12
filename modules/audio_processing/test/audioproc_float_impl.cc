@@ -136,6 +136,10 @@ ABSL_FLAG(bool,
           false,
           "Activate all of the default components (will be overridden by any "
           "other settings)");
+ABSL_FLAG(bool,
+          use_adaptive_downmixing,
+          false,
+          "Activate adaptive downmixing for stereo microphones");
 ABSL_FLAG(int,
           analog_agc_use_digital_adaptive_controller,
           kParameterNotSpecifiedValue,
@@ -501,6 +505,8 @@ SimulationSettings CreateSettings() {
   settings.report_performance = absl::GetFlag(FLAGS_performance_report);
   SetSettingIfSpecified(absl::GetFlag(FLAGS_performance_report_output_file),
                         &settings.performance_report_output_filename);
+  settings.use_adaptive_downmixing =
+      absl::GetFlag(FLAGS_use_adaptive_downmixing);
   settings.use_verbose_logging = absl::GetFlag(FLAGS_verbose);
   settings.use_quiet_output = absl::GetFlag(FLAGS_quiet);
   settings.report_bitexactness = absl::GetFlag(FLAGS_bitexactness_report);
