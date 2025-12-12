@@ -22,6 +22,30 @@
       },
       "revId": "5dbb798a6fc818c4eba07da276a7b5047c48d277",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aca9424_32a903ea",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-12-12T10:46:43Z",
+      "side": 1,
+      "message": "`scale_resolution_down_to` and `scale_resolution_down_by` interacts with the encoder in different ways. `scale_resolution_down_by` works as is but there may be a delay of up to 1 s. I\u0027ve added a call to `RequestRefreshFrame` on line 1364, this makes sure that the update happens directly.",
+      "parentUuid": "80580f69_af671f6c",
+      "range": {
+        "startLine": 986,
+        "startChar": 6,
+        "endLine": 986,
+        "endChar": 27
+      },
+      "revId": "5dbb798a6fc818c4eba07da276a7b5047c48d277",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
