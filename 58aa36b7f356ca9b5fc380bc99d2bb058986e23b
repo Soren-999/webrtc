@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12ce62c_01687eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-12T13:45:01Z",
+      "side": 1,
+      "message": "yes, rebased and compiled locally.\nPlease see git log:\n\ncommit 5869828e19f76ae3d63e2f8fc781f821a86ce8dd (HEAD)\nAuthor: Suresh Jain \u003cjainudr1982@gmail.com\u003e\nDate:   Mon Dec 8 14:07:44 2025 +0530\n\n    turns UDP + DTLS case implementation\n    \n    Original PR: https://webrtc-review.googlesource.com/c/src/+/369780\n    \n    Bug: webrtc:42225835\n    Change-Id: Iee5d183dfd51f8265d1354baaf05c060c01f860f\n\ncommit 2182b9205eac47227831fe5bd991d6588bfc37f0 (origin/master, origin/main, origin/HEAD, main)\nAuthor: Harald Alvestrand \u003chta@webrtc.org\u003e\nDate:   Thu Dec 11 22:48:48 2025 +0000\n\n    Move SdpPayloadTypePicker out of sdp_offer_answer.cc\n    \n    This reduces the size of sdp_offer_answer for the PlanB split.\n    This CL does no changes apart from dependencies.\n    \n    Bug: webrtc:467984837\n    Change-Id: I679eae6add7a9b84d1fec2ff7d312de5a4e73e0d\n    Reviewed-on: https://webrtc-review.googlesource.com/c/src/+/433320\n    Commit-Queue: Harald Alvestrand \u003chta@webrtc.org\u003e\n    Reviewed-by: Tomas Gunnarsson \u003ctommi@webrtc.org\u003e\n    Cr-Commit-Position: refs/heads/main@{#46462}\n\ncommit 33736837c9ec24b6322bdef7b7ad06f47b433989 (origin/lkgr)\nAuthor: Philipp Hancke \u003cphilipp.hancke@googlemail.com\u003e\nDate:   Tue Dec 9 14:42:11 2025 +0100",
+      "parentUuid": "dea32f85_a10873c2",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e4a3315_68689fdf",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a0f0cd_c95487d1",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-12T13:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4a3315_68689fdf",
       "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -108,6 +144,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e9b3ba_3ac897f5",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-12T13:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b238351_1d8ee2e0",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e05e64a_3ae13576",
@@ -121,6 +175,24 @@
       "writtenOn": "2025-12-11T14:52:37Z",
       "side": 1,
       "message": "No rtc::",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ce052b_33c5adc1",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-12T13:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e05e64a_3ae13576",
       "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
