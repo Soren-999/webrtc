@@ -63,6 +63,30 @@
       },
       "revId": "b7a71a9b80bc2a47cdae17393824766d58b2873d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c33d83_14ae091d",
+        "filename": "rtc_tools/rtc_event_log_visualizer/plot_base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-12-12T15:44:07Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "445dba37_536eaf78",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "b7a71a9b80bc2a47cdae17393824766d58b2873d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
