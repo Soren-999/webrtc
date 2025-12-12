@@ -403,7 +403,6 @@ static std::optional<dev_t> GetDrmDeviceId(EGLDeviceEXT egl_device,
   return device_stat.st_rdev;
 }
 
-RTC_NO_SANITIZE("cfi-icall")
 EglDrmDevice::EglDrmDevice(EGLDisplay display, dev_t device_id)
     : device_id_(device_id) {
   egl_.display = display;
@@ -773,12 +772,8 @@ EglDmaBuf::EglDmaBuf() {
     return;
   }
 
-  // Initially we want to use only the default platform device, but we fallback
-  // to load all available devices and pick the first one in case the default
-  // platform device failed to be created.
-  if (!CreatePlatformDevice()) {
-    EnumerateDrmDevices();
-  }
+  CreatePlatformDevice();
+  EnumerateDrmDevices();
 }
 
 // BUG: crbug.com/1290566
