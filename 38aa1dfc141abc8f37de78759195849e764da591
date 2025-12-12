@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b06922c9_b86c6a56",
+        "filename": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-12-12T14:39:09Z",
+      "side": 1,
+      "message": "Danil told me that this is the prefered way when doing code review in the normal controller.",
+      "parentUuid": "13e27936_31430337",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "38aa1dfc141abc8f37de78759195849e764da591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff6cbc66_0febc4d0",
         "filename": "rtc_tools/rtc_event_log_visualizer/main.cc",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-12-12T14:27:53Z",
       "side": 1,
       "message": "Do you want these duplicated in both scream and l4s?",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 53
+      },
+      "revId": "38aa1dfc141abc8f37de78759195849e764da591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7beb8081_f04e24e9",
+        "filename": "rtc_tools/rtc_event_log_visualizer/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-12-12T14:39:09Z",
+      "side": 1,
+      "message": "I can remove them from l4s.",
+      "parentUuid": "ff6cbc66_0febc4d0",
       "range": {
         "startLine": 263,
         "startChar": 9,
