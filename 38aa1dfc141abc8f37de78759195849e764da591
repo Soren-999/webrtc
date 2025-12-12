@@ -16,6 +16,52 @@
       "message": "Please",
       "revId": "38aa1dfc141abc8f37de78759195849e764da591",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e27936_31430337",
+        "filename": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-12-12T14:27:53Z",
+      "side": 1,
+      "message": "Could we make it more explicit that we\u0027re recreating the scream controller? Maybe make it a unique_ptr and reset()?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "38aa1dfc141abc8f37de78759195849e764da591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6cbc66_0febc4d0",
+        "filename": "rtc_tools/rtc_event_log_visualizer/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-12-12T14:27:53Z",
+      "side": 1,
+      "message": "Do you want these duplicated in both scream and l4s?",
+      "range": {
+        "startLine": 263,
+        "startChar": 9,
+        "endLine": 263,
+        "endChar": 53
+      },
+      "revId": "38aa1dfc141abc8f37de78759195849e764da591",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
