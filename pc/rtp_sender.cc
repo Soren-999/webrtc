@@ -224,6 +224,9 @@ void RtpSenderBase::SetMediaChannel(MediaSendChannelInterface* media_channel) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   RTC_DCHECK(media_channel == nullptr ||
              media_channel->media_type() == media_type());
+  if (!media_channel && media_channel_ && ssrc_) {
+    ClearSend_w(ssrc_);
+  }
   media_channel_ = media_channel;
 }
 
@@ -284,6 +287,17 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     InvokeSetParametersCallback(callback, error);
     return;
   }
+
+  if (media_channel_ && ssrc_ == 0) {
+    RTCError codec_error;
+    worker_thread_->BlockingCall(
+        [&] { codec_error = CheckCodecParameters(parameters); });
+    if (!codec_error.ok()) {
+      InvokeSetParametersCallback(callback, codec_error);
+      return;
+    }
+  }
+
   if (!media_channel_ || ssrc_ == 0) {
     auto result = CheckRtpParametersInvalidModificationAndValues(
         init_parameters_, parameters, send_codecs_, std::nullopt,
@@ -294,6 +308,7 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     InvokeSetParametersCallback(callback, result);
     return;
   }
+
   auto task = [&, callback = std::move(callback),
                parameters = std::move(parameters)]() mutable {
     RTC_DCHECK_RUN_ON(worker_thread_);
@@ -321,10 +336,8 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     media_channel_->SetRtpSendParameters(ssrc_, rtp_parameters,
                                          std::move(callback));
   };
-  if (blocking)
-    worker_thread_->BlockingCall(task);
-  else
-    worker_thread_->PostTask(std::move(task));
+  blocking ? worker_thread_->BlockingCall(task)
+           : worker_thread_->PostTask(std::move(task));
 }
 
 RTCError RtpSenderBase::SetParametersInternalWithAllLayers(
@@ -356,6 +369,8 @@ RTCError RtpSenderBase::SetParametersInternalWithAllLayers(
 RTCError RtpSenderBase::CheckSetParameters(const RtpParameters& parameters) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   if (is_transceiver_stopped_) {
+    // If this is always true, do we need is_transceiver_stopped_?
+    RTC_DCHECK(stopped_);
     LOG_AND_RETURN_ERROR(
         RTCErrorType::INVALID_STATE,
         "Cannot set parameters on sender of a stopped transceiver.");
@@ -850,17 +865,17 @@ void AudioRtpSender::ClearSend() {
   RTC_DCHECK(ssrc_ != 0);
   RTC_DCHECK(!stopped_);
   if (!media_channel_) {
-    RTC_LOG(LS_WARNING) << "ClearAudioSend: No audio channel exists.";
     return;
   }
-  AudioOptions options;
-  bool success = worker_thread_->BlockingCall([&] {
+  worker_thread_->BlockingCall([&, ssrc = ssrc_] {
     RTC_DCHECK_RUN_ON(worker_thread_);
-    return voice_media_channel()->SetAudioSend(ssrc_, false, &options, nullptr);
+    ClearSend_w(ssrc);
   });
-  if (!success) {
-    RTC_LOG(LS_WARNING) << "ClearAudioSend: ssrc is incorrect: " << ssrc_;
-  }
+}
+
+void AudioRtpSender::ClearSend_w(uint32_t ssrc) {
+  AudioOptions options;
+  voice_media_channel()->SetAudioSend(ssrc, false, &options, nullptr);
 }
 
 scoped_refptr<VideoRtpSender> VideoRtpSender::Create(
@@ -987,16 +1002,19 @@ void VideoRtpSender::ClearSend() {
   RTC_DCHECK(ssrc_ != 0);
   RTC_DCHECK(!stopped_);
   if (!media_channel_) {
-    RTC_LOG(LS_WARNING) << "SetVideoSend: No video channel exists.";
     return;
   }
   // Allow SetVideoSend to fail since `enable` is false and `source` is null.
   // This the normal case when the underlying media channel has already been
   // deleted.
-  worker_thread_->BlockingCall([&] {
+  worker_thread_->BlockingCall([&, ssrc = ssrc_] {
     RTC_DCHECK_RUN_ON(worker_thread_);
-    video_media_channel()->SetVideoSend(ssrc_, nullptr, nullptr);
+    ClearSend_w(ssrc);
   });
+}
+
+void VideoRtpSender::ClearSend_w(uint32_t ssrc) {
+  video_media_channel()->SetVideoSend(ssrc_, nullptr, nullptr);
 }
 
 }  // namespace webrtc
