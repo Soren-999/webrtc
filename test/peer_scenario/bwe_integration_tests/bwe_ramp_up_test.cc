@@ -127,8 +127,8 @@ TEST(BweRampupTest, RampUpWithUndemuxableRtpPackets) {
             GetFirstVideoContentDescription(offer->description())
                 ->rtp_header_extensions());
         ASSERT_TRUE(extension_map.IsRegistered(kRtpExtensionMid));
-        const std::string video_mid =
-            GetFirstVideoContent(offer->description())->mid();
+        const std::string video_mid(
+            GetFirstVideoContent(offer->description())->mid());
         send_node->router()->SetFilter([extension_map, video_mid, &send_node](
                                            const EmulatedIpPacket& packet) {
           if (IsRtpPacket(packet.data)) {
