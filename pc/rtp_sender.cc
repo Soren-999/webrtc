@@ -173,10 +173,12 @@ RtpSenderBase::RtpSenderBase(const Environment& env,
                              Thread* worker_thread,
                              absl::string_view id,
                              SetStreamsObserver* set_streams_observer,
-                             MediaSendChannelInterface* media_channel)
+                             MediaSendChannelInterface* media_channel,
+                             std::optional<uint32_t> ssrc)
     : env_(env),
       signaling_thread_(Thread::Current()),
       worker_thread_(worker_thread),
+      ssrc_(ssrc.has_value() ? *ssrc : 0u),
       id_(id),
       media_channel_(media_channel),
       set_streams_observer_(set_streams_observer) {
@@ -601,7 +603,6 @@ void RtpSenderBase::Stop() {
     ClearSend();
     RemoveTrackFromStats();
   }
-  media_channel_ = nullptr;
   stopped_ = true;
 }
 
@@ -708,9 +709,10 @@ scoped_refptr<AudioRtpSender> AudioRtpSender::Create(
     absl::string_view id,
     LegacyStatsCollectorInterface* stats,
     SetStreamsObserver* set_streams_observer,
-    MediaSendChannelInterface* media_channel) {
-  return make_ref_counted<AudioRtpSender>(env, worker_thread, id, stats,
-                                          set_streams_observer, media_channel);
+    MediaSendChannelInterface* media_channel,
+    std::optional<uint32_t> ssrc) {
+  return make_ref_counted<AudioRtpSender>(
+      env, worker_thread, id, stats, set_streams_observer, media_channel, ssrc);
 }
 
 AudioRtpSender::AudioRtpSender(const Environment& env,
@@ -718,12 +720,14 @@ AudioRtpSender::AudioRtpSender(const Environment& env,
                                absl::string_view id,
                                LegacyStatsCollectorInterface* stats,
                                SetStreamsObserver* set_streams_observer,
-                               MediaSendChannelInterface* media_channel)
+                               MediaSendChannelInterface* media_channel,
+                               std::optional<uint32_t> ssrc)
     : RtpSenderBase(env,
                     worker_thread,
                     id,
                     set_streams_observer,
-                    media_channel),
+                    media_channel,
+                    ssrc),
       legacy_stats_(stats),
       dtmf_sender_(DtmfSender::Create(Thread::Current(), this)),
       dtmf_sender_proxy_(
@@ -878,21 +882,24 @@ scoped_refptr<VideoRtpSender> VideoRtpSender::Create(
     Thread* worker_thread,
     absl::string_view id,
     SetStreamsObserver* set_streams_observer,
-    MediaSendChannelInterface* media_channel) {
-  return make_ref_counted<VideoRtpSender>(env, worker_thread, id,
-                                          set_streams_observer, media_channel);
+    MediaSendChannelInterface* media_channel,
+    std::optional<uint32_t> ssrc) {
+  return make_ref_counted<VideoRtpSender>(
+      env, worker_thread, id, set_streams_observer, media_channel, ssrc);
 }
 
 VideoRtpSender::VideoRtpSender(const Environment& env,
                                Thread* worker_thread,
                                absl::string_view id,
                                SetStreamsObserver* set_streams_observer,
-                               MediaSendChannelInterface* media_channel)
+                               MediaSendChannelInterface* media_channel,
+                               std::optional<uint32_t> ssrc)
     : RtpSenderBase(env,
                     worker_thread,
                     id,
                     set_streams_observer,
-                    media_channel) {}
+                    media_channel,
+                    ssrc) {}
 
 VideoRtpSender::~VideoRtpSender() {
   Stop();
