@@ -63,11 +63,11 @@ RTCError RTCError::OK() {
 }
 
 const char* RTCError::message() const {
-  return message_.c_str();
+  return message_.str().c_str();
 }
 
 void RTCError::set_message(absl::string_view message) {
-  message_ = std::string(message);
+  message_ = StringBuilder(message);
 }
 
 absl::string_view ToString(RTCErrorType error) {

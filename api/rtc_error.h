@@ -22,6 +22,7 @@
 #include "absl/strings/string_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/strings/string_builder.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -125,7 +126,7 @@ class RTC_EXPORT RTCError {
   // Constructors.
 
   // Creates a "no error" error.
-  RTCError() {}
+  RTCError() = default;
   explicit RTCError(RTCErrorType type) : type_(type) {}
 
   RTCError(RTCErrorType type, absl::string_view message)
@@ -155,6 +156,12 @@ class RTC_EXPORT RTCError {
 
   void set_message(absl::string_view message);
 
+  template <typename T>
+  RTCError& operator<<(const T& val) {
+    message_ << val;
+    return *this;
+  }
+
   RTCErrorDetailType error_detail() const { return error_detail_; }
   void set_error_detail(RTCErrorDetailType detail) { error_detail_ = detail; }
   std::optional<uint16_t> sctp_cause_code() const { return sctp_cause_code_; }
@@ -169,16 +176,16 @@ class RTC_EXPORT RTCError {
   template <typename Sink>
   friend void AbslStringify(Sink& sink, const RTCError& error) {
     sink.Append(ToString(error.type_));
-    if (!error.message_.empty()) {
+    if (!error.message_.str().empty()) {
       sink.Append(" with message: \"");
-      sink.Append(error.message_);
+      sink.Append(error.message_.str());
       sink.Append("\"");
     }
   }
 
  private:
   RTCErrorType type_ = RTCErrorType::NONE;
-  std::string message_;
+  StringBuilder message_;
   RTCErrorDetailType error_detail_ = RTCErrorDetailType::NONE;
   std::optional<uint16_t> sctp_cause_code_;
 };
@@ -186,6 +193,7 @@ class RTC_EXPORT RTCError {
 // Helper macro that can be used by implementations to create an error with a
 // message and log it. `message` should be a string literal or movable
 // std::string.
+//
 #define LOG_AND_RETURN_ERROR_EX(type, message, severity)                     \
   {                                                                          \
     RTC_DCHECK(type != RTCErrorType::NONE);                                  \
@@ -193,8 +201,21 @@ class RTC_EXPORT RTCError {
     return ::webrtc::RTCError(type, message);                                \
   }
 
+// LOG_AND_RETURN_ERROR is a s simpler option to `LOG_AND_RETURN_ERROR_EX`.
 #define LOG_AND_RETURN_ERROR(type, message) \
   LOG_AND_RETURN_ERROR_EX(type, message, LS_ERROR)
+
+// A C++ alternative to the LOG_AND_RETURN_ERROR() macro.
+// Example usage:
+//
+// if (failed) {
+//   return Log(RTCError(RTCErrorType::INVALID_STATE) << "Yikes");
+// }
+inline RTCError Log(RTCError error, LoggingSeverity severity = LS_ERROR) {
+  RTC_LOG_V(severity) << error.message() << " (" << ToString(error.type())
+                      << ")";
+  return error;
+}
 
 // RTCErrorOr<T> is the union of an RTCError object and a T object. RTCErrorOr
 // models the concept of an object that is either a usable value, or an error
