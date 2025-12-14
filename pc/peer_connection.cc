@@ -1168,7 +1168,7 @@ PeerConnection::AddTransceiver(MediaType media_type,
   std::vector<Codec> codecs;
   // Gather the current codec capabilities to allow checking scalabilityMode and
   // codec selection against supported values.
-  CodecVendor codec_vendor(context_->media_engine(), false, trials());
+  const CodecVendor& codec_vendor = *codec_lookup_helper_->GetCodecVendor();
   if (media_type == MediaType::VIDEO) {
     codecs = codec_vendor.video_send_codecs().codecs();
   } else {
