@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0706c468_29c22bdf",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-14T01:33:52Z",
+      "side": 1,
+      "message": "You still have a virtual function without a default implementation. Not fixed.",
+      "parentUuid": "03e9b3ba_3ac897f5",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e05e64a_3ae13576",
         "filename": "p2p/base/port_unittest.cc",
         "patchSetId": 7
@@ -193,6 +211,23 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "7e05e64a_3ae13576",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8451bf5_cbf277a8",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-14T01:33:52Z",
+      "side": 1,
+      "message": "Where did this class go?",
       "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

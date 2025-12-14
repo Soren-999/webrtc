@@ -16,6 +16,40 @@
       "message": "@hta@webrtc.org, I have compiled locally and updated patch for your review.",
       "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8139040_c7aa3347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-14T01:33:52Z",
+      "side": 1,
+      "message": "Improvement, but still won\u0027t let downstream compile.",
+      "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f84db3_d4d631bb",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-14T01:33:52Z",
+      "side": 1,
+      "message": "You did not provide a default implementation here, so my previous comment still stands. Please fix.",
+      "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
