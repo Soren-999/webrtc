@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0bc8e21_32c609c1",
+        "filename": "api/rtc_error.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-14T12:36:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "940d6d87_600c9887",
+      "revId": "8fc241cc95576c4e199af966cd056019bb3b88ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d401850_b53e7bef",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "8fc241cc95576c4e199af966cd056019bb3b88ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee653e55_fd936a5b",
+        "filename": "api/rtc_error.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-14T12:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d401850_b53e7bef",
       "revId": "8fc241cc95576c4e199af966cd056019bb3b88ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
