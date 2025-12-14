@@ -55,6 +55,7 @@
 using ::testing::_;
 using ::testing::ElementsAre;
 using ::testing::Field;
+using ::testing::IsNull;
 using ::testing::NiceMock;
 using ::testing::Optional;
 using ::testing::Property;
@@ -111,7 +112,7 @@ class RtpTransceiverTest : public testing::Test {
 TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   const std::string content_name("my_mid");
   auto transceiver = make_ref_counted<RtpTransceiver>(
-      env(), MediaType::AUDIO, context(), codec_lookup_helper());
+      env(), MediaType::AUDIO, context(), codec_lookup_helper(), nullptr);
   transceiver->set_mid(content_name);
   auto channel1 = std::make_unique<NiceMock<MockChannelInterface>>();
   EXPECT_CALL(*channel1, media_type()).WillRepeatedly(Return(MediaType::AUDIO));
@@ -146,7 +147,7 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
 TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
   const std::string content_name("my_mid");
   auto transceiver = make_ref_counted<RtpTransceiver>(
-      env(), MediaType::VIDEO, context(), codec_lookup_helper());
+      env(), MediaType::VIDEO, context(), codec_lookup_helper(), nullptr);
   transceiver->set_mid(content_name);
   auto channel = std::make_unique<NiceMock<MockChannelInterface>>();
   EXPECT_CALL(*channel, media_type()).WillRepeatedly(Return(MediaType::VIDEO));
@@ -212,7 +213,6 @@ TEST_F(RtpTransceiverUnifiedPlanTest, StopSetsDirection) {
   scoped_refptr<MockRtpSenderInternal> sender = MockSender(MediaType::AUDIO);
   scoped_refptr<RtpTransceiver> transceiver =
       CreateTransceiver(sender, receiver);
-
 
   EXPECT_EQ(RtpTransceiverDirection::kInactive, transceiver->direction());
   EXPECT_FALSE(transceiver->current_direction());
@@ -590,7 +590,8 @@ class RtpTransceiverTestForHeaderExtensions
             /* on_negotiation_needed= */ [] {})) {}
 
   void ClearChannel() {
-    EXPECT_CALL(*sender_.get(), SetMediaChannel(_));
+    EXPECT_CALL(*sender_.get(), SetMediaChannel(IsNull()))
+        .WillRepeatedly(Return());
     transceiver_->ClearChannel();
   }
 
