@@ -601,7 +601,6 @@ void RtpSenderBase::Stop() {
     ClearSend();
     RemoveTrackFromStats();
   }
-  media_channel_ = nullptr;
   stopped_ = true;
 }
 
