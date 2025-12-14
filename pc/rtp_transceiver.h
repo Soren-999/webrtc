@@ -26,6 +26,7 @@
 #include "api/crypto/crypto_options.h"
 #include "api/environment/environment.h"
 #include "api/jsep.h"
+#include "api/media_stream_interface.h"
 #include "api/media_types.h"
 #include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
@@ -44,6 +45,7 @@
 #include "pc/channel_interface.h"
 #include "pc/codec_vendor.h"
 #include "pc/connection_context.h"
+#include "pc/legacy_stats_collector_interface.h"
 #include "pc/proxy.h"
 #include "pc/rtp_receiver.h"
 #include "pc/rtp_receiver_proxy.h"
@@ -94,7 +96,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
   RtpTransceiver(const Environment& env,
                  MediaType media_type,
                  ConnectionContext* context,
-                 CodecLookupHelper* codec_lookup_helper);
+                 CodecLookupHelper* codec_lookup_helper,
+                 LegacyStatsCollectorInterface* legacy_stats,
+                 RtpSenderBase::SetStreamsObserver* set_streams_observer);
   // Construct a Unified Plan-style RtpTransceiver with the given sender and
   // receiver. The media type will be derived from the media types of the sender
   // and receiver. The sender and receiver should have the same media type.
@@ -108,6 +112,39 @@ class RtpTransceiver : public RtpTransceiverInterface {
       CodecLookupHelper* codec_lookup_helper,
       std::vector<RtpHeaderExtensionCapability> HeaderExtensionsToNegotiate,
       absl::AnyInvocable<void()> on_negotiation_needed);
+  struct InitInternal {
+    absl::string_view sender_id;
+    absl::string_view receiver_id;
+    MediaType media_type;
+    scoped_refptr<MediaStreamTrackInterface> track;
+    std::vector<std::string> stream_ids;
+    std::vector<std::string> receiver_stream_ids;
+    std::vector<RtpEncodingParameters> init_send_encodings;
+    RtpTransceiverDirection direction = RtpTransceiverDirection::kSendRecv;
+  };
+
+  struct Config {
+    MediaConfig media_config;
+    AudioOptions audio_options;
+    VideoOptions video_options;
+    CryptoOptions crypto_options;
+    std::vector<RtpHeaderExtensionCapability> header_extensions_to_negotiate;
+    absl::AnyInvocable<void()> on_negotiation_needed;
+  };
+
+  struct Dependencies {
+    ConnectionContext* context;
+    CodecLookupHelper* codec_lookup_helper;
+    LegacyStatsCollectorInterface* legacy_stats = nullptr;
+    RtpSenderBase::SetStreamsObserver* set_streams_observer = nullptr;
+    VideoBitrateAllocatorFactory* video_bitrate_allocator_factory = nullptr;
+    Call* call = nullptr;
+  };
+
+  RtpTransceiver(const Environment& env,
+                 InitInternal init,
+                 Config config,
+                 Dependencies dependencies);
   ~RtpTransceiver() override;
 
   // Not copyable or movable.
@@ -177,6 +214,17 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // This is used by SdpOfferAnswerHandler::DestroyMediaChannels to batch
   // worker thread operations.
   absl::AnyInvocable<void() &&> GetDeleteChannelWorkerTask();
+
+  // Adds an RtpSender of the appropriate type to be owned by this transceiver.
+  // Must not be null.
+  // Creates and adds a new RtpSender to the transceiver.
+  // `media_send_channel` is optional and only used for Plan B.
+  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> AddSender(
+      scoped_refptr<MediaStreamTrackInterface> track,
+      const std::string& sender_id,
+      const std::vector<std::string>& stream_ids,
+      const std::vector<RtpEncodingParameters>& send_encodings,
+      MediaSendChannelInterface* media_send_channel);
 
   // Adds an RtpSender of the appropriate type to be owned by this transceiver.
   // Must not be null.
@@ -330,6 +378,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // in a newly created `channel_`.
   void PushNewMediaChannel();
 
+  void ClearMediaChannelReferences() RTC_RUN_ON(context()->worker_thread());
+
   RTCError UpdateCodecPreferencesCaches(
       const std::vector<RtpCodecCapability>& codecs);
   // Helper function for handling extensions during O/A
@@ -374,6 +424,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
       RTC_GUARDED_BY(context()->worker_thread());
   ConnectionContext* const context_;
   CodecLookupHelper* const codec_lookup_helper_;
+  LegacyStatsCollectorInterface* const legacy_stats_;
+  RtpSenderBase::SetStreamsObserver* const set_streams_observer_ = nullptr;
   std::vector<RtpCodecCapability> codec_preferences_;
   std::vector<RtpCodecCapability> sendrecv_codec_preferences_;
   std::vector<RtpCodecCapability> sendonly_codec_preferences_;
@@ -389,6 +441,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
   RtpHeaderExtensions negotiated_header_extensions_ RTC_GUARDED_BY(thread_);
 
   absl::AnyInvocable<void()> on_negotiation_needed_;
+  std::unique_ptr<MediaSendChannelInterface> owned_send_channel_;
+  std::unique_ptr<MediaReceiveChannelInterface> owned_receive_channel_;
 };
 
 BEGIN_PRIMARY_PROXY_MAP(RtpTransceiver)

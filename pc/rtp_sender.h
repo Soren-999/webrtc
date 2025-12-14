@@ -253,6 +253,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   virtual void SetSend() = 0;
   // Disable sending on the media channel.
   virtual void ClearSend() = 0;
+  virtual void ClearSend_w(uint32_t ssrc) RTC_RUN_ON(worker_thread_) = 0;
 
   // Template method pattern to allow subclasses to add custom behavior for
   // when tracks are attached, detached, and for adding tracks to statistics.
@@ -391,6 +392,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
 
   void SetSend() override;
   void ClearSend() override;
+  void ClearSend_w(uint32_t ssrc) RTC_RUN_ON(worker_thread_) override;
 
   // Hooks to allow custom logic when tracks are attached and detached.
   void AttachTrack() RTC_RUN_ON(signaling_thread_) override;
@@ -456,6 +458,7 @@ class VideoRtpSender : public RtpSenderBase {
 
   void SetSend() override;
   void ClearSend() override;
+  void ClearSend_w(uint32_t ssrc) RTC_RUN_ON(worker_thread_) override;
 
   // Hook to allow custom logic when tracks are attached.
   void AttachTrack() RTC_RUN_ON(signaling_thread_) override;
