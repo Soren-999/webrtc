@@ -412,12 +412,7 @@ class RTC_EXPORT ContentInfo {
               absl::string_view mid,
               std::unique_ptr<MediaContentDescription> description,
               bool rejected = false,
-              bool bundle_only = false)
-      : type(type),
-        rejected(rejected),
-        bundle_only(bundle_only),
-        mid_(mid),
-        description_(std::move(description)) {}
+              bool bundle_only = false);
   ~ContentInfo();
 
   // Copy ctor and assignment will clone `description_`.
@@ -428,9 +423,11 @@ class RTC_EXPORT ContentInfo {
   ContentInfo(ContentInfo&& o) = default;
   ContentInfo& operator=(ContentInfo&& o) = default;
 
+  static void AllowEmptyMid(bool allow);
+
   const std::string& mid() const;
   void set_mid(absl::string_view mid);
-  void ClearMidForLegacyPlanBTests() { mid_.clear(); }
+  void ClearMidForLegacyPlanBTests();
 
   // Alias for `description`.
   MediaContentDescription* media_description();

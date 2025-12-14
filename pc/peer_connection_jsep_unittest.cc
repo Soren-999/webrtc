@@ -17,6 +17,8 @@
 #include <utility>
 #include <vector>
 
+#include "absl/strings/str_cat.h"
+#include "absl/strings/str_replace.h"
 #include "absl/strings/string_view.h"
 #include "api/create_modular_peer_connection_factory.h"
 #include "api/enable_media_with_defaults.h"
@@ -1716,9 +1718,25 @@ TEST_F(PeerConnectionJsepTest, LegacyNoMidAudioVideoAnswer) {
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
 
   std::unique_ptr<SessionDescriptionInterface> answer = callee->CreateAnswer();
-  ClearMids(answer.get());
 
-  ASSERT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+  std::string sdp;
+  answer->ToString(&sdp);
+  RTC_LOG(LS_ERROR) << "********\n" << sdp << "\n********\n";
+
+  for (const ContentInfo& content : answer->description()->contents()) {
+    auto mid_line = absl::StrCat("a=mid:", content.mid(), "\r\n");
+    int replacements = absl::StrReplaceAll({{mid_line, ""}}, &sdp);
+    ASSERT_EQ(replacements, 1);
+  }
+
+  RTC_LOG(LS_ERROR) << "********\n" << sdp << "\n********\n";
+  const SdpType type = answer->GetType();
+  auto answer_no_mids = CreateSessionDescription(type, sdp, nullptr);
+
+  // ClearMids(answer.get());
+
+  // ASSERT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+  ASSERT_TRUE(caller->SetRemoteDescription(std::move(answer_no_mids)));
 }
 
 // Test that negotiation works with legacy endpoints which do not support a=mid

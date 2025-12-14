@@ -4309,6 +4309,7 @@ void SdpOfferAnswerHandler::FillInMissingRemoteMids(
     std::string new_mid;
     absl::string_view source_explanation;
     if (IsUnifiedPlan()) {
+      RTC_DCHECK_NOTREACHED() << "\n*** content=" << (&content);
       if (i < local_contents.size()) {
         new_mid = local_contents[i].mid();
         source_explanation = "from the matching local media section";
@@ -4320,6 +4321,7 @@ void SdpOfferAnswerHandler::FillInMissingRemoteMids(
         source_explanation = "generated just now";
       }
     } else {
+      RTC_DCHECK_NOTREACHED();
       new_mid = GetDefaultMidForPlanB(content.media_description()->type());
       source_explanation = "to match pre-existing behavior";
     }

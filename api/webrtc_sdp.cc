@@ -3129,10 +3129,14 @@ bool ParseMediaDescription(
     address.SetPort(port);
     content->set_connection_address(address);
 
+    ContentInfo::AllowEmptyMid(false);
+    RTC_DCHECK(!content_name.empty());
     desc->AddContent(content_name,
                      IsDtlsSctp(protocol) ? MediaProtocolType::kSctp
                                           : MediaProtocolType::kRtp,
                      content_rejected, bundle_only, std::move(content));
+    ContentInfo::AllowEmptyMid(false);
+
     // Create TransportInfo with the media level "ice-pwd" and "ice-ufrag".
     desc->AddTransportInfo(TransportInfo(content_name, transport));
   }

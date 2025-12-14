@@ -177,6 +177,7 @@ void SessionDescription::AddContent(
 }
 
 void SessionDescription::AddContent(ContentInfo&& content) {
+  RTC_DCHECK(!content.mid().empty());
   if (extmap_allow_mixed()) {
     // Mixed support on session level overrides setting on media level.
     content.media_description()->set_extmap_allow_mixed_enum(
@@ -276,6 +277,28 @@ std::vector<const ContentGroup*> SessionDescription::GetGroupsByName(
   return content_groups;
 }
 
+ABSL_CONST_INIT bool g_allow_empty_mid = false;
+
+// static
+void ContentInfo::AllowEmptyMid(bool allow) {
+  g_allow_empty_mid = allow;
+}
+
+ContentInfo::ContentInfo(MediaProtocolType type,
+                         absl::string_view mid,
+                         std::unique_ptr<MediaContentDescription> description,
+                         bool rejected /*= false*/,
+                         bool bundle_only /*= false*/)
+    : type(type),
+      rejected(rejected),
+      bundle_only(bundle_only),
+      mid_(mid),
+      description_(std::move(description)) {
+  // if (!g_allow_empty_mid) {
+  RTC_DCHECK(!mid_.empty());
+  // }
+}
+
 ContentInfo::~ContentInfo() {}
 
 // Copy operator.
@@ -284,7 +307,20 @@ ContentInfo::ContentInfo(const ContentInfo& o)
       rejected(o.rejected),
       bundle_only(o.bundle_only),
       mid_(o.mid_),
-      description_(o.description_->Clone()) {}
+      description_(o.description_->Clone()) {
+  // if (!g_allow_empty_mid) {
+  RTC_DCHECK(!mid_.empty());
+  // }
+  RTC_LOG(LS_ERROR) << "**** Construction: this=" << this << " mid_='" << mid_
+                    << "'";
+}
+
+void ContentInfo::ClearMidForLegacyPlanBTests() {
+  if (!g_allow_empty_mid) {
+    RTC_DCHECK_NOTREACHED();
+  }
+  mid_.clear();
+}
 
 const MediaContentDescription* ContentInfo::media_description() const {
   return description_.get();
@@ -296,12 +332,14 @@ MediaContentDescription* ContentInfo::media_description() {
 
 const std::string& ContentInfo::mid() const {
   // RTC_DCHECK(!mid_.empty());
+  RTC_LOG(LS_ERROR) << "**** mid: this=" << this << " mid_='" << mid_ << "'";
   return mid_;
 }
 
 void ContentInfo::set_mid(absl::string_view mid) {
   RTC_DCHECK(!mid.empty());
   mid_ = std::string(mid);
+  RTC_DCHECK(!mid_.empty());
 }
 
 }  // namespace webrtc
