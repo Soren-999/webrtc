@@ -63,7 +63,7 @@ class AudioRtpReceiver : public ObserverInterface,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
       bool is_unified_plan,
       VoiceMediaReceiveChannelInterface* media_channel = nullptr);
-  virtual ~AudioRtpReceiver();
+  ~AudioRtpReceiver() override;
 
   // ObserverInterface implementation
   void OnChanged() override;
