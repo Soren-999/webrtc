@@ -1647,14 +1647,16 @@ static void ClearMids(SessionDescriptionInterface* sdesc) {
   ContentInfo* audio_content = GetFirstAudioContent(desc);
   if (audio_content) {
     desc->GetTransportInfoByName(audio_content->mid())->content_name = "";
-    audio_content->set_mid("");
+    // audio_content->set_mid("");
+    audio_content->ClearMidForLegacyPlanBTests();
     RemoveRtpHeaderExtensionByUri(audio_content->media_description(),
                                   RtpExtension::kMidUri);
   }
   ContentInfo* video_content = GetFirstVideoContent(desc);
   if (video_content) {
     desc->GetTransportInfoByName(video_content->mid())->content_name = "";
-    video_content->set_mid("");
+    // video_content->set_mid("");
+    video_content->ClearMidForLegacyPlanBTests();
     RemoveRtpHeaderExtensionByUri(video_content->media_description(),
                                   RtpExtension::kMidUri);
   }
@@ -1662,7 +1664,10 @@ static void ClearMids(SessionDescriptionInterface* sdesc) {
 
 // Test that negotiation works with legacy endpoints which do not support a=mid.
 TEST_F(PeerConnectionJsepTest, LegacyNoMidAudioOnlyOffer) {
-  auto caller = CreatePeerConnection();
+  RTCConfiguration config_planb;
+  config_planb.sdp_semantics = SdpSemantics::kPlanB_DEPRECATED;
+
+  auto caller = CreatePeerConnection(config_planb);
   caller->AddAudioTrack("audio");
   auto callee = CreatePeerConnection();
   callee->AddAudioTrack("audio");

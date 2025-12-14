@@ -294,4 +294,14 @@ MediaContentDescription* ContentInfo::media_description() {
   return description_.get();
 }
 
+const std::string& ContentInfo::mid() const {
+  // RTC_DCHECK(!mid_.empty());
+  return mid_;
+}
+
+void ContentInfo::set_mid(absl::string_view mid) {
+  RTC_DCHECK(!mid.empty());
+  mid_ = std::string(mid);
+}
+
 }  // namespace webrtc

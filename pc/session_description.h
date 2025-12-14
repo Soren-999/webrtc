@@ -428,8 +428,9 @@ class RTC_EXPORT ContentInfo {
   ContentInfo(ContentInfo&& o) = default;
   ContentInfo& operator=(ContentInfo&& o) = default;
 
-  const std::string& mid() const { return mid_; }
-  void set_mid(absl::string_view mid) { mid_ = std::string(mid); }
+  const std::string& mid() const;
+  void set_mid(absl::string_view mid);
+  void ClearMidForLegacyPlanBTests() { mid_.clear(); }
 
   // Alias for `description`.
   MediaContentDescription* media_description();
