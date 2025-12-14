@@ -240,7 +240,8 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
                 Thread* worker_thread,
                 absl::string_view id,
                 SetStreamsObserver* set_streams_observer,
-                MediaSendChannelInterface* media_channel);
+                MediaSendChannelInterface* media_channel,
+                std::optional<uint32_t> ssrc);
   // TODO(bugs.webrtc.org/8694): Since SSRC == 0 is technically valid, figure
   // out some other way to test if we have a valid SSRC.
   bool can_send_track() const RTC_RUN_ON(signaling_thread_) {
@@ -265,7 +266,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   const Environment env_;
   TaskQueueBase* const signaling_thread_;
   Thread* const worker_thread_;
-  uint32_t ssrc_ = 0;
+  uint32_t ssrc_ = 0;  // We should be using std::optional<uint32_t>.
   bool stopped_ RTC_GUARDED_BY(signaling_thread_) = false;
   bool is_transceiver_stopped_ RTC_GUARDED_BY(signaling_thread_) = false;
   int attachment_id_ = 0;
@@ -362,7 +363,8 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
       absl::string_view id,
       LegacyStatsCollectorInterface* stats,
       SetStreamsObserver* set_streams_observer,
-      MediaSendChannelInterface* media_channel);
+      MediaSendChannelInterface* media_channel,
+      std::optional<uint32_t> ssrc);
   virtual ~AudioRtpSender();
 
   // DtmfSenderProvider implementation.
@@ -386,7 +388,8 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
                  absl::string_view id,
                  LegacyStatsCollectorInterface* legacy_stats,
                  SetStreamsObserver* set_streams_observer,
-                 MediaSendChannelInterface* media_channel);
+                 MediaSendChannelInterface* media_channel,
+                 std::optional<uint32_t> ssrc);
 
   void SetSend() override;
   void ClearSend() override;
@@ -431,7 +434,8 @@ class VideoRtpSender : public RtpSenderBase {
       Thread* worker_thread,
       absl::string_view id,
       SetStreamsObserver* set_streams_observer,
-      MediaSendChannelInterface* media_channel);
+      MediaSendChannelInterface* media_channel,
+      std::optional<uint32_t> ssrc);
   virtual ~VideoRtpSender();
 
   // ObserverInterface implementation
@@ -450,7 +454,8 @@ class VideoRtpSender : public RtpSenderBase {
                  Thread* worker_thread,
                  absl::string_view id,
                  SetStreamsObserver* set_streams_observer,
-                 MediaSendChannelInterface* media_channel);
+                 MediaSendChannelInterface* media_channel,
+                 std::optional<uint32_t> ssrc);
 
   void SetSend() override;
   void ClearSend() override;
