@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09bc9aed_7f7edf14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-14T01:44:28Z",
+      "side": 1,
+      "message": "I like this.",
+      "revId": "8fc241cc95576c4e199af966cd056019bb3b88ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940d6d87_600c9887",
+        "filename": "api/rtc_error.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-14T01:44:28Z",
+      "side": 1,
+      "message": "Shortened words bother me. Would it be too many letters to call this \"InvalidParameters\" to align with the RTCErrorType spelling?",
+      "fixSuggestions": [
+        {
+          "fixId": "11bc2b86_d6ce2139",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtc_error.h",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "  static RTCError InvalidParameters() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8fc241cc95576c4e199af966cd056019bb3b88ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d401850_b53e7bef",
+        "filename": "api/rtc_error.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-14T01:44:28Z",
+      "side": 1,
+      "message": "nit: ambiguity",
+      "fixSuggestions": [
+        {
+          "fixId": "860bdc03_72b4b256",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtc_error.h",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "  // compiler errors due to ambiguity. Based on how RTCError is most often\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8fc241cc95576c4e199af966cd056019bb3b88ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
