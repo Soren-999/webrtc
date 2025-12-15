@@ -95,6 +95,8 @@ class StreamInterfaceChannel : public StreamInterface {
   BufferQueue packets_ RTC_GUARDED_BY(callback_sequence_);
   std::optional<AsyncSocketPacketOptions> next_packet_options_
       RTC_GUARDED_BY(callback_sequence_);
+
+  int batch_counter_ = 0;
 };
 
 // This class provides a DTLS SSLStreamAdapter inside a TransportChannel-style

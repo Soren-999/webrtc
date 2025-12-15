@@ -173,6 +173,8 @@ StreamResult StreamInterfaceChannel::Write(ArrayView<const uint8_t> data,
     packet_options = std::move(*next_packet_options_);
     next_packet_options_.reset();
   }
+  packet_options.batchable = true;
+  packet_options.last_packet_in_batch = (batch_counter_++ % 20) == 0;
   ice_transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
                              data.size(), packet_options);
   written = data.size();

@@ -88,6 +88,7 @@ uint8_t ParsePayloadType(uint8_t second_byte) {
 bool PayloadTypeIsReservedForRtcp(uint8_t payload_type) {
   return 64 <= payload_type && payload_type < 96;
 }
+size_t kMaxOutstandingSends = 100;
 
 }  // namespace
 
@@ -271,36 +272,54 @@ void DatagramConnectionInternal::SendSinglePacket(
     return;
   }
 
+  if (outstanding_sends_ >= kMaxOutstandingSends) {
+    pending_packets_.push_back(
+        {.id = packet.id,
+         .payload = CopyOnWriteBuffer(
+             packet.payload.data(), packet.payload.size(), kMaxRtpPacketLen)});
+    return;
+  }
+  DoSend(packet.payload.data(), packet.payload.size(), packet.id,
+         last_packet_in_batch);
+}
+
+void DatagramConnectionInternal::DoSend(const uint8_t* data,
+                                        size_t len,
+                                        PacketId id,
+                                        bool last_packet_in_batch) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+
   AsyncSocketPacketOptions options;
-  options.packet_id = packet.id;
+  options.packet_id = id;
   options.batchable = true;
   options.last_packet_in_batch = last_packet_in_batch;
 
   if (wire_protocol_ == WireProtocol::kDtls) {
     // Directly send the payload inside a DTLS packet.
-    internal_transport_->SendPacket(
-        reinterpret_cast<const char*>(packet.payload.data()),
-        packet.payload.size(), options);
+    int result = internal_transport_->SendPacket(
+        reinterpret_cast<const char*>(data), len, options);
+    if (result) {
+      outstanding_sends_++;
+    }
     return;
   }
 
   if (!dtls_srtp_transport_->IsSrtpActive()) {
     RTC_LOG(LS_ERROR) << "Dropping packet on non-active SRTP connection";
-    DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+    DispatchSendOutcome(id, Observer::SendOutcome::Status::kNotSent);
     return;
   }
 
-  if (IsRtpOrRtcpPacket(packet.payload[0])) {
+  if (IsRtpOrRtcpPacket(data[0])) {
     // Copy the payload into a buffer with some extra capacity to allow space
     // for the SRTP encryption tag to be added.
-    CopyOnWriteBuffer buffer(packet.payload.data(), packet.payload.size(),
-                             kMaxRtpPacketLen);
+    CopyOnWriteBuffer buffer(data, len, kMaxRtpPacketLen);
 
     // Provide the flag PF_SRTP_BYPASS as these packets are being encrypted by
     // SRTP, so should bypass DTLS encryption.
     uint8_t send_flags = PF_SRTP_BYPASS;
     bool send_successful;
-    if (PayloadTypeIsReservedForRtcp(ParsePayloadType(packet.payload[1]))) {
+    if (PayloadTypeIsReservedForRtcp(ParsePayloadType(data[1]))) {
       send_successful =
           dtls_srtp_transport_->SendRtcpPacket(&buffer, options, send_flags);
     } else {
@@ -309,14 +328,13 @@ void DatagramConnectionInternal::SendSinglePacket(
     }
 
     if (!send_successful) {
-      DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+      DispatchSendOutcome(id, Observer::SendOutcome::Status::kNotSent);
     }
   } else {
     // Running DTLS-SRTP but not given an RTP/RTCP packet, so just DTLS encrypt.
-    if (internal_transport_->SendPacket(
-            reinterpret_cast<const char*>(packet.payload.data()),
-            packet.payload.size(), options) < 0) {
-      DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+    if (internal_transport_->SendPacket(reinterpret_cast<const char*>(data),
+                                        len, options) < 0) {
+      DispatchSendOutcome(id, Observer::SendOutcome::Status::kNotSent);
     }
   }
 }
@@ -393,6 +411,18 @@ void DatagramConnectionInternal::OnSentPacket(const SentPacketInfo& sent_info) {
   outcome.send_time = Timestamp::Millis(sent_info.send_time_ms);
   outcome.bytes_sent = sent_info.info.packet_size_bytes;
   observer_->OnSendOutcome(outcome);
+
+  if (outstanding_sends_ > 0)
+    outstanding_sends_--;
+
+  // Send more packets if we can now.
+  if (pending_packets_.size() > 0 &&
+      outstanding_sends_ < kMaxOutstandingSends) {
+    auto pending_packet = pending_packets_.front();
+    pending_packets_.pop_front();
+    DoSend(pending_packet.payload.data(), pending_packet.payload.size(),
+           pending_packet.id, /*last_packet_in_batch=*/true);
+  }
 }
 
 void DatagramConnectionInternal::DispatchSendOutcome(
