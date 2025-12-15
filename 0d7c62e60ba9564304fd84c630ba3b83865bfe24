@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00595004_635503a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T14:03:03Z",
+      "side": 1,
+      "message": "And don\u0027t ignore presubmit errors. They are on your screen before you upload a new version for a reason.\n\n(The warnings are just that - warnings. But the errors will block your submissions and irritate your reviewers.)",
+      "revId": "0d7c62e60ba9564304fd84c630ba3b83865bfe24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
