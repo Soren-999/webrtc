@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <memory>
 #include <string>
 
@@ -78,7 +79,6 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   void OnRtpPacket(const RtpPacketReceived& packet) override;
 
   void OnDtlsPacket(CopyOnWriteBuffer packet, Timestamp receive_time);
-
   void OnSentPacket(const SentPacketInfo& packet);
 
   absl::string_view IceUsernameFragment() override {
@@ -97,6 +97,10 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   void DispatchSendOutcome(PacketId id, Observer::SendOutcome::Status status);
   void SendSinglePacket(const PacketSendParameters& packet,
                         bool last_packet_in_batch);
+  void DoSend(const uint8_t* data,
+              size_t len,
+              PacketId id,
+              bool last_packet_in_batch);
 
   enum class State { kActive, kTerminated };
   State current_state_ = State::kActive;
@@ -118,6 +122,15 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 
   const std::string ice_username_fragment_;
   const std::string ice_password_;
+
+  size_t outstanding_sends_ = 0;
+  struct PendingPacket {
+    PacketId id = 0;
+    CopyOnWriteBuffer payload;
+  };
+  std::deque<PendingPacket> pending_packets_;
+
+  int batch_counter_ = 0;
 };
 
 }  // namespace webrtc
