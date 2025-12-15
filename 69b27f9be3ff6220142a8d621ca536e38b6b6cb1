@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aff1c1d_628078cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-15T05:17:57Z",
+      "side": 1,
+      "message": "I did not get this. Please let me know that how should I handle this?",
+      "parentUuid": "b8139040_c7aa3347",
+      "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3f84db3_d4d631bb",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-14T01:33:52Z",
       "side": 1,
       "message": "You did not provide a default implementation here, so my previous comment still stands. Please fix.",
+      "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30cc0ed_76b39a42",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-15T05:17:57Z",
+      "side": 1,
+      "message": "Added now..I hope that correctly added",
+      "parentUuid": "e3f84db3_d4d631bb",
       "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

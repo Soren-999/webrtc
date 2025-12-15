@@ -180,6 +180,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "684a3774_2aca8c53",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-15T05:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0706c468_29c22bdf",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e05e64a_3ae13576",
@@ -228,6 +246,24 @@
       "writtenOn": "2025-12-14T01:33:52Z",
       "side": 1,
       "message": "Where did this class go?",
+      "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c712b06_3c86ecdb",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-15T05:17:57Z",
+      "side": 1,
+      "message": "I don\u0027t know why it is removed but now it is added. sorry for this.",
+      "parentUuid": "f8451bf5_cbf277a8",
       "revId": "58aa36b7f356ca9b5fc380bc99d2bb058986e23b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
