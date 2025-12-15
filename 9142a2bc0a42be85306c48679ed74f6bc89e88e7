@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac15e6f_ff77ce56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-12-15T13:42:57Z",
+      "side": 1,
+      "message": "Thanks for the patch.\n\nI triggered the presubmit, in the meantime can you add more info about why this is needed? Is there a symbol clash you need to fix with `RTC_OBJC_TYPE_PREFIX`?",
+      "revId": "9142a2bc0a42be85306c48679ed74f6bc89e88e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
