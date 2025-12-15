@@ -33,6 +33,23 @@
       "message": "After IWYU, you need to make the BUILD files conform.\nThe  tool \"python3 tools_webrtc/gn_check_autofix.py -C out/Default\" is your friend here.\n\nAs a general rule: ALWAYS compile and reformat (git cl format) the file before sending it for another round of review. Sending broken CLs wastes resources, including my patience.",
       "revId": "b5f373bd49d8dfdd072a782ad2ebaaf8dd646cdb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff20120_58e978c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-15T10:39:50Z",
+      "side": 1,
+      "message": "Done clean build and updated patch as mention in below steps.\n\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ python3 tools_webrtc/gn_check_autofix.py -C out/Default\nRunning: gn gen --check out/Default\nRunning: gn format api/BUILD.gn\nRunning: gn format test/network/BUILD.gn\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ git status\nHEAD detached from origin/main\nChanges not staged for commit:\n  (use \"git add \u003cfile\u003e...\" to update what will be committed)\n  (use \"git restore \u003cfile\u003e...\" to discard changes in working directory)\n\tmodified:   api/BUILD.gn\n\tmodified:   test/network/BUILD.gn\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n\nSureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ rm -rf out/Default\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ gn gen out/Default\nGenerating compile_commands took 194ms\nDone. Made 3406 targets from 419 files in 1431ms\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ ninja -C out/Default\nninja: Entering directory `out/Default\u0027\n[9462/9462] LINK ./video_loopback\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$",
+      "revId": "b5f373bd49d8dfdd072a782ad2ebaaf8dd646cdb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
