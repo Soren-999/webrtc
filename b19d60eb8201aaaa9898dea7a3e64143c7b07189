@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17dd259f_dab66416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T11:45:31Z",
+      "side": 1,
+      "message": "I take it it was hard to do a test for it, but it seems harmless, and may fix some errors, so accepting.\n\nYou need one more reviewer approval before it can be submitted.",
+      "revId": "b19d60eb8201aaaa9898dea7a3e64143c7b07189",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
