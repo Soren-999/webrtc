@@ -365,7 +365,6 @@ static bool LoadGL() {
   return false;
 }
 
-RTC_NO_SANITIZE("cfi-icall")
 EglDrmDevice::EglDrmDevice(EGLDisplay display, dev_t device_id)
     : device_id_(device_id) {
   egl_.display = display;

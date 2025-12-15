@@ -12,6 +12,7 @@
 #define MODULES_DESKTOP_CAPTURE_LINUX_WAYLAND_SCREENCAST_STREAM_UTILS_H_
 
 #include <stdint.h>
+#include <sys/types.h>
 
 #include <vector>
 
@@ -74,7 +75,14 @@ void BuildFullFormat(spa_pod_builder* builder,
                      EglDrmDevice* render_device,
                      const struct spa_rectangle* resolution,
                      const struct spa_fraction* frame_rate,
+                     bool device_negotiation_supported,
                      std::vector<const spa_pod*>& params);
+
+// Parse a JSON array of base64-encoded device IDs and store them to device_ids
+void ParseDeviceIdsFromJson(const char* json_string,
+                            std::vector<dev_t>& device_ids);
+
+dev_t FindDeviceIdFromFormat(const struct spa_pod* format);
 
 }  // namespace webrtc
 
