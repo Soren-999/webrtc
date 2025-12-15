@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94bb3732_f3771cbc",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T08:13:24Z",
+      "side": 1,
+      "message": "Will take a look at that. Another thing about these tests is that they seem to be built around the PlanB methods. Wonder how we should tackle that. (FakePeerConnectionForStats has TODOs for RtpTransceivers)",
+      "parentUuid": "f32614ae_0090c532",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "650ae523_a0df080b",
         "filename": "pc/rtp_sender.cc",
         "patchSetId": 17
