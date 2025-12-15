@@ -16,6 +16,7 @@
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
 #include "rtc_base/time_utils.h"
+#include "rtc_base/logging.h"
 
 #if defined(WEBRTC_WIN)
 #include "modules/desktop_capture/win/full_screen_win_application_handler.h"
@@ -34,9 +35,20 @@ DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
     DesktopCapturer::SourceId original_source_id) {
   if (app_handler_ == nullptr ||
       app_handler_->GetSourceId() != original_source_id) {
+    RTC_LOG(LS_ERROR) << __func__;
     return 0;
   }
   return app_handler_->FindFullScreenWindow(window_list_, last_update_time_ms_);
+}
+
+DesktopCapturer::SourceId FullScreenWindowDetector::FindEditorWindow(
+    DesktopCapturer::SourceId original_source_id) {
+  if (app_handler_ == nullptr ||
+      app_handler_->GetSourceId() != original_source_id) {
+    RTC_LOG(LS_ERROR) << __func__;
+    return 0;
+  }
+  return app_handler_->FindEditorWindow(window_list_);
 }
 
 void FullScreenWindowDetector::UpdateWindowListIfNeeded(
@@ -100,15 +112,25 @@ void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
     return;
   }
 
-  if (app_handler_ == nullptr || app_handler_->GetSourceId() != source_id) {
-    app_handler_ = application_handler_factory_
-                       ? application_handler_factory_(source_id)
-                       : nullptr;
+  if(app_handler_ && app_handler_->GetSourceId() == source_id){
+    return;
   }
 
+  app_handler_ = application_handler_factory_
+                      ? application_handler_factory_(source_id)
+                      : nullptr;
+
   if (app_handler_ == nullptr) {
+    RTC_LOG(LS_ERROR) << __func__;
     no_handler_source_id_ = source_id;
+  } else {
+    RTC_LOG(LS_ERROR) << __func__;
+    app_handler_->SetWasEditorFound(found_editor_for_chosen_slide_show_);
   }
+}
+
+void FullScreenWindowDetector::SetWasEditorFound(bool found_editor_for_chosen_slide_show){
+  found_editor_for_chosen_slide_show_ = found_editor_for_chosen_slide_show;
 }
 
 void FullScreenWindowDetector::CreateFullScreenApplicationHandlerForTest(
