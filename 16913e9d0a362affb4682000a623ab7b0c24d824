@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e336ab_7b0352d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-15T10:15:24Z",
+      "side": 1,
+      "message": "Thanks. Indeed all have drawbacks. Thankfully \"the new API\" does not have this problem in the first place 😊",
+      "parentUuid": "f07485a2_aed0dbd8",
+      "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c17f40_8f84e42b",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "Info about encoded layers + encode complete signal should be enough for upper layer to understand which layers were dropped. Why would user need to know order of drops? Is not communicating decode order (when important; when spatial scalability is used, for example) sufficient?\n\nAnother alternative could be calling OnEncodedImage() with EncodedImage.size()\u003d0 for drops. This way encoder can communicate all necessary frame metadata (timestamp, layer id, whatever would be needed) to upper layer. One callback per frame. Have you considered this?",
       "parentUuid": "dcbbe7b4_4cf175d0",
+      "range": {
+        "startLine": 96,
+        "startChar": 15,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "16913e9d0a362affb4682000a623ab7b0c24d824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd081386_cdcaf19f",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-15T10:15:24Z",
+      "side": 1,
+      "message": "\u003e Info about encoded layers + encode complete signal should be enough for upper layer to understand which layers were dropped.\n\nYes, the problem there is mainly things like the rate allocation may change which layers are active or not - so we would have to track that as well and introduce more fragility than I would like.\n\n\u003e Another alternative could be calling OnEncodedImage() with EncodedImage.size()\u003d0 for drops.\n\nThat would have been my preferred choice, but there are a lot of implementations of `EncodedImageCallback` both inside and outside of libwebrtc and none of them expect a callback with a zero size image.",
+      "parentUuid": "0b884d4a_e4870596",
       "range": {
         "startLine": 96,
         "startChar": 15,
