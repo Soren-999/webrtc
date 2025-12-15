@@ -24,16 +24,13 @@ namespace webrtc {
 class FeatureExtractor {
  public:
   enum class ModelInputEnum {
-    kModelState = 0,
-    kMic = 1,
-    kLinearAecOutput = 2,
-    kAecRef = 3,
-    kNumInputs = 4
+    kMic = 0,
+    kLinearAecOutput = 1,
+    kAecRef = 2,
+    kNumInputs = 3
   };
   enum class ModelOutputEnum {
     kEchoMask = 0,
-    kModelState = 1,
-    kNumOutputs = 2
   };
 
   virtual ~FeatureExtractor() = default;
