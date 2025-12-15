@@ -16,6 +16,23 @@
       "message": "Check locally for iwyu on all the files and updated the pacth\npython3 tools_webrtc/iwyu/apply_include_cleaner.py examples/peerconnection/client/conductor.cc",
       "revId": "b5f373bd49d8dfdd072a782ad2ebaaf8dd646cdb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f27f168_b051b63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T10:21:14Z",
+      "side": 1,
+      "message": "After IWYU, you need to make the BUILD files conform.\nThe  tool \"python3 tools_webrtc/gn_check_autofix.py -C out/Default\" is your friend here.\n\nAs a general rule: ALWAYS compile and reformat (git cl format) the file before sending it for another round of review. Sending broken CLs wastes resources, including my patience.",
+      "revId": "b5f373bd49d8dfdd072a782ad2ebaaf8dd646cdb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
