@@ -660,6 +660,26 @@ TEST_F(WgcCapturerFullScreenDetectorTest,
             1);
 }
 
+TEST_F(WgcCapturerFullScreenDetectorTest, EditorFoundForSlideShow) {
+  wgc_capturer_->SetUpFullScreenDetectorForTest(
+      reinterpret_cast<DesktopCapturer::SourceId>(slide_show_window_.hwnd),
+      /*fullscreen_slide_show_started_after_capture_start=*/false);
+
+  EXPECT_TRUE(wgc_capturer_->SelectSource(
+      reinterpret_cast<DesktopCapturer::SourceId>(slide_show_window_.hwnd)));
+  wgc_capturer_->Start(this);
+  DoCapture();
+  DoCapture();
+
+  EXPECT_FALSE(wgc_capturer_->IsSourceBeingCaptured(
+      reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd)));
+  EXPECT_TRUE(wgc_capturer_->IsSourceBeingCaptured(
+      reinterpret_cast<DesktopCapturer::SourceId>(slide_show_window_.hwnd)));
+
+  EXPECT_EQ(wgc_capturer_->SelectedSourceId(),
+            reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));
+}
+
 TEST_F(WgcCapturerFullScreenDetectorTest, LoggedOnlyOnce) {
   wgc_capturer_->SetUpFullScreenDetectorForTest(
       reinterpret_cast<DesktopCapturer::SourceId>(editor_window_.hwnd));

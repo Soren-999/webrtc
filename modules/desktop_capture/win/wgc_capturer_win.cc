@@ -121,9 +121,9 @@ bool IsWgcSupported(CaptureType capture_type) {
     // There is a bug in the DWM (Desktop Window Manager) that prevents it from
     // providing image data if there are no displays attached. This was fixed in
     // Windows 11.
-    if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
-      return false;
-    }
+    // if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
+    //   return false;
+    // }
   }
 
   // A bug in the WGC API `CreateForMonitor` prevents capturing the entire
@@ -481,10 +481,12 @@ bool WgcCapturerWin::IsSourceBeingCaptured(DesktopCapturer::SourceId id) {
 
 void WgcCapturerWin::SetUpFullScreenDetectorForTest(
     DesktopCapturer::SourceId source_id,
-    bool fullscreen_slide_show_started_after_capture_start) {
+    bool fullscreen_slide_show_started_after_capture_start,
+    bool use_heuristic_for_finding_editor) {
   if (full_screen_window_detector_) {
     full_screen_window_detector_->CreateFullScreenApplicationHandlerForTest(
-        source_id, fullscreen_slide_show_started_after_capture_start);
+        source_id, fullscreen_slide_show_started_after_capture_start,
+        use_heuristic_for_finding_editor);
   }
 }
 
