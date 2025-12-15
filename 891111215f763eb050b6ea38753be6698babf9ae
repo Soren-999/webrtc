@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad4c853c_1da18bd2",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T12:25:05Z",
+      "side": 1,
+      "message": "Yes, well, for now it \"works\" in the sense that the tests pass. But the code in rtc_stats_collector_unittest is calling PlanB methods, not exercising the UP production codepath.",
+      "parentUuid": "b7d97028_01b21309",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "650ae523_a0df080b",
         "filename": "pc/rtp_sender.cc",
         "patchSetId": 17
@@ -101,6 +119,24 @@
       "writtenOn": "2025-12-15T07:21:28Z",
       "side": 1,
       "message": "Formulate as TODO?",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4b0d2e_a1a8bea6",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T12:25:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650ae523_a0df080b",
       "revId": "891111215f763eb050b6ea38753be6698babf9ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -118,6 +154,24 @@
       "writtenOn": "2025-12-15T07:21:28Z",
       "side": 1,
       "message": "Hmmm... SetMediaChannel is called from PushNewMediaChannel (hops to worker thread) and GetDeleteChannelWorkerTask (runs on signaling thread). is it feasible to make these two call sites carry along the ssrc value, completing the dissociation?",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843a42c3_8b8004d0",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T12:25:05Z",
+      "side": 1,
+      "message": "yes. It\u0027s more complicated than what this CL does though since at this stage, the code has two ways of clearing the media channel:\n\n* Stop() which ends up calling ClearSend() which has a hop to the worker to clear the channel. This is relied upon for the BYE message too, so only calling SetMediaChannel(nullptr) wasn\u0027t enough. This CL prepares for the making sure that when we clear the channel the first time, we do call ClearSend_w().\n* SetMediaChannel(nullptr) which formerly only cleared the pointer.\n\nMoving forward, when SetMediaChannel(nullptr) is called on the worker, that\u0027s how the channel related state gets cleared, without how Stop() currently works (it ideally should not have implicit thread hops).",
+      "parentUuid": "236d839f_0fe41929",
       "revId": "891111215f763eb050b6ea38753be6698babf9ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -159,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a6ecaca_c0c61e50",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T12:25:05Z",
+      "side": 1,
+      "message": "The point of the comment is, if we were to check `stopped_` first:\n```\nif (stopped_) {\n  return INVALID_STATE;\n}\nif (is_transceiver_stopped_) {\n  return INVALID_STATE;\n}\n```\n\nWhen would we hit the second return statement?\n\nIn the case of a stopped transceiver, the sender will always be stopped too, so the error text is also correct for the `if (stopped_)` case and arguably more consistent.",
+      "parentUuid": "1f132472_01f1774e",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dc8c11d_67fc357f",
         "filename": "pc/rtp_sender.h",
         "patchSetId": 17
@@ -188,6 +260,24 @@
           ]
         }
       ],
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973a502a_cbefeb83",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T12:25:05Z",
+      "side": 1,
+      "message": "Done. Yes, that\u0027s part of what this CL accomplishes. The type should also be std::optional\u003cuint32_t\u003e.",
+      "parentUuid": "4dc8c11d_67fc357f",
       "revId": "891111215f763eb050b6ea38753be6698babf9ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
