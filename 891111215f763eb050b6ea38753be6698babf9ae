@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbdc64f4_859f3248",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-12-15T12:59:55Z",
+      "side": 1,
+      "message": "Which are the Plan B methods that we\u0027re depending on here? Or is the problem that we\u0027re creating senders independent of transceivers for fake testing purposes?\n\nFor context these tests only cover a very thin layer of the pipeline, like \"info\" objects being converted into RTCStats objects correctly, or media-source being created for every sender\u0027s track, they don\u0027t know or care much about how senders are created with a real PeerConnection - we have rtc_stats_integrationtest.cc for full stack testing, which runs Unified Plan. That said the more Unified Plan patterns we endorse and exercise the better.",
+      "parentUuid": "ad4c853c_1da18bd2",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "650ae523_a0df080b",
         "filename": "pc/rtp_sender.cc",
         "patchSetId": 17
