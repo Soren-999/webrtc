@@ -1100,6 +1100,7 @@ if (rtc_include_tests) {
 
     sources = [
       "base/async_stun_tcp_socket_unittest.cc",
+      "base/connection_unittest.cc",
       "base/ice_credentials_iterator_unittest.cc",
       "base/local_network_access_port_unittest.cc",
       "base/p2p_transport_channel_unittest.cc",
