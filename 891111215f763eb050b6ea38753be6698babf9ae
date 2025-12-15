@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36748aeb_2974409f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T08:19:43Z",
+      "side": 1,
+      "message": "Of course, if something is too much for this CL, it can be left for later.",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f32614ae_0090c532",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Will take a look at that. Another thing about these tests is that they seem to be built around the PlanB methods. Wonder how we should tackle that. (FakePeerConnectionForStats has TODOs for RtpTransceivers)",
       "parentUuid": "f32614ae_0090c532",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d97028_01b21309",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T08:19:43Z",
+      "side": 1,
+      "message": "For Legacy stats tests, I would simply ignore them.\n\nBut for rtc_stats_collector_unittest, we should ask @hbos@webrtc.org for advice.\nsteveanton@\u0027s TODOs seem to be about which interface to use when setting up the tests - the current functions work fine and do create transceivers as needed.\nSo I would classify this as \"not urgent\".",
+      "parentUuid": "94bb3732_f3771cbc",
       "revId": "891111215f763eb050b6ea38753be6698babf9ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
