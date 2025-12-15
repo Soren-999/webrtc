@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4a8bcd_92800f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-15T07:38:27Z",
+      "side": 1,
+      "message": "ok, the last two bots got really weird! Lots of back and forth in\n  https://webrtc-review.googlesource.com/c/src/+/433542\nbefore I figured out the actual root cause: changing the type of an object does not work as demonstrated in\n  https://webrtc-review.googlesource.com/c/src/+/433561\nsince one of them maps to a binary, the other to a directory on the filesystem.\nSome weird caching on the ios bots?\n\nNot sure how to best make that change, is there a way to tell the bots to restart fresh? Alternatively one could add _temp to the name and then quickly land a f\u0027up to remove it again.\n\nReverted the ios changes, this needs more brains but should not be that far out.",
+      "revId": "f79ff9841ecb9f275afc5e62d6000a2149cf1469",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
