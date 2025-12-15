@@ -44,8 +44,13 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
       const DesktopCapturer::SourceList& window_list,
       int64_t timestamp) const override;
 
+  DesktopCapturer::SourceId FindEditorWindow(
+      const DesktopCapturer::SourceList& window_list) const override;
+
   void SetSlideShowCreationStateForTest(
       bool fullscreen_slide_show_started_after_capture_start) override;
+
+  void SetEditorWasFound() override;
 
  private:
   WindowType GetWindowType(HWND window) const;

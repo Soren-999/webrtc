@@ -171,6 +171,10 @@ class WgcCapturerWin : public DesktopCapturer {
   // is used as a fallback capturer.
   bool allow_delayed_capturable_check_ = false;
 
+  // Stores the window id of the editor window when using
+  // `full_screen_window_detector_`.
+  DesktopCapturer::SourceId editor_id_ = 0;
+
   // A Direct3D11 device that is shared amongst the WgcCaptureSessions, who
   // require one to perform the capture.
   Microsoft::WRL::ComPtr<::ID3D11Device> d3d11_device_;
