@@ -1,0 +1,350 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01afde7_beaff852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "Getting there. But I looked again at where you want to put the flags and the functions, and I keep on saying it\u0027s a Bad Idea.",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c13a62_6d1b07b2",
+        "filename": "p2p/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "Make this a separate *binary*, not just a separate .cc file.\nUnittests are unittests.",
+      "fixSuggestions": [
+        {
+          "fixId": "1aa8dfaf_bec396b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/BUILD.gn",
+              "range": {
+                "startLine": 929,
+                "startChar": 0,
+                "endLine": 929,
+                "endChar": 0
+              },
+              "replacement": "\nif (rtc_include_tests) {\n  rtc_executable(\"dtls_ice_integration_bench\") {\n    testonly \u003d true\n    sources \u003d [\n      \"dtls/dtls_ice_integration_bench.cc\",\n      \"dtls/dtls_ice_integration_fixture.h\",\n    ]\n    deps \u003d [\n      \":async_stun_tcp_socket\",\n      \":basic_ice_controller\",\n      \":basic_packet_socket_factory\",\n      \":basic_port_allocator\",\n      \":connection\",\n      \":dtls_transport\",\n      \":dtls_transport_internal\",\n      \":fake_ice_transport\",\n      \":fake_port_allocator\",\n      \":ice_credentials_iterator\",\n      \":ice_transport_internal\",\n      \":p2p_constants\",\n      \":p2p_server_utils\",\n      \":p2p_test_utils\",\n      \":p2p_transport_channel\",\n      \":port\",\n      \":port_allocator\",\n      \":port_interface\",\n      \":relay_port_factory_interface\",\n      \":stun_port\",\n      \":stun_request\",\n      \":tcp_port\",\n      \":transport_description\",\n      \":transport_description_factory\",\n      \":turn_port\",\n      \"../api:array_view\",\n      \"../api:async_dns_resolver\",\n      \"../api:candidate\",\n      \"../api:create_network_emulation_manager\",\n      \"../api:dtls_transport_interface\",\n      \"../api:field_trials\",\n      \"../api:ice_transport_interface\",\n      \"../api:local_network_access_permission\",\n      \"../api:make_ref_counted\",\n      \"../api:mock_async_dns_resolver\",\n      \"../api:mock_local_network_access_permission\",\n      \"../api:mock_packet_socket_factory\",\n      \"../api:network_emulation_manager_api\",\n      \"../api:packet_socket_factory\",\n      \"../api:rtc_error\",\n      \"../api:scoped_refptr\",\n      \"../api:sequence_checker\",\n      \"../api:simulated_network_api\",\n      \"../api/crypto:options\",\n      \"../api/environment\",\n      \"../api/environment:environment_factory\",\n      \"../api/task_queue\",\n      \"../api/task_queue:pending_task_safety_flag\",\n      \"../api/transport:ecn_marking\",\n      \"../api/transport:enums\",\n      \"../api/transport:stun_types\",\n      \"../api/units:time_delta\",\n      \"../api/units:timestamp\",\n      \"../rtc_base:async_packet_socket\",\n      \"../rtc_base:async_tcp_socket\",\n      \"../rtc_base:async_udp_socket\",\n      \"../rtc_base:buffer\",\n      \"../rtc_base:byte_buffer\",\n      \"../rtc_base:byte_order\",\n      \"../rtc_base:checks\",\n      \"../rtc_base:copy_on_write_buffer\",\n      \"../rtc_base:crypto_random\",\n      \"../rtc_base:dscp\",\n      \"../rtc_base:gunit_helpers\",\n      \"../rtc_base:ip_address\",\n      \"../rtc_base:logging\",\n      \"../rtc_base:mdns_responder_interface\",\n      \"../rtc_base:net_helper\",\n      \"../rtc_base:net_helpers\",\n      \"../rtc_base:net_test_helpers\",\n      \"../rtc_base:network\",\n      \"../rtc_base:network_constants\",\n      \"../rtc_base:network_route\",\n      \"../rtc_base:random\",\n      \"../rtc_base:rtc_base_tests_utils\",\n      \"../rtc_base:rtc_event\",\n      \"../rtc_base:socket\",\n      \"../rtc_base:socket_address\",\n      \"../rtc_base:socket_factory\",\n      \"../rtc_base:socket_server\",\n      \"../rtc_base:ssl\",\n      \"../rtc_base:ssl_adapter\",\n      \"../rtc_base:stream\",\n      \"../rtc_base:testclient\",\n      \"../rtc_base:threading\",\n      \"../rtc_base:timeutils\",\n      \"../rtc_base/network:received_packet\",\n      \"../rtc_base/network:sent_packet\",\n      \"../system_wrappers:metrics\",\n      \"../test:create_test_environment\",\n      \"../test:create_test_field_trials\",\n      \"../test:test_support\",\n      \"../test:wait_until\",\n      \"//third_party/abseil-cpp/absl/algorithm:container\",\n      \"//third_party/abseil-cpp/absl/container:flat_hash_set\",\n      \"//third_party/abseil-cpp/absl/flags:flag\",\n      \"//third_party/abseil-cpp/absl/functional:any_invocable\",\n      \"//third_party/abseil-cpp/absl/memory\",\n      \"//third_party/abseil-cpp/absl/strings\",\n      \"//third_party/abseil-cpp/absl/strings:str_format\",\n      \"//third_party/abseil-cpp/absl/strings:string_view\",\n    ]\n  }\n}\n"
+            },
+            {
+              "path": "p2p/BUILD.gn",
+              "range": {
+                "startLine": 1118,
+                "startChar": 0,
+                "endLine": 1119,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a243aac7_d808d0e2",
+        "filename": "p2p/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "This bundles the benchmark and the test (which will take 7 minutes!) into rtc_p2p_unittests, which people like me run every single time *before* checkin.",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8d11ab_4048edc9",
+        "filename": "p2p/base/connection.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "as a matter of style, I\u0027d prefer for a function this long to be implemented in the .cc file.",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c26d77e_4db01b39",
+        "filename": "p2p/dtls/dtls_ice_integration_bench.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "The (few) other benchmarks I could find in the repo are all \"benchmark.cc\". Follow that tradition, so that nobody thinks it\u0027s a workbench?",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f67ea2_81830f84",
+        "filename": "p2p/dtls/dtls_ice_integration_bench.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "Should you have a handler for --help to give an usage message?\n(A year from now, nobody will remember what this was for :-)",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563d1497_1b8b812a",
+        "filename": "p2p/dtls/dtls_ice_integration_fixture.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t conform to the namespace naming conventions. Are you sure this is better off as a namespace and not a class?",
+      "fixSuggestions": [
+        {
+          "fixId": "514eed93_9b2b49d7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integration_fixture.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "namespace dtls_ice_integration_fixture {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integration_fixture.h",
+              "range": {
+                "startLine": 516,
+                "startChar": 0,
+                "endLine": 517,
+                "endChar": 0
+              },
+              "replacement": "}  // namespace dtls_ice_integration_fixture\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2fcf31_6b4a6d05",
+        "filename": "p2p/dtls/dtls_ice_integration_fixture.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "The fact that AdvanceTime() is the only function that requires a network_emulation_manager_ is going to be confusing to some. Should you be referring to a default clock object for the non-network-emulation case, rather than putting if statements in all clock accessing functions?",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92aaaac_93648057",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "I *still* don\u0027t like the use of ABSL_FLAG in unittest binaries. At the moment, rtc_pc_unittests has 19 command line flags, and none of them come from tests.",
+      "fixSuggestions": [
+        {
+          "fixId": "31e6af8c_2cc8ce75",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 241,
+                "endChar": 0
+              },
+              "replacement": "  const int seed \u003d 7788;\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "  const int kRunTimeMinutes \u003d 7;\n  auto end \u003d now + TimeDelta::Minutes(kRunTimeMinutes);\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 269,
+                "endChar": 0
+              },
+              "replacement": "  const bool kSendData \u003d false;\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 286,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "    if (kSendData) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee9b4f2_62fe9106",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "Add a comment in here saying that the duration is given in simulated time. Otherwise people are going to get scared reading this!",
+      "fixSuggestions": [
+        {
+          "fixId": "68c2854d_50daeaeb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "ABSL_FLAG(int32_t, long_running_run_time_minutes, 7,\n          \"The duration of the test in simulated time.\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8e910c_69521772",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "This test runs in synthetic time. But it still takes up to 200 ms to run, so all the 79 variants take around 10 seconds to run. Is this reasonable?",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bdb9eb_8f32a3ef",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:35:04Z",
+      "side": 1,
+      "message": "Not exercised by tests ... make it a parameter? Want to see it run once...",
+      "revId": "8e97c9c30e494508df2ebc48d23f4e9261fcbb6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
