@@ -124,6 +124,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19741105_f47e83e8",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:08:02Z",
+      "side": 1,
+      "message": "Found it. Agreed. And this needs changing.\n\nShould be easy to see what needs doing when doing the Unified/PlanB split.",
+      "parentUuid": "ad4c853c_1da18bd2",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650ae523_a0df080b",
@@ -194,6 +212,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7960f84_904ef18e",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:08:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "843a42c3_8b8004d0",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f132472_01f1774e",
@@ -243,6 +279,24 @@
       "side": 1,
       "message": "The point of the comment is, if we were to check `stopped_` first:\n```\nif (stopped_) {\n  return INVALID_STATE;\n}\nif (is_transceiver_stopped_) {\n  return INVALID_STATE;\n}\n```\n\nWhen would we hit the second return statement?\n\nIn the case of a stopped transceiver, the sender will always be stopped too, so the error text is also correct for the `if (stopped_)` case and arguably more consistent.",
       "parentUuid": "1f132472_01f1774e",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a28545_fe892dcf",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T13:08:02Z",
+      "side": 1,
+      "message": "On more codesearch, I see that this is the only place we check for is_transceiver_stopped_, so it seems right that we don\u0027t need it.\nRephrase as TODO, or just kill it?",
+      "parentUuid": "1a6ecaca_c0c61e50",
       "revId": "891111215f763eb050b6ea38753be6698babf9ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
