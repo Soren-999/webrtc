@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814bca22_224c81dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-12-15T13:38:32Z",
+      "side": 1,
+      "message": "Thanks for the patch! It looks good in general, but I have one nit and one request for updated comments.",
+      "revId": "684e154233d68d24656b3f44af8d5f4f15f01c7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8dd5d5_657449ae",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-12-15T13:38:32Z",
+      "side": 1,
+      "message": "```suggestion\n    --it;\n```",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 8
+      },
+      "revId": "684e154233d68d24656b3f44af8d5f4f15f01c7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944e10b0_bf96c2f7",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2025-12-15T13:38:32Z",
+      "side": 1,
+      "message": "This comment refers to code behavior that is removed with this patch. The result for a future reader of the code is a reference to an \"old loop\" which cannot easily be understood. I recommend rewriting the comment.",
+      "range": {
+        "startLine": 668,
+        "startChar": 5,
+        "endLine": 668,
+        "endChar": 67
+      },
+      "revId": "684e154233d68d24656b3f44af8d5f4f15f01c7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
