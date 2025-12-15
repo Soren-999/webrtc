@@ -557,6 +557,7 @@ rtc_library("desktop_capture") {
       "linux/wayland/egl_dmabuf.h",
       "linux/wayland/mouse_cursor_monitor_pipewire.cc",
       "linux/wayland/mouse_cursor_monitor_pipewire.h",
+      "linux/wayland/pipewire_compat.h",
       "linux/wayland/portal_request_response.h",
       "linux/wayland/restore_token_manager.cc",
       "linux/wayland/restore_token_manager.h",
@@ -578,6 +579,7 @@ rtc_library("desktop_capture") {
     public_configs += [ "../portal:pipewire_config" ]
 
     deps += [
+      "../../rtc_base:base64",
       "../../rtc_base:sanitizer",
       "../portal",
     ]

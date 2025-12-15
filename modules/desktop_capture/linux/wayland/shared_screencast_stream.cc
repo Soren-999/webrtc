@@ -20,7 +20,6 @@
 #include <spa/param/format.h>
 #include <spa/param/param.h>
 #include <spa/param/video/format-utils.h>
-#include <spa/param/video/raw.h>
 #include <spa/pod/builder.h>
 #include <spa/pod/iter.h>
 #include <spa/pod/vararg.h>
@@ -29,6 +28,7 @@
 #include <spa/utils/hook.h>
 #include <spa/utils/type.h>
 #include <sys/mman.h>
+#include <sys/sysmacros.h>
 #include <sys/types.h>
 
 #include <algorithm>
@@ -47,6 +47,7 @@
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/desktop_region.h"
 #include "modules/desktop_capture/linux/wayland/egl_dmabuf.h"
+#include "modules/desktop_capture/linux/wayland/pipewire_compat.h"
 #include "modules/desktop_capture/linux/wayland/screencast_stream_utils.h"
 #include "modules/desktop_capture/mouse_cursor.h"
 #include "modules/desktop_capture/screen_capture_frame_queue.h"
@@ -77,7 +78,10 @@ constexpr PipeWireVersion kDmaBufModifierMinVersion = {.major = 0,
 constexpr PipeWireVersion kDropSingleModifierMinVersion = {.major = 0,
                                                            .minor = 3,
                                                            .micro = 40};
-
+// FIXME: change to 1.6.0 once released
+constexpr PipeWireVersion kDRMDeviceNegotiation = {.major = 1,
+                                                   .minor = 5,
+                                                   .micro = 0};
 class SharedScreenCastStreamPrivate {
  public:
   SharedScreenCastStreamPrivate();
@@ -160,6 +164,16 @@ class SharedScreenCastStreamPrivate {
   // to embed cursor into the captured frames.
   bool is_cursor_embedded_ = false;
 
+  // Used for semi-delayed format negotiation. In case of device negotiation
+  // is supported, we use this variable to track whether we still need to
+  // send full stream parameters to complete format negotiation.
+  bool needs_format_negotiation_ = true;
+  // This is set to true in case PW_CAPABILITY_DEVICE_ID_NEGOTIATION is sent
+  // by the producer
+  bool device_negotiation_supported_ = false;
+  // List of negotiatiated devices identified by their device ids
+  std::vector<dev_t> negotiated_device_ids_;
+
   // event handlers
   pw_core_events pw_core_events_ = {};
   pw_stream_events pw_stream_events_ = {};
@@ -185,9 +199,12 @@ class SharedScreenCastStreamPrivate {
                           const char* message);
   static void OnCoreDone(void* user_data, uint32_t id, int seq);
   static void OnCoreInfo(void* user_data, const pw_core_info* info);
+  void OnNegotiateFormat();
+  void OnStreamFormatChanged(const struct spa_pod* format);
+  void OnStreamPeerCapabilityChanged(const struct spa_pod* param);
   static void OnStreamParamChanged(void* data,
                                    uint32_t id,
-                                   const struct spa_pod* format);
+                                   const struct spa_pod* param);
   static void OnStreamStateChanged(void* data,
                                    pw_stream_state old_state,
                                    pw_stream_state state,
@@ -267,22 +284,12 @@ void SharedScreenCastStreamPrivate::OnStreamStateChanged(
   }
 }
 
-// static
-void SharedScreenCastStreamPrivate::OnStreamParamChanged(
-    void* data,
-    uint32_t id,
+RTC_NO_SANITIZE("cfi-icall")
+void SharedScreenCastStreamPrivate::OnStreamFormatChanged(
     const struct spa_pod* format) {
-  SharedScreenCastStreamPrivate* that =
-      static_cast<SharedScreenCastStreamPrivate*>(data);
-  RTC_DCHECK(that);
-
   uint32_t media_subtype;
   uint32_t media_type;
   int result;
-
-  if (!format || id != SPA_PARAM_Format) {
-    return;
-  }
 
   result = spa_format_parse(format, &media_type, &media_subtype);
   if (result < 0) {
@@ -294,13 +301,29 @@ void SharedScreenCastStreamPrivate::OnStreamParamChanged(
     return;
   }
 
-  that->spa_video_format_ = {};
-  spa_format_video_raw_parse(format, &that->spa_video_format_);
+  spa_video_format_ = {};
+  spa_format_video_raw_parse(format, &spa_video_format_);
 
-  if (that->observer_ && that->spa_video_format_.max_framerate.denom) {
-    that->observer_->OnFrameRateChanged(
-        that->spa_video_format_.max_framerate.num /
-        that->spa_video_format_.max_framerate.denom);
+  if (observer_ && spa_video_format_.max_framerate.denom) {
+    observer_->OnFrameRateChanged(spa_video_format_.max_framerate.num /
+                                  spa_video_format_.max_framerate.denom);
+  }
+
+  if (device_negotiation_supported_) {
+    dev_t device_id = FindDeviceIdFromFormat(format);
+    if (device_id != DEVICE_ID_INVALID) {
+      const auto& devices = egl_dmabuf_->GetDevices();
+      auto it = devices.find(device_id);
+      if (it != devices.end()) {
+        RTC_LOG(LS_INFO) << "Negotiated device ID " << major(device_id) << ":"
+                         << minor(device_id);
+        egl_dmabuf_->SetPreferredRenderDevice(device_id);
+      } else {
+        RTC_LOG(LS_WARNING)
+            << "Negotiated device ID " << major(device_id) << ":"
+            << minor(device_id) << " not found in enumerated devices";
+      }
+    }
   }
 
   // When SPA_FORMAT_VIDEO_modifier is present we can use DMA-BUFs as
@@ -308,25 +331,25 @@ void SharedScreenCastStreamPrivate::OnStreamParamChanged(
   // See https://github.com/PipeWire/pipewire/blob/master/doc/dma-buf.dox
   const bool has_modifier =
       spa_pod_find_prop(format, nullptr, SPA_FORMAT_VIDEO_modifier) != nullptr;
-  that->modifier_ =
-      has_modifier ? that->spa_video_format_.modifier : DRM_FORMAT_MOD_INVALID;
-  that->stream_size_ = DesktopSize(that->spa_video_format_.size.width,
-                                   that->spa_video_format_.size.height);
+  modifier_ =
+      has_modifier ? spa_video_format_.modifier : DRM_FORMAT_MOD_INVALID;
+  stream_size_ =
+      DesktopSize(spa_video_format_.size.width, spa_video_format_.size.height);
 
   if (RTC_LOG_CHECK_LEVEL(LS_INFO)) {
     StringBuilder sb;
     sb << "PipeWire stream format changed:\n";
-    sb << "    Format: " << that->spa_video_format_.format << " ("
+    sb << "    Format: " << spa_video_format_.format << " ("
        << spa_debug_type_find_name(spa_type_video_format,
-                                   that->spa_video_format_.format)
+                                   spa_video_format_.format)
        << ")\n";
     if (has_modifier) {
-      sb << "    Modifier: " << that->modifier_ << "\n";
+      sb << "    Modifier: " << modifier_ << "\n";
     }
-    sb << "    Size: " << that->spa_video_format_.size.width << " x "
-       << that->spa_video_format_.size.height << "\n";
-    sb << "    Framerate: " << that->spa_video_format_.framerate.num << "/"
-       << that->spa_video_format_.framerate.denom;
+    sb << "    Size: " << spa_video_format_.size.width << " x "
+       << spa_video_format_.size.height << "\n";
+    sb << "    Framerate: " << spa_video_format_.framerate.num << "/"
+       << spa_video_format_.framerate.denom;
     RTC_LOG(LS_INFO) << sb.str();
   }
 
@@ -362,7 +385,108 @@ void SharedScreenCastStreamPrivate::OnStreamParamChanged(
           sizeof(struct spa_meta_region) * 1,
           sizeof(struct spa_meta_region) * kVideoDamageRegionCount))));
 
-  pw_stream_update_params(that->pw_stream_, params.data(), params.size());
+  pw_stream_update_params(pw_stream_, params.data(), params.size());
+}
+
+void SharedScreenCastStreamPrivate::OnNegotiateFormat() {
+  struct spa_fraction default_frame_rate = SPA_FRACTION(frame_rate_, 1);
+  uint8_t buffer[4096] = {};
+  spa_pod_builder builder = spa_pod_builder{buffer, sizeof(buffer)};
+  std::vector<const spa_pod*> params;
+
+  if (device_negotiation_supported_) {
+    RTC_LOG(LS_INFO)
+        << "Sending format negotiation params with device negotiation";
+    const auto& devices = egl_dmabuf_->GetDevices();
+    for (dev_t device_id : negotiated_device_ids_) {
+      auto it = devices.find(device_id);
+      if (it != devices.end()) {
+        RTC_LOG(LS_INFO) << "Building format for negotiated device ID "
+                         << major(device_id) << ":" << minor(device_id);
+        BuildFullFormat(&builder, it->second.get(), nullptr,
+                        &default_frame_rate, true, params);
+      } else {
+        RTC_LOG(LS_WARNING)
+            << "Negotiated device ID " << major(device_id) << ":"
+            << minor(device_id) << " not found in enumerated devices";
+      }
+    }
+  } else {
+    RTC_LOG(LS_INFO)
+        << "Sending format negotiation params without device negotiation";
+    BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(), nullptr,
+                    &default_frame_rate, false, params);
+  }
+
+  pw_stream_update_params(pw_stream_, params.data(), params.size());
+  pw_stream_set_active(pw_stream_, true);
+}
+
+RTC_NO_SANITIZE("cfi-icall")
+void SharedScreenCastStreamPrivate::OnStreamPeerCapabilityChanged(
+    const struct spa_pod* param) {
+  struct spa_peer_param_info peer_info;
+  void* state = nullptr;
+
+  while (spa_peer_param_parse(param, &peer_info, sizeof(peer_info), &state) ==
+         1) {
+    struct spa_param_dict_info dict_info;
+    struct spa_dict dict = {};
+
+    if (spa_param_dict_parse(peer_info.param, &dict_info, sizeof(dict_info)) <=
+        0) {
+      continue;
+    }
+
+    if (spa_param_dict_info_parse(&dict_info, sizeof(dict_info), &dict,
+                                  nullptr) < 0) {
+      continue;
+    }
+
+    std::vector<struct spa_dict_item> items(dict.n_items);
+    if (spa_param_dict_info_parse(&dict_info, sizeof(dict_info), &dict,
+                                  items.data()) < 0) {
+      continue;
+    }
+
+    for (uint32_t i = 0; i < dict.n_items; i++) {
+      if (std::string(items[i].key) == PW_CAPABILITY_DEVICE_ID_NEGOTIATION &&
+          std::string(items[i].value) == "true") {
+        RTC_LOG(LS_INFO) << "Stream peer supports device ID negotiation";
+        device_negotiation_supported_ = true;
+      } else if (std::string(items[i].key) == PW_CAPABILITY_DEVICE_IDS) {
+        ParseDeviceIdsFromJson(items[i].value, negotiated_device_ids_);
+      }
+    }
+  }
+
+  if (needs_format_negotiation_) {
+    needs_format_negotiation_ = false;
+    OnNegotiateFormat();
+  }
+}
+
+// static
+void SharedScreenCastStreamPrivate::OnStreamParamChanged(
+    void* data,
+    uint32_t id,
+    const struct spa_pod* param) {
+  SharedScreenCastStreamPrivate* that =
+      static_cast<SharedScreenCastStreamPrivate*>(data);
+  RTC_DCHECK(that);
+
+  if (!param) {
+    return;
+  }
+
+  switch (id) {
+    case SPA_PARAM_PeerCapability:
+      that->OnStreamPeerCapabilityChanged(param);
+      break;
+    case SPA_PARAM_Format:
+      that->OnStreamFormatChanged(param);
+      break;
+  }
 }
 
 // static
@@ -424,7 +548,7 @@ void SharedScreenCastStreamPrivate::OnRenegotiateFormat(void* data, uint64_t) {
     struct spa_fraction frame_rate = SPA_FRACTION(that->frame_rate_, 1);
     BuildFullFormat(&builder, that->egl_dmabuf_->GetRenderDevice(),
                     that->width_ && that->height_ ? &resolution : nullptr,
-                    &frame_rate, params);
+                    &frame_rate, that->device_negotiation_supported_, params);
 
     pw_stream_update_params(that->pw_stream_, params.data(), params.size());
   }
@@ -529,6 +653,9 @@ bool SharedScreenCastStreamPrivate::StartScreenCastStream(
     const bool has_dmabuf_support =
         egl_dmabuf_ && pw_client_version_ >= kDmaBufModifierMinVersion &&
         pw_server_version_ >= kDmaBufModifierMinVersion;
+    const bool has_drm_device_negotiation_support =
+        egl_dmabuf_ && pw_client_version_ >= kDRMDeviceNegotiation &&
+        pw_server_version_ >= kDRMDeviceNegotiation;
 
     struct spa_fraction default_frame_rate = SPA_FRACTION(frame_rate_, 1);
     struct spa_rectangle resolution;
@@ -542,22 +669,35 @@ bool SharedScreenCastStreamPrivate::StartScreenCastStream(
     spa_pod_builder builder =
         spa_pod_builder{.data = buffer, .size = sizeof(buffer)};
 
+    RTC_LOG(LS_INFO) << "DRM device negotiation "
+                     << (has_drm_device_negotiation_support ? "supported"
+                                                            : "not supported");
     RTC_LOG(LS_INFO) << "DMABufs are "
                      << (has_dmabuf_support ? "supported" : "not supported");
 
     std::vector<const spa_pod*> params;
-    if (has_dmabuf_support) {
-      BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(),
-                      set_resolution ? &resolution : nullptr,
-                      &default_frame_rate, params);
+    if (!has_drm_device_negotiation_support) {
+      RTC_LOG(LS_INFO) << "Initiating PipeWire stream with full video format";
+      BuildFullFormat(
+          &builder,
+          has_dmabuf_support ? egl_dmabuf_->GetRenderDevice() : nullptr,
+          set_resolution ? &resolution : nullptr, &default_frame_rate, false,
+          params);
+      needs_format_negotiation_ = false;
     } else {
+      RTC_LOG(LS_INFO) << "Initiating PipeWire stream with base video format";
       BuildBaseFormat(&builder, set_resolution ? &resolution : nullptr,
                       &default_frame_rate, params);
     }
 
+    enum pw_stream_flags stream_flags = PW_STREAM_FLAG_AUTOCONNECT;
+    if (has_drm_device_negotiation_support) {
+      stream_flags = static_cast<pw_stream_flags>(PW_STREAM_FLAG_AUTOCONNECT |
+                                                  PW_STREAM_FLAG_INACTIVE);
+    }
+
     if (pw_stream_connect(pw_stream_, PW_DIRECTION_INPUT, pw_stream_node_id_,
-                          PW_STREAM_FLAG_AUTOCONNECT, params.data(),
-                          params.size()) != 0) {
+                          stream_flags, params.data(), params.size()) != 0) {
       RTC_LOG(LS_ERROR) << "Could not connect receiving stream";
       return false;
     }
