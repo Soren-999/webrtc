@@ -38,10 +38,12 @@
 #include "call/call_config.h"
 #include "call/flexfec_receive_stream.h"
 #include "call/video_send_stream.h"
+#include "logging/rtc_event_log/mock/mock_rtc_event_log.h"
 #include "modules/audio_device/include/mock_audio_device.h"
 #include "modules/audio_processing/include/mock_audio_processing.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "test/create_test_environment.h"
 #include "test/fake_encoder.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -75,14 +77,18 @@ struct CallHelper {
     audio_state_config.audio_device_module =
         make_ref_counted<MockAudioDeviceModule>();
     CallConfig config(CreateEnvironment());
+    config.env = CreateTestEnvironment({.event_log = &log_});
     config.audio_state = AudioState::Create(audio_state_config);
     call_ = Call::Create(std::move(config));
   }
 
   Call* operator->() { return call_.get(); }
 
+  MockRtcEventLog& log() { return log_; }
+
  private:
   RunLoop loop_;
+  MockRtcEventLog log_;
   std::unique_ptr<Call> call_;
 };
 
@@ -271,7 +277,8 @@ TEST(CallTest,
 
   RtpPacketReceived packet;
   packet.set_arrival_time(Timestamp::Millis(1));
-  EXPECT_CALL(un_demuxable_packet_handler, Call);
+  EXPECT_CALL(un_demuxable_packet_handler, Call).Times(1);
+  EXPECT_CALL(call.log(), LogProxy(_)).Times(1);
   call->Receiver()->DeliverRtpPacket(
       MediaType::AUDIO, packet, un_demuxable_packet_handler.AsStdFunction());
 }
@@ -284,7 +291,8 @@ TEST(CallTest,
 
   RtpPacketReceived packet;
   packet.set_arrival_time(Timestamp::Millis(1));
-  EXPECT_CALL(un_demuxable_packet_handler, Call);
+  EXPECT_CALL(un_demuxable_packet_handler, Call).Times(1);
+  EXPECT_CALL(call.log(), LogProxy(_)).Times(1);
   call->Receiver()->DeliverRtpPacket(
       MediaType::VIDEO, packet, un_demuxable_packet_handler.AsStdFunction());
 }
@@ -298,6 +306,7 @@ TEST(CallTest,
   RtpPacketReceived packet;
   packet.set_arrival_time(Timestamp::Millis(1));
   EXPECT_CALL(un_demuxable_packet_handler, Call).Times(0);
+  EXPECT_CALL(call.log(), LogProxy(_)).Times(1);
   call->Receiver()->DeliverRtpPacket(
       MediaType::ANY, packet, un_demuxable_packet_handler.AsStdFunction());
 }

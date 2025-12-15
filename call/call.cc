@@ -1400,8 +1400,15 @@ void Call::DeliverRtpPacket(
 
   NotifyBweOfReceivedPacket(packet, media_type);
 
-  env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
+  bool packet_logged = false;
+  auto log_packet_to_event_log = [this, &packet_logged, &packet]() {
+    RTC_DCHECK(!packet_logged) << "Packet should not be logged multiple times";
+    env_.event_log().Log(std::make_unique<RtcEventRtpPacketIncoming>(packet));
+    packet_logged = true;
+  };
+
   if (media_type != MediaType::AUDIO && media_type != MediaType::VIDEO) {
+    log_packet_to_event_log();
     return;
   }
 
@@ -1420,10 +1427,15 @@ void Call::DeliverRtpPacket(
     // Note that we dont want to call NotifyBweOfReceivedPacket twice per
     // packet.
     if (!undemuxable_packet_handler(packet)) {
+      RTC_LOG(LS_INFO)
+          << "Failed to create undemuxable packet handler for ssrc="
+          << packet.Ssrc();
+      log_packet_to_event_log();
       return;
     }
     if (!receiver_controller.OnRtpPacket(packet)) {
-      RTC_LOG(LS_INFO) << "Failed to demux packet " << packet.Ssrc();
+      RTC_LOG(LS_INFO) << "Failed to demux packet for ssrc=" << packet.Ssrc();
+      log_packet_to_event_log();
       return;
     }
   }
