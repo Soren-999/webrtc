@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1e03f0_45624c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T07:21:28Z",
+      "side": 1,
+      "message": "Makes sense. The CL looks like we should pick some more obvious fruit before submitting, I think.",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32614ae_0090c532",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T07:21:28Z",
+      "side": 1,
+      "message": "This block seems to be repeated 5 times, and the first one one is already in a helper function.\n\nGiven that the purpose of this test is not to test sender teardown sequence, I wonder if this should be encapsulated in a CreateMockSender() function and that we should use ON_CALL (which has no particular count expectation) rather than EXPECT_CALL?",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650ae523_a0df080b",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T07:21:28Z",
+      "side": 1,
+      "message": "Formulate as TODO?",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236d839f_0fe41929",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T07:21:28Z",
+      "side": 1,
+      "message": "Hmmm... SetMediaChannel is called from PushNewMediaChannel (hops to worker thread) and GetDeleteChannelWorkerTask (runs on signaling thread). is it feasible to make these two call sites carry along the ssrc value, completing the dissociation?",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f132472_01f1774e",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T07:21:28Z",
+      "side": 1,
+      "message": "They\u0027re not updated in tandem. The transceiver tells the sender it\u0027s stopped, but it appears that this isn\u0027t what triggers the sender stopping - this is done in RemoveSender and StopSendingAndReceiving.\n\nSo you can have a stopped sender without a stopped transceiver, but not the other way round .... I think. So DCHECK seems right, but comment may be misleading.\n\nJust for fun, RemoveSender is a Plan B concept :-(",
+      "fixSuggestions": [
+        {
+          "fixId": "1395c074_732a56db",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 363,
+                "startChar": 0,
+                "endLine": 364,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc8c11d_67fc357f",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-15T07:21:28Z",
+      "side": 1,
+      "message": "Should there be a TODO: Make RTC_GUARDED_BY(signaling_thread_) once remaining access from worker thread is gone?",
+      "fixSuggestions": [
+        {
+          "fixId": "7d3e4475_fb40f37d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.h",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 268,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(bugs.webrtc.org/14972): Make RTC_GUARDED_BY(signaling_thread_) once\n  // remaining access from worker thread is gone.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
