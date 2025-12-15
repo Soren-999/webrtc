@@ -21,9 +21,12 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 #include "modules/desktop_capture/desktop_geometry.h"
+#include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
 
@@ -61,6 +64,8 @@ class EglDrmDevice {
                        uint8_t* data);
   std::vector<uint64_t> QueryDmaBufModifiers(uint32_t format);
 
+  void MarkModifierFailed(uint32_t format, uint64_t modifier);
+
  private:
   EGLStruct egl_;
   bool initialized_ = false;
@@ -80,6 +85,11 @@ class EglDrmDevice {
 
   GLuint fbo_ = 0;
   GLuint texture_ = 0;
+
+  // Map of format -> failed modifiers that didn't work during import
+  Mutex failed_modifiers_lock_;
+  std::map<uint32_t, std::unordered_set<uint64_t>> failed_modifiers_
+      RTC_GUARDED_BY(failed_modifiers_lock_);
 };
 
 class EglDmaBuf {
