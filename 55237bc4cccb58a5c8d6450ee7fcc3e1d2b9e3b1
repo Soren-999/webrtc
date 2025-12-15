@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc9ce18_726bd5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-15T14:04:02Z",
+      "side": 1,
+      "message": "+perkj@ as `api/` owner. I\u0027m struggling to find a good way to expose frame_instrumentation_generator without causing a dependency loop. This CL compiles fine and keeps backwards compatibility, but I\u0027m including the same header in two targets which isn\u0027t too pretty. Suggestions welcome...",
+      "revId": "55237bc4cccb58a5c8d6450ee7fcc3e1d2b9e3b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
