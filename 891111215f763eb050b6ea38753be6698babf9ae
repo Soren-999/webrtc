@@ -142,6 +142,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ead33a_9e9fbd1f",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T17:01:46Z",
+      "side": 1,
+      "message": "Thanks - yeah, to start with the ctor that the fake pc class uses for the transceiver, sets `unified_plan_(false)`. That\u0027s then why the AddSender/AddReceiver calls don\u0027t crash on a dcheck 😊\nIt\u0027s not a huge problem due to what needs to be tested but would be nice to fix as a follow-up to this set of changes.",
+      "parentUuid": "19741105_f47e83e8",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650ae523_a0df080b",
@@ -297,6 +315,24 @@
       "side": 1,
       "message": "On more codesearch, I see that this is the only place we check for is_transceiver_stopped_, so it seems right that we don\u0027t need it.\nRephrase as TODO, or just kill it?",
       "parentUuid": "1a6ecaca_c0c61e50",
+      "revId": "891111215f763eb050b6ea38753be6698babf9ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae2bec5_c3f8b29c",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-15T17:01:46Z",
+      "side": 1,
+      "message": "I\u0027ll do a small follow-up CL that does that. In case we need to revert, it\u0027ll be simple.",
+      "parentUuid": "16a28545_fe892dcf",
       "revId": "891111215f763eb050b6ea38753be6698babf9ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
