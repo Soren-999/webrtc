@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67429dab_785a5759",
+        "filename": "modules/audio_processing/capture_mixer/remixing_logic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 19929
+      },
+      "writtenOn": "2025-12-15T11:31:28Z",
+      "side": 1,
+      "message": "This should not be needed as this is already checked above.",
+      "fixSuggestions": [
+        {
+          "fixId": "11193fe1_11cc273c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/capture_mixer/remixing_logic.cc",
+              "range": {
+                "startLine": 117,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "355ba24bcc0195d49a284a6ea7ca05d0535d1dab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a037fa2_b8c1f490",
+        "filename": "modules/audio_processing/capture_mixer/remixing_logic.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 19929
+      },
+      "writtenOn": "2025-12-15T11:31:28Z",
+      "side": 1,
+      "message": "Misspelling",
+      "fixSuggestions": [
+        {
+          "fixId": "e3dfad07_ec420921",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/capture_mixer/remixing_logic.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  // Selects the stereo mixing variant based on the provided channel at\n"
+            }
+          ]
+        }
+      ],
+      "revId": "355ba24bcc0195d49a284a6ea7ca05d0535d1dab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d74506_9c8ea38b",
+        "filename": "modules/audio_processing/capture_mixer/remixing_logic_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 19929
+      },
+      "writtenOn": "2025-12-15T11:31:28Z",
+      "side": 1,
+      "message": "Maybe group this test with the other tests in the beginning of the file?",
+      "fixSuggestions": [
+        {
+          "fixId": "67dc9e36_c2dec00e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/capture_mixer/remixing_logic_unittest.cc",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "\nTEST(RemixingLogicTest, BalancedActiveNotSaturated) {\n  RemixingLogic logic;\n  std::array\u003cfloat, 2\u003e average_energies \u003d {1.0f, 1.0f};\n  std::array\u003cint, 2\u003e num_frames_since_activity \u003d {kActiveThreshold,\n                                                  kActiveThreshold};\n  std::array\u003cfloat, 2\u003e saturation_factors \u003d {1.0f, 1.0f};\n\n  EXPECT_EQ(\n      logic.SelectStereoChannelMixing(\n          average_energies, num_frames_since_activity, saturation_factors),\n      StereoMixingVariant::kUseBothChannels);\n}\n"
+            },
+            {
+              "path": "modules/audio_processing/capture_mixer/remixing_logic_unittest.cc",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "355ba24bcc0195d49a284a6ea7ca05d0535d1dab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
