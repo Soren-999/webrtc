@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478435c1_3f75f7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-12-15T07:53:14Z",
+      "side": 1,
+      "message": "We need `No-Try: True` to skip the issue with more config bots since they reently have gained another phase (https://webrtc-review.googlesource.com/c/src/+/431580) but that CL has not been cherry picked on 7499 (we don\u0027t cherry pick infra CLs unless needed).",
+      "revId": "66c1f6551ad63177382a2d4ab23d5343b63f1eab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
