@@ -16,6 +16,24 @@
       "message": "Looks good. I assume the end goal is to make media_channel_ const and required at construction time, so that we can delete all those checks against null again?",
       "revId": "5d718d1c095a5b0b77965542acc3c1f1aca00788",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43aadc17_4e0b6c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-16T15:42:17Z",
+      "side": 1,
+      "message": "Yes, we\u0027re getting there bit by bit. The PlanB code does affect the pace though.",
+      "parentUuid": "2d0b262e_402d1ca6",
+      "revId": "5d718d1c095a5b0b77965542acc3c1f1aca00788",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
