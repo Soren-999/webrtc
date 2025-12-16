@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0b262e_402d1ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-16T10:59:17Z",
+      "side": 1,
+      "message": "Looks good. I assume the end goal is to make media_channel_ const and required at construction time, so that we can delete all those checks against null again?",
+      "revId": "5d718d1c095a5b0b77965542acc3c1f1aca00788",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
