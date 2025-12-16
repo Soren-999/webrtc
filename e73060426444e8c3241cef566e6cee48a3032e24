@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec428f11_9862e52f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-16T12:14:46Z",
+      "side": 1,
+      "message": "I guess we\u0027ll need one more lgtm since I added \"No-try: true\" to the CL description 😐",
+      "revId": "e73060426444e8c3241cef566e6cee48a3032e24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
