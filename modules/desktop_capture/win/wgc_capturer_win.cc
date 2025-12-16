@@ -121,9 +121,9 @@ bool IsWgcSupported(CaptureType capture_type) {
     // There is a bug in the DWM (Desktop Window Manager) that prevents it from
     // providing image data if there are no displays attached. This was fixed in
     // Windows 11.
-    if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
-      return false;
-    }
+    // if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
+    //   return false;
+    // }
   }
 
   // A bug in the WGC API `CreateForMonitor` prevents capturing the entire
@@ -255,11 +255,14 @@ bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
   if (full_screen_window_detector_ &&
       full_screen_window_detector_->UseHeuristicForFindingEditor() &&
       editor_id_ == 0) {
+    RTC_LOG(LS_ERROR) << "editor_id_ " << editor_id_;
     // Use `full_screen_window_detector_` to check if the selected `id` is a
     // full screen window, in which case we would like the `selected_source_id_`
     // to store window id of the editor window.
     editor_id_ = full_screen_window_detector_->FindEditorWindow(id);
     if (editor_id_ && editor_id_ != selected_source_id_) {
+      RTC_LOG(LS_ERROR) << "editor_id_ " << editor_id_;
+
       // Setting `selected_source_id_` to `editor_id_` allows tying the capture
       // session to the editor window instead of the full screen window.
       selected_source_id_ = editor_id_;
@@ -481,10 +484,12 @@ bool WgcCapturerWin::IsSourceBeingCaptured(DesktopCapturer::SourceId id) {
 
 void WgcCapturerWin::SetUpFullScreenDetectorForTest(
     DesktopCapturer::SourceId source_id,
-    bool fullscreen_slide_show_started_after_capture_start) {
+    bool fullscreen_slide_show_started_after_capture_start,
+    bool use_heuristic_for_finding_editor) {
   if (full_screen_window_detector_) {
     full_screen_window_detector_->CreateFullScreenApplicationHandlerForTest(
-        source_id, fullscreen_slide_show_started_after_capture_start);
+        source_id, fullscreen_slide_show_started_after_capture_start,
+        use_heuristic_for_finding_editor);
   }
 }
 
