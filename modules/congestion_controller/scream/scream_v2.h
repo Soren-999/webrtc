@@ -46,8 +46,12 @@ class ScreamV2 {
     return std::min(max_target_bitrate_, target_rate_);
   }
   DataRate pacing_rate() const {
+    if (delay_based_congestion_control_.IsQueueDelayDetected()) {
+      return target_rate_;
+    }
     return target_rate_ * params_.pacing_factor.Get();
   }
+
   TimeDelta rtt() const { return delay_based_congestion_control_.rtt(); }
 
   // Max data in flight before the send window is full.
