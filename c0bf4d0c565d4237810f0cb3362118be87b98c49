@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7d89b4_b7aed12c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2025-12-16T04:59:33Z",
+      "side": 1,
+      "message": "I have ran it and I don\u0027t see any error except below which is something related to CLA.\n\n\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ python3 tools_webrtc/gn_check_autofix.py -C out/Default\nRunning: gn gen --check out/Default\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ \nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ \nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ \nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ ninja -C out/Default\nninja: Entering directory `out/Default\u0027\nninja: no work to do.\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$ git cl presubmit\nRunning presubmit commit checks on branch udp-socket-options-fix ...\n** Presubmit Messages: 1 **\n\nYou seem to be changing native API header files. Please make sure that you:\n  1. Make compatible changes that don\u0027t break existing clients. Usually\n     this is done by keeping the existing method signatures unchanged.\n  2. Mark the old stuff as deprecated (use the [[deprecated]] attribute or\n     the ABSL_DEPRECATE_AND_INLINE macro).\n  3. Create a timeline and plan for when the deprecated stuff will be\n     removed. (The amount of time we give users to change their code\n     should be informed by how much work it is for them. If they just\n     need to replace one name with another or something equally\n     simple, 1-2 weeks might be good; if they need to do serious work,\n     up to 3 months may be called for.)\n  4. Update/inform existing downstream code owners to stop using the\n     deprecated stuff. (Send announcements to\n     discuss-webrtc@googlegroups.com and webrtc-users@google.com.)\n  5. Remove the deprecated stuff, once the agreed-upon amount of time\n     has passed.\nRelated files:\n\n  api/BUILD.gn\n  rtc_base/net_helper.h\n  api/test/mock_packet_socket_factory.h\n  api/packet_socket_factory.h\n  rtc_base/ssl_adapter.h\n  rtc_base/async_udp_socket.h\n  rtc_base/openssl_adapter.h\n\n** Presubmit ERRORS: 1 **\njainudr1982@gmail.com is not in AUTHORS file. If you are a new contributor, please visit\nhttps://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/contributing.md#Legal-stuff\nand read the \"Legal stuff\" section.\nIf you are a chromite, verify that the contributor signed the CLA.\n\nPresubmit checks took 8.2s to calculate.\nThere were presubmit errors.\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/webrtc/src$",
+      "revId": "c0bf4d0c565d4237810f0cb3362118be87b98c49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
