@@ -16,6 +16,24 @@
       "message": "Thanks for the patch.\n\nI triggered the presubmit, in the meantime can you add more info about why this is needed? Is there a symbol clash you need to fix with `RTC_OBJC_TYPE_PREFIX`?",
       "revId": "9142a2bc0a42be85306c48679ed74f6bc89e88e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf1882f_8143e1c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2025-12-16T09:12:14Z",
+      "side": 1,
+      "message": "Hi thanks for the trigger. Yes, this one type is missing from the auto-prefixing which caused an issue for one of our SDK partners",
+      "parentUuid": "4ac15e6f_ff77ce56",
+      "revId": "9142a2bc0a42be85306c48679ed74f6bc89e88e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
