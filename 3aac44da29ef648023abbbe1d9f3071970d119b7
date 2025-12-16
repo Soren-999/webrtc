@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d199bec8_3a239340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-16T12:12:38Z",
+      "side": 1,
+      "message": "lgtm - feel free to use `No-try: true` for this since there\u0027s no code change.",
+      "revId": "3aac44da29ef648023abbbe1d9f3071970d119b7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
