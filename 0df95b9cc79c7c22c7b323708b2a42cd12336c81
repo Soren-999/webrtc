@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450e498d_8d79059d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2025-12-16T12:34:59Z",
+      "side": 1,
+      "message": "Before the fix, for example the test case `AdaptResolutionInStepsFirst2_3` outputs:\n```\n[ RUN      ] OnOutputFormatRequests/VideoAdapterTest.AdaptResolutionInStepsFirst2_3/0\n(video_adapter.cc:361): Setting output_format_request_: [ 1920x1080 max_pixel_count: 2073600 max_fps: unset ]\n(video_adapter.cc:286): Frame size changed: scaled 2 / out 2 / in 2 Changes: 1 Input: 1920x1080 Scale: 1/2 Output: 960x540 fps: 2147483647/-1 alignment: 1\n(video_adapter.cc:286): Frame size changed: scaled 3 / out 3 / in 3 Changes: 2 Input: 1920x1080 Scale: 1/3 Output: 640x360 fps: 2147483647/-1 alignment: 1\n```\nafter fix it includes the first down scale step\n```\n[ RUN      ] OnOutputFormatRequests/VideoAdapterTest.AdaptResolutionInStepsFirst2_3/0\n(video_adapter.cc:362): Setting output_format_request_: [ 1920x1080 max_pixel_count: 2073600 max_fps: unset ]\n(video_adapter.cc:287): Frame size changed: scaled 1 / out 1 / in 1 Changes: 1 Input: 1920x1080 Scale: 2/3 Output: 1280x720 fps: 2147483647/-1 alignment: 1\n(video_adapter.cc:287): Frame size changed: scaled 2 / out 2 / in 2 Changes: 2 Input: 1920x1080 Scale: 1/2 Output: 960x540 fps: 2147483647/-1 alignment: 1\n(video_adapter.cc:287): Frame size changed: scaled 3 / out 3 / in 3 Changes: 3 Input: 1920x1080 Scale: 1/3 Output: 640x360 fps: 2147483647/-1 alignment: 1\n```",
+      "revId": "0df95b9cc79c7c22c7b323708b2a42cd12336c81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
