@@ -16,6 +16,24 @@
       "message": "..actually, I think this will break a downstream thing. Let\u0027s not land yet.",
       "revId": "c0d9eb30eacb4b3d4980c1df9c0e0ab134ed7a47",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6298e21c_1223e215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-16T11:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bea8d8e9_84b009ff",
+      "revId": "c0d9eb30eacb4b3d4980c1df9c0e0ab134ed7a47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
