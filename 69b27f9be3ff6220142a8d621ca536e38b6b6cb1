@@ -86,6 +86,24 @@
       "parentUuid": "e3f84db3_d4d631bb",
       "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc9c8d7_d541d09c",
+        "filename": "api/packet_socket_factory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-16T12:37:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b30cc0ed_76b39a42",
+      "revId": "69b27f9be3ff6220142a8d621ca536e38b6b6cb1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
