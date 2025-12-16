@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd051b8_95199bfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-12-16T09:22:33Z",
+      "side": 1,
+      "message": "Approved but I think we also need hta@\u0027s approval.",
+      "revId": "9d4eb2cb1010460d1b72c63d3745ed2a12a0ed73",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
