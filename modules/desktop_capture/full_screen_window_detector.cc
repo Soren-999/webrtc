@@ -141,7 +141,8 @@ void FullScreenWindowDetector::SetEditorWasFoundForChosenSlideShow() {
 
 void FullScreenWindowDetector::CreateFullScreenApplicationHandlerForTest(
     DesktopCapturer::SourceId source_id,
-    bool fullscreen_slide_show_started_after_capture_start) {
+    bool fullscreen_slide_show_started_after_capture_start,
+    bool use_heuristic_for_finding_editor) {
   if (app_handler_) {
     return;
   }
@@ -149,6 +150,8 @@ void FullScreenWindowDetector::CreateFullScreenApplicationHandlerForTest(
   app_handler_ = std::make_unique<FullScreenPowerPointHandler>(source_id);
   app_handler_->SetSlideShowCreationStateForTest(
       fullscreen_slide_show_started_after_capture_start);
+  use_heuristic_for_finding_editor_ = use_heuristic_for_finding_editor;
+  app_handler_->SetHeuristicForFindingEditor(use_heuristic_for_finding_editor);
 #endif
 }
 
