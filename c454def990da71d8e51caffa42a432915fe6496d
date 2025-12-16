@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91cea77_683ba0f6",
+        "filename": "agents/prompts/knowledge_base.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-16T15:56:55Z",
+      "side": 1,
+      "message": "std::optional over sentinel values like -1?",
+      "revId": "c454def990da71d8e51caffa42a432915fe6496d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
