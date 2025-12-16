@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4c5ab4_a617b1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-16T11:56:59Z",
+      "side": 1,
+      "message": "Good. It never worked for me, and I couldn\u0027t figure out why Gemini would try it.",
+      "revId": "5ee111c6d8d8e74bd1123b3363fb221fd371ab9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
