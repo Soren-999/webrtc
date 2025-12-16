@@ -33,6 +33,24 @@
       "message": "Thanks for contributing!\nOverall looks good, but would you mind filing a bug and referencing it here?\nEven though it\u0027s a trivial change that makes it easier for us to track things.\nAlso, I suspect you will need to add yourself to the AUTHORS file as part of this.",
       "revId": "0df95b9cc79c7c22c7b323708b2a42cd12336c81",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353701de_8a20fa39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2025-12-16T13:52:35Z",
+      "side": 1,
+      "message": "I created a bug and referenced it in CL description. My organization should already be in AUTHORS.",
+      "parentUuid": "f084d0df_ddc7ec0e",
+      "revId": "0df95b9cc79c7c22c7b323708b2a42cd12336c81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
