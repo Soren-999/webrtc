@@ -49,7 +49,7 @@ TEST_P(AverageEnergyEstimatorParametrizedTest, VerifyEstimates) {
   const float dc_level = std::get<1>(GetParam());
 
   constexpr float kAmplitudeChannel0 = 200.0f;
-  constexpr float kAmplitudeChannel1 = 400.0f;
+  constexpr float kAmplitudeChannel1 = 1000.0f;
   const std::vector<float> channel0 =
       CreateAndPopulateChannel(sample_rate_hz, kAmplitudeChannel0, dc_level);
   const std::vector<float> channel1 =
@@ -58,7 +58,7 @@ TEST_P(AverageEnergyEstimatorParametrizedTest, VerifyEstimates) {
   AverageEnergyEstimator estimator;
 
   std::array<float, 2> dc_levels = {dc_level, dc_level};
-  constexpr int kNumFramesToAnalyze = 1000;
+  constexpr int kNumFramesToAnalyze = 2000;
   for (int k = 0; k < kNumFramesToAnalyze; ++k) {
     estimator.Update(channel0, channel1, dc_levels);
   }

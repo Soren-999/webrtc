@@ -24,7 +24,8 @@ constexpr size_t kNumFramesForCrossfade = 20;
 CaptureMixer::CaptureMixer(size_t num_samples_per_channel)
     : audio_content_analyzer_(num_samples_per_channel),
       channel_content_mixer_(num_samples_per_channel, kNumFramesForCrossfade),
-      mixing_variant_(StereoMixingVariant::kUseAverage) {}
+      mixing_variant_(StereoMixingVariant::kUseAverage),
+      remixing_logic_(num_samples_per_channel) {}
 
 void CaptureMixer::Mix(size_t num_output_channels,
                        ArrayView<float> channel0,

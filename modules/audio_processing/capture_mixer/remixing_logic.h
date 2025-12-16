@@ -22,7 +22,23 @@ namespace webrtc {
 // to be called for each audio frame.
 class RemixingLogic {
  public:
-  RemixingLogic() = default;
+  struct Settings {
+    Settings() {}
+    Settings(bool silent_channel_handling,
+             bool imbalanced_and_saturated_channel_handling,
+             bool largely_imbalanced_handling)
+        : silent_channel_handling(silent_channel_handling),
+          imbalanced_and_saturated_channel_handling(
+              imbalanced_and_saturated_channel_handling),
+          largely_imbalanced_handling(largely_imbalanced_handling) {}
+
+    bool silent_channel_handling = true;
+    bool imbalanced_and_saturated_channel_handling = false;
+    bool largely_imbalanced_handling = true;
+  };
+
+  explicit RemixingLogic(size_t num_samples_per_channel);
+  RemixingLogic(size_t num_samples_per_channel, const Settings& settings);
   RemixingLogic(const RemixingLogic&) = delete;
   RemixingLogic& operator=(const RemixingLogic&) = delete;
 
@@ -40,6 +56,7 @@ class RemixingLogic {
   // Checks if any channel is silent and updates the mode and mixing variant
   // accordingly. Returns true if a mode change occurred.
   bool HandleAnySilentChannels(
+      ArrayView<const float, 2> average_energies,
       ArrayView<const int, 2> num_frames_since_activity);
 
   // Checks for channels that are moderately imbalanced and have differing
@@ -62,11 +79,13 @@ class RemixingLogic {
     kSaturatedChannel,   // Channels are imbalanced and one is more saturated.
     kImbalancedChannels  // Channels have a large energy imbalance.
   };
+  const Settings settings_;
   Mode mode_ = Mode::kIdle;  // Current operational mode.
   StereoMixingVariant mixing_ =
       StereoMixingVariant::kUseAverage;  // Current mixing variant.
   int num_frames_since_mode_triggered_ =
       0;  // Counter for hysteresis, to avoid rapid mode switching.
+  size_t num_samples_per_channel_;
 };
 
 }  // namespace webrtc

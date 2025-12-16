@@ -251,81 +251,6 @@ TEST_P(CaptureMixerRemixerImpairedChannelTest, SmallChannelPowerImbalance) {
   }
 }
 
-TEST_P(CaptureMixerRemixerImpairedChannelTest,
-       MediumChannelPowerImbalanceWithSaturation) {
-  const int sample_rate_hz = std::get<0>(GetParam());
-  const int num_output_channels = std::get<1>(GetParam());
-  const int dc_level = std::get<2>(GetParam());
-  const int impaired_channel_index = std::get<3>(GetParam());
-
-  const size_t num_samples_per_channel = sample_rate_hz / 100;
-  std::vector<float> ch0(num_samples_per_channel);
-  std::vector<float> ch1(num_samples_per_channel);
-  std::vector<float> ch_original0;
-  std::vector<float> ch_original1;
-
-  CaptureMixer mixer(num_samples_per_channel);
-
-  constexpr float kLargerAmplitude = 32100.0f;
-  constexpr float kSmallerAmplitude = kLargerAmplitude / 2.5;
-  const float kAmplitude0 =
-      impaired_channel_index == 1 ? kSmallerAmplitude : kLargerAmplitude;
-  const float kAmplitude1 =
-      impaired_channel_index == 0 ? kSmallerAmplitude : kLargerAmplitude;
-  constexpr int kNumFramesToProcess = 300;
-  for (int k = 0; k < kNumFramesToProcess; ++k) {
-    PopulateChannels(kAmplitude0, kAmplitude1, dc_level, dc_level, ch0, ch1);
-    ch_original0 = ch0;
-    ch_original1 = ch1;
-    mixer.Mix(num_output_channels, ch0, ch1);
-  }
-
-  if (num_output_channels == 1) {
-    EXPECT_TRUE(ChannelContainsCorrectContent(
-        impaired_channel_index == 0 ? ch_original1 : ch_original0, ch0));
-  } else {
-    EXPECT_TRUE(IsFakeStereoWithSingleChannelContent(
-        impaired_channel_index == 0 ? ch_original1 : ch_original0, ch0, ch1));
-  }
-}
-
-TEST_P(CaptureMixerRemixerImpairedChannelTest,
-       MediumChannelPowerImbalanceWithoutSaturation) {
-  const int sample_rate_hz = std::get<0>(GetParam());
-  const int num_output_channels = std::get<1>(GetParam());
-  const int dc_level = std::get<2>(GetParam());
-  const int impaired_channel_index = std::get<3>(GetParam());
-
-  const size_t num_samples_per_channel = sample_rate_hz / 100;
-  std::vector<float> ch0(num_samples_per_channel);
-  std::vector<float> ch1(num_samples_per_channel);
-  std::vector<float> ch_original0;
-  std::vector<float> ch_original1;
-
-  CaptureMixer mixer(num_samples_per_channel);
-
-  constexpr float kLargerAmplitude = 27000.0f;
-  constexpr float kSmallerAmplitude = kLargerAmplitude / 2.5;
-  const float kAmplitude0 =
-      impaired_channel_index == 1 ? kSmallerAmplitude : kLargerAmplitude;
-  const float kAmplitude1 =
-      impaired_channel_index == 0 ? kSmallerAmplitude : kLargerAmplitude;
-  constexpr int kNumFramesToProcess = 300;
-  for (int k = 0; k < kNumFramesToProcess; ++k) {
-    PopulateChannels(kAmplitude0, kAmplitude1, dc_level, dc_level, ch0, ch1);
-    ch_original0 = ch0;
-    ch_original1 = ch1;
-    mixer.Mix(num_output_channels, ch0, ch1);
-  }
-
-  if (num_output_channels == 1) {
-    EXPECT_TRUE(ChannelContainsCorrectContent(ch_original0, ch0));
-  } else {
-    EXPECT_TRUE(
-        IsTrueStereoWithCorrectContent(ch_original0, ch_original1, ch0, ch1));
-  }
-}
-
 TEST_P(CaptureMixerRemixerImpairedChannelTest, InactiveChannel) {
   const int sample_rate_hz = std::get<0>(GetParam());
   const int num_output_channels = std::get<1>(GetParam());
@@ -340,8 +265,8 @@ TEST_P(CaptureMixerRemixerImpairedChannelTest, InactiveChannel) {
 
   CaptureMixer mixer(num_samples_per_channel);
 
-  constexpr float kLargerAmplitude = 300;
-  constexpr float kSmallerAmplitude = 97.0f;
+  constexpr float kLargerAmplitude = 500;
+  constexpr float kSmallerAmplitude = 40.0f;
   const float kAmplitude0 =
       inactive_channel_index == 1 ? kLargerAmplitude : kSmallerAmplitude;
   const float kAmplitude1 =

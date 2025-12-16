@@ -18,6 +18,8 @@
 namespace webrtc {
 namespace {
 
+constexpr int kInactivityThresholdFrames = 100;
+
 bool ChoiceOfChannelMatchesSingleChannelMixing(int channel,
                                                StereoMixingVariant mixing) {
   if (channel == 0 && mixing == StereoMixingVariant::kUseChannel0) {
@@ -31,8 +33,6 @@ bool ChoiceOfChannelMatchesSingleChannelMixing(int channel,
 
 bool EnoughContentForUpdatingMixing(
     ArrayView<const int, 2> num_frames_since_activity) {
-  constexpr int kInactivityThresholdFrames = 100;
-
   const bool channel0_inactive =
       num_frames_since_activity[0] > kInactivityThresholdFrames;
   const bool channel1_inactive =
@@ -42,10 +42,11 @@ bool EnoughContentForUpdatingMixing(
 }
 
 bool SingleSilentChannelDetected(
+    size_t num_samples_per_channel,
+    ArrayView<const float, 2> average_energies,
     ArrayView<const int, 2> num_frames_since_activity) {
   RTC_DCHECK(EnoughContentForUpdatingMixing(num_frames_since_activity));
 
-  constexpr int kInactivityThresholdFrames = 100;
   const bool channel0_inactive =
       num_frames_since_activity[0] > kInactivityThresholdFrames;
   const bool channel1_inactive =
@@ -53,14 +54,25 @@ bool SingleSilentChannelDetected(
 
   RTC_DCHECK(!(channel0_inactive && channel1_inactive));
 
-  const bool inactive_channel_detected = channel0_inactive || channel1_inactive;
+  const float absolute_energy_threshold =
+      100.0f * 100.0f * num_samples_per_channel;
+  constexpr float kRelativeEnergyThreshold = 100.0f;
 
-  return inactive_channel_detected;
+  if (channel0_inactive) {
+    return average_energies[0] < absolute_energy_threshold &&
+           average_energies[0] * kRelativeEnergyThreshold < average_energies[1];
+  }
+
+  if (channel1_inactive) {
+    return average_energies[1] < absolute_energy_threshold &&
+           average_energies[1] * kRelativeEnergyThreshold < average_energies[0];
+  }
+  return false;
 }
 
 std::optional<int> IdentifyLargelyImbalancedChannel(
     ArrayView<const float, 2> average_energies) {
-  constexpr float kEnergyRatioThreshold = 16.0f;
+  constexpr float kEnergyRatioThreshold = 50.0f;
   const float& energy0 = average_energies[0];
   const float& energy1 = average_energies[1];
   const bool large_energy_imbalance =
@@ -77,7 +89,8 @@ std::optional<int> IdentifyModerateImbalancedAndSaturatedChannel(
     ArrayView<const float, 2> average_energies,
     ArrayView<const float, 2> saturation_factors) {
   constexpr float kEnergyRatioModerateThreshold = 4.0f;
-  constexpr float kSaturationThreshold = 2.0f;
+  constexpr float kSignificantSaturationThreshold = 0.8f;
+  constexpr float kNoSaturationThreshold = 0.1f;
   const float& energy0 = average_energies[0];
   const float& energy1 = average_energies[1];
   const float& saturation0 = saturation_factors[0];
@@ -85,22 +98,32 @@ std::optional<int> IdentifyModerateImbalancedAndSaturatedChannel(
 
   // Rely on that large energy imbalances have been handled before calling the
   // function.
-  RTC_DCHECK(!IdentifyLargelyImbalancedChannel(average_energies).has_value());
+  if (IdentifyLargelyImbalancedChannel(average_energies).has_value()) {
+    return std::nullopt;
+  }
 
   // Detect if any, and in that case which, channel would be preferable from a
   // saturation perspective.
   if (energy0 > kEnergyRatioModerateThreshold * energy1 &&
-      saturation0 > kSaturationThreshold * saturation1) {
+      saturation0 > kSignificantSaturationThreshold &&
+      saturation1 < kNoSaturationThreshold) {
     return 1;
   }
   if (energy1 > kEnergyRatioModerateThreshold * energy0 &&
-      saturation1 > kSaturationThreshold * saturation0) {
+      saturation1 > kSignificantSaturationThreshold &&
+      saturation0 < kNoSaturationThreshold) {
     return 0;
   }
   return std::nullopt;
 }
 
 }  // namespace
+
+RemixingLogic::RemixingLogic(size_t num_samples_per_channel)
+    : RemixingLogic(num_samples_per_channel, Settings()) {}
+RemixingLogic::RemixingLogic(size_t num_samples_per_channel,
+                             const Settings& settings)
+    : settings_(settings), num_samples_per_channel_(num_samples_per_channel) {}
 
 StereoMixingVariant RemixingLogic::SelectStereoChannelMixing(
     ArrayView<const float, 2> average_energies,
@@ -114,49 +137,49 @@ StereoMixingVariant RemixingLogic::SelectStereoChannelMixing(
   // Handle mixing variants in an order of precedence.
 
   // Handle the case when audio is active in only one channel.
-  RTC_DCHECK(EnoughContentForUpdatingMixing(num_frames_since_activity));
-  if (HandleAnySilentChannels(num_frames_since_activity)) {
-    RTC_DCHECK_EQ(mode_, Mode::kSilentChannel);
-    RTC_DCHECK_EQ(mixing_, StereoMixingVariant::kUseAverage);
-    return mixing_;
+  if (settings_.silent_channel_handling) {
+    RTC_DCHECK(EnoughContentForUpdatingMixing(num_frames_since_activity));
+    if (HandleAnySilentChannels(average_energies, num_frames_since_activity)) {
+      RTC_DCHECK_EQ(mode_, Mode::kSilentChannel);
+      RTC_DCHECK_EQ(mixing_, StereoMixingVariant::kUseAverage);
+      return mixing_;
+    }
   }
 
   // Handle the case when the energy content in the channels is very imbalanced.
-  RTC_DCHECK(!SingleSilentChannelDetected(num_frames_since_activity));
-  if (HandleAnyLargelyImbalancedChannels(average_energies)) {
-    RTC_DCHECK_EQ(mode_, Mode::kImbalancedChannels);
-    RTC_DCHECK(mixing_ == StereoMixingVariant::kUseChannel0 ||
-               mixing_ == StereoMixingVariant::kUseChannel1);
-    return mixing_;
+  if (settings_.largely_imbalanced_handling) {
+    if (HandleAnyLargelyImbalancedChannels(average_energies)) {
+      RTC_DCHECK_EQ(mode_, Mode::kImbalancedChannels);
+      RTC_DCHECK(mixing_ == StereoMixingVariant::kUseChannel0 ||
+                 mixing_ == StereoMixingVariant::kUseChannel1);
+      return mixing_;
+    }
   }
 
   // Handle the case when audio is more saturated in one of the channels than
   // the other, but the energy content in the channels is still fairly balanced.
-  RTC_DCHECK(!IdentifyLargelyImbalancedChannel(average_energies).has_value());
-  if (HandleAnyImbalancedAndSaturatedChannels(average_energies,
-                                              saturation_factors)) {
-    RTC_DCHECK_EQ(mode_, Mode::kSaturatedChannel);
-    RTC_DCHECK(mixing_ == StereoMixingVariant::kUseChannel0 ||
-               mixing_ == StereoMixingVariant::kUseChannel1);
-    return mixing_;
+  if (settings_.imbalanced_and_saturated_channel_handling) {
+    if (HandleAnyImbalancedAndSaturatedChannels(average_energies,
+                                                saturation_factors)) {
+      RTC_DCHECK_EQ(mode_, Mode::kSaturatedChannel);
+      RTC_DCHECK(mixing_ == StereoMixingVariant::kUseChannel0 ||
+                 mixing_ == StereoMixingVariant::kUseChannel1);
+      return mixing_;
+    }
   }
-
-  RTC_DCHECK(!IdentifyModerateImbalancedAndSaturatedChannel(average_energies,
-                                                            saturation_factors)
-                  .has_value());
-
   RTC_DCHECK_EQ(mode_, Mode::kIdle);
   mixing_ = StereoMixingVariant::kUseBothChannels;
   return mixing_;
 }
 
 bool RemixingLogic::HandleAnySilentChannels(
+    ArrayView<const float, 2> average_energies,
     ArrayView<const int, 2> num_frames_since_activity) {
   RTC_DCHECK(mode_ != Mode::kSilentChannel ||
              mixing_ == StereoMixingVariant::kUseAverage);
 
-  bool inactive_channel_detected =
-      SingleSilentChannelDetected(num_frames_since_activity);
+  bool inactive_channel_detected = SingleSilentChannelDetected(
+      num_samples_per_channel_, average_energies, num_frames_since_activity);
 
   // If the remixing is not in silent channel handling mode, and no inactive
   // channels have been detected there is no need to take any action.
@@ -176,7 +199,7 @@ bool RemixingLogic::HandleAnySilentChannels(
 
   // Once no inactive channels are no longer detected, wait for a certain time
   // before exiting silent channel detection mode.
-  constexpr int kNumFramesForModeExit = 500;
+  constexpr int kNumFramesForModeExit = 10 * 100;
   if (++num_frames_since_mode_triggered_ > kNumFramesForModeExit) {
     mode_ = Mode::kIdle;
     num_frames_since_mode_triggered_ = 0;

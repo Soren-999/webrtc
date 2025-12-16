@@ -24,7 +24,7 @@ void UpdateChannelEnergyEstimate(ArrayView<const float> audio,
     energy += sample_minus_dc * sample_minus_dc;
   }
 
-  constexpr float kForgettingFactor = 0.01f;
+  constexpr float kForgettingFactor = 0.005f;
   channel_energy_estimate +=
       kForgettingFactor * (energy - channel_energy_estimate);
 }
