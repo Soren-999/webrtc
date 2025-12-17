@@ -82,7 +82,8 @@ class FullScreenWindowDetector
   // Used for tests.
   void CreateFullScreenApplicationHandlerForTest(
       DesktopCapturer::SourceId source_id,
-      bool fullscreen_slide_show_started_after_capture_start);
+      bool fullscreen_slide_show_started_after_capture_start,
+      bool use_heuristic_for_finding_editor);
 
  protected:
   std::unique_ptr<FullScreenApplicationHandler> app_handler_;
@@ -102,6 +103,8 @@ class FullScreenWindowDetector
   // window. This bool is then used when we create a new application handler for
   // the editor window to tell it to start sharing the slide show immediately.
   bool found_editor_for_chosen_slide_show_ = false;
+
+  bool inside_a_test_ = false;
 
   int64_t last_update_time_ms_;
   DesktopCapturer::SourceId previous_source_id_;

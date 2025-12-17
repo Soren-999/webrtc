@@ -327,4 +327,60 @@ TEST_F(FullScreenWinApplicationHandlerTest,
   EXPECT_NE(FindFullScreenWindow(), slide_show);
   EXPECT_EQ(FindFullScreenWindow(), reinterpret_cast<HWND>(0));
 }
+
+TEST_F(FullScreenWinApplicationHandlerTest, EditorWindowFound) {
+  CreateEditorWindow(L"My - Title - PowerPoint");
+
+  // Create FullScreenPowerPointHandler using the slide show WindowInfo.
+  HWND slide_show =
+      CreateSlideShowWindow(L"PowerPoint Slide Show - [My - Title]");
+  full_screen_ppt_handler_->SetHeuristicForFindingEditor(
+      /*use_heuristic=*/true);
+
+  EXPECT_EQ(FindEditorWindow(), editor_window_info_.hwnd);
+}
+
+TEST_F(FullScreenWinApplicationHandlerTest,
+       EditorWindowFoundWhenFullScreenPPTHandlerUsesSlideShowWindow) {
+  CreateEditorWindow(L"My - Title - PowerPoint");
+
+  // Create FullScreenPowerPointHandler using the slide show WindowInfo.
+  HWND slide_show =
+      CreateSlideShowWindow(L"PowerPoint Slide Show - [My - Title]");
+  full_screen_ppt_handler_.reset(new FullScreenPowerPointHandler(
+      reinterpret_cast<DesktopCapturer::SourceId>(slide_show)));
+  full_screen_ppt_handler_->SetHeuristicForFindingEditor(
+      /*use_heuristic=*/true);
+
+  EXPECT_EQ(FindEditorWindow(), editor_window_info_.hwnd);
+}
+
+TEST_F(FullScreenWinApplicationHandlerTest,
+       EditorWindowNotFoundWithHeuristicOff) {
+  CreateEditorWindow(L"My - Title - PowerPoint");
+
+  // Create FullScreenPowerPointHandler using the slide show WindowInfo.
+  HWND slide_show =
+      CreateSlideShowWindow(L"PowerPoint Slide Show - [My - Title]");
+  full_screen_ppt_handler_->SetHeuristicForFindingEditor(
+      /*use_heuristic=*/false);
+
+  EXPECT_NE(FindEditorWindow(), editor_window_info_.hwnd);
+}
+
+TEST_F(FullScreenWinApplicationHandlerTest,
+       EditorWindowNotFoundWithHeuristicOffAndPPTHandlerUsesSlideShowWindow) {
+  CreateEditorWindow(L"My - Title - PowerPoint");
+
+  // Create FullScreenPowerPointHandler using the slide show WindowInfo.
+  HWND slide_show =
+      CreateSlideShowWindow(L"PowerPoint Slide Show - [My - Title]");
+  full_screen_ppt_handler_.reset(new FullScreenPowerPointHandler(
+      reinterpret_cast<DesktopCapturer::SourceId>(slide_show)));
+  full_screen_ppt_handler_->SetHeuristicForFindingEditor(
+      /*use_heuristic=*/false);
+
+  EXPECT_NE(FindEditorWindow(), editor_window_info_.hwnd);
+}
+
 }  // namespace webrtc
