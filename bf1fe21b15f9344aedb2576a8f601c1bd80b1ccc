@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc28da18_99c48011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-12-17T08:52:00Z",
+      "side": 1,
+      "message": "As discussed, removed the raw pointer and used the `rtx_ssrc()` accessor on the concrete class instead. PTAL.",
+      "revId": "bf1fe21b15f9344aedb2576a8f601c1bd80b1ccc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
