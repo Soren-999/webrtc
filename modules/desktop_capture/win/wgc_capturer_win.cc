@@ -121,9 +121,9 @@ bool IsWgcSupported(CaptureType capture_type) {
     // There is a bug in the DWM (Desktop Window Manager) that prevents it from
     // providing image data if there are no displays attached. This was fixed in
     // Windows 11.
-    if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
-      return false;
-    }
+    // if (rtc_win::GetVersion() < rtc_win::Version::VERSION_WIN11) {
+    //   return false;
+    // }
   }
 
   // A bug in the WGC API `CreateForMonitor` prevents capturing the entire
@@ -252,6 +252,8 @@ bool WgcCapturerWin::GetSourceList(SourceList* sources) {
 bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
   selected_source_id_ = id;
 
+  RTC_LOG(LS_ERROR) << "selected_source_id_ " << selected_source_id_;
+
   if (full_screen_window_detector_ &&
       full_screen_window_detector_->UseHeuristicForFindingEditor() &&
       editor_id_ == 0) {
@@ -260,6 +262,8 @@ bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
     // to store window id of the editor window.
     editor_id_ = full_screen_window_detector_->FindEditorWindow(id);
     if (editor_id_ && editor_id_ != selected_source_id_) {
+      RTC_LOG(LS_ERROR) << "editor_id_ " << editor_id_;
+
       // Setting `selected_source_id_` to `editor_id_` allows tying the capture
       // session to the editor window instead of the full screen window.
       selected_source_id_ = editor_id_;
@@ -278,6 +282,8 @@ bool WgcCapturerWin::SelectSource(DesktopCapturer::SourceId id) {
       full_screen_window_detector_
           ? full_screen_window_detector_->FindFullScreenWindow(id)
           : 0;
+
+  RTC_LOG(LS_ERROR) << "full_screen_source_id " << full_screen_source_id;
 
   // `capture_id` represents the SourceId used to create  the `capture_source_`,
   // which is the module responsible for capturing the frames.
