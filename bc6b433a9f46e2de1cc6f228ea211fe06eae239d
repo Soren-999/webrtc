@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb0e90f_497ddc05",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9992,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-12-17T15:25:28Z",
+      "side": 1,
+      "message": "Look at all this test coverage, mmm so nice..\n\nSo I\u0027m kind of praying that you don\u0027t notice that I don\u0027t have the corresponding test coverage in webrtc_voice_engine_unittest.cc, even though the implementation logic is identical and symmetrical to the video case.\n- I spent a few hours trying to add it, but unlike the video engine tests, the voice engine tests don\u0027t use a real call setup with real encoders/decoders, so I couldn\u0027t get my callback to fire (SourceTracker is only told what the SSRCs/CSRCs are after a successful decode). The hours that I spent was not enough to figure out how to successfully trigger enc/dec in voice engine unit test, so eventually I gave up.\n\nNote that I will add integration tests for this on the PeerConnection/RtpReceiver layers as well as Web Platform Tests in Chrome, but on that layer we don\u0027t have full control of the SSRCs instead so it might be hard...\n- Perhaps we can do tricks similar to the simulcast tests? We replace RID and MID to decide which encoding should go to which m\u003d section as a way to force the SSRC to change?\n\nIf we get end-to-end test coverage with MID/RID tricks then we should know that the event is working even if we don\u0027t have voice engine tests?",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
