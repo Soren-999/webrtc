@@ -40,6 +40,7 @@ namespace {
 using ::testing::Each;
 using ::testing::ElementsAre;
 using ::testing::ElementsAreArray;
+using ::testing::Eq;
 using ::testing::IsEmpty;
 
 constexpr int8_t kPayloadType = 100;
@@ -433,6 +434,14 @@ TEST(RtpPacketTest, SetReservedExtensionsAfterPayload) {
       AudioLevel(kVoiceActive, kAudioLevel)));
   // Unless reserved.
   EXPECT_TRUE(packet.SetExtension<TransmissionOffset>(kTimeOffset));
+}
+
+TEST(RtpPacketTest, SetEmptyPayload) {
+  ArrayView<const uint8_t> empty_payload;
+  RtpPacket packet;
+  packet.SetPayload(empty_payload);
+
+  EXPECT_TRUE(packet.payload().empty());
 }
 
 TEST(RtpPacketTest, SetPayload) {
