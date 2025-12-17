@@ -1231,6 +1231,63 @@ if (is_mac || is_ios) {
   }
 }
 
+template("rtc_library_test") {
+  _main_target_name = target_name
+  _lib_target_name = "${target_name}"
+
+  rtc_library(_lib_target_name) {
+    forward_variables_from(invoker,
+                           "*",
+                           [
+                             "configs",
+                             "public_configs",
+                             "suppressed_configs",
+                             "visibility",
+                             "test_main",
+                           ])
+    testonly = true
+  }
+
+  rtc_test("${target_name}_bin") {
+    testonly = true
+    output_name = _main_target_name
+    output_dir = "$root_out_dir/" + rebase_path(".", "//")
+    deps = [ ":${_lib_target_name}" ]
+    if (defined(invoker.test_main)) {
+      deps += [ invoker.test_main ]
+    } else {
+      deps += [ webrtc_root + "test:test_main" ]
+    }
+    if (defined(invoker.data_deps)) {
+      data_deps = invoker.data_deps
+    }
+  }
+}
+
+template("rtc_test_suite") {
+  rtc_test(target_name) {
+    forward_variables_from(invoker,
+                           "*",
+                           [
+                             "deps",
+                             "tests",
+                             "test_main",
+                           ])
+    deps = []
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
+    }
+    if (defined(invoker.tests)) {
+      deps += invoker.tests
+    }
+    if (defined(invoker.test_main)) {
+      deps += [ invoker.test_main ]
+    } else {
+      deps += [ webrtc_root + "test:test_main" ]
+    }
+  }
+}
+
 if (is_android) {
   template("rtc_android_library") {
     android_library(target_name) {
