@@ -124,6 +124,7 @@
 #include "test/gtest.h"
 #include "test/rtcp_packet_parser.h"
 #include "test/time_controller/simulated_time_controller.h"
+#include "test/wait_until.h"
 #include "video/config/encoder_stream_factory.h"
 #include "video/config/simulcast.h"
 #include "video/config/video_encoder_config.h"
@@ -9986,6 +9987,109 @@ TEST_F(WebRtcVideoChannelBaseTest, GetSources) {
   EXPECT_GT(rtp_timestamp_2, rtp_timestamp_1);
   EXPECT_GT(timestamp_2, timestamp_1);
 }
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForSsrcBeforeStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+  EXPECT_EQ(renderer_.num_rendered_frames(), 0);
+
+  // Register the callback after creation, it does not fire yet.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+
+  // Receiving a frame causes `kSsrc` to be created and the callback to fire.
+  SendFrame();
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForSsrcAfterStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+  EXPECT_EQ(renderer_.num_rendered_frames(), 0);
+
+  // Receiving a frame causes `kSsrc` to be created.
+  SendFrame();
+
+  // Register the callback after creation, it still fires.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+
+  // Registering a callback multiple times does not cause multiple firings.
+  callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForUnsignalledSsrcBeforeStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+  EXPECT_EQ(renderer_.num_rendered_frames(), 0);
+
+  // Register the callback after creation, it does not fire yet.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      std::nullopt, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+
+  // Receiving a frame causes `kSsrc` to be created and the callback to fire.
+  SendFrame();
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+
+  // Registering a callback multiple times does not cause multiple firings.
+  callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      std::nullopt, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+
+  // Let's say the SSRC was early SSRC and is now signalled.
+  callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForUnsignalleSsrcAfterStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+  EXPECT_EQ(renderer_.num_rendered_frames(), 0);
+
+  // Receiving a frame causes `kSsrc` to be created.
+  SendFrame();
+
+  // Register the callback after creation, it still fires.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      std::nullopt, [&](bool, bool) { callback_fired = true; });
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+}
+
+// TODO(hbos): Also test that setting the callback multiple times doesn't cause
+// it to fire multiple times because that is what happens during restart media
+// channel. Can return false to indicate that but nobody cares.
+// Alternatively separate setting the callback from setting the ssrc to listen
+// to to avoid the "which callback does the caller want to use?" implication.
 
 TEST_F(WebRtcVideoChannelTest, SetsRidsOnSendStream) {
   StreamParams sp = CreateSimStreamParams("cname", {123, 456, 789});

@@ -689,6 +689,9 @@ class FakeVideoMediaReceiveChannel
   bool AddRecvStream(const StreamParams& sp) override;
   bool RemoveRecvStream(uint32_t ssrc) override;
 
+  void SetOnSourceChangedCallback(
+      std::optional<uint32_t> ssrc,
+      std::function<void(bool, bool)> on_source_changed) override;
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
 
   bool SetBaseMinimumPlayoutDelayMs(uint32_t ssrc, int delay_ms) override;
