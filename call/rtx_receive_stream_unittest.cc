@@ -30,6 +30,7 @@ namespace webrtc {
 
 namespace {
 
+using ::testing::Eq;
 using ::testing::Property;
 using ::testing::StrictMock;
 
@@ -38,6 +39,26 @@ constexpr int kRtxPayloadType = 98;
 constexpr int kUnknownPayloadType = 90;
 constexpr uint32_t kMediaSSRC = 0x3333333;
 constexpr uint16_t kMediaSeqno = 0x5657;
+
+// clang-format off
+constexpr uint8_t kRtxPacketWithoutPayload[] = {
+    0x80,  // Version 2.
+    98,    // Payload type.
+    0x12,
+    0x34,  // Seqno.
+    0x11,
+    0x11,
+    0x11,
+    0x11,  // Timestamp.
+    0x22,
+    0x22,
+    0x22,
+    0x22,  // SSRC.
+    // RTX header.
+    0x56,
+    0x57,  // Orig seqno.
+    // No payload.
+};
 
 constexpr uint8_t kRtxPacket[] = {
     0x80,  // Version 2.
@@ -107,6 +128,8 @@ constexpr uint8_t kRtxPacketWithCVO[] = {
     0xee,
 };
 
+// clang-format on
+
 std::map<int, int> PayloadTypeMapping() {
   const std::map<int, int> m = {{kRtxPayloadType, kMediaPayloadType}};
   return m;
@@ -118,6 +141,18 @@ ArrayView<T> Truncate(ArrayView<T> a, size_t drop) {
 }
 
 }  // namespace
+
+TEST(RtxReceiveStreamTest, RestoresPacketWithoutPayload) {
+  StrictMock<MockRtpPacketSink> media_sink;
+  RtxReceiveStream rtx_sink(&media_sink, PayloadTypeMapping(), kMediaSSRC);
+  RtpPacketReceived rtx_packet;
+  EXPECT_TRUE(
+      rtx_packet.Parse(ArrayView<const uint8_t>(kRtxPacketWithoutPayload)));
+
+  EXPECT_CALL(media_sink,
+              OnRtpPacket(Property(&RtpPacketReceived::payload_size, Eq(0))));
+  rtx_sink.OnRtpPacket(rtx_packet);
+}
 
 TEST(RtxReceiveStreamTest, RestoresPacketPayload) {
   StrictMock<MockRtpPacketSink> media_sink;
