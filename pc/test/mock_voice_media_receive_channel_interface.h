@@ -48,6 +48,10 @@ class MockVoiceMediaReceiveChannelInterface
               GetRtpReceiverParameters,
               (uint32_t ssrc),
               (const, override));
+  MOCK_METHOD(void,
+              SetOnSourceChangedCallback,
+              (std::optional<uint32_t>, std::function<void(bool, bool)>),
+              (override));
   MOCK_METHOD(std::vector<RtpSource>,
               GetSources,
               (uint32_t ssrc),

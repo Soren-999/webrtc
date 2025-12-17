@@ -2114,6 +2114,12 @@ class WebRtcVoiceReceiveChannel::WebRtcAudioReceiveStream {
     return stream_->GetBaseMinimumPlayoutDelayMs();
   }
 
+  void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed) {
+    RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+    stream_->SetOnSourceChangedCallback(std::move(on_source_changed));
+  }
+
   std::vector<RtpSource> GetSources() {
     RTC_DCHECK_RUN_ON(&worker_thread_checker_);
     return stream_->GetSources();
@@ -2428,6 +2434,7 @@ bool WebRtcVoiceReceiveChannel::AddRecvStream(const StreamParams& sp) {
   recv_streams_.insert(std::make_pair(
       ssrc, new WebRtcAudioReceiveStream(std::move(config), call_)));
   recv_streams_[ssrc]->SetPlayout(playout_);
+  MaybeRegisterOnSourceChangedCallback();
 
   return true;
 }
@@ -2446,8 +2453,12 @@ bool WebRtcVoiceReceiveChannel::RemoveRecvStream(uint32_t ssrc) {
 
   MaybeDeregisterUnsignaledRecvStream(ssrc);
 
-  it->second->SetRawAudioSink(nullptr);
-  delete it->second;
+  WebRtcAudioReceiveStream* stream = it->second;
+  stream->SetRawAudioSink(nullptr);
+  if (on_source_changed_stream_ == stream) {
+    on_source_changed_stream_ = nullptr;
+  }
+  delete stream;
   recv_streams_.erase(it);
   return true;
 }
@@ -2819,6 +2830,49 @@ void WebRtcVoiceReceiveChannel::SetDefaultRawAudioSink(
     SetRawAudioSink(unsignaled_recv_ssrcs_.back(), std::move(proxy_sink));
   }
   default_sink_ = std::move(sink);
+}
+
+void WebRtcVoiceReceiveChannel::SetOnSourceChangedCallback(
+    std::optional<uint32_t> ssrc,
+    std::function<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  RTC_LOG(LS_ERROR) << "[hbos] SetOnSourceChangedCallback!";
+  on_source_changed_ssrc_ = ssrc;
+  on_source_changed_callback_ = std::move(on_source_changed);
+  MaybeRegisterOnSourceChangedCallback();
+}
+
+void WebRtcVoiceReceiveChannel::MaybeRegisterOnSourceChangedCallback() {
+  RTC_LOG(LS_ERROR) << "[hbos] MaybeRegisterOnSourceChangedCallback... ";
+  if (!on_source_changed_callback_) {
+    RTC_LOG(LS_ERROR) << "[hbos] cancelled - we don't have a callback.";
+    return;  // We don't have a callback to register.
+  }
+  WebRtcAudioReceiveStream* receive_stream = nullptr;
+  std::optional<uint32_t> ssrc =
+      on_source_changed_ssrc_ ? on_source_changed_ssrc_ : GetUnsignaledSsrc();
+  if (ssrc.has_value()) {
+    auto it = recv_streams_.find(*ssrc);
+    if (it != recv_streams_.end()) {
+      receive_stream = it->second;
+    }
+  }
+  if (!receive_stream) {
+    RTC_LOG(LS_ERROR) << "[hbos] cancelled - we don't have a stream.";
+    return;  // We don't have a stream to register to.
+  }
+  if (receive_stream && receive_stream == on_source_changed_stream_) {
+    RTC_LOG(LS_ERROR) << "[hbos] cancelled - stream already registered.";
+    return;  // We've already registered the callback to this stream.
+  }
+  if (on_source_changed_stream_) {
+    // Unregister callback from old stream.
+    on_source_changed_stream_->SetOnSourceChangedCallback(nullptr);
+  }
+  // Register callback to new stream.
+  receive_stream->SetOnSourceChangedCallback(on_source_changed_callback_);
+  on_source_changed_stream_ = receive_stream;
+  RTC_LOG(LS_ERROR) << "[hbos] success!";
 }
 
 std::vector<RtpSource> WebRtcVoiceReceiveChannel::GetSources(

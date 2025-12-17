@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/functional/any_invocable.h"
 #include "absl/functional/bind_front.h"
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
@@ -2995,6 +2996,9 @@ void WebRtcVideoReceiveChannel::DeleteReceiveStream(
     WebRtcVideoReceiveStream* stream) {
   for (uint32_t old_ssrc : stream->GetSsrcs())
     receive_ssrcs_.erase(old_ssrc);
+  if (on_source_changed_stream_ == stream) {
+    on_source_changed_stream_ = nullptr;
+  }
   delete stream;
 }
 
@@ -3060,6 +3064,7 @@ bool WebRtcVideoReceiveChannel::AddRecvStream(const StreamParams& sp,
     receive_stream->StartReceiveStream();
   }
   receive_streams_[sp.first_ssrc()] = receive_stream;
+  MaybeRegisterOnSourceChangedCallback();
   return true;
 }
 
@@ -3417,6 +3422,43 @@ std::optional<int> WebRtcVideoReceiveChannel::GetBaseMinimumPlayoutDelayMs(
   }
 }
 
+void WebRtcVideoReceiveChannel::SetOnSourceChangedCallback(
+    std::optional<uint32_t> ssrc,
+    std::function<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  on_source_changed_ssrc_ = ssrc;
+  on_source_changed_callback_ = std::move(on_source_changed);
+  MaybeRegisterOnSourceChangedCallback();
+}
+
+void WebRtcVideoReceiveChannel::MaybeRegisterOnSourceChangedCallback() {
+  if (!on_source_changed_callback_) {
+    return;  // We don't have a callback to register.
+  }
+  WebRtcVideoReceiveStream* receive_stream = nullptr;
+  std::optional<uint32_t> ssrc =
+      on_source_changed_ssrc_ ? on_source_changed_ssrc_ : GetUnsignaledSsrc();
+  if (ssrc.has_value()) {
+    auto it = receive_streams_.find(*ssrc);
+    if (it != receive_streams_.end()) {
+      receive_stream = it->second;
+    }
+  }
+  if (!receive_stream) {
+    return;  // We don't have a stream to register to.
+  }
+  if (receive_stream && receive_stream == on_source_changed_stream_) {
+    return;  // We've already registered the callback to this stream.
+  }
+  if (on_source_changed_stream_) {
+    // Unregister callback from old stream.
+    on_source_changed_stream_->SetOnSourceChangedCallback(nullptr);
+  }
+  // Register callback to new stream.
+  receive_stream->SetOnSourceChangedCallback(on_source_changed_callback_);
+  on_source_changed_stream_ = receive_stream;
+}
+
 std::vector<RtpSource> WebRtcVideoReceiveChannel::GetSources(
     uint32_t ssrc) const {
   RTC_DCHECK_RUN_ON(&thread_checker_);
@@ -3501,6 +3543,13 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::flexfec_stream() {
 const std::vector<uint32_t>&
 WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::GetSsrcs() const {
   return stream_params_.ssrcs;
+}
+
+void WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::
+    SetOnSourceChangedCallback(
+        absl::AnyInvocable<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK(stream_);
+  return stream_->SetOnSourceChangedCallback(std::move(on_source_changed));
 }
 
 std::vector<RtpSource>

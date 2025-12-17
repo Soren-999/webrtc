@@ -183,6 +183,9 @@ void FakeVoiceMediaReceiveChannel::SetDefaultRawAudioSink(
     std::unique_ptr<AudioSinkInterface> sink) {
   sink_ = std::move(sink);
 }
+void FakeVoiceMediaReceiveChannel::SetOnSourceChangedCallback(
+    std::optional<uint32_t> ssrc,
+    std::function<void(bool, bool)> on_source_changed) {}
 std::vector<RtpSource> FakeVoiceMediaReceiveChannel::GetSources(
     uint32_t /* ssrc */) const {
   return std::vector<RtpSource>();
@@ -508,6 +511,9 @@ bool FakeVideoMediaReceiveChannel::RemoveRecvStream(uint32_t ssrc) {
   output_delays_.erase(ssrc);
   return true;
 }
+void FakeVideoMediaReceiveChannel::SetOnSourceChangedCallback(
+    std::optional<uint32_t> /* ssrc */,
+    std::function<void(bool, bool)> /* on_source_changed */) {}
 std::vector<RtpSource> FakeVideoMediaReceiveChannel::GetSources(
     uint32_t /* ssrc */) const {
   return {};
