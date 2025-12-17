@@ -172,7 +172,7 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
       ref_window_ = (1.0 - backoff) * ref_window_;
     } else if (is_virtual_ce) {  // Back off due to delay
       ref_window_ = delay_based_congestion_control_.UpdateReferenceWindow(
-          ref_window_, ref_window_mss_ratio());
+          target_rate_, ref_window_, ref_window_mss_ratio());
     }
 
     if (allow_ref_window_i_update_) {

@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "api/transport/network_types.h"
+#include "api/units/data_rate.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -130,6 +131,7 @@ bool DelayBasedCongestionControl::ShouldReduceReferenceWindow() const {
 }
 
 DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
+    DataRate previous_target_rate,
     DataSize ref_window,
     double ref_window_mss_ratio) const {
   // `min_delay_based_bwe_`put a lower bound on the reference window.
@@ -140,20 +142,21 @@ DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
     return min_allowed_reference_window;
   }
 
-  double backoff = l4s_alpha_v() * params_.queue_delay_threshold.Get();
+  double backoff = l4s_alpha_v(previous_target_rate) /
+                   2.0;  // Reduce by 50% if l4s_alpha_v eq 1.0;
   backoff /= std::max(1.0, last_smoothed_rtt_ / params_.virtual_rtt);
   backoff *= std::max(0.5, 1.0 - ref_window_mss_ratio);
 
   return std::max(min_allowed_reference_window, (1 - backoff) * ref_window);
 }
 
-double DelayBasedCongestionControl::l4s_alpha_v() const {
-  return std::clamp(
-      (queue_delay_avg_ -
-       params_.queue_delay_target.Get() * params_.queue_delay_threshold.Get()) /
-          (params_.queue_delay_target.Get() *
-           params_.queue_delay_threshold.Get()),
-      0.0, 1.0);
+double DelayBasedCongestionControl::l4s_alpha_v(DataRate target_rate) const {
+  double l4s_alpha_lim_v =
+      1.0 / (1.0 + target_rate * rtt() / (2 * params_.max_segment_size.Get()));
+  double l4s_alpha_v =
+      (queue_delay_avg_ - params_.queue_delay_target.Get() / 2) /
+      (params_.queue_delay_target.Get() / 2);
+  return std::clamp(2 * l4s_alpha_lim_v * l4s_alpha_v, 0.0, 1.0);
 }
 
 }  // namespace webrtc
