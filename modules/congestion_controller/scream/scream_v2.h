@@ -46,8 +46,12 @@ class ScreamV2 {
     return std::min(max_target_bitrate_, target_rate_);
   }
   DataRate pacing_rate() const {
+    if (delay_based_congestion_control_.IsQueueDelayDetected()) {
+      return target_rate_;
+    }
     return target_rate_ * params_.pacing_factor.Get();
   }
+
   TimeDelta rtt() const { return delay_based_congestion_control_.rtt(); }
 
   // Max data in flight before the send window is full.
@@ -62,6 +66,9 @@ class ScreamV2 {
 
   // Returns the average fraction of ECN-CE marked data units per RTT.
   double l4s_alpha() const { return l4s_alpha_; }
+  double l4s_alpha_v() const {
+    return delay_based_congestion_control_.l4s_alpha_v(target_rate_);
+  }
 
   // Exposed for easier logging.
   const DelayBasedCongestionControl& delay_based_congestion_control() const {

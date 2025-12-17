@@ -48,7 +48,8 @@ class DelayBasedCongestionControl {
   // reduced. From 4.2.2.1. (queue_qdelay >= queue_delay_target*0.5)
   bool ShouldReduceReferenceWindow() const;
 
-  DataSize UpdateReferenceWindow(DataSize rew_window,
+  DataSize UpdateReferenceWindow(DataRate previouse_target_rate,
+                                 DataSize rew_window,
                                  double ref_window_mss_ratio) const;
 
   // Returns false if the minimum queue delay has been above the drain threshold
@@ -76,7 +77,7 @@ class DelayBasedCongestionControl {
 
   TimeDelta rtt() const { return last_smoothed_rtt_; }
 
-  double l4s_alpha_v() const;
+  double l4s_alpha_v(DataRate target_rate) const;
 
  private:
   TimeDelta min_base_delay() const {

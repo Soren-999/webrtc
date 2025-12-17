@@ -154,7 +154,7 @@ void LogScreamSimulation::LogState(const TransportPacketsFeedback& msg) {
       .queue_delay_dev_norm =
           scream_->delay_based_congestion_control().queue_delay_dev_norm(),
       .l4s_alpha = scream_->l4s_alpha(),
-      .l4s_alpha_v = scream_->delay_based_congestion_control().l4s_alpha_v()});
+      .l4s_alpha_v = scream_->l4s_alpha_v()});
 }
 
 }  // namespace webrtc
