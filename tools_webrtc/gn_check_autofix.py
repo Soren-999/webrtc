@@ -79,6 +79,8 @@ def fix_errors(filename, missing_deps, deleted_sources):
         match = TARGET_RE.match(line)
         if match:
             target = match.group('target_name')
+            if target not in missing_deps and target + '_lib' in missing_deps:
+                target = target.removesuffix('_lib')
             if target in missing_deps:
                 indentation_level = match.group('indentation_level')
         elif indentation_level is not None:
