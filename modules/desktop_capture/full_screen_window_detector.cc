@@ -15,6 +15,7 @@
 #include "api/function_view.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/time_utils.h"
 
 #if defined(WEBRTC_WIN)
@@ -34,6 +35,8 @@ DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
     DesktopCapturer::SourceId original_source_id) {
   if (app_handler_ == nullptr ||
       app_handler_->GetSourceId() != original_source_id) {
+    RTC_LOG(LS_ERROR) << "original_source_id " << original_source_id;
+
     return 0;
   }
   return app_handler_->FindFullScreenWindow(window_list_, last_update_time_ms_);
@@ -42,11 +45,13 @@ DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
 DesktopCapturer::SourceId FullScreenWindowDetector::FindEditorWindow(
     DesktopCapturer::SourceId original_source_id) {
   if (!UseHeuristicForFindingEditor()) {
+    RTC_LOG(LS_ERROR) << "original_source_id " << original_source_id;
     return 0;
   }
 
   if (app_handler_ == nullptr ||
       app_handler_->GetSourceId() != original_source_id) {
+    RTC_LOG(LS_ERROR) << "original_source_id " << original_source_id;
     return 0;
   }
   return app_handler_->FindEditorWindow(window_list_);
@@ -112,6 +117,7 @@ void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
   if (no_handler_source_id_ == source_id) {
     return;
   }
+  RTC_LOG(LS_ERROR) << "source_id " << source_id;
 
   if (app_handler_ && app_handler_->GetSourceId() == source_id) {
     return;
@@ -124,6 +130,10 @@ void FullScreenWindowDetector::CreateApplicationHandlerIfNeeded(
   if (app_handler_ == nullptr) {
     no_handler_source_id_ = source_id;
   } else {
+    RTC_LOG(LS_ERROR) << "source_id " << source_id
+                      << "use_heuristic_for_finding_editor_ "
+                      << use_heuristic_for_finding_editor_;
+
     app_handler_->SetHeuristicForFindingEditor(
         use_heuristic_for_finding_editor_);
     if (found_editor_for_chosen_slide_show_) {
@@ -141,7 +151,8 @@ void FullScreenWindowDetector::SetEditorWasFoundForChosenSlideShow() {
 
 void FullScreenWindowDetector::CreateFullScreenApplicationHandlerForTest(
     DesktopCapturer::SourceId source_id,
-    bool fullscreen_slide_show_started_after_capture_start) {
+    bool fullscreen_slide_show_started_after_capture_start,
+    bool use_heuristic_for_finding_editor) {
   if (app_handler_) {
     return;
   }
@@ -149,6 +160,8 @@ void FullScreenWindowDetector::CreateFullScreenApplicationHandlerForTest(
   app_handler_ = std::make_unique<FullScreenPowerPointHandler>(source_id);
   app_handler_->SetSlideShowCreationStateForTest(
       fullscreen_slide_show_started_after_capture_start);
+  use_heuristic_for_finding_editor_ = use_heuristic_for_finding_editor;
+  app_handler_->SetHeuristicForFindingEditor(use_heuristic_for_finding_editor);
 #endif
 }
 
