@@ -593,6 +593,7 @@ void RtpSenderBase::SetSsrc(uint32_t ssrc) {
 void RtpSenderBase::Stop() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   TRACE_EVENT0("webrtc", "RtpSenderBase::Stop");
+  // TODO(tommi): Make suer that GetStopTask is used instead?
   // TODO(deadbeef): Need to do more here to fully stop sending packets.
   if (stopped_) {
     return;
@@ -606,6 +607,33 @@ void RtpSenderBase::Stop() {
     RemoveTrackFromStats();
   }
   stopped_ = true;
+}
+
+absl::AnyInvocable<void() &&> RtpSenderBase::GetStopTask() {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  TRACE_EVENT0("webrtc", "RtpSenderBase::GetStopTask");
+  if (stopped_) {
+    return nullptr;
+  }
+  if (track_) {
+    DetachTrack();
+    track_->UnregisterObserver(this);
+  }
+
+  if (can_send_track()) {
+    RemoveTrackFromStats();
+  }
+
+  stopped_ = true;
+  if (!ssrc_) {
+    return nullptr;
+  }
+
+  return [this, ssrc = ssrc_] {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    ClearSend_w(ssrc);
+  };
 }
 
 RTCError RtpSenderBase::DisableEncodingLayers(
