@@ -110,6 +110,7 @@ class MockRtpSenderInternal : public RtpSenderInternal {
   MOCK_METHOD1(set_init_send_encodings,
                void(const std::vector<RtpEncodingParameters>&));
   MOCK_METHOD0(Stop, void());
+  MOCK_METHOD0(GetStopTask, absl::AnyInvocable<void() &&>());
   MOCK_CONST_METHOD0(AttachmentId, int());
   MOCK_METHOD1(DisableEncodingLayers,
                RTCError(const std::vector<std::string>&));

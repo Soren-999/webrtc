@@ -74,6 +74,13 @@ class RtpSenderInternal : public RtpSenderInterface {
 
   virtual void Stop() = 0;
 
+  // Cleans up the state on the signaling thread, as `Stop()` does, but does
+  // not perform the worker thread cleanup directly. Instead, returns a task
+  // that the caller must invoke on the worker thread to perform that work.
+  // Note that if no worker thread needs to be done, the retuned task will be
+  // empty.
+  virtual absl::AnyInvocable<void() &&> GetStopTask() = 0;
+
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
   virtual RtpParameters GetParametersInternal() const = 0;
@@ -195,6 +202,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   }
 
   void Stop() override;
+  absl::AnyInvocable<void() &&> GetStopTask() override;
 
   // Returns an ID that changes every time SetTrack() is called, but
   // otherwise remains constant. Used to generate IDs for stats.
