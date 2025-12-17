@@ -60,6 +60,10 @@ class MockAudioReceiveStream : public AudioReceiveStreamInterface,
   MOCK_METHOD(void, SetGain, (float), (override));
   MOCK_METHOD(bool, SetBaseMinimumPlayoutDelayMs, (int), (override));
   MOCK_METHOD(int, GetBaseMinimumPlayoutDelayMs, (), (const override));
+  MOCK_METHOD(void,
+              SetOnSourceChangedCallback,
+              (absl::AnyInvocable<void(bool, bool)>),
+              (override));
   MOCK_METHOD(std::vector<webrtc::RtpSource>, GetSources, (), (const override));
 
   // TODO (b/397376626): Create a MockAudioMixerSource, and instead

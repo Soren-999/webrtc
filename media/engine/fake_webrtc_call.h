@@ -29,6 +29,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/adaptation/resource.h"
 #include "api/array_view.h"
@@ -164,6 +165,8 @@ class FakeAudioReceiveStream final : public AudioReceiveStreamInterface {
   int GetBaseMinimumPlayoutDelayMs() const override {
     return base_mininum_playout_delay_ms_;
   }
+  void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed) override {}
   std::vector<RtpSource> GetSources() const override {
     return std::vector<RtpSource>();
   }
@@ -277,6 +280,8 @@ class FakeVideoReceiveStream final : public VideoReceiveStreamInterface {
 
   void SetStats(const VideoReceiveStreamInterface::Stats& stats);
 
+  void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed) override {}
   std::vector<RtpSource> GetSources() const override {
     return std::vector<RtpSource>();
   }

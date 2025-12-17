@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/str_cat.h"
 #include "api/array_view.h"
 #include "api/crypto/frame_decryptor_interface.h"
@@ -1134,6 +1135,13 @@ void VideoReceiveStream2::UpdatePlayoutDelays() const {
         std::max(max_composition_delay_in_frames - buffer_->Size(), 0);
     timing_->SetMaxCompositionDelayInFrames(max_composition_delay_in_frames);
   }
+}
+
+void VideoReceiveStream2::SetOnSourceChangedCallback(
+    absl::AnyInvocable<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK_RUN_ON(&worker_sequence_checker_);
+  return source_tracker_.SetOnSourceChangedCallback(
+      std::move(on_source_changed));
 }
 
 std::vector<RtpSource> VideoReceiveStream2::GetSources() const {

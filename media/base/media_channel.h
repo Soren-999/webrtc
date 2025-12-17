@@ -916,6 +916,9 @@ class VoiceMediaReceiveChannelInterface : public MediaReceiveChannelInterface {
   virtual bool SetReceiverParameters(const AudioReceiverParameters& params) = 0;
   // Get the receive parameters for the incoming stream identified by `ssrc`.
   virtual RtpParameters GetRtpReceiverParameters(uint32_t ssrc) const = 0;
+  /*virtual void SetOnSourceChangedCallback(
+      std::optional<uint32_t> ssrc,
+      std::function<void(bool, bool)> on_source_changed) = 0;*/
   virtual std::vector<RtpSource> GetSources(uint32_t ssrc) const = 0;
   // Retrieve the receive parameters for the default receive
   // stream, which is used when SSRCs are not signaled.
@@ -1001,6 +1004,9 @@ class VideoMediaReceiveChannelInterface : public MediaReceiveChannelInterface {
   // RTCP feedback.
   virtual void RequestRecvKeyFrame(uint32_t ssrc) = 0;
 
+  virtual void SetOnSourceChangedCallback(
+      std::optional<uint32_t> ssrc,
+      std::function<void(bool, bool)> on_source_changed) = 0;
   virtual std::vector<RtpSource> GetSources(uint32_t ssrc) const = 0;
   // Set recordable encoded frame callback for `ssrc`
   virtual void SetRecordableEncodedFrameCallback(

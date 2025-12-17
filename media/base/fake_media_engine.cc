@@ -508,6 +508,9 @@ bool FakeVideoMediaReceiveChannel::RemoveRecvStream(uint32_t ssrc) {
   output_delays_.erase(ssrc);
   return true;
 }
+void FakeVideoMediaReceiveChannel::SetOnSourceChangedCallback(
+    std::optional<uint32_t> /* ssrc */,
+    std::function<void(bool, bool)> /* on_source_changed */) {}
 std::vector<RtpSource> FakeVideoMediaReceiveChannel::GetSources(
     uint32_t /* ssrc */) const {
   return {};
