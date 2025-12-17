@@ -435,6 +435,14 @@ TEST(RtpPacketTest, SetReservedExtensionsAfterPayload) {
   EXPECT_TRUE(packet.SetExtension<TransmissionOffset>(kTimeOffset));
 }
 
+TEST(RtpPacketTest, SetEmptyPayload) {
+  ArrayView<const uint8_t> empty_payload;
+  RtpPacket packet;
+  packet.SetPayload(empty_payload);
+
+  EXPECT_TRUE(packet.payload().empty());
+}
+
 TEST(RtpPacketTest, SetPayload) {
   const uint8_t payload[] = {1, 2, 3, 4, 2, 0, 42};
   RtpPacket packet;
