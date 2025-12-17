@@ -21,6 +21,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/array_view.h"
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_mixer.h"
@@ -198,6 +199,8 @@ class ChannelReceive : public ChannelReceiveInterface,
 
   int PreferredSampleRate() const override;
 
+  void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed) override;
   std::vector<RtpSource> GetSources() const override;
 
   // Sets a frame transformer between the depacketizer and the decoder, to
@@ -1186,6 +1189,13 @@ int ChannelReceive::GetRtpTimestampRateHz() const {
   return (decoder_format && decoder_format->sdp_format.clockrate_hz != 0)
              ? decoder_format->sdp_format.clockrate_hz
              : neteq_->last_output_sample_rate_hz();
+}
+
+void ChannelReceive::SetOnSourceChangedCallback(
+    absl::AnyInvocable<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  return source_tracker_.SetOnSourceChangedCallback(
+      std::move(on_source_changed));
 }
 
 std::vector<RtpSource> ChannelReceive::GetSources() const {

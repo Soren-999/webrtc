@@ -10,7 +10,6 @@
 
 #include "audio/audio_receive_stream.h"
 
-#include <cstddef>
 #include <cstdint>
 #include <map>
 #include <memory>
@@ -19,6 +18,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/audio/audio_frame.h"
@@ -386,6 +386,13 @@ bool AudioReceiveStreamImpl::SetBaseMinimumPlayoutDelayMs(int delay_ms) {
 int AudioReceiveStreamImpl::GetBaseMinimumPlayoutDelayMs() const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   return channel_receive_->GetBaseMinimumPlayoutDelayMs();
+}
+
+void AudioReceiveStreamImpl::SetOnSourceChangedCallback(
+    absl::AnyInvocable<void(bool, bool)> on_source_changed) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  return channel_receive_->SetOnSourceChangedCallback(
+      std::move(on_source_changed));
 }
 
 std::vector<RtpSource> AudioReceiveStreamImpl::GetSources() const {

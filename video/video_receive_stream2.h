@@ -20,6 +20,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/array_view.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/environment/environment.h"
@@ -204,6 +205,8 @@ class VideoReceiveStream2
   // SetMinimumPlayoutDelay is only called by A/V sync.
   bool SetMinimumPlayoutDelay(TimeDelta delay) override;
 
+  void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed) override;
   std::vector<webrtc::RtpSource> GetSources() const override;
 
   RecordingState SetAndGetRecordingState(RecordingState state,

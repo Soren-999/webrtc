@@ -124,6 +124,7 @@
 #include "test/gtest.h"
 #include "test/rtcp_packet_parser.h"
 #include "test/time_controller/simulated_time_controller.h"
+#include "test/wait_until.h"
 #include "video/config/encoder_stream_factory.h"
 #include "video/config/simulcast.h"
 #include "video/config/video_encoder_config.h"
@@ -9985,6 +9986,195 @@ TEST_F(WebRtcVideoChannelBaseTest, GetSources) {
 
   EXPECT_GT(rtp_timestamp_2, rtp_timestamp_1);
   EXPECT_GT(timestamp_2, timestamp_1);
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForSsrcBeforeStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+
+  // Register the callback early (no stream exists), it does not fire yet.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+
+  // Receiving a frame causes `kSsrc` to be created and the callback to fire.
+  SendFrame();
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForSsrcAfterStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+
+  // Receiving a frame causes `kSsrc` to be created.
+  SendFrame();
+
+  // Register the callback after creation, it still fires because the
+  // SourceTracker knows the SSRC at time of registration.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+
+  // Registering a callback multiple times does not cause multiple firings.
+  callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForUnsignalledSsrcBeforeStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+
+  // Register the callback early (no stream exists), it does not fire yet.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      std::nullopt, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+
+  // Receiving a frame causes `kSsrc` to be created and the callback to fire.
+  SendFrame();
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+
+  // Registering a callback multiple times does not cause multiple firings.
+  callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      std::nullopt, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+
+  // Let's say the SSRC was early SSRC and is now signalled. The receiver is
+  // expected to re-register it's callback to explicitly ask for this SSRC.
+  // Because we've already registered the callback to this stream, this is
+  // in-fact a NO-OP.
+  callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForUnsignalleSsrcAfterStreamCreation) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+
+  // Receiving a frame causes `kSsrc` to be created.
+  SendFrame();
+
+  // Register the callback after creation, it still fires because the
+  // SourceTracker knows the SSRC at time of registration.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      std::nullopt, [&](bool, bool) { callback_fired = true; });
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForUnsignalledSsrcAndSwitchSsrc) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+
+  // Register callback with unsignalled SSRC.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      std::nullopt, [&](bool, bool) { callback_fired = true; });
+
+  // Setup send streams. We don't setup the receive streams in order to exercise
+  // the unsignalled SSRC code paths.
+  //
+  // `kSsrc` already has a send stream as part of general test setup so we only
+  // need to create the `kOtherSsrc` one.
+  constexpr uint32_t kOtherSsrc = kSsrc + 4;
+  EXPECT_TRUE(
+      send_channel_->AddSendStream(StreamParams::CreateLegacy(kOtherSsrc)));
+
+  // Send one frame to `kSsrc`. This becomes the unsignalled SSRC so the
+  // callback fires.
+  EXPECT_TRUE(
+      send_channel_->SetVideoSend(kSsrc, nullptr, frame_forwarder_.get()));
+  frame_forwarder_->IncomingCapturedFrame(frame_source_->GetFrame());
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+
+  // Send one frame to `kOtherSsrc`. The unsignalled SSRC changes to this new
+  // stream so the callback fires again.
+  frame_forwarder_2_ = std::make_unique<FrameForwarder>();
+  EXPECT_TRUE(send_channel_->SetVideoSend(kOtherSsrc, nullptr,
+                                          frame_forwarder_2_.get()));
+  frame_forwarder_2_->IncomingCapturedFrame(frame_source_->GetFrame());
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+}
+
+TEST_F(WebRtcVideoChannelBaseTest,
+       RegisterOnSourceChangedCallbackForSsrcAndReceiveDifferentSsrc) {
+  receive_channel_->SetDefaultSink(&renderer_);
+  EXPECT_TRUE(SetDefaultCodec());
+  EXPECT_TRUE(SetSend(true));
+
+  // Register `kSsrc` as the stream we are interested in.
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+
+  // Create `kSsrc` and `kOtherSsrc` streams for sender and receiver.
+  constexpr uint32_t kOtherSsrc = kSsrc + 4;
+  EXPECT_TRUE(
+      receive_channel_->AddRecvStream(StreamParams::CreateLegacy(kSsrc)));
+  EXPECT_TRUE(
+      receive_channel_->AddRecvStream(StreamParams::CreateLegacy(kOtherSsrc)));
+  EXPECT_TRUE(receive_channel_->SetSink(kSsrc, &renderer_));
+  EXPECT_TRUE(receive_channel_->SetSink(kOtherSsrc, &renderer2_));
+  // `kSsrc` already has a send stream as part of general test setup so we only
+  // need to create the `kOtherSsrc` one.
+  EXPECT_TRUE(
+      send_channel_->AddSendStream(StreamParams::CreateLegacy(kOtherSsrc)));
+
+  // Send one frame to `kOtherSsrc`.
+  frame_forwarder_2_ = std::make_unique<FrameForwarder>();
+  EXPECT_TRUE(send_channel_->SetVideoSend(kOtherSsrc, nullptr,
+                                          frame_forwarder_2_.get()));
+  frame_forwarder_2_->IncomingCapturedFrame(frame_source_->GetFrame());
+
+  // Callback does not fire because we're only interested in `kSsrc`.
+  EXPECT_FALSE(WaitUntil([&]() { return callback_fired; },
+                         {.clock = &time_controller_}));
+
+  // Send one frame to `kSsrc`.
+  EXPECT_TRUE(
+      send_channel_->SetVideoSend(kSsrc, nullptr, frame_forwarder_.get()));
+  frame_forwarder_->IncomingCapturedFrame(frame_source_->GetFrame());
+
+  // The callback fires.
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+
+  // Now pretend `kOtherSsrc` was signalled. Because the stream already exists
+  // and already has received a frame, this is the "early media" use case and
+  // the callback should fire.
+  callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kOtherSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
 }
 
 TEST_F(WebRtcVideoChannelTest, SetsRidsOnSendStream) {

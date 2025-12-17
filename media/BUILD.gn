@@ -1057,6 +1057,7 @@ if (rtc_include_tests) {
         "../test:test_main",
         "../test:test_support",
         "../test:video_test_common",
+        "../test:wait_until",
         "../test/time_controller",
         "../video/config:encoder_config",
         "../video/config:streams_config",

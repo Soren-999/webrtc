@@ -532,6 +532,9 @@ class FakeVoiceMediaReceiveChannel
 
   ::webrtc::RtcpMode RtcpMode() const override { return recv_rtcp_mode_; }
   void SetRtcpMode(::webrtc::RtcpMode mode) override { recv_rtcp_mode_ = mode; }
+  void SetOnSourceChangedCallback(
+      std::optional<uint32_t> ssrc,
+      std::function<void(bool, bool)> on_source_changed) override;
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
   void SetReceiveNackEnabled(bool /* enabled */) override {}
   void SetReceiveNonSenderRttEnabled(bool /* enabled */) override {}
@@ -689,6 +692,9 @@ class FakeVideoMediaReceiveChannel
   bool AddRecvStream(const StreamParams& sp) override;
   bool RemoveRecvStream(uint32_t ssrc) override;
 
+  void SetOnSourceChangedCallback(
+      std::optional<uint32_t> ssrc,
+      std::function<void(bool, bool)> on_source_changed) override;
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
 
   bool SetBaseMinimumPlayoutDelayMs(uint32_t ssrc, int delay_ms) override;
