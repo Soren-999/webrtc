@@ -131,17 +131,22 @@ FullScreenPowerPointHandler::FullScreenPowerPointHandler(
     DesktopCapturer::SourceId sourceId)
     : FullScreenApplicationHandler(sourceId),
       was_slide_show_created_after_capture_started_(false),
-      full_screen_detector_result_(FullScreenDetectorResult::kUnknown) {}
+      full_screen_detector_result_(FullScreenDetectorResult::kUnknown) {
+  RTC_LOG(LS_ERROR) << "FullScreenPowerPointHandler created for source_id "
+                    << sourceId;
+}
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
     int64_t timestamp) const {
   if (window_list.empty()) {
+    RTC_LOG(LS_ERROR) << __func__;
     return 0;
   }
 
   HWND original_window = reinterpret_cast<HWND>(GetSourceId());
   if (GetWindowType(original_window) != WindowType::kEditor) {
+    RTC_LOG(LS_ERROR) << __func__;
     return 0;
   }
 
@@ -151,6 +156,7 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
   // No relevant windows with the same process id as the `original_window` were
   // found.
   if (powerpoint_windows.empty()) {
+    RTC_LOG(LS_ERROR) << __func__;
     was_slide_show_created_after_capture_started_ = true;
     return 0;
   }
@@ -169,6 +175,7 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     // slide show.
     if (GetWindowType(window) == WindowType::kEditor &&
         GetDocumentTitleFromEditor(window) == original_document_title) {
+      RTC_LOG(LS_ERROR) << __func__;
       do_same_title_editors_exist = true;
       result = FullScreenDetectorResult::kFailureDueToSameTitleWindows;
     }
@@ -177,6 +184,7 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     // document.
     if (GetWindowType(window) == WindowType::kSlideShow &&
         GetDocumentTitleFromSlideShow(window) == original_document_title) {
+      RTC_LOG(LS_ERROR) << __func__ << " source.id. " << source.id;
       does_slide_show_exist = true;
       full_screen_slide_show_id = source.id;
     }
