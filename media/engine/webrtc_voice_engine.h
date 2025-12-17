@@ -397,6 +397,13 @@ class WebRtcVoiceReceiveChannel final
   void SetDefaultRawAudioSink(
       std::unique_ptr<AudioSinkInterface> sink) override;
 
+  void SetOnSourceChangedCallback(
+      std::optional<uint32_t> ssrc,
+      std::function<void(bool, bool)> on_source_changed) override;
+  // TODO(https://crbug.com/463591201): When SetOnSourceChangedCallback() is
+  // wired up to the AudioRtpReceiver, delete the `ssrc` argument since it will
+  // always be the same as `on_source_changed_ssrc_` (which we might want to
+  // rename at that point).
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
 
   void SetDepacketizerToDecoderFrameTransformer(
@@ -478,6 +485,18 @@ class WebRtcVoiceReceiveChannel final
       RTC_GUARDED_BY(worker_thread_);
   std::vector<RtpExtension> recv_rtp_extensions_ RTC_GUARDED_BY(worker_thread_);
   RtpHeaderExtensionMap recv_rtp_extension_map_ RTC_GUARDED_BY(worker_thread_);
+
+  // When the SSRC is signalled, the receiver only cares about this SSRC. When
+  // the SSRC is not signalled, the receiver cares about the unsignalled receive
+  // stream. `on_source_changed_callback_` is stored such that we can
+  // re-register any time the stream we care about is re-created.
+  std::optional<uint32_t> on_source_changed_ssrc_
+      RTC_GUARDED_BY(worker_thread_);
+  std::function<void(bool, bool)> on_source_changed_callback_
+      RTC_GUARDED_BY(worker_thread_);
+  WebRtcAudioReceiveStream* on_source_changed_stream_
+      RTC_GUARDED_BY(worker_thread_) = nullptr;
+  void MaybeRegisterOnSourceChangedCallback() RTC_RUN_ON(worker_thread_);
 
   std::optional<AudioSendStream::Config::SendCodecSpec> send_codec_spec_
       RTC_GUARDED_BY(worker_thread_);

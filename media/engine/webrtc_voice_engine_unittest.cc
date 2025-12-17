@@ -80,6 +80,8 @@
 #include "test/gtest.h"
 #include "test/mock_audio_decoder_factory.h"
 #include "test/mock_audio_encoder_factory.h"
+#include "test/time_controller/simulated_time_controller.h"
+#include "test/wait_until.h"
 
 namespace webrtc {
 namespace {
@@ -249,7 +251,10 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
   explicit WebRtcVoiceEngineTestFake(absl::string_view field_trials_string = "")
       : use_null_apm_(GetParam()),
         field_trials_(CreateTestFieldTrials(field_trials_string)),
-        env_(CreateEnvironment(&field_trials_)),
+        time_controller_(Timestamp::Millis(4321)),
+        env_(CreateEnvironment(&field_trials_,
+                               time_controller_.CreateTaskQueueFactory(),
+                               time_controller_.GetClock())),
         adm_(test::MockAudioDeviceModule::CreateStrict()),
         apm_(use_null_apm_
                  ? nullptr
@@ -899,6 +904,7 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
   AutoThread main_thread_;
   const bool use_null_apm_;
   FieldTrials field_trials_;
+  GlobalSimulatedTimeController time_controller_;
   const Environment env_;
   scoped_refptr<test::MockAudioDeviceModule> adm_;
   scoped_refptr<StrictMock<test::MockAudioProcessing>> apm_;
@@ -3775,6 +3781,32 @@ TEST_P(WebRtcVoiceEngineTestFake, GetSourcesWithNonExistingSsrc) {
   EXPECT_EQ(0u, sources.size());
 }
 
+// Foo bar baz FAKE
+TEST_P(WebRtcVoiceEngineTestFake,
+       RegisterOnSourceChangedCallbackForSsrcBeforeStreamCreation) {
+  EXPECT_TRUE(SetupChannel());
+
+  constexpr uint32_t kSsrc = 1;
+  EXPECT_TRUE(AddRecvStream(kSsrc));
+
+  uint8_t packet[sizeof(kPcmuFrame)];
+  memcpy(packet, kPcmuFrame, sizeof(kPcmuFrame));
+
+  const FakeAudioReceiveStream& recv_stream = GetRecvStream(kSsrc);
+  EXPECT_EQ(recv_stream.received_packets(), 0);
+  DeliverPacket(packet);
+  EXPECT_EQ(recv_stream.received_packets(), 1);
+  EXPECT_TRUE(recv_stream.VerifyLastPacket(packet));
+
+  bool callback_fired = false;
+  receive_channel_->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_TRUE(WaitUntil([&]() { return callback_fired; },
+                        {.clock = &time_controller_}));
+
+  EXPECT_TRUE(receive_channel_->RemoveRecvStream(kSsrc));
+}
+
 // Tests that the library initializes and shuts down properly.
 TEST(WebRtcVoiceEngineTest, StartupShutdown) {
   AutoThread main_thread;
@@ -4154,6 +4186,54 @@ TEST(WebRtcVoiceEngineTest, CollectRecvCodecsWithLatePtAssignment) {
     EXPECT_EQ(find_codec({"telephone-event", 32000, 1}), -1);
     EXPECT_GE(find_codec({"telephone-event", 48000, 1}), num_specs);
   }
+}
+
+// Foo bar baz REAL
+TEST(WebRtcVoiceEngineTest,
+     RegisterOnSourceChangedCallbackForSsrcBeforeStreamCreation) {
+  FieldTrials field_trials = CreateTestFieldTrials();
+  GlobalSimulatedTimeController time_controller(Timestamp::Millis(4321));
+  Environment env(CreateEnvironment(&field_trials,
+                                    time_controller.CreateTaskQueueFactory(),
+                                    time_controller.GetClock()));
+
+  scoped_refptr<test::MockAudioDeviceModule> adm =
+      test::MockAudioDeviceModule::CreateStrict();
+  scoped_refptr<AudioEncoderFactory> encoder_factory =
+      CreateBuiltinAudioEncoderFactory();
+  scoped_refptr<AudioDecoderFactory> decoder_factory =
+      CreateBuiltinAudioDecoderFactory();
+  WebRtcVoiceEngine engine(env, adm, encoder_factory, decoder_factory, nullptr,
+                           nullptr, nullptr);
+  CallConfig call_config = CallConfig(env);
+  // call_config.audio_state = engine.voice().GetAudioState();
+  std::unique_ptr<Call> call = Call::Create(call_config);
+  std::unique_ptr<VoiceMediaReceiveChannelInterface> receive_channel =
+      engine.CreateReceiveChannel(env, call.get(), MediaConfig(),
+                                  AudioOptions(), CryptoOptions(),
+                                  AudioCodecPairId::Create());
+
+  constexpr uint32_t kSsrc = 1;
+  EXPECT_TRUE(
+      receive_channel->AddRecvStream(StreamParams::CreateLegacy(kSsrc)));
+
+  {
+    uint8_t packet_bytes[sizeof(kPcmuFrame)];
+    memcpy(packet_bytes, kPcmuFrame, sizeof(kPcmuFrame));
+
+    RtpPacketReceived packet;
+    packet.Parse(ArrayView<const uint8_t>(packet_bytes));
+    receive_channel->OnPacketReceived(packet);
+    Thread::Current()->ProcessMessages(0);
+  }
+
+  bool callback_fired = false;
+  receive_channel->SetOnSourceChangedCallback(
+      kSsrc, [&](bool, bool) { callback_fired = true; });
+  EXPECT_TRUE(
+      WaitUntil([&]() { return callback_fired; }, {.clock = &time_controller}));
+
+  EXPECT_TRUE(receive_channel->RemoveRecvStream(kSsrc));
 }
 
 }  // namespace

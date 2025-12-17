@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/frame_transformer_interface.h"
 #include "api/rtp_headers.h"
@@ -64,6 +65,8 @@ class MediaReceiveStreamInterface : public ReceiveStreamInterface {
   virtual void SetFrameDecryptor(
       scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) = 0;
 
+  virtual void SetOnSourceChangedCallback(
+      absl::AnyInvocable<void(bool, bool)> on_source_changed) = 0;
   virtual std::vector<RtpSource> GetSources() const = 0;
 
   virtual void SetRtcpMode(RtcpMode mode) = 0;

@@ -605,6 +605,13 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   void SetDepacketizerToDecoderFrameTransformer(
       uint32_t ssrc,
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
+  void SetOnSourceChangedCallback(
+      std::optional<uint32_t> ssrc,
+      std::function<void(bool, bool)> on_source_changed) override;
+  // TODO(https://crbug.com/463591201): When SetOnSourceChangedCallback() is
+  // wired up to the VideoRtpReceiver, delete the `ssrc` argument since it will
+  // always be the same as `on_source_changed_ssrc_` (which we might want to
+  // rename at that point).
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
 
  private:
@@ -671,6 +678,8 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
 
     const std::vector<uint32_t>& GetSsrcs() const;
 
+    void SetOnSourceChangedCallback(
+        absl::AnyInvocable<void(bool, bool)> on_source_changed);
     std::vector<RtpSource> GetSources();
 
     // Does not return codecs, nor header extensions,  they are filled by the
@@ -809,6 +818,18 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
 
   std::vector<RtpExtension> send_rtp_extensions_
       RTC_GUARDED_BY(thread_checker_);
+
+  // When the SSRC is signalled, the receiver only cares about this SSRC. When
+  // the SSRC is not signalled, the receiver cares about the unsignalled receive
+  // stream. `on_source_changed_callback_` is stored such that we can
+  // re-register any time the stream we care about is re-created.
+  std::optional<uint32_t> on_source_changed_ssrc_
+      RTC_GUARDED_BY(thread_checker_);
+  std::function<void(bool, bool)> on_source_changed_callback_
+      RTC_GUARDED_BY(thread_checker_);
+  WebRtcVideoReceiveStream* on_source_changed_stream_
+      RTC_GUARDED_BY(thread_checker_) = nullptr;
+  void MaybeRegisterOnSourceChangedCallback() RTC_RUN_ON(thread_checker_);
 
   VideoDecoderFactory* const decoder_factory_ RTC_GUARDED_BY(thread_checker_);
   std::vector<VideoCodecSettings> recv_codecs_ RTC_GUARDED_BY(thread_checker_);

@@ -399,6 +399,7 @@ rtc_source_set("receive_stream_interface") {
     "../api:scoped_refptr",
     "../api/crypto:frame_decryptor_interface",
     "../api/transport/rtp:rtp_source",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
   ]
 }
 
