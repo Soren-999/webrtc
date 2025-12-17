@@ -2038,10 +2038,20 @@ if (rtc_include_tests) {
       ]
     }
 
+    rtc_library_test("base64_unittest") {
+      sources = [ "base64_unittest.cc" ]
+      deps = [
+        ":base64",
+        "../api:array_view",
+        "../test:test_main",
+        "../test:test_support",
+        "//third_party/abseil-cpp/absl/strings:string_view",
+      ]
+    }
+
     rtc_library("rtc_base_approved_unittests") {
       testonly = true
       sources = [
-        "base64_unittest.cc",
         "bit_buffer_unittest.cc",
         "bitrate_tracker_unittest.cc",
         "bitstream_reader_unittest.cc",
@@ -2089,7 +2099,6 @@ if (rtc_include_tests) {
       deps = [
         ":async_packet_socket",
         ":async_udp_socket",
-        ":base64",
         ":bit_buffer",
         ":bitrate_tracker",
         ":bitstream_reader",
