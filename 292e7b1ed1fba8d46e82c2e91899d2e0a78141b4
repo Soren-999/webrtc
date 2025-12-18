@@ -1,0 +1,151 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4273ce_6adb6e31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T15:16:41Z",
+      "side": 1,
+      "message": "That\u0027s the bad thing about depending on randomized packet loss tests for verifying your state machine ... ideally we should have a state machine static analysis that proved that the end state was always reachable given enough time. Of course a test that switches to 100% packet loss after some packet and remains there will always time out - that\u0027s OK. But if we have states that have no exit triggered by a retransmission timer, we have a potential for errors that will come back and bite us.",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bc3196_99792806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T15:16:41Z",
+      "side": 1,
+      "message": "On the code, just nits.",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491adfae_b768e673",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T15:16:41Z",
+      "side": 1,
+      "message": "```suggestion\n    // If we receive msg w/o any data, that means that the peer\n```",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba79fee_9c07dba8",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T15:16:41Z",
+      "side": 1,
+      "message": "Suggest moving this DCHECK below the RTC_LOG, it\u0027s nice to get the better text on what failed.",
+      "fixSuggestions": [
+        {
+          "fixId": "de1515f7_5bf8456e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 1026,
+                "startChar": 0,
+                "endLine": 1027,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 1028,
+                "startChar": 0,
+                "endLine": 1028,
+                "endChar": 0
+              },
+              "replacement": "      RTC_DCHECK_NOTREACHED() \u003c\u003c \"StartSSL failed.\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1045cd96_bde8d39c",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T15:16:41Z",
+      "side": 1,
+      "message": "```suggestion\n    // pending_periodic_retransmit_dtls_packet_ is true or false.\n```",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f098737_db4cfd3c",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T15:16:41Z",
+      "side": 1,
+      "message": "```suggestion\n  // the RTT estimate is multiplied by 2, so the first timeout will be 400 ms.\n```",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ad84ce_444de488",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T15:16:41Z",
+      "side": 1,
+      "message": "And if not BoringSSL, should we DCHECK or add a commment that \"OpenSSL doesn\u0027t support changing the timeout\"?",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
