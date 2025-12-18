@@ -187,6 +187,10 @@ void SctpTransport::OnAssociationChangeCommunicationUp() {
   RTC_DCHECK(internal_sctp_transport_);
   if (internal_sctp_transport_->max_outbound_streams() &&
       internal_sctp_transport_->max_inbound_streams()) {
+    RTC_LOG(LS_ERROR) << "DEBUG: streams out "
+                      << *internal_sctp_transport_->max_outbound_streams()
+                      << " in "
+                      << *internal_sctp_transport_->max_inbound_streams();
     int max_channels =
         std::min(*(internal_sctp_transport_->max_outbound_streams()),
                  *(internal_sctp_transport_->max_inbound_streams()));
