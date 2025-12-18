@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9593c06d_1e22918b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T08:54:44Z",
+      "side": 1,
+      "message": "Nits only.",
+      "revId": "4169d921a9c4a029dbdc89c4cf065b88b06825ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c86272a_041ef589",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T08:54:44Z",
+      "side": 1,
+      "message": "Given that this is in rtp_transceiver, which is common code for video and audio, and that the two have very different header extensions, I think the name should be ConfigureExtraVideoHeaderExtensions.\n\n(The normal set of header extensions is generated elsewhere)\n\nIf audio, both uses_simulcast and uses_svc will be false, so it\u0027s harmless.",
+      "revId": "4169d921a9c4a029dbdc89c4cf065b88b06825ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e6a675_be566476",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T08:54:44Z",
+      "side": 1,
+      "message": "If they\u0027re only called in sequence, and from one place (DestroyMediaChannels), it seems that the only need for synchronization is a comment at the calling site saying \"this is the required sequence\".\n\nThe argument for making them a combined function is that it\u0027s part of the RtpTransceiver public interface, so a narrower interface is a Good Thing.\n\nThe use of signaling_thread_safety_ as a way to impose sequencing of those two seems quite obscure to me, so if we can stop needing that, it\u0027s a Good Thing.",
+      "revId": "4169d921a9c4a029dbdc89c4cf065b88b06825ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
