@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f2d606_66d43106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2025-12-18T07:26:35Z",
+      "side": 1,
+      "message": "Hi sorry, is it possible to get some context on what is breaking downstream? Maybe I can create a new CL which solves my object clash without breaking anything",
+      "revId": "b37a6b17276bf8d88405479ae0a48679a9caffb7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
