@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a6ab95_aa905576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-18T09:19:54Z",
+      "side": 1,
+      "message": "Hi,\nI think this fix would benefit the linux users. Let me know what you think and if anything more is needed for clarity.",
+      "revId": "98a2e5cb363aab2902e3ff4910a0a997d8ad89d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
