@@ -182,13 +182,6 @@ TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
     GTEST_SKIP() << "Needs boringssl.";
   }
 
-  if (GetParam().ice_lite &&
-      (!client_.config.dtls_in_stun && server_.config.dtls_in_stun)) {
-    // TODO(webrtc:404763475) - This configuration does not actually connect
-    // with this amount on packet loss. Needs to be fixed!
-    GTEST_SKIP() << "Bug!";
-  }
-
   ConfigureEmulatedNetwork();
   Prepare();
 
@@ -220,21 +213,6 @@ TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
 TEST_P(DtlsIceIntegrationTest, LongRunningTestWithPacketLoss) {
   if (!IsBoringSsl()) {
     GTEST_SKIP() << "Needs boringssl.";
-  }
-
-  if (GetParam().ice_lite &&
-      (!client_.config.dtls_in_stun && server_.config.dtls_in_stun)) {
-    // TODO(webrtc:404763475) - This configuration does not actually connect
-    // with this amount on packet loss. Needs to be fixed!
-    GTEST_SKIP() << "Bug!";
-  }
-
-  if (GetParam().ice_lite &&
-      (client_.config.dtls_in_stun && server_.config.dtls_in_stun) &&
-      (client_.config.pqc && server_.config.pqc)) {
-    // TODO(webrtc:404763475) - This configuration does not actually connect
-    // with this amount on packet loss. Needs to be fixed!
-    GTEST_SKIP() << "Bug!";
   }
 
   int seed = absl::GetFlag(FLAGS_long_running_seed);
