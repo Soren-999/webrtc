@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cc9396_a96cb1e9",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T12:46:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b302a1_efd7af99",
+      "revId": "41d105948b15ac3740c093909a9029574cd3bfbf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce930d75_355f02d8",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-18T11:53:53Z",
       "side": 1,
       "message": "I don\u0027t know when this is called - but GetMetrics() is only valid when the socket is connected. As this function return an optional, maybe just:\n\nif (const auto metrics \u003d socket_-\u003eGetMetrics()) {\n    return metrics-\u003enegotiated_maximum_outgoing_streams;\n}\nreturn std::nullopt;\n\nSame below",
+      "revId": "41d105948b15ac3740c093909a9029574cd3bfbf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d76f7c6_e55cd286",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T12:46:59Z",
+      "side": 1,
+      "message": "I looked at that (and it\u0027s why the CHECK is there) - GetMetrics() is valid as long as a TCB exists. But I don\u0027t see harm coming from returning nullopt if we don\u0027t have metrics, so modified.",
+      "parentUuid": "ce930d75_355f02d8",
       "revId": "41d105948b15ac3740c093909a9029574cd3bfbf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
