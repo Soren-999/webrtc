@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f57acb1_d5d9546f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T14:45:33Z",
+      "side": 1,
+      "message": "I distrust the layering.\n\nIt doesn\u0027t help that Tommi and I are both staring at the thread jumps and encapsulations between \"receiver\", \"channel\" and \"stream\" and not liking the spaghetti. In particular, the distinction between \"receiver\" and \"channel\" only makes sense for Plan B, and Plan B .... should die.\n\nPlease convince me I\u0027m wrong about this.....",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3178dc3e_8d73d9fa",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-18T14:45:33Z",
+      "side": 1,
+      "message": "I distrust the layering choice here.\n\nA source change is, conceptually, a receiver-level event. The concept of being informed about a source change is a receiver-level concept.\n\nIt would seem more natural to me to set the callback on the *receiver* level, and instead tell the channels and streams to ALWAYS inform the receiver about what the current set of sources are.\n\nThe only architectural reason to go deeper that I can see is that the normal path (no change) should not have any thread hops, since those would hurt performance.\n\nBut I don\u0027t see thread hops being added here.",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb0e90f_497ddc05",
