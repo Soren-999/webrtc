@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a471f055_2d4d4f28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3485001
+      },
+      "writtenOn": "2025-12-18T14:38:05Z",
+      "side": 1,
+      "message": "Thanks for the review. Sorry it took long time, got a lot that came in between.",
+      "revId": "dc391d27e3763e5a0b68ee9d1965b83efb9789b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
