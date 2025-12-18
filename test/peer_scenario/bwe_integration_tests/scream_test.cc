@@ -341,9 +341,27 @@ TEST(ScreamTest, LinkCapacity1000KbpsRtt100msEcn) {
                                               DataRate::KilobitsPerSec(1000))));
 }
 
+TEST(ScreamTest, LinkCapacity1500KbpsRtt30msNoEcn) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  SendMediaTestParams params;
+  params.test_duration = TimeDelta::Seconds(30);
+  params.callee_to_caller_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(1500), TimeDelta::Millis(15));
+  params.caller_to_callee_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(1500), TimeDelta::Millis(15));
+
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+  EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
+                                              DataRate::KilobitsPerSec(1000),
+                                              DataRate::KilobitsPerSec(2000))));
+}
+
 TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcn) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;
+  params.test_duration = TimeDelta::Seconds(30);
   params.callee_to_caller_path =
       CreateNetworkPath(s, /*use_dual_pi= */ false,
                         DataRate::KilobitsPerSec(2000), TimeDelta::Millis(25));
@@ -353,7 +371,7 @@ TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcn) {
 
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(1200),
+                                              DataRate::KilobitsPerSec(1500),
                                               DataRate::KilobitsPerSec(2300))));
 }
 
@@ -379,6 +397,7 @@ TEST(ScreamTest, LinkCapacity2MbpsRtt50msEcn) {
 TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcnWithGoogCC) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;
+  params.test_duration = TimeDelta::Seconds(30);
   params.callee_to_caller_path =
       CreateNetworkPath(s, /*use_dual_pi= */ false,
                         DataRate::KilobitsPerSec(2000), TimeDelta::Millis(25));
@@ -398,6 +417,7 @@ TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcnWithGoogCC) {
 TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcnWithTwcc) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;
+  params.test_duration = TimeDelta::Seconds(30);
   params.callee_to_caller_path =
       CreateNetworkPath(s, /*use_dual_pi= */ false,
                         DataRate::KilobitsPerSec(2000), TimeDelta::Millis(25));
