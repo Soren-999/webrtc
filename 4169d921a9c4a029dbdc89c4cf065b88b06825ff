@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4a9033_63700829",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-18T10:06:18Z",
+      "side": 1,
+      "message": "it turned out that the tests that verified that the headers were correctly configured, actually had the sender/receiver configured to be of type audio 😐\ntests now fixed.",
+      "parentUuid": "c8770e8f_d9f5fc4d",
+      "revId": "4169d921a9c4a029dbdc89c4cf065b88b06825ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e6a675_be566476",
