@@ -48,6 +48,7 @@ class ScreamV2 {
   DataRate pacing_rate() const {
     return target_rate_ * params_.pacing_factor.Get();
   }
+
   TimeDelta rtt() const { return delay_based_congestion_control_.rtt(); }
 
   // Max data in flight before the send window is full.
