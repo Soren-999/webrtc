@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c6d177_35a1ca28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-12-18T16:47:31Z",
+      "side": 1,
+      "message": "Thanks for this fix, this just looks like a bug in the original implementation.",
+      "revId": "3381fecbb6610cf9f30b08b2d173d025f5e55ad7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4369db_c797908c",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2025-12-18T16:47:31Z",
+      "side": 1,
+      "message": "You\u0027ve updated the only callsite for this function to pass a value, so the default value isn\u0027t needed.",
+      "revId": "3381fecbb6610cf9f30b08b2d173d025f5e55ad7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
