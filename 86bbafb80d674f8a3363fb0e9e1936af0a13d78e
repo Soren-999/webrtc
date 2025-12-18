@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cbc8b6_6a5c8c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-18T07:44:46Z",
+      "side": 1,
+      "message": "ping. Internal bots should pass now, at the cost of including test_main as target too often but it seem GN is smart about that and eliminates the duplicate.",
+      "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
