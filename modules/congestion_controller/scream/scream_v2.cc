@@ -52,6 +52,13 @@ bool HasLostPackets(const TransportPacketsFeedback& msg) {
   return false;
 }
 
+TimeDelta FeedbackHoldTime(const TransportPacketsFeedback& msg) {
+  std::vector<PacketResult> sorted_packets = msg.SortedByReceiveTime();
+  return sorted_packets.back().receive_time +
+         sorted_packets.back().arrival_time_offset.value_or(TimeDelta::Zero()) -
+         sorted_packets.front().receive_time;
+}
+
 }  // namespace
 
 ScreamV2::ScreamV2(const Environment& env)
@@ -68,16 +75,33 @@ void ScreamV2::SetTargetBitrateConstraints(DataRate min, DataRate max) {
                      << " max_target_bitrate_=" << max_target_bitrate_;
 }
 
+void ScreamV2::OnPacketSent(DataSize data_in_flight) {
+  max_data_in_flight_this_rtt_ =
+      std::max(max_data_in_flight_this_rtt_, data_in_flight);
+}
+
 void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
+  max_data_in_flight_this_rtt_ =
+      std::max(max_data_in_flight_this_rtt_, msg.data_in_flight);
+
   delay_based_congestion_control_.OnTransportPacketsFeedback(msg);
+  UpdateFeedbackHoldTime(msg);
   UpdateL4SAlpha(msg);
   UpdateRefWindow(msg);
   UpdateTargetRate(msg);
   env_.event_log().Log(std::make_unique<RtcEventBweUpdateScream>(
-      ref_window_, msg.data_in_flight, target_rate_,
+      ref_window_, max_data_in_flight_this_rtt_, target_rate_,
       delay_based_congestion_control_.rtt(),
       delay_based_congestion_control_.queue_delay(),
       /*l4s_marked_permille*/ l4s_alpha_ * 1000));
+
+  if (msg.feedback_time - last_data_in_flight_update_ >=
+      std::max(params_.virtual_rtt.Get(),
+               delay_based_congestion_control_.rtt())) {
+    last_data_in_flight_update_ = msg.feedback_time;
+    max_data_in_flight_prev_rtt_ = max_data_in_flight_this_rtt_;
+    max_data_in_flight_this_rtt_ = DataSize::Zero();
+  }
 }
 
 void ScreamV2::UpdateL4SAlpha(const TransportPacketsFeedback& msg) {
@@ -105,9 +129,6 @@ void ScreamV2::UpdateL4SAlpha(const TransportPacketsFeedback& msg) {
 }
 
 void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
-  max_data_in_flight_this_rtt_ =
-      std::max(max_data_in_flight_this_rtt_, msg.data_in_flight);
-
   bool is_ce = msg.HasPacketWithEcnCe();
   bool is_loss = HasLostPackets(msg);
   bool is_virtual_ce = false;
@@ -260,13 +281,6 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
     allow_ref_window_i_update_ = true;
   }
 
-  if (msg.feedback_time - last_data_in_flight_update_ >=
-      max_of_virtual_and_smothed_rtt) {
-    last_data_in_flight_update_ = msg.feedback_time;
-    max_data_in_flight_prev_rtt_ = max_data_in_flight_this_rtt_;
-    max_data_in_flight_this_rtt_ = DataSize::Zero();
-  }
-
   RTC_LOG_IF(LS_VERBOSE, previous_ref_window != ref_window_)
       << "ScreamV2: "
       << ", ref_window = " << ref_window_ << " ref_window_i_=" << ref_window_i_
@@ -294,10 +308,20 @@ DataSize ScreamV2::max_data_in_flight() const {
   return ref_window_ * ref_window_overhead;
 }
 
+void ScreamV2::UpdateFeedbackHoldTime(const TransportPacketsFeedback& msg) {
+  const TimeDelta feedback_hold_time = FeedbackHoldTime(msg);
+  if (feedback_hold_time_.IsZero()) {
+    feedback_hold_time_ = feedback_hold_time;
+  }
+  feedback_hold_time_ =
+      feedback_hold_time_ * 7.0 / 8.0 + feedback_hold_time / 8.0;
+}
+
 void ScreamV2::UpdateTargetRate(const TransportPacketsFeedback& msg) {
   // Avoid division by zero.
   const TimeDelta non_zero_smoothed_rtt =
       std::max(delay_based_congestion_control_.rtt(), TimeDelta::Millis(1));
+
   double scale_target_rate = 1.0;
   // Scale down target rate slightly when the reference window is very small
   // compared to MSS
@@ -305,7 +329,8 @@ void ScreamV2::UpdateTargetRate(const TransportPacketsFeedback& msg) {
       (1.0 - std::clamp(ref_window_mss_ratio() - 0.1, 0.0, 0.2));
 
   DataRate target_rate =
-      scale_target_rate * (ref_window_ / non_zero_smoothed_rtt);
+      scale_target_rate *
+      (ref_window_ / (non_zero_smoothed_rtt + feedback_hold_time_));
 
   if (!delay_based_congestion_control_.IsQueueDrainedInTime(
           msg.feedback_time)) {
