@@ -33,6 +33,24 @@
       "message": "You\u0027ve updated the only callsite for this function to pass a value, so the default value isn\u0027t needed.",
       "revId": "3381fecbb6610cf9f30b08b2d173d025f5e55ad7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86843f77_20b83703",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-19T09:52:49Z",
+      "side": 1,
+      "message": "OK I agree. was abit too cautious there",
+      "parentUuid": "df4369db_c797908c",
+      "revId": "3381fecbb6610cf9f30b08b2d173d025f5e55ad7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
