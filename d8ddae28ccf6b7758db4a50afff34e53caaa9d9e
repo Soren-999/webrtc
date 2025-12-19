@@ -22,6 +22,30 @@
       },
       "revId": "d8ddae28ccf6b7758db4a50afff34e53caaa9d9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c159bc1_8fae538d",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-19T13:49:08Z",
+      "side": 1,
+      "message": "It \"should never happen\". It happened before just because we use an incorrectly sized vector in speed controllers. I\u0027ll change this to a DCHECK.",
+      "parentUuid": "473b2bae_6c7e0765",
+      "range": {
+        "startLine": 749,
+        "startChar": 2,
+        "endLine": 751,
+        "endChar": 70
+      },
+      "revId": "d8ddae28ccf6b7758db4a50afff34e53caaa9d9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
