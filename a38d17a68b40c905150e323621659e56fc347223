@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937261db_8ce5a2fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:17:50Z",
+      "side": 1,
+      "message": "```suggestion\n5) Add a new test that verifies that using dtls-in-stun leads to shorter\n```",
+      "revId": "a38d17a68b40c905150e323621659e56fc347223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838753ef_36f5a415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:17:50Z",
+      "side": 1,
+      "message": "I\u0027m doing +1 on this one. Nits only.\n\nI think the test runs in simulated time, just want to be sure of that.",
+      "revId": "a38d17a68b40c905150e323621659e56fc347223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bb8959_e88fafe7",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:17:50Z",
+      "side": 1,
+      "message": "Either write this as a matcher, or spell out \"LessThan\".",
+      "fixSuggestions": [
+        {
+          "fixId": "220d12d0_8a67d795",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 412,
+                "startChar": 0,
+                "endLine": 413,
+                "endChar": 0
+              },
+              "replacement": "  bool LessThan(SamplesStatsCounter\u0026 s1, SamplesStatsCounter\u0026 s2) {\n"
+            },
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 458,
+                "startChar": 0,
+                "endLine": 459,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_TRUE(LessThan(result, stats_results[0]));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a38d17a68b40c905150e323621659e56fc347223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4d7ea2_41965c48",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:17:50Z",
+      "side": 1,
+      "message": "Not used?",
+      "fixSuggestions": [
+        {
+          "fixId": "842eb5a9_3607a436",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a38d17a68b40c905150e323621659e56fc347223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d2075e_387dd3fa",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:17:50Z",
+      "side": 1,
+      "message": "Add a comment here that we use a fixed seed to get consistent behavior?\n(I remember that we had one random generator that ignored the seed, defeating consistency .... if that happened, it would be a bug)",
+      "fixSuggestions": [
+        {
+          "fixId": "9715e921_54e76342",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_ice_integration_test.cc",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 440,
+                "endChar": 0
+              },
+              "replacement": "  // Use a fixed seed to get consistent behavior.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a38d17a68b40c905150e323621659e56fc347223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d606b8_feb49917",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:17:50Z",
+      "side": 1,
+      "message": "Is this running in simulated time or in real time? If in real time, this is going to be flaky to some degree.",
+      "revId": "a38d17a68b40c905150e323621659e56fc347223",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
