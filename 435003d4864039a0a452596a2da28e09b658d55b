@@ -1,0 +1,155 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "740e33e1_6372cfe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:47:51Z",
+      "side": 1,
+      "message": "I like this direction. Agree that the long parameter lists look awful, we\u0027ll have to look at refactoring those later, but we can live with this for now.\n\nNits, approving ahead of the merge conflict resolution.",
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4b78d7_a0656612",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:47:51Z",
+      "side": 1,
+      "message": "It seems strange to have a method named Get() that does active disconnection. Suggest to call it DetachTrackAndGetStopTask.",
+      "fixSuggestions": [
+        {
+          "fixId": "84b53e7b_fd5b330e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 613,
+                "endChar": 0
+              },
+              "replacement": "absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e RtpSenderBase::DetachTrackAndGetStopTask() {\n"
+            },
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 615,
+                "startChar": 0,
+                "endLine": 616,
+                "endChar": 0
+              },
+              "replacement": "  TRACE_EVENT0(\"webrtc\", \"RtpSenderBase::DetachTrackAndGetStopTask\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9823be8_c987690c",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:47:51Z",
+      "side": 1,
+      "message": "The T suffix looks a bit strange - what about CreateReceiverOfType?",
+      "fixSuggestions": [
+        {
+          "fixId": "90516a9c_71bef988",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 202,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "CreateReceiverOfType(Thread* signaling_thread,\n                     Thread* worker_thread,\n                     absl::string_view receiver_id,\n                     MediaReceiveChannelInterface* receive_channel) {\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "    return CreateReceiverOfType\u003cAudioRtpReceiver,\n                                VoiceMediaReceiveChannelInterface\u003e(\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "  return CreateReceiverOfType\u003cVideoRtpReceiver,\n                              VideoMediaReceiveChannelInterface\u003e(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51b05bf_8ba8edb8",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:47:51Z",
+      "side": 1,
+      "message": "Drive-by comment: AudioCodecPairId is not used for anything now that iSAC is dead. But it was a laborious job to delete it (I tried). Perhaps Gemini can do better...",
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2597320_3db18d79",
+        "filename": "pc/test/fake_peer_connection_for_stats.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-19T11:47:51Z",
+      "side": 1,
+      "message": "Should we file a bug here and make it a TODO?",
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
