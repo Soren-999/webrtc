@@ -130,6 +130,8 @@ void PacingController::SetCongested(bool congested) {
   if (congested_ && !congested) {
     UpdateBudgetWithElapsedTime(UpdateTimeAndGetElapsed(CurrentTime()));
   }
+  RTC_LOG_IF(LS_INFO, congested_ != congested)
+      << "Changing congested " << congested;
   congested_ = congested;
 }
 

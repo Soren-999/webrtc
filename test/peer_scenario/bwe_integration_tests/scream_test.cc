@@ -410,9 +410,10 @@ TEST(ScreamTest, LinkCapacity2MbpsRtt50msNoEcnWithTwcc) {
   };
 
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
-  EXPECT_THAT(result.caller_stats.back(),
-              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(1000),
-                                            DataRate::KilobitsPerSec(2600)));
+
+  EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
+                                              DataRate::KilobitsPerSec(1500),
+                                              DataRate::KilobitsPerSec(2500))));
 }
 
 TEST(ScreamTest, CallerPauseSendingVideoIfFeedbackNotReceived) {

@@ -68,16 +68,32 @@ void ScreamV2::SetTargetBitrateConstraints(DataRate min, DataRate max) {
                      << " max_target_bitrate_=" << max_target_bitrate_;
 }
 
+void ScreamV2::OnPacketSent(DataSize data_in_flight) {
+  max_data_in_flight_this_rtt_ =
+      std::max(max_data_in_flight_this_rtt_, data_in_flight);
+}
+
 void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
+  max_data_in_flight_this_rtt_ =
+      std::max(max_data_in_flight_this_rtt_, msg.data_in_flight);
+
   delay_based_congestion_control_.OnTransportPacketsFeedback(msg);
   UpdateL4SAlpha(msg);
   UpdateRefWindow(msg);
   UpdateTargetRate(msg);
   env_.event_log().Log(std::make_unique<RtcEventBweUpdateScream>(
-      ref_window_, msg.data_in_flight, target_rate_,
+      ref_window_, max_data_in_flight_this_rtt_, target_rate_,
       delay_based_congestion_control_.rtt(),
       delay_based_congestion_control_.queue_delay(),
       /*l4s_marked_permille*/ l4s_alpha_ * 1000));
+
+  if (msg.feedback_time - last_data_in_flight_update_ >=
+      std::max(params_.virtual_rtt.Get(),
+               delay_based_congestion_control_.rtt())) {
+    last_data_in_flight_update_ = msg.feedback_time;
+    max_data_in_flight_prev_rtt_ = max_data_in_flight_this_rtt_;
+    max_data_in_flight_this_rtt_ = DataSize::Zero();
+  }
 }
 
 void ScreamV2::UpdateL4SAlpha(const TransportPacketsFeedback& msg) {
@@ -105,9 +121,6 @@ void ScreamV2::UpdateL4SAlpha(const TransportPacketsFeedback& msg) {
 }
 
 void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
-  max_data_in_flight_this_rtt_ =
-      std::max(max_data_in_flight_this_rtt_, msg.data_in_flight);
-
   bool is_ce = msg.HasPacketWithEcnCe();
   bool is_loss = HasLostPackets(msg);
   bool is_virtual_ce = false;
@@ -258,13 +271,6 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
     // It means that `ref_window_i` can increase if `rew_window` increase and
     // there is a congestion event.
     allow_ref_window_i_update_ = true;
-  }
-
-  if (msg.feedback_time - last_data_in_flight_update_ >=
-      max_of_virtual_and_smothed_rtt) {
-    last_data_in_flight_update_ = msg.feedback_time;
-    max_data_in_flight_prev_rtt_ = max_data_in_flight_this_rtt_;
-    max_data_in_flight_this_rtt_ = DataSize::Zero();
   }
 
   RTC_LOG_IF(LS_VERBOSE, previous_ref_window != ref_window_)

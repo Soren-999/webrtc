@@ -40,6 +40,7 @@ class ScreamV2 {
   void SetTargetBitrateConstraints(DataRate min, DataRate max);
   void SetFirstTargetRate(DataRate target_rate) { target_rate_ = target_rate; }
 
+  void OnPacketSent(DataSize data_in_flight);
   void OnTransportPacketsFeedback(const TransportPacketsFeedback& msg);
 
   DataRate target_rate() const {
