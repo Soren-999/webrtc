@@ -29,6 +29,7 @@
 #include "api/scoped_refptr.h"
 #include "api/stats/rtc_stats_collector_callback.h"
 #include "api/stats/rtc_stats_report.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/timestamp.h"
 #include "call/call.h"
@@ -61,6 +62,7 @@ class RTCStatsCollector : public RefCountInterface {
   static scoped_refptr<RTCStatsCollector> Create(
       PeerConnectionInternal* pc,
       const Environment& env,
+      scoped_refptr<PendingTaskSafetyFlag> network_safety,
       int64_t cache_lifetime_us = 50 * kNumMicrosecsPerMillisec);
 
   // Gets a recent stats report. If there is a report cached that is still fresh
@@ -90,6 +92,7 @@ class RTCStatsCollector : public RefCountInterface {
   // If there is a `GetStatsReport` requests in-flight, waits until it has been
   // completed. Must be called on the signaling thread.
   void WaitForPendingRequest();
+  void CancelPendingRequest();
 
   // Called by the PeerConnection instance when data channel states change.
   void OnSctpDataChannelStateChanged(int channel_id,
@@ -98,6 +101,7 @@ class RTCStatsCollector : public RefCountInterface {
  protected:
   RTCStatsCollector(PeerConnectionInternal* pc,
                     const Environment& env,
+                    scoped_refptr<PendingTaskSafetyFlag> network_safety,
                     int64_t cache_lifetime_us);
   ~RTCStatsCollector();
 
@@ -237,6 +241,7 @@ class RTCStatsCollector : public RefCountInterface {
   // Stats gathering on a particular thread.
   void ProducePartialResultsOnSignalingThread(Timestamp timestamp);
   void ProducePartialResultsOnNetworkThread(
+      scoped_refptr<PendingTaskSafetyFlag> signaling_safety,
       Timestamp timestamp,
       std::optional<std::string> sctp_transport_name);
   // Merges `network_report_` into `partial_report_` and completes the request.
@@ -302,7 +307,8 @@ class RTCStatsCollector : public RefCountInterface {
   // report is.
   int64_t cache_timestamp_us_;
   int64_t cache_lifetime_us_;
-  scoped_refptr<const RTCStatsReport> cached_report_;
+  scoped_refptr<const RTCStatsReport> cached_report_
+      RTC_GUARDED_BY(signaling_thread_);
 
   // Data recorded and maintained by the stats collector during its lifetime.
   // Some stats are produced from this record instead of other components.
@@ -321,6 +327,8 @@ class RTCStatsCollector : public RefCountInterface {
     flat_set<int> opened_data_channels;
   };
   InternalRecord internal_record_;
+  ScopedTaskSafety signaling_safety_;
+  const scoped_refptr<PendingTaskSafetyFlag> network_thread_safety_;
 };
 
 }  // namespace webrtc

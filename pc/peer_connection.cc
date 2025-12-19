@@ -608,7 +608,8 @@ PeerConnection::PeerConnection(
           worker_thread())),
       call_ptr_(call_.get()),
       legacy_stats_(std::make_unique<LegacyStatsCollector>(this, env_.clock())),
-      stats_collector_(RTCStatsCollector::Create(this, env_)),
+      stats_collector_(
+          RTCStatsCollector::Create(this, env_, network_thread_safety_)),
       // RFC 3264: The numeric value of the session id and version in the
       // o line MUST be representable with a "64 bit signed integer".
       // Due to this constraint session id `session_id_` is max limited to
@@ -673,6 +674,7 @@ PeerConnection::PeerConnection(
 PeerConnection::~PeerConnection() {
   TRACE_EVENT0("webrtc", "PeerConnection::~PeerConnection");
   RTC_DCHECK_RUN_ON(signaling_thread());
+  RTC_LOG_THREAD_BLOCK_COUNT();
 
   if (sdp_handler_) {
     sdp_handler_->PrepareForShutdown();
@@ -693,7 +695,9 @@ PeerConnection::~PeerConnection() {
 
   legacy_stats_.reset(nullptr);
   if (stats_collector_) {
-    stats_collector_->WaitForPendingRequest();
+    stats_collector_->CancelPendingRequest();
+    // TODO(tommi): Perhaps the `stats_collector_` will also need requests
+    // to be cancelled on the network thread?
     stats_collector_ = nullptr;
   }
 
