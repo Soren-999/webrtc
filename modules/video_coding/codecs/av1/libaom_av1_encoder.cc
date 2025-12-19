@@ -9,6 +9,7 @@
  */
 #include "modules/video_coding/codecs/av1/libaom_av1_encoder.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <map>
@@ -433,6 +434,7 @@ int LibaomAv1Encoder::InitEncode(const VideoCodec* codec_settings,
   if (encoder_speed_experiment_.IsDynamicSpeedEnabled()) {
     LibaomSpeedConfigFactory speed_config_factory(
         codec_settings->GetVideoEncoderComplexity(), codec_settings->mode);
+    speed_controllers_.clear();
 
     if (SvcEnabled()) {
       for (int si = 0; si < svc_params_->number_spatial_layers; ++si) {
@@ -742,6 +744,10 @@ TimeDelta LibaomAv1Encoder::GetFrameInterval(int spatial_index) const {
   if (!SvcEnabled()) {
     return frame_interval;
   }
+
+  // Make sure the spatial index is valid.
+  spatial_index =
+      std::min(spatial_index, svc_params_->number_spatial_layers - 1);
 
   // Allocate a time slice for each spatial layer, proportional to the
   // fraction of pixels allocated for that layer.
