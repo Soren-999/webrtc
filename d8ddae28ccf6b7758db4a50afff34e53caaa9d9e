@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473b2bae_6c7e0765",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-19T13:45:11Z",
+      "side": 1,
+      "message": "What is the valid case for this function to be called with invalid spatial_index? Should caller do this check and avoid calling the function with invalid index?",
+      "range": {
+        "startLine": 749,
+        "startChar": 2,
+        "endLine": 751,
+        "endChar": 70
+      },
+      "revId": "d8ddae28ccf6b7758db4a50afff34e53caaa9d9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
