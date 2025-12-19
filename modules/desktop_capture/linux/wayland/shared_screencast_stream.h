@@ -26,6 +26,7 @@
 namespace webrtc {
 
 class SharedScreenCastStreamPrivate;
+class EglDmaBufBase;
 
 class RTC_EXPORT SharedScreenCastStream
     : public RefCountedNonVirtual<SharedScreenCastStream> {
@@ -40,7 +41,14 @@ class RTC_EXPORT SharedScreenCastStream
     virtual void OnBufferCorruptedData() = 0;
     virtual void OnEmptyBuffer() = 0;
     virtual void OnStreamConfigured() = 0;
-    virtual void OnFrameRateChanged(uint32_t frame_rate) = 0;
+    // FIXME: this cannot be removed because of Chromium
+    virtual void OnFrameRateChanged(uint32_t frame_rate) {}
+    // FIXME: this cannot be = 0 as it will also break Chromium
+    virtual void OnFormatChanged(uint32_t format,
+                                 uint32_t width,
+                                 uint32_t height,
+                                 uint32_t frame_rate,
+                                 uint64_t modifier) {}
 
    protected:
     Observer() = default;
@@ -48,6 +56,8 @@ class RTC_EXPORT SharedScreenCastStream
   };
 
   static scoped_refptr<SharedScreenCastStream> CreateDefault();
+  static scoped_refptr<SharedScreenCastStream> CreateWithEglDmaBuf(
+      std::unique_ptr<EglDmaBufBase> egl_dmabuf);
 
   bool StartScreenCastStream(uint32_t stream_node_id);
   bool StartScreenCastStream(uint32_t stream_node_id,
@@ -88,6 +98,7 @@ class RTC_EXPORT SharedScreenCastStream
 
  protected:
   SharedScreenCastStream();
+  explicit SharedScreenCastStream(std::unique_ptr<EglDmaBufBase> egl_dmabuf);
 
  private:
   friend class SharedScreenCastStreamPrivate;
