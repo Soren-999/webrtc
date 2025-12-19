@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5046ea3_a75284fc",
+        "filename": "modules/video_coding/deprecated/receiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 16458
+      },
+      "writtenOn": "2025-12-19T19:44:48Z",
+      "side": 0,
+      "message": "This event is weird because it emits to a track identified by a timestamp (which was probably unintended), without a matching start or end.\nSince this is in deprecated/ I figured we can remove it instead of trying to figure out what it\u0027s meant to do.",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 54
+      },
+      "revId": "eb95c1e249b1887630fb52015a47697763b1a31b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
