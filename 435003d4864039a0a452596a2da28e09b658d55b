@@ -63,6 +63,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c61fe3d_68ddc209",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-19T15:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f4b78d7_a0656612",
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9823be8_c987690c",
@@ -120,6 +138,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eecb8832_fcca004e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 49
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-19T15:02:34Z",
+      "side": 1,
+      "message": "Done. The \u0027T\u0027 suffix was supposed to stand for Template since there\u0027s both a `CreateReceiver` and `CreateReceiverT`, however now changed to `CreateReceiverOfType`.",
+      "parentUuid": "e9823be8_c987690c",
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b51b05bf_8ba8edb8",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 49
@@ -148,6 +184,24 @@
       "writtenOn": "2025-12-19T11:47:51Z",
       "side": 1,
       "message": "Should we file a bug here and make it a TODO?",
+      "revId": "435003d4864039a0a452596a2da28e09b658d55b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278671db_b156361d",
+        "filename": "pc/test/fake_peer_connection_for_stats.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-19T15:02:34Z",
+      "side": 1,
+      "message": "done - bugs.webrtc.org/470300031",
+      "parentUuid": "f2597320_3db18d79",
       "revId": "435003d4864039a0a452596a2da28e09b658d55b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
