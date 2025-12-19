@@ -90,7 +90,7 @@ TEST_P(SaturationDetectorParametrizedTest,
 }
 
 TEST_P(SaturationDetectorParametrizedTest,
-       VerifyActivityDetectionTransientBehavior) {
+       VerifyVerifyActivityDetectionTransientBehavior) {
   const int sample_rate_hz = std::get<0>(GetParam());
   const float dc_level = std::get<1>(GetParam());
 
