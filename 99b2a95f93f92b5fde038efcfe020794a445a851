@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57473257_2c01b0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19929
+      },
+      "writtenOn": "2025-12-19T09:11:39Z",
+      "side": 1,
+      "message": "LGTM exceot for one nit",
+      "revId": "99b2a95f93f92b5fde038efcfe020794a445a851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fccf74_ce47d699",
+        "filename": "modules/audio_processing/capture_mixer/saturation_estimator_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 19929
+      },
+      "writtenOn": "2025-12-19T09:11:39Z",
+      "side": 1,
+      "message": "Remove one Verify",
+      "fixSuggestions": [
+        {
+          "fixId": "4b2e18f4_e228c75d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/capture_mixer/saturation_estimator_unittest.cc",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "       VerifyActivityDetectionTransientBehavior) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99b2a95f93f92b5fde038efcfe020794a445a851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
