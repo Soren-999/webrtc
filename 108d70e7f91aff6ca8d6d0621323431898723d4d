@@ -16,6 +16,41 @@
       "message": "Hello, \n\nWould appreciate if ya\u0027ll could take a look at this one. Patch seems to fix the problem of freezing audio, as mentioned in the bug report. But I am also open to alternative ways to avoid calling OutputDebugStringA().",
       "revId": "108d70e7f91aff6ca8d6d0621323431898723d4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380a333c_c4ea74d8",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-19T15:07:48Z",
+      "side": 1,
+      "message": "Can we use `#if RTC_DLOG_IS_ON` instead?",
+      "fixSuggestions": [
+        {
+          "fixId": "5b5ae695_229fd573",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 379,
+                "startChar": 0,
+                "endLine": 380,
+                "endChar": 0
+              },
+              "replacement": "#if RTC_DLOG_IS_ON\n"
+            }
+          ]
+        }
+      ],
+      "revId": "108d70e7f91aff6ca8d6d0621323431898723d4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
