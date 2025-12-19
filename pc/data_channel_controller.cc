@@ -158,6 +158,15 @@ void DataChannelController::SetBufferedAmountLowThreshold(StreamId sid,
                                                          bytes);
 }
 
+void DataChannelController::OnTransportConnected() {
+  RTC_DCHECK_RUN_ON(network_thread());
+  RTC_DCHECK(data_channel_transport_);
+  RTC_DCHECK(data_channel_transport_->MaxChannels().has_value());
+  sid_allocator_.SetMaxSid(*data_channel_transport_->MaxChannels() - 1);
+  RTC_DCHECK(data_channel_transport_->DtlsRole().has_value());
+  AllocateSctpSids(*data_channel_transport_->DtlsRole());
+}
+
 void DataChannelController::OnDataReceived(int channel_id,
                                            DataMessageType type,
                                            const CopyOnWriteBuffer& buffer) {
@@ -210,15 +219,10 @@ void DataChannelController::OnReadyToSend() {
   RTC_DCHECK_RUN_ON(network_thread());
   auto copy = sctp_data_channels_n_;
   for (const auto& channel : copy) {
-    if (channel->sid_n().has_value()) {
-      channel->OnTransportReady();
-    } else {
-      // This happens for role==SSL_SERVER channels when we get notified by
-      // the transport *before* the SDP code calls `AllocateSctpSids` to
-      // trigger assignment of sids. In this case OnTransportReady() will be
-      // called from within `AllocateSctpSids` below.
-      RTC_LOG(LS_INFO) << "OnReadyToSend: Still waiting for an id for channel.";
-    }
+    // All channels are supposed to either have an ID allocated in
+    // OnConnected, or be deleted at this point.
+    RTC_DCHECK(channel->sid_n().has_value());
+    channel->OnTransportReady();
   }
 }
 
