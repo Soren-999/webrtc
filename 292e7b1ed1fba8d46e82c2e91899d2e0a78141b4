@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63218f4e_4baf351c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-19T03:53:33Z",
+      "side": 1,
+      "message": "ack,",
+      "parentUuid": "2a4273ce_6adb6e31",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "11bc3196_99792806",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-18T15:16:41Z",
       "side": 1,
       "message": "```suggestion\n    // If we receive msg w/o any data, that means that the peer\n```",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5854fbac_4cb60e27",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-19T03:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491adfae_b768e673",
       "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -97,6 +133,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "452f651e_0f4a7688",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-19T03:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba79fee_9c07dba8",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1045cd96_bde8d39c",
@@ -110,6 +164,24 @@
       "writtenOn": "2025-12-18T15:16:41Z",
       "side": 1,
       "message": "```suggestion\n    // pending_periodic_retransmit_dtls_packet_ is true or false.\n```",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f6ff3c_cf5852d7",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-19T03:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1045cd96_bde8d39c",
       "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -131,6 +203,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ead30de_57180a18",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-19T03:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f098737_db4cfd3c",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23ad84ce_444de488",
@@ -144,6 +234,24 @@
       "writtenOn": "2025-12-18T15:16:41Z",
       "side": 1,
       "message": "And if not BoringSSL, should we DCHECK or add a commment that \"OpenSSL doesn\u0027t support changing the timeout\"?",
+      "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e35177_257c800a",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-12-19T03:53:33Z",
+      "side": 1,
+      "message": "looking at SetInitialRetransmissionTimeout a few lines above,\nwe simply ignore...i\u0027m fine with that...",
+      "parentUuid": "23ad84ce_444de488",
       "revId": "292e7b1ed1fba8d46e82c2e91899d2e0a78141b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
