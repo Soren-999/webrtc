@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bab1bc9_ce423a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2025-12-19T12:31:54Z",
+      "side": 1,
+      "message": "Hello, \n\nWould appreciate if ya\u0027ll could take a look at this one. Patch seems to fix the problem of freezing audio, as mentioned in the bug report. But I am also open to alternative ways to avoid calling OutputDebugStringA().",
+      "revId": "108d70e7f91aff6ca8d6d0621323431898723d4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
