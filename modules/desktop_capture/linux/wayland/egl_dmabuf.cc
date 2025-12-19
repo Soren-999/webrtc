@@ -577,6 +577,13 @@ void EglDrmDevice::MarkModifierFailed(uint32_t format, uint64_t modifier) {
   failed_modifiers_[format].insert(modifier);
 }
 
+void EglDrmDevice::MarkModifierFailed(uint64_t modifier) {
+  for (uint32_t format : {SPA_VIDEO_FORMAT_BGRA, SPA_VIDEO_FORMAT_RGBA,
+                          SPA_VIDEO_FORMAT_BGRx, SPA_VIDEO_FORMAT_RGBx}) {
+    MarkModifierFailed(format, modifier);
+  }
+}
+
 RTC_NO_SANITIZE("cfi-icall")
 bool EglDrmDevice::ImageFromDmaBuf(const DesktopSize& size,
                                    uint32_t format,
@@ -875,7 +882,7 @@ void EglDmaBuf::EnumerateDrmDevices() {
                    << ret << " available";
 }
 
-EglDrmDevice* EglDmaBuf::GetRenderDevice() {
+EglDrmDevice* EglDmaBufBase::GetRenderDevice() {
   if (preferred_render_device_id_ == DEVICE_ID_INVALID) {
     if (default_platform_device_) {
       return default_platform_device_.get();
@@ -895,7 +902,7 @@ EglDrmDevice* EglDmaBuf::GetRenderDevice() {
   return it->second.get();
 }
 
-bool EglDmaBuf::SetPreferredRenderDevice(dev_t device_id) {
+bool EglDmaBufBase::SetPreferredRenderDevice(dev_t device_id) {
   if (device_id == DEVICE_ID_INVALID) {
     RTC_LOG(LS_ERROR) << "Cannot set invalid device ID as render device";
     return false;
@@ -914,8 +921,8 @@ bool EglDmaBuf::SetPreferredRenderDevice(dev_t device_id) {
   return true;
 }
 
-const std::map<dev_t, std::unique_ptr<EglDrmDevice>>& EglDmaBuf::GetDevices()
-    const {
+const std::map<dev_t, std::unique_ptr<EglDrmDevice>>&
+EglDmaBufBase::GetDevices() const {
   return devices_;
 }
 

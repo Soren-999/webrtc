@@ -85,6 +85,8 @@ constexpr PipeWireVersion kDRMDeviceNegotiation = {.major = 1,
 class SharedScreenCastStreamPrivate {
  public:
   SharedScreenCastStreamPrivate();
+  explicit SharedScreenCastStreamPrivate(
+      std::unique_ptr<EglDmaBufBase> egl_dmabuf);
   ~SharedScreenCastStreamPrivate();
 
   bool StartScreenCastStream(uint32_t stream_node_id,
@@ -131,7 +133,7 @@ class SharedScreenCastStreamPrivate {
   DesktopVector mouse_cursor_position_ = DesktopVector(-1, -1);
 
   int64_t modifier_;
-  std::unique_ptr<EglDmaBuf> egl_dmabuf_;
+  std::unique_ptr<EglDmaBufBase> egl_dmabuf_;
 
   // PipeWire types
   std::unique_ptr<PipeWireInitializer> pw_initializer_;
@@ -304,11 +306,6 @@ void SharedScreenCastStreamPrivate::OnStreamFormatChanged(
   spa_video_format_ = {};
   spa_format_video_raw_parse(format, &spa_video_format_);
 
-  if (observer_ && spa_video_format_.max_framerate.denom) {
-    observer_->OnFrameRateChanged(spa_video_format_.max_framerate.num /
-                                  spa_video_format_.max_framerate.denom);
-  }
-
   if (device_negotiation_supported_) {
     dev_t device_id = FindDeviceIdFromFormat(format);
     if (device_id != DEVICE_ID_INVALID) {
@@ -339,6 +336,14 @@ void SharedScreenCastStreamPrivate::OnStreamFormatChanged(
   const int buffer_types = has_modifier
                                ? (1 << SPA_DATA_DmaBuf) | (1 << SPA_DATA_MemFd)
                                : (1 << SPA_DATA_MemFd);
+
+  if (observer_) {
+    observer_->OnFormatChanged(
+        spa_video_format_.format, spa_video_format_.size.width,
+        spa_video_format_.size.height,
+        spa_video_format_.framerate.num / spa_video_format_.framerate.denom,
+        modifier_);
+  }
 
   if (RTC_LOG_CHECK_LEVEL(LS_INFO)) {
     StringBuilder sb;
@@ -581,6 +586,10 @@ void SharedScreenCastStreamPrivate::OnRenegotiateFormat(void* data, uint64_t) {
 
 SharedScreenCastStreamPrivate::SharedScreenCastStreamPrivate() {}
 
+SharedScreenCastStreamPrivate::SharedScreenCastStreamPrivate(
+    std::unique_ptr<EglDmaBufBase> egl_dmabuf)
+    : egl_dmabuf_(std::move(egl_dmabuf)) {}
+
 SharedScreenCastStreamPrivate::~SharedScreenCastStreamPrivate() {
   StopAndCleanupStream();
 }
@@ -601,7 +610,9 @@ bool SharedScreenCastStreamPrivate::StartScreenCastStream(
     RTC_LOG(LS_ERROR) << "Unable to open PipeWire library";
     return false;
   }
-  egl_dmabuf_ = std::make_unique<EglDmaBuf>();
+  if (!egl_dmabuf_) {
+    egl_dmabuf_ = std::make_unique<EglDmaBuf>();
+  }
 
   pw_stream_node_id_ = stream_node_id;
 
@@ -1214,12 +1225,25 @@ void SharedScreenCastStreamPrivate::ConvertRGBxToBGRx(uint8_t* frame,
 SharedScreenCastStream::SharedScreenCastStream()
     : private_(std::make_unique<SharedScreenCastStreamPrivate>()) {}
 
+SharedScreenCastStream::SharedScreenCastStream(
+    std::unique_ptr<EglDmaBufBase> egl_dmabuf)
+    : private_(std::make_unique<SharedScreenCastStreamPrivate>(
+          std::move(egl_dmabuf))) {}
+
 SharedScreenCastStream::~SharedScreenCastStream() {}
 
 webrtc::scoped_refptr<SharedScreenCastStream>
 SharedScreenCastStream::CreateDefault() {
   // Explicit new, to access non-public constructor.
   return scoped_refptr<SharedScreenCastStream>(new SharedScreenCastStream());
+}
+
+webrtc::scoped_refptr<SharedScreenCastStream>
+SharedScreenCastStream::CreateWithEglDmaBuf(
+    std::unique_ptr<EglDmaBufBase> egl_dmabuf) {
+  // Explicit new, to access non-public constructor.
+  return scoped_refptr<SharedScreenCastStream>(
+      new SharedScreenCastStream(std::move(egl_dmabuf)));
 }
 
 bool SharedScreenCastStream::StartScreenCastStream(uint32_t stream_node_id) {

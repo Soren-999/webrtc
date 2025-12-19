@@ -32,6 +32,10 @@ namespace webrtc {
 
 constexpr dev_t DEVICE_ID_INVALID = static_cast<dev_t>(0);
 
+class EglDmaBuf;
+class TestEglDmaBuf;
+class TestEglDrmDevice;
+
 class EglDrmDevice {
  public:
   struct EGLStruct {
@@ -48,29 +52,36 @@ class EglDrmDevice {
 
   EglDrmDevice(EGLDisplay display, dev_t device_id = DEVICE_ID_INVALID);
   EglDrmDevice(std::string render_node, dev_t device_id = DEVICE_ID_INVALID);
-
-  ~EglDrmDevice();
+  virtual ~EglDrmDevice();
 
   bool EnsureInitialized();
   bool IsInitialized() const { return initialized_; }
   dev_t GetDeviceId() const { return device_id_; }
 
-  bool ImageFromDmaBuf(const DesktopSize& size,
-                       uint32_t format,
-                       const std::vector<PlaneData>& plane_datas,
-                       uint64_t modifiers,
-                       const DesktopVector& offset,
-                       const DesktopSize& buffer_size,
-                       uint8_t* data);
-  std::vector<uint64_t> QueryDmaBufModifiers(uint32_t format);
+  virtual bool ImageFromDmaBuf(const DesktopSize& size,
+                               uint32_t format,
+                               const std::vector<PlaneData>& plane_datas,
+                               uint64_t modifiers,
+                               const DesktopVector& offset,
+                               const DesktopSize& buffer_size,
+                               uint8_t* data);
+  virtual std::vector<uint64_t> QueryDmaBufModifiers(uint32_t format);
 
   void MarkModifierFailed(uint32_t format, uint64_t modifier);
+  void MarkModifierFailed(uint64_t modifier);
+
+ protected:
+  dev_t device_id_ = DEVICE_ID_INVALID;
+  bool initialized_ = false;
+
+  // Map of format -> failed modifiers that didn't work during import
+  Mutex failed_modifiers_lock_;
+  std::map<uint32_t, std::unordered_set<uint64_t>> failed_modifiers_
+      RTC_GUARDED_BY(failed_modifiers_lock_);
 
  private:
   EGLStruct egl_;
-  bool initialized_ = false;
   bool has_image_dma_buf_import_ext_ = false;
-  dev_t device_id_ = DEVICE_ID_INVALID;
 
   struct GbmDeviceDeleter {
     void operator()(gbm_device* device) const {
@@ -85,17 +96,14 @@ class EglDrmDevice {
 
   GLuint fbo_ = 0;
   GLuint texture_ = 0;
-
-  // Map of format -> failed modifiers that didn't work during import
-  Mutex failed_modifiers_lock_;
-  std::map<uint32_t, std::unordered_set<uint64_t>> failed_modifiers_
-      RTC_GUARDED_BY(failed_modifiers_lock_);
 };
 
-class EglDmaBuf {
+// Base class for EGL DMA-BUF implementations.
+// Provides shared device management logic for both real and test
+// implementations.
+class EglDmaBufBase {
  public:
-  EglDmaBuf();
-  ~EglDmaBuf() = default;
+  virtual ~EglDmaBufBase() = default;
 
   // Returns the DRM device to use for querying DMA-BUF modifiers and importing
   // frames. Device selection follows this priority order:
@@ -110,13 +118,20 @@ class EglDmaBuf {
 
   bool SetPreferredRenderDevice(dev_t device_id);
 
- private:
-  bool CreatePlatformDevice();
-  void EnumerateDrmDevices();
-
+ protected:
   std::map<dev_t, std::unique_ptr<EglDrmDevice>> devices_;
   std::unique_ptr<EglDrmDevice> default_platform_device_;
   dev_t preferred_render_device_id_ = DEVICE_ID_INVALID;
+};
+
+class EglDmaBuf : public EglDmaBufBase {
+ public:
+  EglDmaBuf();
+  ~EglDmaBuf() = default;
+
+ private:
+  bool CreatePlatformDevice();
+  void EnumerateDrmDevices();
 };
 
 }  // namespace webrtc
