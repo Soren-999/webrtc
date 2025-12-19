@@ -79,6 +79,8 @@ class MockDataChannelTransport : public DataChannelTransportInterface {
               SetBufferedAmountLowThreshold,
               (int channel_id, size_t bytes),
               (override));
+  MOCK_METHOD(std::optional<int>, MaxChannels, (), (override));
+  MOCK_METHOD(std::optional<SSLRole>, DtlsRole, (), (override));
 };
 
 class MockDataChannelEventObserver : public DataChannelEventObserverInterface {
