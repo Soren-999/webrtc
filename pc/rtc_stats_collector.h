@@ -29,6 +29,7 @@
 #include "api/scoped_refptr.h"
 #include "api/stats/rtc_stats_collector_callback.h"
 #include "api/stats/rtc_stats_report.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/timestamp.h"
 #include "call/call.h"
@@ -61,6 +62,7 @@ class RTCStatsCollector : public RefCountInterface {
   static scoped_refptr<RTCStatsCollector> Create(
       PeerConnectionInternal* pc,
       const Environment& env,
+      scoped_refptr<PendingTaskSafetyFlag> network_safety,
       int64_t cache_lifetime_us = 50 * kNumMicrosecsPerMillisec);
 
   // Gets a recent stats report. If there is a report cached that is still fresh
@@ -91,6 +93,9 @@ class RTCStatsCollector : public RefCountInterface {
   // completed. Must be called on the signaling thread.
   void WaitForPendingRequest();
 
+  // TODO(tommi): Document.
+  absl::AnyInvocable<void() &&> CancelPendingRequest();
+
   // Called by the PeerConnection instance when data channel states change.
   void OnSctpDataChannelStateChanged(int channel_id,
                                      DataChannelInterface::DataState state);
@@ -98,6 +103,7 @@ class RTCStatsCollector : public RefCountInterface {
  protected:
   RTCStatsCollector(PeerConnectionInternal* pc,
                     const Environment& env,
+                    scoped_refptr<PendingTaskSafetyFlag> network_safety,
                     int64_t cache_lifetime_us);
   ~RTCStatsCollector();
 
@@ -237,6 +243,7 @@ class RTCStatsCollector : public RefCountInterface {
   // Stats gathering on a particular thread.
   void ProducePartialResultsOnSignalingThread(Timestamp timestamp);
   void ProducePartialResultsOnNetworkThread(
+      scoped_refptr<PendingTaskSafetyFlag> signaling_safety,
       Timestamp timestamp,
       std::optional<std::string> sctp_transport_name);
   // Merges `network_report_` into `partial_report_` and completes the request.
@@ -263,7 +270,7 @@ class RTCStatsCollector : public RefCountInterface {
   // merged into this report. It is only touched on the signaling thread. Once
   // all partial reports are merged this is the result of a request.
   scoped_refptr<RTCStatsReport> partial_report_;
-  std::vector<RequestInfo> requests_;
+  std::vector<RequestInfo> requests_ RTC_GUARDED_BY(signaling_thread_);
   // Holds the result of ProducePartialResultsOnNetworkThread(). It is merged
   // into `partial_report_` on the signaling thread and then nulled by
   // MergeNetworkReport_s(). Thread-safety is ensured by using
@@ -302,7 +309,8 @@ class RTCStatsCollector : public RefCountInterface {
   // report is.
   int64_t cache_timestamp_us_;
   int64_t cache_lifetime_us_;
-  scoped_refptr<const RTCStatsReport> cached_report_;
+  scoped_refptr<const RTCStatsReport> cached_report_
+      RTC_GUARDED_BY(signaling_thread_);
 
   // Data recorded and maintained by the stats collector during its lifetime.
   // Some stats are produced from this record instead of other components.
@@ -321,6 +329,8 @@ class RTCStatsCollector : public RefCountInterface {
     flat_set<int> opened_data_channels;
   };
   InternalRecord internal_record_;
+  ScopedTaskSafety signaling_safety_;
+  const scoped_refptr<PendingTaskSafetyFlag> network_thread_safety_;
 };
 
 }  // namespace webrtc
