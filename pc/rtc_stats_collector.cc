@@ -42,6 +42,7 @@
 #include "api/stats/rtc_stats_collector_callback.h"
 #include "api/stats/rtc_stats_report.h"
 #include "api/stats/rtcstats_objects.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/enums.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -1196,13 +1197,17 @@ RTCStatsCollector::RequestInfo::RequestInfo(
 scoped_refptr<RTCStatsCollector> RTCStatsCollector::Create(
     PeerConnectionInternal* pc,
     const Environment& env,
+    scoped_refptr<PendingTaskSafetyFlag> network_safety,
     int64_t cache_lifetime_us) {
-  return make_ref_counted<RTCStatsCollector>(pc, env, cache_lifetime_us);
+  return make_ref_counted<RTCStatsCollector>(pc, env, std::move(network_safety),
+                                             cache_lifetime_us);
 }
 
-RTCStatsCollector::RTCStatsCollector(PeerConnectionInternal* pc,
-                                     const Environment& env,
-                                     int64_t cache_lifetime_us)
+RTCStatsCollector::RTCStatsCollector(
+    PeerConnectionInternal* pc,
+    const Environment& env,
+    scoped_refptr<PendingTaskSafetyFlag> network_safety,
+    int64_t cache_lifetime_us)
     : pc_(pc),
       is_unified_plan_(pc->IsUnifiedPlan()),
       env_(env),
@@ -1216,16 +1221,29 @@ RTCStatsCollector::RTCStatsCollector(PeerConnectionInternal* pc,
       network_report_event_(true /* manual_reset */,
                             true /* initially_signaled */),
       cache_timestamp_us_(0),
-      cache_lifetime_us_(cache_lifetime_us) {
+      cache_lifetime_us_(cache_lifetime_us),
+      signaling_safety_(
+          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(true,
+                                                           signaling_thread_)),
+#if 1
+      network_safety_(
+          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(true,
+                                                           network_thread_)) {
+#else
+      network_safety_(std::move(network_safety)) {
+#endif
   RTC_DCHECK(pc_);
   RTC_DCHECK(signaling_thread_);
   RTC_DCHECK(worker_thread_);
   RTC_DCHECK(network_thread_);
   RTC_DCHECK_GE(cache_lifetime_us_, 0);
+  RTC_DCHECK(network_safety_);
 }
 
 RTCStatsCollector::~RTCStatsCollector() {
-  RTC_DCHECK_EQ(num_pending_partial_reports_, 0);
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  // `num_pending_partial_reports_` may be higher than 0 but pending requests
+  // will be aborted.
 }
 
 void RTCStatsCollector::GetStatsReport(
@@ -1257,10 +1275,11 @@ void RTCStatsCollector::GetStatsReportInternal(
     // We have a fresh cached report to deliver. Deliver asynchronously, since
     // the caller may not be expecting a synchronous callback, and it avoids
     // reentrancy problems.
-    signaling_thread_->PostTask(
-        absl::bind_front(&RTCStatsCollector::DeliverCachedReport,
-                         scoped_refptr<RTCStatsCollector>(this), cached_report_,
-                         std::move(requests_)));
+    signaling_thread_->PostTask(SafeTask(
+        signaling_safety_.flag(), [this, report = cached_report_,
+                                   requests = std::move(requests_)]() mutable {
+          DeliverCachedReport(std::move(report), std::move(requests));
+        }));
   } else if (!num_pending_partial_reports_) {
     // Only start gathering stats if we're not already gathering stats. In the
     // case of already gathering stats, `callback_` will be invoked when there
@@ -1288,13 +1307,14 @@ void RTCStatsCollector::GetStatsReportInternal(
     // ProducePartialResultsOnNetworkThread() has signaled the
     // `network_report_event_`.
     network_report_event_.Reset();
-    scoped_refptr<RTCStatsCollector> collector(this);
-    network_thread_->PostTask([collector,
-                               sctp_transport_name = pc_->sctp_transport_name(),
-                               timestamp]() mutable {
-      collector->ProducePartialResultsOnNetworkThread(
-          timestamp, std::move(sctp_transport_name));
-    });
+    network_thread_->PostTask(SafeTask(
+        network_safety_,
+        [this, sctp_transport_name = pc_->sctp_transport_name(), timestamp,
+         signaling_flag = signaling_safety_.flag()]() mutable {
+          ProducePartialResultsOnNetworkThread(std::move(signaling_flag),
+                                               timestamp,
+                                               std::move(sctp_transport_name));
+        }));
     ProducePartialResultsOnSignalingThread(timestamp);
   }
 }
@@ -1302,6 +1322,11 @@ void RTCStatsCollector::GetStatsReportInternal(
 void RTCStatsCollector::ClearCachedStatsReport() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   cached_report_ = nullptr;
+  // TODO(tommi): Could this lock be removed and just do a PostTask here to the
+  // network thread? Note that `ClearCachedStatsReport` is called during
+  // shutdown, from within the PC destructor, so we must not post a task in that
+  // case. Possibly by checking if signaling thread is alive first, but also by
+  // using the network safety flag, which should have been set to not alive.
   MutexLock lock(&cached_certificates_mutex_);
   cached_certificates_by_transport_.clear();
 }
@@ -1311,6 +1336,13 @@ void RTCStatsCollector::WaitForPendingRequest() {
   // If a request is pending, blocks until the `network_report_event_` is
   // signaled and then delivers the result. Otherwise this is a NO-OP.
   MergeNetworkReport_s();
+}
+
+absl::AnyInvocable<void() &&> RTCStatsCollector::CancelPendingRequest() {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  signaling_safety_.reset();
+  // TODO(tommi): Maybe this task isn't strictly needed?
+  return [flag = network_safety_]() { flag->SetNotAlive(); };
 }
 
 void RTCStatsCollector::ProducePartialResultsOnSignalingThread(
@@ -1342,6 +1374,7 @@ void RTCStatsCollector::ProducePartialResultsOnSignalingThreadImpl(
 }
 
 void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
+    scoped_refptr<PendingTaskSafetyFlag> signaling_safety,
     Timestamp timestamp,
     std::optional<std::string> sctp_transport_name) {
   TRACE_EVENT0("webrtc",
@@ -1355,6 +1388,7 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
 
   ProduceDataChannelStats_n(timestamp, network_report_.get());
 
+  // TODO(tommi): Initialize transport_names on the signaling thread first?
   std::set<std::string> transport_names;
   if (sctp_transport_name) {
     transport_names.emplace(std::move(*sctp_transport_name));
@@ -1365,6 +1399,7 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
       transport_names.insert(*info.transport_name);
   }
 
+  // TODO(tommi): This returns {} when network thread is off.
   std::map<std::string, TransportStats> transport_stats_by_name =
       pc_->GetTransportStatsByNames(transport_names);
   std::map<std::string, CertificateStatsPair> transport_cert_stats =
@@ -1377,9 +1412,8 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
   // Signal that it is now safe to touch `network_report_` on the signaling
   // thread, and post a task to merge it into the final results.
   network_report_event_.Set();
-  scoped_refptr<RTCStatsCollector> collector(this);
-  signaling_thread_->PostTask(
-      [collector] { collector->MergeNetworkReport_s(); });
+  signaling_thread_->PostTask(SafeTask(std::move(signaling_safety),
+                                       [this] { MergeNetworkReport_s(); }));
 }
 
 void RTCStatsCollector::ProducePartialResultsOnNetworkThreadImpl(
@@ -1400,6 +1434,7 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThreadImpl(
 
 void RTCStatsCollector::MergeNetworkReport_s() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+
   // The `network_report_event_` must be signaled for it to be safe to touch
   // `network_report_`. This is normally not blocking, but if
   // WaitForPendingRequest() is called while a request is pending, we might have
@@ -2181,7 +2216,11 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
   }
 
   // TODO(tommi): See if we can avoid synchronously blocking the signaling
-  // thread while we do this (or avoid the BlockingCall at all).
+  // thread while we do this (or avoid the BlockingCall at all). Note also that
+  // where PrepareTransceiverStatsInfosAndCallStats_s_w_n is called from,
+  // there's a PostTask() to the network thread to call
+  // ProducePartialResultsOnNetworkThread(). See if this block should be merged
+  // with that.
   network_thread_->BlockingCall([&] {
     Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
