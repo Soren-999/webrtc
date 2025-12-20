@@ -21,7 +21,7 @@
 #include <utility>
 #include <vector>
 
-#include "absl/functional/bind_front.h"
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/str_cat.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
@@ -42,6 +42,7 @@
 #include "api/stats/rtc_stats_collector_callback.h"
 #include "api/stats/rtc_stats_report.h"
 #include "api/stats/rtcstats_objects.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/enums.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -75,7 +76,6 @@
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/strings/string_builder.h"
-#include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
@@ -1216,7 +1216,13 @@ RTCStatsCollector::RTCStatsCollector(PeerConnectionInternal* pc,
       network_report_event_(true /* manual_reset */,
                             true /* initially_signaled */),
       cache_timestamp_us_(0),
-      cache_lifetime_us_(cache_lifetime_us) {
+      cache_lifetime_us_(cache_lifetime_us),
+      signaling_safety_(
+          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(true,
+                                                           signaling_thread_)),
+      network_safety_(
+          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(true,
+                                                           network_thread_)) {
   RTC_DCHECK(pc_);
   RTC_DCHECK(signaling_thread_);
   RTC_DCHECK(worker_thread_);
@@ -1224,9 +1230,7 @@ RTCStatsCollector::RTCStatsCollector(PeerConnectionInternal* pc,
   RTC_DCHECK_GE(cache_lifetime_us_, 0);
 }
 
-RTCStatsCollector::~RTCStatsCollector() {
-  RTC_DCHECK_EQ(num_pending_partial_reports_, 0);
-}
+RTCStatsCollector::~RTCStatsCollector() = default;
 
 void RTCStatsCollector::GetStatsReport(
     scoped_refptr<RTCStatsCollectorCallback> callback) {
@@ -1257,10 +1261,11 @@ void RTCStatsCollector::GetStatsReportInternal(
     // We have a fresh cached report to deliver. Deliver asynchronously, since
     // the caller may not be expecting a synchronous callback, and it avoids
     // reentrancy problems.
-    signaling_thread_->PostTask(
-        absl::bind_front(&RTCStatsCollector::DeliverCachedReport,
-                         scoped_refptr<RTCStatsCollector>(this), cached_report_,
-                         std::move(requests_)));
+    signaling_thread_->PostTask(SafeTask(
+        signaling_safety_, [this, report = cached_report_,
+                            requests = std::move(requests_)]() mutable {
+          DeliverCachedReport(std::move(report), std::move(requests));
+        }));
   } else if (!num_pending_partial_reports_) {
     // Only start gathering stats if we're not already gathering stats. In the
     // case of already gathering stats, `callback_` will be invoked when there
@@ -1288,13 +1293,32 @@ void RTCStatsCollector::GetStatsReportInternal(
     // ProducePartialResultsOnNetworkThread() has signaled the
     // `network_report_event_`.
     network_report_event_.Reset();
-    scoped_refptr<RTCStatsCollector> collector(this);
-    network_thread_->PostTask([collector,
-                               sctp_transport_name = pc_->sctp_transport_name(),
-                               timestamp]() mutable {
-      collector->ProducePartialResultsOnNetworkThread(
-          timestamp, std::move(sctp_transport_name));
-    });
+
+#if 1
+    // TODO(tommi): Initialize transport_names on the signaling thread first?
+    std::set<std::string> transport_names;
+    auto sctp_transport_name = pc_->sctp_transport_name();
+    if (sctp_transport_name) {
+      transport_names.emplace(std::move(*sctp_transport_name));
+    }
+
+    for (const auto& info : transceiver_stats_infos_) {
+      if (info.transport_name)
+        transport_names.insert(*info.transport_name);
+    }
+#endif
+
+    std::vector<RtpTransceiverStatsInfo>* cheating = &transceiver_stats_infos_;
+    network_thread_->PostTask(SafeTask(
+        network_safety_,
+        [this, sctp_transport_name = pc_->sctp_transport_name(), timestamp,
+         signaling_flag = signaling_safety_, cheating = cheating]() mutable {
+          ProducePartialResultsOnNetworkThread(
+              std::move(signaling_flag), timestamp,
+              std::move(sctp_transport_name), *cheating);
+        }));
+    // TODO(tommi): Do this before the PostTask? Merge with
+    // PrepareTransceiverStatsInfosAndCallStats_s_w_n?
     ProducePartialResultsOnSignalingThread(timestamp);
   }
 }
@@ -1302,8 +1326,13 @@ void RTCStatsCollector::GetStatsReportInternal(
 void RTCStatsCollector::ClearCachedStatsReport() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   cached_report_ = nullptr;
-  MutexLock lock(&cached_certificates_mutex_);
-  cached_certificates_by_transport_.clear();
+  // If we're not shutting down, clear the cache on the network thread.
+  if (signaling_safety_->alive()) {
+    network_thread_->PostTask(SafeTask(network_safety_, [this]() {
+      RTC_DCHECK_RUN_ON(network_thread_);
+      cached_certificates_by_transport_.clear();
+    }));
+  }
 }
 
 void RTCStatsCollector::WaitForPendingRequest() {
@@ -1311,6 +1340,12 @@ void RTCStatsCollector::WaitForPendingRequest() {
   // If a request is pending, blocks until the `network_report_event_` is
   // signaled and then delivers the result. Otherwise this is a NO-OP.
   MergeNetworkReport_s();
+}
+
+absl::AnyInvocable<void() &&> RTCStatsCollector::CancelPendingRequest() {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  signaling_safety_->SetNotAlive();
+  return [flag = network_safety_]() { flag->SetNotAlive(); };
 }
 
 void RTCStatsCollector::ProducePartialResultsOnSignalingThread(
@@ -1322,10 +1357,10 @@ void RTCStatsCollector::ProducePartialResultsOnSignalingThread(
 
   ProducePartialResultsOnSignalingThreadImpl(timestamp, partial_report_.get());
 
-  // ProducePartialResultsOnSignalingThread() is running synchronously on the
-  // signaling thread, so it is always the first partial result delivered on the
+  // ProducePartialResultsOnSignalingThread() runs synchronously on the
+  // signaling thread. So it is always the first partial result delivered on the
   // signaling thread. The request is not complete until MergeNetworkReport_s()
-  // happens; we don't have to do anything here.
+  // runs. We don't have to do anything here.
   RTC_DCHECK_GT(num_pending_partial_reports_, 1);
   --num_pending_partial_reports_;
 }
@@ -1334,16 +1369,16 @@ void RTCStatsCollector::ProducePartialResultsOnSignalingThreadImpl(
     Timestamp timestamp,
     RTCStatsReport* partial_report) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  Thread::ScopedDisallowBlockingCalls no_blocking_calls;
-
   ProduceMediaSourceStats_s(timestamp, partial_report);
   ProducePeerConnectionStats_s(timestamp, partial_report);
   ProduceAudioPlayoutStats_s(timestamp, partial_report);
 }
 
 void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
+    scoped_refptr<PendingTaskSafetyFlag> signaling_safety,
     Timestamp timestamp,
-    std::optional<std::string> sctp_transport_name) {
+    std::optional<std::string> sctp_transport_name,
+    std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos) {
   TRACE_EVENT0("webrtc",
                "RTCStatsCollector::ProducePartialResultsOnNetworkThread");
   RTC_DCHECK_RUN_ON(network_thread_);
@@ -1355,12 +1390,13 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
 
   ProduceDataChannelStats_n(timestamp, network_report_.get());
 
+  // TODO(tommi): Initialize transport_names on the signaling thread first?
   std::set<std::string> transport_names;
   if (sctp_transport_name) {
     transport_names.emplace(std::move(*sctp_transport_name));
   }
 
-  for (const auto& info : transceiver_stats_infos_) {
+  for (const auto& info : transceiver_stats_infos) {
     if (info.transport_name)
       transport_names.insert(*info.transport_name);
   }
@@ -1370,22 +1406,22 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
   std::map<std::string, CertificateStatsPair> transport_cert_stats =
       PrepareTransportCertificateStats_n(transport_stats_by_name);
 
-  ProducePartialResultsOnNetworkThreadImpl(timestamp, transport_stats_by_name,
-                                           transport_cert_stats,
-                                           network_report_.get());
+  ProducePartialResultsOnNetworkThreadImpl(
+      timestamp, transport_stats_by_name, transport_cert_stats,
+      transceiver_stats_infos, network_report_.get());
 
   // Signal that it is now safe to touch `network_report_` on the signaling
   // thread, and post a task to merge it into the final results.
   network_report_event_.Set();
-  scoped_refptr<RTCStatsCollector> collector(this);
-  signaling_thread_->PostTask(
-      [collector] { collector->MergeNetworkReport_s(); });
+  signaling_thread_->PostTask(SafeTask(std::move(signaling_safety),
+                                       [this] { MergeNetworkReport_s(); }));
 }
 
 void RTCStatsCollector::ProducePartialResultsOnNetworkThreadImpl(
     Timestamp timestamp,
     const std::map<std::string, TransportStats>& transport_stats_by_name,
     const std::map<std::string, CertificateStatsPair>& transport_cert_stats,
+    const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
     RTCStatsReport* partial_report) {
   RTC_DCHECK_RUN_ON(network_thread_);
   Thread::ScopedDisallowBlockingCalls no_blocking_calls;
@@ -1395,11 +1431,12 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThreadImpl(
                                     call_stats_, partial_report);
   ProduceTransportStats_n(timestamp, transport_stats_by_name,
                           transport_cert_stats, call_stats_, partial_report);
-  ProduceRTPStreamStats_n(timestamp, transceiver_stats_infos_, partial_report);
+  ProduceRTPStreamStats_n(timestamp, transceiver_stats_infos, partial_report);
 }
 
 void RTCStatsCollector::MergeNetworkReport_s() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+
   // The `network_report_event_` must be signaled for it to be safe to touch
   // `network_report_`. This is normally not blocking, but if
   // WaitForPendingRequest() is called while a request is pending, we might have
@@ -2115,15 +2152,12 @@ RTCStatsCollector::PrepareTransportCertificateStats_n(
   Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
   std::map<std::string, CertificateStatsPair> transport_cert_stats;
-  {
-    MutexLock lock(&cached_certificates_mutex_);
-    // Copy the certificate info from the cache, avoiding expensive
-    // webrtc::SSLCertChain::GetStats() calls.
-    for (const auto& pair : cached_certificates_by_transport_) {
-      transport_cert_stats.insert(
-          std::make_pair(pair.first, pair.second.Copy()));
-    }
+  // Copy the certificate info from the cache, avoiding expensive
+  // webrtc::SSLCertChain::GetStats() calls.
+  for (const auto& pair : cached_certificates_by_transport_) {
+    transport_cert_stats.insert(std::make_pair(pair.first, pair.second.Copy()));
   }
+
   if (transport_cert_stats.empty()) {
     // Collect certificate info.
     for (const auto& entry : transport_stats_by_name) {
@@ -2145,7 +2179,6 @@ RTCStatsCollector::PrepareTransportCertificateStats_n(
           std::make_pair(transport_name, std::move(certificate_stats_pair)));
     }
     // Copy the result into the certificate cache for future reference.
-    MutexLock lock(&cached_certificates_mutex_);
     for (const auto& pair : transport_cert_stats) {
       cached_certificates_by_transport_.insert(
           std::make_pair(pair.first, pair.second.Copy()));
@@ -2181,52 +2214,63 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
   }
 
   // TODO(tommi): See if we can avoid synchronously blocking the signaling
-  // thread while we do this (or avoid the BlockingCall at all).
-  network_thread_->BlockingCall([&] {
-    Thread::ScopedDisallowBlockingCalls no_blocking_calls;
+  // thread while we do this (or avoid the BlockingCall at all). Note also that
+  // where PrepareTransceiverStatsInfosAndCallStats_s_w_n is called from,
+  // there's a PostTask() to the network thread to call
+  // ProducePartialResultsOnNetworkThread(). See if this block should be merged
+  // with that.
+  // Currently using RTC_NO_THREAD_SAFETY_ANALYSIS here and below due to use of
+  // transceiver_stats_infos_. Remove this and pass transceiver_stats_infos_ in
+  // an object that's used to gather the data from start to finish.
+  network_thread_->BlockingCall(
+      [&, &transceiver_stats_infos = transceiver_stats_infos_]()
+          RTC_NO_THREAD_SAFETY_ANALYSIS mutable {
+            Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
-    for (auto& stats : transceiver_stats_infos_) {
-      ChannelInterface* channel = stats.transceiver->channel();
-      if (!channel) {
-        continue;
-      }
+            for (auto& stats : transceiver_stats_infos) {
+              ChannelInterface* channel = stats.transceiver->channel();
+              if (!channel) {
+                continue;
+              }
 
-      stats.transport_name = std::string(channel->transport_name());
+              stats.transport_name = std::string(channel->transport_name());
 
-      if (stats.media_type == MediaType::AUDIO) {
-        auto voice_send_channel = channel->voice_media_send_channel();
-        RTC_DCHECK(voice_send_stats.find(voice_send_channel) ==
-                   voice_send_stats.end());
-        voice_send_stats.insert(
-            std::make_pair(voice_send_channel, VoiceMediaSendInfo()));
+              if (stats.media_type == MediaType::AUDIO) {
+                auto voice_send_channel = channel->voice_media_send_channel();
+                RTC_DCHECK(voice_send_stats.find(voice_send_channel) ==
+                           voice_send_stats.end());
+                voice_send_stats.insert(
+                    std::make_pair(voice_send_channel, VoiceMediaSendInfo()));
 
-        auto voice_receive_channel = channel->voice_media_receive_channel();
-        RTC_DCHECK(voice_receive_stats.find(voice_receive_channel) ==
-                   voice_receive_stats.end());
-        voice_receive_stats.insert(
-            std::make_pair(voice_receive_channel, VoiceMediaReceiveInfo()));
-      } else if (stats.media_type == MediaType::VIDEO) {
-        auto video_send_channel = channel->video_media_send_channel();
-        RTC_DCHECK(video_send_stats.find(video_send_channel) ==
-                   video_send_stats.end());
-        video_send_stats.insert(
-            std::make_pair(video_send_channel, VideoMediaSendInfo()));
-        auto video_receive_channel = channel->video_media_receive_channel();
-        RTC_DCHECK(video_receive_stats.find(video_receive_channel) ==
-                   video_receive_stats.end());
-        video_receive_stats.insert(
-            std::make_pair(video_receive_channel, VideoMediaReceiveInfo()));
-      } else {
-        RTC_DCHECK_NOTREACHED();
-      }
-    }
-  });
+                auto voice_receive_channel =
+                    channel->voice_media_receive_channel();
+                RTC_DCHECK(voice_receive_stats.find(voice_receive_channel) ==
+                           voice_receive_stats.end());
+                voice_receive_stats.insert(std::make_pair(
+                    voice_receive_channel, VoiceMediaReceiveInfo()));
+              } else if (stats.media_type == MediaType::VIDEO) {
+                auto video_send_channel = channel->video_media_send_channel();
+                RTC_DCHECK(video_send_stats.find(video_send_channel) ==
+                           video_send_stats.end());
+                video_send_stats.insert(
+                    std::make_pair(video_send_channel, VideoMediaSendInfo()));
+                auto video_receive_channel =
+                    channel->video_media_receive_channel();
+                RTC_DCHECK(video_receive_stats.find(video_receive_channel) ==
+                           video_receive_stats.end());
+                video_receive_stats.insert(std::make_pair(
+                    video_receive_channel, VideoMediaReceiveInfo()));
+              } else {
+                RTC_DCHECK_NOTREACHED();
+              }
+            }
+          });
 
   // We jump to the worker thread and call GetStats() on each media channel as
   // well as GetCallStats(). At the same time we construct the
   // TrackMediaInfoMaps, which also needs info from the worker thread. This
   // minimizes the number of thread jumps.
-  worker_thread_->BlockingCall([&] {
+  worker_thread_->BlockingCall([&]() RTC_NO_THREAD_SAFETY_ANALYSIS mutable {
     Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
     for (auto& pair : voice_send_stats) {
