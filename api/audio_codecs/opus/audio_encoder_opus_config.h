@@ -13,9 +13,13 @@
 
 #include <stddef.h>
 
+#include <functional>
 #include <optional>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
+#include "api/ref_count.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -63,6 +67,15 @@ struct RTC_EXPORT AudioEncoderOpusConfig {
   bool dtx_enabled;
   std::vector<int> supported_frame_lengths_ms;
   int uplink_bandwidth_update_interval_ms;
+  bool e2e_latency_enabled;
+
+  class RTC_EXPORT AudioEncoderOpusLatencyCallback : public RefCountInterface {
+   public:
+    virtual ~AudioEncoderOpusLatencyCallback() = default;
+    virtual void OnData(uint32_t rtp_timestamp,
+                        std::vector<uint8_t> payload) = 0;
+  };
+  scoped_refptr<AudioEncoderOpusLatencyCallback> append_latency_metadata;
 
   // NOTE: This member isn't necessary, and will soon go away. See
   // https://bugs.chromium.org/p/webrtc/issues/detail?id=7847
