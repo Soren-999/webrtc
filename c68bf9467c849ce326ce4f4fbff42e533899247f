@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daef7aa1_d8574bdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-12-20T11:18:03Z",
+      "side": 1,
+      "message": "Thanks for cleaning up our codebase!",
+      "revId": "c68bf9467c849ce326ce4f4fbff42e533899247f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
