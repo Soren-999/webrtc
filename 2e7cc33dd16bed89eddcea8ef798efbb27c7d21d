@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2622d496_53ca0d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-20T11:42:04Z",
+      "side": 1,
+      "message": "Looks good. Only ensure it\u0027s readable.",
+      "revId": "2e7cc33dd16bed89eddcea8ef798efbb27c7d21d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405fa459_115020b2",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-20T11:42:04Z",
+      "side": 1,
+      "message": "Suggest adding /* stop_senders\u003d */ here to remind people what it\u0027s about.",
+      "fixSuggestions": [
+        {
+          "fixId": "3ce16a33_74ecc66b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": "  absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e worker_task \u003d\n      GetDeleteChannelWorkerTask(/* stop_senders\u003d */ false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e7cc33dd16bed89eddcea8ef798efbb27c7d21d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c545a46_b747d383",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5638,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-20T11:42:04Z",
+      "side": 1,
+      "message": "/* */ here too",
+      "fixSuggestions": [
+        {
+          "fixId": "0ff5b98f_381abeb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5638,
+                "startChar": 0,
+                "endLine": 5639,
+                "endChar": 0
+              },
+              "replacement": "      if (auto task \u003d transceiver-\u003einternal()-\u003eGetDeleteChannelWorkerTask(\n              /*teardown_transport\u003d*/true))\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5646,
+                "startChar": 0,
+                "endLine": 5647,
+                "endChar": 0
+              },
+              "replacement": "      if (auto task \u003d transceiver-\u003einternal()-\u003eGetDeleteChannelWorkerTask(\n              /*teardown_transport\u003d*/true))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e7cc33dd16bed89eddcea8ef798efbb27c7d21d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
