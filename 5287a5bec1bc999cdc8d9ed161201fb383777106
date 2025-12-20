@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3690ce7_267680cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-20T09:49:32Z",
+      "side": 1,
+      "message": "Saw this error message (\"mismatch: nullopt vs nullopt\") when doing something else. Might as well fix it.",
+      "revId": "5287a5bec1bc999cdc8d9ed161201fb383777106",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
