@@ -222,10 +222,11 @@ int GetMultipliedBitrate(int bitrate, const std::vector<float>& multipliers) {
 
 void AudioEncoderOpusImpl::AppendSupportedEncoders(
     std::vector<AudioCodecSpec>* specs) {
-  const SdpAudioFormat fmt = {"opus",
-                              kRtpTimestampRateHz,
-                              2,
-                              {{"minptime", "10"}, {"useinbandfec", "1"}}};
+  const SdpAudioFormat fmt = {
+      "opus",
+      kRtpTimestampRateHz,
+      2,
+      {{"minptime", "10"}, {"useinbandfec", "1"}, {"x-e2e-latency", "1"}}};
   const AudioCodecInfo info = QueryAudioEncoder(*SdpToConfig(fmt));
   specs->push_back({fmt, info});
 }
@@ -259,6 +260,8 @@ std::optional<AudioEncoderOpusConfig> AudioEncoderOpusImpl::SdpToConfig(
   config.bitrate_bps =
       CalculateBitrate(config.max_playback_rate_hz, config.num_channels,
                        GetFormatParameter(format, "maxaveragebitrate"));
+  config.e2e_latency_enabled =
+      (GetFormatParameter(format, "x-e2e-latency") == "1");
   // TODO: https://issues.webrtc.org/376071290 - Use `contentHint` if available.
   config.application = config.num_channels == 1
                            ? AudioEncoderOpusConfig::ApplicationMode::kVoip
@@ -632,6 +635,16 @@ AudioEncoder::EncodedInfo AudioEncoderOpusImpl::EncodeImpl(
   info.speech = WebRtcOpus_GetInDtx(inst_) == 0;
   info.encoder_type = CodecType::kOpus;
 
+  if (config_.e2e_latency_enabled && config_.append_latency_metadata) {
+    std::vector<uint8_t> metadata;
+    config_.append_latency_metadata->OnGetMetadata(first_timestamp_in_buffer_,
+                                                   metadata);
+    if (!metadata.empty()) {
+      encoded->AppendData(metadata.data(), metadata.size());
+      info.encoded_bytes = encoded->size();
+    }
+  }
+
   return info;
 }
 
@@ -816,6 +829,14 @@ AudioEncoderOpusImpl::GetFrameLengthRange() const {
   } else {
     return {{TimeDelta::Millis(config_.frame_size_ms),
              TimeDelta::Millis(config_.frame_size_ms)}};
+  }
+}
+
+void AudioEncoderOpusImpl::MaybeAppendLatencyMetadata(
+    std::vector<uint8_t>& vector_payload) {
+  if (config_.append_latency_metadata) {
+    config_.append_latency_metadata->OnGetMetadata(first_timestamp_in_buffer_,
+                                                   vector_payload);
   }
 }
 
