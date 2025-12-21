@@ -390,6 +390,15 @@ class PeerConnection : public PeerConnectionInternal,
   void AddRemoteCandidate(absl::string_view mid,
                           const Candidate& candidate) override;
 
+  // Implements the `UpdateNegotiatedChannels` method from
+  // `PeerConnectionSdpMethods`. This method posts a task to the network thread
+  // to update the `negotiated_channels_` map. This map is used by
+  // `OnTransportChanged` to safely access channels from the network thread
+  // without blocking or racing with the signaling thread. If called on the
+  // network thread, it updates the map synchronously.
+  void UpdateNegotiatedChannels(
+      const flat_map<std::string, ChannelInterface*>& channels) override;
+
   // Report the UMA metric BundleUsage for the given remote description.
   void ReportSdpBundleUsage(
       const SessionDescriptionInterface& remote_description) override;
@@ -744,6 +753,14 @@ class PeerConnection : public PeerConnectionInternal,
       RTC_GUARDED_BY(network_thread());
   JsepTransportController* transport_controller_copy_
       RTC_GUARDED_BY(signaling_thread()) = nullptr;
+
+  // A map of active channels, updated by `UpdateNegotiatedChannels` on the
+  // network thread. This is a temporary copy of the active channels used during
+  // transport updates (e.g. SetRemoteDescription) to allow `OnTransportChanged`
+  // to look up the channel for a given MID without accessing the signaling
+  // thread-guarded `channels_` or `rtp_manager_`.
+  flat_map<std::string, ChannelInterface*> negotiated_channels_
+      RTC_GUARDED_BY(network_thread());
 
   // The machinery for handling offers and answers. Const after initialization.
   std::unique_ptr<SdpOfferAnswerHandler> sdp_handler_
