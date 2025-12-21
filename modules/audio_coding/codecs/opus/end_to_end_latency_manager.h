@@ -12,19 +12,22 @@
 #define MODULES_AUDIO_CODING_CODECS_OPUS_END_TO_END_LATENCY_MANAGER_H_
 
 #include <cstdint>
+#include <functional>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "api/array_view.h"
 #include "api/audio_codecs/opus/audio_decoder_opus_config.h"
 #include "api/audio_codecs/opus/audio_encoder_opus_config.h"
+#include "api/ref_count.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 #include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
-class EndToEndLatencyManager {
+class EndToEndLatencyManager : public RefCountInterface {
  public:
   explicit EndToEndLatencyManager(Clock* clock);
   ~EndToEndLatencyManager();
@@ -32,18 +35,26 @@ class EndToEndLatencyManager {
   static constexpr int kPingIntervalMs = 1000;
 
   // Updates the encoder config to include the latency metadata callback.
-  void UpdateEncoderConfig(AudioEncoderOpusConfig& config);
+  void UpdateEncoderConfig(AudioEncoderOpusConfig* config);
 
   // Updates the decoder config to include the latency metadata callback.
-  void UpdateDecoderConfig(AudioDecoderOpusConfig& config);
+  void UpdateDecoderConfig(AudioDecoderOpusConfig* config);
 
-  void OnGetMetadata(uint32_t rtp_timestamp, std::vector<uint8_t>& metadata);
+  void OnGetMetadata(uint32_t rtp_timestamp, std::vector<uint8_t>* metadata);
   void OnDecoderMetadata(ArrayView<const uint8_t> payload);
+
+  void SetPingInterval(int64_t ping_interval_ms);
+  void SetRttObserver(std::function<void(int64_t)> observer);
+
+  std::optional<int64_t> GetLastRttMs() const {
+    MutexLock lock(&mutex_);
+    return last_rtt_ms_;
+  }
 
  private:
   Clock* const clock_;
 
-  Mutex mutex_;
+  mutable Mutex mutex_;
   // Protocol:
   // Receiver echoes Ping timestamp + Receiver Delay.
   // Sender records Ping sent time.
@@ -63,6 +74,9 @@ class EndToEndLatencyManager {
 
   // Last RTT measurement.
   std::optional<int64_t> last_rtt_ms_ RTC_GUARDED_BY(mutex_);
+
+  int64_t ping_interval_ms_ RTC_GUARDED_BY(mutex_) = kPingIntervalMs;
+  std::function<void(int64_t)> rtt_observer_ RTC_GUARDED_BY(mutex_);
 };
 
 }  // namespace webrtc
