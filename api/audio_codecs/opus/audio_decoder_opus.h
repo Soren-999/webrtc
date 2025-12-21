@@ -15,22 +15,24 @@
 #include <optional>
 #include <vector>
 
+#include "api/array_view.h"
 #include "api/audio_codecs/audio_codec_pair_id.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
+#include "api/audio_codecs/opus/audio_decoder_opus_config.h"
 #include "api/environment/environment.h"
+#include "api/ref_count.h"
+#include "api/scoped_refptr.h"
+#include "api/units/time_delta.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
 
 // Opus decoder API for use as a template parameter to
 // CreateAudioDecoderFactory<...>().
-struct RTC_EXPORT AudioDecoderOpus {
-  struct Config {
-    bool IsOk() const;  // Checks if the values are currently OK.
-    int sample_rate_hz = 48000;
-    std::optional<int> num_channels;
-  };
+class RTC_EXPORT AudioDecoderOpus {
+ public:
+  using Config = AudioDecoderOpusConfig;
   static std::optional<Config> SdpToConfig(const SdpAudioFormat& audio_format);
   static void AppendSupportedDecoders(std::vector<AudioCodecSpec>* specs);
 

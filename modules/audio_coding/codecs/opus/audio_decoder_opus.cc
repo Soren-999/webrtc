@@ -19,19 +19,24 @@
 #include "api/array_view.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/field_trials_view.h"
+#include "api/scoped_refptr.h"
 #include "modules/audio_coding/codecs/opus/audio_coder_opus_common.h"
+#include "modules/audio_coding/codecs/opus/e2e_latency_header.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
 
-AudioDecoderOpusImpl::AudioDecoderOpusImpl(const FieldTrialsView& field_trials,
-                                           size_t num_channels,
-                                           int sample_rate_hz)
+AudioDecoderOpusImpl::AudioDecoderOpusImpl(
+    const FieldTrialsView& field_trials,
+    size_t num_channels,
+    int sample_rate_hz,
+    scoped_refptr<AudioDecoderOpusLatencyCallback> on_latency_metadata)
     : channels_(num_channels),
       sample_rate_hz_(sample_rate_hz),
-      generate_plc_(field_trials.IsEnabled("WebRTC-Audio-OpusGeneratePlc")) {
+      generate_plc_(field_trials.IsEnabled("WebRTC-Audio-OpusGeneratePlc")),
+      on_latency_metadata_(std::move(on_latency_metadata)) {
   RTC_DCHECK(num_channels == 1 || num_channels == 2);
   RTC_DCHECK(sample_rate_hz == 16000 || sample_rate_hz == 48000);
   const int error =
@@ -70,6 +75,18 @@ int AudioDecoderOpusImpl::DecodeInternal(const uint8_t* encoded,
                                          int16_t* decoded,
                                          SpeechType* speech_type) {
   RTC_DCHECK_EQ(sample_rate_hz, sample_rate_hz_);
+  if (on_latency_metadata_) {
+    auto metadata =
+        E2ELatencyHeader::Parse(MakeArrayView(encoded, encoded_len));
+    if (metadata) {
+      size_t body_len = encoded[encoded_len - 2];
+      size_t total_len = body_len + 2;
+      on_latency_metadata_->OnData(
+          MakeArrayView(encoded + encoded_len - total_len, total_len));
+      encoded_len -= total_len;
+    }
+  }
+
   int16_t temp_type = 1;  // Default is speech.
   int ret =
       WebRtcOpus_Decode(dec_state_, encoded, encoded_len, decoded, &temp_type);
@@ -91,6 +108,18 @@ int AudioDecoderOpusImpl::DecodeRedundantInternal(const uint8_t* encoded,
   }
 
   RTC_DCHECK_EQ(sample_rate_hz, sample_rate_hz_);
+  if (on_latency_metadata_) {
+    auto metadata =
+        E2ELatencyHeader::Parse(MakeArrayView(encoded, encoded_len));
+    if (metadata) {
+      size_t body_len = encoded[encoded_len - 2];
+      size_t total_len = body_len + 2;
+      on_latency_metadata_->OnData(
+          MakeArrayView(encoded + encoded_len - total_len, total_len));
+      encoded_len -= total_len;
+    }
+  }
+
   int16_t temp_type = 1;  // Default is speech.
   int ret = WebRtcOpus_DecodeFec(dec_state_, encoded, encoded_len, decoded,
                                  &temp_type);
