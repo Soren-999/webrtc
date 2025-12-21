@@ -91,10 +91,8 @@ class TransceiverStableState {
 // on the same thread.
 class TransceiverList {
  public:
-  // Returns a copy of the currently active list of transceivers. The
-  // list consists of webrtc::scoped_refptrs, which will keep the transceivers
-  // from being deallocated, even if they are removed from the TransceiverList.
-  std::vector<RtpTransceiverProxyRefPtr> List() const {
+  // Returns a reference to the currently active list of transceivers.
+  const std::vector<RtpTransceiverProxyRefPtr>& List() const {
     RTC_DCHECK_RUN_ON(&sequence_checker_);
     return transceivers_;
   }
