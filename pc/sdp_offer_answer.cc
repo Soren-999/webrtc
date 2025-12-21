@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/cleanup/cleanup.h"
 #include "absl/functional/any_invocable.h"
 #include "absl/memory/memory.h"
 #include "absl/strings/match.h"
@@ -2141,6 +2142,12 @@ RTCError SdpOfferAnswerHandler::ReplaceRemoteDescription(
 
   const auto* local = local_description();
 
+  // We need to update the negotiated channels on the network thread before
+  // the below blocking call, so that OnTransportChanged (which might be called
+  // during SetRemoteDescription) can access the channel map.
+  pc_->UpdateNegotiatedChannels(GetActiveChannels());
+  absl::Cleanup cleanup = [this] { pc_->UpdateNegotiatedChannels({}); };
+
   // NOTE: This will perform a BlockingCall() to the network thread.
   return transport_controller_s()->SetRemoteDescription(
       sdp_type, local ? local->description() : nullptr, session_desc);
@@ -3436,6 +3443,8 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
       transceiver->internal()->set_mline_index(stable_state.mline_index());
     }
   }
+  pc_->UpdateNegotiatedChannels(GetActiveChannels());
+  absl::Cleanup cleanup = [this] { pc_->UpdateNegotiatedChannels({}); };
   RTCError e = transport_controller_s()->RollbackTransports();
   if (!e.ok()) {
     return e;
@@ -4673,6 +4682,19 @@ void SdpOfferAnswerHandler::MaybeNegotiateSctp(
       GetMediaDescriptionOptionsForActiveData(mid_generator_.GenerateString()));
 }
 
+flat_map<std::string, ChannelInterface*>
+SdpOfferAnswerHandler::GetActiveChannels() const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  flat_map<std::string, ChannelInterface*> channels;
+  for (const auto& transceiver : transceivers()->List()) {
+    ChannelInterface* channel = transceiver->internal()->channel();
+    if (channel && !channel->mid().empty()) {
+      channels.insert_or_assign(channel->mid(), channel);
+    }
+  }
+  return channels;
+}
+
 void SdpOfferAnswerHandler::GetOptionsForAnswer(
     const RTCOfferAnswerOptions& offer_answer_options,
     MediaSessionOptions* session_options) {
@@ -5297,6 +5319,9 @@ RTCError SdpOfferAnswerHandler::PushdownTransportDescription(
     SdpType type) {
   TRACE_EVENT0("webrtc", "SdpOfferAnswerHandler::PushdownTransportDescription");
   RTC_DCHECK_RUN_ON(signaling_thread());
+
+  pc_->UpdateNegotiatedChannels(GetActiveChannels());
+  absl::Cleanup cleanup = [this] { pc_->UpdateNegotiatedChannels({}); };
 
   if (source == CS_LOCAL) {
     const SessionDescriptionInterface* sdesc = local_description();
