@@ -586,6 +586,9 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   void MaybeNegotiateSctp(MediaSessionOptions* session_options)
       RTC_RUN_ON(signaling_thread());
 
+  flat_map<std::string, ChannelInterface*> GetActiveChannels() const
+      RTC_RUN_ON(signaling_thread());
+
   // ==================================================================
   // Access to pc_ variables
   const MediaEngineInterface* media_engine() const;

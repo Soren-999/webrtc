@@ -342,6 +342,9 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
   bool GetSslRole(const std::string& content_name, SSLRole* role) override {
     return false;
   }
+  void UpdateNegotiatedChannels(
+      const flat_map<std::string, ChannelInterface*>& channels) override {}
+
   const PeerConnectionInterface::RTCConfiguration* configuration()
       const override {
     return nullptr;

@@ -139,6 +139,15 @@ class PeerConnectionSdpMethods {
                         .max_message_size = max_message_size});
   }
 
+  // Updates the set of negotiated channels on the network thread.
+  // This is used to ensure safe access to channels during transport changes.
+  // This function is intended to be called in pairs:
+  // 1. Before a transport change (e.g. SetRemoteDescription) with the list of
+  //    active channels.
+  // 2. After the transport change with an empty list to clear the state.
+  virtual void UpdateNegotiatedChannels(
+      const flat_map<std::string, ChannelInterface*>& channels) = 0;
+
   // Asynchronously adds a remote candidate on the network thread.
   virtual void AddRemoteCandidate(absl::string_view mid,
                                   const Candidate& candidate) = 0;
