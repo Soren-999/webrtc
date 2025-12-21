@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dc38c1_360104ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-21T21:41:45Z",
+      "side": 1,
+      "message": "I\u0027m unsure about this one. Let\u0027s take another look.",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319bf8c1_0e17ac58",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-21T21:41:45Z",
+      "side": 1,
+      "message": "In principle, I like passing dead maps a lot better than passing live pointers. But are we guaranteed that the mapping won\u0027t change between the Post and the execution?",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a398a4_6bf25586",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-21T21:41:45Z",
+      "side": 1,
+      "message": "Should this function have RTC_DCHECK_RUN_ON(network_thread()), for ease of documentation?",
+      "fixSuggestions": [
+        {
+          "fixId": "44511c60_f11c78d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 2936,
+                "startChar": 0,
+                "endLine": 2936,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK_RUN_ON(network_thread());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2257b0_88ce6b08",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2944,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-21T21:41:45Z",
+      "side": 1,
+      "message": "This mapping (mid of transceiver to mid of transport) is exactly the same as is recorded in the BundleManager that lives inside the SdpPayloadTypePicker. Seems we\u0027re recording this (the Bundle mapping) in too many places, and probably using multiple pieces of code. That\u0027s not a Good Thing.\n\nBut this copy of the mapping lives on the network thread, so it may make sense to not fix it in this CL.",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca93b70_cf4b17cd",
+        "filename": "pc/transceiver_list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-21T21:41:45Z",
+      "side": 1,
+      "message": "Careful ... I remember deciding to return a copy rather than a reference when I wrote this code aeons ago. I think there was some caller that looped over the list and did calls that modified the original (which would invalidate the iterator if this function returned a reference).\n\nCheck peer_connection.cc line 692, for instance.",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
