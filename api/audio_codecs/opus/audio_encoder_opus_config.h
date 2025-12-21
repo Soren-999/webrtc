@@ -72,7 +72,7 @@ struct RTC_EXPORT AudioEncoderOpusConfig {
    public:
     virtual ~AudioEncoderOpusLatencyCallback() = default;
     virtual void OnGetMetadata(uint32_t rtp_timestamp,
-                               std::vector<uint8_t>& metadata) = 0;
+                               std::vector<uint8_t>* metadata) = 0;
   };
   scoped_refptr<AudioEncoderOpusLatencyCallback> append_latency_metadata;
 

@@ -17,6 +17,8 @@
 #include "api/array_view.h"
 #include "api/audio_codecs/opus/audio_decoder_opus_config.h"
 #include "api/audio_codecs/opus/audio_encoder_opus_config.h"
+#include "api/make_ref_counted.h"
+#include "api/scoped_refptr.h"
 #include "api/units/time_delta.h"
 #include "modules/audio_coding/codecs/opus/e2e_latency_header.h"
 #include "system_wrappers/include/clock.h"
@@ -31,14 +33,15 @@ using ::testing::Not;
 class EndToEndLatencyManagerTest : public ::testing::Test {
  protected:
   SimulatedClock clock_{10000};
-  EndToEndLatencyManager manager_{&clock_};
+  scoped_refptr<EndToEndLatencyManager> manager_ =
+      make_ref_counted<EndToEndLatencyManager>(&clock_);
 };
 
 TEST_F(EndToEndLatencyManagerTest, UpdatesEncoderConfig) {
   AudioEncoderOpusConfig config;
   config.e2e_latency_enabled = true;
 
-  manager_.UpdateEncoderConfig(config);
+  manager_->UpdateEncoderConfig(&config);
 
   EXPECT_TRUE(config.e2e_latency_enabled);
   EXPECT_TRUE(config.append_latency_metadata);
@@ -48,7 +51,7 @@ TEST_F(EndToEndLatencyManagerTest, UpdatesDecoderConfig) {
   AudioDecoderOpusConfig config;
   config.e2e_latency_enabled = true;
 
-  manager_.UpdateDecoderConfig(config);
+  manager_->UpdateDecoderConfig(&config);
 
   EXPECT_TRUE(config.e2e_latency_enabled);
   EXPECT_TRUE(config.on_latency_metadata);
@@ -57,14 +60,14 @@ TEST_F(EndToEndLatencyManagerTest, UpdatesDecoderConfig) {
 TEST_F(EndToEndLatencyManagerTest, AppendsPingWhenIntervalPassed) {
   AudioEncoderOpusConfig config;
   config.e2e_latency_enabled = true;
-  manager_.UpdateEncoderConfig(config);
+  manager_->UpdateEncoderConfig(&config);
   ASSERT_TRUE(config.append_latency_metadata);
 
   std::vector<uint8_t> payload = {1, 2, 3};
 
   // Initial call - should append Ping.
   clock_.AdvanceTime(TimeDelta::Millis(1000));  // Advance to non-zero.
-  config.append_latency_metadata->OnGetMetadata(12345, payload);
+  config.append_latency_metadata->OnGetMetadata(12345, &payload);
 
   EXPECT_GT(payload.size(), 3u);
   auto header = E2ELatencyHeader::Parse(payload);
@@ -75,24 +78,24 @@ TEST_F(EndToEndLatencyManagerTest, AppendsPingWhenIntervalPassed) {
   // Immediate subsequent call - should NOT append Ping (interval not passed).
   size_t size_with_ping = payload.size();
   payload = {1, 2, 3};
-  config.append_latency_metadata->OnGetMetadata(12345, payload);
+  config.append_latency_metadata->OnGetMetadata(12345, &payload);
   EXPECT_EQ(payload.size(), 3u);
 
   // Advance time > interval.
   clock_.AdvanceTime(
       TimeDelta::Millis(EndToEndLatencyManager::kPingIntervalMs + 1));
-  config.append_latency_metadata->OnGetMetadata(12345, payload);
+  config.append_latency_metadata->OnGetMetadata(12345, &payload);
   EXPECT_EQ(payload.size(), size_with_ping);  // Should append again.
 }
 
 TEST_F(EndToEndLatencyManagerTest, RespondsWithPong) {
   AudioEncoderOpusConfig enc_config;
   enc_config.e2e_latency_enabled = true;
-  manager_.UpdateEncoderConfig(enc_config);
+  manager_->UpdateEncoderConfig(&enc_config);
 
   AudioDecoderOpusConfig dec_config;
   dec_config.e2e_latency_enabled = true;
-  manager_.UpdateDecoderConfig(dec_config);
+  manager_->UpdateDecoderConfig(&dec_config);
 
   // 1. Simulate receiving a Ping.
   int64_t ping_send_time = 1000;
@@ -115,7 +118,7 @@ TEST_F(EndToEndLatencyManagerTest, RespondsWithPong) {
   // 2. Simulate encoding next frame - should contain Pong.
   clock_.AdvanceTime(TimeDelta::Millis(10));  // Processing delay.
   std::vector<uint8_t> enc_payload = {1, 2, 3};
-  enc_config.append_latency_metadata->OnGetMetadata(555, enc_payload);
+  enc_config.append_latency_metadata->OnGetMetadata(555, &enc_payload);
 
   auto pong_header = E2ELatencyHeader::Parse(enc_payload);
   ASSERT_TRUE(pong_header.has_value());
