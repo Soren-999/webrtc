@@ -1,0 +1,217 @@
+ninja: Entering directory `out/default'
+
+
+init credentials by "credhelper" done 53.358783ms
+init cloud logging done 115.173676ms
+https://console.cloud.google.com/logs/viewer?project=rbe-webrtc-developer&resource=generic_task/task_id/e42b6165-2f2d-4dee-8ac4-9991d521908a
+use RBE instance "projects/rbe-webrtc-developer/instances/default_instance"
+loading fs state done 307.928244ms
+loading/recompacting deps log done 55.5µs
+schedule pending:1+ready:0 (node:9300 edge:2)
+
+build start: Ready 1 Pending 1
+rebuild manifest finished	
+
+load siso config done 180.922418ms
+load build.ninja done 123.112935ms
+schedule pending:1+ready:0 (node:35748 edge:2)
+
+build start: Ready 1 Pending 1
+rebuild manifest finished	
+schedule pending:1+ready:0 (node:35748 edge:6)
+
+build start: Ready 1153 Pending 3285
+[0/112] 1.37s S CXX obj/modules/audio_coding/latency_aware_opus_audio_factories/latency_aware_audio_encoder_factory.o
+[0/13] 1.37s S CXX obj/modules/audio_coding/audio_coding_unittests/latency_aware_audio_factories_unittest.o
+[0/5] 3.11s c CXX obj/modules/audio_coding/latency_aware_opus_audio_factories/latency_aware_audio_encoder_factory.o
+[0/5] 3.50s F CXX obj/modules/audio_coding/latency_aware_opus_audio_factories/latency_aware_audio_encoder_factory.o
+[1/5] 3.50s S AR obj/modules/audio_coding/liblatency_aware_opus_audio_factories.a
+[1/5] 3.54s F AR obj/modules/audio_coding/liblatency_aware_opus_audio_factories.a
+[2/5] 12.27s F CXX obj/modules/audio_coding/audio_coding_unittests/latency_aware_audio_factories_unittest.o	
+FAILED: 7a4afdc8-6db8-465f-861d-4d733a3abca2 "./obj/modules/audio_coding/audio_coding_unittests/latency_aware_audio_factories_unittest.o" CXX obj/modules/audio_coding/audio_coding_unittests/latency_aware_audio_factories_unittest.o
+err: remote-exec 1dcb8dff7a8e4f34a6788f2101951ff585ccbbe2125bd3613000aa741059dbdd/147 failed: exit=1
+../../third_party/llvm-build/Release+Asserts/bin/clang++ -MMD -MF obj/modules/audio_coding/audio_coding_unittests/latency_aware_audio_factories_unittest.o.d -DWEBRTC_CODEC_OPUS -DWEBRTC_OPUS_SUPPORT_120MS_PTIME=1 -DWEBRTC_NETEQ_UNITTEST_BITEXACT -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D_FORTIFY_SOURCE=2 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_GNU_SOURCE -DCR_CLANG_REVISION=\"llvmorg-22-init-17020-gbd1bd178-2\" -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE -D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -D_LIBCXXABI_DISABLE_VISIBILITY_ANNOTATIONS -D_LIBCPP_INSTRUMENTED_WITH_ASAN=0 -DCR_LIBCXX_REVISION=b4596f1d2b9d2bd3e667e847c18da57450b008a8 -DCR_SYSROOT_KEY=20250129T203412Z-1 -DDCHECK_ALWAYS_ON=1 -DUSE_UDEV -DUSE_AURA=1 -DUSE_GLIB=1 -DUSE_OZONE=1 -DNDEBUG -DNVALGRIND -DDYNAMIC_ANNOTATIONS_ENABLED=0 -DWEBRTC_ENABLE_PROTOBUF=1 -DWEBRTC_STRICT_FIELD_TRIALS=0 -DWEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE -DRTC_ENABLE_VP9 -DRTC_ENABLE_H265 -DRTC_DAV1D_IN_INTERNAL_DECODER_FACTORY -DWEBRTC_HAVE_SCTP -DWEBRTC_USE_H264 -DWEBRTC_ENCODER_PSNR_STATS -DWEBRTC_LIBRARY_IMPL -DPROTOBUF_ENABLE_DEBUG_LOGGING_MAY_LEAK_PII=0 -DWEBRTC_ENABLE_AVX2 -DWEBRTC_NON_STATIC_TRACE_EVENT_HANDLERS=1 -DWEBRTC_POSIX -DWEBRTC_LINUX -DABSL_ALLOCATOR_NOTHROW=1 -DABSL_FLAGS_STRIP_NAMES=0 -DCHROMIUM -DLIBYUV_DISABLE_NEON -DLIBYUV_DISABLE_SVE -DLIBYUV_DISABLE_SME -DLIBYUV_DISABLE_LSX -DLIBYUV_DISABLE_LASX -DGTEST_API_= -DGTEST_HAS_POSIX_RE=0 -DGTEST_HAS_ABSL -DGTEST_NO_ABSL_FLAGS -DWEBRTC_UNIT_TEST -DGOOGLE_PROTOBUF_NO_RTTI -DPROTOBUF_INTERNAL_BOUNDS_CHECK_MODE_ABORT -DHAVE_PTHREAD -DUSE_LIBCXX_MODULES -I../.. -Igen -I../../third_party/abseil-cpp -I../../third_party/perfetto/include -Igen/third_party/perfetto/build_config -Igen/third_party/perfetto -I../../third_party/libyuv/include -I../../third_party/googletest/custom -I../../third_party/googletest/src/googlemock/include -I../../third_party/googletest/src/googletest/include -I../../third_party/re2/src -I../../third_party/opus/src/include -I../../third_party/protobuf/src -Wall -Wextra -Wimplicit-fallthrough -Wextra-semi -Wunreachable-code-aggressive -Wgnu -Wno-gnu-anonymous-struct -Wno-gnu-conditional-omitted-operand -Wno-gnu-include-next -Wno-gnu-label-as-value -Wno-gnu-redeclared-enum -Wno-gnu-statement-expression -Wno-gnu-zero-variadic-macro-arguments -Wno-zero-length-array -Wthread-safety -Wno-missing-field-initializers -Wno-unused-parameter -Wno-psabi -Wloop-analysis -Wno-unneeded-internal-declaration -Wno-cast-function-type -Wno-thread-safety-reference-return -Wno-nontrivial-memcall -Wno-uninitialized-const-pointer -Wshadow -Werror -fno-delete-null-pointer-checks -fno-strict-overflow -fno-ident -fno-math-errno -fno-strict-aliasing -fstack-protector -funwind-tables -fPIC -pthread -fcolor-diagnostics -fmerge-all-constants -fcrash-diagnostics-dir=../clang-crashreports -mllvm -instcombine-lower-dbg-declare=0 -mllvm -split-threshold-for-reg-with-hint=0 -ffp-contract=off -Wa,--crel,--allow-experimental-crel -fcomplete-member-pointers --target=x86_64-unknown-linux-gnu -msse3 -Wno-builtin-macro-redefined -D__DATE__= -D__TIME__= -D__TIMESTAMP__= -ffile-compilation-dir=. -no-canonical-prefixes -Xclang -fmodule-file-home-is-cwd -Xclang -fmodules-cache-path=/not_exist_dummy_dir -ftrivial-auto-var-init=pattern -O2 -fdata-sections -ffunction-sections -fno-unique-section-names -fno-omit-frame-pointer -gdwarf-4 -g1 -gdwarf-aranges -fsanitize=array-bounds -fsanitize-trap=array-bounds -fvisibility=hidden -Wheader-hygiene -Wstring-conversion -Wtautological-overlap-compare -Wshadow -Wctad-maybe-unsupported -Wc++11-narrowing -Wundef -Wunused-lambda-capture -Wno-inconsistent-missing-override -Wno-invalid-offsetof -Wenum-compare-conditional -Wno-nullability-completeness -std=c++20 -Wno-trigraphs -gsimple-template-names -fno-exceptions -fno-rtti -nostdinc++ -isystemgen/third_party/libc++/src/include -isystem../../third_party/libc++abi/src/include --sysroot=../../build/linux/debian_bullseye_amd64-sysroot -fvisibility-inlines-hidden -Wnon-virtual-dtor -Woverloaded-virtual -fbuiltin-module-map -fmodules -fno-implicit-module-maps -fno-implicit-modules -Xclang -fmodules-local-submodule-visibility -Wno-modules-ambiguous-internal-linkage -Wno-modules-import-nested-redundant -Xclang -fmodules-disable-diagnostic-validation -Wno-module-import-in-extern-c -fmodule-map-file=gen/build/modules/linux/module.modulemap -fmodule-map-file=gen/third_party/libc++/src/include/module.modulemap -fmodule-file=_Builtin_float=obj/build/modules/linux/_Builtin_float/module.pcm -fmodule-file=_Builtin_intrinsics=obj/build/modules/linux/_Builtin_intrinsics/module.pcm -fmodule-file=_Builtin_inttypes=obj/build/modules/linux/_Builtin_inttypes/module.pcm -fmodule-file=_Builtin_iso646=obj/build/modules/linux/_Builtin_iso646/module.pcm -fmodule-file=_Builtin_limits=obj/build/modules/linux/_Builtin_limits/module.pcm -fmodule-file=_Builtin_stdalign=obj/build/modules/linux/_Builtin_stdalign/module.pcm -fmodule-file=_Builtin_stdarg=obj/build/modules/linux/_Builtin_stdarg/module.pcm -fmodule-file=_Builtin_stdatomic=obj/build/modules/linux/_Builtin_stdatomic/module.pcm -fmodule-file=_Builtin_stdbool=obj/build/modules/linux/_Builtin_stdbool/module.pcm -fmodule-file=_Builtin_stdcountof=obj/build/modules/linux/_Builtin_stdcountof/module.pcm -fmodule-file=_Builtin_stddef=obj/build/modules/linux/_Builtin_stddef/module.pcm -fmodule-file=_Builtin_stddef_wint_t=obj/build/modules/linux/_Builtin_stddef_wint_t/module.pcm -fmodule-file=_Builtin_stdint=obj/build/modules/linux/_Builtin_stdint/module.pcm -fmodule-file=_Builtin_stdnoreturn=obj/build/modules/linux/_Builtin_stdnoreturn/module.pcm -fmodule-file=_Builtin_unwind=obj/build/modules/linux/_Builtin_unwind/module.pcm -fmodule-file=ptrauth=obj/build/modules/linux/ptrauth/module.pcm -fmodule-file=std=obj/build/modules/linux/std/module.pcm -fmodule-file=std_complex_h=obj/build/modules/linux/std_complex_h/module.pcm -fmodule-file=std_core=obj/build/modules/linux/std_core/module.pcm -fmodule-file=std_ctype_h=obj/build/modules/linux/std_ctype_h/module.pcm -fmodule-file=std_errno_h=obj/build/modules/linux/std_errno_h/module.pcm -fmodule-file=std_fenv_h=obj/build/modules/linux/std_fenv_h/module.pcm -fmodule-file=std_float_h=obj/build/modules/linux/std_float_h/module.pcm -fmodule-file=std_inttypes_h=obj/build/modules/linux/std_inttypes_h/module.pcm -fmodule-file=std_math_h=obj/build/modules/linux/std_math_h/module.pcm -fmodule-file=std_private_mbstate_t=obj/build/modules/linux/std_private_mbstate_t/module.pcm -fmodule-file=std_stdatomic_h=obj/build/modules/linux/std_stdatomic_h/module.pcm -fmodule-file=std_string_h=obj/build/modules/linux/std_string_h/module.pcm -fmodule-file=std_tgmath_h=obj/build/modules/linux/std_tgmath_h/module.pcm -fmodule-file=std_uchar_h=obj/build/modules/linux/std_uchar_h/module.pcm -fmodule-file=std_wctype_h=obj/build/modules/linux/std_wctype_h/module.pcm -fmodule-file=sys_stage1=obj/build/modules/linux/sys_stage1/module.pcm -fmodule-file=sys_stage2=obj/build/modules/linux/sys_stage2/module.pcm -c ../../modules/audio_coding/codecs/opus/latency_aware_audio_factories_unittest.cc -o obj/modules/audio_coding/audio_coding_unittests/latency_aware_audio_factories_unittest.o
+build step: cxx "./obj/modules/audio_coding/audio_coding_unittests/latency_aware_audio_factories_unittest.o"
+siso_rule: clang/cxx
+stdout:
+In file included from ../../modules/audio_coding/codecs/opus/latency_aware_audio_factories_unittest.cc:25:
+In file included from ../../test/gmock.h:17:
+In file included from ../../testing/gmock/include/gmock/gmock.h:13:
+In file included from ../../third_party/googletest/src/googlemock/include/gmock/gmock.h:62:
+../../third_party/googletest/src/googlemock/include/gmock/gmock-nice-strict.h:153:17: error: static assertion failed due to requirement '!internal::HasStrictnessModifier()': Can't apply NiceMock to a class hierarchy that already has a strictness modifier. See https://google.github.io/googletest/gmock_cook_book.html#NiceStrictNaggy
+  153 |   static_assert(!internal::HasStrictnessModifier<MockClass>(),
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+gen/third_party/libc++/src/include/__type_traits/is_convertible.h:26:96: note: in instantiation of template class 'testing::NiceMock<webrtc::MockAudioEncoderFactory>' requested here
+   26 | _LIBCPP_NO_SPECIALIZATIONS inline constexpr bool is_convertible_v = __is_convertible(_From, _To);
+      |                                                                                                ^
+../../api/make_ref_counted.h:86:34: note: in instantiation of variable template specialization 'std::is_convertible_v<testing::NiceMock<webrtc::MockAudioEncoderFactory> *, webrtc::RefCountInterface *>' requested here
+   86 |     typename std::enable_if<std::is_convertible_v<T*, RefCountInterface*> &&
+      |                                  ^
+../../api/make_ref_counted.h:89:31: note: while substituting prior template arguments into non-type template parameter [with T = NiceMock<MockAudioEncoderFactory>, Args = <>]
+   89 | absl_nonnull scoped_refptr<T> make_ref_counted(Args&&... args) {
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   90 |   return scoped_refptr<T>(new RefCountedObject<T>(std::forward<Args>(args)...));
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   91 | }
+      | ~
+../../modules/audio_coding/codecs/opus/latency_aware_audio_factories_unittest.cc:47:23: note: while substituting deduced template arguments into function template 'make_ref_counted' [with T = NiceMock<MockAudioEncoderFactory>, Args = <>, $2 = (no value)]
+   47 |   auto mock_factory = make_ref_counted<NiceMock<MockAudioEncoderFactory>>();
+      |                       ^
+../../modules/audio_coding/codecs/opus/latency_aware_audio_factories_unittest.cc:51:3: error: no matching member function for call to 'gmock_Create'
+   51 |   EXPECT_CALL(*mock_factory, Create(_, _, _)).Times(0);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/gmock-spec-builders.h:2144:3: note: expanded from macro 'EXPECT_CALL'
+ 2144 |   GMOCK_ON_CALL_IMPL_(obj, InternalExpectedAt, call)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/gmock-spec-builders.h:2136:16: note: expanded from macro 'GMOCK_ON_CALL_IMPL_'
+ 2136 |   ((mock_expr).gmock_##call)(::testing::internal::GetWithoutMatchers(), \
+      |    ~~~~~~~~~~~~^~~~~~~~~~~~
+<scratch space>:7:1: note: expanded from here
+    7 | gmock_Create
+      | ^
+../../test/mock_audio_encoder_factory.h:39:3: note: candidate function not viable: no known conversion from 'webrtc::FinalRefCountedObject<testing::NiceMock<webrtc::MockAudioEncoderFactory>>' to 'webrtc::MockAudioEncoderFactory' for object argument
+   39 |   MOCK_METHOD(std::unique_ptr<AudioEncoder>,
+      |   ^
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:115:3: note: expanded from macro 'MOCK_METHOD'
+  115 |   GMOCK_PP_VARIADIC_CALL(GMOCK_INTERNAL_MOCK_METHOD_ARG_, __VA_ARGS__) \
+      |   ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:49:7: note: expanded from macro 'GMOCK_PP_VARIADIC_CALL'
+   49 |       GMOCK_PP_CAT(_Macro, GMOCK_PP_NARG(__VA_ARGS__))(__VA_ARGS__))
+      |       ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:5:30: note: expanded from macro 'GMOCK_PP_CAT'
+    5 | #define GMOCK_PP_CAT(_1, _2) GMOCK_PP_INTERNAL_CAT(_1, _2)
+      |                              ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:192:59: note: expanded from macro 'GMOCK_INTERNAL_MOCK_METHOD_IMPL'
+  192 |   ::testing::MockSpec<GMOCK_PP_REMOVE_PARENS(_Signature)> gmock_##_MethodName( \
+      |                                                           ^
+<scratch space>:21:1: note: expanded from here
+   21 | gmock_Create
+      | ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:17:31: note: expanded from macro 'GMOCK_PP_IDENTITY'
+   17 | #define GMOCK_PP_IDENTITY(_1) _1
+      |                               ^
+../../test/mock_audio_encoder_factory.h:39:3: note: candidate function not viable: requires 2 arguments, but 3 were provided
+   39 |   MOCK_METHOD(std::unique_ptr<AudioEncoder>,
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   40 |               Create,
+      |               ~~~~~~~
+   41 |               (const Environment&, const SdpAudioFormat&, Options),
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   42 |               (override));
+      |               ~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:115:3: note: expanded from macro 'MOCK_METHOD'
+  115 |   GMOCK_PP_VARIADIC_CALL(GMOCK_INTERNAL_MOCK_METHOD_ARG_, __VA_ARGS__) \
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:49:7: note: expanded from macro 'GMOCK_PP_VARIADIC_CALL'
+   48 |   GMOCK_PP_IDENTITY(                        \
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   49 |       GMOCK_PP_CAT(_Macro, GMOCK_PP_NARG(__VA_ARGS__))(__VA_ARGS__))
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:5:30: note: expanded from macro 'GMOCK_PP_CAT'
+    5 | #define GMOCK_PP_CAT(_1, _2) GMOCK_PP_INTERNAL_CAT(_1, _2)
+      |                              ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:199:59: note: expanded from macro 'GMOCK_INTERNAL_MOCK_METHOD_IMPL'
+  199 |   ::testing::MockSpec<GMOCK_PP_REMOVE_PARENS(_Signature)> gmock_##_MethodName( \
+      |                                                           ^
+<scratch space>:55:1: note: expanded from here
+   55 | gmock_Create
+      | ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:17:31: note: expanded from macro 'GMOCK_PP_IDENTITY'
+   17 | #define GMOCK_PP_IDENTITY(_1) _1
+      |                               ^~
+../../modules/audio_coding/codecs/opus/latency_aware_audio_factories_unittest.cc:67:3: error: no matching member function for call to 'gmock_Create'
+   67 |   EXPECT_CALL(*mock_factory, Create(_, _, _))
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/gmock-spec-builders.h:2144:3: note: expanded from macro 'EXPECT_CALL'
+ 2144 |   GMOCK_ON_CALL_IMPL_(obj, InternalExpectedAt, call)
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/gmock-spec-builders.h:2136:16: note: expanded from macro 'GMOCK_ON_CALL_IMPL_'
+ 2136 |   ((mock_expr).gmock_##call)(::testing::internal::GetWithoutMatchers(), \
+      |    ~~~~~~~~~~~~^~~~~~~~~~~~
+<scratch space>:69:1: note: expanded from here
+   69 | gmock_Create
+      | ^
+../../test/mock_audio_encoder_factory.h:39:3: note: candidate function not viable: no known conversion from 'webrtc::FinalRefCountedObject<testing::NiceMock<webrtc::MockAudioEncoderFactory>>' to 'webrtc::MockAudioEncoderFactory' for object argument
+   39 |   MOCK_METHOD(std::unique_ptr<AudioEncoder>,
+      |   ^
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:115:3: note: expanded from macro 'MOCK_METHOD'
+  115 |   GMOCK_PP_VARIADIC_CALL(GMOCK_INTERNAL_MOCK_METHOD_ARG_, __VA_ARGS__) \
+      |   ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:49:7: note: expanded from macro 'GMOCK_PP_VARIADIC_CALL'
+   49 |       GMOCK_PP_CAT(_Macro, GMOCK_PP_NARG(__VA_ARGS__))(__VA_ARGS__))
+      |       ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:5:30: note: expanded from macro 'GMOCK_PP_CAT'
+    5 | #define GMOCK_PP_CAT(_1, _2) GMOCK_PP_INTERNAL_CAT(_1, _2)
+      |                              ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:192:59: note: expanded from macro 'GMOCK_INTERNAL_MOCK_METHOD_IMPL'
+  192 |   ::testing::MockSpec<GMOCK_PP_REMOVE_PARENS(_Signature)> gmock_##_MethodName( \
+      |                                                           ^
+<scratch space>:21:1: note: expanded from here
+   21 | gmock_Create
+      | ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:17:31: note: expanded from macro 'GMOCK_PP_IDENTITY'
+   17 | #define GMOCK_PP_IDENTITY(_1) _1
+      |                               ^
+../../test/mock_audio_encoder_factory.h:39:3: note: candidate function not viable: requires 2 arguments, but 3 were provided
+   39 |   MOCK_METHOD(std::unique_ptr<AudioEncoder>,
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   40 |               Create,
+      |               ~~~~~~~
+   41 |               (const Environment&, const SdpAudioFormat&, Options),
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   42 |               (override));
+      |               ~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:115:3: note: expanded from macro 'MOCK_METHOD'
+  115 |   GMOCK_PP_VARIADIC_CALL(GMOCK_INTERNAL_MOCK_METHOD_ARG_, __VA_ARGS__) \
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:49:7: note: expanded from macro 'GMOCK_PP_VARIADIC_CALL'
+   48 |   GMOCK_PP_IDENTITY(                        \
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   49 |       GMOCK_PP_CAT(_Macro, GMOCK_PP_NARG(__VA_ARGS__))(__VA_ARGS__))
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:5:30: note: expanded from macro 'GMOCK_PP_CAT'
+    5 | #define GMOCK_PP_CAT(_1, _2) GMOCK_PP_INTERNAL_CAT(_1, _2)
+      |                              ^
+note: (skipping 3 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+../../third_party/googletest/src/googlemock/include/gmock/gmock-function-mocker.h:199:59: note: expanded from macro 'GMOCK_INTERNAL_MOCK_METHOD_IMPL'
+  199 |   ::testing::MockSpec<GMOCK_PP_REMOVE_PARENS(_Signature)> gmock_##_MethodName( \
+      |                                                           ^
+<scratch space>:55:1: note: expanded from here
+   55 | gmock_Create
+      | ^
+../../third_party/googletest/src/googlemock/include/gmock/internal/gmock-pp.h:17:31: note: expanded from macro 'GMOCK_PP_IDENTITY'
+   17 | #define GMOCK_PP_IDENTITY(_1) _1
+      |                               ^~
+In file included from ../../modules/audio_coding/codecs/opus/latency_aware_audio_factories_unittest.cc:11:
+In file included from ../../modules/audio_coding/codecs/opus/latency_aware_audio_encoder_factory.h:17:
+In file included from ../../api/audio_codecs/audio_encoder_factory.h:20:
+In file included from ../../api/audio_codecs/audio_encoder.h:24:
+In file included from ../../api/array_view.h:20:
+In file included from ../../rtc_base/checks.h:62:
+../../api/scoped_refptr.h:92:46: error: cannot initialize a member subobject of type 'webrtc::AudioEncoderFactory *' with an rvalue of type 'webrtc::FinalRefCountedObject<testing::NiceMock<webrtc::MockAudioEncoderFactory>> *'
+   92 |   scoped_refptr(const scoped_refptr<U>& r) : ptr_(r.get()) {
+      |                                              ^    ~~~~~~~
+../../modules/audio_coding/codecs/opus/latency_aware_audio_factories_unittest.cc:48:78: note: in instantiation of function template specialization 'webrtc::scoped_refptr<webrtc::AudioEncoderFactory>::scoped_refptr<webrtc::FinalRefCountedObject<testing::NiceMock<webrtc::MockAudioEncoderFactory>>>' requested here
+   48 |   auto latency_factory = CreateLatencyAwareOpusAudioEncoderFactory(manager_, mock_factory);
+      |                                                                              ^
+4 errors generated.
+
+
+build failed	
+
+	
+local:1 remote:1 cache:1 cache-write:0(err:0) fallback:0 retry:0 skip:4433
+reapi: ops: 17(err:1) / r:3(err:0) 32.86KiB / w:6(err:0) 1.53KiB
+fs: ops: 1123(err:476) / r:319(err:0) 3.40MiB / w:2(err:0) 12.77KiB
+
+
+shutdown cloud logging/monitoring done 703.968098ms
+
+13.26s Build Failure: 3 done, 1 failed, 2 remaining - 0.23/s
+ cannot make progress due to previous 1 errors: remote-exec 1dcb8dff7a8e4f34a6788f2101951ff585ccbbe2125bd3613000aa741059dbdd/147 failed: exit=1
+see ./out/default/siso_output for full command line and output
+ or ./out/default/siso.INFO
+use ./out/default/siso_failed_commands.sh to re-run failed commands

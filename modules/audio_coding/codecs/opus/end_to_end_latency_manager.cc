@@ -32,7 +32,7 @@ class EncoderCallbackImpl
   explicit EncoderCallbackImpl(EndToEndLatencyManager* manager)
       : manager_(manager) {}
   void OnGetMetadata(uint32_t rtp_timestamp,
-                     std::vector<uint8_t>& metadata) override {
+                     std::vector<uint8_t>* metadata) override {
     manager_->OnGetMetadata(rtp_timestamp, metadata);
   }
 
@@ -59,34 +59,34 @@ EndToEndLatencyManager::EndToEndLatencyManager(Clock* clock) : clock_(clock) {}
 EndToEndLatencyManager::~EndToEndLatencyManager() = default;
 
 void EndToEndLatencyManager::UpdateEncoderConfig(
-    AudioEncoderOpusConfig& config) {
-  if (config.e2e_latency_enabled) {
-    config.append_latency_metadata =
+    AudioEncoderOpusConfig* config) {
+  if (config->e2e_latency_enabled) {
+    config->append_latency_metadata =
         make_ref_counted<EncoderCallbackImpl>(this);
   }
 }
 
 void EndToEndLatencyManager::UpdateDecoderConfig(
-    AudioDecoderOpusConfig& config) {
-  if (config.e2e_latency_enabled) {
-    config.on_latency_metadata = make_ref_counted<DecoderCallbackImpl>(this);
+    AudioDecoderOpusConfig* config) {
+  if (config->e2e_latency_enabled) {
+    config->on_latency_metadata = make_ref_counted<DecoderCallbackImpl>(this);
   }
 }
 
 void EndToEndLatencyManager::OnGetMetadata(uint32_t rtp_timestamp,
-                                           std::vector<uint8_t>& metadata) {
+                                           std::vector<uint8_t>* metadata) {
   E2ELatencyHeader header;
   bool should_append = false;
+  int64_t now_ms = clock_->TimeInMilliseconds();
 
   MutexLock lock(&mutex_);
 
   // High priority: Send Pong if available.
-  int64_t now_ms = clock_->TimeInMilliseconds();
   if (pending_pong_) {
     header.capture_timestamp_ms = pending_pong_->capture_timestamp_ms;
     int64_t delay_ms = now_ms - pending_pong_->arrival_timestamp_ms;
     if (delay_ms < 0)
-      delay_ms = 0;  // Clock skew safety? Or reordering.
+      delay_ms = 0;
     header.receiver_delay_ms = delay_ms;
     pending_pong_.reset();
     should_append = true;
@@ -100,7 +100,7 @@ void EndToEndLatencyManager::OnGetMetadata(uint32_t rtp_timestamp,
   }
 
   if (should_append) {
-    header.AppendTo(metadata);
+    header.AppendTo(*metadata);
   }
 }
 
@@ -119,7 +119,6 @@ void EndToEndLatencyManager::OnDecoderMetadata(
       int64_t rtt =
           now_ms - *header->capture_timestamp_ms - *header->receiver_delay_ms;
       last_rtt_ms_ = rtt;
-      RTC_LOG(LS_INFO) << "E2E Latency RTT: " << rtt << " ms";
     }
   } else if (header->capture_timestamp_ms) {
     // It's a Ping (Request).
