@@ -2948,6 +2948,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":jsep_transport_controller",
       ":peer_connection_internal",
       ":peer_connection_message_handler",
+      ":rtc_stats_collector",
       ":rtp_receiver",
       ":rtp_receiver_proxy",
       ":rtp_sender",
