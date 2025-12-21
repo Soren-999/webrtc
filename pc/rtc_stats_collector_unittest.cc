@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/str_cat.h"
 #include "absl/strings/str_replace.h"
 #include "api/audio/audio_device.h"
@@ -42,7 +43,7 @@
 #include "api/stats/rtc_stats_collector_callback.h"
 #include "api/stats/rtc_stats_report.h"
 #include "api/stats/rtcstats_objects.h"
-#include "api/test/rtc_error_matchers.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/enums.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
@@ -82,7 +83,6 @@
 #include "rtc_base/fake_clock.h"
 #include "rtc_base/fake_ssl_identity.h"
 #include "rtc_base/network_constants.h"
-#include "rtc_base/ref_counted_object.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/ssl_certificate.h"
@@ -394,16 +394,13 @@ class RTCStatsCollectorWrapper {
       scoped_refptr<FakePeerConnectionForStats> pc,
       const Environment& env)
       : pc_(pc),
-        stats_collector_(
-            RTCStatsCollector::Create(pc_.get(),
-                                      env,
-                                      50 * kNumMicrosecsPerMillisec)) {}
+        stats_collector_(pc_.get(), env, 50 * kNumMicrosecsPerMillisec) {}
 
-  RTCStatsCollector* stats_collector() { return stats_collector_.get(); }
+  RTCStatsCollector* stats_collector() { return &stats_collector_; }
 
   scoped_refptr<const RTCStatsReport> GetStatsReport(RunLoop& loop) {
     scoped_refptr<const RTCStatsReport> report;
-    stats_collector_->GetStatsReport(
+    stats_collector_.GetStatsReport(
         RTCStatsObtainer::Create(&report, [&loop] { loop.Quit(); }));
     loop.Run();
     int64_t after = TimeUTCMicros();
@@ -419,7 +416,7 @@ class RTCStatsCollectorWrapper {
   }
 
   scoped_refptr<const RTCStatsReport> GetFreshStatsReport(RunLoop& loop) {
-    stats_collector_->ClearCachedStatsReport();
+    stats_collector_.ClearCachedStatsReport();
     return GetStatsReport(loop);
   }
 
@@ -612,7 +609,7 @@ class RTCStatsCollectorWrapper {
 
  private:
   scoped_refptr<FakePeerConnectionForStats> pc_;
-  std::unique_ptr<RTCStatsCollector> stats_collector_;
+  RTCStatsCollector stats_collector_;
 };
 
 class RTCStatsCollectorTest : public ::testing::Test {
