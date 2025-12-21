@@ -638,7 +638,7 @@ AudioEncoder::EncodedInfo AudioEncoderOpusImpl::EncodeImpl(
   if (config_.e2e_latency_enabled && config_.append_latency_metadata) {
     std::vector<uint8_t> metadata;
     config_.append_latency_metadata->OnGetMetadata(first_timestamp_in_buffer_,
-                                                   metadata);
+                                                   &metadata);
     if (!metadata.empty()) {
       encoded->AppendData(metadata.data(), metadata.size());
       info.encoded_bytes = encoded->size();
@@ -836,7 +836,7 @@ void AudioEncoderOpusImpl::MaybeAppendLatencyMetadata(
     std::vector<uint8_t>& vector_payload) {
   if (config_.append_latency_metadata) {
     config_.append_latency_metadata->OnGetMetadata(first_timestamp_in_buffer_,
-                                                   vector_payload);
+                                                   &vector_payload);
   }
 }
 
