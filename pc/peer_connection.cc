@@ -3083,6 +3083,20 @@ void PeerConnection::ReportNegotiatedCiphers(
   }
 }
 
+void PeerConnection::UpdateNegotiatedChannels(
+    const flat_map<std::string, ChannelInterface*>& channels) {
+  if (network_thread()->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(network_thread());
+    negotiated_channels_ = channels;
+  } else {
+    network_thread()->PostTask(
+        SafeTask(network_thread_safety_, [this, channels] {
+          RTC_DCHECK_RUN_ON(network_thread());
+          negotiated_channels_ = channels;
+        }));
+  }
+}
+
 bool PeerConnection::OnTransportChanged(
     absl::string_view mid,
     RtpTransportInternal* rtp_transport,
@@ -3091,12 +3105,12 @@ bool PeerConnection::OnTransportChanged(
   RTC_DCHECK_RUN_ON(network_thread());
   bool ret = true;
   if (ConfiguredForMedia()) {
-    for (const auto& transceiver :
-         rtp_manager()->transceivers()->UnsafeList()) {
-      ChannelInterface* channel = transceiver->internal()->channel();
-      if (channel && channel->mid() == mid) {
-        ret = channel->SetRtpTransport(rtp_transport);
-      }
+    auto it = negotiated_channels_.find(mid);
+    if (it != negotiated_channels_.end()) {
+      ret = it->second->SetRtpTransport(rtp_transport);
+    } else {
+      // This is expected if the channel has been removed or not yet created.
+      // But we should be careful if we expect it to be there.
     }
   }
 
