@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aa63a4c_370dee59",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T13:59:06Z",
+      "side": 1,
+      "message": "I can\u0027t say that it\u0027s 100% guaranteed. I did trace the code paths and I did run all our tests to see if we currently have a way to provoke that, and we don\u0027t. (I.e. the mid never changed)\n\nThe way I verified was to loop over the transceivers inside ReportTransportStats(), verify that all the mids in `transceiver_info` are accounted for and that the channels are associated with the same transport.",
+      "parentUuid": "319bf8c1_0e17ac58",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0a398a4_6bf25586",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 3
@@ -72,6 +90,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26e75946_166dbc8a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T13:59:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0a398a4_6bf25586",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b2257b0_88ce6b08",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 3
@@ -100,6 +136,24 @@
       "writtenOn": "2025-12-21T21:41:45Z",
       "side": 1,
       "message": "Careful ... I remember deciding to return a copy rather than a reference when I wrote this code aeons ago. I think there was some caller that looped over the list and did calls that modified the original (which would invalidate the iterator if this function returned a reference).\n\nCheck peer_connection.cc line 692, for instance.",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "403bb19c_4bf6c053",
+        "filename": "pc/transceiver_list.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T13:59:06Z",
+      "side": 1,
+      "message": "yeah, no reason to risk it. Reverted.",
+      "parentUuid": "3ca93b70_cf4b17cd",
       "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
