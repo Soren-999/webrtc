@@ -16,6 +16,58 @@
       "message": "Tommi, since you\u0027re working this week and Victor may not be....",
       "revId": "1744d6e3a3ab21947e74c014eb613f68b4fcdc7c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20035f4a_57b37997",
+        "filename": "api/transport/data_channel_transport_interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T18:48:22Z",
+      "side": 1,
+      "message": "perhaps add documentation for when the return value might be nullopt",
+      "revId": "1744d6e3a3ab21947e74c014eb613f68b4fcdc7c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81fe8ea_74c93b0c",
+        "filename": "pc/sctp_data_channel.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T18:48:22Z",
+      "side": 1,
+      "message": "should max_sid_ be guarded by sequence_checker_?",
+      "fixSuggestions": [
+        {
+          "fixId": "84c73b3d_b5f22496",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sctp_data_channel.h",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "  int max_sid_ RTC_GUARDED_BY(\u0026sequence_checker_) \u003d kMaxSctpSid;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1744d6e3a3ab21947e74c014eb613f68b4fcdc7c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
