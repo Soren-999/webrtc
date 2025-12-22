@@ -70,7 +70,7 @@ struct RTC_EXPORT AudioEncoderOpusConfig {
 
   class RTC_EXPORT AudioEncoderOpusLatencyCallback : public RefCountInterface {
    public:
-    virtual ~AudioEncoderOpusLatencyCallback() = default;
+    ~AudioEncoderOpusLatencyCallback() override = default;
     virtual void OnGetMetadata(uint32_t rtp_timestamp,
                                std::vector<uint8_t>& metadata) = 0;
   };
