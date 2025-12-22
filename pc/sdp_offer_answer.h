@@ -43,6 +43,7 @@
 #include "media/base/media_engine.h"
 #include "media/base/stream_params.h"
 #include "p2p/base/port_allocator.h"
+#include "pc/channel_interface.h"
 #include "pc/codec_vendor.h"
 #include "pc/connection_context.h"
 #include "pc/data_channel_controller.h"
@@ -584,6 +585,9 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
 
   // Helper function to negotiate an SCTP m= line.
   void MaybeNegotiateSctp(MediaSessionOptions* session_options)
+      RTC_RUN_ON(signaling_thread());
+
+  flat_map<std::string, ChannelInterface*> GetActiveChannels() const
       RTC_RUN_ON(signaling_thread());
 
   // ==================================================================
