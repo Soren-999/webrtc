@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7aa770_d8c72d1e",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T21:32:20Z",
+      "side": 1,
+      "message": "/* alive\u003d */ ?",
+      "fixSuggestions": [
+        {
+          "fixId": "e6fdfe9d_6973dfdc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 1222,
+                "startChar": 0,
+                "endLine": 1223,
+                "endChar": 0
+              },
+              "replacement": "          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(/*alive\u003d*/true,\n"
+            },
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 1225,
+                "startChar": 0,
+                "endLine": 1226,
+                "endChar": 0
+              },
+              "replacement": "          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(/*alive\u003d*/true,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b067dec4_483245a1",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T21:32:20Z",
+      "side": 1,
+      "message": "Comment on where safety analysis is prevented below?",
+      "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669dfda3_b277d407",
+        "filename": "pc/rtc_stats_collector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T21:32:20Z",
+      "side": 1,
+      "message": "CancelPendingRequestAndReturnShutdownAction?",
+      "fixSuggestions": [
+        {
+          "fixId": "49c169b7_d150c25c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_collector.h",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "  absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e CancelPendingRequestAndReturnShutdownAction();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
