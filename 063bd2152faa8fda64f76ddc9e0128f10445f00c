@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0ae4aa_c214f3e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T07:28:59Z",
+      "side": 1,
+      "message": "Include a \"Bug: \" line, per instructions.\nIf no bug needed, use \"Bug: None\".",
+      "revId": "063bd2152faa8fda64f76ddc9e0128f10445f00c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b5cf26_67185fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T07:28:59Z",
+      "side": 1,
+      "message": "Seems like a reasonable cleanup, but perhaps we don\u0027t need the conflicting #include?",
+      "revId": "063bd2152faa8fda64f76ddc9e0128f10445f00c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4acfb5_7a296af6",
+        "filename": "rtc_base/platform_thread_types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T07:28:59Z",
+      "side": 1,
+      "message": "Is there a case of a Linux system where sys/prct.h exists, but does not include linux/prctl.h?\n\nThe #include of linux/prctl.h was added in https://webrtc-review.googlesource.com/c/src/+/399980 which was a mechanical IWYU pass; it may be simpler to just delete the \u003clinux\u003e include altogether.",
+      "fixSuggestions": [
+        {
+          "fixId": "f5bb3ef0_2e3fb5c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/platform_thread_types.cc",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "063bd2152faa8fda64f76ddc9e0128f10445f00c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
