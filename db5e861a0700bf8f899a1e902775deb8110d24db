@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8bff7d_1315e1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T18:36:08Z",
+      "side": 1,
+      "message": "I like this change. Suggestions are for readability and maintainability.",
+      "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c751e18f_40b7d5a4",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3108,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T18:36:08Z",
+      "side": 1,
+      "message": "This function is unclear about what the returned bool means. From the code, it seems like \"return true if no error occured\", which works with a default of true. It\u0027s hard to find where the return value is actually used, so maybe a comment on the declaration is good.",
+      "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb03e58a_5c8fd692",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3121,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T18:36:08Z",
+      "side": 1,
+      "message": "We\u0027ll return true for this case, so it\u0027s not clear how one can \"be careful\".\nSuggest deleting the second line, since it\u0027s not actionable.",
+      "fixSuggestions": [
+        {
+          "fixId": "76bdd582_69c94d33",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 3121,
+                "startChar": 0,
+                "endLine": 3122,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d70090_62601bbc",
+        "filename": "pc/peer_connection_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T18:36:08Z",
+      "side": 1,
+      "message": "Not clear to me why the list should be cleared. If it\u0027s really vital that we only have it available during the change, I suggest calling it \"UpdateNegotiatedChannelsDuringChange\", and having a separate function \"ClearNegotiatedChangesAfterChange\" that is used to clear the set.",
+      "fixSuggestions": [
+        {
+          "fixId": "51232dae_b7c10538",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_internal.h",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "  // Called before a transport change (e.g., SetRemoteDescription) to update\n  // the set of negotiated channels on the network thread. This ensures safe\n  // access to channels during the transport change.\n  virtual void UpdateNegotiatedChannelsDuringChange(\n"
+            },
+            {
+              "path": "pc/peer_connection_internal.h",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "  // Called after a transport change to clear the set of negotiated channels.\n  virtual void ClearNegotiatedChannelsAfterChange() \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
