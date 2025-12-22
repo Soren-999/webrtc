@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4919c8_85e81945",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T21:43:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0aa63a4c_370dee59",
+      "revId": "c4cc4dee43f6a58098f48a0c6c0c278de971af09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0a398a4_6bf25586",
