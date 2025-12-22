@@ -51,6 +51,23 @@
       "parentUuid": "e7464cc5_a1988b52",
       "revId": "d4d627b9b30723eea4653d22f70a8281c6d82809",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8235f92_baf2ed91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T13:55:40Z",
+      "side": 1,
+      "message": "The bots are reasonably good at detecting regressions, so will assume \"tested at client\" for now. Approving this one. You need one more +1 to pass.",
+      "revId": "d4d627b9b30723eea4653d22f70a8281c6d82809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
