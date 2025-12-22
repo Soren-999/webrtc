@@ -16,6 +16,23 @@
       "message": "@hta@webrtc.org Any further review comment from your side or anything else i need to check it?",
       "revId": "d4d627b9b30723eea4653d22f70a8281c6d82809",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7464cc5_a1988b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T07:50:36Z",
+      "side": 1,
+      "message": "The code seems competent now, and the formalities are satisfied, but how do you know that it works?\n\nie how are you going to write a test for it?\n\nIf the answer is \"I have tested it manually against a server I own, and it worked fine\", then we may submit it, but nobody will notice if it starts failing later; if it\u0027s possible to write a test in the repository that connects a connection of this type, that would be a lot better.\n\nHowever, \"The test will come in a later CL\" is also a possible answer.",
+      "revId": "d4d627b9b30723eea4653d22f70a8281c6d82809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
