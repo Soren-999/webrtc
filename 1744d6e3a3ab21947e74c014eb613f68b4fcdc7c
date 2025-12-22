@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa24997a_9201571d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T18:37:04Z",
+      "side": 1,
+      "message": "Tommi, since you\u0027re working this week and Victor may not be....",
+      "revId": "1744d6e3a3ab21947e74c014eb613f68b4fcdc7c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
