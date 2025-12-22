@@ -38,6 +38,7 @@
 #include "call/payload_type_picker.h"
 #include "p2p/base/port.h"
 #include "p2p/base/port_allocator.h"
+#include "pc/channel_interface.h"
 #include "pc/data_channel_utils.h"
 #include "pc/jsep_transport_controller.h"
 #include "pc/peer_connection_message_handler.h"
@@ -138,6 +139,15 @@ class PeerConnectionSdpMethods {
                         .remote_port = remote_port,
                         .max_message_size = max_message_size});
   }
+
+  // Updates the set of negotiated channels on the network thread.
+  // This is used to ensure safe access to channels during transport changes.
+  // This function is intended to be called in pairs:
+  // 1. Before a transport change (e.g. SetRemoteDescription) with the list of
+  //    active channels.
+  // 2. After the transport change with an empty list to clear the state.
+  virtual void UpdateNegotiatedChannels(
+      const flat_map<std::string, ChannelInterface*>& channels) = 0;
 
   // Asynchronously adds a remote candidate on the network thread.
   virtual void AddRemoteCandidate(absl::string_view mid,
