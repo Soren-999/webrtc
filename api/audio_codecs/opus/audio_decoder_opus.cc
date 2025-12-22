@@ -35,15 +35,6 @@ int GetDefaultNumChannels(const FieldTrialsView& field_trials) {
 
 }  // namespace
 
-bool AudioDecoderOpus::Config::IsOk() const {
-  if (sample_rate_hz != 16000 && sample_rate_hz != 48000) {
-    // Unsupported sample rate. (libopus supports a few other rates as
-    // well; we can add support for them when needed.)
-    return false;
-  }
-  return !num_channels.has_value() || *num_channels == 1 || *num_channels == 2;
-}
-
 std::optional<AudioDecoderOpus::Config> AudioDecoderOpus::SdpToConfig(
     const SdpAudioFormat& format) {
   if (!absl::EqualsIgnoreCase(format.name, "opus") ||
@@ -67,6 +58,13 @@ std::optional<AudioDecoderOpus::Config> AudioDecoderOpus::SdpToConfig(
     }
   }
 
+  const auto latency_param = format.parameters.find("x-e2e-latency");
+  if (latency_param != format.parameters.end()) {
+    if (latency_param->second == "1") {
+      config.e2e_latency_enabled = true;
+    }
+  }
+
   if (!config.IsOk()) {
     RTC_DCHECK_NOTREACHED();
     return std::nullopt;
@@ -80,7 +78,10 @@ void AudioDecoderOpus::AppendSupportedDecoders(
   opus_info.allow_comfort_noise = false;
   opus_info.supports_network_adaption = true;
   SdpAudioFormat opus_format(
-      {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}});
+      {"opus",
+       48000,
+       2,
+       {{"minptime", "10"}, {"useinbandfec", "1"}, {"x-e2e-latency", "1"}}});
   specs->push_back({std::move(opus_format), opus_info});
 }
 
@@ -94,7 +95,7 @@ std::unique_ptr<AudioDecoder> AudioDecoderOpus::MakeAudioDecoder(
   return std::make_unique<AudioDecoderOpusImpl>(
       env.field_trials(),
       config.num_channels.value_or(GetDefaultNumChannels(env.field_trials())),
-      config.sample_rate_hz);
+      config.sample_rate_hz, std::move(config.on_latency_metadata));
 }
 
 }  // namespace webrtc
