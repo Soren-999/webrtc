@@ -51,6 +51,24 @@
       "parentUuid": "f084d0df_ddc7ec0e",
       "revId": "0df95b9cc79c7c22c7b323708b2a42cd12336c81",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b61d73eb_eb4fcc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-12-22T10:50:18Z",
+      "side": 1,
+      "message": "Thanks.\nAh, I missed that. lgtm then!",
+      "parentUuid": "353701de_8a20fa39",
+      "revId": "0df95b9cc79c7c22c7b323708b2a42cd12336c81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
