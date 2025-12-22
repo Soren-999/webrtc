@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac7b54d_8e35f3cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T21:40:39Z",
+      "side": 1,
+      "message": "More readable for sure!",
+      "revId": "2839d5d0f6c21ffa99431656ae78c9afe0391176",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4162f61f_2c8f093c",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T21:40:39Z",
+      "side": 1,
+      "message": "I kind of want an RTC_DCHECK here against change_done to say that if change_done is false, negotiated_channels_ should be empty (since we\u0027re starting a new change). If there are no transceivers, the channels list may be empty even if change_done is false, so you can\u0027t check for the opposite combination.",
+      "revId": "2839d5d0f6c21ffa99431656ae78c9afe0391176",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
