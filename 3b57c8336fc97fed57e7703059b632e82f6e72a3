@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a591e7e_d2e84179",
+        "filename": "video/corruption_detection/frame_selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-22T12:30:36Z",
+      "side": 1,
+      "message": "Add DCHECK for upper_bound \u003e lower_bound?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 58
+      },
+      "revId": "3b57c8336fc97fed57e7703059b632e82f6e72a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d3e97a_18b7df2c",
+        "filename": "video/corruption_detection/frame_selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-22T12:30:36Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"idependently\" is a possible misspelling of \"independently\".\n\nTo bypass Spellche...\n\n\"idependently\" is a possible misspelling of \"independently\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 56,
+        "startChar": 55,
+        "endLine": 56,
+        "endChar": 67
+      },
+      "revId": "3b57c8336fc97fed57e7703059b632e82f6e72a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8de8be_203c0c24",
+        "filename": "video/corruption_detection/frame_selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-22T12:30:36Z",
+      "side": 1,
+      "message": "Consider using kVideoPayloadTypeFrequency https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h;l\u003d47;drc\u003da3fbc134478baefbd6c4bc0590d7b3c2420f2403",
+      "range": {
+        "startLine": 65,
+        "startChar": 68,
+        "endLine": 65,
+        "endChar": 72
+      },
+      "revId": "3b57c8336fc97fed57e7703059b632e82f6e72a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9862dfcb_a9e8fc87",
+        "filename": "video/corruption_detection/frame_selector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-22T12:30:36Z",
+      "side": 1,
+      "message": "frame has?",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "3b57c8336fc97fed57e7703059b632e82f6e72a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066820e7_d9720f2a",
+        "filename": "video/corruption_detection/frame_selector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-12-22T12:30:36Z",
+      "side": 1,
+      "message": "Are these underscores needed?",
+      "range": {
+        "startLine": 60,
+        "startChar": 38,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "3b57c8336fc97fed57e7703059b632e82f6e72a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
