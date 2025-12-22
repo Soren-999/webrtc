@@ -16,6 +16,24 @@
       "message": "can you take out the UnsafeList accessor in TransceiverList? I think this function was the only user. (Good riddance!)",
       "revId": "619e6ebfa5e760b70e08e47549f69ae035663908",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcdee22_536c8f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T18:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a86101_b3309524",
+      "revId": "619e6ebfa5e760b70e08e47549f69ae035663908",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
