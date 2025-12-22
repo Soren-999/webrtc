@@ -3084,6 +3084,27 @@ void PeerConnection::ReportNegotiatedCiphers(
   }
 }
 
+void PeerConnection::UpdateNegotiatedChannels(
+    const flat_map<std::string, ChannelInterface*>& channels) {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  if (network_thread()->IsCurrent()) {
+    // This is a workaround for tests that configure the network and signaling
+    // threads as one and the same. The problem with that configuration is that
+    // the synchronous blocking call that results in a call to
+    // `OnTransportChanged()` to be issued, will me made directly, but tasks
+    // posted to what should be the `network` alias for the same thread, won't
+    // run before the blocking call. The tests need to be fixed to use a
+    // dedicated network thread.
+    RTC_DCHECK_RUN_ON(network_thread());
+    negotiated_channels_ = channels;
+    return;
+  }
+  network_thread()->PostTask(SafeTask(network_thread_safety_, [this, channels] {
+    RTC_DCHECK_RUN_ON(network_thread());
+    negotiated_channels_ = channels;
+  }));
+}
+
 bool PeerConnection::OnTransportChanged(
     absl::string_view mid,
     RtpTransportInternal* rtp_transport,
@@ -3092,12 +3113,12 @@ bool PeerConnection::OnTransportChanged(
   RTC_DCHECK_RUN_ON(network_thread());
   bool ret = true;
   if (ConfiguredForMedia()) {
-    for (const auto& transceiver :
-         rtp_manager()->transceivers()->UnsafeList()) {
-      ChannelInterface* channel = transceiver->internal()->channel();
-      if (channel && channel->mid() == mid) {
-        ret = channel->SetRtpTransport(rtp_transport);
-      }
+    auto it = negotiated_channels_.find(mid);
+    if (it != negotiated_channels_.end()) {
+      ret = it->second->SetRtpTransport(rtp_transport);
+    } else {
+      // This is expected if the channel has been removed or not yet created.
+      // But we should be careful if we expect it to be there.
     }
   }
 
