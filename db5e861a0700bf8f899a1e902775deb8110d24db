@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21700e85_fd29b91a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3108,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T21:32:09Z",
+      "side": 1,
+      "message": "The documentation says:\n\n```\n    // Returns true if media associated with `mid` was successfully set up to be\n    // demultiplexed on `rtp_transport`. Could return false if two bundled m\u003d\n    // sections use the same SSRC, for example.\n```\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/jsep_transport_controller.h;l\u003d89\n\nThe return value eventually gets passed down via `HandleBundledContent` to `JsepTransportController::ApplyDescription_n`. If the return value is `false`, then this error will be reported from `ApplyDescription_n`:\n\n```\n      if (!HandleBundledContent(content_info, *established_bundle_group)) {\n        return RTCError(RTCErrorType::INVALID_PARAMETER,\n                        \"Failed to process the bundled m\u003d section with \"\n                        \"mid\u003d\u0027\" +\n                            content_info.mid() + \"\u0027.\");\n      }\n```\n\nThis whole code path on the network thread, runs behind a blocking call from the signaling thread triggering all these changes.",
+      "parentUuid": "c751e18f_40b7d5a4",
+      "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb03e58a_5c8fd692",
@@ -66,6 +84,24 @@
           ]
         }
       ],
+      "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d3c693_3acc05ce",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3121,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T21:32:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb03e58a_5c8fd692",
       "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -111,6 +147,24 @@
           ]
         }
       ],
+      "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2477bbcc_525dbe8f",
+        "filename": "pc/peer_connection_internal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-22T21:32:09Z",
+      "side": 1,
+      "message": "It\u0027s mostly because by having invalid or potentially out-of-date data on the network thread, we\u0027re more open to hitting hard to understand regressions in the future.\n\nI took a stab at simplifying this. It\u0027s now a `OnTransportChanging` with a bool that indicates whether the change is about to be applied or done.",
+      "parentUuid": "85d70090_62601bbc",
       "revId": "db5e861a0700bf8f899a1e902775deb8110d24db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
