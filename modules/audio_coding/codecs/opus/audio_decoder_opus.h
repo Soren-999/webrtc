@@ -17,7 +17,9 @@
 #include <vector>
 
 #include "api/audio_codecs/audio_decoder.h"
+#include "api/audio_codecs/opus/audio_decoder_opus_config.h"
 #include "api/field_trials_view.h"
+#include "api/scoped_refptr.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "rtc_base/buffer.h"
 
@@ -27,7 +29,9 @@ class AudioDecoderOpusImpl final : public AudioDecoder {
  public:
   explicit AudioDecoderOpusImpl(const FieldTrialsView& field_trails,
                                 size_t num_channels,
-                                int sample_rate_hz);
+                                int sample_rate_hz,
+                                scoped_refptr<AudioDecoderOpusLatencyCallback>
+                                    on_latency_metadata = nullptr);
 
   ~AudioDecoderOpusImpl() override;
 
@@ -63,6 +67,7 @@ class AudioDecoderOpusImpl final : public AudioDecoder {
   const size_t channels_;
   const int sample_rate_hz_;
   const bool generate_plc_;
+  scoped_refptr<AudioDecoderOpusLatencyCallback> on_latency_metadata_;
 };
 
 }  // namespace webrtc
