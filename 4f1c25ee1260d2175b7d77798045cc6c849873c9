@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f179bd69_290758be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-22T21:05:53Z",
+      "side": 1,
+      "message": "Thanks!\nNeeds a few updates in web-platform-tests before landing (they check the old behavior).",
+      "revId": "4f1c25ee1260d2175b7d77798045cc6c849873c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
