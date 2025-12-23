@@ -109,7 +109,7 @@ TestScreenCastStreamProvider::TestScreenCastStreamProvider(Observer* observer,
         SPA_RECTANGLE(uint32_t(width_), uint32_t(height_));
     struct spa_fraction default_frame_rate = SPA_FRACTION(60, 1);
     BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(), &resolution,
-                    &default_frame_rate, params);
+                    &default_frame_rate, false, params);
 
     auto flags =
         pw_stream_flags(PW_STREAM_FLAG_DRIVER | PW_STREAM_FLAG_ALLOC_BUFFERS);
@@ -163,7 +163,7 @@ void TestScreenCastStreamProvider::MarkModifierFailed(uint64_t modifier) {
   spa_rectangle resolution = SPA_RECTANGLE(uint32_t(width_), uint32_t(height_));
   struct spa_fraction default_frame_rate = SPA_FRACTION(60, 1);
   BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(), &resolution,
-                  &default_frame_rate, params);
+                  &default_frame_rate, false, params);
 
   PipeWireThreadLoopLock thread_loop_lock(pw_main_loop_);
   pw_stream_update_params(pw_stream_, params.data(), params.size());
@@ -373,7 +373,7 @@ void TestScreenCastStreamProvider::OnStreamParamChanged(
       spa_rectangle resolution = SPA_RECTANGLE(that->width_, that->height_);
       struct spa_fraction default_frame_rate = SPA_FRACTION(60, 1);
       BuildFullFormat(&builder, that->egl_dmabuf_->GetRenderDevice(),
-                      &resolution, &default_frame_rate, params);
+                      &resolution, &default_frame_rate, false, params);
 
       pw_stream_update_params(that->pw_stream_, params.data(), params.size());
       return;
