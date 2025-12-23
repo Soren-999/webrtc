@@ -43,11 +43,11 @@ AudioEncoderOpusConfig::AudioEncoderOpusConfig()
       dtx_enabled(false),
       uplink_bandwidth_update_interval_ms(200),
       payload_type(-1) {}
-AudioEncoderOpusConfig::AudioEncoderOpusConfig(const AudioEncoderOpusConfig&) =
+AudioEncoderOpusConfig::AudioEncoderOpusConfig(AudioEncoderOpusConfig&&) =
     default;
 AudioEncoderOpusConfig::~AudioEncoderOpusConfig() = default;
 AudioEncoderOpusConfig& AudioEncoderOpusConfig::operator=(
-    const AudioEncoderOpusConfig&) = default;
+    AudioEncoderOpusConfig&&) = default;
 
 bool AudioEncoderOpusConfig::IsOk() const {
   if (frame_size_ms <= 0 || frame_size_ms % 10 != 0)
