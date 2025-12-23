@@ -46,6 +46,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee7e290_e44ec788",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-23T16:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7aa770_d8c72d1e",
+      "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b067dec4_483245a1",
@@ -59,6 +77,24 @@
       "writtenOn": "2025-12-22T21:32:20Z",
       "side": 1,
       "message": "Comment on where safety analysis is prevented below?",
+      "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117ebf7f_6fdfaf92",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-23T16:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b067dec4_483245a1",
       "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -94,6 +130,24 @@
           ]
         }
       ],
+      "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d1d498_7cce06b3",
+        "filename": "pc/rtc_stats_collector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-23T16:39:41Z",
+      "side": 1,
+      "message": "Done. Ended up deciding on `CancelPendingRequestAndGetShutdownTask` to align with naming in RtpTransceiver. Moving forward I think we could have types specific to the network and worker threads so that they cannot be mixed up. Something along the lines of (given a template DistinctTask\u003c\u003e that wraps a `absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e` task object):\n```\nusing NetworkTask \u003d DistinctTask\u003cNetworkTag\u003e;\nusing WorkerTask \u003d DistinctTask\u003cWorkerTag\u003e;\nusing SignalingTask \u003d DistinctTask\u003cSignalingTag\u003e;\n```",
+      "parentUuid": "669dfda3_b277d407",
       "revId": "99a4ef7cc4f752431abd8a91fcdc99fe5966131e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
