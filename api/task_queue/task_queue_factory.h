@@ -22,7 +22,18 @@ class TaskQueueFactory {
  public:
   // TaskQueue priority levels. On some platforms these will map to thread
   // priorities, on others such as Mac and iOS, GCD queue priorities.
-  enum class Priority { NORMAL = 0, HIGH, LOW };
+  enum class Priority {
+    // Default priority.
+    NORMAL = 0,
+    // High priority. Use for latency-sensitive tasks.
+    HIGH,
+    // Video priority. Use for video pipeline tasks.
+    VIDEO,
+    // Audio priority. Use for audio pipeline tasks not including rendering.
+    AUDIO,
+    // Low priority. Use for background tasks (e.g. logging, cleanup).
+    LOW,
+  };
 
   virtual ~TaskQueueFactory() = default;
   virtual std::unique_ptr<TaskQueueBase, TaskQueueDeleter> CreateTaskQueue(

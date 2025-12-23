@@ -35,8 +35,8 @@ IncomingVideoStream::IncomingVideoStream(
     : render_buffers_(env, delay_ms),
       callback_(callback),
       incoming_render_queue_(env.task_queue_factory().CreateTaskQueue(
-          "IncomingVideoStream",
-          TaskQueueFactory::Priority::HIGH)) {}
+          "IncomingVideoStreamQueue",
+          TaskQueueFactory::Priority::VIDEO)) {}
 
 IncomingVideoStream::~IncomingVideoStream() {
   RTC_DCHECK(main_thread_checker_.IsCurrent());
