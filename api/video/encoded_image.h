@@ -224,9 +224,14 @@ class RTC_EXPORT EncodedImage {
     is_steady_state_refresh_frame_ = refresh_frame;
   }
 
-  VideoFrameType FrameType() const { return _frameType; }
+  VideoFrameType frame_type() const { return frame_type_; }
+  void set_frame_type(VideoFrameType frame_type) { frame_type_ = frame_type; }
 
-  void SetFrameType(VideoFrameType frame_type) { _frameType = frame_type; }
+  bool IsKey() const { return frame_type_ == VideoFrameType::kVideoFrameKey; }
+  bool IsDelta() const {
+    return frame_type_ == VideoFrameType::kVideoFrameDelta;
+  }
+
   VideoContentType contentType() const { return content_type_; }
   VideoRotation rotation() const { return rotation_; }
 
@@ -245,7 +250,6 @@ class RTC_EXPORT EncodedImage {
   // TODO(minyue): make this member private.
   int64_t ntp_time_ms_ = 0;
   int64_t capture_time_ms_ = 0;
-  VideoFrameType _frameType = VideoFrameType::kVideoFrameDelta;
   VideoRotation rotation_ = kVideoRotation_0;
   VideoContentType content_type_ = VideoContentType::UNSPECIFIED;
   int qp_ = -1;  // Quantizer value.
@@ -276,6 +280,8 @@ class RTC_EXPORT EncodedImage {
 
  private:
   size_t capacity() const { return encoded_data_ ? encoded_data_->size() : 0; }
+
+  VideoFrameType frame_type_ = VideoFrameType::kVideoFrameDelta;
 
   // When set, indicates that all future frames will be constrained with those
   // limits until the application indicates a change again.
