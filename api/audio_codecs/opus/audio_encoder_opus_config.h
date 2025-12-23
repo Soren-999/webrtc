@@ -29,9 +29,11 @@ struct RTC_EXPORT AudioEncoderOpusConfig {
   static constexpr int kMaxBitrateBps = 510000;
 
   AudioEncoderOpusConfig();
-  AudioEncoderOpusConfig(const AudioEncoderOpusConfig&);
+  AudioEncoderOpusConfig(const AudioEncoderOpusConfig&) = delete;
+  AudioEncoderOpusConfig(AudioEncoderOpusConfig&&);
   ~AudioEncoderOpusConfig();
-  AudioEncoderOpusConfig& operator=(const AudioEncoderOpusConfig&);
+  AudioEncoderOpusConfig& operator=(const AudioEncoderOpusConfig&) = delete;
+  AudioEncoderOpusConfig& operator=(AudioEncoderOpusConfig&&);
 
   bool IsOk() const;  // Checks if the values are currently OK.
 
