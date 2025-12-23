@@ -28,10 +28,14 @@ struct RTC_EXPORT AudioEncoderMultiChannelOpusConfig {
   static constexpr int kMaxBitrateBps = 510000;
 
   AudioEncoderMultiChannelOpusConfig();
-  AudioEncoderMultiChannelOpusConfig(const AudioEncoderMultiChannelOpusConfig&);
-  ~AudioEncoderMultiChannelOpusConfig();
+  AudioEncoderMultiChannelOpusConfig(AudioEncoderMultiChannelOpusConfig&&) =
+      default;
   AudioEncoderMultiChannelOpusConfig& operator=(
-      const AudioEncoderMultiChannelOpusConfig&);
+      AudioEncoderMultiChannelOpusConfig&&) = default;
+  AudioEncoderMultiChannelOpusConfig(
+      const AudioEncoderMultiChannelOpusConfig&) = delete;
+  AudioEncoderMultiChannelOpusConfig& operator=(
+      const AudioEncoderMultiChannelOpusConfig&) = delete;
 
   int frame_size_ms;
   size_t num_channels;
