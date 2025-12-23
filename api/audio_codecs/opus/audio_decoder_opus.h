@@ -19,7 +19,7 @@
 #include "api/audio_codecs/audio_codec_pair_id.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
-#include "api/audio_codecs/opus/audio_decoder_opus_config.h"
+#include "api/audio_codecs/opus/audio_decoder_opus_config.h"  // IWYU pragma: keep
 #include "api/environment/environment.h"
 #include "rtc_base/system/rtc_export.h"
 

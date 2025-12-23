@@ -98,10 +98,10 @@ TEST(AudioEncoderOpusComplexityAdaptationTest, Adaptation_On) {
 TEST(AudioEncoderOpusComplexityAdaptationTest, Adaptation_Off) {
   const Environment env = CreateEnvironment();
   // Create config.
-  AudioEncoderOpusConfig config;
   // The limit -- including the hysteresis window -- at which the complexity
   // shuold be increased (but not in this test since complexity adaptation is
   // disabled).
+  AudioEncoderOpusConfig config;
   config.bitrate_bps = 11000 - 1;
   int64_t runtime_10999bps = RunComplexityTest(env, std::move(config));
 

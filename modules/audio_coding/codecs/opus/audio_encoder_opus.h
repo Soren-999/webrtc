@@ -139,6 +139,7 @@ class AudioEncoderOpusImpl final : public AudioEncoder {
   size_t SamplesPer10msFrame() const;
   size_t SufficientOutputBufferSize() const;
   bool RecreateEncoderInstance(AudioEncoderOpusConfig config);
+  void MaybeAppendLatencyMetadata(std::vector<uint8_t>& vector_payload);
   void SetFrameLength(int frame_length_ms);
   void SetNumChannelsToEncode(size_t num_channels_to_encode);
   void SetProjectedPacketLossRate(float fraction);

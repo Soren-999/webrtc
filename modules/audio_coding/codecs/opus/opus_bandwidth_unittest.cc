@@ -21,6 +21,7 @@
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/audio_codecs/opus/audio_decoder_opus.h"
+#include "api/audio_codecs/opus/audio_decoder_opus_config.h"
 #include "api/audio_codecs/opus/audio_encoder_opus.h"
 #include "api/audio_codecs/opus/audio_encoder_opus_config.h"
 #include "api/environment/environment.h"
@@ -134,7 +135,7 @@ TEST(BandwidthAdaptationTest, BandwidthAdaptationTest) {
                                                     {.payload_type = 17});
 
   // Create decoder.
-  AudioDecoderOpus::Config dec_config;
+  AudioDecoderOpusConfig dec_config;
   dec_config.num_channels = kNumChannels;
   auto decoder = AudioDecoderOpus::MakeAudioDecoder(env, std::move(dec_config));
 
