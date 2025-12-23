@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <memory>
 #include <optional>
+#include <utility>
 
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
@@ -72,16 +73,18 @@ TEST(AudioDecoderOpusTest, SdpToConfigForcesStereo) {
 
 TEST(AudioDecoderOpusTest, MakeAudioDecoderForcesDefaultNumChannels) {
   const Environment env = CreateEnvironment();
-  auto decoder = AudioDecoderOpus::MakeAudioDecoder(
-      env, /*config=*/{.num_channels = std::nullopt});
+  Config config;
+  config.num_channels = std::nullopt;
+  auto decoder = AudioDecoderOpus::MakeAudioDecoder(env, std::move(config));
 
   EXPECT_EQ(decoder->Channels(), static_cast<size_t>(kDefaultNumChannels));
 }
 
 TEST(AudioDecoderOpusTest, MakeAudioDecoderCannotForceDefaultNumChannels) {
   const Environment env = CreateEnvironment();
-  auto decoder = AudioDecoderOpus::MakeAudioDecoder(
-      env, /*config=*/{.num_channels = kAlternativeNumChannels});
+  Config config;
+  config.num_channels = kAlternativeNumChannels;
+  auto decoder = AudioDecoderOpus::MakeAudioDecoder(env, std::move(config));
 
   EXPECT_EQ(decoder->Channels(), static_cast<size_t>(kAlternativeNumChannels));
 }
@@ -89,9 +92,9 @@ TEST(AudioDecoderOpusTest, MakeAudioDecoderCannotForceDefaultNumChannels) {
 TEST(AudioDecoderOpusTest, MakeAudioDecoderForcesStereo) {
   const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
       "WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/"));
-  auto decoder = AudioDecoderOpus::MakeAudioDecoder(
-      env,
-      /*config=*/{.num_channels = std::nullopt});
+  Config config;
+  config.num_channels = std::nullopt;
+  auto decoder = AudioDecoderOpus::MakeAudioDecoder(env, std::move(config));
 
   EXPECT_EQ(decoder->Channels(), 2u);
 }
@@ -99,8 +102,9 @@ TEST(AudioDecoderOpusTest, MakeAudioDecoderForcesStereo) {
 TEST(AudioDecoderOpusTest, MakeAudioDecoderCannotForceStereo) {
   const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
       "WebRTC-Audio-OpusDecodeStereoByDefault/Enabled/"));
-  auto decoder =
-      AudioDecoderOpus::MakeAudioDecoder(env, /*config=*/{.num_channels = 1});
+  Config config;
+  config.num_channels = 1;
+  auto decoder = AudioDecoderOpus::MakeAudioDecoder(env, std::move(config));
 
   EXPECT_EQ(decoder->Channels(), 1u);
 }
