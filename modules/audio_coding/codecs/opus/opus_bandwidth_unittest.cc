@@ -15,11 +15,13 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/audio_codecs/opus/audio_decoder_opus.h"
+#include "api/audio_codecs/opus/audio_decoder_opus_config.h"
 #include "api/audio_codecs/opus/audio_encoder_opus.h"
 #include "api/audio_codecs/opus/audio_encoder_opus_config.h"
 #include "api/environment/environment.h"
@@ -129,13 +131,13 @@ TEST(BandwidthAdaptationTest, BandwidthAdaptationTest) {
   AudioEncoderOpusConfig enc_config;
   enc_config.bitrate_bps = std::optional<int>(7999);
   enc_config.num_channels = kNumChannels;
-  auto encoder =
-      AudioEncoderOpus::MakeAudioEncoder(env, enc_config, {.payload_type = 17});
+  auto encoder = AudioEncoderOpus::MakeAudioEncoder(env, std::move(enc_config),
+                                                    {.payload_type = 17});
 
   // Create decoder.
-  AudioDecoderOpus::Config dec_config;
+  AudioDecoderOpusConfig dec_config;
   dec_config.num_channels = kNumChannels;
-  auto decoder = AudioDecoderOpus::MakeAudioDecoder(env, dec_config);
+  auto decoder = AudioDecoderOpus::MakeAudioDecoder(env, std::move(dec_config));
 
   // Open speech file.
   const std::string kInputFileName =

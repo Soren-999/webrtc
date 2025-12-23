@@ -1,0 +1,107 @@
+/*
+ *  Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+ *
+ *  Use of this source code is governed by a BSD-style license
+ *  that can be found in the LICENSE file in the root of the source
+ *  tree. An additional intellectual property rights grant can be found
+ *  in the file PATENTS.  All contributing project authors may
+ *  be found in the AUTHORS file in the root of the source tree.
+ */
+
+#include "modules/audio_coding/codecs/opus/end_to_end_latency_manager.h"
+
+#include <cstdint>
+#include <vector>
+
+#include "api/array_view.h"
+#include "api/audio_codecs/opus/audio_decoder_opus_config.h"
+#include "api/audio_codecs/opus/audio_encoder_opus_config.h"
+#include "modules/audio_coding/codecs/opus/e2e_latency_header.h"
+#include "rtc_base/logging.h"
+#include "rtc_base/synchronization/mutex.h"
+#include "system_wrappers/include/clock.h"
+
+namespace webrtc {
+
+namespace {}  // namespace
+
+EndToEndLatencyManager::EndToEndLatencyManager(Clock* clock) : clock_(clock) {}
+
+EndToEndLatencyManager::~EndToEndLatencyManager() = default;
+
+void EndToEndLatencyManager::UpdateEncoderConfig(
+    AudioEncoderOpusConfig& config) {
+  if (config.e2e_latency_enabled) {
+    config.append_latency_metadata = [this](uint32_t rtp_timestamp,
+                                            std::vector<uint8_t>& metadata) {
+      OnGetMetadata(rtp_timestamp, metadata);
+    };
+  }
+}
+
+void EndToEndLatencyManager::UpdateDecoderConfig(
+    AudioDecoderOpusConfig& config) {
+  if (config.e2e_latency_enabled) {
+    config.on_latency_metadata = [this](ArrayView<const uint8_t> payload) {
+      OnDecoderMetadata(payload);
+    };
+  }
+}
+
+void EndToEndLatencyManager::OnGetMetadata(uint32_t rtp_timestamp,
+                                           std::vector<uint8_t>& metadata) {
+  E2ELatencyHeader header;
+  bool should_append = false;
+
+  MutexLock lock(&mutex_);
+
+  // High priority: Send Pong if available.
+  int64_t now_ms = clock_->TimeInMilliseconds();
+  if (pending_pong_) {
+    header.capture_timestamp_ms = pending_pong_->capture_timestamp_ms;
+    int64_t delay_ms = now_ms - pending_pong_->arrival_timestamp_ms;
+    if (delay_ms < 0)
+      delay_ms = 0;  // Clock skew safety? Or reordering.
+    header.receiver_delay_ms = delay_ms;
+    pending_pong_.reset();
+    should_append = true;
+  } else {
+    // Send Ping if interval passed.
+    if (now_ms - last_ping_sent_ms_ >= kPingIntervalMs) {
+      header.capture_timestamp_ms = now_ms;
+      last_ping_sent_ms_ = now_ms;
+      should_append = true;
+    }
+  }
+
+  if (should_append) {
+    header.AppendTo(metadata);
+  }
+}
+
+void EndToEndLatencyManager::OnDecoderMetadata(
+    ArrayView<const uint8_t> payload) {
+  auto header = E2ELatencyHeader::Parse(payload);
+  if (!header)
+    return;
+
+  MutexLock lock(&mutex_);
+
+  if (header->receiver_delay_ms) {
+    // It's a Pong.
+    if (header->capture_timestamp_ms) {
+      int64_t now_ms = clock_->TimeInMilliseconds();
+      int64_t rtt =
+          now_ms - *header->capture_timestamp_ms - *header->receiver_delay_ms;
+      last_rtt_ms_ = rtt;
+      RTC_LOG(LS_INFO) << "E2E Latency RTT: " << rtt << " ms";
+    }
+  } else if (header->capture_timestamp_ms) {
+    // It's a Ping (Request).
+    // Store for Pong.
+    pending_pong_ = PendingPong{*header->capture_timestamp_ms,
+                                clock_->TimeInMilliseconds()};
+  }
+}
+
+}  // namespace webrtc
