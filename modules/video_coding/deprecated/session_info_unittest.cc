@@ -124,7 +124,7 @@ TEST_F(TestSessionInfo, TestSimpleAPIs) {
   EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
                                       packet_, frame_buffer_, frame_data)));
   EXPECT_FALSE(session_.HaveLastPacket());
-  EXPECT_EQ(VideoFrameType::kVideoFrameKey, session_.FrameType());
+  EXPECT_EQ(VideoFrameType::kVideoFrameKey, session_.frame_type());
 
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = true;
