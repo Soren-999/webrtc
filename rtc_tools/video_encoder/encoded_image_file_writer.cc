@@ -75,8 +75,7 @@ int EncodedImageFileWriter::Write(const EncodedImage& encoded_image) {
   RTC_CHECK_LT(temporal_index, temporal_layers_);
 
   if (spatial_index == 0) {
-    is_base_layer_key_frame =
-        (encoded_image._frameType == VideoFrameType::kVideoFrameKey);
+    is_base_layer_key_frame_ = encoded_image.IsKey();
   }
 
   switch (inter_layer_pred_mode_) {
@@ -117,7 +116,7 @@ int EncodedImageFileWriter::Write(const EncodedImage& encoded_image) {
         }
 
         // Write to higher spatial layers only if key frame.
-        if (!is_base_layer_key_frame) {
+        if (!is_base_layer_key_frame_) {
           break;
         }
       }
