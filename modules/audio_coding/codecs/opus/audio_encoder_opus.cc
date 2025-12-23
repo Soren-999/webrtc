@@ -222,10 +222,11 @@ int GetMultipliedBitrate(int bitrate, const std::vector<float>& multipliers) {
 
 void AudioEncoderOpusImpl::AppendSupportedEncoders(
     std::vector<AudioCodecSpec>* specs) {
-  const SdpAudioFormat fmt = {"opus",
-                              kRtpTimestampRateHz,
-                              2,
-                              {{"minptime", "10"}, {"useinbandfec", "1"}}};
+  const SdpAudioFormat fmt = {
+      "opus",
+      kRtpTimestampRateHz,
+      2,
+      {{"minptime", "10"}, {"useinbandfec", "1"}, {"x-e2e-latency", "1"}}};
   const AudioCodecInfo info = QueryAudioEncoder(*SdpToConfig(fmt));
   specs->push_back({fmt, info});
 }
@@ -259,7 +260,9 @@ std::optional<AudioEncoderOpusConfig> AudioEncoderOpusImpl::SdpToConfig(
   config.bitrate_bps =
       CalculateBitrate(config.max_playback_rate_hz, config.num_channels,
                        GetFormatParameter(format, "maxaveragebitrate"));
-  // TODO: https://issues.webrtc.org/376071290 - Use `contentHint` if available.
+  config.e2e_latency_enabled =
+      (GetFormatParameter(format, "x-e2e-latency") == "1");
+  // TODO(tommi): https://issues.webrtc.org/376071290 - Use `contentHint`.
   config.application = config.num_channels == 1
                            ? AudioEncoderOpusConfig::ApplicationMode::kVoip
                            : AudioEncoderOpusConfig::ApplicationMode::kAudio;
@@ -351,22 +354,22 @@ class AudioEncoderOpusImpl::PacketLossFractionSmoother {
 
 std::unique_ptr<AudioEncoderOpusImpl> AudioEncoderOpusImpl::CreateForTesting(
     const Environment& env,
-    const AudioEncoderOpusConfig& config,
+    AudioEncoderOpusConfig config,
     int payload_type,
     const AudioNetworkAdaptorCreator& audio_network_adaptor_creator,
     std::unique_ptr<SmoothingFilter> bitrate_smoother) {
   // Using `new` to access a non-public constructor.
   return absl::WrapUnique(new AudioEncoderOpusImpl(
-      env, config, payload_type, audio_network_adaptor_creator,
+      env, std::move(config), payload_type, audio_network_adaptor_creator,
       std::move(bitrate_smoother)));
 }
 
 AudioEncoderOpusImpl::AudioEncoderOpusImpl(const Environment& env,
-                                           const AudioEncoderOpusConfig& config,
+                                           AudioEncoderOpusConfig config,
                                            int payload_type)
     : AudioEncoderOpusImpl(
           env,
-          config,
+          std::move(config),
           payload_type,
           [this](absl::string_view config) {
             return DefaultAudioNetworkAdaptorCreator(config);
@@ -376,7 +379,7 @@ AudioEncoderOpusImpl::AudioEncoderOpusImpl(const Environment& env,
 
 AudioEncoderOpusImpl::AudioEncoderOpusImpl(
     const Environment& env,
-    const AudioEncoderOpusConfig& config,
+    AudioEncoderOpusConfig config,
     int payload_type,
     const AudioNetworkAdaptorCreator& audio_network_adaptor_creator,
     std::unique_ptr<SmoothingFilter> bitrate_smoother)
@@ -399,7 +402,7 @@ AudioEncoderOpusImpl::AudioEncoderOpusImpl(
   // of. See https://bugs.chromium.org/p/webrtc/issues/detail?id=7847
   RTC_CHECK(config.payload_type == -1 || config.payload_type == payload_type);
 
-  RTC_CHECK(RecreateEncoderInstance(config));
+  RTC_CHECK(RecreateEncoderInstance(std::move(config)));
 
   SetProjectedPacketLossRate(packet_loss_rate_);
 }
@@ -433,7 +436,11 @@ int AudioEncoderOpusImpl::GetTargetBitrate() const {
 }
 
 void AudioEncoderOpusImpl::Reset() {
-  RTC_CHECK(RecreateEncoderInstance(config_));
+  // Recreate the encoder with the current config. We move the config to a local
+  // variable first to avoid self-move issues when passing it to
+  // RecreateEncoderInstance.
+  AudioEncoderOpusConfig config = std::move(config_);
+  RTC_CHECK(RecreateEncoderInstance(std::move(config)));
 }
 
 bool AudioEncoderOpusImpl::SetFec(bool enable) {
@@ -461,22 +468,29 @@ bool AudioEncoderOpusImpl::GetDtx() const {
 }
 
 bool AudioEncoderOpusImpl::SetApplication(Application application) {
-  auto conf = config_;
+  AudioEncoderOpusConfig config = std::move(config_);
+  auto old_application = config.application;
   switch (application) {
     case Application::kSpeech:
-      conf.application = AudioEncoderOpusConfig::ApplicationMode::kVoip;
+      config.application = AudioEncoderOpusConfig::ApplicationMode::kVoip;
       break;
     case Application::kAudio:
-      conf.application = AudioEncoderOpusConfig::ApplicationMode::kAudio;
+      config.application = AudioEncoderOpusConfig::ApplicationMode::kAudio;
       break;
   }
-  return RecreateEncoderInstance(conf);
+  if (!config.IsOk()) {
+    config.application = old_application;
+    config_ = std::move(config);
+    return false;
+  }
+  RTC_CHECK(RecreateEncoderInstance(std::move(config)));
+  return true;
 }
 
 void AudioEncoderOpusImpl::SetMaxPlaybackRate(int frequency_hz) {
-  auto conf = config_;
-  conf.max_playback_rate_hz = frequency_hz;
-  RTC_CHECK(RecreateEncoderInstance(conf));
+  AudioEncoderOpusConfig config = std::move(config_);
+  config.max_playback_rate_hz = frequency_hz;
+  RTC_CHECK(RecreateEncoderInstance(std::move(config)));
 }
 
 bool AudioEncoderOpusImpl::EnableAudioNetworkAdaptor(absl::string_view config) {
@@ -632,6 +646,15 @@ AudioEncoder::EncodedInfo AudioEncoderOpusImpl::EncodeImpl(
   info.speech = WebRtcOpus_GetInDtx(inst_) == 0;
   info.encoder_type = CodecType::kOpus;
 
+  if (config_.e2e_latency_enabled && config_.append_latency_metadata) {
+    std::vector<uint8_t> metadata;
+    config_.append_latency_metadata(first_timestamp_in_buffer_, metadata);
+    if (!metadata.empty()) {
+      encoded->AppendData(metadata.data(), metadata.size());
+      info.encoded_bytes = encoded->size();
+    }
+  }
+
   return info;
 }
 
@@ -657,10 +680,10 @@ size_t AudioEncoderOpusImpl::SufficientOutputBufferSize() const {
 // settings, save the config, and return true. Otherwise, do nothing and return
 // false.
 bool AudioEncoderOpusImpl::RecreateEncoderInstance(
-    const AudioEncoderOpusConfig& config) {
+    AudioEncoderOpusConfig config) {
   if (!config.IsOk())
     return false;
-  config_ = config;
+  config_ = std::move(config);
   if (inst_)
     RTC_CHECK_EQ(0, WebRtcOpus_EncoderFree(inst_));
   input_buffer_.clear();
@@ -816,6 +839,13 @@ AudioEncoderOpusImpl::GetFrameLengthRange() const {
   } else {
     return {{TimeDelta::Millis(config_.frame_size_ms),
              TimeDelta::Millis(config_.frame_size_ms)}};
+  }
+}
+
+void AudioEncoderOpusImpl::MaybeAppendLatencyMetadata(
+    std::vector<uint8_t>& vector_payload) {
+  if (config_.append_latency_metadata) {
+    config_.append_latency_metadata(first_timestamp_in_buffer_, vector_payload);
   }
 }
 
