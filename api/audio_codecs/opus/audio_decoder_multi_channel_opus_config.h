@@ -32,6 +32,16 @@ struct AudioDecoderMultiChannelOpusConfig {
   // channels. See RFC 7845 section 5.1.1.
   std::vector<unsigned char> channel_mapping;
 
+  AudioDecoderMultiChannelOpusConfig() = default;
+  AudioDecoderMultiChannelOpusConfig(
+      const AudioDecoderMultiChannelOpusConfig&) = delete;
+  AudioDecoderMultiChannelOpusConfig& operator=(
+      const AudioDecoderMultiChannelOpusConfig&) = delete;
+  AudioDecoderMultiChannelOpusConfig(AudioDecoderMultiChannelOpusConfig&&) =
+      default;
+  AudioDecoderMultiChannelOpusConfig& operator=(
+      AudioDecoderMultiChannelOpusConfig&&) = default;
+
   bool IsOk() const {
     if (num_channels < 1 || num_channels > AudioDecoder::kMaxNumberOfChannels ||
         num_streams < 0 || coupled_streams < 0) {
