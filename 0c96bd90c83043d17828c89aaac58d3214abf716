@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b902f800_5389e4e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-23T23:26:11Z",
+      "side": 1,
+      "message": "This looks good. Can\u0027t quite see why the stats collector started out with shared ownership in the first place.",
+      "revId": "0c96bd90c83043d17828c89aaac58d3214abf716",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
