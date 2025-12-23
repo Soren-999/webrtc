@@ -262,7 +262,7 @@ std::optional<AudioEncoderOpusConfig> AudioEncoderOpusImpl::SdpToConfig(
                        GetFormatParameter(format, "maxaveragebitrate"));
   config.e2e_latency_enabled =
       (GetFormatParameter(format, "x-e2e-latency") == "1");
-  // TODO(tommi): https://issues.webrtc.org/376071290 - Use `contentHint`.
+  // TODO: https://issues.webrtc.org/376071290 - Use `contentHint` if available.
   config.application = config.num_channels == 1
                            ? AudioEncoderOpusConfig::ApplicationMode::kVoip
                            : AudioEncoderOpusConfig::ApplicationMode::kAudio;
@@ -828,13 +828,6 @@ AudioEncoderOpusImpl::GetFrameLengthRange() const {
   } else {
     return {{TimeDelta::Millis(config_.frame_size_ms),
              TimeDelta::Millis(config_.frame_size_ms)}};
-  }
-}
-
-void AudioEncoderOpusImpl::MaybeAppendLatencyMetadata(
-    std::vector<uint8_t>& vector_payload) {
-  if (config_.append_latency_metadata) {
-    config_.append_latency_metadata(first_timestamp_in_buffer_, vector_payload);
   }
 }
 
