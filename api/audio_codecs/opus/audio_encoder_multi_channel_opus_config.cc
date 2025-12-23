@@ -33,13 +33,6 @@ AudioEncoderMultiChannelOpusConfig::AudioEncoderMultiChannelOpusConfig()
       complexity(kDefaultComplexity),
       num_streams(-1),
       coupled_streams(-1) {}
-AudioEncoderMultiChannelOpusConfig::AudioEncoderMultiChannelOpusConfig(
-    const AudioEncoderMultiChannelOpusConfig&) = default;
-AudioEncoderMultiChannelOpusConfig::~AudioEncoderMultiChannelOpusConfig() =
-    default;
-AudioEncoderMultiChannelOpusConfig&
-AudioEncoderMultiChannelOpusConfig::operator=(
-    const AudioEncoderMultiChannelOpusConfig&) = default;
 
 bool AudioEncoderMultiChannelOpusConfig::IsOk() const {
   if (frame_size_ms <= 0 || frame_size_ms % 10 != 0)

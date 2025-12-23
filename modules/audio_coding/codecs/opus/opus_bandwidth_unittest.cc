@@ -129,8 +129,8 @@ TEST(BandwidthAdaptationTest, BandwidthAdaptationTest) {
   AudioEncoderOpusConfig enc_config;
   enc_config.bitrate_bps = std::optional<int>(7999);
   enc_config.num_channels = kNumChannels;
-  auto encoder =
-      AudioEncoderOpus::MakeAudioEncoder(env, enc_config, {.payload_type = 17});
+  auto encoder = AudioEncoderOpus::MakeAudioEncoder(env, std::move(enc_config),
+                                                    {.payload_type = 17});
 
   // Create decoder.
   AudioDecoderOpus::Config dec_config;
