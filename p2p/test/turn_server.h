@@ -193,7 +193,7 @@ class TurnServer {
   virtual ~TurnServer();
 
   // Gets/sets the realm value to use for the server.
-  const std::string& realm() const {
+  const std::string& realm() const RTC_RUN_ON(thread_) {
     RTC_DCHECK_RUN_ON(thread_);
     return realm_;
   }
@@ -203,7 +203,7 @@ class TurnServer {
   }
 
   // Gets/sets the value for the SOFTWARE attribute for TURN messages.
-  const std::string& software() const {
+  const std::string& software() const RTC_RUN_ON(thread_) {
     RTC_DCHECK_RUN_ON(thread_);
     return software_;
   }
@@ -212,7 +212,7 @@ class TurnServer {
     software_ = std::string(software);
   }
 
-  const AllocationMap& allocations() const {
+  const AllocationMap& allocations() const RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(thread_);
     return allocations_;
   }

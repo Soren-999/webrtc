@@ -129,7 +129,8 @@ class VideoStreamAdapter {
   ~VideoStreamAdapter();
 
   VideoSourceRestrictions source_restrictions() const;
-  const VideoAdaptationCounters& adaptation_counters() const;
+  const VideoAdaptationCounters& adaptation_counters() const
+      RTC_NO_THREAD_SAFETY_ANALYSIS;
   void ClearRestrictions();
 
   void AddRestrictionsListener(

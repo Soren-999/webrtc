@@ -214,7 +214,10 @@ class RTC_EXPORT Port : public PortInterface {
   PacketSocketFactory* socket_factory() const override { return factory_; }
 
   // For debugging purposes.
-  const std::string& content_name() const override { return content_name_; }
+  const std::string& content_name() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
+    return content_name_;
+  }
   void set_content_name(absl::string_view content_name) {
     RTC_DCHECK_RUN_ON(thread_);
     content_name_ = std::string(content_name);
@@ -248,8 +251,10 @@ class RTC_EXPORT Port : public PortInterface {
     generation_ = generation;
   }
 
-  const std::string& username_fragment() const;
-  const std::string& password() const { return password_; }
+  const std::string& username_fragment() const RTC_NO_THREAD_SAFETY_ANALYSIS;
+  const std::string& password() const RTC_NO_THREAD_SAFETY_ANALYSIS {
+    return password_;
+  }
 
   // May be called when this port was initially created by a pooled
   // PortAllocatorSession, and is now being assigned to an ICE transport.
@@ -271,7 +276,8 @@ class RTC_EXPORT Port : public PortInterface {
     candidate_ready_callback_list_.Send(this, candidate);
   }
   // Provides all of the above information in one handy object.
-  const std::vector<Candidate>& Candidates() const override;
+  const std::vector<Candidate>& Candidates() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS;
   // Fired when candidate discovery failed using certain server.
   [[deprecated("Use SubscribeCandidateError(const void* tag, ...)")]]
   void SubscribeCandidateError(
@@ -316,7 +322,9 @@ class RTC_EXPORT Port : public PortInterface {
   // Returns a map containing all of the connections of this port, keyed by the
   // remote address.
   typedef std::map<SocketAddress, Connection*> AddressMap;
-  const AddressMap& connections() { return connections_; }
+  const AddressMap& connections() RTC_NO_THREAD_SAFETY_ANALYSIS {
+    return connections_;
+  }
 
   // Returns the connection to the given address or NULL if none exists.
   Connection* GetConnection(const SocketAddress& remote_addr) override;

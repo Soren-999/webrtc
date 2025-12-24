@@ -69,7 +69,7 @@ class VideoSourceBaseGuarded : public VideoSourceInterface<VideoFrame> {
   };
 
   SinkPair* FindSinkPair(const VideoSinkInterface<VideoFrame>* sink);
-  const std::vector<SinkPair>& sink_pairs() const;
+  const std::vector<SinkPair>& sink_pairs() const RTC_NO_THREAD_SAFETY_ANALYSIS;
 
   // Keep the `source_sequence_` checker protected to allow sub classes the
   // ability to call Detach() if/when appropriate.

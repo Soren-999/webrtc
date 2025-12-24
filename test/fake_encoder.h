@@ -68,7 +68,7 @@ class FakeEncoder : public VideoEncoder {
 
   int GetConfiguredInputFramerate() const RTC_LOCKS_EXCLUDED(mutex_);
   int GetNumInitializations() const RTC_LOCKS_EXCLUDED(mutex_);
-  const VideoCodec& config() const RTC_LOCKS_EXCLUDED(mutex_);
+  const VideoCodec& config() const RTC_NO_THREAD_SAFETY_ANALYSIS;
 
   static constexpr char kImplementationName[] = "fake_encoder";
 
