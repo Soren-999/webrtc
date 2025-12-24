@@ -97,7 +97,7 @@ class PeerConnectionFactory : public PeerConnectionFactoryInterface {
 
   Thread* worker_thread() const { return context_->worker_thread(); }
 
-  const Options& options() const {
+  const Options& options() const RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(signaling_thread());
     return options_;
   }

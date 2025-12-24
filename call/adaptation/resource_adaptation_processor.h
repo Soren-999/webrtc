@@ -116,9 +116,9 @@ class ResourceAdaptationProcessor : public ResourceAdaptationProcessorInterface,
   // informing listeners of the new VideoSourceRestriction and adaptation
   // counters.
   MitigationResultAndLogMessage OnResourceUnderuse(
-      scoped_refptr<Resource> reason_resource);
+      scoped_refptr<Resource> reason_resource) RTC_NO_THREAD_SAFETY_ANALYSIS;
   MitigationResultAndLogMessage OnResourceOveruse(
-      scoped_refptr<Resource> reason_resource);
+      scoped_refptr<Resource> reason_resource) RTC_NO_THREAD_SAFETY_ANALYSIS;
 
   void UpdateResourceLimitations(scoped_refptr<Resource> reason_resource,
                                  const VideoSourceRestrictions& restrictions,

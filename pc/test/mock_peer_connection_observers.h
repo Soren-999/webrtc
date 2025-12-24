@@ -296,7 +296,7 @@ class MockCreateSessionDescriptionObserver
     MutexLock lock(&mutex_);
     return error_.empty();
   }
-  const std::string& error() const {
+  std::string error() const {
     MutexLock lock(&mutex_);
     return error_;
   }
@@ -342,7 +342,7 @@ class MockSetSessionDescriptionObserver : public SetSessionDescriptionObserver {
     MutexLock lock(&mutex_);
     return error_.empty();
   }
-  const std::string& error() const {
+  std::string error() const {
     MutexLock lock(&mutex_);
     return error_;
   }

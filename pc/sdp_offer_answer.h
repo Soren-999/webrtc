@@ -108,8 +108,14 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
     return video_bitrate_allocator_factory_.get();
   }
 
-  const AudioOptions& audio_options() { return audio_options_; }
-  const VideoOptions& video_options() { return video_options_; }
+  const AudioOptions& audio_options() RTC_NO_THREAD_SAFETY_ANALYSIS {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    return audio_options_;
+  }
+  const VideoOptions& video_options() RTC_NO_THREAD_SAFETY_ANALYSIS {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    return video_options_;
+  }
 
   // Change signaling state to Closed, and perform appropriate actions.
   void Close();
@@ -445,7 +451,10 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
     RTC_DCHECK_RUN_ON(signaling_thread());
     return session_error_;
   }
-  const std::string& session_error_desc() const { return session_error_desc_; }
+  const std::string& session_error_desc() const RTC_NO_THREAD_SAFETY_ANALYSIS {
+    RTC_DCHECK_RUN_ON(signaling_thread());
+    return session_error_desc_;
+  }
 
   RTCError HandleLegacyOfferOptions(
       const PeerConnectionInterface::RTCOfferAnswerOptions& options);
