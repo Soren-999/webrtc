@@ -128,7 +128,8 @@ class TransceiverList {
     transceiver_stable_states_by_transceivers_.clear();
   }
 
-  std::map<RtpTransceiverProxyRefPtr, TransceiverStableState>& StableStates() {
+  std::map<RtpTransceiverProxyRefPtr, TransceiverStableState>& StableStates()
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(&sequence_checker_);
     return transceiver_stable_states_by_transceivers_;
   }

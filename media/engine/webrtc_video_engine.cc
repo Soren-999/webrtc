@@ -1967,6 +1967,7 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::GetDegradationPreference()
 
 const std::vector<uint32_t>&
 WebRtcVideoSendChannel::WebRtcVideoSendStream::GetSsrcs() const {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
   return ssrcs_;
 }
 

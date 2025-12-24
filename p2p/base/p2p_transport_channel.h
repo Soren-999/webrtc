@@ -119,7 +119,8 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
   IceTransportStateInternal GetState() const override;
   IceTransportState GetIceTransportState() const override;
 
-  const std::string& transport_name() const override;
+  const std::string& transport_name() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS;
   int component() const override;
   bool writable() const override;
   bool receiving() const override;
@@ -140,7 +141,7 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
   // will not use it to update the respective parameter in `config_`.
   // TODO(deadbeef): Use std::optional instead of negative values.
   void SetIceConfig(const IceConfig& config) override;
-  const IceConfig& config() const override;
+  const IceConfig& config() const override RTC_NO_THREAD_SAFETY_ANALYSIS;
 
   // From TransportChannel:
   int SendPacket(const char* data,
@@ -182,11 +183,12 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
 
   // Note: These are only for testing purpose.
   // `ports_` and `pruned_ports` should not be changed from outside.
-  const std::vector<PortInterface*>& ports() {
+  const std::vector<PortInterface*>& ports() RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(&network_thread_);
     return ports_;
   }
-  const std::vector<PortInterface*>& pruned_ports() {
+  const std::vector<PortInterface*>& pruned_ports()
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(&network_thread_);
     return pruned_ports_;
   }
@@ -223,7 +225,8 @@ class RTC_EXPORT P2PTransportChannel : public IceTransportInternal,
   }
 
   // Public for unit tests.
-  const std::vector<RemoteCandidate>& remote_candidates() const {
+  const std::vector<RemoteCandidate>& remote_candidates() const
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(&network_thread_);
     return remote_candidates_;
   }

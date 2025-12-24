@@ -140,10 +140,12 @@ class BaseChannel : public ChannelInterface,
 
   void Enable(bool enable) override;
 
-  const std::vector<StreamParams>& local_streams() const override {
+  const std::vector<StreamParams>& local_streams() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
     return local_streams_;
   }
-  const std::vector<StreamParams>& remote_streams() const override {
+  const std::vector<StreamParams>& remote_streams() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
     return remote_streams_;
   }
 

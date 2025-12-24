@@ -72,7 +72,9 @@ class RtcHistogram {
     return std::unique_ptr<SampleInfo>(copy);
   }
 
-  const std::string& name() const { return info_.name; }
+  const std::string& name() const RTC_NO_THREAD_SAFETY_ANALYSIS {
+    return info_.name;
+  }
 
   // Functions only for testing.
   void Reset() {

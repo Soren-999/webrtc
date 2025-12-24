@@ -343,7 +343,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
 
     void SetSend(bool send);
 
-    const std::vector<uint32_t>& GetSsrcs() const;
+    const std::vector<uint32_t>& GetSsrcs() const RTC_NO_THREAD_SAFETY_ANALYSIS;
     // Returns per ssrc VideoSenderInfos. Useful for simulcast scenario.
     std::vector<VideoSenderInfo> GetPerLayerVideoSenderInfos(bool log_stats);
     // Aggregates per ssrc VideoSenderInfos to single VideoSenderInfo for
@@ -443,8 +443,12 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   // that a receive channel does not touch the send codec directly.
   // Can go away once these are different classes.
   // TODO(bugs.webrtc.org/13931): Remove this function
-  std::optional<VideoCodecSettings>& send_codec() { return send_codec_; }
-  const std::optional<VideoCodecSettings>& send_codec() const {
+  std::optional<VideoCodecSettings>& send_codec()
+      RTC_EXCLUSIVE_LOCKS_REQUIRED(&thread_checker_) {
+    return send_codec_;
+  }
+  const std::optional<VideoCodecSettings>& send_codec() const
+      RTC_RUN_ON(&thread_checker_) {
     return send_codec_;
   }
 

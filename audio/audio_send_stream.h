@@ -88,7 +88,8 @@ class AudioSendStream final : public webrtc::AudioSendStream,
   ~AudioSendStream() override;
 
   // webrtc::AudioSendStream implementation.
-  const webrtc::AudioSendStream::Config& GetConfig() const override;
+  const webrtc::AudioSendStream::Config& GetConfig() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS;
   void Reconfigure(const webrtc::AudioSendStream::Config& config,
                    SetParametersCallback callback) override;
   void Start() override;

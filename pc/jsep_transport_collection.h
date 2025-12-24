@@ -47,7 +47,8 @@ class BundleManager {
   explicit BundleManager(PeerConnectionInterface::BundlePolicy bundle_policy)
       : bundle_policy_(bundle_policy) {}
 
-  const std::vector<std::unique_ptr<ContentGroup>>& bundle_groups() const {
+  const std::vector<std::unique_ptr<ContentGroup>>& bundle_groups() const
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(&sequence_checker_);
     return bundle_groups_;
   }

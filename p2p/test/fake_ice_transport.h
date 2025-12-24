@@ -182,7 +182,7 @@ class FakeIceTransportInternal : public IceTransportInternal {
     RTC_DCHECK_RUN_ON(network_thread_);
     return ice_config_.gather_continually();
   }
-  const Candidates& remote_candidates() const {
+  const Candidates& remote_candidates() const RTC_NO_THREAD_SAFETY_ANALYSIS {
     RTC_DCHECK_RUN_ON(network_thread_);
     return remote_candidates_;
   }
@@ -279,7 +279,9 @@ class FakeIceTransportInternal : public IceTransportInternal {
     ice_config_ = config;
   }
 
-  const IceConfig& config() const override { return ice_config_; }
+  const IceConfig& config() const override RTC_NO_THREAD_SAFETY_ANALYSIS {
+    return ice_config_;
+  }
 
   void AddRemoteCandidate(const Candidate& candidate) override {
     RTC_DCHECK_RUN_ON(network_thread_);

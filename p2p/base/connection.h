@@ -80,7 +80,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
 
   // Implementation of virtual methods in CandidatePairInterface.
   // Returns the description of the local port
-  const Candidate& local_candidate() const override;
+  const Candidate& local_candidate() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS;
   // Returns the description of the remote port to which we communicate.
   const Candidate& remote_candidate() const override;
 
@@ -254,7 +255,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
       RTC_RUN_ON(network_thread_);
 
   Timestamp LastPingResponseReceived() const;
-  const std::optional<std::string>& last_ping_id_received() const;
+  const std::optional<std::string>& last_ping_id_received() const
+      RTC_NO_THREAD_SAFETY_ANALYSIS;
 
   // Used to check if any STUN ping response has been received.
   int rtt_samples() const;
@@ -340,7 +342,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   void SetLocalCandidateNetworkCost(uint16_t cost);
 
   void SetIceFieldTrials(const IceFieldTrials* field_trials);
-  const EventBasedExponentialMovingAverage& GetRttEstimate() const {
+  const EventBasedExponentialMovingAverage& GetRttEstimate() const
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
     return rtt_estimate_;
   }
 

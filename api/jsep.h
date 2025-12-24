@@ -170,7 +170,9 @@ class IceCandidateCollection final {
   // Returns the number of candidates that were removed.
   size_t remove(const IceCandidate* candidate);
 
-  const std::vector<std::unique_ptr<IceCandidate>>& candidates() const {
+  const std::vector<std::unique_ptr<IceCandidate>>& candidates() const
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
+    RTC_DCHECK_RUN_ON(&sequence_checker_);
     return candidates_;
   }
 

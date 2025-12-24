@@ -51,7 +51,8 @@ class VideoSourceSinkController {
   std::optional<double> frame_rate_upper_limit() const;
   bool rotation_applied() const;
   int resolution_alignment() const;
-  const std::vector<VideoSinkWants::FrameSize>& resolutions() const;
+  const std::vector<VideoSinkWants::FrameSize>& resolutions() const
+      RTC_NO_THREAD_SAFETY_ANALYSIS;
   bool active() const;
   std::optional<VideoSinkWants::FrameSize> scale_resolution_down_to() const;
 
