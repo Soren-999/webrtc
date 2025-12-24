@@ -142,6 +142,9 @@ class LegacyStatsCollector : public LegacyStatsCollectorInterface {
     std::map<std::string, std::string> transport_names_by_mid;
   };
 
+  // Overridden in unit tests to fake transport lookup.
+  virtual std::optional<std::string> GetTransportName(absl::string_view mid);
+
   // Overridden in unit tests to fake timing.
   virtual double GetTimeNow();
 
@@ -189,9 +192,7 @@ class LegacyStatsCollector : public LegacyStatsCollectorInterface {
   void UpdateTrackReports();
 
   SessionStats ExtractSessionInfo_n(
-      const std::vector<scoped_refptr<
-          RtpTransceiverProxyWithInternal<RtpTransceiver>>>& transceivers,
-      const std::map<RtpTransceiver*, std::string>& mids,
+      const std::vector<std::string>& mids,
       std::optional<std::string> sctp_transport_name,
       std::optional<std::string> sctp_mid);
   void ExtractSessionInfo_s(SessionStats& session_stats);
