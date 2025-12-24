@@ -17,13 +17,15 @@
 
 #include "api/array_view.h"
 #include "api/media_stream_interface.h"
+#include "api/media_types.h"
+#include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "media/base/media_channel.h"
-#include "pc/rtp_receiver.h"
-#include "pc/rtp_sender.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
+class RtpSenderInternal;
+class RtpReceiverInternal;
 
 // Audio/video tracks and sender/receiver statistical information are associated
 // with each other based on attachments to RTP senders/receivers. This class
@@ -31,15 +33,27 @@ namespace webrtc {
 // can be obtained from "infos".
 class TrackMediaInfoMap {
  public:
-  TrackMediaInfoMap();
+  struct RtpSenderSignalInfo {
+    scoped_refptr<MediaStreamTrackInterface> track;
+    uint32_t ssrc = 0;
+    int attachment_id = 0;
+    MediaType media_type = MediaType::AUDIO;
+  };
 
-  // Takes ownership of the "infos". Does not affect the lifetime of the senders
-  // or receivers, but TrackMediaInfoMap will keep their associated tracks alive
-  // through reference counting until the map is destroyed.
+  struct RtpReceiverSignalInfo {
+    scoped_refptr<MediaStreamTrackInterface> track;
+    int attachment_id = 0;
+    MediaType media_type = MediaType::AUDIO;
+  };
+
+  TrackMediaInfoMap() = default;
+  TrackMediaInfoMap(ArrayView<const RtpSenderSignalInfo> senders,
+                    ArrayView<const RtpReceiverSignalInfo> receivers,
+                    ArrayView<const RtpParameters> receiver_parameters);
+
+  // Takes ownership of the "infos".
   void Initialize(std::optional<VoiceMediaInfo> voice_media_info,
-                  std::optional<VideoMediaInfo> video_media_info,
-                  ArrayView<scoped_refptr<RtpSenderInternal>> rtp_senders,
-                  ArrayView<scoped_refptr<RtpReceiverInternal>> rtp_receivers);
+                  std::optional<VideoMediaInfo> video_media_info);
 
   const std::optional<VoiceMediaInfo>& voice_media_info() const {
     RTC_DCHECK(is_initialized_);
@@ -98,6 +112,13 @@ class TrackMediaInfoMap {
   std::map<uint32_t, VoiceReceiverInfo*> voice_info_by_receiver_ssrc_;
   std::map<uint32_t, VideoSenderInfo*> video_info_by_sender_ssrc_;
   std::map<uint32_t, VideoReceiverInfo*> video_info_by_receiver_ssrc_;
+
+  std::map<uint32_t, AudioTrackInterface*> local_audio_track_by_ssrc_;
+  std::map<uint32_t, VideoTrackInterface*> local_video_track_by_ssrc_;
+  std::map<uint32_t, AudioTrackInterface*> remote_audio_track_by_ssrc_;
+  std::map<uint32_t, VideoTrackInterface*> remote_video_track_by_ssrc_;
+  AudioTrackInterface* unsignaled_audio_track_ = nullptr;
+  VideoTrackInterface* unsignaled_video_track_ = nullptr;
 };
 
 }  // namespace webrtc
