@@ -2188,11 +2188,31 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
 
   for (const auto& transceiver_proxy : transceivers) {
     RtpTransceiver* transceiver = transceiver_proxy->internal();
-    transceiver_stats_infos_.push_back(
-        {.transceiver = scoped_refptr<RtpTransceiver>(transceiver),
-         .media_type = transceiver->media_type(),
-         .mid = transceiver->mid(),
-         .current_direction = transceiver->current_direction()});
+    RtpTransceiverStatsInfo stats{
+        .transceiver = scoped_refptr<RtpTransceiver>(transceiver),
+        .media_type = transceiver->media_type(),
+        .mid = transceiver->mid(),
+        .transport_name = std::nullopt,
+        .current_direction = transceiver->current_direction()};
+
+    for (const auto& sender : transceiver->senders()) {
+      stats.sender_infos.push_back(
+          {.track = sender->track(),
+           .ssrc = sender->ssrc(),
+           .attachment_id = sender->internal()->AttachmentId(),
+           .media_type = sender->media_type()});
+    }
+    for (const auto& receiver : transceiver->receivers()) {
+      stats.receiver_infos.push_back(
+          {.track = receiver->track(),
+           .attachment_id = receiver->internal()->AttachmentId(),
+           .media_type = receiver->media_type()});
+      stats.receivers.push_back(
+          scoped_refptr<RtpReceiverInternal>(receiver->internal()));
+    }
+    stats.has_receivers = !stats.receivers.empty();
+
+    transceiver_stats_infos_.push_back(std::move(stats));
   }
 
   // TODO(tommi): See if we can avoid synchronously blocking the signaling
@@ -2288,6 +2308,15 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
       if (stats.current_direction == RtpTransceiverDirection::kStopped) {
         continue;
       }
+
+      std::vector<RtpParameters> receiver_parameters;
+      for (const auto& receiver : stats.receivers) {
+        receiver_parameters.push_back(receiver->GetParameters());
+      }
+
+      stats.track_media_info_map = TrackMediaInfoMap(
+          stats.sender_infos, stats.receiver_infos, receiver_parameters);
+
       auto transceiver = stats.transceiver;
       std::optional<VoiceMediaInfo> voice_media_info;
       std::optional<VideoMediaInfo> video_media_info;
@@ -2308,20 +2337,10 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
               std::move(video_receive_stats[video_receive_channel]));
         }
       }
-      std::vector<scoped_refptr<RtpSenderInternal>> senders;
-      for (const auto& sender : transceiver->senders()) {
-        senders.push_back(scoped_refptr<RtpSenderInternal>(sender->internal()));
-      }
-      std::vector<scoped_refptr<RtpReceiverInternal>> receivers;
-      for (const auto& receiver : transceiver->receivers()) {
-        receivers.push_back(
-            scoped_refptr<RtpReceiverInternal>(receiver->internal()));
-      }
       stats.track_media_info_map.Initialize(std::move(voice_media_info),
-                                            std::move(video_media_info),
-                                            senders, receivers);
+                                            std::move(video_media_info));
       if (transceiver->media_type() == MediaType::AUDIO) {
-        has_audio_receiver |= !receivers.empty();
+        has_audio_receiver |= stats.has_receivers;
       }
     }
 
