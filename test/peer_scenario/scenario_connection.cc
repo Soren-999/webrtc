@@ -71,7 +71,9 @@ class ScenarioIceConnectionImpl : public ScenarioIceConnection,
   void SetLocalSdp(SdpType type, const std::string& local_sdp) override;
 
   EmulatedEndpoint* endpoint() override { return endpoint_; }
-  const TransportDescription& transport_description() const override {
+  const TransportDescription& transport_description() const override
+      RTC_NO_THREAD_SAFETY_ANALYSIS {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
     return transport_description_;
   }
 

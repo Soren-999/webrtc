@@ -219,7 +219,10 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
     return MediaChannelUtil::ExtmapAllowMixed();
   }
 
-  const AudioOptions& options() const { return options_; }
+  const AudioOptions& options() const RTC_NO_THREAD_SAFETY_ANALYSIS {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    return options_;
+  }
 
   bool SetSenderParameters(const AudioSenderParameter& params) override;
   RtpParameters GetRtpSendParameters(uint32_t ssrc) const override;
@@ -350,7 +353,10 @@ class WebRtcVoiceReceiveChannel final
     return this;
   }
 
-  const AudioOptions& options() const { return options_; }
+  const AudioOptions& options() const RTC_NO_THREAD_SAFETY_ANALYSIS {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    return options_;
+  }
 
   void SetInterface(MediaChannelNetworkInterface* iface) override {
     MediaChannelUtil::SetInterface(iface);
