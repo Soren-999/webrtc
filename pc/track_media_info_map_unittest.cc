@@ -176,8 +176,27 @@ class TrackMediaInfoMapTest : public ::testing::Test {
   // Copies the current state of `voice_media_info_` and `video_media_info_`
   // into the map.
   void InitializeMap() {
-    map_.Initialize(voice_media_info_, video_media_info_, rtp_senders_,
-                    rtp_receivers_);
+    std::vector<TrackMediaInfoMap::RtpSenderSignalInfo> sender_infos;
+    for (const auto& sender : rtp_senders_) {
+      sender_infos.push_back({
+          .track = sender->track(),
+          .ssrc = sender->ssrc(),
+          .attachment_id = sender->AttachmentId(),
+          .media_type = sender->media_type(),
+      });
+    }
+    std::vector<TrackMediaInfoMap::RtpReceiverSignalInfo> receiver_infos;
+    std::vector<RtpParameters> receiver_params;
+    for (const auto& receiver : rtp_receivers_) {
+      receiver_infos.push_back({
+          .track = receiver->track(),
+          .attachment_id = receiver->AttachmentId(),
+          .media_type = receiver->media_type(),
+      });
+      receiver_params.push_back(receiver->GetParameters());
+    }
+    map_ = TrackMediaInfoMap(sender_infos, receiver_infos, receiver_params);
+    map_.Initialize(voice_media_info_, video_media_info_);
   }
 
  private:

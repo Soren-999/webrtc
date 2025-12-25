@@ -44,109 +44,82 @@ const V* FindAddressOrNull(const std::map<K, V>& map, const K& key) {
   return (it != map.end()) ? &it->second : nullptr;
 }
 
-void GetAudioAndVideoTrackBySsrc(
-    ArrayView<scoped_refptr<RtpSenderInternal>> rtp_senders,
-    ArrayView<scoped_refptr<RtpReceiverInternal>> rtp_receivers,
-    std::map<uint32_t, AudioTrackInterface*>* local_audio_track_by_ssrc,
-    std::map<uint32_t, VideoTrackInterface*>* local_video_track_by_ssrc,
-    std::map<uint32_t, AudioTrackInterface*>* remote_audio_track_by_ssrc,
-    std::map<uint32_t, VideoTrackInterface*>* remote_video_track_by_ssrc,
-    AudioTrackInterface** unsignaled_audio_track,
-    VideoTrackInterface** unsignaled_video_track) {
-  RTC_DCHECK(local_audio_track_by_ssrc->empty());
-  RTC_DCHECK(local_video_track_by_ssrc->empty());
-  RTC_DCHECK(remote_audio_track_by_ssrc->empty());
-  RTC_DCHECK(remote_video_track_by_ssrc->empty());
-  for (const auto& rtp_sender : rtp_senders) {
-    MediaType media_type = rtp_sender->media_type();
-    MediaStreamTrackInterface* track = rtp_sender->track().get();
+}  // namespace
+
+TrackMediaInfoMap::TrackMediaInfoMap(
+    ArrayView<const RtpSenderSignalInfo> senders,
+    ArrayView<const RtpReceiverSignalInfo> receivers,
+    ArrayView<const RtpParameters> receiver_parameters) {
+  RTC_DCHECK_EQ(receivers.size(), receiver_parameters.size());
+  for (const auto& sender : senders) {
+    MediaStreamTrackInterface* track = sender.track.get();
     if (!track) {
       continue;
     }
+    attachment_id_by_track_[track] = sender.attachment_id;
     // TODO(deadbeef): `ssrc` should be removed in favor of `GetParameters`.
-    uint32_t ssrc = rtp_sender->ssrc();
+    uint32_t ssrc = sender.ssrc;
     if (ssrc != 0) {
-      if (media_type == MediaType::AUDIO) {
-        RTC_DCHECK(local_audio_track_by_ssrc->find(ssrc) ==
-                   local_audio_track_by_ssrc->end());
-        (*local_audio_track_by_ssrc)[ssrc] =
+      attachment_id_by_ssrc_[ssrc] = sender.attachment_id;
+      if (sender.media_type == MediaType::AUDIO) {
+        RTC_DCHECK(local_audio_track_by_ssrc_.find(ssrc) ==
+                   local_audio_track_by_ssrc_.end());
+        local_audio_track_by_ssrc_[ssrc] =
             static_cast<AudioTrackInterface*>(track);
       } else {
-        RTC_DCHECK(local_video_track_by_ssrc->find(ssrc) ==
-                   local_video_track_by_ssrc->end());
-        (*local_video_track_by_ssrc)[ssrc] =
+        RTC_DCHECK(local_video_track_by_ssrc_.find(ssrc) ==
+                   local_video_track_by_ssrc_.end());
+        local_video_track_by_ssrc_[ssrc] =
             static_cast<VideoTrackInterface*>(track);
       }
     }
   }
-  for (const auto& rtp_receiver : rtp_receivers) {
-    MediaType media_type = rtp_receiver->media_type();
-    MediaStreamTrackInterface* track = rtp_receiver->track().get();
+  for (size_t i = 0; i < receivers.size(); ++i) {
+    const auto& receiver = receivers[i];
+    const auto& params = receiver_parameters[i];
+    MediaStreamTrackInterface* track = receiver.track.get();
     RTC_DCHECK(track);
-    RtpParameters params = rtp_receiver->GetParameters();
+    attachment_id_by_track_[track] = receiver.attachment_id;
     for (const RtpEncodingParameters& encoding : params.encodings) {
       if (!encoding.ssrc) {
-        if (media_type == MediaType::AUDIO) {
-          *unsignaled_audio_track = static_cast<AudioTrackInterface*>(track);
+        if (receiver.media_type == MediaType::AUDIO) {
+          unsignaled_audio_track_ = static_cast<AudioTrackInterface*>(track);
         } else {
-          RTC_DCHECK(media_type == MediaType::VIDEO);
-          *unsignaled_video_track = static_cast<VideoTrackInterface*>(track);
+          RTC_DCHECK(receiver.media_type == MediaType::VIDEO);
+          unsignaled_video_track_ = static_cast<VideoTrackInterface*>(track);
         }
         continue;
       }
-      if (media_type == MediaType::AUDIO) {
-        RTC_DCHECK(remote_audio_track_by_ssrc->find(*encoding.ssrc) ==
-                   remote_audio_track_by_ssrc->end());
-        (*remote_audio_track_by_ssrc)[*encoding.ssrc] =
+      attachment_id_by_ssrc_[*encoding.ssrc] = receiver.attachment_id;
+      track_id_by_ssrc_[*encoding.ssrc] = track->id();
+      if (receiver.media_type == MediaType::AUDIO) {
+        RTC_DCHECK(remote_audio_track_by_ssrc_.find(*encoding.ssrc) ==
+                   remote_audio_track_by_ssrc_.end());
+        remote_audio_track_by_ssrc_[*encoding.ssrc] =
             static_cast<AudioTrackInterface*>(track);
       } else {
-        RTC_DCHECK(remote_video_track_by_ssrc->find(*encoding.ssrc) ==
-                   remote_video_track_by_ssrc->end());
-        (*remote_video_track_by_ssrc)[*encoding.ssrc] =
+        RTC_DCHECK(remote_video_track_by_ssrc_.find(*encoding.ssrc) ==
+                   remote_video_track_by_ssrc_.end());
+        remote_video_track_by_ssrc_[*encoding.ssrc] =
             static_cast<VideoTrackInterface*>(track);
       }
     }
   }
 }
 
-}  // namespace
-
-TrackMediaInfoMap::TrackMediaInfoMap() = default;
-
 void TrackMediaInfoMap::Initialize(
     std::optional<VoiceMediaInfo> voice_media_info,
-    std::optional<VideoMediaInfo> video_media_info,
-    ArrayView<scoped_refptr<RtpSenderInternal>> rtp_senders,
-    ArrayView<scoped_refptr<RtpReceiverInternal>> rtp_receivers) {
+    std::optional<VideoMediaInfo> video_media_info) {
   Thread::ScopedDisallowBlockingCalls no_blocking_calls;
   RTC_DCHECK(!is_initialized_);
   is_initialized_ = true;
   voice_media_info_ = std::move(voice_media_info);
   video_media_info_ = std::move(video_media_info);
 
-  std::map<uint32_t, AudioTrackInterface*> local_audio_track_by_ssrc;
-  std::map<uint32_t, VideoTrackInterface*> local_video_track_by_ssrc;
-  std::map<uint32_t, AudioTrackInterface*> remote_audio_track_by_ssrc;
-  std::map<uint32_t, VideoTrackInterface*> remote_video_track_by_ssrc;
-  AudioTrackInterface* unsignaled_audio_track = nullptr;
-  VideoTrackInterface* unsignaled_video_track = nullptr;
-  GetAudioAndVideoTrackBySsrc(
-      rtp_senders, rtp_receivers, &local_audio_track_by_ssrc,
-      &local_video_track_by_ssrc, &remote_audio_track_by_ssrc,
-      &remote_video_track_by_ssrc, &unsignaled_audio_track,
-      &unsignaled_video_track);
-
-  for (const auto& sender : rtp_senders) {
-    attachment_id_by_track_[sender->track().get()] = sender->AttachmentId();
-  }
-  for (const auto& receiver : rtp_receivers) {
-    attachment_id_by_track_[receiver->track().get()] = receiver->AttachmentId();
-  }
-
   if (voice_media_info_.has_value()) {
     for (auto& sender_info : voice_media_info_->senders) {
       AudioTrackInterface* associated_track =
-          FindValueOrNull(local_audio_track_by_ssrc, sender_info.ssrc());
+          FindValueOrNull(local_audio_track_by_ssrc_, sender_info.ssrc());
       if (associated_track) {
         // One sender is associated with at most one track.
         // One track may be associated with multiple senders.
@@ -160,13 +133,13 @@ void TrackMediaInfoMap::Initialize(
     }
     for (auto& receiver_info : voice_media_info_->receivers) {
       AudioTrackInterface* associated_track =
-          FindValueOrNull(remote_audio_track_by_ssrc, receiver_info.ssrc());
+          FindValueOrNull(remote_audio_track_by_ssrc_, receiver_info.ssrc());
       if (associated_track) {
         // One receiver is associated with at most one track, which is uniquely
         // associated with that receiver.
         audio_track_by_receiver_info_[&receiver_info] = associated_track;
-      } else if (unsignaled_audio_track) {
-        audio_track_by_receiver_info_[&receiver_info] = unsignaled_audio_track;
+      } else if (unsignaled_audio_track_) {
+        audio_track_by_receiver_info_[&receiver_info] = unsignaled_audio_track_;
       }
       RTC_CHECK(voice_info_by_receiver_ssrc_.count(receiver_info.ssrc()) == 0)
           << "Duplicate voice receiver SSRC: " << receiver_info.ssrc();
@@ -184,7 +157,7 @@ void TrackMediaInfoMap::Initialize(
       }
       for (auto ssrc : ssrcs) {
         VideoTrackInterface* associated_track =
-            FindValueOrNull(local_video_track_by_ssrc, ssrc);
+            FindValueOrNull(local_video_track_by_ssrc_, ssrc);
         if (associated_track) {
           // One sender is associated with at most one track.
           // One track may be associated with multiple senders.
@@ -200,20 +173,20 @@ void TrackMediaInfoMap::Initialize(
           << "Duplicate video sender SSRC: " << sender_info.ssrc();
       video_info_by_sender_ssrc_[sender_info.ssrc()] = &sender_info;
       VideoTrackInterface* associated_track =
-          FindValueOrNull(local_video_track_by_ssrc, sender_info.ssrc());
+          FindValueOrNull(local_video_track_by_ssrc_, sender_info.ssrc());
       if (associated_track) {
         video_track_by_sender_info_[&sender_info] = associated_track;
       }
     }
     for (auto& receiver_info : video_media_info_->receivers) {
       VideoTrackInterface* associated_track =
-          FindValueOrNull(remote_video_track_by_ssrc, receiver_info.ssrc());
+          FindValueOrNull(remote_video_track_by_ssrc_, receiver_info.ssrc());
       if (associated_track) {
         // One receiver is associated with at most one track, which is uniquely
         // associated with that receiver.
         video_track_by_receiver_info_[&receiver_info] = associated_track;
-      } else if (unsignaled_video_track) {
-        video_track_by_receiver_info_[&receiver_info] = unsignaled_video_track;
+      } else if (unsignaled_video_track_) {
+        video_track_by_receiver_info_[&receiver_info] = unsignaled_video_track_;
       }
       RTC_DCHECK(video_info_by_receiver_ssrc_.count(receiver_info.ssrc()) == 0)
           << "Duplicate video receiver SSRC: " << receiver_info.ssrc();
@@ -275,6 +248,20 @@ std::optional<int> TrackMediaInfoMap::GetAttachmentIdByTrack(
   auto it = attachment_id_by_track_.find(track);
   return it != attachment_id_by_track_.end() ? std::optional<int>(it->second)
                                              : std::nullopt;
+}
+
+std::optional<int> TrackMediaInfoMap::GetAttachmentIdBySsrc(
+    uint32_t ssrc) const {
+  auto it = attachment_id_by_ssrc_.find(ssrc);
+  return it != attachment_id_by_ssrc_.end() ? std::optional<int>(it->second)
+                                            : std::nullopt;
+}
+
+std::optional<std::string> TrackMediaInfoMap::GetTrackIdBySsrc(
+    uint32_t ssrc) const {
+  auto it = track_id_by_ssrc_.find(ssrc);
+  return it != track_id_by_ssrc_.end() ? std::optional<std::string>(it->second)
+                                       : std::nullopt;
 }
 
 }  // namespace webrtc
