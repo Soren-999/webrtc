@@ -176,8 +176,27 @@ class TrackMediaInfoMapTest : public ::testing::Test {
   // Copies the current state of `voice_media_info_` and `video_media_info_`
   // into the map.
   void InitializeMap() {
-    map_.Initialize(voice_media_info_, video_media_info_, rtp_senders_,
-                    rtp_receivers_);
+    std::vector<TrackMediaInfoMap::RtpSenderSignalInfo> sender_infos;
+    for (const auto& sender : rtp_senders_) {
+      sender_infos.push_back({
+          .track = sender->track(),
+          .ssrc = sender->ssrc(),
+          .attachment_id = sender->AttachmentId(),
+          .media_type = sender->media_type(),
+      });
+    }
+    std::vector<TrackMediaInfoMap::RtpReceiverSignalInfo> receiver_infos;
+    std::vector<RtpParameters> receiver_params;
+    for (const auto& receiver : rtp_receivers_) {
+      receiver_infos.push_back({
+          .track = receiver->track(),
+          .attachment_id = receiver->AttachmentId(),
+          .media_type = receiver->media_type(),
+      });
+      receiver_params.push_back(receiver->GetParameters());
+    }
+    map_ = TrackMediaInfoMap(sender_infos, receiver_infos, receiver_params);
+    map_.Initialize(voice_media_info_, video_media_info_);
   }
 
  private:
@@ -203,12 +222,12 @@ TEST_F(TrackMediaInfoMapTest, SingleSenderReceiverPerTrackWithOneSsrc) {
   AddRtpSenderWithSsrcs({3}, local_video_track_.get());
   AddRtpReceiverWithSsrcs({4}, remote_video_track_.get());
   InitializeMap();
-  // RTP audio sender -> local audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[0]),
-            local_audio_track_.get());
-  // RTP audio receiver -> remote audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->receivers[0]),
-            remote_audio_track_.get());
+  // RTP audio sender -> attachment_id
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(1, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[0]->AttachmentId());
+  // RTP audio receiver -> track_id
+  EXPECT_EQ(map_.GetTrackIdBySsrc(2, MediaType::AUDIO, /*is_sender=*/false),
+            remote_audio_track_->id());
   // RTP video sender -> local video track
   EXPECT_EQ(map_.GetVideoTrack(map_.video_media_info()->senders[0]),
             local_video_track_.get());
@@ -224,12 +243,12 @@ TEST_F(TrackMediaInfoMapTest,
   AddRtpSenderWithSsrcs({1}, local_video_track_.get());
   AddRtpReceiverWithSsrcs({2}, remote_video_track_.get());
   InitializeMap();
-  // RTP audio sender -> local audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[0]),
-            local_audio_track_.get());
-  // RTP audio receiver -> remote audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->receivers[0]),
-            remote_audio_track_.get());
+  // RTP audio sender -> attachment_id
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(1, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[0]->AttachmentId());
+  // RTP audio receiver -> track_id
+  EXPECT_EQ(map_.GetTrackIdBySsrc(2, MediaType::AUDIO, /*is_sender=*/false),
+            remote_audio_track_->id());
   // RTP video sender -> local video track
   EXPECT_EQ(map_.GetVideoTrack(map_.video_media_info()->senders[0]),
             local_video_track_.get());
@@ -242,9 +261,9 @@ TEST_F(TrackMediaInfoMapTest, SingleMultiSsrcSenderPerTrack) {
   AddRtpSenderWithSsrcs({1, 2}, local_audio_track_.get());
   AddRtpSenderWithSsrcs({3, 4}, local_video_track_.get());
   InitializeMap();
-  // RTP audio senders -> local audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[0]),
-            local_audio_track_.get());
+  // RTP audio senders -> attachment_id
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(1, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[0]->AttachmentId());
   // RTP video senders -> local video track
   EXPECT_EQ(map_.GetVideoTrack(map_.video_media_info()->senders[0]),
             local_video_track_.get());
@@ -256,11 +275,11 @@ TEST_F(TrackMediaInfoMapTest, MultipleOneSsrcSendersPerTrack) {
   AddRtpSenderWithSsrcs({3}, local_video_track_.get());
   AddRtpSenderWithSsrcs({4}, local_video_track_.get());
   InitializeMap();
-  // RTP audio senders -> local audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[0]),
-            local_audio_track_.get());
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[1]),
-            local_audio_track_.get());
+  // RTP audio senders -> attachment_ids
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(1, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[0]->AttachmentId());
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(2, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[1]->AttachmentId());
   // RTP video senders -> local video track
   EXPECT_EQ(map_.GetVideoTrack(map_.video_media_info()->senders[0]),
             local_video_track_.get());
@@ -274,11 +293,11 @@ TEST_F(TrackMediaInfoMapTest, MultipleMultiSsrcSendersPerTrack) {
   AddRtpSenderWithSsrcs({5, 6}, local_video_track_.get());
   AddRtpSenderWithSsrcs({7, 8}, local_video_track_.get());
   InitializeMap();
-  // RTP audio senders -> local audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[0]),
-            local_audio_track_.get());
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[1]),
-            local_audio_track_.get());
+  // RTP audio senders -> attachment_ids (Primary SSRCs only)
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(1, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[0]->AttachmentId());
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(3, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[1]->AttachmentId());
   // RTP video senders -> local video track
   EXPECT_EQ(map_.GetVideoTrack(map_.video_media_info()->senders[0]),
             local_video_track_.get());
@@ -293,12 +312,12 @@ TEST_F(TrackMediaInfoMapTest, SingleSenderReceiverPerTrackWithSsrcNotUnique) {
   AddRtpSenderWithSsrcs({2}, local_video_track_.get());
   AddRtpReceiverWithSsrcs({2}, remote_video_track_.get());
   InitializeMap();
-  // RTP audio senders -> local audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->senders[0]),
-            local_audio_track_.get());
-  // RTP audio receiver -> remote audio track
-  EXPECT_EQ(map_.GetAudioTrack(map_.voice_media_info()->receivers[0]),
-            remote_audio_track_.get());
+  // RTP audio senders -> attachment_ids
+  EXPECT_EQ(map_.GetAttachmentIdBySsrc(1, MediaType::AUDIO, /*is_sender=*/true),
+            rtp_senders_[0]->AttachmentId());
+  // RTP audio receiver -> track_id
+  EXPECT_EQ(map_.GetTrackIdBySsrc(1, MediaType::AUDIO, /*is_sender=*/false),
+            remote_audio_track_->id());
   // RTP video senders -> local video track
   EXPECT_EQ(map_.GetVideoTrack(map_.video_media_info()->senders[0]),
             local_video_track_.get());
@@ -328,6 +347,32 @@ TEST_F(TrackMediaInfoMapTest, GetAttachmentIdByTrack) {
             map_.GetAttachmentIdByTrack(local_audio_track_.get()));
   EXPECT_EQ(std::nullopt,
             map_.GetAttachmentIdByTrack(local_video_track_.get()));
+}
+
+TEST_F(TrackMediaInfoMapTest, GetAttachmentIdBySsrc) {
+  AddRtpSenderWithSsrcs({1}, local_audio_track_.get());
+  AddRtpReceiverWithSsrcs({2}, remote_audio_track_.get());
+  InitializeMap();
+  EXPECT_EQ(rtp_senders_[0]->AttachmentId(),
+            map_.GetAttachmentIdBySsrc(1, MediaType::AUDIO,
+                                       /*is_sender=*/true));
+  EXPECT_EQ(rtp_receivers_[0]->AttachmentId(),
+            map_.GetAttachmentIdBySsrc(2, MediaType::AUDIO,
+                                       /*is_sender=*/false));
+  EXPECT_EQ(std::nullopt, map_.GetAttachmentIdBySsrc(3, MediaType::AUDIO,
+                                                     /*is_sender=*/true));
+}
+
+TEST_F(TrackMediaInfoMapTest, GetTrackIdBySsrc) {
+  AddRtpReceiverWithSsrcs({1}, remote_audio_track_.get());
+  InitializeMap();
+  EXPECT_EQ(remote_audio_track_->id(),
+            map_.GetTrackIdBySsrc(1, MediaType::AUDIO,
+                                  /*is_sender=*/false));
+  EXPECT_EQ(std::nullopt, map_.GetTrackIdBySsrc(2, MediaType::AUDIO,
+                                                /*is_sender=*/false));
+  EXPECT_EQ(std::nullopt, map_.GetTrackIdBySsrc(1, MediaType::AUDIO,
+                                                /*is_sender=*/true));
 }
 
 }  // namespace webrtc
