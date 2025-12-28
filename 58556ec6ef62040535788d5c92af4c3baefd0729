@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acd6b2c_43ee591c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-28T15:53:36Z",
+      "side": 1,
+      "message": "Looks good, but I wonder if it is the simplest means of achieving the purpose.\nSuggestion in comment, but doing +1 because I think it is non-blocking.",
+      "revId": "58556ec6ef62040535788d5c92af4c3baefd0729",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f4f4cf_6220ac0b",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-28T15:53:36Z",
+      "side": 1,
+      "message": "One alternative implementation would be to extend FakePeerConnectionForStats with a JSepTransportController mock, which would eliminate the need for the new API surface.",
+      "revId": "58556ec6ef62040535788d5c92af4c3baefd0729",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
