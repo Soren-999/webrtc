@@ -64,6 +64,7 @@
 #include "pc/rtp_receiver_proxy.h"
 #include "pc/rtp_sender_proxy.h"
 #include "pc/rtp_transceiver.h"
+#include "pc/track_media_info_map.h"
 #include "pc/transport_stats.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
@@ -1820,10 +1821,10 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
             transport_id, mid, timestamp, report);
     AppendCallStats(call_stats_, *inbound_audio);
     // TODO(hta): This lookup should look for the sender, not the track.
-    scoped_refptr<AudioTrackInterface> audio_track =
-        stats.track_media_info_map.GetAudioTrack(voice_receiver_info);
-    if (audio_track) {
-      inbound_audio->track_identifier = audio_track->id();
+    auto track_id = stats.track_media_info_map.GetReceiverTrackIdBySsrc(
+        voice_receiver_info.ssrc(), MediaType::AUDIO);
+    if (track_id.has_value()) {
+      inbound_audio->track_identifier = *track_id;
     }
     if (audio_device_stats_ && stats.media_type == MediaType::AUDIO &&
         stats.current_direction &&
@@ -1868,15 +1869,15 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_n(
     auto outbound_audio = CreateOutboundRTPStreamStatsFromVoiceSenderInfo(
         transport_id, mid, *stats.track_media_info_map.voice_media_info(),
         voice_sender_info, timestamp, report);
-    scoped_refptr<AudioTrackInterface> audio_track =
-        stats.track_media_info_map.GetAudioTrack(voice_sender_info);
-    if (audio_track) {
-      int attachment_id =
-          stats.track_media_info_map.GetAttachmentIdByTrack(audio_track.get())
-              .value();
-      outbound_audio->media_source_id =
-          RTCMediaSourceStatsIDFromKindAndAttachment(MediaType::AUDIO,
-                                                     attachment_id);
+    if (!voice_sender_info.local_stats.empty()) {
+      auto attachment_id = stats.track_media_info_map.GetAttachmentIdBySsrc(
+          voice_sender_info.local_stats[0].ssrc, MediaType::AUDIO,
+          /*is_sender=*/true);
+      if (attachment_id.has_value()) {
+        outbound_audio->media_source_id =
+            RTCMediaSourceStatsIDFromKindAndAttachment(MediaType::AUDIO,
+                                                       attachment_id.value());
+      }
     }
     auto audio_outbound_pair =
         std::make_pair(outbound_audio->id(), outbound_audio.get());
@@ -1936,10 +1937,10 @@ void RTCStatsCollector::ProduceVideoRTPStreamStats_n(
             transport_id, mid, *stats.track_media_info_map.video_media_info(),
             video_receiver_info, timestamp, report);
     AppendCallStats(call_stats_, *inbound_video);
-    scoped_refptr<VideoTrackInterface> video_track =
-        stats.track_media_info_map.GetVideoTrack(video_receiver_info);
-    if (video_track) {
-      inbound_video->track_identifier = video_track->id();
+    auto track_id = stats.track_media_info_map.GetReceiverTrackIdBySsrc(
+        video_receiver_info.ssrc(), MediaType::VIDEO);
+    if (track_id.has_value()) {
+      inbound_video->track_identifier = *track_id;
     }
     auto* inbound_video_ptr = report->TryAddStats(std::move(inbound_video));
     if (!inbound_video_ptr) {
@@ -1978,15 +1979,15 @@ void RTCStatsCollector::ProduceVideoRTPStreamStats_n(
     auto outbound_video = CreateOutboundRTPStreamStatsFromVideoSenderInfo(
         transport_id, mid, *stats.track_media_info_map.video_media_info(),
         video_sender_info, timestamp, report);
-    scoped_refptr<VideoTrackInterface> video_track =
-        stats.track_media_info_map.GetVideoTrack(video_sender_info);
-    if (video_track) {
-      int attachment_id =
-          stats.track_media_info_map.GetAttachmentIdByTrack(video_track.get())
-              .value();
-      outbound_video->media_source_id =
-          RTCMediaSourceStatsIDFromKindAndAttachment(MediaType::VIDEO,
-                                                     attachment_id);
+    if (!video_sender_info.local_stats.empty()) {
+      auto attachment_id = stats.track_media_info_map.GetAttachmentIdBySsrc(
+          video_sender_info.local_stats[0].ssrc, MediaType::VIDEO,
+          /*is_sender=*/true);
+      if (attachment_id.has_value()) {
+        outbound_video->media_source_id =
+            RTCMediaSourceStatsIDFromKindAndAttachment(MediaType::VIDEO,
+                                                       attachment_id.value());
+      }
     }
     auto video_outbound_pair =
         std::make_pair(outbound_video->id(), outbound_video.get());
@@ -2188,11 +2189,30 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
 
   for (const auto& transceiver_proxy : transceivers) {
     RtpTransceiver* transceiver = transceiver_proxy->internal();
-    transceiver_stats_infos_.push_back(
-        {.transceiver = scoped_refptr<RtpTransceiver>(transceiver),
-         .media_type = transceiver->media_type(),
-         .mid = transceiver->mid(),
-         .current_direction = transceiver->current_direction()});
+    RtpTransceiverStatsInfo stats{
+        .transceiver = scoped_refptr<RtpTransceiver>(transceiver),
+        .media_type = transceiver->media_type(),
+        .mid = transceiver->mid(),
+        .transport_name = std::nullopt,
+        .current_direction = transceiver->current_direction()};
+
+    for (const auto& sender : transceiver->senders()) {
+      stats.sender_infos.push_back(
+          {.ssrc = sender->ssrc(),
+           .attachment_id = sender->internal()->AttachmentId(),
+           .media_type = sender->media_type()});
+    }
+    for (const auto& receiver : transceiver->receivers()) {
+      stats.receiver_infos.push_back(
+          {.track_id = receiver->track() ? receiver->track()->id() : "",
+           .attachment_id = receiver->internal()->AttachmentId(),
+           .media_type = receiver->media_type()});
+      stats.receivers.push_back(
+          scoped_refptr<RtpReceiverInternal>(receiver->internal()));
+    }
+    stats.has_receivers = !stats.receivers.empty();
+
+    transceiver_stats_infos_.push_back(std::move(stats));
   }
 
   // TODO(tommi): See if we can avoid synchronously blocking the signaling
@@ -2288,6 +2308,15 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
       if (stats.current_direction == RtpTransceiverDirection::kStopped) {
         continue;
       }
+
+      std::vector<RtpParameters> receiver_parameters;
+      for (const auto& receiver : stats.receivers) {
+        receiver_parameters.push_back(receiver->GetParameters());
+      }
+
+      stats.track_media_info_map = TrackMediaInfoMap(
+          stats.sender_infos, stats.receiver_infos, receiver_parameters);
+
       auto transceiver = stats.transceiver;
       std::optional<VoiceMediaInfo> voice_media_info;
       std::optional<VideoMediaInfo> video_media_info;
@@ -2308,20 +2337,10 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
               std::move(video_receive_stats[video_receive_channel]));
         }
       }
-      std::vector<scoped_refptr<RtpSenderInternal>> senders;
-      for (const auto& sender : transceiver->senders()) {
-        senders.push_back(scoped_refptr<RtpSenderInternal>(sender->internal()));
-      }
-      std::vector<scoped_refptr<RtpReceiverInternal>> receivers;
-      for (const auto& receiver : transceiver->receivers()) {
-        receivers.push_back(
-            scoped_refptr<RtpReceiverInternal>(receiver->internal()));
-      }
       stats.track_media_info_map.Initialize(std::move(voice_media_info),
-                                            std::move(video_media_info),
-                                            senders, receivers);
+                                            std::move(video_media_info));
       if (transceiver->media_type() == MediaType::AUDIO) {
-        has_audio_receiver |= !receivers.empty();
+        has_audio_receiver |= stats.has_receivers;
       }
     }
 
