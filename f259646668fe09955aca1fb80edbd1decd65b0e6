@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808b51e2_b510c7f2",
+        "filename": "api/audio_codecs/opus/audio_decoder_opus_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-28T23:40:38Z",
+      "side": 1,
+      "message": "Moved to its own file to match the encoder config struct.",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577d313b_436719e7",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-28T23:40:38Z",
+      "side": 0,
+      "message": "removed these constructors and moved the default values into the header to allow for aggregate initialization.",
+      "revId": "ca640fbffdb141aaa3bb89d89babc574be4476bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
