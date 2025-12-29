@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5110123_2801649d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:14:42Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"enviroment\" is a possible misspelling of \"environment\".\n\nTo bypass Spellchecker...\n\n\"enviroment\" is a possible misspelling of \"environment\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "192637aadfe9b9839774ebe7b5e625fcd2f5b4e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d5bc1f_b62d5321",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:14:42Z",
+      "side": 1,
+      "message": "remove this empty line to pass the presubmit check regarding requirement of the \u0027Bug\u0027 tag",
+      "revId": "192637aadfe9b9839774ebe7b5e625fcd2f5b4e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
