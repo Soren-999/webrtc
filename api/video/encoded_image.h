@@ -224,16 +224,12 @@ class RTC_EXPORT EncodedImage {
     is_steady_state_refresh_frame_ = refresh_frame;
   }
 
-  VideoFrameType FrameType() const { return _frameType; }
+  VideoFrameType frame_type() const { return frame_type_; }
+  void set_frame_type(VideoFrameType frame_type) { frame_type_ = frame_type; }
 
-  void SetFrameType(VideoFrameType frame_type) { _frameType = frame_type; }
-
-  VideoFrameType frame_type() const { return _frameType; }
-  void set_frame_type(VideoFrameType frame_type) { _frameType = frame_type; }
-
-  bool IsKey() const { return _frameType == VideoFrameType::kVideoFrameKey; }
+  bool IsKey() const { return frame_type_ == VideoFrameType::kVideoFrameKey; }
   bool IsDelta() const {
-    return _frameType == VideoFrameType::kVideoFrameDelta;
+    return frame_type_ == VideoFrameType::kVideoFrameDelta;
   }
 
   VideoContentType contentType() const { return content_type_; }
@@ -254,7 +250,6 @@ class RTC_EXPORT EncodedImage {
   // TODO(minyue): make this member private.
   int64_t ntp_time_ms_ = 0;
   int64_t capture_time_ms_ = 0;
-  VideoFrameType _frameType = VideoFrameType::kVideoFrameDelta;
   VideoRotation rotation_ = kVideoRotation_0;
   VideoContentType content_type_ = VideoContentType::UNSPECIFIED;
   int qp_ = -1;  // Quantizer value.
@@ -299,6 +294,7 @@ class RTC_EXPORT EncodedImage {
   std::optional<int> temporal_index_;
   std::map<int, size_t> spatial_layer_frame_size_bytes_;
   std::optional<webrtc::ColorSpace> color_space_;
+  VideoFrameType frame_type_ = VideoFrameType::kVideoFrameDelta;
   // This field is meant for media quality testing purpose only. When enabled it
   // carries the VideoFrame id field from the sender to the receiver.
   std::optional<uint16_t> video_frame_tracking_id_;
