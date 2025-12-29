@@ -1030,7 +1030,7 @@ void SendStatisticsProxy::OnSendEncodedImage(
     track.resolution_update = now;
   }
 
-  uma_container_->key_frame_counter_.Add(encoded_image._frameType ==
+  uma_container_->key_frame_counter_.Add(encoded_image.frame_type() ==
                                          VideoFrameType::kVideoFrameKey);
 
   if (encoded_image.qp_ != -1) {
