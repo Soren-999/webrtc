@@ -16,6 +16,24 @@
       "message": "removed these constructors and moved the default values into the header to allow for aggregate initialization.",
       "revId": "ca640fbffdb141aaa3bb89d89babc574be4476bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe35ce33_afa991a6",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 0,
+      "message": "I\u0027m unsure about removing constructors in favor of allowing designated initializers.\nI would rather see this struct is eventually changed into a class, and removing constructors is a step into opposite direction.\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/README.md\n“Avoid defining api with structs as it makes harder for the api to evolve.”\n(e.g. one way to evolve is to replace _ms and _bps integers with stronger types)\n\nExistence of the \u0027IsOk\u0027 function also hints this struct has some invariants, so that yet another reason to morph this into a proper class.\n\n(btw, moving the default values into the header lgtm - makes it easier to see if all members are initialize, and makes it is easier to reorder members if desired)",
+      "parentUuid": "577d313b_436719e7",
+      "revId": "ca640fbffdb141aaa3bb89d89babc574be4476bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

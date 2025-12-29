@@ -1,6 +1,88 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cafe25d_89404581",
+        "filename": "api/audio_codecs/audio_decoder_factory_template.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "generally it is recommended to move first, dereference after\n(this way compiler can optimize the move, and better detect use after move)",
+      "range": {
+        "startLine": 109,
+        "startChar": 48,
+        "endLine": 109,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1f231e33_888b3ed5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/audio_decoder_factory_template.h",
+              "range": {
+                "startLine": 109,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "               ? CreateDecoder\u003cT\u003e(Rank1{}, env, *std::move(opt_config),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f702b9a_9d492660",
+        "filename": "api/audio_codecs/audio_encoder_factory_template.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 113,
+        "startChar": 44,
+        "endLine": 113,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c68e1cc1_3f83c99b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/audio_encoder_factory_template.h",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "      return CreateEncoder\u003cT\u003e(Rank1{}, env, *std::move(opt_config), options);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "808b51e2_b510c7f2",
@@ -19,6 +101,367 @@
         "startChar": 18,
         "endLine": 20,
         "endChar": 40
+      },
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4701e895_fe7fc070",
+        "filename": "api/audio_codecs/opus/audio_encoder_opus_config.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "remove this empty namespace.",
+      "fixSuggestions": [
+        {
+          "fixId": "43c68611_259f468d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_opus_config.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424271e3_a0dcb975",
+        "filename": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "if you can\u0027t make it constexpr, at least make it const",
+      "fixSuggestions": [
+        {
+          "fixId": "4ffd8ff5_e6400e56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  static const int kDefaultLowRateComplexity;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e54ab14_df729670",
+        "filename": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "consider adding thousand separators for readability.",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fe5293c_8072ec65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  static constexpr int kMinBitrateBps \u003d 6\u0027000;\n  static constexpr int kMaxBitrateBps \u003d 510\u0027000;\n"
+            },
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  int sample_rate_hz \u003d 48\u0027000;\n"
+            },
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cint\u003e bitrate_bps \u003d 32\u0027000;\n"
+            },
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  int max_playback_rate_hz \u003d 48\u0027000;\n"
+            },
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_opus_config.h",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  int complexity_threshold_bps \u003d 12\u0027500;\n  int complexity_threshold_window_bps \u003d 1\u0027500;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78793169_70fcbf1c",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_multi_channel_opus_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "config_ is moved (and then `RecreateEncoderInstance` moves it back into the `config_` variable.\nThat looks brittle. \nMay be split RecreateEncoderInstance into two functions - one without parameters (and call it here), and another one that takes the config, sets it, and then calls the first one.\n\n.... or move code around - the 1st function can be the \u0027Reset\u0027 function.",
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54b1b72_cc8acc5c",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "ditto, avoid moving \u0027config_\u0027 into argument just to move it back into the \u0027config_\u0027.\n(In particular here is feels like \u0027config_\u0027 become in \u0027use after move\u0027 state and thus \u0027Reset\u0027 can be called at most once, even though it is not so)",
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbbf07b_911a888e",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "is \u0027std::move\u0027 needed here [in return statement]?\nSdpToConfig returns temporary, so dereferencing it should also be temporary.\n\nSee accessor (6) in\nhttps://en.cppreference.com/w/cpp/utility/optional/operator%252A.html",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a7b93f0_f71fa45b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "  return *AudioEncoderOpus::SdpToConfig(format);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c3acf8_cc3a06d2",
+        "filename": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "May be use TimeDelta",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c14230ab_d6f79451",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "  TimeDelta uplink_bandwidth_update_interval \u003d TimeDelta::Zero();\n"
+            },
+            {
+              "path": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "  states-\u003euplink_bandwidth_update_interval \u003d\n      TimeDelta::Millis(config.uplink_bandwidth_update_interval_ms);\n"
+            },
+            {
+              "path": "modules/audio_coding/codecs/opus/audio_encoder_opus_unittest.cc",
+              "range": {
+                "startLine": 520,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": "    states-\u003efake_clock-\u003eAdvanceTime(states-\u003euplink_bandwidth_update_interval -\n                                    TimeDelta::Millis(1));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649f4432_ee17cbf8",
+        "filename": "test/fuzzers/audio_decoder_multistream_opus_fuzzer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "change the naming style because it is no longer const",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "822ff344_4644cf7e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzers/audio_decoder_multistream_opus_fuzzer.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "  AudioDecoderMultiChannelOpusConfig surround_configs[] \u003d {\n"
+            },
+            {
+              "path": "test/fuzzers/audio_decoder_multistream_opus_fuzzer.cc",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  auto config \u003d helper.MoveOneOf(surround_configs);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27101bd_461ab553",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T09:01:17Z",
+      "side": 1,
+      "message": "I wonder if this can be \u0027ArrayView\u0027 somehow [though that might require a bit of template magic to auto-detect return type.... so may be not.",
+      "range": {
+        "startLine": 80,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 33
       },
       "revId": "f259646668fe09955aca1fb80edbd1decd65b0e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
