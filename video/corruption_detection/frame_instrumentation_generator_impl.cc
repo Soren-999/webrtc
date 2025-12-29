@@ -113,8 +113,7 @@ FrameInstrumentationGeneratorImpl::OnEncodedImage(
 
     layer_id = GetSpatialLayerId(encoded_image);
 
-    bool is_key_frame =
-        encoded_image.FrameType() == VideoFrameType::kVideoFrameKey;
+    bool is_key_frame = encoded_image.IsKey();
     if (!is_key_frame) {
       for (const auto& [unused, context] : contexts_) {
         if (context.rtp_timestamp_of_last_key_frame ==
