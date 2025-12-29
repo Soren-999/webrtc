@@ -17,6 +17,7 @@
 #include "api/transport/network_control.h"
 #include "api/transport/network_types.h"
 #include "api/units/data_rate.h"
+#include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "modules/congestion_controller/scream/scream_v2.h"
@@ -55,6 +56,7 @@ class ScreamNetworkController : public NetworkControllerInterface {
   Environment env_;
   const ScreamV2Parameters params_;
   const TimeDelta default_pacing_window_;
+  DataSize data_in_flight_;
   const bool allow_initial_bwe_before_media_ = false;
   bool first_update_created_ = false;
   bool network_available_ = false;
