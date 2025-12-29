@@ -197,7 +197,7 @@ int32_t VideoDecoderSoftwareFallbackWrapper::Decode(
           hw_consequtive_generic_errors_ = 0;
           return ret;
         }
-        if (input_image._frameType == VideoFrameType::kVideoFrameKey) {
+        if (input_image.IsKey()) {
           // Only count errors on key-frames, since generic errors can happen
           // with hw decoder due to many arbitrary reasons.
           // However, requesting a key-frame is supposed to fix the issue.

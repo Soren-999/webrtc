@@ -227,6 +227,15 @@ class RTC_EXPORT EncodedImage {
   VideoFrameType FrameType() const { return _frameType; }
 
   void SetFrameType(VideoFrameType frame_type) { _frameType = frame_type; }
+
+  VideoFrameType frame_type() const { return _frameType; }
+  void set_frame_type(VideoFrameType frame_type) { _frameType = frame_type; }
+
+  bool IsKey() const { return _frameType == VideoFrameType::kVideoFrameKey; }
+  bool IsDelta() const {
+    return _frameType == VideoFrameType::kVideoFrameDelta;
+  }
+
   VideoContentType contentType() const { return content_type_; }
   VideoRotation rotation() const { return rotation_; }
 
