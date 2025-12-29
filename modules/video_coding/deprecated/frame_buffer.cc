@@ -34,8 +34,8 @@ VCMFrameBuffer::VCMFrameBuffer()
 
 VCMFrameBuffer::~VCMFrameBuffer() {}
 
-VideoFrameType VCMFrameBuffer::FrameType() const {
-  return _sessionInfo.FrameType();
+VideoFrameType VCMFrameBuffer::frame_type() const {
+  return _sessionInfo.frame_type();
 }
 
 int32_t VCMFrameBuffer::GetLowSeqNum() const {
@@ -265,7 +265,7 @@ void VCMFrameBuffer::PrepareForDecode(bool continuous) {
   set_size(size() - bytes_removed);
   // Transfer frame information to EncodedFrame and create any codec
   // specific information.
-  _frameType = _sessionInfo.FrameType();
+  set_frame_type(_sessionInfo.frame_type());
   _missingFrame = !continuous;
 }
 

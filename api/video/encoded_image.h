@@ -227,6 +227,15 @@ class RTC_EXPORT EncodedImage {
   VideoFrameType FrameType() const { return _frameType; }
 
   void SetFrameType(VideoFrameType frame_type) { _frameType = frame_type; }
+
+  VideoFrameType frame_type() const { return _frameType; }
+  void set_frame_type(VideoFrameType frame_type) { _frameType = frame_type; }
+
+  bool IsKey() const { return _frameType == VideoFrameType::kVideoFrameKey; }
+  bool IsDelta() const {
+    return _frameType == VideoFrameType::kVideoFrameDelta;
+  }
+
   VideoContentType contentType() const { return content_type_; }
   VideoRotation rotation() const { return rotation_; }
 
@@ -245,10 +254,10 @@ class RTC_EXPORT EncodedImage {
   // TODO(minyue): make this member private.
   int64_t ntp_time_ms_ = 0;
   int64_t capture_time_ms_ = 0;
-  VideoFrameType _frameType = VideoFrameType::kVideoFrameDelta;
   VideoRotation rotation_ = kVideoRotation_0;
   VideoContentType content_type_ = VideoContentType::UNSPECIFIED;
   int qp_ = -1;  // Quantizer value.
+  VideoFrameType _frameType = VideoFrameType::kVideoFrameDelta;
 
   struct Timing {
     uint8_t flags = VideoSendTiming::kInvalid;

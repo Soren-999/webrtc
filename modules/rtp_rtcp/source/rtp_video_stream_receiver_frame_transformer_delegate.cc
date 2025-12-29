@@ -72,7 +72,7 @@ class TransformableVideoReceiverFrame
   }
 
   bool IsKeyFrame() const override {
-    return frame_->FrameType() == VideoFrameType::kVideoFrameKey;
+    return frame_->frame_type() == VideoFrameType::kVideoFrameKey;
   }
 
   VideoFrameMetadata Metadata() const override { return metadata_; }
