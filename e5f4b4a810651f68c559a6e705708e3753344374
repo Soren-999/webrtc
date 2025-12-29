@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f734db_045d7580",
+        "filename": "infra/config/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-12-29T08:14:25Z",
+      "side": 1,
+      "message": "What is the difference between \"experimental \u003d True\" and \"cq \u003d None\" ?\nMy understanding is that in both cases the bot can only be triggered manually.",
+      "range": {
+        "startLine": 411,
+        "startChar": 45,
+        "endLine": 411,
+        "endChar": 64
+      },
+      "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
