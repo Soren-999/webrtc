@@ -53,7 +53,7 @@ class VCMSessionInfo {
   int NumPackets() const;
   bool HaveFirstPacket() const;
   bool HaveLastPacket() const;
-  VideoFrameType FrameType() const { return frame_type_; }
+  VideoFrameType frame_type() const { return frame_type_; }
   int LowSequenceNumber() const;
 
   // Returns highest sequence number, media or empty.
