@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bfa169_c41becc4",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T10:48:23Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Casting\n\n“Use brace initialization to convert arithmetic types (e.g., int64_t{x}). This is the safest approach because code will not compile if conversion can result in information loss. The syntax is also concise.”",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d8a5c59_a2240167",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "      os \u003c\u003c int{data[i * width + j]} \u003c\u003c \",\";\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "      *listener \u003c\u003c int{actual_data[i * width + j]} \u003c\u003c \",\";\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 166,
+                "startChar": 0,
+                "endLine": 167,
+                "endChar": 0
+              },
+              "replacement": "                  \u003c\u003c int{expected_data[i]}\n"
+            },
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "                  \u003c\u003c int{actual_data[i]} \u003c\u003c \".\\n\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66c9b7b00f75dc0f29b8cdeacfe767419df94922",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b97439_3c8ee536",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T10:48:23Z",
+      "side": 1,
+      "message": "As this function is not part of api, consider passing listener by reference instead.",
+      "revId": "66c9b7b00f75dc0f29b8cdeacfe767419df94922",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee5f516_1793015c",
+        "filename": "test/video_frame_matcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T10:48:23Z",
+      "side": 1,
+      "message": "why \u0027+1\u0027 ? (shouldn\u0027t it be natural to report 0-based indexing?)",
+      "range": {
+        "startLine": 163,
+        "startChar": 76,
+        "endLine": 163,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "70f44f2b_19462940",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher.cc",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "        *listener \u003c\u003c \"First index to differ is at position (\" \u003c\u003c (i / width)\n                  \u003c\u003c \", \" \u003c\u003c (i % width)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66c9b7b00f75dc0f29b8cdeacfe767419df94922",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ea4e8f_aabceaea",
+        "filename": "test/video_frame_matcher_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-12-29T10:48:23Z",
+      "side": 1,
+      "message": "Do not use constant notation for a variable that is mutated.",
+      "range": {
+        "startLine": 62,
+        "startChar": 40,
+        "endLine": 62,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cf1e76cc_4ff2ed99",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "  std::array\u003cuint8_t, kWidth * kHeight\u003e frame_wrong_y_content \u003d kFrameYContent;\n  frame_wrong_y_content[5] \u003d 12;\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "                      kWidth, kHeight, frame_wrong_y_content.data(), kWidth,\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  std::array\u003cuint8_t, kChromaWidth * kChromaHeight\u003e frame_wrong_u_content \u003d\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "  frame_wrong_u_content[1] \u003d 14;\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "                      frame_wrong_u_content.data(), kChromaWidth,\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "  std::array\u003cuint8_t, kChromaWidth * kChromaHeight\u003e frame_wrong_v_content \u003d\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "  frame_wrong_v_content[1] \u003d 14;\n"
+            },
+            {
+              "path": "test/video_frame_matcher_unittest.cc",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "                      frame_wrong_v_content.data(), kChromaWidth))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "66c9b7b00f75dc0f29b8cdeacfe767419df94922",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
