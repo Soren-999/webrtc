@@ -114,6 +114,11 @@ struct ScreamV2Parameters {
 
   // Factor multiplied by the current target rate to decide the pacing rate.
   FieldTrialParameter<double> pacing_factor;
+
+  // Exponentially Weighted Moving Average (EWMA) factor for calculating average
+  // time feedback is pending. If zero, the time feedback is delayed at the
+  // receiver is ignored.
+  FieldTrialParameter<double> feedback_hold_time_avg_g;
 };
 
 }  // namespace webrtc
