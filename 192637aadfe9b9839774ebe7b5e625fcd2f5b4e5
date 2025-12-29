@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f0b3a9_7f0822f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4210705
+      },
+      "writtenOn": "2025-12-29T09:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5110123_2801649d",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "192637aadfe9b9839774ebe7b5e625fcd2f5b4e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44d5bc1f_b62d5321",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-12-29T09:14:42Z",
       "side": 1,
       "message": "remove this empty line to pass the presubmit check regarding requirement of the \u0027Bug\u0027 tag",
+      "revId": "192637aadfe9b9839774ebe7b5e625fcd2f5b4e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872510b7_e4acaded",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4210705
+      },
+      "writtenOn": "2025-12-29T09:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d5bc1f_b62d5321",
       "revId": "192637aadfe9b9839774ebe7b5e625fcd2f5b4e5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
