@@ -61,7 +61,6 @@
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/thread.h"
-#include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
 #include "system_wrappers/include/clock.h"
 
@@ -569,11 +568,6 @@ LegacyStatsCollector::~LegacyStatsCollector() {
   RTC_DCHECK_RUN_ON(pc_->signaling_thread());
 }
 
-// Wallclock time in ms.
-double LegacyStatsCollector::GetTimeNow() {
-  return static_cast<double>(TimeUTCMillis());
-}
-
 // Adds a MediaStream with tracks that can be used as a `selector` in a call
 // to GetStats.
 void LegacyStatsCollector::AddStream(MediaStreamInterface* stream) {
@@ -684,7 +678,7 @@ void LegacyStatsCollector::UpdateStats(
     return;
   }
   cache_timestamp_ms_ = cache_now_ms;
-  stats_gathering_started_ = GetTimeNow();
+  stats_gathering_started_ = static_cast<double>(clock_.TimeInMilliseconds());
 
   // TODO(tommi): ExtractSessionInfo now has a single hop to the network thread
   // to fetch stats, then applies them on the signaling thread. See if we need
