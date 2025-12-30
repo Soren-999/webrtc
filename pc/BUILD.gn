@@ -3040,6 +3040,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../media:rtc_simulcast_encoder_adapter",
       "../media:stream_params",
       "../modules/rtp_rtcp:rtp_rtcp_format",
+      "../p2p:fake_ice_transport",
       "../p2p:fake_port_allocator",
       "../p2p:p2p_constants",
       "../p2p:port",

@@ -58,7 +58,10 @@ class LegacyStatsCollector : public LegacyStatsCollectorInterface {
   // The caller is responsible for ensuring that the pc outlives the
   // LegacyStatsCollector instance.
   LegacyStatsCollector(PeerConnectionInternal* pc, Clock& clock);
-  virtual ~LegacyStatsCollector();
+  ~LegacyStatsCollector() override;
+
+  // Overridden in unit tests to fake transport lookup.
+  std::optional<std::string> GetTransportName(absl::string_view mid);
 
   // Adds a MediaStream with tracks that can be used as a `selector` in a call
   // to GetStats.
@@ -110,8 +113,6 @@ class LegacyStatsCollector : public LegacyStatsCollectorInterface {
   bool UseStandardBytesStats() const { return use_standard_bytes_stats_; }
 
  private:
-  friend class LegacyStatsCollectorTest;
-
   // Struct that's populated on the network thread and carries the values to
   // the signaling thread where the stats are added to the stats reports.
   struct TransportStats {
@@ -141,11 +142,7 @@ class LegacyStatsCollector : public LegacyStatsCollectorInterface {
     std::map<std::string, std::string> transport_names_by_mid;
   };
 
-  // Overridden in unit tests to fake transport lookup.
-  virtual std::optional<std::string> GetTransportName(absl::string_view mid);
 
-  // Overridden in unit tests to fake timing.
-  virtual double GetTimeNow();
 
   bool CopySelectedReports(const std::string& selector, StatsReports* reports);
 

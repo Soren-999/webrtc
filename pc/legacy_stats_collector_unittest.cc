@@ -25,6 +25,9 @@
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/candidate.h"
 #include "api/data_channel_interface.h"
+#include "api/field_trials_view.h"
+#include "api/ice_transport_interface.h"
+#include "api/jsep.h"
 #include "api/legacy_stats_types.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
@@ -583,30 +586,7 @@ void InitVoiceReceiverInfo(VoiceReceiverInfo* voice_receiver_info) {
   voice_receiver_info->decoding_codec_plc = 127;
 }
 
-class LegacyStatsCollectorForTest : public LegacyStatsCollector {
- public:
-  explicit LegacyStatsCollectorForTest(PeerConnectionInternal* pc, Clock& clock)
-      : LegacyStatsCollector(pc, clock),
-        time_now_(19477),
-        pc_(static_cast<FakePeerConnectionForStats*>(pc)) {}
 
-  double GetTimeNow() override { return time_now_; }
-
-  std::optional<std::string> GetTransportName(absl::string_view mid) override {
-    for (const auto& transceiver : pc_->GetTransceiversInternal()) {
-      if (transceiver->mid() == mid) {
-        if (auto* channel = transceiver->internal()->channel()) {
-          return std::string(channel->transport_name());
-        }
-      }
-    }
-    return std::nullopt;
-  }
-
- private:
-  double time_now_;
-  FakePeerConnectionForStats* pc_;
-};
 
 class LegacyStatsCollectorTest : public ::testing::Test {
  protected:
@@ -614,13 +594,13 @@ class LegacyStatsCollectorTest : public ::testing::Test {
     return make_ref_counted<FakePeerConnectionForStats>();
   }
 
-  std::unique_ptr<LegacyStatsCollectorForTest> CreateStatsCollector(
+  std::unique_ptr<LegacyStatsCollector> CreateStatsCollector(
       PeerConnectionInternal* pc) {
-    return std::make_unique<LegacyStatsCollectorForTest>(pc, clock_);
+    return std::make_unique<LegacyStatsCollector>(pc, clock_);
   }
 
   void VerifyAudioTrackStats(FakeAudioTrack* audio_track,
-                             LegacyStatsCollectorForTest* stats,
+                             LegacyStatsCollector* stats,
                              const VoiceMediaInfo& voice_info,
                              StatsReports* reports) {
     stats->UpdateStats(PeerConnectionInterface::kStatsOutputLevelStandard);
@@ -631,7 +611,7 @@ class LegacyStatsCollectorTest : public ::testing::Test {
     const StatsReport* report =
         FindNthReportByType(*reports, StatsReport::kStatsReportTypeSsrc, 1);
     ASSERT_TRUE(report);
-    EXPECT_EQ(stats->GetTimeNow(), report->timestamp());
+    EXPECT_EQ(clock_.TimeInMilliseconds() / 1000.0, report->timestamp());
     std::string track_id =
         ExtractSsrcStatsValue(*reports, StatsReport::kStatsValueNameTrackId);
     EXPECT_EQ(audio_track->id(), track_id);
@@ -657,7 +637,7 @@ class LegacyStatsCollectorTest : public ::testing::Test {
     const StatsReport* track_report = FindNthReportByType(
         track_reports, StatsReport::kStatsReportTypeSsrc, 1);
     ASSERT_TRUE(track_report);
-    EXPECT_EQ(stats->GetTimeNow(), track_report->timestamp());
+    EXPECT_EQ(clock_.TimeInMilliseconds() / 1000.0, track_report->timestamp());
     track_id = ExtractSsrcStatsValue(track_reports,
                                      StatsReport::kStatsValueNameTrackId);
     EXPECT_EQ(audio_track->id(), track_id);
@@ -676,26 +656,25 @@ class LegacyStatsCollectorTest : public ::testing::Test {
                               const std::vector<std::string>& local_ders,
                               const FakeSSLIdentity& remote_identity,
                               const std::vector<std::string>& remote_ders) {
-    const std::string kTransportName = "transport";
+    // const std::string kTransportName = "transport";
 
     auto pc = CreatePeerConnection();
     auto stats = CreateStatsCollector(pc.get());
 
-    pc->AddVoiceChannel("audio", kTransportName);
+    pc->AddVoiceChannel("audio", "audio");
 
     // Fake stats to process.
     TransportChannelStats channel_stats;
     channel_stats.component = 1;
     channel_stats.srtp_crypto_suite = kSrtpAes128CmSha1_80;
     channel_stats.tls_cipher_suite_name = "cipher_suite_for_test";
-    pc->SetTransportStats(kTransportName, channel_stats);
+    pc->SetTransportStats("audio", channel_stats);
 
     // Fake certificate to report.
     scoped_refptr<RTCCertificate> local_certificate(
         RTCCertificate::Create(local_identity.Clone()));
-    pc->SetLocalCertificate(kTransportName, local_certificate);
-    pc->SetRemoteCertChain(kTransportName,
-                           remote_identity.cert_chain().Clone());
+    pc->SetLocalCertificate("audio", local_certificate);
+    pc->SetRemoteCertChain("audio", remote_identity.cert_chain().Clone());
 
     stats->UpdateStats(PeerConnectionInterface::kStatsOutputLevelStandard);
 
@@ -741,8 +720,10 @@ class LegacyStatsCollectorTest : public ::testing::Test {
     EXPECT_EQ(SrtpCryptoSuiteToName(kSrtpAes128CmSha1_80), srtp_crypto_suite);
   }
 
+ protected:
+  SimulatedClock clock_{Timestamp::Millis(19477)};
+
  private:
-  SimulatedClock clock_{Timestamp::Millis(1337)};
   AutoThread main_thread_;
 };
 
@@ -788,7 +769,7 @@ class StatsCollectorTrackTest : public LegacyStatsCollectorTest,
   // If GetParam() returns true, the track is also inserted into the local
   // stream, which is created if necessary.
   void AddOutgoingVideoTrack(FakePeerConnectionForStats* pc,
-                             LegacyStatsCollectorForTest* stats) {
+                             LegacyStatsCollector* stats) {
     video_track_ = VideoTrack::Create(
         kLocalTrackId, FakeVideoTrackSource::Create(), Thread::Current());
     if (GetParam()) {
@@ -804,7 +785,7 @@ class StatsCollectorTrackTest : public LegacyStatsCollectorTest,
 
   // Adds a incoming video track with a given SSRC into the stats.
   void AddIncomingVideoTrack(FakePeerConnectionForStats* pc,
-                             LegacyStatsCollectorForTest* stats) {
+                             LegacyStatsCollector* stats) {
     video_track_ = VideoTrack::Create(
         kRemoteTrackId, FakeVideoTrackSource::Create(), Thread::Current());
     if (GetParam()) {
@@ -823,7 +804,7 @@ class StatsCollectorTrackTest : public LegacyStatsCollectorTest,
   // stream, which is created if necessary.
   scoped_refptr<RtpSenderInterface> AddOutgoingAudioTrack(
       FakePeerConnectionForStats* pc,
-      LegacyStatsCollectorForTest* stats) {
+      LegacyStatsCollector* stats) {
     audio_track_ = make_ref_counted<FakeAudioTrack>(kLocalTrackId);
     if (GetParam()) {
       if (!stream_)
@@ -838,7 +819,7 @@ class StatsCollectorTrackTest : public LegacyStatsCollectorTest,
 
   // Adds a incoming audio track with a given SSRC into the stats.
   void AddIncomingAudioTrack(FakePeerConnectionForStats* pc,
-                             LegacyStatsCollectorForTest* stats) {
+                             LegacyStatsCollector* stats) {
     audio_track_ = make_ref_counted<FakeAudioTrack>(kRemoteTrackId);
     if (GetParam()) {
       if (stream_ == nullptr)
@@ -955,7 +936,7 @@ TEST_F(LegacyStatsCollectorTest, ExtractDataInfo) {
 
   EXPECT_TRUE(report_id->Equals(report->id()));
 
-  EXPECT_EQ(stats->GetTimeNow(), report->timestamp());
+  EXPECT_EQ(clock_.TimeInMilliseconds(), report->timestamp());
   EXPECT_EQ(kDataChannelLabel,
             ExtractStatsValue(StatsReport::kStatsReportTypeDataChannel, reports,
                               StatsReport::kStatsValueNameLabel));
@@ -1189,7 +1170,7 @@ TEST_P(StatsCollectorTrackTest, TrackAndSsrcObjectExistAfterUpdateSsrcStats) {
   track_report =
       FindNthReportByType(reports, StatsReport::kStatsReportTypeTrack, 1);
   ASSERT_TRUE(track_report);
-  EXPECT_EQ(stats->GetTimeNow(), track_report->timestamp());
+  EXPECT_EQ(clock_.TimeInMilliseconds() / 1000.0, track_report->timestamp());
 
   std::string ssrc_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameSsrc);
@@ -1323,7 +1304,7 @@ TEST_P(StatsCollectorTrackTest, ReportsFromRemoteTrack) {
   const StatsReport* track_report =
       FindNthReportByType(reports, StatsReport::kStatsReportTypeTrack, 1);
   ASSERT_TRUE(track_report);
-  EXPECT_EQ(stats->GetTimeNow(), track_report->timestamp());
+  EXPECT_EQ(clock_.TimeInMilliseconds() / 1000.0, track_report->timestamp());
 
   std::string ssrc_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameSsrc);
@@ -1337,7 +1318,7 @@ TEST_P(StatsCollectorTrackTest, ReportsFromRemoteTrack) {
 // This test verifies the Ice Candidate report should contain the correct
 // information from local/remote candidates.
 TEST_F(LegacyStatsCollectorTest, IceCandidateReport) {
-  const std::string kTransportName = "transport";
+  const std::string kTransportName = "audio";
   const AdapterType kNetworkType = ADAPTER_TYPE_ETHERNET;
   constexpr uint32_t kPriority = 1000;
 
@@ -1709,7 +1690,7 @@ TEST_P(StatsCollectorTrackTest, GetStatsAfterRemoveAudioStream) {
   const StatsReport* report =
       FindNthReportByType(reports, StatsReport::kStatsReportTypeSsrc, 1);
   ASSERT_TRUE(report);
-  EXPECT_EQ(stats->GetTimeNow(), report->timestamp());
+  EXPECT_EQ(clock_.TimeInMilliseconds() / 1000.0, report->timestamp());
   std::string track_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameTrackId);
   EXPECT_EQ(kLocalTrackId, track_id);
@@ -1771,7 +1752,7 @@ TEST_P(StatsCollectorTrackTest, LocalAndRemoteTracksWithSameSsrc) {
   const StatsReport* track_report =
       FindNthReportByType(reports, StatsReport::kStatsReportTypeSsrc, 1);
   ASSERT_TRUE(track_report);
-  EXPECT_EQ(stats->GetTimeNow(), track_report->timestamp());
+  EXPECT_EQ(clock_.TimeInMilliseconds() / 1000.0, track_report->timestamp());
   std::string track_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameTrackId);
   EXPECT_EQ(kLocalTrackId, track_id);
@@ -1783,7 +1764,7 @@ TEST_P(StatsCollectorTrackTest, LocalAndRemoteTracksWithSameSsrc) {
   track_report =
       FindNthReportByType(reports, StatsReport::kStatsReportTypeSsrc, 1);
   ASSERT_TRUE(track_report);
-  EXPECT_EQ(stats->GetTimeNow(), track_report->timestamp());
+  EXPECT_EQ(clock_.TimeInMilliseconds() / 1000.0, track_report->timestamp());
   track_id =
       ExtractSsrcStatsValue(reports, StatsReport::kStatsValueNameTrackId);
   EXPECT_EQ(kRemoteTrackId, track_id);
