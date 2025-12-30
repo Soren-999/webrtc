@@ -132,8 +132,7 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
   bool is_ce = msg.HasPacketWithEcnCe();
   bool is_loss = HasLostPackets(msg);
   bool is_virtual_ce = false;
-  if (delay_based_congestion_control_.ShouldReduceReferenceWindow()) {
-    // L4S does not seem to be enabled and queue has grown.
+  if (delay_based_congestion_control_.IsQueueDelayDetected()) {
     is_virtual_ce = true;
   }
 
@@ -282,7 +281,7 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
     allow_ref_window_i_update_ = true;
   }
 
-  RTC_LOG_IF(LS_VERBOSE, previous_ref_window != ref_window_)
+  RTC_LOG_IF(LS_INFO, previous_ref_window != ref_window_)
       << "ScreamV2: "
       << ", ref_window = " << ref_window_ << " ref_window_i_=" << ref_window_i_
       << ", change=" << ref_window_.bytes() - previous_ref_window.bytes()
