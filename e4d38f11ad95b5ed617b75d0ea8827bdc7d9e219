@@ -79,6 +79,24 @@
       "parentUuid": "5799d729_79aa82a4",
       "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b68774_d8410a96",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-01T16:10:21Z",
+      "side": 1,
+      "message": "Ah, the part that reads \"The reason is because of BlockingCall works\" is confusing. \n\nThat sentence is not referring to blocking calls in this function but potentially elsewhere where we might be using `BlockingCall` between network and worker, but is a concern for the PostTask() call.\n\nThe concern for those places is that when network and worker are the same, the posted task to clear the cache, could happen after those operations and not interleaved with other operations for the worker thread.\n\nI\u0027m not sure this is actually causing problems, but I noticed this too when I saw that we were leaving the `rtp_transport_` pointer pointing to the transport that could not be connected.",
+      "parentUuid": "14bfcbc6_f76ab339",
+      "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
