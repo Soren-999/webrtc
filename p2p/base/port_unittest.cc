@@ -23,6 +23,7 @@
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "api/async_dns_resolver.h"
 #include "api/candidate.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
@@ -1014,6 +1015,74 @@ void PortTest::TestConnectivity(absl::string_view name1,
               IsRtcOk());
 }
 
+class FakePacketSocketFactory : public PacketSocketFactory {
+ public:
+  FakePacketSocketFactory() = default;
+  ~FakePacketSocketFactory() override = default;
+
+  std::unique_ptr<AsyncPacketSocket> CreateUdpSocket(
+      const Environment& env,
+      const SocketAddress& address,
+      uint16_t min_port,
+      uint16_t max_port) override {
+    EXPECT_THAT(next_udp_socket_, NotNull());
+    return std::move(next_udp_socket_);
+  }
+
+  std::unique_ptr<AsyncPacketSocket> CreateClientUdpSocket(
+      const Environment& env,
+      const SocketAddress& local_address,
+      const SocketAddress& remote_address,
+      uint16_t min_port,
+      uint16_t max_port,
+      const PacketSocketTcpOptions& options) override {
+    EXPECT_THAT(next_udp_socket_, NotNull());
+    return std::move(next_udp_socket_);
+  }
+
+  std::unique_ptr<AsyncListenSocket> CreateServerTcpSocket(
+      const Environment& env,
+      const SocketAddress& local_address,
+      uint16_t min_port,
+      uint16_t max_port,
+      int opts) override {
+    EXPECT_THAT(next_server_tcp_socket_, NotNull());
+    return std::move(next_server_tcp_socket_);
+  }
+
+  std::unique_ptr<AsyncPacketSocket> CreateClientTcpSocket(
+      const Environment& env,
+      const SocketAddress& local_address,
+      const SocketAddress& remote_address,
+      const PacketSocketTcpOptions& opts) override {
+    EXPECT_TRUE(next_client_tcp_socket_.has_value());
+    auto result = std::move(*next_client_tcp_socket_);
+    next_client_tcp_socket_.reset();
+    return result;
+  }
+
+  void set_next_udp_socket(std::unique_ptr<AsyncPacketSocket> next_udp_socket) {
+    next_udp_socket_ = std::move(next_udp_socket);
+  }
+  void set_next_server_tcp_socket(
+      std::unique_ptr<AsyncListenSocket> next_server_tcp_socket) {
+    next_server_tcp_socket_ = std::move(next_server_tcp_socket);
+  }
+  void set_next_client_tcp_socket(
+      std::unique_ptr<AsyncPacketSocket> next_client_tcp_socket) {
+    next_client_tcp_socket_ = std::move(next_client_tcp_socket);
+  }
+  std::unique_ptr<webrtc::AsyncDnsResolverInterface> CreateAsyncDnsResolver()
+      override {
+    return nullptr;
+  }
+
+ private:
+  std::unique_ptr<AsyncPacketSocket> next_udp_socket_;
+  std::unique_ptr<AsyncListenSocket> next_server_tcp_socket_;
+  std::optional<std::unique_ptr<AsyncPacketSocket>> next_client_tcp_socket_;
+};
+
 class FakeAsyncPacketSocket : public AsyncPacketSocket {
  public:
   // Returns current local address. Address may be set to NULL if the
@@ -1599,35 +1668,36 @@ TEST_F(PortTest, TestTcpNoDelay) {
 }
 
 TEST_F(PortTest, TestDelayedBindingUdp) {
-  FakeAsyncPacketSocket* socket = new FakeAsyncPacketSocket();
+  auto socket = std::make_unique<FakeAsyncPacketSocket>();
+  FakeAsyncPacketSocket* socket_ptr = socket.get();
   MockPacketSocketFactory socket_factory;
 
-  EXPECT_CALL(socket_factory, CreateUdpSocket)
-      .WillOnce(Return(absl::WrapUnique(socket)));
+  socket_factory.set_next_udp_socket(std::move(socket));
   auto port = CreateUdpPort(kLocalAddr1, &socket_factory);
 
-  socket->set_state(AsyncPacketSocket::STATE_BINDING);
+  socket_ptr->set_state(AsyncPacketSocket::STATE_BINDING);
   port->PrepareAddress();
 
   EXPECT_EQ(0U, port->Candidates().size());
-  socket->NotifyAddressReady(socket, kLocalAddr2);
+  socket_ptr->NotifyAddressReady(socket_ptr, kLocalAddr2);
 
   EXPECT_EQ(1U, port->Candidates().size());
 }
 
 TEST_F(PortTest, TestDisableInterfaceOfTcpPort) {
-  FakeAsyncListenSocket* lsocket = new FakeAsyncListenSocket();
-  FakeAsyncListenSocket* rsocket = new FakeAsyncListenSocket();
+  auto lsocket = std::make_unique<FakeAsyncListenSocket>();
+  auto rsocket = std::make_unique<FakeAsyncListenSocket>();
+  FakeAsyncListenSocket* lsocket_ptr = lsocket.get();
+  FakeAsyncListenSocket* rsocket_ptr = rsocket.get();
   MockPacketSocketFactory socket_factory;
-  EXPECT_CALL(socket_factory, CreateServerTcpSocket)
-      .WillOnce(Return(absl::WrapUnique(lsocket)))
-      .WillOnce(Return(absl::WrapUnique(rsocket)));
+  socket_factory.set_next_server_tcp_socket(std::move(lsocket));
+  socket_factory.set_next_server_tcp_socket(std::move(rsocket));
 
   auto lport = CreateTcpPort(kLocalAddr1, &socket_factory);
   auto rport = CreateTcpPort(kLocalAddr2, &socket_factory);
 
-  lsocket->Bind(kLocalAddr1);
-  rsocket->Bind(kLocalAddr2);
+  lsocket_ptr->Bind(kLocalAddr1);
+  rsocket_ptr->Bind(kLocalAddr2);
 
   lport->SetIceRole(ICEROLE_CONTROLLING);
   lport->SetIceTiebreaker(kTiebreaker1);
@@ -1639,22 +1709,22 @@ TEST_F(PortTest, TestDisableInterfaceOfTcpPort) {
   ASSERT_FALSE(rport->Candidates().empty());
 
   // A client socket.
-  FakeAsyncPacketSocket* socket = new FakeAsyncPacketSocket();
-  socket->local_address_ = kLocalAddr1;
-  socket->remote_address_ = kLocalAddr2;
-  EXPECT_CALL(socket_factory, CreateClientTcpSocket)
-      .WillOnce(Return(absl::WrapUnique(socket)));
+  auto socket = std::make_unique<FakeAsyncPacketSocket>();
+  FakeAsyncPacketSocket* socket_ptr = socket.get();
+  socket_ptr->local_address_ = kLocalAddr1;
+  socket_ptr->remote_address_ = kLocalAddr2;
+  socket_factory.set_next_client_tcp_socket(std::move(socket));
   Connection* lconn =
       lport->CreateConnection(rport->Candidates()[0], Port::ORIGIN_MESSAGE);
   ASSERT_NE(lconn, nullptr);
-  socket->NotifyConnect(socket);
+  socket_ptr->NotifyConnect(socket_ptr);
   lconn->Ping();
 
   // Now disconnect the client socket...
-  socket->NotifyClosedForTest(1);
+  socket_ptr->NotifyClosedForTest(1);
 
   // And prevent new sockets from being created.
-  EXPECT_CALL(socket_factory, CreateClientTcpSocket).WillOnce(Return(nullptr));
+  socket_factory.set_next_client_tcp_socket(nullptr);
 
   // Test that Ping() does not cause SEGV.
   lconn->Ping();
@@ -1668,26 +1738,25 @@ void PortTest::TestCrossFamilyPorts(int type) {
       SocketAddress("2001:db8::1", 0), SocketAddress("2001:db8::2", 0)};
   for (int i = 0; i < 4; i++) {
     if (type == SOCK_DGRAM) {
-      FakeAsyncPacketSocket* socket = new FakeAsyncPacketSocket();
-      EXPECT_CALL(factory, CreateUdpSocket)
-          .WillOnce(Return(absl::WrapUnique(socket)));
+      auto socket = std::make_unique<FakeAsyncPacketSocket>();
+      FakeAsyncPacketSocket* socket_ptr = socket.get();
+      factory.set_next_udp_socket(std::move(socket));
       ports[i] = CreateUdpPort(addresses[i], &factory);
-      socket->set_state(AsyncPacketSocket::STATE_BINDING);
-      socket->NotifyAddressReady(socket, addresses[i]);
+      socket_ptr->set_state(AsyncPacketSocket::STATE_BINDING);
+      socket_ptr->NotifyAddressReady(socket_ptr, addresses[i]);
     } else if (type == SOCK_STREAM) {
-      FakeAsyncListenSocket* socket = new FakeAsyncListenSocket();
-      EXPECT_CALL(factory, CreateServerTcpSocket)
-          .WillOnce(Return(absl::WrapUnique(socket)));
+      auto socket = std::make_unique<FakeAsyncListenSocket>();
+      FakeAsyncListenSocket* socket_ptr = socket.get();
+      factory.set_next_server_tcp_socket(std::move(socket));
       ports[i] = CreateTcpPort(addresses[i], &factory);
-      socket->Bind(addresses[i]);
+      socket_ptr->Bind(addresses[i]);
     }
     ports[i]->PrepareAddress();
   }
 
   // IPv4 Port, connects to IPv6 candidate and then to IPv4 candidate.
   if (type == SOCK_STREAM) {
-    EXPECT_CALL(factory, CreateClientTcpSocket)
-        .WillOnce(Return(std::make_unique<FakeAsyncPacketSocket>()));
+    factory.set_next_client_tcp_socket(std::make_unique<FakeAsyncPacketSocket>());
   }
   Connection* c = ports[0]->CreateConnection(GetCandidate(ports[2].get()),
                                              Port::ORIGIN_MESSAGE);
@@ -1700,8 +1769,7 @@ void PortTest::TestCrossFamilyPorts(int type) {
 
   // IPv6 Port, connects to IPv4 candidate and to IPv6 candidate.
   if (type == SOCK_STREAM) {
-    EXPECT_CALL(factory, CreateClientTcpSocket)
-        .WillOnce(Return(std::make_unique<FakeAsyncPacketSocket>()));
+    factory.set_next_client_tcp_socket(std::make_unique<FakeAsyncPacketSocket>());
   }
   c = ports[2]->CreateConnection(GetCandidate(ports[0].get()),
                                  Port::ORIGIN_MESSAGE);
@@ -1739,12 +1807,12 @@ TEST_F(PortTest, TestUdpSingleAddressV6CrossTypePorts) {
       SocketAddress("2001:db8::1", 0), SocketAddress("fe80::1", 0),
       SocketAddress("fe80::2", 0), SocketAddress("::1", 0)};
   for (int i = 0; i < 4; i++) {
-    FakeAsyncPacketSocket* socket = new FakeAsyncPacketSocket();
-    EXPECT_CALL(factory, CreateUdpSocket)
-        .WillOnce(Return(absl::WrapUnique(socket)));
+    auto socket = std::make_unique<FakeAsyncPacketSocket>();
+    FakeAsyncPacketSocket* socket_ptr = socket.get();
+    factory.set_next_udp_socket(std::move(socket));
     ports[i] = CreateUdpPort(addresses[i], &factory);
-    socket->set_state(AsyncPacketSocket::STATE_BINDING);
-    socket->NotifyAddressReady(socket, addresses[i]);
+    socket_ptr->set_state(AsyncPacketSocket::STATE_BINDING);
+    socket_ptr->NotifyAddressReady(socket_ptr, addresses[i]);
     ports[i]->PrepareAddress();
   }
 
@@ -1771,14 +1839,14 @@ TEST_F(PortTest, TestUdpMultipleAddressesV6CrossTypePorts) {
       SocketAddress("fe80::1", 0), SocketAddress("fe80::2", 0),
       SocketAddress("::1", 0)};
   for (int i = 0; i < 5; i++) {
-    FakeAsyncPacketSocket* socket = new FakeAsyncPacketSocket();
-    EXPECT_CALL(factory, CreateUdpSocket)
-        .WillOnce(Return(absl::WrapUnique(socket)));
+    auto socket = std::make_unique<FakeAsyncPacketSocket>();
+    FakeAsyncPacketSocket* socket_ptr = socket.get();
+    factory.set_next_udp_socket(std::move(socket));
     ports[i] =
         CreateUdpPortMultipleAddrs(addresses[i], kLinkLocalIPv6Addr, &factory);
     ports[i]->SetIceTiebreaker(kTiebreakerDefault);
-    socket->set_state(AsyncPacketSocket::STATE_BINDING);
-    socket->NotifyAddressReady(socket, addresses[i]);
+    socket_ptr->set_state(AsyncPacketSocket::STATE_BINDING);
+    socket_ptr->NotifyAddressReady(socket_ptr, addresses[i]);
     ports[i]->PrepareAddress();
   }
 
@@ -2851,9 +2919,12 @@ TEST_F(PortTest, TestConnectionPriority) {
   lport->AddCandidateAddress(SocketAddress("192.168.1.4", 1234));
   rport->set_component(23);
   rport->AddCandidateAddress(SocketAddress("10.1.1.100", 1234));
+  rport->set_type_preference(ICE_TYPE_PREFERENCE_RELAY_DTLS);
+  rport->AddCandidateAddress(SocketAddress("10.1.1.100", 1234));
 
   EXPECT_EQ(0x7E001E85U, lport->Candidates()[0].priority());
   EXPECT_EQ(0x2001EE9U, rport->Candidates()[0].priority());
+  EXPECT_EQ(0x3001EE9U, rport->Candidates()[1].priority());
 
   // RFC 5245
   // pair priority = 2^32*MIN(G,D) + 2*MAX(G,D) + (G>D?1:0)
@@ -2866,6 +2937,9 @@ TEST_F(PortTest, TestConnectionPriority) {
 #else
   EXPECT_EQ(0x2001EE9FC003D0BLLU, lconn->priority());
 #endif
+
+  lconn = lport->CreateConnection(rport->Candidates()[1], Port::ORIGIN_MESSAGE);
+  EXPECT_EQ(uint64_t{0x3001EE9FC003D0B}, lconn->priority());
 
   lport->SetIceRole(ICEROLE_CONTROLLED);
   rport->SetIceRole(ICEROLE_CONTROLLING);
