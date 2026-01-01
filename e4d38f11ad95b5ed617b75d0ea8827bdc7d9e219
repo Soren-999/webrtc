@@ -97,6 +97,24 @@
       "parentUuid": "14bfcbc6_f76ab339",
       "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7d9ff0_05b4440d",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-01T21:12:56Z",
+      "side": 1,
+      "message": "Thanks, the change seems to be correct.\nSuggested fix to the grammar:\n\nThe reason is that other parts of the code  may execute a BlockingCall that touches `rtp_header_extensions`before a lambda passed in a PostTask gets executed, which, for the case where the threads are the same, will be executed before the lambda in the PostTask, which may lead to unexpected behavior.",
+      "parentUuid": "a8b68774_d8410a96",
+      "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
