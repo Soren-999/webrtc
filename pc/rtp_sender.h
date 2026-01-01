@@ -261,6 +261,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   const Environment env_;
   TaskQueueBase* const signaling_thread_;
   Thread* const worker_thread_;
+  scoped_refptr<PendingTaskSafetyFlag> worker_safety_;
   uint32_t ssrc_ RTC_GUARDED_BY(signaling_thread_) = 0;
   bool stopped_ RTC_GUARDED_BY(signaling_thread_) = false;
   int attachment_id_ = 0;

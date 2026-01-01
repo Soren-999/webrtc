@@ -137,13 +137,13 @@ class SignalingThreadCallback {
     if (!signaling_thread_->IsCurrent()) {
       signaling_thread_->PostTask(
           [callback = std::move(callback_), error]() mutable {
-            InvokeSetParametersCallback(callback, error);
+            std::move(callback)(error);
           });
       callback_ = nullptr;
       return;
     }
 
-    InvokeSetParametersCallback(callback_, error);
+    std::move(callback_)(error);
     callback_ = nullptr;
   }
 
@@ -178,6 +178,9 @@ RtpSenderBase::RtpSenderBase(const Environment& env,
     : env_(env),
       signaling_thread_(Thread::Current()),
       worker_thread_(worker_thread),
+      worker_safety_(PendingTaskSafetyFlag::CreateAttachedToTaskQueue(
+          media_channel ? true : false,
+          worker_thread_)),
       id_(id),
       media_channel_(media_channel),
       set_streams_observer_(set_streams_observer) {
@@ -230,6 +233,7 @@ void RtpSenderBase::SetMediaChannel(MediaSendChannelInterface* media_channel) {
   // operation, needs to be done via any of the paths that end up with a call
   // to ClearSend_w(), such as DetachTrackAndGetStopTask().
   media_channel_ = media_channel;
+  media_channel_ ? worker_safety_->SetAlive() : worker_safety_->SetNotAlive();
 }
 
 RtpParameters RtpSenderBase::GetParametersInternal() const {
@@ -288,7 +292,7 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
         "Attempted to set an unimplemented parameter of RtpParameters.");
     RTC_LOG(LS_ERROR) << error.message() << " (" << ToString(error.type())
                       << ")";
-    InvokeSetParametersCallback(callback, error);
+    std::move(callback)(error);
     return;
   }
 
@@ -299,7 +303,7 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     if (result.ok()) {
       init_parameters_ = parameters;
     }
-    InvokeSetParametersCallback(callback, result);
+    std::move(callback)(result);
     return;
   }
 
@@ -307,8 +311,7 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
                parameters = std::move(parameters), ssrc = ssrc_]() mutable {
     RTC_DCHECK_RUN_ON(worker_thread_);
     if (!media_channel_) {
-      InvokeSetParametersCallback(callback,
-                                  RTCError(RTCErrorType::INVALID_STATE));
+      std::move(callback)(RTCError(RTCErrorType::INVALID_STATE));
       return;
     }
     RtpParameters old_parameters = media_channel_->GetRtpSendParameters(ssrc);
@@ -322,21 +325,22 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     RTCError result = CheckRtpParametersInvalidModificationAndValues(
         old_parameters, rtp_parameters, env_.field_trials());
     if (!result.ok()) {
-      InvokeSetParametersCallback(callback, result);
+      std::move(callback)(result);
       return;
     }
 
     result = CheckCodecParameters(rtp_parameters);
     if (!result.ok()) {
-      InvokeSetParametersCallback(callback, result);
+      std::move(callback)(result);
       return;
     }
 
     media_channel_->SetRtpSendParameters(ssrc, rtp_parameters,
                                          std::move(callback));
   };
-  blocking ? worker_thread_->BlockingCall(task)
-           : worker_thread_->PostTask(std::move(task));
+  blocking
+      ? worker_thread_->BlockingCall(task)
+      : worker_thread_->PostTask(SafeTask(worker_safety_, std::move(task)));
 }
 
 RTCError RtpSenderBase::SetParametersInternalWithAllLayers(
@@ -439,7 +443,7 @@ void RtpSenderBase::SetParametersAsync(const RtpParameters& parameters,
   TRACE_EVENT0("webrtc", "RtpSenderBase::SetParametersAsync");
   RTCError result = CheckSetParameters(parameters);
   if (!result.ok()) {
-    InvokeSetParametersCallback(callback, result);
+    std::move(callback)(result);
     return;
   }
 
@@ -450,7 +454,7 @@ void RtpSenderBase::SetParametersAsync(const RtpParameters& parameters,
           [this, callback = std::move(callback)](RTCError error) mutable {
             RTC_DCHECK_RUN_ON(signaling_thread_);
             last_transaction_id_.reset();
-            InvokeSetParametersCallback(callback, error);
+            std::move(callback)(error);
           }),
       false);
 }
@@ -974,13 +978,12 @@ RTCError VideoRtpSender::GenerateKeyFrame(
                            "Attempted to specify a rid not configured.");
     }
   }
-  // Here we should be using `SafeTask`.
-  worker_thread_->PostTask([this, rids, ssrc = ssrc_] {
+  worker_thread_->PostTask(SafeTask(worker_safety_, [this, rids, ssrc = ssrc_] {
     RTC_DCHECK_RUN_ON(worker_thread_);
     if (video_media_channel()) {
       video_media_channel()->GenerateSendKeyFrame(ssrc, rids);
     }
-  });
+  }));
 
   return RTCError::OK();
 }
