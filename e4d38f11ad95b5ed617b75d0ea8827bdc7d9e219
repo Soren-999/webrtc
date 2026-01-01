@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb64e7cf_e6691d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-01T14:04:38Z",
+      "side": 1,
+      "message": "New code seems easier to read, but I\u0027m not sure what this does to the question of header extensions.\n\nHeader extensions are declared in SDP per media section, but the header extensions on a transport are the union of all header extensions for all media sections on the transport (but are required to be non-conflicting).\n\nIf it matters at all, it will matter for the case of moving a media section from one transport to another, which is something that theory and specs say can happen, but is practically never done in practice (I think).",
+      "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5799d729_79aa82a4",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-01T14:04:38Z",
+      "side": 1,
+      "message": "I can\u0027t parse the grammar of this sentence, I think I know what is intended (\"if this had been a BlockingCall, it would have been executed immediately\") - but it wasn\u0027t a blocking call before, so what is now happening is that we execute the clearing of header extensions before we reconnect the transport when the threads are the same, while in the previous version, we\u0027d always execute the clearing after reconnecting the transport.\n\nIn the case of two threads, we don\u0027t know if it is cleared before or after reconnecting the transports, which sounds a bit iffy if the order matters at all.",
+      "fixSuggestions": [
+        {
+          "fixId": "696cc11a_08fcd272",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/channel.cc",
+              "range": {
+                "startLine": 268,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "    // If the network and worker threads are the same, we clear the extensions\n    // synchronously.\n"
+            },
+            {
+              "path": "pc/channel.cc",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "      // If the threads are different, we post a task to the worker thread.\n      // Since header extension updates in SetLocalContent_w and\n      // SetRemoteContent_w are also done on the worker thread, any subsequent\n      // updates to `rtp_header_extensions_` will be properly ordered with\n      // respect to this clearing.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
