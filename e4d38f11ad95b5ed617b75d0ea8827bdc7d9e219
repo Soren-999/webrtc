@@ -61,6 +61,24 @@
       ],
       "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bfcbc6_f76ab339",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-01T15:42:36Z",
+      "side": 1,
+      "message": "Just to clarify the difference in behavior:\n\n```\nThread* t1 \u003d Thread::Current();\nThread* t2 \u003d ... either current or something else.\n\n// Queue up a call to Foo();\nt2-\u003ePostTask([](){Foo();});\nif (t1 \u003d\u003d t2) {\n  // Here, Bar() will run *before* Foo();\n  t2-\u003eBlockingCall([](){ Bar(); });\n} else {\n  // Here, Bar() will run *after* Foo();\n  t2-\u003eBlockingCall([](){ Bar(); });\n}\n```\n\nThe AI generated suggestion doesn\u0027t explain that. The important thing is that clearing the cached extensions, is related to the transport that is being disconnected from (the old transport), so doing it immediately is more correct and even necessary if the threads are the same. We want to avoid clearing the cached extension if they were cached for the new transport.",
+      "parentUuid": "5799d729_79aa82a4",
+      "revId": "e4d38f11ad95b5ed617b75d0ea8827bdc7d9e219",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
