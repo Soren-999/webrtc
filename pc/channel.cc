@@ -217,15 +217,17 @@ std::string BaseChannel::ToString() const {
       MediaTypeToString(media_send_channel_->media_type()).c_str());
 }
 
-bool BaseChannel::ConnectToRtpTransport_n() {
-  RTC_DCHECK(rtp_transport_);
+bool BaseChannel::ConnectToRtpTransport_n(RtpTransportInternal* rtp_transport) {
+  RTC_DCHECK(!rtp_transport_);
+  RTC_DCHECK(rtp_transport);
   RTC_DCHECK(media_send_channel());
 
   // We don't need to call OnDemuxerCriteriaUpdatePending/Complete because
   // there's no previous criteria to worry about.
-  if (!rtp_transport_->RegisterRtpDemuxerSink(demuxer_criteria_, this)) {
+  if (!rtp_transport->RegisterRtpDemuxerSink(demuxer_criteria_, this)) {
     return false;
   }
+  rtp_transport_ = rtp_transport;
   rtp_transport_->SubscribeReadyToSend(
       this, [this](bool ready) { OnTransportReadyToSend(ready); });
   rtp_transport_->SubscribeNetworkRouteChanged(
@@ -263,33 +265,45 @@ bool BaseChannel::SetRtpTransport(RtpTransportInternal* rtp_transport) {
   if (rtp_transport_) {
     DisconnectFromRtpTransport_n();
     // Clear the cached header extensions on the worker.
-    worker_thread_->PostTask(SafeTask(alive_, [this] {
+    // If the network and network threads are configured to map to the same
+    // thread, we'll do this synchronously. The reason is because of
+    // BlockingCall works, which is to execute immediately, ignoring any posted
+    // tasks that might be scheduled. If an operation such as SetLocalContent_w
+    // is in progress, then that operation might set the cache before a posted
+    // task runs (hence we might end up clearing the wrong cache).
+    if (worker_thread_ == network_thread_) {
       RTC_DCHECK_RUN_ON(worker_thread());
       rtp_header_extensions_.clear();
-    }));
+    } else {
+      worker_thread_->PostTask(SafeTask(alive_, [this] {
+        RTC_DCHECK_RUN_ON(worker_thread());
+        rtp_header_extensions_.clear();
+      }));
+    }
   }
 
-  rtp_transport_ = rtp_transport;
-  if (rtp_transport_) {
-    if (!ConnectToRtpTransport_n()) {
-      return false;
-    }
+  if (!rtp_transport) {
+    return true;  // We're done.
+  }
 
-    RTC_DCHECK(!media_send_channel()->HasNetworkInterface());
-    media_send_channel()->SetInterface(this);
-    media_receive_channel()->SetInterface(this);
+  if (!ConnectToRtpTransport_n(rtp_transport)) {
+    return false;
+  }
 
-    media_send_channel()->OnReadyToSend(rtp_transport_->IsReadyToSend());
-    UpdateWritableState_n();
+  RTC_DCHECK(!media_send_channel()->HasNetworkInterface());
+  media_send_channel()->SetInterface(this);
+  media_receive_channel()->SetInterface(this);
 
-    // Set the cached socket options.
-    for (const auto& pair : socket_options_) {
-      rtp_transport_->SetRtpOption(pair.first, pair.second);
-    }
-    if (!rtp_transport_->rtcp_mux_enabled()) {
-      for (const auto& pair : rtcp_socket_options_) {
-        rtp_transport_->SetRtcpOption(pair.first, pair.second);
-      }
+  media_send_channel()->OnReadyToSend(rtp_transport_->IsReadyToSend());
+  UpdateWritableState_n();
+
+  // Set the cached socket options.
+  for (const auto& pair : socket_options_) {
+    rtp_transport_->SetRtpOption(pair.first, pair.second);
+  }
+  if (!rtp_transport_->rtcp_mux_enabled()) {
+    for (const auto& pair : rtcp_socket_options_) {
+      rtp_transport_->SetRtcpOption(pair.first, pair.second);
     }
   }
 
