@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65b99fa_c6980916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-01T11:20:26Z",
+      "side": 1,
+      "message": "sureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/sureshkhurdiya/ProjectWork/Codes/webrtc_new/src$ git cl presubmit\nRunning presubmit commit checks on branch main ...\n** Presubmit Messages: 1 **\n\nYou seem to be changing native API header files. Please make sure that you:\n  1. Make compatible changes that don\u0027t break existing clients. Usually\n     this is done by keeping the existing method signatures unchanged.\n  2. Mark the old stuff as deprecated (use the [[deprecated]] attribute or\n     the ABSL_DEPRECATE_AND_INLINE macro).\n  3. Create a timeline and plan for when the deprecated stuff will be\n     removed. (The amount of time we give users to change their code\n     should be informed by how much work it is for them. If they just\n     need to replace one name with another or something equally\n     simple, 1-2 weeks might be good; if they need to do serious work,\n     up to 3 months may be called for.)\n  4. Update/inform existing downstream code owners to stop using the\n     deprecated stuff. (Send announcements to\n     discuss-webrtc@googlegroups.com and webrtc-users@google.com.)\n  5. Remove the deprecated stuff, once the agreed-upon amount of time\n     has passed.\nRelated files:\n\n  api/BUILD.gn\n  rtc_base/openssl_adapter.h\n  rtc_base/ssl_adapter.h\n  rtc_base/async_udp_socket.h\n  api/test/mock_packet_socket_factory.h\n  api/packet_socket_factory.h\n  rtc_base/net_helper.h\n\nPresubmit checks took 4.5s to calculate.\npresubmit checks passed.\n\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/sureshkhurdiya/ProjectWork/Codes/webrtc_new/src$",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
