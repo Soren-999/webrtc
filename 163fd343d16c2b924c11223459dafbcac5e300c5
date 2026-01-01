@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c24669c_ac8d28e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-01T21:23:45Z",
+      "side": 1,
+      "message": "Seems to adhere to the paradigm of \"use a real object if there\u0027s not a good reason to mock it\". Go for it; nits only.",
+      "revId": "163fd343d16c2b924c11223459dafbcac5e300c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2073b7_8aeee977",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-01T21:23:45Z",
+      "side": 1,
+      "message": "Add a comment that this is an offset of 50 years?",
+      "fixSuggestions": [
+        {
+          "fixId": "10f1152d_e2c11ca7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/legacy_stats_collector_unittest.cc",
+              "range": {
+                "startLine": 752,
+                "startChar": 0,
+                "endLine": 753,
+                "endChar": 0
+              },
+              "replacement": "                              TimeDelta::Seconds(int64_t{365} * 50 * 86400)};  // 50 years offset.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "163fd343d16c2b924c11223459dafbcac5e300c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c53512_98fc3d27",
+        "filename": "pc/test/fake_peer_connection_for_stats.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-01T21:23:45Z",
+      "side": 1,
+      "message": "```suggestion\n    // If we had multiple bundle groups we would need more logic, but for tests\n```",
+      "revId": "163fd343d16c2b924c11223459dafbcac5e300c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
