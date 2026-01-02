@@ -279,12 +279,14 @@ VideoReceiveStream2::VideoReceiveStream2(
   RTC_DCHECK(!config_.decoders.empty());
   RTC_CHECK(config_.decoder_factory);
   std::set<int> decoder_payload_types;
-  for (const Decoder& decoder : config_.decoders) {
-    RTC_CHECK(decoder_payload_types.find(decoder.payload_type) ==
-              decoder_payload_types.end())
-        << "Duplicate payload type (" << decoder.payload_type
-        << ") for different decoders.";
-    decoder_payload_types.insert(decoder.payload_type);
+  if (!env_.field_trials().IsEnabled("WebRTC-PayloadTypesInTransport")) {
+    for (const Decoder& decoder : config_.decoders) {
+      RTC_CHECK(decoder_payload_types.find(decoder.payload_type) ==
+                decoder_payload_types.end())
+          << "Duplicate payload type (" << decoder.payload_type
+          << ") for different decoders.";
+      decoder_payload_types.insert(decoder.payload_type);
+    }
   }
 
   timing_->set_render_delay(TimeDelta::Millis(config_.render_delay_ms));

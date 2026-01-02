@@ -60,6 +60,7 @@
 #include "pc/test/fake_rtc_certificate_generator.h"
 #include "pc/test/mock_peer_connection_observers.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/string_encode.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
@@ -1008,6 +1009,7 @@ TEST_P(PeerConnectionSignalingTest, ReceiveFlexFec) {
   ASSERT_NE(answer->description()->contents()[0].media_description(), nullptr);
   auto codecs =
       answer->description()->contents()[0].media_description()->codecs();
+  RTC_LOG(LS_ERROR) << "DEBUG: Answer is " << *answer;
   ASSERT_EQ(codecs.size(), 2u);
   EXPECT_EQ(codecs[1].name, "flexfec-03");
 

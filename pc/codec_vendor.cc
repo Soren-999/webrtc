@@ -125,13 +125,12 @@ const RTCErrorOr<std::vector<const Codec*>> GetAssociatedCodecsForRed(
   std::string fmtp;
   std::vector<const Codec*> codecs;
   if (!red_codec.GetParam(kCodecParamNotInNameValueFormat, &fmtp)) {
-    // Don't log for video/RED where this is normal.
-    if (red_codec.type == Codec::Type::kAudio) {
-      RTC_LOG(LS_WARNING)
-          << "RED codec " << red_codec
-          << " is missing an associated payload type parameter.";
-      // There are also tests that assume this behavior for audio, so don't
-      // return an error here either.
+    // Don't log for video/RED where this is normal, or for ID kIdNotSet where
+    // it isn't allocated yet
+    if (red_codec.type == Codec::Type::kAudio &&
+        red_codec.id != Codec::kIdNotSet) {
+      RTC_LOG(LS_WARNING) << "RED codec " << red_codec.id
+                          << " is missing an associated payload type.";
     }
     return codecs;  // empty list
   }
@@ -680,6 +679,8 @@ RTCErrorOr<std::vector<Codec>> CodecVendor::GetNegotiatedCodecsForOffer(
         used_pltypes.FindAndSetIdUsed(&codec);
       }
       // Add other supported codecs.
+      RTC_LOG(LS_ERROR) << "DEBUG: Supported codecs for offer "
+                        << supported_codecs;
       for (const Codec& codec : supported_codecs) {
         std::optional<Codec> found_codec =
             FindMatchingCodec(supported_codecs, codecs, codec);
