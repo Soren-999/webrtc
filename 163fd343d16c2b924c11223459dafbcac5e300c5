@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8248aa9_390914db",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-02T00:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce2073b7_8aeee977",
+      "revId": "163fd343d16c2b924c11223459dafbcac5e300c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94c53512_98fc3d27",
