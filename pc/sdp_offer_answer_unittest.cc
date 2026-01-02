@@ -205,8 +205,8 @@ TEST_F(SdpOfferAnswerTest, BundleRejectsCodecCollisionsAudioVideo) {
   ASSERT_NE(desc, nullptr);
   RTCError error;
   pc->SetRemoteDescription(std::move(desc), &error);
-  // There is no error yet but the metrics counter will increase.
-  EXPECT_TRUE(error.ok());
+  EXPECT_FALSE(error.ok());
+  EXPECT_THAT(error.type(), Eq(RTCErrorType::INVALID_PARAMETER));
 
   EXPECT_METRIC_EQ(
       1, metrics::NumEvents("WebRTC.PeerConnection.ValidBundledPayloadTypes",
@@ -260,7 +260,8 @@ TEST_F(SdpOfferAnswerTest, BundleRejectsCodecCollisionsVideoFmtp) {
   ASSERT_NE(desc, nullptr);
   RTCError error;
   pc->SetRemoteDescription(std::move(desc), &error);
-  EXPECT_TRUE(error.ok());
+  EXPECT_FALSE(error.ok());
+  EXPECT_THAT(error.type(), Eq(RTCErrorType::INVALID_PARAMETER));
   EXPECT_METRIC_EQ(
       1, metrics::NumEvents("WebRTC.PeerConnection.ValidBundledPayloadTypes",
                             false));
