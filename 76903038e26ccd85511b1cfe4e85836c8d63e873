@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bf1b76_6f6579e2",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1823,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-02T12:01:47Z",
+      "side": 1,
+      "message": "Since these stats are for `inbound_audio`, I think this TODO may have been meant for the section below.",
+      "range": {
+        "startLine": 1823,
+        "startChar": 50,
+        "endLine": 1823,
+        "endChar": 56
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a2a4c1e_b53de4c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 1823,
+                "startChar": 0,
+                "endLine": 1824,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 1874,
+                "startChar": 0,
+                "endLine": 1874,
+                "endChar": 0
+              },
+              "replacement": "      // TODO(hta): This lookup should look for the sender, not the track.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "76903038e26ccd85511b1cfe4e85836c8d63e873",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
