@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '1b7b6ca3a4d842c967299cbd4aea6a6fffeaa4c7',
+  'chromium_revision': '5942eb2d639813e59b1fb6413248f114f1c9cf7c',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@c49baa8ae71c067ff97d55964e8396dc4cf4fa2b',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@c08c732b282ce40718b3edaeb24dcf72989ea5b9',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@c7488e319155fb77a36c2743d3d6d7fbd7117952',
+    'https://chromium.googlesource.com/chromium/src/testing@2a7ce421fc8a579abb8f2cc64977cfa78139fc21',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@10c158fdc33aa2dfa37dd466bfd44e422823c966',
+    'https://chromium.googlesource.com/chromium/src/third_party@cf193612b0f2082d59979d6875a40878adae9733',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -339,7 +339,7 @@ deps = {
   'src/third_party/llvm-libc/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@6e2cebb83c900f5c33bfc9645d89a318ebfaf9b2',
   'src/third_party/libunwind/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@68533a8773e460c619ab863cae1ebc3d57301e7e',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@8fe9a9a959dd24a1346ea6fa0ec213d988a14ddf',
 
   'src/third_party/test_fonts/test_fonts': {
       'dep_type': 'gcs',
@@ -488,7 +488,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@c42a03f702c3abafaabf476c9df9595e96640a2b',
+    'https://boringssl.googlesource.com/boringssl.git@9f138d05879fcf61965d1ea9d6c8b2cfc8bc12cb',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@d0b41ca2a38c7b14c4b7853254eb5bf3b4039691',
   'src/third_party/catapult':
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@187240970746d00bbd26b0f5873ed54d2477f9f3',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@4905ef5d27b291fca6a990b11cc54eac446a3519',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@7d937881e7408e1d501725ae3e452c8defc98e64',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'a8194d59e0766406c7e233bb84c2c1c87f8dfdd1',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '350cf26469c642d044e6c2301cb2ad24003d5cfd',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@3823f62c447673925140e5cd1a13dd23e045d776',
+    'https://chromium.googlesource.com/chromium/src/tools@b82ada2ddaaf0f134684e0e39319817b1d9667fd',
 
   'src/third_party/espresso': {
       'packages': [
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': '15DQ_Vtirvv---xgnYF7w-Lqk6ppE7l-mQe9C7H35IAC',
+          'version': '89qhO_y1l_Cy6VnGYYuHGLgzk3XTJEN5u_epJ4gqmugC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
