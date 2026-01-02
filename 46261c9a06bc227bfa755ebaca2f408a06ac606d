@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2fea7b_dbe3cd5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-02T12:54:55Z",
+      "side": 1,
+      "message": "If I understand it right (that it\u0027s constructed and maintained on the signaling thread, and passed on to the worker thread when needed), this looks good.\n\nI\u0027m not sure I understand it right, however.",
+      "revId": "46261c9a06bc227bfa755ebaca2f408a06ac606d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8172fdf2_68d85830",
+        "filename": "pc/track_media_info_map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-02T12:54:55Z",
+      "side": 1,
+      "message": "Aren\u0027t we recommending absl::flat_hash_map at the moment?",
+      "fixSuggestions": [
+        {
+          "fixId": "6732044e_f0f95cea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/track_media_info_map.h",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/track_media_info_map.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"third_party/absl/container/flat_hash_map.h\"\n"
+            },
+            {
+              "path": "pc/track_media_info_map.h",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  absl::flat_hash_map\u003cuint32_t, int\u003e audio_sender_attachment_id_by_ssrc_;\n  absl::flat_hash_map\u003cuint32_t, int\u003e video_sender_attachment_id_by_ssrc_;\n  absl::flat_hash_map\u003cuint32_t, int\u003e audio_receiver_attachment_id_by_ssrc_;\n  absl::flat_hash_map\u003cuint32_t, int\u003e video_receiver_attachment_id_by_ssrc_;\n  absl::flat_hash_map\u003cuint32_t, std::string\u003e audio_receiver_track_id_by_ssrc_;\n  absl::flat_hash_map\u003cuint32_t, std::string\u003e video_receiver_track_id_by_ssrc_;\n"
+            },
+            {
+              "path": "pc/track_media_info_map.h",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "  absl::flat_hash_map\u003cuint32_t, VoiceSenderInfo*\u003e voice_info_by_sender_ssrc_;\n  absl::flat_hash_map\u003cuint32_t, VideoSenderInfo*\u003e video_info_by_sender_ssrc_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "46261c9a06bc227bfa755ebaca2f408a06ac606d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8150b7df_ecca0b60",
+        "filename": "pc/track_media_info_map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-02T12:54:55Z",
+      "side": 1,
+      "message": "Since this CL is about threading, it seems a bit strange to have these structures without RTC_GUARDED_BY. if TrackMediaInfoMap is constructed on one thread and then used on the other, we might want to make it guarded by a sequence checker and do explicit handoff with \"detach\".",
+      "revId": "46261c9a06bc227bfa755ebaca2f408a06ac606d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
