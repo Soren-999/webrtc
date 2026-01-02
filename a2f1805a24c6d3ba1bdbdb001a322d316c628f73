@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "849f1b0b_e881cae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-02T11:34:29Z",
+      "side": 1,
+      "message": "Cleaning up old junk, by Gemini.",
+      "revId": "a2f1805a24c6d3ba1bdbdb001a322d316c628f73",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
