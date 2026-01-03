@@ -2216,6 +2216,8 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
            .media_type = receiver->media_type()});
       stats.receivers.push_back(
           scoped_refptr<RtpReceiverInternal>(receiver->internal()));
+      stats.receiver_encodings.push_back(
+          receiver->internal()->GetReadOnlyEncodings());
     }
     stats.has_receivers = !stats.receivers.empty();
 
@@ -2316,11 +2318,6 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
         continue;
       }
 
-      std::vector<RtpParameters> receiver_parameters;
-      for (const auto& receiver : stats.receivers) {
-        receiver_parameters.push_back(receiver->GetParameters());
-      }
-
       auto transceiver = stats.transceiver;
       std::optional<VoiceMediaInfo> voice_media_info;
       std::optional<VideoMediaInfo> video_media_info;
@@ -2344,8 +2341,7 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w_n() {
 
       stats.track_media_info_map = std::make_unique<TrackMediaInfoMap>(
           std::move(voice_media_info), std::move(video_media_info),
-          std::move(stats.sender_infos), std::move(stats.receiver_infos),
-          std::move(receiver_parameters));
+          stats.sender_infos, stats.receiver_infos, stats.receiver_encodings);
       if (transceiver->media_type() == MediaType::AUDIO) {
         has_audio_receiver |= stats.has_receivers;
       }
