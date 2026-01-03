@@ -15,6 +15,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "api/array_view.h"
 #include "api/media_types.h"
@@ -54,16 +55,15 @@ flat_map<uint32_t, int> GetSenderAttachmentIds(
 
 flat_map<uint32_t, int> GetReceiverAttachmentIds(
     ArrayView<const TrackMediaInfoMap::RtpReceiverSignalInfo> receivers,
-    ArrayView<const RtpParameters> receiver_parameters,
+    ArrayView<const std::vector<RtpEncodingParameters>> receiver_encodings,
     MediaType media_type) {
-  RTC_DCHECK_EQ(receivers.size(), receiver_parameters.size());
+  RTC_DCHECK_EQ(receivers.size(), receiver_encodings.size());
   flat_map<uint32_t, int> result;
   for (size_t i = 0; i < receivers.size(); ++i) {
     if (receivers[i].media_type != media_type) {
       continue;
     }
-    for (const RtpEncodingParameters& encoding :
-         receiver_parameters[i].encodings) {
+    for (const RtpEncodingParameters& encoding : receiver_encodings[i]) {
       if (encoding.ssrc) {
         result[*encoding.ssrc] = receivers[i].attachment_id;
       }
@@ -74,16 +74,15 @@ flat_map<uint32_t, int> GetReceiverAttachmentIds(
 
 flat_map<uint32_t, std::string> GetReceiverTrackIds(
     ArrayView<const TrackMediaInfoMap::RtpReceiverSignalInfo> receivers,
-    ArrayView<const RtpParameters> receiver_parameters,
+    ArrayView<const std::vector<RtpEncodingParameters>> receiver_encodings,
     MediaType media_type) {
-  RTC_DCHECK_EQ(receivers.size(), receiver_parameters.size());
+  RTC_DCHECK_EQ(receivers.size(), receiver_encodings.size());
   flat_map<uint32_t, std::string> result;
   for (size_t i = 0; i < receivers.size(); ++i) {
     if (receivers[i].media_type != media_type) {
       continue;
     }
-    for (const RtpEncodingParameters& encoding :
-         receiver_parameters[i].encodings) {
+    for (const RtpEncodingParameters& encoding : receiver_encodings[i]) {
       if (encoding.ssrc) {
         result[*encoding.ssrc] = receivers[i].track_id;
       }
@@ -133,7 +132,7 @@ TrackMediaInfoMap::TrackMediaInfoMap(
     std::optional<VideoMediaInfo> video_media_info,
     ArrayView<const RtpSenderSignalInfo> senders,
     ArrayView<const RtpReceiverSignalInfo> receivers,
-    ArrayView<const RtpParameters> receiver_parameters)
+    ArrayView<const std::vector<RtpEncodingParameters>> receiver_encodings)
     : voice_media_info_(std::move(voice_media_info)),
       video_media_info_(std::move(video_media_info)),
       audio_sender_attachment_id_by_ssrc_(
@@ -142,21 +141,19 @@ TrackMediaInfoMap::TrackMediaInfoMap(
           GetSenderAttachmentIds(senders, MediaType::VIDEO)),
       audio_receiver_attachment_id_by_ssrc_(
           GetReceiverAttachmentIds(receivers,
-                                   receiver_parameters,
+                                   receiver_encodings,
                                    MediaType::AUDIO)),
       video_receiver_attachment_id_by_ssrc_(
           GetReceiverAttachmentIds(receivers,
-                                   receiver_parameters,
+                                   receiver_encodings,
                                    MediaType::VIDEO)),
-      audio_receiver_track_id_by_ssrc_(GetReceiverTrackIds(receivers,
-                                                           receiver_parameters,
-                                                           MediaType::AUDIO)),
-      video_receiver_track_id_by_ssrc_(GetReceiverTrackIds(receivers,
-                                                           receiver_parameters,
-                                                           MediaType::VIDEO)),
+      audio_receiver_track_id_by_ssrc_(
+          GetReceiverTrackIds(receivers, receiver_encodings, MediaType::AUDIO)),
+      video_receiver_track_id_by_ssrc_(
+          GetReceiverTrackIds(receivers, receiver_encodings, MediaType::VIDEO)),
       voice_info_by_sender_ssrc_(GetVoiceSenderInfos(voice_media_info_)),
       video_info_by_sender_ssrc_(GetVideoSenderInfos(video_media_info_)) {
-  RTC_DCHECK_EQ(receivers.size(), receiver_parameters.size());
+  RTC_DCHECK_EQ(receivers.size(), receiver_encodings.size());
 }
 
 const VoiceSenderInfo* TrackMediaInfoMap::GetVoiceSenderInfoBySsrc(
