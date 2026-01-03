@@ -83,6 +83,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1ca5ec_f1f6d008",
+        "filename": "pc/track_media_info_map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-03T14:28:57Z",
+      "side": 1,
+      "message": "ah, yes, well, not absl::flat_hash_map but webrtc::flat_map. Done.",
+      "parentUuid": "8172fdf2_68d85830",
+      "revId": "46261c9a06bc227bfa755ebaca2f408a06ac606d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8150b7df_ecca0b60",
@@ -96,6 +114,24 @@
       "writtenOn": "2026-01-02T12:54:55Z",
       "side": 1,
       "message": "Since this CL is about threading, it seems a bit strange to have these structures without RTC_GUARDED_BY. if TrackMediaInfoMap is constructed on one thread and then used on the other, we might want to make it guarded by a sequence checker and do explicit handoff with \"detach\".",
+      "revId": "46261c9a06bc227bfa755ebaca2f408a06ac606d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858319a7_304cbc7f",
+        "filename": "pc/track_media_info_map.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-03T14:28:57Z",
+      "side": 1,
+      "message": "yes, this could use some further detangling. So what I decided to do instead is to remove the Initialize() method and make all the member variables const. It does require another round of reviewing though.",
+      "parentUuid": "8150b7df_ecca0b60",
       "revId": "46261c9a06bc227bfa755ebaca2f408a06ac606d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
