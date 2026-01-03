@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "api/array_view.h"
 #include "api/media_types.h"
@@ -41,13 +42,13 @@ class TrackMediaInfoMap {
     std::string track_id;
     int attachment_id = 0;
     MediaType media_type = MediaType::AUDIO;
+    std::vector<RtpEncodingParameters> encodings;
   };
 
   TrackMediaInfoMap(std::optional<VoiceMediaInfo> voice_media_info,
                     std::optional<VideoMediaInfo> video_media_info,
                     ArrayView<const RtpSenderSignalInfo> senders,
-                    ArrayView<const RtpReceiverSignalInfo> receivers,
-                    ArrayView<const RtpParameters> receiver_parameters);
+                    ArrayView<const RtpReceiverSignalInfo> receivers);
 
   const std::optional<VoiceMediaInfo>& voice_media_info() const {
     return voice_media_info_;
