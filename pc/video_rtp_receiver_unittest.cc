@@ -205,10 +205,10 @@ TEST_F(VideoRtpReceiverTest, EnablesEncodedOutputOnChannelRestart) {
   MockVideoSink sink;
   Source()->AddEncodedSink(&sink);
   EXPECT_CALL(channel_, SetRecordableEncodedFrameCallback(4711, _));
-  receiver_->SetupMediaChannel(4711);
+  receiver_->SetupMediaChannel(4711)();
   EXPECT_CALL(channel_, ClearRecordableEncodedFrameCallback(4711));
   EXPECT_CALL(channel_, SetRecordableEncodedFrameCallback(0, _));
-  receiver_->SetupUnsignaledMediaChannel();
+  receiver_->SetupUnsignaledMediaChannel()();
 }
 
 }  // namespace
