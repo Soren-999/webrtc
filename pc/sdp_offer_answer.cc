@@ -71,6 +71,7 @@
 #include "pc/channel_interface.h"
 #include "pc/codec_vendor.h"
 #include "pc/connection_context.h"
+#include "pc/dtls_transport.h"
 #include "pc/jsep_transport_controller.h"
 #include "pc/legacy_stats_collector.h"
 #include "pc/media_options.h"
@@ -1867,6 +1868,33 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
     if (ConfiguredForMedia()) {
       std::vector<scoped_refptr<RtpTransceiverInterface>> remove_list;
       std::vector<scoped_refptr<MediaStreamInterface>> removed_streams;
+      std::vector<std::string> mids_to_lookup;
+      for (const auto& transceiver_ext : transceivers()->List()) {
+        auto transceiver = transceiver_ext->internal();
+        if (!transceiver->stopped() && transceiver->mid()) {
+          mids_to_lookup.push_back(*transceiver->mid());
+        }
+      }
+      std::vector<std::pair<std::string, scoped_refptr<DtlsTransport>>>
+          dtls_transports_by_mid_entries;
+      if (!mids_to_lookup.empty()) {
+        dtls_transports_by_mid_entries =
+            context_->network_thread()->BlockingCall([this, &mids_to_lookup] {
+              RTC_DCHECK_RUN_ON(network_thread());
+              std::vector<std::pair<std::string, scoped_refptr<DtlsTransport>>>
+                  result;
+              result.reserve(mids_to_lookup.size());
+              for (const auto& mid : mids_to_lookup) {
+                result.emplace_back(
+                    mid,
+                    transport_controller_n()->LookupDtlsTransportByMid_n(mid));
+              }
+              return result;
+            });
+      }
+      flat_map<std::string, scoped_refptr<DtlsTransport>>
+          dtls_transports_by_mid(std::move(dtls_transports_by_mid_entries));
+
       for (const auto& transceiver_ext : transceivers()->List()) {
         auto transceiver = transceiver_ext->internal();
         if (transceiver->stopped()) {
@@ -1877,9 +1905,9 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
         // Note that code paths that don't set MID won't be able to use
         // information about DTLS transports.
         if (transceiver->mid()) {
-          auto dtls_transport =
-              transport_controller_s()->LookupDtlsTransportByMid(
-                  *transceiver->mid());
+          auto it = dtls_transports_by_mid.find(*transceiver->mid());
+          RTC_DCHECK(it != dtls_transports_by_mid.end());
+          auto dtls_transport = it->second;
           transceiver->sender_internal()->set_transport(dtls_transport);
           transceiver->receiver_internal()->set_transport(dtls_transport);
         }
@@ -2269,6 +2297,32 @@ void SdpOfferAnswerHandler::ApplyRemoteDescriptionUpdateTransceiverState(
   std::vector<scoped_refptr<RtpTransceiverInterface>> remove_list;
   std::vector<scoped_refptr<MediaStreamInterface>> added_streams;
   std::vector<scoped_refptr<MediaStreamInterface>> removed_streams;
+  std::vector<std::string> mids_to_lookup;
+  for (const auto& transceiver_ext : transceivers()->List()) {
+    const auto transceiver = transceiver_ext->internal();
+    if (transceiver->mid()) {
+      mids_to_lookup.push_back(*transceiver->mid());
+    }
+  }
+  std::vector<std::pair<std::string, scoped_refptr<DtlsTransport>>>
+      dtls_transports_by_mid_entries;
+  if (!mids_to_lookup.empty()) {
+    dtls_transports_by_mid_entries =
+        context_->network_thread()->BlockingCall([this, &mids_to_lookup] {
+          RTC_DCHECK_RUN_ON(network_thread());
+          std::vector<std::pair<std::string, scoped_refptr<DtlsTransport>>>
+              result;
+          result.reserve(mids_to_lookup.size());
+          for (const auto& mid : mids_to_lookup) {
+            result.emplace_back(
+                mid, transport_controller_n()->LookupDtlsTransportByMid_n(mid));
+          }
+          return result;
+        });
+  }
+  flat_map<std::string, scoped_refptr<DtlsTransport>> dtls_transports_by_mid(
+      std::move(dtls_transports_by_mid_entries));
+
   for (const auto& transceiver_ext : transceivers()->List()) {
     const auto transceiver = transceiver_ext->internal();
     const ContentInfo* content =
@@ -2344,9 +2398,9 @@ void SdpOfferAnswerHandler::ApplyRemoteDescriptionUpdateTransceiverState(
       transceiver->set_current_direction(local_direction);
       // 2.2.8.1.11.[3-6]: Set the transport internal slots.
       if (transceiver->mid()) {
-        auto dtls_transport =
-            transport_controller_s()->LookupDtlsTransportByMid(
-                *transceiver->mid());
+        auto it = dtls_transports_by_mid.find(*transceiver->mid());
+        RTC_DCHECK(it != dtls_transports_by_mid.end());
+        auto dtls_transport = it->second;
         transceiver->sender_internal()->set_transport(dtls_transport);
         transceiver->receiver_internal()->set_transport(dtls_transport);
       }
