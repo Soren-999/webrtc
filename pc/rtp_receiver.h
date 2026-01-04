@@ -21,6 +21,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/dtls_transport_interface.h"
 #include "api/media_stream_interface.h"
 #include "api/rtp_parameters.h"
@@ -49,11 +50,11 @@ class RtpReceiverInternal : public RtpReceiverInterface {
 
   // Configures the RtpReceiver with the underlying media channel, with the
   // given SSRC as the stream identifier.
-  virtual void SetupMediaChannel(uint32_t ssrc) = 0;
+  virtual absl::AnyInvocable<void() &&> SetupMediaChannel(uint32_t ssrc) = 0;
 
   // Configures the RtpReceiver with the underlying media channel to receive an
   // unsignaled receive stream.
-  virtual void SetupUnsignaledMediaChannel() = 0;
+  virtual absl::AnyInvocable<void() &&> SetupUnsignaledMediaChannel() = 0;
 
   virtual void set_transport(
       scoped_refptr<DtlsTransportInterface> dtls_transport) = 0;

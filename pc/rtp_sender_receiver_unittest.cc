@@ -281,7 +281,7 @@ class RtpSenderReceiverTest
     audio_rtp_receiver_ = make_ref_counted<AudioRtpReceiver>(
         Thread::Current(), kAudioTrackId, streams);
     audio_rtp_receiver_->SetMediaChannel(voice_media_receive_channel());
-    audio_rtp_receiver_->SetupMediaChannel(kAudioSsrc);
+    audio_rtp_receiver_->SetupMediaChannel(kAudioSsrc)();
     audio_track_ = audio_rtp_receiver_->audio_track();
     VerifyVoiceChannelOutput();
   }
@@ -291,7 +291,7 @@ class RtpSenderReceiverTest
     video_rtp_receiver_ = make_ref_counted<VideoRtpReceiver>(
         Thread::Current(), kVideoTrackId, streams);
     video_rtp_receiver_->SetMediaChannel(video_media_receive_channel());
-    video_rtp_receiver_->SetupMediaChannel(kVideoSsrc);
+    video_rtp_receiver_->SetupMediaChannel(kVideoSsrc)();
     video_track_ = video_rtp_receiver_->video_track();
     VerifyVideoChannelOutput();
   }
@@ -310,7 +310,7 @@ class RtpSenderReceiverTest
     video_rtp_receiver_ = make_ref_counted<VideoRtpReceiver>(
         Thread::Current(), kVideoTrackId, streams);
     video_rtp_receiver_->SetMediaChannel(video_media_receive_channel());
-    video_rtp_receiver_->SetupMediaChannel(primary_ssrc);
+    video_rtp_receiver_->SetupMediaChannel(primary_ssrc)();
     video_track_ = video_rtp_receiver_->video_track();
   }
 
