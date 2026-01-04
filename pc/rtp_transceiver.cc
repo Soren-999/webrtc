@@ -896,14 +896,14 @@ void RtpTransceiver::set_receptive(bool receptive) {
   }
 }
 
-void RtpTransceiver::StopSendingAndReceiving() {
+absl::AnyInvocable<void() &&> RtpTransceiver::StopSendingAndReceiving() {
   RTC_DCHECK_RUN_ON(thread_);
   RTC_DCHECK(!stopped_);
   RTC_DCHECK(!stopping_);
   // 1. Let sender be transceiver.[[Sender]].
   // 2. Let receiver be transceiver.[[Receiver]].
 
-  RTC_LOG_THREAD_BLOCK_COUNT();
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
 
   // Signal to receiver sources that we're stopping.
   for (const auto& receiver : receivers_) {
@@ -918,22 +918,19 @@ void RtpTransceiver::StopSendingAndReceiving() {
   std::vector<absl::AnyInvocable<void() &&>> stop =
       DetachAndGetStopTasksForSenders(senders_);
 
+  stopping_ = true;
+  direction_ = RtpTransceiverDirection::kInactive;
+
   // 3. Send an RTCP BYE for each RTP stream that was being sent by sender, as
   // specified in [RFC3550].
-  context()->worker_thread()->BlockingCall([&]() {
+
+  return [this, stop = std::move(stop)]() mutable {
     RTC_DCHECK_RUN_ON(context()->worker_thread());
     for (auto& task : stop) {
       std::move(task)();
     }
     ClearMediaChannelReferences();
-  });
-
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
-
-  stopping_ = true;
-  direction_ = RtpTransceiverDirection::kInactive;
-
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
+  };
 }
 
 RTCError RtpTransceiver::StopStandard() {
@@ -959,7 +956,13 @@ RTCError RtpTransceiver::StopStandard() {
 
   // 5. Stop sending and receiving given transceiver, and update the
   // negotiation-needed flag for connection.
-  StopSendingAndReceiving();
+  auto stop_task = StopSendingAndReceiving();
+  if (stop_task) {
+    context_->worker_thread()->BlockingCall(
+        [stop_task = std::move(stop_task)]() mutable {
+          std::move(stop_task)();
+        });
+  }
   on_negotiation_needed_();
 
   return RTCError::OK();
@@ -967,16 +970,23 @@ RTCError RtpTransceiver::StopStandard() {
 
 void RtpTransceiver::StopInternal() {
   RTC_DCHECK_RUN_ON(thread_);
-  StopTransceiverProcedure();
+  auto stop_task = StopTransceiverProcedure();
+  if (stop_task) {
+    context_->worker_thread()->BlockingCall(
+        [stop_task = std::move(stop_task)]() mutable {
+          std::move(stop_task)();
+        });
+  }
 }
 
-void RtpTransceiver::StopTransceiverProcedure() {
+absl::AnyInvocable<void() &&> RtpTransceiver::StopTransceiverProcedure() {
   RTC_DCHECK_RUN_ON(thread_);
   // As specified in the "Stop the RTCRtpTransceiver" procedure
   // 1. If transceiver.[[Stopping]] is false, stop sending and receiving given
   // transceiver.
+  absl::AnyInvocable<void() &&> stop_task;
   if (!stopping_)
-    StopSendingAndReceiving();
+    stop_task = StopSendingAndReceiving();
 
   // 2. Set transceiver.[[Stopped]] to true.
   stopped_ = true;
@@ -986,6 +996,8 @@ void RtpTransceiver::StopTransceiverProcedure() {
 
   // 4. Set transceiver.[[CurrentDirection]] to null.
   current_direction_ = std::nullopt;
+
+  return stop_task;
 }
 
 RTCError RtpTransceiver::SetCodecPreferences(

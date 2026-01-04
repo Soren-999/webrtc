@@ -303,7 +303,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
 
   // Executes the "stop the RTCRtpTransceiver" procedure from
   // the webrtc-pc specification, described under the stop() method.
-  void StopTransceiverProcedure();
+  // The task must be executed on the worker thread.
+  // This is used by SdpOfferAnswerHandler to batch worker thread operations.
+  [[nodiscard]] absl::AnyInvocable<void() &&> StopTransceiverProcedure();
 
   // RtpTransceiverInterface implementation.
   MediaType media_type() const override;
@@ -356,7 +358,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
   void OnPacketReceived(scoped_refptr<PendingTaskSafetyFlag> safety)
       RTC_RUN_ON(context()->network_thread());
   void OnFirstPacketSent();
-  void StopSendingAndReceiving();
+  // The task must be executed on the worker thread.
+  [[nodiscard]] absl::AnyInvocable<void() &&> StopSendingAndReceiving();
   // Tell the senders and receivers about possibly-new media channels
   // in a newly created `channel_`.
   void PushNewMediaChannel();
