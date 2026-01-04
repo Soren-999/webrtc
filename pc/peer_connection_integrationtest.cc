@@ -659,7 +659,12 @@ TEST_P(PeerConnectionIntegrationTest, AudioToVideoUpgrade) {
     callee()->SetOfferAnswerOptions(options);
   } else {
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      auto task =
+          callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      if (task) {
+        callee()->pc_internal()->worker_thread()->BlockingCall(
+            [t = std::move(task)]() mutable { std::move(t)(); });
+      }
     });
   }
   // Do offer/answer and make sure audio is still received end-to-end.
@@ -869,7 +874,11 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsAudioSection) {
     // Stopping the audio RtpTransceiver will cause the media section to be
     // rejected in the answer.
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::AUDIO)->StopInternal();
+      auto task =
+          callee()->GetFirstTransceiverOfType(MediaType::AUDIO)->StopInternal();
+      if (task)
+        callee()->pc_internal()->worker_thread()->BlockingCall(
+            [t = std::move(task)]() mutable { std::move(t)(); });
     });
   }
   callee()->AddTrack(callee()->CreateLocalVideoTrack());
@@ -911,7 +920,11 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsVideoSection) {
     // Stopping the video RtpTransceiver will cause the media section to be
     // rejected in the answer.
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      auto task =
+          callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      if (task)
+        callee()->pc_internal()->worker_thread()->BlockingCall(
+            [t = std::move(task)]() mutable { std::move(t)(); });
     });
   }
   callee()->AddTrack(callee()->CreateLocalAudioTrack());
@@ -957,7 +970,10 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsAudioAndVideoSections) {
     callee()->SetRemoteOfferHandler([this] {
       // Stopping all transceivers will cause all media sections to be rejected.
       for (const auto& transceiver : callee()->pc()->GetTransceivers()) {
-        transceiver->StopInternal();
+        auto task = transceiver->StopInternal();
+        if (task)
+          callee()->pc_internal()->worker_thread()->BlockingCall(
+              [t = std::move(task)]() mutable { std::move(t)(); });
       }
     });
   }
@@ -1006,7 +1022,11 @@ TEST_P(PeerConnectionIntegrationTest, VideoRejectedInSubsequentOffer) {
           }
         });
   } else {
-    caller()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+    auto task =
+        caller()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+    if (task)
+      caller()->pc_internal()->worker_thread()->BlockingCall(
+          [t = std::move(task)]() mutable { std::move(t)(); });
   }
   caller()->CreateAndSetAndSignalOffer();
   ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue(),
@@ -2403,7 +2423,11 @@ TEST_P(PeerConnectionIntegrationTest,
     callee()->SetOfferAnswerOptions(options);
   } else {
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      auto task =
+          callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      if (task)
+        callee()->pc_internal()->worker_thread()->BlockingCall(
+            [t = std::move(task)]() mutable { std::move(t)(); });
     });
   }
   caller()->CreateAndSetAndSignalOffer();
@@ -4029,7 +4053,10 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
     ASSERT_TRUE(ExpectNewFrames(media_expectations));
   }
 
-  audio_transceiver->StopInternal();
+  auto stop_task = audio_transceiver->StopInternal();
+  if (stop_task)
+    caller()->pc_internal()->worker_thread()->BlockingCall(
+        [t = std::move(stop_task)]() mutable { std::move(t)(); });
   caller()->pc()->AddTransceiver(caller()->CreateLocalVideoTrack());
 
   caller()->CreateAndSetAndSignalOffer();
