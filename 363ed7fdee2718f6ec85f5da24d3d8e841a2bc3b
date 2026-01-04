@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10dc5c2f_5a7750a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-04T12:48:00Z",
+      "side": 1,
+      "message": "Looks very reasonable, such as it is.\n\nThe number of maps always irritates me - we know the mapping of MID to the ID of the transport on the signaling thread (because it\u0027s derived from BUNDLE processing), and we should only need to lookup the \"lead MID\" for its transport connection. But this code will go via the mapping on the network layer, which isn\u0027t really reasonable. But the number of thread hops should be the same if you do the lookup of \"lead MID\" before the hop instead of after the hop, so this is \"good enough\".",
+      "revId": "363ed7fdee2718f6ec85f5da24d3d8e841a2bc3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
