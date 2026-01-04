@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1d1c80_8da1943d",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-04T22:58:03Z",
+      "side": 1,
+      "message": "Agree - did start down that path but it required too many changes.",
+      "parentUuid": "18bc2324_1e85fdaf",
+      "revId": "4396406334034102b41b7b3bcf18b83ace064122",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84cb8290_6815f84b",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-01-04T21:53:01Z",
       "side": 1,
       "message": "Comments should be present state, not history.\n```suggestion\n  // via ClearSend_w, are separate operations. Stopping the actual send\n```",
+      "revId": "4396406334034102b41b7b3bcf18b83ace064122",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90ac27a_f09dd1ca",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-04T22:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84cb8290_6815f84b",
       "revId": "4396406334034102b41b7b3bcf18b83ace064122",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
