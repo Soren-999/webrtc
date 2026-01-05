@@ -22,6 +22,30 @@
       },
       "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc27d1b_01d04fd4",
+        "filename": "infra/config/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2026-01-05T01:18:38Z",
+      "side": 1,
+      "message": "In the experimental mode, the bot is triggered as other CQ bots, but not blocking submission by failures. I want to confirm if http://crbug.com/427073823 is still happening regularly or not.",
+      "parentUuid": "98f734db_045d7580",
+      "range": {
+        "startLine": 411,
+        "startChar": 45,
+        "endLine": 411,
+        "endChar": 64
+      },
+      "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
