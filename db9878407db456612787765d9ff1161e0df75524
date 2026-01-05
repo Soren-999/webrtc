@@ -71,6 +71,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4e5e72_362e0985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T10:36:51Z",
+      "side": 1,
+      "message": "The actual function is declared in google3/third_party/protobuf/message_lite.h, and the generated files declare a subclass of this.",
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ebf585a_b4d29449",
