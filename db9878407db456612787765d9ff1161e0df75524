@@ -105,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b1cc9d_262426f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-05T14:14:08Z",
+      "side": 1,
+      "message": "Thanks Harald, I rolled back the changes that add mlir headers and I will let Jesus investigate that part.\n\nThis CL is now only focused on removing the deprecated ParseFromArray.",
+      "parentUuid": "8e1d5647_a5314f02",
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ebf585a_b4d29449",
