@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b934e3_dde7de2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T13:09:19Z",
+      "side": 1,
+      "message": "Seems that \"internal\" needs to apply an update before this can land - \"rtc_test\" dependencies aren\u0027t automatically mirrored into the internal BUILD files.",
+      "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f8bd8b1_d7caf0e2",
