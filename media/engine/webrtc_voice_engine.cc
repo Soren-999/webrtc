@@ -2166,6 +2166,22 @@ WebRtcVoiceReceiveChannel::~WebRtcVoiceReceiveChannel() {
   }
 }
 
+bool WebRtcVoiceReceiveChannel::SetOptions(const AudioOptions& options) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  RTC_LOG(LS_INFO) << "Setting voice receive channel options: "
+                   << options.ToString();
+  options_.SetAll(options);
+  engine()->ApplyOptions(options_);
+  // Iterate over existing streams and update them.
+  for (auto& kv : recv_streams_) {
+    if (options_.audio_jitter_buffer_min_delay_ms) {
+      kv.second->SetBaseMinimumPlayoutDelayMs(
+          *options_.audio_jitter_buffer_min_delay_ms);
+    }
+  }
+  return true;
+}
+
 bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
     const AudioReceiverParameters& params) {
   TRACE_EVENT0("webrtc", "WebRtcVoiceMediaChannel::SetReceiverParameters");
@@ -2238,20 +2254,6 @@ RtpParameters WebRtcVoiceReceiveChannel::GetDefaultRtpReceiveParameters()
   return rtp_params;
 }
 
-bool WebRtcVoiceReceiveChannel::SetOptions(const AudioOptions& options) {
-  RTC_DCHECK_RUN_ON(worker_thread_);
-  RTC_LOG(LS_INFO) << "Setting voice channel options: " << options.ToString();
-
-  // We retain all of the existing options, and apply the given ones
-  // on top.  This means there is no way to "clear" options such that
-  // they go back to the engine default.
-  options_.SetAll(options);
-  engine()->ApplyOptions(options_);
-
-  RTC_LOG(LS_INFO) << "Set voice receive channel options. Current options: "
-                   << options_.ToString();
-  return true;
-}
 
 bool WebRtcVoiceReceiveChannel::SetRecvCodecs(
     const std::vector<Codec>& codecs_in) {

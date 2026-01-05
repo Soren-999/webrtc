@@ -78,6 +78,7 @@ class MockVoiceMediaReceiveChannelInterface
   MOCK_METHOD(void, SetRtcpMode, (::webrtc::RtcpMode mode), (override));
   MOCK_METHOD(void, SetReceiveNackEnabled, (bool enabled), (override));
   MOCK_METHOD(void, SetReceiveNonSenderRttEnabled, (bool enabled), (override));
+  MOCK_METHOD(bool, SetOptions, (const AudioOptions& options), (override));
 
   // MediaReceiveChannelInterface
   MOCK_METHOD(VideoMediaReceiveChannelInterface*,
