@@ -88,6 +88,7 @@
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
+#include "modules/rtp_rtcp/source/rtp_util.h"
 #include "modules/video_coding/svc/scalability_mode_util.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/dscp.h"
@@ -1572,6 +1573,7 @@ bool WebRtcVideoSendChannel::AddSendStream(const StreamParams& sp) {
   send_streams_[ssrc] = stream;
 
   if (ssrc_list_changed_callback_) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Calling video ssrc_list_changed_callback_";
     ssrc_list_changed_callback_(send_ssrcs_);
   }
 
@@ -1598,12 +1600,14 @@ bool WebRtcVideoSendChannel::RemoveSendStream(uint32_t ssrc) {
   removed_stream = it->second;
   send_streams_.erase(it);
 
+  delete removed_stream;
+
   // Switch receiver report SSRCs, in case the one in use is no longer valid.
   if (ssrc_list_changed_callback_) {
+    RTC_LOG(LS_ERROR)
+        << "DEBUG: Calling video ssrc_list_changed_callback_ (delete)";
     ssrc_list_changed_callback_(send_ssrcs_);
   }
-
-  delete removed_stream;
 
   return true;
 }
@@ -2941,6 +2945,12 @@ bool WebRtcVideoReceiveChannel::SetReceiverParameters(
 
 void WebRtcVideoReceiveChannel::SetReceiverReportSsrc(uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  // TESTING - that new method and old method give same result
+  /*  RTC_CHECK(ssrc == call_->SsrcForVideoRtcp())
+      << "Old method: " << ssrc << ", new method: " <<
+     call_->SsrcForVideoRtcp();
+  */
+  /* TEST */ ssrc = call_->SsrcForVideoRtcp();
   if (ssrc == rtcp_receiver_report_ssrc_)
     return;
 
