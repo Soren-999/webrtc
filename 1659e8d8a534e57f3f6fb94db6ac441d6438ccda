@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee585cb_89a9536e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:53:27Z",
+      "side": 1,
+      "message": "Seems okay, but unused? Okay if it\u0027s unused for now because of later in the CL chain.",
+      "revId": "1659e8d8a534e57f3f6fb94db6ac441d6438ccda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf4f5ae_e4e289ed",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:53:27Z",
+      "side": 1,
+      "message": "Is it worth doing the default logic if the preferred device cannot be found? (e.g. doing something like:\n\n```\nif (auto it \u003d devices_.find(preferred_render_device_id_); it !\u003d devices_.end()) {\n  return it-\u003esecond.get();\n}\n```\n\nAnd then the original logic?",
+      "range": {
+        "startLine": 862,
+        "startChar": 0,
+        "endLine": 868,
+        "endChar": 26
+      },
+      "revId": "1659e8d8a534e57f3f6fb94db6ac441d6438ccda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d757b5_83fd5861",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:53:27Z",
+      "side": 1,
+      "message": "Does anyone call this? Perhaps in one of the later CLs?",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "1659e8d8a534e57f3f6fb94db6ac441d6438ccda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
