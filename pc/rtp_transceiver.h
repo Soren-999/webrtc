@@ -88,6 +88,7 @@ class PeerConnectionSdpMethods;
 // AudioRtpSenders, AudioRtpReceivers, and a VoiceChannel. Video RtpTransceivers
 // will have VideoRtpSenders, VideoRtpReceivers, and a VideoChannel.
 class RtpTransceiver : public RtpTransceiverInterface {
+
  public:
   // Construct a Plan B-style RtpTransceiver with no senders, receivers, or
   // channel set.
