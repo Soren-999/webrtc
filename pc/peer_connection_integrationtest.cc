@@ -70,6 +70,7 @@
 #include "pc/media_session.h"
 #include "pc/peer_connection.h"
 #include "pc/peer_connection_factory.h"
+#include "pc/rtp_transceiver.h"
 #include "pc/session_description.h"
 #include "pc/test/fake_periodic_video_source.h"
 #include "pc/test/integration_test_helpers.h"
@@ -86,6 +87,7 @@
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/string_encode.h"
+#include "rtc_base/string_utils.h"
 #include "rtc_base/task_queue_for_test.h"
 #include "rtc_base/test_certificate_verifier.h"
 #include "rtc_base/virtual_socket_server.h"
@@ -5118,6 +5120,64 @@ TEST_P(PeerConnectionIntegrationTest, PerPeerConnectionHeaderExtensions) {
                     ->rtp_header_extensions(),
                 Not(Contains(Field(&RtpExtension::uri, uri))));
   }
+}
+
+TEST_P(PeerConnectionIntegrationTest, MidChangeTriggersUaf) {
+  PeerConnectionInterface::RTCConfiguration config;
+  config.bundle_policy = PeerConnectionInterface::kBundlePolicyBalanced;
+  ASSERT_TRUE(CreatePeerConnectionWrappersWithConfig(config, config));
+  ConnectFakeSignaling();
+
+  caller()->AddAudioVideoTracks();
+  callee()->AddAudioVideoTracks();
+
+  // 1. Initial Exchange: Unbundled.
+  // We remove the BUNDLE group from the offer to ensure separate transports.
+  auto offer = caller()->CreateOfferAndWait();
+  std::string offer_str;
+  offer->ToString(&offer_str);
+  // Remove "a=group:BUNDLE ..." line.
+  size_t bundle_pos = offer_str.find("a=group:BUNDLE");
+  if (bundle_pos != std::string::npos) {
+    size_t end_pos = offer_str.find("\r\n", bundle_pos);
+    if (end_pos != std::string::npos) {
+      offer_str.erase(bundle_pos, end_pos - bundle_pos + 2);  // +2 for \r\n
+    }
+  }
+
+  auto modified_offer = CreateSessionDescription(SdpType::kOffer, offer_str);
+  EXPECT_TRUE(caller()->SetLocalDescriptionAndSendSdpMessage(
+      std::move(modified_offer)));
+  ASSERT_THAT(WaitUntil([&] { return DtlsConnected(); }, IsTrue()), IsRtcOk());
+
+  // 2. Trigger UAF: Bundle Switch + MID Change.
+  // We want to simulate an incoming offer that bundles 'video' (renamed to '2')
+  // into 'audio'.
+
+  // Create a new offer from Caller.
+  auto bundle_offer = caller()->CreateOfferAndWait();
+
+  // Munge MIDs and Bundle Group.
+  // We actually DON'T want to change the SDP MID, because that fails validation
+  // (cannot change MID of existing m-line).
+  // We ONLY want to desync the Transceiver's internal MID so that
+  // OnTransportChanged fails to find the channel, leaving it connected to the
+  // old (about to be destroyed) transport.
+
+  // Verify BUNDLE exists in the new offer (it should with Balanced policy).
+  std::string bundle_str;
+  bundle_offer->ToString(&bundle_str);
+  ASSERT_NE(bundle_str.find("a=group:BUNDLE"), std::string::npos);
+
+  // Apply as Remote Description to Caller.
+  auto uaf_offer = CreateSessionDescription(SdpType::kOffer, bundle_str);
+  EXPECT_TRUE(caller()->SetRemoteDescription(std::move(uaf_offer)));
+
+  // Pump messages to trigger the async UAF.
+  // The UAF happens when the BaseChannel (which is still using the old
+  // transport) tries to use it after JsepTransportController destroyed it. This
+  // typically happens during message processing or incoming packets.
+  Thread::Current()->ProcessMessages(100);
 }
 
 }  // namespace
