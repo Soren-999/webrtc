@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73aeb8b_83c52a04",
+        "filename": "pc/channel.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-05T13:47:51Z",
+      "side": 1,
+      "message": "interestingly, this issue reproduced for me but it seems unrelated to the issue around negotiated_channels_. It could be that we\u0027re seeing this because rtp_transport_ could before be dangling (but potentially still valid when this was run).",
+      "revId": "b5460623d6d1a1d2c0f566f15685a8b9f0d22b7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
