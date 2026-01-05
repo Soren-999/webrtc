@@ -351,6 +351,7 @@ class WebRtcVoiceReceiveChannel final
   }
 
   const AudioOptions& options() const { return options_; }
+  bool SetOptions(const AudioOptions& options) override;
 
   void SetInterface(MediaChannelNetworkInterface* iface) override {
     MediaChannelUtil::SetInterface(iface);
@@ -409,7 +410,6 @@ class WebRtcVoiceReceiveChannel final
   void SetReceiveNonSenderRttEnabled(bool enabled) override;
 
  private:
-  bool SetOptions(const AudioOptions& options);
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetLocalSource(uint32_t ssrc, AudioSource* source);
   bool MuteStream(uint32_t ssrc, bool mute);
