@@ -368,7 +368,7 @@ FakeVideoMediaSendChannel::FakeVideoMediaSendChannel(
     TaskQueueBase* network_thread)
     : RtpSendChannelHelper<VideoMediaSendChannelInterface>(network_thread),
       max_bps_(-1) {
-  SetOptions(options);
+  SetVideoOptions(options);
 }
 FakeVideoMediaSendChannel::~FakeVideoMediaSendChannel() = default;
 const std::vector<Codec>& FakeVideoMediaSendChannel::send_codecs() const {
@@ -405,7 +405,7 @@ bool FakeVideoMediaSendChannel::SetVideoSend(
     const VideoOptions* options,
     VideoSourceInterface<VideoFrame>* source) {
   if (options) {
-    if (!SetOptions(*options)) {
+    if (!SetVideoOptions(*options)) {
       return false;
     }
   }
@@ -430,7 +430,7 @@ bool FakeVideoMediaSendChannel::SetSendCodecs(
 
   return true;
 }
-bool FakeVideoMediaSendChannel::SetOptions(const VideoOptions& options) {
+bool FakeVideoMediaSendChannel::SetVideoOptions(const VideoOptions& options) {
   options_ = options;
   return true;
 }
