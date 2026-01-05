@@ -34,7 +34,7 @@ bool RtpTransceiverInterface::stopping() const {
 }
 
 void RtpTransceiverInterface::Stop() {
-  StopInternal();
+  StopStandard();
 }
 
 RTCError RtpTransceiverInterface::StopStandard() {
@@ -43,9 +43,10 @@ RTCError RtpTransceiverInterface::StopStandard() {
   return RTCError::OK();
 }
 
-void RtpTransceiverInterface::StopInternal() {
+absl::AnyInvocable<void() &&> RtpTransceiverInterface::StopInternal() {
   RTC_DCHECK_NOTREACHED()
       << "DEBUG: RtpTransceiverInterface::StopInternal called";
+  return nullptr;
 }
 
 // TODO(bugs.webrtc.org/11839) Remove default implementations when clients
