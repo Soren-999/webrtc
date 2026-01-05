@@ -16,6 +16,46 @@
       "message": "ping. Internal bots should pass now, at the cost of including test_main as target too often but it seem GN is smart about that and eliminates the duplicate.",
       "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a703fcd3_884bea8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T12:53:00Z",
+      "side": 1,
+      "message": "Gemini added a comment....",
+      "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8bd8b1_d7caf0e2",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T12:53:00Z",
+      "side": 1,
+      "message": "Since `webrtc_nonparallel_tests` is an `rtc_test`, the dependency on `test:test_main` is now added automatically via `webrtc.gni`. This explicit dependency seems unintentional and can be removed.",
+      "range": {
+        "startLine": 776,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 0
+      },
+      "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
