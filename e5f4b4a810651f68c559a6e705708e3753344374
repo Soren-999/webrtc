@@ -46,6 +46,30 @@
       },
       "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa36b02b_e16b9b14",
+        "filename": "infra/config/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-05T07:45:55Z",
+      "side": 1,
+      "message": "Ack, didn\u0027t know experimental bots were triggered by CQ",
+      "parentUuid": "8bc27d1b_01d04fd4",
+      "range": {
+        "startLine": 411,
+        "startChar": 45,
+        "endLine": 411,
+        "endChar": 64
+      },
+      "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
