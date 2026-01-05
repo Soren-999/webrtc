@@ -88,6 +88,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de253e29_798db404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T10:39:00Z",
+      "side": 1,
+      "message": "neural_residual_echo_estimator_impl.h has these lines:\n\n#ifdef WEBRTC_ANDROID_PLATFORM_BUILD\n#include \"external/webrtc/webrtc/modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator.pb.h\"\n#else\n#include \"third_party/webrtc/files/stable/webrtc/modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator.pb.h\"\n#endif",
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ebf585a_b4d29449",
