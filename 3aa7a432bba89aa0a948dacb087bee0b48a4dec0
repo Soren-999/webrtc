@@ -16,6 +16,24 @@
       "message": "Ping alcooper@ as this requires 2 votes.",
       "revId": "3aa7a432bba89aa0a948dacb087bee0b48a4dec0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5d6eb5_172e7185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:22:57Z",
+      "side": 1,
+      "message": "Ramping back after being OOO; LGTM.",
+      "parentUuid": "8635a6d6_d87f8375",
+      "revId": "3aa7a432bba89aa0a948dacb087bee0b48a4dec0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
