@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d153cdfe_8f4a50fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T10:14:58Z",
+      "side": 1,
+      "message": "#include makes no sense. Try again?",
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebf585a_b4d29449",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T10:14:58Z",
+      "side": 1,
+      "message": "This is a new dependency, and it seems like a very odd one (should be caused by calling ParseFromString, which looks like a proto3 function, not a tensorflow function. Suggest deleting the #include and trying again.",
+      "fixSuggestions": [
+        {
+          "fixId": "d89079cd_4b391fb7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/aec3/neural_residual_echo_estimator/DEPS",
+              "range": {
+                "startLine": 4,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
