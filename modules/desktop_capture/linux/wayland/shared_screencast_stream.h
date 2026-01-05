@@ -43,12 +43,14 @@ class RTC_EXPORT SharedScreenCastStream
     virtual void OnStreamConfigured() = 0;
     // FIXME: this cannot be removed because of Chromium
     virtual void OnFrameRateChanged(uint32_t frame_rate) {}
-    // FIXME: this cannot be = 0 as it will also break Chromium
+    // FIXME: these cannot be = 0 as it will also break Chromium
     virtual void OnFormatChanged(uint32_t format,
                                  uint32_t width,
                                  uint32_t height,
                                  uint32_t frame_rate,
                                  uint64_t modifier) {}
+    virtual void OnDeviceNegotiationSupported() {}
+    virtual void OnDeviceNegotiated(dev_t device_id) {}
 
    protected:
     Observer() = default;
