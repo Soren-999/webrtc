@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16ce605_93a6939c",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3119,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T14:26:04Z",
+      "side": 1,
+      "message": "The change here seems to be that we set the RTP transport on all channels with this mid, not just the first one found. Is that intentional?\nIt also ignores the return value from SetRtpTransport. Is that intentional?\n\nThe actual change from this + the previous change is that we\u0027ll set the RTP transport on channels with the mid \"\" (empty string).",
+      "revId": "7e8f9ec0fd679edaca7b95a36d26355cb2454644",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
