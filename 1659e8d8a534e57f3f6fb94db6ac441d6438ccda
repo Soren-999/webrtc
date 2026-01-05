@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eecbb85e_650530c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:58:59Z",
+      "side": 1,
+      "message": "LGTM, but consider the logic re-work I proposed (or LMK why it doesn\u0027t work).",
+      "revId": "1659e8d8a534e57f3f6fb94db6ac441d6438ccda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf4f5ae_e4e289ed",
@@ -54,6 +71,30 @@
       "writtenOn": "2026-01-05T21:53:27Z",
       "side": 1,
       "message": "Does anyone call this? Perhaps in one of the later CLs?",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "1659e8d8a534e57f3f6fb94db6ac441d6438ccda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a9f078_335380d3",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:58:59Z",
+      "side": 1,
+      "message": "Reviewed your email and the end of the chain again.",
+      "parentUuid": "69d757b5_83fd5861",
       "range": {
         "startLine": 100,
         "startChar": 7,
