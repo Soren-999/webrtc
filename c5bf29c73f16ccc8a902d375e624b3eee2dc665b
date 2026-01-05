@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3396632_6577810c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:58:08Z",
+      "side": 1,
+      "message": "This is okay if you\u0027ve considered alternatives to the type leakage and found them all impractical.",
+      "revId": "c5bf29c73f16ccc8a902d375e624b3eee2dc665b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2afe86_2b76d286",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T21:58:08Z",
+      "side": 1,
+      "message": "I don\u0027t love the type leakage here. I think a `GetRenderDevice(dev_t id)`, would do most of the job; though I admit to not being sure about the best way to handle the foreach to build the formats, apart from a `ForEachDevice` that takes in a functor (or a \"BuildFormats\") method that\u0027s similar.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 56
+      },
+      "revId": "c5bf29c73f16ccc8a902d375e624b3eee2dc665b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
