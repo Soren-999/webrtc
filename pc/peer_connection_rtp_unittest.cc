@@ -69,6 +69,18 @@ using ::testing::ElementsAre;
 using ::testing::UnorderedElementsAre;
 using ::testing::Values;
 
+namespace {
+// Stop a transceiver by using the StopInternal() method.
+template <typename PeerConnectionWrapperType, typename TransceiverType>
+void StopTransceiver(PeerConnectionWrapperType& wrapper,
+                     TransceiverType& transceiver) {
+  if (auto task = transceiver->StopInternal()) {
+    wrapper->worker_thread()->BlockingCall(
+        [&]() mutable { std::move(task)(); });
+  }
+}
+}  // namespace
+
 template <typename MethodFunctor>
 class OnSuccessObserver : public SetRemoteDescriptionObserverInterface {
  public:
@@ -184,7 +196,7 @@ class PeerConnectionRtpTestUnifiedPlan : public PeerConnectionRtpBaseTest {
     callee->SetRemoteDescription(std::move(offer));
     EXPECT_LT(mid_to_stop, callee->pc()->GetTransceivers().size());
     // Must use StopInternal in order to do instant reject.
-    callee->pc()->GetTransceivers()[mid_to_stop]->StopInternal();
+    StopTransceiver(callee, callee->pc()->GetTransceivers()[mid_to_stop]);
     std::unique_ptr<SessionDescriptionInterface> answer =
         callee->CreateAnswer();
     EXPECT_TRUE(answer);
@@ -1573,7 +1585,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan,
   auto caller = CreatePeerConnection();
 
   auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
-  transceiver->StopInternal();
+  StopTransceiver(caller, transceiver);
 
   caller->observer()->clear_legacy_renegotiation_needed();
   caller->observer()->clear_latest_negotiation_needed_event();
@@ -1588,7 +1600,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan,
   auto caller = CreatePeerConnection();
 
   auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
-  transceiver->StopInternal();
+  StopTransceiver(caller, transceiver);
 
   EXPECT_TRUE(transceiver->stopping());
   EXPECT_TRUE(transceiver->stopped());
@@ -1618,7 +1630,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan,
   auto caller = CreatePeerConnection();
 
   auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
-  transceiver->StopInternal();
+  StopTransceiver(caller, transceiver);
 
   EXPECT_TRUE(transceiver->stopping());
   EXPECT_TRUE(transceiver->stopped());
