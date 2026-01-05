@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7997a0af_15b68d4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T12:48:16Z",
+      "side": 1,
+      "message": "Gemini is a little bit skeptical....",
+      "revId": "6fa1a2066eb74bbd5f462d54bd8fb10ce8ac5dff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cfb91cd_8d1a9415",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T12:48:16Z",
+      "side": 1,
+      "message": "The new logic in `webrtc.gni` should automatically add `test:test_main` to `rtc_test` targets. This explicit addition seems redundant and inconsistent with the rest of the changes in this CL where `test_main` is being removed from other `rtc_test` targets. Was this intentional?",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 777,
+        "endChar": 0
+      },
+      "revId": "6fa1a2066eb74bbd5f462d54bd8fb10ce8ac5dff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9538510_a5b9822e",
+        "filename": "pc/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2752,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T12:48:16Z",
+      "side": 1,
+      "message": "The `pc_unittests_ios` target sets `is_xctest \u003d true`. The change in `webrtc.gni` only adds `test_main` automatically for targets where `is_xctest` is not true. By removing `../test:test_main` here, it seems like this test will fail to link. Should `test_main` be kept as a dependency for this target?",
+      "range": {
+        "startLine": 2752,
+        "startChar": 0,
+        "endLine": 2752,
+        "endChar": 0
+      },
+      "revId": "6fa1a2066eb74bbd5f462d54bd8fb10ce8ac5dff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
