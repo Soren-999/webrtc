@@ -38,6 +38,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e1d5647_a5314f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T10:33:10Z",
+      "side": 1,
+      "message": "I think IWYU is wrong here - it\u0027s just picking up tensorflow randomly as a source for the function - it should be picking up the function from the generated .h file for the protobuf.\n\nThe relevant .h file seems to be gen/modules/audio_processing/aec3/neural_residual_echo_estimator.pb.h or gen/modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator.pb.h\n\nYes, all the changes were made with No-Iwyu; @devicentepena should fix this.",
+      "parentUuid": "3559efac_73149927",
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d15e51_3300a648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T10:33:10Z",
+      "side": 1,
+      "message": "We still shouldn\u0027t take a dependency on tensorflow. That\u0027s not where this is.",
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ebf585a_b4d29449",
         "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/DEPS",
         "patchSetId": 2
