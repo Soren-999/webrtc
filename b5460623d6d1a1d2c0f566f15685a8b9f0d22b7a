@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21602f81_3e7eb3e5",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3084,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-05T17:40:41Z",
+      "side": 1,
+      "message": "I haven\u0027t been able to reproduce the issue but the reason I decided to delay the mid() check was to do it as late as possible and also allow for the possibility of clearing the transport for channels with an empty mid. I\u0027m also adding dchecks for such an inevitability since it shouldn\u0027t happen but perhaps with a badly enough constructed sdp, it could. In a dcheck enabled build, we\u0027d crash, but in a non-dcheck build, we\u0027d at least not take down the process.",
+      "parentUuid": "93c7152b_23cf82f0",
+      "revId": "b5460623d6d1a1d2c0f566f15685a8b9f0d22b7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c9503fd_77337fe5",
         "filename": "pc/peer_connection_integrationtest.cc",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2026-01-05T14:26:04Z",
       "side": 1,
       "message": "This is bit confusing to me. You create an offer on the caller, and then apply it to the caller as a remote description. Shouldn\u0027t the offer be created on the callee?\n\nWill accept an explanation of \"this worked to trigger the UAF\".",
+      "revId": "b5460623d6d1a1d2c0f566f15685a8b9f0d22b7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07924a5_b90e0400",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5174,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-05T17:40:41Z",
+      "side": 1,
+      "message": "the test file wasn\u0027t actually meant to be a part of this CL 😐\nI was trying to get gemini to reproduce the problem, but it never could. Reverting this file.",
+      "parentUuid": "1c9503fd_77337fe5",
       "revId": "b5460623d6d1a1d2c0f566f15685a8b9f0d22b7a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2026-01-05T14:26:04Z",
       "side": 1,
       "message": "```suggestion\n  // Before the fix, the UAF happened when the BaseChannel (which is still using the old\n```",
+      "revId": "b5460623d6d1a1d2c0f566f15685a8b9f0d22b7a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11886ec_dde51a97",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5177,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-05T17:40:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e69d4a7a_cb17a2ef",
       "revId": "b5460623d6d1a1d2c0f566f15685a8b9f0d22b7a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

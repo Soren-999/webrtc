@@ -16,6 +16,24 @@
       "message": "The change here seems to be that we set the RTP transport on all channels with this mid, not just the first one found. Is that intentional?\nIt also ignores the return value from SetRtpTransport. Is that intentional?\n\nThe actual change from this + the previous change is that we\u0027ll set the RTP transport on channels with the mid \"\" (empty string).",
       "revId": "7e8f9ec0fd679edaca7b95a36d26355cb2454644",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fd2aea_edc12f1f",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3119,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-05T17:40:41Z",
+      "side": 1,
+      "message": "Yes that\u0027s intentional. This is another hypothetical \"fix\" which was a functional difference between the CL that seems to have introduced the issue. I haven\u0027t been able to reproduce this either but if somehow we managed to get to a situation whereby we\u0027d have more than one channel with the same mid (however temporary), we\u0027d at least clear the transport for all of them with this loop, not just the first one.",
+      "parentUuid": "a16ce605_93a6939c",
+      "revId": "7e8f9ec0fd679edaca7b95a36d26355cb2454644",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
