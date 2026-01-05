@@ -156,6 +156,24 @@
       ],
       "revId": "db9878407db456612787765d9ff1161e0df75524",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e476b0e_47aaf398",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T14:27:25Z",
+      "side": 1,
+      "message": "Good to see it gone!",
+      "parentUuid": "5ebf585a_b4d29449",
+      "revId": "db9878407db456612787765d9ff1161e0df75524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
