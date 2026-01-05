@@ -535,6 +535,7 @@ class FakeVoiceMediaReceiveChannel
   std::vector<RtpSource> GetSources(uint32_t ssrc) const override;
   void SetReceiveNackEnabled(bool /* enabled */) override {}
   void SetReceiveNonSenderRttEnabled(bool /* enabled */) override {}
+  bool SetOptions(const AudioOptions& options) override;
 
  private:
   class VoiceChannelAudioSink : public AudioSource::Sink {
@@ -557,7 +558,6 @@ class FakeVoiceMediaReceiveChannel
 
   bool SetRecvCodecs(const std::vector<Codec>& codecs);
   bool SetMaxSendBandwidth(int bps);
-  bool SetOptions(const AudioOptions& options);
 
   std::vector<Codec> recv_codecs_;
   std::map<uint32_t, double> output_scalings_;
@@ -744,6 +744,7 @@ class FakeVideoMediaSendChannel
   std::optional<Codec> GetSendCodec() const override;
 
   bool SetSend(bool send) override;
+  bool SetVideoOptions(const VideoOptions& options) override;
   bool SetVideoSend(uint32_t ssrc,
                     const VideoOptions* options,
                     VideoSourceInterface<VideoFrame>* source) override;

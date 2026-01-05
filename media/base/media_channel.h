@@ -935,6 +935,8 @@ class VoiceMediaReceiveChannelInterface : public MediaReceiveChannelInterface {
   virtual void SetRtcpMode(enum RtcpMode mode) = 0;
   virtual void SetReceiveNackEnabled(bool enabled) = 0;
   virtual void SetReceiveNonSenderRttEnabled(bool enabled) = 0;
+  // TODO(bugs.webrtc.org/13931): Remove this when AudioOptions is removed.
+  virtual bool SetOptions(const AudioOptions& options) = 0;
 };
 
 struct VideoSenderParameters : SenderParameters {
@@ -959,6 +961,9 @@ class VideoMediaSendChannelInterface : public MediaSendChannelInterface {
   virtual bool SetSenderParameters(const VideoSenderParameters& params) = 0;
   // Starts or stops transmission (and potentially capture) of local video.
   virtual bool SetSend(bool send) = 0;
+  // Sets the options for the video channel. The options apply to all existing
+  // and future streams.
+  virtual bool SetVideoOptions(const VideoOptions& options) = 0;
   // Configure stream for sending and register a source.
   // The `ssrc` must correspond to a registered send stream.
   virtual bool SetVideoSend(uint32_t ssrc,

@@ -201,6 +201,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   RtpParameters GetRtpSendParameters(uint32_t ssrc) const override;
   std::optional<Codec> GetSendCodec() const override;
   bool SetSend(bool send) override;
+  bool SetVideoOptions(const VideoOptions& options) override;
   bool SetVideoSend(uint32_t ssrc,
                     const VideoOptions* options,
                     VideoSourceInterface<VideoFrame>* source) override;
@@ -335,6 +336,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
 
     bool SetVideoSend(const VideoOptions* options,
                       VideoSourceInterface<VideoFrame>* source);
+    void SetVideoOptions(const VideoOptions& options);
 
     // note: The encoder_selector object must remain valid for the lifetime of
     // the MediaChannel, unless replaced.
