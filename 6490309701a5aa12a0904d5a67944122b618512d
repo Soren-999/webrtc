@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b918787a_9f2ad04a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T22:59:14Z",
+      "side": 1,
+      "message": "LGTM, two proposed tweaks.",
+      "revId": "6490309701a5aa12a0904d5a67944122b618512d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4dd2d66_1fd76f2b",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T22:59:14Z",
+      "side": 1,
+      "message": "Consider a constexpr var in the global namespace for these since they are re-used below.",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 129,
+        "endChar": 71
+      },
+      "revId": "6490309701a5aa12a0904d5a67944122b618512d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79db1640_284d553d",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-05T22:59:14Z",
+      "side": 1,
+      "message": "Consider doing\n`spa_pod_builder_long(builder, modifiers[0])` outside of the loop, and then you can remove `first`? You\u0027re in an if-block that guarantees this isn\u0027t empty.",
+      "revId": "6490309701a5aa12a0904d5a67944122b618512d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
