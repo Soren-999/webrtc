@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7677e2f2_0a47e7ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T03:01:47Z",
+      "side": 1,
+      "message": "Seems like a good idea. Wonder if we can simplify some more.",
+      "revId": "477833ca8cb86846077346c3ae22434c378e87ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204a47f3_02622a8c",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T03:01:47Z",
+      "side": 1,
+      "message": "/* set_media_channels\u003d */",
+      "fixSuggestions": [
+        {
+          "fixId": "b50faea6_a9431b9c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 496,
+                "startChar": 0,
+                "endLine": 497,
+                "endChar": 0
+              },
+              "replacement": "  return SetChannel(std::move(new_channel), std::move(transport_lookup),\n                    /*set_media_channels\u003d*/false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "477833ca8cb86846077346c3ae22434c378e87ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea4ee59_9f266175",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-05T03:01:47Z",
+      "side": 1,
+      "message": "This function is called exactly once in the production code, and that\u0027s now being called with \"false\". Is it worth updating the 9 calls in test code in order to not have this boolean argument?\n\n(add a helper that does this + a SetMediaChannel call to those 9 places, if needed - depends on level of fakery)",
+      "fixSuggestions": [
+        {
+          "fixId": "9d4ead01_60eda9e8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 187,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "          transport_lookup);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "477833ca8cb86846077346c3ae22434c378e87ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
