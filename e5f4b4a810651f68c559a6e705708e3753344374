@@ -118,6 +118,30 @@
       },
       "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0f9971_280cfdfb",
+        "filename": "infra/config/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2026-01-06T07:51:40Z",
+      "side": 1,
+      "message": "\u003e not sure why it does not work, it should expand as the experimental arg of luci.builder here\n\nProbably, https://webrtc-review.googlesource.com/c/src/+/439960 is the correct way to set experimental flag.\n\n\u003e anyway seems there was enough runs to see that the issue is not fixed\n\nYou are right. I also found some.\n- https://ci.chromium.org/ui/p/webrtc/builders/try/mac_chromium_compile/72939/overview\n- https://ci.chromium.org/ui/p/webrtc/builders/try/mac_chromium_compile/72937/overview",
+      "parentUuid": "2d5ab9b9_10a8b274",
+      "range": {
+        "startLine": 411,
+        "startChar": 45,
+        "endLine": 411,
+        "endChar": 64
+      },
+      "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
