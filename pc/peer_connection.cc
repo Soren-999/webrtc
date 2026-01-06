@@ -30,6 +30,7 @@
 #include "absl/strings/string_view.h"
 #include "api/adaptation/resource.h"
 #include "api/audio/audio_device.h"
+#include "api/audio_options.h"
 #include "api/candidate.h"
 #include "api/crypto/crypto_options.h"
 #include "api/data_channel_event_observer_interface.h"
@@ -68,6 +69,7 @@
 #include "call/packet_receiver.h"
 #include "call/payload_type.h"
 #include "media/base/codec.h"
+#include "media/base/media_channel.h"
 #include "media/base/media_config.h"
 #include "media/base/media_engine.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -303,6 +305,12 @@ RTCErrorOr<PeerConnectionInterface::RTCConfiguration> ApplyConfiguration(
   modified_config.crypto_options = configuration.crypto_options;
   modified_config.always_negotiate_data_channels =
       configuration.always_negotiate_data_channels;
+  modified_config.audio_jitter_buffer_max_packets =
+      configuration.audio_jitter_buffer_max_packets;
+  modified_config.audio_jitter_buffer_fast_accelerate =
+      configuration.audio_jitter_buffer_fast_accelerate;
+  modified_config.audio_jitter_buffer_min_delay_ms =
+      configuration.audio_jitter_buffer_min_delay_ms;
 
   // ICE configuration.
   modified_config.servers = configuration.servers;
@@ -1681,6 +1689,81 @@ RTCError PeerConnection::SetConfiguration(
           })) {
     LOG_AND_RETURN_ERROR(RTCErrorType::INTERNAL_ERROR,
                          "Failed to apply configuration to PortAllocator.");
+  }
+
+  const bool audio_options_changed =
+      modified_config.audio_jitter_buffer_max_packets !=
+          configuration_.audio_jitter_buffer_max_packets ||
+      modified_config.audio_jitter_buffer_fast_accelerate !=
+          configuration_.audio_jitter_buffer_fast_accelerate ||
+      modified_config.audio_jitter_buffer_min_delay_ms !=
+          configuration_.audio_jitter_buffer_min_delay_ms;
+
+  if (audio_options_changed) {
+    AudioOptions options;
+    options.audio_jitter_buffer_max_packets =
+        modified_config.audio_jitter_buffer_max_packets;
+    options.audio_jitter_buffer_fast_accelerate =
+        modified_config.audio_jitter_buffer_fast_accelerate;
+    options.audio_jitter_buffer_min_delay_ms =
+        modified_config.audio_jitter_buffer_min_delay_ms;
+
+    std::vector<VoiceMediaReceiveChannelInterface*> voice_channels;
+    if (ConfiguredForMedia()) {
+      for (const auto& transceiver : rtp_manager_->transceivers()->List()) {
+        if (transceiver->media_type() == MediaType::AUDIO) {
+          if (auto* channel = transceiver->internal()->channel()) {
+            if (auto* media_recv_channel = channel->media_receive_channel()) {
+              if (auto* voice = media_recv_channel->AsVoiceReceiveChannel()) {
+                voice_channels.push_back(voice);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (!voice_channels.empty()) {
+      worker_thread()->BlockingCall([&voice_channels, &options, this] {
+        RTC_DCHECK_RUN_ON(worker_thread());
+        for (auto* channel : voice_channels) {
+          channel->SetAudioOptions(options);
+        }
+      });
+    }
+  }
+
+  const bool video_options_changed = modified_config.screencast_min_bitrate !=
+                                     configuration_.screencast_min_bitrate;
+
+  if (video_options_changed) {
+    VideoOptions options;
+    options.screencast_min_bitrate_kbps =
+        modified_config.screencast_min_bitrate.value_or(100);
+
+    std::vector<VideoMediaSendChannelInterface*> video_channels;
+    if (ConfiguredForMedia()) {
+      for (const auto& transceiver : rtp_manager_->transceivers()->List()) {
+        if (transceiver->media_type() == MediaType::VIDEO) {
+          if (auto* channel = transceiver->internal()->channel()) {
+            if (auto* media_send_channel = channel->media_send_channel()) {
+              if (auto* video = media_send_channel->AsVideoSendChannel()) {
+                video_channels.push_back(video);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (!video_channels.empty()) {
+      worker_thread()->BlockingCall([&video_channels, &options, this] {
+        RTC_DCHECK_RUN_ON(worker_thread());
+        for (auto* channel : video_channels) {
+          channel->SetVideoOptions(options);
+        }
+      });
+    }
   }
 
   configuration_ = modified_config;

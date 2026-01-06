@@ -113,7 +113,7 @@ class WebRtcVideoEngine : public VideoEngineInterface {
       const Environment& env,
       Call* call,
       const MediaConfig& config,
-      const VideoOptions& options,
+      const VideoOptions& options,  // Not used.
       const CryptoOptions& crypto_options) override;
 
   // TODO: https://issues.webrtc.org/360058654 - remove Legacy functions.
@@ -201,6 +201,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   RtpParameters GetRtpSendParameters(uint32_t ssrc) const override;
   std::optional<Codec> GetSendCodec() const override;
   bool SetSend(bool send) override;
+  bool SetVideoOptions(const VideoOptions& options) override;
   bool SetVideoSend(uint32_t ssrc,
                     const VideoOptions* options,
                     VideoSourceInterface<VideoFrame>* source) override;
@@ -335,6 +336,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
 
     bool SetVideoSend(const VideoOptions* options,
                       VideoSourceInterface<VideoFrame>* source);
+    void SetVideoOptions(const VideoOptions& options);
 
     // note: The encoder_selector object must remain valid for the lifetime of
     // the MediaChannel, unless replaced.
@@ -546,7 +548,6 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   WebRtcVideoReceiveChannel(const Environment& env,
                             Call* call,
                             const MediaConfig& config,
-                            const VideoOptions& options,
                             const CryptoOptions& crypto_options,
                             VideoDecoderFactory* decoder_factory);
   ~WebRtcVideoReceiveChannel() override;
@@ -822,7 +823,6 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   // TODO(deadbeef): Don't duplicate information between
   // send_params/recv_params, rtp_extensions, options, etc.
   VideoSenderParameters send_params_ RTC_GUARDED_BY(thread_checker_);
-  VideoOptions default_send_options_ RTC_GUARDED_BY(thread_checker_);
   VideoReceiverParameters recv_params_ RTC_GUARDED_BY(thread_checker_);
   int64_t last_receive_stats_log_ms_ RTC_GUARDED_BY(thread_checker_);
   const bool discard_unknown_ssrc_packets_ RTC_GUARDED_BY(thread_checker_);
