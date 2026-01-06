@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d064a9_18763770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-06T16:07:41Z",
+      "side": 1,
+      "message": "And here\u0027s a Gemini-powered attempt to get rid of Buffer::CreateUninitializedWithSize() for all the cases where it\u0027s not needed.",
+      "revId": "7b14eb36a1655dc3148b0f1d247e2b3623249e27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
