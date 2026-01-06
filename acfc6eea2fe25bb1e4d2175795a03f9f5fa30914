@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f082c4c5_1d486399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-06T23:14:18Z",
+      "side": 1,
+      "message": "\"Happy New Year! Just following up on this patch now that the holidays are over.\n\nTo recap: This fixes a race condition in grpc_signaling (added a mutex) and a crash in the benchmark tool when clients disconnect.\n\nPlease let me know if you have any questions or if there is anything else needed from my side.\"",
+      "revId": "acfc6eea2fe25bb1e4d2175795a03f9f5fa30914",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
