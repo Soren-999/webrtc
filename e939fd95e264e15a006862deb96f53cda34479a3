@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a4a73c_c18ce3d8",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-06T16:59:20Z",
+      "side": 1,
+      "message": "Are you going to follow up on this in the next few days?\n\nIf not, let\u0027s open a bug on https://issues.webrtc.org and tag the bug here. So someone can pick it up.",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 454,
+        "endChar": 13
+      },
+      "revId": "e939fd95e264e15a006862deb96f53cda34479a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
