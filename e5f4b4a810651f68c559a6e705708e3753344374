@@ -70,6 +70,30 @@
       },
       "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc608d0_71022515",
+        "filename": "infra/config/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 15909
+      },
+      "writtenOn": "2026-01-06T04:52:27Z",
+      "side": 1,
+      "message": "Hmm, this flag doesn\u0027t seem respected as expected... Probably, the infra config style is different from chromium.",
+      "parentUuid": "fa36b02b_e16b9b14",
+      "range": {
+        "startLine": 411,
+        "startChar": 45,
+        "endLine": 411,
+        "endChar": 64
+      },
+      "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
