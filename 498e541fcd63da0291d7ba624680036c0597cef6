@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5006072_c5e8a766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-06T19:20:03Z",
+      "side": 1,
+      "message": "This should also be tagged with webrtc:473768792.",
+      "revId": "498e541fcd63da0291d7ba624680036c0597cef6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eccd3241_5afb6993",
