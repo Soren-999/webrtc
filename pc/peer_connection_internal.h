@@ -140,14 +140,6 @@ class PeerConnectionSdpMethods {
                         .max_message_size = max_message_size});
   }
 
-  // Called on the signaling thread before applying transport changes to
-  // channels on the network thread. This is used to ensure safe access to
-  // channels during transport changes. This function is called in pairs:
-  // 1. `change_done == false`: Called before a transport change (e.g.
-  // SetRemoteDescription).
-  // 2. `change_done == true`: Transport change has been applied.
-  virtual void OnTransportChanging(bool change_done) = 0;
-
   // Asynchronously adds a remote candidate on the network thread.
   virtual void AddRemoteCandidate(absl::string_view mid,
                                   const Candidate& candidate) = 0;
