@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a789ea2_f36d1851",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-06T07:49:54Z",
+      "side": 1,
+      "message": "Makes sense. I changed it based on your suggestion.",
+      "parentUuid": "8bf4f5ae_e4e289ed",
+      "range": {
+        "startLine": 862,
+        "startChar": 0,
+        "endLine": 868,
+        "endChar": 26
+      },
+      "revId": "1659e8d8a534e57f3f6fb94db6ac441d6438ccda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d757b5_83fd5861",
