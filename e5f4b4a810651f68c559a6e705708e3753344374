@@ -94,6 +94,30 @@
       },
       "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d5ab9b9_10a8b274",
+        "filename": "infra/config/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-06T07:47:52Z",
+      "side": 1,
+      "message": "not sure why it does not work, it should expand as the experimental arg of luci.builder [here](https://source.chromium.org/chromium/_/webrtc/src/+/02fc2a33493b81581b37c32c8a8c6e9570f22d1b:infra/config/builders.star;l\u003d138)\n\nanyway seems there was enough runs to see that the issue is not fixed",
+      "parentUuid": "5fc608d0_71022515",
+      "range": {
+        "startLine": 411,
+        "startChar": 45,
+        "endLine": 411,
+        "endChar": 64
+      },
+      "revId": "e5f4b4a810651f68c559a6e705708e3753344374",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
