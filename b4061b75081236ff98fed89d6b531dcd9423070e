@@ -39,6 +39,30 @@
       },
       "revId": "b4061b75081236ff98fed89d6b531dcd9423070e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025ceec4_6ea9340a",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-06T09:28:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d913dbb_4706bb9d",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "b4061b75081236ff98fed89d6b531dcd9423070e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
