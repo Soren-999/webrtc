@@ -1,0 +1,93 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b8a608_a719e82e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-06T22:01:32Z",
+      "side": 1,
+      "message": "please include a webrtc committer as well for changes in webrtc so that we can get the proper number of approvals (downstream processes otherwise may stop)",
+      "revId": "bbfc8863c0f59cdc3c4068b43613bbaeb9491ee0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ec0ec6_9694f05b",
+        "filename": "modules/desktop_capture/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-06T22:01:32Z",
+      "side": 1,
+      "message": "for webrtc, please use the flat_map and flat_set types that are in the webrtc namespace.",
+      "fixSuggestions": [
+        {
+          "fixId": "d66c43c8_930ba1e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/BUILD.gn",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/desktop_capture/BUILD.gn",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 440,
+                "endChar": 0
+              },
+              "replacement": "    \"../../rtc_base/containers:flat_map\",\n    \"../../rtc_base/containers:flat_set\",\n"
+            },
+            {
+              "path": "modules/desktop_capture/BUILD.gn",
+              "range": {
+                "startLine": 535,
+                "startChar": 0,
+                "endLine": 536,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bbfc8863c0f59cdc3c4068b43613bbaeb9491ee0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30dd3a1f_1a34b592",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-06T22:01:32Z",
+      "side": 1,
+      "message": "would be good to also document why a lock is needed.",
+      "revId": "bbfc8863c0f59cdc3c4068b43613bbaeb9491ee0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
