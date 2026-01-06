@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440a0843_a176ea7b",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-06T09:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4dd2d66_1fd76f2b",
+      "range": {
+        "startLine": 128,
+        "startChar": 25,
+        "endLine": 129,
+        "endChar": 71
+      },
+      "revId": "6490309701a5aa12a0904d5a67944122b618512d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79db1640_284d553d",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-01-05T22:59:14Z",
       "side": 1,
       "message": "Consider doing\n`spa_pod_builder_long(builder, modifiers[0])` outside of the loop, and then you can remove `first`? You\u0027re in an if-block that guarantees this isn\u0027t empty.",
+      "revId": "6490309701a5aa12a0904d5a67944122b618512d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4399c9c_4f93561f",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-06T09:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79db1640_284d553d",
       "revId": "6490309701a5aa12a0904d5a67944122b618512d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
