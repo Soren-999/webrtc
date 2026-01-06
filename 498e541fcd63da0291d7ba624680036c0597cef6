@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "498e541fcd63da0291d7ba624680036c0597cef6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cf9294_2c70fef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5509
+      },
+      "writtenOn": "2026-01-06T17:09:53Z",
+      "side": 1,
+      "message": "(I need a re-+1 from you due to the change, and a second +1.)",
+      "revId": "498e541fcd63da0291d7ba624680036c0597cef6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
