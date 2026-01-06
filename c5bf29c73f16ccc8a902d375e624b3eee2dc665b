@@ -39,6 +39,30 @@
       },
       "revId": "c5bf29c73f16ccc8a902d375e624b3eee2dc665b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5551c8_6bf4a558",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-06T09:19:57Z",
+      "side": 1,
+      "message": "I can change it to return only a list of devices represented by `dev_t` and then use `GetRenderDevice(dev_t id)`.",
+      "parentUuid": "7d2afe86_2b76d286",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 56
+      },
+      "revId": "c5bf29c73f16ccc8a902d375e624b3eee2dc665b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
