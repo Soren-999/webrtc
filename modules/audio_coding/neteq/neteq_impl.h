@@ -164,6 +164,10 @@ class NetEqImpl : public NetEq {
 
   bool SetMaximumDelay(int delay_ms) override;
 
+  bool SetMaximumBufferPackets(size_t max_packets) override;
+
+  void SetFastAccelerate(bool enable) override;
+
   bool SetBaseMinimumDelayMs(int delay_ms) override;
 
   int GetBaseMinimumDelayMs() const override;

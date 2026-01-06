@@ -43,6 +43,8 @@ class PacketBuffer {
                const TickTimer* tick_timer,
                StatisticsCalculator* stats);
 
+  virtual void SetMaxNumberOfPackets(size_t max_packets);
+
   // Deletes all packets in the buffer before destroying the buffer.
   virtual ~PacketBuffer();
 

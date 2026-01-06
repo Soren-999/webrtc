@@ -55,6 +55,11 @@ class MockChannelReceive : public voe::ChannelReceiveInterface {
   MOCK_METHOD(void, SetNACKStatus, (bool enable, int max_packets), (override));
   MOCK_METHOD(void, SetRtcpMode, (RtcpMode mode), (override));
   MOCK_METHOD(void, SetNonSenderRttMeasurement, (bool enabled), (override));
+  MOCK_METHOD(void, SetJitterBufferMaxPackets, (int max_packets), (override));
+  MOCK_METHOD(void,
+              SetJitterBufferFastAccelerate,
+              (bool fast_accelerate),
+              (override));
   MOCK_METHOD(void,
               RegisterReceiverCongestionControlObjects,
               (PacketRouter*),

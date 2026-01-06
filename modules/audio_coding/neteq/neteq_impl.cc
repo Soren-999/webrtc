@@ -508,6 +508,18 @@ bool NetEqImpl::SetMaximumDelay(int delay_ms) {
   return false;
 }
 
+bool NetEqImpl::SetMaximumBufferPackets(size_t max_packets) {
+  if (max_packets > 0) {
+    packet_buffer_->SetMaxNumberOfPackets(max_packets);
+    return true;
+  }
+  return false;
+}
+
+void NetEqImpl::SetFastAccelerate(bool enable) {
+  enable_fast_accelerate_ = enable;
+}
+
 bool NetEqImpl::SetBaseMinimumDelayMs(int delay_ms) {
   if (delay_ms >= 0 && delay_ms <= 10000) {
     return controller_->SetBaseMinimumDelay(delay_ms);

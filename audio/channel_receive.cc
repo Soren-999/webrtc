@@ -191,6 +191,8 @@ class ChannelReceive : public ChannelReceiveInterface,
   void SetNACKStatus(bool enable, int max_packets) override;
   void SetRtcpMode(RtcpMode mode) override;
   void SetNonSenderRttMeasurement(bool enabled) override;
+  void SetJitterBufferMaxPackets(int max_packets) override;
+  void SetJitterBufferFastAccelerate(bool fast_accelerate) override;
 
   AudioMixer::Source::AudioFrameInfo GetAudioFrameWithInfo(
       int sample_rate_hz,
@@ -934,6 +936,19 @@ void ChannelReceive::SetRtcpMode(RtcpMode mode) {
 void ChannelReceive::SetNonSenderRttMeasurement(bool enabled) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   rtp_rtcp_->SetNonSenderRttMeasurement(enabled);
+}
+
+void ChannelReceive::SetJitterBufferMaxPackets(int max_packets) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  // None of these functions can fail.
+  MutexLock lock(&neteq_mutex_);
+  neteq_->SetMaximumBufferPackets(max_packets);
+}
+
+void ChannelReceive::SetJitterBufferFastAccelerate(bool fast_accelerate) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  MutexLock lock(&neteq_mutex_);
+  neteq_->SetFastAccelerate(fast_accelerate);
 }
 
 void ChannelReceive::RtcpPacketTypesCounterUpdated(

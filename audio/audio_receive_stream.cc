@@ -10,7 +10,6 @@
 
 #include "audio/audio_receive_stream.h"
 
-#include <cstddef>
 #include <cstdint>
 #include <map>
 #include <memory>
@@ -257,6 +256,19 @@ void AudioReceiveStreamImpl::SetNonSenderRttMeasurement(bool enabled) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
   config_.enable_non_sender_rtt = enabled;
   channel_receive_->SetNonSenderRttMeasurement(enabled);
+}
+
+void AudioReceiveStreamImpl::SetJitterBufferMaxPackets(int max_packets) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  config_.jitter_buffer_max_packets = max_packets;
+  channel_receive_->SetJitterBufferMaxPackets(max_packets);
+}
+
+void AudioReceiveStreamImpl::SetJitterBufferFastAccelerate(
+    bool fast_accelerate) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  config_.jitter_buffer_fast_accelerate = fast_accelerate;
+  channel_receive_->SetJitterBufferFastAccelerate(fast_accelerate);
 }
 
 void AudioReceiveStreamImpl::SetFrameDecryptor(

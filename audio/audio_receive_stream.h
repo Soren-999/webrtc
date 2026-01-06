@@ -100,6 +100,8 @@ class AudioReceiveStreamImpl final : public webrtc::AudioReceiveStreamInterface,
   void SetNackHistory(int history_ms) override;
   void SetRtcpMode(RtcpMode mode) override;
   void SetNonSenderRttMeasurement(bool enabled) override;
+  void SetJitterBufferMaxPackets(int max_packets) override;
+  void SetJitterBufferFastAccelerate(bool fast_accelerate) override;
   void SetFrameDecryptor(
       scoped_refptr<webrtc::FrameDecryptorInterface> frame_decryptor) override;
 

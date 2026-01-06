@@ -264,6 +264,10 @@ class NetEq {
   // the `max_delay_ms` value in the NetEq::Config struct.
   virtual bool SetMaximumDelay(int delay_ms) = 0;
 
+  virtual bool SetMaximumBufferPackets(size_t max_packets) = 0;
+
+  virtual void SetFastAccelerate(bool enable) = 0;
+
   // Sets a base minimum delay in milliseconds for packet buffer. The minimum
   // delay which is set via `SetMinimumDelay` can't be lower than base minimum
   // delay. Calling this method is similar to setting the `min_delay_ms` value

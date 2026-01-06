@@ -87,7 +87,7 @@ FakeVoiceMediaReceiveChannel::FakeVoiceMediaReceiveChannel(
           network_thread),
       max_bps_(-1) {
   output_scalings_[0] = 1.0;  // For default channel.
-  SetOptions(options);
+  SetAudioOptions(options);
 }
 FakeVoiceMediaReceiveChannel::~FakeVoiceMediaReceiveChannel() = default;
 const std::vector<Codec>& FakeVoiceMediaReceiveChannel::recv_codecs() const {
@@ -200,7 +200,8 @@ bool FakeVoiceMediaReceiveChannel::SetMaxSendBandwidth(int bps) {
   max_bps_ = bps;
   return true;
 }
-bool FakeVoiceMediaReceiveChannel::SetOptions(const AudioOptions& options) {
+bool FakeVoiceMediaReceiveChannel::SetAudioOptions(
+    const AudioOptions& options) {
   // Does a "merge" of current options and set options.
   options_.SetAll(options);
   return true;
@@ -368,7 +369,7 @@ FakeVideoMediaSendChannel::FakeVideoMediaSendChannel(
     TaskQueueBase* network_thread)
     : RtpSendChannelHelper<VideoMediaSendChannelInterface>(network_thread),
       max_bps_(-1) {
-  SetOptions(options);
+  SetVideoOptions(options);
 }
 FakeVideoMediaSendChannel::~FakeVideoMediaSendChannel() = default;
 const std::vector<Codec>& FakeVideoMediaSendChannel::send_codecs() const {
@@ -405,7 +406,7 @@ bool FakeVideoMediaSendChannel::SetVideoSend(
     const VideoOptions* options,
     VideoSourceInterface<VideoFrame>* source) {
   if (options) {
-    if (!SetOptions(*options)) {
+    if (!SetVideoOptions(*options)) {
       return false;
     }
   }
@@ -430,7 +431,7 @@ bool FakeVideoMediaSendChannel::SetSendCodecs(
 
   return true;
 }
-bool FakeVideoMediaSendChannel::SetOptions(const VideoOptions& options) {
+bool FakeVideoMediaSendChannel::SetVideoOptions(const VideoOptions& options) {
   options_ = options;
   return true;
 }

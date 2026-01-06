@@ -842,7 +842,7 @@ WebRtcVideoEngine::CreateReceiveChannel(const Environment& env,
                                         const VideoOptions& options,
                                         const CryptoOptions& crypto_options) {
   return std::make_unique<WebRtcVideoReceiveChannel>(
-      env, call, config, options, crypto_options, decoder_factory_.get());
+      env, call, config, crypto_options, decoder_factory_.get());
 }
 
 std::vector<Codec> WebRtcVideoEngine::LegacySendCodecs(bool include_rtx) const {
@@ -1494,6 +1494,16 @@ bool WebRtcVideoSendChannel::SetSend(bool send) {
   return true;
 }
 
+bool WebRtcVideoSendChannel::SetVideoOptions(const VideoOptions& options) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  TRACE_EVENT0("webrtc", "WebRtcVideoSendChannel::SetVideoOptions");
+  default_send_options_ = options;
+  for (const auto& kv : send_streams_) {
+    kv.second->SetVideoOptions(options);
+  }
+  return true;
+}
+
 bool WebRtcVideoSendChannel::SetVideoSend(
     uint32_t ssrc,
     const VideoOptions* options,
@@ -1878,6 +1888,26 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::WebRtcVideoSendStream(
 WebRtcVideoSendChannel::WebRtcVideoSendStream::~WebRtcVideoSendStream() {
   if (stream_ != nullptr) {
     call_->DestroyVideoSendStream(stream_);
+  }
+}
+
+void WebRtcVideoSendChannel::WebRtcVideoSendStream::SetVideoOptions(
+    const VideoOptions& options) {
+  TRACE_EVENT0("webrtc", "WebRtcVideoSendStream::SetVideoOptions");
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+
+  VideoOptions old_options = parameters_.options;
+  parameters_.options.SetAll(options);
+  if (parameters_.options.is_screencast.value_or(false) !=
+          old_options.is_screencast.value_or(false) &&
+      parameters_.codec_settings) {
+    // If screen content settings change, we may need to recreate the codec
+    // instance so that the correct type is used.
+    SetCodec(*parameters_.codec_settings, parameters_.codec_settings_list);
+  }
+
+  if (parameters_.options != old_options) {
+    ReconfigureEncoder(nullptr);
   }
 }
 
@@ -2767,7 +2797,6 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveChannel(
     const Environment& env,
     Call* call,
     const MediaConfig& config,
-    const VideoOptions& options,
     const CryptoOptions& crypto_options,
     VideoDecoderFactory* decoder_factory)
     : MediaChannelUtil(call->network_thread(), config.enable_dscp),
@@ -2778,7 +2807,6 @@ WebRtcVideoReceiveChannel::WebRtcVideoReceiveChannel(
       default_sink_(nullptr),
       video_config_(config.video),
       decoder_factory_(decoder_factory),
-      default_send_options_(options),
       last_receive_stats_log_ms_(-1),
       discard_unknown_ssrc_packets_(env_.field_trials().IsEnabled(
           "WebRTC-Video-DiscardPacketsWithUnknownSsrc")),

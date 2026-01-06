@@ -181,6 +181,8 @@ class AudioReceiveStreamInterface : public MediaReceiveStreamInterface {
   virtual void SetDecoderMap(std::map<int, SdpAudioFormat> decoder_map) = 0;
   virtual void SetNackHistory(int history_ms) = 0;
   virtual void SetNonSenderRttMeasurement(bool enabled) = 0;
+  virtual void SetJitterBufferMaxPackets(int max_packets) = 0;
+  virtual void SetJitterBufferFastAccelerate(bool fast_accelerate) = 0;
 
   // Returns true if the stream has been started.
   virtual bool IsRunning() const = 0;

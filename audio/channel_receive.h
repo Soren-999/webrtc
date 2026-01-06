@@ -149,6 +149,8 @@ class ChannelReceiveInterface : public RtpPacketSinkInterface {
   virtual void SetNACKStatus(bool enable, int max_packets) = 0;
   virtual void SetRtcpMode(webrtc::RtcpMode mode) = 0;
   virtual void SetNonSenderRttMeasurement(bool enabled) = 0;
+  virtual void SetJitterBufferMaxPackets(int max_packets) = 0;
+  virtual void SetJitterBufferFastAccelerate(bool fast_accelerate) = 0;
 
   virtual AudioMixer::Source::AudioFrameInfo GetAudioFrameWithInfo(
       int sample_rate_hz,

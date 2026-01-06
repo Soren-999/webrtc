@@ -47,6 +47,8 @@ class MockAudioReceiveStream : public AudioReceiveStreamInterface,
   MOCK_METHOD(void, SetNackHistory, (int), (override));
   MOCK_METHOD(void, SetRtcpMode, (RtcpMode), (override));
   MOCK_METHOD(void, SetNonSenderRttMeasurement, (bool), (override));
+  MOCK_METHOD(void, SetJitterBufferMaxPackets, (int), (override));
+  MOCK_METHOD(void, SetJitterBufferFastAccelerate, (bool), (override));
   MOCK_METHOD(void,
               SetFrameDecryptor,
               (scoped_refptr<FrameDecryptorInterface>),
