@@ -42,16 +42,18 @@ Buffer ExtractI420BufferWithSize(const VideoFrame& frame,
 
     size_t length =
         CalcBufferSize(VideoType::kI420, scaled->width(), scaled->height());
-    Buffer buffer = Buffer::CreateUninitializedWithSize(length);
+    Buffer buffer = Buffer::CreateWithCapacity(length);
     RTC_CHECK_NE(ExtractBuffer(scaled, length, buffer.data()), -1);
+    buffer.SetSize(length);
     return buffer;
   }
 
   // No resize.
   size_t length =
       CalcBufferSize(VideoType::kI420, frame.width(), frame.height());
-  Buffer buffer = Buffer::CreateUninitializedWithSize(length);
+  Buffer buffer = Buffer::CreateWithCapacity(length);
   RTC_CHECK_NE(ExtractBuffer(frame, length, buffer.data()), -1);
+  buffer.SetSize(length);
   return buffer;
 }
 

@@ -575,8 +575,10 @@ class AcmSenderBitExactnessOldApi : public ::testing::Test,
 
     // Extract and verify the payload checksum.
     Buffer checksum_result =
-        Buffer::CreateUninitializedWithSize(payload_checksum_->Size());
-    payload_checksum_->Finish(checksum_result.data(), checksum_result.size());
+        Buffer::CreateWithCapacity(payload_checksum_->Size());
+    payload_checksum_->Finish(checksum_result.data(),
+                              checksum_result.capacity());
+    checksum_result.SetSize(payload_checksum_->Size());
     checksum_string = hex_encode(checksum_result);
     ExpectChecksumEq(payload_checksum_ref, checksum_string);
 

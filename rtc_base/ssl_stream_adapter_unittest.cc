@@ -1413,14 +1413,14 @@ TEST_F(SSLStreamAdapterTestDTLS, TestDTLSSrtpExporter) {
   ASSERT_TRUE(
       GetSrtpKeyAndSaltLengths(selected_crypto_suite, &key_len, &salt_len));
   ZeroOnFreeBuffer<uint8_t> client_out =
-      ZeroOnFreeBuffer<uint8_t>::CreateUninitializedWithSize(
-          2 * (key_len + salt_len));
+      ZeroOnFreeBuffer<uint8_t>::CreateWithCapacity(2 * (key_len + salt_len));
   ZeroOnFreeBuffer<uint8_t> server_out =
-      ZeroOnFreeBuffer<uint8_t>::CreateUninitializedWithSize(
-          2 * (key_len + salt_len));
+      ZeroOnFreeBuffer<uint8_t>::CreateWithCapacity(2 * (key_len + salt_len));
 
   EXPECT_TRUE(client_ssl_->ExportSrtpKeyingMaterial(client_out));
+  client_out.SetSize(2 * (key_len + salt_len));
   EXPECT_TRUE(server_ssl_->ExportSrtpKeyingMaterial(server_out));
+  server_out.SetSize(2 * (key_len + salt_len));
   EXPECT_EQ(client_out, server_out);
 }
 

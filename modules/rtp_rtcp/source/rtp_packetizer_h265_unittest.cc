@@ -54,7 +54,7 @@ struct NalUnitHeader {
 // Creates Buffer that looks like nal unit of given header and size.
 Buffer GenerateNalUnit(NalUnitHeader header, size_t size) {
   RTC_CHECK_GT(size, 0);
-  Buffer buffer = Buffer::CreateUninitializedWithSize(size);
+  Buffer buffer = Buffer::CreateWithCapacity(size);
   buffer[0] = (header.nal_unit_type << 1) | (header.nuh_layer_id >> 5);
   buffer[1] = (header.nuh_layer_id << 3) | header.nuh_temporal_id_plus1;
   for (size_t i = 2; i < size; ++i) {
@@ -63,51 +63,54 @@ Buffer GenerateNalUnit(NalUnitHeader header, size_t size) {
   // Last byte shouldn't be 0, or it may be counted as part of next 4-byte start
   // sequence.
   buffer[size - 1] |= 0x10;
+  buffer.SetSize(size);
   return buffer;
 }
 
 // Create frame consisting of nalus of given size.
 Buffer CreateFrame(std::initializer_list<size_t> nalu_sizes) {
   static constexpr int kStartCodeSize = 3;
-  Buffer frame = Buffer::CreateUninitializedWithSize(
-      absl::c_accumulate(nalu_sizes, size_t{0}) +
-      kStartCodeSize * nalu_sizes.size());
+  size_t frame_size = absl::c_accumulate(nalu_sizes, size_t{0}) +
+                      kStartCodeSize * nalu_sizes.size();
+  Buffer frame = Buffer::CreateWithCapacity(frame_size);
   size_t offset = 0;
   for (size_t nalu_size : nalu_sizes) {
     EXPECT_GE(nalu_size, 1u);
     // Insert nalu start code
-    frame[offset] = 0;
-    frame[offset + 1] = 0;
-    frame[offset + 2] = 1;
+    frame.data()[offset] = 0;
+    frame.data()[offset + 1] = 0;
+    frame.data()[offset + 2] = 1;
     // Set some valid header.
-    frame[offset + 3] = 2;
+    frame.data()[offset + 3] = 2;
     // Fill payload avoiding accidental start codes
     if (nalu_size > 1) {
       memset(frame.data() + offset + 4, 0x3f, nalu_size - 1);
     }
     offset += (kStartCodeSize + nalu_size);
   }
+  frame.SetSize(frame_size);
   return frame;
 }
 
 // Create frame consisting of given nalus.
 Buffer CreateFrame(ArrayView<const Buffer> nalus) {
   static constexpr int kStartCodeSize = 3;
-  int frame_size = 0;
+  size_t frame_size = 0;
   for (const Buffer& nalu : nalus) {
     frame_size += (kStartCodeSize + nalu.size());
   }
-  Buffer frame = Buffer::CreateUninitializedWithSize(frame_size);
+  Buffer frame = Buffer::CreateWithCapacity(frame_size);
   size_t offset = 0;
   for (const Buffer& nalu : nalus) {
     // Insert nalu start code
-    frame[offset] = 0;
-    frame[offset + 1] = 0;
-    frame[offset + 2] = 1;
+    frame.data()[offset] = 0;
+    frame.data()[offset + 1] = 0;
+    frame.data()[offset + 2] = 1;
     // Copy the nalu unit.
     memcpy(frame.data() + offset + 3, nalu.data(), nalu.size());
     offset += (kStartCodeSize + nalu.size());
   }
+  frame.SetSize(frame_size);
   return frame;
 }
 
