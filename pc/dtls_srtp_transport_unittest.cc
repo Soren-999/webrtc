@@ -132,9 +132,10 @@ class DtlsSrtpTransportTest : public ::testing::Test {
 
     size_t rtp_len = sizeof(kPcmuFrame);
     size_t packet_size = rtp_len + kRtpAuthTagLen;
-    Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
+    Buffer rtp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
     char* rtp_packet_data = rtp_packet_buffer.data<char>();
     memcpy(rtp_packet_data, kPcmuFrame, rtp_len);
+    rtp_packet_buffer.SetSize(rtp_len);
     // In order to be able to run this test function multiple times we can not
     // use the same sequence number twice. Increase the sequence number by one.
     SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,
@@ -165,8 +166,8 @@ class DtlsSrtpTransportTest : public ::testing::Test {
   void SendRecvRtcpPackets() {
     size_t rtcp_len = sizeof(kRtcpReportForTest);
     size_t packet_size = rtcp_len + 4 + kRtpAuthTagLen;
-    Buffer rtcp_packet_buffer =
-        Buffer::CreateUninitializedWithSize(packet_size);
+    Buffer rtcp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
+    rtcp_packet_buffer.SetSize(rtcp_len);
 
     // TODO(zhihuang): Remove the extra copy when the SendRtpPacket method
     // doesn't take the CopyOnWriteBuffer by pointer.
@@ -205,9 +206,10 @@ class DtlsSrtpTransportTest : public ::testing::Test {
 
     size_t rtp_len = sizeof(kPcmuFrameWithExtensions);
     size_t packet_size = rtp_len + kRtpAuthTagLen;
-    Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
+    Buffer rtp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
     char* rtp_packet_data = rtp_packet_buffer.data<char>();
     memcpy(rtp_packet_data, kPcmuFrameWithExtensions, rtp_len);
+    rtp_packet_buffer.SetSize(rtp_len);
     // In order to be able to run this test function multiple times we can not
     // use the same sequence number twice. Increase the sequence number by one.
     SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,

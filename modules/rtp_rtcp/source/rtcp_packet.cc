@@ -22,13 +22,15 @@ namespace webrtc {
 namespace rtcp {
 
 Buffer RtcpPacket::Build() const {
-  Buffer packet = Buffer::CreateUninitializedWithSize(BlockLength());
+  size_t capacity = BlockLength();
+  Buffer packet = Buffer::CreateWithCapacity(capacity);
 
   size_t length = 0;
-  bool created = Create(packet.data(), &length, packet.capacity(), nullptr);
+  bool created = Create(packet.data(), &length, capacity, nullptr);
   RTC_DCHECK(created) << "Invalid packet is not supported.";
-  RTC_DCHECK_EQ(length, packet.size())
+  RTC_DCHECK_EQ(length, capacity)
       << "BlockLength mispredicted size used by Create";
+  packet.SetSize(length);
 
   return packet;
 }
