@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3146a49e_a024bb24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T12:33:41Z",
+      "side": 1,
+      "message": "Adding Danil, since he reviewed the previous one.",
+      "revId": "cd65f061a4320ba57b34b1a1c0509fdc87e02495",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
