@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80419cab_839b290e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-07T13:50:15Z",
+      "side": 1,
+      "message": "jleconte: could you please update the internal variant of the rtc_test template definition along the lines of https://webrtc-review.googlesource.com/c/src/+/432801/12/webrtc.gni\n\nThat should in theory make the internal bot pass while currently it would fail.",
+      "revId": "c39801d866da59a24328d962124fbfb01b511d4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
