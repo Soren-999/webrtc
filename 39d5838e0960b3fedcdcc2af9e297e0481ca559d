@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5a6a5a_509d80b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-07T15:35:26Z",
+      "side": 1,
+      "message": "LGTM (assuming the comment will be addressed).",
+      "revId": "39d5838e0960b3fedcdcc2af9e297e0481ca559d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69ff163_283449e7",
+        "filename": "media/base/video_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-07T15:35:26Z",
+      "side": 1,
+      "message": "Too many brackets",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 8
+      },
+      "revId": "39d5838e0960b3fedcdcc2af9e297e0481ca559d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
