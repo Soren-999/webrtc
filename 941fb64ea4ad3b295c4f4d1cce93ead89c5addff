@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "88a0ba43_98d81113",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T10:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7676af_288ae470",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8d709083_81a3e21e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 13
@@ -37,6 +61,24 @@
       "writtenOn": "2026-01-07T09:46:33Z",
       "side": 1,
       "message": "I have some mixed thoughts about this change.\nSure it is nicer to be explicit that Buffer (and CowBuffer) work with memory that might be uninitialized.\n\nBut that is almost always true for the \u0027Buffer\u0027 class. Could that be documented somehow by the type itself?\nWhen one need buffer that handles only initialized memory, then std::vector\u003cT\u003e might be a better alternative to \u0027Buffer\u003cT\u003e\u0027 type.\n\nMay be \u0027Buffer\u0027 type should be removed altogether in favor of std::vector where memory is always initialized, std::unique_ptr\u003cT[]\u003e where performance is more important, and CowBuffer where buffer need to be passed around.",
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfdbecb_ea725277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T10:11:57Z",
+      "side": 1,
+      "message": "Actually most usages of \"Buffer\" work with the size() function - everything below \"size()\" is initialized, and all the functions that move size() (except SetSize()) also initialize the bytes between old \"size\" and new \"size\".\n\nThe reason given in 2021 for keeping the ability to do uninitialized stuff was performance; I\u0027m not sure it actually matters, given how little code actually uses that feature.\n\nRemoving Buffer altogether is (I think) a much larger effort.",
+      "parentUuid": "8d709083_81a3e21e",
       "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -72,6 +114,24 @@
           ]
         }
       ],
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc8cfaa_3fef4296",
+        "filename": "modules/rtp_rtcp/source/rtp_format_h264_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T10:11:57Z",
+      "side": 1,
+      "message": "The next CL in the chain is a Gemini-powered pass at using CreateWithCapacity where appropriate. It uncovered some interesting edge cases.\n\nIn this case, SetSize() is setting with the same value as CreateUninitializedWithSize, so it is redundant. Deleted.",
+      "parentUuid": "1af4aec3_22c28830",
       "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -113,6 +173,30 @@
           ]
         }
       ],
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184cd756_b0dda18a",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T10:11:57Z",
+      "side": 1,
+      "message": "This is part of the general move from \"char\" type to \"uint8_t\" type when handling binary data. It\u0027s a sideswipe.",
+      "parentUuid": "4e858675_97cb278f",
+      "range": {
+        "startLine": 257,
+        "startChar": 23,
+        "endLine": 257,
+        "endChar": 36
+      },
       "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
