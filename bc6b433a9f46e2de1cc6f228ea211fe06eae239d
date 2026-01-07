@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a471b200_1173f05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T08:51:34Z",
+      "side": 1,
+      "message": "Comments on the architectural issue - haven\u0027t taken a second look at the code.\nHappy new year!",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3178dc3e_8d73d9fa",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "The intent is to wire up this callback from the receiver.\n\nThis CL is plumbing.\n\nIf you can tell me how to wire up the callback from the receiver without first going through this spaghetti engine code, I am eager to listen.\n\nHowever because the getSSRC call path already goes through this mess, and it would be a bug if the getter and the callback ever diverges, I do think it makes a lot more sense to refactor them together than to maintain two separate ways to get around this issue.\n\nHow do we move forward?",
       "parentUuid": "3178dc3e_8d73d9fa",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187428c9_564bff39",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T08:51:34Z",
+      "side": 1,
+      "message": "I\u0027d like to think of this as two separate efforts:\n\n- Make a callback that ensures that the client can get the SSRC-change notice from the receiver (exposed at the API)\n- Make a set of changes that ensure that the receiver and the engine are always in sync about what the SSRC is - which will involve a call-up (not necessarily shaped like a settable callback, could be a callback injected at channel construction time). This should be invisible from the API.\n\nI\u0027m going to add Tommi on this one, since he\u0027s been strugging with the channel and the threading of the receiver \u003c-\u003echannel mapping.",
+      "parentUuid": "b20b0f1f_121d9b9b",
       "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
