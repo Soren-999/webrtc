@@ -13,15 +13,19 @@
 
 #include <memory>
 
+#include "api/environment/environment.h"
 #include "api/video/corruption_detection/frame_instrumentation_generator.h"
 #include "api/video/video_codec_type.h"
+#include "api/video_codecs/scalability_mode.h"
 
 namespace webrtc {
 
 class FrameInstrumentationGeneratorFactory {
  public:
   static std::unique_ptr<FrameInstrumentationGenerator> Create(
-      VideoCodecType video_codec_type);
+      const Environment& environment,
+      VideoCodecType video_codec_type,
+      std::optional<ScalabilityMode> scalability_mode = std::nullopt);
 };
 
 }  // namespace webrtc

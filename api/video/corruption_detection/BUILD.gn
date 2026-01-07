@@ -82,7 +82,9 @@ rtc_library("frame_instrumentation_generator_factory") {
   deps = [
     ":frame_instrumentation_generator_header",
     "../:video_frame",
+    "../../../api/environment",
     "../../../video/corruption_detection:frame_instrumentation_generator_impl",
+    "../../video_codecs:scalability_mode",
     "../../video_codecs:video_codecs_api",
   ]
 }
@@ -112,6 +114,7 @@ rtc_library("frame_instrumentation_generator") {
     ":frame_instrumentation_generator_header",
     "../:encoded_image",
     "../:video_frame",
+    "../../video_codecs:scalability_mode",
     "../../video_codecs:video_codecs_api",
   ]
 }

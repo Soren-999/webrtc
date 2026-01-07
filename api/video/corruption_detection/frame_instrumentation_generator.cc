@@ -12,15 +12,18 @@
 
 #include <memory>
 
+#include "api/environment/environment_factory.h"  // nogncheck
 #include "api/video/corruption_detection/frame_instrumentation_generator_factory.h"
 #include "api/video/video_codec_type.h"
+#include "api/video_codecs/scalability_mode.h"
 
 namespace webrtc {
 
 // TODO: bugs.webrtc.org/358039777 - Remove once downstream usage is gone.
 std::unique_ptr<FrameInstrumentationGenerator>
 FrameInstrumentationGenerator::Create(VideoCodecType video_codec_type) {
-  return FrameInstrumentationGeneratorFactory::Create(video_codec_type);
+  return FrameInstrumentationGeneratorFactory::Create(
+      EnvironmentFactory().Create(), video_codec_type, ScalabilityMode::kL1T1);
 }
 
 }  // namespace webrtc
