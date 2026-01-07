@@ -223,6 +223,30 @@
       },
       "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33820c5c_56af395c",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T10:31:24Z",
+      "side": 1,
+      "message": "Oops! Seems this was cleaned up in the meantime, and I didn\u0027t detect it when I rebased the CL. Thanks for catching!",
+      "parentUuid": "f8817368_4bd07db0",
+      "range": {
+        "startLine": 257,
+        "startChar": 23,
+        "endLine": 257,
+        "endChar": 36
+      },
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
