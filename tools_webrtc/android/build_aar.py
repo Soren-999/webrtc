@@ -145,7 +145,7 @@ def _GetOutputDirectory(build_dir, arch):
 
 def _GetTargetCpu(arch):
     """Returns target_cpu for the GN build with the given architecture."""
-    if arch in ['armeabi', 'armeabi-v7a']:
+    if arch in == 'armeabi-v7a':
         return 'arm'
     if arch == 'arm64-v8a':
         return 'arm64'
@@ -153,17 +153,6 @@ def _GetTargetCpu(arch):
         return 'x86'
     if arch == 'x86_64':
         return 'x64'
-    raise Exception('Unknown arch: ' + arch)
-
-
-def _GetArmVersion(arch):
-    """Returns arm_version for the GN build with the given architecture."""
-    if arch == 'armeabi':
-        return 6
-    if arch == 'armeabi-v7a':
-        return 7
-    if arch in ['arm64-v8a', 'x86', 'x86_64']:
-        return None
     raise Exception('Unknown arch: ' + arch)
 
 
@@ -186,9 +175,6 @@ def Build(build_dir, arch, use_remoteexec, extra_gn_args, extra_gn_switches,
             'use_remoteexec': True,
             'use_reclient': False,
         })
-    arm_version = _GetArmVersion(arch)
-    if arm_version:
-        gn_args['arm_version'] = arm_version
     gn_args_str = '--args=' + ' '.join(
         [k + '=' + _EncodeForGN(v)
          for k, v in gn_args.items()] + extra_gn_args)
