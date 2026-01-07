@@ -56,6 +56,30 @@
       },
       "revId": "02ebe02c94fa48e1ce249bc11cb5651f00457a12",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06a7223_d719d809",
+        "filename": "media/base/video_adapter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-07T12:31:04Z",
+      "side": 1,
+      "message": "Updated with simplified condition. Should be fine, unittests looks good",
+      "parentUuid": "d4cded35_9a5938fb",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 71
+      },
+      "revId": "02ebe02c94fa48e1ce249bc11cb5651f00457a12",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
