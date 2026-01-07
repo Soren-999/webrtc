@@ -75,6 +75,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "211d1b2e_3282518f",
+        "filename": "modules/desktop_capture/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-07T07:29:50Z",
+      "side": 1,
+      "message": "I made this change part of https://webrtc-review.googlesource.com/c/src/+/433560.",
+      "parentUuid": "35ec0ec6_9694f05b",
+      "revId": "bbfc8863c0f59cdc3c4068b43613bbaeb9491ee0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30dd3a1f_1a34b592",
         "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
         "patchSetId": 9
@@ -86,6 +104,24 @@
       "writtenOn": "2026-01-06T22:01:32Z",
       "side": 1,
       "message": "would be good to also document why a lock is needed.",
+      "revId": "bbfc8863c0f59cdc3c4068b43613bbaeb9491ee0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c5d018_1ce6b850",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-07T07:29:50Z",
+      "side": 1,
+      "message": "Also done as part of https://webrtc-review.googlesource.com/c/src/+/433560.",
+      "parentUuid": "30dd3a1f_1a34b592",
       "revId": "bbfc8863c0f59cdc3c4068b43613bbaeb9491ee0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
