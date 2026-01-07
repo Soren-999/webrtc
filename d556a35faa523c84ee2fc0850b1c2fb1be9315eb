@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d336e055_a973c77f",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-07T10:55:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure this code is at the correct place here. The execution reaches here if the app_handler_ was just created in this function. What would\u0027ve set `found_editor_for_chosen_slide_show_` in this case?",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d94607c_d18a63b5",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-07T10:55:53Z",
+      "side": 1,
+      "message": "Could you please explain why this is needed?",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "693345e9_80b97c25",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 264,
+                "endChar": 0
+              },
+              "replacement": "  // When the editor window is found, it means the capture has successfully\n  // started on the PowerPoint application. Therefore, any full-screen slide\n  // show created subsequently can be considered as having been created after\n  // the capture started, enabling the heuristic to switch to it.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec16032_807371d8",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-07T10:55:53Z",
+      "side": 1,
+      "message": "Please add more details to the comment. The behavior here isn\u0027t obvious: if there\u0027s an editor for the slideshow we pretend that user selected the editor window and then rely on FullscreenWindowDetector to switch to the actual presentation window below.",
+      "range": {
+        "startLine": 259,
+        "startChar": 59,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
