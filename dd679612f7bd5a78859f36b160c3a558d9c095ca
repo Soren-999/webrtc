@@ -16,6 +16,24 @@
       "message": "FYI, it crashes here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.cc;l\u003d442;drc\u003dbbfc8863c0f59cdc3c4068b43613bbaeb9491ee0\n\nTo reproduce: start a meet call, let someone else join and share the screen.\n\nThe crash stack:\n```\n\t0x00005c19ddd255e6\t(chrome -egl_dmabuf.cc)\t\t__clang_trap_msg$Undefined Behavior Sanitizer$Control flow integrity check failed\n0x00005c19ddd255e6\t(chrome -egl_dmabuf.cc:442)\t\twebrtc::EglDrmDevice::EnsureInitialized()\n0x00005c19ddd26a51\t(chrome -egl_dmabuf.cc:781)\t\twebrtc::EglDmaBuf::EglDmaBuf()\n0x00005c19ddd21d5f\t(chrome -unique_ptr.h:756)\t\tstd::__Cr::unique_ptr\u003cwebrtc::EglDmaBuf, std::__Cr::default_delete\u003cwebrtc::EglDmaBuf\u003e\u003e std::__Cr::make_unique\u003cwebrtc::EglDmaBuf, 0\u003e()\n0x00005c19ddd21d5f\t(chrome -shared_screencast_stream.cc:468)\t\twebrtc::SharedScreenCastStreamPrivate::StartScreenCastStream(unsigned int, int, unsigned int, unsigned int, bool, webrtc::DesktopCapturer::Callback*)\n0x00005c19ddd1ce55\t(chrome -base_capturer_pipewire.cc:88)\t\twebrtc::BaseCapturerPipeWire::OnScreenCastRequestResult(webrtc::xdg_portal::RequestResponse, unsigned int, int)\n0x00005c19ddd1dd3f\t(chrome -base_capturer_pipewire.cc)\t\tnon-virtual thunk to webrtc::BaseCapturerPipeWire::OnScreenCastRequestResult(webrtc::xdg_portal::RequestResponse, unsigned int, int)\n0x00005c19ddd1dd3f\t(chrome -screencast_portal.cc:144)\t\twebrtc::ScreenCastPortal::OnPortalDone(webrtc::xdg_portal::RequestResponse)\n0x00005c19ddd1e8a5\t(chrome -screencast_portal.cc)\t\twebrtc::ScreenCastPortal::OnOpenPipeWireRemoteRequested(_GDBusProxy*, _GAsyncResult*, void*)\n```",
       "revId": "dd679612f7bd5a78859f36b160c3a558d9c095ca",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0f1b9c_4425bc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-07T18:49:56Z",
+      "side": 1,
+      "message": "Hmm, I think it\u0027s one of the usual CFI checks causing the crash. I have been testing this with Firefox and not Chromium. I will test a build with CFI checks enabled and fix it.",
+      "parentUuid": "4045b943_7a90f2aa",
+      "revId": "dd679612f7bd5a78859f36b160c3a558d9c095ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
