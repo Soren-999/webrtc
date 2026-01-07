@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e9b2cc_397b40cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "Seems reasonable with a few comments; though we\u0027ll also need to double check for any CFI issues here and resolve the issues in the upstream.",
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb215b0_75352ad9",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "Style guide generally frowns on this, preferring `make_unique`; but in cases where it\u0027s unavoidable due to private constructors `absl::WrapUnique` should be used instead.\n\nAlternatively, you can use the Passkey pattern: https://source.chromium.org/chromium/chromium/src/+/main:docs/patterns/passkey.md;bpv\u003d1\n\nThough I think there\u0027s often not an issue with just exposing a factory and a default constructor and kind of trusting consumers; but maybe it\u0027s worse for this type setup.",
+      "range": {
+        "startLine": 746,
+        "startChar": 18,
+        "endLine": 746,
+        "endChar": 61
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7416e55d_f1a10093",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "Should be absl::WrapUnique",
+      "range": {
+        "startLine": 1086,
+        "startChar": 5,
+        "endLine": 1086,
+        "endChar": 56
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096163fd_d6ccec9f",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "Should be TODO with a bug # (and below)\ne.g.\n// TODO(https://crbug.com/XXXXX)",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6c8bf2_f9617388",
+        "filename": "modules/desktop_capture/linux/wayland/test/test_egl_dmabuf.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 14,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71cc7381_a7354519",
+        "filename": "modules/desktop_capture/linux/wayland/test/test_egl_dmabuf.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 14,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd484b0_a3ce5c1c",
+        "filename": "modules/desktop_capture/linux/wayland/test/test_egl_dmabuf.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "NIT: Source?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2f421a_4e92b752",
+        "filename": "modules/desktop_capture/linux/wayland/test/test_egl_dmabuf.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-07T20:57:00Z",
+      "side": 1,
+      "message": "Style is kFooBar now rather than FOO_BAR: https://google.github.io/styleguide/cppguide.html#Constant_Names\n\n(Applies below as well).",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
