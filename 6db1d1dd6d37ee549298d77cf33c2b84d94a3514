@@ -1,0 +1,255 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6d86c9_24581ca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T21:42:52Z",
+      "side": 1,
+      "message": "This fits with the pattern of storing a copy of stuff at the stream level that can be applied to newly created objects - there are more examples of that pattern.\n\nMakes me think that we\u0027re really holding this wrong - that the send/receive streams should be initialized with a reference to their owning channel objects and look to them for their settings. But that only works if there\u0027s no internal state that needs to be updated when those settings change.\n\nStill, the CL seems to me to be a little rough - comments below.",
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145e304e_059e17a4",
+        "filename": "media/base/fake_media_engine.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T21:42:52Z",
+      "side": 1,
+      "message": "Seems odd to have a public method in the superclass be a private method in the subclass. Is this just a collision of names, or are the functions really the same, and should be public?",
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17683a5_90f035cb",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T21:42:52Z",
+      "side": 1,
+      "message": "Is this a debug message, or something we want to log in production?",
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b579e8c3_edab5507",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T21:42:52Z",
+      "side": 1,
+      "message": "I think multiple receive streams per channel are a Plan B only feature. This code will also have an effect if there\u0027s only one stream, which will be the Unified Plan version. Not important (I think), but comment might survive longer if you delete \"all\" and just say \"receive streams\".",
+      "fixSuggestions": [
+        {
+          "fixId": "5789872c_274c0299",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2261,
+                "startChar": 0,
+                "endLine": 2262,
+                "endChar": 0
+              },
+              "replacement": "  // Check if any options changed that should apply to all receive streams. Note\n  // that multiple receive streams per channel is a Plan B only feature.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f160d8_83aa7cd4",
+        "filename": "pc/peer_connection_audio_options_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T21:42:52Z",
+      "side": 1,
+      "message": "Most fixtures call this simply pc() and use the function every time rather than storing a pointer.",
+      "fixSuggestions": [
+        {
+          "fixId": "280f997e_37187290",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "  PeerConnection* pc() {\n"
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "  auto* pc_impl \u003d fixture.pc();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b49e4a_865ec6f0",
+        "filename": "pc/peer_connection_audio_options_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T21:42:52Z",
+      "side": 1,
+      "message": "Any particular reason why this isn\u0027t a TEST_F(AudioOptionsTestFixture, AudioOptionsAppliedOnCreateChannel)? (with a new name for the fixture, of course)\n\nThat seems to be a more common pattern.",
+      "fixSuggestions": [
+        {
+          "fixId": "9121e627_d70cafd2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "class PeerConnectionAudioOptionsTest : public ::testing::Test {\n"
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  PeerConnectionAudioOptionsTest()\n"
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "TEST_F(PeerConnectionAudioOptionsTest, AudioOptionsAppliedOnCreateChannel) {\n"
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "  auto result \u003d CreatePeerConnection(config);\n"
+            },
+            {
+              "path": "pc/peer_connection_audio_options_unittest.cc",
+              "range": {
+                "startLine": 138,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "  auto* pc_impl \u003d peer_connection();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae23903c_848949bf",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T21:42:52Z",
+      "side": 1,
+      "message": "This piece of code deserves comments. The same function name (SetOptions()) is used for setting receive audio options and send video options, while receive video options and send audio options apparently don\u0027t exist.\n\nOne option is to change the function names to SetSendOptions and SetReceiveOptions; another is to just add the comment explaining why it looks like that.",
+      "fixSuggestions": [
+        {
+          "fixId": "30c73040_da119e53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 464,
+                "startChar": 0,
+                "endLine": 464,
+                "endChar": 0
+              },
+              "replacement": "      // Apply options to the receive channel for audio and send channel for\n      // video. Note that audio options are primarily for receiving, and video\n      // options are primarily for sending.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
