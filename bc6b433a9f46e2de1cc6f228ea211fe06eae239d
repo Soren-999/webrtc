@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b20b0f1f_121d9b9b",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-01-07T08:43:07Z",
+      "side": 1,
+      "message": "The intent is to wire up this callback from the receiver.\n\nThis CL is plumbing.\n\nIf you can tell me how to wire up the callback from the receiver without first going through this spaghetti engine code, I am eager to listen.\n\nHowever because the getSSRC call path already goes through this mess, and it would be a bug if the getter and the callback ever diverges, I do think it makes a lot more sense to refactor them together than to maintain two separate ways to get around this issue.\n\nHow do we move forward?",
+      "parentUuid": "3178dc3e_8d73d9fa",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efb0e90f_497ddc05",
         "filename": "media/engine/webrtc_video_engine_unittest.cc",
         "patchSetId": 4
