@@ -16,6 +16,23 @@
       "message": "Still LGTM",
       "revId": "296aefa109cc1be178146b78e3599199cc368a85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99490b71_51d4407f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-07T07:31:23Z",
+      "side": 1,
+      "message": "Hi Tomas, I incorporated your suggestions from the previous review and added you as a reviewer to all the following reviews.",
+      "revId": "296aefa109cc1be178146b78e3599199cc368a85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
