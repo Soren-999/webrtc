@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e484b9ba_ad7e9022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T20:56:52Z",
+      "side": 1,
+      "message": "I think this is a good demo of why AppendData(functor) looks nicer than CreateUninitialized.",
+      "revId": "0f6dde0a88730c2b2f40dbfe28de95be76b0c11d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
