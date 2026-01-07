@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da73b21_1c851a91",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-07T13:46:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a406eee6_fc311a8a",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d94607c_d18a63b5",
@@ -103,6 +127,30 @@
       "side": 1,
       "message": "`was_slide_show_created_after_capture_started_` controls if the slide show should be captured or not if both editor and slide show window are present. \nIn the case where both an editor window and slide show exists and the user chooses to share the editor window, this is set to false as the user explicitly chose sharing the editor window. \nIn this case, this variable is set to true here when an editor window was found for the slide show (which happens when the client did explicitly choose to share the slide show window). So setting it true here ensures that we share the selected slide show window and not the editor window.",
       "parentUuid": "1d94607c_d18a63b5",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 55
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b46b27_b03c22d4",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-07T13:46:26Z",
+      "side": 1,
+      "message": "Please add a few lines of comments here.",
+      "parentUuid": "352a6827_4a427134",
       "range": {
         "startLine": 264,
         "startChar": 2,
