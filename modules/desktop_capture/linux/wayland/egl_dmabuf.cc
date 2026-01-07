@@ -849,11 +849,6 @@ void EglDmaBuf::EnumerateDrmDevices() {
 }
 
 EglDrmDevice* EglDmaBuf::GetRenderDevice() {
-  if (auto it = devices_.find(preferred_render_device_id_);
-      it != devices_.end()) {
-    return it->second.get();
-  }
-
   if (default_platform_device_) {
     return default_platform_device_.get();
   }
@@ -861,10 +856,10 @@ EglDrmDevice* EglDmaBuf::GetRenderDevice() {
   if (!devices_.empty()) {
     return devices_.begin()->second.get();
   }
-
   return nullptr;
 }
 
+<<<<<<< HEAD   (d1767395b66860a15d55b98849603d396eac090b Stop reading arm_use_neon, arm_version in webrtc)
 EglDrmDevice* EglDmaBuf::GetRenderDevice(dev_t id) {
   if (auto it = devices_.find(id); it != devices_.end()) {
     return it->second.get();
@@ -901,4 +896,26 @@ std::vector<dev_t> EglDmaBuf::GetDevices() const {
   return device_ids;
 }
 
+||||||| BASE   (0f8d43db685dece0c0ca0b458a3829e1671aa3b9 Revert "Wayland screencast: add getter for all enumerated de)
+bool EglDmaBuf::SetPreferredRenderDevice(dev_t device_id) {
+  if (device_id == DEVICE_ID_INVALID) {
+    RTC_LOG(LS_ERROR) << "Cannot set invalid device ID as render device";
+    return false;
+  }
+
+  auto it = devices_.find(device_id);
+  if (it == devices_.end()) {
+    RTC_LOG(LS_ERROR) << "Device ID " << device_id << " not found";
+    return false;
+  }
+
+  preferred_render_device_id_ = device_id;
+  RTC_LOG(LS_INFO) << "Render device set to device ID: " << major(device_id)
+                   << ":" << minor(device_id);
+
+  return true;
+}
+
+=======
+>>>>>>> CHANGE (ea5c2992014f2eb45a299784edb57dc40d2aea29 Revert "Wayland screencast: add support for preferred device)
 }  // namespace webrtc
