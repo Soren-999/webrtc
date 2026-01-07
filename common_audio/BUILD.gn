@@ -91,13 +91,10 @@ rtc_source_set("common_audio_c_arm_asm") {
   sources = []
   deps = []
   if (current_cpu == "arm") {
-    sources += [ "signal_processing/complex_bit_reverse_arm.S" ]
-
-    if (arm_version >= 7) {
-      sources += [ "signal_processing/filter_ar_fast_q12_armv7.S" ]
-    } else {
-      sources += [ "signal_processing/filter_ar_fast_q12.c" ]
-    }
+    sources += [
+      "signal_processing/complex_bit_reverse_arm.S",
+      "signal_processing/filter_ar_fast_q12_armv7.S",
+    ]
     deps += [ "../rtc_base/system:asm_defines" ]
   }
 }
