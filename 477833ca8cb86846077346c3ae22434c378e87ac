@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e040d1_b2161b83",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-07T19:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "204a47f3_02622a8c",
+      "revId": "477833ca8cb86846077346c3ae22434c378e87ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ea4ee59_9f266175",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "477833ca8cb86846077346c3ae22434c378e87ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a887e7_02fa4a01",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-07T19:09:07Z",
+      "side": 1,
+      "message": "Yes, it\u0027s worth addressing the test code and now the PushNewMediaChannel() method has become a test-only method. So, I was thinking of following up with that change, possibly remove the PushNewMediaChannel() method entirely and see if we can\u0027t instead update the tests to stop calling SetChannel directly (instead see if we can use CreateChannel like the production code does).\n\nI\u0027ll follow up with that in a separate CL.",
+      "parentUuid": "5ea4ee59_9f266175",
       "revId": "477833ca8cb86846077346c3ae22434c378e87ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
