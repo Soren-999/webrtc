@@ -86,14 +86,9 @@ struct ScreamV2Parameters {
   // TODO: bugs.webrtc.org/447037083 -  Consider implementing 4.2.1.4.1.
   // Competing Flows Compensation.
   FieldTrialParameter<TimeDelta> queue_delay_target;
-
-  // Queue delay is "detected" if queue delay is higher than
-  // `queue_delay_target`* `queue_delay_increased_threshold`.
-  FieldTrialParameter<double> queue_delay_increased_threshold;
-
-  // Reference window should be reduced if average queue delay is above
-  // `queue_delay_target`* `queue_delay_threshold`
-  FieldTrialParameter<double> queue_delay_threshold;
+  // Reference window is reduced if average queue delay is above
+  // `queue_delay_threshold`
+  FieldTrialParameter<TimeDelta> queue_delay_threshold;
 
   // If the minimum queue delay is below this threshold, queues are deamed to be
   // drained.
