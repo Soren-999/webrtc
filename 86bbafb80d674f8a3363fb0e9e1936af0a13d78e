@@ -70,6 +70,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8583de92_1131a931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T08:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4da93ca_ff6b2295",
+      "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6963a308_776be7b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T08:06:58Z",
+      "side": 1,
+      "message": "Now the \"test run\" passes the internal bots. Let\u0027s go!",
+      "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f8bd8b1_d7caf0e2",
@@ -107,6 +142,30 @@
       "side": 1,
       "message": "I suspect this readded from feedback that internal bots broke. Can remove that PS after we know the internal addition works. Ideally it should be removed by \"THE TOOL\" ;-)",
       "parentUuid": "5f8bd8b1_d7caf0e2",
+      "range": {
+        "startLine": 776,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 0
+      },
+      "revId": "86bbafb80d674f8a3363fb0e9e1936af0a13d78e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45773f63_fd61f82e",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-07T08:06:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6a9262a_b3195f0f",
       "range": {
         "startLine": 776,
         "startChar": 0,
