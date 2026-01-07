@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a406eee6_fc311a8a",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2026-01-07T11:28:52Z",
+      "side": 1,
+      "message": "When the selected window is a slide show, app_handler_ is first created using the source id of the slide show. \n\nWith the code that we are adding now in WgcCapturerWin to find the editor window, we change the `selected_source_id_` to editor id once it\u0027s found and also set `found_editor_for_chosen_slide_show_` to true. And when that happens the `app_handler_` here is reset to use the editor window id instead of the id of the selected slide show.",
+      "parentUuid": "d336e055_a973c77f",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d94607c_d18a63b5",
         "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
         "patchSetId": 16
@@ -67,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "352a6827_4a427134",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2026-01-07T11:28:52Z",
+      "side": 1,
+      "message": "`was_slide_show_created_after_capture_started_` controls if the slide show should be captured or not if both editor and slide show window are present. \nIn the case where both an editor window and slide show exists and the user chooses to share the editor window, this is set to false as the user explicitly chose sharing the editor window. \nIn this case, this variable is set to true here when an editor window was found for the slide show (which happens when the client did explicitly choose to share the slide show window). So setting it true here ensures that we share the selected slide show window and not the editor window.",
+      "parentUuid": "1d94607c_d18a63b5",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 55
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ec16032_807371d8",
         "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
         "patchSetId": 16
@@ -78,6 +126,30 @@
       "writtenOn": "2026-01-07T10:55:53Z",
       "side": 1,
       "message": "Please add more details to the comment. The behavior here isn\u0027t obvious: if there\u0027s an editor for the slideshow we pretend that user selected the editor window and then rely on FullscreenWindowDetector to switch to the actual presentation window below.",
+      "range": {
+        "startLine": 259,
+        "startChar": 59,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5974559_bd6d69d2",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2026-01-07T11:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec16032_807371d8",
       "range": {
         "startLine": 259,
         "startChar": 59,
