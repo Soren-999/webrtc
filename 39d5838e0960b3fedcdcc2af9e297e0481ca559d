@@ -39,6 +39,30 @@
       },
       "revId": "39d5838e0960b3fedcdcc2af9e297e0481ca559d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941758c0_90399079",
+        "filename": "media/base/video_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-07T18:08:34Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "a69ff163_283449e7",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 8
+      },
+      "revId": "39d5838e0960b3fedcdcc2af9e297e0481ca559d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
