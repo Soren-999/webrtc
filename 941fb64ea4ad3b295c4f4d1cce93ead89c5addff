@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7676af_288ae470",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-07T09:46:33Z",
+      "side": 1,
+      "message": "\u0027Buffer\u0027 is in the webrtc namespace now",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d709083_81a3e21e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-07T09:46:33Z",
+      "side": 1,
+      "message": "I have some mixed thoughts about this change.\nSure it is nicer to be explicit that Buffer (and CowBuffer) work with memory that might be uninitialized.\n\nBut that is almost always true for the \u0027Buffer\u0027 class. Could that be documented somehow by the type itself?\nWhen one need buffer that handles only initialized memory, then std::vector\u003cT\u003e might be a better alternative to \u0027Buffer\u003cT\u003e\u0027 type.\n\nMay be \u0027Buffer\u0027 type should be removed altogether in favor of std::vector where memory is always initialized, std::unique_ptr\u003cT[]\u003e where performance is more important, and CowBuffer where buffer need to be passed around.",
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af4aec3_22c28830",
+        "filename": "modules/rtp_rtcp/source/rtp_format_h264_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-07T09:46:33Z",
+      "side": 1,
+      "message": "either do not add \u0027SetSize\u0027 here, or use \u0027CreateWithCapacity\u0027 above",
+      "fixSuggestions": [
+        {
+          "fixId": "8312b94a_bdf6ab36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format_h264_unittest.cc",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e858675_97cb278f",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-07T09:46:33Z",
+      "side": 1,
+      "message": "why change type here?",
+      "range": {
+        "startLine": 257,
+        "startChar": 23,
+        "endLine": 257,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "12e5e1de_03037c04",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 257,
+                "startChar": 0,
+                "endLine": 258,
+                "endChar": 0
+              },
+              "replacement": "      ZeroOnFreeBuffer\u003cuint8_t\u003e::CreateUninitializedWithSize(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "941fb64ea4ad3b295c4f4d1cce93ead89c5addff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
