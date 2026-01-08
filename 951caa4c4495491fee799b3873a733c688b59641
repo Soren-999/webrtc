@@ -44,6 +44,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fee476b9_1806c83c",
+        "filename": "api/audio_codecs/opus/audio_decoder_opus_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T11:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd496e8_6e04891d",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9584a550_9b69ef25",
         "filename": "api/audio_codecs/opus/audio_decoder_opus_config.h",
         "patchSetId": 11
@@ -130,6 +154,30 @@
           ]
         }
       ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2545fb_07210688",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T11:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fab5048_e281afc9",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 26
+      },
       "revId": "951caa4c4495491fee799b3873a733c688b59641",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -225,6 +273,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d45250_c35c2858",
+        "filename": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T11:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad90ab8_884a13d9",
+      "range": {
+        "startLine": 838,
+        "startChar": 52,
+        "endLine": 838,
+        "endChar": 79
+      },
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d72f7029_1b22fa1e",
@@ -278,6 +350,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "25b069bb_20f66e99",
+        "filename": "modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T11:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d72f7029_1b22fa1e",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 36
+      },
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fdb084c1_932ba85c",
         "filename": "modules/audio_coding/codecs/opus/opus_complexity_unittest.cc",
         "patchSetId": 11
@@ -323,6 +419,30 @@
           ]
         }
       ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c066de8e_c0d3b4ab",
+        "filename": "modules/audio_coding/codecs/opus/opus_complexity_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T11:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb084c1_932ba85c",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 71
+      },
       "revId": "951caa4c4495491fee799b3873a733c688b59641",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
