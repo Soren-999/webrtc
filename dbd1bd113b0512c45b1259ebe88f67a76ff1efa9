@@ -16,6 +16,24 @@
       "message": "what is the state of these changes now? Do we need to give things some time to settle? Also, I think a branch for Chrome is going to be made soon. Is this a concern for these changes? (either land before the branch, or alternatively, wait with landing risky changes until after the branch)",
       "revId": "dbd1bd113b0512c45b1259ebe88f67a76ff1efa9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a19d1e1_b218109a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-08T12:01:53Z",
+      "side": 1,
+      "message": "The original CL which caused the crash is relanded with the fix and Jan agreed that the reland of the following CLs will be postponed for a few days. You This Cl can be LGTMed again.",
+      "parentUuid": "eb9f2a20_5f777797",
+      "revId": "dbd1bd113b0512c45b1259ebe88f67a76ff1efa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
