@@ -112,6 +112,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2b965d_00046910",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-08T18:18:18Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "b0a686f4_0b499ebf",
+      "range": {
+        "startLine": 1086,
+        "startChar": 5,
+        "endLine": 1086,
+        "endChar": 56
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "096163fd_d6ccec9f",
@@ -290,6 +314,30 @@
       "writtenOn": "2026-01-07T20:57:00Z",
       "side": 1,
       "message": "NIT: Source?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "fc19f3ef76105926f8f00c6f988ed50e3e31a56e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e120561b_0eafd110",
+        "filename": "modules/desktop_capture/linux/wayland/test/test_egl_dmabuf.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-08T18:18:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8bd484b0_a3ce5c1c",
       "range": {
         "startLine": 23,
         "startChar": 0,
