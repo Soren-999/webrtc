@@ -33,6 +33,24 @@
       "message": "Or are you pressed to release it in M145?",
       "revId": "2f9f9753b52c1062221d1c38545e9ba3ecbcc84a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2b8a7c_66b8785b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-08T11:24:07Z",
+      "side": 1,
+      "message": "Sure, we can land the first one and the rest next week, that\u0027s not a problem. And no, I\u0027m not pressed to released it in M145, it doesn\u0027t bring any new functionality (yet), this is all just a prep for a change that is blocked by PipeWire upstream currently.",
+      "parentUuid": "cd90601b_19a56fe5",
+      "revId": "2f9f9753b52c1062221d1c38545e9ba3ecbcc84a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
