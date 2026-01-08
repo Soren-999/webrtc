@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4895d5ff_5d1ba26b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-08T08:35:18Z",
+      "side": 1,
+      "message": "When reading this code, it made no sense to me to use Buffer for a temporary.\nI don\u0027t think this code is heavily used.",
+      "revId": "e59e6cc85c1dee84d6e91caebd11fd6ab2ccd66a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
