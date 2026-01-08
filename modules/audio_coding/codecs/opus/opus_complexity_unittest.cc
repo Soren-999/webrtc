@@ -11,6 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <utility>
 
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/audio_codecs/opus/audio_encoder_opus.h"
@@ -32,10 +33,10 @@ using test::ImprovementDirection;
 using test::Unit;
 
 int64_t RunComplexityTest(const Environment& env,
-                          const AudioEncoderOpusConfig& config) {
+                          AudioEncoderOpusConfig config) {
   // Create encoder.
-  const auto encoder =
-      AudioEncoderOpus::MakeAudioEncoder(env, config, {.payload_type = 17});
+  const auto encoder = AudioEncoderOpus::MakeAudioEncoder(
+      env, std::move(config), {.payload_type = 17});
   // Open speech file.
   const std::string kInputFileName =
       test::ResourcePath("audio_coding/speech_mono_32_48kHz", "pcm");
@@ -79,10 +80,11 @@ TEST(AudioEncoderOpusComplexityAdaptationTest, Adaptation_On) {
   // shuold be increased.
   config.bitrate_bps = 11000 - 1;
   config.low_rate_complexity = 9;
-  int64_t runtime_10999bps = RunComplexityTest(env, config);
+  int64_t runtime_10999bps = RunComplexityTest(env, std::move(config));
 
-  config.bitrate_bps = 15500;
-  int64_t runtime_15500bps = RunComplexityTest(env, config);
+  // Re-create config because RunComplexityTest consumed the previous one.
+  config = {.bitrate_bps = 15500, .low_rate_complexity = 9};
+  int64_t runtime_15500bps = RunComplexityTest(env, std::move(config));
 
   GetGlobalMetricsLogger()->LogSingleValueMetric(
       "opus_encoding_complexity_ratio", "adaptation_on",
@@ -101,10 +103,10 @@ TEST(AudioEncoderOpusComplexityAdaptationTest, Adaptation_Off) {
   // shuold be increased (but not in this test since complexity adaptation is
   // disabled).
   config.bitrate_bps = 11000 - 1;
-  int64_t runtime_10999bps = RunComplexityTest(env, config);
+  int64_t runtime_10999bps = RunComplexityTest(env, std::move(config));
 
-  config.bitrate_bps = 15500;
-  int64_t runtime_15500bps = RunComplexityTest(env, config);
+  config = {.bitrate_bps = 15500};
+  int64_t runtime_15500bps = RunComplexityTest(env, std::move(config));
 
   GetGlobalMetricsLogger()->LogSingleValueMetric(
       "opus_encoding_complexity_ratio", "adaptation_off",
