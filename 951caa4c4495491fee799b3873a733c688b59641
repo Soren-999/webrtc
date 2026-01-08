@@ -1,0 +1,330 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd496e8_6e04891d",
+        "filename": "api/audio_codecs/opus/audio_decoder_opus_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T11:25:30Z",
+      "side": 1,
+      "message": "2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "943e6c43_9a15254d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_decoder_opus_config.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " *  Copyright (c) 2026 The WebRTC project authors. All Rights Reserved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9584a550_9b69ef25",
+        "filename": "api/audio_codecs/opus/audio_decoder_opus_config.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T11:25:30Z",
+      "side": 1,
+      "message": "considier adding thousand separators here",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "19d29e13_ff7b17b7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_decoder_opus_config.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    if (sample_rate_hz !\u003d 16\u0027000 \u0026\u0026 sample_rate_hz !\u003d 48\u0027000) {\n"
+            },
+            {
+              "path": "api/audio_codecs/opus/audio_decoder_opus_config.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  int sample_rate_hz \u003d 48\u0027000;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fab5048_e281afc9",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T11:25:30Z",
+      "side": 1,
+      "message": "remove empty namespace",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99daf175_bb044423",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.cc",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad90ab8_884a13d9",
+        "filename": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T11:25:30Z",
+      "side": 1,
+      "message": "move first, dereference after\n(below in this file too)",
+      "range": {
+        "startLine": 838,
+        "startChar": 52,
+        "endLine": 838,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c84345e_4e6249de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+              "range": {
+                "startLine": 838,
+                "startChar": 0,
+                "endLine": 839,
+                "endChar": 0
+              },
+              "replacement": "      AudioEncoderMultiChannelOpus::MakeAudioEncoder(*std::move(encoder_config),\n"
+            },
+            {
+              "path": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+              "range": {
+                "startLine": 844,
+                "startChar": 0,
+                "endLine": 845,
+                "endChar": 0
+              },
+              "replacement": "      *std::move(decoder_config));\n"
+            },
+            {
+              "path": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+              "range": {
+                "startLine": 867,
+                "startChar": 0,
+                "endLine": 868,
+                "endChar": 0
+              },
+              "replacement": "          CreateEnvironment(), *std::move(config), {.payload_type \u003d 120}),\n"
+            },
+            {
+              "path": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+              "range": {
+                "startLine": 961,
+                "startChar": 0,
+                "endLine": 962,
+                "endChar": 0
+              },
+              "replacement": "          CreateEnvironment(), *std::move(config), {.payload_type \u003d 107}),\n"
+            },
+            {
+              "path": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+              "range": {
+                "startLine": 972,
+                "startChar": 0,
+                "endLine": 973,
+                "endChar": 0
+              },
+              "replacement": "          CreateEnvironment(), *std::move(config), {.payload_type \u003d 107}),\n"
+            },
+            {
+              "path": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+              "range": {
+                "startLine": 1082,
+                "startChar": 0,
+                "endLine": 1083,
+                "endChar": 0
+              },
+              "replacement": "          CreateEnvironment(), *std::move(config), {.payload_type \u003d 107}),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72f7029_1b22fa1e",
+        "filename": "modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T11:25:30Z",
+      "side": 1,
+      "message": "ditto, move before dereferencing.",
+      "range": {
+        "startLine": 135,
+        "startChar": 10,
+        "endLine": 135,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c3fa472f_8a01889f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus_unittest.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "          *std::move(decoder_config));\n"
+            },
+            {
+              "path": "modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus_unittest.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "            *std::move(decoder_config));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb084c1_932ba85c",
+        "filename": "modules/audio_coding/codecs/opus/opus_complexity_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T11:25:30Z",
+      "side": 1,
+      "message": "or just pass here the config value directly instead of recreating and immediately moving",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "39c4d59e_580bc512",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/codecs/opus/opus_complexity_unittest.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "  int64_t runtime_15500bps \u003d\n      RunComplexityTest(env, {.bitrate_bps \u003d 15500, .low_rate_complexity \u003d 9});\n"
+            },
+            {
+              "path": "modules/audio_coding/codecs/opus/opus_complexity_unittest.cc",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  int64_t runtime_15500bps \u003d RunComplexityTest(env, {.bitrate_bps \u003d 15500});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "951caa4c4495491fee799b3873a733c688b59641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

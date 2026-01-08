@@ -52,6 +52,24 @@
       "parentUuid": "fe35ce33_afa991a6",
       "revId": "ca640fbffdb141aaa3bb89d89babc574be4476bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba53470_225f4ab8",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T11:25:30Z",
+      "side": 0,
+      "message": "evolving this struct would be hard if it stays as struct; and I see several things that would be good to evolve here, e.g. using strong types instead of \u0027_ms\u0027 and \u0027_bps\u0027 members.\n\nBut struct is still better than multiple constructors, or constructor with 15 parameters.\n\nOne of the pattern that might be helpful is to make it a builder (or add a builder)\n\nclass AudioEncoderMultiChannelOpusConfig {\n ...\n AudioEncoderMultiChannelOpusConfig\u0026 \n WithBitrate(int bitrate_bps) {\n  this-\u003ebitrate_bps \u003d bitrate_bps;\n  return *this; \n }\n AudioEncoderMultiChannelOpusConfig\u0026 \n WithBitrate(DataRate bitrate) {\n  this-\u003ebitrate_bps \u003d bitrate.bps();\n  return *this; \n }\n};\n\nThough I understand that would be a lot of boilerplate.",
+      "parentUuid": "da393f58_1c69d2b9",
+      "revId": "ca640fbffdb141aaa3bb89d89babc574be4476bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
