@@ -33,6 +33,24 @@
       "message": "What are benefits to converting to V1 without AudioCodecPair over converting to V2?",
       "revId": "a04fea1fa2d91db559ec0323af143a1bea9cdca6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a593e1b9_dd89a8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-08T20:05:57Z",
+      "side": 1,
+      "message": "ease of editing - V1- is just deleting a line. Converting to V2 requires understanding both.",
+      "parentUuid": "3d70dc27_8c386951",
+      "revId": "a04fea1fa2d91db559ec0323af143a1bea9cdca6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
