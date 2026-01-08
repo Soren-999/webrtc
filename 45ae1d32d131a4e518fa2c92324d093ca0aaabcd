@@ -16,6 +16,23 @@
       "message": "Test run: https://webrtc-review.googlesource.com/c/src/+/440682",
       "revId": "45ae1d32d131a4e518fa2c92324d093ca0aaabcd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4230074d_42f8432c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-08T12:19:09Z",
+      "side": 1,
+      "message": "Test run passed all the compile steps. Go for it.",
+      "revId": "45ae1d32d131a4e518fa2c92324d093ca0aaabcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
