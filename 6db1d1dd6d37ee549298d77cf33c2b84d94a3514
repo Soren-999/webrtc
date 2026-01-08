@@ -186,6 +186,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f63dce_288d0f6f",
+        "filename": "pc/peer_connection_audio_options_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T13:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f160d8_83aa7cd4",
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b49e4a_865ec6f0",
@@ -271,6 +289,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2757fb5_b1744a7b",
+        "filename": "pc/peer_connection_audio_options_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T13:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b49e4a_865ec6f0",
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae23903c_848949bf",
@@ -302,6 +338,24 @@
           ]
         }
       ],
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8465fca6_621f2036",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T13:16:21Z",
+      "side": 1,
+      "message": "Done. Added the comment. The SetOption() name also could do with considering if they\u0027re for video or audio since they\u0027re easily confused when reading through the code (e.g SetVideoSendOptions() would be clearer). But I think we can tackle that separately.",
+      "parentUuid": "ae23903c_848949bf",
       "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
