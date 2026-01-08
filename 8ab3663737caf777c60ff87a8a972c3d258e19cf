@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c904edc_d87b5486",
+        "filename": "api/audio_codecs/g711/audio_encoder_g711.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T17:03:18Z",
+      "side": 1,
+      "message": "I guess this include is no longer needed.",
+      "fixSuggestions": [
+        {
+          "fixId": "937cb042_4627651b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/g711/audio_encoder_g711.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "8ab3663737caf777c60ff87a8a972c3d258e19cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
