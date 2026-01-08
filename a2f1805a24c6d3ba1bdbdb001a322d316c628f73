@@ -16,6 +16,46 @@
       "message": "Cleaning up old junk, by Gemini.",
       "revId": "a2f1805a24c6d3ba1bdbdb001a322d316c628f73",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d38fe94_576aa317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-01-08T13:34:52Z",
+      "side": 1,
+      "message": "LGTM with one nit/question.",
+      "revId": "a2f1805a24c6d3ba1bdbdb001a322d316c628f73",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2e03b0_b7bb7000",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-01-08T13:34:52Z",
+      "side": 1,
+      "message": "Maybe remove the codec_pair_id argument from the WebRtcAudioSendStream ctor? The parameter is not used. I think it would be in some kind of symmetri with the Receive side changes you are doing.",
+      "range": {
+        "startLine": 1632,
+        "startChar": 54,
+        "endLine": 1632,
+        "endChar": 61
+      },
+      "revId": "a2f1805a24c6d3ba1bdbdb001a322d316c628f73",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
