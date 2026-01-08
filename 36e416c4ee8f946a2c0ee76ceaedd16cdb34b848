@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff700b3_89acd9b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-08T08:46:29Z",
+      "side": 1,
+      "message": "LGTM.\n\nThe MSan error is unrelated to this CL. The presubmit bot error should be fixed by changing the CL description with:\n\n```\nBug: webrtc:470709365\n```",
+      "revId": "36e416c4ee8f946a2c0ee76ceaedd16cdb34b848",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
