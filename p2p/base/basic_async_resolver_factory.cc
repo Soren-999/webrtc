@@ -28,9 +28,9 @@ BasicAsyncDnsResolverFactory::Create() {
 std::unique_ptr<AsyncDnsResolverInterface>
 BasicAsyncDnsResolverFactory::CreateAndResolve(
     const SocketAddress& addr,
-    absl::AnyInvocable<void()> callback) {
+    absl::AnyInvocable<void() &&> callback) {
   std::unique_ptr<AsyncDnsResolverInterface> resolver = Create();
-  resolver->Start(addr, std::move(callback));
+  resolver->Resolve(addr, std::move(callback));
   return resolver;
 }
 
@@ -38,9 +38,9 @@ std::unique_ptr<AsyncDnsResolverInterface>
 BasicAsyncDnsResolverFactory::CreateAndResolve(
     const SocketAddress& addr,
     int family,
-    absl::AnyInvocable<void()> callback) {
+    absl::AnyInvocable<void() &&> callback) {
   std::unique_ptr<AsyncDnsResolverInterface> resolver = Create();
-  resolver->Start(addr, family, std::move(callback));
+  resolver->Resolve(addr, std::move(callback), family);
   return resolver;
 }
 

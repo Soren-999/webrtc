@@ -164,7 +164,7 @@ void UDPPort::AddressResolver::Resolve(
       done_(it->first, it->second->result().GetError());
     }
   };
-  resolver_ptr->Start(address, family, std::move(callback));
+  resolver_ptr->Resolve(address, std::move(callback), family);
 }
 
 bool UDPPort::AddressResolver::GetResolvedAddress(const SocketAddress& input,

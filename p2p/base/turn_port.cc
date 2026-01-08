@@ -889,7 +889,7 @@ void TurnPort::ResolveTurnAddress(const SocketAddress& address) {
     server_address_.address = resolved_address;
     PrepareAddress();
   };
-  resolver_->Start(address, Network()->family(), std::move(callback));
+  resolver_->Resolve(address, std::move(callback), Network()->family());
 }
 
 void TurnPort::OnSendStunPacket(const void* data,

@@ -9,6 +9,7 @@
  */
 #include "rtc_base/physical_socket_server.h"
 
+#include <algorithm>  // IWYU pragma: keep
 #include <array>
 #include <cerrno>
 #include <cstdint>
@@ -275,7 +276,7 @@ int PhysicalSocket::Connect(const SocketAddress& addr) {
   if (addr.IsUnresolvedIP()) {
     RTC_LOG(LS_VERBOSE) << "Resolving addr in PhysicalSocket::Connect";
     resolver_ = std::make_unique<AsyncDnsResolver>();
-    resolver_->Start(addr, [this] { OnResolveResult(resolver_->result()); });
+    resolver_->Resolve(addr, [this] { OnResolveResult(resolver_->result()); });
     state_ = CS_CONNECTING;
     return 0;
   }
