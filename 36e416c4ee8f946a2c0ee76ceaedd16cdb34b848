@@ -16,6 +16,23 @@
       "message": "LGTM.\n\nThe MSan error is unrelated to this CL. The presubmit bot error should be fixed by changing the CL description with:\n\n```\nBug: webrtc:470709365\n```",
       "revId": "36e416c4ee8f946a2c0ee76ceaedd16cdb34b848",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f559577_7ade72d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:44:17Z",
+      "side": 1,
+      "message": "the bug number needs to be:\n\nBug: chromium:470709365",
+      "revId": "36e416c4ee8f946a2c0ee76ceaedd16cdb34b848",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
