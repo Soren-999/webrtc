@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9f2a20_5f777797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T11:57:19Z",
+      "side": 1,
+      "message": "what is the state of these changes now? Do we need to give things some time to settle? Also, I think a branch for Chrome is going to be made soon. Is this a concern for these changes? (either land before the branch, or alternatively, wait with landing risky changes until after the branch)",
+      "revId": "dbd1bd113b0512c45b1259ebe88f67a76ff1efa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
