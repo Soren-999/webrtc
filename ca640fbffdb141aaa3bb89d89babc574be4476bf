@@ -34,6 +34,24 @@
       "parentUuid": "577d313b_436719e7",
       "revId": "ca640fbffdb141aaa3bb89d89babc574be4476bf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da393f58_1c69d2b9",
+        "filename": "api/audio_codecs/opus/audio_encoder_multi_channel_opus_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T11:01:36Z",
+      "side": 0,
+      "message": "Since the config structs are effectively constructor parameters (Parameter Object pattern) for the encoder/decoder classes (3 in total for Opus), I figured that allowing aggregate initialization would be more convenient than having multiple constructors and also consistent across the structs. It makes things readable at the call site while also using default values, and it makes the config struct itself more readable since maintaining multiple constructors would just be clutter.\n\nThe structs need to stay as `struct` though since there are external dependencies on them.\n\nWrt the IsOk consistency check I agree that in general once we start to add methods to structs, that things are pointing towards class, but I think that\u0027s acceptable in this case since the convenience of co-locating the check with the member variables makes things more maintainable.\n\nwdyt?",
+      "parentUuid": "fe35ce33_afa991a6",
+      "revId": "ca640fbffdb141aaa3bb89d89babc574be4476bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
