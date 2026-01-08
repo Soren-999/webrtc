@@ -73,7 +73,7 @@ TEST_F(AudioRtpReceiverTest, SetOutputVolumeIsCalled) {
   receiver_->track()->set_enabled(true);
   receiver_->SetMediaChannel(&receive_channel_);
   EXPECT_CALL(receive_channel_, SetDefaultRawAudioSink(_)).Times(0);
-  receiver_->SetupMediaChannel(kSsrc);
+  receiver_->SetupMediaChannel(kSsrc)();
 
   EXPECT_CALL(receive_channel_, SetOutputVolume(kSsrc, kVolume))
       .WillOnce(InvokeWithoutArgs([&] {
@@ -99,7 +99,7 @@ TEST_F(AudioRtpReceiverTest, VolumesSetBeforeStartingAreRespected) {
   // media_channel_ as soon as SetupMediaChannel is called.
   EXPECT_CALL(receive_channel_, SetOutputVolume(kSsrc, kVolume));
 
-  receiver_->SetupMediaChannel(kSsrc);
+  receiver_->SetupMediaChannel(kSsrc)();
 }
 
 // Tests that OnChanged notifications are processed correctly on the worker
@@ -114,7 +114,7 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
 
   EXPECT_CALL(receive_channel, SetDefaultRawAudioSink(_)).Times(1);
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kDefaultVolume)).Times(1);
-  receiver->SetupUnsignaledMediaChannel();
+  receiver->SetupUnsignaledMediaChannel()();
   loop.Flush();
 
   // Mark the track as disabled.
