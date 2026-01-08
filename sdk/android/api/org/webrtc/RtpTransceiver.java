@@ -207,8 +207,7 @@ public class RtpTransceiver {
   }
 
   /**
-   * The Stop method will for the time being call the StopInternal method.
-   * After a migration procedure, stop() will be equivalent to StopStandard.
+   * The stop method is equivalent to calling StopStandard.
    */
   public void stop() {
     checkRtpTransceiverExists();
@@ -221,8 +220,7 @@ public class RtpTransceiver {
   }
 
   /**
-   * The StopInternal method stops the RtpTransceiver, like Stop, but goes
-   * immediately to Stopped state.
+   * The StopInternal method calls StopStandard() directly.
    */
   public void stopInternal() {
     checkRtpTransceiverExists();
