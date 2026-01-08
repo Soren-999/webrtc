@@ -69,9 +69,9 @@ class RtcEventProbeResultFailure final : public RtcEvent {
   }
 
   static RtcEventLogParseStatus Parse(
-      absl::string_view /* encoded_bytes */,
-      bool /* batched */,
-      std::vector<LoggedBweProbeFailureEvent>& /* output */) {
+      absl::string_view encoded_bytes,
+      bool batched,
+      std::vector<LoggedBweProbeFailureEvent>& output) {
     // TODO(terelius): Implement
     return RtcEventLogParseStatus::Error("Not Implemented", __FILE__, __LINE__);
   }
