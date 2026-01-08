@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e072ea_10b02f91",
+        "filename": "media/base/fake_media_engine.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T10:20:51Z",
+      "side": 1,
+      "message": "Done. Yes, should be public. My change was just to promote an existing method to the interface.",
+      "parentUuid": "145e304e_059e17a4",
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a17683a5_90f035cb",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-01-07T21:42:52Z",
       "side": 1,
       "message": "Is this a debug message, or something we want to log in production?",
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e34a4ec_fb6a9825",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T10:20:51Z",
+      "side": 1,
+      "message": "Removed. It was just while debugging. Btw, note to self, something to clean up in this code is an unused (copy/paste) `default_send_options_` variable in the receiver class.",
+      "parentUuid": "a17683a5_90f035cb",
       "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -83,6 +119,24 @@
           ]
         }
       ],
+      "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ac751f_e6bff2cd",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T10:20:51Z",
+      "side": 1,
+      "message": "Done. Now says:\n```\n// Check if any options changed that should apply to receive streams.\n```\nSince `recv_streams_` is still plural the comment is aligned with that.",
+      "parentUuid": "b579e8c3_edab5507",
       "revId": "6db1d1dd6d37ee549298d77cf33c2b84d94a3514",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
