@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51386d3c_40d85f98",
+        "filename": "media/base/media_channel_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T10:26:28Z",
+      "side": 1,
+      "message": "this change is just to remove the \"webrtc::\" prefix, but I\u0027m also replacing use of InvokeSetParametersCallback() with a direct call to `std::move(callback)(foo)` where it was previously used, so this is perhaps useful as context.",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "6b347491cb857def3751f5aa9bb9e5e95584c1c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
