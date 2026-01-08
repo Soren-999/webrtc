@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e5e906_b74cde32",
+        "filename": "api/audio_codecs/g711/audio_encoder_g711.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T16:23:08Z",
+      "side": 0,
+      "message": "any reason to keep (ignored) field_trials parameter?\n\nif this encoder would need to use some field trials, then it would be safer for it to take \u0027Environment\u0027 that pass ownership of field trials safer.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "98f063cf68e62a16f959dce13e9a50fa59c622ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

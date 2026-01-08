@@ -16,6 +16,23 @@
       "message": "Death to the AudioCodecPairId!",
       "revId": "a04fea1fa2d91db559ec0323af143a1bea9cdca6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d70dc27_8c386951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T16:23:08Z",
+      "side": 1,
+      "message": "What are benefits to converting to V1 without AudioCodecPair over converting to V2?",
+      "revId": "a04fea1fa2d91db559ec0323af143a1bea9cdca6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
