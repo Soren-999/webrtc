@@ -16,6 +16,47 @@
       "message": "I think this is a good demo of why AppendData(functor) looks nicer than CreateUninitialized.",
       "revId": "0f6dde0a88730c2b2f40dbfe28de95be76b0c11d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0476b3bf_f98ffc9a",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T09:49:50Z",
+      "side": 1,
+      "message": "personally would prefer data.data() over \u0027\u0026data[0]\u0027\n\ntechnically \u0027\u0026data[0]\u0027 provide pointer just to the first element, while .data() accessor provides array pointer.\n\nE.g., if \u0027data\u0027 would happen to be a map, then \u0027\u0026data[0]\u0027 would still compile, but give wrong result, while \u0027data.data()\u0027 would fail to compile.",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e5cb79c_e851a78e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtcp_packet.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    bool created \u003d Create(data.data(), \u0026length, data.size(), nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0f6dde0a88730c2b2f40dbfe28de95be76b0c11d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
