@@ -13,6 +13,9 @@
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helpers.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/task_queue_for_test.h"
+#include "rtc_base/thread.h"
+#include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
 
@@ -58,14 +61,18 @@ TEST(AsyncDnsResolver, ResolvingBogusFails) {
 }
 
 TEST(AsyncDnsResolver, ResolveAfterDeleteDoesNotReturn) {
-  bool done = false;
-  test::RunLoop loop;
-  {
-    AsyncDnsResolver resolver;
-    SocketAddress address("some-very-slow-dns-entry.local", kSomePortNumber);
-    resolver.Start(address, [&] { done = true; });
+  for (int i = 0; i < 1000; ++i) {
+    test::RunLoop loop;
+    std::unique_ptr<AsyncDnsResolver> resolver =
+        std::make_unique<AsyncDnsResolver>();
+    SocketAddress address("localhost",
+                          kSomePortNumber);  // Port number does not matter
+    bool done = false;
+    resolver->Start(address, [&done] { done = true; });
+    resolver.reset();               // Deletes resolver.
+    Thread::Current()->SleepMs(1);  // Allows callback to execute
+    EXPECT_FALSE(done);             // Expect no result.
   }
-  EXPECT_FALSE(done);  // Expect no result.
 }
 
 }  // namespace

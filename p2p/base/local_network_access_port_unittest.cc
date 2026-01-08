@@ -168,9 +168,11 @@ class LocalNetworkAccessPortTest
         [&](webrtc::MockAsyncDnsResolver* resolver,
             webrtc::MockAsyncDnsResolverResult* resolver_result) {
           EXPECT_CALL(*resolver, Start(_, _, _))
-              .WillOnce(
-                  [](const webrtc::SocketAddress& /* addr */, int /* family */,
-                     absl::AnyInvocable<void()> callback) { callback(); });
+              .WillOnce([](const webrtc::SocketAddress& /* addr */,
+                           int /* family */,
+                           absl::AnyInvocable<void() &&> callback) {
+                std::move(callback)();
+              });
 
           EXPECT_CALL(*resolver, result)
               .WillRepeatedly(ReturnPointee(resolver_result));

@@ -33,11 +33,11 @@ class MockAsyncDnsResolver : public AsyncDnsResolverInterface {
  public:
   MOCK_METHOD(void,
               Start,
-              (const SocketAddress&, absl::AnyInvocable<void()>),
+              (const SocketAddress&, absl::AnyInvocable<void() &&>),
               (override));
   MOCK_METHOD(void,
               Start,
-              (const SocketAddress&, int family, absl::AnyInvocable<void()>),
+              (const SocketAddress&, int family, absl::AnyInvocable<void() &&>),
               (override));
   MOCK_METHOD(AsyncDnsResolverResult&, result, (), (const, override));
 };
