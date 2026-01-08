@@ -51,6 +51,23 @@
       "parentUuid": "cd90601b_19a56fe5",
       "revId": "2f9f9753b52c1062221d1c38545e9ba3ecbcc84a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bedc8ad_cb285684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-01-08T17:47:51Z",
+      "side": 1,
+      "message": "LGTM assuming we let the initial change bake a week.",
+      "revId": "2f9f9753b52c1062221d1c38545e9ba3ecbcc84a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
