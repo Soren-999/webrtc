@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a5ea5a_676dd5ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-08T09:44:17Z",
+      "side": 1,
+      "message": "Adding additional `RTC_NO_SANITIZE(\"cfi-icall\")` makes the crash go away in an official chromium build.",
+      "revId": "9ed00c106589d4fee6266aec5f2cf1dd5d779a9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
