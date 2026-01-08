@@ -354,6 +354,12 @@ scoped_refptr<MockRtpSenderInternal> CreateMockSender(
     params.encodings[0].ssrc = ssrc;
     return params;
   });
+  EXPECT_CALL(*sender, GetReadOnlyEncodings()).WillRepeatedly([ssrc]() {
+    std::vector<RtpEncodingParameters> encodings;
+    encodings.push_back(RtpEncodingParameters());
+    encodings[0].ssrc = ssrc;
+    return encodings;
+  });
   EXPECT_CALL(*sender, AttachmentId()).WillRepeatedly(Return(attachment_id));
   EXPECT_CALL(*sender, stream_ids()).WillRepeatedly(Return(local_stream_ids));
   return sender;
@@ -459,6 +465,12 @@ class RTCStatsCollectorWrapper {
       params.encodings.push_back(RtpEncodingParameters());
       params.encodings[0].ssrc = ssrc;
       return params;
+    });
+    EXPECT_CALL(*sender, GetReadOnlyEncodings()).WillRepeatedly([ssrc]() {
+      std::vector<RtpEncodingParameters> encodings;
+      encodings.push_back(RtpEncodingParameters());
+      encodings[0].ssrc = ssrc;
+      return encodings;
     });
     EXPECT_CALL(*sender, AttachmentId()).WillRepeatedly(Return(attachment_id));
     EXPECT_CALL(*sender, Stop()).WillRepeatedly(Return());
