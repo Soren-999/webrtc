@@ -177,14 +177,14 @@ AsyncDnsResolver::~AsyncDnsResolver() {
 }
 
 void AsyncDnsResolver::Start(const SocketAddress& addr,
-                             absl::AnyInvocable<void()> callback) {
+                             absl::AnyInvocable<void() &&> callback) {
   Start(addr, addr.family(), std::move(callback));
 }
 
 // Start address resolution of the hostname in `addr` matching `family`.
 void AsyncDnsResolver::Start(const SocketAddress& addr,
                              int family,
-                             absl::AnyInvocable<void()> callback) {
+                             absl::AnyInvocable<void() &&> callback) {
   RTC_DCHECK_RUN_ON(&result_.sequence_checker_);
   RTC_CHECK(!state_);
   state_ = State::Create();
