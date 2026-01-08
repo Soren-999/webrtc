@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd90601b_19a56fe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-08T11:21:42Z",
+      "side": 1,
+      "message": "Let\u0027s wait with reland for a few days, to ensure that the first CL reupload fixed all the crashes. WDYT?",
+      "revId": "2f9f9753b52c1062221d1c38545e9ba3ecbcc84a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
