@@ -22,6 +22,30 @@
       },
       "revId": "98f063cf68e62a16f959dce13e9a50fa59c622ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a70850_bb8766be",
+        "filename": "api/audio_codecs/g711/audio_encoder_g711.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-08T16:34:57Z",
+      "side": 0,
+      "message": "Good question. Done. I assume nobody would cry if every codec got magically converted to the \"V2\" API.\nAmused to find that overload resolution ignores defaulted parameters :-)",
+      "parentUuid": "66e5e906_b74cde32",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "98f063cf68e62a16f959dce13e9a50fa59c622ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
