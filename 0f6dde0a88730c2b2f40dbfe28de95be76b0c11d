@@ -98,6 +98,30 @@
       },
       "revId": "0f6dde0a88730c2b2f40dbfe28de95be76b0c11d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cf0f9b_aeabca51",
+        "filename": "modules/rtp_rtcp/source/rtcp_packet.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T10:02:04Z",
+      "side": 1,
+      "message": "Agree that would be better.\n\nI can take a stub at it\n(I was already looking into refactoring this Create function to disallow passing nullptr as last parameter for another reason, so can address both issues with the same refactoring).",
+      "parentUuid": "7e10c06a_c17934e3",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "0f6dde0a88730c2b2f40dbfe28de95be76b0c11d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
