@@ -1306,16 +1306,16 @@ class PeerConnectionObserver {
   // See https://w3c.github.io/webrtc-pc/#event-icecandidateerror
   virtual void OnIceCandidateError(const std::string& /* address */,
                                    int /* port */,
-                                   const std::string& /* url */,
-                                   int /* error_code */,
-                                   const std::string& /* error_text */) {}
+                                   const std::string& url,
+                                   int error_code,
+                                   const std::string& error_text) {}
 
   // Fired when an IceCandidate has been removed.
   virtual void OnIceCandidateRemoved(const IceCandidate* candidate) {
   }
 
   // Called when the ICE connection receiving status changes.
-  virtual void OnIceConnectionReceivingChange(bool /* receiving */) {}
+  virtual void OnIceConnectionReceivingChange(bool receiving) {}
 
   // Called when the selected candidate pair for the ICE connection changes.
   virtual void OnIceSelectedCandidatePairChanged(

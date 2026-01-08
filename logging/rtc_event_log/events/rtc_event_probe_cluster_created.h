@@ -75,9 +75,9 @@ class RtcEventProbeClusterCreated final : public RtcEvent {
   }
 
   static RtcEventLogParseStatus Parse(
-      absl::string_view /* encoded_bytes */,
-      bool /* batched */,
-      std::vector<LoggedBweProbeClusterCreatedEvent>& /* output */) {
+      absl::string_view encoded_bytes,
+      bool batched,
+      std::vector<LoggedBweProbeClusterCreatedEvent>& output) {
     // TODO(terelius): Implement
     return RtcEventLogParseStatus::Error("Not Implemented", __FILE__, __LINE__);
   }
