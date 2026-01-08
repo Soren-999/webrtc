@@ -20,8 +20,15 @@ namespace webrtc {
 
 class FrameInstrumentationGeneratorFactory {
  public:
+  // TODO: bugs.webrtc.org/358039777 - Remove when downstream usage is gone.
+  [[deprecated("Use Create(const Environment& environment, ...)")]]
   static std::unique_ptr<FrameInstrumentationGenerator> Create(
       VideoCodecType video_codec_type);
+
+  static std::unique_ptr<FrameInstrumentationGenerator> Create(
+      const Environment& environment,
+      VideoCodecType video_codec_type,
+      std::optional<ScalabilityMode> scalability_mode);
 };
 
 }  // namespace webrtc
