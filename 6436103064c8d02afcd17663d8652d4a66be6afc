@@ -16,6 +16,190 @@
       "message": "ptal!\nlet me know if you\u0027d like me to split it into more CLs (e.g. the experiment settings and the scalability mode util parts could potentially be separate)",
       "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a927c118_6bad7157",
+        "filename": "modules/video_coding/svc/scalability_mode_util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "ratio?",
+      "range": {
+        "startLine": 330,
+        "startChar": 17,
+        "endLine": 330,
+        "endChar": 23
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfd213f_5c88e5e5",
+        "filename": "modules/video_coding/svc/scalability_mode_util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "ratios",
+      "range": {
+        "startLine": 335,
+        "startChar": 28,
+        "endLine": 335,
+        "endChar": 35
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3f6381_23ce5885",
+        "filename": "modules/video_coding/svc/scalability_mode_util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "ratio",
+      "range": {
+        "startLine": 361,
+        "startChar": 17,
+        "endLine": 361,
+        "endChar": 23
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0230823_93b79035",
+        "filename": "modules/video_coding/svc/scalability_mode_util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "ratios",
+      "range": {
+        "startLine": 366,
+        "startChar": 28,
+        "endLine": 366,
+        "endChar": 35
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4186a1_01bd9be8",
+        "filename": "modules/video_coding/svc/scalability_mode_util.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "Would exhaustive switch be a better option here? Otherwise it is easy to overlook places like this when adding a new codec type.",
+      "range": {
+        "startLine": 559,
+        "startChar": 4,
+        "endLine": 559,
+        "endChar": 12
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab88dc06_20ed3d2c",
+        "filename": "rtc_base/experiments/corruption_detection_frame_selector_settings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92044a2d_8e2f2cd1",
+        "filename": "rtc_base/experiments/corruption_detection_frame_selector_settings.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c58b69_b0aa1572",
+        "filename": "rtc_base/experiments/corruption_detection_frame_selector_settings_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-08T10:57:57Z",
+      "side": 1,
+      "message": "2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "6436103064c8d02afcd17663d8652d4a66be6afc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
