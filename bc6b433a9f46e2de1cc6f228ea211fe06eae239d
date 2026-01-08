@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b1436b9_68865a03",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3434,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "The API layer, are the expectations tied to the signaling thread?\nWonder if this architecture might be tying together the network thread (in chrome) and signaling thread, potentially causing problems.",
+      "parentUuid": "187428c9_564bff39",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efb0e90f_497ddc05",
         "filename": "media/engine/webrtc_video_engine_unittest.cc",
         "patchSetId": 4
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Good idea I\u0027ll look into it",
       "parentUuid": "2744fd8b_4193273b",
+      "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1962e60_9706488a",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9992,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "should this rather be a part of peerconnection_unittests? Seems like that\u0027s where you want to ultimately expose the callback as part of the API (right?)\n\nin that case, then testing both voice and video should be easier to consolidate.",
+      "parentUuid": "f78a6b22_7c4c5c1b",
       "revId": "bc6b433a9f46e2de1cc6f228ea211fe06eae239d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

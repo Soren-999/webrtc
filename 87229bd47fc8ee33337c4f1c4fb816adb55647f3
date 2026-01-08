@@ -1,0 +1,278 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f665f980_f41ea7c0",
+        "filename": "audio/channel_receive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "Document the parameters of the callback. `bool, bool` is only so useful 😊 \n\nActually, should the arguments not be the sources themselves?\n\nAlso, can you add documentation about the context that this method must be called from and also the context the callback will be invoked in?\nLooks like it may be the worker thread for both, but documenting it explicitly would be good.",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b115526e_47f61bb5",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2995,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "can you add a thread check and also make sure that `on_source_changed_stream_` is guarded?",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2364d0_820a7ec7",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "remove `return`.\n\nCould stream_ somehow be constructed with this as a constructor parameters?",
+      "fixSuggestions": [
+        {
+          "fixId": "09272df7_36c33f52",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine.cc",
+              "range": {
+                "startLine": 3552,
+                "startChar": 0,
+                "endLine": 3553,
+                "endChar": 0
+              },
+              "replacement": "  stream_-\u003eSetOnSourceChangedCallback(std::move(on_source_changed));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09baa659_804be5c9",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "is this comment in the wrong location?",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f5c129_7a01f81a",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "\"only cares\" is less explicit than saying that this value will always be equal to other member variables. Is this value at some point equal to `rtcp_receiver_report_ssrc_`? Or any of the stream ssrcs?\n\nWrt wording of:\n```is stored such that we can re-register any time the stream we care about is re-created```\n\nallows SetOnSourceChangedCallback() to be called at any time to update the SSRC that the caller wants to be notified of(?)\n\nOtherwise I\u0027m not sure what \"is stored such that\" means. \"We\" is also unclear since this class doesn\u0027t set the callback (depending on the pov, it might arguably rather be \"them\").",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c919778b_f8c66386",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 9999,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "here, aren\u0027t we technically on the signaling thread? It so, then that\u0027s not the design. Should this be updated to have the expected thread setup? (separate signaling and worker threads)",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9949341b_4474e390",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 10001,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "use RunLoop instead of a poll loop (that should both be simpler and less prone to flake)",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4a4588_0b47591d",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2855,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "fyi you can do:\n\nif (auto it \u003d recv_streams_.find(*ssrc); it !\u003d recv_streams_.end()) {",
+      "fixSuggestions": [
+        {
+          "fixId": "f82cda8c_9dcebff0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 2855,
+                "startChar": 0,
+                "endLine": 2857,
+                "endChar": 0
+              },
+              "replacement": "    if (auto it \u003d recv_streams_.find(*ssrc); it !\u003d recv_streams_.end()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14750975_6fc0748c",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2861,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "I\u0027m guessing there\u0027s some pending cleanup to be done for the CL 😊",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de29f90c_4d70b452",
+        "filename": "media/engine/webrtc_voice_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "AnyInvocable",
+      "range": {
+        "startLine": 402,
+        "startChar": 11,
+        "endLine": 402,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3a5a59d5_0aa966d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.h",
+              "range": {
+                "startLine": 402,
+                "startChar": 0,
+                "endLine": 403,
+                "endChar": 0
+              },
+              "replacement": "      absl::AnyInvocable\u003cvoid(bool, bool)\u003e on_source_changed) override;\n"
+            },
+            {
+              "path": "media/engine/webrtc_voice_engine.h",
+              "range": {
+                "startLine": 495,
+                "startChar": 0,
+                "endLine": 496,
+                "endChar": 0
+              },
+              "replacement": "  absl::AnyInvocable\u003cvoid(bool, bool)\u003e on_source_changed_callback_\n"
+            }
+          ]
+        }
+      ],
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b2d4b8_c994040c",
+        "filename": "media/engine/webrtc_voice_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfcb268d_c7917285",
+        "filename": "pc/test/mock_voice_media_receive_channel_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-08T12:35:55Z",
+      "side": 1,
+      "message": "AnyInvocable",
+      "revId": "87229bd47fc8ee33337c4f1c4fb816adb55647f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
