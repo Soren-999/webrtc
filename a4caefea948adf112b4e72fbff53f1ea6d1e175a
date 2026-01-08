@@ -16,6 +16,24 @@
       "message": "this is already in the webrtc namespace",
       "revId": "a4caefea948adf112b4e72fbff53f1ea6d1e175a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4b3a67_7e2850a7",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-08T12:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a1f8b5b_f1344fc7",
+      "revId": "a4caefea948adf112b4e72fbff53f1ea6d1e175a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
