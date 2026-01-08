@@ -1,0 +1,196 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f61fb8_a22ded36",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T10:52:18Z",
+      "side": 1,
+      "message": "may be \u0027media_channel !\u003d nullptr\u0027\nor better `/*alive\u003d*/media_channel !\u003d nullptr`",
+      "range": {
+        "startLine": 146,
+        "startChar": 10,
+        "endLine": 146,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "969669e7_87cca438",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "          /*alive\u003d*/media_channel !\u003d nullptr,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b01d6407bb330cd5d02ee5115d263d3180abf18e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518aa055_b7f73244",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T10:52:18Z",
+      "side": 1,
+      "message": "might help to remind the meaning of the 1st parameter as it is not obvious from the factory name",
+      "range": {
+        "startLine": 149,
+        "startChar": 59,
+        "endLine": 149,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1cd32e4f_58452f63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(/*starts_alive\u003d*/true,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b01d6407bb330cd5d02ee5115d263d3180abf18e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2043710e_0e6efead",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T10:52:18Z",
+      "side": 1,
+      "message": "Is that comment still accurate now that \u0027worker_safety_\u0027 is used?",
+      "range": {
+        "startLine": 196,
+        "startChar": 47,
+        "endLine": 198,
+        "endChar": 56
+      },
+      "revId": "b01d6407bb330cd5d02ee5115d263d3180abf18e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc137cb4_f1f85a29",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T10:52:18Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Compare pointer types to nullptr”",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a067dec2_a62bd239",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 200,
+                "startChar": 0,
+                "endLine": 201,
+                "endChar": 0
+              },
+              "replacement": "  media_channel_ !\u003d nullptr ? worker_safety_-\u003eSetAlive()\n                            : worker_safety_-\u003eSetNotAlive();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b01d6407bb330cd5d02ee5115d263d3180abf18e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fbdcfd_c5301ff9",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T10:52:18Z",
+      "side": 1,
+      "message": "I do not understand what you are trying to say here,\ncan please expand or rewrite this part of the comment.",
+      "range": {
+        "startLine": 281,
+        "startChar": 7,
+        "endLine": 281,
+        "endChar": 29
+      },
+      "revId": "b01d6407bb330cd5d02ee5115d263d3180abf18e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bac510a_803b0416",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-08T10:52:18Z",
+      "side": 1,
+      "message": "this comments looks opposite to the condition above `if (!blocking)`",
+      "range": {
+        "startLine": 282,
+        "startChar": 38,
+        "endLine": 283,
+        "endChar": 31
+      },
+      "revId": "b01d6407bb330cd5d02ee5115d263d3180abf18e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
