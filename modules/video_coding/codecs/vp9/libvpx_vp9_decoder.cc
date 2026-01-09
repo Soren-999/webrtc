@@ -207,7 +207,7 @@ int LibvpxVp9Decoder::Decode(const EncodedImage& input_image,
     return WEBRTC_VIDEO_CODEC_UNINITIALIZED;
   }
 
-  if (input_image._frameType == VideoFrameType::kVideoFrameKey) {
+  if (input_image.IsKey()) {
     std::optional<Vp9UncompressedHeader> frame_info =
         ParseUncompressedVp9Header(
             MakeArrayView(input_image.data(), input_image.size()));
@@ -231,8 +231,9 @@ int LibvpxVp9Decoder::Decode(const EncodedImage& input_image,
 
   // Always start with a complete key frame.
   if (key_frame_required_) {
-    if (input_image._frameType != VideoFrameType::kVideoFrameKey)
+    if (!input_image.IsKey()) {
       return WEBRTC_VIDEO_CODEC_ERROR;
+    }
     key_frame_required_ = false;
   }
   vpx_codec_iter_t iter = nullptr;

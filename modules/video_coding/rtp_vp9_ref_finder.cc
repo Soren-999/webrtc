@@ -141,14 +141,14 @@ RtpVp9RefFinder::FrameDecision RtpVp9RefFinder::ManageFrameGof(
 
     info = &gof_info_it->second;
 
-    if (frame->frame_type() == VideoFrameType::kVideoFrameKey) {
+    if (frame->IsKey()) {
       frame->num_references = 0;
       FrameReceivedVp9(frame->Id(), info);
       FlattenFrameIdAndRefs(frame, codec_header.inter_layer_predicted);
       return kHandOff;
     }
   } else {
-    if (frame->frame_type() == VideoFrameType::kVideoFrameKey) {
+    if (frame->IsKey()) {
       RTC_LOG(LS_WARNING) << "Received keyframe without scalability structure";
       return kDrop;
     }
