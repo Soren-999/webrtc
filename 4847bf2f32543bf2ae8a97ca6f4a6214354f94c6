@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2af493_4d017d63",
+        "filename": "api/audio_codecs/audio_decoder_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-09T08:01:14Z",
+      "side": 1,
+      "message": "Nit: \u0027Creates\u0027 \n\n\"Function comments should be written with an implied subject of This function and should start with the verb phrase; for example, \"Opens the file\", rather than \"Open the file\"\nhttps://google.github.io/styleguide/cppguide.html#Function_Comments",
+      "fixSuggestions": [
+        {
+          "fixId": "2450cb1b_1c3d66cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/audio_decoder_factory.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  // Creates a new decoder instance.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4847bf2f32543bf2ae8a97ca6f4a6214354f94c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc248971_7a687604",
+        "filename": "api/audio_codecs/audio_decoder_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-09T08:01:14Z",
+      "side": 1,
+      "message": "If you keep it pure virtual, downstream implementations still would need to have it.\nMay be add a default implementation that calls the new Create variant, or is DCHECK_NOTREACHED()",
+      "fixSuggestions": [
+        {
+          "fixId": "ad115ab4_75637b5f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio_codecs/audio_decoder_factory.h",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "      const SdpAudioFormat\u0026 format) \u003d 0;\n\n"
+            },
+            {
+              "path": "api/audio_codecs/audio_decoder_factory.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "      std::optional\u003cAudioCodecPairId\u003e codec_pair_id) {\n    // Default implementation for backward compatibility.\n    // Subclasses should implement the Create(env, format) version.\n    return Create(env, format);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4847bf2f32543bf2ae8a97ca6f4a6214354f94c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
