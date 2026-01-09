@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0598d5f5_bcfbdba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6641
+      },
+      "writtenOn": "2026-01-09T15:32:20Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "7faeb9b061644cfd13168a9f9fb01a2d7d6c0398",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9379b31e_7be5eebc",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 6641
+      },
+      "writtenOn": "2026-01-09T15:32:20Z",
+      "side": 1,
+      "message": "This could be defined outside the loop to make it easier to read (and avoid defining the lambda each iteration, although compiler optimization will probably catch that).",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 6
+      },
+      "revId": "7faeb9b061644cfd13168a9f9fb01a2d7d6c0398",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
