@@ -68,6 +68,24 @@
       ],
       "revId": "063bd2152faa8fda64f76ddc9e0128f10445f00c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bc0f1f_6cbd15a5",
+        "filename": "rtc_base/platform_thread_types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-09T15:47:59Z",
+      "side": 1,
+      "message": "doesn\u0027t get readded by IWYU so seems unnecessary. Away with it!",
+      "parentUuid": "6a4acfb5_7a296af6",
+      "revId": "063bd2152faa8fda64f76ddc9e0128f10445f00c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
