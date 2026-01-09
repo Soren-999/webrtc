@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "af062b6f_6b21957b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-09T13:05:41Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "a8c7b03d_2ba3cf85",
+      "revId": "15000b082b6f17c6d868793e0ee90a4ffb4c8310",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fd2e414a_4f99ff96",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
