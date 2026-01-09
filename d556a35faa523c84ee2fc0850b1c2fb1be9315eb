@@ -161,6 +161,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50433038_73f89cf2",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2026-01-09T13:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b46b27_b03c22d4",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 55
+      },
+      "revId": "d556a35faa523c84ee2fc0850b1c2fb1be9315eb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec16032_807371d8",
