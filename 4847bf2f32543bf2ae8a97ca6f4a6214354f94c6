@@ -79,6 +79,24 @@
       ],
       "revId": "4847bf2f32543bf2ae8a97ca6f4a6214354f94c6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419ef40e_12b4a180",
+        "filename": "api/audio_codecs/audio_decoder_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T10:16:05Z",
+      "side": 1,
+      "message": "Mutually recursive default implementations work, but require some care.\nAdded a recursion guard, and default implementations of both.",
+      "parentUuid": "bc248971_7a687604",
+      "revId": "4847bf2f32543bf2ae8a97ca6f4a6214354f94c6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
