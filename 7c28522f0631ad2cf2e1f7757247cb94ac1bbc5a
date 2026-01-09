@@ -1,0 +1,128 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b990f0_b679a8ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:53:29Z",
+      "side": 1,
+      "message": "I\u0027m not happy about adding flags that put the code into \"test mode\". It\u0027s a bad pattern - as far as possible, we should be testing the actual code, and adaptations should be in the test fixture.\n\nIf you think dependency injection is too difficult in this case, please argue that point.",
+      "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088b144b_e028b49d",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:53:29Z",
+      "side": 1,
+      "message": "This seems to be the place where inside_test_ is used.\n\nIf there is a factory, we will create an app handler on the line above and then immediately discard it when the unique_ptr is overwritten. That seems like a Bad Idea.",
+      "fixSuggestions": [
+        {
+          "fixId": "d2952fbb_0f75865b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/full_screen_window_detector.cc",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/desktop_capture/full_screen_window_detector.cc",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "  } else {\n    app_handler_ \u003d application_handler_factory_\n                       ? application_handler_factory_(source_id)\n                       : nullptr;\n"
+            },
+            {
+              "path": "modules/desktop_capture/full_screen_window_detector.cc",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "#else\n  app_handler_ \u003d application_handler_factory_\n                     ? application_handler_factory_(source_id)\n                     : nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ac25c0_30971b94",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:53:29Z",
+      "side": 1,
+      "message": "And here is where it is set. Could we override the factory here instead?",
+      "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6df3f8_608e54be",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:53:29Z",
+      "side": 1,
+      "message": "Having production code have \"for testing\" variables is usually a bad sign.\nCan we possibly inject an application_handler_factory that does the Right Thing instead?",
+      "fixSuggestions": [
+        {
+          "fixId": "2a4d97d0_7481459e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/full_screen_window_detector.h",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
