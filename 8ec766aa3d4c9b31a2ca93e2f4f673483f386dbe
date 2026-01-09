@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "48dc5731_625d28b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-01-09T12:31:05Z",
+      "side": 1,
+      "message": "Thanks, sorry I missed this. LGTM!",
+      "revId": "8ec766aa3d4c9b31a2ca93e2f4f673483f386dbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e438a4b_0f4993ec",
         "filename": "sdk/objc/components/renderer/metal/RTCMTLRenderer+Private.h",
         "patchSetId": 2
