@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddac7aba_b14f9982",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-09T07:54:39Z",
+      "side": 1,
+      "message": "Can you report a bug on https://issues.webrtc.org/ and link it here with:\n\n```\nBug: webrtc:\u003cBUG_ID\u003e\n```\n\nPlease add some examples on how to repro the issue this CL is addressing.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "acfc6eea2fe25bb1e4d2175795a03f9f5fa30914",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f082c4c5_1d486399",
@@ -31,6 +54,98 @@
       "writtenOn": "2026-01-08T23:18:33Z",
       "side": 1,
       "message": "Adding additional reviewers to help unblock this, as it has been pending since Dec 17. Thanks",
+      "revId": "acfc6eea2fe25bb1e4d2175795a03f9f5fa30914",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2c4844_68a21c85",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-09T07:54:39Z",
+      "side": 1,
+      "message": "Remove spaces here and above as well.",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 8
+      },
+      "revId": "acfc6eea2fe25bb1e4d2175795a03f9f5fa30914",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4482bf_5d629ec3",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-09T07:54:39Z",
+      "side": 1,
+      "message": "Remove whitespace at the end of lines (see also below).",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "acfc6eea2fe25bb1e4d2175795a03f9f5fa30914",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef243125_d2f305c7",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-09T07:54:39Z",
+      "side": 1,
+      "message": "If you need to guard stream_ usage with the Mutex, you need to add RTC_GUARDED_BY (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/thread.h;l\u003d502;drc\u003d99af3b12885aa974ae38141dae3ffa8a4814893d) so the compiler can spot locations where stream_ is accessed without holding the mutex.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "acfc6eea2fe25bb1e4d2175795a03f9f5fa30914",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5cb56a_5fc0d5e2",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-09T07:54:39Z",
+      "side": 1,
+      "message": "This code is not indented, it should be:\n\n```\n  private:\n   webrtc::Mutex stream_mutex_;\n```\n\nRun `git cl format` and upload a new patchset to address this automatically.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 30
+      },
       "revId": "acfc6eea2fe25bb1e4d2175795a03f9f5fa30914",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
