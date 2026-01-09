@@ -351,8 +351,12 @@ TEST_F(PeerConnectionMediaTestUnifiedPlan,
   // Stop both audio and video transceivers on the caller.
   auto transceivers = caller->pc()->GetTransceivers();
   ASSERT_EQ(2u, transceivers.size());
-  transceivers[0]->StopInternal();
-  transceivers[1]->StopInternal();
+  if (auto stop_task = transceivers[0]->StopInternal()) {
+    std::move(stop_task)();
+  }
+  if (auto stop_task = transceivers[1]->StopInternal()) {
+    std::move(stop_task)();
+  }
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
@@ -446,8 +450,12 @@ TEST_F(PeerConnectionMediaTestUnifiedPlan,
   // Stop both audio and video transceivers on the callee.
   auto transceivers = callee->pc()->GetTransceivers();
   ASSERT_EQ(2u, transceivers.size());
-  transceivers[0]->StopInternal();
-  transceivers[1]->StopInternal();
+  if (auto stop_task = transceivers[0]->StopInternal()) {
+    std::move(stop_task)();
+  }
+  if (auto stop_task = transceivers[1]->StopInternal()) {
+    std::move(stop_task)();
+  }
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
