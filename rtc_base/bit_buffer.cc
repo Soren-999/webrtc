@@ -13,10 +13,12 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 
 #include "absl/numeric/bits.h"
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "rtc_base/checks.h"
 
 namespace {
@@ -52,6 +54,9 @@ uint8_t WritePartialByte(uint8_t source,
 
 namespace webrtc {
 
+BitBufferWriter::BitBufferWriter(ArrayView<uint8_t> bytes)
+    : BitBufferWriter(bytes.data(), bytes.size()) {}
+
 BitBufferWriter::BitBufferWriter(uint8_t* bytes, size_t byte_count)
     : writable_bytes_(bytes),
       byte_count_(byte_count),
@@ -63,10 +68,6 @@ BitBufferWriter::BitBufferWriter(uint8_t* bytes, size_t byte_count)
 
 uint64_t BitBufferWriter::RemainingBitCount() const {
   return (static_cast<uint64_t>(byte_count_) - byte_offset_) * 8 - bit_offset_;
-}
-
-bool BitBufferWriter::ConsumeBytes(size_t byte_count) {
-  return ConsumeBits(byte_count * 8);
 }
 
 bool BitBufferWriter::ConsumeBits(size_t bit_count) {
@@ -109,6 +110,29 @@ bool BitBufferWriter::WriteUInt32(uint32_t val) {
   return WriteBits(val, sizeof(uint32_t) * 8);
 }
 
+bool BitBufferWriter::ZeroBits(size_t bit_count) {
+  if (bit_count > RemainingBitCount()) {
+    return false;
+  }
+  if (bit_offset_ > 0) {
+    // Remaining bits in the current byte should be already zeroed.
+    if (bit_count + bit_offset_ < 8) {
+      bit_offset_ += bit_count;
+      return true;
+    }
+    bit_count -= (8 - bit_offset_);
+    bit_offset_ = 0;
+    byte_offset_++;
+  }
+  if (bit_count > 0) {
+    // Zero next bytes including the byte that should be partially written.
+    memset(writable_bytes_ + byte_offset_, 0, (bit_count + 7) / 8);
+    byte_offset_ += bit_count / 8;
+    bit_offset_ = bit_count % 8;
+  }
+  return true;
+}
+
 bool BitBufferWriter::WriteBits(uint64_t val, size_t bit_count) {
   if (bit_count > RemainingBitCount()) {
     return false;
@@ -120,24 +144,23 @@ bool BitBufferWriter::WriteBits(uint64_t val, size_t bit_count) {
 
   uint8_t* bytes = writable_bytes_ + byte_offset_;
 
-  // The first byte is relatively special; the bit offset to write to may put us
-  // in the middle of the byte, and the total bit count to write may require we
-  // save the bits at the end of the byte.
-  size_t remaining_bits_in_current_byte = 8 - bit_offset_;
-  size_t bits_in_first_byte =
-      std::min(bit_count, remaining_bits_in_current_byte);
-  *bytes = WritePartialByte(HighestByte(val), bits_in_first_byte, *bytes,
-                            bit_offset_);
-  if (bit_count <= remaining_bits_in_current_byte) {
-    // Nothing left to write, so quit early.
-    return ConsumeBits(total_bits);
+  if (bit_offset_ > 0) {
+    // The first byte is relatively special; the bit offset to write to may put
+    // us in the middle of the byte, and the total bit count to write may
+    // require we save the bits at the end of the byte.
+    size_t remaining_bits_in_current_byte = 8 - bit_offset_;
+    size_t bits_in_first_byte =
+        std::min(bit_count, remaining_bits_in_current_byte);
+    *bytes = WritePartialByte(HighestByte(val), bits_in_first_byte, *bytes,
+                              bit_offset_);
+
+    // Subtract what we've written from the bit count, shift it off the value,
+    // and write the remaining full bytes.
+    val <<= bits_in_first_byte;
+    bytes++;
+    bit_count -= bits_in_first_byte;
   }
 
-  // Subtract what we've written from the bit count, shift it off the value, and
-  // write the remaining full bytes.
-  val <<= bits_in_first_byte;
-  bytes++;
-  bit_count -= bits_in_first_byte;
   while (bit_count >= 8) {
     *bytes++ = HighestByte(val);
     val <<= 8;
@@ -147,7 +170,7 @@ bool BitBufferWriter::WriteBits(uint64_t val, size_t bit_count) {
   // Last byte may also be partial, so write the remaining bits from the top of
   // val.
   if (bit_count > 0) {
-    *bytes = WritePartialByte(HighestByte(val), bit_count, *bytes, 0);
+    *bytes = HighestByte(val);
   }
 
   // All done! Consume the bits we've written.
