@@ -42,7 +42,7 @@ static const int64_t kDefaultRtt = 200;
 typedef std::pair<uint32_t, VCMFrameBuffer*> FrameListPair;
 
 bool IsKeyFrame(FrameListPair pair) {
-  return pair.second->FrameType() == VideoFrameType::kVideoFrameKey;
+  return pair.second->IsKey();
 }
 
 bool HasNonEmptyState(FrameListPair pair) {
@@ -80,8 +80,7 @@ int FrameList::RecycleFramesUntilKeyFrame(FrameList::iterator* key_frame_it,
     free_frames->push_back(it->second);
     erase(it++);
     ++drop_count;
-    if (it != end() &&
-        it->second->FrameType() == VideoFrameType::kVideoFrameKey) {
+    if (it != end() && it->second->IsKey()) {
       *key_frame_it = it;
       return drop_count;
     }
@@ -629,9 +628,7 @@ std::vector<uint16_t> VCMJitterBuffer::GetNackList(bool* request_key_frame) {
   if (last_decoded_state_.in_initial_state()) {
     VCMFrameBuffer* next_frame = NextFrame();
     const bool first_frame_is_key =
-        next_frame &&
-        next_frame->FrameType() == VideoFrameType::kVideoFrameKey &&
-        next_frame->HaveFirstPacket();
+        next_frame && next_frame->IsKey() && next_frame->HaveFirstPacket();
     if (!first_frame_is_key) {
       bool have_non_empty_frame =
           decodable_frames_.end() != find_if(decodable_frames_.begin(),
