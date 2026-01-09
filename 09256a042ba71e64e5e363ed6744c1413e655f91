@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a774f5_d39e4b77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-09T16:48:57Z",
+      "side": 1,
+      "message": "fake_sctp_transport is a bit odd since it is a source_set without any .cc file. Not the only one though...\n\nCan you please do a internal bot run?",
+      "revId": "09256a042ba71e64e5e363ed6744c1413e655f91",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
