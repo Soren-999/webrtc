@@ -16,6 +16,23 @@
       "message": "Good point about making change of Create function possible.\nAdded a recursion guard - but requires re-approval.",
       "revId": "24605c951eba32006bf66513142bbf266313d099",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e409c4dd_dd6b5e96",
+        "filename": "api/audio_codecs/audio_decoder_factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-09T10:21:50Z",
+      "side": 1,
+      "message": "a bit worry about this check - now the factory is not thread safe.\nwithout this check the program would crash with stack overflow - may be a bit less readable, but I expect such message still would be easy to debug.",
+      "revId": "24605c951eba32006bf66513142bbf266313d099",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
