@@ -23,6 +23,7 @@ struct IceFieldTrials {
   // TODO(jonaso) : Consider how members of this struct can be made const.
 
   bool skip_relay_to_non_relay_connections = false;
+  bool skip_host_udp_connection_on_wifi = false;
   std::optional<int> max_outstanding_pings;
 
   // Wait X ms before selecting a connection when having none.
