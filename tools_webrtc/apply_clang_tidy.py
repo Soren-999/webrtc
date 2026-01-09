@@ -87,6 +87,12 @@ def _build_clang_tools(work_dir: pathlib.Path) -> None:
                    check=True)
 
 
+def _guard_third_party() -> None:
+    """Deploys a .clang-tidy file in third_party if there wasn't one"""
+    if not pathlib.Path("third_party/.clang-tidy").exists():
+        with open("third_party/.clang-tidy", "w") as guard_file:
+            print("Checks: '-*'", file=guard_file)
+
 def _generate_compile_commands(work_dir: pathlib.Path) -> None:
     """Automatically generates the compile_commands.json file to be used
     by the include cleaner binary.
@@ -134,6 +140,7 @@ def main() -> None:
     args = _parse_args()
     _build_clang_tools(args.work_dir)
     _generate_compile_commands(args.work_dir)
+    _guard_third_party()
     _run_clang_tidy(args.work_dir)
 
 
