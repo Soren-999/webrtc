@@ -56,6 +56,7 @@ RtpParameters CreateRtpParametersWithOneEncoding() {
 }
 
 RtpParameters CreateRtpParametersWithEncodings(StreamParams sp) {
+  RTC_LOG(LS_ERROR) << "**** " << __func__;
   std::vector<uint32_t> primary_ssrcs;
   sp.GetPrimarySsrcs(&primary_ssrcs);
   size_t encoding_count = primary_ssrcs.size();

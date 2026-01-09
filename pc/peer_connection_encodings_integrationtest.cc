@@ -2195,6 +2195,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   local_pc_wrapper->WaitForConnection();
   remote_pc_wrapper->WaitForConnection();
 
+  RTC_LOG(LS_ERROR) << "*********** GetParameters";
   RtpParameters parameters = video_transceiver->sender()->GetParameters();
   ASSERT_EQ(parameters.encodings.size(), 2u);
   EXPECT_EQ(parameters.encodings[0].codec, vp8);
@@ -2203,6 +2204,7 @@ TEST_F(PeerConnectionEncodingsIntegrationTest,
   ASSERT_TRUE(video_transceiver->SetCodecPreferences(not_vp8_codecs).ok());
   NegotiateWithSimulcastTweaks(local_pc_wrapper, remote_pc_wrapper);
 
+  RTC_LOG(LS_ERROR) << "*********** GetParameters";
   parameters = video_transceiver->sender()->GetParameters();
   EXPECT_FALSE(parameters.encodings[0].codec);
   EXPECT_FALSE(parameters.encodings[1].codec);

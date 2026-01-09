@@ -951,6 +951,7 @@ void VideoStreamEncoder::ConfigureEncoder(VideoEncoderConfig config,
                                           size_t max_data_payload_length,
                                           SetParametersCallback callback) {
   RTC_DCHECK_RUN_ON(worker_queue_);
+  RTC_LOG(LS_ERROR) << "*******  " << __func__;
 
   // Inform source about max configured framerate,
   // scale_resolution_down_to and which layers are active.

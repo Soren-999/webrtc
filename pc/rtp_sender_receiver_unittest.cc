@@ -1884,9 +1884,11 @@ TEST_F(RtpSenderReceiverTest,
   RtpParameters parameters = video_rtp_sender_->GetParameters();
   RtpParameters new_parameters = video_rtp_sender_->GetParametersInternal();
   new_parameters.encodings[0].active = false;
-  video_rtp_sender_->SetParametersInternal(new_parameters, nullptr, true);
+  video_rtp_sender_->SetParametersInternal(
+      make_ref_counted<RtpParameters>(new_parameters), nullptr, true);
   new_parameters.encodings[0].active = true;
-  video_rtp_sender_->SetParametersInternal(new_parameters, nullptr, true);
+  video_rtp_sender_->SetParametersInternal(
+      make_ref_counted<RtpParameters>(new_parameters), nullptr, true);
   parameters.encodings[0].active = false;
   EXPECT_TRUE(video_rtp_sender_->SetParameters(parameters).ok());
 }
