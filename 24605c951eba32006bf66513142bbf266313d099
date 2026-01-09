@@ -33,6 +33,24 @@
       "message": "a bit worry about this check - now the factory is not thread safe.\nwithout this check the program would crash with stack overflow - may be a bit less readable, but I expect such message still would be easy to debug.",
       "revId": "24605c951eba32006bf66513142bbf266313d099",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f482b1db_0fa04ec9",
+        "filename": "api/audio_codecs/audio_decoder_factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T11:04:46Z",
+      "side": 1,
+      "message": "OK, switched back to stack overflow.",
+      "parentUuid": "e409c4dd_dd6b5e96",
+      "revId": "24605c951eba32006bf66513142bbf266313d099",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
