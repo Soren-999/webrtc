@@ -16,11 +16,13 @@
 #include <vector>
 
 #include "absl/base/nullability.h"
+#include "absl/cleanup/cleanup.h"
 #include "api/audio_codecs/audio_codec_pair_id.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
 #include "api/ref_count.h"
+#include "rtc_base/checks.h"
 
 namespace webrtc {
 
@@ -31,24 +33,29 @@ class AudioDecoderFactory : public RefCountInterface {
 
   virtual bool IsSupportedDecoder(const SdpAudioFormat& format) = 0;
 
-  // Create a new decoder instance. The `codec_pair_id` argument is used to link
-  // encoders and decoders that talk to the same remote entity: if a
-  // AudioEncoderFactory::Create() and a AudioDecoderFactory::Create() call
-  // receive non-null IDs that compare equal, the factory implementations may
-  // assume that the encoder and decoder form a pair. (The intended use case for
-  // this is to set up communication between the AudioEncoder and AudioDecoder
-  // instances, which is needed for some codecs with built-in bandwidth
-  // adaptation.)
-  //
-  // Returns null if the format isn't supported.
-  //
-  // Note: Implementations need to be robust against combinations other than
-  // one encoder, one decoder getting the same ID; such decoders must still
-  // work.
+  // Creates a new decoder instance.
+  virtual absl_nullable std::unique_ptr<AudioDecoder> Create(
+      const Environment& env,
+      const SdpAudioFormat& format) {
+    return Create(env, format, std::nullopt);
+  }
+  // Backwards compatible call format. The "codec_pair_id" refers to deleted
+  // functionality for linking encoders to decoders; this is no longer used.
+  // TODO: https://issues.webrtc.org/398550915 - remove when no longer used,
+  // and make above method pure virtual.
   virtual absl_nullable std::unique_ptr<AudioDecoder> Create(
       const Environment& env,
       const SdpAudioFormat& format,
-      std::optional<AudioCodecPairId> codec_pair_id) = 0;
+      std::optional<AudioCodecPairId> /* codec_pair_id */) {
+    // Ensure that implementing both methods will give a runtime error.
+    absl::Cleanup done = [&] { in_old_create_ = false; };
+    RTC_CHECK(!in_old_create_) << "Only one Create method must be implemented";
+    in_old_create_ = true;
+    return Create(env, format);
+  }
+
+ private:
+  bool in_old_create_ = false;
 };
 
 }  // namespace webrtc
