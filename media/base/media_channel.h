@@ -227,6 +227,14 @@ class MediaSendChannelInterface {
       const RtpParameters& parameters,
       SetParametersCallback callback = nullptr) = 0;
 
+  // Sets a callback that will be invoked whenever the RTP parameters for a
+  // specific SSRC are changed. The callback is invoked on the worker thread.
+  // The SSRC is wrapped in std::optional; it will be valid if an SSRC has been
+  // assigned, otherwise not.
+  virtual void SetOnRtpSendParametersChanged(
+      absl::AnyInvocable<void(std::optional<uint32_t>, const RtpParameters&)>
+          callback) = 0;
+
   virtual void SetEncoderToPacketizerFrameTransformer(
       uint32_t ssrc,
       scoped_refptr<FrameTransformerInterface> frame_transformer) = 0;
