@@ -1351,8 +1351,12 @@ bool WebRtcVoiceSendChannel::SetSenderParameters(
         for (auto& encoding : rtp_parameters.encodings) {
           encoding.codec.reset();
         }
-        send_streams_.begin()->second->SetRtpParameters(rtp_parameters,
-                                                        nullptr);
+        RTCError error = send_streams_.begin()->second->SetRtpParameters(
+            rtp_parameters, nullptr);
+        if (error.ok() && on_rtp_send_parameters_changed_callback_) {
+          on_rtp_send_parameters_changed_callback_(send_streams_.begin()->first,
+                                                   rtp_parameters);
+        }
       }
     }
   }
@@ -1671,6 +1675,13 @@ void WebRtcVoiceSendChannel::SetSsrcListChangedCallback(
     absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   ssrc_list_changed_callback_ = std::move(callback);
+}
+
+void WebRtcVoiceSendChannel::SetOnRtpSendParametersChanged(
+    absl::AnyInvocable<void(std::optional<uint32_t>, const RtpParameters&)>
+        callback) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  on_rtp_send_parameters_changed_callback_ = std::move(callback);
 }
 
 bool WebRtcVoiceSendChannel::SetLocalSource(uint32_t ssrc,
@@ -2004,7 +2015,12 @@ RTCError WebRtcVoiceSendChannel::SetRtpSendParameters(
   // Codecs are handled at the WebRtcVoiceMediaChannel level.
   RtpParameters reduced_params = parameters;
   reduced_params.codecs.clear();
-  return it->second->SetRtpParameters(reduced_params, std::move(callback));
+  RTCError error =
+      it->second->SetRtpParameters(reduced_params, std::move(callback));
+  if (error.ok() && on_rtp_send_parameters_changed_callback_) {
+    on_rtp_send_parameters_changed_callback_(ssrc, parameters);
+  }
+  return error;
 }
 
 // -------------------------- WebRtcVoiceReceiveChannel ----------------------
