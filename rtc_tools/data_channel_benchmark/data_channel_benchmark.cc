@@ -157,9 +157,17 @@ class DataChannelServerObserverImpl : public webrtc::DataChannelObserver {
   void OnSendAsyncComplete(webrtc::RTCError error, webrtc::DataBuffer* buffer) {
     total_queued_up_ -= buffer->size();
     if (!error.ok()) {
-      RTC_CHECK_EQ(error.type(), webrtc::RTCErrorType::RESOURCE_EXHAUSTED);
+      // FIX: If the error is NOT "Buffer Full" (Resource Exhausted),
+      // it means the network failed or client disconnected. We should stop.
+      if (error.type() != webrtc::RTCErrorType::RESOURCE_EXHAUSTED) {
+        RTC_LOG(LS_ERROR) << "Send failed with error: "
+                          << ToString(error.type()) << ". Ending session.";
+        delete buffer;  // Clean up the memory since we won't retry
+        return;
+      }
+
+      // If we are here, it IS Resource Exhausted, so we wait and retry.
       RTC_CHECK(!buffer_);
-      // Buffer saturated. Retry when OnBufferedAmountChange() detects we can.
       buffer_ = buffer;
       return;
     }
@@ -349,9 +357,12 @@ int RunClient() {
       return 1;
     }
 
-    // Wait for the data channel to be received
-    got_data_channel.Wait(webrtc::Event::kForever);
-
+    constexpr int kDataChannelTimeoutMs = 10000;  // 10 seconds
+    if (!got_data_channel.Wait(
+            webrtc::TimeDelta::Millis(kDataChannelTimeoutMs))) {
+      RTC_LOG(LS_ERROR) << "Timed out waiting for data channel";
+      return 1;
+    }
     absl::Cleanup unregister_observer(
         [data_channel] { data_channel->UnregisterObserver(); });
 
