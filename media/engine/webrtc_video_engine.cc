@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/functional/any_invocable.h"
 #include "absl/functional/bind_front.h"
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
@@ -1127,8 +1128,12 @@ bool WebRtcVideoSendChannel::GetChangedSenderParameters(
         for (auto& encoding : rtp_parameters.encodings) {
           encoding.codec.reset();
         }
-        send_streams_.begin()->second->SetRtpParameters(rtp_parameters,
-                                                        nullptr);
+        RTCError error = send_streams_.begin()->second->SetRtpParameters(
+            rtp_parameters, nullptr);
+        if (error.ok() && on_rtp_send_parameters_changed_callback_) {
+          on_rtp_send_parameters_changed_callback_(send_streams_.begin()->first,
+                                                   rtp_parameters);
+        }
       }
     }
   }
@@ -1170,7 +1175,12 @@ bool WebRtcVideoSendChannel::GetChangedSenderParameters(
     }
 
     if (needs_update) {
-      send_streams_.begin()->second->SetRtpParameters(rtp_parameters, nullptr);
+      RTCError error = send_streams_.begin()->second->SetRtpParameters(
+          rtp_parameters, nullptr);
+      if (error.ok() && on_rtp_send_parameters_changed_callback_) {
+        on_rtp_send_parameters_changed_callback_(send_streams_.begin()->first,
+                                                 rtp_parameters);
+      }
     }
   }
 
@@ -1493,7 +1503,19 @@ RTCError WebRtcVideoSendChannel::SetRtpSendParameters(
     SetPreferredDscp(new_dscp);
   }
 
-  return it->second->SetRtpParameters(parameters, std::move(callback));
+  RTCError error =
+      it->second->SetRtpParameters(parameters, std::move(callback));
+  if (error.ok() && on_rtp_send_parameters_changed_callback_) {
+    on_rtp_send_parameters_changed_callback_(ssrc, parameters);
+  }
+  return error;
+}
+
+void WebRtcVideoSendChannel::SetOnRtpSendParametersChanged(
+    absl::AnyInvocable<void(std::optional<uint32_t>, const RtpParameters&)>
+        callback) {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  on_rtp_send_parameters_changed_callback_ = std::move(callback);
 }
 std::optional<Codec> WebRtcVideoSendChannel::GetSendCodec() const {
   RTC_DCHECK_RUN_ON(&thread_checker_);
