@@ -125,7 +125,7 @@ struct Helper<T, Ts...> {
       const SdpAudioFormat& format,
       const AudioEncoderFactory::Options& options) {
     if (auto opt_config = T::SdpToConfig(format); opt_config.has_value()) {
-      return CreateEncoder<T>(Rank2{}, env, *opt_config, options);
+      return CreateEncoder<T>(Rank2{}, env, *std::move(opt_config), options);
     }
     return Helper<Ts...>::CreateAudioEncoder(env, format, options);
   }
