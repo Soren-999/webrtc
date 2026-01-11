@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fb4795_f573c6d8",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-11T21:06:03Z",
+      "side": 1,
+      "message": "nit: probably belongs before the if statement since it also concerns the else if",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 72
+      },
+      "revId": "9d68741e4c5d478fce101b0f23fed4fa68eb34f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
