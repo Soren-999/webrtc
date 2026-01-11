@@ -70,6 +70,24 @@
       "parentUuid": "8fe247f7_e3dd07df",
       "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfc77c2_3c588790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-11T22:13:14Z",
+      "side": 1,
+      "message": "Aha, it\u0027s the bad design of the SDP/channel connection code. Yes, one goal of the sender/receiver mediachannel split was to move the mediachannels to their respective sender/receiver objects. And the reason Channel isn\u0027t merged with Transceiver is because there has been some pieces of code that recreate Channel, so that the lifetime of Channel and the lifetime of Transceiver aren\u0027t equal, making the merge non-simple.\nLet\u0027s do this now, then, and put in a marker to say \"delete this callback when all access to the MediaChannel goes through RtpSender\".",
+      "parentUuid": "6a434e1f_ee97d2bb",
+      "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

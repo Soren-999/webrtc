@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ec9820_34eedfea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-11T22:13:14Z",
+      "side": 1,
+      "message": "Resolving architectural discussion, will review actual code tomorrow morning.",
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
