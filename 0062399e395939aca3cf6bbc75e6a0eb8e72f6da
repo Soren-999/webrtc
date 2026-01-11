@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762ce707_9833e5d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-11T08:52:02Z",
+      "side": 1,
+      "message": "This seems like a very odd design.\n\nThe usual hierarchy of GetParameters/SetParameters is that they start off in the sender/receiver and then the sender/receiver pushes down the parameters to the media channel. This CL seems to be preparing the way for a mechanism where the sender would set up a callback to be notified about its own actions, which seems odd; normally, one would expect the sender to be notified of success or failure of its own action by a return status or a \"completed\" message, not by an async mechanism like this.\n\nIs the concern that RTP parameters might change because of some interaction that does *not* come through the RTP sender? If so, where would that change originate?",
+      "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
