@@ -52,6 +52,24 @@
       "parentUuid": "7c58f0c6_2955cc95",
       "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a434e1f_ee97d2bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-11T21:23:01Z",
+      "side": 1,
+      "message": "Yes this is about the C++ code calling the channel objects directly. It\u0027s not about the higher level API. The reason I\u0027m looking into this though is to be able to make the API faster and remove blocking calls.\n\nBelow are the signaling and worker thread stacks from the EncodingParametersCodecRemovedByNegotiation test where the channel object modifies the parameters of a video sender without the RtpSender knowing about it.\n\nBtw, I wonder if it would be better if the sender objects actually owned the media channel objects (no more SetMediaChannel()). Or, alternatively merge the RtpSender implementation with the relevant media channel implementation. That way everything that the classes in `channel.cc` do, would not skip a layer. Would be quite a huge change though.\n\n```\nWorker thread (triggered by the call below from the signaling thread):\n\u003csnip\u003e\n#9  GetChangedSenderParameters () at ../../media/engine/webrtc_video_engine.cc:1130\n#10 SetSenderParameters () at ../../media/engine/webrtc_video_engine.cc:1228\n#11 SetRemoteContent_w () at ../../pc/channel.cc:1248\n#12 SetRemoteContent () at ../../pc/channel.cc:353\n#13 operator() () at ../../pc/sdp_offer_answer.cc:5202\n#14 operator() () at ../../rtc_base/thread.h:337\n#15 CallVoidPtr\u003c(lambda at ../../rtc_base/thread.h:337:18)\u003e(void) () at ../../api/function_view.h:110\n\u003csnip\u003e\n\n\nSignaling thread:\n\u003csnip\u003e\n#10 BlockingCallImpl () at ../../rtc_base/thread.cc:784\n#11 BlockingCall () at ../../rtc_base/thread.h:328\n#12 BlockingCall\u003c(lambda at ../../pc/sdp_offer_answer.cc:5201:62), bool, void\u003e () at ../../rtc_base/thread.h:337\n#13 PushdownMediaDescription () at ../../pc/sdp_offer_answer.cc:5201\n#14 UpdateSessionState () at ../../pc/sdp_offer_answer.cc:3208\n#15 UpdateSessionState () at ../../pc/sdp_offer_answer.cc:1171\n#16 ApplyRemoteDescription () at ../../pc/sdp_offer_answer.cc:2204\n#17 DoSetRemoteDescription () at ../../pc/sdp_offer_answer.cc:2884\n#18 operator() () at ../../pc/sdp_offer_answer.cc:2118\n#19 Run () at ../../rtc_base/operations_chain.h:69\n#20 ChainOperation\u003c(lambda at ../../pc/sdp_offer_answer.cc:2104:7)\u003e () at ../../rtc_base/operations_chain.h:155\n#21 SetRemoteDescription () at ../../pc/sdp_offer_answer.cc:2103\n#22 operator() () at ../../pc/peer_connection.cc:1581\n#23 __invoke\u003c(lambda at ../../pc/peer_connection.cc:1579:24)\u003e () at gen/third_party/libc++/src/include/__type_traits/invoke.h:90\n#24 invoke\u003c(lambda at ../../pc/peer_connection.cc:1579:24)\u003e () at gen/third_party/libc++/src/include/__functional/invoke.h:29\n#25 InvokeR\u003cvoid, (lambda at ../../pc/peer_connection.cc:1579:24)\u003e () at ../../third_party/abseil-cpp/absl/functional/internal/any_invocable.h:121\n#26 RemoteInvoker\u003cfalse, void, (lambda at ../../pc/peer_connection.cc:1579:24) \u0026\u0026\u003e () at ../../third_party/abseil-cpp/absl/functional/internal/any_invocable.h:338\n#27 operator() () at ../../third_party/abseil-cpp/absl/functional/internal/any_invocable.h:774\n#28 RunOnSignalingThread () at ../../pc/peer_connection.cc:3212\n#29 SetRemoteDescription () at ../../pc/peer_connection.cc:1579\n#30 SetRemoteDescription () at ../../pc/peer_connection_encodings_integrationtest.cc:411\n#31 NegotiateWithSimulcastTweaks () at ../../pc/peer_connection_encodings_integrationtest.cc:358\n#32 TestBody () at ../../pc/peer_connection_encodings_integrationtest.cc:2204\n\u003csnip\u003e\n```",
+      "parentUuid": "8fe247f7_e3dd07df",
+      "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
