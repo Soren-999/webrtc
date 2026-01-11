@@ -349,10 +349,10 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
       if (!result.ok()) {
         return InvokeSetParametersCallback(callback, result);
       }
-
+      bool changed = (parameters_iterator->second != parameters);
       parameters_iterator->second = parameters;
       // Invoke the callback if set.
-      if (on_rtp_send_parameters_changed_callback_) {
+      if (changed && on_rtp_send_parameters_changed_callback_) {
         on_rtp_send_parameters_changed_callback_(ssrc, parameters);
       }
       InvokeSetParametersCallback(callback, RTCError::OK());
