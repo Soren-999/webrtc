@@ -239,7 +239,16 @@ RtpParameters RtpSenderBase::GetParametersInternalWithAllLayers() const {
 
 RtpParameters RtpSenderBase::GetParameters() const {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+  // TODO(tommi): Here, we can use `last_transaction_id_` to allow for
+  // multiple GetParameters() calls in a row return cached parameters with
+  // the same transaction_id. Since `last_transaction_id_` will be reset
+  // whenever the parameters change, we could cache the currently active
+  // parameters and whenever `last_transaction_id_` has been reset, only
+  // then take the penalty of refreshing the cached value (or even rely
+  // on the `changed` callback to refresh the cached parameters).
   RtpParameters result = GetParametersInternal();
+  // Start a new transaction. `last_transaction_id_` will be reset whenever
+  // the parameters change.
   last_transaction_id_ = CreateRandomUuid();
   result.transaction_id = last_transaction_id_.value();
   return result;
