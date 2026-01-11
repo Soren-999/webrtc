@@ -16,6 +16,24 @@
       "message": "This seems like a very odd design.\n\nThe usual hierarchy of GetParameters/SetParameters is that they start off in the sender/receiver and then the sender/receiver pushes down the parameters to the media channel. This CL seems to be preparing the way for a mechanism where the sender would set up a callback to be notified about its own actions, which seems odd; normally, one would expect the sender to be notified of success or failure of its own action by a return status or a \"completed\" message, not by an async mechanism like this.\n\nIs the concern that RTP parameters might change because of some interaction that does *not* come through the RTP sender? If so, where would that change originate?",
       "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c58f0c6_2955cc95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-11T13:44:29Z",
+      "side": 1,
+      "message": "It depends on what layer is \"the sender\" in that case. There are at least two and even more if you also consider the *Stream classes (at least 2 more layers there).\n\nSo if we think of `the sender` as the MediaSendChannelInterface object, then that would be true. However, this is not about making the MediaSendChannelInterface object aware of its own changes. It\u0027s about making the RtpSenderInterface object aware of the MediaSendChannelInterface changes.\n\nAs an example, for video, here are a few layers:\n```\nRtpSenderBase\n-\u003e WebRtcVideoSendChannel\n -\u003e WebRtcVideoSendStream\n  -\u003e VideoSendStreamImpl\n   -\u003e RtpVideoSender\n    -\u003e RtpStreamSender\n     -\u003e ModuleRtpRtcpImpl2\n      -\u003e finally we can call SendPacket!\n```\n\nThe parameters inside of the send channel implementations (WebRtcVoiceSendChannel and WebRtcVideoSendChannel) do change during negotiation, without the parameters being supplied via RtpSenderInterface methods (RtpSenderBase).\n\nThere are a few tests written around parameter consistency (and sometimes lack thereof) between these two layers. The `transaction_id` and `last_transaction_id_` variables and tests around it, are related to this but there is a corner case (possibly more than one) where that mechanism doesn\u0027t catch parameter changes and could allow stale parameters to be applied.\n\nBtw - if parameters were always changed via the RtpSenderBase implementation and never in the layer below, then RtpSenderBase could cache the current parameters and not have to do a thread hop each time to the worker thread to fetch the parameters from the media channel. This new callback should allow us to get there though and I\u0027d expect that to significantly reduce the amount of blocking calls, especially for stats gathering.\n\nIn any case, the media send channels implement MediaSendChannelInterface, but they also implement `VideoMediaSendChannelInterface`/`VoiceMediaSendChannelInterface`. The internal send parameters can change when methods on the Video/Voice interfaces are called such as `SetSenderParameters()`, and RtpSenderInterface is out of the loop when those changes happen.\n\nThe `EncodingParametersCodecRemovedByNegotiationVideo`[1] test is an example where we test for that but also shows why the code (`GetParameters()`) currently must always do that a thread hop. In that test, during negotiation, the parameters are changed via the voice/video interfaces, bypassing the RtpSenderInterface implementation.\n\nAnother set of tests that might be interesting:\n[2] AudioSenderSetParametersOldValueFail - calls GetParameters twice in a row. Some other tests in that area such as AudioSenderSetParametersAsyncInvalidatesTransactionId etc.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/peer_connection_encodings_integrationtest.cc?q\u003dEncodingParametersCodecRemovedByNegotiationVideo\u0026ss\u003dchromium\n\n[2]: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/pc/rtp_sender_receiver_unittest.cc?q\u003dAudioSenderSetParametersOldValueFail\u0026ss\u003dchromium",
+      "parentUuid": "762ce707_9833e5d6",
+      "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
