@@ -34,6 +34,24 @@
       "parentUuid": "762ce707_9833e5d6",
       "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe247f7_e3dd07df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-11T20:08:41Z",
+      "side": 1,
+      "message": "\u003e It depends on what layer is \"the sender\" in that case. There are at least two and even more if you also consider the *Stream classes (at least 2 more layers there).\n\u003e \n\u003e So if we think of `the sender` as the MediaSendChannelInterface object, then that would be true. However, this is not about making the MediaSendChannelInterface object aware of its own changes. It\u0027s about making the RtpSenderInterface object aware of the MediaSendChannelInterface changes.\n\u003e \n\u003e As an example, for video, here are a few layers:\n\u003e ```\n\u003e RtpSenderBase\n\u003e -\u003e WebRtcVideoSendChannel\n\u003e  -\u003e WebRtcVideoSendStream\n\u003e   -\u003e VideoSendStreamImpl\n\u003e    -\u003e RtpVideoSender\n\u003e     -\u003e RtpStreamSender\n\u003e      -\u003e ModuleRtpRtcpImpl2\n\u003e       -\u003e finally we can call SendPacket!\n\u003e ```\n\u003e \n\u003e The parameters inside of the send channel implementations (WebRtcVoiceSendChannel and WebRtcVideoSendChannel) do change during negotiation, without the parameters being supplied via RtpSenderInterface methods (RtpSenderBase).\n\nWhat are those changes, and what triggers them?\n\nThe test \"EncodingParametersCodecRemovedByNegotiation\" only seems to call methods on the PC, as far as I can tell. And the PC is only supposed to talk to the send channels via the RtpSender methods.\n\nIf we have PC methods calling channel methods without going through RtpSender, that\u0027s a problem we should fix.\nIf the changes orgiginate somewhere else, we may need to fix that.\n\nOr is this about C++ code calling directly to the channel objects without going through the RTPSender?",
+      "parentUuid": "7c58f0c6_2955cc95",
+      "revId": "0062399e395939aca3cf6bbc75e6a0eb8e72f6da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
