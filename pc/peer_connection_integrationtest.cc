@@ -4978,6 +4978,35 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   }
 }
 
+TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
+       OfferAnswerWithAddTransceiver) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignalingForSdpOnly();
+  scoped_refptr<VideoTrackInterface> caller_track =
+      caller()->CreateLocalVideoTrack();
+  RtpTransceiverInit sendonly_init;
+  sendonly_init.direction = RtpTransceiverDirection::kSendOnly;
+  auto sender_video_transceiver =
+      caller()->pc()->AddTransceiver(caller_track, sendonly_init).MoveValue();
+  RtpTransceiverInit recvonly_init;
+  recvonly_init.direction = RtpTransceiverDirection::kRecvOnly;
+  auto sender_recv_transceiver =
+      caller()
+          ->pc()
+          ->AddTransceiver(MediaType::VIDEO, recvonly_init)
+          .MoveValue();
+  scoped_refptr<VideoTrackInterface> callee_track =
+      callee()->CreateLocalVideoTrack();
+  auto receiver_video_transceiver =
+      callee()->pc()->AddTransceiver(callee_track, sendonly_init).MoveValue();
+
+  caller()->CreateAndSetAndSignalOffer();
+  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
+              IsRtcOk());
+  ASSERT_THAT(caller()->pc()->GetTransceivers().size(), Eq(2));
+  ASSERT_THAT(callee()->pc()->GetTransceivers().size(), Eq(2));
+}
+
 #ifdef WEBRTC_HAVE_SCTP
 
 TEST_P(PeerConnectionIntegrationTest, DtlsPqc) {
