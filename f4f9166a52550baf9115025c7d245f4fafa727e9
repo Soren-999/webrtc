@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b81359e_00796306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T16:45:21Z",
+      "side": 1,
+      "message": "This looks good. I\u0027d like to not move the block of code in the header though unless we absolutely need that. M145 is being cut today and if some cherrypicks/reverts/relands will need to be made, then that change will only make things more difficult.",
+      "revId": "f4f9166a52550baf9115025c7d245f4fafa727e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcb20f2_01096abe",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T16:45:21Z",
+      "side": 1,
+      "message": "I\u0027m assuming there\u0027s nothing new here but for these kind of changes (moving code), I\u0027d prefer to not make them since they don\u0027t change anything in terms of functionality but they could make things like rebasing (especially for anyone else with pending changes in the file), reverting, relanding, more complex than it needs to be.",
+      "range": {
+        "startLine": 143,
+        "startChar": 19,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "f4f9166a52550baf9115025c7d245f4fafa727e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

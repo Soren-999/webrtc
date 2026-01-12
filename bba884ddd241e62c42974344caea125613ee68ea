@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbdb99b_4e2e7a62",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T16:45:21Z",
+      "side": 1,
+      "message": "Acknowledged - but is the compiler perhaps \"too\" smart here? If you use thread annotations for the variable, does the compiler complain that you\u0027re trying to cheat? 😊",
+      "parentUuid": "6b1bf25b_6a0ddce8",
+      "revId": "bba884ddd241e62c42974344caea125613ee68ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a6dac0_9ac25955",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-01-12T14:12:47Z",
       "side": 1,
       "message": "Guarding channel_ turned out to be an interesting exercise. It is accessed from more threads than the comment says.\nInternally, BaseChannel has a lot of checks on its functions that they are invoked on the correct thread (some worker, some network, some signal!) - these should be reflected up in the accessors. Not done in this patchset.",
+      "revId": "bba884ddd241e62c42974344caea125613ee68ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ce3240_3190f6a7",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T16:45:21Z",
+      "side": 1,
+      "message": "the object itself, yes, but I was thinking of `channel_` the member variable in this class. The reason for passing channel_ via capture blocks etc, is to avoid touching the variable itself directly in blocks of code that runs on different thread - which would allow us to use annotations, which would be a step in the right direction (at least establish a known, compiler-protected, state for the transceiver implementation).",
+      "parentUuid": "53a6dac0_9ac25955",
       "revId": "bba884ddd241e62c42974344caea125613ee68ea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

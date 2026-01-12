@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f443cf68_400324e1",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T16:45:21Z",
+      "side": 1,
+      "message": "Yup you\u0027re right, this at least cuts off some direct channel access, which is good.",
+      "parentUuid": "e0134b54_ea69ab3f",
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39006893_828c164f",
