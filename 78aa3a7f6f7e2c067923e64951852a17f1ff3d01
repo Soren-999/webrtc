@@ -16,6 +16,23 @@
       "message": "can you trigger an internal run please?",
       "revId": "78aa3a7f6f7e2c067923e64951852a17f1ff3d01",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470984d2_954d03ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T09:53:49Z",
+      "side": 1,
+      "message": "Internal compile test started.",
+      "revId": "78aa3a7f6f7e2c067923e64951852a17f1ff3d01",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
