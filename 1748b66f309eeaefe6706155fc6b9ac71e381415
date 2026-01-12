@@ -16,6 +16,23 @@
       "message": "oops, 2025 leftovers!",
       "revId": "1748b66f309eeaefe6706155fc6b9ac71e381415",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78654f5_4b8a3257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-12T18:52:38Z",
+      "side": 1,
+      "message": "hta: since you like running bots... ,-)",
+      "revId": "1748b66f309eeaefe6706155fc6b9ac71e381415",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
