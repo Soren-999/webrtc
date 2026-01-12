@@ -33,6 +33,23 @@
       "message": "Internal compile test started.",
       "revId": "78aa3a7f6f7e2c067923e64951852a17f1ff3d01",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e4e090_746131c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T10:29:21Z",
+      "side": 1,
+      "message": "Internal compile bots are happy. Approving.",
+      "revId": "78aa3a7f6f7e2c067923e64951852a17f1ff3d01",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
