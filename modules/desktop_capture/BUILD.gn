@@ -205,6 +205,7 @@ if (rtc_include_tests) {
       deps += [
         ":desktop_capture_mock",
         "../../system_wrappers:metrics",
+        "../../api:make_ref_counted",
       ]
       public_configs = [ ":x11_config" ]
     }
