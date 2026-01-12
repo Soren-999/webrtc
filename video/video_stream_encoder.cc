@@ -980,8 +980,11 @@ void VideoStreamEncoder::ConfigureEncoder(VideoEncoderConfig config,
       }
     }
   }
-  if (scale_resolution_down_to !=
-          video_source_sink_controller_.scale_resolution_down_to() ||
+
+  bool scale_down_to_changed =
+      scale_resolution_down_to !=
+      video_source_sink_controller_.scale_resolution_down_to();
+  if (scale_down_to_changed ||
       active != video_source_sink_controller_.active() ||
       max_framerate !=
           video_source_sink_controller_.frame_rate_upper_limit().value_or(-1)) {
@@ -994,14 +997,52 @@ void VideoStreamEncoder::ConfigureEncoder(VideoEncoderConfig config,
     }
     video_source_sink_controller_.SetActive(active);
     video_source_sink_controller_.PushSourceSinkSettings();
+    video_source_sink_controller_.RequestRefreshFrame();
   }
 
-  encoder_queue_->PostTask([this, config = std::move(config),
-                            max_data_payload_length,
-                            callback = std::move(callback)]() mutable {
+// 1. Add `new_scale_limit = scale_resolution_down_to` to the lambda capture list
+encoder_queue_->PostTask([this, config = std::move(config),
+                          max_data_payload_length, scale_down_to_changed,
+                          new_scale_limit = scale_resolution_down_to, // <--- Capture this
+                          callback = std::move(callback)]() mutable {
     RTC_DCHECK_RUN_ON(encoder_queue_.get());
     RTC_DCHECK(sink_);
     RTC_LOG(LS_INFO) << "ConfigureEncoder requested.";
+
+std::string content_type = 
+        (config.content_type == VideoEncoderConfig::ContentType::kScreen) ? "Screen" : "Camera";
+    
+    std::stringstream ss_layers;
+    for (const auto& layer : config.simulcast_layers) {
+        ss_layers << "[w=" << layer.width << " h=" << layer.height 
+                  << " active=" << (layer.active ? "T" : "F") << "] ";
+    }
+
+    RTC_LOG(LS_INFO) << "Config Details: "
+                     << "Type=" << content_type
+                     << ", Codec=" << config.video_format.name
+                     << ", Layers=" << ss_layers.str();
+
+    // Check against the OLD configuration (encoder_config_)
+    if (encoder_config_.video_format != config.video_format) {
+         RTC_LOG(LS_INFO) << "  -> CHANGE: Video format changed from " 
+                          << encoder_config_.video_format.name 
+                          << " to " << config.video_format.name;
+    }
+    
+    if (encoder_config_.number_of_streams != config.number_of_streams) {
+         RTC_LOG(LS_INFO) << "  -> CHANGE: Stream count changed from " 
+                          << encoder_config_.number_of_streams 
+                          << " to " << config.number_of_streams;
+    }
+
+    if (max_data_payload_length_ != max_data_payload_length) {
+         RTC_LOG(LS_INFO) << "  -> CHANGE: Max payload changed from " 
+                          << max_data_payload_length_ 
+                          << " to " << max_data_payload_length;
+    }
+
+
 
     // Set up the frame cadence adapter according to if we're going to do
     // screencast. The final number of spatial layers is based on info
@@ -1040,16 +1081,30 @@ void VideoStreamEncoder::ConfigureEncoder(VideoEncoderConfig config,
     max_data_payload_length_ = max_data_payload_length;
     pending_encoder_reconfiguration_ = true;
 
-    // Reconfigure the encoder now if the frame resolution is known.
-    // Otherwise, the reconfiguration is deferred until the next frame to
-    // minimize the number of reconfigurations. The codec configuration
-    // depends on incoming video frame size.
     if (last_frame_info_) {
       if (callback) {
         encoder_configuration_callbacks_.push_back(std::move(callback));
       }
 
-      ReconfigureEncoder();
+      // --- ADDED LOGGING START ---
+      if (scale_down_to_changed) {
+        std::string limit_str = new_scale_limit 
+            ? (std::to_string(new_scale_limit->width) + "x" + std::to_string(new_scale_limit->height)) 
+            : "unlimited";
+        
+        RTC_LOG(LS_INFO) << "Scale resolution changed. "
+                         << "Last frame: " << last_frame_info_->width << "x" << last_frame_info_->height
+                         << ". New limit: " << limit_str
+                         << ". Deferring reconfiguration.";
+      }
+      // --- ADDED LOGGING END ---
+
+      if (!scale_down_to_changed) {
+        ReconfigureEncoder();
+      } else {
+        RTC_LOG(LS_INFO) << "Deferring reconfiguration until next frame due to "
+                            "pending resolution change.";
+      }
     } else {
       InvokeSetParametersCallback(callback, RTCError::OK());
     }
