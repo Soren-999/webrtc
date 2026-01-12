@@ -73,6 +73,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86b7b57_c2adaaab",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2026-01-12T12:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "088b144b_e028b49d",
+      "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ac25c0_30971b94",
@@ -86,6 +104,24 @@
       "writtenOn": "2026-01-09T13:53:29Z",
       "side": 1,
       "message": "And here is where it is set. Could we override the factory here instead?",
+      "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8fc562_e1213b62",
+        "filename": "modules/desktop_capture/full_screen_window_detector.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2026-01-12T12:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ac25c0_30971b94",
       "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -121,6 +157,24 @@
           ]
         }
       ],
+      "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6300c033_ffd7dd36",
+        "filename": "modules/desktop_capture/full_screen_window_detector.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2026-01-12T12:43:35Z",
+      "side": 1,
+      "message": "Done, I\u0027ve removed this and instead added a custom function inside the tests for creating the FullScreenPowerPointHandler.",
+      "parentUuid": "ed6df3f8_608e54be",
       "revId": "7c28522f0631ad2cf2e1f7757247cb94ac1bbc5a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
