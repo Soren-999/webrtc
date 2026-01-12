@@ -33,6 +33,23 @@
       "message": "adding reviewers instead of asking an empty room... ;-)",
       "revId": "454914e7d65c6cc7478523ef51a93f228e321735",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0998060a_1568c4cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T11:19:24Z",
+      "side": 1,
+      "message": "Internal builds succeeded.",
+      "revId": "454914e7d65c6cc7478523ef51a93f228e321735",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
