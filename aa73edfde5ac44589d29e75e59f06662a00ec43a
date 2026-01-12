@@ -50,6 +50,30 @@
       ],
       "revId": "aa73edfde5ac44589d29e75e59f06662a00ec43a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadf0071_bcaf51b7",
+        "filename": "pc/peer_connection_jsep_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T11:00:42Z",
+      "side": 1,
+      "message": "It\u0027s implicitly used via `Thread::Current()` in `CreatePeerConnectionFactoryDependencies` for the signaling thread.\nI also picked RunLoop explicitly here to get ahead of AutoThread use.",
+      "parentUuid": "643c7547_592dfb60",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 26
+      },
+      "revId": "aa73edfde5ac44589d29e75e59f06662a00ec43a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
