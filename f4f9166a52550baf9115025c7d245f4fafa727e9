@@ -18,6 +18,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56aed30c_483b9fea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T16:53:28Z",
+      "side": 1,
+      "message": "Will make another pass tomorrow morning (or something).\n\nWe still have the video_channel and voice_channel accessors, which I don\u0027t like, but they seem to really be ways to get at the media channels, so should yield to another round of refactoring.",
+      "revId": "f4f9166a52550baf9115025c7d245f4fafa727e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7df1458_d047c8a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T16:53:28Z",
+      "side": 1,
+      "message": "I\u0027ll see if I can get that block of code to not move. There\u0027s no urgency to this CL (except getting it landed before it gets too hard to rebase it), so it can at least wait until tomorrow.",
+      "parentUuid": "7b81359e_00796306",
+      "revId": "f4f9166a52550baf9115025c7d245f4fafa727e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dcb20f2_01096abe",

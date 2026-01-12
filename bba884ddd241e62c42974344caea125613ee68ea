@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cca9fd_edac1672",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T16:53:28Z",
+      "side": 1,
+      "message": "I tried guarding the channel_ variable for a while, and this was not one place it complained about, so I guess that this is OK from a thread-safety perspective.",
+      "parentUuid": "cdbdb99b_4e2e7a62",
+      "revId": "bba884ddd241e62c42974344caea125613ee68ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a6dac0_9ac25955",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "the object itself, yes, but I was thinking of `channel_` the member variable in this class. The reason for passing channel_ via capture blocks etc, is to avoid touching the variable itself directly in blocks of code that runs on different thread - which would allow us to use annotations, which would be a step in the right direction (at least establish a known, compiler-protected, state for the transceiver implementation).",
       "parentUuid": "53a6dac0_9ac25955",
+      "revId": "bba884ddd241e62c42974344caea125613ee68ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf33e47f_974ee281",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T16:53:28Z",
+      "side": 1,
+      "message": "Yep, the real answer here is to have those functions that use channel_ from a different thread (the callers to the methods) get the channel as an argument to whatever lambda jumps to their thread. We can hope that some of these functions are actually internal to the RtpTransceiver or can be made internal, so that we can limit the exposure further.\n\nThat might be touchy work, so landing this and iterating may be good.",
+      "parentUuid": "b8ce3240_3190f6a7",
       "revId": "bba884ddd241e62c42974344caea125613ee68ea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
