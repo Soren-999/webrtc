@@ -124,11 +124,11 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
     EXPECT_EQ(mid, content_name);
     return nullptr;
   });
-  EXPECT_EQ(channel1_ptr, transceiver->channel());
+  EXPECT_TRUE(transceiver->HasChannel());
 
   // Stop the transceiver.
   transceiver->StopInternal();
-  EXPECT_EQ(channel1_ptr, transceiver->channel());
+  EXPECT_TRUE(transceiver->HasChannel());
 
   auto channel2 = std::make_unique<NiceMock<MockChannelInterface>>();
   EXPECT_CALL(*channel2, media_type()).WillRepeatedly(Return(MediaType::AUDIO));
@@ -136,11 +136,11 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   // Clear the current channel - required to allow SetChannel()
   EXPECT_CALL(*channel1_ptr, SetFirstPacketReceivedCallback(_));
   transceiver->ClearChannel();
-  ASSERT_EQ(nullptr, transceiver->channel());
+  ASSERT_FALSE(transceiver->HasChannel());
   // Channel can no longer be set, so this call should be a no-op.
   transceiver->SetChannel(std::move(channel2),
                           [](const std::string&) { return nullptr; });
-  EXPECT_EQ(nullptr, transceiver->channel());
+  EXPECT_FALSE(transceiver->HasChannel());
 }
 
 // Checks that a channel can be unset on a stopped `RtpTransceiver`
@@ -156,20 +156,19 @@ TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
       .WillRepeatedly(testing::Return());
   EXPECT_CALL(*channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
 
-  auto channel_ptr = channel.get();
   transceiver->SetChannel(std::move(channel), [&](const std::string& mid) {
     EXPECT_EQ(mid, content_name);
     return nullptr;
   });
-  EXPECT_EQ(channel_ptr, transceiver->channel());
+  EXPECT_TRUE(transceiver->HasChannel());
 
   // Stop the transceiver.
   transceiver->StopInternal();
-  EXPECT_EQ(channel_ptr, transceiver->channel());
+  EXPECT_TRUE(transceiver->HasChannel());
 
   // Set the channel to `nullptr`.
   transceiver->ClearChannel();
-  EXPECT_EQ(nullptr, transceiver->channel());
+  EXPECT_FALSE(transceiver->HasChannel());
 }
 
 class RtpTransceiverUnifiedPlanTest : public RtpTransceiverTest {

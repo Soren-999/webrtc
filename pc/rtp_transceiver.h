@@ -42,6 +42,7 @@
 #include "media/base/media_channel.h"
 #include "media/base/media_config.h"
 #include "media/base/media_engine.h"
+#include "media/base/stream_params.h"
 #include "pc/channel_interface.h"
 #include "pc/codec_vendor.h"
 #include "pc/connection_context.h"
@@ -139,9 +140,50 @@ class RtpTransceiver : public RtpTransceiverInterface {
   RtpTransceiver(RtpTransceiver&&) = delete;
   RtpTransceiver& operator=(RtpTransceiver&&) = delete;
 
-  // Returns the Voice/VideoChannel set for this transceiver. May be null if
-  // the transceiver is not in the currently set local/remote description.
-  ChannelInterface* channel() const { return channel_.get(); }
+  // Executes the "stop the RTCRtpTransceiver" procedure from
+  // the webrtc-pc specification, described under the stop() method.
+  void StopTransceiverProcedure();
+
+  // RtpTransceiverInterface implementation.
+  MediaType media_type() const override;
+  std::optional<std::string> mid() const override;
+  scoped_refptr<RtpSenderInterface> sender() const override;
+  scoped_refptr<RtpReceiverInterface> receiver() const override;
+  bool stopped() const override;
+  bool stopping() const override;
+  RtpTransceiverDirection direction() const override;
+  RTCError SetDirectionWithError(
+      RtpTransceiverDirection new_direction) override;
+  std::optional<RtpTransceiverDirection> current_direction() const override;
+  std::optional<RtpTransceiverDirection> fired_direction() const override;
+  bool receptive() const override;
+  RTCError StopStandard() override;
+  void StopInternal() override;
+  RTCError SetCodecPreferences(ArrayView<RtpCodecCapability> codecs) override;
+  // TODO(https://crbug.com/webrtc/391275081): Delete codec_preferences() in
+  // favor of filtered_codec_preferences() because it's not used anywhere.
+  std::vector<RtpCodecCapability> codec_preferences() const override;
+  // A direction()-filtered view of codec_preferences(). If this filtering
+  // results in not having any media codecs, an empty list is returned to mean
+  // "no preferences".
+  std::vector<RtpCodecCapability> filtered_codec_preferences() const;
+  std::vector<RtpHeaderExtensionCapability> GetHeaderExtensionsToNegotiate()
+      const override;
+  std::vector<RtpHeaderExtensionCapability> GetNegotiatedHeaderExtensions()
+      const override;
+
+  RTCError SetHeaderExtensionsToNegotiate(
+      ArrayView<const RtpHeaderExtensionCapability> header_extensions) override;
+
+  // Called on the signaling thread when the local or remote content description
+  // is updated. Used to update the negotiated header extensions.
+  // TODO(tommi): The implementation of this method is currently very simple and
+  // only used for updating the negotiated headers. However, we're planning to
+  // move all the updates done on the channel from the transceiver into this
+  // method. This will happen with the ownership of the channel object being
+  // moved into the transceiver.
+  void OnNegotiationUpdate(SdpType sdp_type,
+                           const MediaContentDescription* content);
 
   // Creates the Voice/VideoChannel and sets it.
   RTCError CreateChannel(
@@ -201,6 +243,42 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // This is used by SdpOfferAnswerHandler::GetMediaChannelTeardownTasks to
   // batch worker thread operations.
   absl::AnyInvocable<void() &&> GetDeleteChannelWorkerTask(bool stop_senders);
+
+  // Wrappers for ChannelInterface
+  bool HasChannel() const {
+    // Accessed from multiple threads.
+    // See https://issues.webrtc.org/475126742
+    return channel_ != nullptr;
+  }
+
+  bool SetChannelRtpTransport(RtpTransportInternal* rtp_transport);
+  bool SetChannelLocalContent(const MediaContentDescription* content,
+                              SdpType type,
+                              std::string& error_desc);
+  bool SetChannelRemoteContent(const MediaContentDescription* content,
+                               SdpType type,
+                               std::string& error_desc);
+  bool SetChannelPayloadTypeDemuxingEnabled(bool enabled);
+  void EnableChannel(bool enable);
+  const std::vector<StreamParams>& channel_local_streams() const;
+  const std::vector<StreamParams>& channel_remote_streams() const;
+  absl::string_view channel_transport_name() const;
+
+  // Accessors for media channels. These return null if there is no channel.
+  MediaSendChannelInterface* media_send_channel();
+  const MediaSendChannelInterface* media_send_channel() const;
+  MediaReceiveChannelInterface* media_receive_channel();
+  const MediaReceiveChannelInterface* media_receive_channel() const;
+  VideoMediaSendChannelInterface* video_media_send_channel();
+  VoiceMediaSendChannelInterface* voice_media_send_channel();
+  VideoMediaReceiveChannelInterface* video_media_receive_channel();
+  VoiceMediaReceiveChannelInterface* voice_media_receive_channel();
+
+  // Downcasts for the channel. These will crash if the channel is of the
+  // wrong type, consistent with the ChannelInterface implementation.
+  // Returns null if there is no channel.
+  VideoChannel* video_channel();
+  VoiceChannel* voice_channel();
 
   // Adds an RtpSender of the appropriate type to be owned by this transceiver.
   scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> AddSenderPlanB(
@@ -301,52 +379,14 @@ class RtpTransceiver : public RtpTransceiverInterface {
     return has_ever_been_used_to_send_;
   }
 
-  // Executes the "stop the RTCRtpTransceiver" procedure from
-  // the webrtc-pc specification, described under the stop() method.
-  void StopTransceiverProcedure();
-
-  // RtpTransceiverInterface implementation.
-  MediaType media_type() const override;
-  std::optional<std::string> mid() const override;
-  scoped_refptr<RtpSenderInterface> sender() const override;
-  scoped_refptr<RtpReceiverInterface> receiver() const override;
-  bool stopped() const override;
-  bool stopping() const override;
-  RtpTransceiverDirection direction() const override;
-  RTCError SetDirectionWithError(
-      RtpTransceiverDirection new_direction) override;
-  std::optional<RtpTransceiverDirection> current_direction() const override;
-  std::optional<RtpTransceiverDirection> fired_direction() const override;
-  bool receptive() const override;
-  RTCError StopStandard() override;
-  void StopInternal() override;
-  RTCError SetCodecPreferences(ArrayView<RtpCodecCapability> codecs) override;
-  // TODO(https://crbug.com/webrtc/391275081): Delete codec_preferences() in
-  // favor of filtered_codec_preferences() because it's not used anywhere.
-  std::vector<RtpCodecCapability> codec_preferences() const override;
-  // A direction()-filtered view of codec_preferences(). If this filtering
-  // results in not having any media codecs, an empty list is returned to mean
-  // "no preferences".
-  std::vector<RtpCodecCapability> filtered_codec_preferences() const;
-  std::vector<RtpHeaderExtensionCapability> GetHeaderExtensionsToNegotiate()
-      const override;
-  std::vector<RtpHeaderExtensionCapability> GetNegotiatedHeaderExtensions()
-      const override;
-
-  RTCError SetHeaderExtensionsToNegotiate(
-      ArrayView<const RtpHeaderExtensionCapability> header_extensions) override;
-
-  // Called on the signaling thread when the local or remote content description
-  // is updated. Used to update the negotiated header extensions.
-  // TODO(tommi): The implementation of this method is currently very simple and
-  // only used for updating the negotiated headers. However, we're planning to
-  // move all the updates done on the channel from the transceiver into this
-  // method. This will happen with the ownership of the channel object being
-  // moved into the transceiver.
-  void OnNegotiationUpdate(SdpType sdp_type,
-                           const MediaContentDescription* content);
-
  private:
+  // Returns the Voice/VideoChannel set for this transceiver. May be null if
+  // the transceiver is not in the currently set local/remote description.
+  ChannelInterface* channel() {
+    RTC_DCHECK_RUN_ON(thread_);
+    return channel_.get();
+  }
+
   MediaEngineInterface* media_engine() RTC_RUN_ON(context()->worker_thread());
   ConnectionContext* context() const { return context_; }
   CodecVendor& codec_vendor() {
@@ -405,6 +445,7 @@ class RtpTransceiver : public RtpTransceiverInterface {
   // Accessed on both thread_ and the network thread. Considered safe
   // because all access on the network thread is within an invoke()
   // from thread_.
+  // TODO: https://issues.webrtc.org/475126742 - sort out threading.
   std::unique_ptr<ChannelInterface> channel_ = nullptr;
   std::unique_ptr<ConnectionContext::MediaEngineReference> media_engine_ref_
       RTC_GUARDED_BY(context()->worker_thread());
