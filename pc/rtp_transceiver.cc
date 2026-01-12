@@ -48,6 +48,7 @@
 #include "media/base/media_channel.h"
 #include "media/base/media_config.h"
 #include "media/base/media_engine.h"
+#include "media/base/stream_params.h"
 #include "pc/audio_rtp_receiver.h"
 #include "pc/channel.h"
 #include "pc/channel_interface.h"
@@ -1217,6 +1218,97 @@ void RtpTransceiver::OnNegotiationUpdate(
       header_extensions_to_negotiate_ = header_extensions_for_rollback_;
     }
   }
+}
+
+bool RtpTransceiver::SetChannelRtpTransport(
+    RtpTransportInternal* rtp_transport) {
+  RTC_DCHECK(channel_);
+  return channel_->SetRtpTransport(rtp_transport);
+}
+
+bool RtpTransceiver::SetChannelLocalContent(
+    const MediaContentDescription* content,
+    SdpType type,
+    std::string& error_desc) {
+  RTC_DCHECK(channel_);
+  return channel_->SetLocalContent(content, type, error_desc);
+}
+
+bool RtpTransceiver::SetChannelRemoteContent(
+    const MediaContentDescription* content,
+    SdpType type,
+    std::string& error_desc) {
+  RTC_DCHECK(channel_);
+  return channel_->SetRemoteContent(content, type, error_desc);
+}
+
+bool RtpTransceiver::SetChannelPayloadTypeDemuxingEnabled(bool enabled) {
+  RTC_DCHECK(channel_);
+  return channel_->SetPayloadTypeDemuxingEnabled(enabled);
+}
+
+void RtpTransceiver::EnableChannel(bool enable) {
+  RTC_DCHECK(channel_);
+  channel_->Enable(enable);
+}
+
+const std::vector<StreamParams>& RtpTransceiver::channel_local_streams() const {
+  RTC_DCHECK(channel_);
+  return channel_->local_streams();
+}
+
+const std::vector<StreamParams>& RtpTransceiver::channel_remote_streams()
+    const {
+  RTC_DCHECK(channel_);
+  return channel_->remote_streams();
+}
+
+absl::string_view RtpTransceiver::channel_transport_name() const {
+  RTC_DCHECK(channel_);
+  return channel_->transport_name();
+}
+
+MediaSendChannelInterface* RtpTransceiver::media_send_channel() {
+  return channel_ ? channel_->media_send_channel() : nullptr;
+}
+
+const MediaSendChannelInterface* RtpTransceiver::media_send_channel() const {
+  return channel_ ? channel_->media_send_channel() : nullptr;
+}
+
+MediaReceiveChannelInterface* RtpTransceiver::media_receive_channel() {
+  return channel_ ? channel_->media_receive_channel() : nullptr;
+}
+
+const MediaReceiveChannelInterface* RtpTransceiver::media_receive_channel()
+    const {
+  return channel_ ? channel_->media_receive_channel() : nullptr;
+}
+
+VideoMediaSendChannelInterface* RtpTransceiver::video_media_send_channel() {
+  return channel_ ? channel_->video_media_send_channel() : nullptr;
+}
+
+VoiceMediaSendChannelInterface* RtpTransceiver::voice_media_send_channel() {
+  return channel_ ? channel_->voice_media_send_channel() : nullptr;
+}
+
+VideoMediaReceiveChannelInterface*
+RtpTransceiver::video_media_receive_channel() {
+  return channel_ ? channel_->video_media_receive_channel() : nullptr;
+}
+
+VoiceMediaReceiveChannelInterface*
+RtpTransceiver::voice_media_receive_channel() {
+  return channel_ ? channel_->voice_media_receive_channel() : nullptr;
+}
+
+VideoChannel* RtpTransceiver::video_channel() {
+  return channel_ ? channel_->AsVideoChannel() : nullptr;
+}
+
+VoiceChannel* RtpTransceiver::voice_channel() {
+  return channel_ ? channel_->AsVoiceChannel() : nullptr;
 }
 
 }  // namespace webrtc
