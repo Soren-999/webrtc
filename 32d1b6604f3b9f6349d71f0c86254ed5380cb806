@@ -84,6 +84,721 @@
       "message": "I wonder if Danil might be a better review than me for lower layer network stuff such as this? I don\u0027t have much context for most of these files",
       "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ac3c75_c8ef602a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this network layer, too low level for me, trusing Harald on the functional review.\nBut I can do style review.",
+      "parentUuid": "a263df77_7a61a439",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83fc1f2_505eb91a",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "or use \u0027Create\u0027 wrapper defined directly in the SocketFactory:",
+      "range": {
+        "startLine": 70,
+        "startChar": 35,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f4c81207_b3f9ffa2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cSocket\u003e socket \u003d\n      socket_factory_-\u003eCreate(local_address.family(), SOCK_DGRAM);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c440ad_07280b80",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "no need to explicitly reset the local variable before returning",
+      "fixSuggestions": [
+        {
+          "fixId": "7fef3a81_bbc7363f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7202b1_f19c14f4",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "udp_opts\n\nhttps://google.github.io/styleguide/cppguide.html#Variable_Names\n\n“The names of variables (including function parameters) and data members are snake_case (all lowercase, with underscores between words).”",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7520f94_c0842118",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  int udp_opts \u003d udp_options.opts \u0026 (PacketSocketFactory::OPT_DTLS |\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK(!((udp_opts \u0026 PacketSocketFactory::OPT_DTLS) \u0026\u0026\n               (udp_opts \u0026 PacketSocketFactory::OPT_DTLS_INSECURE)));\n  if ((udp_opts \u0026 PacketSocketFactory::OPT_DTLS) ||\n      (udp_opts \u0026 PacketSocketFactory::OPT_DTLS_INSECURE)) {\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 100,
+                "endChar": 0
+              },
+              "replacement": "    if (udp_opts \u0026 PacketSocketFactory::OPT_DTLS_INSECURE) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba1d3be_9fdb8a35",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "do not convert to \u0027const char*\u0027 here\n\nStartSSL takes string_view, so better to pass reference to std::string what would auto-convert to the string view (and won\u0027t need to recalculate the string size)",
+      "range": {
+        "startLine": 107,
+        "startChar": 55,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "02f0b79a_8319e846",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "    if (ssl_adapter-\u003eStartSSL(remote_address.hostname()) !\u003d 0) {\n"
+            },
+            {
+              "path": "p2p/base/basic_packet_socket_factory.cc",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "    if (ssl_adapter-\u003eStartSSL(remote_address.hostname()) !\u003d 0) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81ec259_db7b79d2",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "prefer nullptr over NULL in new code\n\n(you make skip the initializing if you switch to std::unique_ptr instead of raw pointer, as unique_ptr is initialized to nullptr by default)",
+      "range": {
+        "startLine": 1021,
+        "startChar": 25,
+        "endLine": 1021,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7fd3fd8_8b4bca3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1021,
+                "startChar": 0,
+                "endLine": 1022,
+                "endChar": 0
+              },
+              "replacement": "      : next_udp_socket_(nullptr), next_server_tcp_socket_(nullptr) {}\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1029,
+                "startChar": 0,
+                "endLine": 1030,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_TRUE(next_udp_socket_ !\u003d nullptr);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1031,
+                "startChar": 0,
+                "endLine": 1032,
+                "endChar": 0
+              },
+              "replacement": "    next_udp_socket_ \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2f4147_f11e9d86",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/131\n\n“Prefer \u003ddefault over writing an equivalent implementation by hand, even if that implementation is just {}.”",
+      "range": {
+        "startLine": 1022,
+        "startChar": 38,
+        "endLine": 1022,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c622eea9_b7565a54",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1022,
+                "startChar": 0,
+                "endLine": 1023,
+                "endChar": 0
+              },
+              "replacement": "  ~FakePacketSocketFactory() override \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe905d88_3f4eba97",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "this suggests `next_udp_socket_` is stored with ownership - prefer to use std::unique_ptr instead of the raw pointer.\n\n(that would make lots of code simpler.\ne.g., this function would become just\n```\nEXPECT_THAT(next_udp_socket_, NotNull()));\nreturn std::move(next_udp_socket_);\n```",
+      "range": {
+        "startLine": 1030,
+        "startChar": 0,
+        "endLine": 1032,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7f5e53c0_29182759",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1020,
+                "startChar": 0,
+                "endLine": 1022,
+                "endChar": 0
+              },
+              "replacement": "  FakePacketSocketFactory() \u003d default;\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1029,
+                "startChar": 0,
+                "endLine": 1033,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_THAT(next_udp_socket_, NotNull());\n    return std::move(next_udp_socket_);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1042,
+                "startChar": 0,
+                "endLine": 1050,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_THAT(next_udp_socket_, NotNull());\n    return std::move(next_udp_socket_);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1058,
+                "startChar": 0,
+                "endLine": 1066,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_THAT(next_server_tcp_socket_, NotNull());\n    return std::move(next_server_tcp_socket_);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1074,
+                "startChar": 0,
+                "endLine": 1075,
+                "endChar": 0
+              },
+              "replacement": "    auto result \u003d std::move(*next_client_tcp_socket_);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1079,
+                "startChar": 0,
+                "endLine": 1081,
+                "endChar": 0
+              },
+              "replacement": "  void set_next_udp_socket(std::unique_ptr\u003cAsyncPacketSocket\u003e next_udp_socket) {\n    next_udp_socket_ \u003d std::move(next_udp_socket);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1082,
+                "startChar": 0,
+                "endLine": 1084,
+                "endChar": 0
+              },
+              "replacement": "  void set_next_server_tcp_socket(\n      std::unique_ptr\u003cAsyncListenSocket\u003e next_server_tcp_socket) {\n    next_server_tcp_socket_ \u003d std::move(next_server_tcp_socket);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1085,
+                "startChar": 0,
+                "endLine": 1087,
+                "endChar": 0
+              },
+              "replacement": "  void set_next_client_tcp_socket(\n      std::unique_ptr\u003cAsyncPacketSocket\u003e next_client_tcp_socket) {\n    next_client_tcp_socket_ \u003d std::move(next_client_tcp_socket);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1094,
+                "startChar": 0,
+                "endLine": 1097,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cAsyncPacketSocket\u003e next_udp_socket_;\n  std::unique_ptr\u003cAsyncListenSocket\u003e next_server_tcp_socket_;\n  std::optional\u003cstd::unique_ptr\u003cAsyncPacketSocket\u003e\u003e next_client_tcp_socket_;\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1684,
+                "startChar": 0,
+                "endLine": 1685,
+                "endChar": 0
+              },
+              "replacement": "  auto socket \u003d std::make_unique\u003cFakeAsyncPacketSocket\u003e();\n  FakeAsyncPacketSocket* socket_ptr \u003d socket.get();\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1687,
+                "startChar": 0,
+                "endLine": 1689,
+                "endChar": 0
+              },
+              "replacement": "  socket_factory.set_next_udp_socket(std::move(socket));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1691,
+                "startChar": 0,
+                "endLine": 1692,
+                "endChar": 0
+              },
+              "replacement": "  socket_ptr-\u003eset_state(AsyncPacketSocket::STATE_BINDING);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1695,
+                "startChar": 0,
+                "endLine": 1696,
+                "endChar": 0
+              },
+              "replacement": "  socket_ptr-\u003eNotifyAddressReady(socket_ptr, kLocalAddr2);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1701,
+                "startChar": 0,
+                "endLine": 1703,
+                "endChar": 0
+              },
+              "replacement": "  auto lsocket \u003d std::make_unique\u003cFakeAsyncListenSocket\u003e();\n  auto rsocket \u003d std::make_unique\u003cFakeAsyncListenSocket\u003e();\n  FakeAsyncListenSocket* lsocket_ptr \u003d lsocket.get();\n  FakeAsyncListenSocket* rsocket_ptr \u003d rsocket.get();\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1704,
+                "startChar": 0,
+                "endLine": 1707,
+                "endChar": 0
+              },
+              "replacement": "  socket_factory.set_next_server_tcp_socket(std::move(lsocket));\n  socket_factory.set_next_server_tcp_socket(std::move(rsocket));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1711,
+                "startChar": 0,
+                "endLine": 1713,
+                "endChar": 0
+              },
+              "replacement": "  lsocket_ptr-\u003eBind(kLocalAddr1);\n  rsocket_ptr-\u003eBind(kLocalAddr2);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1724,
+                "startChar": 0,
+                "endLine": 1729,
+                "endChar": 0
+              },
+              "replacement": "  auto socket \u003d std::make_unique\u003cFakeAsyncPacketSocket\u003e();\n  FakeAsyncPacketSocket* socket_ptr \u003d socket.get();\n  socket_ptr-\u003elocal_address_ \u003d kLocalAddr1;\n  socket_ptr-\u003eremote_address_ \u003d kLocalAddr2;\n  socket_factory.set_next_client_tcp_socket(std::move(socket));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1732,
+                "startChar": 0,
+                "endLine": 1733,
+                "endChar": 0
+              },
+              "replacement": "  socket_ptr-\u003eNotifyConnect(socket_ptr);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1736,
+                "startChar": 0,
+                "endLine": 1737,
+                "endChar": 0
+              },
+              "replacement": "  socket_ptr-\u003eNotifyClosedForTest(1);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1739,
+                "startChar": 0,
+                "endLine": 1740,
+                "endChar": 0
+              },
+              "replacement": "  socket_factory.set_next_client_tcp_socket(nullptr);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1753,
+                "startChar": 0,
+                "endLine": 1756,
+                "endChar": 0
+              },
+              "replacement": "      auto socket \u003d std::make_unique\u003cFakeAsyncPacketSocket\u003e();\n      FakeAsyncPacketSocket* socket_ptr \u003d socket.get();\n      factory.set_next_udp_socket(std::move(socket));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1757,
+                "startChar": 0,
+                "endLine": 1759,
+                "endChar": 0
+              },
+              "replacement": "      socket_ptr-\u003eset_state(AsyncPacketSocket::STATE_BINDING);\n      socket_ptr-\u003eNotifyAddressReady(socket_ptr, addresses[i]);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1760,
+                "startChar": 0,
+                "endLine": 1763,
+                "endChar": 0
+              },
+              "replacement": "      auto socket \u003d std::make_unique\u003cFakeAsyncListenSocket\u003e();\n      FakeAsyncListenSocket* socket_ptr \u003d socket.get();\n      factory.set_next_server_tcp_socket(std::move(socket));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1764,
+                "startChar": 0,
+                "endLine": 1765,
+                "endChar": 0
+              },
+              "replacement": "      socket_ptr-\u003eBind(addresses[i]);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1771,
+                "startChar": 0,
+                "endLine": 1773,
+                "endChar": 0
+              },
+              "replacement": "    factory.set_next_client_tcp_socket(std::make_unique\u003cFakeAsyncPacketSocket\u003e());\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1785,
+                "startChar": 0,
+                "endLine": 1787,
+                "endChar": 0
+              },
+              "replacement": "    factory.set_next_client_tcp_socket(std::make_unique\u003cFakeAsyncPacketSocket\u003e());\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1824,
+                "startChar": 0,
+                "endLine": 1827,
+                "endChar": 0
+              },
+              "replacement": "    auto socket \u003d std::make_unique\u003cFakeAsyncPacketSocket\u003e();\n    FakeAsyncPacketSocket* socket_ptr \u003d socket.get();\n    factory.set_next_udp_socket(std::move(socket));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1828,
+                "startChar": 0,
+                "endLine": 1830,
+                "endChar": 0
+              },
+              "replacement": "    socket_ptr-\u003eset_state(AsyncPacketSocket::STATE_BINDING);\n    socket_ptr-\u003eNotifyAddressReady(socket_ptr, addresses[i]);\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1856,
+                "startChar": 0,
+                "endLine": 1859,
+                "endChar": 0
+              },
+              "replacement": "    auto socket \u003d std::make_unique\u003cFakeAsyncPacketSocket\u003e();\n    FakeAsyncPacketSocket* socket_ptr \u003d socket.get();\n    factory.set_next_udp_socket(std::move(socket));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1862,
+                "startChar": 0,
+                "endLine": 1864,
+                "endChar": 0
+              },
+              "replacement": "    socket_ptr-\u003eset_state(AsyncPacketSocket::STATE_BINDING);\n    socket_ptr-\u003eNotifyAddressReady(socket_ptr, addresses[i]);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77374b1_3d25d691",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2960,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "The constant looks the same.\nto avoid the macro branch, you can try to write it as \nuint64_t{0x2001EE9FC003D0B}",
+      "range": {
+        "startLine": 2956,
+        "startChar": 0,
+        "endLine": 2960,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c79b3ea_7d69c4cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 2956,
+                "startChar": 0,
+                "endLine": 2961,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(uint64_t{0x3001EE9FC003D0B}, lconn-\u003epriority());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d4110b_09de0d54",
+        "filename": "rtc_base/async_udp_socket.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-12T10:09:19Z",
+      "side": 1,
+      "message": "Delete this line as obsolete (looks like it was here when sigslot were still used)",
+      "fixSuggestions": [
+        {
+          "fixId": "19992a36_857338b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/async_udp_socket.cc",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
