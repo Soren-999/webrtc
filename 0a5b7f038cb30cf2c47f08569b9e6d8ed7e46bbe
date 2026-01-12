@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb64460_dcfebd6e",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T09:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b11f9907_588bb767",
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae87f4cd_cd268356",
@@ -115,6 +133,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22ea2f3_7a3c2015",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T09:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae87f4cd_cd268356",
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e4fa9dd_67d55ff9",
@@ -146,6 +182,24 @@
           ]
         }
       ],
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad07152e_a99ae3d8",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T09:23:15Z",
+      "side": 1,
+      "message": "Done. Yes, they should be the same. Updated so that it\u0027s pretty much the same as the video code (this code could do with some consolidation).",
+      "parentUuid": "4e4fa9dd_67d55ff9",
       "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -195,6 +249,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b4a945_fca77ab0",
+        "filename": "media/engine/webrtc_voice_engine.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T09:23:15Z",
+      "side": 1,
+      "message": "I\u0027ve updated all locations where the variable is set.\nHere is the variable declaration - I\u0027m guessing the comment got associated with the wrong location(?) (the AI suggestion looks a bit strange 😄)",
+      "parentUuid": "3192ab36_c237da29",
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85530369_8ab157bb",
@@ -226,6 +298,24 @@
           ]
         }
       ],
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b093939_def1e552",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T09:23:15Z",
+      "side": 1,
+      "message": "Ah, well we could still generate a new transaction id here every time. That pattern you mention is the same as one of the tests checks for, so we could keep as is. \n\nUpdated the comment to reflect this.",
+      "parentUuid": "85530369_8ab157bb",
       "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
