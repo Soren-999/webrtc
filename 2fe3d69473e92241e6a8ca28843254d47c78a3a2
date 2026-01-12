@@ -16,6 +16,24 @@
       "message": "can we skip all of these changes? They seem unrelated.",
       "revId": "2fe3d69473e92241e6a8ca28843254d47c78a3a2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ceb5c19_f200adf1",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 0,
+      "message": "They\u0027re actually just an artifact of the diff algorithm, Gerritt didn\u0027t understand that it\u0027s a relocated block. I moved the block above the channel accessor block, but even then, the diff failed to detect that it\u0027s unchanged.",
+      "parentUuid": "be6a1e5c_e25840f2",
+      "revId": "2fe3d69473e92241e6a8ca28843254d47c78a3a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

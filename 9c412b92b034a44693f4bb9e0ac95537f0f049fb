@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0134b54_ea69ab3f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 1,
+      "message": "OTOH these functions are extremely simple - they just make the RtpTransceiver a facade for the channel. Should be low risk.\n\nAnd they give nice places to put RTC_DCHECK_RUN_ON statements....",
+      "parentUuid": "ab10233a_9d44e374",
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39006893_828c164f",
         "filename": "pc/rtp_transceiver.h",
         "patchSetId": 1
@@ -107,6 +125,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba53b78f_571c1a62",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39006893_828c164f",
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0e9179d_9bac87fa",
@@ -148,6 +184,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c70f83_3cc40d9f",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 1,
+      "message": "yes, it introduced it but then didn\u0027t use it and forgot to remove it....",
+      "parentUuid": "c0e9179d_9bac87fa",
+      "range": {
+        "startLine": 379,
+        "startChar": 15,
+        "endLine": 379,
+        "endChar": 33
+      },
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e53b785_3fa93557",
@@ -179,6 +239,24 @@
           ]
         }
       ],
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcbfd34_37fe8164",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e53b785_3fa93557",
       "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

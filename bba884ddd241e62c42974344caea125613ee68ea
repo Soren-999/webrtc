@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3743dfe_1ebcf632",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 1,
+      "message": "Threading of channel_ turned out to be an \"interesting\" aspect.\nBaseChannel lives on multiple threads, and accessors to its functions need to be on multiple threads too.",
+      "revId": "bba884ddd241e62c42974344caea125613ee68ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1bf25b_6a0ddce8",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 1,
+      "message": "This is one way of ensuring that channel_ doesn\u0027t get touched in the dispatched task. But the channel is definitely accessed here.",
+      "revId": "bba884ddd241e62c42974344caea125613ee68ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a6dac0_9ac25955",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T14:12:47Z",
+      "side": 1,
+      "message": "Guarding channel_ turned out to be an interesting exercise. It is accessed from more threads than the comment says.\nInternally, BaseChannel has a lot of checks on its functions that they are invoked on the correct thread (some worker, some network, some signal!) - these should be reflected up in the accessors. Not done in this patchset.",
+      "revId": "bba884ddd241e62c42974344caea125613ee68ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
