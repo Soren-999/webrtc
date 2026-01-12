@@ -9,7 +9,6 @@
  */
 #include "modules/audio_processing/capture_mixer/remixing_logic.h"
 
-#include <cstddef>
 #include <optional>
 
 #include "api/array_view.h"
