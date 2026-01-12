@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643c7547_592dfb60",
+        "filename": "pc/peer_connection_jsep_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-01-12T10:16:33Z",
+      "side": 1,
+      "message": "Run loop appears to not be used.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4a447bf8_f75a3a79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_jsep_unittest.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/peer_connection_jsep_unittest.cc",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "aa73edfde5ac44589d29e75e59f06662a00ec43a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
