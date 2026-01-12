@@ -16,6 +16,171 @@
       "message": "In getting rid of the \"channel\" object, this seems like a good step. WDYT?\n(an hour or so of Gemini)",
       "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce624ed_4d7ff68b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T12:56:09Z",
+      "side": 1,
+      "message": "I like the direction. Can we break this up into a change that introduces the accessors for voice/video channels and HasChannel() first? We should also use audio/video. The `voice` name comes from the GIPS code.\n\nIf it\u0027s possible to make channel() private in that step, good, if not, that can be done in a follow up CL. The changes where the transceiver is acting as a channel I think would be good to review/land separately.",
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab10233a_9d44e374",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T12:56:09Z",
+      "side": 1,
+      "message": "this seems like a lot of changes that might break things. Can we break up the CL into smaller incremental changes?",
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39006893_828c164f",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T12:56:09Z",
+      "side": 1,
+      "message": "any chance we can enforce this to run on the signaling thread (`thread_`)? Otherwise, it races with when channel_ is set and cleared. It would be nice to apply an RTC_GUARDED_BY annotation to `channel_` as well if that\u0027s possible.\n\n___\nFor the AI suggested fix:\nChange HasChannel() to use RTC_DCHECK_RUN_ON(thread_) in the function body, do not use RTC_RUN_ON.",
+      "fixSuggestions": [
+        {
+          "fixId": "37773a40_17e4eb0f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "  bool HasChannel() const {\n    RTC_DCHECK_RUN_ON(thread_);\n    return channel_ !\u003d nullptr;\n  }\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 384,
+                "endChar": 0
+              },
+              "replacement": "  ChannelInterface* channel() const RTC_RUN_ON(thread_) {\n    return channel_.get();\n  }\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 443,
+                "startChar": 0,
+                "endLine": 444,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cChannelInterface\u003e channel_ RTC_GUARDED_BY(thread_) \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e9179d_9bac87fa",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T12:56:09Z",
+      "side": 1,
+      "message": "let\u0027s avoid this if we can - I know Gemini can do this sometimes as an easy way out.",
+      "range": {
+        "startLine": 379,
+        "startChar": 15,
+        "endLine": 379,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "28724f4d_867e506b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 379,
+                "startChar": 0,
+                "endLine": 381,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e53b785_3fa93557",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-12T12:56:09Z",
+      "side": 1,
+      "message": "change to be non-const? (since it returns a non const pointer)",
+      "fixSuggestions": [
+        {
+          "fixId": "ee0ecfce_48410bc1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 383,
+                "startChar": 0,
+                "endLine": 384,
+                "endChar": 0
+              },
+              "replacement": "  ChannelInterface* channel() { return channel_.get(); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
