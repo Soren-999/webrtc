@@ -1524,7 +1524,7 @@ void WebRtcVideoSendChannel::SetOnRtpSendParametersChanged(
     absl::AnyInvocable<void(std::optional<uint32_t>, const RtpParameters&)>
         callback) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
-  RTC_DCHECK(!on_rtp_send_parameters_changed_callback_);
+  RTC_DCHECK(!on_rtp_send_parameters_changed_callback_ || !callback);
   on_rtp_send_parameters_changed_callback_ = std::move(callback);
 }
 std::optional<Codec> WebRtcVideoSendChannel::GetSendCodec() const {

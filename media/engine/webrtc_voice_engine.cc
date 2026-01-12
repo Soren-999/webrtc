@@ -1690,7 +1690,7 @@ void WebRtcVoiceSendChannel::SetOnRtpSendParametersChanged(
     absl::AnyInvocable<void(std::optional<uint32_t>, const RtpParameters&)>
         callback) {
   RTC_DCHECK_RUN_ON(worker_thread_);
-  RTC_DCHECK(!on_rtp_send_parameters_changed_callback_);
+  RTC_DCHECK(!on_rtp_send_parameters_changed_callback_ || !callback);
   on_rtp_send_parameters_changed_callback_ = std::move(callback);
 }
 
