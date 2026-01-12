@@ -232,6 +232,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // is called. `set_streams_observer` is not owned by this object. If not
   // null, it must be valid at least until this sender becomes stopped.
   RtpSenderBase(const Environment& env,
+                Thread* signaling_thread,
                 Thread* worker_thread,
                 absl::string_view id,
                 SetStreamsObserver* set_streams_observer,
@@ -361,6 +362,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
   // null, it must be valid at least until this sender becomes stopped.
   static scoped_refptr<AudioRtpSender> Create(
       const Environment& env,
+      Thread* signaling_thread,
       Thread* worker_thread,
       absl::string_view id,
       LegacyStatsCollectorInterface* stats,
@@ -385,6 +387,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
 
  protected:
   AudioRtpSender(const Environment& env,
+                 Thread* signaling_thread,
                  Thread* worker_thread,
                  absl::string_view id,
                  LegacyStatsCollectorInterface* legacy_stats,
@@ -431,6 +434,7 @@ class VideoRtpSender : public RtpSenderBase {
   // null, it must be valid at least until this sender becomes stopped.
   static scoped_refptr<VideoRtpSender> Create(
       const Environment& env,
+      Thread* signaling_thread,
       Thread* worker_thread,
       absl::string_view id,
       SetStreamsObserver* set_streams_observer,
@@ -450,6 +454,7 @@ class VideoRtpSender : public RtpSenderBase {
 
  protected:
   VideoRtpSender(const Environment& env,
+                 Thread* signaling_thread,
                  Thread* worker_thread,
                  absl::string_view id,
                  SetStreamsObserver* set_streams_observer,
