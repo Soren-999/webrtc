@@ -16,6 +16,218 @@
       "message": "Resolving architectural discussion, will review actual code tomorrow morning.",
       "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87ee521_14f56ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T07:33:50Z",
+      "side": 1,
+      "message": "OK, there were a couple of comments on the code too.\nShould be quick fixes.",
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11f9907_588bb767",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T07:33:50Z",
+      "side": 1,
+      "message": "Add to note: This callback is intended to inform the RtpSender that parameters of its associated media channel have changed due to functions invoked on the Channel object. It is a patch over the fact that the MediaSendChannel is accessed outside of the RtpSender. Once the Channel object is merged with the RtpTransceiver, and MediaSendChannel is accessed through the RtpSender, we should be able to remove this callback.",
+      "fixSuggestions": [
+        {
+          "fixId": "1117283c_f83d077c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/media_channel.h",
+              "range": {
+                "startLine": 234,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "  // Note: This callback is intended to inform the RtpSender that parameters of\n  // its associated media channel have changed due to functions invoked on the\n  // Channel object. It is a patch over the fact that the MediaSendChannel is\n  // accessed outside of the RtpSender. Once the Channel object is merged with\n  // the RtpTransceiver, and MediaSendChannel is accessed through the RtpSender,\n  // we should be able to remove this callback.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae87f4cd_cd268356",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T07:33:50Z",
+      "side": 1,
+      "message": "This callback admits only one instance, so RTC_DCHECK(!on_rtp_send_parameters_changed_callback_);",
+      "fixSuggestions": [
+        {
+          "fixId": "facb24af_f4ba0db3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine.cc",
+              "range": {
+                "startLine": 1518,
+                "startChar": 0,
+                "endLine": 1519,
+                "endChar": 0
+              },
+              "replacement": "    std::move(on_rtp_send_parameters_changed_callback_)(ssrc, parameters);\n"
+            },
+            {
+              "path": "media/engine/webrtc_video_engine.cc",
+              "range": {
+                "startLine": 1527,
+                "startChar": 0,
+                "endLine": 1527,
+                "endChar": 0
+              },
+              "replacement": "  // `on_rtp_send_parameters_changed_callback_` is a move-only AnyInvocable,\n  // meaning it can be called at most once.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4fa9dd_67d55ff9",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T07:33:50Z",
+      "side": 1,
+      "message": "This doesn\u0027t have a guard against being called when there is no change, which is an audio/video difference. Should they behave the same?",
+      "fixSuggestions": [
+        {
+          "fixId": "a415eeeb_d4729e0c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.cc",
+              "range": {
+                "startLine": 1354,
+                "startChar": 0,
+                "endLine": 1359,
+                "endChar": 0
+              },
+              "replacement": "        if (!send_streams_.empty()) {\n          RTCError error \u003d send_streams_.begin()-\u003esecond-\u003eSetRtpParameters(\n              rtp_parameters, nullptr);\n          if (error.ok() \u0026\u0026 on_rtp_send_parameters_changed_callback_) {\n            on_rtp_send_parameters_changed_callback_(\n                send_streams_.begin()-\u003efirst, rtp_parameters);\n          }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3192ab36_c237da29",
+        "filename": "media/engine/webrtc_voice_engine.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T07:33:50Z",
+      "side": 1,
+      "message": "RTC_DCHECK that it\u0027s not set here too.",
+      "fixSuggestions": [
+        {
+          "fixId": "902a4d94_3e57fea6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_voice_engine.h",
+              "range": {
+                "startLine": 317,
+                "startChar": 0,
+                "endLine": 318,
+                "endChar": 0
+              },
+              "replacement": "      ssrc_list_changed_callback_ RTC_DCHECK;\n"
+            },
+            {
+              "path": "media/engine/webrtc_voice_engine.h",
+              "range": {
+                "startLine": 319,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "      on_rtp_send_parameters_changed_callback_ RTC_DCHECK;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85530369_8ab157bb",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T07:33:50Z",
+      "side": 1,
+      "message": "There was a WG discussion on this - it was felt at that time (if I remember right) that allowing a1 \u003d GetParameter(); a2 \u003d GetParameters(); SetParameters(a1) was a Bad Idea, because it would allow you to code a pattern that was racy - if there was a change between a1 and a2, this would fail, while if there was no change, it would succeed.\n\nThis was felt to be a footgun, so we decided that last_transaction_id_ should be updated every time GetParameters() is called. Just incrementing a counter shouldn\u0027t add overhead - we don\u0027t need to refetch the parameters.",
+      "fixSuggestions": [
+        {
+          "fixId": "26c5c03a_ae27155b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 242,
+                "startChar": 0,
+                "endLine": 249,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0a5b7f038cb30cf2c47f08569b9e6d8ed7e46bbe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
