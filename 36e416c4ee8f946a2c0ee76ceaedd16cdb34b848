@@ -51,6 +51,24 @@
       "parentUuid": "6ff700b3_89acd9b5",
       "revId": "36e416c4ee8f946a2c0ee76ceaedd16cdb34b848",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31a5728_5d98582c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4463328
+      },
+      "writtenOn": "2026-01-12T14:40:35Z",
+      "side": 1,
+      "message": "Now that I fixed the bug description, does the CL need to be put into commit queue again?",
+      "parentUuid": "d804140d_5c0fecbb",
+      "revId": "36e416c4ee8f946a2c0ee76ceaedd16cdb34b848",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
