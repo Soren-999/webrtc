@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1b19bf_bfe05133",
+        "filename": "api/video/corruption_detection/frame_instrumentation_generator_factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-12T13:25:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8041c53d_22ab8aa2",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "08687731c8285364729a4b7a61107723ebf96b86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04600370_32159d06",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-01-12T13:10:18Z",
       "side": 1,
       "message": "scalability_mode",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "08687731c8285364729a4b7a61107723ebf96b86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f8d2c6_61a66e93",
+        "filename": "api/video/corruption_detection/frame_instrumentation_generator_factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-12T13:25:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04600370_32159d06",
       "range": {
         "startLine": 28,
         "startChar": 8,
