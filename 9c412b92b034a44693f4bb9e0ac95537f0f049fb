@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6228f350_fd61b9f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-12T12:39:46Z",
+      "side": 1,
+      "message": "In getting rid of the \"channel\" object, this seems like a good step. WDYT?\n(an hour or so of Gemini)",
+      "revId": "9c412b92b034a44693f4bb9e0ac95537f0f049fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
