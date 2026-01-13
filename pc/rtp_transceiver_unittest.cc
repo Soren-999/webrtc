@@ -906,7 +906,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   RtpParameters simulcast_parameters;
   simulcast_parameters.encodings.resize(2);
   auto simulcast_sender = MockSender(MediaType::VIDEO);
-  EXPECT_CALL(*simulcast_sender, GetReadOnlyEncodings())
+  EXPECT_CALL(*simulcast_sender, GetReadOnlyEncodings(_))
       .WillRepeatedly(Return(simulcast_parameters.encodings));
   auto simulcast_transceiver = make_ref_counted<RtpTransceiver>(
       env(),
@@ -934,7 +934,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   svc_parameters.encodings[0].scalability_mode = "L3T3";
 
   auto svc_sender = MockSender(MediaType::VIDEO);
-  EXPECT_CALL(*svc_sender, GetReadOnlyEncodings())
+  EXPECT_CALL(*svc_sender, GetReadOnlyEncodings(_))
       .WillRepeatedly(Return(svc_parameters.encodings));
   auto svc_transceiver = make_ref_counted<RtpTransceiver>(
       env(),

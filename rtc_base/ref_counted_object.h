@@ -66,6 +66,7 @@ class FinalRefCountedObject final : public T {
   // FinalRefCountedObject(FinalRefCountedObject&& other), but we also need
   // move construction from T.
   explicit FinalRefCountedObject(T&& other) : T(std::move(other)) {}
+  explicit FinalRefCountedObject(const T& other) : T(other) {}
   FinalRefCountedObject(const FinalRefCountedObject&) = delete;
   FinalRefCountedObject& operator=(const FinalRefCountedObject&) = delete;
 
