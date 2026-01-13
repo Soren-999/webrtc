@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e65292b_e7759dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T10:31:54Z",
+      "side": 1,
+      "message": "Good point. Gemini changed the name in some cases, but shadowed it in others. Can update that.",
+      "parentUuid": "f38020ee_d92483e7",
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac4e7e98_764d1d93",
@@ -72,6 +90,30 @@
           ]
         }
       ],
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21eca22c_53f05193",
+        "filename": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T10:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac4e7e98_764d1d93",
+      "range": {
+        "startLine": 580,
+        "startChar": 58,
+        "endLine": 580,
+        "endChar": 73
+      },
       "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -139,6 +181,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dc7742cb_43fa2fa8",
+        "filename": "modules/audio_coding/codecs/legacy_encoded_audio_frame_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T10:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64e7c47c_fcb837d3",
+      "range": {
+        "startLine": 136,
+        "startChar": 59,
+        "endLine": 136,
+        "endChar": 66
+      },
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f4b766f9_e6125c78",
         "filename": "modules/rtp_rtcp/source/rtp_format_h264_unittest.cc",
         "patchSetId": 3
@@ -162,6 +228,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7d98bea0_19c4c0d1",
+        "filename": "modules/rtp_rtcp/source/rtp_format_h264_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T10:31:54Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the plan. AppendData is safe only if the lambda correctly initializes all bytes below the returned size, so avoiding CreateUninitialized here is just documenting that the AppendData lambda is the one responsible for initializing everything.",
+      "parentUuid": "f4b766f9_e6125c78",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "82cc26e7_879d3af6",
         "filename": "pc/dtls_srtp_transport_unittest.cc",
         "patchSetId": 3
@@ -173,6 +263,30 @@
       "writtenOn": "2026-01-13T09:27:15Z",
       "side": 1,
       "message": "here it clearly doesn\u0027t look safer:\nlambda returns exactly the same \u0027packet_size\u0027 as passed as 1st argument to \u0027AppendData\u0027, so the change adds an extra indirection, but doesn\u0027t add any new checks.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d01abb_ba816c56",
+        "filename": "pc/dtls_srtp_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T10:31:54Z",
+      "side": 1,
+      "message": "This one is actually interesting, in that the last kRtpAuthTagLen (10) bytes aren\u0027t initialized in the lambda. It\u0027s not clear that they\u0027re ever written.\n\nI\u0027m reverting this file and leaving it for further study.",
+      "parentUuid": "82cc26e7_879d3af6",
       "range": {
         "startLine": 213,
         "startChar": 0,
