@@ -2023,20 +2023,19 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
           continue;
         }
         ChannelInterface* channel = transceiver->channel();
+        auto sender_internal = transceiver->sender_internal();
         if (content->rejected || !channel || channel->local_streams().empty()) {
           // 0 is a special value meaning "this sender has no associated send
           // stream". Need to call this so the sender won't attempt to configure
           // a no longer existing stream and run into DCHECKs in the lower
           // layers.
-          transceiver->sender_internal()->SetSsrc(0);
+          sender_internal->SetSsrc(0);
         } else {
           // Get the StreamParams from the channel which could generate SSRCs.
           const std::vector<StreamParams>& streams = channel->local_streams();
-          transceiver->sender_internal()->set_stream_ids(
-              streams[0].stream_ids());
-          auto encodings =
-              transceiver->sender_internal()->init_send_encodings();
-          transceiver->sender_internal()->SetSsrc(streams[0].first_ssrc());
+          sender_internal->set_stream_ids(streams[0].stream_ids());
+          auto encodings = sender_internal->init_send_encodings();
+          sender_internal->SetSsrc(streams[0].first_ssrc());
           if (!encodings.empty()) {
             transceivers()
                 ->StableState(transceiver_ext)
@@ -3459,11 +3458,12 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
         transceivers()->Remove(transceiver);
       }
     }
+    auto sender_internal = transceiver->internal()->sender_internal();
     if (stable_state.init_send_encodings()) {
-      transceiver->internal()->sender_internal()->set_init_send_encodings(
+      sender_internal->set_init_send_encodings(
           stable_state.init_send_encodings().value());
     }
-    transceiver->internal()->sender_internal()->set_transport(nullptr);
+    sender_internal->set_transport(nullptr);
     transceiver->internal()->receiver_internal()->set_transport(nullptr);
     if (stable_state.has_m_section()) {
       transceiver->internal()->set_mid(stable_state.mid());
