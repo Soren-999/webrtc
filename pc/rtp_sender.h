@@ -21,6 +21,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
@@ -45,11 +46,16 @@
 #include "media/base/media_channel.h"
 #include "pc/dtmf_sender.h"
 #include "pc/legacy_stats_collector_interface.h"
+#include "rtc_base/ref_counted_object.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
+
+// Spell out the generated type that `make_ref_counted<RtpParameters>` returns,
+// for better readability.
+using SharedRtpParameters = FinalRefCountedObject<RtpParameters>;
 
 bool UnimplementedRtpParameterHasValue(const RtpParameters& parameters);
 
@@ -86,17 +92,18 @@ class RtpSenderInternal : public RtpSenderInterface {
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
   virtual RtpParameters GetParametersInternal() const = 0;
-  virtual void SetParametersInternal(const RtpParameters& parameters,
-                                     SetParametersCallback,
-                                     bool blocking) = 0;
 
   // GetParameters and SetParameters will remove deactivated simulcast layers
   // and restore them on SetParameters. This is probably a Bad Idea, but we
   // do not know who depends on this behavior
   virtual RtpParameters GetParametersInternalWithAllLayers() const = 0;
-  // Returns a copy of the currently active encodings.
-  // This method must be called on the signaling thread and does not block.
-  virtual std::vector<RtpEncodingParameters> GetReadOnlyEncodings() const = 0;
+  // Returns a copy of the current send encodings.
+  // By default `all_layers` is set to `false` which means that the returned
+  // encodings will only be the currently enabled encodings. When `all_layers`
+  // is set to `true`, all layers will be returned. This method must be called
+  // on the signaling thread and does not block.
+  virtual std::vector<RtpEncodingParameters> GetReadOnlyEncodings(
+      bool all_layers = false) const = 0;
   virtual RTCError SetParametersInternalWithAllLayers(
       const RtpParameters& parameters) = 0;
 
@@ -149,12 +156,28 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
   RtpParameters GetParametersInternal() const override;
-  void SetParametersInternal(const RtpParameters& parameters,
-                             SetParametersCallback callback = nullptr,
-                             bool blocking = true) override;
+  // Applies RtpParameters asynchronously. The shared `parameters` should be set
+  // to the desired send parameters. As the parameters are applied, the shared
+  // parameters object may get updated to reflect the parameters that were set.
+  // The caller can safely inspect the shared parameters after/when the
+  // `callback` is invoked.
+  //
+  // The operation may be done asynchronously regardless of whether `blocking`
+  // is true or not. `blocking` only applies to whether the internal hop to the
+  // worker thread will be done using a blocking call or PostTask(). The task
+  // that runs on the worker thread may however pass the callback to the encoder
+  // thread, which may execute the callback asynchronously.
+  //
+  // This is an internal method meant only for the RtpSender classes.
+  // Use `make_ref_counted<RtpParameters>` to construct a shareable instance for
+  // `parameters`.
+  void SetParametersInternal(scoped_refptr<SharedRtpParameters> parameters,
+                             SetParametersCallback callback,
+                             bool blocking = true);
   RTCError CheckSetParameters(const RtpParameters& parameters);
   RtpParameters GetParametersInternalWithAllLayers() const override;
-  std::vector<RtpEncodingParameters> GetReadOnlyEncodings() const override;
+  std::vector<RtpEncodingParameters> GetReadOnlyEncodings(
+      bool all_layers = false) const override;
   RTCError SetParametersInternalWithAllLayers(
       const RtpParameters& parameters) override;
 
@@ -181,7 +204,9 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   void set_init_send_encodings(
       const std::vector<RtpEncodingParameters>& init_send_encodings) override {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
     init_parameters_.encodings = init_send_encodings;
+    cached_send_encodings_.clear();
   }
   std::vector<RtpEncodingParameters> init_send_encodings() const override {
     RTC_DCHECK_RUN_ON(signaling_thread_);
@@ -226,9 +251,13 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   void SetEncoderSelectorOnChannel();
 
   void SetSendCodecs(std::vector<Codec> send_codecs) override {
-    send_codecs_ = send_codecs;
+    RTC_DCHECK_RUN_ON(signaling_thread_);
+    send_codecs_ = std::move(send_codecs);
   }
-  std::vector<Codec> GetSendCodecs() const override { return send_codecs_; }
+  std::vector<Codec> GetSendCodecs() const override {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
+    return send_codecs_;
+  }
 
   void NotifyFirstPacketSent() override;
   void SetObserver(RtpSenderObserverInterface* observer) override;
@@ -277,8 +306,8 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   const std::string id_;
 
   std::vector<std::string> stream_ids_;
-  RtpParameters init_parameters_;
-  std::vector<RtpEncodingParameters> cached_send_encodings_
+  RtpParameters init_parameters_ RTC_GUARDED_BY(signaling_thread_);
+  mutable std::vector<RtpEncodingParameters> cached_send_encodings_
       RTC_GUARDED_BY(signaling_thread_);
   std::vector<Codec> send_codecs_;
 
