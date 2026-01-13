@@ -87,7 +87,10 @@ class DtlsTransportInternal : public PacketTransportInternal {
   virtual std::unique_ptr<SSLCertChain> GetRemoteSSLCertChain() const = 0;
 
   // Allows key material to be extracted for external encryption.
-  virtual bool ExportSrtpKeyingMaterial(
+  [[deprecated]] virtual bool ExportSrtpKeyingMaterial(
+      ZeroOnFreeBuffer<uint8_t>& keying_material) = 0;
+
+  virtual bool AppendSrtpKeyingMaterial(
       ZeroOnFreeBuffer<uint8_t>& keying_material) = 0;
 
   // Set DTLS remote fingerprint and role. Must be after local identity set.
