@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d179b14d_6029e51f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T14:50:58Z",
+      "side": 1,
+      "message": "I would probable omit this part of the description as implementation detail:\n\n\u0027one_sided\u0027 boolean exactly controls if type is allowed to be negative.",
+      "range": {
+        "startLine": 14,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "dd8672cfeab130fc43166abf412258c204fa7ff4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a917de_d0f7057c",
+        "filename": "api/units/timestamp_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T14:50:58Z",
+      "side": 1,
+      "message": "can you please test how conversion to string works for negative Timestamp values\n\n(e.g., check absl::StrCat(Timestamp::Millis(-100)) )",
+      "fixSuggestions": [
+        {
+          "fixId": "aa25e5a1_42491fa7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/units/timestamp_unittest.cc",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "#include \"third_party/absl/strings/str_cat.h\"\n"
+            },
+            {
+              "path": "api/units/timestamp_unittest.cc",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "\nTEST(TimestampTest, NegativeToString) {\n  EXPECT_EQ(absl::StrCat(Timestamp::Millis(-100)), \"-100ms\");\n  EXPECT_EQ(absl::StrCat(Timestamp::Micros(-100)), \"-100us\");\n  EXPECT_EQ(absl::StrCat(Timestamp::Seconds(-100)), \"-100s\");\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd8672cfeab130fc43166abf412258c204fa7ff4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
