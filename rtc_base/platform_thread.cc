@@ -37,6 +37,9 @@ int Win32PriorityFromThreadPriority(ThreadPriority priority) {
       return THREAD_PRIORITY_NORMAL;
     case ThreadPriority::kHigh:
       return THREAD_PRIORITY_ABOVE_NORMAL;
+    case ThreadPriority::kVideo:
+    case ThreadPriority::kAudio:
+      return THREAD_PRIORITY_HIGHEST;
     case ThreadPriority::kRealtime:
       return THREAD_PRIORITY_TIME_CRITICAL;
   }
@@ -81,7 +84,13 @@ bool SetPriority(ThreadPriority priority) {
       param.sched_priority = (low_prio + top_prio - 1) / 2;
       break;
     case ThreadPriority::kHigh:
+      param.sched_priority = std::max(top_prio - 3, low_prio);
+      break;
+    case ThreadPriority::kVideo:
       param.sched_priority = std::max(top_prio - 2, low_prio);
+      break;
+    case ThreadPriority::kAudio:
+      param.sched_priority = std::max(top_prio - 1, low_prio);
       break;
     case ThreadPriority::kRealtime:
       param.sched_priority = top_prio;
