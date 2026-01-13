@@ -16,6 +16,23 @@
       "message": "can you trigger the internal bot please?",
       "revId": "9e333934f05ec70b946b0a383fb0c19748b50998",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da507d0c_6fa784d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T21:16:16Z",
+      "side": 1,
+      "message": "internal compile bots pass.",
+      "revId": "9e333934f05ec70b946b0a383fb0c19748b50998",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
