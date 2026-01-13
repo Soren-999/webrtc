@@ -94,6 +94,9 @@ class RtpSenderInternal : public RtpSenderInterface {
   // and restore them on SetParameters. This is probably a Bad Idea, but we
   // do not know who depends on this behavior
   virtual RtpParameters GetParametersInternalWithAllLayers() const = 0;
+  // Returns a copy of the currently active encodings.
+  // This method must be called on the signaling thread and does not block.
+  virtual std::vector<RtpEncodingParameters> GetReadOnlyEncodings() const = 0;
   virtual RTCError SetParametersInternalWithAllLayers(
       const RtpParameters& parameters) = 0;
 
@@ -151,6 +154,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
                              bool blocking = true) override;
   RTCError CheckSetParameters(const RtpParameters& parameters);
   RtpParameters GetParametersInternalWithAllLayers() const override;
+  std::vector<RtpEncodingParameters> GetReadOnlyEncodings() const override;
   RTCError SetParametersInternalWithAllLayers(
       const RtpParameters& parameters) override;
 
@@ -275,6 +279,8 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   std::vector<std::string> stream_ids_;
   RtpParameters init_parameters_;
+  std::vector<RtpEncodingParameters> cached_send_encodings_
+      RTC_GUARDED_BY(signaling_thread_);
   std::vector<Codec> send_codecs_;
 
   // TODO(tommi): Several member variables in this class (ssrc_, stopped_, etc)
@@ -298,7 +304,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // const method.
   mutable std::optional<std::string> last_transaction_id_
       RTC_GUARDED_BY(signaling_thread_);
-  std::vector<std::string> disabled_rids_;
+  std::vector<std::string> disabled_rids_ RTC_GUARDED_BY(signaling_thread_);
 
   SetStreamsObserver* const set_streams_observer_ = nullptr;
   RtpSenderObserverInterface* observer_ RTC_GUARDED_BY(signaling_thread_) =
