@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8949314f_e4c610c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T14:10:15Z",
+      "side": 1,
+      "message": "I guess it needs to compile first.... to reiterate: Rebase your repo EVERY TIME you submit a new CL.\nThe functions that failed to compile now were removed in a September 18 CL.",
+      "revId": "b1ee2969823005eae9e413ee8f2658d08a4e7783",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

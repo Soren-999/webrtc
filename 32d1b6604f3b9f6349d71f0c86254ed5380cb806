@@ -1020,6 +1020,24 @@
       "parentUuid": "b8d4110b_09de0d54",
       "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8048c531_f2136f72",
+        "filename": "rtc_base/async_udp_socket.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T14:10:15Z",
+      "side": 1,
+      "message": "\"Delete\" does not mean \"comment out\", it means \"delete\".",
+      "parentUuid": "1a93eecf_fe6ca74d",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
