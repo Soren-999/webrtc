@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56d7a94_269a6b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-01-13T18:12:40Z",
+      "side": 1,
+      "message": "Had to update a build file due to IWYU so LGTMs got cleared",
+      "revId": "f9a96e202a8c75adea92c83874b677700e8dafe1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
