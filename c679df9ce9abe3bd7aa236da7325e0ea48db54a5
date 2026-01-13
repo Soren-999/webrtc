@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5daaf93f_4a7e8952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T15:27:40Z",
+      "side": 1,
+      "message": "Discovered two WTF places, then:\n- Buffers that put up room for the checksum but never fill in a checksum(????)\n- ExtractSrtpKeyingMaterial that takes a buffer argument but uses it like an ArrayView\n\nLet\u0027s not touch those parts in this CL, then.",
+      "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5875997_5b972f10",
@@ -41,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcfd5f0_07e40263",
+        "filename": "pc/jsep_transport_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T15:27:40Z",
+      "side": 1,
+      "message": "I think the pattern here is that the tests are allocating a buffer that has room for adding the authentication code, but it\u0027s hard to see where the authentication code gets added, and the buffer is passed around with those bytes being uninitialized - copying the buffer would then be an uninitialized read, which is what we hope to avoid - but this code isn\u0027t failing on asan at the moment, so the uninitialized read may either never happen or not be detectable by *san.\n\nI\u0027m reverting all the SRTP related files for this reason.",
+      "parentUuid": "c5875997_5b972f10",
+      "range": {
+        "startLine": 1174,
+        "startChar": 0,
+        "endLine": 1179,
+        "endChar": 29
+      },
+      "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31a8b880_ec4ef630",
@@ -54,6 +95,30 @@
       "writtenOn": "2026-01-13T15:05:01Z",
       "side": 1,
       "message": "ditto, less bytes are initialized here.\nsame applies to all changes in this file.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 29
+      },
+      "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362838e8_dc48ed85",
+        "filename": "pc/srtp_transport_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T15:27:40Z",
+      "side": 1,
+      "message": "Reverting this too.",
+      "parentUuid": "31a8b880_ec4ef630",
       "range": {
         "startLine": 148,
         "startChar": 0,
@@ -105,6 +170,24 @@
           ]
         }
       ],
+      "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6019d5_9da9c7e0",
+        "filename": "rtc_base/ssl_stream_adapter_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T15:27:40Z",
+      "side": 1,
+      "message": "ExportSrtpKeyingMaterial is a weird beast. It actually takes a Buffer as argument, not an ArrayView - and then uses the buffer.size() as a directive on how much to write. Which is backwards. Reverting this and making a different change.",
+      "parentUuid": "ced57373_98db060e",
       "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
