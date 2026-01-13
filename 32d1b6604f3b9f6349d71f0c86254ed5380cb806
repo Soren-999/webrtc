@@ -106,6 +106,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59d860f3_b948afd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Hi @danilchap@webrtc.org\nI am getting the below compilation issue after adding your suggestion for these function.\nset_next_udp_socket\nset_next_client_tcp_socket\n\n\ne_h/module.pcm -fmodule-file\u003dsys_stage1\u003dobj/build/modules/linux/sys_stage1/module.pcm -fmodule-file\u003dsys_stage2\u003dobj/build/modules/linux/sys_stage2/module.pcm -c ../../p2p/base/port_unittest.cc -o obj/p2p/rtc_p2p_unittests/port_unittest.o\n../../p2p/base/port_unittest.cc:1675:18: error: no member named \u0027set_next_udp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1675 |   socket_factory.set_next_udp_socket(std::move(socket));\n      |   ~~~~~~~~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1693:18: error: no member named \u0027set_next_server_tcp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1693 |   socket_factory.set_next_server_tcp_socket(std::move(lsocket));\n      |   ~~~~~~~~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1694:18: error: no member named \u0027set_next_server_tcp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1694 |   socket_factory.set_next_server_tcp_socket(std::move(rsocket));\n      |   ~~~~~~~~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1716:18: error: no member named \u0027set_next_client_tcp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1716 |   socket_factory.set_next_client_tcp_socket(std::move(socket));\n      |   ~~~~~~~~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1727:18: error: no member named \u0027set_next_client_tcp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1727 |   socket_factory.set_next_client_tcp_socket(nullptr);\n      |   ~~~~~~~~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1743:15: error: no member named \u0027set_next_udp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1743 |       factory.set_next_udp_socket(std::move(socket));\n      |       ~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1750:15: error: no member named \u0027set_next_server_tcp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1750 |       factory.set_next_server_tcp_socket(std::move(socket));\n      |       ~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1759:13: error: no member named \u0027set_next_client_tcp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1759 |     factory.set_next_client_tcp_socket(std::make_unique\u003cFakeAsyncPacketSocket\u003e());\n      |     ~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1772:13: error: no member named \u0027set_next_client_tcp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1772 |     factory.set_next_client_tcp_socket(std::make_unique\u003cFakeAsyncPacketSocket\u003e());\n      |     ~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1812:13: error: no member named \u0027set_next_udp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1812 |     factory.set_next_udp_socket(std::move(socket));\n      |     ~~~~~~~ ^\n../../p2p/base/port_unittest.cc:1844:13: error: no member named \u0027set_next_udp_socket\u0027 in \u0027webrtc::MockPacketSocketFactory\u0027\n 1844 |     factory.set_next_udp_socket(std::move(socket));\n      |     ~~~~~~~ ^\n11 errors generated.",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c83fc1f2_505eb91a",
         "filename": "p2p/base/basic_packet_socket_factory.cc",
         "patchSetId": 19
@@ -145,6 +162,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50782aa_6bd9680f",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83fc1f2_505eb91a",
+      "range": {
+        "startLine": 70,
+        "startChar": 35,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c440ad_07280b80",
@@ -176,6 +217,24 @@
           ]
         }
       ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34da7a86_c882522c",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c440ad_07280b80",
       "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -241,6 +300,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade2fc81_9ea4e354",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7202b1_f19c14f4",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ba1d3be_9fdb8a35",
@@ -288,6 +371,30 @@
           ]
         }
       ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55308f10_71562c92",
+        "filename": "p2p/base/basic_packet_socket_factory.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ba1d3be_9fdb8a35",
+      "range": {
+        "startLine": 107,
+        "startChar": 55,
+        "endLine": 107,
+        "endChar": 63
+      },
       "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -353,6 +460,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52eea3a_f92318be",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81ec259_db7b79d2",
+      "range": {
+        "startLine": 1021,
+        "startChar": 25,
+        "endLine": 1021,
+        "endChar": 29
+      },
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e2f4147_f11e9d86",
@@ -390,6 +521,30 @@
           ]
         }
       ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d49b96_c8a133e4",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e2f4147_f11e9d86",
+      "range": {
+        "startLine": 1022,
+        "startChar": 38,
+        "endLine": 1022,
+        "endChar": 40
+      },
       "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -727,6 +882,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d8895777_84290d53",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe905d88_3f4eba97",
+      "range": {
+        "startLine": 1030,
+        "startChar": 0,
+        "endLine": 1032,
+        "endChar": 18
+      },
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b77374b1_3d25d691",
         "filename": "p2p/base/port_unittest.cc",
         "patchSetId": 19
@@ -768,6 +947,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40e78c29_50a40fb9",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2960,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b77374b1_3d25d691",
+      "range": {
+        "startLine": 2956,
+        "startChar": 0,
+        "endLine": 2960,
+        "endChar": 6
+      },
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8d4110b_09de0d54",
         "filename": "rtc_base/async_udp_socket.cc",
         "patchSetId": 19
@@ -797,6 +1000,24 @@
           ]
         }
       ],
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a93eecf_fe6ca74d",
+        "filename": "rtc_base/async_udp_socket.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-13T12:42:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b8d4110b_09de0d54",
       "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
