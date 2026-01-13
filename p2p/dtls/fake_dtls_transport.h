@@ -255,6 +255,15 @@ class FakeDtlsTransport : public DtlsTransportInternal {
     }
     return do_dtls_;
   }
+  bool AppendSrtpKeyingMaterial(
+      ZeroOnFreeBuffer<uint8_t>& keying_material) override {
+    if (do_dtls_) {
+      // Return an arbitrary sized buffer.
+      uint8_t a_byte = 0xff;
+      keying_material.AppendData(&a_byte, 42);
+    }
+    return do_dtls_;
+  }
   void set_ssl_max_protocol_version(SSLProtocolVersion version) {
     ssl_max_version_ = version;
   }
