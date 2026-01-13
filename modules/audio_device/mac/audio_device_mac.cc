@@ -2301,9 +2301,11 @@ OSStatus AudioDeviceMac::implInDeviceIOProc(const AudioBufferList* inputData,
   _captureDelayUs = captureDelayUs;
 
   RTC_DCHECK(inputData->mNumberBuffers == 1);
-  ring_buffer_size_t numSamples = inputData->mBuffers->mDataByteSize *
-                                  _inStreamFormat.mChannelsPerFrame /
-                                  _inStreamFormat.mBytesPerPacket;
+  // For Float32 data, calculate number of Float32 samples (not frames).
+  // Ring buffer element size is sizeof(Float32), so this is the element count.
+  ring_buffer_size_t numSamples =
+      inputData->mBuffers->mDataByteSize / sizeof(Float32);
+
   PaUtil_WriteRingBuffer(_paCaptureBuffer, inputData->mBuffers->mData,
                          numSamples);
 
@@ -2422,62 +2424,126 @@ bool AudioDeviceMac::RenderWorkerThread() {
 
 bool AudioDeviceMac::CaptureWorkerThread() {
   OSStatus err = noErr;
-  UInt32 noRecSamples =
-      ENGINE_REC_BUF_SIZE_IN_SAMPLES * _inDesiredFormat.mChannelsPerFrame;
-  std::vector<SInt16> recordBuffer(noRecSamples);
+  UInt32 numChannels = _inStreamFormat.mChannelsPerFrame;
   UInt32 size = ENGINE_REC_BUF_SIZE_IN_SAMPLES;
+  std::vector<SInt16> recordBuffer;
 
-  AudioBufferList engineBuffer;
-  engineBuffer.mNumberBuffers = 1;  // Interleaved channels.
-  engineBuffer.mBuffers->mNumberChannels = _inDesiredFormat.mChannelsPerFrame;
-  engineBuffer.mBuffers->mDataByteSize =
-      _inDesiredFormat.mBytesPerPacket * noRecSamples;
-  engineBuffer.mBuffers->mData = recordBuffer.data();
+  // For multi-channel Float32 devices, bypass AudioConverter and convert
+  // directly. AudioConverter has issues with certain multi-channel
+  // configurations.
+  bool isFloat32 =
+      (_inStreamFormat.mFormatFlags & kAudioFormatFlagIsFloat) != 0;
+  if (numChannels > 1 && _inDesiredFormat.mChannelsPerFrame == 1 && isFloat32) {
+    ring_buffer_size_t numSamplesToRead =
+        ENGINE_REC_BUF_SIZE_IN_SAMPLES * numChannels;
 
-  err = AudioConverterFillComplexBuffer(_captureConverter, inConverterProc,
-                                        this, &size, &engineBuffer, NULL);
-  if (err != noErr) {
-    if (err == 1) {
-      // This is our own error.
-      return false;
-    } else {
-      logCAMsg(LS_ERROR, "Error in AudioConverterFillComplexBuffer()",
-               (const char*)&err);
-      return false;
+    // Wait for enough data in the ring buffer.
+    while (PaUtil_GetRingBufferReadAvailable(_paCaptureBuffer) <
+           numSamplesToRead) {
+      mach_timespec_t timeout;
+      timeout.tv_sec = 0;
+      timeout.tv_nsec = TIMER_PERIOD_MS;
+
+      kern_return_t kernErr = semaphore_timedwait(_captureSemaphore, timeout);
+      if (kernErr == KERN_OPERATION_TIMED_OUT) {
+        int32_t signal = _captureDeviceIsAlive;
+        if (signal == 0) {
+          return false;
+        }
+      } else if (kernErr != KERN_SUCCESS) {
+        RTC_LOG(LS_ERROR) << "semaphore_wait() error: " << kernErr;
+      }
+    }
+
+    // Read multi-channel Float32 data from ring buffer.
+    std::vector<Float32> multiChannelFloatBuffer(numSamplesToRead);
+    PaUtil_ReadRingBuffer(_paCaptureBuffer, multiChannelFloatBuffer.data(),
+                          numSamplesToRead);
+
+    // Convert Float32 to int16 by mixing all channels to mono.
+    recordBuffer.resize(ENGINE_REC_BUF_SIZE_IN_SAMPLES);
+    ConvertFloat32ToInt16Mono(multiChannelFloatBuffer.data(),
+                              recordBuffer.data(),
+                              ENGINE_REC_BUF_SIZE_IN_SAMPLES, numChannels);
+  } else {
+    // Standard path for single-channel or non-Float32 devices.
+    UInt32 noRecSamples =
+        ENGINE_REC_BUF_SIZE_IN_SAMPLES * _inDesiredFormat.mChannelsPerFrame;
+    recordBuffer.resize(noRecSamples);
+
+    AudioBufferList engineBuffer;
+    engineBuffer.mNumberBuffers = 1;  // Interleaved channels.
+    engineBuffer.mBuffers->mNumberChannels = _inDesiredFormat.mChannelsPerFrame;
+    engineBuffer.mBuffers->mDataByteSize =
+        _inDesiredFormat.mBytesPerPacket * noRecSamples;
+    engineBuffer.mBuffers->mData = recordBuffer.data();
+
+    err = AudioConverterFillComplexBuffer(_captureConverter, inConverterProc,
+                                          this, &size, &engineBuffer, NULL);
+    if (err != noErr) {
+      if (err == 1) {
+        // This is our own error.
+        return false;
+      } else {
+        logCAMsg(LS_ERROR, "Error in AudioConverterFillComplexBuffer()",
+                 (const char*)&err);
+        return false;
+      }
+    }
+
+    // AudioConverter may return fewer samples than requested.
+    // TODO(xians): what if the returned size is incorrect?
+    if (size != ENGINE_REC_BUF_SIZE_IN_SAMPLES) {
+      return true;
     }
   }
 
-  // TODO(xians): what if the returned size is incorrect?
-  if (size == ENGINE_REC_BUF_SIZE_IN_SAMPLES) {
-    int32_t msecOnPlaySide;
-    int32_t msecOnRecordSide;
+  // Deliver recorded buffer to AudioDeviceBuffer.
+  int32_t captureDelayUs = _captureDelayUs;
+  int32_t renderDelayUs = _renderDelayUs;
+  int32_t msecOnPlaySide =
+      static_cast<int32_t>(1e-3 * (renderDelayUs + _renderLatencyUs) + 0.5);
+  int32_t msecOnRecordSide =
+      static_cast<int32_t>(1e-3 * (captureDelayUs + _captureLatencyUs) + 0.5);
 
-    int32_t captureDelayUs = _captureDelayUs;
-    int32_t renderDelayUs = _renderDelayUs;
-
-    msecOnPlaySide =
-        static_cast<int32_t>(1e-3 * (renderDelayUs + _renderLatencyUs) + 0.5);
-    msecOnRecordSide =
-        static_cast<int32_t>(1e-3 * (captureDelayUs + _captureLatencyUs) + 0.5);
-
-    if (!_ptrAudioBuffer) {
-      RTC_LOG(LS_ERROR) << "capture AudioBuffer is invalid";
-      return false;
-    }
-
-    // store the recorded buffer (no action will be taken if the
-    // #recorded samples is not a full buffer)
-    _ptrAudioBuffer->SetRecordedBuffer((int8_t*)recordBuffer.data(),
-                                       (uint32_t)size);
-    _ptrAudioBuffer->SetVQEData(msecOnPlaySide, msecOnRecordSide);
-    _ptrAudioBuffer->SetTypingStatus(KeyPressed());
-
-    // deliver recorded samples at specified sample rate, mic level etc.
-    // to the observer using callback
-    _ptrAudioBuffer->DeliverRecordedData();
+  if (!_ptrAudioBuffer) {
+    RTC_LOG(LS_ERROR) << "capture AudioBuffer is invalid";
+    return false;
   }
+
+  // Store the recorded buffer (no action will be taken if the
+  // #recorded samples is not a full buffer).
+  _ptrAudioBuffer->SetRecordedBuffer(
+      reinterpret_cast<int8_t*>(recordBuffer.data()),
+      ENGINE_REC_BUF_SIZE_IN_SAMPLES);
+  _ptrAudioBuffer->SetVQEData(msecOnPlaySide, msecOnRecordSide);
+  _ptrAudioBuffer->SetTypingStatus(KeyPressed());
+  // Deliver recorded samples at specified sample rate, mic level etc.
+  // to the observer using callback.
+  _ptrAudioBuffer->DeliverRecordedData();
 
   return true;
+}
+
+void AudioDeviceMac::ConvertFloat32ToInt16Mono(
+    const Float32* multi_channel_input,
+    SInt16* mono_output,
+    UInt32 num_frames,
+    UInt32 num_channels) {
+  for (UInt32 frame = 0; frame < num_frames; frame++) {
+    // Mix all channels by averaging them together (standard downmixing).
+    Float32 mixed_sample = 0.0f;
+    for (UInt32 ch = 0; ch < num_channels; ch++) {
+      mixed_sample += multi_channel_input[frame * num_channels + ch];
+    }
+    mixed_sample /= static_cast<Float32>(num_channels);
+
+    // Clamp to [-1.0, 1.0] range before conversion.
+    mixed_sample = std::max(-1.0f, std::min(1.0f, mixed_sample));
+
+    // Convert to int16 range [-32768, 32767].
+    mono_output[frame] = static_cast<SInt16>(mixed_sample * 32767.0f);
+  }
 }
 
 bool AudioDeviceMac::KeyPressed() {
