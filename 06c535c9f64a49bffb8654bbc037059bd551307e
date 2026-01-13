@@ -16,6 +16,171 @@
       "message": "Except for the video buffer and the ExportSrtpKeyingMaterial functions, I think this covers them all.",
       "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38020ee_d92483e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T09:27:15Z",
+      "side": 1,
+      "message": "While some places this looks safer, others it just add an extra lambda without improving safety, so I do not find this pattern to be an improvement everywhere it is used.\n\nOne of the things that makes code harder to read now is lambda parameter name shadowing similar \u0027Buffer\u0027 type variable. I\u0027ve commented 1st two usages, but that pattern is re-used almost in every change.",
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4e7e98_764d1d93",
+        "filename": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T09:27:15Z",
+      "side": 1,
+      "message": "this variable name shadows name in the outer context.\ncan you please use a different name.",
+      "range": {
+        "startLine": 580,
+        "startChar": 58,
+        "endLine": 580,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de6f43ee_7297b2eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/acm2/audio_coding_module_unittest.cc",
+              "range": {
+                "startLine": 580,
+                "startChar": 0,
+                "endLine": 584,
+                "endChar": 0
+              },
+              "replacement": "        payload_checksum_-\u003eSize(), [\u0026](ArrayView\u003cuint8_t\u003e checksum_buffer) {\n          payload_checksum_-\u003eFinish(checksum_buffer.data(),\n                                    checksum_buffer.size());\n          return checksum_buffer.size();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e7c47c_fcb837d3",
+        "filename": "modules/audio_coding/codecs/legacy_encoded_audio_frame_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T09:27:15Z",
+      "side": 1,
+      "message": "ditto, prefer different name to \u0027Buffer payload\u0027\nthough alternative solution here is to have an empty rather than auto capture. (different name still would make code easier to read).",
+      "range": {
+        "startLine": 136,
+        "startChar": 59,
+        "endLine": 136,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "71d5756c_6db355da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_coding/codecs/legacy_encoded_audio_frame_unittest.cc",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "      payload.AppendData(num_bytes, [\u0026](ArrayView\u003cuint8_t\u003e payload_view) {\n"
+            },
+            {
+              "path": "modules/audio_coding/codecs/legacy_encoded_audio_frame_unittest.cc",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "        for (size_t i \u003d 0; i !\u003d payload_view.size(); ++i, ++value) {\n          payload_view[i] \u003d value;\n"
+            },
+            {
+              "path": "modules/audio_coding/codecs/legacy_encoded_audio_frame_unittest.cc",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "        return payload_view.size();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b766f9_e6125c78",
+        "filename": "modules/rtp_rtcp/source/rtp_format_h264_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T09:27:15Z",
+      "side": 1,
+      "message": "note sure why new code is safer.\nBoth equally rely on this block to initialize all the bytes.\n\nBut if the plan is to get rid of \u0027CreateUnitialized\u0027 altogether, then this looks a step into that direction.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cc26e7_879d3af6",
+        "filename": "pc/dtls_srtp_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T09:27:15Z",
+      "side": 1,
+      "message": "here it clearly doesn\u0027t look safer:\nlambda returns exactly the same \u0027packet_size\u0027 as passed as 1st argument to \u0027AppendData\u0027, so the change adds an extra indirection, but doesn\u0027t add any new checks.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "06c535c9f64a49bffb8654bbc037059bd551307e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
