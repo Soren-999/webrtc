@@ -811,14 +811,16 @@ bool SimulcastIsRejected(const ContentInfo* local_content,
 
 RTCError DisableSimulcastInSender(scoped_refptr<RtpSenderInternal> sender) {
   RTC_DCHECK(sender);
-  RtpParameters parameters = sender->GetParametersInternalWithAllLayers();
-  if (parameters.encodings.size() <= 1) {
+  RTC_LOG(LS_ERROR) << "***** " << __func__;
+  std::vector<RtpEncodingParameters> encodings =
+      sender->GetReadOnlyEncodings(/*all_layers=*/true);
+  if (encodings.size() <= 1) {
     return RTCError::OK();
   }
 
   std::vector<std::string> disabled_layers;
   std::transform(
-      parameters.encodings.begin() + 1, parameters.encodings.end(),
+      encodings.begin() + 1, encodings.end(),
       std::back_inserter(disabled_layers),
       [](const RtpEncodingParameters& encoding) { return encoding.rid; });
   return sender->DisableEncodingLayers(disabled_layers);
@@ -902,17 +904,16 @@ MediaDescriptionOptions GetMediaDescriptionOptionsForTransceiver(
 
   // The following sets up RIDs and Simulcast.
   // RIDs are included if Simulcast is requested or if any RID was specified.
-  RtpParameters send_parameters =
-      transceiver->sender_internal()->GetParametersInternalWithAllLayers();
-  bool has_rids = std::any_of(send_parameters.encodings.begin(),
-                              send_parameters.encodings.end(),
+  std::vector<RtpEncodingParameters> send_encodings =
+      transceiver->sender_internal()->GetReadOnlyEncodings(/*all_layers=*/true);
+  bool has_rids = std::any_of(send_encodings.begin(), send_encodings.end(),
                               [](const RtpEncodingParameters& encoding) {
                                 return !encoding.rid.empty();
                               });
 
   std::vector<RidDescription> send_rids;
   SimulcastLayerList send_layers;
-  for (const RtpEncodingParameters& encoding : send_parameters.encodings) {
+  for (const RtpEncodingParameters& encoding : send_encodings) {
     if (encoding.rid.empty()) {
       continue;
     }

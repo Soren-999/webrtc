@@ -358,7 +358,7 @@ scoped_refptr<MockRtpSenderInternal> CreateMockSender(
     params.encodings[0].ssrc = ssrc;
     return params;
   });
-  EXPECT_CALL(*sender, GetReadOnlyEncodings()).WillRepeatedly([ssrc]() {
+  EXPECT_CALL(*sender, GetReadOnlyEncodings(_)).WillRepeatedly([ssrc]() {
     std::vector<RtpEncodingParameters> encodings;
     encodings.push_back(RtpEncodingParameters());
     encodings[0].ssrc = ssrc;
@@ -471,7 +471,7 @@ class RTCStatsCollectorWrapper {
       params.encodings[0].ssrc = ssrc;
       return params;
     });
-    EXPECT_CALL(*sender, GetReadOnlyEncodings()).WillRepeatedly([ssrc]() {
+    EXPECT_CALL(*sender, GetReadOnlyEncodings(_)).WillRepeatedly([ssrc]() {
       std::vector<RtpEncodingParameters> encodings;
       encodings.push_back(RtpEncodingParameters());
       encodings[0].ssrc = ssrc;
