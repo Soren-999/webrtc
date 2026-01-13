@@ -17,6 +17,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
@@ -252,6 +253,15 @@ class FakeDtlsTransport : public DtlsTransportInternal {
       ZeroOnFreeBuffer<uint8_t>& keying_material) override {
     if (do_dtls_) {
       std::memset(keying_material.data(), 0xff, keying_material.size());
+    }
+    return do_dtls_;
+  }
+  bool AppendSrtpKeyingMaterial(
+      ZeroOnFreeBuffer<uint8_t>& keying_material) override {
+    if (do_dtls_) {
+      // Return an arbitrary sized chunk of data.
+      std::vector<uint8_t> data(42, 0xff);
+      keying_material.AppendData(data);
     }
     return do_dtls_;
   }
