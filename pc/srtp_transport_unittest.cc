@@ -17,6 +17,7 @@
 #include <utility>
 #include <vector>
 
+#include "api/array_view.h"
 #include "api/field_trials.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/timestamp.h"
@@ -136,13 +137,17 @@ class SrtpTransportTest : public ::testing::Test {
   void TestSendRecvRtpPacket(int crypto_suite) {
     size_t rtp_len = sizeof(kPcmuFrame);
     size_t packet_size = rtp_len + rtp_auth_tag_len(crypto_suite);
-    Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
+    Buffer rtp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
+    rtp_packet_buffer.AppendData(
+        packet_size, [&](ArrayView<uint8_t> rtp_packet_data) {
+          memcpy(rtp_packet_data.data(), kPcmuFrame, rtp_len);
+          // In order to be able to run this test function multiple times we can
+          // not use the same sequence number twice. Increase the sequence
+          // number by one.
+          SetBE16(rtp_packet_data.data() + 2, ++sequence_number_);
+          return packet_size;
+        });
     char* rtp_packet_data = rtp_packet_buffer.data<char>();
-    memcpy(rtp_packet_data, kPcmuFrame, rtp_len);
-    // In order to be able to run this test function multiple times we can not
-    // use the same sequence number twice. Increase the sequence number by one.
-    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,
-            ++sequence_number_);
     CopyOnWriteBuffer rtp_packet1to2(rtp_packet_data, rtp_len, packet_size);
     CopyOnWriteBuffer rtp_packet2to1(rtp_packet_data, rtp_len, packet_size);
 
@@ -187,10 +192,13 @@ class SrtpTransportTest : public ::testing::Test {
   void TestSendRecvRtcpPacket(int crypto_suite) {
     size_t rtcp_len = sizeof(::kRtcpReport);
     size_t packet_size = rtcp_len + 4 + rtcp_auth_tag_len(crypto_suite);
-    Buffer rtcp_packet_buffer =
-        Buffer::CreateUninitializedWithSize(packet_size);
+    Buffer rtcp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
+    rtcp_packet_buffer.AppendData(
+        packet_size, [&](ArrayView<uint8_t> rtcp_packet_data) {
+          memcpy(rtcp_packet_data.data(), ::kRtcpReport, rtcp_len);
+          return packet_size;
+        });
     char* rtcp_packet_data = rtcp_packet_buffer.data<char>();
-    memcpy(rtcp_packet_data, ::kRtcpReport, rtcp_len);
 
     CopyOnWriteBuffer rtcp_packet1to2(rtcp_packet_data, rtcp_len, packet_size);
     CopyOnWriteBuffer rtcp_packet2to1(rtcp_packet_data, rtcp_len, packet_size);
@@ -258,13 +266,17 @@ class SrtpTransportTest : public ::testing::Test {
       const std::vector<int>& encrypted_header_ids) {
     size_t rtp_len = sizeof(kPcmuFrameWithExtensions);
     size_t packet_size = rtp_len + rtp_auth_tag_len(crypto_suite);
-    Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
+    Buffer rtp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
+    rtp_packet_buffer.AppendData(
+        packet_size, [&](ArrayView<uint8_t> rtp_packet_data) {
+          memcpy(rtp_packet_data.data(), kPcmuFrameWithExtensions, rtp_len);
+          // In order to be able to run this test function multiple times we can
+          // not use the same sequence number twice. Increase the sequence
+          // number by one.
+          SetBE16(rtp_packet_data.data() + 2, ++sequence_number_);
+          return packet_size;
+        });
     char* rtp_packet_data = rtp_packet_buffer.data<char>();
-    memcpy(rtp_packet_data, kPcmuFrameWithExtensions, rtp_len);
-    // In order to be able to run this test function multiple times we can not
-    // use the same sequence number twice. Increase the sequence number by one.
-    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,
-            ++sequence_number_);
     CopyOnWriteBuffer rtp_packet1to2(rtp_packet_data, rtp_len, packet_size);
     CopyOnWriteBuffer rtp_packet2to1(rtp_packet_data, rtp_len, packet_size);
 
@@ -451,9 +463,13 @@ TEST_F(SrtpTransportTest, RemoveSrtpReceiveStream) {
   // Create a packet and try to send it three times.
   size_t rtp_len = sizeof(kPcmuFrame);
   size_t packet_size = rtp_len + rtp_auth_tag_len(kSrtpAeadAes128Gcm);
-  Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
+  Buffer rtp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
+  rtp_packet_buffer.AppendData(
+      packet_size, [&](ArrayView<uint8_t> rtp_packet_data) {
+        memcpy(rtp_packet_data.data(), kPcmuFrame, rtp_len);
+        return packet_size;
+      });
   char* rtp_packet_data = rtp_packet_buffer.data<char>();
-  memcpy(rtp_packet_data, kPcmuFrame, rtp_len);
 
   // First attempt will succeed.
   CopyOnWriteBuffer first_try(rtp_packet_data, rtp_len, packet_size);

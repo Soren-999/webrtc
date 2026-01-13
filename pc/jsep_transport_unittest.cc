@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/field_trials.h"
 #include "api/ice_transport_interface.h"
@@ -1167,14 +1168,18 @@ class JsepTransport2HeaderExtensionTest
       JsepTransport* sender_transport) {
     size_t rtp_len = sizeof(kPcmuFrameWithExtensions);
     size_t packet_size = rtp_len + GetRtpAuthLen();
-    Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
-    char* rtp_packet_data = rtp_packet_buffer.data<char>();
-    memcpy(rtp_packet_data, kPcmuFrameWithExtensions, rtp_len);
-    // In order to be able to run this test function multiple times we can not
-    // use the same sequence number twice. Increase the sequence number by one.
-    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,
-            ++sequence_number_);
-    CopyOnWriteBuffer rtp_packet(rtp_packet_data, rtp_len, packet_size);
+    Buffer rtp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
+    rtp_packet_buffer.AppendData(
+        packet_size, [&](ArrayView<uint8_t> rtp_packet_data) {
+          memcpy(rtp_packet_data.data(), kPcmuFrameWithExtensions, rtp_len);
+          // In order to be able to run this test function multiple times we can
+          // not use the same sequence number twice. Increase the sequence
+          // number by one.
+          SetBE16(rtp_packet_data.data() + 2, ++sequence_number_);
+          return packet_size;
+        });
+    CopyOnWriteBuffer rtp_packet(rtp_packet_buffer.data<char>(), rtp_len,
+                                 packet_size);
 
     int packet_count_before = received_packet_count_;
     AsyncSocketPacketOptions options;
