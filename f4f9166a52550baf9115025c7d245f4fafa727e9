@@ -74,6 +74,30 @@
       },
       "revId": "f4f9166a52550baf9115025c7d245f4fafa727e9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eab4b39_95aa1d11",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T11:57:41Z",
+      "side": 1,
+      "message": "After fighting with diff for a while, I think this now shows correctly.",
+      "parentUuid": "1dcb20f2_01096abe",
+      "range": {
+        "startLine": 143,
+        "startChar": 19,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "f4f9166a52550baf9115025c7d245f4fafa727e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
