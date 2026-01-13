@@ -101,6 +101,10 @@ TEST(TimestampTest, CanBeInititializedFromLargeInt) {
             static_cast<int64_t>(kMaxInt) * 1000);
 }
 
+TEST(TimestampTest, CanBeNegative) {
+  EXPECT_EQ(Timestamp::Micros(-1).us(), -1);
+}
+
 TEST(TimestampTest, ConvertsToAndFromDouble) {
   const int64_t kMicros = 17017;
   const double kMicrosDouble = kMicros;
