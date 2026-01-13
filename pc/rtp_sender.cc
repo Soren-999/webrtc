@@ -213,15 +213,30 @@ RtpParameters RtpSenderBase::GetParametersInternal() const {
   if (ssrc_ == 0) {
     return init_parameters_;
   }
-  return worker_thread_->BlockingCall([&, ssrc = ssrc_] {
-    RTC_DCHECK_RUN_ON(worker_thread_);
-    if (!media_channel_) {
-      return init_parameters_;
-    }
-    RtpParameters result = media_channel_->GetRtpSendParameters(ssrc);
-    RemoveEncodingLayers(disabled_rids_, &result.encodings);
-    return result;
-  });
+  return worker_thread_->BlockingCall(
+      [&, ssrc = ssrc_, disabled_rids = disabled_rids_] {
+        RTC_DCHECK_RUN_ON(worker_thread_);
+        if (!media_channel_) {
+          return init_parameters_;
+        }
+        RtpParameters result = media_channel_->GetRtpSendParameters(ssrc);
+        RemoveEncodingLayers(disabled_rids, &result.encodings);
+        return result;
+      });
+}
+
+std::vector<RtpEncodingParameters> RtpSenderBase::GetReadOnlyEncodings() const {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+  RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  if (stopped_) {
+    return {};
+  }
+  if (ssrc_ == 0) {
+    return init_parameters_.encodings;
+  }
+  std::vector<RtpEncodingParameters> result = cached_send_encodings_;
+  RemoveEncodingLayers(disabled_rids_, &result);
+  return result;
 }
 
 RtpParameters RtpSenderBase::GetParametersInternalWithAllLayers() const {
@@ -284,6 +299,7 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
         env_.field_trials());
     if (result.ok()) {
       init_parameters_ = parameters;
+      cached_send_encodings_ = parameters.encodings;
     }
     std::move(callback)(result);
     return;
@@ -295,19 +311,25 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     // add a callback layer that posts a task to the signaling thread.
     callback = [signaling_thread = signaling_thread_,
                 signaling_safety = signaling_safety_.flag(),
-                callback = std::move(callback)](RTCError error) mutable {
-      signaling_thread->PostTask(
-          SafeTask(std::move(signaling_safety),
-                   [callback = std::move(callback), error = std::move(error),
-                    signaling_thread]() mutable {
-                     RTC_DCHECK_RUN_ON(signaling_thread);
-                     std::move(callback)(error);
-                   }));
+                callback = std::move(callback),
+                new_encodings = parameters.encodings,
+                this](RTCError error) mutable {
+      signaling_thread->PostTask(SafeTask(
+          std::move(signaling_safety),
+          [this, callback = std::move(callback), error = std::move(error),
+           new_encodings = std::move(new_encodings)]() mutable {
+            RTC_DCHECK_RUN_ON(signaling_thread_);
+            if (error.ok()) {
+              cached_send_encodings_ = std::move(new_encodings);
+            }
+            std::move(callback)(error);
+          }));
     };
   }
 
   auto task = [&, callback = std::move(callback),
-               parameters = std::move(parameters), ssrc = ssrc_]() mutable {
+               parameters = std::move(parameters), ssrc = ssrc_,
+               disabled_rids = disabled_rids_]() mutable {
     RTC_DCHECK_RUN_ON(worker_thread_);
     if (!media_channel_) {
       std::move(callback)(RTCError(RTCErrorType::INVALID_STATE));
@@ -316,10 +338,9 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     RtpParameters old_parameters = media_channel_->GetRtpSendParameters(ssrc);
     // Add the inactive layers if disabled_rids_ isn't empty.
     RtpParameters rtp_parameters =
-        disabled_rids_.empty()
-            ? parameters
-            : RestoreEncodingLayers(parameters, disabled_rids_,
-                                    old_parameters.encodings);
+        disabled_rids.empty() ? parameters
+                              : RestoreEncodingLayers(parameters, disabled_rids,
+                                                      old_parameters.encodings);
 
     RTCError result = CheckRtpParametersInvalidModificationAndValues(
         old_parameters, rtp_parameters, env_.field_trials());
@@ -337,6 +358,7 @@ void RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     media_channel_->SetRtpSendParameters(ssrc, rtp_parameters,
                                          std::move(callback));
   };
+
   blocking
       ? worker_thread_->BlockingCall(task)
       : worker_thread_->PostTask(SafeTask(worker_safety_, std::move(task)));
@@ -361,7 +383,7 @@ RTCError RtpSenderBase::SetParametersInternalWithAllLayers(
     }
     return result;
   }
-  return worker_thread_->BlockingCall([&, ssrc = ssrc_] {
+  auto result = worker_thread_->BlockingCall([&, ssrc = ssrc_] {
     RTC_DCHECK_RUN_ON(worker_thread_);
     if (!media_channel_) {
       return RTCError(RTCErrorType::INVALID_STATE);
@@ -369,6 +391,10 @@ RTCError RtpSenderBase::SetParametersInternalWithAllLayers(
     RtpParameters rtp_parameters = parameters;
     return media_channel_->SetRtpSendParameters(ssrc, rtp_parameters, nullptr);
   });
+  if (result.ok()) {
+    cached_send_encodings_ = parameters.encodings;
+  }
+  return result;
 }
 
 RTCError RtpSenderBase::CheckSetParameters(const RtpParameters& parameters) {
@@ -432,6 +458,9 @@ RTCError RtpSenderBase::SetParameters(const RtpParameters& parameters) {
       true);
   done_event->Wait(Event::kForever);
   last_transaction_id_.reset();
+  if (result.ok()) {
+    cached_send_encodings_ = parameters.encodings;
+  }
   return result;
 }
 
@@ -546,9 +575,10 @@ void RtpSenderBase::SetSsrc(uint32_t ssrc) {
     SetSend();
     AddTrackToStats();
   }
+
   if (!init_parameters_.encodings.empty() ||
       init_parameters_.degradation_preference.has_value()) {
-    worker_thread_->BlockingCall([&, ssrc = ssrc_] {
+    cached_send_encodings_ = worker_thread_->BlockingCall([&, ssrc = ssrc_] {
       RTC_DCHECK_RUN_ON(worker_thread_);
       RTC_DCHECK(media_channel_);
       // Get the current parameters, which are constructed from the SDP.
@@ -577,6 +607,7 @@ void RtpSenderBase::SetSsrc(uint32_t ssrc) {
       }
       init_parameters_.encodings.clear();
       init_parameters_.degradation_preference = std::nullopt;
+      return current_parameters.encodings;
     });
   }
   // Attempt to attach the frame decryptor to the current media channel.
@@ -973,13 +1004,13 @@ RTCError VideoRtpSender::GenerateKeyFrame(
     return RTCError::OK();
   }
 
-  const auto parameters = GetParametersInternal();
+  const auto encodings = GetReadOnlyEncodings();
   for (const auto& rid : rids) {
     if (rid.empty()) {
       LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
                            "Attempted to specify an empty rid.");
     }
-    if (!absl::c_any_of(parameters.encodings,
+    if (!absl::c_any_of(encodings,
                         [&rid](const RtpEncodingParameters& parameters) {
                           return parameters.rid == rid;
                         })) {
