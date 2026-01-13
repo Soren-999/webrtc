@@ -16,6 +16,97 @@
       "message": "Interesting how many \"strange\" things one uncovers when trying to make things smoother....",
       "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5875997_5b972f10",
+        "filename": "pc/jsep_transport_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T15:05:01Z",
+      "side": 1,
+      "message": "I think this block needs more attention.\nit seems only \u0027rtp_len\u0027 of bytes are filled (with 3rd and 4th bytes overwritten),\nbut packet_size is \u0027GetRtpAuthLen()\u0027 larger.",
+      "range": {
+        "startLine": 1174,
+        "startChar": 0,
+        "endLine": 1179,
+        "endChar": 29
+      },
+      "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a8b880_ec4ef630",
+        "filename": "pc/srtp_transport_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T15:05:01Z",
+      "side": 1,
+      "message": "ditto, less bytes are initialized here.\nsame applies to all changes in this file.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 29
+      },
+      "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced57373_98db060e",
+        "filename": "rtc_base/ssl_stream_adapter_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T15:05:01Z",
+      "side": 1,
+      "message": "`view` is not filled here at all",
+      "fixSuggestions": [
+        {
+          "fixId": "18f5646b_5236f1a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ssl_stream_adapter_unittest.cc",
+              "range": {
+                "startLine": 1421,
+                "startChar": 0,
+                "endLine": 1422,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_TRUE(client_ssl_-\u003eExportSrtpKeyingMaterial(view));\n"
+            },
+            {
+              "path": "rtc_base/ssl_stream_adapter_unittest.cc",
+              "range": {
+                "startLine": 1425,
+                "startChar": 0,
+                "endLine": 1426,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_TRUE(server_ssl_-\u003eExportSrtpKeyingMaterial(view));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c679df9ce9abe3bd7aa236da7325e0ea48db54a5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
