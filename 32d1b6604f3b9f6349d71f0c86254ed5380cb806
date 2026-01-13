@@ -121,6 +121,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1409ce5a_541350be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-13T15:11:36Z",
+      "side": 1,
+      "message": "That was AI suggestion derived from my text comment.\nLooks like it suggested too many changes.\n\nMockPacketSocketFactory indeed doesn\u0027t have functions like \u0027set_next_udp_socket\u0027 (only FakePacketSocketFactory does), so those changes are not applicable for variables of type MockPacketSocketFactory.",
+      "parentUuid": "59d860f3_b948afd3",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c83fc1f2_505eb91a",
