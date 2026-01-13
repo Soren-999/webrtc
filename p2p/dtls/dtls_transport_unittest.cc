@@ -872,13 +872,21 @@ TEST_F(DtlsTransportInternalImplTest, KeyingMaterialExporter) {
   int salt_len;
   EXPECT_TRUE(GetSrtpKeyAndSaltLengths(crypto_suite, &key_len, &salt_len));
   ZeroOnFreeBuffer<uint8_t> client1_out =
-      ZeroOnFreeBuffer<uint8_t>::CreateUninitializedWithSize(
-          2 * (key_len + salt_len));
+      ZeroOnFreeBuffer<uint8_t>::CreateWithCapacity(2 * (key_len + salt_len));
   ZeroOnFreeBuffer<uint8_t> client2_out =
-      ZeroOnFreeBuffer<uint8_t>::CreateUninitializedWithSize(
-          2 * (key_len + salt_len));
-  EXPECT_TRUE(client1_.dtls_transport()->ExportSrtpKeyingMaterial(client1_out));
-  EXPECT_TRUE(client2_.dtls_transport()->ExportSrtpKeyingMaterial(client2_out));
+      ZeroOnFreeBuffer<uint8_t>::CreateWithCapacity(2 * (key_len + salt_len));
+  client1_out.AppendData(
+      2 * (key_len + salt_len), [&](ArrayView<uint8_t> view) {
+        EXPECT_TRUE(
+            client1_.dtls_transport()->ExportSrtpKeyingMaterial(client1_out));
+        return view.size();
+      });
+  client2_out.AppendData(
+      2 * (key_len + salt_len), [&](ArrayView<uint8_t> view) {
+        EXPECT_TRUE(
+            client2_.dtls_transport()->ExportSrtpKeyingMaterial(client2_out));
+        return view.size();
+      });
   EXPECT_EQ(client1_out, client2_out);
 }
 

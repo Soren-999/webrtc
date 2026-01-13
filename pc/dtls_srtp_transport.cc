@@ -10,12 +10,14 @@
 
 #include "pc/dtls_srtp_transport.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <utility>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
+#include "api/array_view.h"
 #include "api/dtls_transport_interface.h"
 #include "api/field_trials_view.h"
 #include "p2p/base/packet_transport_internal.h"
@@ -253,13 +255,21 @@ bool DtlsSrtpTransport::ExtractParams(DtlsTransportInternal* dtls_transport,
   }
 
   // OK, we're now doing DTLS (RFC 5764)
-  auto dtls_buffer = ZeroOnFreeBuffer<uint8_t>::CreateUninitializedWithSize(
-      key_len * 2 + salt_len * 2);
+  auto dtls_buffer =
+      ZeroOnFreeBuffer<uint8_t>::CreateWithCapacity(key_len * 2 + salt_len * 2);
 
   // RFC 5705 exporter using the RFC 5764 parameters
-  if (!dtls_transport->ExportSrtpKeyingMaterial(dtls_buffer)) {
-    RTC_LOG(LS_ERROR) << "DTLS-SRTP key export failed";
-    RTC_DCHECK_NOTREACHED();  // This should never happen
+  dtls_buffer.AppendData(
+      key_len * 2 + salt_len * 2, [&](ArrayView<uint8_t> buffer) {
+        if (!dtls_transport->ExportSrtpKeyingMaterial(dtls_buffer)) {
+          RTC_LOG(LS_ERROR) << "DTLS-SRTP key export failed";
+          RTC_DCHECK_NOTREACHED();  // This should never happen
+          return size_t{0};
+        }
+        return buffer.size();
+      });
+
+  if (dtls_buffer.size() != size_t(key_len * 2 + salt_len * 2)) {
     return false;
   }
 

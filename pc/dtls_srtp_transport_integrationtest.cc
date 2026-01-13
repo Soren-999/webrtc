@@ -15,6 +15,7 @@
 #include <optional>
 
 #include "absl/strings/str_cat.h"
+#include "api/array_view.h"
 #include "api/crypto/crypto_options.h"
 #include "api/dtls_transport_interface.h"
 #include "api/environment/environment.h"
@@ -157,9 +158,14 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
 
     // Extract the keys. The order depends on the role!
     ZeroOnFreeBuffer<uint8_t> dtls_buffer =
-        ZeroOnFreeBuffer<uint8_t>::CreateUninitializedWithSize(key_len * 2 +
-                                                               salt_len * 2);
-    ASSERT_TRUE(server_dtls_transport_->ExportSrtpKeyingMaterial(dtls_buffer));
+        ZeroOnFreeBuffer<uint8_t>::CreateWithCapacity(key_len * 2 +
+                                                      salt_len * 2);
+    dtls_buffer.AppendData(
+        key_len * 2 + salt_len * 2, [&](ArrayView<uint8_t> buffer) {
+          EXPECT_TRUE(
+              server_dtls_transport_->ExportSrtpKeyingMaterial(dtls_buffer));
+          return buffer.size();
+        });
 
     ZeroOnFreeBuffer<unsigned char> client_write_key(&dtls_buffer[0], key_len,
                                                      key_len + salt_len);
@@ -177,9 +183,13 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
   CopyOnWriteBuffer CreateRtpPacket() {
     size_t rtp_len = sizeof(kPcmuFrame);
     size_t packet_size = rtp_len + kRtpAuthTagLen;
-    Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
+    Buffer rtp_packet_buffer = Buffer::CreateWithCapacity(packet_size);
+    rtp_packet_buffer.AppendData(
+        packet_size, [&](ArrayView<uint8_t> rtp_packet_data) {
+          memcpy(rtp_packet_data.data(), kPcmuFrame, rtp_len);
+          return packet_size;
+        });
     char* rtp_packet_data = rtp_packet_buffer.data<char>();
-    memcpy(rtp_packet_data, kPcmuFrame, rtp_len);
 
     return {rtp_packet_data, rtp_len, packet_size};
   }
