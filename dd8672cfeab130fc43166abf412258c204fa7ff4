@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbce0c88_1ac21a5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-01-13T15:04:33Z",
+      "side": 1,
+      "message": "Ack, I think which check we are avoiding is valid part of description, but removed the implementation detail about how we avoid it",
+      "parentUuid": "d179b14d_6029e51f",
+      "range": {
+        "startLine": 14,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "dd8672cfeab130fc43166abf412258c204fa7ff4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a917de_d0f7057c",
@@ -65,6 +89,24 @@
           ]
         }
       ],
+      "revId": "dd8672cfeab130fc43166abf412258c204fa7ff4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc09730_4be56d17",
+        "filename": "api/units/timestamp_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-01-13T15:04:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a917de_d0f7057c",
       "revId": "dd8672cfeab130fc43166abf412258c204fa7ff4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
