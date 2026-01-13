@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f4a7fb_90027e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-13T12:45:15Z",
+      "side": 1,
+      "message": "Trying to relaunch the feature (not enabled by default) - so that the reporter of the bug can try it out.",
+      "revId": "d28475441a4b3a91db5dbd38a0783ba310b9a0c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
