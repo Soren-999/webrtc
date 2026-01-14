@@ -43,7 +43,6 @@
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/port.h"
 #include "p2p/dtls/dtls_transport_internal.h"
-#include "pc/channel.h"
 #include "pc/channel_interface.h"
 #include "pc/data_channel_utils.h"
 #include "pc/jsep_transport_controller.h"
@@ -1187,17 +1186,18 @@ class ChannelStatsGatherer {
 
 class VoiceChannelStatsGatherer final : public ChannelStatsGatherer {
  public:
-  explicit VoiceChannelStatsGatherer(VoiceChannel* voice_channel)
-      : voice_channel_(voice_channel) {
-    RTC_DCHECK(voice_channel_);
+  explicit VoiceChannelStatsGatherer(RtpTransceiver* transceiver)
+      : transceiver_(transceiver) {
+    RTC_DCHECK(transceiver_);
+    RTC_DCHECK_EQ(transceiver_->media_type(), MediaType::AUDIO);
   }
 
   bool GetStatsOnWorkerThread() override {
     VoiceMediaSendInfo send_info;
     VoiceMediaReceiveInfo receive_info;
     bool success =
-        voice_channel_->voice_media_send_channel()->GetStats(&send_info);
-    success &= voice_channel_->voice_media_receive_channel()->GetStats(
+        transceiver_->voice_media_send_channel()->GetStats(&send_info);
+    success &= transceiver_->voice_media_receive_channel()->GetStats(
         &receive_info,
         /*get_and_clear_legacy_stats=*/true);
     if (success) {
@@ -1223,24 +1223,25 @@ class VoiceChannelStatsGatherer final : public ChannelStatsGatherer {
   }
 
  private:
-  VoiceChannel* voice_channel_;
+  RtpTransceiver* transceiver_;
   VoiceMediaInfo voice_media_info;
 };
 
 class VideoChannelStatsGatherer final : public ChannelStatsGatherer {
  public:
-  explicit VideoChannelStatsGatherer(VideoChannel* video_channel)
-      : video_channel_(video_channel) {
-    RTC_DCHECK(video_channel_);
+  explicit VideoChannelStatsGatherer(RtpTransceiver* transceiver)
+      : transceiver_(transceiver) {
+    RTC_DCHECK(transceiver_);
+    RTC_DCHECK_EQ(transceiver_->media_type(), MediaType::VIDEO);
   }
 
   bool GetStatsOnWorkerThread() override {
     VideoMediaSendInfo send_info;
     VideoMediaReceiveInfo receive_info;
     bool success =
-        video_channel_->video_media_send_channel()->GetStats(&send_info);
+        transceiver_->video_media_send_channel()->GetStats(&send_info);
     success &=
-        video_channel_->video_media_receive_channel()->GetStats(&receive_info);
+        transceiver_->video_media_receive_channel()->GetStats(&receive_info);
     if (success) {
       video_media_info =
           VideoMediaInfo(std::move(send_info), std::move(receive_info));
@@ -1256,7 +1257,7 @@ class VideoChannelStatsGatherer final : public ChannelStatsGatherer {
   bool HasRemoteAudio() const override { return false; }
 
  private:
-  VideoChannel* video_channel_;
+  RtpTransceiver* transceiver_;
   VideoMediaInfo video_media_info;
 };
 
@@ -1265,12 +1266,10 @@ std::unique_ptr<ChannelStatsGatherer> CreateChannelStatsGatherer(
   RTC_DCHECK(transceiver);
   RTC_DCHECK(transceiver->HasChannel());
   if (transceiver->media_type() == MediaType::AUDIO) {
-    return std::make_unique<VoiceChannelStatsGatherer>(
-        transceiver->voice_channel());
+    return std::make_unique<VoiceChannelStatsGatherer>(transceiver);
   } else {
     RTC_DCHECK_EQ(transceiver->media_type(), MediaType::VIDEO);
-    return std::make_unique<VideoChannelStatsGatherer>(
-        transceiver->video_channel());
+    return std::make_unique<VideoChannelStatsGatherer>(transceiver);
   }
 }
 

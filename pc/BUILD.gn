@@ -2529,6 +2529,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":ice_server_parsing",
       ":integration_test_helpers",
       ":jitter_buffer_delay",
+      ":jsep_transport_controller",
       ":legacy_stats_collector",
       ":local_audio_source",
       ":media_protocol_names",
