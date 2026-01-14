@@ -43,6 +43,7 @@ class LogScreamSimulation {
     DataSize ref_window_i = DataSize::Zero();
     DataSize max_data_in_flight = DataSize::Zero();
     DataSize data_in_flight = DataSize::Zero();
+    bool send_window_full = false;
 
     double queue_delay_dev_norm;
     double l4s_alpha = 0.0;
@@ -77,6 +78,7 @@ class LogScreamSimulation {
   Timestamp last_process_ = Timestamp::MinusInfinity();
   TransportFeedbackAdapter transport_feedback_;
   BitrateTracker send_rate_tracker_;
+  bool send_window_full_ = false;
 
   // With RFC 8888, transport sequence numbers are not stored per packet.
   // Instead, we generate one.

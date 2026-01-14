@@ -69,6 +69,8 @@ void LogScreamSimulation::OnPacketSent(const LoggedPacketInfo& packet) {
   std::optional<SentPacket> packet_info =
       transport_feedback_.ProcessSentPacket(sent_packet);
   if (packet_info.has_value()) {
+    send_window_full_ =
+        packet_info->data_in_flight > scream_->max_data_in_flight();
     scream_->OnPacketSent(packet_info->data_in_flight);
   }
 }
@@ -158,6 +160,7 @@ void LogScreamSimulation::LogState(const TransportPacketsFeedback& msg) {
       .ref_window_i = scream_->ref_window_i(),
       .max_data_in_flight = scream_->max_data_in_flight(),
       .data_in_flight = msg.data_in_flight,
+      .send_window_full = send_window_full_,
       .queue_delay_dev_norm =
           scream_->delay_based_congestion_control().queue_delay_dev_norm(),
       .l4s_alpha = scream_->l4s_alpha(),

@@ -1588,11 +1588,13 @@ void EventLogAnalyzer::CreateScreamSimulationRefWindowGraph(Plot* plot) const {
   TimeSeries ref_window_i_series("RefWindowI", LineStyle::kStep);
   TimeSeries max_data_in_flight("Max allowed data in flight", LineStyle::kStep);
   TimeSeries data_in_flight("Data in flight", LineStyle::kStep);
-
+  IntervalSeries send_window_full("Send window full", "#555555",
+                                  IntervalSeries::kHorizontal);
   LogScreamSimulation simulation({.rate_window = config_.window_duration_},
                                  env_);
   simulation.ProcessEventsInLog(parsed_log_);
 
+  float previous_interval_start = 0;
   for (const LogScreamSimulation::State& state : simulation.updates()) {
     ref_window_series.points.emplace_back(config_.GetCallTimeSec(state.time),
                                           state.ref_window.bytes());
@@ -1602,11 +1604,17 @@ void EventLogAnalyzer::CreateScreamSimulationRefWindowGraph(Plot* plot) const {
                                            state.max_data_in_flight.bytes());
     data_in_flight.points.emplace_back(config_.GetCallTimeSec(state.time),
                                        state.data_in_flight.bytes());
+    if (state.send_window_full) {
+      send_window_full.intervals.emplace_back(
+          previous_interval_start, config_.GetCallTimeSec(state.time));
+    }
+    previous_interval_start = config_.GetCallTimeSec(state.time);
   }
   plot->AppendTimeSeries(std::move(ref_window_series));
   plot->AppendTimeSeries(std::move(ref_window_i_series));
   plot->AppendTimeSeries(std::move(max_data_in_flight));
   plot->AppendTimeSeries(std::move(data_in_flight));
+  plot->AppendIntervalSeries(std::move(send_window_full));
 
   plot->SetXAxis(config_.CallBeginTimeSec(), config_.CallEndTimeSec(),
                  "Time (s)", kLeftMargin, kRightMargin);
