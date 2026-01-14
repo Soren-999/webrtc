@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459990e2_5614c568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-14T11:16:40Z",
+      "side": 1,
+      "message": "Really impressive work here karlo.m@gmail.com! Many thanks for doing all this and for improving our code base.\n\nAs was mentioned in https://issues.webrtc.org/u/3/issues/42221475, we normally don\u0027t spend resources on improving the native ADMs since they are not really part of the WebRTC standard but serve more as demo code to drive test applications. Most tests are even driver by fake ADMs even and don\u0027t rely on hardware at all.\n\nThat is why we added support for injectable ADMs so that each user could own their ADMs and adapt it to their needs.\n\nHowever, given the specific issue which this change solves, I am more than willing to check in these improvements so that many users can benefit from them.\nThe fact that the changes are only active for a specific set of devices is also positive.\n\nThe only risk I see is that:\n\n* we check in the code,\n* it starts being used alot,\n* things go wrong (crashes etc.) and then we as a team might not have resources to fix the issues since we lack the required background (don\u0027t know the code well, don\u0027t have access to devices etc.)\n\nGoing forward, I can review the CL but I will most likely approve most of it as is since it is clear that you know this area really well and I might not be able to provide comments which improves this code.\n\nBut before that, I would still like to check one thing with mbonadei@webrtc.org works more actively with the native WebRTC code than I do.\n\nMirko: I am not sure of what the status is in terms of how unit tests run today. Are they dependent on e.g. Mac hardware or are fake devices used mainly? If you don\u0027t see any risk with landing this CL, I can take a look at the details. There are two tests included here but they are just extra tests which users can run when needed.\n\n`modules/audio_device/mac/audio_device_mac_unittest.cc` would be nice to run on bots since it ensures that the new functionality is preserved and it does not rely on hardware. Does that make sense?\n\n`modules/audio_device/mac/audio_loopback_test.cc` is a pure manual (standalone) test which users can build and run when needed. Should be safe to check in as is.\n\n**To summarize:** if mbonadei@webrtc.org is OK with landing this change I can take a look as well but don\u0027t expect any dramatic changes being proposed from my side.",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
