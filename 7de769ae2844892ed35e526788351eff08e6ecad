@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023b2d4e_e5b8c2d5",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-14T10:26:38Z",
+      "side": 1,
+      "message": "may be add a default implementation for the deprecate function to make it easier to remove.",
+      "range": {
+        "startLine": 91,
+        "startChar": 50,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3a64927e_761ed10f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport_internal.h",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "      ZeroOnFreeBuffer\u003cuint8_t\u003e\u0026 keying_material) {\n    return false;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7de769ae2844892ed35e526788351eff08e6ecad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d6f00b_a2983c6a",
+        "filename": "pc/dtls_srtp_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-14T10:26:38Z",
+      "side": 1,
+      "message": "RTC_DCHECK_EQ",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "040da697_1806129f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_srtp_transport.cc",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK_EQ(dtls_buffer.size(),\n                static_cast\u003csize_t\u003e(2 * key_len + 2 * salt_len));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7de769ae2844892ed35e526788351eff08e6ecad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6832d5c7_2c04aad5",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-14T10:26:38Z",
+      "side": 1,
+      "message": "is it needed? \n`AppendData` just below would increase the capacity to the same value too.",
+      "fixSuggestions": [
+        {
+          "fixId": "2bb0c5b0_5ca559de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/openssl_stream_adapter.cc",
+              "range": {
+                "startLine": 514,
+                "startChar": 0,
+                "endLine": 515,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7de769ae2844892ed35e526788351eff08e6ecad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34151c96_b7034e75",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-14T10:26:38Z",
+      "side": 1,
+      "message": "`SSL_export_keying_material` returns int, not bool, prefer explicit conversion.\n(e.g., success \u003d ... !\u003d 0)",
+      "range": {
+        "startLine": 525,
+        "startChar": 8,
+        "endLine": 525,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "83a0f1c1_aceb9827",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/openssl_stream_adapter.cc",
+              "range": {
+                "startLine": 525,
+                "startChar": 0,
+                "endLine": 529,
+                "endChar": 0
+              },
+              "replacement": "        success \u003d\n            SSL_export_keying_material(ssl_, keying_material.data(),\n                                       keying_material.size(),\n                                       kDtlsSrtpExporterLabel.data(),\n                                       kDtlsSrtpExporterLabel.size(), nullptr,\n                                       0, false) !\u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7de769ae2844892ed35e526788351eff08e6ecad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e53f0e_036bcd9b",
+        "filename": "rtc_base/ssl_stream_adapter.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-14T10:26:38Z",
+      "side": 1,
+      "message": "may be add a default implementation",
+      "range": {
+        "startLine": 224,
+        "startChar": 71,
+        "endLine": 224,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cab3ff4b_c7f99ecc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ssl_stream_adapter.h",
+              "range": {
+                "startLine": 224,
+                "startChar": 0,
+                "endLine": 225,
+                "endChar": 0
+              },
+              "replacement": "  ExportSrtpKeyingMaterial(ZeroOnFreeBuffer\u003cuint8_t\u003e\u0026 keying_material) {\n    return false;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7de769ae2844892ed35e526788351eff08e6ecad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
