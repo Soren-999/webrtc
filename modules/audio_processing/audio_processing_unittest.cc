@@ -133,14 +133,10 @@ void EnableAllAPComponents(AudioProcessing* ap) {
   AudioProcessing::Config apm_config = ap->GetConfig();
   apm_config.echo_canceller.enabled = true;
 #if defined(WEBRTC_AUDIOPROC_FIXED_PROFILE)
-  apm_config.echo_canceller.mobile_mode = true;
-
   apm_config.gain_controller1.enabled = true;
   apm_config.gain_controller1.mode =
       AudioProcessing::Config::GainController1::kAdaptiveDigital;
 #elif defined(WEBRTC_AUDIOPROC_FLOAT_PROFILE)
-  apm_config.echo_canceller.mobile_mode = false;
-
   apm_config.gain_controller1.enabled = true;
   apm_config.gain_controller1.mode =
       AudioProcessing::Config::GainController1::kAdaptiveAnalog;
@@ -719,7 +715,6 @@ void ApmTest::StreamParametersTest(Format format) {
 
   // Other stream parameters set correctly.
   apm_config.echo_canceller.enabled = true;
-  apm_config.echo_canceller.mobile_mode = false;
   apm_->ApplyConfig(apm_config);
   EXPECT_EQ(AudioProcessing::kNoError, apm_->set_stream_delay_ms(100));
   EXPECT_EQ(apm_->kStreamParameterNotSetError, ProcessStreamChooser(format));
@@ -1409,7 +1404,6 @@ TEST_F(ApmTest, SplittingFilter) {
   // Check the test is valid. We should have distortion from the filter
   // when AEC is enabled (which won't affect the audio).
   apm_config.echo_canceller.enabled = true;
-  apm_config.echo_canceller.mobile_mode = false;
   apm_->ApplyConfig(apm_config);
   frame_.SetProperties(/* samples_per_channel=*/320, /* num_channels=*/2);
   frame_.FillData(1000);
@@ -2718,7 +2712,7 @@ TEST(ApmConfiguration, EchoDetectorInjection) {
                      StreamConfig(48000, 1), frame.data.data());
 }
 
-scoped_refptr<AudioProcessing> CreateApm(bool mobile_aec) {
+scoped_refptr<AudioProcessing> CreateApm() {
   // Enable residual echo detection, for stats.
   scoped_refptr<AudioProcessing> apm =
       BuiltinAudioProcessingBuilder()
@@ -2741,7 +2735,6 @@ scoped_refptr<AudioProcessing> CreateApm(bool mobile_aec) {
   apm_config.gain_controller1.enabled = false;
   apm_config.gain_controller2.enabled = false;
   apm_config.echo_canceller.enabled = true;
-  apm_config.echo_canceller.mobile_mode = mobile_aec;
   apm_config.noise_suppression.enabled = false;
   apm->ApplyConfig(apm_config);
   return apm;
@@ -2755,7 +2748,7 @@ scoped_refptr<AudioProcessing> CreateApm(bool mobile_aec) {
 
 TEST(MAYBE_ApmStatistics, AECEnabledTest) {
   // Set up APM with AEC3 and process some audio.
-  scoped_refptr<AudioProcessing> apm = CreateApm(false);
+  scoped_refptr<AudioProcessing> apm = CreateApm();
   ASSERT_TRUE(apm);
   AudioProcessing::Config apm_config;
   apm_config.echo_canceller.enabled = true;
@@ -2803,54 +2796,6 @@ TEST(MAYBE_ApmStatistics, AECEnabledTest) {
   EXPECT_NE(*stats.echo_return_loss, -100.0);
   ASSERT_TRUE(stats.echo_return_loss_enhancement.has_value());
   EXPECT_NE(*stats.echo_return_loss_enhancement, -100.0);
-}
-
-TEST(MAYBE_ApmStatistics, AECMEnabledTest) {
-  // Set up APM with AECM and process some audio.
-  scoped_refptr<AudioProcessing> apm = CreateApm(true);
-  ASSERT_TRUE(apm);
-
-  // Set up an audioframe.
-  Int16FrameData frame;
-  frame.SetProperties(AudioProcessing::GetFrameSize(
-                          AudioProcessing::NativeRate::kSampleRate32kHz),
-                      /* num_channels=*/1);
-
-  // Fill the audio frame with a sawtooth pattern.
-  int16_t* ptr = frame.data.data();
-  for (size_t i = 0; i < Int16FrameData::kMaxDataSizeSamples; i++) {
-    ptr[i] = 10000 * ((i % 3) - 1);
-  }
-
-  // Do some processing.
-  for (int i = 0; i < 200; i++) {
-    EXPECT_EQ(apm->ProcessReverseStream(
-                  frame.data.data(),
-                  StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                  StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                  frame.data.data()),
-              0);
-    EXPECT_EQ(apm->set_stream_delay_ms(0), 0);
-    EXPECT_EQ(apm->ProcessStream(
-                  frame.data.data(),
-                  StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                  StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                  frame.data.data()),
-              0);
-  }
-
-  // Test statistics interface.
-  AudioProcessingStats stats = apm->GetStatistics();
-  // We expect only the residual echo detector statistics to be set and have a
-  // sensible value.
-  ASSERT_TRUE(stats.residual_echo_likelihood.has_value());
-  EXPECT_GE(*stats.residual_echo_likelihood, 0.0);
-  EXPECT_LE(*stats.residual_echo_likelihood, 1.0);
-  ASSERT_TRUE(stats.residual_echo_likelihood_recent_max.has_value());
-  EXPECT_GE(*stats.residual_echo_likelihood_recent_max, 0.0);
-  EXPECT_LE(*stats.residual_echo_likelihood_recent_max, 1.0);
-  EXPECT_FALSE(stats.echo_return_loss.has_value());
-  EXPECT_FALSE(stats.echo_return_loss_enhancement.has_value());
 }
 
 TEST(ApmStatistics, DoNotReportVoiceDetectedStat) {

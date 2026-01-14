@@ -384,29 +384,6 @@ void AecDumpBasedSimulator::HandleMessage(const audioproc::Config& msg) {
       }
     }
 
-    if (msg.has_aecm_enabled() || settings_.use_aecm) {
-      bool enable =
-          settings_.use_aecm ? *settings_.use_aecm : msg.aecm_enabled();
-      apm_config.echo_canceller.enabled |= enable;
-      apm_config.echo_canceller.mobile_mode = enable;
-      if (settings_.use_verbose_logging) {
-        std::cout << " aecm_enabled: " << (enable ? "true" : "false")
-                  << std::endl;
-      }
-    }
-
-    if (msg.has_aecm_comfort_noise_enabled() &&
-        msg.aecm_comfort_noise_enabled()) {
-      RTC_LOG(LS_ERROR) << "Ignoring deprecated setting: AECM comfort noise";
-    }
-
-    if (msg.has_aecm_routing_mode() &&
-        static_cast<EchoControlMobileImpl::RoutingMode>(
-            msg.aecm_routing_mode()) != EchoControlMobileImpl::kSpeakerphone) {
-      RTC_LOG(LS_ERROR) << "Ignoring deprecated setting: AECM routing mode: "
-                        << msg.aecm_routing_mode();
-    }
-
     if (msg.has_agc_enabled() || settings_.use_agc) {
       bool enable = settings_.use_agc ? *settings_.use_agc : msg.agc_enabled();
       apm_config.gain_controller1.enabled = enable;
