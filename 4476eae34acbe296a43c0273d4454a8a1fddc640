@@ -179,6 +179,91 @@
       ],
       "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3921298_c1009f43",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-14T15:56:59Z",
+      "side": 1,
+      "message": "Instead of adding your own converter, would it be possible to set up the native converter in a more advanced way taking the multi-channel layout into account? There is an API called https://developer.apple.com/documentation/audiotoolbox/audioconvertersetproperty(_:_:_:_:) which allows setting things up for more complex layouts.",
+      "fixSuggestions": [
+        {
+          "fixId": "60d76d4a_147529e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 1194,
+                "startChar": 0,
+                "endLine": 1194,
+                "endChar": 0
+              },
+              "replacement": "\n  // If converting from multi-channel to mono, set up a channel map to perform\n  // downmixing.\n  if (_inStreamFormat.mChannelsPerFrame \u003e 1 \u0026\u0026\n      _inDesiredFormat.mChannelsPerFrame \u003d\u003d 1) {\n    RTC_LOG(LS_INFO) \u003c\u003c \"Setting up channel map for multi-channel to mono \"\n                        \"capture conversion.\";\n    UInt32 numInputChannels \u003d _inStreamFormat.mChannelsPerFrame;\n    std::vector\u003cSInt32\u003e channelMap(numInputChannels);\n    for (UInt32 i \u003d 0; i \u003c numInputChannels; ++i) {\n      channelMap[i] \u003d 0;  // Map all input channels to the first output channel (mono)\n    }\n    UInt32 channelMapSize \u003d numInputChannels * sizeof(SInt32);\n    WEBRTC_CA_RETURN_ON_ERR(AudioConverterSetProperty(\n        _captureConverter, kAudioConverterChannelMap, channelMapSize,\n        channelMap.data()));\n  }\n"
+            },
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2431,
+                "startChar": 0,
+                "endLine": 2439,
+                "endChar": 0
+              },
+              "replacement": "  UInt32 noRecSamples \u003d\n      ENGINE_REC_BUF_SIZE_IN_SAMPLES * _inDesiredFormat.mChannelsPerFrame;\n  recordBuffer.resize(noRecSamples);\n"
+            },
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2440,
+                "startChar": 0,
+                "endLine": 2446,
+                "endChar": 0
+              },
+              "replacement": "  AudioBufferList engineBuffer;\n  engineBuffer.mNumberBuffers \u003d 1;  // Interleaved channels.\n  engineBuffer.mBuffers[0].mNumberChannels \u003d _inDesiredFormat.mChannelsPerFrame;\n  engineBuffer.mBuffers[0].mDataByteSize \u003d\n      _inDesiredFormat.mBytesPerPacket * noRecSamples;\n  engineBuffer.mBuffers[0].mData \u003d recordBuffer.data();\n"
+            },
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2447,
+                "startChar": 0,
+                "endLine": 2456,
+                "endChar": 0
+              },
+              "replacement": "  err \u003d AudioConverterFillComplexBuffer(_captureConverter, inConverterProc,\n                                        this, \u0026size, \u0026engineBuffer, NULL);\n  if (err !\u003d noErr) {\n    if (err \u003d\u003d 1) {\n      // This is our own error.\n      return false;\n    } else {\n      logCAMsg(LS_ERROR, \"Error in AudioConverterFillComplexBuffer()\",\n               (const char*)\u0026err);\n      return false;\n"
+            },
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2457,
+                "startChar": 0,
+                "endLine": 2457,
+                "endChar": 0
+              },
+              "replacement": "  }\n"
+            },
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2458,
+                "startChar": 0,
+                "endLine": 2499,
+                "endChar": 0
+              },
+              "replacement": "  // AudioConverter may return fewer samples than requested.\n  // TODO(xians): what if the returned size is incorrect?\n  if (size !\u003d ENGINE_REC_BUF_SIZE_IN_SAMPLES) {\n    return true;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
