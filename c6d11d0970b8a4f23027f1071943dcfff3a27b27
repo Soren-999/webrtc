@@ -86,6 +86,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "393a72d4_8b79beaf",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-14T10:49:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32995964_882528ba",
+      "range": {
+        "startLine": 1226,
+        "startChar": 18,
+        "endLine": 1226,
+        "endChar": 30
+      },
+      "revId": "c6d11d0970b8a4f23027f1071943dcfff3a27b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f17ec5_88eb62c4",
@@ -173,6 +197,30 @@
           ]
         }
       ],
+      "revId": "c6d11d0970b8a4f23027f1071943dcfff3a27b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9cbc363_ea94fc0f",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-14T10:49:08Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "31f17ec5_88eb62c4",
+      "range": {
+        "startLine": 1260,
+        "startChar": 18,
+        "endLine": 1260,
+        "endChar": 30
+      },
       "revId": "c6d11d0970b8a4f23027f1071943dcfff3a27b27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
