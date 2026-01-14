@@ -16,6 +16,134 @@
       "message": "Really impressive work here karlo.m@gmail.com! Many thanks for doing all this and for improving our code base.\n\nAs was mentioned in https://issues.webrtc.org/u/3/issues/42221475, we normally don\u0027t spend resources on improving the native ADMs since they are not really part of the WebRTC standard but serve more as demo code to drive test applications. Most tests are even driver by fake ADMs even and don\u0027t rely on hardware at all.\n\nThat is why we added support for injectable ADMs so that each user could own their ADMs and adapt it to their needs.\n\nHowever, given the specific issue which this change solves, I am more than willing to check in these improvements so that many users can benefit from them.\nThe fact that the changes are only active for a specific set of devices is also positive.\n\nThe only risk I see is that:\n\n* we check in the code,\n* it starts being used alot,\n* things go wrong (crashes etc.) and then we as a team might not have resources to fix the issues since we lack the required background (don\u0027t know the code well, don\u0027t have access to devices etc.)\n\nGoing forward, I can review the CL but I will most likely approve most of it as is since it is clear that you know this area really well and I might not be able to provide comments which improves this code.\n\nBut before that, I would still like to check one thing with mbonadei@webrtc.org works more actively with the native WebRTC code than I do.\n\nMirko: I am not sure of what the status is in terms of how unit tests run today. Are they dependent on e.g. Mac hardware or are fake devices used mainly? If you don\u0027t see any risk with landing this CL, I can take a look at the details. There are two tests included here but they are just extra tests which users can run when needed.\n\n`modules/audio_device/mac/audio_device_mac_unittest.cc` would be nice to run on bots since it ensures that the new functionality is preserved and it does not rely on hardware. Does that make sense?\n\n`modules/audio_device/mac/audio_loopback_test.cc` is a pure manual (standalone) test which users can build and run when needed. Should be safe to check in as is.\n\n**To summarize:** if mbonadei@webrtc.org is OK with landing this change I can take a look as well but don\u0027t expect any dramatic changes being proposed from my side.",
       "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af4fc48_e0e5779a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-14T13:14:07Z",
+      "side": 1,
+      "message": "Adding some initial comments focusing on the fact that I can\u0027t fully confirm that: \"The fix is limited to macOS and only applies to multi-channel Float32\ndevices.\".",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c80df0_e53673b5",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-14T13:14:07Z",
+      "side": 1,
+      "message": "This change also affects old (standard) path. It is not inline with the comment in the CL description stating that \"The fix is limited to macOS and only applies to multi-channel Float32\ndevices.\"",
+      "fixSuggestions": [
+        {
+          "fixId": "99e10aed_ef3939c5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2306,
+                "startChar": 0,
+                "endLine": 2308,
+                "endChar": 0
+              },
+              "replacement": "  ring_buffer_size_t numSamples;\n  if ((_inStreamFormat.mFormatFlags \u0026 kAudioFormatFlagIsFloat) !\u003d 0) {\n    numSamples \u003d inputData-\u003emBuffers-\u003emDataByteSize / sizeof(Float32);\n  } else {\n    // For non-Float32, calculate based on the size of a single sample.\n    numSamples \u003d inputData-\u003emBuffers-\u003emDataByteSize / (_inStreamFormat.mBytesPerFrame / _inStreamFormat.mChannelsPerFrame);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746cad3c_490863ae",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-14T13:14:07Z",
+      "side": 1,
+      "message": "Add link(s) to issues and say a few more words on what issues means. Is there a bug in any native Apple API related to the AudioConverter?",
+      "fixSuggestions": [
+        {
+          "fixId": "78b61b85_00391a02",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2433,
+                "startChar": 0,
+                "endLine": 2434,
+                "endChar": 0
+              },
+              "replacement": "  // configurations. See b/110995291 and\n  // https://developer.apple.com/forums/thread/104377.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b665846b_25763068",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2469,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-14T13:14:07Z",
+      "side": 1,
+      "message": "What happens to stereo non-Float32 devices? Are you saying that stereo input for standard audio input devices has never worked?",
+      "range": {
+        "startLine": 2469,
+        "startChar": 4,
+        "endLine": 2469,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c4e2381f_c1ab9828",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2469,
+                "startChar": 0,
+                "endLine": 2470,
+                "endChar": 0
+              },
+              "replacement": "    // Standard path for single-channel or non-Float32 devices. This includes\n    // stereo non-Float32 devices, where the AudioConverter will handle the\n    // conversion to the desired format (either mono or stereo SInt16).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
