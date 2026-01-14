@@ -107,6 +107,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e7b6280_3f19e7d7",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2436,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-14T13:21:51Z",
+      "side": 1,
+      "message": "Can you add details about why this path does not support _inDesiredFormat.mChannelsPerFrame \u003d\u003d 2?",
+      "fixSuggestions": [
+        {
+          "fixId": "782319d4_4f5869d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/mac/audio_device_mac.cc",
+              "range": {
+                "startLine": 2432,
+                "startChar": 0,
+                "endLine": 2434,
+                "endChar": 0
+              },
+              "replacement": "  // directly when downmixing to mono. AudioConverter has issues with\n  // certain multi-channel Float32 configurations when the output channel\n  // count is different from the input. This path is not taken if\n  // `_inDesiredFormat.mChannelsPerFrame \u003d\u003d 2` because the AudioConverter\n  // can handle multi-channel to multi-channel conversions.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b665846b_25763068",
         "filename": "modules/audio_device/mac/audio_device_mac.cc",
         "patchSetId": 1
