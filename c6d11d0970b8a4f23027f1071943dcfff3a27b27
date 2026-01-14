@@ -16,6 +16,165 @@
       "message": "Reducing the scope of Channel even further....",
       "revId": "c6d11d0970b8a4f23027f1071943dcfff3a27b27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a4dbcd_40744f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-14T10:33:06Z",
+      "side": 1,
+      "message": "nice - minor suggestion",
+      "revId": "c6d11d0970b8a4f23027f1071943dcfff3a27b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32995964_882528ba",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-14T10:33:06Z",
+      "side": 1,
+      "message": "RtpTransceiver* const transceiver_;",
+      "range": {
+        "startLine": 1226,
+        "startChar": 18,
+        "endLine": 1226,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7c1f5991_68b91d92",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1226,
+                "startChar": 0,
+                "endLine": 1227,
+                "endChar": 0
+              },
+              "replacement": "  RtpTransceiver* const transceiver_;\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1260,
+                "startChar": 0,
+                "endLine": 1261,
+                "endChar": 0
+              },
+              "replacement": "  RtpTransceiver* const transceiver_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6d11d0970b8a4f23027f1071943dcfff3a27b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f17ec5_88eb62c4",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-14T10:33:06Z",
+      "side": 1,
+      "message": "RtpTransceiver* const transceiver_;\n\nShould we move this member to ChannelStatsGatherer so that it\u0027s not duplicated in both the audio and video classes?",
+      "range": {
+        "startLine": 1260,
+        "startChar": 18,
+        "endLine": 1260,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4c6a6f37_9d087952",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1158,
+                "startChar": 0,
+                "endLine": 1158,
+                "endChar": 0
+              },
+              "replacement": "  explicit ChannelStatsGatherer(RtpTransceiver* transceiver)\n      : transceiver_(transceiver) {\n    RTC_DCHECK(transceiver_);\n  }\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1172,
+                "startChar": 0,
+                "endLine": 1172,
+                "endChar": 0
+              },
+              "replacement": "  RtpTransceiver* const transceiver_;\n\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1190,
+                "startChar": 0,
+                "endLine": 1192,
+                "endChar": 0
+              },
+              "replacement": "      : ChannelStatsGatherer(transceiver) {\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1226,
+                "startChar": 0,
+                "endLine": 1227,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1233,
+                "startChar": 0,
+                "endLine": 1235,
+                "endChar": 0
+              },
+              "replacement": "      : ChannelStatsGatherer(transceiver) {\n"
+            },
+            {
+              "path": "pc/legacy_stats_collector.cc",
+              "range": {
+                "startLine": 1260,
+                "startChar": 0,
+                "endLine": 1261,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "c6d11d0970b8a4f23027f1071943dcfff3a27b27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
