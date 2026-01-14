@@ -76,6 +76,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd47819_6d809335",
+        "filename": "audio/channel_receive_unittest.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-01-14T11:44:05Z",
+      "side": 1,
+      "message": "Aha, I didn\u0027t know that. Done.",
+      "parentUuid": "51ba16d7_f84830c7",
+      "range": {
+        "startLine": 284,
+        "startChar": 28,
+        "endLine": 284,
+        "endChar": 31
+      },
+      "revId": "7b02ba9130bad5f67da669ea4537a3c954f6a35e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f085340_037fa8d0",
@@ -127,6 +151,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf25296_7756df0b",
+        "filename": "call/flexfec_receive_stream_unittest.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-01-14T11:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f085340_037fa8d0",
+      "range": {
+        "startLine": 157,
+        "startChar": 28,
+        "endLine": 157,
+        "endChar": 31
+      },
+      "revId": "7b02ba9130bad5f67da669ea4537a3c954f6a35e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27bafb53_1bf56ce3",
@@ -140,6 +188,24 @@
       "writtenOn": "2026-01-14T11:31:13Z",
       "side": 1,
       "message": "nit: Perhaps add a comment explaining that osn \u003d original sequence number.",
+      "revId": "7b02ba9130bad5f67da669ea4537a3c954f6a35e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb1a9a6_125e5a09",
+        "filename": "call/rtx_receive_stream.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-01-14T11:44:05Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "27bafb53_1bf56ce3",
       "revId": "7b02ba9130bad5f67da669ea4537a3c954f6a35e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
