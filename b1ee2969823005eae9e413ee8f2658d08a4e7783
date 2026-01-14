@@ -16,6 +16,41 @@
       "message": "I guess it needs to compile first.... to reiterate: Rebase your repo EVERY TIME you submit a new CL.\nThe functions that failed to compile now were removed in a September 18 CL.",
       "revId": "b1ee2969823005eae9e413ee8f2658d08a4e7783",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29352b33_9a1b1d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-14T04:20:44Z",
+      "side": 1,
+      "message": "I rebased to latest tip and compiled code and I was getting error after addressing the review comment.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ncommit 9f992e09bc3866fb53b656d390d60141b34892f5 (HEAD -\u003e main)\nAuthor: Suresh Jain \u003cjainudr1982@gmail.com\u003e\nDate:   Thu Jan 1 14:31:18 2026 +0530\n\n    turns UDP + DTLS case implementation\n    \n    Original PR: https://webrtc-review.googlesource.com/c/src/+/369780\n    \n    Bug: webrtc:42225835\n    Change-Id: Iee5d183dfd51f8265d1354baaf05c060c01f860f\n\ncommit 67ce67babeda453b36f936e261ce7217fe7a4801 (origin/master, origin/main, origin/HEAD)\nAuthor: Carl Lam \u003ccarllam@google.com\u003e\nDate:   Tue Jan 13 12:22:39 2026 -0800\n\n    Revert \"build: clean up audio/ dependencies\"\n    \n    This reverts commit 72a64cb437af9c0d219dcf4f6a40d4d6eb97441e.\n    \n    Reason for revert: Breaks downstream project\n    \n    Build error\n    ```\n    ld: error: undefined reference: webrtc::InvokeSetParametersCallback(absl::AnyInvocable\u003cvoid (webrtc::RTCError) \u0026\u0026\u003e\u0026, webrtc::RTCError)\n    ```\n    due to missing `media_channel_impl` dependency\n    \n    Original change\u0027s description:\n    \u003e build: clean up audio/ dependencies\n    \u003e\n    \u003e using\n    \u003e   find audio/ -name BUILD.gn | xargs tools_webrtc/gn_check_autofix.py -r\n    \u003e followed by\n    \u003e   tools_webrtc/gn_check_autofix.py -C out/Default/\n    \u003e and picking the non-controversial changes (all of them)\n    \u003e\n    \u003e Bug: webrtc:467294026\n    \u003e Change-Id: I4131f6bb2689cac9b2e913b8a8b800dc20c83caa\n    \u003e Reviewed-on: https://webrtc-review.googlesource.com/c/src/+/441023\n    \u003e Reviewed-by: Jeremy Leconte \u003cjleconte@google.com\u003e\n    \u003e Commit-Queue: Philipp Hancke \u003cphilipp.hancke@googlemail.com\u003e\n    \u003e Reviewed-by: Harald Alvestrand \u003chta@webrtc.org\u003e\n    \u003e Cr-Commit-Position: refs/heads/main@{#46633}\n    \n    Bug: webrtc:467294026\n    Change-Id: I84987ed697c59454faec35ec31fde0b35c65ec89\n    Reviewed-on: https://webrtc-review.googlesource.com/c/src/+/442060\n    Bot-Commit: Rubber Stamper \u003crubber-stamper@appspot.gserviceaccount.com\u003e\n    Commit-Queue: Taylor Brandstetter \u003cdeadbeef@webrtc.org\u003e\n    Reviewed-by: Taylor Brandstetter \u003cdeadbeef@webrtc.org\u003e\n    Reviewed-by: Harald Alvestrand \u003chta@webrtc.org\u003e\n    Cr-Commit-Position: refs/heads/main@{#46660}\n\ncommit 3710345e71ad3a7c1f4ed4efef152fd4fc24869a\nAuthor: Henrik Boström \u003chbos@webrtc.org\u003e\nDate:   Tue Jan 13 19:11:28 2026 +0100\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "parentUuid": "8949314f_e4c610c8",
+      "revId": "b1ee2969823005eae9e413ee8f2658d08a4e7783",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6476a8e_1ce3e473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-14T04:20:44Z",
+      "side": 1,
+      "message": "PR is rebased with latest code and compiled locally.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/sureshkhurdiya/ProjectWork/Codes/webrtc_new/src$ ninja -C out/Default\nninja: Entering directory `out/Default\u0027\n[18/18] LINK ./test_support_unittests\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/sureshkhurdiya/ProjectWork/Codes/webrtc_new/src$ ninja -C out/linux_compile_dbg\nninja: Entering directory `out/linux_compile_dbg\u0027\n[18/18] LINK ./test_support_unittests\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/sureshkhurdiya/ProjectWork/Codes/webrtc_new/src$ python3 tools_webrtc/gn_check_autofix.py -C out/Default\nRunning: gn gen --check out/Default\nsureshkhurdiya@user-HP-ZBook-Fury-16-G9-Mobile-Workstation-PC:~/sureshkhurdiya/ProjectWork/Codes/webrtc_new/src$ git cl presubmit\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "revId": "b1ee2969823005eae9e413ee8f2658d08a4e7783",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

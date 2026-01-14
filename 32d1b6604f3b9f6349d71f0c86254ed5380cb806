@@ -139,6 +139,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be1eb4d_053cb55a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-14T04:20:44Z",
+      "side": 1,
+      "message": "Ok reverted the changes and updated PR.",
+      "parentUuid": "1409ce5a_541350be",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c83fc1f2_505eb91a",
@@ -1054,6 +1072,24 @@
       "side": 1,
       "message": "\"Delete\" does not mean \"comment out\", it means \"delete\".",
       "parentUuid": "1a93eecf_fe6ca74d",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824b7cc2_24297cf3",
+        "filename": "rtc_base/async_udp_socket.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 4505491
+      },
+      "writtenOn": "2026-01-14T04:20:44Z",
+      "side": 1,
+      "message": "Deleted commented line \nDone",
+      "parentUuid": "8048c531_f2136f72",
       "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
