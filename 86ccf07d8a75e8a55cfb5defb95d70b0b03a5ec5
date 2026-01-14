@@ -16,6 +16,171 @@
       "message": "Please?",
       "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ddb739_073a6d16",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2026-01-14T14:40:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand what \"full\" means here",
+      "range": {
+        "startLine": 1591,
+        "startChar": 42,
+        "endLine": 1591,
+        "endChar": 58
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c839179_bff0b822",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+              "range": {
+                "startLine": 1591,
+                "startChar": 0,
+                "endLine": 1593,
+                "endChar": 0
+              },
+              "replacement": "  IntervalSeries send_window_full_series(\n      \"Data in flight \u003e\u003d Max allowed data in flight\", \"#ff8e82\",\n      IntervalSeries::kHorizontal);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db2a5b0_a0dce08b",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2026-01-14T14:40:49Z",
+      "side": 1,
+      "message": "All of these are based on data in flight, no?",
+      "range": {
+        "startLine": 1594,
+        "startChar": 0,
+        "endLine": 1594,
+        "endChar": 73
+      },
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34aad832_17234856",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2026-01-14T14:40:49Z",
+      "side": 1,
+      "message": "If we want it to be implicitly \"underusing\" until the first update, then I think this should be initialized to kUnderuse. (Alternatively, assign last_series based on the state in the first update?)",
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c72c87c_17ccd9fc",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2026-01-14T14:40:49Z",
+      "side": 1,
+      "message": "Thanks for changing so it only emits an interval when there is a state change",
+      "range": {
+        "startLine": 1621,
+        "startChar": 0,
+        "endLine": 1621,
+        "endChar": 55
+      },
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928251fd_2238df0d",
+        "filename": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5522
+      },
+      "writtenOn": "2026-01-14T14:40:49Z",
+      "side": 1,
+      "message": "Could the label names be more explicit? It\u0027s not intuitive to me that data_in_flight \u003e ref_window is \"normal\".\nMaybe:\nkBelowRefWindow,\nkAboveRefWindow,\nkAboveScreamMax",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "362963f2_fd4144f2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "      kBelowRefWindow,\n      kAboveRefWindow,\n      kAboveScreamMax,\n"
+            },
+            {
+              "path": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "    SendWindowUsage send_window_usage \u003d kBelowRefWindow;\n"
+            },
+            {
+              "path": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.h",
+              "range": {
+                "startLine": 90,
+                "startChar": 0,
+                "endLine": 91,
+                "endChar": 0
+              },
+              "replacement": "  State::SendWindowUsage send_window_usage_ \u003d State::kBelowRefWindow;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
