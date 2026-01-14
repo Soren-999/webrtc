@@ -159,6 +159,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a247ee7a_ca7b4197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-14T08:14:50Z",
+      "side": 1,
+      "message": "Aha - I\u0027ve seen before that the AI is suggesting things that would have worked many months ago. Obviously older versions of the webrtc repo are in the AI\u0027s training set.",
+      "parentUuid": "4be1eb4d_053cb55a",
+      "revId": "32d1b6604f3b9f6349d71f0c86254ed5380cb806",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c83fc1f2_505eb91a",
         "filename": "p2p/base/basic_packet_socket_factory.cc",
         "patchSetId": 19
