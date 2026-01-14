@@ -208,7 +208,6 @@ void DebugDumpReplayer::ConfigureApm(const audioproc::Config& msg) {
   RTC_CHECK(msg.has_aec_enabled());
   RTC_CHECK(msg.has_aecm_enabled());
   apm_config.echo_canceller.enabled = msg.aec_enabled() || msg.aecm_enabled();
-  apm_config.echo_canceller.mobile_mode = msg.aecm_enabled();
 
   // HPF configs.
   RTC_CHECK(msg.has_hpf_enabled());
