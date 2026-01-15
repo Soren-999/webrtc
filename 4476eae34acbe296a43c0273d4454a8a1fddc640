@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e0092bb_84ddb248",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-15T09:19:38Z",
+      "side": 1,
+      "message": "Also, what is the difference between a multi-channel Float32 device and a multi-channel Int16 device? Are you saying that AudioConverter works today for some multi-channel devices but not others?",
+      "parentUuid": "746cad3c_490863ae",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e7b6280_3f19e7d7",
         "filename": "modules/audio_device/mac/audio_device_mac.cc",
         "patchSetId": 1
