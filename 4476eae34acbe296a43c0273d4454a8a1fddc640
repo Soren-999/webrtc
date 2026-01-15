@@ -52,6 +52,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6071029_0ed28196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "Some initial comments/questions",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c80df0_e53673b5",
@@ -171,6 +188,75 @@
           ]
         }
       ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b774d74b_360c1472",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand the design+intended usage of _captureSemaphore and _paCaptureBuffer but I wonder how the usage introduced here works with the usage in the rest of the code.\n\nE.g., is there tests that can be added, or comments that can be added that shows+describes how the usage herein is safe?",
+      "range": {
+        "startLine": 2441,
+        "startChar": 3,
+        "endLine": 2447,
+        "endChar": 78
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664058a3_bcd58a27",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "How well does this error-handling match what was done based on the output of AudioConverterFillComplexBuffer?",
+      "range": {
+        "startLine": 2448,
+        "startChar": 6,
+        "endLine": 2455,
+        "endChar": 7
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab7bb43e_c265d136",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "For performance reasons it would be good to avoid implicit/internal heap-reallocation in the std::vector by not putting it in a loop. Ideally, it would be good to instead put it on the state of AudioDeviceMac.",
+      "range": {
+        "startLine": 2459,
+        "startChar": 4,
+        "endLine": 2459,
+        "endChar": 24
+      },
       "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -297,6 +383,213 @@
           ]
         }
       ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1503b09b_146b936b",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "Please avoid using raw-pointers and instead use views. E.g., webrtc::ArrayView in api/array_view.h.",
+      "range": {
+        "startLine": 2529,
+        "startChar": 0,
+        "endLine": 2530,
+        "endChar": 24
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114d01d8_6fc03f2c",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "Not sure how the compiler handles this but I would suggest precomputing \n1.0f/static_cast\u003cFloat32\u003e(num_channels); \nand storing it as a const outside of the loop to eliminate the risk of doing divisions in a loop (which are more expensive than multiplies)",
+      "range": {
+        "startLine": 2539,
+        "startChar": 4,
+        "endLine": 2539,
+        "endChar": 55
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206aba3a_6ba75af2",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "Use std::clamp?",
+      "range": {
+        "startLine": 2542,
+        "startChar": 2,
+        "endLine": 2542,
+        "endChar": 65
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f3f549_64ee3be5",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 14,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6d289f_7bf10ccc",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "Same comment as below. After the bug is fixed by the CL, this comment has lost its meaning and purpose.\n\nAlso, this test program seems to do much more than verify that the bug is fixed so the comment should describe that as well",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716c4336_026ddbc0",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "Please use punctuation in the comments (see https://webrtc.googlesource.com/src/+/HEAD/g3doc/style-guide.md)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de2d1c3_df31becf",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "If there are no strong reasons to do otherwise, please use the CriticalSection approach that is used elsewhere in the WebRTC code.",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 52
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c217d312_da28ff7d",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "Can system_wrappers/include/clock.h be used instead?",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 314,
+        "endChar": 69
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d8d3fa_0f2139da",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T14:26:24Z",
+      "side": 1,
+      "message": "This comments are good for debugging, but not suitable for maintaining the code. \nE.g., after landing this, the notion of what the bug is will be unknown to future users. And there is no description of what the bug is.",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 433,
+        "endChar": 70
+      },
       "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
