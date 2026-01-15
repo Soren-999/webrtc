@@ -71,8 +71,8 @@ void ScreamV2::SetTargetBitrateConstraints(DataRate min, DataRate max) {
   RTC_DCHECK_GE(max, min);
   min_target_bitrate_ = min;
   max_target_bitrate_ = max;
-  RTC_LOG_F(LS_INFO) << "min_target_bitrate_=" << min_target_bitrate_
-                     << " max_target_bitrate_=" << max_target_bitrate_;
+  RTC_LOG_F(LS_VERBOSE) << "min_target_bitrate_=" << min_target_bitrate_
+                        << " max_target_bitrate_=" << max_target_bitrate_;
 }
 
 void ScreamV2::OnPacketSent(DataSize data_in_flight) {
@@ -211,6 +211,9 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
     DataSize increase =
         DataUnitsAckedAndNotMarked(msg) * ref_window_mss_ratio();
 
+    // increase = increase *
+    //          std::max(1.0, 10 * feedback_hold_time_ / params_.virtual_rtt);
+
     // Limit increase for small RTTs
     if (delay_based_congestion_control_.rtt() + feedback_hold_time_ <
         params_.virtual_rtt.Get()) {
@@ -277,6 +280,9 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
     // It means that `ref_window_i` can increase if `rew_window` increase and
     // there is a congestion event.
     allow_ref_window_i_update_ = true;
+  }
+  if (previous_ref_window > ref_window_) {
+    last_ref_window_decrease_time_ = msg.feedback_time;
   }
 
   RTC_LOG_IF(LS_VERBOSE, previous_ref_window != ref_window_)
