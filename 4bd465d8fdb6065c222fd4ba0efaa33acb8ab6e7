@@ -16,6 +16,23 @@
       "message": "wasn\u0027t clear whether it was downstream who had to add the missing dep but re-adding does not hurt.",
       "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9399770a_571da0cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-15T08:24:29Z",
+      "side": 1,
+      "message": "Do we have reason to believe that the downstream challenge has been cleared?",
+      "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
