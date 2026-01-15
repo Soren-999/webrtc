@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d41c0ec_0f6831ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-15T06:10:43Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45ddb739_073a6d16",
@@ -59,6 +76,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba02750_e632fd03",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-15T06:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ddb739_073a6d16",
+      "range": {
+        "startLine": 1591,
+        "startChar": 42,
+        "endLine": 1591,
+        "endChar": 58
+      },
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9db2a5b0_a0dce08b",
@@ -82,6 +123,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f099d58_ad3a454a",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-15T06:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9db2a5b0_a0dce08b",
+      "range": {
+        "startLine": 1594,
+        "startChar": 0,
+        "endLine": 1594,
+        "endChar": 73
+      },
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34aad832_17234856",
@@ -95,6 +160,24 @@
       "writtenOn": "2026-01-14T14:40:49Z",
       "side": 1,
       "message": "If we want it to be implicitly \"underusing\" until the first update, then I think this should be initialized to kUnderuse. (Alternatively, assign last_series based on the state in the first update?)",
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1061f500_5733fbd5",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-15T06:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34aad832_17234856",
       "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -179,6 +262,30 @@
           ]
         }
       ],
+      "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2c42d8_e7b26461",
+        "filename": "rtc_tools/rtc_event_log_visualizer/log_scream_simulation.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-15T06:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928251fd_2238df0d",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 15
+      },
       "revId": "86ccf07d8a75e8a55cfb5defb95d70b0b03a5ec5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
