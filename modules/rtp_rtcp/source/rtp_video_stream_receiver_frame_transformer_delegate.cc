@@ -20,6 +20,7 @@
 #include "absl/memory/memory.h"
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
+#include "api/payload_type.h"
 #include "api/rtp_packet_infos.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
@@ -64,7 +65,9 @@ class TransformableVideoReceiverFrame
         EncodedImageBuffer::Create(data.data(), data.size()));
   }
 
-  uint8_t GetPayloadType() const override { return frame_->PayloadType(); }
+  PayloadType GetPayloadType() const override {
+    return PayloadType(frame_->PayloadType());
+  }
   uint32_t GetSsrc() const override { return Metadata().GetSsrc(); }
   uint32_t GetTimestamp() const override { return frame_->RtpTimestamp(); }
   void SetRTPTimestamp(uint32_t timestamp) override {

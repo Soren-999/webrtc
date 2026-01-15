@@ -18,6 +18,7 @@
 
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
+#include "api/payload_type.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_frame_metadata.h"
@@ -36,9 +37,9 @@ class MockTransformableVideoFrame : public TransformableVideoFrameInterface {
   MOCK_METHOD(bool, IsKeyFrame, (), (const, override));
   MOCK_METHOD(std::optional<std::string>, Rid, (), (const, override));
   MOCK_METHOD(void, SetMetadata, (const VideoFrameMetadata&), (override));
-  MOCK_METHOD(uint8_t, GetPayloadType, (), (const, override));
+  MOCK_METHOD(PayloadType, GetPayloadType, (), (const, override));
   MOCK_METHOD(bool, CanSetPayloadType, (), (const, override));
-  MOCK_METHOD(void, SetPayloadType, (uint8_t), (override));
+  MOCK_METHOD(void, SetPayloadType, (PayloadType), (override));
   MOCK_METHOD(TransformableFrameInterface::Direction,
               GetDirection,
               (),

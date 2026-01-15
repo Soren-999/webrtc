@@ -17,6 +17,7 @@
 #include <string>
 
 #include "api/array_view.h"
+#include "api/payload_type.h"
 #include "api/ref_count.h"
 #include "api/scoped_refptr.h"
 #include "api/units/time_delta.h"
@@ -51,9 +52,11 @@ class TransformableFrameInterface {
   // Copies `data` into the owned frame payload data.
   virtual void SetData(ArrayView<const uint8_t> data) = 0;
 
-  virtual uint8_t GetPayloadType() const = 0;
+  virtual PayloadType GetPayloadType() const = 0;
   virtual bool CanSetPayloadType() const { return false; }
-  virtual void SetPayloadType(uint8_t payload_type) { RTC_DCHECK_NOTREACHED(); }
+  virtual void SetPayloadType(PayloadType payload_type) {
+    RTC_DCHECK_NOTREACHED();
+  }
   virtual uint32_t GetSsrc() const = 0;
   virtual uint32_t GetTimestamp() const = 0;
   virtual void SetRTPTimestamp(uint32_t timestamp) = 0;
