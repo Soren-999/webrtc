@@ -17,6 +17,7 @@
 
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
+#include "api/payload_type.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "test/gmock.h"
@@ -30,9 +31,9 @@ class MockTransformableAudioFrame : public TransformableAudioFrameInterface {
   MOCK_METHOD(ArrayView<const uint8_t>, GetData, (), (const, override));
   MOCK_METHOD(void, SetData, (ArrayView<const uint8_t>), (override));
   MOCK_METHOD(void, SetRTPTimestamp, (uint32_t), (override));
-  MOCK_METHOD(uint8_t, GetPayloadType, (), (const, override));
+  MOCK_METHOD(PayloadType, GetPayloadType, (), (const, override));
   MOCK_METHOD(bool, CanSetPayloadType, (), (const, override));
-  MOCK_METHOD(void, SetPayloadType, (uint8_t), (override));
+  MOCK_METHOD(void, SetPayloadType, (PayloadType), (override));
   MOCK_METHOD(uint32_t, GetSsrc, (), (const, override));
   MOCK_METHOD(uint32_t, GetTimestamp, (), (const, override));
   MOCK_METHOD(std::string, GetMimeType, (), (const, override));

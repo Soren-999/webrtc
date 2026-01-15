@@ -20,6 +20,7 @@
 
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
+#include "api/payload_type.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
@@ -69,7 +70,7 @@ class TransformableOutgoingAudioFrame
  public:
   TransformableOutgoingAudioFrame(
       AudioFrameType frame_type,
-      uint8_t payload_type,
+      PayloadType payload_type,
       uint32_t rtp_timestamp_with_offset,
       const uint8_t* payload_data,
       size_t payload_size,
@@ -102,9 +103,9 @@ class TransformableOutgoingAudioFrame
     return InternalFrameTypeToInterfaceFrameType(frame_type_);
   }
 
-  uint8_t GetPayloadType() const override { return payload_type_; }
+  PayloadType GetPayloadType() const override { return payload_type_; }
   bool CanSetPayloadType() const override { return true; }
-  void SetPayloadType(uint8_t payload_type) override {
+  void SetPayloadType(PayloadType payload_type) override {
     payload_type_ = payload_type;
   }
   Direction GetDirection() const override { return Direction::kSender; }
@@ -157,7 +158,7 @@ class TransformableOutgoingAudioFrame
 
  private:
   AudioFrameType frame_type_;
-  uint8_t payload_type_;
+  PayloadType payload_type_;
   uint32_t rtp_timestamp_with_offset_;
   Buffer payload_;
   std::optional<uint64_t> absolute_capture_timestamp_ms_;
@@ -201,8 +202,8 @@ void ChannelSendFrameTransformerDelegate::Transform(
     std::optional<uint8_t> audio_level_dbov,
     const std::vector<uint32_t>& csrcs) {
   auto frame = std::make_unique<TransformableOutgoingAudioFrame>(
-      frame_type, payload_type, rtp_timestamp, payload_data, payload_size,
-      absolute_capture_timestamp_ms, ssrc, csrcs, codec_mime_type,
+      frame_type, PayloadType(payload_type), rtp_timestamp, payload_data,
+      payload_size, absolute_capture_timestamp_ms, ssrc, csrcs, codec_mime_type,
       /*sequence_number=*/std::nullopt, audio_level_dbov);
   {
     MutexLock lock(&send_lock_);

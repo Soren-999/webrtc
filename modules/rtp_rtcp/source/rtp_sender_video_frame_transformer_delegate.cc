@@ -20,6 +20,7 @@
 
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
+#include "api/payload_type.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_factory.h"
@@ -50,7 +51,7 @@ class TransformableVideoSenderFrame : public TransformableVideoFrameInterface {
  public:
   TransformableVideoSenderFrame(const EncodedImage& encoded_image,
                                 const RTPVideoHeader& video_header,
-                                int payload_type,
+                                PayloadType payload_type,
                                 VideoCodecType codec_type,
                                 uint32_t rtp_timestamp,
                                 TimeDelta expected_retransmission_time,
@@ -113,7 +114,7 @@ class TransformableVideoSenderFrame : public TransformableVideoFrameInterface {
   }
 
   const RTPVideoHeader& GetHeader() const { return header_; }
-  uint8_t GetPayloadType() const override { return payload_type_; }
+  PayloadType GetPayloadType() const override { return payload_type_; }
   VideoCodecType GetCodecType() const { return codec_type_; }
   std::optional<Timestamp> GetCaptureTimeIdentifier() const override {
     return presentation_timestamp_;
@@ -147,7 +148,7 @@ class TransformableVideoSenderFrame : public TransformableVideoFrameInterface {
   const size_t pre_transform_payload_size_;
   RTPVideoHeader header_;
   const VideoFrameType frame_type_;
-  const uint8_t payload_type_;
+  const PayloadType payload_type_;
   const VideoCodecType codec_type_;
   uint32_t timestamp_;
   const Timestamp capture_time_;

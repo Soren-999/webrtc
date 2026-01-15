@@ -19,6 +19,7 @@
 
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
+#include "api/payload_type.h"
 #include "api/rtp_headers.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
@@ -56,7 +57,9 @@ class TransformableIncomingAudioFrame
     header_.timestamp = timestamp;
   }
 
-  uint8_t GetPayloadType() const override { return header_.payloadType; }
+  PayloadType GetPayloadType() const override {
+    return PayloadType(header_.payloadType);
+  }
   uint32_t GetSsrc() const override { return ssrc_; }
   uint32_t GetTimestamp() const override { return header_.timestamp; }
   ArrayView<const uint32_t> GetContributingSources() const override {
