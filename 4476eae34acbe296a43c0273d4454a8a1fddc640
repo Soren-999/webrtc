@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c383b2e9_e783bd3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-15T09:27:48Z",
+      "side": 1,
+      "message": "Thanks for this CL and for pinpointing this issue!\n\nOne general question is whether Apple has been contacted regarding the issues with the AudioConverterFillComplexBuffer that this CL works around? Or is the core of the issue that WebRTC uses the AudioConverterFillComplexBuffer API for an conversion scenario that the API does not support?",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c80df0_e53673b5",
