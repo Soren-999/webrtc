@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f28f14e_e21d3edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-01-15T11:26:03Z",
+      "side": 1,
+      "message": "jakobi, sprang: would you mind stamping again? PS1 is the original CL, PS2 is the updates for undetected downstream breakages.",
+      "revId": "62c15888cf40e842024865dae7c97e65032ddf19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
