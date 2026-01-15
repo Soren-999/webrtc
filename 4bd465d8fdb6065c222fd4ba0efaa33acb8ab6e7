@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c9b49b_ec0a4cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-15T08:17:44Z",
+      "side": 1,
+      "message": "wasn\u0027t clear whether it was downstream who had to add the missing dep but re-adding does not hurt.",
+      "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
