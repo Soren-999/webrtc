@@ -32,12 +32,13 @@ namespace webrtc {
 // Deprecated, don't use.
 RtxReceiveStream::RtxReceiveStream(RtpPacketSinkInterface* media_sink,
                                    std::map<int, int> associated_payload_types,
-                                   uint32_t media_ssrc)
+                                   uint32_t media_ssrc,
+                                   ReceiveStatistics* rtp_receive_statistics)
     : env_(std::nullopt),
       media_sink_(media_sink),
       associated_payload_types_(std::move(associated_payload_types)),
       media_ssrc_(media_ssrc),
-      rtp_receive_statistics_(nullptr) {
+      rtp_receive_statistics_(rtp_receive_statistics) {
   packet_checker_.Detach();
   if (associated_payload_types_.empty()) {
     RTC_LOG(LS_WARNING)

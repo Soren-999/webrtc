@@ -33,7 +33,8 @@ class RtxReceiveStream : public RtpPacketSinkInterface {
   [[deprecated("Use other ctor")]] RtxReceiveStream(
       RtpPacketSinkInterface* media_sink,
       std::map<int, int> associated_payload_types,
-      uint32_t media_ssrc);
+      uint32_t media_ssrc,
+      ReceiveStatistics* rtp_receive_statistics);
   RtxReceiveStream(const Environment& env,
                    RtpPacketSinkInterface* media_sink,
                    std::map<int, int> associated_payload_types,
