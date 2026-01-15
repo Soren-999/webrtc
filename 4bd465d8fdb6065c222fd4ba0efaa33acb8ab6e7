@@ -33,6 +33,24 @@
       "message": "Do we have reason to believe that the downstream challenge has been cleared?",
       "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ad9614_ad4941bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-15T20:01:54Z",
+      "side": 1,
+      "message": "it was not clear indeed but turns out the issue is in WebRTC.\n\nhere is the code that requires media_channel_impl: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/audio/audio_send_stream.cc;l\u003d331 \n\nprobably media_channel_impl should be added to the media_channel dependencies ?",
+      "parentUuid": "59c9b49b_ec0a4cbd",
+      "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
