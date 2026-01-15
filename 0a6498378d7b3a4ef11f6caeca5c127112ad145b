@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455a239e_c6332f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-15T13:12:14Z",
+      "side": 1,
+      "message": "which means that resends after timeout should work out of the box (at least this part...).\n\nThis isn\u0027t quite a no-op as https://webrtc-review.googlesource.com/c/src/+/385084 suggests, it clears out packets that have not been acknowledged (typically because they are sent in plain) but that should be cleared because they belong to a previous flight.",
+      "revId": "0a6498378d7b3a4ef11f6caeca5c127112ad145b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
