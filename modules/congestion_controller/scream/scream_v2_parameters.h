@@ -106,8 +106,13 @@ struct ScreamV2Parameters {
   // stream does not produce a high enough rate.
   FieldTrialParameter<TimeDelta> periodic_padding_interval;
 
-  // Duration padding is used when periodic padding start.
+  // Duration padding is max used when periodic padding start.
+  // Padding is stopped if congestion occur.
   FieldTrialParameter<TimeDelta> periodic_padding_duration;
+  // Padding is allowed to be used after this duration since the last
+  // time reference window was reduced but at least `periodic_padding_interval`
+  // must have passed since last time.
+  FieldTrialParameter<TimeDelta> allow_padding_after_last_congestion_timeout;
 
   // Factor multiplied by the current target rate to decide the pacing rate.
   FieldTrialParameter<double> pacing_factor;
