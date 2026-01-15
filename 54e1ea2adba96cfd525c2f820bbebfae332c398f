@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4753a920_606456d5",
+        "filename": "DEPS",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-15T07:52:38Z",
+      "side": 1,
+      "message": "Interesting, so https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/tools_webrtc/autoroller/roll_deps.py is not rolling SISO.\n\nI wonder if we have other dependencies that don\u0027t get updated automatically.\n\nMaybe all the ones outside of deps?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 74
+      },
+      "revId": "54e1ea2adba96cfd525c2f820bbebfae332c398f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
