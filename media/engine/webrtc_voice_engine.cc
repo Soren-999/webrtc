@@ -1360,7 +1360,8 @@ bool WebRtcVoiceSendChannel::SetSenderParameters(
           RTCError error =
               send_stream->SetRtpParameters(rtp_parameters, nullptr);
           if (error.ok()) {
-            on_rtp_send_parameters_changed_callback_.Send(ssrc, rtp_parameters);
+            on_rtp_send_parameters_changed_callback_.Send(
+                ssrc, GetRtpSendParameters(ssrc));
           }
         } else {
           RTC_DCHECK(rtp_parameters == send_stream->rtp_parameters());
@@ -2035,7 +2036,8 @@ RTCError WebRtcVoiceSendChannel::SetRtpSendParameters(
   RTCError error =
       it->second->SetRtpParameters(reduced_params, std::move(callback));
   if (error.ok()) {
-    on_rtp_send_parameters_changed_callback_.Send(ssrc, reduced_params);
+    on_rtp_send_parameters_changed_callback_.Send(ssrc,
+                                                  GetRtpSendParameters(ssrc));
   }
   return error;
 }

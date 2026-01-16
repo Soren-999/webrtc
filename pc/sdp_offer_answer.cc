@@ -3419,12 +3419,6 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
           stable_state.fired_direction());
     }
 
-    // https://github.com/w3c/webrtc-pc/issues/3081
-    transceiver->internal()->set_receptive(
-        transceiver->internal()->current_direction() &&
-        RtpTransceiverDirectionHasRecv(
-            *transceiver->internal()->current_direction()));
-
     if (stable_state.remote_stream_ids()) {
       std::vector<scoped_refptr<MediaStreamInterface>> added_streams;
       std::vector<scoped_refptr<MediaStreamInterface>> removed_streams;
@@ -3471,6 +3465,18 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
       transceiver->internal()->set_mid(stable_state.mid());
       transceiver->internal()->set_mline_index(stable_state.mline_index());
     }
+  }
+
+  // https://github.com/w3c/webrtc-pc/issues/3081
+  for (const auto& transceiver_ext : transceivers()->List()) {
+    auto transceiver = transceiver_ext->internal();
+    if (transceiver->stopped()) {
+      continue;
+    }
+    bool new_receptive =
+        transceiver->current_direction() &&
+        RtpTransceiverDirectionHasRecv(*transceiver->current_direction());
+    transceiver->set_receptive(new_receptive);
   }
   RTCError e = transport_controller_s()->RollbackTransports();
   if (!e.ok()) {
