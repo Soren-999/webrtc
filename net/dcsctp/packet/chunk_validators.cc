@@ -33,7 +33,7 @@ SackChunk ChunkValidators::Clean(SackChunk&& sack) {
 
   // First: Only keep blocks that are sane
   for (const SackChunk::GapAckBlock& gap_ack_block : sack.gap_ack_blocks()) {
-    if (gap_ack_block.end > gap_ack_block.start) {
+    if (gap_ack_block.end >= gap_ack_block.start) {
       gap_ack_blocks.emplace_back(gap_ack_block);
     }
   }

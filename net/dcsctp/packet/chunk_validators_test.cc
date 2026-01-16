@@ -159,5 +159,44 @@ TEST(ChunkValidatorsTest, MergesBlocksPartiallyOverlapping) {
               ElementsAre(SackChunk::GapAckBlock(3, 9)));
 }
 
+TEST(ChunkValidatorsTest, ValidateSackAllowsSingleChunkAck) {
+  // Single TSN in gap-ack-block
+  SackChunk sack(TSN(100), /*a_rwnd=*/200, {SackChunk::GapAckBlock(5, 5)}, {});
+  EXPECT_TRUE(ChunkValidators::Validate(sack));
+
+  // Two gap-ack blocks, with a single TSN in each.
+  SackChunk sack2(TSN(100), /*a_rwnd=*/200,
+                  {SackChunk::GapAckBlock(5, 5), SackChunk::GapAckBlock(7, 7)},
+                  {});
+
+  EXPECT_TRUE(ChunkValidators::Validate(sack2));
+}
+
+TEST(ChunkValidatorsTest, CleanSackPreservesSingleTsnBlock) {
+  SackChunk sack(TSN(100), /*a_rwnd=*/200, {SackChunk::GapAckBlock(5, 5)}, {});
+
+  SackChunk clean = ChunkValidators::Clean(std::move(sack));
+
+  // Should sort and keep them
+  EXPECT_THAT(clean.gap_ack_blocks(),
+              ElementsAre(SackChunk::GapAckBlock(5, 5)));
+}
+
+TEST(ChunkValidatorsTest, CleanSackPreservesSingleTsnBlocks) {
+  SackChunk sack(TSN(100), /*a_rwnd=*/200,
+                 {SackChunk::GapAckBlock(10, 10), SackChunk::GapAckBlock(5, 5)},
+                 {});
+
+  // Validate fails because they are unsorted
+  EXPECT_FALSE(ChunkValidators::Validate(sack));
+
+  SackChunk clean = ChunkValidators::Clean(std::move(sack));
+
+  // Should sort and keep them
+  EXPECT_THAT(clean.gap_ack_blocks(),
+              ElementsAre(SackChunk::GapAckBlock(5, 5),
+                          SackChunk::GapAckBlock(10, 10)));
+}
+
 }  // namespace
 }  // namespace dcsctp
