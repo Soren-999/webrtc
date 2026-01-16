@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e480d1_e9c00165",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-01-16T10:06:19Z",
+      "side": 1,
+      "message": "nit: may",
+      "range": {
+        "startLine": 213,
+        "startChar": 70,
+        "endLine": 213,
+        "endChar": 72
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4ea4e5_fde26b4e",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-01-16T10:06:19Z",
+      "side": 1,
+      "message": "Should this be `last_ref_window_decrease_time_`?",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b6c2e6_ddb97c9b",
+        "filename": "modules/congestion_controller/scream/scream_v2_parameters.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-01-16T10:06:19Z",
+      "side": 1,
+      "message": "In theory we could send at the max rate for 50% of the time, whereas the previous config only sends at the max rate 10% of the time. This seems like a big increase in padding, but does it happen in practice?",
+      "range": {
+        "startLine": 52,
+        "startChar": 51,
+        "endLine": 54,
+        "endChar": 74
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff8a424_361bc375",
+        "filename": "modules/congestion_controller/scream/scream_v2_parameters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-01-16T10:06:19Z",
+      "side": 1,
+      "message": "nit: perhaps change \u0027timeout\u0027 to \u0027time\u0027? (otherwise, it could be interpreted as allowing padding after a timeout in the congestion controller, perhaps from not receiving feedback for a certain time.)",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 76
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
