@@ -1137,7 +1137,8 @@ bool WebRtcVideoSendChannel::GetChangedSenderParameters(
           RTCError error =
               send_stream->SetRtpParameters(rtp_parameters, nullptr);
           if (error.ok()) {
-            on_rtp_send_parameters_changed_callback_.Send(ssrc, rtp_parameters);
+            on_rtp_send_parameters_changed_callback_.Send(
+                ssrc, GetRtpSendParameters(ssrc));
           }
         } else {
           RTC_DCHECK(rtp_parameters == send_stream->GetRtpParameters());
@@ -1187,7 +1188,8 @@ bool WebRtcVideoSendChannel::GetChangedSenderParameters(
       RTC_DCHECK(send_stream->GetRtpParameters() != rtp_parameters);
       RTCError error = send_stream->SetRtpParameters(rtp_parameters, nullptr);
       if (error.ok()) {
-        on_rtp_send_parameters_changed_callback_.Send(ssrc, rtp_parameters);
+        on_rtp_send_parameters_changed_callback_.Send(
+            ssrc, GetRtpSendParameters(ssrc));
       }
     }
   }
@@ -1377,8 +1379,10 @@ bool WebRtcVideoSendChannel::ApplyChangedParams(
         bitrate_config_);
   }
 
-  for (auto& kv : send_streams_) {
-    kv.second->SetSenderParameters(changed_params);
+  for (auto& [ssrc, stream] : send_streams_) {
+    stream->SetSenderParameters(changed_params);
+    on_rtp_send_parameters_changed_callback_.Send(ssrc,
+                                                  GetRtpSendParameters(ssrc));
   }
   if (changed_params.send_codec || changed_params.rtcp_mode) {
     if (send_codec_changed_callback_) {
@@ -1459,9 +1463,16 @@ RTCError WebRtcVideoSendChannel::SetRtpSendParameters(
   // TODO(deadbeef): Handle setting parameters with a list of codecs in a
   // different order (which should change the send codec).
   const RtpParameters current_parameters = GetRtpSendParameters(ssrc);
+#if 0
+  const RtpParameters current_stream_parameters =
+      it->second->GetRtpParameters();
+  if (current_parameters.codecs != parameters.codecs &&
+      current_stream_parameters.codecs != parameters.codecs) {
+#else
   if (current_parameters.codecs != parameters.codecs) {
-    RTC_DLOG(LS_ERROR) << "Using SetParameters to change the set of codecs "
-                          "is not currently supported.";
+#endif
+    RTC_LOG(LS_ERROR) << "Using SetParameters to change the set of codecs "
+                         "is not currently supported.";
     return InvokeSetParametersCallback(callback,
                                        RTCError(RTCErrorType::INTERNAL_ERROR));
   }
@@ -1515,7 +1526,8 @@ RTCError WebRtcVideoSendChannel::SetRtpSendParameters(
   RTCError error =
       it->second->SetRtpParameters(parameters, std::move(callback));
   if (changed && error.ok()) {
-    on_rtp_send_parameters_changed_callback_.Send(ssrc, parameters);
+    on_rtp_send_parameters_changed_callback_.Send(ssrc,
+                                                  GetRtpSendParameters(ssrc));
   }
   return error;
 }
@@ -2264,6 +2276,7 @@ RTCError WebRtcVideoSendChannel::WebRtcVideoSendStream::SetRtpParameters(
     }
     GenerateKeyFrame(key_frames_requested_by_rid);
   }
+
   return InvokeSetParametersCallback(callback, RTCError::OK());
 }
 
