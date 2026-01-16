@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7269fa_9df484fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-16T15:46:29Z",
+      "side": 1,
+      "message": "FYI imo this seems hard to unit test because the logic depends on real camera capability lists, making a reliable test would need a fake device or a bigger refactor, which is more than this patch.",
+      "revId": "4d1402518409e8458b34b3f38f0939874fe17d88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
