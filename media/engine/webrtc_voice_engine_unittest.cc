@@ -3797,6 +3797,29 @@ TEST_P(WebRtcVoiceEngineTestFake, GetSourcesWithNonExistingSsrc) {
   EXPECT_EQ(0u, sources.size());
 }
 
+TEST_P(WebRtcVoiceEngineTestFake, CallbackFiresOnSetSenderParameters) {
+  EXPECT_TRUE(SetupSendStream());
+  int callback_count = 0;
+  send_channel_->SubscribeRtpSendParametersChanged(
+      this,
+      [&callback_count](std::optional<uint32_t> ssrc,
+                        const RtpParameters& params) { ++callback_count; });
+
+  // Set options should trigger callback.
+  AudioSenderParameter params;
+  params.codecs.push_back(kPcmuCodec);
+  params.options.audio_jitter_buffer_max_packets = 1000;
+  EXPECT_TRUE(send_channel_->SetSenderParameters(params));
+  EXPECT_EQ(1, callback_count);
+
+  // Set codecs should trigger callback.
+  params.codecs.clear();
+  params.codecs.push_back(kOpusCodec);
+  EXPECT_TRUE(send_channel_->SetSenderParameters(params));
+  EXPECT_EQ(2, callback_count);
+  send_channel_->UnsubscribeRtpSendParametersChanged(this);
+}
+
 // Tests that the library initializes and shuts down properly.
 TEST(WebRtcVoiceEngineTest, StartupShutdown) {
   AutoThread main_thread;
