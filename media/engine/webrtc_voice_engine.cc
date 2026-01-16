@@ -1641,13 +1641,6 @@ bool WebRtcVoiceSendChannel::AddSendStream(const StreamParams& sp) {
       audio_config_.rtcp_report_interval_ms, audio_network_adaptor_config,
       call_, transport(), engine()->encoder_factory_, crypto_options_);
   send_streams_.insert(std::make_pair(ssrc, stream));
-  if (ssrc_list_changed_callback_) {
-    std::set<uint32_t> ssrcs_in_use;
-    for (auto it : send_streams_) {
-      ssrcs_in_use.insert(it.first);
-    }
-    ssrc_list_changed_callback_(ssrcs_in_use);
-  }
 
   send_streams_[ssrc]->SetSend(send_);
   return true;
@@ -1677,13 +1670,6 @@ bool WebRtcVoiceSendChannel::RemoveSendStream(uint32_t ssrc) {
     SetSend(false);
   }
   return true;
-}
-
-void WebRtcVoiceSendChannel::SetSsrcListChangedCallback(
-    absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) {
-  RTC_DCHECK_RUN_ON(worker_thread_);
-  RTC_DCHECK(!ssrc_list_changed_callback_);
-  ssrc_list_changed_callback_ = std::move(callback);
 }
 
 void WebRtcVoiceSendChannel::SubscribeRtpSendParametersChanged(
@@ -2524,24 +2510,6 @@ std::optional<uint32_t> WebRtcVoiceReceiveChannel::GetUnsignaledSsrc() const {
   // In the event of multiple unsignaled ssrcs, the last in the vector will be
   // the most recent one (the one forwarded to the MediaStreamTrack).
   return unsignaled_recv_ssrcs_.back();
-}
-
-void WebRtcVoiceReceiveChannel::ChooseReceiverReportSsrc(
-    const std::set<uint32_t>& choices) {
-  RTC_DCHECK_RUN_ON(worker_thread_);
-  // Don't change SSRC if set is empty. Note that this differs from
-  // the behavior of video.
-  if (choices.empty()) {
-    return;
-  }
-  if (choices.find(receiver_reports_ssrc_) != choices.end()) {
-    return;
-  }
-  uint32_t ssrc = *(choices.begin());
-  receiver_reports_ssrc_ = ssrc;
-  for (auto& kv : recv_streams_) {
-    call_->OnLocalSsrcUpdated(kv.second->stream(), ssrc);
-  }
 }
 
 // Not implemented.

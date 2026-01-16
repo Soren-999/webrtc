@@ -297,11 +297,6 @@ class WebRtcVoiceEngineTestFake : public ::testing::TestWithParam<bool> {
                                                AudioOptions(), CryptoOptions());
     receive_channel_ = engine_->CreateReceiveChannel(
         env_, &call_, MediaConfig(), AudioOptions(), CryptoOptions());
-    send_channel_->SetSsrcListChangedCallback(
-        [receive_channel =
-             receive_channel_.get()](const std::set<uint32_t>& choices) {
-          receive_channel->ChooseReceiverReportSsrc(choices);
-        });
     return true;
   }
 

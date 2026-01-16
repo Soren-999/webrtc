@@ -129,8 +129,6 @@ class RtpReceiveChannelHelper : public Base, public MediaChannelUtil {
   std::optional<uint32_t> GetUnsignaledSsrc() const override {
     return std::nullopt;
   }
-  void ChooseReceiverReportSsrc(
-      const std::set<uint32_t>& /* choices */) override {}
 
   virtual bool SetLocalSsrc(const StreamParams& /* sp */) { return true; }
   void OnDemuxerCriteriaUpdatePending() override {}
@@ -301,14 +299,6 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
     rtp_send_parameters_[sp.first_ssrc()] =
         CreateRtpParametersWithEncodings(sp);
 
-    if (ssrc_list_changed_callback_) {
-      std::set<uint32_t> ssrcs_in_use;
-      for (const auto& send_stream : send_streams_) {
-        ssrcs_in_use.insert(send_stream.first_ssrc());
-      }
-      ssrc_list_changed_callback_(ssrcs_in_use);
-    }
-
     return true;
   }
   bool RemoveSendStream(uint32_t ssrc) override {
@@ -317,10 +307,6 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
       rtp_send_parameters_.erase(parameters_iterator);
     }
     return RemoveStreamBySsrc(&send_streams_, ssrc);
-  }
-  void SetSsrcListChangedCallback(
-      absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) override {
-    ssrc_list_changed_callback_ = std::move(callback);
   }
 
   void SetExtmapAllowMixed(bool extmap_allow_mixed) override {
@@ -491,8 +477,6 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
   NetworkRoute last_network_route_;
   int num_network_route_changes_;
   MediaChannelNetworkInterface* network_interface_ = nullptr;
-  absl::AnyInvocable<void(const std::set<uint32_t>&)>
-      ssrc_list_changed_callback_ = nullptr;
   mutable CallbackList<std::optional<uint32_t>, const RtpParameters&>
       on_rtp_send_parameters_changed_callback_;
 };
@@ -773,9 +757,6 @@ class FakeVideoMediaSendChannel
   void GenerateSendKeyFrame(uint32_t ssrc,
                             const std::vector<std::string>& rids) override;
   RtcpMode SendCodecRtcpMode() const override { return RtcpMode::kCompound; }
-  void SetSsrcListChangedCallback(
-      absl::AnyInvocable<void(const std::set<uint32_t>&)> /* callback */)
-      override {}
 
   bool SendCodecHasLntf() const override { return false; }
   bool SendCodecHasNack() const override { return false; }

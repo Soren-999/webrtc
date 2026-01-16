@@ -237,9 +237,6 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   bool AddSendStream(const StreamParams& sp) override;
   bool RemoveSendStream(uint32_t ssrc) override;
 
-  void SetSsrcListChangedCallback(
-      absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) override;
-
   // E2EE Frame API
   // Set a frame encryptor to a particular ssrc that will intercept all
   // outgoing audio payloads frames and attempt to encrypt them and forward the
@@ -315,9 +312,6 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
   scoped_refptr<FrameTransformerInterface> unsignaled_frame_transformer_
       RTC_GUARDED_BY(worker_thread_);
 
-  // Callback invoked whenever the list of SSRCs changes.
-  absl::AnyInvocable<void(const std::set<uint32_t>&)>
-      ssrc_list_changed_callback_ RTC_GUARDED_BY(worker_thread_);
   mutable CallbackList<std::optional<uint32_t>, const RtpParameters&>
       on_rtp_send_parameters_changed_callback_ RTC_GUARDED_BY(worker_thread_);
 };
@@ -364,8 +358,6 @@ class WebRtcVoiceReceiveChannel final
   bool RemoveRecvStream(uint32_t ssrc) override;
   void ResetUnsignaledRecvStream() override;
   std::optional<uint32_t> GetUnsignaledSsrc() const override;
-
-  void ChooseReceiverReportSsrc(const std::set<uint32_t>& choices) override;
 
   void OnDemuxerCriteriaUpdatePending() override;
   void OnDemuxerCriteriaUpdateComplete() override;

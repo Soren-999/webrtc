@@ -1635,10 +1635,6 @@ bool WebRtcVideoSendChannel::AddSendStream(const StreamParams& sp) {
   RTC_DCHECK(ssrc != 0);
   send_streams_[ssrc] = stream;
 
-  if (ssrc_list_changed_callback_) {
-    ssrc_list_changed_callback_(send_ssrcs_);
-  }
-
   if (sending_) {
     stream->SetSend(true);
   }
@@ -1661,11 +1657,6 @@ bool WebRtcVideoSendChannel::RemoveSendStream(uint32_t ssrc) {
 
   removed_stream = it->second;
   send_streams_.erase(it);
-
-  // Switch receiver report SSRCs, in case the one in use is no longer valid.
-  if (ssrc_list_changed_callback_) {
-    ssrc_list_changed_callback_(send_ssrcs_);
-  }
 
   delete removed_stream;
 
@@ -3001,32 +2992,6 @@ bool WebRtcVideoReceiveChannel::SetReceiverParameters(
   }
   recv_params_ = params;
   return true;
-}
-
-void WebRtcVideoReceiveChannel::SetReceiverReportSsrc(uint32_t ssrc) {
-  RTC_DCHECK_RUN_ON(&thread_checker_);
-  if (ssrc == rtcp_receiver_report_ssrc_)
-    return;
-
-  rtcp_receiver_report_ssrc_ = ssrc;
-  for (auto& [unused, receive_stream] : receive_streams_)
-    receive_stream->SetLocalSsrc(ssrc);
-}
-
-void WebRtcVideoReceiveChannel::ChooseReceiverReportSsrc(
-    const std::set<uint32_t>& choices) {
-  RTC_DCHECK_RUN_ON(&thread_checker_);
-  // If we can continue using the current receiver report, do so.
-  if (choices.find(rtcp_receiver_report_ssrc_) != choices.end()) {
-    return;
-  }
-  // Go back to the default if list has been emptied.
-  if (choices.empty()) {
-    SetReceiverReportSsrc(kDefaultRtcpReceiverReportSsrc);
-    return;
-  }
-  // Any number is as good as any other.
-  SetReceiverReportSsrc(*choices.begin());
 }
 
 void WebRtcVideoReceiveChannel::SetReceive(bool receive) {
