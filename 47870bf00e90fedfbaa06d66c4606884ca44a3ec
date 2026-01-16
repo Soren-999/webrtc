@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0bdda6_b3996071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-16T13:50:07Z",
+      "side": 1,
+      "message": "most of the code looks better, but, to my taste, just marginally.\n\nLOG_ERROR by itself looks strange to me.\nI think it shouldn\u0027t be a macro, but can be function that uses absl::SourceLocation or std::source_location to get __FILE__ and __LINE__.\n\nEspecially it shouldn\u0027t be a macro in an api header without having \u0027RTC_\u0027 prefix.\n\nhttps://google.github.io/styleguide/cppguide.html#Preprocessor_Macros\n“Avoid defining macros, especially in headers; prefer inline functions”\n“Name macros with a project-specific prefix.”",
+      "revId": "47870bf00e90fedfbaa06d66c4606884ca44a3ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87924602_b0f2543f",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-16T13:50:07Z",
+      "side": 1,
+      "message": "This looks better (\u0027return\u0027 statement is clear), but still confusing.\nI would rather see this expanded:\n```\nRTCError error \u003d RtcError::UnsupportedParameter(\"message\");\nRTC_LOG(LS_ERROR) \u003c\u003c error;\nreturn error;\n```",
+      "revId": "47870bf00e90fedfbaa06d66c4606884ca44a3ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

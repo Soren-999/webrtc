@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13023a0_9bf16e5b",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-16T13:50:07Z",
+      "side": 0,
+      "message": "I find it cleaner when logging done by its own statement.\nusing return value of LOG_ERROR macro looks very confusing to me.",
+      "revId": "8db56f72bf25acbc2b82b330dd87b286a7cd4c1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
