@@ -69,6 +69,24 @@
       "parentUuid": "87924602_b0f2543f",
       "revId": "47870bf00e90fedfbaa06d66c4606884ca44a3ec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be66e42_391c26f1",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-16T14:29:42Z",
+      "side": 1,
+      "message": "I welcome iterating. One step at a time.\nMoving \u0027return\u0027 keyword out of the macro is an improvement.",
+      "parentUuid": "33b4a599_8e2415dd",
+      "revId": "47870bf00e90fedfbaa06d66c4606884ca44a3ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

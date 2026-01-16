@@ -34,6 +34,24 @@
       "parentUuid": "b13023a0_9bf16e5b",
       "revId": "8db56f72bf25acbc2b82b330dd87b286a7cd4c1d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564c4557_d48515e7",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-16T14:29:42Z",
+      "side": 0,
+      "message": "Other places I find may be not perfect, but better than previous version.\nSpecifically here I find code become less readable.\n\nremoving log sgtm.",
+      "parentUuid": "dc9e8a57_4dccb898",
+      "revId": "8db56f72bf25acbc2b82b330dd87b286a7cd4c1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
