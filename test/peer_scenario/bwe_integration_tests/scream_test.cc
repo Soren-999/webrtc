@@ -728,11 +728,8 @@ TEST(ScreamTest, MaybeTest(LinkCapacity5MbitWithCrossTrafficNoEcn)) {
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   ASSERT_TRUE(tcp_message_delivered_time.IsFinite());
 
-  // TODO: bugs.webrtc.org/447037083 - Consider if Scream can ramp up faster.
-  // Currently it is slow due to that `queue_delay_dev_norm` is high after the
-  // cross traffic.
   int index_where_available_bitrate_should_have_recovered =
-      (tcp_message_delivered_time - start_time).seconds<int>() + 10;
+      (tcp_message_delivered_time - start_time).seconds<int>() + 7;
   EXPECT_THAT(
       result.caller().subview(
           index_where_available_bitrate_should_have_recovered),
