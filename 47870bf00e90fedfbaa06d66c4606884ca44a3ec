@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "42ee5f22_f56e736b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-16T14:23:51Z",
+      "side": 1,
+      "message": "I agree and, somewhat ironically, when I introduced that macro I was trying to get rid of macros 😊\n\nBut I ended up compromising. The thing that I most wanted to get rid of was the hidden return statement in LOG_AND_RETURN_ERROR. I also wanted to not use macros at all, just use C++.\n\nI wanted to retain compatibility with how operator\u003c\u003c is used for logging and constructing error messages. So, I added support for \u003c\u003c to RTCError and to an extent I feel that was an improvement over using std::string::operator+() together with a few different other utilities (absl functions and StringBuilder).\n\nBut for logging specifically, I hit a problem with line and location, what\u0027s supported/approved in webrtc and downstream projects, specifically chromium. Chromium has its own class for this, base::Location, and the std:: option is not approved. We have (or rather had) our own version of this, Location, but it\u0027s pretty bare bones at the moment :).\n\nIn the end I ended up with an option that addressed the RTCError part, but a macro, slightly trimmed down from the previous `LOG_AND_RETURN_ERROR` macro. I decided that the job still isn\u0027t \"done\", so kept the `LOG_` prefix that\u0027s used in that header file.",
+      "parentUuid": "4d0bdda6_b3996071",
+      "revId": "47870bf00e90fedfbaa06d66c4606884ca44a3ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "87924602_b0f2543f",
         "filename": "pc/rtp_sender.cc",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-16T13:50:07Z",
       "side": 1,
       "message": "This looks better (\u0027return\u0027 statement is clear), but still confusing.\nI would rather see this expanded:\n```\nRTCError error \u003d RtcError::UnsupportedParameter(\"message\");\nRTC_LOG(LS_ERROR) \u003c\u003c error;\nreturn error;\n```",
+      "revId": "47870bf00e90fedfbaa06d66c4606884ca44a3ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b4a599_8e2415dd",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-16T14:23:51Z",
+      "side": 1,
+      "message": "I\u0027m fine with taking the stance that LOG_ERROR should only be used with return statements and not inline when calling functions, like above.\n\nThe LOG_AND_RETURN_ERROR seems to have been added as a convenience for a common pattern that involves a lot of boilerplate, so a replacement should ideally be as easy to use and not require the additional two statements. We can definitely iterate on this and find a better solution.",
+      "parentUuid": "87924602_b0f2543f",
       "revId": "47870bf00e90fedfbaa06d66c4606884ca44a3ec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

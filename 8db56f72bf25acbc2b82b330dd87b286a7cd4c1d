@@ -16,6 +16,24 @@
       "message": "I find it cleaner when logging done by its own statement.\nusing return value of LOG_ERROR macro looks very confusing to me.",
       "revId": "8db56f72bf25acbc2b82b330dd87b286a7cd4c1d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9e8a57_4dccb898",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-16T14:23:51Z",
+      "side": 0,
+      "message": "Do you mean specifically in this case where it\u0027s used together with a function call or do you mean in general with RTCError objects (I\u0027m specifically thinking of return statements)?\n\nSpecifically here, I don\u0027t think that the log is really that useful so we could also just remove it.",
+      "parentUuid": "b13023a0_9bf16e5b",
+      "revId": "8db56f72bf25acbc2b82b330dd87b286a7cd4c1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
