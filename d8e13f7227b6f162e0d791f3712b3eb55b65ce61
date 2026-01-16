@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e144bdb_00443e4e",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-16T13:26:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e480d1_e9c00165",
+      "range": {
+        "startLine": 213,
+        "startChar": 70,
+        "endLine": 213,
+        "endChar": 72
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc4ea4e5_fde26b4e",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-01-16T10:06:19Z",
       "side": 1,
       "message": "Should this be `last_ref_window_decrease_time_`?",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 44
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fed0def_cfa90c75",
+        "filename": "modules/congestion_controller/scream/scream_v2.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-16T13:26:54Z",
+      "side": 1,
+      "message": "oops. embarrassing....",
+      "parentUuid": "cc4ea4e5_fde26b4e",
       "range": {
         "startLine": 68,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1f3437_bbfa8193",
+        "filename": "modules/congestion_controller/scream/scream_v2_parameters.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-16T13:26:54Z",
+      "side": 1,
+      "message": "More testing and evaluation will eventually tell. But I dont think so. Most of the time BWE will reach the max needed and stay there even if codec produce less. A risk is if padding for some reason does not cause BWE to increase as expected. Then we may end up in a situation where padding is sent without doing anything useful.",
+      "parentUuid": "29b6c2e6_ddb97c9b",
+      "range": {
+        "startLine": 52,
+        "startChar": 51,
+        "endLine": 54,
+        "endChar": 74
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aff8a424_361bc375",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-01-16T10:06:19Z",
       "side": 1,
       "message": "nit: perhaps change \u0027timeout\u0027 to \u0027time\u0027? (otherwise, it could be interpreted as allowing padding after a timeout in the congestion controller, perhaps from not receiving feedback for a certain time.)",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 76
+      },
+      "revId": "d8e13f7227b6f162e0d791f3712b3eb55b65ce61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63abba79_a6f185b7",
+        "filename": "modules/congestion_controller/scream/scream_v2_parameters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-01-16T13:26:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff8a424_361bc375",
       "range": {
         "startLine": 114,
         "startChar": 33,
