@@ -266,10 +266,17 @@ bool FakeVoiceMediaSendChannel::SetSenderParameters(
     const AudioSenderParameter& params) {
   set_send_rtcp_parameters(params.rtcp);
   SetExtmapAllowMixed(params.extmap_allow_mixed);
-  return (SetSendCodecs(params.codecs) &&
-          SetSendRtpHeaderExtensions(params.extensions) &&
-          SetMaxSendBandwidth(params.max_bandwidth_bps) &&
-          SetOptions(params.options));
+  bool success = (SetSendCodecs(params.codecs) &&
+                  SetSendRtpHeaderExtensions(params.extensions) &&
+                  SetMaxSendBandwidth(params.max_bandwidth_bps) &&
+                  SetOptions(params.options));
+  if (success) {
+    for (const auto& stream : send_streams()) {
+      NotifyRtpSendParametersChanged(stream.first_ssrc(),
+                                     GetRtpSendParameters(stream.first_ssrc()));
+    }
+  }
+  return success;
 }
 void FakeVoiceMediaSendChannel::SetSend(bool send) {
   set_sending(send);
@@ -386,9 +393,16 @@ bool FakeVideoMediaSendChannel::SetSenderParameters(
     const VideoSenderParameters& params) {
   set_send_rtcp_parameters(params.rtcp);
   SetExtmapAllowMixed(params.extmap_allow_mixed);
-  return (SetSendCodecs(params.codecs) &&
-          SetSendRtpHeaderExtensions(params.extensions) &&
-          SetMaxSendBandwidth(params.max_bandwidth_bps));
+  bool success = (SetSendCodecs(params.codecs) &&
+                  SetSendRtpHeaderExtensions(params.extensions) &&
+                  SetMaxSendBandwidth(params.max_bandwidth_bps));
+  if (success) {
+    for (const auto& stream : send_streams()) {
+      NotifyRtpSendParametersChanged(stream.first_ssrc(),
+                                     GetRtpSendParameters(stream.first_ssrc()));
+    }
+  }
+  return success;
 }
 std::optional<Codec> FakeVideoMediaSendChannel::GetSendCodec() const {
   if (send_codecs_.empty()) {
