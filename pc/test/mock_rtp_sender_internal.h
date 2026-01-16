@@ -61,7 +61,10 @@ class MockRtpSenderInternal : public RtpSenderInternal {
               (webrtc::scoped_refptr<DtlsTransportInterface>),
               (override));
   MOCK_METHOD(RtpParameters, GetParameters, (), (const, override));
-  MOCK_METHOD(RtpParameters, GetParametersInternal, (), (const, override));
+  MOCK_METHOD(RtpParameters,
+              GetParametersInternal,
+              (bool, bool),
+              (const, override));
   MOCK_METHOD(RtpParameters,
               GetParametersInternalWithAllLayers,
               (),

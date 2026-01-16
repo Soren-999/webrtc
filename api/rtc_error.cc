@@ -19,7 +19,7 @@
 namespace {
 
 absl::string_view kRTCErrorTypeNames[] = {
-    "NONE",
+    "OK",
     "UNSUPPORTED_OPERATION",
     "UNSUPPORTED_PARAMETER",
     "INVALID_PARAMETER",

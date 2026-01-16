@@ -755,6 +755,40 @@ struct RTC_EXPORT RtpParameters {
   std::optional<DegradationPreference> degradation_preference;
 
   bool operator==(const RtpParameters& o) const {
+#if RTC_DCHECK_IS_ON
+    if (mid != o.mid) {
+      RTC_LOG(LS_ERROR) << "mid: " << mid << " vs " << o.mid;
+      return false;
+    }
+    if (codecs != o.codecs) {
+      RTC_LOG(LS_ERROR) << "codecs: ";
+      // << codecs << " vs " << o.codecs;
+      return false;
+    }
+    if (header_extensions != o.header_extensions) {
+      RTC_LOG(LS_ERROR) << "header_extensions: ";
+      // << header_extensions << " vs "
+      // << o.header_extensions;
+      return false;
+    }
+    if (encodings != o.encodings) {
+      RTC_LOG(LS_ERROR) << "header_extensions: ";
+      // << encodings << " vs "
+      //                  << o.encodings;
+      return false;
+    }
+    if (rtcp != o.rtcp) {
+      RTC_LOG(LS_ERROR) << "header_extensions: ";
+      // << rtcp << " vs " << o.rtcp;
+      return false;
+    }
+    if (degradation_preference != o.degradation_preference) {
+      RTC_LOG(LS_ERROR) << "degradation_preference: ";
+      //  << degradation_preference
+      //                  << " vs " << o.degradation_preference;
+      return false;
+    }
+#endif
     return mid == o.mid && codecs == o.codecs &&
            header_extensions == o.header_extensions &&
            encodings == o.encodings && rtcp == o.rtcp &&
