@@ -16,6 +16,24 @@
       "message": "I\u0027d like to preserve this DCHECK - verify that SetMediaChannel doesn\u0027t try to change the type of the RtpSender from audio to video or vice versa.",
       "revId": "d56e34442c1aa6cf5aca5691f2097c970244bfeb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922d4c8d_61a47a15",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-16T10:03:45Z",
+      "side": 0,
+      "message": "Done. I removed it because it requires calling the virtual media_type() method, however I moved the implementation of media_type() to this class now, so it\u0027s safe.",
+      "parentUuid": "491894ff_e10f1d20",
+      "revId": "d56e34442c1aa6cf5aca5691f2097c970244bfeb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
