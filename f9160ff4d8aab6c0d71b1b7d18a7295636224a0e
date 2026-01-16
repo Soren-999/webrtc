@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660614dc_ecb4b49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-01-16T11:28:15Z",
+      "side": 1,
+      "message": "I asked jetski for help with this bug. :) The way of going about it is different from your proposal to update the ArrayView API to match std::span(). Totally ok with reverting if you have any concerns with that.",
+      "revId": "f9160ff4d8aab6c0d71b1b7d18a7295636224a0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
