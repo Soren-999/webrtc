@@ -33,6 +33,24 @@
       "message": "I\u0027m ok with such approach.\n\nI have two minor concerns:\nThe invites to have two ways to do the same thing. So would be good to document which one is preferred in new code. ( https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#arrayview )\nUsually such concern includes api compatibility/requirement of conversion when two usages meet, but for ArrayView vs std::span I do not think that is an issue. When two apis meet, these two classes can be implicitly converted into one another with practically zero runtime cost.\n\n2nd concern is just that this way of converting them one by one would require more manual work overall. But if it is not me who does that manual work, I do not really mind.",
       "revId": "f9160ff4d8aab6c0d71b1b7d18a7295636224a0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e33cff_0995ff01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-01-16T14:13:38Z",
+      "side": 1,
+      "message": "Since this change is technically the search+replace we\u0027d eventually need to do in either case, I\u0027m inclined to land it, but will get peah@\u0027s input first.\n\nI\u0027ll make another CL for the style guide update.",
+      "parentUuid": "6f6b741e_631b23f9",
+      "revId": "f9160ff4d8aab6c0d71b1b7d18a7295636224a0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
