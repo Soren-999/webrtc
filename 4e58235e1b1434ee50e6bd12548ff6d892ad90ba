@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e010304_f5533a0a",
+        "filename": "modules/audio_processing/audio_processing_performance_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-16T08:38:25Z",
+      "side": 0,
+      "message": "OK, the error we see comes from this change:\n\n```\nC 15:09:39.121  218.730s Main  Parameterized test suite CallSimulator is defined via TEST_P, but never instantiated. None of the test cases will run. Either no INSTANTIATE_TEST_SUITE_P is provided or the only ones provided expand to nothing.\n```\n\nSince the other configs are added only inside `#ifndef WEBRTC_ANDROID`, the configs are empty and the:\n\n```\nINSTANTIATE_TEST_SUITE_P(\n    AudioProcessingPerformanceTest,\n    CallSimulator,\n    ::testing::ValuesIn(SimulationConfig::GenerateSimulationConfigs()));\n```\n\nat line 566 expands to nothing. It looks like you need to move all the configs and the INSTANTIATE_TEST_SUITE_P inside a `#ifndef WEBRTC_ANDROID` block.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "4e58235e1b1434ee50e6bd12548ff6d892ad90ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
