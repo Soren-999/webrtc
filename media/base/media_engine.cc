@@ -33,6 +33,7 @@
 #include "media/base/rid_description.h"
 #include "media/base/stream_params.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 namespace {
@@ -56,6 +57,7 @@ RtpParameters CreateRtpParametersWithOneEncoding() {
 }
 
 RtpParameters CreateRtpParametersWithEncodings(StreamParams sp) {
+  RTC_LOG(LS_ERROR) << "**** " << __func__;
   std::vector<uint32_t> primary_ssrcs;
   sp.GetPrimarySsrcs(&primary_ssrcs);
   size_t encoding_count = primary_ssrcs.size();

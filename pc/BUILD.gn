@@ -2011,6 +2011,7 @@ rtc_library("rtp_sender") {
     "../rtc_base:event_tracer",
     "../rtc_base:logging",
     "../rtc_base:macromagic",
+    "../rtc_base:refcount",
     "../rtc_base:rtc_event",
     "../rtc_base:threading",
     "../rtc_base/synchronization:mutex",

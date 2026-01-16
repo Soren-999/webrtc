@@ -193,10 +193,12 @@ std::vector<SdpVideoFormat> GetDefaultSupportedFormats(
 RTCErrorOr<Codec> AssignPayloadType(const SdpVideoFormat& format,
                                     PayloadTypePicker& pt_mapper,
                                     const FieldTrialsView& trials) {
+  RTC_LOG(LS_ERROR) << "********** " << __func__;
   Codec codec = CreateVideoCodec(format);
   RTCErrorOr<PayloadType> result =
       pt_mapper.SuggestMapping(codec, /* excluder= */ nullptr);
   if (!result.ok()) {
+    RTC_LOG(LS_ERROR) << "********** " << __func__;
     return result.MoveError();
   }
   codec.id = result.value();
@@ -795,6 +797,7 @@ RTCError ResolveSendCodecs(
                                                *requested_codec);
           });
       if (matched_codec == negotiated_codecs.end()) {
+        RTC_LOG(LS_ERROR) << "************* codec not found";
         return RTCError(RTCErrorType::INVALID_MODIFICATION,
                         "Attempted to use an unsupported codec for layer " +
                             std::to_string(i));
@@ -1082,6 +1085,7 @@ std::vector<VideoCodecSettings> WebRtcVideoSendChannel::SelectSendVideoCodecs(
 bool WebRtcVideoSendChannel::GetChangedSenderParameters(
     const VideoSenderParameters& params,
     ChangedSenderParameters* changed_params) const {
+  RTC_LOG(LS_ERROR) << "*******  " << __func__;
   if (!ValidateCodecFormats(params.codecs) ||
       !ValidateRtpExtensions(params.extensions, send_rtp_extensions_)) {
     return false;
@@ -1391,6 +1395,7 @@ bool WebRtcVideoSendChannel::ApplyChangedParams(
 RtpParameters WebRtcVideoSendChannel::GetRtpSendParameters(
     uint32_t ssrc) const {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_LOG(LS_ERROR) << "**** GetRtpSendParameters";
   auto it = send_streams_.find(ssrc);
   if (it == send_streams_.end()) {
     RTC_LOG(LS_WARNING) << "Attempting to get RTP send parameters for stream "
@@ -1409,6 +1414,7 @@ RtpParameters WebRtcVideoSendChannel::GetRtpSendParameters(
       rtp_params.codecs.insert(rtp_params.codecs.begin(),
                                codec.ToCodecParameters());
     } else {
+      RTC_LOG(LS_ERROR) << "**** something: " << codec.name;
       rtp_params.codecs.push_back(codec.ToCodecParameters());
     }
   }
@@ -1447,6 +1453,7 @@ RTCError WebRtcVideoSendChannel::SetRtpSendParameters(
     SetParametersCallback callback) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   TRACE_EVENT0("webrtc", "WebRtcVideoSendChannel::SetRtpSendParameters");
+  RTC_LOG(LS_ERROR) << "**** INSIDE SetRtpSendParameters";
   auto it = send_streams_.find(ssrc);
   if (it == send_streams_.end()) {
     RTC_LOG(LS_ERROR) << "Attempting to set RTP send parameters for stream "
@@ -1649,6 +1656,7 @@ bool WebRtcVideoSendChannel::AddSendStream(const StreamParams& sp) {
 bool WebRtcVideoSendChannel::RemoveSendStream(uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   RTC_LOG(LS_INFO) << "RemoveSendStream: " << ssrc;
+  RTC_LOG(LS_ERROR) << "*******  " << __func__;
 
   WebRtcVideoSendStream* removed_stream;
   auto it = send_streams_.find(ssrc);
@@ -2038,6 +2046,7 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::SetCodec(
     const VideoCodecSettings& codec_settings,
     const std::vector<VideoCodecSettings>& codec_settings_list) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_LOG(LS_ERROR) << "***** " << __func__;
   FallbackToDefaultScalabilityModeIfNotSupported(
       codec_settings.codec, parameters_.config, rtp_parameters_.encodings);
 
@@ -2172,6 +2181,7 @@ RTCError WebRtcVideoSendChannel::WebRtcVideoSendStream::SetRtpParameters(
     const RtpParameters& new_parameters,
     SetParametersCallback callback) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  RTC_LOG(LS_ERROR) << "***** " << __func__;
   // This is checked higher in the stack (RtpSender), so this is only checking
   // for users accessing the private APIs or tests, not specification
   // conformance.
@@ -2234,7 +2244,6 @@ RTCError WebRtcVideoSendChannel::WebRtcVideoSendStream::SetRtpParameters(
 
   rtp_parameters_ = new_parameters;
   // Codecs are currently handled at the WebRtcVideoSendChannel level.
-  rtp_parameters_.codecs.clear();
   if (reconfigure_encoder || new_send_state) {
     // Callback responsibility is delegated to ReconfigureEncoder()
     ReconfigureEncoder(std::move(callback));
@@ -2597,6 +2606,7 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::GetPerLayerVideoSenderInfos(
         info.codec_name = stream_config->payload_name;
         info.codec_payload_type = stream_config->payload_type;
       } else {
+        RTC_LOG(LS_ERROR) << "********* bleh";
         info.codec_name = "";
         info.codec_payload_type = std::nullopt;
       }
@@ -2973,7 +2983,7 @@ bool WebRtcVideoReceiveChannel::SetReceiverParameters(
     const VideoReceiverParameters& params) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
   TRACE_EVENT0("webrtc", "WebRtcVideoReceiveChannel::SetReceiverParameters");
-  RTC_LOG(LS_INFO) << "SetReceiverParameters: " << params.ToString();
+  // RTC_LOG(LS_INFO) << "SetReceiverParameters: " << params.ToString();
   ChangedReceiverParameters changed_params;
   if (!GetChangedReceiverParameters(params, &changed_params)) {
     return false;
