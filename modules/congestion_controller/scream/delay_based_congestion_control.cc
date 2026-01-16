@@ -88,10 +88,12 @@ void DelayBasedCongestionControl::UpdateQueueDelayAverage(
         params_.queue_delay_avg_g.Get() * current_qdelay +
         (1.0 - params_.queue_delay_avg_g.Get()) * queue_delay_avg_;
   }
-  queue_delay_dev_norm_ =
-      params_.queue_delay_dev_avg_g.Get() *
-          (current_qdelay - queue_delay_avg_) / params_.virtual_rtt.Get() +
-      (1.0 - params_.queue_delay_dev_avg_g.Get()) * queue_delay_dev_norm_;
+  queue_delay_dev_norm_ = std::min(
+      0.2,
+      std::max(0.0, params_.queue_delay_dev_avg_g.Get() *
+                        (current_qdelay - params_.virtual_rtt.Get() / 2) /
+                        params_.virtual_rtt.Get()) +
+          (1.0 - params_.queue_delay_dev_avg_g.Get()) * queue_delay_dev_norm_);
   RTC_DCHECK(queue_delay_dev_norm_ >= 0.0);
 }
 
