@@ -85,7 +85,9 @@ class RtpSenderInternal : public RtpSenderInterface {
 
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
-  virtual RtpParameters GetParametersInternal() const = 0;
+  virtual RtpParameters GetParametersInternal(
+      bool may_use_cache = true,
+      bool with_all_layers = false) const = 0;
   virtual void SetParametersInternal(const RtpParameters& parameters,
                                      SetParametersCallback,
                                      bool blocking) = 0;
@@ -147,7 +149,9 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
-  RtpParameters GetParametersInternal() const override;
+  RtpParameters GetParametersInternal(
+      bool may_use_cache = true,
+      bool with_all_layers = false) const override;
   void SetParametersInternal(const RtpParameters& parameters,
                              SetParametersCallback callback = nullptr,
                              bool blocking = true) override;
@@ -279,6 +283,8 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   std::vector<std::string> stream_ids_;
   RtpParameters init_parameters_;
+  mutable std::optional<RtpParameters> cached_parameters_
+      RTC_GUARDED_BY(signaling_thread_);
   std::vector<Codec> send_codecs_;
 
   // TODO(tommi): Several member variables in this class (ssrc_, stopped_, etc)
