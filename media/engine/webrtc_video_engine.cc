@@ -1662,12 +1662,12 @@ bool WebRtcVideoSendChannel::RemoveSendStream(uint32_t ssrc) {
   removed_stream = it->second;
   send_streams_.erase(it);
 
+  delete removed_stream;
+
   // Switch receiver report SSRCs, in case the one in use is no longer valid.
   if (ssrc_list_changed_callback_) {
     ssrc_list_changed_callback_(send_ssrcs_);
   }
-
-  delete removed_stream;
 
   return true;
 }
@@ -3005,6 +3005,7 @@ bool WebRtcVideoReceiveChannel::SetReceiverParameters(
 
 void WebRtcVideoReceiveChannel::SetReceiverReportSsrc(uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
+  ssrc = call_->SsrcForVideoRtcp();
   if (ssrc == rtcp_receiver_report_ssrc_)
     return;
 

@@ -2534,10 +2534,8 @@ void WebRtcVoiceReceiveChannel::ChooseReceiverReportSsrc(
   if (choices.empty()) {
     return;
   }
-  if (choices.find(receiver_reports_ssrc_) != choices.end()) {
-    return;
-  }
-  uint32_t ssrc = *(choices.begin());
+  uint32_t ssrc = call_->SsrcForAudioRtcp();
+
   receiver_reports_ssrc_ = ssrc;
   for (auto& kv : recv_streams_) {
     call_->OnLocalSsrcUpdated(kv.second->stream(), ssrc);

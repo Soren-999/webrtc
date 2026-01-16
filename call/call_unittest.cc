@@ -20,6 +20,7 @@
 #include "absl/strings/string_view.h"
 #include "api/adaptation/resource.h"
 #include "api/audio_codecs/audio_decoder_factory.h"
+#include "api/audio_codecs/builtin_audio_encoder_factory.h"
 #include "api/environment/environment.h"
 #include "api/make_ref_counted.h"
 #include "api/media_types.h"
@@ -48,6 +49,7 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "test/create_test_environment.h"
+#include "test/encoder_settings.h"
 #include "test/fake_encoder.h"
 #include "test/fake_videorenderer.h"
 #include "test/gmock.h"
@@ -72,7 +74,8 @@ using ::testing::NiceMock;
 using ::testing::StrictMock;
 
 struct CallHelper {
-  explicit CallHelper(bool use_null_audio_processing) {
+  explicit CallHelper(bool use_null_audio_processing)
+      : env_(CreateTestEnvironment()) {
     AudioState::Config audio_state_config;
     audio_state_config.audio_mixer = make_ref_counted<MockAudioMixer>();
     audio_state_config.audio_processing =
@@ -87,12 +90,14 @@ struct CallHelper {
   }
 
   Call* operator->() { return call_.get(); }
+  const Environment& env() const { return env_; }
 
   MockRtcEventLog& log() { return log_; }
 
  private:
   RunLoop loop_;
   MockRtcEventLog log_;
+  const Environment env_;
   std::unique_ptr<Call> call_;
 };
 
@@ -112,6 +117,71 @@ TEST(CallTest, ConstructDestruct) {
   for (bool use_null_audio_processing : {false, true}) {
     CallHelper call(use_null_audio_processing);
   }
+}
+
+TEST(CallTest, CallSsrcSelection) {
+  CallHelper call(false);
+  MockTransport transport;
+  VideoSendStream::Config video_config(&transport);
+  video_config.rtp.ssrcs.push_back(100);
+  video_config.rtp.payload_type = 120;
+  video_config.rtp.payload_name = "VP8";
+  auto encoder_factory = std::make_unique<test::FunctionVideoEncoderFactory>(
+      [env = call.env()](const Environment&, const SdpVideoFormat&) {
+        return std::make_unique<test::FakeEncoder>(env);
+      });
+  video_config.encoder_settings.encoder_factory = encoder_factory.get();
+  auto bitrate_allocator_factory = CreateBuiltinVideoBitrateAllocatorFactory();
+  video_config.encoder_settings.bitrate_allocator_factory =
+      bitrate_allocator_factory.get();
+
+  VideoEncoderConfig encoder_config;
+  encoder_config.video_stream_factory =
+      make_ref_counted<test::DefaultVideoStreamFactory>();
+
+  // Case: No video SSRC exists.
+  EXPECT_EQ(call->SsrcForVideoRtcp(), 1u);
+
+  VideoSendStream* video_send_stream =
+      call->CreateVideoSendStream(video_config.Copy(), encoder_config.Copy());
+  EXPECT_EQ(call->SsrcForVideoRtcp(), 100u);
+
+  video_config.rtp.ssrcs[0] = 200;
+  VideoSendStream* video_send_stream2 =
+      call->CreateVideoSendStream(video_config.Copy(), encoder_config.Copy());
+  EXPECT_EQ(call->SsrcForVideoRtcp(), 100u);
+
+  // Case: A video SSRC exists and then is removed.
+  call->DestroyVideoSendStream(video_send_stream);
+  EXPECT_EQ(call->SsrcForVideoRtcp(), 200u);
+
+  call->DestroyVideoSendStream(video_send_stream2);
+  EXPECT_EQ(call->SsrcForVideoRtcp(), 1u);
+
+  AudioSendStream::Config audio_config(&transport);
+  audio_config.rtp.ssrc = 300;
+  audio_config.encoder_factory = CreateBuiltinAudioEncoderFactory();
+  audio_config.send_codec_spec =
+      AudioSendStream::Config::SendCodecSpec(111, {"opus", 48000, 2});
+
+  // Case: No audio SSRC exists.
+  EXPECT_EQ(call->SsrcForAudioRtcp(), 0xFA17FA17u);
+
+  AudioSendStream* audio_send_stream =
+      call->CreateAudioSendStream(audio_config);
+  EXPECT_EQ(call->SsrcForAudioRtcp(), 300u);
+
+  audio_config.rtp.ssrc = 400;
+  AudioSendStream* audio_send_stream2 =
+      call->CreateAudioSendStream(audio_config);
+  EXPECT_EQ(call->SsrcForAudioRtcp(), 300u);
+
+  // Case: An audio SSRC exists and then is removed.
+  call->DestroyAudioSendStream(audio_send_stream);
+  EXPECT_EQ(call->SsrcForAudioRtcp(), 400u);
+
+  call->DestroyAudioSendStream(audio_send_stream2);
+  EXPECT_EQ(call->SsrcForAudioRtcp(), 0xFA17FA17u);
 }
 
 TEST(CallTest, CreateDestroy_AudioSendStream) {

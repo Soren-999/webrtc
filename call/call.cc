@@ -280,6 +280,8 @@ class Call final : public webrtc::Call,
 
   void OnUpdateSyncGroup(webrtc::AudioReceiveStreamInterface& stream,
                          absl::string_view sync_group) override;
+  uint32_t SsrcForAudioRtcp() override;
+  uint32_t SsrcForVideoRtcp() override;
 
   void OnSentPacket(const SentPacketInfo& sent_packet) override;
 
@@ -419,6 +421,9 @@ class Call final : public webrtc::Call,
       RTC_GUARDED_BY(worker_thread_);
   std::set<VideoSendStreamImpl*> video_send_streams_
       RTC_GUARDED_BY(worker_thread_);
+  std::optional<uint32_t> ssrc_for_audio_rtcp_ RTC_GUARDED_BY(worker_thread_);
+  std::optional<uint32_t> ssrc_for_video_rtcp_ RTC_GUARDED_BY(worker_thread_);
+
   // True if `video_send_streams_` is empty, false if not. The atomic variable
   // is used to decide UMA send statistics behavior and enables avoiding a
   // PostTask().
@@ -956,7 +961,7 @@ void Call::DestroyVideoSendStream(webrtc::VideoSendStream* send_stream) {
 
   auto it = video_send_ssrcs_.begin();
   while (it != video_send_ssrcs_.end()) {
-    if (it->second == static_cast<VideoSendStreamImpl*>(send_stream)) {
+    if (it->second == send_stream) {
       send_stream_impl = it->second;
       video_send_ssrcs_.erase(it++);
     } else {
@@ -1245,6 +1250,30 @@ void Call::OnUpdateSyncGroup(webrtc::AudioReceiveStreamInterface& stream,
       static_cast<webrtc::AudioReceiveStreamImpl&>(stream);
   receive_stream.SetSyncGroup(sync_group);
   ConfigureSync(sync_group);
+}
+
+uint32_t Call::SsrcForAudioRtcp() {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  if (audio_send_ssrcs_.empty()) {
+    return 0xFA17FA17u;  // Fallback SSRC for audio RTCP
+  }
+  if (!ssrc_for_audio_rtcp_ ||
+      !audio_send_ssrcs_.contains(*ssrc_for_audio_rtcp_)) {
+    ssrc_for_audio_rtcp_ = audio_send_ssrcs_.begin()->first;
+  }
+  return *ssrc_for_audio_rtcp_;
+}
+
+uint32_t Call::SsrcForVideoRtcp() {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  if (video_send_ssrcs_.empty()) {
+    return 1u;
+  }
+  if (!ssrc_for_video_rtcp_ ||
+      !video_send_ssrcs_.contains(*ssrc_for_video_rtcp_)) {
+    ssrc_for_video_rtcp_ = video_send_ssrcs_.begin()->first;
+  }
+  return *ssrc_for_video_rtcp_;
 }
 
 void Call::OnSentPacket(const SentPacketInfo& sent_packet) {
