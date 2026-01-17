@@ -99,6 +99,8 @@ RTCError CheckInputConsistency(const std::vector<Codec>& codecs) {
       }
       case Codec::ResiliencyType::kNone:
         break;  // nothing to see here
+      case Codec::ResiliencyType::kUlpfec:
+      case Codec::ResiliencyType::kFlexfec:
       default:
         break;  // don't know what to check yet
     }

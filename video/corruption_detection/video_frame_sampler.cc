@@ -133,6 +133,12 @@ std::unique_ptr<VideoFrameSampler> VideoFrameSampler::Create(
       return std::make_unique<I420FrameSampler>(
           scoped_refptr<const I420BufferInterface>(
               frame.video_frame_buffer()->GetI420()));
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
     default:
       // Conversion and copy to I420 from some other format.
       return std::make_unique<I420FrameSampler>(

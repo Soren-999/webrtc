@@ -804,6 +804,7 @@ std::string GetDefaultMidForPlanB(MediaType media_type) {
       return CN_DATA;
     case MediaType::UNSUPPORTED:
       return "not supported";
+    case MediaType::ANY:
     default:
       // Fall through to RTC_CHECK_NOTREACHED
       break;
@@ -3066,6 +3067,7 @@ void SdpOfferAnswerHandler::AddIceCandidate(
             callback(RTCError(RTCErrorType::UNSUPPORTED_OPERATION,
                               "Error processing ICE candidate"));
             break;
+          case AddIceCandidateResult::kAddIceCandidateMax:
           default:
             RTC_DCHECK_NOTREACHED();
         }

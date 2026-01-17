@@ -205,6 +205,8 @@ uint32_t GetDefaultTargetBitrate(const VideoCodecType codec,
     case kVideoCodecAV1:
       codec_index = 2;
       break;
+    case kVideoCodecGeneric:
+    case kVideoCodecH265:
     default:
       RTC_LOG(LS_ERROR) << "Unknown codec: " << codec;
   }
@@ -477,6 +479,7 @@ class TestVideoEncoderFactoryWrapper final {
         // TODO(bugs.webrtc.org/13485)
         video_codec.qpMax = kDefaultVideoMaxQpH26x;
         break;
+      case kVideoCodecGeneric:
       default:
         RTC_CHECK_NOTREACHED();
         break;

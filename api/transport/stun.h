@@ -434,6 +434,7 @@ class StunAddressAttribute : public StunAttribute {
         SetLength(SIZE_IP6);
         break;
       }
+      case STUN_ADDRESS_UNDEF:
       default: {
         SetLength(SIZE_UNDEF);
         break;

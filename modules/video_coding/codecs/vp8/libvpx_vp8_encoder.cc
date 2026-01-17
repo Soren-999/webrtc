@@ -244,6 +244,12 @@ void SetRawImagePlanes(vpx_image_t* raw_image, VideoFrameBuffer* buffer) {
       raw_image->stride[VPX_PLANE_V] = nv12_buffer->StrideUV();
       break;
     }
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
     default:
       RTC_DCHECK_NOTREACHED();
   }
@@ -666,6 +672,8 @@ int LibvpxVp8Encoder::InitEncode(const VideoCodec* inst,
     case VideoCodecComplexity::kComplexityMax:
       cpu_speed_[0] = -3;
       break;
+    case VideoCodecComplexity::kComplexityLow:
+    case VideoCodecComplexity::kComplexityNormal:
     default:
       cpu_speed_[0] = -6;
       break;
@@ -1281,6 +1289,9 @@ int LibvpxVp8Encoder::GetEncodedPartitions(const VideoFrame& input_image,
                                   .u = pkt->data.psnr.psnr[2],
                                   .v = pkt->data.psnr.psnr[3]}));
           break;
+        case VPX_CODEC_STATS_PKT:
+        case VPX_CODEC_FPMB_STATS_PKT:
+        case VPX_CODEC_CUSTOM_PKT:
         default:
           break;
       }
@@ -1510,6 +1521,12 @@ std::vector<scoped_refptr<VideoFrameBuffer>> LibvpxVp8Encoder::PrepareBuffers(
     case VideoFrameBuffer::Type::kNV12:
       MaybeUpdatePixelFormat(VPX_IMG_FMT_NV12);
       break;
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
     default:
       RTC_DCHECK_NOTREACHED();
   }

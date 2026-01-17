@@ -144,6 +144,7 @@ bool ConnectionRoleToString(const ConnectionRole& role, std::string* role_str) {
     case CONNECTIONROLE_HOLDCONN:
       *role_str = CONNECTIONROLE_HOLDCONN_STR;
       break;
+    case CONNECTIONROLE_NONE:
     default:
       return false;
   }

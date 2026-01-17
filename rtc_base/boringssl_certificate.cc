@@ -104,6 +104,7 @@ bool AddSHA256SignatureAlgorithm(CBB* cbb, KeyType key_type) {
         return false;
       }
       break;
+    case KT_LAST:
     default:
       RTC_DCHECK_NOTREACHED();
       return false;

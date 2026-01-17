@@ -583,6 +583,23 @@ void H265BitstreamParser::ParseSlice(ArrayView<const uint8_t> slice) {
     case H265::NaluType::kAp:
     case H265::NaluType::kFu:
       break;
+    case H265::NaluType::kTrailN:
+    case H265::NaluType::kTrailR:
+    case H265::NaluType::kTsaN:
+    case H265::NaluType::kTsaR:
+    case H265::NaluType::kStsaN:
+    case H265::NaluType::kStsaR:
+    case H265::NaluType::kRadlN:
+    case H265::NaluType::kRadlR:
+    case H265::NaluType::kBlaWLp:
+    case H265::NaluType::kBlaWRadl:
+    case H265::NaluType::kBlaNLp:
+    case H265::NaluType::kIdrWRadl:
+    case H265::NaluType::kIdrNLp:
+    case H265::NaluType::kCra:
+    case H265::NaluType::kRsvIrapVcl23:
+    case H265::NaluType::kRsvVcl31:
+    case H265::NaluType::kPaci:
     default:
       Result res = ParseNonParameterSetNalu(slice, nalu_type);
       if (res != kOk) {

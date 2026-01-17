@@ -805,6 +805,26 @@ void RTPSender::UpdateHeaderSizes() {
             non_volatile_extensions.push_back(extension);
           }
           break;
+        case RTPExtensionType::kRtpExtensionNone:
+        case RTPExtensionType::kRtpExtensionTransmissionTimeOffset:
+        case RTPExtensionType::kRtpExtensionAudioLevel:
+        case RTPExtensionType::kRtpExtensionCsrcAudioLevel:
+        case RTPExtensionType::kRtpExtensionInbandComfortNoise:
+        case RTPExtensionType::kRtpExtensionAbsoluteSendTime:
+        case RTPExtensionType::kRtpExtensionAbsoluteCaptureTime:
+        case RTPExtensionType::kRtpExtensionVideoRotation:
+        case RTPExtensionType::kRtpExtensionTransportSequenceNumber:
+        case RTPExtensionType::kRtpExtensionTransportSequenceNumber02:
+        case RTPExtensionType::kRtpExtensionPlayoutDelay:
+        case RTPExtensionType::kRtpExtensionVideoContentType:
+        case RTPExtensionType::kRtpExtensionVideoLayersAllocation:
+        case RTPExtensionType::kRtpExtensionVideoTiming:
+        case RTPExtensionType::kRtpExtensionGenericFrameDescriptor:
+        case RTPExtensionType::kRtpExtensionDependencyDescriptor:
+        case RTPExtensionType::kRtpExtensionColorSpace:
+        case RTPExtensionType::kRtpExtensionVideoFrameTrackingId:
+        case RTPExtensionType::kRtpExtensionCorruptionDetection:
+        case RTPExtensionType::kRtpExtensionNumberOfExtensions:
         default:
           non_volatile_extensions.push_back(extension);
       }

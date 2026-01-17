@@ -291,6 +291,8 @@ std::string GetProtocolAsString(IceCandidatePairProtocol protocol) {
       return kProtocolSsltcp;
     case IceCandidatePairProtocol::kTls:
       return kProtocolTls;
+    case IceCandidatePairProtocol::kUnknown:
+    case IceCandidatePairProtocol::kNumValues:
     default:
       return kUnknownEnumValue;
   }
@@ -302,6 +304,8 @@ std::string GetAddressFamilyAsString(IceCandidatePairAddressFamily family) {
       return kAddressFamilyIpv4;
     case IceCandidatePairAddressFamily::kIpv6:
       return kAddressFamilyIpv6;
+    case IceCandidatePairAddressFamily::kUnknown:
+    case IceCandidatePairAddressFamily::kNumValues:
     default:
       return kUnknownEnumValue;
   }
@@ -319,6 +323,8 @@ std::string GetNetworkTypeAsString(IceCandidateNetworkType type) {
       return kNetworkTypeVpn;
     case IceCandidateNetworkType::kCellular:
       return kNetworkTypeCellular;
+    case IceCandidateNetworkType::kUnknown:
+    case IceCandidateNetworkType::kNumValues:
     default:
       return kUnknownEnumValue;
   }
