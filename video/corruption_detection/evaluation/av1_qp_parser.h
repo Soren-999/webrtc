@@ -15,9 +15,14 @@
 #include <optional>
 
 #include "api/array_view.h"
+
+// Suppress -Wswitch-enum for third-party libgav1 headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
 #include "third_party/libgav1/src/src/buffer_pool.h"
 #include "third_party/libgav1/src/src/decoder_state.h"
 #include "third_party/libgav1/src/src/obu_parser.h"
+#pragma GCC diagnostic pop
 
 namespace webrtc {
 

@@ -3294,6 +3294,9 @@ class RTCStatsCollectorTestWithParamKind
         return "A";
       case MediaType::VIDEO:
         return "V";
+      case MediaType::DATA:
+      case MediaType::UNSUPPORTED:
+      case MediaType::ANY:
       default:
         RTC_DCHECK_NOTREACHED();
         return "?";
@@ -3306,6 +3309,9 @@ class RTCStatsCollectorTestWithParamKind
         return "audio";
       case MediaType::VIDEO:
         return "video";
+      case MediaType::DATA:
+      case MediaType::UNSUPPORTED:
+      case MediaType::ANY:
       default:
         RTC_DCHECK_NOTREACHED();
         return "";
@@ -3355,6 +3361,8 @@ class RTCStatsCollectorTestWithParamKind
         return;
       }
       case MediaType::DATA:
+      case MediaType::UNSUPPORTED:
+      case MediaType::ANY:
       default:
         RTC_DCHECK_NOTREACHED();
     }

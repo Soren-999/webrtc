@@ -998,6 +998,11 @@ struct EndpointConfig {
       case SSL_PROTOCOL_DTLS_13:
         sink.Append("1.3");
         break;
+      case SSL_PROTOCOL_NOT_GIVEN:
+      // SSL_PROTOCOL_TLS_11 == SSL_PROTOCOL_DTLS_10, handled above.
+      // SSL_PROTOCOL_TLS_12 == SSL_PROTOCOL_DTLS_12, handled above.
+      // SSL_PROTOCOL_TLS_13 == SSL_PROTOCOL_DTLS_13, handled above.
+      case SSL_PROTOCOL_TLS_10:
       default:
         sink.Append("<unknown>");
         break;

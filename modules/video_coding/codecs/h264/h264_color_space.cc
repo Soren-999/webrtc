@@ -58,6 +58,9 @@ ColorSpace ExtractH264ColorSpace(AVCodecContext* codec) {
     case AVCOL_PRI_RESERVED0:
     case AVCOL_PRI_UNSPECIFIED:
     case AVCOL_PRI_RESERVED:
+    case AVCOL_PRI_NB:
+    case AVCOL_PRI_EXT_BASE:
+    case AVCOL_PRI_EXT_NB:
     default:
       break;
   }
@@ -115,6 +118,9 @@ ColorSpace ExtractH264ColorSpace(AVCodecContext* codec) {
     case AVCOL_TRC_RESERVED0:
     case AVCOL_TRC_UNSPECIFIED:
     case AVCOL_TRC_RESERVED:
+    case AVCOL_TRC_NB:
+    case AVCOL_TRC_EXT_BASE:
+    case AVCOL_TRC_EXT_NB:
     default:
       break;
   }

@@ -9648,6 +9648,7 @@ class VideoStreamEncoderWithRealEncoderTest
       case kVideoCodecH265:
         // TODO(bugs.webrtc.org/13485): Use a fake encoder
         break;
+      case kVideoCodecGeneric:
       default:
         RTC_DCHECK_NOTREACHED();
     }

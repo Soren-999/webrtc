@@ -133,6 +133,7 @@ void ProcessMessages(StreamReader* stream, SessionData* session) {
         session->remote_description_callback_(std::move(sdp));
         break;
       }
+      case SignalingMessage::ContentCase::CONTENT_NOT_SET:
       default:
         RTC_DCHECK_NOTREACHED();
     }

@@ -62,6 +62,9 @@ static void CodecSettings(VideoCodecType codec_type, VideoCodec* settings) {
       // TODO(brandtr): Set `qpMax` here, when the OpenH264 wrapper supports it.
       *(settings->H264()) = VideoEncoder::GetDefaultH264Settings();
       return;
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
+    case kVideoCodecH265:
     default:
       return;
   }

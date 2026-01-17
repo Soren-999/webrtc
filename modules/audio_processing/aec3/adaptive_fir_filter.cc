@@ -561,19 +561,22 @@ void AdaptiveFirFilter::Filter(const RenderBuffer& render_buffer,
                                FftData* S) const {
   RTC_DCHECK(S);
   switch (optimization_) {
-#if defined(WEBRTC_ARCH_X86_FAMILY)
     case Aec3Optimization::kSse2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::ApplyFilter_Sse2(render_buffer, current_size_partitions_, H_, S);
       break;
+#endif
     case Aec3Optimization::kAvx2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::ApplyFilter_Avx2(render_buffer, current_size_partitions_, H_, S);
       break;
 #endif
-#if defined(WEBRTC_HAS_NEON)
     case Aec3Optimization::kNeon:
+#if defined(WEBRTC_HAS_NEON)
       aec3::ApplyFilter_Neon(render_buffer, current_size_partitions_, H_, S);
       break;
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::ApplyFilter(render_buffer, current_size_partitions_, H_, S);
   }
@@ -605,19 +608,22 @@ void AdaptiveFirFilter::ComputeFrequencyResponse(
   H2->resize(current_size_partitions_);
 
   switch (optimization_) {
-#if defined(WEBRTC_ARCH_X86_FAMILY)
     case Aec3Optimization::kSse2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::ComputeFrequencyResponse_Sse2(current_size_partitions_, H_, H2);
       break;
+#endif
     case Aec3Optimization::kAvx2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::ComputeFrequencyResponse_Avx2(current_size_partitions_, H_, H2);
       break;
 #endif
-#if defined(WEBRTC_HAS_NEON)
     case Aec3Optimization::kNeon:
+#if defined(WEBRTC_HAS_NEON)
       aec3::ComputeFrequencyResponse_Neon(current_size_partitions_, H_, H2);
       break;
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::ComputeFrequencyResponse(current_size_partitions_, H_, H2);
   }
@@ -630,22 +636,25 @@ void AdaptiveFirFilter::AdaptAndUpdateSize(const RenderBuffer& render_buffer,
 
   // Adapt the filter.
   switch (optimization_) {
-#if defined(WEBRTC_ARCH_X86_FAMILY)
     case Aec3Optimization::kSse2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::AdaptPartitions_Sse2(render_buffer, G, current_size_partitions_,
                                  &H_);
       break;
+#endif
     case Aec3Optimization::kAvx2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::AdaptPartitions_Avx2(render_buffer, G, current_size_partitions_,
                                  &H_);
       break;
 #endif
-#if defined(WEBRTC_HAS_NEON)
     case Aec3Optimization::kNeon:
+#if defined(WEBRTC_HAS_NEON)
       aec3::AdaptPartitions_Neon(render_buffer, G, current_size_partitions_,
                                  &H_);
       break;
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::AdaptPartitions(render_buffer, G, current_size_partitions_, &H_);
   }

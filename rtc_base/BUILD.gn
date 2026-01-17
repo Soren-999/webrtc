@@ -470,6 +470,9 @@ rtc_library("logging") {
       "../../webrtc_overrides/rtc_base/logging.h",
     ]
 
+    # Suppress -Wswitch-enum for Chromium's override file.
+    cflags = [ "-Wno-switch-enum" ]
+
     # This macro needs to be both present in all WebRTC targets (see its
     # definition in //BUILD.gn but also propagated to all the targets
     # depending on the Chromium component defined in

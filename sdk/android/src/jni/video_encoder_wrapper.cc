@@ -87,6 +87,10 @@ int32_t VideoEncoderWrapper::InitEncodeInternal(JNIEnv* jni) {
       gof_.SetGofInfoVP9(TemporalStructureMode::kTemporalStructureMode1);
       gof_idx_ = 0;
       break;
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
+    case kVideoCodecH264:
+    case kVideoCodecH265:
     default:
       automatic_resize_on = true;
   }
@@ -258,6 +262,8 @@ VideoEncoderWrapper::GetScalingSettingsInternal(JNIEnv* jni) const {
       return ScalingSettings(low.value_or(kLowH264QpThreshold),
                              high.value_or(kHighH264QpThreshold));
     }
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
     default:
       return ScalingSettings::kOff;
   }
@@ -386,6 +392,11 @@ int VideoEncoderWrapper::ParseQp(ArrayView<const uint8_t> buffer) {
       success = (qp >= 0);
       break;
 #endif
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
+#ifndef RTC_ENABLE_H265
+    case kVideoCodecH265:
+#endif
     default:  // Default is to not provide QP.
       success = false;
       break;
@@ -442,6 +453,10 @@ CodecSpecificInfo VideoEncoderWrapper::ParseCodecSpecificInfo(
         info.codecSpecific.VP9.gof.CopyGofInfoVP9(gof_);
       }
       break;
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
+    case kVideoCodecH264:
+    case kVideoCodecH265:
     default:
       break;
   }

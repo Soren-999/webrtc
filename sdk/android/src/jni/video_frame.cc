@@ -275,6 +275,13 @@ scoped_refptr<VideoFrameBuffer> JavaToNativeFrameBuffer(
     }
     case VideoFrameBuffer::Type::kNative:
       return AndroidVideoBuffer::Create(jni, j_video_frame_buffer);
+    case VideoFrameBuffer::Type::kI420A:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
+    case VideoFrameBuffer::Type::kNV12:
     default:
       RTC_CHECK_NOTREACHED();
   }

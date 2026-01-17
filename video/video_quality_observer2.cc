@@ -249,6 +249,10 @@ void VideoQualityObserver::OnDecodedFrame(uint32_t rtp_frame_timestamp,
     case kVideoCodecVP9:
       qp_blocky_threshold = kBlockyQpThresholdVp9;
       break;
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
+    case kVideoCodecH264:
+    case kVideoCodecH265:
     default:
       qp_blocky_threshold = std::nullopt;
   }

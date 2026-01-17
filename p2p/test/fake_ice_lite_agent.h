@@ -117,6 +117,16 @@ class FakeIceLiteAgent : public ActiveIceControllerInterface {
           return true;
         }
         break;
+      case IceSwitchReason::UNKNOWN:
+      case IceSwitchReason::REMOTE_CANDIDATE_GENERATION_CHANGE:
+      case IceSwitchReason::NETWORK_PREFERENCE_CHANGE:
+      case IceSwitchReason::NEW_CONNECTION_FROM_LOCAL_CANDIDATE:
+      case IceSwitchReason::NEW_CONNECTION_FROM_REMOTE_CANDIDATE:
+      case IceSwitchReason::NEW_CONNECTION_FROM_UNKNOWN_REMOTE_ADDRESS:
+      case IceSwitchReason::CONNECT_STATE_CHANGE:
+      case IceSwitchReason::SELECTED_CONNECTION_DESTROYED:
+      case IceSwitchReason::ICE_CONTROLLER_RECHECK:
+      case IceSwitchReason::APPLICATION_REQUESTED:
       default:
         // All the other can happen, which is ok
         // we simply ignore.

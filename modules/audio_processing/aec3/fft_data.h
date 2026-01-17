@@ -50,8 +50,9 @@ struct FftData {
                 ArrayView<float> power_spectrum) const {
     RTC_DCHECK_EQ(kFftLengthBy2Plus1, power_spectrum.size());
     switch (optimization) {
+      case Aec3Optimization::kSse2:
 #if defined(WEBRTC_ARCH_X86_FAMILY)
-      case Aec3Optimization::kSse2: {
+      {
         constexpr int kNumFourBinBands = kFftLengthBy2 / 4;
         constexpr int kLimit = kNumFourBinBands * 4;
         for (size_t k = 0; k < kLimit; k += 4) {
@@ -64,11 +65,16 @@ struct FftData {
         }
         power_spectrum[kFftLengthBy2] = re[kFftLengthBy2] * re[kFftLengthBy2] +
                                         im[kFftLengthBy2] * im[kFftLengthBy2];
-      } break;
+        break;
+      }
+#endif
       case Aec3Optimization::kAvx2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
         SpectrumAVX2(power_spectrum);
         break;
 #endif
+      case Aec3Optimization::kNeon:
+      case Aec3Optimization::kNone:
       default:
         std::transform(re.begin(), re.end(), im.begin(), power_spectrum.begin(),
                        [](float a, float b) { return a * a + b * b; });

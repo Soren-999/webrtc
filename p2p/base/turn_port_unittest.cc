@@ -432,6 +432,8 @@ class TurnPortTest : public ::testing::Test, public TurnPort::CallbacksForTest {
         // negotiating ciphers and a round for exchanging certificates.
         return 2 * kSimulatedRtt + TimeToConnect(PROTO_TCP);
       case PROTO_UDP:
+      case PROTO_DTLS:
+      case PROTO_SSLTCP:
       default:
         // UDP requires no round trips to set up the connection.
         return 0;

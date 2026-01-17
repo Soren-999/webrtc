@@ -275,6 +275,11 @@ std::optional<uint8_t> VideoDecoderWrapper::ParseQP(
       qp = h265_bitstream_parser_.GetLastSliceQp();
       break;
 #endif
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
+#ifndef RTC_ENABLE_H265
+    case kVideoCodecH265:
+#endif
     default:
       break;  // Default is to not provide QP.
   }

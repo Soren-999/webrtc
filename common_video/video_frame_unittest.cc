@@ -55,6 +55,8 @@ SubSampling SubSamplingForType(VideoFrameBuffer::Type type) {
       return {.x = 2, .y = 1};
     case VideoFrameBuffer::Type::kI410:
       return {.x = 1, .y = 1};
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kNV12:
     default:
       return {};
   }

@@ -103,6 +103,8 @@ class DataChannelServerObserverImpl : public webrtc::DataChannelObserver {
       case webrtc::DataChannelInterface::DataState::kClosed:
         closed_event_.Set();
         break;
+      case webrtc::DataChannelInterface::DataState::kConnecting:
+      case webrtc::DataChannelInterface::DataState::kClosing:
       default:
         break;
     }
@@ -211,6 +213,9 @@ class DataChannelClientObserverImpl : public webrtc::DataChannelObserver {
       case webrtc::DataChannelInterface::DataState::kOpen:
         open_event_.Set();
         break;
+      case webrtc::DataChannelInterface::DataState::kConnecting:
+      case webrtc::DataChannelInterface::DataState::kClosing:
+      case webrtc::DataChannelInterface::DataState::kClosed:
       default:
         break;
     }
