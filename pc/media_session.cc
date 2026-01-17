@@ -782,6 +782,7 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
             media_description_options, session_options, current_content,
             current_description, offer.get(), &ice_credentials);
         break;
+      case MediaType::ANY:
       default:
         RTC_DCHECK_NOTREACHED();
     }
@@ -960,6 +961,7 @@ MediaSessionDescriptionFactory::CreateAnswerOrError(
             current_content, current_description, bundle_transport,
             answer.get(), &ice_credentials);
         break;
+      case MediaType::ANY:
       default:
         RTC_DCHECK_NOTREACHED();
     }

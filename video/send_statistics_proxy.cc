@@ -110,6 +110,7 @@ HistogramCodecType PayloadNameToHistogramCodecType(
       return kVideoAv1;
     case kVideoCodecH265:
       return kVideoH265;
+    case kVideoCodecGeneric:
     default:
       return kVideoUnknown;
   }

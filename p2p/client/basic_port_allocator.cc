@@ -221,6 +221,9 @@ int BasicPortAllocator::GetNetworkIgnoreMask() const {
     case VpnPreference::kNeverUseVpn:
       mask |= static_cast<int>(ADAPTER_TYPE_VPN);
       break;
+    case VpnPreference::kDefault:
+    case VpnPreference::kPreferVpn:
+    case VpnPreference::kAvoidVpn:
     default:
       break;
   }

@@ -360,6 +360,9 @@ RTCError DcSctpTransport::SendData(int sid,
     case dcsctp::SendStatus::kErrorResourceExhaustion:
       ready_to_send_data_ = false;
       return RTCError(RTCErrorType::RESOURCE_EXHAUSTED);
+    case dcsctp::SendStatus::kErrorMessageEmpty:
+    case dcsctp::SendStatus::kErrorMessageTooLarge:
+    case dcsctp::SendStatus::kErrorShuttingDown:
     default:
       absl::string_view error_message = dcsctp::ToString(error);
       RTC_LOG(LS_ERROR) << debug_name_

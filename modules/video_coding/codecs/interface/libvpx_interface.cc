@@ -22,6 +22,14 @@
 
 namespace webrtc {
 namespace {
+
+// The vp8e_enc_control_id enum from libvpx has 65+ values, but each
+// codec_control overload only handles the subset valid for its parameter type.
+// Suppress -Wswitch-enum for these intentionally partial switches on external
+// enums.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
+
 class LibvpxFacade : public LibvpxInterface {
  public:
   LibvpxFacade() = default;
@@ -369,6 +377,8 @@ class LibvpxFacade : public LibvpxInterface {
     return ::vpx_codec_err_to_string(err);
   }
 };
+
+#pragma GCC diagnostic pop
 
 }  // namespace
 

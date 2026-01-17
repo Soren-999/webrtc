@@ -147,6 +147,8 @@ IceCandidateNetworkType ConvertNetworkType(AdapterType type) {
     case ADAPTER_TYPE_CELLULAR_4G:
     case ADAPTER_TYPE_CELLULAR_5G:
       return IceCandidateNetworkType::kCellular;
+    case ADAPTER_TYPE_UNKNOWN:
+    case ADAPTER_TYPE_ANY:
     default:
       return IceCandidateNetworkType::kUnknown;
   }

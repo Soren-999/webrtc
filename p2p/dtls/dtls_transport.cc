@@ -607,6 +607,7 @@ int DtlsTransportInternalImpl::SendPacket(
                         << ": Couldn't send packet due to "
                            "DtlsTransportState::kClosed.";
       return -1;
+    case DtlsTransportState::kNumValues:
     default:
       RTC_DCHECK_NOTREACHED();
       return -1;

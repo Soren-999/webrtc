@@ -144,6 +144,10 @@ std::optional<EncodedImageCallback::DropReason> MaybeConvertDropReason(
       return EncodedImageCallback::DropReason::kDroppedByMediaOptimizations;
     case VideoStreamEncoderObserver::DropReason::kEncoder:
       return EncodedImageCallback::DropReason::kDroppedByEncoder;
+    case VideoStreamEncoderObserver::DropReason::kSource:
+    case VideoStreamEncoderObserver::DropReason::kBadTimestamp:
+    case VideoStreamEncoderObserver::DropReason::kEncoderQueue:
+    case VideoStreamEncoderObserver::DropReason::kCongestionWindow:
     default:
       return std::nullopt;
   }
@@ -193,6 +197,8 @@ bool RequiresEncoderReset(const VideoCodec& prev_send_codec,
     case kVideoCodecH265:
       // No H.265 specific handling needed.
       [[fallthrough]];
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
     default:
       break;
   }

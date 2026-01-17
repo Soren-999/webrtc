@@ -102,7 +102,10 @@ void ComputeErl(const Aec3Optimization& optimization,
     case Aec3Optimization::kNeon:
       aec3::ErlComputer_NEON(H2, erl);
       break;
+#else
+    case Aec3Optimization::kNeon:
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::ErlComputer(H2, erl);
   }

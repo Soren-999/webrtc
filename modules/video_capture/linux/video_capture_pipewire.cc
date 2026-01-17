@@ -369,6 +369,10 @@ void VideoCaptureModulePipeWire::OnFormatChanged(const struct spa_pod* format) {
       case VideoType::kBGRA:
         stride = configured_capability_.width * 4;
         break;
+      case VideoType::kUnknown:
+      case VideoType::kIYUV:
+      case VideoType::kYV12:
+      case VideoType::kMJPEG:
       default:
         RTC_LOG(LS_ERROR) << "Unsupported video format.";
         return;

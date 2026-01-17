@@ -359,6 +359,12 @@ class RTC_EXPORT Network {
       case ADAPTER_TYPE_CELLULAR_4G:
       case ADAPTER_TYPE_CELLULAR_5G:
         return true;
+      case ADAPTER_TYPE_UNKNOWN:
+      case ADAPTER_TYPE_ETHERNET:
+      case ADAPTER_TYPE_WIFI:
+      case ADAPTER_TYPE_VPN:
+      case ADAPTER_TYPE_LOOPBACK:
+      case ADAPTER_TYPE_ANY:
       default:
         return false;
     }

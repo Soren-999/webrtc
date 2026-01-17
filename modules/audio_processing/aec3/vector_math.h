@@ -103,9 +103,11 @@ class VectorMath {
         for (; j < x_size; ++j) {
           x[j] = sqrtf(x[j]);
         }
-      }
+      } break;
+#else
+      case Aec3Optimization::kNeon:
 #endif
-      break;
+      case Aec3Optimization::kNone:
       default:
         std::for_each(x.begin(), x.end(), [](float& a) { a = sqrtf(a); });
     }
@@ -159,7 +161,10 @@ class VectorMath {
           z[j] = x[j] * y[j];
         }
       } break;
+#else
+      case Aec3Optimization::kNeon:
 #endif
+      case Aec3Optimization::kNone:
       default:
         std::transform(x.begin(), x.end(), y.begin(), z.begin(),
                        std::multiplies<float>());
@@ -209,7 +214,10 @@ class VectorMath {
           z[j] += x[j];
         }
       } break;
+#else
+      case Aec3Optimization::kNeon:
 #endif
+      case Aec3Optimization::kNone:
       default:
         std::transform(x.begin(), x.end(), z.begin(), z.begin(),
                        std::plus<float>());

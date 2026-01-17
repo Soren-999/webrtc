@@ -723,6 +723,9 @@ bool Port::MaybeIceRoleConflict(const SocketAddress& addr,
         }
       }
       break;
+    case ICEROLE_UNKNOWN:
+      RTC_DCHECK_NOTREACHED();
+      break;
     default:
       RTC_DCHECK_NOTREACHED();
   }

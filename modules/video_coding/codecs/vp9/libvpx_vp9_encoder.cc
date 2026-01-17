@@ -1202,6 +1202,14 @@ int LibvpxVp9Encoder::Encode(const VideoFrame& input_image,
           i010_buffer = scaled_image->GetI010();
           break;
         }
+        case VideoFrameBuffer::Type::kNative:
+        case VideoFrameBuffer::Type::kI420:
+        case VideoFrameBuffer::Type::kI420A:
+        case VideoFrameBuffer::Type::kI422:
+        case VideoFrameBuffer::Type::kI444:
+        case VideoFrameBuffer::Type::kI210:
+        case VideoFrameBuffer::Type::kI410:
+        case VideoFrameBuffer::Type::kNV12:
         default: {
           auto i420_buffer = scaled_image->ToI420();
           if (!i420_buffer) {
@@ -2166,6 +2174,12 @@ scoped_refptr<VideoFrameBuffer> LibvpxVp9Encoder::PrepareBufferForProfile0(
       raw_->stride[VPX_PLANE_V] = nv12_buffer->StrideUV();
       break;
     }
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
     default:
       RTC_DCHECK_NOTREACHED();
   }

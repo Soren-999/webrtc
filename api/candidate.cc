@@ -203,6 +203,8 @@ RTCErrorOr<Candidate> ParseCandidate(absl::string_view message) {
     case PROTO_SSLTCP:
       tcp_protocol = true;
       break;
+    case PROTO_TLS:
+    // PROTO_LAST equals PROTO_TLS, handled above.
     default:
       return RTCError(RTCErrorType::INVALID_PARAMETER, "Unsupported protocol");
   }

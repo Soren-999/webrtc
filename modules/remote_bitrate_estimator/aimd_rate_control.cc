@@ -391,6 +391,9 @@ void AimdRateControl::ChangeState(const RateControlInput& input,
     case BandwidthUsage::kBwUnderusing:
       rate_control_state_ = RateControlState::kRcHold;
       break;
+    case BandwidthUsage::kLast:
+      RTC_DCHECK_NOTREACHED();
+      break;
     default:
       RTC_DCHECK_NOTREACHED();
   }

@@ -445,6 +445,7 @@ bool JsepTransport::SetRtcpMux(bool enable,
         ActivateRtcpMux();
       }
       break;
+    case SdpType::kRollback:
     default:
       RTC_DCHECK_NOTREACHED();
   }
@@ -602,6 +603,9 @@ RTCError JsepTransport::NegotiateDtlsRole(
                   "Answerer must be active when offerer is passive");
             }
             break;
+          case CONNECTIONROLE_NONE:
+          case CONNECTIONROLE_ACTPASS:
+          case CONNECTIONROLE_HOLDCONN:
           default:
             RTC_DCHECK_NOTREACHED();
             break;
