@@ -5203,18 +5203,11 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     // - crbug.com/1157227
     // - crbug.com/1187289
     for (const auto& [transceiver, content] : channels) {
-      // Since the below operation can modify the sender parameters but does not
-      // (yet) go through the sender interface, we notify the associated senders
-      // that the parameter cache needs to be cleared.
-      for (const auto& sender : transceiver->senders()) {
-        sender->internal()->ClearCache();
-      }
       std::string error;
-      bool success = context_->worker_thread()->BlockingCall([&]() {
-        return (source == CS_LOCAL)
-                   ? transceiver->SetChannelLocalContent(content, type, error)
-                   : transceiver->SetChannelRemoteContent(content, type, error);
-      });
+      bool success =
+          (source == CS_LOCAL)
+              ? transceiver->SetChannelLocalContent(content, type, error)
+              : transceiver->SetChannelRemoteContent(content, type, error);
       if (!success) {
         return LOG_ERROR(RTCError::InvalidParameter() << error);
       }
