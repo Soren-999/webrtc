@@ -61,8 +61,9 @@ class VectorMath {
         SqrtAVX2(x);
         break;
 #endif
+      case Aec3Optimization::kNeon:
 #if defined(WEBRTC_HAS_NEON)
-      case Aec3Optimization::kNeon: {
+      {
         const int x_size = static_cast<int>(x.size());
         const int vector_limit = x_size >> 2;
 
@@ -103,9 +104,9 @@ class VectorMath {
         for (; j < x_size; ++j) {
           x[j] = sqrtf(x[j]);
         }
-      }
+      } break;
 #endif
-      break;
+      case Aec3Optimization::kNone:
       default:
         std::for_each(x.begin(), x.end(), [](float& a) { a = sqrtf(a); });
     }
@@ -142,8 +143,9 @@ class VectorMath {
         MultiplyAVX2(x, y, z);
         break;
 #endif
+      case Aec3Optimization::kNeon:
 #if defined(WEBRTC_HAS_NEON)
-      case Aec3Optimization::kNeon: {
+      {
         const int x_size = static_cast<int>(x.size());
         const int vector_limit = x_size >> 2;
 
@@ -160,6 +162,7 @@ class VectorMath {
         }
       } break;
 #endif
+      case Aec3Optimization::kNone:
       default:
         std::transform(x.begin(), x.end(), y.begin(), z.begin(),
                        std::multiplies<float>());
@@ -192,8 +195,9 @@ class VectorMath {
         AccumulateAVX2(x, z);
         break;
 #endif
+      case Aec3Optimization::kNeon:
 #if defined(WEBRTC_HAS_NEON)
-      case Aec3Optimization::kNeon: {
+      {
         const int x_size = static_cast<int>(x.size());
         const int vector_limit = x_size >> 2;
 
@@ -210,6 +214,7 @@ class VectorMath {
         }
       } break;
 #endif
+      case Aec3Optimization::kNone:
       default:
         std::transform(x.begin(), x.end(), z.begin(), z.begin(),
                        std::plus<float>());

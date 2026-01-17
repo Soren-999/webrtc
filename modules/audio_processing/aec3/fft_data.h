@@ -69,6 +69,8 @@ struct FftData {
         SpectrumAVX2(power_spectrum);
         break;
 #endif
+      case Aec3Optimization::kNeon:
+      case Aec3Optimization::kNone:
       default:
         std::transform(re.begin(), re.end(), im.begin(), power_spectrum.begin(),
                        [](float a, float b) { return a * a + b * b; });

@@ -826,6 +826,7 @@ StunAttribute* StunAttribute::Create(StunAttributeValueType value_type,
       return new StunErrorCodeAttribute(type, length);
     case STUN_VALUE_UINT16_LIST:
       return new StunUInt16ListAttribute(type, length);
+    case STUN_VALUE_UNKNOWN:
     default:
       return nullptr;
   }

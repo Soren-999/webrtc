@@ -36,6 +36,13 @@ bool CanNativelyHandleFormat(VideoFrameBuffer::Type type) {
     case VideoFrameBuffer::Type::kNV12:
     case VideoFrameBuffer::Type::kI420:
       return true;
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI420A:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
     default:
       return false;
   }

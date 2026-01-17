@@ -172,6 +172,7 @@ class FakeRTCCertificateGenerator
         return webrtc::RTCCertificate::FromPEM(kRsaPems[0]);
       case webrtc::KT_ECDSA:
         return webrtc::RTCCertificate::FromPEM(kEcdsaPems[0]);
+      case webrtc::KT_LAST:
       default:
         RTC_DCHECK_NOTREACHED();
         return nullptr;
@@ -186,6 +187,7 @@ class FakeRTCCertificateGenerator
         return kRsaPems[key_index_];
       case webrtc::KT_ECDSA:
         return kEcdsaPems[key_index_];
+      case webrtc::KT_LAST:
       default:
         RTC_DCHECK_NOTREACHED();
         return kEcdsaPems[key_index_];

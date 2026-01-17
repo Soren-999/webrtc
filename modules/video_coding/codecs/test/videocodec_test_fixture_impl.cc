@@ -164,6 +164,8 @@ std::string CodecSpecificToString(const VideoCodec& codec) {
     case kVideoCodecH265:
       // TODO(bugs.webrtc.org/13485)
       break;
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
     default:
       break;
   }
@@ -284,6 +286,7 @@ void VideoCodecTestFixtureImpl::Config::SetCodecSettings(
     case kVideoCodecH265:
       // TODO(bugs.webrtc.org/13485)
       break;
+    case kVideoCodecGeneric:
     default:
       break;
   }

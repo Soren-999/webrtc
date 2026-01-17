@@ -97,12 +97,14 @@ bool IsSameCodecSpecific(const std::string& name1,
       // TODO(bugs.webrtc.org/396434695): for backward compability we currently
       // compare profile.
       return AV1IsSameProfile(params1, params2);
-#ifdef RTC_ENABLE_H265
     case kVideoCodecH265:
+#ifdef RTC_ENABLE_H265
       return H265IsSameProfile(params1, params2) &&
              H265IsSameTier(params1, params2) &&
              IsSameH265TxMode(params1, params2);
 #endif
+    case kVideoCodecGeneric:
+    case kVideoCodecVP8:
     default:
       return true;
   }

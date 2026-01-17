@@ -102,6 +102,9 @@ bool DirectTransport::SendRtp(ArrayView<const uint8_t> data,
     case MediaType::VIDEO:
       extensions = &video_extensions_;
       break;
+    case MediaType::DATA:
+    case MediaType::UNSUPPORTED:
+    case MediaType::ANY:
     default:
       RTC_CHECK_NOTREACHED();
   }

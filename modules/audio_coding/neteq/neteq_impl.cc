@@ -82,6 +82,7 @@ AudioFrame::SpeechType ToSpeechType(NetEqImpl::OutputType type) {
     case NetEqImpl::OutputType::kCodecPLC: {
       return AudioFrame::kCodecPLC;
     }
+    case NetEqImpl::OutputType::kVadPassive:
     default:
       RTC_DCHECK_NOTREACHED();
       return AudioFrame::kUndefined;
@@ -1143,6 +1144,9 @@ int NetEqImpl::GetDecision(Operation* operation,
           std::max(merge_->RequiredFutureSamples(), required_samples);
       break;
     }
+    case Operation::kNormal:
+    case Operation::kRfc3389Cng:
+    case Operation::kUndefined:
     default: {
       // Do nothing.
     }

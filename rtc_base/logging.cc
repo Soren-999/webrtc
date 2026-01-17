@@ -182,7 +182,11 @@ LogMessage::LogMessage(const char* file,
         }
         break;
       }
+#else
+      case ERRCTX_HRESULT:
+        break;
 #endif  // WEBRTC_WIN
+      case ERRCTX_NONE:
       default:
         break;
     }
@@ -476,6 +480,19 @@ void Log(const LogArgType* fmt, ...) {
       break;
     }
 #endif
+    case LogArgType::kEnd:
+    case LogArgType::kInt:
+    case LogArgType::kLong:
+    case LogArgType::kLongLong:
+    case LogArgType::kUInt:
+    case LogArgType::kULong:
+    case LogArgType::kULongLong:
+    case LogArgType::kDouble:
+    case LogArgType::kLongDouble:
+    case LogArgType::kCharP:
+    case LogArgType::kStdString:
+    case LogArgType::kStringView:
+    case LogArgType::kVoidP:
     default: {
       RTC_DCHECK_NOTREACHED();
       va_end(args);
@@ -527,6 +544,13 @@ void Log(const LogArgType* fmt, ...) {
         log_message.stream()
             << ToHex(reinterpret_cast<uintptr_t>(va_arg(args, const void*)));
         break;
+      case LogArgType::kEnd:
+      case LogArgType::kLongDouble:
+      case LogArgType::kLogMetadata:
+      case LogArgType::kLogMetadataErr:
+#ifdef WEBRTC_ANDROID
+      case LogArgType::kLogMetadataTag:
+#endif
       default:
         RTC_DCHECK_NOTREACHED();
         va_end(args);

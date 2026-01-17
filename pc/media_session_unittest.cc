@@ -554,6 +554,9 @@ void AttachSenderToMediaDescriptionOptions(
       it->AddVideoSender(track_id, stream_ids, rids, simulcast_layers,
                          num_sim_layer);
       break;
+    case webrtc::MediaType::DATA:
+    case webrtc::MediaType::UNSUPPORTED:
+    case webrtc::MediaType::ANY:
     default:
       RTC_DCHECK_NOTREACHED();
   }
@@ -853,6 +856,9 @@ class MediaSessionDescriptionFactoryTest : public testing::Test {
         case webrtc::MediaType::VIDEO:
           entry.header_extensions = video_caps;
           break;
+        case webrtc::MediaType::DATA:
+        case webrtc::MediaType::UNSUPPORTED:
+        case webrtc::MediaType::ANY:
         default:
           break;
       }

@@ -177,6 +177,7 @@ AudioEncoder::EncodedInfo AudioEncoderCng::EncodeImpl(
       last_frame_active_ = true;
       break;
     }
+    case Vad::kError:
     default: {
       RTC_CHECK_NOTREACHED();
     }

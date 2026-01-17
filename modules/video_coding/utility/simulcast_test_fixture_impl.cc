@@ -277,6 +277,9 @@ void SimulcastTestFixtureImpl::DefaultSettings(
       break;
     case kVideoCodecVP9:
       break;
+    case kVideoCodecGeneric:
+    case kVideoCodecAV1:
+    case kVideoCodecH265:
     default:
       RTC_CHECK_NOTREACHED();
   }

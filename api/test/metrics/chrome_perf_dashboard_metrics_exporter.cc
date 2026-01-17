@@ -54,6 +54,12 @@ double ToChromePerfDashboardValue(double value, Unit unit) {
       // Chrome Perf Dashboard doesn't have kpbs units, so we change the unit
       // and value accordingly.
       return value * 1000 / 8;
+    case Unit::kMilliseconds:
+    case Unit::kPercent:
+    case Unit::kBytes:
+    case Unit::kHertz:
+    case Unit::kUnitless:
+    case Unit::kCount:
     default:
       return value;
   }

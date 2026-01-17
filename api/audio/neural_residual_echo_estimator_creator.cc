@@ -16,8 +16,13 @@
 #include "api/audio/neural_residual_echo_estimator.h"
 #include "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.h"
 #include "rtc_base/checks.h"
+
+// Suppress -Wswitch-enum for third-party TFLite headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
 #include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 #include "third_party/tflite/src/tensorflow/lite/op_resolver.h"
+#pragma GCC diagnostic pop
 
 namespace webrtc {
 

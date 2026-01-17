@@ -31,13 +31,18 @@
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
-#include "third_party/tflite/src/tensorflow/lite/kernels/register.h"
-#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 #ifdef WEBRTC_ANDROID_PLATFORM_BUILD
 #include "external/webrtc/webrtc/modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator.pb.h"
 #else
 #include "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator.pb.h"
 #endif
+
+// Suppress -Wswitch-enum for third-party TFLite headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
+#include "third_party/tflite/src/tensorflow/lite/kernels/register.h"
+#include "third_party/tflite/src/tensorflow/lite/model_builder.h"
+#pragma GCC diagnostic pop
 
 namespace webrtc {
 namespace {
@@ -105,6 +110,7 @@ class MockModelRunner : public NeuralResidualEchoEstimatorImpl::ModelRunner {
       case ModelOutputEnum::kModelState:
         // Mock model state output if needed, for now return empty
         return ArrayView<const float>();
+      case ModelOutputEnum::kNumOutputs:
       default:
         RTC_CHECK(false);
         return ArrayView<float>();

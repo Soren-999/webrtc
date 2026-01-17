@@ -98,11 +98,12 @@ void ComputeErl(const Aec3Optimization& optimization,
       aec3::ErlComputer_AVX2(H2, erl);
       break;
 #endif
-#if defined(WEBRTC_HAS_NEON)
     case Aec3Optimization::kNeon:
+#if defined(WEBRTC_HAS_NEON)
       aec3::ErlComputer_NEON(H2, erl);
       break;
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::ErlComputer(H2, erl);
   }

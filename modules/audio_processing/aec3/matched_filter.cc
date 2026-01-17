@@ -705,14 +705,15 @@ void MatchedFilter::Update(const DownsampledRenderBuffer& render_buffer,
             instantaneous_accumulated_error_, scratch_memory_);
         break;
 #endif
-#if defined(WEBRTC_HAS_NEON)
       case Aec3Optimization::kNeon:
+#if defined(WEBRTC_HAS_NEON)
         aec3::MatchedFilterCore_NEON(
             x_start_index, x2_sum_threshold, smoothing, render_buffer.buffer, y,
             filters_[n], &filters_updated, &error_sum, compute_pre_echo,
             instantaneous_accumulated_error_, scratch_memory_);
         break;
 #endif
+      case Aec3Optimization::kNone:
       default:
         aec3::MatchedFilterCore(x_start_index, x2_sum_threshold, smoothing,
                                 render_buffer.buffer, y, filters_[n],

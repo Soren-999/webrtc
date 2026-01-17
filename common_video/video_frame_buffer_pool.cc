@@ -64,6 +64,8 @@ bool HasOneRef(const scoped_refptr<VideoFrameBuffer>& buffer) {
       return static_cast<RefCountedObject<NV12Buffer>*>(buffer.get())
           ->HasOneRef();
     }
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI420A:
     default:
       RTC_DCHECK_NOTREACHED();
   }
