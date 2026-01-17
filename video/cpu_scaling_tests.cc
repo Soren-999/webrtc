@@ -96,6 +96,7 @@ void CpuOveruseTest::RunTestAndCheckForAdaptation(
                       wants.max_framerate_fps < kFps);
           observation_complete_.Set();
           break;
+        case DegradationPreference::MAINTAIN_FRAMERATE_AND_RESOLUTION:
         default:
           RTC_DCHECK_NOTREACHED();
       }

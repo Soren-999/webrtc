@@ -563,6 +563,7 @@ class PortTest : public ::testing::Test {
         return "turn(ssltcp)";
       case PROTO_TLS:
         return "turn(tls)";
+      case PROTO_DTLS:
       default:
         return "turn(?)";
     }

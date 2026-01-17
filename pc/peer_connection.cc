@@ -3019,6 +3019,8 @@ void PeerConnection::ReportNegotiatedCiphers(
               "WebRTC.PeerConnection.SslCipherSuite.Data", ssl_cipher_suite,
               kSslCipherSuiteMaxValue);
           break;
+        case webrtc::MediaType::UNSUPPORTED:
+        case webrtc::MediaType::ANY:
         default:
           RTC_DCHECK_NOTREACHED();
           continue;
@@ -3046,6 +3048,8 @@ void PeerConnection::ReportNegotiatedCiphers(
               "WebRTC.PeerConnection.SslPeerSignatureAlgorithm.Data",
               ssl_peer_signature_algorithm, kSslSignatureAlgorithmMaxValue);
           break;
+        case webrtc::MediaType::UNSUPPORTED:
+        case webrtc::MediaType::ANY:
         default:
           RTC_DCHECK_NOTREACHED();
           continue;

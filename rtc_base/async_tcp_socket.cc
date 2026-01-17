@@ -309,6 +309,7 @@ AsyncTcpListenSocket::State AsyncTcpListenSocket::GetState() const {
       return State::kClosed;
     case Socket::CS_CONNECTING:
       return State::kBound;
+    case Socket::CS_CONNECTED:
     default:
       RTC_DCHECK_NOTREACHED();
       return State::kClosed;

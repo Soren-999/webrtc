@@ -236,6 +236,7 @@ const char* DtlsTransportStateToRTCDtlsTransportState(
       return "closed";
     case DtlsTransportState::kFailed:
       return "failed";
+    case DtlsTransportState::kNumValues:
     default:
       RTC_CHECK_NOTREACHED();
       return nullptr;

@@ -337,6 +337,11 @@ void ExpectEventFieldsEq(const audioproc::Event& actual,
     case audioproc::Event::STREAM:
       ExpectStreamFieldsEq(actual.stream(), expected.stream());
       break;
+    case audioproc::Event::INIT:
+    case audioproc::Event::REVERSE_STREAM:
+    case audioproc::Event::CONFIG:
+    case audioproc::Event::UNKNOWN_EVENT:
+    case audioproc::Event::RUNTIME_SETTING:
     default:
       // Not implemented.
       break;

@@ -151,6 +151,9 @@ RtpCapabilities PeerConnectionFactory::GetRtpSenderCapabilities(
           media_engine()->video(), /* field_trials= */ nullptr);
       return ToRtpCapabilities(cricket_codecs, extensions);
     }
+    case MediaType::DATA:
+    case MediaType::UNSUPPORTED:
+    case MediaType::ANY:
     default:
       return RtpCapabilities();
   }
@@ -175,6 +178,9 @@ RtpCapabilities PeerConnectionFactory::GetRtpReceiverCapabilities(
           media_engine()->video(), /* field_trials= */ nullptr);
       return ToRtpCapabilities(cricket_codecs, extensions);
     }
+    case MediaType::DATA:
+    case MediaType::UNSUPPORTED:
+    case MediaType::ANY:
     default:
       return RtpCapabilities();
   }

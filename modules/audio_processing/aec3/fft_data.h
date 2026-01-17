@@ -69,6 +69,10 @@ struct FftData {
         SpectrumAVX2(power_spectrum);
         break;
 #endif
+#if !defined(WEBRTC_HAS_NEON)
+      case Aec3Optimization::kNeon:
+#endif
+      case Aec3Optimization::kNone:
       default:
         std::transform(re.begin(), re.end(), im.begin(), power_spectrum.begin(),
                        [](float a, float b) { return a * a + b * b; });

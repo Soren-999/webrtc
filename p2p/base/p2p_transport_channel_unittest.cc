@@ -1194,6 +1194,7 @@ class P2PTransportChannelTest : public P2PTransportChannelTestBase {
           fw()->AddRule(false, FP_TCP, FD_ANY, kPublicAddrs[endpoint]);
         }
         break;
+      case NUM_CONFIGS:
       default:
         RTC_DCHECK_NOTREACHED();
         break;

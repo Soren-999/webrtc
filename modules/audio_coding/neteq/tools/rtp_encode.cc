@@ -212,6 +212,10 @@ AudioEncoderL16::Config Pcm16bConfig(CodecType codec_type) {
     case CodecType::kPcm16b48:
       config.sample_rate_hz = 48000;
       return config;
+    case CodecType::kOpus:
+    case CodecType::kPcmU:
+    case CodecType::kPcmA:
+    case CodecType::kG722:
     default:
       RTC_DCHECK_NOTREACHED();
       return config;

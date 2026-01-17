@@ -156,6 +156,8 @@ bool WebRtcEncoderDecoderPicturePairProvider::ConfigureEncoderSettings(
       // modules/video_coding/utility/simulcast_rate_allocator.cc.
       codec_config_.simulcastStream[0].numberOfTemporalLayers = 3;
       break;
+    case VideoCodecType::kVideoCodecGeneric:
+    case VideoCodecType::kVideoCodecH265:
     default:
       RTC_LOG(LS_ERROR) << "Codec type " << CodecTypeToPayloadString(type_)
                         << " is not supported.";
@@ -204,6 +206,8 @@ void WebRtcEncoderDecoderPicturePairProvider::SetEncoderRate(
           clip.framerate(), bitrate);
       break;
     }
+    case VideoCodecType::kVideoCodecGeneric:
+    case VideoCodecType::kVideoCodecH265:
     default:
       RTC_LOG(LS_ERROR) << "Given codec type is not supported.";
       break;

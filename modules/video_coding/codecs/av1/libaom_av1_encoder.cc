@@ -516,6 +516,8 @@ int LibaomAv1Encoder::GetCpuSpeed(int width, int height) {
           return 8;
         else
           return 9;
+      case VideoCodecComplexity::kComplexityLow:
+      case VideoCodecComplexity::kComplexityNormal:
       default:
         return 10;
     }
@@ -894,6 +896,12 @@ int32_t LibaomAv1Encoder::Encode(
       frame_for_encode_->stride[AOM_PLANE_V] = 0;
       break;
     }
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
     default:
       return WEBRTC_VIDEO_CODEC_ENCODER_FAILURE;
   }

@@ -255,6 +255,19 @@ NetEq::Operation DecisionLogic::NoPacket(NetEqController::NetEqStatus status) {
       }
       return NetEq::Operation::kCodecInternalCng;
     }
+    case NetEq::Mode::kNormal:
+    case NetEq::Mode::kExpand:
+    case NetEq::Mode::kMerge:
+    case NetEq::Mode::kAccelerateSuccess:
+    case NetEq::Mode::kAccelerateLowEnergy:
+    case NetEq::Mode::kAccelerateFail:
+    case NetEq::Mode::kPreemptiveExpandSuccess:
+    case NetEq::Mode::kPreemptiveExpandLowEnergy:
+    case NetEq::Mode::kPreemptiveExpandFail:
+    case NetEq::Mode::kCodecPlc:
+    case NetEq::Mode::kDtmf:
+    case NetEq::Mode::kError:
+    case NetEq::Mode::kUndefined:
     default:
       return status.play_dtmf ? NetEq::Operation::kDtmf
                               : NetEq::Operation::kExpand;
@@ -313,6 +326,17 @@ NetEq::Operation DecisionLogic::FuturePacketAvailable(
     case NetEq::Mode::kRfc3389Cng:
     case NetEq::Mode::kCodecInternalCng:
       return NetEq::Operation::kNormal;
+    case NetEq::Mode::kNormal:
+    case NetEq::Mode::kMerge:
+    case NetEq::Mode::kAccelerateSuccess:
+    case NetEq::Mode::kAccelerateLowEnergy:
+    case NetEq::Mode::kAccelerateFail:
+    case NetEq::Mode::kPreemptiveExpandSuccess:
+    case NetEq::Mode::kPreemptiveExpandLowEnergy:
+    case NetEq::Mode::kPreemptiveExpandFail:
+    case NetEq::Mode::kDtmf:
+    case NetEq::Mode::kError:
+    case NetEq::Mode::kUndefined:
     default:
       return status.play_dtmf ? NetEq::Operation::kDtmf
                               : NetEq::Operation::kExpand;

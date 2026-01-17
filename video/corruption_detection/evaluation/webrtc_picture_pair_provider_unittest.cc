@@ -572,6 +572,8 @@ class WebRtcPicturePairProviderEnd2EndTest
         return 255;
       case VideoCodecType::kVideoCodecH264:
         return 51;
+      case VideoCodecType::kVideoCodecGeneric:
+      case VideoCodecType::kVideoCodecH265:
       default:
         RTC_DCHECK_NOTREACHED();
         return 0;

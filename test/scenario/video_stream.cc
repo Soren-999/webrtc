@@ -88,6 +88,7 @@ uint8_t CodecTypeToPayloadType(VideoCodecType codec_type) {
       return VideoTestConstants::kPayloadTypeH264;
     case VideoCodecType::kVideoCodecH265:
       return VideoTestConstants::kPayloadTypeH265;
+    case VideoCodecType::kVideoCodecAV1:
     default:
       RTC_DCHECK_NOTREACHED();
   }

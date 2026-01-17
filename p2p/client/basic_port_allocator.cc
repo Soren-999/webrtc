@@ -74,6 +74,8 @@ int GetProtocolPriority(ProtocolType protocol) {
     case PROTO_SSLTCP:
     case PROTO_TLS:
       return 0;
+    case PROTO_DTLS:
+    // PROTO_LAST equals PROTO_TLS, handled above.
     default:
       RTC_DCHECK_NOTREACHED();
       return 0;
@@ -221,6 +223,9 @@ int BasicPortAllocator::GetNetworkIgnoreMask() const {
     case VpnPreference::kNeverUseVpn:
       mask |= static_cast<int>(ADAPTER_TYPE_VPN);
       break;
+    case VpnPreference::kDefault:
+    case VpnPreference::kPreferVpn:
+    case VpnPreference::kAvoidVpn:
     default:
       break;
   }

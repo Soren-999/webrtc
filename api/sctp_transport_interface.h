@@ -90,6 +90,7 @@ void AbslStringify(Sink& sink, SctpTransportState state) {
     case SctpTransportState::kClosed:
       sink.Append("Closed");
       break;
+    case SctpTransportState::kNumValues:
     default:
       absl::Format(&sink, "illegal state %d", static_cast<int>(state));
       break;

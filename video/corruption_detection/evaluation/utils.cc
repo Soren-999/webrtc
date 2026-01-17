@@ -110,6 +110,8 @@ SdpVideoFormat GetSdpVideoFormat(VideoCodecType type) {
       return SdpVideoFormat::AV1Profile0();
     case VideoCodecType::kVideoCodecH264:
       return SdpVideoFormat::H264();
+    case VideoCodecType::kVideoCodecGeneric:
+    case VideoCodecType::kVideoCodecH265:
     default:
       RTC_FATAL() << "Codec type " << CodecTypeToPayloadString(type)
                   << " is not supported.";

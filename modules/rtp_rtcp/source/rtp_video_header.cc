@@ -111,6 +111,9 @@ void RTPVideoHeader::SetFromMetadata(const VideoFrameMetadata& metadata) {
       video_type_header = std::get<RTPVideoHeaderH264>(
           metadata.GetRTPVideoHeaderCodecSpecifics());
       break;
+    case VideoCodecType::kVideoCodecGeneric:
+    case VideoCodecType::kVideoCodecAV1:
+    case VideoCodecType::kVideoCodecH265:
     default:
       // Codec-specifics are not supported for this codec.
       break;

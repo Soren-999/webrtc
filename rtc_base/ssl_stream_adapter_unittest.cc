@@ -1548,6 +1548,9 @@ struct SSLStreamAdapterTestDTLSHandshakeVersion
         return kDtls12VersionBytes;
       case SSL_PROTOCOL_DTLS_13:
         return kDtls13VersionBytes;
+      case SSL_PROTOCOL_NOT_GIVEN:
+      case SSL_PROTOCOL_TLS_10:
+      // SSL_PROTOCOL_TLS_11, TLS_12, TLS_13 alias DTLS values, use default.
       default:
         break;
     }
