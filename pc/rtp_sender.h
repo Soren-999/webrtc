@@ -62,16 +62,6 @@ class RtpSenderInternal : public RtpSenderInterface {
   // Must call SetMediaChannel(nullptr) before the media channel is destroyed.
   virtual void SetMediaChannel(MediaSendChannelInterface* media_channel) = 0;
 
-  // Used to invalidate the cached parameters.
-  // This is used when the parameters are about to be modified by
-  // SdpOfferAnswerHandler via SetChannelLocalContent/SetChannelRemoteContent
-  // (transceiver) and not the sender interface. This can be improved down the
-  // line by moving the responsibility to the transceiver of making sure that
-  // this operation goes through the sender, but the operation also needs to be
-  // asynchronous since it starts on the signaling thread while the parameters
-  // are applied on the worker thread.
-  virtual void ClearCache() = 0;
-
   // Used to set the SSRC of the sender, once a local description has been set.
   // If `ssrc` is 0, this indiates that the sender should disconnect from the
   // underlying transport (this occurs if the sender isn't seen in a local
@@ -101,6 +91,7 @@ class RtpSenderInternal : public RtpSenderInterface {
   virtual void SetParametersInternal(const RtpParameters& parameters,
                                      SetParametersCallback,
                                      bool blocking) = 0;
+  virtual void SetCachedParameters(const RtpParameters& parameters) = 0;
 
   // GetParameters and SetParameters will remove deactivated simulcast layers
   // and restore them on SetParameters. This is probably a Bad Idea, but we
@@ -144,8 +135,6 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // Must call SetMediaChannel(nullptr) before the media channel is destroyed.
   void SetMediaChannel(MediaSendChannelInterface* media_channel) override;
 
-  void ClearCache() override;
-
   bool SetTrack(MediaStreamTrackInterface* track) override;
   scoped_refptr<MediaStreamTrackInterface> track() const override {
     RTC_DCHECK_RUN_ON(signaling_thread_);
@@ -167,6 +156,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   void SetParametersInternal(const RtpParameters& parameters,
                              SetParametersCallback callback = nullptr,
                              bool blocking = true) override;
+  void SetCachedParameters(const RtpParameters& parameters) override;
   RTCError CheckSetParameters(const RtpParameters& parameters);
   RtpParameters GetParametersInternalWithAllLayers() const override;
   RTCError SetParametersInternalWithAllLayers(
