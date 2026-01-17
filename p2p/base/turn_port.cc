@@ -94,6 +94,9 @@ static int GetRelayPreference(ProtocolType proto) {
       return ICE_TYPE_PREFERENCE_RELAY_TLS;
     case PROTO_DTLS:
       return ICE_TYPE_PREFERENCE_RELAY_DTLS;
+    case PROTO_UDP:
+    case PROTO_SSLTCP:
+    // PROTO_LAST equals PROTO_TLS, handled above.
     default:
       RTC_DCHECK(proto == PROTO_UDP);
       return ICE_TYPE_PREFERENCE_RELAY_UDP;

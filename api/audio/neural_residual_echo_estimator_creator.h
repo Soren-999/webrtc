@@ -16,7 +16,12 @@
 #include "absl/base/nullability.h"
 #include "api/audio/neural_residual_echo_estimator.h"
 #include "rtc_base/system/rtc_export.h"
+
+// Suppress -Wswitch-enum for third-party TFLite headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
 #include "third_party/tflite/src/tensorflow/lite/model_builder.h"
+#pragma GCC diagnostic pop
 
 namespace tflite {
 class OpResolver;

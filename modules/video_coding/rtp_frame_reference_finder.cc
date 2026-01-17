@@ -106,6 +106,9 @@ RtpFrameReferenceFinder::ReturnVector RtpFrameReferenceFinderImpl::ManageFrame(
       return GetRefFinderAs<RtpSeqNumOnlyRefFinder>().ManageFrame(
           std::move(frame));
     }
+    case kVideoCodecAV1:
+    case kVideoCodecH264:
+    case kVideoCodecH265:
     default: {
       return GetRefFinderAs<RtpSeqNumOnlyRefFinder>().ManageFrame(
           std::move(frame));

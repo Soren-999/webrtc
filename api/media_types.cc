@@ -28,6 +28,8 @@ std::string MediaTypeToString(MediaType type) {
       return kMediaTypeVideo;
     case MediaType::DATA:
       return kMediaTypeData;
+    case MediaType::UNSUPPORTED:
+    case MediaType::ANY:
     default:
       // Unsupported media stores the m=<mediatype> differently.
       RTC_DCHECK_NOTREACHED();

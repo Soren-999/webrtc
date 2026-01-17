@@ -323,6 +323,7 @@ RTCError ParseIceServerUrl(const PeerConnectionInterface::IceServer& server,
       turn_servers->push_back(config);
       break;
     }
+    case ServiceType::INVALID:
     default:
       // We shouldn't get to this point with an invalid service_type, we should
       // have returned an error already.

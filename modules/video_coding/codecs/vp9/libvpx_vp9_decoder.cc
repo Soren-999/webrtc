@@ -41,6 +41,11 @@
 namespace webrtc {
 namespace {
 
+// Suppress -Wswitch-enum for intentionally partial switches on external
+// libvpx enums (vpx_color_space_t, vpx_img_fmt_t).
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
+
 // Helper class for extracting VP9 colorspace.
 ColorSpace ExtractVP9ColorSpace(vpx_color_space_t space_t,
                                 vpx_color_range_t range_t,
@@ -102,6 +107,8 @@ ColorSpace ExtractVP9ColorSpace(vpx_color_space_t space_t,
   }
   return ColorSpace(primaries, transfer, matrix, range);
 }
+
+#pragma GCC diagnostic pop
 
 }  // namespace
 
@@ -283,6 +290,9 @@ int LibvpxVp9Decoder::ReturnFrame(const vpx_image_t* img,
   // The buffer can be used directly by the VideoFrame (without copy) by
   // using a Wrapped*Buffer.
   scoped_refptr<VideoFrameBuffer> img_wrapped_buffer;
+  // Suppress -Wswitch-enum for external libvpx vpx_img_fmt_t enum.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
   switch (img->fmt) {
     case VPX_IMG_FMT_I420:
       img_wrapped_buffer = WrapI420Buffer(
@@ -352,6 +362,7 @@ int LibvpxVp9Decoder::ReturnFrame(const vpx_image_t* img,
                         << static_cast<int>(img->fmt);
       return WEBRTC_VIDEO_CODEC_NO_OUTPUT;
   }
+#pragma GCC diagnostic pop
 
   auto builder = VideoFrame::Builder()
                      .set_video_frame_buffer(img_wrapped_buffer)

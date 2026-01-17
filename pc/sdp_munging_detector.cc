@@ -727,6 +727,8 @@ bool HasUfragSdpMunging(const SessionDescriptionInterface* sdesc,
 
 bool IsSdpMungingAllowed(SdpMungingType sdp_munging_type,
                          const FieldTrialsView& trials) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
   switch (sdp_munging_type) {
     case SdpMungingType::kNoModification:
       return true;
@@ -738,6 +740,7 @@ bool IsSdpMungingAllowed(SdpMungingType sdp_munging_type,
       // Handled below.
       break;
   }
+#pragma GCC diagnostic pop
   std::string type_as_string =
       std::to_string(static_cast<int>(sdp_munging_type));
 

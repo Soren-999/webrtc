@@ -104,11 +104,12 @@ uint16_t GetMaxVersion(SSLMode ssl_mode, SSLProtocolVersion version) {
   switch (ssl_mode) {
     case SSL_MODE_TLS:
       switch (version) {
-        default:
         case SSL_PROTOCOL_NOT_GIVEN:
         case SSL_PROTOCOL_TLS_10:
         case SSL_PROTOCOL_TLS_11:
         case SSL_PROTOCOL_TLS_12:
+        // SSL_PROTOCOL_DTLS_* values alias TLS values, handled by default.
+        default:
           return TLS1_2_VERSION;
         case SSL_PROTOCOL_TLS_13:
 #ifdef TLS1_3_VERSION
@@ -119,12 +120,14 @@ uint16_t GetMaxVersion(SSLMode ssl_mode, SSLProtocolVersion version) {
       }
     case SSL_MODE_DTLS:
       switch (version) {
-        default:
         case SSL_PROTOCOL_NOT_GIVEN:
-        case SSL_PROTOCOL_DTLS_10:
-        case SSL_PROTOCOL_DTLS_12:
+        case SSL_PROTOCOL_TLS_10:
+        case SSL_PROTOCOL_TLS_11:
+        case SSL_PROTOCOL_TLS_12:
+        // SSL_PROTOCOL_DTLS_* values alias TLS values, handled by default.
+        default:
           return DTLS1_2_VERSION;
-        case SSL_PROTOCOL_DTLS_13:
+        case SSL_PROTOCOL_TLS_13:
 #ifdef DTLS1_3_VERSION
           return DTLS1_3_VERSION;
 #else
@@ -842,6 +845,9 @@ StreamState OpenSSLStreamAdapter::GetState() const {
         return SS_OPENING;
       }
       return SS_OPEN;
+    case SSL_NONE:
+    case SSL_ERROR:
+    case SSL_CLOSED:
     default:
       return SS_CLOSED;
   }

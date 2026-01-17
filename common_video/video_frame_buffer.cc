@@ -333,6 +333,12 @@ scoped_refptr<PlanarYuvBuffer> WrapYuvBuffer(
     case VideoFrameBuffer::Type::kI444:
       return WrapI444Buffer(width, height, y_plane, y_stride, u_plane, u_stride,
                             v_plane, v_stride, no_longer_used);
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI420A:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
+    case VideoFrameBuffer::Type::kNV12:
     default:
       RTC_CHECK_NOTREACHED();
   }

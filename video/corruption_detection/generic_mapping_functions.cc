@@ -45,6 +45,7 @@ int ChromaThreshold(VideoCodecType codec_type) {
       return kChromaThresholdH264;
     case VideoCodecType::kVideoCodecH265:
       return kChromaThresholdH265;
+    case VideoCodecType::kVideoCodecGeneric:
     default:
       RTC_FATAL() << "Codec type " << CodecTypeToPayloadString(codec_type)
                   << " is not supported.";
@@ -81,6 +82,7 @@ double MapQpToOptimalStdDev(int qp, VideoCodecType codec_type) {
       // in "preset ultrafast -tune zerolatency" mode.
       std_dev = RationalFunction(1.6, -52, 0.1, qp);
       break;
+    case VideoCodecType::kVideoCodecGeneric:
     default:
       RTC_FATAL() << "Codec type " << CodecTypeToPayloadString(codec_type)
                   << " is not supported.";

@@ -231,6 +231,7 @@ bool GetRuntimeIceCandidateType(
     case rtclog::IceCandidatePairConfig::RELAY:
       parsed_type = IceCandidateType::kRelay;
       break;
+    case rtclog::IceCandidatePairConfig::UNKNOWN_CANDIDATE_TYPE:
     default:
       return false;
   }
@@ -946,6 +947,7 @@ IceCandidateType GetRuntimeIceCandidateType(
       return IceCandidateType::kPrflx;
     case rtclog2::IceCandidatePairConfig::RELAY:
       return IceCandidateType::kRelay;
+    case rtclog2::IceCandidatePairConfig::UNKNOWN_CANDIDATE_TYPE:
     default:
       RTC_DCHECK_NOTREACHED();
       return IceCandidateType::kHost;
@@ -968,6 +970,7 @@ bool GetRuntimeIceCandidateType(
     case rtclog2::IceCandidatePairConfig::RELAY:
       parsed_type = IceCandidateType::kRelay;
       break;
+    case rtclog2::IceCandidatePairConfig::UNKNOWN_CANDIDATE_TYPE:
     default:
       return false;
   }

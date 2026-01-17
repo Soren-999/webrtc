@@ -90,19 +90,22 @@ void ComputeErl(const Aec3Optimization& optimization,
   RTC_DCHECK_EQ(kFftLengthBy2Plus1, erl.size());
   // Update the frequency response and echo return loss for the filter.
   switch (optimization) {
-#if defined(WEBRTC_ARCH_X86_FAMILY)
     case Aec3Optimization::kSse2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::ErlComputer_SSE2(H2, erl);
       break;
+#endif
     case Aec3Optimization::kAvx2:
+#if defined(WEBRTC_ARCH_X86_FAMILY)
       aec3::ErlComputer_AVX2(H2, erl);
       break;
 #endif
-#if defined(WEBRTC_HAS_NEON)
     case Aec3Optimization::kNeon:
+#if defined(WEBRTC_HAS_NEON)
       aec3::ErlComputer_NEON(H2, erl);
       break;
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::ErlComputer(H2, erl);
   }
