@@ -1352,6 +1352,7 @@ rtc_library("peer_connection") {
     "../rtc_base:unique_id_generator",
     "../rtc_base:weak_ptr",
     "../rtc_base/containers:flat_map",
+    "../rtc_base/system:plan_b_only",
     "../system_wrappers:metrics",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/functional:any_invocable",
