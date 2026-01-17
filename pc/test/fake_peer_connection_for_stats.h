@@ -327,16 +327,20 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase,
     // TODO(steveanton): Switch tests to use RtpTransceivers directly.
     auto sender_proxy = RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
         signaling_thread_, sender);
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     GetOrCreateFirstTransceiverOfType(sender->media_type())
         ->internal()
         ->AddSenderPlanB(sender_proxy);
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
     return sender_proxy;
   }
 
   PLAN_B_ONLY void RemoveSender(scoped_refptr<RtpSenderInterface> sender) {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     GetOrCreateFirstTransceiverOfType(sender->media_type())
         ->internal()
         ->RemoveSenderPlanB(sender.get());
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
   }
 
   PLAN_B_ONLY scoped_refptr<RtpReceiverInterface> AddReceiver(
@@ -345,17 +349,21 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase,
     auto receiver_proxy =
         RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
             signaling_thread_, worker_thread_, receiver);
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     GetOrCreateFirstTransceiverOfType(receiver->media_type())
         ->internal()
         ->AddReceiverPlanB(receiver_proxy);
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
     return receiver_proxy;
   }
 
   PLAN_B_ONLY void RemoveReceiver(
       scoped_refptr<RtpReceiverInterface> receiver) {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     GetOrCreateFirstTransceiverOfType(receiver->media_type())
         ->internal()
         ->RemoveReceiverPlanB(receiver.get());
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
   }
 
   PLAN_B_ONLY std::pair<FakeVoiceMediaSendChannelForStats*,
