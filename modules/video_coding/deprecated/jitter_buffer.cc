@@ -510,6 +510,8 @@ VCMFrameBufferEnum VCMJitterBuffer::InsertPacket(const VCMPacket& packet,
     case kFlushIndicator:
       RecycleFrameBuffer(frame);
       return kFlushIndicator;
+    case kNotInitialized:
+    case kOldPacket:
     default:
       RTC_DCHECK_NOTREACHED();
   }

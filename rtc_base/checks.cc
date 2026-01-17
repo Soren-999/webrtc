@@ -132,6 +132,10 @@ bool ParseArg(va_list* args, const CheckArgType** fmt, std::string* s) {
     case CheckArgType::kVoidP:
       AppendFormat(s, "%p", va_arg(*args, const void*));
       break;
+    case CheckArgType::kEnd:
+    case CheckArgType::kCheckOp:
+      RTC_DCHECK_NOTREACHED();
+      return false;
     default:
       s->append("[Invalid CheckArgType]");
       return false;

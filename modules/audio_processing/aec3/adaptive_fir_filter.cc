@@ -573,7 +573,10 @@ void AdaptiveFirFilter::Filter(const RenderBuffer& render_buffer,
     case Aec3Optimization::kNeon:
       aec3::ApplyFilter_Neon(render_buffer, current_size_partitions_, H_, S);
       break;
+#else
+    case Aec3Optimization::kNeon:
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::ApplyFilter(render_buffer, current_size_partitions_, H_, S);
   }
@@ -617,7 +620,10 @@ void AdaptiveFirFilter::ComputeFrequencyResponse(
     case Aec3Optimization::kNeon:
       aec3::ComputeFrequencyResponse_Neon(current_size_partitions_, H_, H2);
       break;
+#else
+    case Aec3Optimization::kNeon:
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::ComputeFrequencyResponse(current_size_partitions_, H_, H2);
   }
@@ -645,7 +651,10 @@ void AdaptiveFirFilter::AdaptAndUpdateSize(const RenderBuffer& render_buffer,
       aec3::AdaptPartitions_Neon(render_buffer, G, current_size_partitions_,
                                  &H_);
       break;
+#else
+    case Aec3Optimization::kNeon:
 #endif
+    case Aec3Optimization::kNone:
     default:
       aec3::AdaptPartitions(render_buffer, G, current_size_partitions_, &H_);
   }

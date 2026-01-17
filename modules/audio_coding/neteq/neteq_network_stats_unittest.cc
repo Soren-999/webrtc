@@ -226,6 +226,7 @@ class NetEqNetworkStatsTest {
     case kLargerThan:                          \
       EXPECT_GT(stats.x, expects.stats_ref.x); \
       break;                                   \
+    case kIgnore:                              \
     default:                                   \
       break;                                   \
   }

@@ -381,6 +381,7 @@ config("common_config") {
   if (is_clang) {
     cflags += [
       "-Wshadow",
+      "-Wswitch-enum",
 
       # See https://reviews.llvm.org/D56731 for details about this
       # warning.

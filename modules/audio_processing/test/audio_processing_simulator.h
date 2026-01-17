@@ -32,7 +32,12 @@
 #include "modules/audio_processing/test/test_utils.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/task_queue_for_test.h"
+
+// Suppress -Wswitch-enum for third-party TFLite headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
 #include "third_party/tflite/src/tensorflow/lite/model_builder.h"
+#pragma GCC diagnostic pop
 
 namespace webrtc {
 namespace test {

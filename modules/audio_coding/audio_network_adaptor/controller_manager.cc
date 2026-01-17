@@ -288,6 +288,7 @@ std::unique_ptr<ControllerManager> ControllerManagerImpl::Create(
             controller_config.frame_length_controller_v2(),
             encoder_frame_lengths_ms);
         break;
+      case audio_network_adaptor::config::Controller::CONTROLLER_NOT_SET:
       default:
         RTC_DCHECK_NOTREACHED();
     }

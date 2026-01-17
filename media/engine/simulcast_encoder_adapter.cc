@@ -891,6 +891,8 @@ VideoCodec SimulcastEncoderAdapter::MakeStreamCodec(
       case kVideoCodecAV1:
         memset(codec_params.AV1(), 0, sizeof(VideoCodecAV1));
         break;
+      case kVideoCodecGeneric:
+      case kVideoCodecH265:
       default:
         break;
     }

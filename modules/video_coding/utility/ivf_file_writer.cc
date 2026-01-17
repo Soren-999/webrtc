@@ -111,6 +111,7 @@ bool IvfFileWriter::WriteHeader() {
       ivf_header[10] = '6';
       ivf_header[11] = '5';
       break;
+    case kVideoCodecGeneric:
     default:
       // For unknown codec type use **** code. You can specify actual payload
       // format when playing the video with ffplay: ffplay -f H263 file.ivf

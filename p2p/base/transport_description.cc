@@ -132,6 +132,8 @@ std::optional<ConnectionRole> StringToConnectionRole(
 
 bool ConnectionRoleToString(const ConnectionRole& role, std::string* role_str) {
   switch (role) {
+    case CONNECTIONROLE_NONE:
+      return false;
     case CONNECTIONROLE_ACTIVE:
       *role_str = CONNECTIONROLE_ACTIVE_STR;
       break;

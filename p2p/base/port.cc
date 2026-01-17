@@ -69,6 +69,8 @@ PacketInfoProtocolType ConvertProtocolTypeToPacketInfoProtocolType(
       return PacketInfoProtocolType::kSsltcp;
     case ProtocolType::PROTO_TLS:
       return PacketInfoProtocolType::kTls;
+    case ProtocolType::PROTO_DTLS:
+    // PROTO_LAST equals PROTO_TLS, handled above.
     default:
       return PacketInfoProtocolType::kUnknown;
   }
@@ -730,6 +732,7 @@ bool Port::MaybeIceRoleConflict(const SocketAddress& addr,
         }
       }
       break;
+    case ICEROLE_UNKNOWN:
     default:
       RTC_DCHECK_NOTREACHED();
   }

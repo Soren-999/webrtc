@@ -8,6 +8,10 @@
  * be found in the AUTHORS file in the root of the source tree.
  */
 
+// Suppress -Wswitch-enum for third-party libgav1 headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
+
 #include "video/corruption_detection/evaluation/av1_qp_parser.h"
 
 #include <cstdint>
@@ -17,6 +21,8 @@
 #include "third_party/libgav1/src/src/buffer_pool.h"
 #include "third_party/libgav1/src/src/gav1/status_code.h"
 #include "third_party/libgav1/src/src/obu_parser.h"
+
+#pragma GCC diagnostic pop
 
 namespace webrtc {
 

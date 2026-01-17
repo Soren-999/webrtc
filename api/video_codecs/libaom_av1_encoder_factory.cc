@@ -419,6 +419,13 @@ void PrepareInputImage(const VideoFrameBuffer& input_buffer,
     case VideoFrameBuffer::Type::kNV12:
       input_format = AOM_IMG_FMT_NV12;
       break;
+    case VideoFrameBuffer::Type::kNative:
+    case VideoFrameBuffer::Type::kI420A:
+    case VideoFrameBuffer::Type::kI422:
+    case VideoFrameBuffer::Type::kI444:
+    case VideoFrameBuffer::Type::kI010:
+    case VideoFrameBuffer::Type::kI210:
+    case VideoFrameBuffer::Type::kI410:
     default:
       RTC_CHECK_NOTREACHED();
       return;

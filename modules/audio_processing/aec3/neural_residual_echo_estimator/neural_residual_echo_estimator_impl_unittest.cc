@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+// Suppress -Wswitch-enum for third-party TFLite headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
+
 #include "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.h"
 
 #include <algorithm>
@@ -38,6 +42,8 @@
 #else
 #include "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator.pb.h"
 #endif
+
+#pragma GCC diagnostic pop
 
 namespace webrtc {
 namespace {
@@ -105,6 +111,7 @@ class MockModelRunner : public NeuralResidualEchoEstimatorImpl::ModelRunner {
       case ModelOutputEnum::kModelState:
         // Mock model state output if needed, for now return empty
         return ArrayView<const float>();
+      case ModelOutputEnum::kNumOutputs:
       default:
         RTC_CHECK(false);
         return ArrayView<float>();

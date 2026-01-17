@@ -718,6 +718,9 @@ int PhysicalSocket::TranslateOption(Option opt, int* slevel, int* sopt) {
       *slevel = IPPROTO_TCP;
       *sopt = TCP_NODELAY;
       break;
+    case OPT_IPV6_V6ONLY:
+      RTC_LOG(LS_WARNING) << "Socket::OPT_IPV6_V6ONLY not supported.";
+      return -1;
     case OPT_DSCP:
 #if defined(WEBRTC_POSIX)
       if (family_ == AF_INET6) {

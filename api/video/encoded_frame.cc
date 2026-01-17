@@ -127,6 +127,8 @@ void EncodedFrame::CopyCodecSpecific(const RTPVideoHeader* header) {
         _codecSpecificInfo.codecType = kVideoCodecAV1;
         break;
       }
+      case kVideoCodecGeneric:
+      case kVideoCodecH265:
       default: {
         _codecSpecificInfo.codecType = kVideoCodecGeneric;
         break;

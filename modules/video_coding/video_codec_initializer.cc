@@ -372,6 +372,7 @@ VideoCodec VideoCodecInitializer::SetupCodec(
       video_codec.spatialLayers[0].maxBitrate = video_codec.maxBitrate;
       video_codec.spatialLayers[0].active = codec_active;
       break;
+    case kVideoCodecGeneric:
     default:
       // TODO(pbos): Support encoder_settings codec-agnostically.
       RTC_DCHECK(!config.encoder_specific_settings)

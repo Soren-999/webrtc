@@ -333,7 +333,13 @@ void H264BitstreamParser::ParseSlice(ArrayView<const uint8_t> slice) {
     case H264::NaluType::kFiller:
     case H264::NaluType::kSei:
     case H264::NaluType::kPrefix:
+    case H264::NaluType::kEndOfSequence:
+    case H264::NaluType::kEndOfStream:
+    case H264::NaluType::kStapA:
+    case H264::NaluType::kFuA:
       break;  // Ignore these nalus, as we don't care about their contents.
+    case H264::NaluType::kSlice:
+    case H264::NaluType::kIdr:
     default:
       Result res = ParseNonParameterSetNalu(slice, nalu_type);
       if (res != kOk)

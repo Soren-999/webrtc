@@ -175,6 +175,9 @@ std::optional<H264ProfileLevelId> ParseH264ProfileLevelId(const char* str) {
   H264Level level;
 
   switch (level_casted) {
+    case H264Level::kLevel1_b:
+      // level_idc 0 is not valid and should return nullopt via default.
+      return std::nullopt;
     case H264Level::kLevel1_1:
       level = (profile_iop & kConstraintSet3Flag) != 0 ? H264Level::kLevel1_b
                                                        : H264Level::kLevel1_1;
@@ -261,6 +264,9 @@ std::optional<std::string> H264ProfileLevelIdToString(
       case H264Profile::kProfileMain:
         return {"4d100b"};
       // Level 1b is not allowed for other profiles.
+      case H264Profile::kProfileConstrainedHigh:
+      case H264Profile::kProfileHigh:
+      case H264Profile::kProfilePredictiveHigh444:
       default:
         return std::nullopt;
     }

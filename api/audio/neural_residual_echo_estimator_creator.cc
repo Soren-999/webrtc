@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+// Suppress -Wswitch-enum for third-party TFLite headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
+
 #include "api/audio/neural_residual_echo_estimator_creator.h"
 
 #include <memory>
@@ -18,6 +22,8 @@
 #include "rtc_base/checks.h"
 #include "third_party/tflite/src/tensorflow/lite/model_builder.h"
 #include "third_party/tflite/src/tensorflow/lite/op_resolver.h"
+
+#pragma GCC diagnostic pop
 
 namespace webrtc {
 

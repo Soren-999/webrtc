@@ -59,6 +59,7 @@ size_t ExpectedBaseValueSize(const FieldParameters& params, T value) {
       return 8;
     case FieldType::kVarInt:
       return ExpectedVarIntSize(value);
+    case FieldType::kString:
     default:
       break;
   }

@@ -102,7 +102,12 @@ bool IsSameCodecSpecific(const std::string& name1,
       return H265IsSameProfile(params1, params2) &&
              H265IsSameTier(params1, params2) &&
              IsSameH265TxMode(params1, params2);
+#else
+    case kVideoCodecH265:
+      return true;
 #endif
+    case kVideoCodecGeneric:
+    case kVideoCodecVP8:
     default:
       return true;
   }

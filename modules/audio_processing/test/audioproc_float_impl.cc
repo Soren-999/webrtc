@@ -8,6 +8,10 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+// Suppress -Wswitch-enum for third-party TFLite headers.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wswitch-enum"
+
 #include "modules/audio_processing/test/audioproc_float_impl.h"
 
 #include <cstdint>
@@ -43,6 +47,8 @@
 #include "rtc_base/checks.h"
 #include "third_party/tflite/src/tensorflow/lite/kernels/register.h"
 #include "third_party/tflite/src/tensorflow/lite/model_builder.h"
+
+#pragma GCC diagnostic pop
 
 constexpr int kParameterNotSpecifiedValue = -10000;
 

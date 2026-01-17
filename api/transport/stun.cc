@@ -812,6 +812,8 @@ StunAttribute* StunAttribute::Create(StunAttributeValueType value_type,
                                      uint16_t length,
                                      StunMessage* owner) {
   switch (value_type) {
+    case STUN_VALUE_UNKNOWN:
+      return nullptr;
     case STUN_VALUE_ADDRESS:
       return new StunAddressAttribute(type, length);
     case STUN_VALUE_XOR_ADDRESS:
