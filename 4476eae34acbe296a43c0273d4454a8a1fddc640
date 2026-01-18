@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f704bc5_b8f9d774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-01-18T19:33:10Z",
+      "side": 1,
+      "message": "@henrika@webrtc.org Thanks a lot for the thoughtful review and for the kind words — I really appreciate you taking the time to look at this in detail.\n\nI do want to clarify one important point, since it directly relates to the risk you outlined. I’m actually not deeply experienced with audio programming or native ADMs specifically. My goal with this CL wasn’t to take long-term ownership of this area, but to surface a concrete issue I ran into and help point the team to where the problem appears to be.\n\nTo be fully transparent, AI tools helped guide me toward the relevant parts of the codebase and possible causes. From there, I validated the behavior through extensive testing on my own hardware and setups. However, I haven’t been able to confirm the behavior across a wider range of devices or configurations, and I can’t guarantee that it covers all edge cases. I did attempt to gather broader feedback by asking users in the WebRTC and Discord communities to test the fix on their own setups, but I didn’t receive any responses or volunteers willing to test, so I wasn’t able to validate the behavior beyond my own devices (links below for reference):\n\nhttps://www.reddit.com/r/WebRTC/comments/1q7ezhu/help_me_test_my_fix_for_discord_audio_interface/\n\nhttps://www.reddit.com/r/discordapp/comments/1q7efg7/help_me_test_my_fix_for_discord_audio_interface/\n\nI completely understand and agree with the concern that, if this code were to be widely used and issues arose later, it could be difficult for the team to support — especially given the limited focus on native ADMs and hardware-backed testing. Related to that, I should also set expectations clearly: I won’t have the bandwidth to do additional work on this CL beyond what’s already here, nor to provide ongoing maintenance or support for this code in the future.\n\nMy intent here was primarily to raise awareness of the issue, provide a concrete fix that works for the scenarios I could test, and leave it to the team to decide whether landing it (or adapting it) makes sense given the tradeoffs. I’m completely fine if the conclusion is that this is better left as a reference or not landed at all.\n\nThanks again for the careful review and for looping in @mbonadei@webrtc.org. I’m happy to answer clarification questions about the existing changes, but otherwise I’ll defer to your and the team’s judgment on how (or whether) to move forward with this.",
+      "parentUuid": "459990e2_5614c568",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47c80df0_e53673b5",
         "filename": "modules/audio_device/mac/audio_device_mac.cc",
         "patchSetId": 1
