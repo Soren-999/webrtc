@@ -1228,18 +1228,90 @@ bool RtpTransceiver::SetChannelLocalContent(
     const MediaContentDescription* content,
     SdpType type,
     std::string& error_desc) {
-  RTC_DCHECK_RUN_ON(context()->worker_thread());
-  RTC_DCHECK(channel_);
-  return channel_->SetLocalContent(content, type, error_desc);
+  RTC_DCHECK_RUN_ON(context()->signaling_thread());
+  if (!channel_) {
+    return false;
+  }
+
+  std::vector<uint32_t> ssrcs;
+  for (const auto& sender : senders_) {
+    uint32_t ssrc = sender->ssrc();
+    if (ssrc != 0) {
+      ssrcs.push_back(ssrc);
+    }
+  }
+
+  auto result = context()->worker_thread()->BlockingCall(
+      [&]() -> std::optional<std::vector<RtpParameters>> {
+        RTC_DCHECK_RUN_ON(context()->worker_thread());
+        if (!channel_->SetLocalContent(content, type, error_desc)) {
+          return std::nullopt;
+        }
+
+        std::vector<RtpParameters> params;
+        params.reserve(ssrcs.size());
+        for (uint32_t ssrc : ssrcs) {
+          params.push_back(
+              channel_->media_send_channel()->GetRtpSendParameters(ssrc));
+        }
+        return params;
+      });
+
+  if (result) {
+    size_t i = 0;
+    for (const auto& sender : senders_) {
+      if (sender->ssrc() != 0) {
+        sender->internal()->SetCachedParameters(std::move(result->at(i++)));
+      }
+    }
+  }
+
+  return result.has_value();
 }
 
 bool RtpTransceiver::SetChannelRemoteContent(
     const MediaContentDescription* content,
     SdpType type,
     std::string& error_desc) {
-  RTC_DCHECK_RUN_ON(context()->worker_thread());
-  RTC_DCHECK(channel_);
-  return channel_->SetRemoteContent(content, type, error_desc);
+  RTC_DCHECK_RUN_ON(context()->signaling_thread());
+  if (!channel_) {
+    return false;
+  }
+  std::vector<uint32_t> ssrcs;
+  for (const auto& sender : senders_) {
+    uint32_t ssrc = sender->ssrc();
+    if (ssrc != 0) {
+      ssrcs.push_back(ssrc);
+    }
+  }
+
+  auto result = context()->worker_thread()->BlockingCall(
+      [&]() -> std::optional<std::vector<RtpParameters>> {
+        RTC_DCHECK_RUN_ON(context()->worker_thread());
+        RTC_DCHECK(channel_);
+        if (!channel_->SetRemoteContent(content, type, error_desc)) {
+          return std::nullopt;
+        }
+
+        std::vector<RtpParameters> params;
+        params.reserve(ssrcs.size());
+        for (uint32_t ssrc : ssrcs) {
+          params.push_back(
+              channel_->media_send_channel()->GetRtpSendParameters(ssrc));
+        }
+        return params;
+      });
+
+  if (result) {
+    size_t i = 0;
+    for (const auto& sender : senders_) {
+      if (sender->ssrc() != 0) {
+        sender->internal()->SetCachedParameters(std::move(result->at(i++)));
+      }
+    }
+  }
+
+  return result.has_value();
 }
 
 bool RtpTransceiver::SetChannelPayloadTypeDemuxingEnabled(bool enabled) {
