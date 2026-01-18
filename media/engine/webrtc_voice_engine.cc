@@ -1131,6 +1131,13 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
         config_.send_codec_spec->target_bitrate_bps = send_rate;
       }
     }
+
+    // Make sure to complete updating of the parameters before the callback is
+    // issued.
+    rtp_parameters_.rtcp.cname = config_.rtp.c_name;
+    rtp_parameters_.rtcp.reduced_size =
+        config_.rtp.rtcp_mode == RtcpMode::kReducedSize;
+
     if (reconfigure_send_stream) {
       // Changing adaptive_ptime may update the audio network adaptor config
       // used.
@@ -1140,10 +1147,6 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
     } else {
       InvokeSetParametersCallback(callback, RTCError::OK());
     }
-
-    rtp_parameters_.rtcp.cname = config_.rtp.c_name;
-    rtp_parameters_.rtcp.reduced_size =
-        config_.rtp.rtcp_mode == RtcpMode::kReducedSize;
 
     // parameters.encodings[0].active could have changed.
     UpdateSendState();
@@ -1360,7 +1363,8 @@ bool WebRtcVoiceSendChannel::SetSenderParameters(
           RTCError error =
               send_stream->SetRtpParameters(rtp_parameters, nullptr);
           if (error.ok()) {
-            on_rtp_send_parameters_changed_callback_.Send(ssrc, rtp_parameters);
+            on_rtp_send_parameters_changed_callback_.Send(
+                ssrc, GetRtpSendParameters(ssrc));
           }
         } else {
           RTC_DCHECK(rtp_parameters == send_stream->rtp_parameters());
@@ -1423,7 +1427,14 @@ bool WebRtcVoiceSendChannel::SetSenderParameters(
   for (auto& it : send_streams_) {
     it.second->SetRtcpMode(rtcp_mode_);
   }
-  return SetOptions(params.options);
+  bool success = SetOptions(params.options);
+  if (success) {
+    for (auto& [ssrc, stream] : send_streams_) {
+      on_rtp_send_parameters_changed_callback_.Send(ssrc,
+                                                    GetRtpSendParameters(ssrc));
+    }
+  }
+  return success;
 }
 
 std::optional<Codec> WebRtcVoiceSendChannel::GetSendCodec() const {
@@ -2035,7 +2046,8 @@ RTCError WebRtcVoiceSendChannel::SetRtpSendParameters(
   RTCError error =
       it->second->SetRtpParameters(reduced_params, std::move(callback));
   if (error.ok()) {
-    on_rtp_send_parameters_changed_callback_.Send(ssrc, reduced_params);
+    on_rtp_send_parameters_changed_callback_.Send(ssrc,
+                                                  GetRtpSendParameters(ssrc));
   }
   return error;
 }

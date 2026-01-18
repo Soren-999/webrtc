@@ -424,10 +424,16 @@ class RtpSendChannelHelper : public Base, public MediaChannelUtil {
   void SetFrameEncryptor(uint32_t /* ssrc */,
                          scoped_refptr<FrameEncryptorInterface>
                          /* frame_encryptor */) override {}
+
   void SetEncoderToPacketizerFrameTransformer(
       uint32_t /* ssrc */,
       scoped_refptr<FrameTransformerInterface> /* frame_transformer */)
       override {}
+
+  void NotifyRtpSendParametersChanged(uint32_t ssrc,
+                                      const RtpParameters& parameters) {
+    on_rtp_send_parameters_changed_callback_.Send(ssrc, parameters);
+  }
 
   void SetInterface(MediaChannelNetworkInterface* iface) override {
     network_interface_ = iface;

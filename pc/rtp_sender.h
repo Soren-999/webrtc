@@ -85,10 +85,13 @@ class RtpSenderInternal : public RtpSenderInterface {
 
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
-  virtual RtpParameters GetParametersInternal() const = 0;
-  virtual void SetParametersInternal(const RtpParameters& parameters,
-                                     SetParametersCallback,
-                                     bool blocking) = 0;
+  virtual RtpParameters GetParametersInternal(
+      bool may_use_cache = true,
+      bool with_all_layers = false) const = 0;
+  virtual RTCError SetParametersInternal(const RtpParameters& parameters,
+                                         SetParametersCallback,
+                                         bool blocking) = 0;
+  virtual void SetCachedParameters(RtpParameters parameters) = 0;
 
   // GetParameters and SetParameters will remove deactivated simulcast layers
   // and restore them on SetParameters. This is probably a Bad Idea, but we
@@ -147,10 +150,13 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   // `GetParameters` and `SetParameters` operate with a transactional model.
   // Allow access to get/set parameters without invalidating transaction id.
-  RtpParameters GetParametersInternal() const override;
-  void SetParametersInternal(const RtpParameters& parameters,
-                             SetParametersCallback callback = nullptr,
-                             bool blocking = true) override;
+  RtpParameters GetParametersInternal(
+      bool may_use_cache = true,
+      bool with_all_layers = false) const override;
+  RTCError SetParametersInternal(const RtpParameters& parameters,
+                                 SetParametersCallback callback = nullptr,
+                                 bool blocking = true) override;
+  void SetCachedParameters(RtpParameters parameters) override;
   RTCError CheckSetParameters(const RtpParameters& parameters);
   RtpParameters GetParametersInternalWithAllLayers() const override;
   RTCError SetParametersInternalWithAllLayers(
@@ -279,6 +285,8 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   std::vector<std::string> stream_ids_;
   RtpParameters init_parameters_;
+  mutable std::optional<RtpParameters> cached_parameters_
+      RTC_GUARDED_BY(signaling_thread_);
   std::vector<Codec> send_codecs_;
 
   // TODO(tommi): Several member variables in this class (ssrc_, stopped_, etc)
