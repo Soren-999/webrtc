@@ -60,6 +60,7 @@ class MockRtpSenderInternal : public RtpSenderInternal {
               set_transport,
               (webrtc::scoped_refptr<DtlsTransportInterface>),
               (override));
+  MOCK_METHOD(void, SetCachedParameters, (const RtpParameters&), (override));
   MOCK_METHOD(RtpParameters, GetParameters, (), (const, override));
   MOCK_METHOD(RtpParameters,
               GetParametersInternal,
@@ -74,7 +75,7 @@ class MockRtpSenderInternal : public RtpSenderInternal {
               SetParametersAsync,
               (const RtpParameters&, SetParametersCallback),
               (override));
-  MOCK_METHOD(void,
+  MOCK_METHOD(RTCError,
               SetParametersInternal,
               (const RtpParameters&, SetParametersCallback, bool blocking),
               (override));
@@ -111,7 +112,7 @@ class MockRtpSenderInternal : public RtpSenderInternal {
               SetMediaChannel,
               (webrtc::MediaSendChannelInterface*),
               (override));
-  MOCK_METHOD(void, ClearCache, (), (override));
+
   MOCK_METHOD(void, SetSsrc, (uint32_t), (override));
   MOCK_METHOD(void,
               set_stream_ids,
