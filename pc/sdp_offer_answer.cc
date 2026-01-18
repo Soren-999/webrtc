@@ -3419,12 +3419,6 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
           stable_state.fired_direction());
     }
 
-    // https://github.com/w3c/webrtc-pc/issues/3081
-    transceiver->internal()->set_receptive(
-        transceiver->internal()->current_direction() &&
-        RtpTransceiverDirectionHasRecv(
-            *transceiver->internal()->current_direction()));
-
     if (stable_state.remote_stream_ids()) {
       std::vector<scoped_refptr<MediaStreamInterface>> added_streams;
       std::vector<scoped_refptr<MediaStreamInterface>> removed_streams;
@@ -3471,6 +3465,18 @@ RTCError SdpOfferAnswerHandler::Rollback(SdpType desc_type) {
       transceiver->internal()->set_mid(stable_state.mid());
       transceiver->internal()->set_mline_index(stable_state.mline_index());
     }
+  }
+
+  // https://github.com/w3c/webrtc-pc/issues/3081
+  for (const auto& transceiver_ext : transceivers()->List()) {
+    auto transceiver = transceiver_ext->internal();
+    if (transceiver->stopped()) {
+      continue;
+    }
+    bool new_receptive =
+        transceiver->current_direction() &&
+        RtpTransceiverDirectionHasRecv(*transceiver->current_direction());
+    transceiver->set_receptive(new_receptive);
   }
   RTCError e = transport_controller_s()->RollbackTransports();
   if (!e.ok()) {
@@ -5196,16 +5202,14 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     // - bugs.webrtc.org/12462
     // - crbug.com/1157227
     // - crbug.com/1187289
-    for (const auto& entry : channels) {
+    for (const auto& [transceiver, content] : channels) {
       std::string error;
-      bool success = context_->worker_thread()->BlockingCall([&]() {
-        return (source == CS_LOCAL) ? entry.first->SetChannelLocalContent(
-                                          entry.second, type, error)
-                                    : entry.first->SetChannelRemoteContent(
-                                          entry.second, type, error);
-      });
+      bool success =
+          (source == CS_LOCAL)
+              ? transceiver->SetChannelLocalContent(content, type, error)
+              : transceiver->SetChannelRemoteContent(content, type, error);
       if (!success) {
-        LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER, error);
+        return LOG_ERROR(RTCError::InvalidParameter() << error);
       }
     }
     // If local and remote are both set, we assume that it's safe to trigger
