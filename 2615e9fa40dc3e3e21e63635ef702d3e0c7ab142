@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af58a45_e5f94203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-19T09:16:48Z",
+      "side": 1,
+      "message": "(rebase does not seem to require reapproval and looks harmless)",
+      "revId": "2615e9fa40dc3e3e21e63635ef702d3e0c7ab142",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
