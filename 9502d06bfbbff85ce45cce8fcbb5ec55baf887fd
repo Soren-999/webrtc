@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640283df_24e51c4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T11:56:54Z",
+      "side": 1,
+      "message": "With this one in, it seems safe to turn the flag on by default (Chrome doesn\u0027t use Plan B methods, and Internal doesn\u0027t care whether the methods are deprecated or not).",
+      "revId": "9502d06bfbbff85ce45cce8fcbb5ec55baf887fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
