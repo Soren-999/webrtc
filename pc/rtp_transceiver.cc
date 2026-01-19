@@ -331,7 +331,7 @@ RtpTransceiver::RtpTransceiver(
   receivers_.push_back(std::move(receiver));
   if (media_type_ == MediaType::VIDEO) {
     ConfigureExtraVideoHeaderExtensions(
-        sender_internal->GetParametersInternal().encodings,
+        sender_internal()->GetReadOnlyEncodings(),
         header_extensions_to_negotiate_);
   }
   ConfigureSendCodecs(codec_vendor(), media_type_, sender_internal);
