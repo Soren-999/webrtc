@@ -51,6 +51,24 @@
       "message": "I get the error \n\nsdk/objc/components/renderer/metal/RTCMTLRenderer.h:54:39: error: cannot find protocol declaration for \u0027RTCMTLRenderer\u0027; did you mean \u0027GOOGRTCMTLRenderer\u0027?",
       "revId": "2350ef7ed1e9ccb9341d87401487776f4f209f8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b71ee6b_9a83a156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-19T13:58:43Z",
+      "side": 1,
+      "message": "Thank you, `git grep -n -e \"^@implementation\" -e \"^@interface\" -e \"^@protocol\" | grep -v RTC_OBJC`\nis now empty but wasn\u0027t before.\n\nOne more try please",
+      "parentUuid": "f476e499_5f66c192",
+      "revId": "2350ef7ed1e9ccb9341d87401487776f4f209f8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
