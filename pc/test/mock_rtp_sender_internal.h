@@ -68,16 +68,12 @@ class MockRtpSenderInternal : public RtpSenderInternal {
               (const, override));
   MOCK_METHOD(std::vector<RtpEncodingParameters>,
               GetReadOnlyEncodings,
-              (),
+              (bool),
               (const, override));
   MOCK_METHOD(RTCError, SetParameters, (const RtpParameters&), (override));
   MOCK_METHOD(void,
               SetParametersAsync,
               (const RtpParameters&, SetParametersCallback),
-              (override));
-  MOCK_METHOD(void,
-              SetParametersInternal,
-              (const RtpParameters&, SetParametersCallback, bool blocking),
               (override));
   MOCK_METHOD(RTCError,
               SetParametersInternalWithAllLayers,
