@@ -66,6 +66,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/system/plan_b_only.h"
 #include "rtc_base/thread.h"
 
 namespace webrtc {
@@ -97,17 +98,16 @@ RTCError VerifyCodecPreferences(const std::vector<RtpCodecCapability>& codecs,
                                 return IsSameRtpCodec(codec_capability, codec);
                               });
       })) {
-    LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_MODIFICATION,
-                         "Invalid codec preferences: Missing codec from codec "
-                         "capabilities.");
+    return LOG_ERROR(RTCError::InvalidModification()
+                     << "Invalid codec preferences: Missing codec from codec "
+                        "capabilities.");
   }
   // If `codecs` only contains entries for RTX, RED, FEC or Comfort Noise, throw
   // InvalidModificationError.
   if (!HasAnyMediaCodec(codecs)) {
-    LOG_AND_RETURN_ERROR(
-        RTCErrorType::INVALID_MODIFICATION,
-        "Invalid codec preferences: codec list must have a non "
-        "RTX, RED, FEC or Comfort Noise entry.");
+    return LOG_ERROR(RTCError::InvalidModification()
+                     << "Invalid codec preferences: codec list must have a non "
+                        "RTX, RED, FEC or Comfort Noise entry.");
   }
   return RTCError::OK();
 }
@@ -162,39 +162,31 @@ scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
     return RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
         context->signaling_thread(),
         AudioRtpSender::Create(
-            env, context->worker_thread(), sender_id, legacy_stats,
-            set_streams_observer,
+            env, context->signaling_thread(), context->worker_thread(),
+            sender_id, legacy_stats, set_streams_observer,
             static_cast<VoiceMediaSendChannelInterface*>(media_send_channel)));
   }
   RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
   return RtpSenderProxyWithInternal<RtpSenderInternal>::Create(
       context->signaling_thread(),
       VideoRtpSender::Create(
-          env, context->worker_thread(), sender_id, set_streams_observer,
+          env, context->signaling_thread(), context->worker_thread(), sender_id,
+          set_streams_observer,
           static_cast<VideoMediaSendChannelInterface*>(media_send_channel)));
 }
 
-scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
-    MediaType media_type,
-    const Environment& env,
-    ConnectionContext* context,
-    LegacyStatsCollectorInterface* legacy_stats,
-    RtpSenderBase::SetStreamsObserver* set_streams_observer,
-    absl::string_view sender_id,
-    MediaSendChannelInterface* media_send_channel,
+void ConfigureSender(
+    scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>& sender,
     MediaStreamTrackInterface* track,
     const std::vector<std::string>& stream_ids,
     const std::vector<RtpEncodingParameters>& send_encodings,
     CodecVendor& codec_vendor) {
-  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender =
-      CreateSender(media_type, env, context, legacy_stats, set_streams_observer,
-                   sender_id, media_send_channel);
   bool set_track_succeeded = sender->SetTrack(track);
   RTC_DCHECK(set_track_succeeded);
-  sender->internal()->set_stream_ids(stream_ids);
-  sender->internal()->set_init_send_encodings(send_encodings);
-  ConfigureSendCodecs(codec_vendor, media_type, sender->internal());
-  return sender;
+  auto* internal = sender->internal();
+  internal->set_stream_ids(stream_ids);
+  internal->set_init_send_encodings(send_encodings);
+  ConfigureSendCodecs(codec_vendor, sender->media_type(), internal);
 }
 
 template <typename RtpReceiverT, typename ReceiveInterface>
@@ -334,14 +326,15 @@ RtpTransceiver::RtpTransceiver(
   RTC_DCHECK_EQ(sender->media_type(), receiver->media_type());
   RTC_DCHECK_EQ(media_type_, sender->media_type());
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
+  auto* sender_internal = sender->internal();
   senders_.push_back(std::move(sender));
   receivers_.push_back(std::move(receiver));
   if (media_type_ == MediaType::VIDEO) {
     ConfigureExtraVideoHeaderExtensions(
-        sender_internal()->GetParametersInternal().encodings,
+        sender_internal->GetParametersInternal().encodings,
         header_extensions_to_negotiate_);
   }
-  ConfigureSendCodecs(codec_vendor(), media_type_, sender_internal().get());
+  ConfigureSendCodecs(codec_vendor(), media_type_, sender_internal);
 }
 
 RtpTransceiver::RtpTransceiver(
@@ -399,12 +392,14 @@ RtpTransceiver::RtpTransceiver(
         video_options, crypto_options, video_bitrate_allocator_factory);
     owned_send_channel_ = std::move(channels.first);
     owned_receive_channel_ = std::move(channels.second);
+    senders_.push_back(CreateSender(media_type_, env_, context_, legacy_stats_,
+                                    set_streams_observer_, sender_id,
+                                    owned_send_channel_.get()));
   });
 
-  senders_.push_back(CreateSender(
-      media_type_, env_, context_, legacy_stats_, set_streams_observer_,
-      sender_id, owned_send_channel_.get(), track.get(), stream_ids,
-      init_send_encodings, codec_vendor()));
+  ConfigureSender(senders_.back(), track.get(), stream_ids, init_send_encodings,
+                  codec_vendor());
+
   receivers_.push_back(CreateReceiver(
       media_type_, context_->signaling_thread(), context_->worker_thread(),
       receiver_id.empty() ? CreateRandomUuid() : receiver_id,
@@ -514,7 +509,7 @@ RTCError RtpTransceiver::SetChannel(
   RTC_DCHECK(!channel_);
   // Cannot set a channel on a stopped transceiver.
   if (stopped_) {
-    return RTCError(RTCErrorType::INVALID_STATE);
+    return RTCError::InvalidState();
   }
 
   RTC_LOG_THREAD_BLOCK_COUNT();
@@ -669,7 +664,7 @@ void RtpTransceiver::ClearMediaChannelReferences() {
   media_engine_ref_ = nullptr;
 }
 
-void RtpTransceiver::AddSenderPlanB(
+PLAN_B_ONLY void RtpTransceiver::AddSenderPlanB(
     scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender) {
   RTC_DCHECK_RUN_ON(thread_);
   RTC_DCHECK(!stopped_);
@@ -681,7 +676,7 @@ void RtpTransceiver::AddSenderPlanB(
   senders_.push_back(sender);
 }
 
-scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
+PLAN_B_ONLY scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
 RtpTransceiver::AddSenderPlanB(
     scoped_refptr<MediaStreamTrackInterface> track,
     absl::string_view sender_id,
@@ -692,16 +687,18 @@ RtpTransceiver::AddSenderPlanB(
   RTC_DCHECK(!unified_plan_);
   RTC_DCHECK(media_type_ == MediaType::AUDIO ||
              media_type_ == MediaType::VIDEO);
-  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> sender =
-      CreateSender(media_type_, env_, context_, legacy_stats_,
-                   set_streams_observer_, sender_id,
-                   channel_ ? channel_->media_send_channel() : nullptr,
-                   track.get(), stream_ids, send_encodings, codec_vendor());
-  senders_.push_back(sender);
-  return sender;
+  context_->worker_thread()->BlockingCall([&]() mutable {
+    RTC_DCHECK_RUN_ON(context()->worker_thread());
+    senders_.push_back(CreateSender(
+        media_type_, env_, context_, legacy_stats_, set_streams_observer_,
+        sender_id, channel_ ? channel_->media_send_channel() : nullptr));
+  });
+  ConfigureSender(senders_.back(), track.get(), stream_ids, send_encodings,
+                  codec_vendor());
+  return senders_.back();
 }
 
-bool RtpTransceiver::RemoveSenderPlanB(RtpSenderInterface* sender) {
+PLAN_B_ONLY bool RtpTransceiver::RemoveSenderPlanB(RtpSenderInterface* sender) {
   RTC_DCHECK(!unified_plan_);
   RTC_DCHECK_EQ(media_type(), sender->media_type());
   auto it = absl::c_find(senders_, sender);
@@ -713,7 +710,7 @@ bool RtpTransceiver::RemoveSenderPlanB(RtpSenderInterface* sender) {
   return true;
 }
 
-void RtpTransceiver::AddReceiverPlanB(
+PLAN_B_ONLY void RtpTransceiver::AddReceiverPlanB(
     scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>> receiver) {
   RTC_DCHECK_RUN_ON(thread_);
   RTC_DCHECK(!stopped_);
@@ -724,7 +721,8 @@ void RtpTransceiver::AddReceiverPlanB(
   receivers_.push_back(receiver);
 }
 
-bool RtpTransceiver::RemoveReceiverPlanB(RtpReceiverInterface* receiver) {
+PLAN_B_ONLY bool RtpTransceiver::RemoveReceiverPlanB(
+    RtpReceiverInterface* receiver) {
   RTC_DCHECK_RUN_ON(thread_);
   RTC_DCHECK(!unified_plan_);
   RTC_DCHECK_EQ(media_type(), receiver->media_type());
@@ -857,15 +855,15 @@ RtpTransceiverDirection RtpTransceiver::direction() const {
 RTCError RtpTransceiver::SetDirectionWithError(
     RtpTransceiverDirection new_direction) {
   if (unified_plan_ && stopping()) {
-    LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_STATE,
-                         "Cannot set direction on a stopping transceiver.");
+    return LOG_ERROR(RTCError::InvalidState()
+                     << "Cannot set direction on a stopping transceiver.");
   }
   if (new_direction == direction_)
     return RTCError::OK();
 
   if (new_direction == RtpTransceiverDirection::kStopped) {
-    LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_PARAMETER,
-                         "The set direction 'stopped' is invalid.");
+    return LOG_ERROR(RTCError::InvalidParameter()
+                     << "The set direction 'stopped' is invalid.");
   }
 
   direction_ = new_direction;
@@ -1163,20 +1161,20 @@ RTCError RtpTransceiver::SetHeaderExtensionsToNegotiate(
   RTC_DCHECK_RUN_ON(thread_);
   // https://w3c.github.io/webrtc-extensions/#dom-rtcrtptransceiver-setheaderextensionstonegotiate
   if (header_extensions.size() != header_extensions_to_negotiate_.size()) {
-    return RTCError(RTCErrorType::INVALID_MODIFICATION,
-                    "Size of extensions to negotiate does not match.");
+    return RTCError::InvalidModification()
+           << "Size of extensions to negotiate does not match.";
   }
   // For each index i of extensions, run the following steps: ...
   for (size_t i = 0; i < header_extensions.size(); i++) {
     const auto& extension = header_extensions[i];
     if (extension.uri != header_extensions_to_negotiate_[i].uri) {
-      return RTCError(RTCErrorType::INVALID_MODIFICATION,
-                      "Reordering extensions is not allowed.");
+      return RTCError::InvalidModification()
+             << "Reordering extensions is not allowed.";
     }
     if (IsMandatoryHeaderExtension(extension.uri) &&
         extension.direction != RtpTransceiverDirection::kSendRecv) {
-      return RTCError(RTCErrorType::INVALID_MODIFICATION,
-                      "Attempted to stop a mandatory extension.");
+      return RTCError::InvalidModification()
+             << "Attempted to stop a mandatory extension.";
     }
 
     // TODO(bugs.webrtc.org/7477): Currently there are no recvonly extensions so
