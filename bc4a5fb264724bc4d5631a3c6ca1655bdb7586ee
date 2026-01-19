@@ -16,6 +16,24 @@
       "message": "Is this a correct description?\nA brief look seems to indicate that it\u0027s reverting from the CallbackList method to the one-callback method of notification, not that it abandons the \"observe the changes\" paradigm altogether.",
       "revId": "bc4a5fb264724bc4d5631a3c6ca1655bdb7586ee",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e634020_9751cc1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-19T11:20:07Z",
+      "side": 1,
+      "message": "The existing callback mechanism for setting the parameters via the sender objects, isn\u0027t affected by this.\n\nThis removes the additional callback mechanism that was meant to notify senders of parameter changes outside of the sender scope. What turned out to be brittle is the video/audio channel implementation of managing the parameters, reliably knowing when/where they\u0027ve been changed and appropriately firing the events at the right place.\n\nI kept finding more and more corner cases where parameter values were being changed from outside the regular code path, which resulted in more and more scattered places of firing the callback. It wasn\u0027t consistent either between the voice and video implementation and writing tests for it was tricky.\n\nSo, what I decided to do instead is to use the transceiver layer that you introduced, as a more reliable place to know when parameters are changed without senders knowing about it. Moving forward that can then be refined further.",
+      "parentUuid": "09256c3a_50b60ffe",
+      "revId": "bc4a5fb264724bc4d5631a3c6ca1655bdb7586ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
