@@ -122,6 +122,24 @@
       "message": "Tommi, what about InvokeSetParametersCallback?",
       "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a99efd_ab4545c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-19T11:06:06Z",
+      "side": 1,
+      "message": "I\u0027m backing out of at least a part of that work :) but pursuing other ways of accomplishing what I\u0027m after. The InvokeSetParametersCallback method is just a convenience utility to call a callback that accepts an error parameter and return that same error as a return value. I.e. so that this can be done:\n\n```\nreturn InvokeSetParametersCallback(callback, err);\n```\n\ninstead of doing this in place:\n\n```\nstd::move(callback)(err);\nreturn err;\n```\n\nI think it was introduced when we were just starting to use (and getting used to) absl::AnyInvocable. Use of AnyInvocable is much more widespread now, so I think the utility function isn\u0027t really needed.",
+      "parentUuid": "2e7ce644_e7783a53",
+      "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
