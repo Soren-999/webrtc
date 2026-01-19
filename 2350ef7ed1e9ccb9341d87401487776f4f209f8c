@@ -34,6 +34,23 @@
       "parentUuid": "9ea895cf_37d98a56",
       "revId": "2350ef7ed1e9ccb9341d87401487776f4f209f8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f476e499_5f66c192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-01-19T12:36:25Z",
+      "side": 1,
+      "message": "I get the error \n\nsdk/objc/components/renderer/metal/RTCMTLRenderer.h:54:39: error: cannot find protocol declaration for \u0027RTCMTLRenderer\u0027; did you mean \u0027GOOGRTCMTLRenderer\u0027?",
+      "revId": "2350ef7ed1e9ccb9341d87401487776f4f209f8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
