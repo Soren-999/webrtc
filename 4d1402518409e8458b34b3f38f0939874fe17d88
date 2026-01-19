@@ -33,6 +33,41 @@
       "message": "Can you write an unit test that covers this change?",
       "revId": "4d1402518409e8458b34b3f38f0939874fe17d88",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732f2d85_db2a9126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T03:38:44Z",
+      "side": 1,
+      "message": "This directory seems to lack unit testing, so it would be a new undertaking.\n\nBut I\u0027m thinking (based on a quick code reading) that an unit test that instantiated a subclass of DeviceInfoImpl (which has a default constructor) called DeviceInfoImplForTest and overrides CreateCapabilityMap() with something that returns two video types with incompatible capabilities could then call GetBestMatchedCapability for the two video types and see that the values belong to each.\n\nNothing fancy. Just see that the patch actually changes the outcome.",
+      "parentUuid": "ee7269fa_9df484fe",
+      "revId": "4d1402518409e8458b34b3f38f0939874fe17d88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980ba3a3_8a6cca60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T03:38:44Z",
+      "side": 1,
+      "message": "Specifying what I mean by \"an unit test\" in more detail...",
+      "revId": "4d1402518409e8458b34b3f38f0939874fe17d88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
