@@ -158,6 +158,24 @@
       "parentUuid": "67a99efd_ab4545c5",
       "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cf47a1_99357cac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-19T11:10:14Z",
+      "side": 1,
+      "message": "SGTM, let\u0027s land this commit then",
+      "parentUuid": "d3fdc162_4e0e5340",
+      "revId": "4bd465d8fdb6065c222fd4ba0efaa33acb8ab6e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
