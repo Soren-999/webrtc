@@ -108,6 +108,7 @@ rtc_library("libaom_speed_config_factory") {
     "../..:video_codec_interface",
     "../..:video_coding_utility",
     "../../../../api:field_trials_view",
+    "../../../../api/units:time_delta",
     "../../../../api/video_codecs:video_codecs_api",
     "../../../../rtc_base:logging",
     "../../../../rtc_base/experiments:psnr_experiment",

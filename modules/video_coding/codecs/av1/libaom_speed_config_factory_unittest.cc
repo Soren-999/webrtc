@@ -12,6 +12,7 @@
 #include <cstddef>
 #include <set>
 
+#include "api/field_trials.h"
 #include "api/video_codecs/encoder_speed_controller.h"
 #include "api/video_codecs/video_codec.h"
 #include "rtc_base/checks.h"
@@ -34,30 +35,32 @@ using ::testing::Values;
 
 // Test that the number of speed levels increases with complexity.
 TEST(LibaomSpeedConfigFactoryTest, NumLevelsIncreaseWithComplexity) {
+  FieldTrials empty_trial("");
   LibaomSpeedConfigFactory factory_low(VideoCodecComplexity::kComplexityLow,
                                        VideoCodecMode::kRealtimeVideo);
   EncoderSpeedController::Config config_low =
-      factory_low.GetSpeedConfig(640, 360, 3);
+      factory_low.GetSpeedConfig(640, 360, 3, empty_trial);
 
   LibaomSpeedConfigFactory factory_normal(
       VideoCodecComplexity::kComplexityNormal, VideoCodecMode::kRealtimeVideo);
   EncoderSpeedController::Config config_normal =
-      factory_normal.GetSpeedConfig(640, 360, 3);
+      factory_normal.GetSpeedConfig(640, 360, 3, empty_trial);
 
   LibaomSpeedConfigFactory factory_high(VideoCodecComplexity::kComplexityHigh,
                                         VideoCodecMode::kRealtimeVideo);
   EncoderSpeedController::Config config_high =
-      factory_high.GetSpeedConfig(640, 360, 3);
+      factory_high.GetSpeedConfig(640, 360, 3, empty_trial);
 
   LibaomSpeedConfigFactory factory_higher(
       VideoCodecComplexity::kComplexityHigher, VideoCodecMode::kRealtimeVideo);
   EncoderSpeedController::Config config_higher =
-      factory_higher.GetSpeedConfig(640, 360, 3);
+      factory_higher.GetSpeedConfig(640, 360, 3, empty_trial);
 
   LibaomSpeedConfigFactory factory_max(VideoCodecComplexity::kComplexityMax,
                                        VideoCodecMode::kRealtimeVideo);
+
   EncoderSpeedController::Config config_max =
-      factory_max.GetSpeedConfig(640, 360, 3);
+      factory_max.GetSpeedConfig(640, 360, 3, empty_trial);
 
   EXPECT_GE(config_normal.speed_levels.size(), config_low.speed_levels.size());
   EXPECT_GE(config_high.speed_levels.size(), config_normal.speed_levels.size());
@@ -67,9 +70,11 @@ TEST(LibaomSpeedConfigFactoryTest, NumLevelsIncreaseWithComplexity) {
 
 // Test that speeds within each level are monotonic.
 TEST(LibaomSpeedConfigFactoryTest, SpeedsAreMonotonic) {
+  FieldTrials empty_trial("");
   LibaomSpeedConfigFactory factory(VideoCodecComplexity::kComplexityMax,
                                    VideoCodecMode::kRealtimeVideo);
-  EncoderSpeedController::Config config = factory.GetSpeedConfig(1280, 720, 3);
+  EncoderSpeedController::Config config =
+      factory.GetSpeedConfig(1280, 720, 3, empty_trial);
 
   for (const auto& level : config.speed_levels) {
     // Lower reference class index means more important, so speed should be
@@ -91,9 +96,11 @@ TEST(LibaomSpeedConfigFactoryTest, SpeedsAreMonotonic) {
 
 // Test that keyframe and base layer speeds between levels are monotonic.
 TEST(LibaomSpeedConfigFactoryTest, KeyAndMainSpeedsIncreaseBetweenLevels) {
+  FieldTrials empty_trial("");
   LibaomSpeedConfigFactory factory(VideoCodecComplexity::kComplexityMax,
                                    VideoCodecMode::kRealtimeVideo);
-  EncoderSpeedController::Config config = factory.GetSpeedConfig(1280, 720, 3);
+  EncoderSpeedController::Config config =
+      factory.GetSpeedConfig(1280, 720, 3, empty_trial);
 
   for (size_t i = 0; i < config.speed_levels.size() - 1; ++i) {
     const auto& current_level = config.speed_levels[i];
@@ -130,21 +137,23 @@ TEST_P(LibaomSpeedConfigFactoryResolutionTest, GetSpeedConfigStartSpeedIndex) {
   const ResolutionParams& params = GetParam();
   LibaomSpeedConfigFactory factory(VideoCodecComplexity::kComplexityMax,
                                    VideoCodecMode::kRealtimeVideo);
+  FieldTrials empty_trial("");
   EncoderSpeedController::Config config =
-      factory.GetSpeedConfig(params.width, params.height, 3);
+      factory.GetSpeedConfig(params.width, params.height, 3, empty_trial);
   int expected_index =
       std::max(0, static_cast<int>(config.speed_levels.size()) -
                       params.expected_start_index_offset);
   EXPECT_EQ(config.start_speed_index, expected_index);
 }
 
-void CheckDistinctConfigs(const LibaomSpeedConfigFactory& factory,
+void CheckDistinctConfigs(LibaomSpeedConfigFactory& factory,
                           int num_temporal_layers) {
   RTC_DCHECK_GT(num_temporal_layers, 0);
   RTC_DCHECK_LE(num_temporal_layers, 3);
 
+  FieldTrials empty_trial("");
   EncoderSpeedController::Config config =
-      factory.GetSpeedConfig(640, 360, num_temporal_layers);
+      factory.GetSpeedConfig(640, 360, num_temporal_layers, empty_trial);
 
   std::set<EncoderSpeedController::Config::SpeedLevel> unique_configs(
       config.speed_levels.begin(), config.speed_levels.end());
