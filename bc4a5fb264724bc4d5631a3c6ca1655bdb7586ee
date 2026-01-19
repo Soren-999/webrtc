@@ -34,6 +34,24 @@
       "parentUuid": "09256c3a_50b60ffe",
       "revId": "bc4a5fb264724bc4d5631a3c6ca1655bdb7586ee",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd3c566_fb9a99a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T13:43:49Z",
+      "side": 1,
+      "message": "Makes sense. Transceivers (a component that we designed into the standards) own the senders and receivers - if all the paths that change parameters go via the transceivers, we have a good situation.",
+      "parentUuid": "3e634020_9751cc1c",
+      "revId": "bc4a5fb264724bc4d5631a3c6ca1655bdb7586ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
