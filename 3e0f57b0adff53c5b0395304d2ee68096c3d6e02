@@ -16,6 +16,57 @@
       "message": "Cleanups, cleanups....",
       "revId": "3e0f57b0adff53c5b0395304d2ee68096c3d6e02",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb89762_847af4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-01-19T08:42:21Z",
+      "side": 1,
+      "message": "Happy with the code, but you have bot failures!",
+      "revId": "3e0f57b0adff53c5b0395304d2ee68096c3d6e02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c256509_ac6efb09",
+        "filename": "call/call.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-01-19T08:42:21Z",
+      "side": 1,
+      "message": "Does it not matter which SSRC we use as long as it\u0027s one of the ones we are currently using? Was thinking if there were any strange SDP munging or stopping and then re-cycling m\u003d section use cases that would cause issues but the code looks solid, if the SSRCs get replaced we\u0027ll just change the value to some other SSRC we are using.",
+      "revId": "3e0f57b0adff53c5b0395304d2ee68096c3d6e02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163a8446_7e77a494",
+        "filename": "call/call.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-01-19T08:42:21Z",
+      "side": 1,
+      "message": "Where do these magic values come from (1u and 0xFA17FA17u)? History or something the spec mandates?",
+      "revId": "3e0f57b0adff53c5b0395304d2ee68096c3d6e02",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
