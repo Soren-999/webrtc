@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d04d9b_ae2fe72c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T20:06:50Z",
+      "side": 1,
+      "message": "```suggestion\nMake network slices cheaper than regular cellular networks.\n```\nShould this be specific to the UNIFIED_COMMUNICATION slice?",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198fad23_5fe968fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T20:06:50Z",
+      "side": 1,
+      "message": "Except that it\u0027s the opposite - you subtract cost, you don\u0027t add it.",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eea67028_c255657f",
@@ -14,6 +48,74 @@
       "writtenOn": "2026-01-19T17:15:23Z",
       "side": 1,
       "message": "PTAL, thanks!",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12ecded_0b9424e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T20:06:50Z",
+      "side": 1,
+      "message": "1) Not very readable.\n2) It\u0027s really specific to the UNIFIED_COMMUNICATION slice, if I read it correctly\n3) you usually pay more for premium slices, so the \"negative cost\" is really a preference. This should be clear.",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f768dc_96dd6134",
+        "filename": "rtc_base/network_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T20:06:50Z",
+      "side": 1,
+      "message": "I find the use of \"+ ~1U\" to be a singlularly unreadable way of writing \"- 2\".\nCan we make this more readable?",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf726502_6bc5c3cd",
+        "filename": "rtc_base/network_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T20:06:50Z",
+      "side": 1,
+      "message": "The value -2 means that we have:\n\n- Cellular 5G with slice: 248\n- Cellular 5G with slice and VPN: 249\n- Cellular 5G plain: 250\n- Cellular 5G with VPN: 251\n\nIs this the intended ordering?",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e777a4_748a56b4",
+        "filename": "rtc_base/network_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T20:06:50Z",
+      "side": 1,
+      "message": "Can this be changed after Network creation? If not, it should be part of the constructor parameters.",
       "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
