@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c3ee65_c26e457e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-19T16:10:58Z",
+      "side": 1,
+      "message": "ios_internal_pure_release_bot_arm64 has it but there is no reason the public one shouldn\u0027t have it (all of them maybe but some with it defined and some not provides variance)\n\nhttps://webrtc-review.googlesource.com/c/src/+/442701 shows this catching what was pointed out in https://webrtc-review.googlesource.com/c/src/+/442282/comments/f476e499_5f66c192",
+      "revId": "d75028d1ef5d536f9240b49f3e29fb6d157887e3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
