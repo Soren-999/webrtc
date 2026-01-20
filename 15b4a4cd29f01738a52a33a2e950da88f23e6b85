@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c62970_3f343efd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-20T11:22:26Z",
+      "side": 1,
+      "message": "More slices are expected soon (as Jonas stated earlier in https://webrtc-review.googlesource.com/c/src/+/431720/comment/ba4f483b_ec00557c/). \n\nAnd afaik network slices, where available, are always more preferable than the regular network.\n\nSo I think this change goes beyond just UNIFIED_COMMUNICATIONS slice.",
+      "parentUuid": "23d04d9b_ae2fe72c",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "198fad23_5fe968fc",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-19T20:06:50Z",
       "side": 1,
       "message": "Except that it\u0027s the opposite - you subtract cost, you don\u0027t add it.",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63b6ba1_18df98fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-20T11:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198fad23_5fe968fc",
       "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2026-01-19T20:06:50Z",
       "side": 1,
       "message": "1) Not very readable.\n2) It\u0027s really specific to the UNIFIED_COMMUNICATION slice, if I read it correctly\n3) you usually pay more for premium slices, so the \"negative cost\" is really a preference. This should be clear.",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34da0c6_2c73d541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-20T11:22:26Z",
+      "side": 1,
+      "message": "Edited the CL description to capture that this change introduces a preference for network slices, which might be a paid feature.\n\nI think this is not specific to UNIFIED_COMMUNICATIONS only, because we expect to add more slices which would also be more preferable over the regular network.",
+      "parentUuid": "b12ecded_0b9424e6",
       "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -122,6 +176,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9376af1_9c8b6fe7",
+        "filename": "rtc_base/network.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-20T11:22:26Z",
+      "side": 1,
+      "message": "Hmm I\u0027m not completely sure what you\u0027re referring to, I have a feeling the AI-suggested edit is not what you meant.\n\n\u003e Should network slice cost be guarded behind a field trial?\n\nYes, I think it is safer and low cost to do so and roll it out together with the NetworkMonitor field trial, even if slice is unset without that other field trial.\n\n\u003e Is a field trial parameter needed?\n\nPerhaps no. I can\u0027t think right now of another feature we need for UC that would be guarded behind another param. Would we want to configure, e.g. the slice cost through the field trial? I think not.\n\nShould I just remove the param then?",
+      "parentUuid": "4d0112ce_8a6176a4",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10f768dc_96dd6134",
         "filename": "rtc_base/network_constants.h",
         "patchSetId": 3
@@ -155,6 +233,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c98503_15b4ee24",
+        "filename": "rtc_base/network_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-20T11:22:26Z",
+      "side": 1,
+      "message": "Changed to be simply \"-2\".\n\nThe two\u0027s complement notation was meant to avoid introducing a `-Wsign-conversion` warning, but it is indeed less readable and doesn\u0027t add value right now.",
+      "parentUuid": "a8cec1e9_3cd44c8f",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf726502_6bc5c3cd",
@@ -172,6 +268,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7210e7a_05363a8c",
+        "filename": "rtc_base/network_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-20T11:22:26Z",
+      "side": 1,
+      "message": "Yes, that is the intended ordering.",
+      "parentUuid": "cf726502_6bc5c3cd",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e777a4_748a56b4",
@@ -185,6 +299,24 @@
       "writtenOn": "2026-01-19T20:06:50Z",
       "side": 1,
       "message": "Can this be changed after Network creation? If not, it should be part of the constructor parameters.",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e906b6_ae7a4dc8",
+        "filename": "rtc_base/network_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-20T11:22:26Z",
+      "side": 1,
+      "message": "I\u0027m not completely sure. In theory, it should be possible for the network slice to change after creation, since adapter type can change and the network could go from, e.g. 5g + UC slice --\u003e 4g. But I don\u0027t know for certain if this is actually what would happen.\n\n@jonaso@webrtc.org, any thoughts?\n\nRegardless, we can take this up in a follow-up CL:\n- add NetworkSlice to the constructor\n- remove set_network_slice, if it shouldn\u0027t change after creation.",
+      "parentUuid": "14e777a4_748a56b4",
       "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
