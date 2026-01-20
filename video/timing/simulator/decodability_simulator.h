@@ -12,13 +12,15 @@
 #define VIDEO_TIMING_SIMULATOR_DECODABILITY_SIMULATOR_H_
 
 #include <cstdint>
-#include <optional>
 #include <vector>
 
+#include "absl/algorithm/container.h"
+#include "api/array_view.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "video/timing/simulator/frame_helpers.h"
 
 namespace webrtc::video_timing_simulator {
 
@@ -28,6 +30,7 @@ class DecodabilitySimulator {
  public:
   // Metadata about a single decodable frame.
   struct Frame {
+    // -- Values --
     // Frame information.
     int num_packets = -1;
     DataSize size = DataSize::Zero();
@@ -39,37 +42,21 @@ class DecodabilitySimulator {
     Timestamp assembled_timestamp = Timestamp::PlusInfinity();
     Timestamp decodable_timestamp = Timestamp::PlusInfinity();
 
+    // -- Populated values --
+    TimeDelta frame_delay_variation = TimeDelta::PlusInfinity();
+
+    // -- Helpers --
     bool operator<(const Frame& other) const {
-      return decodable_timestamp < other.decodable_timestamp;
+      return ArrivalOrder(*this, other);
     }
 
-    std::optional<int> InterPacketCount(const Frame& prev) const {
-      if (num_packets <= 0 || prev.num_packets <= 0) {
-        return std::nullopt;
-      }
-      return num_packets - prev.num_packets;
-    }
-    std::optional<int64_t> InterFrameSizeBytes(const Frame& prev) const {
-      if (size.IsZero() || prev.size.IsZero()) {
-        return std::nullopt;
-      }
-      return size.bytes() - prev.size.bytes();
-    }
-    TimeDelta InterDepartureTime(const Frame& prev) const {
-      if (unwrapped_rtp_timestamp < 0 || prev.unwrapped_rtp_timestamp < 0) {
-        return TimeDelta::PlusInfinity();
-      }
-      constexpr int64_t kRtpTicksPerMs = 90;
-      int64_t inter_departure_time_ms =
-          (unwrapped_rtp_timestamp - prev.unwrapped_rtp_timestamp) /
-          kRtpTicksPerMs;
-      return TimeDelta::Millis(inter_departure_time_ms);
-    }
-    TimeDelta InterAssemblyTime(const Frame& prev) const {
-      return assembled_timestamp - prev.assembled_timestamp;
-    }
-    TimeDelta InterArrivalTime(const Frame& prev) const {
-      return decodable_timestamp - prev.decodable_timestamp;
+    // -- Value accessors --
+    Timestamp ArrivalTimestamp() const { return decodable_timestamp; }
+
+    // -- Per-frame metrics --
+    // Time spent waiting for reference frames to arrive.
+    TimeDelta UndecodableDuration() const {
+      return decodable_timestamp - assembled_timestamp;
     }
   };
 
@@ -79,8 +66,8 @@ class DecodabilitySimulator {
     uint32_t ssrc = 0;
     std::vector<Frame> frames;
 
+    // -- Helpers --
     bool IsEmpty() const { return frames.empty(); }
-
     bool operator<(const Stream& other) const {
       if (creation_timestamp != other.creation_timestamp) {
         return creation_timestamp < other.creation_timestamp;
@@ -102,6 +89,34 @@ class DecodabilitySimulator {
 
   Results Simulate(const ParsedRtcEventLog& parsed_log) const;
 };
+
+// -- Comparators and sorting --
+inline bool AssembledOrder(const DecodabilitySimulator::Frame& a,
+                           const DecodabilitySimulator::Frame& b) {
+  return a.assembled_timestamp < b.assembled_timestamp;
+}
+inline void SortFramesInAssembledOrder(
+    ArrayView<DecodabilitySimulator::Frame> frames) {
+  absl::c_sort(frames, [](const auto& a, const auto& b) {
+    return AssembledOrder(a, b);
+  });
+}
+
+inline bool DecodableOrder(const DecodabilitySimulator::Frame& a,
+                           const DecodabilitySimulator::Frame& b) {
+  return a.decodable_timestamp < b.decodable_timestamp;
+}
+inline void SortFramesInDecodableOrder(
+    ArrayView<DecodabilitySimulator::Frame> frames) {
+  absl::c_sort(frames, DecodableOrder);
+}
+
+// -- Inter-frame metrics --
+// Difference in decodable time between two frames.
+inline TimeDelta InterDecodableTime(const DecodabilitySimulator::Frame& cur,
+                                    const DecodabilitySimulator::Frame& prev) {
+  return cur.decodable_timestamp - prev.decodable_timestamp;
+}
 
 }  // namespace webrtc::video_timing_simulator
 
