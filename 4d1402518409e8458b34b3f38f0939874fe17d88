@@ -68,6 +68,24 @@
       "message": "Specifying what I mean by \"an unit test\" in more detail...",
       "revId": "4d1402518409e8458b34b3f38f0939874fe17d88",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f503ae0_5e5f20b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-20T15:37:01Z",
+      "side": 1,
+      "message": "Hi, yes thank you for the guidance. I went ahead and made such a test, that soley tests the logic of DeviceInfoImpl in patch. Without the patch is the new test will fail.",
+      "parentUuid": "732f2d85_db2a9126",
+      "revId": "4d1402518409e8458b34b3f38f0939874fe17d88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
