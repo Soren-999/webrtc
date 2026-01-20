@@ -17,6 +17,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
 #include "api/crypto/frame_decryptor_interface.h"
 #include "api/dtls_transport_interface.h"
@@ -88,8 +89,8 @@ class VideoRtpReceiver : public RtpReceiverInternal {
 
   // RtpReceiverInternal implementation.
   void Stop() override;
-  void SetupMediaChannel(uint32_t ssrc) override;
-  void SetupUnsignaledMediaChannel() override;
+  absl::AnyInvocable<void() &&> SetupMediaChannel(uint32_t ssrc) override;
+  absl::AnyInvocable<void() &&> SetupUnsignaledMediaChannel() override;
   std::optional<uint32_t> ssrc() const override;
   void NotifyFirstPacketReceived() override;
   void NotifyFirstPacketReceivedAfterReceptiveChange() override;
@@ -112,12 +113,13 @@ class VideoRtpReceiver : public RtpReceiverInternal {
 
   // Combines SetMediaChannel, SetupMediaChannel and
   // SetupUnsignaledMediaChannel.
-  void SetupMediaChannel(std::optional<uint32_t> ssrc,
-                         MediaReceiveChannelInterface* media_channel);
+  absl::AnyInvocable<void() &&> SetupMediaChannel(
+      std::optional<uint32_t> ssrc,
+      VideoMediaReceiveChannelInterface* media_channel);
 
  private:
-  void RestartMediaChannel(std::optional<uint32_t> ssrc)
-      RTC_RUN_ON(&signaling_thread_checker_);
+  absl::AnyInvocable<void() &&> RestartMediaChannel(
+      std::optional<uint32_t> ssrc) RTC_RUN_ON(&signaling_thread_checker_);
   void RestartMediaChannel_w(std::optional<uint32_t> ssrc,
                              MediaSourceInterface::SourceState state)
       RTC_RUN_ON(worker_thread_);
