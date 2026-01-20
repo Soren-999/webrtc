@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45ed463_fb3580f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-20T22:20:43Z",
+      "side": 1,
+      "message": "Yes, I ran the review agent which complained that the old code was repetitive (and a bit harder to read to imo), so I moved some of the bloat into the helper function.",
+      "parentUuid": "036bcd40_e89211bb",
+      "revId": "b3ba9c2fa7080bfb8a7a025896cda303fe7d6cb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a7bb3e_1bc56315",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "b3ba9c2fa7080bfb8a7a025896cda303fe7d6cb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0abea8_0c11dd67",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-20T22:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a7bb3e_1bc56315",
       "revId": "b3ba9c2fa7080bfb8a7a025896cda303fe7d6cb3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
