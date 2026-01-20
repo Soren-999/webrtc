@@ -22,6 +22,51 @@
       },
       "revId": "19e2eed719cc0c6597b5d469e3911cc0c60cd884",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e597e4_9a595b69",
+        "filename": "api/audio/audio_processing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-20T12:18:19Z",
+      "side": 1,
+      "message": "FYI about an alternative:\n\nif you want all users to initialize the struct member, but member doesn\u0027t have a natural default value, you can use ABSL_REQUIRE_EXPLICIT_INIT:\n`int id ABSL_REQUIRE_EXPLICIT_INIT`\n\nhttps://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/abseil-cpp/absl/base/attributes.h#765",
+      "fixSuggestions": [
+        {
+          "fixId": "271b40ba_d8dd6475",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio/audio_processing.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/base/attributes.h\"\n"
+            },
+            {
+              "path": "api/audio/audio_processing.h",
+              "range": {
+                "startLine": 399,
+                "startChar": 0,
+                "endLine": 400,
+                "endChar": 0
+              },
+              "replacement": "      int id ABSL_REQUIRE_EXPLICIT_INIT;  // Identifies the audio device.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "19e2eed719cc0c6597b5d469e3911cc0c60cd884",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
