@@ -146,7 +146,10 @@ NSString *const kRTCRtpTransceiverErrorDomain = @"org.webrtc.RTCRtpTranceiver";
 }
 
 - (void)stopInternal {
-  _nativeRtpTransceiver->StopInternal();
+  auto task = _nativeRtpTransceiver->StopInternal();
+  if (task) {
+    std::move(task)();
+  }
 }
 
 - (BOOL)setCodecPreferences:
