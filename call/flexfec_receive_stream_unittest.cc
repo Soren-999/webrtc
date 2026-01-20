@@ -64,7 +64,6 @@ TEST(FlexfecReceiveStreamConfigTest, IsCompleteAndEnabled) {
   MockTransport rtcp_send_transport;
   FlexfecReceiveStream::Config config(&rtcp_send_transport);
 
-  config.rtp.local_ssrc = 18374743;
   config.rtcp_mode = RtcpMode::kCompound;
   EXPECT_FALSE(config.IsCompleteAndEnabled());
 
