@@ -121,7 +121,6 @@ class ChannelReceive : public ChannelReceiveInterface,
                  NetEqFactory* neteq_factory,
                  AudioDeviceModule* audio_device_module,
                  Transport* rtcp_send_transport,
-                 uint32_t local_ssrc,
                  uint32_t remote_ssrc,
                  size_t jitter_buffer_max_packets,
                  bool jitter_buffer_fast_playout,
@@ -206,8 +205,6 @@ class ChannelReceive : public ChannelReceiveInterface,
 
   void SetFrameDecryptor(
       scoped_refptr<FrameDecryptorInterface> frame_decryptor) override;
-
-  void OnLocalSsrcChange(uint32_t local_ssrc) override;
 
   void RtcpPacketTypesCounterUpdated(
       uint32_t ssrc,
@@ -568,7 +565,6 @@ ChannelReceive::ChannelReceive(
     NetEqFactory* neteq_factory,
     AudioDeviceModule* audio_device_module,
     Transport* rtcp_send_transport,
-    uint32_t local_ssrc,
     uint32_t remote_ssrc,
     size_t jitter_buffer_max_packets,
     bool jitter_buffer_fast_playout,
@@ -606,7 +602,6 @@ ChannelReceive::ChannelReceive(
   configuration.receiver_only = true;
   configuration.outgoing_transport = rtcp_send_transport;
   configuration.receive_statistics = rtp_receive_statistics_.get();
-  configuration.local_media_ssrc = local_ssrc;
   configuration.rtcp_packet_type_counter_observer = this;
   configuration.non_sender_rtt_measurement = enable_non_sender_rtt;
 
@@ -970,11 +965,6 @@ void ChannelReceive::SetFrameDecryptor(
   frame_decryptor_ = std::move(frame_decryptor);
 }
 
-void ChannelReceive::OnLocalSsrcChange(uint32_t local_ssrc) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  rtp_rtcp_->SetLocalSsrc(local_ssrc);
-}
-
 NetworkStatistics ChannelReceive::GetNetworkStatistics(
     bool get_and_clear_legacy_stats) const {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
@@ -1210,7 +1200,6 @@ std::unique_ptr<ChannelReceiveInterface> CreateChannelReceive(
     NetEqFactory* neteq_factory,
     AudioDeviceModule* audio_device_module,
     Transport* rtcp_send_transport,
-    uint32_t local_ssrc,
     uint32_t remote_ssrc,
     size_t jitter_buffer_max_packets,
     bool jitter_buffer_fast_playout,
@@ -1221,7 +1210,7 @@ std::unique_ptr<ChannelReceiveInterface> CreateChannelReceive(
     const CryptoOptions& crypto_options,
     scoped_refptr<FrameTransformerInterface> frame_transformer) {
   return std::make_unique<ChannelReceive>(
-      env, neteq_factory, audio_device_module, rtcp_send_transport, local_ssrc,
+      env, neteq_factory, audio_device_module, rtcp_send_transport,
       remote_ssrc, jitter_buffer_max_packets, jitter_buffer_fast_playout,
       jitter_buffer_min_delay_ms, enable_non_sender_rtt, decoder_factory,
       std::move(frame_decryptor), crypto_options, std::move(frame_transformer));
