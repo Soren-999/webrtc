@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "744c2e70_4fa8118f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-20T10:49:34Z",
+      "side": 1,
+      "message": "I think that a good starting point could be if you could check out the existing review comments and try to reply on as many as possible.\n\nPerhaps focusing on those in `modules/audio_device/mac/audio_device_mac.cc` since we need to get a better understanding of why this change is needed and under what conditions.\n\nWe mention an idea to perhaps use the `AudioConverter` in an alternative way; would that be a possible way forward making your new converter redundant and avoiding a new second scope in the main loop? \n\nIt is still not clear to me if the current ADM on Mac fails on all multi-channel input devices or only a specific kind, and if so, what is unique with them?",
+      "parentUuid": "3f704bc5_b8f9d774",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47c80df0_e53673b5",
         "filename": "modules/audio_device/mac/audio_device_mac.cc",
         "patchSetId": 1
