@@ -17,18 +17,6 @@ if (is_mac) {
   import("//build/config/mac/rules.gni")
 }
 
-group("sdk") {
-  public_deps = []
-  if (!build_with_chromium) {
-    if (is_android) {
-      public_deps += [ "android" ]
-    }
-    if (is_ios) {
-      public_deps += [ ":framework_objc" ]
-    }
-  }
-}
-
 rtc_library("media_constraints") {
   sources = [
     "media_constraints.cc",
