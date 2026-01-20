@@ -21,6 +21,9 @@ include_rules = [
 ]
 
 specific_include_rules = {
+  ".*analyze_video\.(cc|h)": [
+    "+video/timing/simulator",
+  ],
   ".*ivf_converter\.cc": [
     "+absl/debugging/failure_signal_handler.h",
     "+absl/debugging/symbolize.h",
