@@ -15,6 +15,7 @@
 #include <EGL/eglplatform.h>
 #include <GL/gl.h>
 #include <gbm.h>
+#include <sys/types.h>
 
 #include <cstdint>
 #include <map>
