@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a408d5b_a6f4132a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T09:07:06Z",
+      "side": 1,
+      "message": "Makes sense. Some suggestions.",
+      "revId": "3c36f6d9078ed8d3d0281736f96cc0b3d0aad535",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62417e3_d770af67",
+        "filename": "api/transport/ecn_marking.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T09:07:06Z",
+      "side": 1,
+      "message": "Should this be \"AsString\"?\ng3doc/implementation_basics.md#enum-to-string-functions - written because we had too many incompatible versions of \"ToString\" in the codebase...",
+      "fixSuggestions": [
+        {
+          "fixId": "0aafdf77_cbf99780",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/ecn_marking.h",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "inline absl::string_view AsString(EcnMarking marking) {\n"
+            },
+            {
+              "path": "api/transport/ecn_marking.h",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "  sink.Append(AsString(self));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c36f6d9078ed8d3d0281736f96cc0b3d0aad535",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de8984c_80605c09",
+        "filename": "api/transport/ecn_marking_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T09:07:06Z",
+      "side": 1,
+      "message": "If \"all\" is a set, you can use contains() \u003d\u003d false.",
+      "fixSuggestions": [
+        {
+          "fixId": "bd819aaf_b9fbaf83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/ecn_marking_unittest.cc",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/transport/ecn_marking_unittest.cc",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/container/flat_hash_set.h\"\n"
+            },
+            {
+              "path": "api/transport/ecn_marking_unittest.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/transport/ecn_marking_unittest.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  absl::flat_hash_set\u003cstd::string\u003e all;\n"
+            },
+            {
+              "path": "api/transport/ecn_marking_unittest.cc",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_FALSE(all.contains(name));\n    all.insert(name);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c36f6d9078ed8d3d0281736f96cc0b3d0aad535",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
