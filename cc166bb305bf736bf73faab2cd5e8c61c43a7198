@@ -50,6 +50,23 @@
       "message": "Hi Mirko, Sorry to bother you on a Friday afternoon! Just wondering if we could trigger the Dry Run before the weekend? Thanks!",
       "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac8a0b1_2559403e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-20T13:22:12Z",
+      "side": 1,
+      "message": "Hi @mbonadei@webrtc.org, I noticed the bot returned a \u0027permission denied\u0027 error on Friday when I tried to run the checks myself.\n\nJust to clarify I am currently blocked and waiting on you to trigger the CQ Dry Run since I don\u0027t have access. Could you please start it when you have a moment? Thanks!",
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
