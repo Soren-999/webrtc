@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036bcd40_e89211bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T17:29:37Z",
+      "side": 1,
+      "message": "The new code is shorter than the old one, which confused me for a bit, but everything except some DCHECKs seems to be *somewhere*.",
+      "revId": "b3ba9c2fa7080bfb8a7a025896cda303fe7d6cb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a7bb3e_1bc56315",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T17:29:37Z",
+      "side": 1,
+      "message": "RTC_DCHECK(stats_map.contains(channel))?",
+      "fixSuggestions": [
+        {
+          "fixId": "70dd5aa6_751727ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 1112,
+                "startChar": 0,
+                "endLine": 1113,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK(!stats_map.contains(channel));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3ba9c2fa7080bfb8a7a025896cda303fe7d6cb3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
