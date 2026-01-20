@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0af6bea8_40469c99",
+        "filename": "modules/audio_processing/agc2/vad_wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-20T07:49:26Z",
+      "side": 1,
+      "message": "A simple getter- like this is better to have in the header since that allows for inlining.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 1
+      },
+      "revId": "ee86d89d827978e1d6aa4e7c060a1f561e89e745",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "386c4988_4fa05f95",
         "filename": "modules/audio_processing/agc2/vad_wrapper.h",
         "patchSetId": 1
@@ -65,6 +88,30 @@
       "writtenOn": "2022-02-16T16:26:57Z",
       "side": 1,
       "message": "I guess it returns the probability for the last call to `Analyze()`.\nIf so, specify that in the function docstring and also define what is returned when `Analyze()` hasn\u0027t been called.",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "ee86d89d827978e1d6aa4e7c060a1f561e89e745",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5490b78a_2841ba7a",
+        "filename": "modules/audio_processing/agc2/vad_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-01-20T07:49:26Z",
+      "side": 1,
+      "message": "If this returns the probability for the last call to Analyze, I wonder if adding a getter is really the right choice.\n\nSince this is to be used within AGC2 but then also piped via AGC2 to modules outside of AGC2 (if I understood that correctly?) I think it is prefferable to instead store the return value of Analyze inside AGC2 (as a member and return that).\n\nThe advantages I see of that are\n-It will require less amount of piping the value.\n-The VAD probability can be a very simple getter (only implemented in the header) in the AGC2 API.\n-There won\u0027t be any uncertainty about what value is returned.\n-That will likely require less code.",
+      "parentUuid": "386c4988_4fa05f95",
       "range": {
         "startLine": 41,
         "startChar": 7,
@@ -118,10 +165,10 @@
       },
       "applicabilityExpressionResult": {},
       "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"],"atomExplanations":{"value":null}}
       },
       "overrideExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"]}
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"],"atomExplanations":{"value":null}}
       },
       "patchSetCommitId": "ee86d89d827978e1d6aa4e7c060a1f561e89e745",
       "legacy": {
@@ -148,10 +195,10 @@
         "allowOverrideInChildProjects": false
       },
       "applicabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"],"atomExplanations":{"value":null}}
       },
       "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[],"atomExplanations":{"value":null}}
       },
       "overrideExpressionResult": {},
       "patchSetCommitId": "ee86d89d827978e1d6aa4e7c060a1f561e89e745",
