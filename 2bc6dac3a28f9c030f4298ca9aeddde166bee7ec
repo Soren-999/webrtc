@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5dcf70_414d9ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T15:45:58Z",
+      "side": 1,
+      "message": "Thanks!\n\nGoing to +1 this one, it\u0027s clear that you\u0027re touching code that is quite far off the style guide, probably hasn\u0027t been updated in the last decade....",
+      "revId": "2bc6dac3a28f9c030f4298ca9aeddde166bee7ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d38ceef_5be4e34a",
+        "filename": "modules/video_capture/test/video_capture_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T15:45:58Z",
+      "side": 1,
+      "message": "we tend to dislike pointer+length - string_view is the preferred option for strings. But here you\u0027re implementing an existing interface, so too much work to fix this one in this CL.",
+      "revId": "2bc6dac3a28f9c030f4298ca9aeddde166bee7ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3257b6e0_43ef70ee",
+        "filename": "modules/video_capture/test/video_capture_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-20T15:45:58Z",
+      "side": 1,
+      "message": "and memcpy is a very sharp tool.... higher level abstractions are better.",
+      "fixSuggestions": [
+        {
+          "fixId": "6d72bdf9_d5e6a6fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_capture/test/video_capture_unittest.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "    snprintf(deviceNameUTF8, deviceNameLength, \"%s\", kName);\n    snprintf(deviceUniqueIdUTF8, deviceUniqueIdUTF8Length, \"%s\", kId);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2bc6dac3a28f9c030f4298ca9aeddde166bee7ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
