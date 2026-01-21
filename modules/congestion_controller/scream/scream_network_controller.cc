@@ -50,15 +50,14 @@ void ScreamNetworkController::UpdateScreamTargetBitrateConstraints() {
       target_rate_constraints_.min_data_rate.value_or(DataRate::Zero()),
       std::min(target_rate_constraints_.max_data_rate.value_or(
                    DataRate::PlusInfinity()),
-               remote_bitrate_report_.value_or(DataRate::PlusInfinity())));
+               remote_bitrate_report_.value_or(DataRate::PlusInfinity())),
+      target_rate_constraints_.starting_rate.value_or(kDefaultStartRate));
 }
 
 NetworkControlUpdate ScreamNetworkController::CreateFirstUpdate(Timestamp now) {
   RTC_DCHECK(network_available_);
   RTC_DCHECK(!first_update_created_);
   first_update_created_ = true;
-  scream_->SetFirstTargetRate(
-      target_rate_constraints_.starting_rate.value_or(kDefaultStartRate));
   NetworkControlUpdate update = CreateUpdate(now);
 
   if (allow_initial_bwe_before_media_) {
