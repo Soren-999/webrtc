@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bd2173a0_a73d443b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-21T14:32:00Z",
+      "side": 1,
+      "message": "hah - yes. The result was amusing so I kept it. My prompt btw was:\n\n\"Write a truly excellent and magnificent description for these fantastic changes and the wonders of the universe that knowing the transport name will finally uncover.\"\n\nSo, in a way it was more restrained than I expected.",
+      "parentUuid": "319c3e89_5bee9e44",
+      "revId": "dcc8be1864e57c493b6a8ff3c9984829632cf88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab800257_6b3ceb65",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2026-01-21T13:04:04Z",
       "side": 1,
       "message": "Seems a bit odd to set the transport name if the SetRtpTransport call fails, but I see that the setting is ignored if err.ok() is false.",
+      "revId": "dcc8be1864e57c493b6a8ff3c9984829632cf88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17981bba_f58d5295",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-21T14:32:00Z",
+      "side": 1,
+      "message": "Done. Moved below the call to SetRtpTransport.",
+      "parentUuid": "88d02e34_ae515f14",
       "revId": "dcc8be1864e57c493b6a8ff3c9984829632cf88a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
