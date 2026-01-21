@@ -33,6 +33,23 @@
       "message": "Thanks!",
       "revId": "e345f827ce953ef1bb7c49f92b12b55820e78ba6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8aa824_9640468c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-21T14:02:16Z",
+      "side": 1,
+      "message": "Nice, so is this now ready to submit to CQ I suppose",
+      "revId": "e345f827ce953ef1bb7c49f92b12b55820e78ba6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
