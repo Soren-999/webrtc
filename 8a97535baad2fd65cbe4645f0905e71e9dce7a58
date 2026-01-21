@@ -71,6 +71,24 @@
       ],
       "revId": "8a97535baad2fd65cbe4645f0905e71e9dce7a58",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb85c578_b003d996",
+        "filename": "modules/video_capture/test/video_capture_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-21T10:47:48Z",
+      "side": 1,
+      "message": "Absolutely, i added them, and also added a required dep to the videocapture BUILD.gn",
+      "parentUuid": "ac47405c_5576e263",
+      "revId": "8a97535baad2fd65cbe4645f0905e71e9dce7a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
