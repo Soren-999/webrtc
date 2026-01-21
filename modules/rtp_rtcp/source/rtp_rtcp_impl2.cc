@@ -77,11 +77,13 @@ ModuleRtpRtcpImpl2::RtpSenderContext::RtpSenderContext(
           config.paced_sender ? config.paced_sender : &non_paced_sender) {}
 
 ModuleRtpRtcpImpl2::ModuleRtpRtcpImpl2(const Environment& env,
+                                       bool is_sender,
                                        const Configuration& configuration)
     : env_(env),
       worker_queue_(TaskQueueBase::Current()),
       rtcp_sender_(
           env_,
+          is_sender,
           {.audio = configuration.audio,
            .local_media_ssrc = configuration.local_media_ssrc,
            .outgoing_transport = configuration.outgoing_transport,

@@ -99,7 +99,8 @@ class RtcpSenderTest : public ::testing::Test {
       : clock_(1335900000),
         env_(CreateEnvironment(&clock_)),
         receive_statistics_(ReceiveStatistics::Create(&clock_)),
-        rtp_rtcp_impl_(env_, GetDefaultRtpRtcpConfig()) {}
+        rtp_rtcp_impl_(env_, /* is_sender= */ true, GetDefaultRtpRtcpConfig()) {
+  }
 
   RTCPSender::Configuration GetDefaultConfig() {
     RTCPSender::Configuration configuration;
@@ -125,7 +126,8 @@ class RtcpSenderTest : public ::testing::Test {
 
   std::unique_ptr<RTCPSender> CreateRtcpSender(RTCPSender::Configuration config,
                                                bool init_timestamps = true) {
-    auto rtcp_sender = std::make_unique<RTCPSender>(env_, std::move(config));
+    auto rtcp_sender = std::make_unique<RTCPSender>(env_, /* is_sender= */ true,
+                                                    std::move(config));
     rtcp_sender->SetRemoteSSRC(kRemoteSsrc);
     if (init_timestamps) {
       rtcp_sender->SetTimestampOffset(kStartRtpTimestamp);

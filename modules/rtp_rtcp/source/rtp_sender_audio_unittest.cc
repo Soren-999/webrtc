@@ -79,6 +79,7 @@ class RtpSenderAudioTest : public ::testing::Test {
       : fake_clock_(kStartTime),
         env_(CreateEnvironment(&fake_clock_)),
         rtp_module_(env_,
+                    /* is_sender= */ true,
                     {.audio = true,
                      .outgoing_transport = &transport_,
                      .local_media_ssrc = kSsrc}),
