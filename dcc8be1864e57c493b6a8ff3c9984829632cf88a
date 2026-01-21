@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319c3e89_5bee9e44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-21T13:04:04Z",
+      "side": 1,
+      "message": "Was this blurb written by Gemini in optimistic mode? :-)",
+      "revId": "dcc8be1864e57c493b6a8ff3c9984829632cf88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab800257_6b3ceb65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-21T13:04:04Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "dcc8be1864e57c493b6a8ff3c9984829632cf88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d02e34_ae515f14",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-21T13:04:04Z",
+      "side": 1,
+      "message": "Seems a bit odd to set the transport name if the SetRtpTransport call fails, but I see that the setting is ignored if err.ok() is false.",
+      "revId": "dcc8be1864e57c493b6a8ff3c9984829632cf88a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
