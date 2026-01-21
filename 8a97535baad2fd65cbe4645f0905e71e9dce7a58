@@ -16,6 +16,61 @@
       "message": "Can you also submit this to CQ?",
       "revId": "8a97535baad2fd65cbe4645f0905e71e9dce7a58",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac47405c_5576e263",
+        "filename": "modules/video_capture/test/video_capture_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-21T09:35:25Z",
+      "side": 1,
+      "message": "You need to add these includes:\n\"common_video/libyuv/include/webrtc_libyuv.h\"\n\"rtc_base/thread_annotations.h\"\n\u003cutility\u003e\n\nPlease rememeber to run `git cl format` or sort them manually with existing includes.",
+      "fixSuggestions": [
+        {
+          "fixId": "03a57371_9876650b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_capture/test/video_capture_unittest.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cutility\u003e\n"
+            },
+            {
+              "path": "modules/video_capture/test/video_capture_unittest.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "#include \"common_video/libyuv/include/webrtc_libyuv.h\"\n"
+            },
+            {
+              "path": "modules/video_capture/test/video_capture_unittest.cc",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/thread_annotations.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a97535baad2fd65cbe4645f0905e71e9dce7a58",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
