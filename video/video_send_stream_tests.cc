@@ -1077,10 +1077,10 @@ void VideoSendStreamTest::TestNackRetransmission(
         RTCPSender::Configuration config;
         config.outgoing_transport = transport_adapter_.get();
         config.rtcp_report_interval = TimeDelta::Millis(kRtcpIntervalMs);
-        config.local_media_ssrc =
-            test::VideoTestConstants::kReceiverLocalVideoSsrc;
         config.schedule_next_rtcp_send_evaluation = [](TimeDelta) {};
-        RTCPSender rtcp_sender(env_, std::move(config));
+        RTCPSender rtcp_sender(env_, /* is_sender= */ false, std::move(config));
+
+        rtcp_sender.SetRTCPStatus(RtcpMode::kReducedSize);
 
         rtcp_sender.SetRTCPStatus(RtcpMode::kReducedSize);
         rtcp_sender.SetRemoteSSRC(test::VideoTestConstants::kVideoSendSsrcs[0]);
@@ -1283,7 +1283,7 @@ void VideoSendStreamTest::TestPacketFragmentationSize(TestVideoFormat format,
         config.rtcp_report_interval = TimeDelta::Millis(kRtcpIntervalMs);
         config.local_media_ssrc = test::VideoTestConstants::kVideoSendSsrcs[0];
         config.schedule_next_rtcp_send_evaluation = [](TimeDelta) {};
-        RTCPSender rtcp_sender(env_, std::move(config));
+        RTCPSender rtcp_sender(env_, /* is_sender= */ false, std::move(config));
 
         rtcp_sender.SetRTCPStatus(RtcpMode::kReducedSize);
         rtcp_sender.SetRemoteSSRC(test::VideoTestConstants::kVideoSendSsrcs[0]);
@@ -1615,7 +1615,8 @@ TEST_F(VideoSendStreamTest, MinTransmitBitrateRespectsRemb) {
       RtpRtcpInterface::Configuration config;
       config.outgoing_transport = feedback_transport_.get();
       config.retransmission_rate_limiter = &retranmission_rate_limiter_;
-      rtp_rtcp_ = std::make_unique<ModuleRtpRtcpImpl2>(env_, config);
+      rtp_rtcp_ = std::make_unique<ModuleRtpRtcpImpl2>(
+          env_, /* is_sender= */ false, config);
       rtp_rtcp_->SetRTCPStatus(RtcpMode::kReducedSize);
     }
 

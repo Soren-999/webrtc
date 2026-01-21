@@ -57,6 +57,7 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
                                  public RTCPReceiver::ModuleRtpRtcp {
  public:
   ModuleRtpRtcpImpl2(const Environment& env,
+                     bool is_sender,
                      const RtpRtcpInterface::Configuration& configuration);
   ~ModuleRtpRtcpImpl2() override;
 

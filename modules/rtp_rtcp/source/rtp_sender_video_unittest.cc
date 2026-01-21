@@ -195,6 +195,7 @@ class RtpSenderVideoTest : public ::testing::Test {
         retransmission_rate_limiter_(&fake_clock_, 1000),
         rtp_module_(
             env_,
+            /* is_sender= */ true,
             {.outgoing_transport = &transport_,
              .retransmission_rate_limiter = &retransmission_rate_limiter_,
              .local_media_ssrc = kSsrc,
@@ -1574,6 +1575,7 @@ class RtpSenderVideoWithFrameTransformerTest : public ::testing::Test {
         retransmission_rate_limiter_(time_controller_.GetClock(), 1000),
         rtp_module_(
             env_,
+            /* is_sender= */ true,
             {.outgoing_transport = &transport_,
              .retransmission_rate_limiter = &retransmission_rate_limiter_,
              .local_media_ssrc = kSsrc,
