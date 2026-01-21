@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af5b502_ffd4d5e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-21T11:31:20Z",
+      "side": 1,
+      "message": "This CL will have no effect on its own; obviously it\u0027s part of solving some problem.\n\nPlease file a bug describing what problem you are trying to solve; there may be reasons why the approach you are pursuing is good, bad or not going to solve the problem.",
+      "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
