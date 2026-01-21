@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5a4a3c_3c00b2c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-21T22:02:00Z",
+      "side": 1,
+      "message": "I believe this is a correct fix (lower priority \u003d less likely to be selected).\nI do wonder if DTLS should be at a lower priority than TCP too; I do think it should be higher than TLS.",
+      "revId": "273c9fd6cfae83179a4a33ab93ffbabe8f655104",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
