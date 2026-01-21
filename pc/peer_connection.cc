@@ -3076,6 +3076,13 @@ bool PeerConnection::OnTransportChanged(
       auto internal = transceiver->internal();
       if (internal->HasChannel() && internal->mid() == mid) {
         ret = internal->SetChannelRtpTransport(rtp_transport);
+        signaling_thread()->PostTask(
+            SafeTask(signaling_thread_safety_.flag(),
+                     [transceiver, dtls_transport,
+                      transport_name = rtp_transport->transport_name()] {
+                       transceiver->internal()->SetTransport(dtls_transport,
+                                                             transport_name);
+                     }));
       }
     }
   }
@@ -3085,7 +3092,7 @@ bool PeerConnection::OnTransportChanged(
     if (dtls_transport) {
       signaling_thread()->PostTask(
           SafeTask(signaling_thread_safety_.flag(),
-                   [this, name = std::string(rtp_transport->transport_name())] {
+                   [this, name = rtp_transport->transport_name()] {
                      RTC_DCHECK_RUN_ON(signaling_thread());
                      SetSctpTransportName(std::move(name));
                    }));
