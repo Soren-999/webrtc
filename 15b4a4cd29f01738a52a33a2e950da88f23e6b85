@@ -222,6 +222,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfcd4d0_d6adb38d",
+        "filename": "rtc_base/network.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-21T14:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99df49da_b1a7b21e",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 26
+      },
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f768dc_96dd6134",
@@ -341,6 +365,24 @@
       "side": 1,
       "message": "I\u0027m not completely sure. In theory, it should be possible for the network slice to change after creation, since adapter type can change and the network could go from, e.g. 5g + UC slice --\u003e 4g. But I don\u0027t know for certain if this is actually what would happen.\n\n@jonaso@webrtc.org, any thoughts?\n\nRegardless, we can take this up in a follow-up CL:\n- add NetworkSlice to the constructor\n- remove set_network_slice, if it shouldn\u0027t change after creation.",
       "parentUuid": "14e777a4_748a56b4",
+      "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbe4948_4a7ff71e",
+        "filename": "rtc_base/network_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-01-21T14:38:30Z",
+      "side": 1,
+      "message": "Will make this change in a follow-up CL.",
+      "parentUuid": "81e906b6_ae7a4dc8",
       "revId": "15b4a4cd29f01738a52a33a2e950da88f23e6b85",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
