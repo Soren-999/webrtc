@@ -68,6 +68,24 @@
       ],
       "revId": "2bc6dac3a28f9c030f4298ca9aeddde166bee7ec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f4c55e_d2d16259",
+        "filename": "modules/video_capture/test/video_capture_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-21T07:41:07Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3257b6e0_43ef70ee",
+      "revId": "2bc6dac3a28f9c030f4298ca9aeddde166bee7ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
