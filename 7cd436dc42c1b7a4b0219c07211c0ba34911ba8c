@@ -103,6 +103,23 @@
       "parentUuid": "0cb7b5ed_93441c81",
       "revId": "7cd436dc42c1b7a4b0219c07211c0ba34911ba8c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529c8a5b_37e8086e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-21T10:04:24Z",
+      "side": 1,
+      "message": "not familiar with this class either, but fix looks straightforward.",
+      "revId": "7cd436dc42c1b7a4b0219c07211c0ba34911ba8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
