@@ -16,6 +16,24 @@
       "message": "I believe this is a correct fix (lower priority \u003d less likely to be selected).\nI do wonder if DTLS should be at a lower priority than TCP too; I do think it should be higher than TLS.",
       "revId": "273c9fd6cfae83179a4a33ab93ffbabe8f655104",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0f885b_8785a32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22800
+      },
+      "writtenOn": "2026-01-21T23:04:47Z",
+      "side": 1,
+      "message": "DTLS outperform TCP in every aspect except the handshake duration, once the handshake is done TCP will have no advantage over DTLS.\n\nThere is 2 scenarios:\n- Good network: The DTLS handshake duration will be unnoticeable.\n- Bad network: The DTLS handshake duration will be noticeable, TCP handshake will be faster but it will perform poorly through the entire call.",
+      "parentUuid": "cf5a4a3c_3c00b2c5",
+      "revId": "273c9fd6cfae83179a4a33ab93ffbabe8f655104",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
