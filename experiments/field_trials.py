@@ -925,6 +925,9 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-ZeroPlayoutDelay',
                40228487,
                date(2024, 4, 1)),
+    FieldTrial('WebRTC-HandoverWithOutstandingData',
+               477364365,
+               date(2026, 4, 1)),
     # keep-sorted end
 ])  # yapf: disable
 
