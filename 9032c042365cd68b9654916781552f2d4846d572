@@ -57,6 +57,30 @@
       },
       "revId": "9032c042365cd68b9654916781552f2d4846d572",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e0cf43_c27604bf",
+        "filename": "modules/rtp_rtcp/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-21T12:23:34Z",
+      "side": 1,
+      "message": "yes, I have been scratching my head about that before. It seems the ios bots don\u0027t clean the build directory and rtc_executable creates a subdirectory while rtc_test does not?\n\nWill revert that bit.",
+      "parentUuid": "d1d5c1ac_692f60a5",
+      "range": {
+        "startLine": 498,
+        "startChar": 4,
+        "endLine": 498,
+        "endChar": 12
+      },
+      "revId": "9032c042365cd68b9654916781552f2d4846d572",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
