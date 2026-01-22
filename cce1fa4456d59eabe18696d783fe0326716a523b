@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37180865_c83442b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T09:36:07Z",
+      "side": 1,
+      "message": "OK, using BlockingCall for a function call is justified by the code looking the same in multiple places (and perhaps being extractable to a helper function). Go for it.",
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f91a7e3_d8772d99",
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "It doesn\u0027t assume that though. BlockingCall has special support for this:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/thread.cc;l\u003d760?q\u003dThread::BlockingCall\u0026ss\u003dchromium",
       "parentUuid": "6f91a7e3_d8772d99",
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7359195_a48e9c39",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T09:36:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "840cd826_4cd3fb59",
       "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -157,6 +192,24 @@
       "side": 1,
       "message": "Forever is preferred. That\u0027s how the code is designed and worked before. Crashing might have unwanted consequences (killing the process when coming out of standby etc) and generally not  a good idea because the check itself could be an introduction of a bug or flake.\nBut besides that, deadlock detection watchdogs such as exist in chrome and other projects, will detect hung-forever, situations and take appropriate action.",
       "parentUuid": "778b1ad5_134ead70",
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69ee59f_25b083e4",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T09:36:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b9d86999_467fad10",
       "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -245,6 +298,24 @@
       "side": 1,
       "message": "The blocking call is more for code consistency and works the same way it does elsewhere (we have many places where the worker and network threads are the same, but calls between them still go through BlockingCall). Using BlockingCall isn\u0027t strictly speaking but it just written like the rest of the code is.\n\nThe important part of the comment though is that the signaling thread and worker thread are the same, so it needs to mentioned in the comment and reflects what the code checks for.",
       "parentUuid": "d165fd03_290bc1b5",
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46914431_d3e90524",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T09:36:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e7b7344f_dc78f34d",
       "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
