@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c64776a_11f7df6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-22T08:09:27Z",
+      "side": 1,
+      "message": "The workaround for the downstream issue is in the latest patch set",
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
