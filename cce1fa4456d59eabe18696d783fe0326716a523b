@@ -16,6 +16,165 @@
       "message": "The workaround for the downstream issue is in the latest patch set",
       "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a855ef96_76f79609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T08:37:49Z",
+      "side": 1,
+      "message": "Apart from the misleading (???) comment, this looks good (but complicated!)",
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f91a7e3_d8772d99",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T08:37:49Z",
+      "side": 1,
+      "message": "This call assumes that the signaling thread and the worker thread are different threads, in conflict with its declaration comment.",
+      "fixSuggestions": [
+        {
+          "fixId": "0f3c38e8_240f6739",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 391,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "  RTC_DCHECK_RUN_ON(worker_thread_);\n  if (!media_channel_) {\n    return error;\n  }\n  Event done_event;\n  SetRtpParametersOnWorkerThread(media_channel_, send_codecs_, disabled_rids_,\n                                 env_, ssrc_, parameters, [\u0026](RTCError err) {\n                                   error \u003d std::move(err);\n                                   done_event.Set();\n                                 });\n  done_event.Wait(Event::kForever);\n  if (error.ok()) {\n    fetched_parameters \u003d media_channel_-\u003eGetRtpSendParameters(ssrc_);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778b1ad5_134ead70",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T08:37:49Z",
+      "side": 1,
+      "message": "Is waiting forever (as opposed to waiting for a long timeout + a CHECK) a good idea?",
+      "fixSuggestions": [
+        {
+          "fixId": "79545036_a323ee57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/time_utils.h\"\n"
+            },
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 401,
+                "startChar": 0,
+                "endLine": 402,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(bugs.webrtc.org/15370): Replace with a proper timeout mechanism.\n    RTC_CHECK(done_event.Wait(TimeDelta::Seconds(10)));\n"
+            },
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 512,
+                "startChar": 0,
+                "endLine": 513,
+                "endChar": 0
+              },
+              "replacement": "    // TODO(bugs.webrtc.org/15370): Replace with a proper timeout mechanism.\n    RTC_CHECK(done_event.Wait(TimeDelta::Seconds(10)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94658c4_892495bb",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T08:37:49Z",
+      "side": 1,
+      "message": "note: this function is now \u003e100 lines long, and hard to follow. Consider if some of it belongs in helpers.",
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d165fd03_290bc1b5",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T08:37:49Z",
+      "side": 1,
+      "message": "If this description makes sense (all three threads are the same), then the code doesn\u0027t make sense, since it uses a BlockingCall to the worker thread. Should the signaling thread be removed from the comment?",
+      "fixSuggestions": [
+        {
+          "fixId": "149ecbe2_86e410c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.h",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 277,
+                "endChar": 0
+              },
+              "replacement": "  // configuration where the worker and network threads are the same.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cce1fa4456d59eabe18696d783fe0326716a523b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
