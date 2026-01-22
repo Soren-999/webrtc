@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d868ac_677c1dca",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 17375
+      },
+      "writtenOn": "2026-01-22T08:12:32Z",
+      "side": 1,
+      "message": "Please consider if it should have a prefix that explains _what_ is handed over, because it\u0027s not general WebRTC handover (that doesn\u0027t exist), but rather the dcSCTP state. \"WebRTC-Dcsctp-HandoverWithOutstandingData\" could be an alternative.",
+      "range": {
+        "startLine": 122,
+        "startChar": 23,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3cc339ab_e089e23a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "experiments/field_trials.py",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "    FieldTrial(\u0027WebRTC-Dcsctp-HandoverWithOutstandingData\u0027,\n               477364365,\n               date(2026, 4, 1)),\n"
+            },
+            {
+              "path": "experiments/field_trials.py",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "51cdfdf30da25999c3a13fa9b48c89b39f2e2eba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
