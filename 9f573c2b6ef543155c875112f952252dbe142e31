@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2529460_26986b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T09:57:05Z",
+      "side": 1,
+      "message": "This is a preparatory step - I want to introduce some more API that only makes sense for receiver modules, and having the callers differentiate makes that simpler.",
+      "revId": "9f573c2b6ef543155c875112f952252dbe142e31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
