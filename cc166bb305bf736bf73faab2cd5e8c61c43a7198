@@ -84,6 +84,23 @@
       "message": "Hi @peah@chromium.org,\n\nIt seems Mirko might be away (his last activity was Jan 09), and I\u0027m currently blocked waiting for a CQ Dry Run.\n\nSince I don\u0027t have permission to trigger it myself, could you please help me start the checks so we can unblock this?\n\nThanks!",
       "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b0c441_a7224b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-22T15:00:25Z",
+      "side": 1,
+      "message": "Hi @tommi@webrtc.org, adding you as owner since Mirko is OOO and I need a CQ Dry Run. Thanks",
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
