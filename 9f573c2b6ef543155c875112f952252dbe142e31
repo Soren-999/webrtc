@@ -16,6 +16,46 @@
       "message": "This is a preparatory step - I want to introduce some more API that only makes sense for receiver modules, and having the callers differentiate makes that simpler.",
       "revId": "9f573c2b6ef543155c875112f952252dbe142e31",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8df07a4_e25bbfc8",
+        "filename": "call/flexfec_receive_stream_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-22T10:48:45Z",
+      "side": 1,
+      "message": "new factories forces to store the module in the unique_ptr.\neven though most of the time such unique_ptr is never moved\n( https://abseil.io/tips/187 )\n\nThere are some other patterns that do not require that:\nfactory can return by value [object doesn\u0027t have to be movable for that], though then it would be harder to store it in a unique_ptr.\nconstructor can take a token type as a parater to distinguish sender and receiver constructors.\nor you can split `RtpRtcpInterface::Configuration` type into two different configurations - one for sender, another one for receiver.\n\n\nBut if you plan to have different implementation of the module, then forcing into unique_ptr is the right step.\n\nPersonally I would like to move into direction where Rtcp part is managed per transport with the RtcpTransceiver, and per-stream objects are registered in that manager.\nThere are different interfaces for media/rtp sender and media/rtp receiver in there, so this separation looks like a step into that direction.\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/modules/rtp_rtcp/source/rtcp_transceiver_impl.h#50",
+      "revId": "9f573c2b6ef543155c875112f952252dbe142e31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5971f1b7_f658ed78",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-22T10:48:45Z",
+      "side": 1,
+      "message": "WrapUnique is recommended for this use case\n\nhttps://abseil.io/tips/126\n“In a factory function that uses a non-public constructor, return a std::unique_ptr\u003cT\u003e and use absl::WrapUnique(new T(...)) in the implementation.”",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "9f573c2b6ef543155c875112f952252dbe142e31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
