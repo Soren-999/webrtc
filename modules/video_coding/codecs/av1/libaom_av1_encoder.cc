@@ -905,6 +905,9 @@ int32_t LibaomAv1Encoder::Encode(
       svc_params_ ? svc_params_->number_spatial_layers : 1;
   auto next_layer_frame = layer_frames.begin();
   std::vector<std::pair<EncodedImage, CodecSpecificInfo>> encoded_images;
+  // Index into `encoded_images` indicating the last active layer which produced
+  // an encoded image. Used to correctly set `end_of_picture`.
+  std::optional<size_t> last_encoded_image_index;
   for (size_t sid = 0; sid < num_spatial_layers; ++sid) {
     // The libaom AV1 encoder requires that `aom_codec_encode` is called for
     // every spatial layer, even if the configured bitrate for that layer is
@@ -958,24 +961,25 @@ int32_t LibaomAv1Encoder::Encode(
       }
 
       if (!output.encoded_image.has_value()) {
-        // Frame dropped, presumably by rate controller. This is not an error.
+        EncodedImage dropped_image;
+        dropped_image.SetSpatialIndex(sid);
+        encoded_images.emplace_back(std::move(dropped_image),
+                                    CodecSpecificInfo());
         continue;
       }
 
       RTC_DCHECK(output.encoded_image.has_value());
+      RTC_DCHECK_GT(output.encoded_image->size(), 0u);
+      RTC_DCHECK(!non_encoded_layer_frame);
 
       speed_controller.OnEncodedFrame(
           ToSpeedControllerEncodeResult(output, frame_info, settings.speed));
 
-      RTC_DCHECK_GT(output.encoded_image->size(), 0u);
       PopulateEncodedImageFromVideoFrame(frame, *output.encoded_image);
       CodecSpecificInfo codec_specifics = CreateCodecSpecificInfo(
           *output.encoded_image, *layer_frame, end_of_picture);
 
-      if (non_encoded_layer_frame) {
-        continue;
-      }
-
+      last_encoded_image_index = encoded_images.size();
       encoded_images.emplace_back(std::move(*output.encoded_image),
                                   std::move(codec_specifics));
     } else {
@@ -988,33 +992,52 @@ int32_t LibaomAv1Encoder::Encode(
         return WEBRTC_VIDEO_CODEC_ERROR;
       }
       if (!output.encoded_image.has_value()) {
-        // Status code OK but no image - the encoder dropped the frame,
-        // presumable due to rate control. This is not an error.
+        EncodedImage dropped_image;
+        dropped_image.SetSpatialIndex(sid);
+        encoded_images.emplace_back(std::move(dropped_image),
+                                    CodecSpecificInfo());
         continue;
       }
 
-      if (non_encoded_layer_frame) {
-        continue;
-      }
-
+      RTC_DCHECK(output.encoded_image.has_value());
+      RTC_DCHECK(!non_encoded_layer_frame);
       RTC_DCHECK_GT(output.encoded_image->size(), 0u);
       PopulateEncodedImageFromVideoFrame(frame, *output.encoded_image);
       CodecSpecificInfo codec_specifics = CreateCodecSpecificInfo(
           *output.encoded_image, *layer_frame, end_of_picture);
 
+      last_encoded_image_index = encoded_images.size();
       encoded_images.emplace_back(std::move(*output.encoded_image),
                                   std::move(codec_specifics));
     }
   }
 
   if (!encoded_images.empty()) {
-    encoded_images.back().second.end_of_picture = true;
-  }
-  for (auto& [encoded_image, codec_specifics] : encoded_images) {
-    encoded_image_callback_->OnEncodedImage(encoded_image, &codec_specifics);
-    if (encoded_image.SpatialIndex().has_value()) {
-      last_encoded_timestamp_by_sid_[*encoded_image.SpatialIndex()] =
-          frame.rtp_timestamp();
+    encoded_images.back().first.set_end_of_temporal_unit(true);
+    if (last_encoded_image_index) {
+      // If this is the last successfully encoded frame, it marks the end of the
+      // picture (e.g. marker bit), even if subsequent layers were dropped.
+      RTC_DCHECK_LT(*last_encoded_image_index, encoded_images.size());
+      encoded_images[*last_encoded_image_index].second.end_of_picture = true;
+    }
+
+    for (auto& [encoded_image, codec_specifics] : encoded_images) {
+      if (!encoded_image.is_end_of_temporal_unit().has_value()) {
+        encoded_image.set_end_of_temporal_unit(false);
+      }
+      if (encoded_image.size() > 0) {
+        encoded_image_callback_->OnEncodedImage(encoded_image,
+                                                &codec_specifics);
+        if (encoded_image.SpatialIndex().has_value()) {
+          last_encoded_timestamp_by_sid_[*encoded_image.SpatialIndex()] =
+              frame.rtp_timestamp();
+        }
+      } else {
+        // Size 0 indicates a dropped frame (inserted above).
+        encoded_image_callback_->OnFrameDropped(
+            frame.rtp_timestamp(), *encoded_image.SpatialIndex(),
+            encoded_image.is_end_of_temporal_unit().value_or(false));
+      }
     }
   }
 
