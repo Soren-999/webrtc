@@ -16,6 +16,52 @@
       "message": "Please?",
       "revId": "4debf5a89235460debd3ce12d24b3d0b54c468ec",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fefa07_3f30a75b",
+        "filename": "test/peer_scenario/bwe_integration_tests/bwe_ramp_up_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 6549
+      },
+      "writtenOn": "2026-01-22T08:02:22Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 75
+      },
+      "revId": "4debf5a89235460debd3ce12d24b3d0b54c468ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bdfbe95_f5427d31",
+        "filename": "test/peer_scenario/bwe_integration_tests/bwe_ramp_up_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 6549
+      },
+      "writtenOn": "2026-01-22T08:02:22Z",
+      "side": 1,
+      "message": "Does this reliably verify the start bitrate is honored? Couldn\u0027t it also be the result of a probe during the first second? I\u0027m not sure how it would be tested in a better way though...",
+      "range": {
+        "startLine": 406,
+        "startChar": 24,
+        "endLine": 406,
+        "endChar": 29
+      },
+      "revId": "4debf5a89235460debd3ce12d24b3d0b54c468ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
