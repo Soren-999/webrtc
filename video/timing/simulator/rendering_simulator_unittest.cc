@@ -163,13 +163,13 @@ TEST(RenderingSimulatorTest, VideoRecvVp9) {
            // Frame timestamps.
            .assembled_timestamp = Timestamp::Millis(98768284),
            .render_timestamp = Timestamp::Millis(98768325),
-           .decoded_timestamp = Timestamp::Micros(98768315261),
-           .rendered_timestamp = Timestamp::Micros(98768315261),
+           .decoded_timestamp = Timestamp::Micros(98768315253),
+           .rendered_timestamp = Timestamp::Micros(98768315253),
            // Jitter buffer state.
            .frames_dropped = 0,
-           .jitter_buffer_minimum_delay = TimeDelta::Micros(26611),
-           .jitter_buffer_target_delay = TimeDelta::Micros(26611),
-           .jitter_buffer_delay = TimeDelta::Micros(41261)}));
+           .jitter_buffer_minimum_delay = TimeDelta::Micros(26604),
+           .jitter_buffer_target_delay = TimeDelta::Micros(26604),
+           .jitter_buffer_delay = TimeDelta::Micros(41253)}));
 }
 
 TEST(RenderingSimulatorTest, VideoRecvAv1) {
@@ -211,13 +211,13 @@ TEST(RenderingSimulatorTest, VideoRecvAv1) {
            // Frame timestamps.
            .assembled_timestamp = Timestamp::Millis(98868790),
            .render_timestamp = Timestamp::Millis(98868822),
-           .decoded_timestamp = Timestamp::Micros(98868811531),
-           .rendered_timestamp = Timestamp::Micros(98868811531),
+           .decoded_timestamp = Timestamp::Micros(98868811530),
+           .rendered_timestamp = Timestamp::Micros(98868811530),
            // Jitter buffer state.
            .frames_dropped = 0,
            .jitter_buffer_minimum_delay = TimeDelta::Micros(23864),
            .jitter_buffer_target_delay = TimeDelta::Micros(23864),
-           .jitter_buffer_delay = TimeDelta::Micros(36531)}));
+           .jitter_buffer_delay = TimeDelta::Micros(36530)}));
 }
 
 TEST(RenderingSimulatorTest, VideoRecvSequentialJoinVp8Vp9Av1) {

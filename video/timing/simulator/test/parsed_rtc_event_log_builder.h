@@ -40,7 +40,7 @@ class ParsedRtcEventLogBuilder {
 
   // Log specific events to the log.
   // Should not be called after a call to `Build`.
-  void LogVideoRecvConfig(uint32_t ssrc);
+  void LogVideoRecvConfig(uint32_t ssrc, uint32_t rtx_ssrc);
   void LogRtpPacketIncoming(uint32_t ssrc);
 
   // Returns the parsed log. Should only be called once.
