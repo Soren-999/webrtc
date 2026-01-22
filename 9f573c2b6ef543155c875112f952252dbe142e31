@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0adf1d8_87a88987",
+        "filename": "call/flexfec_receive_stream_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T11:00:31Z",
+      "side": 1,
+      "message": "My current plan for this one is to have the Rtcp part pick up its SSRC for sending receiver reports from the PacketRouter, which is the part that actually keeps track of whether or not we have sending SSRCs on the connection.\n\nI also want MediaSendChannel to be owned by RtpSender and MediaReceiveChannel to be owned by RtpReceiver, the impetus for redesigning SSRC handling is to get rid of the linkage between the Media*Channels.\n\nLots of moving part.",
+      "parentUuid": "e8df07a4_e25bbfc8",
+      "revId": "9f573c2b6ef543155c875112f952252dbe142e31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5971f1b7_f658ed78",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-01-22T10:48:45Z",
       "side": 1,
       "message": "WrapUnique is recommended for this use case\n\nhttps://abseil.io/tips/126\n“In a factory function that uses a non-public constructor, return a std::unique_ptr\u003cT\u003e and use absl::WrapUnique(new T(...)) in the implementation.”",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 46
+      },
+      "revId": "9f573c2b6ef543155c875112f952252dbe142e31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d775afa8_b3d22d30",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-22T11:00:31Z",
+      "side": 1,
+      "message": "Thanks for that reminder! std::make_unique did not work...",
+      "parentUuid": "5971f1b7_f658ed78",
       "range": {
         "startLine": 64,
         "startChar": 11,
