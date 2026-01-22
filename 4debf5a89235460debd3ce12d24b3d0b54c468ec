@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40d6bd0_3a1e917f",
+        "filename": "test/peer_scenario/bwe_integration_tests/bwe_ramp_up_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 6549
+      },
+      "writtenOn": "2026-01-22T09:18:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "88bc8300_41078616",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 75
+      },
+      "revId": "4debf5a89235460debd3ce12d24b3d0b54c468ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bdfbe95_f5427d31",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yes, this is caused by the probe result. But the stream is not producing a send rate of 70Mbps.\nWithout the SetBitrate call, this will be 5Mbps because of max defaults in ProbeController.  \n\nI want to verify that on perfect networks, the BWE  is not lower than the configured start.",
       "parentUuid": "2bdfbe95_f5427d31",
+      "range": {
+        "startLine": 406,
+        "startChar": 24,
+        "endLine": 406,
+        "endChar": 29
+      },
+      "revId": "4debf5a89235460debd3ce12d24b3d0b54c468ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1d6497_c040acbc",
+        "filename": "test/peer_scenario/bwe_integration_tests/bwe_ramp_up_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 6549
+      },
+      "writtenOn": "2026-01-22T09:18:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "df0ae129_0c952ecd",
       "range": {
         "startLine": 406,
         "startChar": 24,
