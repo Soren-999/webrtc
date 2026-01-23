@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd61764c_15f476ba",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T11:33:09Z",
+      "side": 1,
+      "message": "can we change this instead so that the `buffer` argument is passed as a std::unique_ptr\u003cwebrtc::DataBuffer\u003e?",
+      "fixSuggestions": [
+        {
+          "fixId": "157d31e5_f5100a7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 125,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": "      dc_-\u003eSendAsync(*buffer_, [this, buffer \u003d std::move(buffer_)](webrtc::RTCError err) mutable {\n        OnSendAsyncComplete(err, std::move(buffer));\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 147,
+                "endChar": 0
+              },
+              "replacement": "    auto data_buffer \u003d\n        std::make_unique\u003cwebrtc::DataBuffer\u003e(webrtc::CopyOnWriteBuffer(data), true);\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "    dc_-\u003eSendAsync(*data_buffer, [this, data_buffer \u003d std::move(data_buffer)](webrtc::RTCError err) mutable {\n                     OnSendAsyncComplete(err, std::move(data_buffer));\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 157,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "  void OnSendAsyncComplete(webrtc::RTCError error, std::unique_ptr\u003cwebrtc::DataBuffer\u003e buffer) {\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": "        // `buffer` goes out of scope and is deleted.\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "      buffer_ \u003d std::move(buffer);\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "        // We\u0027re done. `buffer` goes out of scope and is deleted.\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 192,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "      // Move the buffer into the lambda for the next async call.\n      dc_-\u003eSendAsync(*buffer, [this, buffer \u003d std::move(buffer)](webrtc::RTCError err) mutable {\n        OnSendAsyncComplete(err, std::move(buffer));\n"
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cwebrtc::DataBuffer\u003e buffer_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "134d73a2302c513e6c7e4bfd04c20efc1c321325",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d0dd2c_f4a9e7dc",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T11:33:09Z",
+      "side": 1,
+      "message": "why is this lock needed?\n- somwewhat of a retorical question because part of introducing synchronization should include a rationale or some information about how things work.\n\nCan we instead have specific thread expectations for stream_ using a SequenceChecker? That could also serve as documentation for how things work.",
+      "revId": "134d73a2302c513e6c7e4bfd04c20efc1c321325",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
