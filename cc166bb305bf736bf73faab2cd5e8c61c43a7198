@@ -119,6 +119,75 @@
       "parentUuid": "c9b0c441_a7224b43",
       "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cf6d46_4729674d",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-23T08:27:59Z",
+      "side": 1,
+      "message": "Thanks for the comment. No need to keep the \"FIX:\" part when this lands.\n\nSomething like this is enough:\n\n```\nIf the error is not \"Buffer Full\" (Resource Exhausted),\nit means the network failed or client disconnected. We should stop.\n```",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 76
+      },
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bdda5ab_50148339",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-23T08:27:59Z",
+      "side": 1,
+      "message": "This is not mentioned in the CL description. Is this part of the fix or was this some code added while debugging?",
+      "range": {
+        "startLine": 360,
+        "startChar": 50,
+        "endLine": 360,
+        "endChar": 63
+      },
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b5f336_0f01cac6",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-23T08:27:59Z",
+      "side": 1,
+      "message": "I know I commented about adding RTC_GUARDED_BY in the previous patch set (and adding it is great!). But looking more closely, I am not sure about this part.\n\nThese methods are all signalling methods and I would expect them to run on the signaling thread (e.g. maybe with a sequence checker to ensure that: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/sequence_checker.h;l\u003d138-140;drc\u003dd4871e2ca1dc0650acbf9adcf50ec7000c6c462c).\n\nAdding a Mutex of course fixes the problem, but since you are here can you try to understand more about this and the threading expectations of this class?",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
