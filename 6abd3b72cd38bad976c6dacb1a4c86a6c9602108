@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7da8c88_aebd2ace",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T12:46:40Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"implictly\" is a possible misspelling of \"implicitly\".\n\nTo bypass Spellchecker, ...\n\n\"implictly\" is a possible misspelling of \"implicitly\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2527be2d_9a527847",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T12:46:40Z",
+      "side": 1,
+      "message": "while you\u0027re fixing grammar, remove the trailing comma. It doesn\u0027t belong there.\n```suggestion\nThis change makes further improvements to remove blocking calls\n```",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5549f7e_e56fb7b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T12:46:40Z",
+      "side": 1,
+      "message": "Looks like an improvement.",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec47f05_c5514805",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T12:46:40Z",
+      "side": 1,
+      "message": "Struct members aren\u0027t supposed to have trailing underscores. https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e066959_b0a5e6c7",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T12:46:40Z",
+      "side": 1,
+      "message": "The number of \"context-\u003e\" pointers in this method makes me wonder if the Produce* functions should be member functions of the context. Feel free to ignore for this CL.",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
