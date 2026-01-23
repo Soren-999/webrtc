@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543e5443_21f0332b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-23T16:15:50Z",
+      "side": 1,
+      "message": "The default is true, so no behavior change unless an encoder explicitly opts out. Also the API addition is required to make simulcast honor that opt‑out.\nUnit test included.\nI tried to make the change as minimal as possible.  \nI would be intressted to hear is there is a better way of doing this. Thanks in adv.",
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
