@@ -25,6 +25,7 @@
 #include "api/jsep.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_tools/data_channel_benchmark/peer_connection_signaling.grpc.pb.h"
 #include "rtc_tools/data_channel_benchmark/peer_connection_signaling.pb.h"
@@ -43,7 +44,10 @@ class SessionData : public SignalingInterface {
  public:
   SessionData() {}
   explicit SessionData(T* stream) : stream_(stream) {}
-  void SetStream(T* stream) { stream_ = stream; }
+  void SetStream(T* stream) {
+    webrtc::MutexLock lock(&stream_mutex_);
+    stream_ = stream;
+  }
 
   void SendIceCandidate(const ::webrtc::IceCandidate* candidate) override {
     RTC_LOG(LS_INFO) << "SendIceCandidate";
@@ -53,7 +57,11 @@ class SessionData : public SignalingInterface {
     proto_candidate->set_description(serialized_candidate);
     proto_candidate->set_mid(candidate->sdp_mid());
     proto_candidate->set_mline_index(candidate->sdp_mline_index());
-
+    webrtc::MutexLock lock(&stream_mutex_);
+    if (!stream_) {
+      RTC_LOG(LS_WARNING) << "Signaling stream not set, dropping message";
+      return;
+    }
     stream_->Write(message);
   }
 
@@ -69,7 +77,11 @@ class SessionData : public SignalingInterface {
     else if (sdp->GetType() == SdpType::kAnswer)
       message.mutable_description()->set_type(SessionDescription::ANSWER);
     message.mutable_description()->set_content(serialized_sdp);
-
+    webrtc::MutexLock lock(&stream_mutex_);
+    if (!stream_) {
+      RTC_LOG(LS_WARNING) << "Signaling stream not set, dropping message";
+      return;
+    }
     stream_->Write(message);
   }
 
@@ -87,12 +99,14 @@ class SessionData : public SignalingInterface {
     ice_candidate_callback_ = callback;
   }
 
-  T* stream_;
-
+  T* stream_ RTC_GUARDED_BY(stream_mutex_);
   std::function<void(std::unique_ptr<webrtc::IceCandidate>)>
       ice_candidate_callback_;
   std::function<void(std::unique_ptr<SessionDescriptionInterface>)>
       remote_description_callback_;
+
+ private:
+  webrtc::Mutex stream_mutex_;
 };
 
 using ServerSessionData =
@@ -203,7 +217,6 @@ class GrpcNegotiationServer : public GrpcSignalingServerInterface,
   int requested_port_;
   int selected_port_;
   bool oneshot_;
-
   std::unique_ptr<grpc::Server> server_;
   std::unique_ptr<Thread> server_stop_thread_;
 };
