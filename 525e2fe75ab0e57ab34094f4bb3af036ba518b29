@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adf4f44_2b9c8057",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-23T09:25:43Z",
+      "side": 1,
+      "message": "Amount of code dups is growing in this if/else. Would it be better to have two \"speed controller\" ifs, before and after the common encode operations?",
+      "range": {
+        "startLine": 944,
+        "startChar": 4,
+        "endLine": 944,
+        "endChar": 38
+      },
+      "revId": "525e2fe75ab0e57ab34094f4bb3af036ba518b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
