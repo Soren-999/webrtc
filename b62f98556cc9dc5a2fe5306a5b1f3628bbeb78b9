@@ -52,6 +52,41 @@
       "parentUuid": "c71e9e79_478f99a2",
       "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43263249_484a2d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T21:01:41Z",
+      "side": 1,
+      "message": "Controlling key frame interval can be critical in many applications, and the flag is present in (for instance) VideoCodecVP8. But in that case, there is code in WebRTC that takes this value and does something with it - see for instance hhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/video_coding/codecs/vp8/libvpx_vp8_encoder.cc;drc\u003d667eccbcfcadfa3307c9acb7ba474bb61651b374;l\u003d653\n\n(note: vp8 is not following the WebRTC C++ naming convention here, so don\u0027t take that as a recommendation for how to write this!)",
+      "parentUuid": "6588f14d_d244ecae",
+      "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b337a3f9_b73248c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T21:01:41Z",
+      "side": 1,
+      "message": "Repeat question:\n\n- Can you file a bug for the feature you want added?\n- Can you show code that reads this value?\n- Can you add a test that exercises that code?\n\nWe shouldn\u0027t be adding fields that we can\u0027t see the use for.",
+      "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
