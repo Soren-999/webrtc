@@ -22,6 +22,30 @@
       },
       "revId": "525e2fe75ab0e57ab34094f4bb3af036ba518b29",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607be8b2_c7f3c888",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-23T09:34:17Z",
+      "side": 1,
+      "message": "That\u0027s going to be tricky. The speed-controller branch is going to diverge more from the other one in an upcoming CL, so there only like 5 lines of code that could be combined - and I don\u0027t think that will be more readable.\n\nIn the somewhat near future one of the branches will be deleted anyhow and then this problem will be gone.",
+      "parentUuid": "5adf4f44_2b9c8057",
+      "range": {
+        "startLine": 944,
+        "startChar": 4,
+        "endLine": 944,
+        "endChar": 38
+      },
+      "revId": "525e2fe75ab0e57ab34094f4bb3af036ba518b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
