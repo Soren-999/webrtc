@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3f1a93_ecb0b0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T11:22:42Z",
+      "side": 1,
+      "message": "cc-ing danil",
+      "revId": "2ae6a3e9a814ef89b3d453ff738d02c74ccbc41b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d1a30a_0649f06b",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_frame_transformer_delegate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T11:22:42Z",
+      "side": 1,
+      "message": "As a by-the-way thought on the API for creating task queues, the name was initially thought of as a debugging aid, but it\u0027s actually not (any more) exposed on the task queue object and from that pov not as useful as it could be.\n\nHowever, an external implementation could start using TQ names as an API and map those names to priorities and/or dedicated thread pools. While that might be useful, that wouldn\u0027t be ideal from a design perspective 😊 (someone might change the name thinking they\u0027re improving debuggability, but might inadvertently change the behavior).\n\nSo, I wonder if a consideration for a future improvement to this part of the API, could be to have some sort of a `role` parameter that could further help an external implementation with managing the task queues - possibly complementary to the priority parameter.\n\ncc: danil in case you have thoughts/opinions.",
+      "revId": "2ae6a3e9a814ef89b3d453ff738d02c74ccbc41b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
