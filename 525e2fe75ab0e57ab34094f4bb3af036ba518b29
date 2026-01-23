@@ -95,6 +95,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24993b0_3734cb92",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-23T15:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc482e5b_b8b2398c",
+      "range": {
+        "startLine": 1001,
+        "startChar": 6,
+        "endLine": 1009,
+        "endChar": 62
+      },
+      "revId": "525e2fe75ab0e57ab34094f4bb3af036ba518b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45996c21_88b5f5c8",
@@ -108,6 +132,30 @@
       "writtenOn": "2026-01-23T10:22:10Z",
       "side": 1,
       "message": "if-less option:\n\nencoded_image.set_end_of_temporal_unit(encoded_image.is_end_of_temporal_unit().value_or(false));",
+      "range": {
+        "startLine": 1023,
+        "startChar": 6,
+        "endLine": 1025,
+        "endChar": 7
+      },
+      "revId": "525e2fe75ab0e57ab34094f4bb3af036ba518b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0950042_f81c059b",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-23T15:32:18Z",
+      "side": 1,
+      "message": "I\u0027ve moved the assignment to where the EncodedImage is created instead, removing this part entirely.",
+      "parentUuid": "45996c21_88b5f5c8",
       "range": {
         "startLine": 1023,
         "startChar": 6,
@@ -141,6 +189,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0add7262_87985837",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-23T15:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16fbb162_1b83722d",
+      "range": {
+        "startLine": 1026,
+        "startChar": 6,
+        "endLine": 1026,
+        "endChar": 37
+      },
+      "revId": "525e2fe75ab0e57ab34094f4bb3af036ba518b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e85c4f_236a11a6",
@@ -154,6 +226,30 @@
       "writtenOn": "2026-01-23T10:22:10Z",
       "side": 1,
       "message": "*encoded_image.is_end_of_temporal_unit()\n\ngiven it should always be set at this point.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 12,
+        "endLine": 1037,
+        "endChar": 67
+      },
+      "revId": "525e2fe75ab0e57ab34094f4bb3af036ba518b29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554dcad6_420383dc",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-23T15:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e85c4f_236a11a6",
       "range": {
         "startLine": 1037,
         "startChar": 12,
