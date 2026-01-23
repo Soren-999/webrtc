@@ -210,7 +210,11 @@ RTPSenderVideo::RTPSenderVideo(const Config& config)
                     config.frame_transformer,
                     rtp_sender_->SSRC(),
                     rtp_sender_->Rid(),
-                    config.task_queue_factory)
+                    config.task_queue_factory,
+                    config.field_trials->IsEnabled(
+                        "WebRTC-TaskQueuePriorityUpdate")
+                        ? TaskQueueFactory::Priority::VIDEO
+                        : TaskQueueFactory::Priority::NORMAL)
               : nullptr) {
   if (frame_transformer_delegate_)
     frame_transformer_delegate_->Init();
