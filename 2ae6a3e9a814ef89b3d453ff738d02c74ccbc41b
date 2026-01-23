@@ -18,6 +18,87 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf8b347_f35d890a",
+        "filename": "api/task_queue/task_queue_factory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-23T12:16:48Z",
+      "side": 1,
+      "message": "while adding new values, may be also switch the style:\nhttp://go/cstyle#Enumerator_Names\n“Enumerators (for both scoped and unscoped enums) should be named like constants, not like macros.”\n\nIn particlar add new names for NORMAL/HIGH/LOW and create aliases for the old names.\n(but do not add aliases for AUDIO and VIDEO, those should be used only with new names)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f3095fc2_6a597404",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    kNormal \u003d 0,\n"
+            },
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    kHigh,\n"
+            },
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "    kVideo,\n"
+            },
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "    kAudio,\n"
+            },
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "    kLow,\n\n    // Deprecated: Use kNormal instead.\n    NORMAL \u003d kNormal,\n    // Deprecated: Use kHigh instead.\n    HIGH \u003d kHigh,\n    // Deprecated: Use kLow instead.\n    LOW \u003d kLow,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ae6a3e9a814ef89b3d453ff738d02c74ccbc41b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c4d1a30a_0649f06b",
@@ -31,6 +112,24 @@
       "writtenOn": "2026-01-23T11:22:42Z",
       "side": 1,
       "message": "As a by-the-way thought on the API for creating task queues, the name was initially thought of as a debugging aid, but it\u0027s actually not (any more) exposed on the task queue object and from that pov not as useful as it could be.\n\nHowever, an external implementation could start using TQ names as an API and map those names to priorities and/or dedicated thread pools. While that might be useful, that wouldn\u0027t be ideal from a design perspective 😊 (someone might change the name thinking they\u0027re improving debuggability, but might inadvertently change the behavior).\n\nSo, I wonder if a consideration for a future improvement to this part of the API, could be to have some sort of a `role` parameter that could further help an external implementation with managing the task queues - possibly complementary to the priority parameter.\n\ncc: danil in case you have thoughts/opinions.",
+      "revId": "2ae6a3e9a814ef89b3d453ff738d02c74ccbc41b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01134fe_651bdef4",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_frame_transformer_delegate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-23T12:16:48Z",
+      "side": 1,
+      "message": "I\u0027m too leaning towards introducing \u0027roles\u0027 instead of extending \u0027priority\u0027.\n\n\u0027audio\u0027 and \u0027video\u0027 do not sound like a priority, and they also sounds a bit vague.\nSo going forward it feels to me that \u0027role_hint\u0027 would be a better name for these.\nIn particular it might even replace the \u0027priority\u0027 parameter.\nSome of the task queue implementation ignore that parameter anyway, and it is more natural to ignore \u0027role\u0027 than \u0027priority\u0027.\n\nIn particular current \u0027priority\u0027 values suggests there shouldn\u0027t be any new kind of values added.\nBut role enum or more advance type would be naturally extendable.\n(this kind of api change would probably benefit from a wider discussion about alternatives)",
+      "parentUuid": "c4d1a30a_0649f06b",
       "revId": "2ae6a3e9a814ef89b3d453ff738d02c74ccbc41b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
