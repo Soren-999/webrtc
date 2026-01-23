@@ -71,6 +71,7 @@ class RTCPReceiver final {
     NonSenderRttStats& operator=(const NonSenderRttStats&) = default;
     ~NonSenderRttStats() = default;
     void Update(TimeDelta non_sender_rtt_seconds) {
+      RTC_LOG(LS_ERROR) << "DEBUG: NonSenderRttStats update";
       round_trip_time_ = non_sender_rtt_seconds;
       total_round_trip_time_ += non_sender_rtt_seconds;
       round_trip_time_measurements_++;
@@ -169,6 +170,7 @@ class RTCPReceiver final {
 
    private:
     RTC_NO_UNIQUE_ADDRESS SequenceChecker packet_sequence_checker_;
+    bool allows_new_ssrcs_ = false;
     absl::InlinedVector<uint32_t, kMaxSimulcastStreams> ssrcs_
         RTC_GUARDED_BY(packet_sequence_checker_);
   };
