@@ -16,6 +16,24 @@
       "message": "Before landing - is this your first webrtc contribution?\nIf so, have you taken a look at:\nhttps://webrtc.org/support/contributing#contributing_your_first_patch",
       "revId": "2d04a7fefdff1248f2261e3e0313a107e0a56f5e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4251cbd5_46f1a042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-23T12:51:46Z",
+      "side": 1,
+      "message": "I have gone through that page before. This is not my first webrtc contr. I have followed the AUTHORS, creds-check, and cl format, guidance to best of my ability.",
+      "parentUuid": "302508cc_ee3dbb13",
+      "revId": "2d04a7fefdff1248f2261e3e0313a107e0a56f5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
