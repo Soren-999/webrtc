@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5118f9_1f30ed84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3525017
+      },
+      "writtenOn": "2026-01-23T14:01:43Z",
+      "side": 1,
+      "message": "Roll d5 on `//OWNERS` -\u003e Henrik to review, please.",
+      "revId": "7b618087c931c750ccbfbb591ae7d38daec7f90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
