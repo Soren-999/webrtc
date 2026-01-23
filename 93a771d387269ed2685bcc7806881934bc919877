@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23774fe1_8d1e0679",
+        "filename": "api/task_queue/task_queue_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T14:31:02Z",
+      "side": 1,
+      "message": "You can add [[deprecated]] to those enums. That makes the compiler help you keep this clean against new changes. The [[deprecated]] goes between the name and the equals sign.",
+      "fixSuggestions": [
+        {
+          "fixId": "8aa5ffc9_d28b5ce5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    NORMAL [[deprecated]] \u003d kNormal,\n"
+            },
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    HIGH [[deprecated]] \u003d kHigh,\n"
+            },
+            {
+              "path": "api/task_queue/task_queue_factory.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "    LOW [[deprecated]] \u003d kLow,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93a771d387269ed2685bcc7806881934bc919877",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
