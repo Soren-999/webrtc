@@ -108,7 +108,16 @@ bool ResetTimestampIfExpired(const Timestamp now,
 RTCPReceiver::RegisteredSsrcs::RegisteredSsrcs(
     const RtpRtcpInterface::Configuration& config) {
   packet_sequence_checker_.Detach();
-  ssrcs_.push_back(config.local_media_ssrc);
+  // Check the storage size, to detect that it's not reallocated.
+  size_t old_capacity = ssrcs_.capacity();
+  if (config.local_media_ssrc == 0) {
+    // This is an RTP receiver, not a sender.
+    // Accept new SSRCs that come along as a result of send channels
+    // being added to the same transport.
+    allows_new_ssrcs_ = true;
+  } else {
+    ssrcs_.push_back(config.local_media_ssrc);
+  }
   if (config.rtx_send_ssrc) {
     ssrcs_.push_back(*config.rtx_send_ssrc);
   }
@@ -118,17 +127,24 @@ RTCPReceiver::RegisteredSsrcs::RegisteredSsrcs(
       ssrcs_.push_back(*flexfec_ssrc);
     }
   }
-  // Ensure that the RegisteredSsrcs can inline the SSRCs.
-  RTC_DCHECK_LE(ssrcs_.size(), kMaxSimulcastStreams);
+  // Ensure that it's still inlined.
+  RTC_DCHECK_EQ(ssrcs_.capacity(), old_capacity);
 }
 
 bool RTCPReceiver::RegisteredSsrcs::contains(uint32_t ssrc) const {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+  if (allows_new_ssrcs_) {
+    return true;
+  }
   return absl::c_linear_search(ssrcs_, ssrc);
 }
 
 uint32_t RTCPReceiver::RegisteredSsrcs::media_ssrc() const {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+  if (allows_new_ssrcs_) {
+    // This is an RTCP receiver.
+    return 0;
+  }
   return ssrcs_[kMediaSsrcIndex];
 }
 
@@ -809,6 +825,8 @@ void RTCPReceiver::HandleXrReceiveReferenceTime(uint32_t sender_ssrc,
     it->second->local_receive_mid_ntp_time = local_receive_mid_ntp_time;
   } else {
     if (received_rrtrs_.size() < kMaxNumberOfStoredRrtrs) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Storing received rrtr with sender "
+                        << sender_ssrc;
       received_rrtrs_.emplace_back(sender_ssrc, received_remote_mid_ntp_time,
                                    local_receive_mid_ntp_time);
       received_rrtrs_ssrc_it_[sender_ssrc] = std::prev(received_rrtrs_.end());
@@ -821,8 +839,12 @@ void RTCPReceiver::HandleXrReceiveReferenceTime(uint32_t sender_ssrc,
 
 void RTCPReceiver::HandleXrDlrrReportBlock(uint32_t sender_ssrc,
                                            const rtcp::ReceiveTimeInfo& rti) {
-  if (!registered_ssrcs_.contains(rti.ssrc))  // Not to us.
+  RTC_LOG(LS_ERROR) << "DEBUG: HandleXrDlrrReportBlock, sender SSRC is "
+                    << sender_ssrc << ", rti.ssrc is " << rti.ssrc;
+  if (!registered_ssrcs_.contains(rti.ssrc)) {  // Not to us.
+    RTC_LOG(LS_ERROR) << "DEBUG: RegisteredSsrcs has not us";
     return;
+  }
 
   // Caller should explicitly enable rtt calculation using extended reports.
   if (!xr_rrtr_status_)
@@ -830,11 +852,13 @@ void RTCPReceiver::HandleXrDlrrReportBlock(uint32_t sender_ssrc,
 
   // The send_time and delay_rr fields are in units of 1/2^16 sec.
   uint32_t send_time_ntp = rti.last_rr;
+  RTC_LOG(LS_ERROR) << "DEBUG: send_time_ntp is " << send_time_ntp;
   // RFC3611, section 4.5, LRR field discription states:
   // If no such block has been received, the field is set to zero.
   if (send_time_ntp == 0) {
     auto rtt_stats = non_sender_rtts_.find(sender_ssrc);
     if (rtt_stats != non_sender_rtts_.end()) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Invalidating ssrc " << sender_ssrc;
       rtt_stats->second.Invalidate();
     }
     return;

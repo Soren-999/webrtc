@@ -32,9 +32,6 @@ VideoReceiveStreamInterface::Config CreateVideoReceiveStreamConfig(
     uint32_t ssrc) {
   VideoReceiveStreamInterface::Config config(/*rtcp_send_transport=*/nullptr);
   config.rtp.remote_ssrc = ssrc;
-  // The value of `local_ssrc` is not really used, but we need to set it to
-  // _something_ due to an RTC_DCHECK in rtp_video_stream_receiver2.cc.
-  config.rtp.local_ssrc = ssrc + 1;
   return config;
 }
 
