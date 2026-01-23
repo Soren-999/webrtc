@@ -57,12 +57,16 @@ void CALLBACK InitializeQueueThread(ULONG_PTR param) {
 ThreadPriority TaskQueuePriorityToThreadPriority(
     TaskQueueFactory::Priority priority) {
   switch (priority) {
-    case TaskQueueFactory::Priority::HIGH:
-      return ThreadPriority::kRealtime;
     case TaskQueueFactory::Priority::LOW:
       return ThreadPriority::kLow;
     case TaskQueueFactory::Priority::NORMAL:
       return ThreadPriority::kNormal;
+    case TaskQueueFactory::Priority::HIGH:
+      return ThreadPriority::kHigh;
+    case TaskQueueFactory::Priority::VIDEO:
+      return ThreadPriority::kVideo;
+    case TaskQueueFactory::Priority::AUDIO:
+      return ThreadPriority::kAudio;
   }
 }
 
