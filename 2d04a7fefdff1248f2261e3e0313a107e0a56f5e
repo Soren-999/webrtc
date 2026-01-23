@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302508cc_ee3dbb13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T11:15:23Z",
+      "side": 1,
+      "message": "Before landing - is this your first webrtc contribution?\nIf so, have you taken a look at:\nhttps://webrtc.org/support/contributing#contributing_your_first_patch",
+      "revId": "2d04a7fefdff1248f2261e3e0313a107e0a56f5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
