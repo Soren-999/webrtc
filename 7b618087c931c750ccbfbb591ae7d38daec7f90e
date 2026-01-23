@@ -16,6 +16,23 @@
       "message": "Roll d5 on `//OWNERS` -\u003e Henrik to review, please.",
       "revId": "7b618087c931c750ccbfbb591ae7d38daec7f90e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349859ca_9444d993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-23T14:02:20Z",
+      "side": 1,
+      "message": "I think this is more relevant to Danil\u0027s interests.",
+      "revId": "7b618087c931c750ccbfbb591ae7d38daec7f90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
