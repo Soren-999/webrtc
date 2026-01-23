@@ -33,6 +33,23 @@
       "message": "I think this is more relevant to Danil\u0027s interests.",
       "revId": "7b618087c931c750ccbfbb591ae7d38daec7f90e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebec4561_1719f8ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T14:32:40Z",
+      "side": 1,
+      "message": "does this trigger a warning(\u003derror) when compiling, or is it just affecting runs of clang-tidy?",
+      "revId": "7b618087c931c750ccbfbb591ae7d38daec7f90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
