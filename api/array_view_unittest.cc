@@ -74,8 +74,8 @@ TEST(ArrayViewDeathTest, TestConstructFromPtrAndArray) {
   ArrayView<char, 0> qf(arr, 0);
   static_assert(qf.size() == 0, "");
   EXPECT_EQ(nullptr, qf.data());
-#if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
-  // DCHECK error (nullptr with nonzero size).
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+  // CHECK error (nullptr with nonzero size).
   EXPECT_DEATH(ArrayView<int>(static_cast<int*>(nullptr), 5), "");
 #endif
   // These are compile errors, because incompatible types.
@@ -427,8 +427,8 @@ TEST(ArrayViewDeathTest, TestIndexing) {
   EXPECT_EQ('b', x[1]);
   EXPECT_EQ('Y', y[2]);
   EXPECT_EQ('X', z[3]);
-#if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
-  EXPECT_DEATH(z[8], "");  // DCHECK error (index out of bounds).
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+  EXPECT_DEATH(z[8], "");  // CHECK error (index out of bounds).
 #endif
 }
 
