@@ -16,6 +16,24 @@
       "message": "This CL will have no effect on its own; obviously it\u0027s part of solving some problem.\n\nPlease file a bug describing what problem you are trying to solve; there may be reasons why the approach you are pursuing is good, bad or not going to solve the problem.",
       "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71e9e79_478f99a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-23T15:50:40Z",
+      "side": 1,
+      "message": "Adding keyFrameInterval to VideoCodecAV1 allowed our external AV1 hardware encoder to read and use the setting. But I understand that only adding the field here might not make sense. We could perhaps add in the libaom_av1_encoder.cc some usage of the keyFrameInterval if it helps?",
+      "parentUuid": "7af5b502_ffd4d5e3",
+      "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
