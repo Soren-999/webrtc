@@ -16,6 +16,58 @@
       "message": "The default is true, so no behavior change unless an encoder explicitly opts out. Also the API addition is required to make simulcast honor that opt‑out.\nUnit test included.\nI tried to make the change as minimal as possible.  \nI would be intressted to hear is there is a better way of doing this. Thanks in adv.",
       "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1277d6f_96eadcec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T21:08:13Z",
+      "side": 1,
+      "message": "Looks reasonable to me, but let a real video expert pass the final judgment.",
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811c3888_a7bb092a",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-23T21:08:13Z",
+      "side": 1,
+      "message": "The comment presents the old behavior. Comments should present current behavior.",
+      "fixSuggestions": [
+        {
+          "fixId": "5ccb7096_91e4576a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/simulcast_encoder_adapter.cc",
+              "range": {
+                "startLine": 1008,
+                "startChar": 0,
+                "endLine": 1010,
+                "endChar": 0
+              },
+              "replacement": "  // Default is to not enable CPU overuse detection. Aggregate across\n  // sub-encoders so we enable it if any encoder opts in.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
