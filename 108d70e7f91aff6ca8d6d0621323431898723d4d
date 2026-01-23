@@ -51,6 +51,24 @@
       ],
       "revId": "108d70e7f91aff6ca8d6d0621323431898723d4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac42a5e_0ff93428",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-23T09:30:42Z",
+      "side": 1,
+      "message": "Thank you, I saw now that this should be equivalent. I applied the suggestion. Would you care to give a nother review when convinient?",
+      "parentUuid": "380a333c_c4ea74d8",
+      "revId": "108d70e7f91aff6ca8d6d0621323431898723d4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
