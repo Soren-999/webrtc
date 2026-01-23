@@ -417,7 +417,10 @@ RtpTransceiver::~RtpTransceiver() {
   // deleted on `thread_`. See if we can fix that.
   if (!stopped_) {
     RTC_DCHECK_RUN_ON(thread_);
-    StopInternal();
+    if (auto task = StopInternal()) {
+      context_->worker_thread()->BlockingCall(
+          [&]() mutable { std::move(task)(); });
+    }
   }
 
   RTC_CHECK(!channel_) << "Missing call to ClearChannel?";
@@ -956,10 +959,18 @@ absl::AnyInvocable<void() &&> RtpTransceiver::StopSendingAndReceiving() {
 
 RTCError RtpTransceiver::StopStandard() {
   RTC_DCHECK_RUN_ON(thread_);
+  if (auto stop_task = StopStandardAsync()) {
+    context_->worker_thread()->BlockingCall(
+        [&]() mutable { std::move(stop_task)(); });
+  }
+  return RTCError::OK();
+}
+
+absl::AnyInvocable<void() &&> RtpTransceiver::StopStandardAsync() {
+  RTC_DCHECK_RUN_ON(thread_);
   // If we're on Plan B, do what Stop() used to do there.
   if (!unified_plan_) {
-    StopInternal();
-    return RTCError::OK();
+    return StopInternal();
   }
   // 1. Let transceiver be the RTCRtpTransceiver object on which the method is
   // invoked.
@@ -972,32 +983,20 @@ RTCError RtpTransceiver::StopStandard() {
   //
   // 4. If transceiver.[[Stopping]] is true, abort these steps.
   if (stopping_) {
-    return RTCError::OK();
+    return nullptr;
   }
 
   // 5. Stop sending and receiving given transceiver, and update the
   // negotiation-needed flag for connection.
   auto stop_task = StopSendingAndReceiving();
-  if (stop_task) {
-    context_->worker_thread()->BlockingCall(
-        [stop_task = std::move(stop_task)]() mutable {
-          std::move(stop_task)();
-        });
-  }
   on_negotiation_needed_();
 
-  return RTCError::OK();
+  return stop_task;
 }
 
-void RtpTransceiver::StopInternal() {
+absl::AnyInvocable<void() &&> RtpTransceiver::StopInternal() {
   RTC_DCHECK_RUN_ON(thread_);
-  auto stop_task = StopTransceiverProcedure();
-  if (stop_task) {
-    context_->worker_thread()->BlockingCall(
-        [stop_task = std::move(stop_task)]() mutable {
-          std::move(stop_task)();
-        });
-  }
+  return StopTransceiverProcedure();
 }
 
 absl::AnyInvocable<void() &&> RtpTransceiver::StopTransceiverProcedure() {
