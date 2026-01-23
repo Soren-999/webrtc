@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "lldb",
+      "request": "launch",
+      "args": [],
+      "cwd": "/Users/ahmad/Documents/webrtc/src/rtc_tools/data_channel_benchmark",
+      "program": "/Users/ahmad/Documents/webrtc/src/rtc_tools/data_channel_benchmark/build/Debug/outDebug"
+    }
+  ]
+}
