@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a437704_47cfb26b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T15:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7da8c88_aebd2ace",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2527be2d_9a527847",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-01-23T12:46:40Z",
       "side": 1,
       "message": "while you\u0027re fixing grammar, remove the trailing comma. It doesn\u0027t belong there.\n```suggestion\nThis change makes further improvements to remove blocking calls\n```",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b4e2f3_1b2a2631",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T15:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2527be2d_9a527847",
       "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -92,6 +134,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9cc936_dc019c0d",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T15:42:43Z",
+      "side": 1,
+      "message": "The logic or report building is still within RTCStatsCollector and the struct just holds the state that is being passed between threads, so \"context\" is still ok I think, however, this is fully private in this file and not exposed via any public method, so naming will be an easy change when this grows up from being a struct to a class.",
+      "parentUuid": "4ac33953_f4fd4b5f",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ec47f05_c5514805",
@@ -111,6 +171,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8af68cb8_120b56b5",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T15:42:43Z",
+      "side": 1,
+      "message": "oops, fixed.",
+      "parentUuid": "5ec47f05_c5514805",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e066959_b0a5e6c7",
         "filename": "pc/rtc_stats_collector.cc",
         "patchSetId": 7
@@ -122,6 +200,24 @@
       "writtenOn": "2026-01-23T12:46:40Z",
       "side": 1,
       "message": "The number of \"context-\u003e\" pointers in this method makes me wonder if the Produce* functions should be member functions of the context. Feel free to ignore for this CL.",
+      "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a6f684_6265804d",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-23T15:42:43Z",
+      "side": 1,
+      "message": "Yes, over time that\u0027s where I think we should/could get. For this CL I wanted a smaller diff just to emphasize the moving of the member variables for the gathering, to a smaller scope.",
+      "parentUuid": "6e066959_b0a5e6c7",
       "revId": "6abd3b72cd38bad976c6dacb1a4c86a6c9602108",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
