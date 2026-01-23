@@ -50,6 +50,24 @@
       "message": "does this trigger a warning(\u003derror) when compiling, or is it just affecting runs of clang-tidy?",
       "revId": "7b618087c931c750ccbfbb591ae7d38daec7f90e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afefdb1_ac82bb1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3525017
+      },
+      "writtenOn": "2026-01-23T14:54:39Z",
+      "side": 1,
+      "message": "This would be an outright warning(\u003d\u003e error \u003d\u003e build break). This behavior should more or less mirror what Chromium does, in hopes of preventing anybody from landing code that has unsafe buffer usage.\n\nHolding in place in case you have comments...",
+      "parentUuid": "ebec4561_1719f8ee",
+      "revId": "7b618087c931c750ccbfbb591ae7d38daec7f90e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
