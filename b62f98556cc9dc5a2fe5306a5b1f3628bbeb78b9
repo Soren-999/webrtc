@@ -34,6 +34,24 @@
       "parentUuid": "7af5b502_ffd4d5e3",
       "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6588f14d_d244ecae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-23T15:53:44Z",
+      "side": 1,
+      "message": "And the reason for the interval is to support viewer side clipping, we need to insert periodic keyframes frames so that viewers can decode the received stream when they clip.",
+      "parentUuid": "c71e9e79_478f99a2",
+      "revId": "b62f98556cc9dc5a2fe5306a5b1f3628bbeb78b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
