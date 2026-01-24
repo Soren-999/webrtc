@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e68319_0bfe13a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-24T12:36:40Z",
+      "side": 1,
+      "message": "Firefox issue: https://bugzilla.mozilla.org/show_bug.cgi?id\u003d2012006",
+      "revId": "e4237f3cbfab9db2e8c32b314a78ddc07a9959a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
