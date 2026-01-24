@@ -135,15 +135,6 @@ class RTCStatsCollector {
       Timestamp timestamp,
       RTCStatsReport* partial_report);
 
-  virtual void ProducePartialResultsOnNetworkThreadImpl(
-      Timestamp timestamp,
-      const std::map<std::string, TransportStats>& transport_stats_by_name,
-      const std::map<std::string, CertificateStatsPair>& transport_cert_stats,
-      const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
-      const Call::Stats& call_stats,
-      const std::optional<AudioDeviceModule::Stats>& audio_device_stats,
-      RTCStatsReport* partial_report);
-
  private:
   struct CollectionContext;
   class RequestInfo {
@@ -192,15 +183,17 @@ class RTCStatsCollector {
   void DeliverCachedReport();
 
   // Produces `RTCCertificateStats`.
-  void ProduceCertificateStats_n(
+  void ProduceCertificateStats_s(
       Timestamp timestamp,
       const std::map<std::string, CertificateStatsPair>& transport_cert_stats,
       RTCStatsReport* report) const;
   // Produces `RTCDataChannelStats`.
-  void ProduceDataChannelStats_n(Timestamp timestamp,
-                                 RTCStatsReport* report) const;
+  void ProduceDataChannelStats_s(
+      Timestamp timestamp,
+      const std::vector<DataChannelStats>& data_channel_stats,
+      RTCStatsReport* report) const;
   // Produces `RTCIceCandidatePairStats` and `RTCIceCandidateStats`.
-  void ProduceIceCandidateAndPairStats_n(
+  void ProduceIceCandidateAndPairStats_s(
       Timestamp timestamp,
       const std::map<std::string, TransportStats>& transport_stats_by_name,
       const Call::Stats& call_stats,
@@ -220,24 +213,24 @@ class RTCStatsCollector {
   // referenced `RTCCodecStats`. This has to be invoked after transport stats
   // have been created because some metrics are calculated through lookup of
   // other metrics.
-  void ProduceRTPStreamStats_n(
+  void ProduceRTPStreamStats_s(
       Timestamp timestamp,
       const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
       const Call::Stats& call_stats,
       const std::optional<AudioDeviceModule::Stats>& audio_device_stats,
       RTCStatsReport* report) const;
-  void ProduceAudioRTPStreamStats_n(
+  void ProduceAudioRTPStreamStats_s(
       Timestamp timestamp,
       const RtpTransceiverStatsInfo& stats,
       const Call::Stats& call_stats,
       const std::optional<AudioDeviceModule::Stats>& audio_device_stats,
       RTCStatsReport* report) const;
-  void ProduceVideoRTPStreamStats_n(Timestamp timestamp,
+  void ProduceVideoRTPStreamStats_s(Timestamp timestamp,
                                     const RtpTransceiverStatsInfo& stats,
                                     const Call::Stats& call_stats,
                                     RTCStatsReport* report) const;
   // Produces `RTCTransportStats`.
-  void ProduceTransportStats_n(
+  void ProduceTransportStats_s(
       Timestamp timestamp,
       const std::map<std::string, TransportStats>& transport_stats_by_name,
       const std::map<std::string, CertificateStatsPair>& transport_cert_stats,
@@ -261,9 +254,9 @@ class RTCStatsCollector {
       Timestamp timestamp,
       std::set<std::string> transport_names,
       CollectionContext* context);
-  // Merges `network_report_` into `partial_report_` and completes the request.
-  // This is a NO-OP if `network_report_` is null.
-  void MergeNetworkReport_s();
+  // Merges results from `ProducePartialResultsOnNetworkThread` into
+  // `partial_report_` and completes the request.
+  void MergeNetworkFinalResults_s();
 
   scoped_refptr<RTCStatsReport> CreateReportFilteredBySelector(
       bool filter_by_sender_selector,
