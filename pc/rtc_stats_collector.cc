@@ -1220,8 +1220,7 @@ struct RTCStatsCollector::CollectionContext {
 
   // Holds the result of ProducePartialResultsOnNetworkThread(). It is merged
   // into `partial_report` on the signaling thread and then nulled by
-  // MergeNetworkReport_s(). Thread-safety is ensured by using
-  // `network_report_event_`.
+  // MergeNetworkReport_s().
   scoped_refptr<RTCStatsReport> network_report;
 
   // Cleared and set in `PrepareTransceiverStatsInfosAndCallStats_s_w`,
@@ -1246,13 +1245,14 @@ RTCStatsCollector::RTCStatsCollector(PeerConnectionInternal* pc,
       signaling_thread_(pc->signaling_thread()),
       worker_thread_(pc->worker_thread()),
       network_thread_(pc->network_thread()),
-      network_report_event_(true /* manual_reset */,
-                            true /* initially_signaled */),
       cache_timestamp_us_(0),
       cache_lifetime_us_(cache_lifetime_us),
       signaling_safety_(
           PendingTaskSafetyFlag::CreateAttachedToTaskQueue(/*alive=*/true,
                                                            signaling_thread_)),
+      worker_safety_(
+          PendingTaskSafetyFlag::CreateAttachedToTaskQueue(/*alive=*/true,
+                                                           worker_thread_)),
       network_safety_(
           PendingTaskSafetyFlag::CreateAttachedToTaskQueue(/*alive=*/true,
                                                            network_thread_)) {
@@ -1285,6 +1285,10 @@ void RTCStatsCollector::GetStatsReport(
 void RTCStatsCollector::GetStatsReportInternal(
     RTCStatsCollector::RequestInfo request) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+  if (!signaling_safety_->alive()) {
+    RTC_LOG(LS_WARNING) << "GetStats called after shutdown.";
+    return;
+  }
   requests_.push_back(std::move(request));
 
   // "Now" using a monotonically increasing timer.
@@ -1295,10 +1299,7 @@ void RTCStatsCollector::GetStatsReportInternal(
     // the caller may not be expecting a synchronous callback, and it avoids
     // reentrancy problems.
     signaling_thread_->PostTask(SafeTask(
-        signaling_safety_, [this, report = cached_report_,
-                            requests = std::move(requests_)]() mutable {
-          DeliverCachedReport(std::move(report), std::move(requests));
-        }));
+        signaling_safety_, [this]() mutable { DeliverCachedReport(); }));
   } else if (!collection_context_) {
     // Only start gathering stats if we're not already gathering stats. In the
     // case of already gathering stats, `callback_` will be invoked when there
@@ -1319,36 +1320,45 @@ void RTCStatsCollector::GetStatsReportInternal(
     collection_context_ = std::make_unique<CollectionContext>(
         RTCStatsReport::Create(timestamp), cache_now_us);
 
-    network_report_event_.Reset();
-
     // Prepare `transceiver_stats_infos_` and `call_stats_` for use in
     // `ProducePartialResultsOnNetworkThread` and
     // `ProducePartialResultsOnSignalingThread`.
-    PrepareTransceiverStatsInfosAndCallStats_s_w();
+    auto worker_task = PrepareTransceiverStatsInfosAndCallStats_s_w();
 
-    // Create the initial `partial_report_` for the gathering operation.
-    ProducePartialResultsOnSignalingThread(timestamp);
+    auto signaling_task = [this, timestamp]() mutable {
+      RTC_DCHECK_RUN_ON(signaling_thread_);
+      // Create the initial `partial_report_` for the gathering operation.
+      ProducePartialResultsOnSignalingThread(timestamp);
 
-    std::set<std::string> transport_names;
-    auto sctp_transport_name = pc_->sctp_transport_name();
-    if (sctp_transport_name) {
-      transport_names.emplace(std::move(*sctp_transport_name));
-    }
+      std::set<std::string> transport_names;
+      auto sctp_transport_name = pc_->sctp_transport_name();
+      if (sctp_transport_name) {
+        transport_names.emplace(std::move(*sctp_transport_name));
+      }
 
-    for (const auto& info : collection_context_->transceiver_stats_infos) {
-      if (info.transport_name)
-        transport_names.insert(*info.transport_name);
-    }
+      for (const auto& info : collection_context_->transceiver_stats_infos) {
+        if (info.transport_name)
+          transport_names.insert(*info.transport_name);
+      }
 
-    CollectionContext* context = collection_context_.get();
-    network_thread_->PostTask(
-        SafeTask(network_safety_,
-                 [this, transport_names = std::move(transport_names), timestamp,
-                  signaling_flag = signaling_safety_, context]() mutable {
-                   ProducePartialResultsOnNetworkThread(
-                       std::move(signaling_flag), timestamp,
-                       std::move(transport_names), context);
-                 }));
+      CollectionContext* context = collection_context_.get();
+      network_thread_->PostTask(SafeTask(
+          network_safety_,
+          [this, transport_names = std::move(transport_names), timestamp,
+           signaling_flag = signaling_safety_, context]() mutable {
+            ProducePartialResultsOnNetworkThread(
+                std::move(signaling_flag), timestamp,
+                std::move(transport_names), context);
+          }));
+    };
+
+    worker_thread_->PostTask(SafeTask(
+        worker_safety_, [this, worker_task = std::move(worker_task),
+                         signaling_task = std::move(signaling_task)]() mutable {
+          std::move(worker_task)();
+          signaling_thread_->PostTask(
+              SafeTask(signaling_safety_, std::move(signaling_task)));
+        }));
   }
 }
 
@@ -1364,34 +1374,32 @@ void RTCStatsCollector::ClearCachedStatsReport() {
   }
 }
 
-void RTCStatsCollector::WaitForPendingRequest() {
-  RTC_DCHECK_RUN_ON(signaling_thread_);
-  // If a request is pending, blocks until the `network_report_event_` is
-  // signaled and then delivers the result. Otherwise this is a NO-OP.
-  if (collection_context_) {
-    MergeNetworkReport_s();
-  }
-}
-
-absl::AnyInvocable<void() &&>
-RTCStatsCollector::CancelPendingRequestAndGetShutdownTask() {
+void RTCStatsCollector::CancelPendingRequestAndGetShutdownTasks(
+    std::vector<absl::AnyInvocable<void() &&>>& network_tasks,
+    std::vector<absl::AnyInvocable<void() &&>>& worker_tasks) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   signaling_safety_->SetNotAlive();
-  return [flag = network_safety_]() { flag->SetNotAlive(); };
+  worker_tasks.push_back([flag = worker_safety_]() { flag->SetNotAlive(); });
+  network_tasks.push_back([flag = network_safety_]() { flag->SetNotAlive(); });
+  if (collection_context_) {
+    MergeNetworkReport_s();
+  } else if (cached_report_) {
+    DeliverCachedReport();
+  } else if (!requests_.empty()) {
+    RTC_LOG(LS_WARNING) << "Not issuing callbacks for outstanding requests: "
+                        << requests_.size();
+  }
 }
 
 void RTCStatsCollector::ProducePartialResultsOnSignalingThread(
     Timestamp timestamp) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+  RTC_DCHECK(collection_context_);
+  RTC_DCHECK(collection_context_->partial_report.get());
   Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
   ProducePartialResultsOnSignalingThreadImpl(
       timestamp, collection_context_->partial_report.get());
-
-  // ProducePartialResultsOnSignalingThread() runs synchronously on the
-  // signaling thread. So it is always the first partial result delivered on the
-  // signaling thread. The request is not complete until MergeNetworkReport_s()
-  // runs. We don't have to do anything here.
 }
 
 void RTCStatsCollector::ProducePartialResultsOnSignalingThreadImpl(
@@ -1414,7 +1422,7 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
   Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
   // Touching `network_report` on this thread is safe by this method because
-  // `network_report_event_` is reset before this method is invoked.
+  // operations performed for context, are done in sequence, never parallel.
   context->network_report = RTCStatsReport::Create(timestamp);
 
   ProduceDataChannelStats_n(timestamp, context->network_report.get());
@@ -1429,9 +1437,6 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
       context->transceiver_stats_infos, context->call_stats,
       context->audio_device_stats, context->network_report.get());
 
-  // Signal that it is now safe to touch `network_report` on the signaling
-  // thread, and post a task to merge it into the final results.
-  network_report_event_.Set();
   signaling_thread_->PostTask(SafeTask(std::move(signaling_safety),
                                        [this] { MergeNetworkReport_s(); }));
 }
@@ -1460,28 +1465,18 @@ void RTCStatsCollector::MergeNetworkReport_s() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(collection_context_);
 
-  // The `network_report_event_` must be signaled for it to be safe to touch
-  // `network_report`. This is normally not blocking, but if
-  // WaitForPendingRequest() is called while a request is pending, we might have
-  // to wait until the network thread is done touching `network_report`.
-  network_report_event_.Wait(Event::kForever);
-  if (!collection_context_->network_report) {
-    // Normally, MergeNetworkReport_s() is executed because it is posted from
-    // the network thread. But if WaitForPendingRequest() is called while a
-    // request is pending, an early call to MergeNetworkReport_s() is made,
-    // merging the report and setting `network_report` to null. If so, when the
-    // previously posted MergeNetworkReport_s() is later executed, the report is
-    // already null and nothing needs to be done here.
-    return;
+  // If an ongoing operation was cancelled before `network_report` was
+  // populated, it will be nullptr.
+  if (collection_context_->network_report) {
+    RTC_DCHECK(collection_context_->partial_report);
+    collection_context_->partial_report->TakeMembersFrom(
+        collection_context_->network_report);
+    collection_context_->network_report = nullptr;
   }
 
-  RTC_DCHECK(collection_context_->partial_report);
-  collection_context_->partial_report->TakeMembersFrom(
-      collection_context_->network_report);
-  collection_context_->network_report = nullptr;
-
   cache_timestamp_us_ = collection_context_->partial_report_timestamp_us;
-  cached_report_ = collection_context_->partial_report;
+  cached_report_ = std::move(collection_context_->partial_report);
+  collection_context_ = nullptr;
 
   // Trace WebRTC Stats when getStats is called on Javascript.
   // This allows access to WebRTC stats from trace logs. To enable them,
@@ -1489,26 +1484,18 @@ void RTCStatsCollector::MergeNetworkReport_s() {
   TRACE_EVENT_INSTANT1("webrtc_stats", "webrtc_stats", TRACE_EVENT_SCOPE_GLOBAL,
                        "report", cached_report_->ToJson());
 
-  // Deliver report and clear `requests_`.
-  std::vector<RequestInfo> requests;
-  requests.swap(requests_);
-
-  // Clear the context now that we are done.
-  collection_context_ = nullptr;
-
-  DeliverCachedReport(cached_report_, std::move(requests));
+  DeliverCachedReport();
 }
 
-void RTCStatsCollector::DeliverCachedReport(
-    scoped_refptr<const RTCStatsReport> cached_report,
-    std::vector<RTCStatsCollector::RequestInfo> requests) {
+void RTCStatsCollector::DeliverCachedReport() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  RTC_DCHECK(!requests.empty());
-  RTC_DCHECK(cached_report);
+  RTC_DCHECK(cached_report_);
+  // Clear `requests_` before the loop in case a callback adds a request.
+  auto requests = std::move(requests_);
 
   for (const RequestInfo& request : requests) {
     if (request.filter_mode() == RequestInfo::FilterMode::kAll) {
-      request.callback()->OnStatsDelivered(cached_report);
+      request.callback()->OnStatsDelivered(cached_report_);
     } else {
       bool filter_by_sender_selector;
       scoped_refptr<RtpSenderInternal> sender_selector;
@@ -1523,7 +1510,7 @@ void RTCStatsCollector::DeliverCachedReport(
         receiver_selector = request.receiver_selector();
       }
       request.callback()->OnStatsDelivered(CreateReportFilteredBySelector(
-          filter_by_sender_selector, cached_report, sender_selector,
+          filter_by_sender_selector, cached_report_, sender_selector,
           receiver_selector));
     }
   }
@@ -2224,7 +2211,8 @@ RTCStatsCollector::PrepareTransportCertificateStats_n(
   return transport_cert_stats;
 }
 
-void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
+absl::AnyInvocable<void()>
+RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
 
   collection_context_->transceiver_stats_infos.clear();
@@ -2294,9 +2282,11 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
   // well as GetCallStats(). At the same time we construct the
   // TrackMediaInfoMaps, which also needs info from the worker thread. This
   // minimizes the number of thread jumps.
-  // Currently using RTC_NO_THREAD_SAFETY_ANALYSIS here too due to use of
-  // transceiver_stats_infos_ in a blocking call.
-  worker_thread_->BlockingCall([&]() RTC_NO_THREAD_SAFETY_ANALYSIS mutable {
+  auto* context = collection_context_.get();
+  return [this, context, voice_send_stats = std::move(voice_send_stats),
+          voice_receive_stats = std::move(voice_receive_stats),
+          video_send_stats = std::move(video_send_stats),
+          video_receive_stats = std::move(video_receive_stats)]() mutable {
     Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
     for (auto& pair : voice_send_stats) {
@@ -2324,7 +2314,7 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
     // Create the TrackMediaInfoMap for each transceiver stats object
     // and keep track of whether we have at least one audio receiver.
     bool has_audio_receiver = false;
-    for (auto& stats : collection_context_->transceiver_stats_infos) {
+    for (auto& stats : context->transceiver_stats_infos) {
       // The transceiver will still exist but in a stopped state after
       // pc.close().
       if (stats.current_direction == RtpTransceiverDirection::kStopped) {
@@ -2366,10 +2356,10 @@ void RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
       }
     }
 
-    collection_context_->call_stats = pc_->GetCallStats();
-    collection_context_->audio_device_stats =
+    context->call_stats = pc_->GetCallStats();
+    context->audio_device_stats =
         has_audio_receiver ? pc_->GetAudioDeviceStats() : std::nullopt;
-  });
+  };
 }
 
 void RTCStatsCollector::OnSctpDataChannelStateChanged(

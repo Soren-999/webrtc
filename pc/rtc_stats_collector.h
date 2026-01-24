@@ -104,14 +104,13 @@ class RTCStatsCollector {
   // and it must be called any time negotiation happens.
   void ClearCachedStatsReport();
 
-  // If there is a `GetStatsReport` requests in-flight, waits until it has been
-  // completed. Must be called on the signaling thread.
-  void WaitForPendingRequest();
-
   // Cancels pending stats gathering operations and prepares for shutdown.
-  // This method returns a task that the caller needs to make sure is executed
-  // on the network thread before the RTCStatsCollector instance is deleted.
-  absl::AnyInvocable<void() &&> CancelPendingRequestAndGetShutdownTask();
+  // This method adds tasks that the caller needs to make sure is executed
+  // on the worker and network threads before the RTCStatsCollector instance is
+  // deleted.
+  void CancelPendingRequestAndGetShutdownTasks(
+      std::vector<absl::AnyInvocable<void() &&>>& network_tasks,
+      std::vector<absl::AnyInvocable<void() &&>>& worker_tasks);
 
   // Called by the PeerConnection instance when data channel states change.
   void OnSctpDataChannelStateChanged(int channel_id,
@@ -189,8 +188,8 @@ class RTCStatsCollector {
 
   void GetStatsReportInternal(RequestInfo request);
 
-  void DeliverCachedReport(scoped_refptr<const RTCStatsReport> cached_report,
-                           std::vector<RequestInfo> requests);
+  // Invokes the completion callback for all pending requests.
+  void DeliverCachedReport();
 
   // Produces `RTCCertificateStats`.
   void ProduceCertificateStats_n(
@@ -250,7 +249,10 @@ class RTCStatsCollector {
   PrepareTransportCertificateStats_n(
       const std::map<std::string, TransportStats>& transport_stats_by_name);
   // The results are stored in `transceiver_stats_infos_` and `call_stats_`.
-  void PrepareTransceiverStatsInfosAndCallStats_s_w();
+  // Prepares the transceiver stats infos and call stats.
+  // Returns a callback that should be executed on the worker thread to populate
+  // the stats.
+  absl::AnyInvocable<void()> PrepareTransceiverStatsInfosAndCallStats_s_w();
 
   // Stats gathering on a particular thread.
   void ProducePartialResultsOnSignalingThread(Timestamp timestamp);
@@ -278,11 +280,6 @@ class RTCStatsCollector {
   Thread* const network_thread_;
 
   std::vector<RequestInfo> requests_ RTC_GUARDED_BY(signaling_thread_);
-  // If set, it is safe to touch the `network_report_` on the signaling thread.
-  // This is reset before async-invoking ProducePartialResultsOnNetworkThread()
-  // and set when ProducePartialResultsOnNetworkThread() is complete, after it
-  // has updated the value of `network_report_`.
-  Event network_report_event_;
 
   // This cache avoids having to call webrtc::SSLCertChain::GetStats(), which
   // can relatively expensive. ClearCachedStatsReport() needs to be called on
@@ -317,6 +314,7 @@ class RTCStatsCollector {
   };
   InternalRecord internal_record_;
   const scoped_refptr<PendingTaskSafetyFlag> signaling_safety_;
+  const scoped_refptr<PendingTaskSafetyFlag> worker_safety_;
   const scoped_refptr<PendingTaskSafetyFlag> network_safety_;
 
   std::unique_ptr<CollectionContext> collection_context_
