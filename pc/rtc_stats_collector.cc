@@ -67,7 +67,6 @@
 #include "pc/track_media_info_map.h"
 #include "pc/transport_stats.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/event.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/network_constants.h"
@@ -77,7 +76,6 @@
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/thread.h"
-#include "rtc_base/thread_annotations.h"
 #include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
 
@@ -1217,11 +1215,6 @@ struct RTCStatsCollector::CollectionContext {
   // merged into this report. It is only touched on the signaling thread. Once
   // all partial reports are merged this is the result of a request.
   scoped_refptr<RTCStatsReport> partial_report;
-
-  // Holds the result of ProducePartialResultsOnNetworkThread(). It is merged
-  // into `partial_report` on the signaling thread and then nulled by
-  // MergeNetworkReport_s().
-  scoped_refptr<RTCStatsReport> network_report;
 };
 
 RTCStatsCollector::RTCStatsCollector(PeerConnectionInternal* pc,
@@ -1319,6 +1312,7 @@ void RTCStatsCollector::GetStatsReportInternal(
       RTC_DCHECK_RUN_ON(signaling_thread_);
       // Create the initial `partial_report_` for the gathering operation.
       ProducePartialResultsOnSignalingThread(results.transceiver_stats_infos,
+                                             pc_->GetDataChannelStats(),
                                              results.audio_device_stats);
       Timestamp timestamp = collection_context_->partial_report->timestamp();
       std::set<std::string> transport_names;
@@ -1386,6 +1380,7 @@ void RTCStatsCollector::CancelPendingRequestAndGetShutdownTasks(
 
 void RTCStatsCollector::ProducePartialResultsOnSignalingThread(
     const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
+    const std::vector<DataChannelStats>& data_channel_stats,
     const std::optional<AudioDeviceModule::Stats>& audio_device_stats) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(collection_context_);
@@ -1394,15 +1389,18 @@ void RTCStatsCollector::ProducePartialResultsOnSignalingThread(
 
   ProducePartialResultsOnSignalingThreadImpl(
       collection_context_->partial_report->timestamp(), transceiver_stats_infos,
-      audio_device_stats, collection_context_->partial_report.get());
+      data_channel_stats, audio_device_stats,
+      collection_context_->partial_report.get());
 }
 
 void RTCStatsCollector::ProducePartialResultsOnSignalingThreadImpl(
     Timestamp timestamp,
     const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
+    const std::vector<DataChannelStats>& data_channel_stats,
     const std::optional<AudioDeviceModule::Stats>& audio_device_stats,
     RTCStatsReport* partial_report) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+  ProduceDataChannelStats_s(timestamp, data_channel_stats, partial_report);
   ProduceMediaSourceStats_s(timestamp, transceiver_stats_infos, partial_report);
   ProducePeerConnectionStats_s(timestamp, partial_report);
   ProduceAudioPlayoutStats_s(timestamp, audio_device_stats, partial_report);
@@ -1419,8 +1417,6 @@ void RTCStatsCollector::ProducePartialResultsOnNetworkThread(
   Thread::ScopedDisallowBlockingCalls no_blocking_calls;
 
   auto network_report = RTCStatsReport::Create(timestamp);
-
-  ProduceDataChannelStats_n(timestamp, network_report.get());
 
   std::map<std::string, TransportStats> transport_stats_by_name =
       pc_->GetTransportStatsByNames(transport_names);
@@ -1463,6 +1459,7 @@ void RTCStatsCollector::OnNetworkReportReady(
     scoped_refptr<RTCStatsReport> network_report) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(collection_context_);
+  RTC_DCHECK(collection_context_->partial_report);
 
   // If an ongoing operation was cancelled before `network_report` was
   // populated, it will be nullptr.
@@ -1532,12 +1529,13 @@ void RTCStatsCollector::ProduceCertificateStats_n(
   }
 }
 
-void RTCStatsCollector::ProduceDataChannelStats_n(
+void RTCStatsCollector::ProduceDataChannelStats_s(
     Timestamp timestamp,
+    const std::vector<DataChannelStats>& data_stats,
     RTCStatsReport* report) const {
-  RTC_DCHECK_RUN_ON(network_thread_);
+  RTC_DCHECK_RUN_ON(signaling_thread_);
   Thread::ScopedDisallowBlockingCalls no_blocking_calls;
-  std::vector<DataChannelStats> data_stats = pc_->GetDataChannelStats();
+
   for (const auto& stats : data_stats) {
     auto data_channel_stats = std::make_unique<RTCDataChannelStats>(
         "D" + absl::StrCat(stats.internal_id), timestamp);

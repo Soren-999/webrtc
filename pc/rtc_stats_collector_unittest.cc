@@ -67,6 +67,7 @@
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/port.h"
 #include "p2p/base/transport_description.h"
+#include "pc/data_channel_utils.h"
 #include "pc/media_stream.h"
 #include "pc/peer_connection_internal.h"
 #include "pc/sctp_data_channel.h"
@@ -79,6 +80,7 @@
 #include "pc/test/rtc_stats_obtainer.h"
 #include "pc/transport_stats.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/event.h"
 #include "rtc_base/fake_clock.h"
 #include "rtc_base/fake_ssl_identity.h"
 #include "rtc_base/network_constants.h"
@@ -3927,13 +3929,9 @@ class FakeRTCStatsCollector final : public RTCStatsCollector {
     if (!delivered_report_)
       return false;
     EXPECT_EQ(produced_on_signaling_thread_, 1);
-    EXPECT_EQ(produced_on_network_thread_, 1);
-
     EXPECT_TRUE(delivered_report_->Get("SignalingThreadStats"));
-    EXPECT_TRUE(delivered_report_->Get("NetworkThreadStats"));
 
     produced_on_signaling_thread_ = 0;
-    produced_on_network_thread_ = 0;
     delivered_report_ = nullptr;
     return true;
   }
@@ -3942,6 +3940,7 @@ class FakeRTCStatsCollector final : public RTCStatsCollector {
   void ProducePartialResultsOnSignalingThreadImpl(
       Timestamp timestamp,
       const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
+      const std::vector<DataChannelStats>& data_channel_stats,
       const std::optional<AudioDeviceModule::Stats>& audio_device_stats,
       RTCStatsReport* partial_report) override {
     EXPECT_TRUE(signaling_thread_->IsCurrent());
@@ -3954,24 +3953,6 @@ class FakeRTCStatsCollector final : public RTCStatsCollector {
     partial_report->AddStats(std::unique_ptr<const RTCStats>(
         new RTCTestStats("SignalingThreadStats", timestamp)));
   }
-  void ProducePartialResultsOnNetworkThreadImpl(
-      Timestamp timestamp,
-      const std::map<std::string, TransportStats>& transport_stats_by_name,
-      const std::map<std::string, CertificateStatsPair>& transport_cert_stats,
-      const std::vector<RtpTransceiverStatsInfo>& transceiver_stats_infos,
-      const Call::Stats& call_stats,
-      const std::optional<AudioDeviceModule::Stats>& audio_device_stats,
-      RTCStatsReport* partial_report) override {
-    EXPECT_TRUE(network_thread_->IsCurrent());
-    {
-      MutexLock lock(&lock_);
-      EXPECT_FALSE(delivered_report_);
-      ++produced_on_network_thread_;
-    }
-
-    partial_report->AddStats(std::unique_ptr<const RTCStats>(
-        new RTCTestStats("NetworkThreadStats", timestamp)));
-  }
 
  private:
   Thread* const signaling_thread_;
@@ -3982,7 +3963,6 @@ class FakeRTCStatsCollector final : public RTCStatsCollector {
   Mutex lock_;
   scoped_refptr<const RTCStatsReport> delivered_report_;
   int produced_on_signaling_thread_ = 0;
-  int produced_on_network_thread_ = 0;
 };
 
 // Simple test that verifies that GetStatsReport() can be called and async
