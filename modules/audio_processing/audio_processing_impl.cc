@@ -1344,7 +1344,8 @@ int AudioProcessingImpl::ProcessCaptureStreamLocked() {
       data_dumper_->DumpRaw("stream_delay", stream_delay_ms());
 
       if (capture_.was_stream_delay_set) {
-        submodules_.echo_controller->SetAudioBufferDelay(stream_delay_ms());
+        submodules_.echo_controller->SetAudioBufferDelay(
+            TimeDelta::Millis(stream_delay_ms()));
       }
 
       submodules_.echo_controller->ProcessCapture(
@@ -1446,7 +1447,7 @@ int AudioProcessingImpl::ProcessCaptureStreamLocked() {
     capture_.stats.echo_return_loss = ec_metrics.echo_return_loss;
     capture_.stats.echo_return_loss_enhancement =
         ec_metrics.echo_return_loss_enhancement;
-    capture_.stats.delay_ms = ec_metrics.delay_ms;
+    capture_.stats.delay_ms = static_cast<int>(ec_metrics.delay_ms.ms());
   }
 
   // Pass stats for reporting.
