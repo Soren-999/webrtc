@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84be3f05_a46648fe",
+        "filename": "api/audio/echo_control.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-25T20:11:52Z",
+      "side": 1,
+      "message": "Now that this variable has time type, it doesn\u0027t need suffix.",
+      "fixSuggestions": [
+        {
+          "fixId": "206900d7_cfb3e72e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio/echo_control.h",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    TimeDelta delay;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f185ed6c255b9d29e82c7661fa952b2d4e300c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4d9349_7ed36906",
+        "filename": "api/audio/echo_control.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-25T20:11:52Z",
+      "side": 1,
+      "message": "Can you please make this api change backwards compatible\nFor example asd the new virtual function, but do not delete the old function just yet, keep it virtual, and add default implementations to both that call each other.\n\nThis allows to be backwards compatible both with code that calls the function, and (different) code that implements it.\n\nChanging struct above to be backwards compatible is a bit harder.\nMay be it is enough to add new field, keep old one for a while and populate both.\nOtherwise upgrade process might need more steps: introducing setter and getter, updating all code to use setter and getter, only then old member van be upgraded.",
+      "revId": "6f185ed6c255b9d29e82c7661fa952b2d4e300c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca07f60_e3647067",
+        "filename": "api/audio/echo_control.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-25T20:11:52Z",
+      "side": 1,
+      "message": "Ditto, remove suffix from the argument name.",
+      "fixSuggestions": [
+        {
+          "fixId": "c74ea4bc_ffcf6962",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/audio/echo_control.h",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  virtual void SetAudioBufferDelay(TimeDelta delay) \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f185ed6c255b9d29e82c7661fa952b2d4e300c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fb10af_98ec7a53",
+        "filename": "modules/audio_processing/audio_processing_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-25T20:11:52Z",
+      "side": 1,
+      "message": "Ms converter has builtin type conversion:\n`ms\u003cint\u003e()`",
+      "fixSuggestions": [
+        {
+          "fixId": "d2a63e30_25a275d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/audio_processing_impl.cc",
+              "range": {
+                "startLine": 1450,
+                "startChar": 0,
+                "endLine": 1451,
+                "endChar": 0
+              },
+              "replacement": "    capture_.stats.delay_ms \u003d ec_metrics.delay_ms.ms\u003cint\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6f185ed6c255b9d29e82c7661fa952b2d4e300c1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
