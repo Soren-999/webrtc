@@ -354,7 +354,7 @@ RTCError JsepTransport::SetNegotiatedDtlsParameters(
     SSLFingerprint* remote_fingerprint) {
   RTC_DCHECK(dtls_transport);
   return dtls_transport->SetRemoteParameters(
-      remote_fingerprint->algorithm, remote_fingerprint->digest.cdata(),
+      remote_fingerprint->algorithm, remote_fingerprint->digest.cdata().data(),
       remote_fingerprint->digest.size(), dtls_role);
 }
 

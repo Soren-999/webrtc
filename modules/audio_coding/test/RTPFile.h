@@ -18,6 +18,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/rtp_headers.h"
+#include "base/containers/span.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -43,13 +44,14 @@ class RTPStream {
   virtual bool EndOfFile() const = 0;
 
  protected:
-  void MakeRTPheader(uint8_t* rtpHeader,
+  void MakeRTPheader(base::span<uint8_t> rtpHeader,
                      uint8_t payloadType,
                      int16_t seqNo,
                      uint32_t timeStamp,
                      uint32_t ssrc);
 
-  void ParseRTPHeader(RTPHeader* rtp_header, const uint8_t* rtpHeader);
+  void ParseRTPHeader(RTPHeader* rtp_header,
+                      base::span<const uint8_t> rtpHeader);
 };
 
 class RTPPacket {

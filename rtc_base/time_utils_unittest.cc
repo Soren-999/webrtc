@@ -10,6 +10,7 @@
 
 #include "rtc_base/time_utils.h"
 
+#include <array>
 #include <cstdint>
 #include <ctime>
 #include <memory>
@@ -77,7 +78,8 @@ class TmToSecondsTest : public ::testing::Test {
   }
 
   void TestTmToSeconds(int times) {
-    static char mdays[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    static std::array<char, 12> mdays = {31, 28, 31, 30, 31, 30,
+                                         31, 31, 30, 31, 30, 31};
     for (int i = 0; i < times; i++) {
       // First generate something correct and check that TmToSeconds is happy.
       int year = CreateRandomId() % 400 + 1970;

@@ -23,6 +23,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
@@ -768,7 +769,7 @@ bool StunMessage::EqualAttributes(
       if (tmp_buffer_ptr1.Length() != tmp_buffer_ptr2.Length()) {
         return false;
       }
-      if (memcmp(tmp_buffer_ptr1.Data(), tmp_buffer_ptr2.Data(),
+      if (memcmp(tmp_buffer_ptr1.Data().data(), tmp_buffer_ptr2.Data().data(),
                  tmp_buffer_ptr1.Length()) != 0) {
         return false;
       }
@@ -1095,25 +1096,25 @@ bool StunUInt64Attribute::Write(ByteBufferWriter* buf) const {
 }
 
 StunByteStringAttribute::StunByteStringAttribute(uint16_t type)
-    : StunAttribute(type, 0), bytes_(nullptr) {}
+    : StunAttribute(type, 0), bytes_({}) {}
 
 StunByteStringAttribute::StunByteStringAttribute(uint16_t type,
                                                  absl::string_view str)
-    : StunAttribute(type, 0), bytes_(nullptr) {
+    : StunAttribute(type, 0), bytes_({}) {
   CopyBytes(str);
 }
 
 StunByteStringAttribute::StunByteStringAttribute(uint16_t type,
                                                  const void* bytes,
                                                  size_t length)
-    : StunAttribute(type, 0), bytes_(nullptr) {
+    : StunAttribute(type, 0), bytes_({}) {
   CopyBytes(bytes, length);
 }
 
 StunByteStringAttribute::StunByteStringAttribute(
     uint16_t type,
     const std::vector<uint32_t>& values)
-    : StunAttribute(type, 0), bytes_(nullptr) {
+    : StunAttribute(type, 0), bytes_({}) {
   ByteBufferWriter writer;
   for (const auto& value : values) {
     writer.WriteUInt32(value);
@@ -1122,7 +1123,7 @@ StunByteStringAttribute::StunByteStringAttribute(
 }
 
 StunByteStringAttribute::StunByteStringAttribute(uint16_t type, uint16_t length)
-    : StunAttribute(type, length), bytes_(nullptr) {}
+    : StunAttribute(type, length), bytes_({}) {}
 
 StunByteStringAttribute::~StunByteStringAttribute() {
   delete[] bytes_;
@@ -1147,14 +1148,14 @@ std::optional<std::vector<uint32_t>> StunByteStringAttribute::GetUInt32Vector()
 }
 
 void StunByteStringAttribute::CopyBytes(absl::string_view bytes) {
-  uint8_t* new_bytes = new uint8_t[bytes.size()];
-  memcpy(new_bytes, bytes.data(), bytes.size());
+  base::span<uint8_t> new_bytes = new uint8_t[bytes.size()];
+  memcpy(new_bytes.data(), bytes.data(), bytes.size());
   SetBytes(new_bytes, bytes.size());
 }
 
 void StunByteStringAttribute::CopyBytes(const void* bytes, size_t length) {
-  uint8_t* new_bytes = new uint8_t[length];
-  memcpy(new_bytes, bytes, length);
+  base::span<uint8_t> new_bytes = new uint8_t[length];
+  memcpy(new_bytes.data(), bytes, length);
   SetBytes(new_bytes, length);
 }
 
@@ -1172,7 +1173,7 @@ void StunByteStringAttribute::SetByte(size_t index, uint8_t value) {
 
 bool StunByteStringAttribute::Read(ByteBufferReader* buf) {
   bytes_ = new uint8_t[length()];
-  if (!buf->ReadBytes(ArrayView<uint8_t>(bytes_, length()))) {
+  if (!buf->ReadBytes(ArrayView<uint8_t>(bytes_.data(), length()))) {
     return false;
   }
 
@@ -1185,12 +1186,13 @@ bool StunByteStringAttribute::Write(ByteBufferWriter* buf) const {
   if (!LengthValid(type(), length())) {
     return false;
   }
-  buf->Write(ArrayView<const uint8_t>(bytes_, length()));
+  buf->Write(ArrayView<const uint8_t>(bytes_.data(), length()));
   WritePadding(buf);
   return true;
 }
 
-void StunByteStringAttribute::SetBytes(uint8_t* bytes, size_t length) {
+void StunByteStringAttribute::SetBytes(base::span<uint8_t> bytes,
+                                       size_t length) {
   delete[] bytes_;
   bytes_ = bytes;
   SetLength(static_cast<uint16_t>(length));

@@ -11,10 +11,13 @@
 #include "modules/audio_coding/codecs/cng/webrtc_cng.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
@@ -27,9 +30,11 @@ namespace {
 const size_t kCngMaxOutsizeOrder = 640;
 
 // TODO(ossu): Rename the left-over WebRtcCng according to style guide.
-void WebRtcCng_K2a16(int16_t* k, int useOrder, int16_t* a);
+void WebRtcCng_K2a16(base::span<int16_t> k,
+                     int useOrder,
+                     base::span<int16_t> a);
 
-const int32_t WebRtcCng_kDbov[94] = {
+const std::array<int32_t, 94> WebRtcCng_kDbov = {
     1081109975, 858756178, 682134279, 541838517, 430397633, 341876992,
     271562548,  215709799, 171344384, 136103682, 108110997, 85875618,
     68213428,   54183852,  43039763,  34187699,  27156255,  21570980,
@@ -76,7 +81,7 @@ void ComfortNoiseDecoder::Reset() {
 }
 
 void ComfortNoiseDecoder::UpdateSid(ArrayView<const uint8_t> sid) {
-  int16_t refCs[WEBRTC_CNG_MAX_LPC_ORDER];
+  std::array<int16_t, WEBRTC_CNG_MAX_LPC_ORDER> refCs;
   int32_t targetEnergy;
   size_t length = sid.size();
   /* Throw away reflection coefficients of higher order than we can handle. */
@@ -114,7 +119,7 @@ void ComfortNoiseDecoder::UpdateSid(ArrayView<const uint8_t> sid) {
 
 bool ComfortNoiseDecoder::Generate(ArrayView<int16_t> out_data,
                                    bool new_period) {
-  int16_t excitation[kCngMaxOutsizeOrder];
+  std::array<int16_t, kCngMaxOutsizeOrder> excitation;
   int16_t low[kCngMaxOutsizeOrder];
   int16_t lpPoly[WEBRTC_CNG_MAX_LPC_ORDER + 1];
   int16_t ReflBetaStd = 26214;      /* 0.8 in q15. */
@@ -194,16 +199,17 @@ bool ComfortNoiseDecoder::Generate(ArrayView<int16_t> out_data,
   }
 
   /* Scale to correct energy. */
-  WebRtcSpl_ScaleVector(excitation, excitation, dec_used_scale_factor_,
-                        num_samples, 13);
+  WebRtcSpl_ScaleVector(excitation.data(), excitation.data(),
+                        dec_used_scale_factor_, num_samples, 13);
 
   /* `lpPoly` - Coefficients in Q12.
    * `excitation` - Speech samples.
    * `nst->dec_filtstate` - State preservation.
    * `out_data` - Filtered speech samples. */
-  WebRtcSpl_FilterAR(lpPoly, WEBRTC_CNG_MAX_LPC_ORDER + 1, excitation,
-                     num_samples, dec_filtstate_, WEBRTC_CNG_MAX_LPC_ORDER,
-                     dec_filtstateLow_, out_data.data(), low);
+  WebRtcSpl_FilterAR(lpPoly.data(), WEBRTC_CNG_MAX_LPC_ORDER + 1,
+                     excitation.data(), num_samples, dec_filtstate_,
+                     WEBRTC_CNG_MAX_LPC_ORDER, dec_filtstateLow_,
+                     out_data.data(), low);
 
   return true;
 }
@@ -241,8 +247,8 @@ size_t ComfortNoiseEncoder::Encode(ArrayView<const int16_t> speech,
                                    Buffer* output) {
   int16_t arCoefs[WEBRTC_CNG_MAX_LPC_ORDER + 1];
   int32_t corrVector[WEBRTC_CNG_MAX_LPC_ORDER + 1];
-  int16_t refCs[WEBRTC_CNG_MAX_LPC_ORDER + 1];
-  int16_t hanningW[kCngMaxOutsizeOrder];
+  std::array<int16_t, WEBRTC_CNG_MAX_LPC_ORDER + 1> refCs;
+  std::array<int16_t, kCngMaxOutsizeOrder> hanningW;
   int16_t ReflBeta = 19661;     /* 0.6 in q15. */
   int16_t ReflBetaComp = 13107; /* 0.4 in q15. */
   int32_t outEnergy;
@@ -252,11 +258,11 @@ size_t ComfortNoiseEncoder::Encode(ArrayView<const int16_t> speech,
   int acorrScale;
   size_t index;
   size_t ind, factor;
-  int32_t* bptr;
+  base::span<int32_t> bptr;
   int32_t blo, bhi;
   int16_t negate;
-  const int16_t* aptr;
-  int16_t speechBuf[kCngMaxOutsizeOrder];
+  base::span<const int16_t> aptr;
+  std::array<int16_t, kCngMaxOutsizeOrder> speechBuf;
 
   const size_t num_samples = speech.size();
   RTC_CHECK_LE(num_samples, kCngMaxOutsizeOrder);
@@ -268,7 +274,7 @@ size_t ComfortNoiseEncoder::Encode(ArrayView<const int16_t> speech,
   factor = num_samples;
 
   /* Calculate energy and a coefficients. */
-  outEnergy = WebRtcSpl_Energy(speechBuf, num_samples, &outShifts);
+  outEnergy = WebRtcSpl_Energy(speechBuf.data(), num_samples, &outShifts);
   while (outShifts > 0) {
     /* We can only do 5 shifts without destroying accuracy in
      * division factor. */
@@ -284,18 +290,18 @@ size_t ComfortNoiseEncoder::Encode(ArrayView<const int16_t> speech,
 
   if (outEnergy > 1) {
     /* Create Hanning Window. */
-    WebRtcSpl_GetHanningWindow(hanningW, num_samples / 2);
+    WebRtcSpl_GetHanningWindow(hanningW.data(), num_samples / 2);
     for (i = 0; i < (num_samples / 2); i++)
       hanningW[num_samples - i - 1] = hanningW[i];
 
-    WebRtcSpl_ElementwiseVectorMult(speechBuf, hanningW, speechBuf, num_samples,
-                                    14);
+    WebRtcSpl_ElementwiseVectorMult(speechBuf.data(), hanningW.data(),
+                                    speechBuf.data(), num_samples, 14);
 
-    WebRtcSpl_AutoCorrelation(speechBuf, num_samples, enc_nrOfCoefs_,
-                              corrVector, &acorrScale);
+    WebRtcSpl_AutoCorrelation(speechBuf.data(), num_samples, enc_nrOfCoefs_,
+                              corrVector.data(), &acorrScale);
 
-    if (*corrVector == 0)
-      *corrVector = WEBRTC_SPL_WORD16_MAX;
+    if (corrVector[0] == 0)
+      corrVector[0] = WEBRTC_SPL_WORD16_MAX;
 
     /* Adds the bandwidth expansion. */
     aptr = WebRtcCng_kCorrWindow;
@@ -305,23 +311,25 @@ size_t ComfortNoiseEncoder::Encode(ArrayView<const int16_t> speech,
     for (ind = 0; ind < enc_nrOfCoefs_; ind++) {
       /* The below code multiplies the 16 b corrWindow values (Q15) with
        * the 32 b corrvector (Q0) and shifts the result down 15 steps. */
-      negate = *bptr < 0;
+      negate = bptr[0] < 0;
       if (negate)
-        *bptr = -*bptr;
+        bptr[0] = -bptr[0];
 
-      blo = (int32_t)*aptr * (*bptr & 0xffff);
+      blo = (int32_t)aptr[0] * (bptr[0] & 0xffff);
       bhi = ((blo >> 16) & 0xffff) +
-            ((int32_t)(*aptr++) * ((*bptr >> 16) & 0xffff));
+            ((int32_t)((base::PostIncrementSpan(aptr))[0]) *
+             ((bptr[0] >> 16) & 0xffff));
       blo = (blo & 0xffff) | ((bhi & 0xffff) << 16);
 
-      *bptr = (((bhi >> 16) & 0x7fff) << 17) | ((uint32_t)blo >> 15);
+      bptr[0] = (((bhi >> 16) & 0x7fff) << 17) | ((uint32_t)blo >> 15);
       if (negate)
-        *bptr = -*bptr;
-      bptr++;
+        bptr[0] = -bptr[0];
+      base::PostIncrementSpan(bptr);
     }
     /* End of bandwidth expansion. */
 
-    stab = WebRtcSpl_LevinsonDurbin(corrVector, arCoefs, refCs, enc_nrOfCoefs_);
+    stab = WebRtcSpl_LevinsonDurbin(corrVector.data(), arCoefs, refCs.data(),
+                                    enc_nrOfCoefs_);
 
     if (!stab) {
       /* Disregard from this frame */
@@ -399,37 +407,39 @@ size_t ComfortNoiseEncoder::Encode(ArrayView<const int16_t> speech,
 
 namespace {
 /* Values in `k` are Q15, and `a` Q12. */
-void WebRtcCng_K2a16(int16_t* k, int useOrder, int16_t* a) {
-  int16_t any[WEBRTC_SPL_MAX_LPC_ORDER + 1];
-  int16_t* aptr;
+void WebRtcCng_K2a16(base::span<int16_t> k,
+                     int useOrder,
+                     base::span<int16_t> a) {
+  std::array<int16_t, WEBRTC_SPL_MAX_LPC_ORDER + 1> any;
+  base::span<int16_t> aptr;
   int16_t* aptr2;
-  int16_t* anyptr;
-  const int16_t* kptr;
+  base::span<int16_t> anyptr;
+  base::span<const int16_t> kptr;
   int m, i;
 
   kptr = k;
-  *a = 4096; /* i.e., (Word16_MAX >> 3) + 1 */
-  *any = *a;
-  a[1] = (*k + 4) >> 3;
+  a[0] = 4096; /* i.e., (Word16_MAX >> 3) + 1 */
+  any[0] = a[0];
+  a[1] = (k[0] + 4) >> 3;
   for (m = 1; m < useOrder; m++) {
-    kptr++;
+    base::PostIncrementSpan(kptr);
     aptr = a;
-    aptr++;
-    aptr2 = &a[m];
+    base::PostIncrementSpan(aptr);
+    aptr2 = (&a).data()[m];
     anyptr = any;
-    anyptr++;
+    base::PostIncrementSpan(anyptr);
 
-    any[m + 1] = (*kptr + 4) >> 3;
+    any[m + 1] = (kptr[0] + 4) >> 3;
     for (i = 0; i < m; i++) {
-      *anyptr++ =
-          (*aptr++) +
-          (int16_t)((((int32_t)(*aptr2--) * (int32_t)*kptr) + 16384) >> 15);
+      (base::PostIncrementSpan(anyptr))[0] =
+          ((base::PostIncrementSpan(aptr))[0]) +
+          (int16_t)((((int32_t)(*aptr2--) * (int32_t)kptr[0]) + 16384) >> 15);
     }
 
     aptr = a;
     anyptr = any;
     for (i = 0; i < (m + 2); i++) {
-      *aptr++ = *anyptr++;
+      (base::PostIncrementSpan(aptr))[0] = (base::PostIncrementSpan(anyptr))[0];
     }
   }
 }

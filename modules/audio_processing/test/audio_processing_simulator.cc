@@ -23,6 +23,7 @@
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_processing.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/wav_file.h"
@@ -202,10 +203,9 @@ void AudioProcessingSimulator::ProcessStream(bool fixed_interface) {
     {
       const auto st = ScopedTimer(&api_call_statistics_,
                                   ApiCallStatistics::CallType::kCapture);
-      RTC_CHECK_EQ(
-          AudioProcessing::kNoError,
-          ap_->ProcessStream(fwd_frame_.data.data(), fwd_frame_.config,
-                             fwd_frame_.config, fwd_frame_.data.data()));
+      RTC_CHECK_EQ(AudioProcessing::kNoError,
+                   ap_->ProcessStream(fwd_frame_.data, fwd_frame_.config,
+                                      fwd_frame_.config, fwd_frame_.data));
     }
     fwd_frame_.CopyTo(out_buf_.get());
   } else {
@@ -239,7 +239,8 @@ void AudioProcessingSimulator::ProcessStream(bool fixed_interface) {
       for (size_t ch = 0; ch < linear_aec_output_buf_.size(); ++ch) {
         RTC_CHECK_EQ(linear_aec_output_buf_[ch].size(), 160);
         float sample = FloatToFloatS16(linear_aec_output_buf_[ch][k]);
-        linear_aec_output_file_writer_->WriteSamples(&sample, 1);
+        linear_aec_output_file_writer_->WriteSamples(
+            base::span_from_ref(sample), 1);
       }
     }
   }
@@ -260,8 +261,8 @@ void AudioProcessingSimulator::ProcessReverseStream(bool fixed_interface) {
                                   ApiCallStatistics::CallType::kRender);
       RTC_CHECK_EQ(
           AudioProcessing::kNoError,
-          ap_->ProcessReverseStream(rev_frame_.data.data(), rev_frame_.config,
-                                    rev_frame_.config, rev_frame_.data.data()));
+          ap_->ProcessReverseStream(rev_frame_.data, rev_frame_.config,
+                                    rev_frame_.config, rev_frame_.data));
     }
     rev_frame_.CopyTo(reverse_out_buf_.get());
   } else {

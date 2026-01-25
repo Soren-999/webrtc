@@ -10,6 +10,7 @@
 
 #include "rtc_base/numerics/running_statistics.h"
 
+#include <array>
 #include <cmath>
 #include <random>
 #include <vector>
@@ -160,7 +161,7 @@ TEST(RunningStatistics, MaxRemainsUnchangedAfterRemove) {
 }
 
 TEST_P(RunningStatisticsTest, MergeStatistics) {
-  int data[SIZE_FOR_MERGE] = {2, 2, -1, 5, 10};
+  std::array<int, SIZE_FOR_MERGE> data = {2, 2, -1, 5, 10};
   // Split the data in different partitions.
   // We have 6 distinct tests:
   //   * Empty merged with full sequence.

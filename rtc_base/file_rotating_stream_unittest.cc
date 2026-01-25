@@ -11,6 +11,7 @@
 #include "rtc_base/file_rotating_stream.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <memory>
@@ -332,7 +333,7 @@ TEST_F(MAYBE_CallSessionFileRotatingStreamTest, WriteAndReadLarge) {
     EXPECT_TRUE(stream_->Write(buffer.get(), buffer_size));
   }
 
-  const int expected_vals[] = {0, 1, 2, 6, 7};
+  const auto expected_vals = std::to_array<int>({0, 1, 2, 6, 7});
   const size_t expected_size = buffer_size * std::size(expected_vals);
 
   CallSessionFileRotatingStreamReader reader(dir_path_);
@@ -366,7 +367,7 @@ TEST_F(MAYBE_CallSessionFileRotatingStreamTest, WriteAndReadFirstHalf) {
     EXPECT_TRUE(stream_->Write(buffer.get(), buffer_size));
   }
 
-  const int expected_vals[] = {0, 1};
+  const auto expected_vals = std::to_array<int>({0, 1});
   const size_t expected_size = buffer_size * std::size(expected_vals);
 
   CallSessionFileRotatingStreamReader reader(dir_path_);

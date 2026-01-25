@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "modules/audio_coding/codecs/opus/test/audio_ring_buffer.h"
 
@@ -26,11 +27,11 @@ class BlockerCallback {
  public:
   virtual ~BlockerCallback() {}
 
-  virtual void ProcessBlock(const float* const* input,
+  virtual void ProcessBlock(base::span<const float* const> input,
                             size_t num_frames,
                             size_t num_input_channels,
                             size_t num_output_channels,
-                            float* const* output) = 0;
+                            base::span<float* const> output) = 0;
 };
 
 // The main purpose of Blocker is to abstract away the fact that often we
@@ -74,11 +75,11 @@ class Blocker {
           BlockerCallback* callback);
   ~Blocker();
 
-  void ProcessChunk(const float* const* input,
+  void ProcessChunk(base::span<const float* const> input,
                     size_t chunk_size,
                     size_t num_input_channels,
                     size_t num_output_channels,
-                    float* const* output);
+                    base::span<float* const> output);
 
   size_t initial_delay() const { return initial_delay_; }
 

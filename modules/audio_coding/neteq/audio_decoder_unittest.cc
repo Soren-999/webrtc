@@ -25,6 +25,7 @@
 #include "api/audio_codecs/opus/audio_encoder_opus.h"
 #include "api/audio_codecs/opus/audio_encoder_opus_config.h"
 #include "api/environment/environment_factory.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/g711/audio_decoder_pcm.h"
 #include "modules/audio_coding/codecs/g711/audio_encoder_pcm.h"
 #include "modules/audio_coding/codecs/g722/audio_decoder_g722.h"
@@ -127,7 +128,7 @@ class AudioDecoderTest : public ::testing::Test {
 
   // TODO(henrik.lundin) Change return type to size_t once most/all overriding
   // implementations are gone.
-  virtual int EncodeFrame(const int16_t* input,
+  virtual int EncodeFrame(base::span<const int16_t> input,
                           size_t input_len_samples,
                           Buffer* output) {
     AudioEncoder::EncodedInfo encoded_info;
@@ -141,9 +142,9 @@ class AudioDecoderTest : public ::testing::Test {
 
       // Duplicate the mono input signal to however many channels the test
       // wants.
-      test::InputAudioFile::DuplicateInterleaved(input + i * samples_per_10ms,
-                                                 samples_per_10ms, channels_,
-                                                 interleaved_input.get());
+      test::InputAudioFile::DuplicateInterleaved(
+          input.subspan(i * samples_per_10ms).data(), samples_per_10ms,
+          channels_, interleaved_input.get());
 
       encoded_info = audio_encoder_->Encode(
           0,
@@ -183,7 +184,8 @@ class AudioDecoderTest : public ::testing::Test {
                                     &input[processed_samples]));
       Buffer encoded;
       size_t enc_len =
-          EncodeFrame(&input[processed_samples], frame_size_, &encoded);
+          EncodeFrame(base::span<short>(input).subspan(processed_samples),
+                      frame_size_, &encoded);
       // Make sure that frame_size_ * channels_ samples are allocated and free.
       decoded.resize((processed_samples + frame_size_) * channels_, 0);
 
@@ -224,7 +226,7 @@ class AudioDecoderTest : public ::testing::Test {
     std::array<Buffer, 2> encoded;
     EncodeFrame(input.get(), frame_size_, &encoded[0]);
     // Make a copy.
-    encoded[1].SetData(encoded[0].data(), encoded[0].size());
+    encoded[1].SetData(encoded[0].data().data(), encoded[0].size());
 
     std::array<std::vector<int16_t>, 2> outputs;
     for (size_t i = 0; i < outputs.size(); ++i) {

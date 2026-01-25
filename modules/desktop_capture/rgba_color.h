@@ -13,6 +13,7 @@
 
 #include <stdint.h>
 
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_frame.h"
 
 namespace webrtc {
@@ -28,7 +29,7 @@ struct RgbaColor final {
   RgbaColor(uint8_t blue, uint8_t green, uint8_t red);
 
   // Creates a color from four-byte in BGRA order, i.e. DesktopFrame::data().
-  explicit RgbaColor(const uint8_t* bgra);
+  explicit RgbaColor(base::span<const uint8_t> bgra);
 
   // Creates a color from BGRA channels in a uint format. Consumers should make
   // sure the memory order of the uint32_t is always BGRA from left to right, no

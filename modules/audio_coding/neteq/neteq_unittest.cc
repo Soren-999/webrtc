@@ -27,6 +27,7 @@
 #include "api/audio_codecs/builtin_audio_decoder_factory.h"
 #include "api/rtp_headers.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/pcm16b/pcm16b.h"
 #include "modules/audio_coding/neteq/test/neteq_decoding_test.h"
 #include "modules/audio_coding/neteq/tools/audio_loop.h"
@@ -254,7 +255,7 @@ TEST_F(NetEqDecodingTest, MAYBE_DecoderError) {
   EXPECT_EQ(0, neteq_->InsertPacket(rtp_info, payload, clock_.CurrentTime()));
   // Set all of `out_data_` to 1, and verify that it was set to 0 by the call
   // to GetAudio.
-  int16_t* out_frame_data = out_frame_.mutable_data();
+  base::span<int16_t> out_frame_data = out_frame_.mutable_data();
   for (size_t i = 0; i < AudioFrame::kMaxDataSizeSamples; ++i) {
     out_frame_data[i] = 1;
   }
@@ -264,7 +265,7 @@ TEST_F(NetEqDecodingTest, MAYBE_DecoderError) {
 
   // Verify that the first 160 samples are set to 0.
   static const int kExpectedOutputLength = 160;  // 10 ms at 16 kHz sample rate.
-  const int16_t* const_out_frame_data = out_frame_.data();
+  base::span<const int16_t> const_out_frame_data = out_frame_.data();
   for (int i = 0; i < kExpectedOutputLength; ++i) {
     StringBuilder ss;
     ss << "i = " << i;
@@ -276,7 +277,7 @@ TEST_F(NetEqDecodingTest, MAYBE_DecoderError) {
 TEST_F(NetEqDecodingTest, GetAudioBeforeInsertPacket) {
   // Set all of `out_data_` to 1, and verify that it was set to 0 by the call
   // to GetAudio.
-  int16_t* out_frame_data = out_frame_.mutable_data();
+  base::span<int16_t> out_frame_data = out_frame_.mutable_data();
   for (size_t i = 0; i < AudioFrame::kMaxDataSizeSamples; ++i) {
     out_frame_data[i] = 1;
   }
@@ -286,7 +287,7 @@ TEST_F(NetEqDecodingTest, GetAudioBeforeInsertPacket) {
   // Verify that the first block of samples is set to 0.
   static const int kExpectedOutputLength =
       kInitSampleRateHz / 100;  // 10 ms at initial sample rate.
-  const int16_t* const_out_frame_data = out_frame_.data();
+  base::span<const int16_t> const_out_frame_data = out_frame_.data();
   for (int i = 0; i < kExpectedOutputLength; ++i) {
     StringBuilder ss;
     ss << "i = " << i;
@@ -375,7 +376,7 @@ class NetEqBgnTest : public NetEqDecodingTest {
     for (int n = 0; n < kFadingThreshold + kNumPlcToCngTestFrames; ++n) {
       output.Reset();
       // Set to non-zero.
-      memset(output.mutable_data(), 1, AudioFrame::kMaxDataSizeBytes);
+      memset(output.mutable_data().data(), 1, AudioFrame::kMaxDataSizeBytes);
       ASSERT_EQ(0, neteq_->GetAudio(&output, &muted));
       ASSERT_FALSE(muted);
       ASSERT_EQ(1u, output.num_channels_);
@@ -383,7 +384,7 @@ class NetEqBgnTest : public NetEqDecodingTest {
       if (output.speech_type_ == AudioFrame::kPLCCNG) {
         plc_to_cng = true;
         double sum_squared = 0;
-        const int16_t* output_data = output.data();
+        base::span<const int16_t> output_data = output.data();
         for (size_t k = 0;
              k < output.num_channels_ * output.samples_per_channel_; ++k)
           sum_squared += output_data[k] * output_data[k];
@@ -463,9 +464,10 @@ TEST_F(NetEqDecodingTest, DiscardDuplicateCng) {
   size_t payload_len;
   PopulateCng(seq_no, timestamp, &rtp_info, payload, &payload_len);
   // This is the first time this CNG packet is inserted.
-  ASSERT_EQ(0, neteq_->InsertPacket(
-                   rtp_info, ArrayView<const uint8_t>(payload, payload_len),
-                   clock_.CurrentTime()));
+  ASSERT_EQ(0,
+            neteq_->InsertPacket(
+                rtp_info, ArrayView<const uint8_t>(payload.data(), payload_len),
+                clock_.CurrentTime()));
 
   // Pull audio once and make sure CNG is played.
   ASSERT_EQ(0, neteq_->GetAudio(&out_frame_, &muted));
@@ -478,9 +480,10 @@ TEST_F(NetEqDecodingTest, DiscardDuplicateCng) {
 
   // Insert the same CNG packet again. Note that at this point it is old, since
   // we have already decoded the first copy of it.
-  ASSERT_EQ(0, neteq_->InsertPacket(
-                   rtp_info, ArrayView<const uint8_t>(payload, payload_len),
-                   clock_.CurrentTime()));
+  ASSERT_EQ(0,
+            neteq_->InsertPacket(
+                rtp_info, ArrayView<const uint8_t>(payload.data(), payload_len),
+                clock_.CurrentTime()));
 
   // Pull audio until we have played `kCngPeriodMs` of CNG. Start at 10 ms since
   // we have already pulled out CNG once.
@@ -531,9 +534,9 @@ TEST_F(NetEqDecodingTest, CngFirst) {
 
   PopulateCng(seq_no, timestamp, &rtp_info, payload, &payload_len);
   ASSERT_EQ(NetEq::kOK,
-            neteq_->InsertPacket(rtp_info,
-                                 ArrayView<const uint8_t>(payload, payload_len),
-                                 clock_.CurrentTime()));
+            neteq_->InsertPacket(
+                rtp_info, ArrayView<const uint8_t>(payload.data(), payload_len),
+                clock_.CurrentTime()));
   ++seq_no;
   timestamp += kCngPeriodSamples;
 
@@ -583,10 +586,10 @@ class NetEqDecodingTestWithMutedState : public NetEqDecodingTest {
     RTPHeader rtp_info;
     size_t payload_len;
     PopulateCng(0, rtp_timestamp, &rtp_info, payload, &payload_len);
-    EXPECT_EQ(NetEq::kOK,
-              neteq_->InsertPacket(
-                  rtp_info, ArrayView<const uint8_t>(payload, payload_len),
-                  clock_.CurrentTime()));
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_info,
+                                               ArrayView<const uint8_t>(
+                                                   payload.data(), payload_len),
+                                               clock_.CurrentTime()));
   }
 
   bool GetAudioReturnMuted() {
@@ -626,7 +629,7 @@ TEST_F(NetEqDecodingTestWithMutedState, MutedState) {
   // Verify that output audio is not written during muted mode. Other parameters
   // should be correct, though.
   AudioFrame new_frame;
-  int16_t* frame_data = new_frame.mutable_data();
+  base::span<int16_t> frame_data = new_frame.mutable_data();
   for (size_t i = 0; i < AudioFrame::kMaxDataSizeSamples; i++) {
     frame_data[i] = 17;
   }
@@ -775,8 +778,8 @@ namespace {
   ::testing::AssertionResult res = AudioFramesEqualExceptData(a, b);
   if (!res)
     return res;
-  if (memcmp(a.data(), b.data(),
-             a.samples_per_channel_ * a.num_channels_ * sizeof(*a.data())) !=
+  if (memcmp(a.data().data(), b.data().data(),
+             a.samples_per_channel_ * a.num_channels_ * sizeof(a.data()[0])) !=
       0) {
     return ::testing::AssertionFailure() << "data_ diff";
   }

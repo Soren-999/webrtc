@@ -9,6 +9,7 @@
 #include "modules/video_coding/codecs/av1/libaom_speed_config_factory.h"
 
 #include <algorithm>
+#include <array>
 #include <optional>
 
 #include "api/video_codecs/encoder_speed_controller.h"
@@ -19,22 +20,24 @@ namespace webrtc {
 namespace {
 
 constexpr int kNumLevels = 15;
-EncoderSpeedController::Config::SpeedLevel kAllLevels[kNumLevels] = {
-    {.speeds = {5, 5, 6, 6}, .min_qp = 31},
-    {.speeds = {5, 6, 7, 7}, .min_qp = 30},
-    {.speeds = {5, 6, 8, 10}, .min_qp = 30},
-    {.speeds = {5, 6, 9, 11}, .min_qp = 29},
-    {.speeds = {5, 7, 7, 7}, .min_qp = 29},
-    {.speeds = {7, 7, 8, 8}, .min_qp = 28},
-    {.speeds = {7, 7, 8, 9}, .min_qp = 28},
-    {.speeds = {7, 7, 10, 10}, .min_qp = 28},
-    {.speeds = {7, 7, 10, 11}, .min_qp = 27},
-    {.speeds = {7, 7, 11, 11}, .min_qp = 26},
-    {.speeds = {7, 8, 9, 9}, .min_qp = 26},
-    {.speeds = {7, 9, 9, 11}, .min_qp = 25},
-    {.speeds = {8, 9, 10, 11}, .min_qp = 25},
-    {.speeds = {9, 10, 11, 11}, .min_qp = std::nullopt},
-    {.speeds = {10, 11, 11, 11}, .min_qp = std::nullopt}};
+std::array<EncoderSpeedController::Config::SpeedLevel, kNumLevels> kAllLevels =
+    {{
+        {.speeds = {5, 5, 6, 6}, .min_qp = 31},
+        {.speeds = {5, 6, 7, 7}, .min_qp = 30},
+        {.speeds = {5, 6, 8, 10}, .min_qp = 30},
+        {.speeds = {5, 6, 9, 11}, .min_qp = 29},
+        {.speeds = {5, 7, 7, 7}, .min_qp = 29},
+        {.speeds = {7, 7, 8, 8}, .min_qp = 28},
+        {.speeds = {7, 7, 8, 9}, .min_qp = 28},
+        {.speeds = {7, 7, 10, 10}, .min_qp = 28},
+        {.speeds = {7, 7, 10, 11}, .min_qp = 27},
+        {.speeds = {7, 7, 11, 11}, .min_qp = 26},
+        {.speeds = {7, 8, 9, 9}, .min_qp = 26},
+        {.speeds = {7, 9, 9, 11}, .min_qp = 25},
+        {.speeds = {8, 9, 10, 11}, .min_qp = 25},
+        {.speeds = {9, 10, 11, 11}, .min_qp = std::nullopt},
+        {.speeds = {10, 11, 11, 11}, .min_qp = std::nullopt},
+    }};
 
 bool HasSameSpeeds(const EncoderSpeedController::Config::SpeedLevel& a,
                    const EncoderSpeedController::Config::SpeedLevel& b,

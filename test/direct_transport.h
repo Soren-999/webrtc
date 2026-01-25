@@ -20,6 +20,7 @@
 #include "api/media_types.h"
 #include "api/rtp_parameters.h"
 #include "api/task_queue/task_queue_base.h"
+#include "base/containers/span.h"
 #include "call/call.h"
 #include "call/simulated_packet_receiver.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
@@ -40,7 +41,7 @@ class Demuxer {
   Demuxer(const Demuxer&) = delete;
   Demuxer& operator=(const Demuxer&) = delete;
 
-  MediaType GetMediaType(const uint8_t* packet_data,
+  MediaType GetMediaType(base::span<const uint8_t> packet_data,
                          size_t packet_length) const;
   const std::map<uint8_t, MediaType> payload_type_map_;
 };

@@ -56,7 +56,7 @@ class DataChannelEventObserverInterface {
 
     const std::vector<uint8_t>& data() const { return data_; }
     void set_data(ArrayView<const uint8_t> d) {
-      data_.assign(d.begin(), d.end());
+      data_.assign(d.begin().data(), d.end());
     }
 
    private:

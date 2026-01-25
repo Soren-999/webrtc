@@ -11,6 +11,7 @@
 #ifndef COMMON_VIDEO_H265_H265_SPS_PARSER_H_
 #define COMMON_VIDEO_H265_H265_SPS_PARSER_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -66,10 +67,10 @@ class RTC_EXPORT H265SpsParser {
     // Syntax elements.
     uint32_t num_negative_pics = 0;
     uint32_t num_positive_pics = 0;
-    uint32_t delta_poc_s0[kMaxShortTermRefPicSets] = {};
-    uint32_t used_by_curr_pic_s0[kMaxShortTermRefPicSets] = {};
-    uint32_t delta_poc_s1[kMaxShortTermRefPicSets] = {};
-    uint32_t used_by_curr_pic_s1[kMaxShortTermRefPicSets] = {};
+    std::array<uint32_t, kMaxShortTermRefPicSets> delta_poc_s0 = {};
+    std::array<uint32_t, kMaxShortTermRefPicSets> used_by_curr_pic_s0 = {};
+    std::array<uint32_t, kMaxShortTermRefPicSets> delta_poc_s1 = {};
+    std::array<uint32_t, kMaxShortTermRefPicSets> used_by_curr_pic_s1 = {};
 
     // Calculated fields.
     uint32_t num_delta_pocs = 0;
@@ -86,7 +87,7 @@ class RTC_EXPORT H265SpsParser {
     uint32_t pic_width_in_luma_samples = 0;
     uint32_t pic_height_in_luma_samples = 0;
     uint32_t log2_max_pic_order_cnt_lsb_minus4 = 0;
-    uint32_t sps_max_dec_pic_buffering_minus1[kMaxSubLayers] = {};
+    std::array<uint32_t, kMaxSubLayers> sps_max_dec_pic_buffering_minus1 = {};
     uint32_t log2_min_luma_coding_block_size_minus3 = 0;
     uint32_t log2_diff_max_min_luma_coding_block_size = 0;
     uint32_t sample_adaptive_offset_enabled_flag = 0;

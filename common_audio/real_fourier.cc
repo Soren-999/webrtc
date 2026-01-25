@@ -47,12 +47,13 @@ size_t RealFourier::ComplexLength(int order) {
 
 RealFourier::fft_real_scoper RealFourier::AllocRealBuffer(int count) {
   return fft_real_scoper(static_cast<float*>(
-      AlignedMalloc(sizeof(float) * count, kFftBufferAlignment)));
+      AlignedMalloc(sizeof(float) * count, kFftBufferAlignment).data()));
 }
 
 RealFourier::fft_cplx_scoper RealFourier::AllocCplxBuffer(int count) {
   return fft_cplx_scoper(static_cast<complex<float>*>(
-      AlignedMalloc(sizeof(complex<float>) * count, kFftBufferAlignment)));
+      AlignedMalloc(sizeof(complex<float>) * count, kFftBufferAlignment)
+          .data()));
 }
 
 }  // namespace webrtc

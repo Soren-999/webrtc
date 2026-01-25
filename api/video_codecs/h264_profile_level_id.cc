@@ -10,6 +10,7 @@
 
 #include "api/video_codecs/h264_profile_level_id.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -98,7 +99,7 @@ struct LevelConstraint {
 };
 
 // This is from ITU-T H.264 (02/2016) Table A-1 – Level limits.
-constexpr LevelConstraint kLevelConstraints[] = {
+constexpr auto kLevelConstraints = std::to_array<LevelConstraint>({
     {.max_macroblocks_per_second = 1485,
      .max_macroblock_frame_size = 99,
      .level = H264Level::kLevel1},
@@ -150,7 +151,7 @@ constexpr LevelConstraint kLevelConstraints[] = {
     {.max_macroblocks_per_second = 2073600,
      .max_macroblock_frame_size = 36864,
      .level = H264Level::kLevel5_2},
-};
+});
 
 }  // anonymous namespace
 
@@ -217,7 +218,7 @@ std::optional<H264Level> H264SupportedLevel(int max_frame_pixel_count,
                                             float max_fps) {
   static const int kPixelsPerMacroblock = 16 * 16;
 
-  for (int i = std::ssize(kLevelConstraints) - 1; i >= 0; --i) {
+  for (int i = std::ssize(kLevelConstraints.data()) - 1; i >= 0; --i) {
     const LevelConstraint& level_constraint = kLevelConstraints[i];
     if (level_constraint.max_macroblock_frame_size * kPixelsPerMacroblock <=
             max_frame_pixel_count &&

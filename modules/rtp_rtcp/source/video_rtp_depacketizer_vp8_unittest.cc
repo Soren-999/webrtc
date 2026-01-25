@@ -17,6 +17,7 @@
 #include "api/array_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_format_vp8.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
@@ -240,7 +241,8 @@ TEST(VideoRtpDepacketizerVp8Test, ReferencesInputCopyOnWriteBuffer) {
 
   EXPECT_EQ(parsed->video_payload.size(), rtp_payload.size() - kHeaderSize);
   // Compare pointers to check there was no copy on write buffer unsharing.
-  EXPECT_EQ(parsed->video_payload.cdata(), rtp_payload.cdata() + kHeaderSize);
+  EXPECT_EQ(parsed->video_payload.cdata().data(),
+            rtp_payload.cdata().subspan(kHeaderSize).data());
 }
 
 TEST(VideoRtpDepacketizerVp8Test, FailsOnEmptyPayload) {

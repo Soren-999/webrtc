@@ -71,7 +71,7 @@ VideoFrame MakeFrame(int width,
                      int height,
                      webrtc::ArrayView<const uint8_t> data) {
   scoped_refptr<I420Buffer> buffer = I420Buffer::Create(width, height);
-  memcpy(buffer->MutableDataY(), data.data(), width * height);
+  memcpy(buffer->MutableDataY().data(), data.data(), width * height);
   return VideoFrame::Builder().set_video_frame_buffer(buffer).build();
 }
 

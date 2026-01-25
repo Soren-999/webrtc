@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -3584,14 +3585,14 @@ TEST_F(WebRtcSdpTest, DeserializeDtlsSetupAttributePassive) {
 // Verifies that the order of the serialized m-lines follows the order of the
 // ContentInfo in SessionDescription, and vise versa for deserialization.
 TEST_F(WebRtcSdpTest, MediaContentOrderMaintainedRoundTrip) {
-  const std::string media_content_sdps[3] = {kSdpAudioString, kSdpVideoString,
-                                             kSdpSctpDataChannelString};
-  const MediaType media_types[3] = {MediaType::AUDIO, MediaType::VIDEO,
-                                    MediaType::DATA};
+  const std::array<std::string, 3> media_content_sdps = {
+      kSdpAudioString, kSdpVideoString, kSdpSctpDataChannelString};
+  const std::array<MediaType, 3> media_types = {
+      MediaType::AUDIO, MediaType::VIDEO, MediaType::DATA};
 
   // Verifies all 6 permutations.
   for (size_t i = 0; i < 6; ++i) {
-    size_t media_content_in_sdp[3];
+    std::array<size_t, 3> media_content_in_sdp;
     // The index of the first media content.
     media_content_in_sdp[0] = i / 2;
     // The index of the second media content.

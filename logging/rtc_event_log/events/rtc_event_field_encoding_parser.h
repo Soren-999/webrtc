@@ -22,6 +22,8 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/units/timestamp.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/events/fixed_length_encoding_parameters_v3.h"
 #include "logging/rtc_event_log/events/rtc_event_field_encoding.h"
 #include "logging/rtc_event_log/events/rtc_event_field_extraction.h"
@@ -145,12 +147,12 @@ PopulateRtcEventMember(const ArrayView<uint8_t> positions,
   size_t batch_size = positions.size();
   RTC_CHECK_EQ(output.size(), batch_size);
   RTC_CHECK_LE(values.size(), batch_size);
-  auto value_it = values.begin();
+  base::span<unsigned long> value_it = values.begin();
   for (size_t i = 0; i < batch_size; ++i) {
     if (positions[i]) {
       RTC_CHECK(value_it != values.end());
       output[i].*member = DecodeFromUnsignedToType<T>(value_it);
-      ++value_it;
+      base::PreIncrementSpan(value_it);
     } else {
       output[i].*member = std::nullopt;
     }

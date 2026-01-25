@@ -33,7 +33,7 @@ TEST(VideoRtpDepacketizerRaw, PassRtpPayloadAsVideoPayload) {
   EXPECT_EQ(parsed->video_payload.size(), rtp_payload.size());
   // Check there was no memcpy involved by verifying return and original buffers
   // point to the same buffer.
-  EXPECT_EQ(parsed->video_payload.cdata(), rtp_payload.cdata());
+  EXPECT_EQ(parsed->video_payload.cdata().data(), rtp_payload.cdata().data());
 }
 
 TEST(VideoRtpDepacketizerRaw, UsesDefaultValuesForVideoHeader) {

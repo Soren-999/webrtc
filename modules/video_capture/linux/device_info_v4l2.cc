@@ -15,12 +15,14 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
+#include <array>
 #include <cerrno>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "modules/video_capture/device_info_impl.h"
 #include "modules/video_capture/video_capture_defines.h"
@@ -246,20 +248,42 @@ int32_t DeviceInfoV4l2::FillCapabilities(int fd) {
   video_fmt.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
   video_fmt.fmt.pix.sizeimage = 0;
 
-  unsigned int videoFormats[] = {
-      V4L2_PIX_FMT_MJPEG,  V4L2_PIX_FMT_JPEG,   V4L2_PIX_FMT_YUV420,
-      V4L2_PIX_FMT_YVU420, V4L2_PIX_FMT_YUYV,   V4L2_PIX_FMT_UYVY,
-      V4L2_PIX_FMT_NV12,   V4L2_PIX_FMT_BGR24,  V4L2_PIX_FMT_RGB24,
-      V4L2_PIX_FMT_RGB565, V4L2_PIX_FMT_ABGR32, V4L2_PIX_FMT_ARGB32,
-      V4L2_PIX_FMT_RGBA32, V4L2_PIX_FMT_BGR32,  V4L2_PIX_FMT_RGB32,
-  };
-  constexpr int totalFmts = sizeof(videoFormats) / sizeof(unsigned int);
+  auto videoFormats = std::to_array<unsigned int>({
+      V4L2_PIX_FMT_MJPEG,
+      V4L2_PIX_FMT_JPEG,
+      V4L2_PIX_FMT_YUV420,
+      V4L2_PIX_FMT_YVU420,
+      V4L2_PIX_FMT_YUYV,
+      V4L2_PIX_FMT_UYVY,
+      V4L2_PIX_FMT_NV12,
+      V4L2_PIX_FMT_BGR24,
+      V4L2_PIX_FMT_RGB24,
+      V4L2_PIX_FMT_RGB565,
+      V4L2_PIX_FMT_ABGR32,
+      V4L2_PIX_FMT_ARGB32,
+      V4L2_PIX_FMT_RGBA32,
+      V4L2_PIX_FMT_BGR32,
+      V4L2_PIX_FMT_RGB32,
+  });
+  constexpr int totalFmts =
+      base::SpanificationSizeofForStdArray(videoFormats) / sizeof(unsigned int);
 
   int sizes = 13;
-  unsigned int size[][2] = {{128, 96},   {160, 120},  {176, 144},  {320, 240},
-                            {352, 288},  {640, 480},  {704, 576},  {800, 600},
-                            {960, 720},  {1280, 720}, {1024, 768}, {1440, 1080},
-                            {1920, 1080}};
+  auto size = std::to_array<std::array<unsigned int, 2>>({
+      {128, 96},
+      {160, 120},
+      {176, 144},
+      {320, 240},
+      {352, 288},
+      {640, 480},
+      {704, 576},
+      {800, 600},
+      {960, 720},
+      {1280, 720},
+      {1024, 768},
+      {1440, 1080},
+      {1920, 1080},
+  });
 
   for (int fmts = 0; fmts < totalFmts; fmts++) {
     for (int i = 0; i < sizes; i++) {

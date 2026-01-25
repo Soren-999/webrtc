@@ -27,7 +27,7 @@ namespace webrtc {
 
 UniqueRandomIdGenerator::UniqueRandomIdGenerator() : known_ids_() {}
 UniqueRandomIdGenerator::UniqueRandomIdGenerator(ArrayView<uint32_t> known_ids)
-    : known_ids_(known_ids.begin(), known_ids.end()) {}
+    : known_ids_(known_ids.begin().data(), known_ids.end()) {}
 
 UniqueRandomIdGenerator::~UniqueRandomIdGenerator() = default;
 

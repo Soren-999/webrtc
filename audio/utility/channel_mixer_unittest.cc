@@ -15,6 +15,7 @@
 
 #include "api/audio/audio_frame.h"
 #include "api/audio/channel_layout.h"
+#include "base/containers/span.h"
 #include "rtc_base/strings/string_builder.h"
 #include "test/gtest.h"
 
@@ -41,7 +42,7 @@ class ChannelMixerTest : public ::testing::Test {
 };
 
 void SetFrameData(int16_t data, AudioFrame* frame) {
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel() * frame->num_channels();
        i++) {
     frame_data[i] = data;
@@ -50,7 +51,7 @@ void SetFrameData(int16_t data, AudioFrame* frame) {
 
 void SetMonoData(int16_t center, AudioFrame* frame) {
   frame->num_channels_ = 1;
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel(); ++i) {
     frame_data[i] = center;
   }
@@ -60,7 +61,7 @@ void SetMonoData(int16_t center, AudioFrame* frame) {
 void SetStereoData(int16_t left, int16_t right, AudioFrame* frame) {
   ASSERT_LE(2 * frame->samples_per_channel(), frame->max_16bit_samples());
   frame->num_channels_ = 2;
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel() * 2; i += 2) {
     frame_data[i] = left;
     frame_data[i + 1] = right;
@@ -77,7 +78,7 @@ void SetFiveOneData(int16_t front_left,
                     AudioFrame* frame) {
   ASSERT_LE(6 * frame->samples_per_channel(), frame->max_16bit_samples());
   frame->num_channels_ = 6;
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel() * 6; i += 6) {
     frame_data[i] = front_left;
     frame_data[i + 1] = front_right;
@@ -100,7 +101,7 @@ void SetSevenOneData(int16_t front_left,
                      AudioFrame* frame) {
   ASSERT_LE(8 * frame->samples_per_channel(), frame->max_16bit_samples());
   frame->num_channels_ = 8;
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel() * 8; i += 8) {
     frame_data[i] = front_left;
     frame_data[i + 1] = front_right;
@@ -115,7 +116,7 @@ void SetSevenOneData(int16_t front_left,
 }
 
 bool AllSamplesEquals(int16_t sample, const AudioFrame* frame) {
-  const int16_t* frame_data = frame->data();
+  base::span<const int16_t> frame_data = frame->data();
   for (size_t i = 0; i < frame->samples_per_channel() * frame->num_channels();
        i++) {
     if (frame_data[i] != sample) {
@@ -128,8 +129,8 @@ bool AllSamplesEquals(int16_t sample, const AudioFrame* frame) {
 void VerifyFramesAreEqual(const AudioFrame& frame1, const AudioFrame& frame2) {
   EXPECT_EQ(frame1.num_channels(), frame2.num_channels());
   EXPECT_EQ(frame1.samples_per_channel(), frame2.samples_per_channel());
-  const int16_t* frame1_data = frame1.data();
-  const int16_t* frame2_data = frame2.data();
+  base::span<const int16_t> frame1_data = frame1.data();
+  base::span<const int16_t> frame2_data = frame2.data();
   for (size_t i = 0; i < frame1.samples_per_channel() * frame1.num_channels();
        i++) {
     EXPECT_EQ(frame1_data[i], frame2_data[i]);

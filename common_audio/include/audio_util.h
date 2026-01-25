@@ -15,10 +15,14 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <limits>
 
 #include "api/audio/audio_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -75,12 +79,24 @@ static inline float FloatS16ToFloat(float v) {
   return v * kScaling;
 }
 
-void FloatToS16(const float* src, size_t size, int16_t* dest);
-void S16ToFloat(const int16_t* src, size_t size, float* dest);
-void S16ToFloatS16(const int16_t* src, size_t size, float* dest);
-void FloatS16ToS16(const float* src, size_t size, int16_t* dest);
-void FloatToFloatS16(const float* src, size_t size, float* dest);
-void FloatS16ToFloat(const float* src, size_t size, float* dest);
+void FloatToS16(base::span<const float> src,
+                size_t size,
+                base::span<int16_t> dest);
+void S16ToFloat(base::span<const int16_t> src,
+                size_t size,
+                base::span<float> dest);
+void S16ToFloatS16(base::span<const int16_t> src,
+                   size_t size,
+                   base::span<float> dest);
+void FloatS16ToS16(base::span<const float> src,
+                   size_t size,
+                   base::span<int16_t> dest);
+void FloatToFloatS16(base::span<const float> src,
+                     size_t size,
+                     base::span<float> dest);
+void FloatS16ToFloat(base::span<const float> src,
+                     size_t size,
+                     base::span<float> dest);
 
 inline float DbToRatio(float v) {
   return std::pow(10.0f, v / 20.0f);
@@ -108,10 +124,10 @@ inline float FloatS16ToDbfs(float v) {
 // channels, and there must be sufficient space allocated in `dest`.
 // TODO: b/335805780 - Accept ArrayView.
 template <typename T>
-void CopyAudioIfNeeded(const T* const* src,
+void CopyAudioIfNeeded(base::span<const T* const> src,
                        int num_frames,
                        int num_channels,
-                       T* const* dest) {
+                       base::span<T* const> dest) {
   for (int i = 0; i < num_channels; ++i) {
     if (src[i] != dest[i]) {
       std::copy(src[i], src[i] + num_frames, dest[i]);
@@ -164,24 +180,25 @@ void Interleave(const DeinterleavedView<const T>& deinterleaved,
 // all channels.
 // TODO: b/335805780 - Accept InterleavedView and DeinterleavedView.
 template <typename T, typename Intermediate>
-void DownmixInterleavedToMonoImpl(const T* interleaved,
+void DownmixInterleavedToMonoImpl(base::span<const T> interleaved,
                                   size_t num_frames,
                                   int num_channels,
-                                  T* deinterleaved) {
+                                  base::span<T> deinterleaved) {
   RTC_DCHECK_GT(num_channels, 0);
   RTC_DCHECK_GT(num_frames, 0);
 
-  const T* const end = interleaved + num_frames * num_channels;
+  const T* const end = interleaved.subspan(num_frames * num_channels).data();
 
   while (interleaved < end) {
-    const T* const frame_end = interleaved + num_channels;
+    const T* const frame_end =
+        interleaved.subspan(base::checked_cast<size_t>(num_channels)).data();
 
-    Intermediate value = *interleaved++;
+    Intermediate value = (base::PostIncrementSpan(interleaved))[0];
     while (interleaved < frame_end) {
-      value += *interleaved++;
+      value += (base::PostIncrementSpan(interleaved))[0];
     }
 
-    *deinterleaved++ = value / num_channels;
+    (base::PostIncrementSpan(deinterleaved))[0] = value / num_channels;
   }
 }
 

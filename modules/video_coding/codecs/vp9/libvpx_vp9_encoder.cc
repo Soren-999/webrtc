@@ -9,6 +9,10 @@
  *
  */
 
+#include <array>
+
+#include "base/containers/auto_spanification_helper.h"
+
 #ifdef RTC_ENABLE_VP9
 
 #include "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.h"
@@ -85,8 +89,8 @@ namespace webrtc {
 namespace {
 // Maps from gof_idx to encoder internal reference frame buffer index. These
 // maps work for 1,2 and 3 temporal layers with GOF length of 1,2 and 4 frames.
-uint8_t kRefBufIdx[4] = {0, 0, 0, 1};
-uint8_t kUpdBufIdx[4] = {0, 0, 1, 0};
+std::array<uint8_t, 4> kRefBufIdx = {0, 0, 0, 1};
+std::array<uint8_t, 4> kUpdBufIdx = {0, 0, 1, 0};
 
 // Maximum allowed PID difference for differnet per-layer frame-rate case.
 const int kMaxAllowedPidDiff = 30;
@@ -1505,9 +1509,10 @@ void LibvpxVp9Encoder::FillReferenceIndices(const vpx_codec_cx_pkt& pkt,
     vpx_svc_ref_frame_config_t enc_layer_conf = {.lst_fb_idx = {0}};
     libvpx_->codec_control(encoder_, VP9E_GET_SVC_REF_FRAME_CONFIG,
                            &enc_layer_conf);
-    char ref_buf_flags[] = "00000000";
+    std::array<char, 9> ref_buf_flags{"00000000"};
     // There should be one character per buffer + 1 termination '\0'.
-    static_assert(sizeof(ref_buf_flags) == kNumVp9Buffers + 1);
+    static_assert(base::SpanificationSizeofForStdArray(ref_buf_flags) ==
+                  kNumVp9Buffers + 1);
 
     if (enc_layer_conf.reference_last[layer_id.spatial_layer_id]) {
       const size_t fb_idx =
@@ -1545,7 +1550,7 @@ void LibvpxVp9Encoder::FillReferenceIndices(const vpx_codec_cx_pkt& pkt,
     RTC_LOG(LS_VERBOSE) << "Frame " << pic_num << " sl "
                         << layer_id.spatial_layer_id << " tl "
                         << layer_id.temporal_layer_id << " refered buffers "
-                        << ref_buf_flags;
+                        << ref_buf_flags.data();
 
   } else if (!is_key_frame) {
     RTC_DCHECK_EQ(num_spatial_layers_, 1);

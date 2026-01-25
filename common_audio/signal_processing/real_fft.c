@@ -8,10 +8,12 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include "common_audio/signal_processing/include/real_fft.h"
 
 #include <stdlib.h>
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
 struct RealFFT {
@@ -45,7 +47,7 @@ void WebRtcSpl_FreeRealFFT(struct RealFFT* self) {
 // FFT implementation in SPL.
 
 int WebRtcSpl_RealForwardFFT(struct RealFFT* self,
-                             const int16_t* real_data_in,
+                             base::span<const int16_t>real_data_in,
                              int16_t* complex_data_out) {
   int i = 0;
   int j = 0;
@@ -53,7 +55,7 @@ int WebRtcSpl_RealForwardFFT(struct RealFFT* self,
   int n = 1 << self->order;
   // The complex-value FFT implementation needs a buffer to hold 2^order
   // 16-bit COMPLEX numbers, for both time and frequency data.
-  int16_t complex_buffer[2 << kMaxFFTOrder];
+  std::array<int16_t, 2 << kMaxFFTOrder> complex_buffer;
 
   // Insert zeros to the imaginary parts for complex forward FFT input.
   for (i = 0, j = 0; i < n; i += 1, j += 2) {
@@ -66,25 +68,25 @@ int WebRtcSpl_RealForwardFFT(struct RealFFT* self,
 
   // For real FFT output, use only the first N + 2 elements from
   // complex forward FFT.
-  memcpy(complex_data_out, complex_buffer, sizeof(int16_t) * (n + 2));
+  memcpy(complex_data_out, complex_buffer.data(), sizeof(int16_t) * (n + 2));
 
   return result;
 }
 
 int WebRtcSpl_RealInverseFFT(struct RealFFT* self,
-                             const int16_t* complex_data_in,
-                             int16_t* real_data_out) {
+                             base::span<const int16_t>complex_data_in,
+                             base::span<int16_t>real_data_out) {
   int i = 0;
   int j = 0;
   int result = 0;
   int n = 1 << self->order;
   // Create the buffer specific to complex-valued FFT implementation.
-  int16_t complex_buffer[2 << kMaxFFTOrder];
+  std::array<int16_t, 2 << kMaxFFTOrder> complex_buffer;
 
   // For n-point FFT, first copy the first n + 2 elements into complex
   // FFT, then construct the remaining n - 2 elements by real FFT's
   // conjugate-symmetric properties.
-  memcpy(complex_buffer, complex_data_in, sizeof(int16_t) * (n + 2));
+  memcpy(complex_buffer.data(), complex_data_in.data(), sizeof(int16_t) * (n + 2));
   for (i = n + 2; i < 2 * n; i += 2) {
     complex_buffer[i] = complex_data_in[2 * n - i];
     complex_buffer[i + 1] = -complex_data_in[2 * n - i + 1];

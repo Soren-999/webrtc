@@ -27,6 +27,7 @@
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_encoder_factory.h"
+#include "base/containers/span.h"
 #include "media/engine/internal_encoder_factory.h"
 #include "media/engine/simulcast_encoder_adapter.h"
 #include "modules/rtp_rtcp/source/create_video_rtp_depacketizer.h"
@@ -102,7 +103,7 @@ class PictureIdObserver : public test::RtpRtcpObserver {
     VideoFrameType frame_type;
   };
 
-  bool ParsePayload(const uint8_t* packet,
+  bool ParsePayload(base::span<const uint8_t> packet,
                     size_t length,
                     ParsedPacket* parsed) const {
     RtpPacket rtp_packet;
@@ -201,7 +202,7 @@ class PictureIdObserver : public test::RtpRtcpObserver {
     MutexLock lock(&mutex_);
 
     ParsedPacket parsed;
-    if (!ParsePayload(packet.data(), packet.size(), &parsed))
+    if (!ParsePayload(packet, packet.size(), &parsed))
       return SEND_PACKET;
 
     uint32_t ssrc = parsed.ssrc;

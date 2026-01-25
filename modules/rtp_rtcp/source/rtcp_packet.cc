@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
@@ -26,7 +27,7 @@ Buffer RtcpPacket::Build() const {
 
   packet.AppendData(BlockLength(), [&](ArrayView<uint8_t> data) {
     size_t length = 0;
-    bool created = Create(data.data(), &length, data.size(), nullptr);
+    bool created = Create(data, &length, data.size(), nullptr);
     RTC_DCHECK(created) << "Invalid packet is not supported.";
     RTC_DCHECK_EQ(length, data.size())
         << "BlockLength mispredicted size used by Create";
@@ -41,7 +42,7 @@ bool RtcpPacket::Build(size_t max_length, PacketReadyCallback callback) const {
   size_t index = 0;
   if (!Create(buffer, &index, max_length, callback))
     return false;
-  return OnBufferFull(buffer, &index, callback);
+  return OnBufferFull(buffer.data(), &index, callback);
 }
 
 bool RtcpPacket::OnBufferFull(uint8_t* packet,
@@ -76,7 +77,7 @@ void RtcpPacket::CreateHeader(
     size_t count_or_format,  // Depends on packet type.
     uint8_t packet_type,
     size_t length,
-    uint8_t* buffer,
+    base::span<uint8_t> buffer,
     size_t* pos) {
   CreateHeader(count_or_format, packet_type, length, /*padding=*/false, buffer,
                pos);
@@ -87,7 +88,7 @@ void RtcpPacket::CreateHeader(
     uint8_t packet_type,
     size_t length,
     bool padding,
-    uint8_t* buffer,
+    base::span<uint8_t> buffer,
     size_t* pos) {
   RTC_DCHECK_LE(length, 0xffffU);
   RTC_DCHECK_LE(count_or_format, 0x1f);

@@ -10,12 +10,15 @@
 
 #include "modules/audio_coding/neteq/random_vector.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
-const int16_t RandomVector::kRandomTable[RandomVector::kRandomTableSize] = {
+const std::array<int16_t, RandomVector::kRandomTableSize> kRandomTable = {
     2680,   5532,   441,    5520,   16170,  -5146,  -1024,  -8733,  3115,
     9598,   -10380, -4959,  -1280,  -21716, 7133,   -1522,  13458,  -3902,
     2789,   -675,   3441,   5016,   -13599, -4003,  -2739,  3922,   -7209,
@@ -51,7 +54,7 @@ void RandomVector::Reset() {
   seed_increment_ = 1;
 }
 
-void RandomVector::Generate(size_t length, int16_t* output) {
+void RandomVector::Generate(size_t length, base::span<int16_t> output) {
   for (size_t i = 0; i < length; i++) {
     seed_ += seed_increment_;
     size_t position = seed_ & (kRandomTableSize - 1);

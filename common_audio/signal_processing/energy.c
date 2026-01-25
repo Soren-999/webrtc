@@ -14,9 +14,11 @@
  *
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
-int32_t WebRtcSpl_Energy(int16_t* vector,
+int32_t WebRtcSpl_Energy(base::span<int16_t>vector,
                          size_t vector_length,
                          int* scale_factor) {
   int32_t en = 0;
@@ -24,11 +26,11 @@ int32_t WebRtcSpl_Energy(int16_t* vector,
   int scaling =
       WebRtcSpl_GetScalingSquare(vector, vector_length, vector_length);
   size_t looptimes = vector_length;
-  int16_t* vectorptr = vector;
+  base::span<int16_t>vectorptr = vector;
 
   for (i = 0; i < looptimes; i++) {
-    en += (*vectorptr * *vectorptr) >> scaling;
-    vectorptr++;
+    en += ( vectorptr[0] *  vectorptr[0]) >> scaling;
+    base::PostIncrementSpan(vectorptr);
   }
   *scale_factor = scaling;
 

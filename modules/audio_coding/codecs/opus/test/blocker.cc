@@ -12,18 +12,19 @@
 
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace {
 
 // Adds `a` and `b` frame by frame into `result` (basically matrix addition).
-void AddFrames(const float* const* a,
+void AddFrames(base::span<const float* const> a,
                size_t a_start_index,
-               const float* const* b,
+               base::span<const float* const> b,
                int b_start_index,
                size_t num_frames,
                size_t num_channels,
-               float* const* result,
+               base::span<float* const> result,
                size_t result_start_index) {
   for (size_t i = 0; i < num_channels; ++i) {
     for (size_t j = 0; j < num_frames; ++j) {
@@ -34,11 +35,11 @@ void AddFrames(const float* const* a,
 }
 
 // Copies `src` into `dst` channel by channel.
-void CopyFrames(const float* const* src,
+void CopyFrames(base::span<const float* const> src,
                 size_t src_start_index,
                 size_t num_frames,
                 size_t num_channels,
-                float* const* dst,
+                base::span<float* const> dst,
                 size_t dst_start_index) {
   for (size_t i = 0; i < num_channels; ++i) {
     memcpy(&dst[i][dst_start_index], &src[i][src_start_index],
@@ -47,11 +48,11 @@ void CopyFrames(const float* const* src,
 }
 
 // Moves `src` into `dst` channel by channel.
-void MoveFrames(const float* const* src,
+void MoveFrames(base::span<const float* const> src,
                 size_t src_start_index,
                 size_t num_frames,
                 size_t num_channels,
-                float* const* dst,
+                base::span<float* const> dst,
                 size_t dst_start_index) {
   for (size_t i = 0; i < num_channels; ++i) {
     memmove(&dst[i][dst_start_index], &src[i][src_start_index],
@@ -59,7 +60,7 @@ void MoveFrames(const float* const* src,
   }
 }
 
-void ZeroOut(float* const* buffer,
+void ZeroOut(base::span<float* const> buffer,
              size_t starting_idx,
              size_t num_frames,
              size_t num_channels) {
@@ -71,10 +72,10 @@ void ZeroOut(float* const* buffer,
 
 // Pointwise multiplies each channel of `frames` with `window`. Results are
 // stored in `frames`.
-void ApplyWindow(const float* window,
+void ApplyWindow(base::span<const float> window,
                  size_t num_frames,
                  size_t num_channels,
-                 float* const* frames) {
+                 base::span<float* const> frames) {
   for (size_t i = 0; i < num_channels; ++i) {
     for (size_t j = 0; j < num_frames; ++j) {
       frames[i][j] = frames[i][j] * window[j];
@@ -164,11 +165,11 @@ Blocker::~Blocker() = default;
 // * delay here refers to inintial_delay_
 //
 // TODO(claguna): Look at using ring buffers to eliminate some copies.
-void Blocker::ProcessChunk(const float* const* input,
+void Blocker::ProcessChunk(base::span<const float* const> input,
                            size_t chunk_size,
                            size_t num_input_channels,
                            size_t num_output_channels,
-                           float* const* output) {
+                           base::span<float* const> output) {
   RTC_CHECK_EQ(chunk_size, chunk_size_);
   RTC_CHECK_EQ(num_input_channels, num_input_channels_);
   RTC_CHECK_EQ(num_output_channels, num_output_channels_);

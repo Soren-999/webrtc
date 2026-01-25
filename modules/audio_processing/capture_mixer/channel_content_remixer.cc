@@ -306,7 +306,7 @@ bool ChannelContentRemixer::IsCrossfadeCompleted() {
 void ChannelContentRemixer::CopyChannelContent(
     ArrayView<const float> source,
     ArrayView<float> destination) const {
-  std::copy(source.begin(), source.end(), destination.begin());
+  std::copy(source.begin().data(), source.end(), destination.begin().data());
 }
 
 void ChannelContentRemixer::StoreChannelAverageIntoBothChannels(

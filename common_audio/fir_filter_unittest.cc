@@ -14,6 +14,7 @@
 #include <cstring>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "common_audio/fir_filter_factory.h"
 #include "test/gtest.h"
 
@@ -35,8 +36,8 @@ TEST(FIRFilterTest, FilterAsIdentity) {
       1.f, 0.f, 0.f, 0.f, 0.f};
   std::array<float, kInputSize> output;
   std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficientsTested.data(), kCoefficientsTested.size(), kInput.size()));
-  filter->Filter(kInput.data(), kInput.size(), output.data());
+      kCoefficientsTested, kCoefficientsTested.size(), kInput.size()));
+  filter->Filter(kInput, kInput.size(), output);
   for (size_t i = 0; i < kInput.size(); i++) {
     EXPECT_EQ(kInput[i], output[i]);
   }
@@ -47,8 +48,8 @@ TEST(FIRFilterTest, FilterUsedAsScalarMultiplication) {
       5.f, 0.f, 0.f, 0.f, 0.f};
   std::array<float, kInputSize> output;
   std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficientsTested.data(), kCoefficientsTested.size(), kInput.size()));
-  filter->Filter(kInput.data(), kInput.size(), output.data());
+      kCoefficientsTested, kCoefficientsTested.size(), kInput.size()));
+  filter->Filter(kInput, kInput.size(), output);
 
   EXPECT_FLOAT_EQ(5.f, output[0]);
   EXPECT_FLOAT_EQ(20.f, output[3]);
@@ -61,8 +62,8 @@ TEST(FIRFilterTest, FilterUsedAsInputShifting) {
       0.f, 0.f, 0.f, 0.f, 1.f};
   std::array<float, kInputSize> output;
   std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficientsTested.data(), kCoefficientsTested.size(), kInput.size()));
-  filter->Filter(kInput.data(), kInput.size(), output.data());
+      kCoefficientsTested, kCoefficientsTested.size(), kInput.size()));
+  filter->Filter(kInput, kInput.size(), output);
 
   EXPECT_FLOAT_EQ(0.f, output[0]);
   EXPECT_FLOAT_EQ(0.f, output[3]);
@@ -73,9 +74,9 @@ TEST(FIRFilterTest, FilterUsedAsInputShifting) {
 
 TEST(FIRFilterTest, FilterUsedAsArbitraryWeighting) {
   std::array<float, kInputSize> output;
-  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficients.data(), kCoefficients.size(), kInput.size()));
-  filter->Filter(kInput.data(), kInput.size(), output.data());
+  std::unique_ptr<FIRFilter> filter(
+      CreateFirFilter(kCoefficients, kCoefficients.size(), kInput.size()));
+  filter->Filter(kInput, kInput.size(), output);
 
   EXPECT_FLOAT_EQ(0.2f, output[0]);
   EXPECT_FLOAT_EQ(3.4f, output[3]);
@@ -87,14 +88,14 @@ TEST(FIRFilterTest, FilterUsedAsArbitraryWeighting) {
 TEST(FIRFilterTest, FilterInLengthLesserOrEqualToCoefficientsLength) {
   std::array<float, kInputSize> output;
   std::unique_ptr<FIRFilter> filter(
-      CreateFirFilter(kCoefficients.data(), kCoefficients.size(), 2));
-  filter->Filter(kInput.data(), 2, output.data());
+      CreateFirFilter(kCoefficients, kCoefficients.size(), 2));
+  filter->Filter(kInput, 2, output);
 
   EXPECT_FLOAT_EQ(0.2f, output[0]);
   EXPECT_FLOAT_EQ(0.7f, output[1]);
-  filter.reset(CreateFirFilter(kCoefficients.data(), kCoefficients.size(),
+  filter.reset(CreateFirFilter(kCoefficients, kCoefficients.size(),
                                kCoefficients.size()));
-  filter->Filter(kInput.data(), kCoefficients.size(), output.data());
+  filter->Filter(kInput, kCoefficients.size(), output);
 
   EXPECT_FLOAT_EQ(0.2f, output[0]);
   EXPECT_FLOAT_EQ(3.4f, output[3]);
@@ -104,29 +105,29 @@ TEST(FIRFilterTest, FilterInLengthLesserOrEqualToCoefficientsLength) {
 TEST(FIRFilterTest, MultipleFilterCalls) {
   std::array<float, kInputSize> output;
   std::unique_ptr<FIRFilter> filter(
-      CreateFirFilter(kCoefficients.data(), kCoefficients.size(), 3));
-  filter->Filter(kInput.data(), 2, output.data());
+      CreateFirFilter(kCoefficients, kCoefficients.size(), 3));
+  filter->Filter(kInput, 2, output);
   EXPECT_FLOAT_EQ(0.2f, output[0]);
   EXPECT_FLOAT_EQ(0.7f, output[1]);
 
-  filter->Filter(kInput.data(), 2, output.data());
+  filter->Filter(kInput, 2, output);
   EXPECT_FLOAT_EQ(1.3f, output[0]);
   EXPECT_FLOAT_EQ(2.4f, output[1]);
 
-  filter->Filter(kInput.data(), 2, output.data());
+  filter->Filter(kInput, 2, output);
   EXPECT_FLOAT_EQ(2.81f, output[0]);
   EXPECT_FLOAT_EQ(2.62f, output[1]);
 
-  filter->Filter(kInput.data(), 2, output.data());
+  filter->Filter(kInput, 2, output);
   EXPECT_FLOAT_EQ(2.81f, output[0]);
   EXPECT_FLOAT_EQ(2.62f, output[1]);
 
-  filter->Filter(&kInput[3], 3, output.data());
+  filter->Filter(base::span<float>(kInput).subspan(3u), 3, output);
   EXPECT_FLOAT_EQ(3.41f, output[0]);
   EXPECT_FLOAT_EQ(4.12f, output[1]);
   EXPECT_FLOAT_EQ(6.21f, output[2]);
 
-  filter->Filter(&kInput[3], 3, output.data());
+  filter->Filter(base::span<float>(kInput).subspan(3u), 3, output);
   EXPECT_FLOAT_EQ(8.12f, output[0]);
   EXPECT_FLOAT_EQ(9.14f, output[1]);
   EXPECT_FLOAT_EQ(9.45f, output[2]);
@@ -134,17 +135,19 @@ TEST(FIRFilterTest, MultipleFilterCalls) {
 
 TEST(FIRFilterTest, VerifySampleBasedVsBlockBasedFiltering) {
   float output_block_based[kInput.size()];
-  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficients.data(), kCoefficients.size(), kInput.size()));
-  filter->Filter(kInput.data(), kInput.size(), output_block_based);
+  std::unique_ptr<FIRFilter> filter(
+      CreateFirFilter(kCoefficients, kCoefficients.size(), kInput.size()));
+  filter->Filter(kInput, kInput.size(), output_block_based);
 
-  float output_sample_based[kInput.size()];
-  filter.reset(CreateFirFilter(kCoefficients.data(), kCoefficients.size(), 1));
+  std::array<float, kInput.size()> output_sample_based;
+  filter.reset(CreateFirFilter(kCoefficients, kCoefficients.size(), 1));
   for (size_t i = 0; i < kInput.size(); ++i) {
-    filter->Filter(&kInput[i], 1, &output_sample_based[i]);
+    filter->Filter(base::span<float>(kInput).subspan(i), 1,
+                   base::span<float>(output_sample_based).subspan(i));
   }
 
-  EXPECT_EQ(0, memcmp(output_sample_based, output_block_based, kInput.size()));
+  EXPECT_EQ(0, memcmp(output_sample_based.data(), output_block_based.data(),
+                      kInput.size()));
 }
 
 TEST(FIRFilterTest, SimplestHighPassFilter) {
@@ -153,10 +156,9 @@ TEST(FIRFilterTest, SimplestHighPassFilter) {
   std::array<float, 8> kConstantInput = {1.f, 1.f, 1.f, 1.f,
                                          1.f, 1.f, 1.f, 1.f};
   std::array<float, 8> output;
-  std::unique_ptr<FIRFilter> filter(CreateFirFilter(kCoefficientsTested.data(),
-                                                    kCoefficientsTested.size(),
-                                                    kConstantInput.size()));
-  filter->Filter(kConstantInput.data(), kConstantInput.size(), output.data());
+  std::unique_ptr<FIRFilter> filter(CreateFirFilter(
+      kCoefficientsTested, kCoefficientsTested.size(), kConstantInput.size()));
+  filter->Filter(kConstantInput, kConstantInput.size(), output);
   EXPECT_FLOAT_EQ(1.f, output[0]);
   for (size_t i = kCoefficientsTested.size() - 1; i < kConstantInput.size();
        ++i) {
@@ -171,10 +173,9 @@ TEST(FIRFilterTest, SimplestLowPassFilter) {
                                                     -1.f, 1.f, -1.f, 1.f};
   std::array<float, 8> output;
   std::unique_ptr<FIRFilter> filter(
-      CreateFirFilter(kCoefficientsTested.data(), kCoefficientsTested.size(),
+      CreateFirFilter(kCoefficientsTested, kCoefficientsTested.size(),
                       kHighFrequencyInput.size()));
-  filter->Filter(kHighFrequencyInput.data(), kHighFrequencyInput.size(),
-                 output.data());
+  filter->Filter(kHighFrequencyInput, kHighFrequencyInput.size(), output);
   EXPECT_FLOAT_EQ(-1.f, output[0]);
   for (size_t i = kCoefficientsTested.size() - 1;
        i < kHighFrequencyInput.size(); ++i) {
@@ -186,14 +187,13 @@ TEST(FIRFilterTest, SameOutputWhenSwapedCoefficientsAndInput) {
   std::array<float, kCoefficientsSize> output;
   std::array<float, kCoefficientsSize> output_swapped;
   std::unique_ptr<FIRFilter> filter(CreateFirFilter(
-      kCoefficients.data(), kCoefficients.size(), kCoefficients.size()));
+      kCoefficients, kCoefficients.size(), kCoefficients.size()));
   // Use kCoefficients.size() for in_length to get same-length outputs.
-  filter->Filter(kInput.data(), kCoefficients.size(), output.data());
+  filter->Filter(kInput, kCoefficients.size(), output);
 
-  filter.reset(CreateFirFilter(kInput.data(), kCoefficients.size(),
-                               kCoefficients.size()));
-  filter->Filter(kCoefficients.data(), kCoefficients.size(),
-                 output_swapped.data());
+  filter.reset(
+      CreateFirFilter(kInput, kCoefficients.size(), kCoefficients.size()));
+  filter->Filter(kCoefficients, kCoefficients.size(), output_swapped);
 
   for (size_t i = 0; i < kCoefficients.size(); ++i) {
     EXPECT_FLOAT_EQ(output[i], output_swapped[i]);

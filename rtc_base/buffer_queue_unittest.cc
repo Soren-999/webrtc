@@ -11,14 +11,16 @@
 #include "rtc_base/buffer_queue.h"
 
 #include <cstring>
+#include <string_view>
 
+#include "base/containers/span.h"
 #include "test/gtest.h"
 
 namespace webrtc {
 
 TEST(BufferQueueTest, TestAll) {
   const size_t kSize = 16;
-  const char in[kSize * 2 + 1] = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
+  const std::string_view in = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
   char out[kSize * 2];
   size_t bytes;
   BufferQueue queue1(1, kSize);
@@ -40,7 +42,7 @@ TEST(BufferQueueTest, TestAll) {
   // Reading previously written buffer.
   EXPECT_TRUE(queue1.ReadFront(out, kSize, &bytes));
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize));
+  EXPECT_EQ(0, memcmp(in.data(), out, kSize));
 
   // The queue is empty again now.
   EXPECT_FALSE(queue1.ReadFront(out, kSize, &bytes));
@@ -52,37 +54,41 @@ TEST(BufferQueueTest, TestAll) {
   EXPECT_EQ(1u, queue1.size());
   EXPECT_TRUE(queue1.ReadFront(out, kSize * 2, &bytes));
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize));
+  EXPECT_EQ(0, memcmp(in.data(), out, kSize));
   EXPECT_EQ(0u, queue1.size());
 
   // Reading maintains buffer boundaries.
   EXPECT_TRUE(queue2.WriteBack(in, kSize / 2, &bytes));
   EXPECT_EQ(1u, queue2.size());
-  EXPECT_TRUE(queue2.WriteBack(in + kSize / 2, kSize / 2, &bytes));
+  EXPECT_TRUE(queue2.WriteBack(base::span<const char>(in).subspan(kSize / 2),
+                               kSize / 2, &bytes));
   EXPECT_EQ(2u, queue2.size());
   EXPECT_TRUE(queue2.ReadFront(out, kSize, &bytes));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
+  EXPECT_EQ(0, memcmp(in.data(), out, kSize / 2));
   EXPECT_EQ(1u, queue2.size());
   EXPECT_TRUE(queue2.ReadFront(out, kSize, &bytes));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in + kSize / 2, out, kSize / 2));
+  EXPECT_EQ(0, memcmp(base::span<const char>(in).subspan(kSize / 2).data(), out,
+                      kSize / 2));
   EXPECT_EQ(0u, queue2.size());
 
   // Reading truncates buffers.
   EXPECT_TRUE(queue2.WriteBack(in, kSize / 2, &bytes));
   EXPECT_EQ(1u, queue2.size());
-  EXPECT_TRUE(queue2.WriteBack(in + kSize / 2, kSize / 2, &bytes));
+  EXPECT_TRUE(queue2.WriteBack(base::span<const char>(in).subspan(kSize / 2),
+                               kSize / 2, &bytes));
   EXPECT_EQ(2u, queue2.size());
   // Read first packet partially in too-small buffer.
   EXPECT_TRUE(queue2.ReadFront(out, kSize / 4, &bytes));
   EXPECT_EQ(kSize / 4, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 4));
+  EXPECT_EQ(0, memcmp(in.data(), out, kSize / 4));
   EXPECT_EQ(1u, queue2.size());
   // Remainder of first packet is truncated, reading starts with next packet.
   EXPECT_TRUE(queue2.ReadFront(out, kSize, &bytes));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in + kSize / 2, out, kSize / 2));
+  EXPECT_EQ(0, memcmp(base::span<const char>(in).subspan(kSize / 2).data(), out,
+                      kSize / 2));
   EXPECT_EQ(0u, queue2.size());
 }
 

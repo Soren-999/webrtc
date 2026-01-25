@@ -357,7 +357,7 @@ int RunRtpEncode(int argc, char* argv[]) {
   audio_frame.num_channels_ = 1;
 
   while (input_file.Read(audio_frame.samples_per_channel_,
-                         audio_frame.mutable_data())) {
+                         audio_frame.mutable_data().data())) {
     RTC_CHECK_GE(acm->Add10MsData(audio_frame), 0);
     audio_frame.timestamp_ += audio_frame.samples_per_channel_;
   }

@@ -29,6 +29,7 @@
 #include "api/video_codecs/scalability_mode.h"
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_encoder.h"
+#include "base/containers/span.h"
 #include "common_video/h264/h264_common.h"
 #include "common_video/test/utilities.h"
 #include "modules/video_coding/include/video_codec_interface.h"
@@ -543,7 +544,8 @@ TEST(FrameEncodeMetadataWriterTest, RewritesH264BitstreamWithNonOptimalSps) {
                                                    &sink);
   encode_metadata_writer.UpdateBitstream(&codec_specific_info, &image);
 
-  EXPECT_THAT(std::vector<uint8_t>(image.data(), image.data() + image.size()),
+  EXPECT_THAT(std::vector<uint8_t>(image.data().data(),
+                                   image.data().subspan(image.size()).data()),
               testing::ElementsAreArray(kRewrittenSps));
 }
 

@@ -81,7 +81,7 @@ void AlignmentMixer::ProduceOutput(const Block& x,
   int ch = selection_variant_ == MixingVariant::kFixed ? 0 : SelectChannel(x);
 
   RTC_DCHECK_GT(x.NumChannels(), ch);
-  std::copy(x.begin(/*band=*/0, ch), x.end(/*band=*/0, ch), y.begin());
+  std::copy(x.begin(/*band=*/0, ch), x.end(/*band=*/0, ch), y.begin().data());
 }
 
 void AlignmentMixer::Downmix(const Block& x,

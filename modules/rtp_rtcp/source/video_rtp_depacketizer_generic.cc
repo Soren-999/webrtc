@@ -17,6 +17,7 @@
 
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer.h"
 #include "rtc_base/copy_on_write_buffer.h"
@@ -41,7 +42,7 @@ VideoRtpDepacketizerGeneric::Parse(CopyOnWriteBuffer rtp_payload) {
     return std::nullopt;
   }
   std::optional<ParsedRtpPayload> parsed(std::in_place);
-  const uint8_t* payload_data = rtp_payload.cdata();
+  base::span<const uint8_t> payload_data = rtp_payload.cdata();
 
   uint8_t generic_header = payload_data[0];
   size_t offset = kGenericHeaderLength;

@@ -14,6 +14,9 @@
 #include <cstring>
 #include <vector>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+
 // PacketTimeUpdateParams is defined in asyncpacketsocket.h.
 // TODO(sergeyu): Find more appropriate place for PacketTimeUpdateParams.
 #include "absl/strings/string_view.h"
@@ -41,7 +44,7 @@ namespace {
 const uint8_t kFakeAuthTag[10] = {0xba, 0xdd, 0xba, 0xdd, 0xba,
                                   0xdd, 0xba, 0xdd, 0xba, 0xdd};
 
-void UpdateAbsSendTimeExtensionValue(uint8_t* extension_data,
+void UpdateAbsSendTimeExtensionValue(base::span<uint8_t> extension_data,
                                      size_t length,
                                      uint64_t time_us) {
   // Absolute send time in RTP streams.
@@ -259,16 +262,16 @@ bool UpdateRtpAbsSendTimeExtension(ArrayView<uint8_t> packet,
   size_t cc_count = packet[0] & 0x0F;
   size_t header_length_without_extension = kMinRtpPacketLen + 4 * cc_count;
 
-  uint8_t* rtp = packet.data();
-  rtp += header_length_without_extension;
+  base::span<uint8_t> rtp = packet;
+  rtp = rtp.subspan(header_length_without_extension);
 
   // Getting extension profile ID and length.
   uint16_t profile_id = GetBE16(rtp);
   // Length is in 32 bit words.
-  uint16_t extension_length_in_32bits = GetBE16(rtp + 2);
+  uint16_t extension_length_in_32bits = GetBE16(rtp.subspan(2u));
   size_t extension_length = extension_length_in_32bits * 4;
 
-  rtp += kRtpExtensionHeaderLen;  // Moving past extension header.
+  rtp = rtp.subspan(kRtpExtensionHeaderLen);  // Moving past extension header.
 
   constexpr uint16_t kOneByteExtensionProfileId = 0xBEDE;
   constexpr uint16_t kTwoByteExtensionProfileId = 0x1000;
@@ -318,32 +321,34 @@ bool UpdateRtpAbsSendTimeExtension(ArrayView<uint8_t> packet,
                                          ? kOneByteExtensionHeaderLen
                                          : kTwoByteExtensionHeaderLen;
 
-    const uint8_t* extension_start = rtp;
-    const uint8_t* extension_end = extension_start + extension_length;
+    base::span<const uint8_t> extension_start = rtp;
+    const uint8_t* extension_end =
+        extension_start.subspan(extension_length).data();
 
     // rtp + 1 since the minimum size per header extension is two bytes for both
     // one- and two-byte header extensions.
-    while (rtp + 1 < extension_end) {
+    while (rtp.subspan(1u) < extension_end) {
       // See RFC8285 Section 4.2-4.3 for more information about one- and
       // two-byte header extensions.
-      const int id =
-          profile_id == kOneByteExtensionProfileId ? (*rtp & 0xF0) >> 4 : *rtp;
+      const int id = profile_id == kOneByteExtensionProfileId
+                         ? (rtp[0] & 0xF0) >> 4
+                         : rtp[0];
       const size_t length = profile_id == kOneByteExtensionProfileId
-                                ? (*rtp & 0x0F) + 1
-                                : *(rtp + 1);
-      if (rtp + extension_header_length + length > extension_end) {
+                                ? (rtp[0] & 0x0F) + 1
+                                : (rtp.subspan(1u)[0]);
+      if (rtp.subspan(extension_header_length + length) > extension_end) {
         return false;
       }
       if (id == extension_id) {
-        UpdateAbsSendTimeExtensionValue(rtp + extension_header_length, length,
-                                        time_us);
+        UpdateAbsSendTimeExtensionValue(rtp.subspan(extension_header_length),
+                                        length, time_us);
         found = true;
         break;
       }
-      rtp += extension_header_length + length;
+      rtp = rtp.subspan(extension_header_length + length);
       // Counting padding bytes.
-      while ((rtp < extension_end) && (*rtp == 0)) {
-        ++rtp;
+      while ((rtp < extension_end) && (rtp[0] == 0)) {
+        base::PreIncrementSpan(rtp);
       }
     }
   }
@@ -367,8 +372,7 @@ bool ApplyPacketOptions(ArrayView<uint8_t> data,
   // indication.
   size_t rtp_start_pos;
   size_t rtp_length;
-  if (!UnwrapTurnPacket(data.data(), data.size(), &rtp_start_pos,
-                        &rtp_length)) {
+  if (!UnwrapTurnPacket(data, data.size(), &rtp_start_pos, &rtp_length)) {
     RTC_DCHECK_NOTREACHED();
     return false;
   }

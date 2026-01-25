@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstddef>
 #include <cstring>
 #include <memory>
@@ -15,6 +16,7 @@
 #include <vector>
 
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "p2p/test/nat_server.h"
 #include "p2p/test/nat_socket_factory.h"
 #include "p2p/test/nat_types.h"
@@ -68,7 +70,7 @@ void TestSend(const Environment& env,
               SocketServer* internal,
               const SocketAddress& internal_addr,
               SocketServer* external,
-              const SocketAddress external_addrs[4],
+              base::span<const SocketAddress, 4> external_addrs,
               NATType nat_type,
               bool exp_same) {
   Thread th_int(internal);
@@ -88,7 +90,7 @@ void TestSend(const Environment& env,
   th_int.BlockingCall(
       [&] { in = CreateTestClient(env, internal_addr, natsf); });
 
-  std::unique_ptr<TestClient> out[4];
+  std::array<std::unique_ptr<TestClient>, 4> out;
   th_ext.BlockingCall([&] {
     for (int i = 0; i < 4; i++)
       out[i] = CreateTestClient(env, external_addrs[i], *external);
@@ -124,7 +126,7 @@ void TestRecv(const Environment& env,
               SocketServer* internal,
               const SocketAddress& internal_addr,
               SocketServer* external,
-              const SocketAddress external_addrs[4],
+              base::span<const SocketAddress, 4> external_addrs,
               NATType nat_type,
               bool filter_ip,
               bool filter_port) {
@@ -144,7 +146,7 @@ void TestRecv(const Environment& env,
   th_int.BlockingCall(
       [&] { in = CreateTestClient(env, internal_addr, natsf); });
 
-  std::unique_ptr<TestClient> out[4];
+  std::array<std::unique_ptr<TestClient>, 4> out;
   th_ext.BlockingCall([&] {
     for (int i = 0; i < 4; i++)
       out[i] = CreateTestClient(env, external_addrs[i], *external);
@@ -181,7 +183,7 @@ void TestBindings(const Environment& env,
                   SocketServer* internal,
                   const SocketAddress& internal_addr,
                   SocketServer* external,
-                  const SocketAddress external_addrs[4]) {
+                  base::span<const SocketAddress, 4> external_addrs) {
   TestSend(env, internal, internal_addr, external, external_addrs,
            NAT_OPEN_CONE, true);
   TestSend(env, internal, internal_addr, external, external_addrs,
@@ -197,7 +199,7 @@ void TestFilters(const Environment& env,
                  SocketServer* internal,
                  const SocketAddress& internal_addr,
                  SocketServer* external,
-                 const SocketAddress external_addrs[4]) {
+                 base::span<const SocketAddress, 4> external_addrs) {
   TestRecv(env, internal, internal_addr, external, external_addrs,
            NAT_OPEN_CONE, false, false);
   TestRecv(env, internal, internal_addr, external, external_addrs,
@@ -227,7 +229,7 @@ bool TestConnectivity(const SocketAddress& src, const IPAddress& dst) {
   Buffer payload;
   Socket::ReceiveBuffer receive_buffer(payload);
   int received = server->RecvFrom(receive_buffer);
-  return received == sent && ::memcmp(buf, payload.data(), len) == 0;
+  return received == sent && ::memcmp(buf, payload.data().data(), len) == 0;
 }
 
 void TestPhysicalInternal(const SocketAddress& int_addr) {

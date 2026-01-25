@@ -79,7 +79,7 @@ void WienerFilter::Update(
     }
   }
 
-  std::copy(signal_spectrum.begin(), signal_spectrum.end(),
+  std::copy(signal_spectrum.begin().data(), signal_spectrum.end(),
             spectrum_prev_process_.begin());
 }
 

@@ -18,6 +18,7 @@
 #include <cstring>
 #include <ctime>
 
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/g722/g722_interface.h"
 
 /* Runtime statistics */
@@ -28,15 +29,15 @@ typedef struct WebRtcG722EncInst G722EncInst;
 typedef struct WebRtcG722DecInst G722DecInst;
 
 /* function for reading audio data from PCM file */
-bool readframe(int16_t* data, FILE* inp, size_t length) {
-  size_t rlen = fread(data, sizeof(int16_t), length, inp);
+bool readframe(base::span<int16_t> data, FILE* inp, size_t length) {
+  size_t rlen = fread(data.data(), sizeof(int16_t), length, inp);
   if (rlen >= length)
     return false;
-  memset(data + rlen, 0, (length - rlen) * sizeof(int16_t));
+  memset(data.subspan(rlen).data(), 0, (length - rlen) * sizeof(int16_t));
   return true;
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, base::span<char*> argv) {
   char inname[60], outbit[40], outname[40];
   FILE *inp, *outbitp, *outp;
 
@@ -119,7 +120,7 @@ int main(int argc, char* argv[]) {
     starttime = clock() / (double)CLOCKS_PER_SEC_G722;
 
     /* G.722 encoding + decoding */
-    stream_len = WebRtcG722_Encode((G722EncInst*)G722enc_inst, shortdata,
+    stream_len = WebRtcG722_Encode((G722EncInst*)G722enc_inst, shortdata.data(),
                                    framelength, streamdata);
     WebRtcG722_Decode(G722dec_inst, streamdata, stream_len, decoded,
                       speechType);

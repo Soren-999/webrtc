@@ -19,6 +19,7 @@
 
 #include <memory>
 
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_frame.h"
@@ -101,7 +102,7 @@ class ScreenCapturerX11 : public DesktopCapturer,
   // XRandR 1.5 monitors.
   bool use_randr_ = false;
   int randr_event_base_ = 0;
-  XRRMonitorInfo* monitors_ = nullptr;
+  base::span<XRRMonitorInfo> monitors_ = {};
   int num_monitors_ = 0;
   DesktopRect selected_monitor_rect_;
   // selected_monitor_name_ will be changed to kFullDesktopScreenId

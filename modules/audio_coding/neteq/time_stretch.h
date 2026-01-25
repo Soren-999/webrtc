@@ -15,6 +15,8 @@
 
 #include <cstdint>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/audio_multi_vector.h"
 #include "rtc_base/checks.h"
 
@@ -46,7 +48,8 @@ class TimeStretch {
     RTC_DCHECK(sample_rate_hz_ == 8000 || sample_rate_hz_ == 16000 ||
                sample_rate_hz_ == 32000 || sample_rate_hz_ == 48000);
     RTC_DCHECK_GT(num_channels_, 0);
-    memset(auto_correlation_, 0, sizeof(auto_correlation_));
+    memset(auto_correlation_.data(), 0,
+           base::SpanificationSizeofForStdArray(auto_correlation_));
   }
 
   virtual ~TimeStretch() {}
@@ -56,7 +59,7 @@ class TimeStretch {
 
   // This method performs the processing common to both Accelerate and
   // PreemptiveExpand.
-  ReturnCodes Process(const int16_t* input,
+  ReturnCodes Process(base::span<const int16_t> input,
                       size_t input_len,
                       bool fast_mode,
                       AudioMultiVector* output,
@@ -74,7 +77,7 @@ class TimeStretch {
   // if possible, performs the time-stretching. This method must be implemented
   // by the sub-classes.
   virtual ReturnCodes CheckCriteriaAndStretch(
-      const int16_t* input,
+      base::span<const int16_t> input,
       size_t input_length,
       size_t peak_index,
       int16_t best_correlation,

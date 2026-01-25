@@ -10,10 +10,12 @@
 
 #include "modules/rtp_rtcp/source/fec_private_tables_bursty.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/source/fec_private_tables_random.h"
 #include "modules/rtp_rtcp/source/forward_error_correction_internal.h"
@@ -21,8 +23,20 @@
 
 namespace webrtc {
 namespace {
-constexpr uint8_t kMaskRandom15_6[] = {0x82, 0x08, 0x41, 0x04, 0x20, 0x82,
-                                       0x10, 0x40, 0x08, 0x20, 0x04, 0x10};
+constexpr auto kMaskRandom15_6 = std::to_array<uint8_t>({
+    0x82,
+    0x08,
+    0x41,
+    0x04,
+    0x20,
+    0x82,
+    0x10,
+    0x40,
+    0x08,
+    0x20,
+    0x04,
+    0x10,
+});
 }  // namespace
 
 namespace fec_private_tables {
@@ -73,7 +87,8 @@ TEST(FecTable, TestRandomGenerated) {
   FecMaskType fec_mask_type = kFecMaskRandom;
   int num_media_packets = 15;
   int num_fec_packets = 6;
-  size_t mask_size = sizeof(kMaskRandom15_6) / sizeof(uint8_t);
+  size_t mask_size =
+      base::SpanificationSizeofForStdArray(kMaskRandom15_6) / sizeof(uint8_t);
   internal::PacketMaskTable mask_table(fec_mask_type, num_media_packets);
   ArrayView<const uint8_t> mask =
       mask_table.LookUp(num_media_packets, num_fec_packets);

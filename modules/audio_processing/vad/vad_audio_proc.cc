@@ -10,11 +10,14 @@
 
 #include "modules/audio_processing/vad/vad_audio_proc.h"
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/third_party/ooura/fft_size_256/fft4g.h"
 #include "modules/audio_processing/vad/common.h"
 #include "modules/audio_processing/vad/pitch_internal.h"
@@ -52,10 +55,13 @@ VadAudioProc::VadAudioProc()
                                                kCoeffDenominator,
                                                kFilterOrder)) {
   static_assert(kNumPastSignalSamples + kNumSubframeSamples ==
-                    sizeof(kLpcAnalWin) / sizeof(kLpcAnalWin[0]),
+                    base::SpanificationSizeofForStdArray(kLpcAnalWin) /
+                        sizeof(kLpcAnalWin[0]),
                 "lpc analysis window incorrect size");
-  static_assert(kLpcOrder + 1 == sizeof(kCorrWeight) / sizeof(kCorrWeight[0]),
-                "correlation weight incorrect size");
+  static_assert(
+      kLpcOrder + 1 == base::SpanificationSizeofForStdArray(kCorrWeight) /
+                           sizeof(kCorrWeight[0]),
+      "correlation weight incorrect size");
 
   // TODO(turajs): Are we doing too much in the constructor?
   float data[kDftSize];
@@ -72,12 +78,12 @@ VadAudioProc::VadAudioProc()
 VadAudioProc::~VadAudioProc() {}
 
 void VadAudioProc::ResetBuffer() {
-  memcpy(audio_buffer_, &audio_buffer_[kNumSamplesToProcess],
+  memcpy(audio_buffer_.data(), &audio_buffer_[kNumSamplesToProcess],
          sizeof(audio_buffer_[0]) * kNumPastSignalSamples);
   num_buffer_samples_ = kNumPastSignalSamples;
 }
 
-int VadAudioProc::ExtractFeatures(const int16_t* frame,
+int VadAudioProc::ExtractFeatures(base::span<const int16_t> frame,
                                   size_t length,
                                   AudioFeatures* features) {
   features->num_frames = 0;
@@ -124,13 +130,14 @@ void VadAudioProc::SubframeCorrelation(double* corr,
                                        size_t length_corr,
                                        size_t subframe_index) {
   RTC_DCHECK_GE(length_corr, kLpcOrder + 1);
-  double windowed_audio[kNumSubframeSamples + kNumPastSignalSamples];
+  std::array<double, kNumSubframeSamples + kNumPastSignalSamples>
+      windowed_audio;
   size_t buffer_index = subframe_index * kNumSubframeSamples;
 
   for (size_t n = 0; n < kNumSubframeSamples + kNumPastSignalSamples; n++)
     windowed_audio[n] = audio_buffer_[buffer_index++] * kLpcAnalWin[n];
 
-  WebRtcIsac_AutoCorr(corr, windowed_audio,
+  WebRtcIsac_AutoCorr(corr, windowed_audio.data(),
                       kNumSubframeSamples + kNumPastSignalSamples, kLpcOrder);
 }
 
@@ -138,19 +145,21 @@ void VadAudioProc::SubframeCorrelation(double* corr,
 // The analysis window is 15 ms long and it is centered on the first half of
 // each 10ms sub-frame. This is equivalent to computing LPC coefficients for the
 // first half of each 10 ms subframe.
-void VadAudioProc::GetLpcPolynomials(double* lpc, size_t length_lpc) {
+void VadAudioProc::GetLpcPolynomials(base::span<double> lpc,
+                                     size_t length_lpc) {
   RTC_DCHECK_GE(length_lpc, kNum10msSubframes * (kLpcOrder + 1));
-  double corr[kLpcOrder + 1];
+  std::array<double, kLpcOrder + 1> corr;
   double reflec_coeff[kLpcOrder];
   for (size_t i = 0, offset_lpc = 0; i < kNum10msSubframes;
        i++, offset_lpc += kLpcOrder + 1) {
-    SubframeCorrelation(corr, kLpcOrder + 1, i);
+    SubframeCorrelation(corr.data(), kLpcOrder + 1, i);
     corr[0] *= 1.0001;
     // This makes Lev-Durb a bit more stable.
     for (size_t k = 0; k < kLpcOrder + 1; k++) {
       corr[k] *= kCorrWeight[k];
     }
-    WebRtcIsac_LevDurb(&lpc[offset_lpc], reflec_coeff, corr, kLpcOrder);
+    WebRtcIsac_LevDurb(lpc.subspan(offset_lpc).data(), reflec_coeff,
+                       corr.data(), kLpcOrder);
   }
 }
 
@@ -176,24 +185,24 @@ static float QuadraticInterpolation(float prev_val,
 // with the local minimum of A(z). It saves complexity, as we save one
 // inversion. Furthermore, we find the first local maximum of magnitude squared,
 // to save on one square root.
-void VadAudioProc::FindFirstSpectralPeaks(double* f_peak,
+void VadAudioProc::FindFirstSpectralPeaks(base::span<double> f_peak,
                                           size_t length_f_peak) {
   RTC_DCHECK_GE(length_f_peak, kNum10msSubframes);
-  double lpc[kNum10msSubframes * (kLpcOrder + 1)];
+  std::array<double, kNum10msSubframes*(kLpcOrder + 1)> lpc;
   // For all sub-frames.
   GetLpcPolynomials(lpc, kNum10msSubframes * (kLpcOrder + 1));
 
   const size_t kNumDftCoefficients = kDftSize / 2 + 1;
-  float data[kDftSize];
+  std::array<float, kDftSize> data;
 
   for (size_t i = 0; i < kNum10msSubframes; i++) {
     // Convert to float with zero pad.
-    memset(data, 0, sizeof(data));
+    memset(data.data(), 0, base::SpanificationSizeofForStdArray(data));
     for (size_t n = 0; n < kLpcOrder + 1; n++) {
       data[n] = static_cast<float>(lpc[i * (kLpcOrder + 1) + n]);
     }
     // Transform to frequency domain.
-    WebRtc_rdft(kDftSize, 1, data, ip_, w_fft_);
+    WebRtc_rdft(kDftSize, 1, data.data(), ip_, w_fft_);
 
     size_t index_peak = 0;
     float prev_magn_sqr = data[0] * data[0];
@@ -229,8 +238,8 @@ void VadAudioProc::FindFirstSpectralPeaks(double* f_peak,
 }
 
 // Using iSAC functions to estimate pitch gains & lags.
-void VadAudioProc::PitchAnalysis(double* log_pitch_gains,
-                                 double* pitch_lags_hz,
+void VadAudioProc::PitchAnalysis(base::span<double> log_pitch_gains,
+                                 base::span<double> pitch_lags_hz,
                                  size_t length) {
   // TODO(turajs): This can be "imported" from iSAC & and the next two
   // constants.
@@ -254,7 +263,8 @@ void VadAudioProc::PitchAnalysis(double* log_pitch_gains,
                                  upper, lower_lookahead, upper_lookahead,
                                  pre_filter_handle_.get());
   WebRtcIsac_PitchAnalysis(lower_lookahead, lower_lookahead_pre_filter,
-                           pitch_analysis_handle_.get(), lags, gains);
+                           pitch_analysis_handle_.get(), lags.data(),
+                           gains.data());
 
   // Lags are computed on lower-band signal with sampling rate half of the
   // input signal.
@@ -263,7 +273,7 @@ void VadAudioProc::PitchAnalysis(double* log_pitch_gains,
       &log_old_gain_, &old_lag_, log_pitch_gains, pitch_lags_hz);
 }
 
-void VadAudioProc::Rms(double* rms, size_t length_rms) {
+void VadAudioProc::Rms(base::span<double> rms, size_t length_rms) {
   RTC_DCHECK_GE(length_rms, kNum10msSubframes);
   size_t offset = kNumPastSignalSamples;
   for (size_t i = 0; i < kNum10msSubframes; i++) {

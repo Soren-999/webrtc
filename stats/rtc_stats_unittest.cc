@@ -10,6 +10,7 @@
 
 #include "api/stats/rtc_stats.h"
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -141,8 +142,9 @@ TEST(RTCStatsTest, RTCStatsAndAttributes) {
   EXPECT_EQ(*stats.m_map_string_uint64, map_string_uint64);
   EXPECT_EQ(*stats.m_map_string_double, map_string_double);
 
-  int32_t numbers[] = {4, 8, 15, 16, 23, 42};
-  std::vector<int32_t> numbers_sequence(&numbers[0], &numbers[6]);
+  auto numbers = std::to_array<int32_t>({4, 8, 15, 16, 23, 42});
+  std::vector<int32_t> numbers_sequence(numbers.data(),
+                                        numbers.subspan(6u).data());
   stats.m_sequence_int32->clear();
   stats.m_sequence_int32->insert(stats.m_sequence_int32->end(),
                                  numbers_sequence.begin(),
@@ -176,13 +178,22 @@ TEST(RTCStatsTest, EqualityOperator) {
   EXPECT_NE(stats_with_all_values.GetAttribute(stats_with_all_values.m_int32),
             stats_with_all_values.GetAttribute(stats_with_all_values.m_uint32));
 
-  RTCTestStats one_member_different[] = {
-      stats_with_all_values, stats_with_all_values, stats_with_all_values,
-      stats_with_all_values, stats_with_all_values, stats_with_all_values,
-      stats_with_all_values, stats_with_all_values, stats_with_all_values,
-      stats_with_all_values, stats_with_all_values, stats_with_all_values,
-      stats_with_all_values, stats_with_all_values,
-  };
+  auto one_member_different = std::to_array<RTCTestStats>({
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+      stats_with_all_values,
+  });
   for (size_t i = 0; i < 14; ++i) {
     EXPECT_EQ(stats_with_all_values, one_member_different[i]);
   }

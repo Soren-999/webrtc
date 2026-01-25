@@ -142,7 +142,7 @@ class InterleavedRtpFileReader : public RtpFileReaderImpl {
                   << " bytes allocated. Consider increasing the buffer "
                   << "size";
     }
-    if (fread(packet->data, 1, len, file_) != len)
+    if (fread(packet->data.data(), 1, len, file_) != len)
       return false;
 
     packet->length = len;
@@ -211,7 +211,7 @@ class RtpDumpReader : public RtpFileReaderImpl {
   }
 
   bool NextPacket(RtpPacket* packet) override {
-    uint8_t* rtp_data = packet->data;
+    uint8_t* rtp_data = packet->data.data();
     packet->length = RtpPacket::kMaxPacketBufferSize;
 
     uint16_t len;
@@ -380,7 +380,8 @@ class PcapReader : public RtpFileReaderImpl {
 
   bool NextPacket(RtpPacket* packet) override {
     uint32_t length = RtpPacket::kMaxPacketBufferSize;
-    if (NextPcap(packet->data, &length, &packet->time_ms) != kResultSuccess)
+    if (NextPcap(packet->data.data(), &length, &packet->time_ms) !=
+        kResultSuccess)
       return false;
     packet->length = static_cast<size_t>(length);
     packet->original_length = packet->length;

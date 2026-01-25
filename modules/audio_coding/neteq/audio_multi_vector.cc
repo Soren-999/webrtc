@@ -18,6 +18,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/audio_vector.h"
 #include "rtc_base/checks.h"
 
@@ -74,11 +75,12 @@ void AudioMultiVector::PushBackInterleaved(
   }
   if (Channels() == 1) {
     // Special case to avoid extra allocation and data shuffling.
-    channels_[0]->PushBack(append_this.data(), append_this.size());
+    channels_[0]->PushBack(append_this, append_this.size());
     return;
   }
   size_t length_per_channel = append_this.size() / Channels();
-  int16_t* temp_array = new int16_t[length_per_channel];  // Temporary storage.
+  base::span<int16_t> temp_array =
+      new int16_t[length_per_channel];  // Temporary storage.
   for (size_t channel = 0; channel < Channels(); ++channel) {
     // Copy elements to `temp_array`.
     for (size_t i = 0; i < length_per_channel; ++i) {
@@ -123,15 +125,17 @@ void AudioMultiVector::PopBack(size_t length) {
   }
 }
 
-size_t AudioMultiVector::ReadInterleaved(size_t length,
-                                         int16_t* destination) const {
+size_t AudioMultiVector::ReadInterleaved(
+    size_t length,
+    base::span<int16_t> destination) const {
   return ReadInterleavedFromIndex(0, length, destination);
 }
 
-size_t AudioMultiVector::ReadInterleavedFromIndex(size_t start_index,
-                                                  size_t length,
-                                                  int16_t* destination) const {
-  RTC_DCHECK(destination);
+size_t AudioMultiVector::ReadInterleavedFromIndex(
+    size_t start_index,
+    size_t length,
+    base::span<int16_t> destination) const {
+  RTC_DCHECK(!destination.empty());
   size_t index = 0;  // Number of elements written to `destination` so far.
   RTC_DCHECK_LE(start_index, Size());
   start_index = std::min(start_index, Size());
@@ -173,8 +177,9 @@ bool AudioMultiVector::ReadInterleavedFromIndex(
   return true;
 }
 
-size_t AudioMultiVector::ReadInterleavedFromEnd(size_t length,
-                                                int16_t* destination) const {
+size_t AudioMultiVector::ReadInterleavedFromEnd(
+    size_t length,
+    base::span<int16_t> destination) const {
   length = std::min(length, Size());  // Cannot read more than Size() elements.
   return ReadInterleavedFromIndex(Size() - length, length, destination);
 }

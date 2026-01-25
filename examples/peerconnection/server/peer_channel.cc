@@ -11,6 +11,7 @@
 #include "examples/peerconnection/server/peer_channel.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
@@ -35,11 +36,11 @@
 // at this point it is not working correctly in some popular browsers.
 static const char kPeerIdHeader[] = "Pragma: ";
 
-static const char* kRequestPaths[] = {
+static auto kRequestPaths = std::to_array<const char*>({
     "/wait",
     "/sign_out",
     "/message",
-};
+});
 
 enum RequestPathIndex {
   kWait,

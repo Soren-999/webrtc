@@ -15,6 +15,7 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/utility/delay_estimator.h"
 
 namespace webrtc {
@@ -26,7 +27,7 @@ typedef union {
 
 typedef struct {
   // Pointers to mean values of spectrum.
-  SpectrumType* mean_far_spectrum;
+  base::span<SpectrumType> mean_far_spectrum;
   // `mean_far_spectrum` initialization indicator.
   int far_spectrum_initialized;
 
@@ -38,7 +39,7 @@ typedef struct {
 
 typedef struct {
   // Pointers to mean values of spectrum.
-  SpectrumType* mean_near_spectrum;
+  base::span<SpectrumType> mean_near_spectrum;
   // `mean_near_spectrum` initialization indicator.
   int near_spectrum_initialized;
 

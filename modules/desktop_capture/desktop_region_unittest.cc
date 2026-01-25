@@ -11,8 +11,13 @@
 #include "modules/desktop_capture/desktop_region.h"
 
 #include <algorithm>
+#include <array>
+#include <cstdint>
 #include <cstdlib>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "test/gtest.h"
 
@@ -25,7 +30,7 @@ int RadmonInt(int max) {
 }
 
 void CompareRegion(const DesktopRegion& region,
-                   const DesktopRect rects[],
+                   base::span<const DesktopRect> rects,
                    int rects_size) {
   DesktopRegion::Iterator it(region);
   for (int i = 0; i < rects_size; ++i) {
@@ -46,7 +51,7 @@ void CompareRegion(const DesktopRegion& region,
 // Verify that regions are empty when created.
 TEST(DesktopRegionTest, Empty) {
   DesktopRegion r;
-  CompareRegion(r, nullptr, 0);
+  CompareRegion(r, {}, 0);
 }
 
 // Verify that empty rectangles are ignored.
@@ -54,7 +59,7 @@ TEST(DesktopRegionTest, AddEmpty) {
   DesktopRegion r;
   DesktopRect rect = DesktopRect::MakeXYWH(1, 2, 0, 0);
   r.AddRect(rect);
-  CompareRegion(r, nullptr, 0);
+  CompareRegion(r, {}, 0);
 }
 
 // Verify that regions with a single rectangles are handled properly.
@@ -62,14 +67,14 @@ TEST(DesktopRegionTest, SingleRect) {
   DesktopRegion r;
   DesktopRect rect = DesktopRect::MakeXYWH(1, 2, 3, 4);
   r.AddRect(rect);
-  CompareRegion(r, &rect, 1);
+  CompareRegion(r, base::span_from_ref(rect), 1);
 }
 
 // Verify that non-overlapping rectangles are not merged.
 TEST(DesktopRegionTest, NonOverlappingRects) {
   struct Case {
     int count;
-    DesktopRect rects[4];
+    std::array<DesktopRect, 4> rects;
   } cases[] = {
       {.count = 1, .rects = {DesktopRect::MakeXYWH(10, 10, 10, 10)}},
       {.count = 2,
@@ -92,9 +97,10 @@ TEST(DesktopRegionTest, NonOverlappingRects) {
                  DesktopRect::MakeXYWH(20, 10, 30, 10),
                  DesktopRect::MakeXYWH(20, 30, 30, 10),
                  DesktopRect::MakeXYWH(20, 50, 30, 10)}},
-  };
+  });
 
-  for (size_t i = 0; i < (sizeof(cases) / sizeof(Case)); ++i) {
+  for (size_t i = 0;
+       i < (base::SpanificationSizeofForStdArray(cases) / sizeof(Case)); ++i) {
     SCOPED_TRACE(i);
 
     DesktopRegion r;
@@ -121,7 +127,8 @@ TEST(DesktopRegionTest, TwoRects) {
     DesktopRect input_rect2;
     int expected_count;
     DesktopRect expected_rects[3];
-  } cases[] = {
+  };
+  auto cases = std::to_array<Case>({
       // Touching rectangles that merge into one.
       {.input_rect1 = DesktopRect::MakeLTRB(100, 100, 200, 200),
        .input_rect2 = DesktopRect::MakeLTRB(0, 100, 100, 200),
@@ -213,9 +220,10 @@ TEST(DesktopRegionTest, TwoRects) {
        .input_rect2 = DesktopRect::MakeLTRB(150, 150, 200, 200),
        .expected_count = 1,
        .expected_rects = {DesktopRect::MakeLTRB(100, 100, 200, 200)}},
-  };
+  });
 
-  for (size_t i = 0; i < (sizeof(cases) / sizeof(Case)); ++i) {
+  for (size_t i = 0;
+       i < (base::SpanificationSizeofForStdArray(cases) / sizeof(Case)); ++i) {
     SCOPED_TRACE(i);
 
     DesktopRegion r;
@@ -240,25 +248,26 @@ TEST(DesktopRegionTest, TwoRects) {
 // region in an array and comparing it with the expected values.
 TEST(DesktopRegionTest, SameRow) {
   const int kMapWidth = 50;
-  const int kLastRectSizes[] = {3, 27};
+  const auto kLastRectSizes = std::to_array<int>({3, 27});
 
   DesktopRegion base_region;
-  bool base_map[kMapWidth] = {
+  std::array<bool, kMapWidth> base_map = {
       false,
   };
 
   base_region.AddRect(DesktopRect::MakeXYWH(5, 0, 5, 1));
-  std::fill_n(base_map + 5, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(5u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(15, 0, 5, 1));
-  std::fill_n(base_map + 15, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(15u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(25, 0, 5, 1));
-  std::fill_n(base_map + 25, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(25u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(35, 0, 5, 1));
-  std::fill_n(base_map + 35, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(35u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(45, 0, 5, 1));
-  std::fill_n(base_map + 45, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(45u).data(), 5, true);
 
-  for (size_t i = 0; i < sizeof(kLastRectSizes) / sizeof(kLastRectSizes[0]);
+  for (size_t i = 0; i < base::SpanificationSizeofForStdArray(kLastRectSizes) /
+                             sizeof(kLastRectSizes[0]);
        i++) {
     int last_rect_size = kLastRectSizes[i];
     for (int x = 0; x < kMapWidth - last_rect_size; x++) {
@@ -267,11 +276,18 @@ TEST(DesktopRegionTest, SameRow) {
       DesktopRegion r = base_region;
       r.AddRect(DesktopRect::MakeXYWH(x, 0, last_rect_size, 1));
 
-      bool expected_map[kMapWidth];
-      std::copy(base_map, base_map + kMapWidth, expected_map);
-      std::fill_n(expected_map + x, last_rect_size, true);
+      std::array<bool, kMapWidth> expected_map;
+      std::copy(base_map.data(),
+                base::span<bool>(base_map)
+                    .subspan(base::checked_cast<size_t>(kMapWidth))
+                    .data(),
+                expected_map.data());
+      std::fill_n(base::span<bool>(expected_map)
+                      .subspan(base::checked_cast<size_t>(x))
+                      .data(),
+                  last_rect_size, true);
 
-      bool map[kMapWidth] = {
+      std::array<bool, kMapWidth> map = {
           false,
       };
 
@@ -279,10 +295,17 @@ TEST(DesktopRegionTest, SameRow) {
       for (DesktopRegion::Iterator it(r); !it.IsAtEnd(); it.Advance()) {
         EXPECT_GT(it.rect().left(), pos);
         pos = it.rect().right();
-        std::fill_n(map + it.rect().left(), it.rect().width(), true);
+        std::fill_n(base::span<bool>(map)
+                        .subspan(base::checked_cast<size_t>(it.rect().left()))
+                        .data(),
+                    it.rect().width(), true);
       }
 
-      EXPECT_TRUE(std::equal(map, map + kMapWidth, expected_map));
+      EXPECT_TRUE(std::equal(map.data(),
+                             base::span<bool>(map)
+                                 .subspan(base::checked_cast<size_t>(kMapWidth))
+                                 .data(),
+                             expected_map.data()));
     }
   }
 }
@@ -290,7 +313,7 @@ TEST(DesktopRegionTest, SameRow) {
 TEST(DesktopRegionTest, ComplexRegions) {
   struct Case {
     int input_count;
-    DesktopRect input_rects[4];
+    std::array<DesktopRect, 4> input_rects;
     int expected_count;
     DesktopRect expected_rects[6];
   } cases[] = {
@@ -331,9 +354,10 @@ TEST(DesktopRegionTest, ComplexRegions) {
                        DesktopRect::MakeLTRB(10, 20, 40, 30)},
        .expected_count = 1,
        .expected_rects = {DesktopRect::MakeLTRB(10, 10, 40, 40)}},
-  };
+  });
 
-  for (size_t i = 0; i < (sizeof(cases) / sizeof(Case)); ++i) {
+  for (size_t i = 0;
+       i < (base::SpanificationSizeofForStdArray(cases) / sizeof(Case)); ++i) {
     SCOPED_TRACE(i);
 
     DesktopRegion r;
@@ -354,7 +378,8 @@ TEST(DesktopRegionTest, Equals) {
     int count;
     DesktopRect rects[4];
     int id;
-  } regions[] = {
+  };
+  auto regions = std::to_array<Region>({
       // Same region with one of the rectangles 1 pixel wider/taller.
       {.count = 2,
        .rects = {DesktopRect::MakeLTRB(0, 100, 200, 200),
@@ -411,8 +436,9 @@ TEST(DesktopRegionTest, Equals) {
                  DesktopRect::MakeLTRB(10, 20, 40, 30)},
        .id = 7},
       {.count = 1, .rects = {DesktopRect::MakeLTRB(10, 10, 40, 40)}, .id = 7},
-  };
-  int kTotalRegions = sizeof(regions) / sizeof(Region);
+  });
+  int kTotalRegions =
+      base::SpanificationSizeofForStdArray(regions) / sizeof(Region);
 
   for (int i = 0; i < kTotalRegions; ++i) {
     SCOPED_TRACE(i);
@@ -435,7 +461,8 @@ TEST(DesktopRegionTest, Translate) {
     int dy;
     int expected_count;
     DesktopRect expected_rects[5];
-  } cases[] = {
+  };
+  auto cases = std::to_array<Case>({
       {.input_count = 3,
        .input_rects = {DesktopRect::MakeLTRB(0, 0, 30, 30),
                        DesktopRect::MakeLTRB(10, 10, 40, 40),
@@ -448,9 +475,10 @@ TEST(DesktopRegionTest, Translate) {
                           DesktopRect::MakeLTRB(3, 25, 53, 35),
                           DesktopRect::MakeLTRB(13, 35, 53, 45),
                           DesktopRect::MakeLTRB(23, 45, 53, 55)}},
-  };
+  });
 
-  for (size_t i = 0; i < (sizeof(cases) / sizeof(Case)); ++i) {
+  for (size_t i = 0;
+       i < (base::SpanificationSizeofForStdArray(cases) / sizeof(Case)); ++i) {
     SCOPED_TRACE(i);
 
     DesktopRegion r(cases[i].input_rects, cases[i].input_count);
@@ -467,7 +495,8 @@ TEST(DesktopRegionTest, Intersect) {
     DesktopRect input2_rects[4];
     int expected_count;
     DesktopRect expected_rects[5];
-  } cases[] = {
+  };
+  auto cases = std::to_array<Case>({
       {.input1_count = 1,
        .input1_rects = {DesktopRect::MakeLTRB(0, 0, 100, 100)},
        .input2_count = 1,
@@ -504,9 +533,10 @@ TEST(DesktopRegionTest, Intersect) {
        .input2_rects = {DesktopRect::MakeLTRB(100, 50, 200, 200)},
        .expected_count = 0,
        .expected_rects = {}},
-  };
+  });
 
-  for (size_t i = 0; i < (sizeof(cases) / sizeof(Case)); ++i) {
+  for (size_t i = 0;
+       i < (base::SpanificationSizeofForStdArray(cases) / sizeof(Case)); ++i) {
     SCOPED_TRACE(i);
 
     DesktopRegion r1(cases[i].input1_rects, cases[i].input1_count);
@@ -527,7 +557,8 @@ TEST(DesktopRegionTest, Subtract) {
     DesktopRect input2_rects[4];
     int expected_count;
     DesktopRect expected_rects[5];
-  } cases[] = {
+  };
+  auto cases = std::to_array<Case>({
       // Subtract one rect from another.
       {.input1_count = 1,
        .input1_rects = {DesktopRect::MakeLTRB(0, 0, 100, 100)},
@@ -645,9 +676,10 @@ TEST(DesktopRegionTest, Subtract) {
        .input2_rects = {DesktopRect::MakeLTRB(0, -100, 100, 0)},
        .expected_count = 1,
        .expected_rects = {DesktopRect::MakeLTRB(0, 0, 100, 100)}},
-  };
+  });
 
-  for (size_t i = 0; i < (sizeof(cases) / sizeof(Case)); ++i) {
+  for (size_t i = 0;
+       i < (base::SpanificationSizeofForStdArray(cases) / sizeof(Case)); ++i) {
     SCOPED_TRACE(i);
 
     DesktopRegion r1(cases[i].input1_rects, cases[i].input1_count);
@@ -671,7 +703,11 @@ TEST(DesktopRegionTest, SubtractRectOnSameRow) {
     struct Range {
       int start;
       int end;
-    } spans[3];
+    };
+    std::array<webrtc::DesktopRegionTest_SubtractRectOnSameRow_Test::
+                   TestBody()::SpanSet::Range,
+               3>
+        spans;
   } span_sets[] = {
       {.count = 1, .spans = {{.start = 0, .end = 3}}},
       {.count = 1, .spans = {{.start = 0, .end = 5}}},
@@ -681,25 +717,27 @@ TEST(DesktopRegionTest, SubtractRectOnSameRow) {
        .spans = {{.start = 0, .end = 3},
                  {.start = 4, .end = 5},
                  {.start = 6, .end = 16}}},
-  };
+  });
 
   DesktopRegion base_region;
-  bool base_map[kMapWidth] = {
+  std::array<bool, kMapWidth> base_map = {
       false,
   };
 
   base_region.AddRect(DesktopRect::MakeXYWH(5, 0, 5, 1));
-  std::fill_n(base_map + 5, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(5u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(15, 0, 5, 1));
-  std::fill_n(base_map + 15, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(15u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(25, 0, 5, 1));
-  std::fill_n(base_map + 25, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(25u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(35, 0, 5, 1));
-  std::fill_n(base_map + 35, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(35u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(45, 0, 5, 1));
-  std::fill_n(base_map + 45, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(45u).data(), 5, true);
 
-  for (size_t i = 0; i < sizeof(span_sets) / sizeof(span_sets[0]); i++) {
+  for (size_t i = 0; i < base::SpanificationSizeofForStdArray(span_sets) /
+                             sizeof(span_sets[0]);
+       i++) {
     SCOPED_TRACE(i);
     SpanSet& span_set = span_sets[i];
     int span_set_end = span_set.spans[span_set.count - 1].end;
@@ -709,7 +747,11 @@ TEST(DesktopRegionTest, SubtractRectOnSameRow) {
       DesktopRegion r = base_region;
 
       bool expected_map[kMapWidth];
-      std::copy(base_map, base_map + kMapWidth, expected_map);
+      std::copy(base_map.data(),
+                base::span<bool>(base_map)
+                    .subspan(base::checked_cast<size_t>(kMapWidth))
+                    .data(),
+                expected_map);
 
       DesktopRegion region2;
       for (int span = 0; span < span_set.count; span++) {
@@ -721,7 +763,7 @@ TEST(DesktopRegionTest, SubtractRectOnSameRow) {
       }
       r.Subtract(region2);
 
-      bool map[kMapWidth] = {
+      std::array<bool, kMapWidth> map = {
           false,
       };
 
@@ -729,10 +771,17 @@ TEST(DesktopRegionTest, SubtractRectOnSameRow) {
       for (DesktopRegion::Iterator it(r); !it.IsAtEnd(); it.Advance()) {
         EXPECT_GT(it.rect().left(), pos);
         pos = it.rect().right();
-        std::fill_n(map + it.rect().left(), it.rect().width(), true);
+        std::fill_n(base::span<bool>(map)
+                        .subspan(base::checked_cast<size_t>(it.rect().left()))
+                        .data(),
+                    it.rect().width(), true);
       }
 
-      EXPECT_TRUE(std::equal(map, map + kMapWidth, expected_map));
+      EXPECT_TRUE(std::equal(map.data(),
+                             base::span<bool>(map)
+                                 .subspan(base::checked_cast<size_t>(kMapWidth))
+                                 .data(),
+                             expected_map));
     }
   }
 }
@@ -749,7 +798,11 @@ TEST(DesktopRegionTest, SubtractRectOnSameCol) {
     struct Range {
       int start;
       int end;
-    } spans[3];
+    };
+    std::array<webrtc::DesktopRegionTest_SubtractRectOnSameCol_Test::
+                   TestBody()::SpanSet::Range,
+               3>
+        spans;
   } span_sets[] = {
       {.count = 1, .spans = {{.start = 0, .end = 3}}},
       {.count = 1, .spans = {{.start = 0, .end = 5}}},
@@ -759,25 +812,27 @@ TEST(DesktopRegionTest, SubtractRectOnSameCol) {
        .spans = {{.start = 0, .end = 3},
                  {.start = 4, .end = 5},
                  {.start = 6, .end = 16}}},
-  };
+  });
 
   DesktopRegion base_region;
-  bool base_map[kMapHeight] = {
+  std::array<bool, kMapHeight> base_map = {
       false,
   };
 
   base_region.AddRect(DesktopRect::MakeXYWH(0, 5, 1, 5));
-  std::fill_n(base_map + 5, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(5u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(0, 15, 1, 5));
-  std::fill_n(base_map + 15, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(15u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(0, 25, 1, 5));
-  std::fill_n(base_map + 25, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(25u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(0, 35, 1, 5));
-  std::fill_n(base_map + 35, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(35u).data(), 5, true);
   base_region.AddRect(DesktopRect::MakeXYWH(0, 45, 1, 5));
-  std::fill_n(base_map + 45, 5, true);
+  std::fill_n(base::span<bool>(base_map).subspan(45u).data(), 5, true);
 
-  for (size_t i = 0; i < sizeof(span_sets) / sizeof(span_sets[0]); i++) {
+  for (size_t i = 0; i < base::SpanificationSizeofForStdArray(span_sets) /
+                             sizeof(span_sets[0]);
+       i++) {
     SCOPED_TRACE(i);
     SpanSet& span_set = span_sets[i];
     int span_set_end = span_set.spans[span_set.count - 1].end;
@@ -786,8 +841,12 @@ TEST(DesktopRegionTest, SubtractRectOnSameCol) {
 
       DesktopRegion r = base_region;
 
-      bool expected_map[kMapHeight];
-      std::copy(base_map, base_map + kMapHeight, expected_map);
+      std::array<bool, kMapHeight> expected_map;
+      std::copy(base_map.data(),
+                base::span<bool>(base_map)
+                    .subspan(base::checked_cast<size_t>(kMapHeight))
+                    .data(),
+                expected_map.data());
 
       DesktopRegion region2;
       for (int span = 0; span < span_set.count; span++) {
@@ -799,7 +858,7 @@ TEST(DesktopRegionTest, SubtractRectOnSameCol) {
       }
       r.Subtract(region2);
 
-      bool map[kMapHeight] = {
+      std::array<bool, kMapHeight> map = {
           false,
       };
 
@@ -807,7 +866,10 @@ TEST(DesktopRegionTest, SubtractRectOnSameCol) {
       for (DesktopRegion::Iterator it(r); !it.IsAtEnd(); it.Advance()) {
         EXPECT_GT(it.rect().top(), pos);
         pos = it.rect().bottom();
-        std::fill_n(map + it.rect().top(), it.rect().height(), true);
+        std::fill_n(base::span<bool>(map)
+                        .subspan(base::checked_cast<size_t>(it.rect().top()))
+                        .data(),
+                    it.rect().height(), true);
       }
 
       for (int j = 0; j < kMapHeight; j++) {

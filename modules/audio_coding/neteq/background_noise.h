@@ -17,6 +17,7 @@
 #include <memory>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 
 namespace webrtc {
 
@@ -51,7 +52,7 @@ class BackgroundNoise {
                                int mute_slope,
                                bool too_many_expands,
                                size_t num_noise_samples,
-                               int16_t* buffer);
+                               base::span<int16_t> buffer);
 
   // Returns `energy_` for `channel`.
   int32_t Energy(size_t channel) const;
@@ -116,9 +117,9 @@ class BackgroundNoise {
     int16_t scale_shift;
   };
 
-  int32_t CalculateAutoCorrelation(const int16_t* signal,
+  int32_t CalculateAutoCorrelation(base::span<const int16_t> signal,
                                    size_t length,
-                                   int32_t* auto_correlation) const;
+                                   base::span<int32_t> auto_correlation) const;
 
   // Increments the energy threshold by a factor 1 + `kThresholdIncrement`.
   void IncrementEnergyThreshold(size_t channel, int32_t sample_energy);

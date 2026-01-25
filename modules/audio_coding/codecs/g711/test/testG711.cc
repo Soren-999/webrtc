@@ -18,21 +18,22 @@
 #include <cstring>
 #include <ctime>
 
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/g711/g711_interface.h"
 
 /* Runtime statistics */
 #define CLOCKS_PER_SEC_G711 1000
 
 /* function for reading audio data from PCM file */
-bool readframe(int16_t* data, FILE* inp, size_t length) {
-  size_t rlen = fread(data, sizeof(int16_t), length, inp);
+bool readframe(base::span<int16_t> data, FILE* inp, size_t length) {
+  size_t rlen = fread(data.data(), sizeof(int16_t), length, inp);
   if (rlen >= length)
     return false;
-  memset(data + rlen, 0, (length - rlen) * sizeof(int16_t));
+  memset(data.subspan(rlen).data(), 0, (length - rlen) * sizeof(int16_t));
   return true;
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, base::span<char*> argv) {
   char inname[80], outname[40], bitname[40];
   FILE* inp;
   FILE* outp;
@@ -124,7 +125,8 @@ int main(int argc, char* argv[]) {
     /* G.711 encoding */
     if (!strcmp(law, "A")) {
       /* A-law encoding */
-      stream_len = WebRtcG711_EncodeA(shortdata, framelength, streamdata);
+      stream_len =
+          WebRtcG711_EncodeA(shortdata.data(), framelength, streamdata);
       if (argc == 6) {
         /* Write bits to file */
         if (fwrite(streamdata, sizeof(unsigned char), stream_len, bitp) !=
@@ -135,7 +137,8 @@ int main(int argc, char* argv[]) {
       WebRtcG711_DecodeA(streamdata, stream_len, decoded, speechType);
     } else if (!strcmp(law, "u")) {
       /* u-law encoding */
-      stream_len = WebRtcG711_EncodeU(shortdata, framelength, streamdata);
+      stream_len =
+          WebRtcG711_EncodeU(shortdata.data(), framelength, streamdata);
       if (argc == 6) {
         /* Write bits to file */
         if (fwrite(streamdata, sizeof(unsigned char), stream_len, bitp) !=

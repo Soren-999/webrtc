@@ -30,6 +30,7 @@
 
 #include "modules/audio_coding/neteq/dtmf_tone_generator.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
@@ -43,7 +44,7 @@ namespace webrtc {
 // The filter coefficient a = 2*cos(2*pi*f/fs) for the low frequency tone, for
 // sample rates fs = {8000, 16000, 32000, 48000} Hz, and events 0 through 15.
 // Values are in Q14.
-const int DtmfToneGenerator::kCoeff1[4][16] = {
+const std::array<std::array<const int, 16>, 4> kCoeff1 = {{
     {24219, 27980, 27980, 27980, 26956, 26956, 26956, 25701, 25701, 25701,
      24219, 24219, 27980, 26956, 25701, 24219},
     {30556, 31548, 31548, 31548, 31281, 31281, 31281, 30951, 30951, 30951,
@@ -51,12 +52,13 @@ const int DtmfToneGenerator::kCoeff1[4][16] = {
     {32210, 32462, 32462, 32462, 32394, 32394, 32394, 32311, 32311, 32311,
      32210, 32210, 32462, 32394, 32311, 32210},
     {32520, 32632, 32632, 32632, 32602, 32602, 32602, 32564, 32564, 32564,
-     32520, 32520, 32632, 32602, 32564, 32520}};
+     32520, 32520, 32632, 32602, 32564, 32520},
+}};
 
 // The filter coefficient a = 2*cos(2*pi*f/fs) for the high frequency tone, for
 // sample rates fs = {8000, 16000, 32000, 48000} Hz, and events 0 through 15.
 // Values are in Q14.
-const int DtmfToneGenerator::kCoeff2[4][16] = {
+const std::array<std::array<const int, 16>, 4> kCoeff2 = {{
     {16325, 19073, 16325, 13085, 19073, 16325, 13085, 19073, 16325, 13085,
      19073, 13085, 9315, 9315, 9315, 9315},
     {28361, 29144, 28361, 27409, 29144, 28361, 27409, 29144, 28361, 27409,
@@ -64,12 +66,13 @@ const int DtmfToneGenerator::kCoeff2[4][16] = {
     {31647, 31849, 31647, 31400, 31849, 31647, 31400, 31849, 31647, 31400,
      31849, 31400, 31098, 31098, 31098, 31098},
     {32268, 32359, 32268, 32157, 32359, 32268, 32157, 32359, 32268, 32157,
-     32359, 32157, 32022, 32022, 32022, 32022}};
+     32359, 32157, 32022, 32022, 32022, 32022},
+}};
 
 // The initialization value x[-2] = sin(2*pi*f/fs) for the low frequency tone,
 // for sample rates fs = {8000, 16000, 32000, 48000} Hz, and events 0-15.
 // Values are in Q14.
-const int DtmfToneGenerator::kInitValue1[4][16] = {
+const std::array<std::array<const int, 16>, 4> kInitValue1 = {{
     {11036, 8528, 8528, 8528, 9315, 9315, 9315, 10163, 10163, 10163, 11036,
      11036, 8528, 9315, 10163, 11036},
     {5918, 4429, 4429, 4429, 4879, 4879, 4879, 5380, 5380, 5380, 5918, 5918,
@@ -77,12 +80,13 @@ const int DtmfToneGenerator::kInitValue1[4][16] = {
     {3010, 2235, 2235, 2235, 2468, 2468, 2468, 2728, 2728, 2728, 3010, 3010,
      2235, 2468, 2728, 3010},
     {2013, 1493, 1493, 1493, 1649, 1649, 1649, 1823, 1823, 1823, 2013, 2013,
-     1493, 1649, 1823, 2013}};
+     1493, 1649, 1823, 2013},
+}};
 
 // The initialization value x[-2] = sin(2*pi*f/fs) for the high frequency tone,
 // for sample rates fs = {8000, 16000, 32000, 48000} Hz, and events 0-15.
 // Values are in Q14.
-const int DtmfToneGenerator::kInitValue2[4][16] = {
+const std::array<std::array<const int, 16>, 4> kInitValue2 = {{
     {14206, 13323, 14206, 15021, 13323, 14206, 15021, 13323, 14206, 15021,
      13323, 15021, 15708, 15708, 15708, 15708},
     {8207, 7490, 8207, 8979, 7490, 8207, 8979, 7490, 8207, 8979, 7490, 8979,
@@ -90,13 +94,14 @@ const int DtmfToneGenerator::kInitValue2[4][16] = {
     {4249, 3853, 4249, 4685, 3853, 4249, 4685, 3853, 4249, 4685, 3853, 4685,
      5164, 5164, 5164, 5164},
     {2851, 2582, 2851, 3148, 2582, 2851, 3148, 2582, 2851, 3148, 2582, 3148,
-     3476, 3476, 3476, 3476}};
+     3476, 3476, 3476, 3476},
+}};
 
 // Amplitude multipliers for volume values 0 through 63, corresponding to
 // 0 dBm0 through -63 dBm0. Values are in Q14.
 // for a in range(0, 64):
 //   print round(16141.0 * 10**(-float(a)/20))
-const int DtmfToneGenerator::kAmplitude[64] = {
+const std::array<int, 64> kAmplitude = {
     16141, 14386, 12821, 11427, 10184, 9077, 8090, 7210, 6426, 5727, 5104,
     4549,  4054,  3614,  3221,  2870,  2558, 2280, 2032, 1811, 1614, 1439,
     1282,  1143,  1018,  908,   809,   721,  643,  573,  510,  455,  405,
@@ -147,7 +152,7 @@ int DtmfToneGenerator::Init(int fs, int event, int attenuation) {
 
   // Look up amplitude multiplier.
   RTC_DCHECK_LE(0, attenuation);
-  RTC_DCHECK_GT(std::ssize(kAmplitude), attenuation);
+  RTC_DCHECK_GT(std::ssize(kAmplitude.data()), attenuation);
   amplitude_ = kAmplitude[attenuation];
 
   // Initialize sample history.

@@ -25,6 +25,7 @@
 #include "api/rtp_parameters.h"
 #include "api/transport/bandwidth_usage.h"
 #include "api/transport/network_types.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/events/rtc_event_alr_state.h"
 #include "logging/rtc_event_log/events/rtc_event_audio_network_adaptation.h"
 #include "logging/rtc_event_log/events/rtc_event_audio_playout.h"
@@ -713,15 +714,15 @@ std::string RtcEventLogEncoderLegacy::EncodeRtcpPacket(int64_t timestamp_us,
   rtclog_event.mutable_rtcp_packet()->set_incoming(is_incoming);
 
   rtcp::CommonHeader header;
-  const uint8_t* block_begin = packet.data();
-  const uint8_t* packet_end = packet.data() + packet.size();
+  base::span<const uint8_t> block_begin = packet.data();
+  const uint8_t* packet_end = packet.data().subspan(packet.size()).data();
   std::vector<uint8_t> buffer(packet.size());
   uint32_t buffer_length = 0;
   while (block_begin < packet_end) {
     if (!header.Parse(block_begin, packet_end - block_begin)) {
       break;  // Incorrect message header.
     }
-    const uint8_t* next_block = header.NextPacket();
+    const uint8_t* next_block = header.NextPacket().data();
     uint32_t block_size = next_block - block_begin;
     switch (header.type()) {
       case rtcp::Bye::kPacketType:
@@ -732,7 +733,7 @@ std::string RtcEventLogEncoderLegacy::EncodeRtcpPacket(int64_t timestamp_us,
       case rtcp::SenderReport::kPacketType:
         // We log sender reports, receiver reports, bye messages, third-party
         // loss reports, payload-specific feedback and extended reports.
-        memcpy(buffer.data() + buffer_length, block_begin, block_size);
+        memcpy(buffer.data() + buffer_length, block_begin.data(), block_size);
         buffer_length += block_size;
         break;
       case rtcp::App::kPacketType:
@@ -743,7 +744,7 @@ std::string RtcEventLogEncoderLegacy::EncodeRtcpPacket(int64_t timestamp_us,
         break;
     }
 
-    block_begin += block_size;
+    block_begin = block_begin.subspan(block_size);
   }
   rtclog_event.mutable_rtcp_packet()->set_packet_data(buffer.data(),
                                                       buffer_length);

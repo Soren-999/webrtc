@@ -14,6 +14,7 @@
 
 #include "modules/audio_processing/vad/vad_audio_proc.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <string>
@@ -41,14 +42,16 @@ TEST(AudioProcessingTest, DISABLED_ComputingFirstSpectralPeak) {
   const size_t kDataLength = kLength10Ms;
   int16_t data[kDataLength] = {0};
   AudioFeatures features;
-  double sp[kMaxNumFrames];
-  while (fread(data, sizeof(int16_t), kDataLength, pcm_file) == kDataLength) {
+  std::array<double, kMaxNumFrames> sp;
+  while (fread(data.data(), sizeof(int16_t), kDataLength, pcm_file) ==
+         kDataLength) {
     audioproc.ExtractFeatures(data, kDataLength, &features);
     if (features.num_frames > 0) {
       ASSERT_LT(features.num_frames, kMaxNumFrames);
       // Read reference values.
       const size_t num_frames = features.num_frames;
-      ASSERT_EQ(num_frames, fread(sp, sizeof(sp[0]), num_frames, peak_file));
+      ASSERT_EQ(num_frames,
+                fread(sp.data(), sizeof(sp[0]), num_frames, peak_file));
       for (size_t n = 0; n < features.num_frames; n++)
         EXPECT_NEAR(features.spectral_peak[n], sp[n], 3);
     }

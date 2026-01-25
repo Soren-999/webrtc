@@ -97,10 +97,10 @@ void Aec3Fft::ZeroPaddedFft(ArrayView<const float> x,
   std::fill(fft.begin(), fft.begin() + kFftLengthBy2, 0.f);
   switch (window) {
     case Window::kRectangular:
-      std::copy(x.begin(), x.end(), fft.begin() + kFftLengthBy2);
+      std::copy(x.begin().data(), x.end(), fft.begin() + kFftLengthBy2);
       break;
     case Window::kHanning:
-      std::transform(x.begin(), x.end(), std::begin(kHanning64),
+      std::transform(x.begin().data(), x.end(), std::begin(kHanning64),
                      fft.begin() + kFftLengthBy2,
                      [](float a, float b) { return a * b; });
       break;
@@ -125,16 +125,17 @@ void Aec3Fft::PaddedFft(ArrayView<const float> x,
 
   switch (window) {
     case Window::kRectangular:
-      std::copy(x_old.begin(), x_old.end(), fft.begin());
-      std::copy(x.begin(), x.end(), fft.begin() + x_old.size());
+      std::copy(x_old.begin().data(), x_old.end(), fft.begin());
+      std::copy(x.begin().data(), x.end(), fft.begin() + x_old.size());
       break;
     case Window::kHanning:
       RTC_DCHECK_NOTREACHED();
       break;
     case Window::kSqrtHanning:
-      std::transform(x_old.begin(), x_old.end(), std::begin(kSqrtHanning128),
-                     fft.begin(), std::multiplies<float>());
-      std::transform(x.begin(), x.end(),
+      std::transform(x_old.begin().data(), x_old.end(),
+                     std::begin(kSqrtHanning128), fft.begin(),
+                     std::multiplies<float>());
+      std::transform(x.begin().data(), x.end(),
                      std::begin(kSqrtHanning128) + x_old.size(),
                      fft.begin() + x_old.size(), std::multiplies<float>());
       break;

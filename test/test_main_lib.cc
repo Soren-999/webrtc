@@ -29,6 +29,7 @@
 #include "api/test/metrics/metrics_exporter.h"
 #include "api/test/metrics/metrics_set_proto_file_exporter.h"
 #include "api/test/metrics/stdout_metrics_exporter.h"
+#include "base/containers/span.h"
 #include "rtc_base/event_tracer.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/ssl_adapter.h"
@@ -160,7 +161,7 @@ class TestMainImpl : public TestMain {
     return 0;
   }
 
-  int Run(int argc, char* argv[]) override {
+  int Run(int argc, base::span<char*> argv) override {
     std::string trace_event_path = absl::GetFlag(FLAGS_trace_event);
     const bool capture_events = !trace_event_path.empty();
     if (capture_events) {

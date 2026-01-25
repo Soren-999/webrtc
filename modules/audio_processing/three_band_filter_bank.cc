@@ -34,9 +34,12 @@
 
 #include <algorithm>
 #include <array>
+#include <cstdint>
 #include <numbers>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -75,8 +78,9 @@ static_assert(ThreeBandFilterBank::kNumBands *
                   ThreeBandFilterBank::kFullBandSize,
               "The full band must be split in equally sized subbands");
 
-const float
-    kFilterCoeffs[ThreeBandFilterBank::kNumNonZeroFilters][kFilterSize] = {
+const std::array<std::array<const float, kFilterSize>,
+                 ThreeBandFilterBank::kNumNonZeroFilters>
+    kFilterCoeffs = {{
         {-0.00047749f, -0.00496888f, +0.16547118f, +0.00425496f},
         {-0.00173287f, -0.01585778f, +0.14989004f, +0.00994113f},
         {-0.00304815f, -0.02536082f, +0.12154542f, +0.01157993f},
@@ -86,7 +90,8 @@ const float
         {+0.00607594f, +0.04760441f, -0.02587886f, -0.00346946f},
         {+0.00983212f, +0.08543175f, -0.02982767f, -0.00383509f},
         {+0.00994113f, +0.14989004f, -0.01585778f, -0.00173287f},
-        {+0.00425496f, +0.16547118f, -0.00496888f, -0.00047749f}};
+        {+0.00425496f, +0.16547118f, -0.00496888f, -0.00047749f},
+    }};
 
 constexpr int kZeroFilterIndex1 = 3;
 constexpr int kZeroFilterIndex2 = 9;
@@ -94,8 +99,7 @@ constexpr int kZeroFilterIndex2 = 9;
 constexpr float kSqrt3 = std::numbers::sqrt3_v<float>;
 
 // clang-format off
-const float kDctModulation[ThreeBandFilterBank::kNumNonZeroFilters][kDctSize] =
-    {{2.f, 2.f, 2.f},
+const std::array<std::array<const float, kDctSize>, ThreeBandFilterBank::kNumNonZeroFilters> kDctModulation = {{{2.f, 2.f, 2.f},
      {kSqrt3, 0.f, -kSqrt3},
      {1.f, -2.f, 1.f},
      {-1.f, 2.f, -1.f},
@@ -104,7 +108,7 @@ const float kDctModulation[ThreeBandFilterBank::kNumNonZeroFilters][kDctSize] =
      {-kSqrt3, 0.f, kSqrt3},
      {-1.f, 2.f, -1.f},
      {1.f, -2.f, 1.f},
-     {kSqrt3, 0.f, -kSqrt3}};
+     {kSqrt3, 0.f, -kSqrt3},}};
 // clang-format on
 
 // Filters the input signal `in` with the filter `filter` using a shift by
@@ -117,7 +121,7 @@ void FilterCore(ArrayView<const float, kFilterSize> filter,
   constexpr int kMaxInShift = (kStride - 1);
   RTC_DCHECK_GE(in_shift, 0);
   RTC_DCHECK_LE(in_shift, kMaxInShift);
-  std::fill(out.begin(), out.end(), 0.f);
+  std::fill(out.begin().data(), out.end(), 0.f);
 
   for (int k = 0; k < in_shift; ++k) {
     for (int i = 0, j = kMemorySize + k - in_shift; i < kFilterSize;
@@ -146,8 +150,11 @@ void FilterCore(ArrayView<const float, kFilterSize> filter,
   }
 
   // Update current state.
-  std::copy(in.begin() + ThreeBandFilterBank::kSplitBandSize - kMemorySize,
-            in.end(), state.begin());
+  std::copy(in.begin()
+                .subspan(base::checked_cast<size_t>(
+                    ThreeBandFilterBank::kSplitBandSize - kMemorySize))
+                .data(),
+            in.end(), state.begin().data());
 }
 
 }  // namespace
@@ -181,7 +188,7 @@ void ThreeBandFilterBank::Analysis(
   // Initialize the output to zero.
   for (int band = 0; band < ThreeBandFilterBank::kNumBands; ++band) {
     RTC_DCHECK_EQ(out[band].size(), kSplitBandSize);
-    std::fill(out[band].begin(), out[band].end(), 0);
+    std::fill(out[band].begin().data(), out[band].end(), 0);
   }
 
   for (int downsampling_index = 0; downsampling_index < kSubSampling;
@@ -215,7 +222,7 @@ void ThreeBandFilterBank::Analysis(
 
       // Band and modulate the output.
       for (int band = 0; band < ThreeBandFilterBank::kNumBands; ++band) {
-        float* out_band = out[band].data();
+        base::span<float> out_band = out[band];
         for (int n = 0; n < kSplitBandSize; ++n) {
           out_band[n] += dct_modulation[band] * out_subsampled[n];
         }
@@ -233,7 +240,7 @@ void ThreeBandFilterBank::Analysis(
 void ThreeBandFilterBank::Synthesis(
     ArrayView<const ArrayView<float>, ThreeBandFilterBank::kNumBands> in,
     ArrayView<float, kFullBandSize> out) {
-  std::fill(out.begin(), out.end(), 0);
+  std::fill(out.begin().data(), out.end(), 0);
   for (int upsampling_index = 0; upsampling_index < kSubSampling;
        ++upsampling_index) {
     for (int in_shift = 0; in_shift < kStride; ++in_shift) {
@@ -257,7 +264,7 @@ void ThreeBandFilterBank::Synthesis(
       std::fill(in_subsampled.begin(), in_subsampled.end(), 0.f);
       for (int band = 0; band < ThreeBandFilterBank::kNumBands; ++band) {
         RTC_DCHECK_EQ(in[band].size(), kSplitBandSize);
-        const float* in_band = in[band].data();
+        base::span<const float> in_band = in[band];
         for (int n = 0; n < kSplitBandSize; ++n) {
           in_subsampled[n] += dct_modulation[band] * in_band[n];
         }

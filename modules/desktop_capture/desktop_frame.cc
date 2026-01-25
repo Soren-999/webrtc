@@ -17,6 +17,9 @@
 #include <memory>
 #include <utility>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/shared_memory.h"
@@ -28,7 +31,7 @@ namespace webrtc {
 DesktopFrame::DesktopFrame(DesktopSize size,
                            int stride,
                            FourCC pixel_format,
-                           uint8_t* data,
+                           base::span<uint8_t> data,
                            SharedMemory* shared_memory)
     : data_(data),
       shared_memory_(shared_memory),
@@ -43,7 +46,7 @@ DesktopFrame::DesktopFrame(DesktopSize size,
 
 DesktopFrame::DesktopFrame(DesktopSize size,
                            int stride,
-                           uint8_t* data,
+                           base::span<uint8_t> data,
                            SharedMemory* shared_memory)
     : DesktopFrame(size, stride, FOURCC_ARGB, data, shared_memory) {}
 
@@ -54,7 +57,7 @@ void DesktopFrame::CopyPixelsFrom(const uint8_t* src_buffer,
                                   const DesktopRect& dest_rect) {
   RTC_CHECK(DesktopRect::MakeSize(size()).ContainsRect(dest_rect));
 
-  uint8_t* dest = GetFrameDataAtPos(dest_rect.top_left());
+  uint8_t* dest = GetFrameDataAtPos(dest_rect.top_left()).data();
   libyuv::CopyPlane(src_buffer, src_stride, dest, stride(),
                     DesktopFrame::kBytesPerPixel * dest_rect.width(),
                     dest_rect.height());
@@ -68,8 +71,8 @@ void DesktopFrame::CopyPixelsFrom(const DesktopFrame& src_frame,
                     DesktopRect::MakeOriginSize(src_pos, dest_rect.size())));
   RTC_CHECK_EQ(pixel_format(), src_frame.pixel_format());
 
-  CopyPixelsFrom(src_frame.GetFrameDataAtPos(src_pos), src_frame.stride(),
-                 dest_rect);
+  CopyPixelsFrom(src_frame.GetFrameDataAtPos(src_pos).data(),
+                 src_frame.stride(), dest_rect);
 }
 
 bool DesktopFrame::CopyIntersectingPixelsFrom(const DesktopFrame& src_frame,
@@ -133,8 +136,10 @@ float DesktopFrame::scale_factor() const {
   return scale;
 }
 
-uint8_t* DesktopFrame::GetFrameDataAtPos(const DesktopVector& pos) const {
-  return data() + stride() * pos.y() + DesktopFrame::kBytesPerPixel * pos.x();
+base::span<uint8_t> DesktopFrame::GetFrameDataAtPos(
+    const DesktopVector& pos) const {
+  return data().subspan(base::checked_cast<size_t>(
+      stride() * pos.y() + DesktopFrame::kBytesPerPixel * pos.x()));
 }
 
 void DesktopFrame::CopyFrameInfoFrom(const DesktopFrame& other) {
@@ -163,9 +168,9 @@ bool DesktopFrame::FrameDataIsBlack() const {
   if (size().is_empty())
     return false;
 
-  uint32_t* pixel = reinterpret_cast<uint32_t*>(data());
+  base::span<uint32_t> pixel = reinterpret_cast<uint32_t*>(*data());
   for (int i = 0; i < size().width() * size().height(); ++i) {
-    if (*pixel++)
+    if ((base::PostIncrementSpan(pixel))[0])
       return false;
   }
   return true;
@@ -173,7 +178,7 @@ bool DesktopFrame::FrameDataIsBlack() const {
 
 void DesktopFrame::SetFrameDataToBlack() {
   const uint8_t kBlackPixelValue = 0x00;
-  memset(data(), kBlackPixelValue, stride() * size().height());
+  memset(data().data(), kBlackPixelValue, stride() * size().height());
 }
 
 BasicDesktopFrame::BasicDesktopFrame(DesktopSize size)
@@ -197,8 +202,9 @@ DesktopFrame* BasicDesktopFrame::CopyOf(const DesktopFrame& frame) {
   // TODO(crbug.com/1330019): Temporary workaround for a known libyuv crash when
   // the height or width is 0. Remove this once this change has been merged.
   if (frame.size().width() && frame.size().height()) {
-    libyuv::CopyPlane(frame.data(), frame.stride(), result->data(),
-                      result->stride(), frame.size().width() * kBytesPerPixel,
+    libyuv::CopyPlane(frame.data().data(), frame.stride(),
+                      result->data().data(), result->stride(),
+                      frame.size().width() * kBytesPerPixel,
                       frame.size().height());
   }
   result->CopyFrameInfoFrom(frame);
@@ -239,7 +245,7 @@ SharedMemoryDesktopFrame::SharedMemoryDesktopFrame(DesktopSize size,
     : DesktopFrame(size,
                    stride,
                    pixel_format,
-                   reinterpret_cast<uint8_t*>(shared_memory->data()),
+                   base::as_writable_byte_span(*shared_memory),
                    shared_memory) {}
 
 SharedMemoryDesktopFrame::SharedMemoryDesktopFrame(

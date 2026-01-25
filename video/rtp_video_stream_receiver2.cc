@@ -715,7 +715,7 @@ bool RtpVideoStreamReceiver2::OnReceivedPayloadData(
       !UseH26xPacketBuffer(packet->codec())) {
     video_coding::H264SpsPpsTracker::FixedBitstream fixed =
         tracker_.CopyAndFixBitstream(
-            MakeArrayView(codec_payload.cdata(), codec_payload.size()),
+            MakeArrayView(codec_payload.cdata().data(), codec_payload.size()),
             &packet->video_header);
 
     switch (fixed.action) {

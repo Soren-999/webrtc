@@ -8,9 +8,12 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include "modules/audio_coding/codecs/isac/main/source/isac_vad.h"
 
 #include <math.h>
+
+#include "base/containers/span.h"
 
 void WebRtcIsac_InitPitchFilter(PitchFiltstr* pitchfiltdata) {
   int k;
@@ -107,7 +110,7 @@ void WebRtcIsac_InitPreFilterbank(PreFiltBankstr* prefiltdata) {
   return;
 }
 
-double WebRtcIsac_LevDurb(double* a, double* k, double* r, size_t order) {
+double WebRtcIsac_LevDurb(base::span<double>a, base::span<double>k, base::span<double>r, size_t order) {
   const double LEVINSON_EPS = 1.0e-10;
 
   double sum, alpha;
@@ -153,11 +156,11 @@ const float WebRtcIsac_kLowerApFactorsFloat[2] = {0.15440000000000f,
  * sections are used to filter the input in a cascade manner.
  * The input is overwritten!!
  */
-void WebRtcIsac_AllPassFilter2Float(float* InOut,
-                                    const float* APSectionFactors,
+void WebRtcIsac_AllPassFilter2Float(base::span<float>InOut,
+                                    base::span<const float>APSectionFactors,
                                     int lengthInOut,
                                     int NumberOfSections,
-                                    float* FilterState) {
+                                    base::span<float>FilterState) {
   int n, j;
   float temp;
   for (j = 0; j < NumberOfSections; j++) {
@@ -207,20 +210,20 @@ void WebRtcIsac_AllPassFilter2Float(float* InOut,
  lookahead sample buffers are updated for the next
  encoding iteration.
 */
-void WebRtcIsac_SplitAndFilterFloat(float* pin,
-                                    float* LP,
-                                    float* HP,
-                                    double* LP_la,
-                                    double* HP_la,
+void WebRtcIsac_SplitAndFilterFloat(base::span<float>pin,
+                                    base::span<float>LP,
+                                    base::span<float>HP,
+                                    base::span<double>LP_la,
+                                    base::span<double>HP_la,
                                     PreFiltBankstr* prefiltdata) {
   int k, n;
-  float CompositeAPFilterState[NUMBEROFCOMPOSITEAPSECTIONS];
-  float ForTransform_CompositeAPFilterState[NUMBEROFCOMPOSITEAPSECTIONS];
-  float ForTransform_CompositeAPFilterState2[NUMBEROFCOMPOSITEAPSECTIONS];
-  float tempinoutvec[FRAMESAMPLES + MAX_AR_MODEL_ORDER];
-  float tempin_ch1[FRAMESAMPLES + MAX_AR_MODEL_ORDER];
-  float tempin_ch2[FRAMESAMPLES + MAX_AR_MODEL_ORDER];
-  float in[FRAMESAMPLES];
+  std::array<float, NUMBEROFCOMPOSITEAPSECTIONS> CompositeAPFilterState;
+  std::array<float, NUMBEROFCOMPOSITEAPSECTIONS> ForTransform_CompositeAPFilterState;
+  std::array<float, NUMBEROFCOMPOSITEAPSECTIONS> ForTransform_CompositeAPFilterState2;
+  std::array<float, FRAMESAMPLES + MAX_AR_MODEL_ORDER> tempinoutvec;
+  std::array<float, FRAMESAMPLES + MAX_AR_MODEL_ORDER> tempin_ch1;
+  std::array<float, FRAMESAMPLES + MAX_AR_MODEL_ORDER> tempin_ch2;
+  std::array<float, FRAMESAMPLES> in;
   float ftmp;
 
   /* HPstcoeff_in = {a1, a2, b1 - b0 * a1, b2 - b0 * a2}; */
@@ -235,14 +238,14 @@ void WebRtcIsac_SplitAndFilterFloat(float* pin,
 
   // The matrix for transforming the backward composite state to upper channel
   // state.
-  static const float WebRtcIsac_kTransform1Float[8] = {
+  static const std::array<float, 8> WebRtcIsac_kTransform1Float = {
       -0.00158678506084f, 0.00127157815343f, -0.00104805672709f,
       0.00084837248079f,  0.00134467983258f, -0.00107756549387f,
       0.00088814793277f,  -0.00071893072525f};
 
   // The matrix for transforming the backward composite state to lower channel
   // state.
-  static const float WebRtcIsac_kTransform2Float[8] = {
+  static const std::array<float, 8> WebRtcIsac_kTransform2Float = {
       -0.00170686041697f, 0.00136780109829f, -0.00112736532350f,
       0.00091257055385f,  0.00103094281812f, -0.00082615076557f,
       0.00068092756088f,  -0.00055119165484f};

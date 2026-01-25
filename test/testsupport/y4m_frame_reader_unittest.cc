@@ -10,6 +10,7 @@
 
 #include <stdio.h>
 
+#include <array>
 #include <cstdio>
 #include <memory>
 #include <string>
@@ -20,6 +21,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/resolution.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 #include "test/testsupport/frame_reader.h"
@@ -33,8 +35,10 @@ using RepeatMode = YuvFrameReaderImpl::RepeatMode;
 constexpr Resolution kResolution({.width = 1, .height = 1});
 constexpr char kFileHeader[] = "YUV4MPEG2 W1 H1 F30:1 C420\n";
 constexpr char kFrameHeader[] = "FRAME\n";
-constexpr char kFrameContent[3][3] = {{0, 1, 2}, {1, 2, 3}, {2, 3, 4}};
-constexpr int kNumFrames = sizeof(kFrameContent) / sizeof(kFrameContent[0]);
+constexpr std::array<std::array<char, 3>, 3> kFrameContent = {
+    {{0, 1, 2}, {1, 2, 3}, {2, 3, 4}}};
+constexpr int kNumFrames = base::SpanificationSizeofForStdArray(kFrameContent) /
+                           sizeof(kFrameContent[0]);
 }  // namespace
 
 class Y4mFrameReaderTest : public ::testing::Test {
@@ -74,9 +78,9 @@ TEST_F(Y4mFrameReaderTest, PullFrame_frameResolution) {
 
 TEST_F(Y4mFrameReaderTest, PullFrame_frameContent) {
   scoped_refptr<I420BufferInterface> buffer = reader_->PullFrame();
-  EXPECT_EQ(kFrameContent[0][0], *buffer->DataY());
-  EXPECT_EQ(kFrameContent[0][1], *buffer->DataU());
-  EXPECT_EQ(kFrameContent[0][2], *buffer->DataV());
+  EXPECT_EQ(kFrameContent[0][0], buffer->DataY()[0]);
+  EXPECT_EQ(kFrameContent[0][1], buffer->DataU()[0]);
+  EXPECT_EQ(kFrameContent[0][2], buffer->DataV()[0]);
 }
 
 TEST_F(Y4mFrameReaderTest, ReadFrame_randomOrder) {
@@ -84,7 +88,7 @@ TEST_F(Y4mFrameReaderTest, ReadFrame_randomOrder) {
   std::vector<int> actual_frames;
   for (int frame_num : expected_frames) {
     scoped_refptr<I420BufferInterface> buffer = reader_->ReadFrame(frame_num);
-    actual_frames.push_back(*buffer->DataY());
+    actual_frames.push_back(buffer->DataY()[0]);
   }
   EXPECT_EQ(expected_frames, actual_frames);
 }
@@ -110,7 +114,7 @@ TEST_P(Y4mFrameReaderRepeatModeTest, PullFrame) {
   std::vector<int> read_frames;
   for (size_t i = 0; i < expected_frames.size(); ++i) {
     scoped_refptr<I420BufferInterface> buffer = reader_->PullFrame();
-    read_frames.push_back(*buffer->DataY());
+    read_frames.push_back(buffer->DataY()[0]);
   }
   EXPECT_EQ(expected_frames, read_frames);
 }

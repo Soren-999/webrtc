@@ -14,6 +14,7 @@
 
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "system_wrappers/include/clock.h"
@@ -165,7 +166,7 @@ TEST_F(PacketSequencerTest, UpdatesPaddingBasedOnLastRedPacket) {
   media_packet.SetPayloadType(kMediaPayloadType);
   // Simulate a packet with RED encapsulation;
   media_packet.set_is_red(true);
-  uint8_t* payload_buffer = media_packet.SetPayloadSize(1);
+  base::span<uint8_t> payload_buffer = media_packet.SetPayloadSize(1);
   payload_buffer[0] = kMediaPayloadType + 1;
 
   media_packet.SetMarker(true);

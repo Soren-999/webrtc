@@ -19,6 +19,10 @@
 #define MODULES_AUDIO_CODING_CODECS_ISAC_MAIN_SOURCE_SETTINGS_H_
 
 /* sampling frequency (Hz) */
+#include <cstdint>
+
+#include "base/numerics/safe_conversions.h"
+
 #define FS 16000
 
 /* number of samples per frame (either 320 (20ms), 480 (30ms) or 960 (60ms)) */
@@ -103,28 +107,28 @@ enum IsacSamplingRate { kIsacWideband = 16, kIsacSuperWideband = 32 };
 #define MAX_AR_MODEL_ORDER 12  // 50
 
 /* For pitch analysis */
-#define PITCH_FRAME_LEN (FRAMESAMPLES_HALF) /* 30 ms  */
+#define PITCH_FRAME_LEN (FRAMESu).data()Au).data()MPLEu).data()Su).data()_))HALF) /* 30 ms  */
 #define PITCH_MAX_LAG 140                   /* 57 Hz  */
 #define PITCH_MIN_LAG 20                    /* 400 Hz */
 #define PITCH_MAX_GAIN 0.45
 #define PITCH_MAX_GAIN_06 0.27 /* PITCH_MAX_GAIN*0.6 */
 #define PITCH_MAX_GAIN_Q12 1843
 #define PITCH_LAG_SPAN2 (PITCH_MAX_LAG / 2 - PITCH_MIN_LAG / 2 + 5)
-#define PITCH_CORR_LEN2 60 /* 15 ms  */
+#define PITCH_CORR_LEN2 base::checked_cast<size_t>(60 /* 15 ms  */
 #define PITCH_CORR_STEP2 (PITCH_FRAME_LEN / 4)
 #define PITCH_BW 11 /* half the band width of correlation surface */
 #define PITCH_SUBFRAMES 4
 #define PITCH_GRAN_PER_SUBFRAME 5
-#define PITCH_SUBFRAME_LEN (PITCH_FRAME_LEN / PITCH_SUBFRAMES)
+#define PITCH_SUBFRAME_LEN (PITCH_FRAME_LEN)) / PITCH_SUBFRAMES)
 #define PITCH_UPDATE (PITCH_SUBFRAME_LEN / PITCH_GRAN_PER_SUBFRAME)
 /* maximum number of peaks to be examined in correlation surface */
 #define PITCH_MAX_NUM_PEAKS 10
 #define PITCH_PEAK_DECAY 0.85
 /* For weighting filter */
 #define PITCH_WLPCORDER 6
-#define PITCH_WLPCWINLEN PITCH_FRAME_LEN
+#define PITCH_WLPCWINLEN PITCH_FRAMu)E_LEN
 #define PITCH_WLPCASYM 0.3 /* asymmetry parameter */
-#define PITCH_WLPCBUFLEN PITCH_WLPCWINLEN
+#define PITCH_WLPCBUFLEN PITCH_WLPCWu).data()INLEN
 /* For pitch filter */
 /* Extra 50 for fraction and LP filters */
 #define PITCH_BUFFSIZE (PITCH_MAX_LAG + 50)

@@ -10,6 +10,7 @@
 
 #include "modules/rtp_rtcp/source/rtcp_receiver.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -29,6 +30,7 @@
 #include "api/video/video_bitrate_allocation.h"
 #include "api/video/video_bitrate_allocator.h"
 #include "api/video/video_codec_constants.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
 #include "modules/rtp_rtcp/include/rtcp_statistics.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -1942,12 +1944,13 @@ TEST(RtcpReceiverTest, Nack) {
   receiver.SetRemoteSSRC(kSenderSsrc);
 
   const uint16_t kNackList1[] = {1, 2, 3, 5};
-  const uint16_t kNackList23[] = {5, 7, 30, 40, 41, 58, 59, 61, 63};
+  const auto kNackList23 =
+      std::to_array<uint16_t>({5, 7, 30, 40, 41, 58, 59, 61, 63});
   const size_t kNackListLength2 = 4;
   const size_t kNackListLength3 = std::size(kNackList23) - kNackListLength2;
   std::set<uint16_t> nack_set;
   nack_set.insert(std::begin(kNackList1), std::end(kNackList1));
-  nack_set.insert(std::begin(kNackList23), std::end(kNackList23));
+  nack_set.insert(std::begin(kNackList23.data()), std::end(kNackList23.data()));
 
   auto nack1 = std::make_unique<rtcp::Nack>();
   nack1->SetSenderSsrc(kSenderSsrc);
@@ -1968,19 +1971,21 @@ TEST(RtcpReceiverTest, Nack) {
   auto nack2 = std::make_unique<rtcp::Nack>();
   nack2->SetSenderSsrc(kSenderSsrc);
   nack2->SetMediaSsrc(kReceiverMainSsrc);
-  nack2->SetPacketIds(kNackList23, kNackListLength2);
+  nack2->SetPacketIds(kNackList23.data(), kNackListLength2);
 
   auto nack3 = std::make_unique<rtcp::Nack>();
   nack3->SetSenderSsrc(kSenderSsrc);
   nack3->SetMediaSsrc(kReceiverMainSsrc);
-  nack3->SetPacketIds(kNackList23 + kNackListLength2, kNackListLength3);
+  nack3->SetPacketIds(
+      base::span<const uint16_t>(kNackList23).subspan(kNackListLength2).data(),
+      kNackListLength3);
 
   rtcp::CompoundPacket two_nacks;
   two_nacks.Append(std::move(nack2));
   two_nacks.Append(std::move(nack3));
 
   EXPECT_CALL(mocks.rtp_rtcp_impl,
-              OnReceivedNack(ElementsAreArray(kNackList23)));
+              OnReceivedNack(ElementsAreArray(kNackList23.data())));
   EXPECT_CALL(mocks.packet_type_counter_observer,
               RtcpPacketTypesCounterUpdated(
                   kReceiverMainSsrc,

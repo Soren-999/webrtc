@@ -429,7 +429,8 @@ void RenderDelayBufferImpl::InsertBlock(const Block& block,
 }
 
 bool RenderDelayBufferImpl::DetectActiveRender(ArrayView<const float> x) const {
-  const float x_energy = std::inner_product(x.begin(), x.end(), x.begin(), 0.f);
+  const float x_energy =
+      std::inner_product(x.begin().data(), x.end(), x.begin().data(), 0.f);
   return x_energy > (config_.render_levels.active_render_limit *
                      config_.render_levels.active_render_limit) *
                         kFftLengthBy2;

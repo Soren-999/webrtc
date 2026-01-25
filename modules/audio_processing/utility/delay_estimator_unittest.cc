@@ -10,10 +10,13 @@
 
 #include "modules/audio_processing/utility/delay_estimator.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/utility/delay_estimator_internal.h"
 #include "modules/audio_processing/utility/delay_estimator_wrapper.h"
 #include "test/gtest.h"
@@ -33,8 +36,9 @@ constexpr int kSequenceLength = 400;
 constexpr int kDifferentHistorySize = 3;
 constexpr int kDifferentLookahead = 1;
 
-constexpr int kEnable[] = {0, 1};
-constexpr size_t kSizeEnable = sizeof(kEnable) / sizeof(*kEnable);
+constexpr auto kEnable = std::to_array<int>({0, 1});
+constexpr size_t kSizeEnable =
+    base::SpanificationSizeofForStdArray(kEnable) / sizeof(kEnable[0]);
 
 class DelayEstimatorTest : public ::testing::Test {
  protected:
@@ -67,7 +71,7 @@ class DelayEstimatorTest : public ::testing::Test {
   float near_f_[kSpectrumSize];
   uint16_t far_u16_[kSpectrumSize];
   uint16_t near_u16_[kSpectrumSize];
-  uint32_t binary_spectrum_[kSequenceLength + kHistorySize];
+  std::array<uint32_t, kSequenceLength + kHistorySize> binary_spectrum_;
 };
 
 DelayEstimatorTest::DelayEstimatorTest()
@@ -79,10 +83,10 @@ DelayEstimatorTest::DelayEstimatorTest()
       binary_farend_(nullptr),
       spectrum_size_(kSpectrumSize) {
   // Dummy input data are set with more or less arbitrary non-zero values.
-  memset(far_f_, 1, sizeof(far_f_));
-  memset(near_f_, 2, sizeof(near_f_));
-  memset(far_u16_, 1, sizeof(far_u16_));
-  memset(near_u16_, 2, sizeof(near_u16_));
+  memset(far_f_.data(), 1, base::SpanificationSizeofForStdArray(far_f_));
+  memset(near_f_.data(), 2, base::SpanificationSizeofForStdArray(near_f_));
+  memset(far_u16_.data(), 1, base::SpanificationSizeofForStdArray(far_u16_));
+  memset(near_u16_.data(), 2, base::SpanificationSizeofForStdArray(near_u16_));
   // Construct a sequence of binary spectra used to verify delay estimate. The
   // `kSequenceLength` has to be long enough for the delay estimation to leave
   // the initialized state.
@@ -256,8 +260,7 @@ TEST_F(DelayEstimatorTest, CorrectErrorReturnsOfWrapper) {
   // 3) Incorrect spectrum size.
   EXPECT_EQ(-1, WebRtc_AddFarSpectrumFloat(nullptr, far_f_, spectrum_size_));
   // Use `farend_handle_` which is properly created at SetUp().
-  EXPECT_EQ(
-      -1, WebRtc_AddFarSpectrumFloat(farend_handle_, nullptr, spectrum_size_));
+  EXPECT_EQ(-1, WebRtc_AddFarSpectrumFloat(farend_handle_, {}, spectrum_size_));
   EXPECT_EQ(-1, WebRtc_AddFarSpectrumFloat(farend_handle_, far_f_,
                                            spectrum_size_ + 1));
 
@@ -267,8 +270,8 @@ TEST_F(DelayEstimatorTest, CorrectErrorReturnsOfWrapper) {
   // 3) Incorrect spectrum size.
   // 4) Too high precision in far-end spectrum (Q-domain > 15).
   EXPECT_EQ(-1, WebRtc_AddFarSpectrumFix(nullptr, far_u16_, spectrum_size_, 0));
-  EXPECT_EQ(
-      -1, WebRtc_AddFarSpectrumFix(farend_handle_, nullptr, spectrum_size_, 0));
+  EXPECT_EQ(-1,
+            WebRtc_AddFarSpectrumFix(farend_handle_, {}, spectrum_size_, 0));
   EXPECT_EQ(-1, WebRtc_AddFarSpectrumFix(farend_handle_, far_u16_,
                                          spectrum_size_ + 1, 0));
   EXPECT_EQ(-1, WebRtc_AddFarSpectrumFix(farend_handle_, far_u16_,
@@ -324,8 +327,7 @@ TEST_F(DelayEstimatorTest, CorrectErrorReturnsOfWrapper) {
   EXPECT_EQ(
       -1, WebRtc_DelayEstimatorProcessFloat(nullptr, near_f_, spectrum_size_));
   // Use `handle_` which is properly created at SetUp().
-  EXPECT_EQ(
-      -1, WebRtc_DelayEstimatorProcessFloat(handle_, nullptr, spectrum_size_));
+  EXPECT_EQ(-1, WebRtc_DelayEstimatorProcessFloat(handle_, {}, spectrum_size_));
   EXPECT_EQ(-1, WebRtc_DelayEstimatorProcessFloat(handle_, near_f_,
                                                   spectrum_size_ + 1));
   // `tmp_handle` is already in a non-matching state.
@@ -341,8 +343,8 @@ TEST_F(DelayEstimatorTest, CorrectErrorReturnsOfWrapper) {
   //    far-end reference.
   EXPECT_EQ(-1, WebRtc_DelayEstimatorProcessFix(nullptr, near_u16_,
                                                 spectrum_size_, 0));
-  EXPECT_EQ(
-      -1, WebRtc_DelayEstimatorProcessFix(handle_, nullptr, spectrum_size_, 0));
+  EXPECT_EQ(-1,
+            WebRtc_DelayEstimatorProcessFix(handle_, {}, spectrum_size_, 0));
   EXPECT_EQ(-1, WebRtc_DelayEstimatorProcessFix(handle_, near_u16_,
                                                 spectrum_size_ + 1, 0));
   EXPECT_EQ(-1, WebRtc_DelayEstimatorProcessFix(handle_, near_u16_,

@@ -21,6 +21,7 @@
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/audio_codecs/audio_format.h"
 #include "api/audio_codecs/opus/audio_decoder_multi_channel_opus_config.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "rtc_base/buffer.h"
 
@@ -55,12 +56,12 @@ class AudioDecoderMultiChannelOpusImpl final : public AudioDecoder {
   int DecodeInternal(const uint8_t* encoded,
                      size_t encoded_len,
                      int sample_rate_hz,
-                     int16_t* decoded,
+                     base::span<int16_t> decoded,
                      SpeechType* speech_type) override;
   int DecodeRedundantInternal(const uint8_t* encoded,
                               size_t encoded_len,
                               int sample_rate_hz,
-                              int16_t* decoded,
+                              base::span<int16_t> decoded,
                               SpeechType* speech_type) override;
 
  private:

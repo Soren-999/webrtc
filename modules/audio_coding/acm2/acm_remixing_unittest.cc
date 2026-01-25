@@ -16,6 +16,7 @@
 
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -46,7 +47,7 @@ TEST(AcmRemixing, DownMixMutedFrame) {
   in.num_channels_ = 2;
   in.samples_per_channel_ = 480;
 
-  int16_t* const in_data = in.mutable_data();
+  const base::span<int16_t> in_data = in.mutable_data();
   for (size_t k = 0; k < in.samples_per_channel_; ++k) {
     in_data[2 * k] = 2;
     in_data[2 * k + 1] = 0;
@@ -65,7 +66,7 @@ TEST(AcmRemixing, RemixMutedStereoFrameTo6Channels) {
   in.num_channels_ = 2;
   in.samples_per_channel_ = 480;
 
-  int16_t* const in_data = in.mutable_data();
+  const base::span<int16_t> in_data = in.mutable_data();
   for (size_t k = 0; k < in.samples_per_channel_; ++k) {
     in_data[2 * k] = 1;
     in_data[2 * k + 1] = 2;
@@ -84,7 +85,7 @@ TEST(AcmRemixing, RemixStereoFrameTo6Channels) {
   in.num_channels_ = 2;
   in.samples_per_channel_ = 480;
 
-  int16_t* const in_data = in.mutable_data();
+  const base::span<int16_t> in_data = in.mutable_data();
   for (size_t k = 0; k < in.samples_per_channel_; ++k) {
     in_data[2 * k] = 1;
     in_data[2 * k + 1] = 2;
@@ -108,7 +109,7 @@ TEST(AcmRemixing, RemixMonoFrameTo6Channels) {
   in.num_channels_ = 1;
   in.samples_per_channel_ = 480;
 
-  int16_t* const in_data = in.mutable_data();
+  const base::span<int16_t> in_data = in.mutable_data();
   for (size_t k = 0; k < in.samples_per_channel_; ++k) {
     in_data[k] = 1;
   }
@@ -131,7 +132,7 @@ TEST(AcmRemixing, RemixStereoFrameToMono) {
   in.num_channels_ = 2;
   in.samples_per_channel_ = 480;
 
-  int16_t* const in_data = in.mutable_data();
+  const base::span<int16_t> in_data = in.mutable_data();
   for (size_t k = 0; k < in.samples_per_channel_; ++k) {
     in_data[2 * k] = 2;
     in_data[2 * k + 1] = 0;
@@ -149,7 +150,7 @@ TEST(AcmRemixing, RemixMonoFrameToStereo) {
   in.num_channels_ = 1;
   in.samples_per_channel_ = 480;
 
-  int16_t* const in_data = in.mutable_data();
+  const base::span<int16_t> in_data = in.mutable_data();
   for (size_t k = 0; k < in.samples_per_channel_; ++k) {
     in_data[k] = 1;
   }
@@ -166,7 +167,7 @@ TEST(AcmRemixing, Remix3ChannelFrameToStereo) {
   in.num_channels_ = 3;
   in.samples_per_channel_ = 480;
 
-  int16_t* const in_data = in.mutable_data();
+  const base::span<int16_t> in_data = in.mutable_data();
   for (size_t k = 0; k < in.samples_per_channel_; ++k) {
     for (size_t j = 0; j < 3; ++j) {
       in_data[3 * k + j] = j;

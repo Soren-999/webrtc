@@ -37,6 +37,7 @@
 #include "api/rtp_packet_infos.h"
 #include "api/scoped_refptr.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/cng/webrtc_cng.h"
 #include "modules/audio_coding/neteq/accelerate.h"
 #include "modules/audio_coding/neteq/background_noise.h"
@@ -1516,7 +1517,7 @@ int NetEqImpl::DoExpand(bool play_dtmf) {
   return 0;
 }
 
-int NetEqImpl::DoAccelerate(int16_t* decoded_buffer,
+int NetEqImpl::DoAccelerate(base::span<int16_t> decoded_buffer,
                             size_t decoded_length,
                             AudioDecoder::SpeechType speech_type,
                             bool play_dtmf,
@@ -1530,8 +1531,9 @@ int NetEqImpl::DoAccelerate(int16_t* decoded_buffer,
     // Must move data from the `sync_buffer_` in order to get 30 ms.
     borrowed_samples_per_channel =
         static_cast<int>(required_samples - decoded_length_per_channel);
-    memmove(&decoded_buffer[borrowed_samples_per_channel * num_channels],
-            decoded_buffer, sizeof(int16_t) * decoded_length);
+    memmove(decoded_buffer.subspan(borrowed_samples_per_channel * num_channels)
+                .data(),
+            decoded_buffer.data(), sizeof(int16_t) * decoded_length);
     sync_buffer_->ReadInterleavedFromEnd(borrowed_samples_per_channel,
                                          decoded_buffer);
     decoded_length = required_samples * num_channels;
@@ -1589,7 +1591,7 @@ int NetEqImpl::DoAccelerate(int16_t* decoded_buffer,
   return 0;
 }
 
-int NetEqImpl::DoPreemptiveExpand(int16_t* decoded_buffer,
+int NetEqImpl::DoPreemptiveExpand(base::span<int16_t> decoded_buffer,
                                   size_t decoded_length,
                                   AudioDecoder::SpeechType speech_type,
                                   bool play_dtmf) {
@@ -1608,8 +1610,9 @@ int NetEqImpl::DoPreemptiveExpand(int16_t* decoded_buffer,
         (borrowed_samples_per_channel > sync_buffer_->FutureLength())
             ? (borrowed_samples_per_channel - sync_buffer_->FutureLength())
             : 0;
-    memmove(&decoded_buffer[borrowed_samples_per_channel * num_channels],
-            decoded_buffer, sizeof(int16_t) * decoded_length);
+    memmove(decoded_buffer.subspan(borrowed_samples_per_channel * num_channels)
+                .data(),
+            decoded_buffer.data(), sizeof(int16_t) * decoded_length);
     sync_buffer_->ReadInterleavedFromEnd(borrowed_samples_per_channel,
                                          decoded_buffer);
     decoded_length = required_samples * num_channels;
@@ -1779,7 +1782,7 @@ int NetEqImpl::DoDtmf(const DtmfEvent& dtmf_event, bool* play_dtmf) {
 
 int NetEqImpl::DtmfOverdub(const DtmfEvent& dtmf_event,
                            size_t num_channels,
-                           int16_t* output) const {
+                           base::span<int16_t> output) const {
   size_t out_index = 0;
   size_t overdub_length = output_size_samples_;  // Default value.
 

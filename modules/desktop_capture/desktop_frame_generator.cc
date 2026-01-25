@@ -14,6 +14,8 @@
 #include <cstring>
 #include <memory>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/desktop_region.h"
@@ -73,13 +75,13 @@ void PaintRect(DesktopFrame* frame, DesktopRect rect, RgbaColor rgba_color) {
   // TODO(bugs.webrtc.org/436974448): Support other pixel formats.
   RTC_CHECK_EQ(FOURCC_ARGB, frame->pixel_format());
   uint32_t color = rgba_color.ToUInt32();
-  uint8_t* row = frame->GetFrameDataAtPos(rect.top_left());
+  base::span<uint8_t> row = frame->GetFrameDataAtPos(rect.top_left());
   for (int i = 0; i < rect.height(); i++) {
-    uint32_t* column = reinterpret_cast<uint32_t*>(row);
+    base::span<uint32_t> column = reinterpret_cast<uint32_t*>(row);
     for (int j = 0; j < rect.width(); j++) {
       column[j] = color;
     }
-    row += frame->stride();
+    row = row.subspan(base::checked_cast<size_t>(frame->stride()));
   }
 }
 
@@ -181,7 +183,7 @@ DesktopRegion* BlackWhiteDesktopFramePainter::updated_region() {
 bool BlackWhiteDesktopFramePainter::Paint(DesktopFrame* frame,
                                           DesktopRegion* updated_region) {
   RTC_DCHECK(updated_region->is_empty());
-  memset(frame->data(), 0, frame->stride() * frame->size().height());
+  memset(frame->data().data(), 0, frame->stride() * frame->size().height());
   PaintRegion(frame, &updated_region_, RgbaColor(0xFFFFFFFF));
   updated_region_.Swap(updated_region);
   return true;

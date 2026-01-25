@@ -65,7 +65,7 @@ std::optional<DataChunk> DataChunk::Parse(
       ImmediateAckFlag((flags & (1 << kFlagsBitImmediateAck)) != 0);
 
   return DataChunk(tsn, stream_identifier, ssn, ppid,
-                   std::vector<uint8_t>(reader->variable_data().begin(),
+                   std::vector<uint8_t>(reader->variable_data().begin().data(),
                                         reader->variable_data().end()),
                    options);
 }

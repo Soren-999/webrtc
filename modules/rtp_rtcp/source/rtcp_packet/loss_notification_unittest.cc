@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "test/gmock.h"
@@ -65,7 +66,7 @@ TEST(RtcpPacketLossNotificationTest, CreateProducesExpectedWireFormat) {
 
   Buffer packet = loss_notification.Build();
 
-  EXPECT_THAT(make_tuple(packet.data(), packet.size()),
+  EXPECT_THAT(make_tuple(packet.data().data(), packet.size()),
               ElementsAreArray(kPacket));
 }
 
@@ -74,7 +75,7 @@ TEST(RtcpPacketLossNotificationTest,
   uint8_t packet[] = {0x8f, 206,  0x00, 0x04, 0x12, 0x34, 0x56, 0x78,  //
                       0xab, 0xcd, 0xef, 0x01, 'L',  'N',  'T',  'F',   //
                       0x3c, 0x7b, 0x65, 0x43};
-  size_t packet_length_bytes = sizeof(packet);
+  size_t packet_length_bytes = base::SpanificationSizeofForStdArray(packet);
 
   LossNotification loss_notification;
 

@@ -109,7 +109,7 @@ void ConvertRtpPacket(
   reconstructed_packet.SetSsrc(incoming.rtp.header.ssrc);
   if (incoming.rtp.header.numCSRCs > 0) {
     reconstructed_packet.SetCsrcs(webrtc::ArrayView<const uint32_t>(
-        incoming.rtp.header.arrOfCSRCs, incoming.rtp.header.numCSRCs));
+        incoming.rtp.header.arrOfCSRCs.data(), incoming.rtp.header.numCSRCs));
   }
 
   // Set extensions.
@@ -138,7 +138,7 @@ void ConvertRtpPacket(
   RTC_DCHECK_EQ(reconstructed_packet.size(), incoming.rtp.header_length);
   RTC_DCHECK_EQ(reconstructed_packet.headers_size(),
                 incoming.rtp.header_length);
-  memcpy(packet->data, reconstructed_packet.data(),
+  memcpy(packet->data.data(), reconstructed_packet.data().data(),
          reconstructed_packet.headers_size());
   packet->length = reconstructed_packet.headers_size();
   packet->original_length = incoming.rtp.total_length;
@@ -207,7 +207,7 @@ int main(int argc, char* argv[]) {
   auto handle_rtcp = [&rtp_writer, &rtcp_counter](
                          const webrtc::LoggedRtcpPacketIncoming& incoming) {
     webrtc::test::RtpPacket packet;
-    memcpy(packet.data, incoming.rtcp.raw_data.data(),
+    memcpy(packet.data.data(), incoming.rtcp.raw_data.data(),
            incoming.rtcp.raw_data.size());
     packet.length = incoming.rtcp.raw_data.size();
     // For RTCP packets the original_length should be set to 0 in the

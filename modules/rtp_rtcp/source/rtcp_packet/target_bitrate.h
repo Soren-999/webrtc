@@ -16,6 +16,8 @@
 
 #include <vector>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 namespace rtcp {
 
@@ -48,11 +50,11 @@ class TargetBitrate {
 
   const std::vector<BitrateItem>& GetTargetBitrates() const;
 
-  void Parse(const uint8_t* block, uint16_t block_length);
+  void Parse(base::span<const uint8_t> block, uint16_t block_length);
 
   size_t BlockLength() const;
 
-  void Create(uint8_t* buffer) const;
+  void Create(base::span<uint8_t> buffer) const;
 
  private:
   std::vector<BitrateItem> bitrates_;

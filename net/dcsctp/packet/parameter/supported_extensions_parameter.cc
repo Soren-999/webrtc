@@ -44,7 +44,7 @@ std::optional<SupportedExtensionsParameter> SupportedExtensionsParameter::Parse(
     return std::nullopt;
   }
 
-  std::vector<uint8_t> chunk_types(reader->variable_data().begin(),
+  std::vector<uint8_t> chunk_types(reader->variable_data().begin().data(),
                                    reader->variable_data().end());
   return SupportedExtensionsParameter(std::move(chunk_types));
 }

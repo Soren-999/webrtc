@@ -18,6 +18,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/logging.h"
 
@@ -395,20 +396,20 @@ int Resampler::ComputeResamplerMode(int in_freq_hz,
 }
 
 // Synchronous resampling, all output samples are written to samplesOut
-int Resampler::Push(const int16_t* samplesIn,
+int Resampler::Push(base::span<const int16_t> samplesIn,
                     size_t lengthIn,
-                    int16_t* samplesOut,
+                    base::span<int16_t> samplesOut,
                     size_t maxLen,
                     size_t& outLen) {
   if (num_channels_ == 2) {
     // Split up the signal and call the helper object for each channel
-    int16_t* left =
+    base::span<int16_t> left =
         static_cast<int16_t*>(malloc(lengthIn * sizeof(int16_t) / 2));
-    int16_t* right =
+    base::span<int16_t> right =
         static_cast<int16_t*>(malloc(lengthIn * sizeof(int16_t) / 2));
-    int16_t* out_left =
+    base::span<int16_t> out_left =
         static_cast<int16_t*>(malloc(maxLen / 2 * sizeof(int16_t)));
-    int16_t* out_right =
+    base::span<int16_t> out_right =
         static_cast<int16_t*>(malloc(maxLen / 2 * sizeof(int16_t)));
     int res = 0;
     for (size_t i = 0; i < lengthIn; i += 2) {
@@ -427,10 +428,10 @@ int Resampler::Push(const int16_t* samplesIn,
     res |= helper_right_->Push(right, lengthIn, out_right, maxLen / 2,
                                actualOutLen_right);
     if (res || (actualOutLen_left != actualOutLen_right)) {
-      free(left);
-      free(right);
-      free(out_left);
-      free(out_right);
+      free(left.data());
+      free(right.data());
+      free(out_left.data());
+      free(out_right.data());
       return -1;
     }
 
@@ -441,30 +442,30 @@ int Resampler::Push(const int16_t* samplesIn,
     }
     outLen = 2 * actualOutLen_left;
 
-    free(left);
-    free(right);
-    free(out_left);
-    free(out_right);
+    free(left.data());
+    free(right.data());
+    free(out_left.data());
+    free(out_right.data());
 
     return 0;
   }
 
   // Containers for temp samples
-  int16_t* tmp;
+  base::span<int16_t> tmp;
   int16_t* tmp_2;
   // tmp data for resampling routines
   int32_t* tmp_mem;
 
   switch (my_mode_) {
     case kResamplerMode1To1:
-      memcpy(samplesOut, samplesIn, lengthIn * sizeof(int16_t));
+      memcpy(samplesOut.data(), samplesIn.data(), lengthIn * sizeof(int16_t));
       outLen = lengthIn;
       break;
     case kResamplerMode1To2:
       if (maxLen < (lengthIn * 2)) {
         return -1;
       }
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, samplesOut,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, samplesOut.data(),
                             static_cast<int32_t*>(state1_));
       outLen = lengthIn * 2;
       return 0;
@@ -482,7 +483,7 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 160) {
         WebRtcSpl_Resample16khzTo48khz(
-            samplesIn + i, samplesOut + i * 3,
+            samplesIn.subspan(i).data(), samplesOut.subspan(i * 3).data(),
             static_cast<WebRtcSpl_State16khzTo48khz*>(state1_), tmp_mem);
       }
       outLen = lengthIn * 3;
@@ -495,13 +496,13 @@ int Resampler::Push(const int16_t* samplesIn,
 
       tmp = static_cast<int16_t*>(malloc(sizeof(int16_t) * 2 * lengthIn));
       // 1:2
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, tmp,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, tmp.data(),
                             static_cast<int32_t*>(state1_));
       // 2:4
-      WebRtcSpl_UpsampleBy2(tmp, lengthIn * 2, samplesOut,
+      WebRtcSpl_UpsampleBy2(tmp.data(), lengthIn * 2, samplesOut.data(),
                             static_cast<int32_t*>(state2_));
       outLen = lengthIn * 4;
-      free(tmp);
+      free(tmp.data());
       return 0;
     case kResamplerMode1To6:
       // We can only handle blocks of 80 samples
@@ -518,18 +519,18 @@ int Resampler::Push(const int16_t* samplesIn,
       tmp_mem = static_cast<int32_t*>(malloc(336 * sizeof(int32_t)));
       tmp = static_cast<int16_t*>(malloc(sizeof(int16_t) * 2 * lengthIn));
 
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, tmp,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, tmp.data(),
                             static_cast<int32_t*>(state1_));
       outLen = lengthIn * 2;
 
       for (size_t i = 0; i < outLen; i += 160) {
         WebRtcSpl_Resample16khzTo48khz(
-            tmp + i, samplesOut + i * 3,
+            tmp.subspan(i).data(), samplesOut.subspan(i * 3).data(),
             static_cast<WebRtcSpl_State16khzTo48khz*>(state2_), tmp_mem);
       }
       outLen = outLen * 3;
       free(tmp_mem);
-      free(tmp);
+      free(tmp.data());
 
       return 0;
     case kResamplerMode1To12:
@@ -545,11 +546,11 @@ int Resampler::Push(const int16_t* samplesIn,
       tmp_mem = static_cast<int32_t*>(malloc(336 * sizeof(int32_t)));
       tmp = static_cast<int16_t*>(malloc(sizeof(int16_t) * 4 * lengthIn));
       // 1:2
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, samplesOut,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, samplesOut.data(),
                             static_cast<int32_t*>(state1_));
       outLen = lengthIn * 2;
       // 2:4
-      WebRtcSpl_UpsampleBy2(samplesOut, outLen, tmp,
+      WebRtcSpl_UpsampleBy2(samplesOut.data(), outLen, tmp.data(),
                             static_cast<int32_t*>(state2_));
       outLen = outLen * 2;
       // 4:12
@@ -560,12 +561,12 @@ int Resampler::Push(const int16_t* samplesIn,
         // function name, and with a resampling factor of three becomes
         // 96 kHz.
         WebRtcSpl_Resample16khzTo48khz(
-            tmp + i, samplesOut + i * 3,
+            tmp.subspan(i).data(), samplesOut.subspan(i * 3).data(),
             static_cast<WebRtcSpl_State16khzTo48khz*>(state3_), tmp_mem);
       }
       outLen = outLen * 3;
       free(tmp_mem);
-      free(tmp);
+      free(tmp.data());
 
       return 0;
     case kResamplerMode2To3:
@@ -582,15 +583,15 @@ int Resampler::Push(const int16_t* samplesIn,
       tmp_mem = static_cast<int32_t*>(malloc(336 * sizeof(int32_t)));
       for (size_t i = 0; i < lengthIn; i += 160) {
         WebRtcSpl_Resample16khzTo48khz(
-            samplesIn + i, tmp + i * 3,
+            samplesIn.subspan(i).data(), tmp.subspan(i * 3).data(),
             static_cast<WebRtcSpl_State16khzTo48khz*>(state1_), tmp_mem);
       }
       lengthIn = lengthIn * 3;
       // 6:3
-      WebRtcSpl_DownsampleBy2(tmp, lengthIn, samplesOut,
+      WebRtcSpl_DownsampleBy2(tmp.data(), lengthIn, samplesOut.data(),
                               static_cast<int32_t*>(state2_));
       outLen = lengthIn / 2;
-      free(tmp);
+      free(tmp.data());
       free(tmp_mem);
       return 0;
     case kResamplerMode2To11:
@@ -605,7 +606,7 @@ int Resampler::Push(const int16_t* samplesIn,
       }
       tmp = static_cast<int16_t*>(malloc(sizeof(int16_t) * 2 * lengthIn));
       // 1:2
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, tmp,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, tmp.data(),
                             static_cast<int32_t*>(state1_));
       lengthIn *= 2;
 
@@ -613,12 +614,12 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 80) {
         WebRtcSpl_Resample8khzTo22khz(
-            tmp + i, samplesOut + (i * 11) / 4,
+            tmp.subspan(i).data(), samplesOut.subspan((i * 11) / 4).data(),
             static_cast<WebRtcSpl_State8khzTo22khz*>(state2_), tmp_mem);
       }
       outLen = (lengthIn * 11) / 4;
       free(tmp_mem);
-      free(tmp);
+      free(tmp.data());
       return 0;
     case kResamplerMode4To11:
 
@@ -634,7 +635,8 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 80) {
         WebRtcSpl_Resample8khzTo22khz(
-            samplesIn + i, samplesOut + (i * 11) / 4,
+            samplesIn.subspan(i).data(),
+            samplesOut.subspan((i * 11) / 4).data(),
             static_cast<WebRtcSpl_State8khzTo22khz*>(state1_), tmp_mem);
       }
       outLen = (lengthIn * 11) / 4;
@@ -653,7 +655,8 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 160) {
         WebRtcSpl_Resample16khzTo22khz(
-            samplesIn + i, samplesOut + (i * 11) / 8,
+            samplesIn.subspan(i).data(),
+            samplesOut.subspan((i * 11) / 8).data(),
             static_cast<WebRtcSpl_State16khzTo22khz*>(state1_), tmp_mem);
       }
       outLen = (lengthIn * 11) / 8;
@@ -672,19 +675,19 @@ int Resampler::Push(const int16_t* samplesIn,
       tmp_mem = static_cast<int32_t*>(malloc(104 * sizeof(int32_t)));
       tmp = static_cast<int16_t*>(malloc((sizeof(int16_t) * lengthIn * 2)));
 
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, tmp,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, tmp.data(),
                             static_cast<int32_t*>(state1_));
 
       for (size_t i = 0; i < (lengthIn * 2); i += 220) {
         WebRtcSpl_Resample22khzTo16khz(
-            tmp + i, samplesOut + (i / 220) * 160,
+            tmp.subspan(i).data(), samplesOut.subspan((i / 220) * 160).data(),
             static_cast<WebRtcSpl_State22khzTo16khz*>(state2_), tmp_mem);
       }
 
       outLen = (lengthIn * 16) / 11;
 
       free(tmp_mem);
-      free(tmp);
+      free(tmp.data());
       return 0;
 
     case kResamplerMode11To32:
@@ -701,31 +704,31 @@ int Resampler::Push(const int16_t* samplesIn,
       tmp = static_cast<int16_t*>(malloc((sizeof(int16_t) * lengthIn * 2)));
 
       // 11 -> 22 kHz in samplesOut
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, samplesOut,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, samplesOut.data(),
                             static_cast<int32_t*>(state1_));
 
       // 22 -> 16 in tmp
       for (size_t i = 0; i < (lengthIn * 2); i += 220) {
         WebRtcSpl_Resample22khzTo16khz(
-            samplesOut + i, tmp + (i / 220) * 160,
+            samplesOut.subspan(i).data(), tmp.subspan((i / 220) * 160).data(),
             static_cast<WebRtcSpl_State22khzTo16khz*>(state2_), tmp_mem);
       }
 
       // 16 -> 32 in samplesOut
-      WebRtcSpl_UpsampleBy2(tmp, (lengthIn * 16) / 11, samplesOut,
+      WebRtcSpl_UpsampleBy2(tmp.data(), (lengthIn * 16) / 11, samplesOut.data(),
                             static_cast<int32_t*>(state3_));
 
       outLen = (lengthIn * 32) / 11;
 
       free(tmp_mem);
-      free(tmp);
+      free(tmp.data());
       return 0;
 
     case kResamplerMode2To1:
       if (maxLen < (lengthIn / 2)) {
         return -1;
       }
-      WebRtcSpl_DownsampleBy2(samplesIn, lengthIn, samplesOut,
+      WebRtcSpl_DownsampleBy2(samplesIn.data(), lengthIn, samplesOut.data(),
                               static_cast<int32_t*>(state1_));
       outLen = lengthIn / 2;
       return 0;
@@ -742,7 +745,7 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 480) {
         WebRtcSpl_Resample48khzTo16khz(
-            samplesIn + i, samplesOut + i / 3,
+            samplesIn.subspan(i).data(), samplesOut.subspan(i / 3).data(),
             static_cast<WebRtcSpl_State48khzTo16khz*>(state1_), tmp_mem);
       }
       outLen = lengthIn / 3;
@@ -754,13 +757,13 @@ int Resampler::Push(const int16_t* samplesIn,
       }
       tmp = static_cast<int16_t*>(malloc(sizeof(int16_t) * lengthIn / 2));
       // 4:2
-      WebRtcSpl_DownsampleBy2(samplesIn, lengthIn, tmp,
+      WebRtcSpl_DownsampleBy2(samplesIn.data(), lengthIn, tmp.data(),
                               static_cast<int32_t*>(state1_));
       // 2:1
-      WebRtcSpl_DownsampleBy2(tmp, lengthIn / 2, samplesOut,
+      WebRtcSpl_DownsampleBy2(tmp.data(), lengthIn / 2, samplesOut.data(),
                               static_cast<int32_t*>(state2_));
       outLen = lengthIn / 4;
-      free(tmp);
+      free(tmp.data());
       return 0;
 
     case kResamplerMode6To1:
@@ -778,14 +781,14 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 480) {
         WebRtcSpl_Resample48khzTo16khz(
-            samplesIn + i, tmp + i / 3,
+            samplesIn.subspan(i).data(), tmp.subspan(i / 3).data(),
             static_cast<WebRtcSpl_State48khzTo16khz*>(state1_), tmp_mem);
       }
       outLen = lengthIn / 3;
       free(tmp_mem);
-      WebRtcSpl_DownsampleBy2(tmp, outLen, samplesOut,
+      WebRtcSpl_DownsampleBy2(tmp.data(), outLen, samplesOut.data(),
                               static_cast<int32_t*>(state2_));
-      free(tmp);
+      free(tmp.data());
       outLen = outLen / 2;
       return 0;
     case kResamplerMode12To1:
@@ -809,18 +812,18 @@ int Resampler::Push(const int16_t* samplesIn,
         // function name, and with a resampling factor of 1/3 becomes
         // 32 kHz.
         WebRtcSpl_Resample48khzTo16khz(
-            samplesIn + i, tmp + i / 3,
+            samplesIn.subspan(i).data(), tmp.subspan(i / 3).data(),
             static_cast<WebRtcSpl_State48khzTo16khz*>(state1_), tmp_mem);
       }
       outLen = lengthIn / 3;
       free(tmp_mem);
       // 4:2
-      WebRtcSpl_DownsampleBy2(tmp, outLen, tmp_2,
+      WebRtcSpl_DownsampleBy2(tmp.data(), outLen, tmp_2,
                               static_cast<int32_t*>(state2_));
       outLen = outLen / 2;
-      free(tmp);
+      free(tmp.data());
       // 2:1
-      WebRtcSpl_DownsampleBy2(tmp_2, outLen, samplesOut,
+      WebRtcSpl_DownsampleBy2(tmp_2, outLen, samplesOut.data(),
                               static_cast<int32_t*>(state3_));
       free(tmp_2);
       outLen = outLen / 2;
@@ -831,24 +834,24 @@ int Resampler::Push(const int16_t* samplesIn,
       }
       // 3:6
       tmp = static_cast<int16_t*>(malloc(sizeof(int16_t) * lengthIn * 2));
-      WebRtcSpl_UpsampleBy2(samplesIn, lengthIn, tmp,
+      WebRtcSpl_UpsampleBy2(samplesIn.data(), lengthIn, tmp.data(),
                             static_cast<int32_t*>(state1_));
       lengthIn *= 2;
       // 6:2
       // We can only handle blocks of 480 samples
       // Can be fixed, but I don't think it's needed
       if ((lengthIn % 480) != 0) {
-        free(tmp);
+        free(tmp.data());
         return -1;
       }
       tmp_mem = static_cast<int32_t*>(malloc(496 * sizeof(int32_t)));
       for (size_t i = 0; i < lengthIn; i += 480) {
         WebRtcSpl_Resample48khzTo16khz(
-            tmp + i, samplesOut + i / 3,
+            tmp.subspan(i).data(), samplesOut.subspan(i / 3).data(),
             static_cast<WebRtcSpl_State48khzTo16khz*>(state2_), tmp_mem);
       }
       outLen = lengthIn / 3;
-      free(tmp);
+      free(tmp.data());
       free(tmp_mem);
       return 0;
     case kResamplerMode11To2:
@@ -866,17 +869,17 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 220) {
         WebRtcSpl_Resample22khzTo8khz(
-            samplesIn + i, tmp + (i * 4) / 11,
+            samplesIn.subspan(i).data(), tmp.subspan((i * 4) / 11).data(),
             static_cast<WebRtcSpl_State22khzTo8khz*>(state1_), tmp_mem);
       }
       lengthIn = (lengthIn * 4) / 11;
 
-      WebRtcSpl_DownsampleBy2(tmp, lengthIn, samplesOut,
+      WebRtcSpl_DownsampleBy2(tmp.data(), lengthIn, samplesOut.data(),
                               static_cast<int32_t*>(state2_));
       outLen = lengthIn / 2;
 
       free(tmp_mem);
-      free(tmp);
+      free(tmp.data());
       return 0;
     case kResamplerMode11To4:
       // We can only handle blocks of 220 samples
@@ -891,7 +894,8 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 220) {
         WebRtcSpl_Resample22khzTo8khz(
-            samplesIn + i, samplesOut + (i * 4) / 11,
+            samplesIn.subspan(i).data(),
+            samplesOut.subspan((i * 4) / 11).data(),
             static_cast<WebRtcSpl_State22khzTo8khz*>(state1_), tmp_mem);
       }
       outLen = (lengthIn * 4) / 11;
@@ -910,7 +914,8 @@ int Resampler::Push(const int16_t* samplesIn,
 
       for (size_t i = 0; i < lengthIn; i += 220) {
         WebRtcSpl_Resample22khzTo16khz(
-            samplesIn + i, samplesOut + (i * 8) / 11,
+            samplesIn.subspan(i).data(),
+            samplesOut.subspan((i * 8) / 11).data(),
             static_cast<WebRtcSpl_State22khzTo16khz*>(state1_), tmp_mem);
       }
       outLen = (lengthIn * 8) / 11;

@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2016 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -508,8 +510,8 @@ TEST_P(PacketBufferH264ParameterizedTest, DontRemoveMissingPacketOnClearTo) {
 }
 
 TEST_P(PacketBufferH264ParameterizedTest, GetBitstreamOneFrameFullBuffer) {
-  uint8_t data_arr[kStartSize][1];
-  uint8_t expected[kStartSize];
+  std::array<std::array<uint8_t, 1>, kStartSize> data_arr;
+  std::array<uint8_t, kStartSize> expected;
 
   for (uint8_t i = 0; i < kStartSize; ++i) {
     data_arr[i][0] = i;

@@ -11,6 +11,7 @@
 #include "modules/video_coding/utility/simulcast_test_fixture_impl.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -37,6 +38,9 @@
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder.h"
 #include "api/video_codecs/video_encoder_factory.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/include/video_coding_defines.h"
 #include "modules/video_coding/utility/simulcast_rate_allocator.h"
@@ -64,7 +68,8 @@ const int kMaxBitrates[kNumberOfSimulcastStreams] = {150, 600, 1200};
 const int kMinBitrates[kNumberOfSimulcastStreams] = {50, 150, 600};
 const int kTargetBitrates[kNumberOfSimulcastStreams] = {100, 450, 1000};
 const float kMaxFramerates[kNumberOfSimulcastStreams] = {30, 30, 30};
-const int kScaleResolutionDownBy[kNumberOfSimulcastStreams] = {4, 2, 1};
+const std::array<int, kNumberOfSimulcastStreams> kScaleResolutionDownBy = {4, 2,
+                                                                           1};
 const int kDefaultTemporalLayerProfile[3] = {3, 3, 3};
 const int kNoTemporalLayerProfile[3] = {0, 0, 0};
 
@@ -72,7 +77,10 @@ const VideoEncoder::Capabilities kCapabilities(false);
 const VideoEncoder::Settings kSettings(kCapabilities, 1, 1200);
 
 template <typename T>
-void SetExpectedValues3(T value0, T value1, T value2, T* expected_values) {
+void SetExpectedValues3(T value0,
+                        T value1,
+                        T value2,
+                        base::span<T> expected_values) {
   expected_values[0] = value0;
   expected_values[1] = value1;
   expected_values[2] = value2;
@@ -91,8 +99,10 @@ class SimulcastTestFixtureImpl::TestEncodedImageCallback
     : public EncodedImageCallback {
  public:
   TestEncodedImageCallback() {
-    memset(temporal_layer_, -1, sizeof(temporal_layer_));
-    memset(layer_sync_, false, sizeof(layer_sync_));
+    memset(temporal_layer_.data(), -1,
+           base::SpanificationSizeofForStdArray(temporal_layer_));
+    memset(layer_sync_.data(), false,
+           base::SpanificationSizeofForStdArray(layer_sync_));
   }
 
   Result OnEncodedImage(const EncodedImage& encoded_image,
@@ -140,8 +150,8 @@ class SimulcastTestFixtureImpl::TestEncodedImageCallback
  private:
   EncodedImage encoded_key_frame_;
   EncodedImage encoded_frame_;
-  int temporal_layer_[kNumberOfSimulcastStreams];
-  bool layer_sync_[kNumberOfSimulcastStreams];
+  std::array<int, kNumberOfSimulcastStreams> temporal_layer_;
+  std::array<bool, kNumberOfSimulcastStreams> layer_sync_;
 };
 
 class SimulcastTestFixtureImpl::TestDecodedImageCallback
@@ -181,19 +191,25 @@ class SimulcastTestFixtureImpl::TestDecodedImageCallback
 
 namespace {
 
-void SetPlane(uint8_t* data, uint8_t value, int width, int height, int stride) {
-  for (int i = 0; i < height; i++, data += stride) {
+void SetPlane(base::span<uint8_t> data,
+              uint8_t value,
+              int width,
+              int height,
+              int stride) {
+  for (int i = 0; i < height;
+       i++, data = data.subspan(base::checked_cast<size_t>(stride))) {
     // Setting allocated area to zero - setting only image size to
     // requested values - will make it easier to distinguish between image
     // size and frame size (accounting for stride).
-    memset(data, value, width);
-    memset(data + width, 0, stride - width);
+    memset(data.data(), value, width);
+    memset(data.subspan(base::checked_cast<size_t>(width)).data(), 0,
+           stride - width);
   }
 }
 
 // Fills in an I420Buffer from `plane_colors`.
 void CreateImage(const scoped_refptr<I420Buffer>& buffer,
-                 int plane_colors[kNumOfPlanes]) {
+                 base::span<int, kNumOfPlanes> plane_colors) {
   SetPlane(buffer->MutableDataY(), plane_colors[0], buffer->width(),
            buffer->height(), buffer->StrideY());
 
@@ -230,7 +246,7 @@ void ConfigureStream(int width,
 
 void SimulcastTestFixtureImpl::DefaultSettings(
     VideoCodec* settings,
-    const int* temporal_layer_profile,
+    base::span<const int> temporal_layer_profile,
     VideoCodecType codec_type,
     bool reverse_layer_order) {
   RTC_CHECK(settings);
@@ -300,7 +316,8 @@ SimulcastTestFixtureImpl::~SimulcastTestFixtureImpl() {
   decoder_->Release();
 }
 
-void SimulcastTestFixtureImpl::SetUpCodec(const int* temporal_layer_profile) {
+void SimulcastTestFixtureImpl::SetUpCodec(
+    base::span<const int> temporal_layer_profile) {
   encoder_->RegisterEncodeCompleteCallback(&encoder_callback_);
   decoder_->RegisterDecodeCompleteCallback(&decoder_callback_);
   DefaultSettings(&settings_, temporal_layer_profile, codec_type_);
@@ -404,8 +421,8 @@ void SimulcastTestFixtureImpl::ExpectStreams(VideoFrameType frame_type,
 
 void SimulcastTestFixtureImpl::VerifyTemporalIdxAndSyncForAllSpatialLayers(
     TestEncodedImageCallback* encoder_callback,
-    const int* expected_temporal_idx,
-    const bool* expected_layer_sync,
+    base::span<const int> expected_temporal_idx,
+    base::span<const bool> expected_layer_sync,
     int num_spatial_layers) {
   int temporal_layer = -1;
   bool layer_sync = false;
@@ -664,7 +681,7 @@ void SimulcastTestFixtureImpl::TestActiveStreams() {
 }
 
 void SimulcastTestFixtureImpl::SwitchingToOneStream(int width, int height) {
-  const int* temporal_layer_profile = nullptr;
+  base::span<const int> temporal_layer_profile = {};
   // Disable all streams except the last and set the bitrate of the last to
   // 100 kbps. This verifies the way GTP switches to screenshare mode.
   if (codec_type_ == kVideoCodecVP8) {
@@ -768,48 +785,50 @@ void SimulcastTestFixtureImpl::TestSpatioTemporalLayers333PatternEncoder() {
 
   // First frame: #0.
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(0, 0, 0, expected_temporal_idx);
-  SetExpectedValues3<bool>(!is_h264, !is_h264, !is_h264, expected_layer_sync);
+  SetExpectedValues3<int>(0, 0, 0, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(!is_h264, !is_h264, !is_h264,
+                           expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #1.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(2, 2, 2, expected_temporal_idx);
-  SetExpectedValues3<bool>(true, true, true, expected_layer_sync);
+  SetExpectedValues3<int>(2, 2, 2, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(true, true, true, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #2.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(1, 1, 1, expected_temporal_idx);
-  SetExpectedValues3<bool>(true, true, true, expected_layer_sync);
+  SetExpectedValues3<int>(1, 1, 1, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(true, true, true, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #3.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(2, 2, 2, expected_temporal_idx);
-  SetExpectedValues3<bool>(false, false, false, expected_layer_sync);
+  SetExpectedValues3<int>(2, 2, 2, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(false, false, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #4.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(0, 0, 0, expected_temporal_idx);
-  SetExpectedValues3<bool>(false, false, false, expected_layer_sync);
+  SetExpectedValues3<int>(0, 0, 0, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(false, false, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #5.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(2, 2, 2, expected_temporal_idx);
-  SetExpectedValues3<bool>(is_h264, is_h264, is_h264, expected_layer_sync);
+  SetExpectedValues3<int>(2, 2, 2, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(is_h264, is_h264, is_h264,
+                           expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 }
@@ -838,48 +857,48 @@ void SimulcastTestFixtureImpl::TestSpatioTemporalLayers321PatternEncoder() {
 
   // First frame: #0.
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(0, 0, 255, expected_temporal_idx);
-  SetExpectedValues3<bool>(true, true, false, expected_layer_sync);
+  SetExpectedValues3<int>(0, 0, 255, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(true, true, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #1.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(2, 1, 255, expected_temporal_idx);
-  SetExpectedValues3<bool>(true, true, false, expected_layer_sync);
+  SetExpectedValues3<int>(2, 1, 255, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(true, true, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #2.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(1, 0, 255, expected_temporal_idx);
-  SetExpectedValues3<bool>(true, false, false, expected_layer_sync);
+  SetExpectedValues3<int>(1, 0, 255, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(true, false, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #3.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(2, 1, 255, expected_temporal_idx);
-  SetExpectedValues3<bool>(false, false, false, expected_layer_sync);
+  SetExpectedValues3<int>(2, 1, 255, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(false, false, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #4.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(0, 0, 255, expected_temporal_idx);
-  SetExpectedValues3<bool>(false, false, false, expected_layer_sync);
+  SetExpectedValues3<int>(0, 0, 255, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(false, false, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 
   // Next frame: #5.
   input_frame_->set_rtp_timestamp(input_frame_->rtp_timestamp() + 3000);
   EXPECT_EQ(0, encoder_->Encode(*input_frame_, nullptr));
-  SetExpectedValues3<int>(2, 1, 255, expected_temporal_idx);
-  SetExpectedValues3<bool>(false, true, false, expected_layer_sync);
+  SetExpectedValues3<int>(2, 1, 255, expected_temporal_idx.data());
+  SetExpectedValues3<bool>(false, true, false, expected_layer_sync.data());
   VerifyTemporalIdxAndSyncForAllSpatialLayers(
       &encoder_callback, expected_temporal_idx, expected_layer_sync, 3);
 }
@@ -934,7 +953,7 @@ void SimulcastTestFixtureImpl::TestDecodeWidthHeightSet() {
   MockEncodedImageCallback encoder_callback;
   MockDecodedImageCallback decoder_callback;
 
-  EncodedImage encoded_frame[3];
+  std::array<EncodedImage, 3> encoded_frame;
   SetRates(kMaxBitrates[2], 30);  // To get all three streams.
   encoder_->RegisterEncodeCompleteCallback(&encoder_callback);
   decoder_->RegisterDecodeCompleteCallback(&decoder_callback);

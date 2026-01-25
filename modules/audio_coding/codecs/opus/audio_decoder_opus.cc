@@ -19,6 +19,7 @@
 #include "api/array_view.h"
 #include "api/audio_codecs/audio_decoder.h"
 #include "api/field_trials_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/opus/audio_coder_opus_common.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "rtc_base/buffer.h"
@@ -49,11 +50,11 @@ std::vector<AudioDecoder::ParseResult> AudioDecoderOpusImpl::ParsePayload(
     uint32_t timestamp) {
   std::vector<ParseResult> results;
 
-  if (PacketHasFec(payload.data(), payload.size())) {
+  if (PacketHasFec(payload.data().data(), payload.size())) {
     const int duration =
-        PacketDurationRedundant(payload.data(), payload.size());
+        PacketDurationRedundant(payload.data().data(), payload.size());
     RTC_DCHECK_GE(duration, 0);
-    Buffer payload_copy(payload.data(), payload.size());
+    Buffer payload_copy(payload.data().data(), payload.size());
     std::unique_ptr<EncodedAudioFrame> fec_frame(
         new OpusFrame(this, std::move(payload_copy), false));
     results.emplace_back(timestamp - duration, 1, std::move(fec_frame));
@@ -67,12 +68,12 @@ std::vector<AudioDecoder::ParseResult> AudioDecoderOpusImpl::ParsePayload(
 int AudioDecoderOpusImpl::DecodeInternal(const uint8_t* encoded,
                                          size_t encoded_len,
                                          int sample_rate_hz,
-                                         int16_t* decoded,
+                                         base::span<int16_t> decoded,
                                          SpeechType* speech_type) {
   RTC_DCHECK_EQ(sample_rate_hz, sample_rate_hz_);
   int16_t temp_type = 1;  // Default is speech.
-  int ret =
-      WebRtcOpus_Decode(dec_state_, encoded, encoded_len, decoded, &temp_type);
+  int ret = WebRtcOpus_Decode(dec_state_, encoded, encoded_len, decoded.data(),
+                              &temp_type);
   if (ret > 0)
     ret *= static_cast<int>(channels_);  // Return total number of samples.
   *speech_type = ConvertSpeechType(temp_type);
@@ -82,7 +83,7 @@ int AudioDecoderOpusImpl::DecodeInternal(const uint8_t* encoded,
 int AudioDecoderOpusImpl::DecodeRedundantInternal(const uint8_t* encoded,
                                                   size_t encoded_len,
                                                   int sample_rate_hz,
-                                                  int16_t* decoded,
+                                                  base::span<int16_t> decoded,
                                                   SpeechType* speech_type) {
   if (!PacketHasFec(encoded, encoded_len)) {
     // This packet is a RED packet.
@@ -92,8 +93,8 @@ int AudioDecoderOpusImpl::DecodeRedundantInternal(const uint8_t* encoded,
 
   RTC_DCHECK_EQ(sample_rate_hz, sample_rate_hz_);
   int16_t temp_type = 1;  // Default is speech.
-  int ret = WebRtcOpus_DecodeFec(dec_state_, encoded, encoded_len, decoded,
-                                 &temp_type);
+  int ret = WebRtcOpus_DecodeFec(dec_state_, encoded, encoded_len,
+                                 decoded.data(), &temp_type);
   if (ret > 0)
     ret *= static_cast<int>(channels_);  // Return total number of samples.
   *speech_type = ConvertSpeechType(temp_type);

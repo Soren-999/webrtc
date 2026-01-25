@@ -27,6 +27,7 @@
 #include "api/rtp_packet_sender.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/events/rtc_event_rtp_packet_outgoing.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -662,7 +663,8 @@ static void CopyHeaderAndExtensionsToRtxPacket(const RtpPacketToSend& packet,
       continue;
     }
 
-    std::memcpy(destination.begin(), source.begin(), destination.size());
+    std::memcpy(destination.begin().data(), source.begin().data(),
+                destination.size());
   }
 }
 
@@ -713,17 +715,19 @@ std::unique_ptr<RtpPacketToSend> RTPSender::BuildRtxPacket(
   }
   RTC_DCHECK(rtx_packet);
 
-  uint8_t* rtx_payload =
+  base::span<uint8_t> rtx_payload =
       rtx_packet->AllocatePayload(packet.payload_size() + kRtxHeaderSize);
-  RTC_CHECK(rtx_payload);
+  RTC_CHECK(!rtx_payload.empty());
 
   // Add OSN (original sequence number).
-  ByteWriter<uint16_t>::WriteBigEndian(rtx_payload, packet.SequenceNumber());
+  ByteWriter<uint16_t>::WriteBigEndian(rtx_payload.data(),
+                                       packet.SequenceNumber());
 
   // Add original payload data.
   auto payload = packet.payload();
   if (!payload.empty()) {
-    memcpy(rtx_payload + kRtxHeaderSize, payload.data(), payload.size());
+    memcpy(rtx_payload.subspan(kRtxHeaderSize).data(), payload.data(),
+           payload.size());
   }
 
   // Add original additional data.

@@ -22,6 +22,7 @@
 #include "api/make_ref_counted.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "call/rtp_demuxer.h"
 #include "media/base/fake_rtp.h"
 #include "p2p/base/p2p_constants.h"
@@ -133,11 +134,11 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     size_t rtp_len = sizeof(kPcmuFrame);
     size_t packet_size = rtp_len + kRtpAuthTagLen;
     Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
-    char* rtp_packet_data = rtp_packet_buffer.data<char>();
-    memcpy(rtp_packet_data, kPcmuFrame, rtp_len);
+    base::span<char> rtp_packet_data = rtp_packet_buffer.data<char>();
+    memcpy(rtp_packet_data.data(), kPcmuFrame, rtp_len);
     // In order to be able to run this test function multiple times we can not
     // use the same sequence number twice. Increase the sequence number by one.
-    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,
+    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data).subspan(2u),
             ++sequence_number_);
     CopyOnWriteBuffer rtp_packet1to2(rtp_packet_data, rtp_len, packet_size);
     CopyOnWriteBuffer rtp_packet2to1(rtp_packet_data, rtp_len, packet_size);
@@ -148,17 +149,19 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     int prev_received_packets = transport_observer2_.rtp_count();
     ASSERT_TRUE(dtls_srtp_transport1_->SendRtpPacket(&rtp_packet1to2, options,
                                                      PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer2_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer2_.last_recv_rtp_packet().data(),
-                        kPcmuFrame, rtp_len));
+    ASSERT_TRUE(transport_observer2_.last_recv_rtp_packet().data().data());
+    EXPECT_EQ(0,
+              memcmp(transport_observer2_.last_recv_rtp_packet().data().data(),
+                     kPcmuFrame, rtp_len));
     EXPECT_EQ(prev_received_packets + 1, transport_observer2_.rtp_count());
 
     prev_received_packets = transport_observer1_.rtp_count();
     ASSERT_TRUE(dtls_srtp_transport2_->SendRtpPacket(&rtp_packet2to1, options,
                                                      PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer1_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer1_.last_recv_rtp_packet().data(),
-                        kPcmuFrame, rtp_len));
+    ASSERT_TRUE(transport_observer1_.last_recv_rtp_packet().data().data());
+    EXPECT_EQ(0,
+              memcmp(transport_observer1_.last_recv_rtp_packet().data().data(),
+                     kPcmuFrame, rtp_len));
     EXPECT_EQ(prev_received_packets + 1, transport_observer1_.rtp_count());
   }
 
@@ -181,18 +184,20 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     int prev_received_packets = transport_observer2_.rtcp_count();
     ASSERT_TRUE(dtls_srtp_transport1_->SendRtcpPacket(&rtcp_packet1to2, options,
                                                       PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer2_.last_recv_rtcp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer2_.last_recv_rtcp_packet().data(),
-                        kRtcpReportForTest, rtcp_len));
+    ASSERT_TRUE(transport_observer2_.last_recv_rtcp_packet().data().data());
+    EXPECT_EQ(0,
+              memcmp(transport_observer2_.last_recv_rtcp_packet().data().data(),
+                     kRtcpReportForTest, rtcp_len));
     EXPECT_EQ(prev_received_packets + 1, transport_observer2_.rtcp_count());
 
     // Do the same thing in the opposite direction;
     prev_received_packets = transport_observer1_.rtcp_count();
     ASSERT_TRUE(dtls_srtp_transport2_->SendRtcpPacket(&rtcp_packet2to1, options,
                                                       PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer1_.last_recv_rtcp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer1_.last_recv_rtcp_packet().data(),
-                        kRtcpReportForTest, rtcp_len));
+    ASSERT_TRUE(transport_observer1_.last_recv_rtcp_packet().data().data());
+    EXPECT_EQ(0,
+              memcmp(transport_observer1_.last_recv_rtcp_packet().data().data(),
+                     kRtcpReportForTest, rtcp_len));
     EXPECT_EQ(prev_received_packets + 1, transport_observer1_.rtcp_count());
   }
 
@@ -206,33 +211,34 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     size_t rtp_len = sizeof(kPcmuFrameWithExtensions);
     size_t packet_size = rtp_len + kRtpAuthTagLen;
     Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
-    char* rtp_packet_data = rtp_packet_buffer.data<char>();
-    memcpy(rtp_packet_data, kPcmuFrameWithExtensions, rtp_len);
+    base::span<char> rtp_packet_data = rtp_packet_buffer.data<char>();
+    memcpy(rtp_packet_data.data(), kPcmuFrameWithExtensions, rtp_len);
     // In order to be able to run this test function multiple times we can not
     // use the same sequence number twice. Increase the sequence number by one.
-    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,
+    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data).subspan(2u),
             ++sequence_number_);
     CopyOnWriteBuffer rtp_packet1to2(rtp_packet_data, rtp_len, packet_size);
     CopyOnWriteBuffer rtp_packet2to1(rtp_packet_data, rtp_len, packet_size);
 
     char original_rtp_data[sizeof(kPcmuFrameWithExtensions)];
-    memcpy(original_rtp_data, rtp_packet_data, rtp_len);
+    memcpy(original_rtp_data, rtp_packet_data.data(), rtp_len);
 
     AsyncSocketPacketOptions options;
     // Send a packet from `srtp_transport1_` to `srtp_transport2_` and verify
     // that the packet can be successfully received and decrypted.
     ASSERT_TRUE(dtls_srtp_transport1_->SendRtpPacket(&rtp_packet1to2, options,
                                                      PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer2_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer2_.last_recv_rtp_packet().data(),
-                        original_rtp_data, rtp_len));
+    ASSERT_TRUE(transport_observer2_.last_recv_rtp_packet().data().data());
+    EXPECT_EQ(0,
+              memcmp(transport_observer2_.last_recv_rtp_packet().data().data(),
+                     original_rtp_data, rtp_len));
     // Get the encrypted packet from underneath packet transport and verify the
     // data and header extension are actually encrypted.
     auto fake_dtls_transport = static_cast<FakeDtlsTransport*>(
         dtls_srtp_transport1_->rtp_packet_transport());
     auto fake_ice_transport = static_cast<FakeIceTransportInternal*>(
         fake_dtls_transport->ice_transport());
-    EXPECT_NE(0, memcmp(fake_ice_transport->last_sent_packet().data(),
+    EXPECT_NE(0, memcmp(fake_ice_transport->last_sent_packet().data().data(),
                         original_rtp_data, rtp_len));
     CompareHeaderExtensions(reinterpret_cast<const char*>(
                                 fake_ice_transport->last_sent_packet().data()),
@@ -243,16 +249,17 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     // Do the same thing in the opposite direction.
     ASSERT_TRUE(dtls_srtp_transport2_->SendRtpPacket(&rtp_packet2to1, options,
                                                      PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer1_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer1_.last_recv_rtp_packet().data(),
-                        original_rtp_data, rtp_len));
+    ASSERT_TRUE(transport_observer1_.last_recv_rtp_packet().data().data());
+    EXPECT_EQ(0,
+              memcmp(transport_observer1_.last_recv_rtp_packet().data().data(),
+                     original_rtp_data, rtp_len));
     // Get the encrypted packet from underneath packet transport and verify the
     // data and header extension are actually encrypted.
     fake_dtls_transport = static_cast<FakeDtlsTransport*>(
         dtls_srtp_transport2_->rtp_packet_transport());
     fake_ice_transport = static_cast<FakeIceTransportInternal*>(
         fake_dtls_transport->ice_transport());
-    EXPECT_NE(0, memcmp(fake_ice_transport->last_sent_packet().data(),
+    EXPECT_NE(0, memcmp(fake_ice_transport->last_sent_packet().data().data(),
                         original_rtp_data, rtp_len));
     CompareHeaderExtensions(reinterpret_cast<const char*>(
                                 fake_ice_transport->last_sent_packet().data()),

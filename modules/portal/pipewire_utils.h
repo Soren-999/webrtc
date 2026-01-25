@@ -18,6 +18,8 @@
 #include <cerrno>
 #include <cstdint>
 
+#include "base/containers/span.h"
+
 // static
 struct dma_buf_sync {
   uint64_t flags;
@@ -87,20 +89,26 @@ static bool SyncDmaBuf(int fd, uint64_t start_or_end) {
 class ScopedBuf {
  public:
   ScopedBuf() {}
-  ScopedBuf(uint8_t* map, int map_size, int fd, bool is_dma_buf = false)
+  ScopedBuf(base::span<uint8_t> map,
+            int map_size,
+            int fd,
+            bool is_dma_buf = false)
       : map_(map), map_size_(map_size), fd_(fd), is_dma_buf_(is_dma_buf) {}
   ~ScopedBuf() {
     if (map_ != MAP_FAILED) {
       if (is_dma_buf_) {
         SyncDmaBuf(fd_, DMA_BUF_SYNC_END);
       }
-      munmap(map_, map_size_);
+      munmap(map_.data(), map_size_);
     }
   }
 
   explicit operator bool() { return map_ != MAP_FAILED; }
 
-  void initialize(uint8_t* map, int map_size, int fd, bool is_dma_buf = false) {
+  void initialize(base::span<uint8_t> map,
+                  int map_size,
+                  int fd,
+                  bool is_dma_buf = false) {
     map_ = map;
     map_size_ = map_size;
     is_dma_buf_ = is_dma_buf;
@@ -111,10 +119,10 @@ class ScopedBuf {
     }
   }
 
-  uint8_t* get() { return map_; }
+  base::span<uint8_t> get() { return map_; }
 
  protected:
-  uint8_t* map_ = static_cast<uint8_t*>(MAP_FAILED);
+  base::span<uint8_t> map_ = static_cast<uint8_t*>(MAP_FAILED);
   int map_size_;
   int fd_;
   bool is_dma_buf_;

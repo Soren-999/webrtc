@@ -62,10 +62,10 @@ class VideoFile : public Video {
     fsetpos(file_, &frame_positions_[frame_index]);
     scoped_refptr<I420Buffer> buffer = I420Buffer::Create(width_, height_);
 
-    if (!ReadBytes(buffer->MutableDataY(), width_ * height_, file_) ||
-        !ReadBytes(buffer->MutableDataU(),
+    if (!ReadBytes(buffer->MutableDataY().data(), width_ * height_, file_) ||
+        !ReadBytes(buffer->MutableDataU().data(),
                    buffer->ChromaWidth() * buffer->ChromaHeight(), file_) ||
-        !ReadBytes(buffer->MutableDataV(),
+        !ReadBytes(buffer->MutableDataV().data(),
                    buffer->ChromaWidth() * buffer->ChromaHeight(), file_)) {
       RTC_LOG(LS_ERROR) << "Could not read YUV data for frame " << frame_index;
       return nullptr;

@@ -35,7 +35,7 @@ class StateCookieParameter : public Parameter,
   static constexpr int kType = StateCookieParameterConfig::kType;
 
   explicit StateCookieParameter(webrtc::ArrayView<const uint8_t> data)
-      : data_(data.begin(), data.end()) {}
+      : data_(data.begin().data(), data.end()) {}
 
   static std::optional<StateCookieParameter> Parse(
       webrtc::ArrayView<const uint8_t> data);

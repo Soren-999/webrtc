@@ -15,6 +15,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_processing.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "rtc_base/checks.h"
 
@@ -44,7 +45,7 @@ void CopyVectorToAudioBuffer(const StreamConfig& stream_config,
   memcpy(input_samples.data(), source.data(),
          source.size() * sizeof(source[0]));
 
-  destination->CopyFrom(&input[0], stream_config);
+  destination->CopyFrom(input, stream_config);
 }
 
 void ExtractVectorFromAudioBuffer(const StreamConfig& stream_config,
@@ -54,7 +55,7 @@ void ExtractVectorFromAudioBuffer(const StreamConfig& stream_config,
 
   SetupFrame(stream_config, &output, destination);
 
-  source->CopyTo(stream_config, &output[0]);
+  source->CopyTo(stream_configoutput);
 }
 
 void FillBuffer(float value, AudioBuffer& audio_buffer) {

@@ -15,6 +15,8 @@
 #include "api/scoped_refptr.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/synchronization/mutex.h"
 
 namespace webrtc {
@@ -40,40 +42,40 @@ bool CheckFrameColorYuv(const VideoFrame& frame) {
   // Y
   int y_width = frame.width();
   int y_height = frame.height();
-  const uint8_t* y_plane = i420_buffer->DataY();
-  const uint8_t* y_pos = y_plane;
+  base::span<const uint8_t> y_plane = i420_buffer->DataY();
+  base::span<const uint8_t> y_pos = y_plane;
   int32_t y_pitch = i420_buffer->StrideY();
   for (int i = 0; i < y_height; ++i) {
     for (int j = 0; j < y_width; ++j) {
-      uint8_t y_value = *(y_pos + j);
+      uint8_t y_value = (y_pos.subspan(base::checked_cast<size_t>(j))[0]);
       if (y_value < y_min || y_value > y_max) {
         return false;
       }
     }
-    y_pos += y_pitch;
+    y_pos = y_pos.subspan(base::checked_cast<size_t>(y_pitch));
   }
   // U and V
   int chroma_width = i420_buffer->ChromaWidth();
   int chroma_height = i420_buffer->ChromaHeight();
-  const uint8_t* u_plane = i420_buffer->DataU();
-  const uint8_t* v_plane = i420_buffer->DataV();
-  const uint8_t* u_pos = u_plane;
-  const uint8_t* v_pos = v_plane;
+  base::span<const uint8_t> u_plane = i420_buffer->DataU();
+  base::span<const uint8_t> v_plane = i420_buffer->DataV();
+  base::span<const uint8_t> u_pos = u_plane;
+  base::span<const uint8_t> v_pos = v_plane;
   int32_t u_pitch = i420_buffer->StrideU();
   int32_t v_pitch = i420_buffer->StrideV();
   for (int i = 0; i < chroma_height; ++i) {
     for (int j = 0; j < chroma_width; ++j) {
-      uint8_t u_value = *(u_pos + j);
+      uint8_t u_value = (u_pos.subspan(base::checked_cast<size_t>(j))[0]);
       if (u_value < u_min || u_value > u_max) {
         return false;
       }
-      uint8_t v_value = *(v_pos + j);
+      uint8_t v_value = (v_pos.subspan(base::checked_cast<size_t>(j))[0]);
       if (v_value < v_min || v_value > v_max) {
         return false;
       }
     }
-    u_pos += u_pitch;
-    v_pos += v_pitch;
+    u_pos = u_pos.subspan(base::checked_cast<size_t>(u_pitch));
+    v_pos = v_pos.subspan(base::checked_cast<size_t>(v_pitch));
   }
   return true;
 }

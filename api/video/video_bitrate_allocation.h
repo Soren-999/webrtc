@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
 #include <limits>
 #include <optional>
 #include <string>
@@ -87,7 +88,9 @@ class RTC_EXPORT VideoBitrateAllocation {
 
  private:
   uint32_t sum_;
-  std::optional<uint32_t> bitrates_[kMaxSpatialLayers][kMaxTemporalStreams];
+  std::array<std::array<std::optional<uint32_t>, kMaxTemporalStreams>,
+             kMaxSpatialLayers>
+      bitrates_;
   bool is_bw_limited_;
 };
 

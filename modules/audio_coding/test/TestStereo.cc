@@ -30,6 +30,7 @@
 #include "api/rtp_headers.h"
 #include "api/rtp_parameters.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "modules/audio_coding/test/PCMFile.h"
@@ -60,7 +61,7 @@ void TestPackStereo::RegisterReceiverNetEq(NetEq* neteq) {
 int32_t TestPackStereo::SendData(const AudioFrameType frame_type,
                                  const uint8_t payload_type,
                                  const uint32_t timestamp,
-                                 const uint8_t* payload_data,
+                                 base::span<const uint8_t> payload_data,
                                  const size_t payload_size,
                                  int64_t /* absolute_capture_timestamp_ms */) {
   RTPHeader rtp_header;
@@ -78,7 +79,7 @@ int32_t TestPackStereo::SendData(const AudioFrameType frame_type,
 
   if (lost_packet_ == false) {
     status = neteq_->InsertPacket(
-        rtp_header, ArrayView<const uint8_t>(payload_data, payload_size),
+        rtp_header, ArrayView<const uint8_t>(payload_data.data(), payload_size),
         /*receive_time=*/Timestamp::MinusInfinity());
 
     if (frame_type != AudioFrameType::kAudioFrameCN) {
@@ -592,7 +593,7 @@ void TestStereo::Run(TestPackStereo* channel,
 
     // Write output speech to file
     out_file_.Write10MsData(
-        audio_frame.data(),
+        audio_frame.data().data(),
         audio_frame.samples_per_channel_ * audio_frame.num_channels_);
   }
 

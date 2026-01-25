@@ -12,8 +12,11 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/audio_processing/aec3/matched_filter.h"
 #include "rtc_base/checks.h"
 
@@ -45,7 +48,7 @@ void MatchedFilterCore_AccumulatedError_AVX2(size_t x_start_index,
   const int h_size = static_cast<int>(h.size());
   const int x_size = static_cast<int>(x.size());
   RTC_DCHECK_EQ(0, h_size % 16);
-  std::fill(accumulated_error.begin(), accumulated_error.end(), 0.0f);
+  std::fill(accumulated_error.begin().data(), accumulated_error.end(), 0.0f);
   // Process for all samples in the sub-block.
   for (size_t i = 0; i < y.size(); ++i) {
     // Apply the matched filter as filter * x, and compute x * x.
@@ -54,11 +57,16 @@ void MatchedFilterCore_AccumulatedError_AVX2(size_t x_start_index,
         std::min(h_size, static_cast<int>(x_size - x_start_index));
     if (chunk1 != h_size) {
       const int chunk2 = h_size - chunk1;
-      std::copy(x.begin() + x_start_index, x.end(), scratch_memory.begin());
-      std::copy(x.begin(), x.begin() + chunk2, scratch_memory.begin() + chunk1);
+      std::copy(x.begin().subspan(x_start_index).data(), x.end(),
+                scratch_memory.begin().data());
+      std::copy(x.begin().data(),
+                x.begin().subspan(base::checked_cast<size_t>(chunk2)).data(),
+                scratch_memory.begin()
+                    .subspan(base::checked_cast<size_t>(chunk1))
+                    .data());
     }
-    const float* x_p =
-        chunk1 != h_size ? scratch_memory.data() : &x[x_start_index];
+    base::span<const float> x_p =
+        chunk1 != h_size ? scratch_memory : &x[x_start_index];
     const float* h_p = &h[0];
     float* a_p = &accumulated_error[0];
     __m256 s_inst_hadd_256;
@@ -70,11 +78,12 @@ void MatchedFilterCore_AccumulatedError_AVX2(size_t x_start_index,
     float x2_sum = 0.0f;
     float s_acum = 0.0f;
     const int limit_by_16 = h_size >> 4;
-    for (int k = limit_by_16; k > 0; --k, h_p += 16, x_p += 16, a_p += 4) {
+    for (int k = limit_by_16; k > 0;
+         --k, h_p += 16, x_p = x_p.subspan(16u), a_p += 4) {
       // Load the data into 256 bit vectors.
-      __m256 x_k = _mm256_loadu_ps(x_p);
+      __m256 x_k = _mm256_loadu_ps(x_p.data());
       __m256 h_k = _mm256_loadu_ps(h_p);
-      __m256 x_k_8 = _mm256_loadu_ps(x_p + 8);
+      __m256 x_k_8 = _mm256_loadu_ps(x_p.subspan(8u).data());
       __m256 h_k_8 = _mm256_loadu_ps(h_p + 8);
       // Compute and accumulate x * x and h * x.
       x2_sum_256 = _mm256_fmadd_ps(x_k, x_k, x2_sum_256);
@@ -101,7 +110,8 @@ void MatchedFilterCore_AccumulatedError_AVX2(size_t x_start_index,
     __m128 x2_sum_128 = _mm_add_ps(_mm256_extractf128_ps(x2_sum_256, 0),
                                    _mm256_extractf128_ps(x2_sum_256, 1));
     // Combine the accumulated vector and scalar values.
-    float* v = reinterpret_cast<float*>(&x2_sum_128);
+    base::span<float> v =
+        reinterpret_cast<float*>(base::span_from_ref(x2_sum_128));
     x2_sum += v[0] + v[1] + v[2] + v[3];
 
     // Compute the matched filter error.
@@ -117,14 +127,14 @@ void MatchedFilterCore_AccumulatedError_AVX2(size_t x_start_index,
 
       // filter = filter + smoothing * (y - filter * x) * x / x * x.
       float* h_p2 = &h[0];
-      const float* x_p2 =
-          chunk1 != h_size ? scratch_memory.data() : &x[x_start_index];
+      base::span<const float> x_p2 =
+          chunk1 != h_size ? scratch_memory : &x[x_start_index];
       // Perform 256 bit vector operations.
       const int limit_by_8 = h_size >> 3;
-      for (int k = limit_by_8; k > 0; --k, h_p2 += 8, x_p2 += 8) {
+      for (int k = limit_by_8; k > 0; --k, h_p2 += 8, x_p2 = x_p2.subspan(8u)) {
         // Load the data into 256 bit vectors.
         __m256 h_k = _mm256_loadu_ps(h_p2);
-        __m256 x_k = _mm256_loadu_ps(x_p2);
+        __m256 x_k = _mm256_loadu_ps(x_p2.data());
         // Compute h = h + alpha * x.
         h_k = _mm256_fmadd_ps(x_k, alpha_256, h_k);
 

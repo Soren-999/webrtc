@@ -825,7 +825,7 @@ void VideoReceiveStream2::OnEncodedFrame(std::unique_ptr<EncodedFrame> frame) {
   // TODO(brandtr): Move to stats_proxy_.OnDecodableFrame in VSBC, or deprecate.
   int qp = -1;
   if (frame->CodecSpecific()->codecType == kVideoCodecVP8) {
-    if (!vp8::GetQp(frame->data(), frame->size(), &qp)) {
+    if (!vp8::GetQp(*frame, frame->size(), &qp)) {
       RTC_LOG(LS_WARNING) << "Failed to extract QP from VP8 video frame";
     }
   }

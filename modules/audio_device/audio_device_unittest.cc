@@ -161,13 +161,14 @@ class FifoAudioStream : public AudioStream {
   void Read(ArrayView<int16_t> destination) override {
     MutexLock lock(&lock_);
     if (fifo_.empty()) {
-      std::fill(destination.begin(), destination.end(), 0);
+      std::fill(destination.begin().data(), destination.end(), 0);
     } else {
       const Buffer16& buffer = fifo_.front();
       if (buffer.size() == destination.size()) {
         // Default case where input and output uses same sample rate and
         // channel configuration. No conversion is needed.
-        std::copy(buffer.begin(), buffer.end(), destination.begin());
+        std::copy(buffer.begin().data(), buffer.end(),
+                  destination.begin().data());
       } else if (destination.size() == 2 * buffer.size()) {
         // Recorded input signal in `buffer` is in mono. Do channel upmix to
         // match stereo output (1 -> 2).
@@ -233,7 +234,7 @@ class LatencyAudioStream : public AudioStream {
       PRINT("[");
     }
     read_count_++;
-    std::fill(destination.begin(), destination.end(), 0);
+    std::fill(destination.begin().data(), destination.end(), 0);
     if (read_count_ % (kNumCallbacksPerSecond / kImpulseFrequencyInHz) == 0) {
       PRINT(".");
       {
@@ -243,7 +244,7 @@ class LatencyAudioStream : public AudioStream {
         }
       }
       constexpr int16_t impulse = std::numeric_limits<int16_t>::max();
-      std::fill_n(destination.begin(), 2, impulse);
+      std::fill_n(destination.begin().data(), 2, impulse);
     }
   }
 
@@ -261,7 +262,7 @@ class LatencyAudioStream : public AudioStream {
     }
     // Find index (element position in vector) of the max element.
     const size_t index_of_max =
-        std::max_element(source.begin(), source.end()) - source.begin();
+        std::max_element(source.begin().data(), source.end()) - source.begin();
     // Derive time between transmitted pulse and received pulse if the level
     // is high enough (removes noise).
     const size_t max = source[index_of_max];

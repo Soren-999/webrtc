@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
 #include <optional>
 #include <string>
 
@@ -174,8 +175,8 @@ class RTC_EXPORT VideoCodec {
   //   standard kSVC (1 active encoding).
   // - `numberOfSimulcastStreams > 1` in simulcast of 2+ active encodings.
   unsigned char numberOfSimulcastStreams;
-  SimulcastStream simulcastStream[kMaxSimulcastStreams];
-  SpatialLayer spatialLayers[kMaxSpatialLayers];
+  std::array<SimulcastStream, kMaxSimulcastStreams> simulcastStream;
+  std::array<SpatialLayer, kMaxSpatialLayers> spatialLayers;
 
   VideoCodecMode mode;
   bool expect_encode_from_texture;

@@ -10,6 +10,7 @@
 
 #include "media/base/stream_params.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -31,7 +32,7 @@ static webrtc::StreamParams CreateStreamParamsWithSsrcGroup(
     const std::string& semantics,
     webrtc::ArrayView<const uint32_t> ssrcs_in) {
   webrtc::StreamParams stream;
-  std::vector<uint32_t> ssrcs(ssrcs_in.begin(), ssrcs_in.end());
+  std::vector<uint32_t> ssrcs(ssrcs_in.begin().data(), ssrcs_in.end());
   webrtc::SsrcGroup sg(semantics, ssrcs);
   stream.ssrcs = ssrcs;
   stream.ssrc_groups.push_back(sg);
@@ -39,12 +40,12 @@ static webrtc::StreamParams CreateStreamParamsWithSsrcGroup(
 }
 
 TEST(SsrcGroup, EqualNotEqual) {
-  webrtc::SsrcGroup ssrc_groups[] = {
+  auto ssrc_groups = std::to_array<webrtc::SsrcGroup>({
       webrtc::SsrcGroup("ABC", MAKE_VECTOR(kSsrcs1)),
       webrtc::SsrcGroup("ABC", MAKE_VECTOR(kSsrcs2)),
       webrtc::SsrcGroup("Abc", MAKE_VECTOR(kSsrcs2)),
       webrtc::SsrcGroup("abc", MAKE_VECTOR(kSsrcs2)),
-  };
+  });
 
   for (size_t i = 0; i < std::size(ssrc_groups); ++i) {
     for (size_t j = 0; j < std::size(ssrc_groups); ++j) {
@@ -120,7 +121,7 @@ TEST(StreamParams, EqualNotEqual) {
   webrtc::StreamParams sg2 = CreateStreamParamsWithSsrcGroup("ABC", kSsrcs2);
   webrtc::StreamParams sg3 = CreateStreamParamsWithSsrcGroup("Abc", kSsrcs2);
   webrtc::StreamParams sg4 = CreateStreamParamsWithSsrcGroup("abc", kSsrcs2);
-  webrtc::StreamParams sps[] = {l1, l2, sg1, sg2, sg3, sg4};
+  auto sps = std::to_array<webrtc::StreamParams>({l1, l2, sg1, sg2, sg3, sg4});
 
   for (size_t i = 0; i < std::size(sps); ++i) {
     for (size_t j = 0; j < std::size(sps); ++j) {

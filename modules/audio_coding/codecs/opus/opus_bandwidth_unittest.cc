@@ -26,6 +26,7 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/window_generator.h"
 #include "modules/audio_coding/codecs/opus/test/lapped_transform.h"
@@ -52,20 +53,22 @@ class PowerRatioEstimator : public LappedTransform::Callback {
   PowerRatioEstimator() : low_pow_(0.f), high_pow_(0.f) {
     WindowGenerator::KaiserBesselDerived(kKbdAlpha, kFftSize, window_);
     transform_.reset(new LappedTransform(kNumChannels, 0u,
-                                         kInputBlockSizeSamples, window_,
+                                         kInputBlockSizeSamples, window_.data(),
                                          kFftSize, kFftSize / 2, this));
   }
 
-  void ProcessBlock(float* data) { transform_->ProcessChunk(&data, nullptr); }
+  void ProcessBlock(float* data) {
+    transform_->ProcessChunk(base::span_from_ref(data), {});
+  }
 
   float PowerRatio() { return high_pow_ / low_pow_; }
 
  protected:
-  void ProcessAudioBlock(const std::complex<float>* const* input,
+  void ProcessAudioBlock(base::span<const std::complex<float>* const> input,
                          size_t num_input_channels,
                          size_t /* num_freq_bins */,
                          size_t /* num_output_channels */,
-                         std::complex<float>* const* /* output */) override {
+                         base::span<std::complex<float>* const>) override {
     float low_pow = 0.f;
     float high_pow = 0.f;
     for (size_t i = 0u; i < num_input_channels; ++i) {
@@ -105,10 +108,10 @@ float EncodedPowerRatio(AudioEncoder* encoder,
     rtp_timestamp += kInputBlockSizeSamples;
     if (!encoded.empty()) {
       int decoder_info = decoder->Decode(
-          encoded.data(), encoded.size(), kSampleRateHz,
-          decoded.size() * sizeof(decoded[0]), decoded.data(), &speech_type);
+          encoded.data().data(), encoded.size(), kSampleRateHz,
+          decoded.size() * sizeof(decoded[0]), decoded, &speech_type);
       if (decoder_info > 0) {
-        S16ToFloat(decoded.data(), decoded.size(), decoded_float.data());
+        S16ToFloat(decoded, decoded.size(), decoded_float);
         power_ratio_estimator.ProcessBlock(decoded_float.data());
       }
     }

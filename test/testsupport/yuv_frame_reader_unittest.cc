@@ -73,18 +73,18 @@ TEST_F(YuvFrameReaderTest, num_frames) {
 
 TEST_F(YuvFrameReaderTest, PullFrame_frameContent) {
   scoped_refptr<I420BufferInterface> buffer = reader_->PullFrame();
-  EXPECT_EQ(0u, *buffer->DataY());
-  EXPECT_EQ(1u, *buffer->DataU());
-  EXPECT_EQ(2u, *buffer->DataV());
+  EXPECT_EQ(0u, buffer->DataY()[0]);
+  EXPECT_EQ(1u, buffer->DataU()[0]);
+  EXPECT_EQ(2u, buffer->DataV()[0]);
 }
 
 TEST_F(YuvFrameReaderTest, ReadFrame_randomOrder) {
   scoped_refptr<I420BufferInterface> buffer = reader_->ReadFrame(2);
-  EXPECT_EQ(2u, *buffer->DataY());
+  EXPECT_EQ(2u, buffer->DataY()[0]);
   buffer = reader_->ReadFrame(0);
-  EXPECT_EQ(0u, *buffer->DataY());
+  EXPECT_EQ(0u, buffer->DataY()[0]);
   buffer = reader_->ReadFrame(1);
-  EXPECT_EQ(1u, *buffer->DataY());
+  EXPECT_EQ(1u, buffer->DataY()[0]);
 }
 
 TEST_F(YuvFrameReaderTest, PullFrame_scale) {
@@ -105,7 +105,7 @@ TEST_P(YuvFrameReaderRepeatModeTest, PullFrame) {
   CreateYuvFileAndReader(num_frames, repeat_mode);
   for (auto expected_frame : expected_frames) {
     scoped_refptr<I420BufferInterface> buffer = reader_->PullFrame();
-    EXPECT_EQ(expected_frame, *buffer->DataY());
+    EXPECT_EQ(expected_frame, buffer->DataY()[0]);
   }
 }
 

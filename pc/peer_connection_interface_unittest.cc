@@ -10,6 +10,7 @@
 
 #include "api/peer_connection_interface.h"
 
+#include <array>
 #include <climits>
 #include <cstddef>
 #include <cstdint>
@@ -125,9 +126,12 @@ constexpr char kTurnPassword[] = "password";
 constexpr char kTurnHostname[] = "turn.example.org";
 constexpr uint32_t kTimeout = 10000U;
 
-constexpr char kStreams[][8] = {"stream1", "stream2"};
-constexpr char kAudioTracks[][32] = {"audiotrack0", "audiotrack1"};
-constexpr char kVideoTracks[][32] = {"videotrack0", "videotrack1"};
+constexpr auto kStreams =
+    std::to_array<std::array<char, 8>>({"stream1", "stream2"});
+constexpr auto kAudioTracks =
+    std::to_array<std::array<char, 32>>({"audiotrack0", "audiotrack1"});
+constexpr auto kVideoTracks =
+    std::to_array<std::array<char, 32>>({"videotrack0", "videotrack1"});
 
 constexpr char kRecvonly[] = "recvonly";
 constexpr char kSendrecv[] = "sendrecv";

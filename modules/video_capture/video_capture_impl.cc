@@ -20,6 +20,7 @@
 #include "api/video/video_frame.h"
 #include "api/video/video_rotation.h"
 #include "api/video/video_sink_interface.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "modules/video_capture/raw_video_sink_interface.h"
 #include "modules/video_capture/video_capture_config.h"
@@ -99,7 +100,8 @@ VideoCaptureImpl::VideoCaptureImpl(Clock* clock)
   _requestedCapability.height = kDefaultHeight;
   _requestedCapability.maxFPS = 30;
   _requestedCapability.videoType = VideoType::kI420;
-  memset(_incomingFrameTimesNanos, 0, sizeof(_incomingFrameTimesNanos));
+  memset(_incomingFrameTimesNanos.data(), 0,
+         base::SpanificationSizeofForStdArray(_incomingFrameTimesNanos));
 }
 
 VideoCaptureImpl::~VideoCaptureImpl() {
@@ -221,9 +223,9 @@ int32_t VideoCaptureImpl::IncomingFrame(uint8_t* videoFrame,
   }
 
   const int conversionResult = libyuv::ConvertToI420(
-      videoFrame, videoFrameLength, buffer->MutableDataY(), buffer->StrideY(),
-      buffer->MutableDataU(), buffer->StrideU(), buffer->MutableDataV(),
-      buffer->StrideV(), 0, 0,  // No Cropping
+      videoFrame, videoFrameLength, buffer->MutableDataY().data(),
+      buffer->StrideY(), buffer->MutableDataU().data(), buffer->StrideU(),
+      buffer->MutableDataV().data(), buffer->StrideV(), 0, 0,  // No Cropping
       width, height, target_width, target_height, rotation_mode,
       ConvertVideoType(frameInfo.videoType));
   if (conversionResult != 0) {

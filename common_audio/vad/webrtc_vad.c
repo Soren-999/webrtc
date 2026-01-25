@@ -8,17 +8,20 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include "common_audio/vad/include/webrtc_vad.h"
 
 #include <stdlib.h>
 #include <string.h>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/vad/vad_core.h"
 
 static const int kInitCheck = 42;
-static const int kValidRates[] = {8000, 16000, 32000, 48000};
-static const size_t kRatesSize = sizeof(kValidRates) / sizeof(*kValidRates);
+static const auto kValidRates = std::to_array<int>({8000, 16000, 32000, 48000});
+static const size_t kRatesSize = base::SpanificationSizeofForStdArray(kValidRates) / sizeof( kValidRates[0]);
 static const int kMaxFrameLengthMs = 30;
 
 VadInst* WebRtcVad_Create(void) {
@@ -55,7 +58,7 @@ int WebRtcVad_set_mode(VadInst* handle, int mode) {
 
 int WebRtcVad_Process(VadInst* handle,
                       int fs,
-                      const int16_t* audio_frame,
+                      base::span<const int16_t>audio_frame,
                       size_t frame_length) {
   int vad = -1;
   VadInstT* self = (VadInstT*)handle;

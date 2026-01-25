@@ -11,6 +11,7 @@
 #include "video/encoder_bitrate_adjuster.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -263,15 +264,17 @@ class EncoderBitrateAdjusterTest : public Test,
 
   DataRate target_bitrate_;
   double target_framerate_fps_;
-  int tl_pattern_idx_[kMaxSpatialLayers];
-  int sequence_idx_[kMaxSpatialLayers][kMaxTemporalStreams];
+  std::array<int, kMaxSpatialLayers> tl_pattern_idx_;
+  std::array<std::array<int, kMaxTemporalStreams>, kMaxSpatialLayers>
+      sequence_idx_;
   FieldTrials field_trials_;
 
-  const std::vector<int> kTlPatterns[kMaxTemporalStreams] = {
+  const std::array<std::vector<int>, kMaxTemporalStreams> kTlPatterns = {{
       {0},
       {0, 1},
       {0, 2, 1, 2},
-      {0, 3, 2, 3, 1, 3, 2, 3}};
+      {0, 3, 2, 3, 1, 3, 2, 3},
+  }};
 };
 
 TEST_P(EncoderBitrateAdjusterTest, SingleLayerOptimal) {

@@ -26,7 +26,7 @@ namespace webrtc {
 // Returns true if `size` and `alignment` are valid combinations.
 bool CorrectUsage(size_t size, size_t alignment) {
   std::unique_ptr<char, AlignedFreeDeleter> scoped(
-      static_cast<char*>(AlignedMalloc(size, alignment)));
+      static_cast<char*>(AlignedMalloc(size, alignment).data()));
   if (scoped == nullptr) {
     return false;
   }
@@ -39,7 +39,7 @@ TEST(AlignedMalloc, GetRightAlign) {
   const size_t alignment = 32;
   const size_t left_misalignment = 1;
   std::unique_ptr<char, AlignedFreeDeleter> scoped(
-      static_cast<char*>(AlignedMalloc(size, alignment)));
+      static_cast<char*>(AlignedMalloc(size, alignment).data()));
   EXPECT_TRUE(scoped.get() != nullptr);
   const uintptr_t aligned_address = reinterpret_cast<uintptr_t>(scoped.get());
   const uintptr_t misaligned_address = aligned_address - left_misalignment;

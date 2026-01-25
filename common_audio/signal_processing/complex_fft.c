@@ -15,6 +15,7 @@
  */
 
 #include "common_audio/signal_processing/complex_fft_tables.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/system/arch.h"
 
@@ -25,7 +26,7 @@
 #define CIFFTSFT 14
 #define CIFFTRND 1
 
-int WebRtcSpl_ComplexFFT(int16_t frfi[], int stages, int mode) {
+int WebRtcSpl_ComplexFFT(base::span<int16_t> frfi, int stages, int mode) {
   int i, j, l, k, istep, n, m;
   int16_t wr, wi;
   int32_t tr32, ti32, qr32, qi32;
@@ -140,7 +141,7 @@ int WebRtcSpl_ComplexFFT(int16_t frfi[], int stages, int mode) {
   return 0;
 }
 
-int WebRtcSpl_ComplexIFFT(int16_t frfi[], int stages, int mode) {
+int WebRtcSpl_ComplexIFFT(base::span<int16_t> frfi, int stages, int mode) {
   size_t i, j, l, istep, n, m;
   int k, scale, shift;
   int16_t wr, wi;

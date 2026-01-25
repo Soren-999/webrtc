@@ -28,7 +28,7 @@ Packet Packet::Clone() const {
   clone.timestamp = timestamp;
   clone.sequence_number = sequence_number;
   clone.payload_type = payload_type;
-  clone.payload.SetData(payload.data(), payload.size());
+  clone.payload.SetData(payload.data().data(), payload.size());
   clone.priority = priority;
   clone.packet_info = packet_info;
 

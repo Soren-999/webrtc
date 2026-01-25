@@ -10,10 +10,12 @@
 
 #include "common_audio/signal_processing/include/real_fft.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "test/gtest.h"
 
@@ -30,7 +32,7 @@ constexpr int kFreqDataLength = (1 << kOrder) + 2;
 // 2*N 16-bit words.
 constexpr int kComplexFftDataLength = 2 << kOrder;
 // Reference data for time signal.
-constexpr int16_t kRefData[kTimeDataLength] = {
+constexpr std::array<int16_t, kTimeDataLength> kRefData = {
     11739,  6848,  -8688,  31980, -30295, 25242, 27085,  19410,
     -26299, 15607, -10791, 11778, -23819, 14498, -25772, 10076,
     1173,   6848,  -8688,  31980, -30295, 2522,  27085,  19410,
@@ -46,13 +48,14 @@ TEST(RealFFTTest, CreateFailsOnBadInput) {
 TEST(RealFFTTest, RealAndComplexMatch) {
   int i = 0;
   int j = 0;
-  int16_t real_fft_time[kTimeDataLength] = {0};
-  int16_t real_fft_freq[kFreqDataLength] = {0};
+  std::array<int16_t, kTimeDataLength> real_fft_time = {0};
+  std::array<int16_t, kFreqDataLength> real_fft_freq = {0};
   // One common buffer for complex FFT's time and frequency data.
-  int16_t complex_fft_buff[kComplexFftDataLength] = {0};
+  std::array<int16_t, kComplexFftDataLength> complex_fft_buff = {0};
 
   // Prepare the inputs to forward FFT's.
-  memcpy(real_fft_time, kRefData, sizeof(kRefData));
+  memcpy(real_fft_time.data(), kRefData.data(),
+         base::SpanificationSizeofForStdArray(kRefData));
   for (i = 0, j = 0; i < kTimeDataLength; i += 1, j += 2) {
     complex_fft_buff[j] = kRefData[i];
     complex_fft_buff[j + 1] = 0;  // Insert zero's to imaginary parts.
@@ -61,11 +64,12 @@ TEST(RealFFTTest, RealAndComplexMatch) {
   // Create and run real forward FFT.
   RealFFT* fft = WebRtcSpl_CreateRealFFT(kOrder);
   EXPECT_TRUE(fft != nullptr);
-  EXPECT_EQ(0, WebRtcSpl_RealForwardFFT(fft, real_fft_time, real_fft_freq));
+  EXPECT_EQ(0, WebRtcSpl_RealForwardFFT(fft, real_fft_time.data(),
+                                        real_fft_freq.data()));
 
   // Run complex forward FFT.
-  WebRtcSpl_ComplexBitReverse(complex_fft_buff, kOrder);
-  EXPECT_EQ(0, WebRtcSpl_ComplexFFT(complex_fft_buff, kOrder, 1));
+  WebRtcSpl_ComplexBitReverse(complex_fft_buff.data(), kOrder);
+  EXPECT_EQ(0, WebRtcSpl_ComplexFFT(complex_fft_buff.data(), kOrder, 1));
 
   // Verify the results between complex and real forward FFT.
   for (i = 0; i < kFreqDataLength; i++) {
@@ -77,15 +81,17 @@ TEST(RealFFTTest, RealAndComplexMatch) {
   // about data contents. Only kFreqDataLength 16-bit words are copied
   // from complex_fft_buff to real_fft_freq since remaining words (2nd half)
   // are conjugate-symmetric to the first half in theory.
-  memcpy(real_fft_freq, complex_fft_buff, sizeof(real_fft_freq));
+  memcpy(real_fft_freq.data(), complex_fft_buff.data(),
+         base::SpanificationSizeofForStdArray(real_fft_freq));
 
   // Run real inverse FFT.
-  int real_scale = WebRtcSpl_RealInverseFFT(fft, real_fft_freq, real_fft_time);
+  int real_scale =
+      WebRtcSpl_RealInverseFFT(fft, real_fft_freq.data(), real_fft_time.data());
   EXPECT_GE(real_scale, 0);
 
   // Run complex inverse FFT.
-  WebRtcSpl_ComplexBitReverse(complex_fft_buff, kOrder);
-  int complex_scale = WebRtcSpl_ComplexIFFT(complex_fft_buff, kOrder, 1);
+  WebRtcSpl_ComplexBitReverse(complex_fft_buff.data(), kOrder);
+  int complex_scale = WebRtcSpl_ComplexIFFT(complex_fft_buff.data(), kOrder, 1);
 
   // Verify the results between complex and real inverse FFT.
   // They are not bit-exact, since complex IFFT doesn't produce

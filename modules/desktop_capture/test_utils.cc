@@ -13,6 +13,8 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "rtc_base/checks.h"
@@ -21,10 +23,11 @@ namespace webrtc {
 
 void ClearDesktopFrame(DesktopFrame* frame) {
   RTC_DCHECK(frame);
-  uint8_t* data = frame->data();
+  base::span<uint8_t> data = *frame;
   for (int i = 0; i < frame->size().height(); i++) {
-    memset(data, 0, frame->size().width() * DesktopFrame::kBytesPerPixel);
-    data += frame->stride();
+    memset(data.data(), 0,
+           frame->size().width() * DesktopFrame::kBytesPerPixel);
+    data = data.subspan(base::checked_cast<size_t>(frame->stride()));
   }
 }
 
@@ -34,15 +37,16 @@ bool DesktopFrameDataEquals(const DesktopFrame& left,
     return false;
   }
 
-  const uint8_t* left_array = left.data();
-  const uint8_t* right_array = right.data();
+  base::span<const uint8_t> left_array = left;
+  base::span<const uint8_t> right_array = right;
   for (int i = 0; i < left.size().height(); i++) {
-    if (memcmp(left_array, right_array,
+    if (memcmp(left_array.data(), right_array.data(),
                DesktopFrame::kBytesPerPixel * left.size().width()) != 0) {
       return false;
     }
-    left_array += left.stride();
-    right_array += right.stride();
+    left_array = left_array.subspan(base::checked_cast<size_t>(left.stride()));
+    right_array =
+        right_array.subspan(base::checked_cast<size_t>(right.stride()));
   }
 
   return true;

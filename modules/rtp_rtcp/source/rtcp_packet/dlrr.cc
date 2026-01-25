@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -43,25 +44,27 @@ Dlrr::Dlrr(const Dlrr& other) = default;
 
 Dlrr::~Dlrr() = default;
 
-bool Dlrr::Parse(const uint8_t* buffer, uint16_t block_length_32bits) {
+bool Dlrr::Parse(base::span<const uint8_t> buffer,
+                 uint16_t block_length_32bits) {
   RTC_DCHECK(buffer[0] == kBlockType);
   // kReserved = buffer[1];
   RTC_DCHECK_EQ(block_length_32bits,
-                ByteReader<uint16_t>::ReadBigEndian(&buffer[2]));
+                ByteReader<uint16_t>::ReadBigEndian((&buffer).data()[2]));
   if (block_length_32bits % 3 != 0) {
     RTC_LOG(LS_WARNING) << "Invalid size for dlrr block.";
     return false;
   }
 
   size_t blocks_count = block_length_32bits / 3;
-  const uint8_t* read_at = buffer + kBlockHeaderLength;
+  base::span<const uint8_t> read_at = buffer.subspan(kBlockHeaderLength);
   sub_blocks_.resize(blocks_count);
   for (ReceiveTimeInfo& sub_block : sub_blocks_) {
-    sub_block.ssrc = ByteReader<uint32_t>::ReadBigEndian(&read_at[0]);
-    sub_block.last_rr = ByteReader<uint32_t>::ReadBigEndian(&read_at[4]);
+    sub_block.ssrc = ByteReader<uint32_t>::ReadBigEndian((&read_at).data()[0]);
+    sub_block.last_rr =
+        ByteReader<uint32_t>::ReadBigEndian((&read_at).data()[4]);
     sub_block.delay_since_last_rr =
-        ByteReader<uint32_t>::ReadBigEndian(&read_at[8]);
-    read_at += kSubBlockLength;
+        ByteReader<uint32_t>::ReadBigEndian((&read_at).data()[8]);
+    read_at = read_at.subspan(kSubBlockLength);
   }
   return true;
 }
@@ -72,7 +75,7 @@ size_t Dlrr::BlockLength() const {
   return kBlockHeaderLength + kSubBlockLength * sub_blocks_.size();
 }
 
-void Dlrr::Create(uint8_t* buffer) const {
+void Dlrr::Create(base::span<uint8_t> buffer) const {
   if (sub_blocks_.empty())  // No subblocks, no need to write header either.
     return;
   // Create block header.
@@ -80,17 +83,17 @@ void Dlrr::Create(uint8_t* buffer) const {
   buffer[0] = kBlockType;
   buffer[1] = kReserved;
   ByteWriter<uint16_t>::WriteBigEndian(
-      &buffer[2], dchecked_cast<uint16_t>(3 * sub_blocks_.size()));
+      (&buffer).data()[2], dchecked_cast<uint16_t>(3 * sub_blocks_.size()));
   // Create sub blocks.
-  uint8_t* write_at = buffer + kBlockHeaderLength;
+  base::span<uint8_t> write_at = buffer.subspan(kBlockHeaderLength);
   for (const ReceiveTimeInfo& sub_block : sub_blocks_) {
     ByteWriter<uint32_t>::WriteBigEndian(&write_at[0], sub_block.ssrc);
     ByteWriter<uint32_t>::WriteBigEndian(&write_at[4], sub_block.last_rr);
     ByteWriter<uint32_t>::WriteBigEndian(&write_at[8],
                                          sub_block.delay_since_last_rr);
-    write_at += kSubBlockLength;
+    write_at = write_at.subspan(kSubBlockLength);
   }
-  RTC_DCHECK_EQ(buffer + BlockLength(), write_at);
+  UNSAFE_TODO(RTC_DCHECK_EQ(buffer.data() + BlockLength(), write_at.data()));
 }
 
 }  // namespace rtcp

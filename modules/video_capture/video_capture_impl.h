@@ -11,6 +11,7 @@
 #ifndef MODULES_VIDEO_CAPTURE_MAIN_SOURCE_VIDEO_CAPTURE_IMPL_H_
 #define MODULES_VIDEO_CAPTURE_MAIN_SOURCE_VIDEO_CAPTURE_IMPL_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -121,8 +122,8 @@ class RTC_EXPORT VideoCaptureImpl : public VideoCaptureModule {
 
   int64_t _lastProcessFrameTimeNanos RTC_GUARDED_BY(capture_checker_);
   // timestamp for local captured frames
-  int64_t _incomingFrameTimesNanos[kFrameRateCountHistorySize] RTC_GUARDED_BY(
-      capture_checker_);
+  std::array<int64_t, kFrameRateCountHistorySize> _incomingFrameTimesNanos
+      RTC_GUARDED_BY(capture_checker_);
   // Set if the frame should be rotated by the capture module.
   VideoRotation _rotateFrame RTC_GUARDED_BY(api_lock_);
 

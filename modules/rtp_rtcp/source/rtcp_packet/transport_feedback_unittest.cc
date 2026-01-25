@@ -10,6 +10,7 @@
 
 #include "modules/rtp_rtcp/source/rtcp_packet/transport_feedback.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -64,7 +65,7 @@ MATCHER(IsValidFeedback, "") {
 
 TransportFeedback Parse(ArrayView<const uint8_t> buffer) {
   rtcp::CommonHeader header;
-  EXPECT_TRUE(header.Parse(buffer.data(), buffer.size()));
+  EXPECT_TRUE(header.Parse(buffer, buffer.size()));
   EXPECT_EQ(header.type(), TransportFeedback::kPacketType);
   EXPECT_EQ(header.fmt(), TransportFeedback::kFeedbackMessageType);
   TransportFeedback feedback;
@@ -115,7 +116,7 @@ class FeedbackTester {
       expected_deltas_.push_back(received_ts[i] - received_ts[i - 1]);
     }
     ASSERT_TRUE(feedback_->IsConsistent());
-    expected_seq_.assign(received_seq.begin(), received_seq.end());
+    expected_seq_.assign(received_seq.begin().data(), received_seq.end());
   }
 
   void VerifyPacket() {
@@ -376,7 +377,7 @@ TEST(RtcpPacketTest, TransportFeedbackOneToTwoBitVectorSplit) {
                                     (kSmallDeltaSize * (kNumPackets - 1)) +
                                     (kLargeDeltaSize * 1);
 
-  uint16_t kReceived[kNumPackets];
+  std::array<uint16_t, kNumPackets> kReceived;
   for (size_t i = 0; i < kNumPackets; ++i)
     kReceived[i] = i;
 
@@ -538,7 +539,7 @@ TEST(RtcpPacketTest, TransportFeedbackPadding) {
   const size_t kExpectedSizeWithPadding =
       (kExpectedSizeWords * 4) + kPaddingBytes;
   uint8_t mod_buffer[kExpectedSizeWithPadding];
-  memcpy(mod_buffer, packet.data(), kExpectedSizeWords * 4);
+  memcpy(mod_buffer, packet.data().data(), kExpectedSizeWords * 4);
   memset(&mod_buffer[kExpectedSizeWords * 4], 0, kPaddingBytes - 1);
   mod_buffer[kExpectedSizeWithPadding - 1] =
       kPaddingBytes + kExpectedPaddingSizeBytes;
@@ -575,7 +576,7 @@ TEST(RtcpPacketTest, TransportFeedbackPaddingBackwardsCompatibility) {
   // byte to verify that we can parse packets from old clients, where zero
   // padding of up to three bytes was used without the padding bit being set.
   uint8_t mod_buffer[kExpectedSizeWords * 4];
-  memcpy(mod_buffer, packet.data(), kExpectedSizeWords * 4);
+  memcpy(mod_buffer, packet.data().data(), kExpectedSizeWords * 4);
   mod_buffer[kExpectedSizeWords * 4 - 1] = 0;
   const uint8_t padding_flag = 1 << 5;
   mod_buffer[0] &= ~padding_flag;  // Unset padding flag.

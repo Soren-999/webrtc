@@ -11,6 +11,7 @@
 #ifndef MODULES_VIDEO_CODING_DEPRECATED_DECODING_STATE_H_
 #define MODULES_VIDEO_CODING_DEPRECATED_DECODING_STATE_H_
 
+#include <array>
 #include <cstdint>
 #include <map>
 #include <set>
@@ -78,7 +79,7 @@ class VCMDecodingState {
   bool in_initial_state_;
 
   // Used to check references in flexible mode.
-  bool frame_decoded_[kFrameDecodedLength];
+  std::array<bool, kFrameDecodedLength> frame_decoded_;
   uint16_t frame_decoded_cleared_to_;
   std::set<int> received_sps_;
   std::map<int, int> received_pps_;

@@ -28,6 +28,7 @@
 #include <xf86drm.h>
 
 #include <algorithm>
+#include <array>
 #include <cerrno>
 #include <cstdint>
 #include <cstring>
@@ -569,7 +570,7 @@ bool EglDrmDevice::ImageFromDmaBuf(const DesktopSize& size,
     return false;
   }
 
-  EGLint attribs[47];
+  std::array<EGLint, 47> attribs;
   int atti = 0;
 
   attribs[atti++] = EGL_WIDTH;

@@ -10,6 +10,7 @@
 
 #include "modules/audio_processing/utility/pffft_wrapper.h"
 
+#include <array>
 #include <cstddef>
 #include <memory>
 
@@ -70,8 +71,8 @@ bool Pffft::IsValidFftSize(size_t fft_size, FftType fft_type) {
   // PFFFT only supports transforms for inputs of length N of the form
   // N = (2^a)*(3^b)*(5^c) where b >=0 and c >= 0 and a >= 5 for the real FFT
   // and a >= 4 for the complex FFT.
-  constexpr int kFactors[] = {2, 3, 5};
-  int factorization[] = {0, 0, 0};
+  constexpr auto kFactors = std::to_array<int>({2, 3, 5});
+  auto factorization = std::to_array<int>({0, 0, 0});
   int n = static_cast<int>(fft_size);
   for (int i = 0; i < 3; ++i) {
     while (n % kFactors[i] == 0) {

@@ -17,6 +17,7 @@
 #include <cstdlib>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/vad/common.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -77,7 +78,7 @@ TEST(VoiceActivityDetectorTest, Speech16kHzHasHighVoiceProbabilities) {
   size_t num_chunks = 0;
   while (fread(&data[0], sizeof(data[0]), data.size(), pcm_file) ==
          data.size()) {
-    vad.ProcessChunk(&data[0], data.size(), kSampleRateHz);
+    vad.ProcessChunk(data, data.size(), kSampleRateHz);
 
     mean_probability += vad.last_voice_probability();
 
@@ -112,7 +113,7 @@ TEST(VoiceActivityDetectorTest, Speech32kHzHasHighVoiceProbabilities) {
   size_t num_chunks = 0;
   while (fread(&data[0], sizeof(data[0]), data.size(), pcm_file) ==
          data.size()) {
-    vad.ProcessChunk(&data[0], data.size(), kSampleRateHz);
+    vad.ProcessChunk(data, data.size(), kSampleRateHz);
 
     mean_probability += vad.last_voice_probability();
 
@@ -135,7 +136,7 @@ TEST(VoiceActivityDetectorTest, Noise16kHzHasLowVoiceProbabilities) {
   for (size_t i = 0; i < kNumChunks; ++i) {
     GenerateNoise(&data);
 
-    vad.ProcessChunk(&data[0], data.size(), kSampleRateHz);
+    vad.ProcessChunk(data, data.size(), kSampleRateHz);
 
     // Before the |vad has enough data to process an ISAC block it will return
     // the default value, 1.f, which would ruin the `max_probability` value.
@@ -158,7 +159,7 @@ TEST(VoiceActivityDetectorTest, Noise32kHzHasLowVoiceProbabilities) {
   for (size_t i = 0; i < kNumChunks; ++i) {
     GenerateNoise(&data);
 
-    vad.ProcessChunk(&data[0], data.size(), 2 * kSampleRateHz);
+    vad.ProcessChunk(data, data.size(), 2 * kSampleRateHz);
 
     // Before the |vad has enough data to process an ISAC block it will return
     // the default value, 1.f, which would ruin the `max_probability` value.

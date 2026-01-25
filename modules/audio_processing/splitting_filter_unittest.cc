@@ -10,6 +10,7 @@
 
 #include "modules/audio_processing/splitting_filter.h"
 
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstring>
@@ -37,7 +38,7 @@ TEST(SplittingFilterTest, SplitsIntoThreeBandsAndReconstructs) {
   static const int kChannels = 1;
   static const int kSampleRateHz = 48000;
   static const size_t kNumBands = 3;
-  static const int kFrequenciesHz[kNumBands] = {1000, 12000, 18000};
+  static const std::array<int, kNumBands> kFrequenciesHz = {1000, 12000, 18000};
   static const float kAmplitude = 8192.f;
   static const size_t kChunks = 8;
   SplittingFilter splitting_filter(kChannels, kNumBands,
@@ -47,7 +48,7 @@ TEST(SplittingFilterTest, SplitsIntoThreeBandsAndReconstructs) {
   ChannelBuffer<float> out_data(kSamplesPer48kHzChannel, kChannels, kNumBands);
   for (size_t i = 0; i < kChunks; ++i) {
     // Input signal generation.
-    bool is_present[kNumBands];
+    std::array<bool, kNumBands> is_present;
     memset(in_data.channels()[0], 0,
            kSamplesPer48kHzChannel * sizeof(in_data.channels()[0][0]));
     for (size_t j = 0; j < kNumBands; ++j) {
@@ -62,7 +63,7 @@ TEST(SplittingFilterTest, SplitsIntoThreeBandsAndReconstructs) {
     // Three band splitting filter.
     splitting_filter.Analysis(&in_data, &bands);
     // Energy calculation.
-    float energy[kNumBands];
+    std::array<float, kNumBands> energy;
     for (size_t j = 0; j < kNumBands; ++j) {
       energy[j] = 0.f;
       for (size_t k = 0; k < kSamplesPer16kHzChannel; ++k) {

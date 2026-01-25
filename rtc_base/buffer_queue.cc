@@ -52,7 +52,7 @@ bool BufferQueue::ReadFront(void* buffer, size_t bytes, size_t* bytes_read) {
   queue_.pop_front();
 
   bytes = std::min(bytes, packet->size());
-  memcpy(buffer, packet->data(), bytes);
+  memcpy(buffer, packet->data().data(), bytes);
 
   if (bytes_read)
     *bytes_read = bytes;

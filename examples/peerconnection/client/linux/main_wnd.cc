@@ -446,7 +446,7 @@ void GtkMainWnd::OnRedraw() {
 void GtkMainWnd::Draw(GtkWidget* widget, cairo_t* cr) {
   cairo_format_t format = CAIRO_FORMAT_ARGB32;
   cairo_surface_t* surface = cairo_image_surface_create_for_data(
-      draw_buffer_.data(), format, width_, height_,
+      draw_buffer_.data().data(), format, width_, height_,
       cairo_format_stride_for_width(format, width_));
   cairo_set_source_surface(cr, surface, 0, 0);
   cairo_rectangle(cr, 0, 0, width_, height_);
@@ -499,10 +499,10 @@ void GtkMainWnd::VideoRenderer::OnFrame(const webrtc::VideoFrame& video_frame) {
   // lowest address. Libyuv's ARGB format (surprisingly?) uses the same
   // little-endian format, with B in the first byte in memory, regardless of
   // native endianness.
-  libyuv::I420ToARGB(buffer->DataY(), buffer->StrideY(), buffer->DataU(),
-                     buffer->StrideU(), buffer->DataV(), buffer->StrideV(),
-                     image_.data(), width_ * 4, buffer->width(),
-                     buffer->height());
+  libyuv::I420ToARGB(
+      buffer->DataY().data(), buffer->StrideY(), buffer->DataU().data(),
+      buffer->StrideU(), buffer->DataV().data(), buffer->StrideV(),
+      image_.data().data(), width_ * 4, buffer->width(), buffer->height());
 
   gdk_threads_leave();
 

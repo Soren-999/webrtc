@@ -197,7 +197,8 @@ void TestRedFec::Run() {
     EXPECT_EQ(NetEq::kOK, _neteq->GetAudio(&audioFrame, &muted));
     EXPECT_TRUE(_resampler_helper.MaybeResample(outFreqHzB, &audioFrame));
     ASSERT_FALSE(muted);
-    _outFileB.Write10MsData(audioFrame.data(), audioFrame.samples_per_channel_);
+    _outFileB.Write10MsData(audioFrame.data().data(),
+                            audioFrame.samples_per_channel_);
   }
   _inFileA.Rewind();
 }

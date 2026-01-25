@@ -16,6 +16,7 @@
 #include <utility>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -60,7 +61,8 @@ bool CopyOnWriteBuffer::operator==(const CopyOnWriteBuffer& buf) const {
   RTC_DCHECK(IsConsistent());
   RTC_DCHECK(buf.IsConsistent());
   return size_ == buf.size_ &&
-         (cdata() == buf.cdata() || memcmp(cdata(), buf.cdata(), size_) == 0);
+         (cdata() == buf.cdata() ||
+          memcmp(cdata().data(), buf.cdata().data(), size_) == 0);
 }
 
 void CopyOnWriteBuffer::SetSize(size_t size) {
@@ -124,8 +126,8 @@ void CopyOnWriteBuffer::UnshareAndEnsureCapacity(size_t new_capacity) {
     return;
   }
 
-  buffer_ =
-      new RefCountedBuffer(buffer_->data() + offset_, size_, new_capacity);
+  buffer_ = new RefCountedBuffer(buffer_->data().subspan(offset_), size_,
+                                 new_capacity);
   offset_ = 0;
   RTC_DCHECK(IsConsistent());
 }

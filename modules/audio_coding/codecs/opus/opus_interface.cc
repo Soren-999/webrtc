@@ -10,9 +10,11 @@
 
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 enum {
@@ -229,10 +231,10 @@ int16_t WebRtcOpus_SetMaxPlaybackRate(OpusEncInst* inst, int32_t frequency_hz) {
 }
 
 int16_t WebRtcOpus_GetMaxPlaybackRate(OpusEncInst* const inst,
-                                      int32_t* result_hz) {
+                                      base::span<int32_t> result_hz) {
   if (inst->encoder) {
-    if (opus_encoder_ctl(inst->encoder, OPUS_GET_MAX_BANDWIDTH(result_hz)) ==
-        OPUS_OK) {
+    if (opus_encoder_ctl(inst->encoder, UNSAFE_TODO(OPUS_GET_MAX_BANDWIDTH(
+                                            result_hz.data()))) == OPUS_OK) {
       return 0;
     }
     return -1;
@@ -263,7 +265,7 @@ int16_t WebRtcOpus_GetMaxPlaybackRate(OpusEncInst* const inst,
     max_bandwidth = bandwidth;
     s++;
   }
-  *result_hz = max_bandwidth;
+  result_hz[0] = max_bandwidth;
   return 0;
 }
 
@@ -502,7 +504,7 @@ static int DecodeNative(OpusDecInst* inst,
                         const uint8_t* encoded,
                         size_t encoded_bytes,
                         int frame_size,
-                        int16_t* decoded,
+                        base::span<int16_t> decoded,
                         int16_t* audio_type,
                         int decode_fec) {
   int decoded_samples_per_channel = -1;
@@ -516,12 +518,12 @@ static int DecodeNative(OpusDecInst* inst,
     }
     decoded_samples_per_channel = opus_decode(
         inst->decoder, encoded, static_cast<opus_int32>(encoded_bytes),
-        reinterpret_cast<opus_int16*>(decoded), frame_size, decode_fec);
+        reinterpret_cast<opus_int16*>(decoded.data()), frame_size, decode_fec);
   } else {
     decoded_samples_per_channel = opus_multistream_decode(
         inst->multistream_decoder, encoded,
         static_cast<opus_int32>(encoded_bytes),
-        reinterpret_cast<opus_int16*>(decoded), frame_size, decode_fec);
+        reinterpret_cast<opus_int16*>(decoded.data()), frame_size, decode_fec);
   }
 
   if (decoded_samples_per_channel <= 0)
@@ -549,7 +551,7 @@ static int DecodeNative(OpusDecInst* inst,
   return decoded_samples_per_channel;
 }
 
-static int DecodePlc(OpusDecInst* inst, int16_t* decoded) {
+static int DecodePlc(OpusDecInst* inst, base::span<int16_t> decoded) {
   int16_t audio_type = 0;
   int decoded_samples;
   int plc_samples =
@@ -567,7 +569,7 @@ static int DecodePlc(OpusDecInst* inst, int16_t* decoded) {
 int WebRtcOpus_Decode(OpusDecInst* inst,
                       const uint8_t* encoded,
                       size_t encoded_bytes,
-                      int16_t* decoded,
+                      base::span<int16_t> decoded,
                       int16_t* audio_type) {
   int decoded_samples_per_channel;
   if (encoded_bytes == 0) {
@@ -588,7 +590,7 @@ int WebRtcOpus_Decode(OpusDecInst* inst,
 int WebRtcOpus_DecodeFec(OpusDecInst* inst,
                          const uint8_t* encoded,
                          size_t encoded_bytes,
-                         int16_t* decoded,
+                         base::span<int16_t> decoded,
                          int16_t* audio_type) {
   int decoded_samples;
   int fec_samples;
@@ -683,7 +685,7 @@ int WebRtcOpus_NumSilkFrames(const uint8_t* payload) {
 // This method is based on Definition of the Opus Audio Codec
 // (https://tools.ietf.org/html/rfc6716). Basically, this method is based on
 // parsing the LP layer of an Opus packet, particularly the LBRR flag.
-int WebRtcOpus_PacketHasFec(const uint8_t* payload,
+int WebRtcOpus_PacketHasFec(base::span<const uint8_t> payload,
                             size_t payload_length_bytes) {
   if (payload == nullptr || payload_length_bytes == 0)
     return 0;
@@ -692,11 +694,11 @@ int WebRtcOpus_PacketHasFec(const uint8_t* payload,
   if (payload[0] & 0x80)
     return 0;
 
-  int silk_frames = WebRtcOpus_NumSilkFrames(payload);
+  int silk_frames = WebRtcOpus_NumSilkFrames(payload.data());
   if (silk_frames == 0)
     return 0;  // Not valid.
 
-  const int channels = opus_packet_get_nb_channels(payload);
+  const int channels = opus_packet_get_nb_channels(payload.data());
   RTC_DCHECK(channels == 1 || channels == 2);
 
   // Max number of frames in an Opus packet is 48.
@@ -705,8 +707,9 @@ int WebRtcOpus_PacketHasFec(const uint8_t* payload,
 
   // Parse packet to get the frames. But we only care about the first frame,
   // since we can only decode the FEC from the first one.
-  if (opus_packet_parse(payload, static_cast<opus_int32>(payload_length_bytes),
-                        nullptr, frame_data, frame_sizes, nullptr) < 0) {
+  if (opus_packet_parse(payload.data(),
+                        static_cast<opus_int32>(payload_length_bytes), nullptr,
+                        frame_data, frame_sizes, nullptr) < 0) {
     return 0;
   }
 
@@ -732,7 +735,7 @@ int WebRtcOpus_PacketHasFec(const uint8_t* payload,
   return 0;
 }
 
-int WebRtcOpus_PacketHasVoiceActivity(const uint8_t* payload,
+int WebRtcOpus_PacketHasVoiceActivity(base::span<const uint8_t> payload,
                                       size_t payload_length_bytes) {
   if (payload == nullptr || payload_length_bytes == 0)
     return 0;
@@ -741,21 +744,21 @@ int WebRtcOpus_PacketHasVoiceActivity(const uint8_t* payload,
   if (payload[0] & 0x80)
     return -1;
 
-  int silk_frames = WebRtcOpus_NumSilkFrames(payload);
+  int silk_frames = WebRtcOpus_NumSilkFrames(payload.data());
   if (silk_frames == 0)
     return -1;
 
-  const int channels = opus_packet_get_nb_channels(payload);
+  const int channels = opus_packet_get_nb_channels(payload.data());
   RTC_DCHECK(channels == 1 || channels == 2);
 
   // Max number of frames in an Opus packet is 48.
-  opus_int16 frame_sizes[48];
-  const unsigned char* frame_data[48];
+  std::array<opus_int16, 48> frame_sizes;
+  std::array<const unsigned char*, 48> frame_data;
 
   // Parse packet to get the frames.
-  int frames =
-      opus_packet_parse(payload, static_cast<opus_int32>(payload_length_bytes),
-                        nullptr, frame_data, frame_sizes, nullptr);
+  int frames = opus_packet_parse(
+      payload.data(), static_cast<opus_int32>(payload_length_bytes), nullptr,
+      frame_data.data(), frame_sizes.data(), nullptr);
   if (frames < 0)
     return -1;
 

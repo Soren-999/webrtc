@@ -13,22 +13,25 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "common_audio/real_fourier.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
 
-void LappedTransform::BlockThunk::ProcessBlock(const float* const* input,
-                                               size_t num_frames,
-                                               size_t num_input_channels,
-                                               size_t num_output_channels,
-                                               float* const* output) {
+void LappedTransform::BlockThunk::ProcessBlock(
+    base::span<const float* const> input,
+    size_t num_frames,
+    size_t num_input_channels,
+    size_t num_output_channels,
+    base::span<float* const> output) {
   RTC_CHECK_EQ(num_input_channels, parent_->num_in_channels_);
   RTC_CHECK_EQ(num_output_channels, parent_->num_out_channels_);
   RTC_CHECK_EQ(parent_->block_length_, num_frames);
 
   for (size_t i = 0; i < num_input_channels; ++i) {
-    memcpy(parent_->real_buf_.Row(i), input[i], num_frames * sizeof(*input[0]));
+    memcpy(parent_->real_buf_.Row(i).data(), input[i],
+           num_frames * sizeof(*input[0]));
     parent_->fft_->Forward(parent_->real_buf_.Row(i),
                            parent_->cplx_pre_.Row(i));
   }
@@ -43,7 +46,7 @@ void LappedTransform::BlockThunk::ProcessBlock(const float* const* input,
   for (size_t i = 0; i < num_output_channels; ++i) {
     parent_->fft_->Inverse(parent_->cplx_post_.Row(i),
                            parent_->real_buf_.Row(i));
-    memcpy(output[i], parent_->real_buf_.Row(i),
+    memcpy(output[i], parent_->real_buf_.Row(i).data(),
            num_frames * sizeof(*input[0]));
   }
 }
@@ -90,8 +93,8 @@ LappedTransform::LappedTransform(size_t num_in_channels,
 
 LappedTransform::~LappedTransform() = default;
 
-void LappedTransform::ProcessChunk(const float* const* in_chunk,
-                                   float* const* out_chunk) {
+void LappedTransform::ProcessChunk(base::span<const float* const> in_chunk,
+                                   base::span<float* const> out_chunk) {
   blocker_.ProcessChunk(in_chunk, chunk_length_, num_in_channels_,
                         num_out_channels_, out_chunk);
 }

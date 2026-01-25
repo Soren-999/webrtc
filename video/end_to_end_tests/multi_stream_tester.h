@@ -11,6 +11,7 @@
 #ifndef VIDEO_END_TO_END_TESTS_MULTI_STREAM_TESTER_H_
 #define VIDEO_END_TO_END_TESTS_MULTI_STREAM_TESTER_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <map>
@@ -39,7 +40,9 @@ class MultiStreamTester {
     uint32_t ssrc;
     int width;
     int height;
-  } codec_settings[kNumStreams];
+  };
+  std::array<webrtc::MultiStreamTester::CodecSettings, kNumStreams>
+      codec_settings;
 
   MultiStreamTester();
 

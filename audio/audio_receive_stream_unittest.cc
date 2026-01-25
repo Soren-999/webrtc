@@ -28,6 +28,7 @@
 #include "audio/channel_receive.h"
 #include "audio/conversion.h"
 #include "audio/mock_voe_channel_proxy.h"
+#include "base/containers/span.h"
 #include "call/audio_receive_stream.h"
 #include "call/audio_state.h"
 #include "call/rtp_stream_receiver_controller.h"
@@ -211,7 +212,8 @@ std::vector<uint8_t> CreateRtcpSenderReport() {
   packet[1] = 0xc8;  // PT = 200, SR.
   // Length in number of 32-bit words - 1.
   ByteWriter<uint16_t>::WriteBigEndian(&packet[2], 6);
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[4], kLocalSsrc);
+  ByteWriter<uint32_t>::WriteBigEndian(
+      base::span<unsigned char>(packet).subspan(4u), kLocalSsrc);
   return packet;
 }
 }  // namespace

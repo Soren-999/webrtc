@@ -10,6 +10,7 @@
 
 #include <stdio.h>
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -21,6 +22,7 @@
 #include "api/test/create_frame_generator.h"
 #include "api/test/frame_generator_interface.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -82,7 +84,7 @@ class FrameGeneratorTest : public ::testing::Test {
 
   void WriteNV12File(FILE* file, uint8_t y, uint8_t u, uint8_t v) {
     RTC_DCHECK(file);
-    uint8_t plane_buffer[y_size];
+    std::array<uint8_t, y_size> plane_buffer;
 
     memset(&plane_buffer, y, y_size);
     fwrite(&plane_buffer, 1, y_size, file);
@@ -99,7 +101,7 @@ class FrameGeneratorTest : public ::testing::Test {
                            uint8_t v) {
     // Check that frame is valid, has the correct color and timestamp are clean.
     scoped_refptr<I420BufferInterface> i420_buffer = frame.buffer->ToI420();
-    const uint8_t* buffer;
+    base::span<const uint8_t> buffer;
     buffer = i420_buffer->DataY();
     for (int i = 0; i < y_size; ++i)
       ASSERT_EQ(y, buffer[i]);
@@ -115,7 +117,7 @@ class FrameGeneratorTest : public ::testing::Test {
     // Generate a 64-bit hash from the frame's buffer.
     uint64_t hash = 19;
     scoped_refptr<I420BufferInterface> i420_buffer = frame.buffer->ToI420();
-    const uint8_t* buffer = i420_buffer->DataY();
+    base::span<const uint8_t> buffer = i420_buffer->DataY();
     for (int i = 0; i < y_size; ++i) {
       hash = (37 * hash) + buffer[i];
     }
@@ -265,7 +267,7 @@ TEST_F(FrameGeneratorTest, SlideGenerator) {
   const int kRepeatCount = 3;
   std::unique_ptr<FrameGeneratorInterface> generator(
       CreateSlideFrameGenerator(kFrameWidth, kFrameHeight, kRepeatCount));
-  uint64_t hashes[kGenCount];
+  std::array<uint64_t, kGenCount> hashes;
   for (int i = 0; i < kGenCount; ++i) {
     hashes[i] = Hash(generator->NextFrame());
   }

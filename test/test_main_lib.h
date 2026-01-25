@@ -12,6 +12,8 @@
 
 #include <memory>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // Class to initialize test environment and run tests.
@@ -29,7 +31,7 @@ class TestMain {
   virtual int Init(int* argc, char* argv[]) = 0;
 
   // Runs test end return result error code. 0 - no errors.
-  virtual int Run(int argc, char* argv[]) = 0;
+  virtual int Run(int argc, base::span<char*> argv) = 0;
 
  protected:
   TestMain() = default;

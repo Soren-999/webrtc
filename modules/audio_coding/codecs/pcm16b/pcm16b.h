@@ -17,6 +17,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -37,7 +39,9 @@ extern "C" {
  *                                Always equal to twice the len input parameter.
  */
 
-size_t WebRtcPcm16b_Encode(const int16_t* speech, size_t len, uint8_t* encoded);
+size_t WebRtcPcm16b_Encode(base::span<const int16_t> speech,
+                           size_t len,
+                           base::span<uint8_t> encoded);
 
 /****************************************************************************
  * WebRtcPcm16b_Decode(...)
@@ -54,7 +58,9 @@ size_t WebRtcPcm16b_Encode(const int16_t* speech, size_t len, uint8_t* encoded);
  * Returned value               : Samples in speech
  */
 
-size_t WebRtcPcm16b_Decode(const uint8_t* encoded, size_t len, int16_t* speech);
+size_t WebRtcPcm16b_Decode(base::span<const uint8_t> encoded,
+                           size_t len,
+                           base::span<int16_t> speech);
 
 #ifdef __cplusplus
 }

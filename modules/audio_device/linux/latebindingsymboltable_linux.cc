@@ -13,6 +13,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/logging.h"
 
 #ifdef WEBRTC_LINUX
@@ -90,14 +91,14 @@ static bool LoadSymbol(DllHandle handle,
 // caller may later interpret as a valid address.
 bool InternalLoadSymbols(DllHandle handle,
                          int num_symbols,
-                         const char* const symbol_names[],
-                         void* symbols[]) {
+                         base::span<const char* const> symbol_names,
+                         base::span<void*> symbols) {
 #ifdef WEBRTC_LINUX
   // Clear any old errors.
   dlerror();
 #endif
   for (int i = 0; i < num_symbols; ++i) {
-    if (!LoadSymbol(handle, symbol_names[i], &symbols[i])) {
+    if (!LoadSymbol(handle, symbol_names[i], (&symbols).data()[i])) {
       return false;
     }
   }

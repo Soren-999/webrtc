@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/zero_memory.h"
 #include "third_party/libsrtp/crypto/include/auth.h"
@@ -61,7 +62,7 @@ static const srtp_auth_type_t external_hmac = {
 srtp_err_status_t external_hmac_alloc(srtp_auth_t** a,
                                       int key_len,
                                       int out_len) {
-  uint8_t* pointer;
+  base::span<uint8_t> pointer;
 
   // Check key length - note that we don't support keys larger
   // than 20 bytes yet
@@ -83,7 +84,7 @@ srtp_err_status_t external_hmac_alloc(srtp_auth_t** a,
   // const conversion is required. `external_hmac` is constant because we don't
   // want to increase global count in Chrome.
   (*a)->type = const_cast<srtp_auth_type_t*>(&external_hmac);
-  (*a)->state = pointer + sizeof(srtp_auth_t);
+  (*a)->state = pointer.subspan(sizeof(srtp_auth_t));
   (*a)->out_len = out_len;
   (*a)->key_len = key_len;
   (*a)->prefix_len = 0;

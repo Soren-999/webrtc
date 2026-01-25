@@ -18,6 +18,7 @@
 #include <memory>
 #include <tuple>
 
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/resampler/sinc_resampler.h"
 #include "common_audio/resampler/sinusoidal_linear_chirp_source.h"
@@ -61,8 +62,8 @@ class PushSincResamplerTest : public ::testing::TestWithParam<
 
 class ZeroSource : public SincResamplerCallback {
  public:
-  void Run(size_t frames, float* destination) override {
-    std::memset(destination, 0, sizeof(float) * frames);
+  void Run(size_t frames, base::span<float> destination) override {
+    std::memset(destination.data(), 0, sizeof(float) * frames);
   }
 };
 

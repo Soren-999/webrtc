@@ -14,6 +14,8 @@
  *
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
 #ifdef WEBRTC_ARCH_ARM_V7
@@ -66,10 +68,10 @@ static const uint16_t kResampleAllpass2[3] = {12199, 37471, 60255};
 
 // decimator
 #if !defined(MIPS32_LE)
-void WebRtcSpl_DownsampleBy2(const int16_t* in,
+void WebRtcSpl_DownsampleBy2(base::span<const int16_t>in,
                              size_t len,
-                             int16_t* out,
-                             int32_t* filtState) {
+                             base::span<int16_t>out,
+                             base::span<int32_t>filtState) {
   int32_t tmp1, tmp2, diff, in32, out32;
   size_t i;
 
@@ -84,7 +86,7 @@ void WebRtcSpl_DownsampleBy2(const int16_t* in,
 
   for (i = (len >> 1); i > 0; i--) {
     // lower allpass filter
-    in32 = (int32_t)(*in++) * (1 << 10);
+    in32 = (int32_t)((base::PostIncrementSpan(in))[0]) * (1 << 10);
     diff = in32 - state1;
     tmp1 = MUL_ACCUM_1(kResampleAllpass2[0], diff, state0);
     state0 = in32;
@@ -96,7 +98,7 @@ void WebRtcSpl_DownsampleBy2(const int16_t* in,
     state2 = tmp2;
 
     // upper allpass filter
-    in32 = (int32_t)(*in++) * (1 << 10);
+    in32 = (int32_t)((base::PostIncrementSpan(in))[0]) * (1 << 10);
     diff = in32 - state5;
     tmp1 = MUL_ACCUM_1(kResampleAllpass1[0], diff, state4);
     state4 = in32;
@@ -111,7 +113,7 @@ void WebRtcSpl_DownsampleBy2(const int16_t* in,
     out32 = (state3 + state7 + 1024) >> 11;
 
     // limit amplitude to prevent wrap-around, and write to output array
-    *out++ = WebRtcSpl_SatW32ToW16(out32);
+    (base::PostIncrementSpan(out))[0] = WebRtcSpl_SatW32ToW16(out32);
   }
 
   filtState[0] = state0;
@@ -125,10 +127,10 @@ void WebRtcSpl_DownsampleBy2(const int16_t* in,
 }
 #endif  // #if defined(MIPS32_LE)
 
-void WebRtcSpl_UpsampleBy2(const int16_t* in,
+void WebRtcSpl_UpsampleBy2(base::span<const int16_t>in,
                            size_t len,
-                           int16_t* out,
-                           int32_t* filtState) {
+                           base::span<int16_t>out,
+                           base::span<int32_t>filtState) {
   int32_t tmp1, tmp2, diff, in32, out32;
   size_t i;
 
@@ -143,7 +145,7 @@ void WebRtcSpl_UpsampleBy2(const int16_t* in,
 
   for (i = len; i > 0; i--) {
     // lower allpass filter
-    in32 = (int32_t)(*in++) * (1 << 10);
+    in32 = (int32_t)((base::PostIncrementSpan(in))[0]) * (1 << 10);
     diff = in32 - state1;
     tmp1 = MUL_ACCUM_1(kResampleAllpass1[0], diff, state0);
     state0 = in32;
@@ -156,7 +158,7 @@ void WebRtcSpl_UpsampleBy2(const int16_t* in,
 
     // round; limit amplitude to prevent wrap-around; write to output array
     out32 = (state3 + 512) >> 10;
-    *out++ = WebRtcSpl_SatW32ToW16(out32);
+    (base::PostIncrementSpan(out))[0] = WebRtcSpl_SatW32ToW16(out32);
 
     // upper allpass filter
     diff = in32 - state5;
@@ -171,7 +173,7 @@ void WebRtcSpl_UpsampleBy2(const int16_t* in,
 
     // round; limit amplitude to prevent wrap-around; write to output array
     out32 = (state7 + 512) >> 10;
-    *out++ = WebRtcSpl_SatW32ToW16(out32);
+    (base::PostIncrementSpan(out))[0] = WebRtcSpl_SatW32ToW16(out32);
   }
 
   filtState[0] = state0;

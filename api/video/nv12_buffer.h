@@ -17,6 +17,7 @@
 
 #include "api/scoped_refptr.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
 #include "rtc_base/memory/aligned_malloc.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -42,11 +43,11 @@ class RTC_EXPORT NV12Buffer : public NV12BufferInterface {
   int StrideY() const override;
   int StrideUV() const override;
 
-  const uint8_t* DataY() const override;
-  const uint8_t* DataUV() const override;
+  base::span<const uint8_t> DataY() const override;
+  base::span<const uint8_t> DataUV() const override;
 
-  uint8_t* MutableDataY();
-  uint8_t* MutableDataUV();
+  base::span<uint8_t> MutableDataY();
+  base::span<uint8_t> MutableDataUV();
 
   // Sets all three planes to all zeros. Used to work around for
   // quirks in memory checkers

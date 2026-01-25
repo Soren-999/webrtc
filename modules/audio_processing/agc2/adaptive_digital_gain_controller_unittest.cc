@@ -202,7 +202,7 @@ TEST(GainController2AdaptiveDigitalGainControllerTest, NoiseLimitsGain) {
     // Wait so that the adaptive gain applier has time to lower the gain.
     if (i > num_initial_frames) {
       const float maximal_ratio =
-          *std::max_element(fake_view[0].begin(), fake_view[0].end());
+          *std::max_element(fake_view[0].begin().data(), fake_view[0].end());
 
       EXPECT_NEAR(maximal_ratio, 1.0f, 0.001f);
     }
@@ -246,7 +246,7 @@ TEST(GainController2AdaptiveDigitalGainControllerTest, AudioLevelLimitsGain) {
     // Wait so that the adaptive gain applier has time to lower the gain.
     if (i > num_initial_frames) {
       const float maximal_ratio =
-          *std::max_element(fake_view[0].begin(), fake_view[0].end());
+          *std::max_element(fake_view[0].begin().data(), fake_view[0].end());
 
       EXPECT_NEAR(maximal_ratio, 1.0f, 0.001f);
     }

@@ -97,7 +97,7 @@ class VectorMath {
       return dot_product;
     }
 #endif
-    return std::inner_product(x.begin(), x.end(), y.begin(), 0.f);
+    return std::inner_product(x.begin().data(), x.end(), y.begin().data(), 0.f);
   }
 
  private:

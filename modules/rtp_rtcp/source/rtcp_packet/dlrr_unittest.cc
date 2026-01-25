@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "test/gtest.h"
 
@@ -27,7 +28,7 @@ constexpr uint32_t kLastRR = 0x23344556;
 constexpr uint32_t kDelay = 0x33343536;
 constexpr uint8_t kBlock[] = {0x05, 0x00, 0x00, 0x03, 0x12, 0x34, 0x56, 0x78,
                               0x23, 0x34, 0x45, 0x56, 0x33, 0x34, 0x35, 0x36};
-constexpr size_t kBlockSizeBytes = sizeof(kBlock);
+constexpr size_t kBlockSizeBytes = base::SpanificationSizeofForStdArray(kBlock);
 }  // namespace
 
 TEST(RtcpPacketDlrrTest, Empty) {
@@ -44,7 +45,7 @@ TEST(RtcpPacketDlrrTest, Create) {
   uint8_t buffer[kBlockSizeBytes];
 
   dlrr.Create(buffer);
-  EXPECT_EQ(0, memcmp(buffer, kBlock, kBlockSizeBytes));
+  EXPECT_EQ(0, memcmp(buffer.data(), kBlock.data(), kBlockSizeBytes));
 }
 
 TEST(RtcpPacketDlrrTest, Parse) {

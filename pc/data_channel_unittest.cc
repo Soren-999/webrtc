@@ -531,7 +531,7 @@ TEST_F(SctpDataChannelTest, DeprecatedClosedOnTransportError) {
 TEST_F(SctpDataChannelTest, ClosedWhenReceivedBufferFull) {
   SetChannelReady();
   CopyOnWriteBuffer buffer(1024);
-  memset(buffer.MutableData(), 0, buffer.size());
+  memset(buffer.MutableData().data(), 0, buffer.size());
 
   network_thread_.BlockingCall([&] {
     // Receiving data without having an observer will overflow the buffer.
@@ -590,7 +590,7 @@ TEST_F(SctpDataChannelTest, TransportDestroyedWhileDataBuffered) {
   SetChannelReady();
 
   CopyOnWriteBuffer buffer(100 * 1024);
-  memset(buffer.MutableData(), 0, buffer.size());
+  memset(buffer.MutableData().data(), 0, buffer.size());
   DataBuffer packet(buffer, true);
 
   // Send a very large packet, forcing the message to become buffered.

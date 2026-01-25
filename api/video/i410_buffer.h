@@ -18,6 +18,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_rotation.h"
+#include "base/containers/span.h"
 #include "rtc_base/memory/aligned_malloc.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -62,17 +63,17 @@ class RTC_EXPORT I410Buffer : public I410BufferInterface {
 
   int width() const override;
   int height() const override;
-  const uint16_t* DataY() const override;
-  const uint16_t* DataU() const override;
-  const uint16_t* DataV() const override;
+  base::span<const uint16_t> DataY() const override;
+  base::span<const uint16_t> DataU() const override;
+  base::span<const uint16_t> DataV() const override;
 
   int StrideY() const override;
   int StrideU() const override;
   int StrideV() const override;
 
-  uint16_t* MutableDataY();
-  uint16_t* MutableDataU();
-  uint16_t* MutableDataV();
+  base::span<uint16_t> MutableDataY();
+  base::span<uint16_t> MutableDataU();
+  base::span<uint16_t> MutableDataV();
 
   // Scale the cropped area of |src| to the size of |this| buffer, and
   // write the result into |this|.

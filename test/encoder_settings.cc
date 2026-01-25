@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2014 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -29,10 +31,13 @@ namespace webrtc {
 namespace test {
 
 const size_t DefaultVideoStreamFactory::kMaxNumberOfStreams;
-const int DefaultVideoStreamFactory::kMaxBitratePerStream[] = {150000, 450000,
-                                                               1500000};
-const int DefaultVideoStreamFactory::kDefaultMinBitratePerStream[] = {
-    30000, 200000, 700000};
+const auto kMaxBitratePerStream = std::to_array<int>({
+    150000,
+    450000,
+    1500000,
+});
+const auto kDefaultMinBitratePerStream =
+    std::to_array<int>({30000, 200000, 700000});
 
 // static
 std::vector<VideoStream> CreateVideoStreams(

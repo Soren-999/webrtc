@@ -19,6 +19,7 @@
 #include "api/environment/environment.h"
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/forward_error_correction.h"
@@ -221,12 +222,12 @@ std::vector<std::unique_ptr<RtpPacketToSend>> UlpfecGenerator::GetFecPackets() {
         std::make_unique<RtpPacketToSend>(*last_media_packet_);
     red_packet->SetPayloadType(red_payload_type_);
     red_packet->SetMarker(false);
-    uint8_t* payload_buffer = red_packet->SetPayloadSize(
+    base::span<uint8_t> payload_buffer = red_packet->SetPayloadSize(
         kRedForFecHeaderLength + fec_packet->data.size());
     // Primary RED header with F bit unset.
     // See https://tools.ietf.org/html/rfc2198#section-3
     payload_buffer[0] = ulpfec_payload_type_;  // RED header.
-    memcpy(&payload_buffer[1], fec_packet->data.data(),
+    memcpy(payload_buffer.subspan(1u).data(), fec_packet->data.data().data(),
            fec_packet->data.size());
     total_fec_size_bytes += red_packet->size();
     red_packet->set_packet_type(RtpPacketMediaType::kForwardErrorCorrection);

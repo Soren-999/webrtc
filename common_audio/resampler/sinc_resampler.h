@@ -18,6 +18,7 @@
 
 #include <memory>
 
+#include "base/containers/span.h"
 #include "rtc_base/gtest_prod_util.h"
 #include "rtc_base/memory/aligned_malloc.h"
 #include "rtc_base/system/arch.h"
@@ -30,7 +31,7 @@ namespace webrtc {
 class SincResamplerCallback {
  public:
   virtual ~SincResamplerCallback() {}
-  virtual void Run(size_t frames, float* destination) = 0;
+  virtual void Run(size_t frames, base::span<float> destination) = 0;
 };
 
 // SincResampler is a high-quality single-channel sample-rate converter.
@@ -67,7 +68,7 @@ class SincResampler {
   SincResampler& operator=(const SincResampler&) = delete;
 
   // Resample `frames` of data from `read_cb_` into `destination`.
-  void Resample(size_t frames, float* destination);
+  void Resample(size_t frames, base::span<float> destination);
 
   // The maximum size in frames that guarantees Resample() will only make a
   // single call to `read_cb_` for more data.
@@ -105,18 +106,18 @@ class SincResampler {
   // Compute convolution of `k1` and `k2` over `input_ptr`, resultant sums are
   // linearly interpolated using `kernel_interpolation_factor`.  On x86 and ARM
   // the underlying implementation is chosen at run time.
-  static float Convolve_C(const float* input_ptr,
-                          const float* k1,
-                          const float* k2,
+  static float Convolve_C(base::span<const float> input_ptr,
+                          base::span<const float> k1,
+                          base::span<const float> k2,
                           double kernel_interpolation_factor);
 #if defined(WEBRTC_ARCH_X86_FAMILY)
-  static float Convolve_SSE(const float* input_ptr,
-                            const float* k1,
-                            const float* k2,
+  static float Convolve_SSE(base::span<const float> input_ptr,
+                            base::span<const float> k1,
+                            base::span<const float> k2,
                             double kernel_interpolation_factor);
-  static float Convolve_AVX2(const float* input_ptr,
-                             const float* k1,
-                             const float* k2,
+  static float Convolve_AVX2(base::span<const float> input_ptr,
+                             base::span<const float> k1,
+                             base::span<const float> k2,
                              double kernel_interpolation_factor);
 #elif defined(WEBRTC_HAS_NEON)
   static float Convolve_NEON(const float* input_ptr,
@@ -169,7 +170,7 @@ class SincResampler {
 
   // Pointers to the various regions inside `input_buffer_`.  See the diagram at
   // the top of the .cc file for more information.
-  float* r0_;
+  base::span<float> r0_;
   float* const r1_;
   float* const r2_;
   float* r3_;

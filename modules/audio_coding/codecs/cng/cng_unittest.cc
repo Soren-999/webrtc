@@ -7,12 +7,14 @@
  *  in the file PATENTS.  All contributing project authors may
  *  be found in the AUTHORS file in the root of the source tree.
  */
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <string>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/cng/webrtc_cng.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
@@ -42,7 +44,7 @@ class CngTest : public ::testing::Test {
 
   void TestCngEncode(int sample_rate_hz, int quality);
 
-  int16_t speech_data_[640];  // Max size of CNG internal buffers.
+  std::array<int16_t, 640> speech_data_;  // Max size of CNG internal buffers.
 };
 
 class CngDeathTest : public CngTest {};
@@ -53,8 +55,8 @@ void CngTest::SetUp() {
       test::ResourcePath("audio_coding/testfile32kHz", "pcm");
   input_file = fopen(file_name.c_str(), "rb");
   ASSERT_TRUE(input_file != nullptr);
-  ASSERT_EQ(640, static_cast<int32_t>(
-                     fread(speech_data_, sizeof(int16_t), 640, input_file)));
+  ASSERT_EQ(640, static_cast<int32_t>(fread(speech_data_.data(),
+                                            sizeof(int16_t), 640, input_file)));
   fclose(input_file);
   input_file = nullptr;
 }
@@ -65,12 +67,12 @@ void CngTest::TestCngEncode(int sample_rate_hz, int quality) {
 
   ComfortNoiseEncoder cng_encoder(sample_rate_hz, kSidNormalIntervalUpdate,
                                   quality);
-  EXPECT_EQ(0U, cng_encoder.Encode(
-                    ArrayView<const int16_t>(speech_data_, num_samples_10ms),
-                    kNoSid, &sid_data));
+  EXPECT_EQ(0U, cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(),
+                                                            num_samples_10ms),
+                                   kNoSid, &sid_data));
   EXPECT_EQ(static_cast<size_t>(quality + 1),
             cng_encoder.Encode(
-                ArrayView<const int16_t>(speech_data_, num_samples_10ms),
+                ArrayView<const int16_t>(speech_data_.data(), num_samples_10ms),
                 kForceSid, &sid_data));
 }
 
@@ -100,9 +102,10 @@ TEST_F(CngDeathTest, CngEncodeTooLong) {
   ComfortNoiseEncoder cng_encoder(8000, kSidNormalIntervalUpdate,
                                   kCNGNumParamsNormal);
   // Run encoder with too much data.
-  EXPECT_DEATH(cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 641),
-                                  kNoSid, &sid_data),
-               "");
+  EXPECT_DEATH(
+      cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 641),
+                         kNoSid, &sid_data),
+      "");
 }
 #endif  // GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 
@@ -136,9 +139,10 @@ TEST_F(CngTest, CngUpdateSid) {
   ComfortNoiseDecoder cng_decoder;
 
   // Run normal Encode and UpdateSid.
-  EXPECT_EQ(kCNGNumParamsNormal + 1,
-            cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                               kForceSid, &sid_data));
+  EXPECT_EQ(
+      kCNGNumParamsNormal + 1,
+      cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 160),
+                         kForceSid, &sid_data));
   cng_decoder.UpdateSid(sid_data);
 
   // Reinit with new length.
@@ -146,14 +150,17 @@ TEST_F(CngTest, CngUpdateSid) {
   cng_decoder.Reset();
 
   // Expect 0 because of unstable parameters after switching length.
-  EXPECT_EQ(0U, cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                                   kForceSid, &sid_data));
+  EXPECT_EQ(
+      0U, cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 160),
+                             kForceSid, &sid_data));
   EXPECT_EQ(
       kCNGNumParamsHigh + 1,
-      cng_encoder.Encode(ArrayView<const int16_t>(speech_data_ + 160, 160),
-                         kForceSid, &sid_data));
-  cng_decoder.UpdateSid(
-      ArrayView<const uint8_t>(sid_data.data(), kCNGNumParamsNormal + 1));
+      cng_encoder.Encode(
+          ArrayView<const int16_t>(
+              base::span<int16_t>(speech_data_).subspan(160u).data(), 160),
+          kForceSid, &sid_data));
+  cng_decoder.UpdateSid(ArrayView<const uint8_t>(sid_data.data().data(),
+                                                 kCNGNumParamsNormal + 1));
 }
 
 // Update SID parameters, with wrong parameters or without calling decode.
@@ -164,9 +171,10 @@ TEST_F(CngTest, CngUpdateSidErroneous) {
   ComfortNoiseEncoder cng_encoder(16000, kSidNormalIntervalUpdate,
                                   kCNGNumParamsNormal);
   ComfortNoiseDecoder cng_decoder;
-  EXPECT_EQ(kCNGNumParamsNormal + 1,
-            cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                               kForceSid, &sid_data));
+  EXPECT_EQ(
+      kCNGNumParamsNormal + 1,
+      cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 160),
+                         kForceSid, &sid_data));
 
   // First run with valid parameters, then with too many CNG parameters.
   // The function will operate correctly by only reading the maximum number of
@@ -192,9 +200,10 @@ TEST_F(CngTest, CngGenerate) {
   ComfortNoiseDecoder cng_decoder;
 
   // Normal Encode.
-  EXPECT_EQ(kCNGNumParamsNormal + 1,
-            cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                               kForceSid, &sid_data));
+  EXPECT_EQ(
+      kCNGNumParamsNormal + 1,
+      cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 160),
+                         kForceSid, &sid_data));
 
   // Normal UpdateSid.
   cng_decoder.UpdateSid(sid_data);
@@ -218,15 +227,16 @@ TEST_F(CngTest, CngAutoSid) {
 
   // Normal Encode, 100 msec, where no SID data should be generated.
   for (int i = 0; i < 10; i++) {
-    EXPECT_EQ(0U,
-              cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                                 kNoSid, &sid_data));
+    EXPECT_EQ(0U, cng_encoder.Encode(
+                      ArrayView<const int16_t>(speech_data_.data(), 160),
+                      kNoSid, &sid_data));
   }
 
   // We have reached 100 msec, and SID data should be generated.
-  EXPECT_EQ(kCNGNumParamsNormal + 1,
-            cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                               kNoSid, &sid_data));
+  EXPECT_EQ(
+      kCNGNumParamsNormal + 1,
+      cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 160),
+                         kNoSid, &sid_data));
 }
 
 // Test automatic SID, with very short interval.
@@ -239,14 +249,16 @@ TEST_F(CngTest, CngAutoSidShort) {
   ComfortNoiseDecoder cng_decoder;
 
   // First call will never generate SID, unless forced to.
-  EXPECT_EQ(0U, cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                                   kNoSid, &sid_data));
+  EXPECT_EQ(
+      0U, cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 160),
+                             kNoSid, &sid_data));
 
   // Normal Encode, 100 msec, SID data should be generated all the time.
   for (int i = 0; i < 10; i++) {
-    EXPECT_EQ(kCNGNumParamsNormal + 1,
-              cng_encoder.Encode(ArrayView<const int16_t>(speech_data_, 160),
-                                 kNoSid, &sid_data));
+    EXPECT_EQ(
+        kCNGNumParamsNormal + 1,
+        cng_encoder.Encode(ArrayView<const int16_t>(speech_data_.data(), 160),
+                           kNoSid, &sid_data));
   }
 }
 

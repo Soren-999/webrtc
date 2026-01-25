@@ -52,8 +52,8 @@ class RtpDumpWriter : public RtpFileWriter {
     RTC_CHECK(WriteUint16(len));
     RTC_CHECK(WriteUint16(plen));
     RTC_CHECK(WriteUint32(offset));
-    return fwrite(packet->data, sizeof(uint8_t), packet->length, file_) ==
-           packet->length;
+    return fwrite(packet->data.data(), sizeof(uint8_t), packet->length,
+                  file_) == packet->length;
   }
 
  private:

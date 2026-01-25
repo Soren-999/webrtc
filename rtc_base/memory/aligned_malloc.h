@@ -19,6 +19,8 @@
 
 #include <stddef.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // Returns a pointer to the first boundry of `alignment` bytes following the
@@ -30,7 +32,7 @@ void* GetRightAlign(const void* ptr, size_t alignment);
 // Allocates memory of `size` bytes aligned on an `alignment` boundry.
 // The return value is a pointer to the memory. Note that the memory must
 // be de-allocated using AlignedFree.
-void* AlignedMalloc(size_t size, size_t alignment);
+base::span<void> AlignedMalloc(size_t size, size_t alignment);
 // De-allocates memory created using the AlignedMalloc() API.
 void AlignedFree(void* mem_block);
 
@@ -43,7 +45,7 @@ T* GetRightAlign(const T* ptr, size_t alignment) {
 }
 template <typename T>
 T* AlignedMalloc(size_t size, size_t alignment) {
-  return reinterpret_cast<T*>(AlignedMalloc(size, alignment));
+  return reinterpret_cast<T*>(AlignedMalloc(size, alignment).data());
 }
 
 // Deleter for use with unique_ptr. E.g., use as

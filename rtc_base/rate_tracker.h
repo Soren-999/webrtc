@@ -16,6 +16,7 @@
 
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 
 namespace webrtc {
 
@@ -52,7 +53,7 @@ class RateTracker {
 
   const int64_t bucket_milliseconds_;
   const size_t bucket_count_;
-  int64_t* sample_buckets_;
+  base::span<int64_t> sample_buckets_;
   size_t total_sample_count_;
   size_t current_bucket_;
   int64_t bucket_start_time_milliseconds_;

@@ -11,6 +11,7 @@
 #include "api/video/video_frame.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <utility>
@@ -163,16 +164,23 @@ void CheckRotate(int width,
   EXPECT_EQ(rotated_height, rotated.height());
 
   // Clock-wise order (with 0,0 at top-left)
-  const struct {
+  struct Corners {
     int x;
     int y;
-  } corners[] = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
+  };
+  const auto corners = std::to_array<Corners>({{0, 0}, {1, 0}, {1, 1}, {0, 1}});
   // Corresponding corner colors of the frame produced by CreateGradient.
-  const struct {
+  struct Colors {
     int y;
     int u;
     int v;
-  } colors[] = {{0, 0, 0}, {127, 255, 0}, {255, 255, 255}, {127, 0, 255}};
+  };
+  const auto colors = std::to_array<Colors>({
+      {0, 0, 0},
+      {127, 255, 0},
+      {255, 255, 255},
+      {127, 0, 255},
+  });
   int corner_offset = static_cast<int>(rotation) / 90;
 
   SubSampling plane_divider = SubSamplingForType(rotated.type());
@@ -258,9 +266,9 @@ TEST(TestVideoFrame, ShallowCopy) {
   EXPECT_EQ(frame1.video_frame_buffer(), frame2.video_frame_buffer());
   const I420BufferInterface* yuv1 = frame1.video_frame_buffer()->GetI420();
   const I420BufferInterface* yuv2 = frame2.video_frame_buffer()->GetI420();
-  EXPECT_EQ(yuv1->DataY(), yuv2->DataY());
-  EXPECT_EQ(yuv1->DataU(), yuv2->DataU());
-  EXPECT_EQ(yuv1->DataV(), yuv2->DataV());
+  EXPECT_EQ(yuv1->DataY().data(), yuv2->DataY().data());
+  EXPECT_EQ(yuv1->DataU().data(), yuv2->DataU().data());
+  EXPECT_EQ(yuv1->DataV().data(), yuv2->DataV().data());
 
   EXPECT_EQ(frame2.rtp_timestamp(), frame1.rtp_timestamp());
   EXPECT_EQ(frame2.ntp_time_ms(), frame1.ntp_time_ms());

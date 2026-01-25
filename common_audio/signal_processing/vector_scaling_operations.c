@@ -19,130 +19,132 @@
  * WebRtcSpl_ScaleAndAddVectorsWithRoundC()
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
-void WebRtcSpl_VectorBitShiftW16(int16_t* res,
+void WebRtcSpl_VectorBitShiftW16(base::span<int16_t>res,
                                  size_t length,
-                                 const int16_t* in,
+                                 base::span<const int16_t>in,
                                  int16_t right_shifts) {
   size_t i;
 
   if (right_shifts > 0) {
     for (i = length; i > 0; i--) {
-      (*res++) = ((*in++) >> right_shifts);
+      ((base::PostIncrementSpan(res))[0]) = (((base::PostIncrementSpan(in))[0]) >> right_shifts);
     }
   } else {
     for (i = length; i > 0; i--) {
-      (*res++) = ((*in++) * (1 << (-right_shifts)));
+      ((base::PostIncrementSpan(res))[0]) = (((base::PostIncrementSpan(in))[0]) * (1 << (-right_shifts)));
     }
   }
 }
 
-void WebRtcSpl_VectorBitShiftW32(int32_t* out_vector,
+void WebRtcSpl_VectorBitShiftW32(base::span<int32_t>out_vector,
                                  size_t vector_length,
-                                 const int32_t* in_vector,
+                                 base::span<const int32_t>in_vector,
                                  int16_t right_shifts) {
   size_t i;
 
   if (right_shifts > 0) {
     for (i = vector_length; i > 0; i--) {
-      (*out_vector++) = ((*in_vector++) >> right_shifts);
+      ((base::PostIncrementSpan(out_vector))[0]) = (((base::PostIncrementSpan(in_vector))[0]) >> right_shifts);
     }
   } else {
     for (i = vector_length; i > 0; i--) {
-      (*out_vector++) = ((*in_vector++) << (-right_shifts));
+      ((base::PostIncrementSpan(out_vector))[0]) = (((base::PostIncrementSpan(in_vector))[0]) << (-right_shifts));
     }
   }
 }
 
-void WebRtcSpl_VectorBitShiftW32ToW16(int16_t* out,
+void WebRtcSpl_VectorBitShiftW32ToW16(base::span<int16_t>out,
                                       size_t length,
-                                      const int32_t* in,
+                                      base::span<const int32_t>in,
                                       int right_shifts) {
   size_t i;
   int32_t tmp_w32;
 
   if (right_shifts >= 0) {
     for (i = length; i > 0; i--) {
-      tmp_w32 = (*in++) >> right_shifts;
-      (*out++) = WebRtcSpl_SatW32ToW16(tmp_w32);
+      tmp_w32 = ((base::PostIncrementSpan(in))[0]) >> right_shifts;
+      ((base::PostIncrementSpan(out))[0]) = WebRtcSpl_SatW32ToW16(tmp_w32);
     }
   } else {
     int left_shifts = -right_shifts;
     for (i = length; i > 0; i--) {
-      tmp_w32 = (*in++) << left_shifts;
-      (*out++) = WebRtcSpl_SatW32ToW16(tmp_w32);
+      tmp_w32 = ((base::PostIncrementSpan(in))[0]) << left_shifts;
+      ((base::PostIncrementSpan(out))[0]) = WebRtcSpl_SatW32ToW16(tmp_w32);
     }
   }
 }
 
-void WebRtcSpl_ScaleVector(const int16_t* in_vector,
-                           int16_t* out_vector,
+void WebRtcSpl_ScaleVector(base::span<const int16_t>in_vector,
+                           base::span<int16_t>out_vector,
                            int16_t gain,
                            size_t in_vector_length,
                            int16_t right_shifts) {
   // Performs vector operation: out_vector = (gain*in_vector)>>right_shifts
   size_t i;
-  const int16_t* inptr;
-  int16_t* outptr;
+  base::span<const int16_t>inptr;
+  base::span<int16_t>outptr;
 
   inptr = in_vector;
   outptr = out_vector;
 
   for (i = 0; i < in_vector_length; i++) {
-    *outptr++ = (int16_t)((*inptr++ * gain) >> right_shifts);
+    (base::PostIncrementSpan(outptr))[0] = (int16_t)(((base::PostIncrementSpan(inptr))[0] * gain) >> right_shifts);
   }
 }
 
-void WebRtcSpl_ScaleVectorWithSat(const int16_t* in_vector,
-                                  int16_t* out_vector,
+void WebRtcSpl_ScaleVectorWithSat(base::span<const int16_t>in_vector,
+                                  base::span<int16_t>out_vector,
                                   int16_t gain,
                                   size_t in_vector_length,
                                   int16_t right_shifts) {
   // Performs vector operation: out_vector = (gain*in_vector)>>right_shifts
   size_t i;
-  const int16_t* inptr;
-  int16_t* outptr;
+  base::span<const int16_t>inptr;
+  base::span<int16_t>outptr;
 
   inptr = in_vector;
   outptr = out_vector;
 
   for (i = 0; i < in_vector_length; i++) {
-    *outptr++ = WebRtcSpl_SatW32ToW16((*inptr++ * gain) >> right_shifts);
+    (base::PostIncrementSpan(outptr))[0] = WebRtcSpl_SatW32ToW16(((base::PostIncrementSpan(inptr))[0] * gain) >> right_shifts);
   }
 }
 
-void WebRtcSpl_ScaleAndAddVectors(const int16_t* in1,
+void WebRtcSpl_ScaleAndAddVectors(base::span<const int16_t>in1,
                                   int16_t gain1,
                                   int shift1,
-                                  const int16_t* in2,
+                                  base::span<const int16_t>in2,
                                   int16_t gain2,
                                   int shift2,
-                                  int16_t* out,
+                                  base::span<int16_t>out,
                                   size_t vector_length) {
   // Performs vector operation: out = (gain1*in1)>>shift1 + (gain2*in2)>>shift2
   size_t i;
-  const int16_t* in1ptr;
-  const int16_t* in2ptr;
-  int16_t* outptr;
+  base::span<const int16_t>in1ptr;
+  base::span<const int16_t>in2ptr;
+  base::span<int16_t>outptr;
 
   in1ptr = in1;
   in2ptr = in2;
   outptr = out;
 
   for (i = 0; i < vector_length; i++) {
-    *outptr++ = (int16_t)((gain1 * *in1ptr++) >> shift1) +
-                (int16_t)((gain2 * *in2ptr++) >> shift2);
+    (base::PostIncrementSpan(outptr))[0] = (int16_t)((gain1 * (base::PostIncrementSpan(in1ptr))[0]) >> shift1) +
+                (int16_t)((gain2 * (base::PostIncrementSpan(in2ptr))[0]) >> shift2);
   }
 }
 
 // C version of WebRtcSpl_ScaleAndAddVectorsWithRound() for generic platforms.
-int WebRtcSpl_ScaleAndAddVectorsWithRoundC(const int16_t* in_vector1,
+int WebRtcSpl_ScaleAndAddVectorsWithRoundC(base::span<const int16_t>in_vector1,
                                            int16_t in_vector1_scale,
-                                           const int16_t* in_vector2,
+                                           base::span<const int16_t>in_vector2,
                                            int16_t in_vector2_scale,
                                            int right_shifts,
-                                           int16_t* out_vector,
+                                           base::span<int16_t>out_vector,
                                            size_t length) {
   size_t i = 0;
   int round_value = (1 << right_shifts) >> 1;

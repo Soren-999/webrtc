@@ -20,6 +20,7 @@
 #include "api/audio/audio_device_defines.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -149,12 +150,12 @@ class ADMWrapper : public AudioDeviceModule, public AudioTransport {
   int16_t PlayoutDevices() override { return impl_->PlayoutDevices(); }
   int16_t RecordingDevices() override { return impl_->RecordingDevices(); }
   int32_t PlayoutDeviceName(uint16_t index,
-                            char name[kAdmMaxDeviceNameSize],
+                            base::span<char, kAdmMaxDeviceNameSize> name,
                             char guid[kAdmMaxGuidSize]) override {
     return impl_->PlayoutDeviceName(index, name, guid);
   }
   int32_t RecordingDeviceName(uint16_t index,
-                              char name[kAdmMaxDeviceNameSize],
+                              base::span<char, kAdmMaxDeviceNameSize> name,
                               char guid[kAdmMaxGuidSize]) override {
     return impl_->RecordingDeviceName(index, name, guid);
   }

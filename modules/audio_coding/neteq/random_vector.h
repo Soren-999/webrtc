@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // This class generates pseudo-random samples.
@@ -29,7 +31,7 @@ class RandomVector {
 
   void Reset();
 
-  void Generate(size_t length, int16_t* output);
+  void Generate(size_t length, base::span<int16_t> output);
 
   void IncreaseSeedIncrement(int16_t increase_by);
 

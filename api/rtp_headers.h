@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
 #include <optional>
 #include <string>
 
@@ -188,7 +189,7 @@ struct RTC_EXPORT RTPHeader {
   uint32_t timestamp;
   uint32_t ssrc;
   uint8_t numCSRCs;
-  uint32_t arrOfCSRCs[kRtpCsrcSize];
+  std::array<uint32_t, kRtpCsrcSize> arrOfCSRCs;
   size_t paddingLength;
   size_t headerLength;
   RTPHeaderExtension extension;

@@ -25,6 +25,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_bitrate_allocation.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/receive_statistics.h"
 #include "modules/rtp_rtcp/include/rtcp_statistics.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -670,7 +671,7 @@ TEST_F(RtcpSenderTest, ByeMustBeLast) {
   MockTransport mock_transport;
   EXPECT_CALL(mock_transport, SendRtcp(_, _))
       .WillOnce([](ArrayView<const uint8_t> data, ::testing::Unused) {
-        const uint8_t* next_packet = data.data();
+        base::span<const uint8_t> next_packet = data;
         const uint8_t* const packet_end = data.data() + data.size();
         rtcp::CommonHeader packet;
         while (next_packet < packet_end) {

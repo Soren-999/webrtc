@@ -87,7 +87,7 @@ void QuantileNoiseEstimator::Estimate(
         quantile_);
   }
 
-  std::copy(quantile_.begin(), quantile_.end(), noise_spectrum.begin());
+  std::copy(quantile_.begin(), quantile_.end(), noise_spectrum.begin().data());
 }
 
 }  // namespace webrtc

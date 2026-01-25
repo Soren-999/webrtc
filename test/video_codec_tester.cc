@@ -66,6 +66,7 @@
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder.h"
 #include "api/video_codecs/video_encoder_factory.h"
+#include "base/containers/span.h"
 #include "media/base/media_constants.h"
 #include "modules/video_coding/codecs/av1/av1_svc_config.h"
 #include "modules/video_coding/codecs/h264/include/h264.h"
@@ -784,16 +785,19 @@ class VideoCodecAnalyzer : public VideoCodecTester::VideoCodecStats {
     RTC_CHECK_EQ(ref_buffer.height(), dec_buffer.height());
 
     uint64_t sse_y = libyuv::ComputeSumSquareErrorPlane(
-        dec_buffer.DataY(), dec_buffer.StrideY(), ref_buffer.DataY(),
-        ref_buffer.StrideY(), dec_buffer.width(), dec_buffer.height());
+        dec_buffer.DataY().data(), dec_buffer.StrideY(),
+        ref_buffer.DataY().data(), ref_buffer.StrideY(), dec_buffer.width(),
+        dec_buffer.height());
 
     uint64_t sse_u = libyuv::ComputeSumSquareErrorPlane(
-        dec_buffer.DataU(), dec_buffer.StrideU(), ref_buffer.DataU(),
-        ref_buffer.StrideU(), dec_buffer.width() / 2, dec_buffer.height() / 2);
+        dec_buffer.DataU().data(), dec_buffer.StrideU(),
+        ref_buffer.DataU().data(), ref_buffer.StrideU(), dec_buffer.width() / 2,
+        dec_buffer.height() / 2);
 
     uint64_t sse_v = libyuv::ComputeSumSquareErrorPlane(
-        dec_buffer.DataV(), dec_buffer.StrideV(), ref_buffer.DataV(),
-        ref_buffer.StrideV(), dec_buffer.width() / 2, dec_buffer.height() / 2);
+        dec_buffer.DataV().data(), dec_buffer.StrideV(),
+        ref_buffer.DataV().data(), ref_buffer.StrideV(), dec_buffer.width() / 2,
+        dec_buffer.height() / 2);
 
     int num_y_samples = dec_buffer.width() * dec_buffer.height();
     Frame::Psnr psnr;
@@ -1308,8 +1312,9 @@ class Encoder : public EncodedImageCallback {
       size_t current_size = last_superframe_->encoded_data->size();
       last_superframe_->encoded_data->Realloc(current_size +
                                               encoded_frame.size());
-      memcpy(last_superframe_->encoded_data->data() + current_size,
-             encoded_frame.data(), encoded_frame.size());
+      memcpy(
+          last_superframe_->encoded_data->data().subspan(current_size).data(),
+          encoded_frame.data().data(), encoded_frame.size());
       last_superframe_->encoded_frame.SetEncodedData(
           last_superframe_->encoded_data);
       last_superframe_->encoded_frame.SetSpatialIndex(

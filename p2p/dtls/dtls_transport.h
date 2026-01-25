@@ -11,6 +11,7 @@
 #ifndef P2P_DTLS_DTLS_TRANSPORT_H_
 #define P2P_DTLS_DTLS_TRANSPORT_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -258,8 +259,8 @@ class DtlsTransportInternalImpl : public DtlsTransportInternal {
   int SetOption(Socket::Option opt, int value) override;
 
   std::string ToString() const {
-    const absl::string_view RECEIVING_ABBREV[2] = {"_", "R"};
-    const absl::string_view WRITABLE_ABBREV[2] = {"_", "W"};
+    const std::array<absl::string_view, 2> RECEIVING_ABBREV = {"_", "R"};
+    const std::array<absl::string_view, 2> WRITABLE_ABBREV = {"_", "W"};
     StringBuilder sb;
     sb << "DtlsTransport[" << transport_name() << "|" << component_ << "|"
        << RECEIVING_ABBREV[receiving()] << WRITABLE_ABBREV[writable()] << "]";

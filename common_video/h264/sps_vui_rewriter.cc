@@ -161,7 +161,7 @@ SpsVuiRewriter::ParseResult SpsVuiRewriter::ParseAndRewriteSps(
       rbsp_buffer.size() * 8 - source_buffer.RemainingBitCount();
   size_t byte_offset = total_bit_offset / 8;
   size_t bit_offset = total_bit_offset % 8;
-  memcpy(out_buffer.data(), rbsp_buffer.data(),
+  memcpy(out_buffer.data().data(), rbsp_buffer.data(),
          byte_offset + (bit_offset > 0 ? 1 : 0));  // OK to copy the last bits.
 
   // SpsParser will have read the vui_params_present flag, which we want to
@@ -265,7 +265,7 @@ Buffer SpsVuiRewriter::ParseOutgoingBitstreamAndRewrite(
                              color_space, &output_nalu, Direction::kOutgoing);
       if (result == ParseResult::kVuiRewritten) {
         output_buffer.AppendData(start_code);
-        output_buffer.AppendData(output_nalu.data(), output_nalu.size());
+        output_buffer.AppendData(output_nalu.data().data(), output_nalu.size());
         continue;
       }
     } else if (H264::ParseNaluType(nalu[0]) == H264::NaluType::kAud) {

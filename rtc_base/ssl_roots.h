@@ -25,6 +25,8 @@
 /* subject: Common Name: Baltimore CyberTrust Root, Organizational Unit: CyberTrust, Organization: Baltimore, Country: IE */
 /* issuer: Common Name: Baltimore CyberTrust Root, Organizational Unit: CyberTrust, Organization: Baltimore, Country: IE */
 /* link: https://crt.sh/?q=16af57a9f676b0ab126095aa5ebadef22ab31119d644ac95cd4b93dbf3f26aeb */
+#include <array>
+
 const unsigned char kCertificateWithFingerprint_16af57a9f676b0ab126095aa5ebadef22ab31119d644ac95cd4b93dbf3f26aeb_certificate[891]={
 0x30,0x82,0x03,0x77,0x30,0x82,0x02,0x5F,0xA0,0x03,0x02,0x01,0x02,0x02,0x04,0x02,
 0x00,0x00,0xB9,0x30,0x0D,0x06,0x09,0x2A,0x86,0x48,0x86,0xF7,0x0D,0x01,0x01,0x05,
@@ -2402,7 +2404,7 @@ const unsigned char kCertificateWithFingerprint_b085d70b964f191a73e4af0d54ae7a0e
 0x37,0x98,0xBC,0xA3,0x8F,0x4C,0x4C,0xA9,0x34,0x2B,0x6C,0xEF,0xFB,0x95,0x9B,0x26,
 };
 
-const unsigned char* const kSSLCertCertificateList[36]={
+const std::array<const unsigned char *, 36> kSSLCertCertificateList = {
 kCertificateWithFingerprint_16af57a9f676b0ab126095aa5ebadef22ab31119d644ac95cd4b93dbf3f26aeb_certificate,
 kCertificateWithFingerprint_3e9099b5015e8f486c00bcea9d111ee721faba355a89bcf1df69561e3dc6325c_certificate,
 kCertificateWithFingerprint_7d05ebb682339f8c9451ee094eebfefa7953a114edb2f44949452fab7d2fc185_certificate,
@@ -2441,7 +2443,7 @@ kCertificateWithFingerprint_349dfa4058c5e263123b398ae795573c4e1313c83fe68f93556c
 kCertificateWithFingerprint_b085d70b964f191a73e4af0d54ae7a0e07aafdaf9b71dd0862138ab7325a24a2_certificate,
 };
 
-const size_t kSSLCertCertificateSizeList[36]={
+const std::array<size_t, 36> kSSLCertCertificateSizeList = {
 891,
 955,
 922,

@@ -51,7 +51,8 @@ std::vector<SamplesStatsCounter::StatsSample> GetSortedSamples(
     const SamplesStatsCounter& counter) {
   ArrayView<const SamplesStatsCounter::StatsSample> view =
       counter.GetTimedSamples();
-  std::vector<SamplesStatsCounter::StatsSample> out(view.begin(), view.end());
+  std::vector<SamplesStatsCounter::StatsSample> out(view.begin().data(),
+                                                    view.end());
   std::stable_sort(out.begin(), out.end(),
                    [](const SamplesStatsCounter::StatsSample& a,
                       const SamplesStatsCounter::StatsSample& b) {

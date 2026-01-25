@@ -35,6 +35,7 @@
 #include "api/video_codecs/simulcast_stream.h"
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_encoder.h"
+#include "base/containers/span.h"
 #include "modules/video_coding/codecs/h264/include/h264_globals.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/include/video_error_codes.h"
@@ -49,14 +50,14 @@ const int kKeyframeSizeFactor = 5;
 
 // Inverse of proportion of frames assigned to each temporal layer for all
 // possible temporal layers numbers.
-const int kTemporalLayerRateFactor[4][4] = {
+const std::array<std::array<const int, 4>, 4> kTemporalLayerRateFactor = {{
     {1, 0, 0, 0},  // 1/1
     {2, 2, 0, 0},  // 1/2 + 1/2
     {4, 4, 2, 0},  // 1/4 + 1/4 + 1/2
     {8, 8, 4, 2},  // 1/8 + 1/8 + 1/4 + 1/2
-};
+}};
 
-void WriteCounter(unsigned char* payload, uint32_t counter) {
+void WriteCounter(base::span<unsigned char> payload, uint32_t counter) {
   payload[0] = (counter & 0x00FF);
   payload[1] = (counter & 0xFF00) >> 8;
   payload[2] = (counter & 0xFF0000) >> 16;
@@ -116,7 +117,7 @@ int32_t FakeEncoder::Encode(const VideoFrame& input_image,
                             const std::vector<VideoFrameType>* frame_types) {
   unsigned char max_framerate;
   unsigned char num_simulcast_streams;
-  SimulcastStream simulcast_streams[kMaxSimulcastStreams];
+  std::array<SimulcastStream, kMaxSimulcastStreams> simulcast_streams;
   EncodedImageCallback* callback;
   RateControlParameters rates;
   bool keyframe;
@@ -152,9 +153,10 @@ int32_t FakeEncoder::Encode(const VideoFrame& input_image,
 
     auto buffer = EncodedImageBuffer::Create(frame_info.layers[i].size);
     // Fill the buffer with arbitrary data. Write someting to make Asan happy.
-    memset(buffer->data(), 9, frame_info.layers[i].size);
+    memset(buffer->data().data(), 9, frame_info.layers[i].size);
     // Write a counter to the image to make each frame unique.
-    WriteCounter(buffer->data() + frame_info.layers[i].size - 4, counter);
+    WriteCounter(buffer->data().subspan(frame_info.layers[i].size - 4u),
+                 counter);
 
     EncodedImage encoded;
     encoded.SetEncodedData(buffer);
@@ -191,7 +193,7 @@ FakeEncoder::FrameInfo FakeEncoder::NextFrame(
     bool keyframe,
     uint8_t num_simulcast_streams,
     const VideoBitrateAllocation& target_bitrate,
-    SimulcastStream simulcast_streams[kMaxSimulcastStreams],
+    base::span<SimulcastStream, kMaxSimulcastStreams> simulcast_streams,
     int framerate) {
   FrameInfo frame_info;
   frame_info.keyframe = keyframe;
@@ -353,22 +355,22 @@ CodecSpecificInfo FakeH264Encoder::EncodeHook(
     const size_t kSpsNalHeader = 0x67;
     const size_t kPpsNalHeader = 0x68;
     const size_t kIdrNalHeader = 0x65;
-    uint8_t* data = buffer->data();
-    memcpy(data, kStartCode.data(), kStartCode.size());
-    data += kStartCode.size();
+    base::span<uint8_t> data = *buffer;
+    memcpy(data.data(), kStartCode.data(), kStartCode.size());
+    data = data.subspan(kStartCode.size());
     data[0] = kSpsNalHeader;
-    data += kSpsSize;
+    data = data.subspan(kSpsSize);
 
-    memcpy(data, kStartCode.data(), kStartCode.size());
-    data += kStartCode.size();
+    memcpy(data.data(), kStartCode.data(), kStartCode.size());
+    data = data.subspan(kStartCode.size());
     data[0] = kPpsNalHeader;
-    data += kPpsSize;
+    data = data.subspan(kPpsSize);
 
-    memcpy(data, kStartCode.data(), kStartCode.size());
-    data += kStartCode.size();
+    memcpy(data.data(), kStartCode.data(), kStartCode.size());
+    data = data.subspan(kStartCode.size());
     data[0] = kIdrNalHeader;
   } else {
-    memcpy(buffer->data(), kStartCode.data(), kStartCode.size());
+    memcpy(buffer->data().data(), kStartCode.data(), kStartCode.size());
     const size_t kNalHeader = 0x41;
     buffer->data()[kStartCode.size()] = kNalHeader;
   }

@@ -16,6 +16,8 @@
 
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // Releases the memory allocated by WebRtc_CreateDelayEstimatorFarend(...)
@@ -64,13 +66,13 @@ void WebRtc_SoftResetDelayEstimatorFarend(void* handle, int delay_shift);
 //    - handle          : Updated far-end instance.
 //
 int WebRtc_AddFarSpectrumFix(void* handle,
-                             const uint16_t* far_spectrum,
+                             base::span<const uint16_t> far_spectrum,
                              int spectrum_size,
                              int far_q);
 
 // See WebRtc_AddFarSpectrumFix() for description.
 int WebRtc_AddFarSpectrumFloat(void* handle,
-                               const float* far_spectrum,
+                               base::span<const float> far_spectrum,
                                int spectrum_size);
 
 // Releases the memory allocated by WebRtc_CreateDelayEstimator(...)
@@ -213,13 +215,13 @@ int WebRtc_is_robust_validation_enabled(const void* handle);
 //                        -1    - Error.
 //                        -2    - Insufficient data for estimation.
 int WebRtc_DelayEstimatorProcessFix(void* handle,
-                                    const uint16_t* near_spectrum,
+                                    base::span<const uint16_t> near_spectrum,
                                     int spectrum_size,
                                     int near_q);
 
 // See WebRtc_DelayEstimatorProcessFix() for description.
 int WebRtc_DelayEstimatorProcessFloat(void* handle,
-                                      const float* near_spectrum,
+                                      base::span<const float> near_spectrum,
                                       int spectrum_size);
 
 // Returns the last calculated delay updated by the function

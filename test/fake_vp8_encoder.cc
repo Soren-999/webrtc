@@ -23,6 +23,7 @@
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_encoder.h"
 #include "api/video_codecs/vp8_temporal_layers_factory.h"
+#include "base/containers/span.h"
 #include "modules/video_coding/codecs/interface/common_constants.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/include/video_error_codes.h"
@@ -33,7 +34,7 @@ namespace {
 
 // Write width and height to the payload the same way as the real encoder does.
 // It requires that `payload` has a size of at least kMinPayLoadHeaderLength.
-void WriteFakeVp8(unsigned char* payload,
+void WriteFakeVp8(base::span<unsigned char> payload,
                   int width,
                   int height,
                   bool key_frame) {
@@ -111,7 +112,7 @@ CodecSpecificInfo FakeVp8Encoder::EncodeHook(
 
   // Write width and height to the payload the same way as the real encoder
   // does.
-  WriteFakeVp8(buffer->data(), encoded_image._encodedWidth,
+  WriteFakeVp8(*buffer, encoded_image._encodedWidth,
                encoded_image._encodedHeight,
                encoded_image._frameType == VideoFrameType::kVideoFrameKey);
   return codec_specific;

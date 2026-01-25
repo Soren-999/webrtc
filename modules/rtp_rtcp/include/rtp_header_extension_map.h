@@ -13,6 +13,7 @@
 
 #include <stdint.h>
 
+#include <array>
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
@@ -65,7 +66,7 @@ class RtpHeaderExtensionMap {
  private:
   bool Register(int id, RTPExtensionType type, absl::string_view uri);
 
-  uint8_t ids_[kRtpExtensionNumberOfExtensions];
+  std::array<uint8_t, kRtpExtensionNumberOfExtensions> ids_;
   bool extmap_allow_mixed_;
 };
 

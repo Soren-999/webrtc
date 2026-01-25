@@ -17,6 +17,7 @@
 #include <iterator>
 #include <type_traits>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/type_traits.h"
 
@@ -268,9 +269,9 @@ class ArrayView final : public array_view_internal::ArrayViewBase<T, Size> {
     RTC_DCHECK(this->data());
     return this->data()[idx];
   }
-  T* begin() const { return this->data(); }
+  base::span<T> begin() const { return this->data(); }
   T* end() const { return this->data() + this->size(); }
-  const T* cbegin() const { return this->data(); }
+  base::span<const T> cbegin() const { return this->data(); }
   const T* cend() const { return this->data() + this->size(); }
   std::reverse_iterator<T*> rbegin() const {
     return std::make_reverse_iterator(end());

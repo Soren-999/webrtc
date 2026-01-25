@@ -17,6 +17,7 @@
 #include <optional>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "media/base/video_common.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/desktop_region.h"
@@ -63,7 +64,7 @@ class RTC_EXPORT DesktopFrame {
   FourCC pixel_format() const { return pixel_format_; }
 
   // Data buffer used for the frame.
-  uint8_t* data() const { return data_; }
+  base::span<uint8_t> data() const { return data_; }
 
   // SharedMemory used for the buffer or NULL if memory is allocated on the
   // heap. The result is guaranteed to be deleted only after the frame is
@@ -118,7 +119,7 @@ class RTC_EXPORT DesktopFrame {
                                   double vertical_scale);
 
   // A helper to return the data pointer of a frame at the specified position.
-  uint8_t* GetFrameDataAtPos(const DesktopVector& pos) const;
+  base::span<uint8_t> GetFrameDataAtPos(const DesktopVector& pos) const;
 
   // The DesktopCapturer implementation which generates current DesktopFrame.
   // Not all DesktopCapturer implementations set this field; it's set to
@@ -165,19 +166,19 @@ class RTC_EXPORT DesktopFrame {
   // Deprecated, use the next constructor.
   DesktopFrame(DesktopSize size,
                int stride,
-               uint8_t* data,
+               base::span<uint8_t> data,
                SharedMemory* shared_memory);
 
   DesktopFrame(DesktopSize size,
                int stride,
                FourCC pixel_format,
-               uint8_t* data,
+               base::span<uint8_t> data,
                SharedMemory* shared_memory);
 
   // Ownership of the buffers is defined by the classes that inherit from this
   // class. They must guarantee that the buffer is not deleted before the frame
   // is deleted.
-  uint8_t* const data_;
+  const base::span<uint8_t> data_;
   SharedMemory* const shared_memory_;
 
  private:

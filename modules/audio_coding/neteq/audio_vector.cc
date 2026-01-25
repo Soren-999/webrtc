@@ -17,6 +17,7 @@
 #include <memory>
 
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -49,16 +50,17 @@ void AudioVector::CopyTo(AudioVector* copy_to) const {
 
 void AudioVector::CopyTo(size_t length,
                          size_t position,
-                         int16_t* copy_to) const {
+                         base::span<int16_t> copy_to) const {
   if (length == 0)
     return;
   length = std::min(length, Size() - position);
   const size_t copy_index = (begin_index_ + position) % capacity_;
   const size_t first_chunk_length = std::min(length, capacity_ - copy_index);
-  memcpy(copy_to, &array_[copy_index], first_chunk_length * sizeof(int16_t));
+  memcpy(copy_to.data(), &array_[copy_index],
+         first_chunk_length * sizeof(int16_t));
   const size_t remaining_length = length - first_chunk_length;
   if (remaining_length > 0) {
-    memcpy(&copy_to[first_chunk_length], array_.get(),
+    memcpy(copy_to.subspan(first_chunk_length).data(), array_.get(),
            remaining_length * sizeof(int16_t));
   }
 }
@@ -99,17 +101,18 @@ void AudioVector::PushFront(const AudioVector& prepend_this) {
             first_chunk_length);
 }
 
-void AudioVector::PushFront(const int16_t* prepend_this, size_t length) {
+void AudioVector::PushFront(base::span<const int16_t> prepend_this,
+                            size_t length) {
   if (length == 0)
     return;
   Reserve(Size() + length);
   const size_t first_chunk_length = std::min(length, begin_index_);
   memcpy(&array_[begin_index_ - first_chunk_length],
-         &prepend_this[length - first_chunk_length],
+         prepend_this.subspan(length - first_chunk_length).data(),
          first_chunk_length * sizeof(int16_t));
   const size_t remaining_length = length - first_chunk_length;
   if (remaining_length > 0) {
-    memcpy(&array_[capacity_ - remaining_length], prepend_this,
+    memcpy(&array_[capacity_ - remaining_length], prepend_this.data(),
            remaining_length * sizeof(int16_t));
   }
   begin_index_ = (begin_index_ + capacity_ - length) % capacity_;
@@ -143,16 +146,17 @@ void AudioVector::PushBack(const AudioVector& append_this,
     PushBack(append_this.array_.get(), remaining_length);
 }
 
-void AudioVector::PushBack(const int16_t* append_this, size_t length) {
+void AudioVector::PushBack(base::span<const int16_t> append_this,
+                           size_t length) {
   if (length == 0)
     return;
   Reserve(Size() + length);
   const size_t first_chunk_length = std::min(length, capacity_ - end_index_);
-  memcpy(&array_[end_index_], append_this,
+  memcpy(&array_[end_index_], append_this.data(),
          first_chunk_length * sizeof(int16_t));
   const size_t remaining_length = length - first_chunk_length;
   if (remaining_length > 0) {
-    memcpy(array_.get(), &append_this[first_chunk_length],
+    memcpy(array_.get(), append_this.subspan(first_chunk_length).data(),
            remaining_length * sizeof(int16_t));
   }
   end_index_ = (end_index_ + length) % capacity_;
@@ -179,7 +183,7 @@ void AudioVector::Extend(size_t extra_length) {
   InsertZerosByPushBack(extra_length, Size());
 }
 
-void AudioVector::InsertAt(const int16_t* insert_this,
+void AudioVector::InsertAt(base::span<const int16_t> insert_this,
                            size_t length,
                            size_t position) {
   if (length == 0)
@@ -239,7 +243,7 @@ void AudioVector::OverwriteAt(const AudioVector& insert_this,
   }
 }
 
-void AudioVector::OverwriteAt(const int16_t* insert_this,
+void AudioVector::OverwriteAt(base::span<const int16_t> insert_this,
                               size_t length,
                               size_t position) {
   if (length == 0)
@@ -253,11 +257,11 @@ void AudioVector::OverwriteAt(const int16_t* insert_this,
   const size_t overwrite_index = (begin_index_ + position) % capacity_;
   const size_t first_chunk_length =
       std::min(length, capacity_ - overwrite_index);
-  memcpy(&array_[overwrite_index], insert_this,
+  memcpy(&array_[overwrite_index], insert_this.data(),
          first_chunk_length * sizeof(int16_t));
   const size_t remaining_length = length - first_chunk_length;
   if (remaining_length > 0) {
-    memcpy(array_.get(), &insert_this[first_chunk_length],
+    memcpy(array_.get(), insert_this.subspan(first_chunk_length).data(),
            remaining_length * sizeof(int16_t));
   }
 
@@ -318,7 +322,7 @@ void AudioVector::Reserve(size_t n) {
   capacity_ = n + 1;
 }
 
-void AudioVector::InsertByPushBack(const int16_t* insert_this,
+void AudioVector::InsertByPushBack(base::span<const int16_t> insert_this,
                                    size_t length,
                                    size_t position) {
   const size_t move_chunk_length = Size() - position;
@@ -336,7 +340,7 @@ void AudioVector::InsertByPushBack(const int16_t* insert_this,
     PushBack(temp_array.get(), move_chunk_length);
 }
 
-void AudioVector::InsertByPushFront(const int16_t* insert_this,
+void AudioVector::InsertByPushFront(base::span<const int16_t> insert_this,
                                     size_t length,
                                     size_t position) {
   std::unique_ptr<int16_t[]> temp_array(nullptr);

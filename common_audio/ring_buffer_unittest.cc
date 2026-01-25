@@ -16,6 +16,7 @@
 #include <ctime>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -29,7 +30,7 @@ static void AssertElementEq(int expected, int actual) {
   ASSERT_EQ(expected, actual);
 }
 
-static int SetIncrementingData(int* data,
+static int SetIncrementingData(base::span<int> data,
                                int num_elements,
                                int starting_value) {
   for (int i = 0; i < num_elements; i++) {
@@ -123,20 +124,22 @@ TEST(RingBufferTest, PassingNulltoReadBufferForcesMemcpy) {
   WebRtc_InitBuffer(buffer.get());
 
   SetIncrementingData(write_data, kDataSize, 0);
-  EXPECT_EQ(kDataSize, WebRtc_WriteBuffer(buffer.get(), write_data, kDataSize));
+  EXPECT_EQ(kDataSize,
+            WebRtc_WriteBuffer(buffer.get(), write_data.data(), kDataSize));
   SetIncrementingData(read_data, kDataSize, kDataSize);
   EXPECT_EQ(kDataSize,
             WebRtc_ReadBuffer(buffer.get(), reinterpret_cast<void**>(&data_ptr),
-                              read_data, kDataSize));
+                              read_data.data(), kDataSize));
   // Copying was not necessary, so `read_data` has not been updated.
   CheckIncrementingData(data_ptr, kDataSize, 0);
-  CheckIncrementingData(read_data, kDataSize, kDataSize);
+  CheckIncrementingData(read_data.data(), kDataSize, kDataSize);
 
-  EXPECT_EQ(kDataSize, WebRtc_WriteBuffer(buffer.get(), write_data, kDataSize));
   EXPECT_EQ(kDataSize,
-            WebRtc_ReadBuffer(buffer.get(), nullptr, read_data, kDataSize));
+            WebRtc_WriteBuffer(buffer.get(), write_data.data(), kDataSize));
+  EXPECT_EQ(kDataSize, WebRtc_ReadBuffer(buffer.get(), nullptr,
+                                         read_data.data(), kDataSize));
   // Passing null forces a memcpy, so `read_data` is now updated.
-  CheckIncrementingData(read_data, kDataSize, 0);
+  CheckIncrementingData(read_data.data(), kDataSize, 0);
 }
 
 TEST(RingBufferTest, CreateHandlesErrors) {

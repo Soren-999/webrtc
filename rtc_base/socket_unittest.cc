@@ -22,6 +22,7 @@
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "rtc_base/async_udp_socket.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/ip_address.h"
@@ -873,7 +874,8 @@ void SocketTest::TcpInternal(const IPAddress& loopback,
     // Send as much as we can while we're cleared to send.
     while (writable && sent_size < send_buffer.size()) {
       int unsent_size = static_cast<int>(send_buffer.size() - sent_size);
-      int sent = sender->Send(send_buffer.data() + sent_size, unsent_size);
+      int sent =
+          sender->Send(send_buffer.data().subspan(sent_size), unsent_size);
       if (!send_called) {
         // The first Send() after connecting or getting writability should
         // succeed and send some data.
@@ -924,7 +926,7 @@ void SocketTest::TcpInternal(const IPAddress& loopback,
       if (recved_size >= 0) {
         EXPECT_LE(static_cast<size_t>(recved_size),
                   sent_size - recv_buffer.size());
-        recv_buffer.AppendData(recved_data.data(), recved_size);
+        recv_buffer.AppendData(recved_data.data().data(), recved_size);
       } else {
         ASSERT_TRUE(receiver->IsBlocking());
         readable = false;

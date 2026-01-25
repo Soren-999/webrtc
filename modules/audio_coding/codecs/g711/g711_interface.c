@@ -12,29 +12,30 @@
 
 #include <string.h>
 
+#include "base/containers/span.h"
 #include "modules/third_party/g711/g711.h"
 
-size_t WebRtcG711_EncodeA(const int16_t* speechIn,
+size_t WebRtcG711_EncodeA(base::span<const int16_t>speechIn,
                           size_t len,
-                          uint8_t* encoded) {
+                          base::span<uint8_t>encoded) {
   size_t n;
   for (n = 0; n < len; n++)
     encoded[n] = linear_to_alaw(speechIn[n]);
   return len;
 }
 
-size_t WebRtcG711_EncodeU(const int16_t* speechIn,
+size_t WebRtcG711_EncodeU(base::span<const int16_t>speechIn,
                           size_t len,
-                          uint8_t* encoded) {
+                          base::span<uint8_t>encoded) {
   size_t n;
   for (n = 0; n < len; n++)
     encoded[n] = linear_to_ulaw(speechIn[n]);
   return len;
 }
 
-size_t WebRtcG711_DecodeA(const uint8_t* encoded,
+size_t WebRtcG711_DecodeA(base::span<const uint8_t>encoded,
                           size_t len,
-                          int16_t* decoded,
+                          base::span<int16_t>decoded,
                           int16_t* speechType) {
   size_t n;
   for (n = 0; n < len; n++)
@@ -43,9 +44,9 @@ size_t WebRtcG711_DecodeA(const uint8_t* encoded,
   return len;
 }
 
-size_t WebRtcG711_DecodeU(const uint8_t* encoded,
+size_t WebRtcG711_DecodeU(base::span<const uint8_t>encoded,
                           size_t len,
-                          int16_t* decoded,
+                          base::span<int16_t>decoded,
                           int16_t* speechType) {
   size_t n;
   for (n = 0; n < len; n++)

@@ -11,6 +11,7 @@
 #include "p2p/dtls/dtls_transport.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -37,6 +38,8 @@
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/stun.h"
 #include "api/units/time_delta.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "p2p/base/ice_transport_internal.h"
 #include "p2p/base/packet_transport_internal.h"
 #include "p2p/base/transport_description.h"
@@ -92,13 +95,12 @@ void SetRemoteFingerprintFromCert(DtlsTransportInternalImpl* transport,
   }
 
   // Even if digest is verified to be incorrect, should fail asynchronously.
-  EXPECT_TRUE(
-      transport
-          ->SetRemoteParameters(
-              fingerprint->algorithm,
-              reinterpret_cast<const uint8_t*>(fingerprint->digest.data()),
-              fingerprint->digest.size(), std::nullopt)
-          .ok());
+  EXPECT_TRUE(transport
+                  ->SetRemoteParameters(
+                      fingerprint->algorithm,
+                      base::as_byte_span(fingerprint->digest.data().data()),
+                      fingerprint->digest.size(), std::nullopt)
+                  .ok());
 }
 
 class DtlsTestClient {
@@ -310,13 +312,13 @@ class DtlsTestClient {
 
   // Inverse of SendPackets.
   bool VerifyPacket(ArrayView<const uint8_t> payload, uint32_t* out_num) {
-    const uint8_t* data = payload.data();
+    base::span<const uint8_t> data = payload;
     size_t size = payload.size();
 
     if (size != packet_size_ || (data[0] != 0 && (data[0]) != 0x80)) {
       return false;
     }
-    uint32_t packet_num = GetBE32(data + kPacketNumOffset);
+    uint32_t packet_num = GetBE32(data.subspan(kPacketNumOffset));
     for (size_t i = kPacketHeaderLen; i < size; ++i) {
       if (data[i] != (packet_num & 0xff)) {
         return false;
@@ -327,13 +329,13 @@ class DtlsTestClient {
     }
     return true;
   }
-  bool VerifyEncryptedPacket(const uint8_t* data, size_t size) {
+  bool VerifyEncryptedPacket(base::span<const uint8_t> data, size_t size) {
     // This is an encrypted data packet; let's make sure it's mostly random;
     // less than 10% of the bytes should be equal to the cleartext packet.
     if (size <= packet_size_) {
       return false;
     }
-    uint32_t packet_num = GetBE32(data + kPacketNumOffset);
+    uint32_t packet_num = GetBE32(data.subspan(kPacketNumOffset));
     int num_matches = 0;
     for (size_t i = kPacketNumOffset; i < size; ++i) {
       if (data[i] == (packet_num & 0xff)) {
@@ -393,7 +395,7 @@ class DtlsTestClient {
 
     // Look at the handshake packets to see what role we played.
     // Check that non-handshake packets are DTLS data or SRTP bypass.
-    const uint8_t* data = packet.payload().data();
+    base::span<const uint8_t> data = packet.payload();
     if (IsDtlsHandshakePacket(packet.payload())) {
       if (IsDtlsClientHelloPacket(packet.payload())) {
         ++received_dtls_client_hellos_;
@@ -1568,12 +1570,25 @@ TEST_F(DtlsTransportInternalImplTest, TestRetransmissionSchedule) {
       WaitUntil([&] { return client1_.received_dtls_client_hellos(); }));
   EXPECT_FALSE(client1_.fake_ice_transport()->writable());
 
-  static int timeout_schedule_ms[] = {50,   100,  200,   400,   800,   1600,
-                                      3200, 6400, 12800, 25600, 51200, 60000};
+  static auto timeout_schedule_ms = std::to_array<int>({
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600,
+      3200,
+      6400,
+      12800,
+      25600,
+      51200,
+      60000,
+  });
 
   int expected_hellos = 1;
   for (size_t i = 0;
-       i < (sizeof(timeout_schedule_ms) / sizeof(timeout_schedule_ms[0]));
+       i < (base::SpanificationSizeofForStdArray(timeout_schedule_ms) /
+            sizeof(timeout_schedule_ms[0]));
        ++i) {
     // For each expected retransmission time, advance the fake clock a
     // millisecond before the expected time and verify that no unexpected

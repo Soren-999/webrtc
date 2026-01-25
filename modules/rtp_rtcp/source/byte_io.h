@@ -38,6 +38,8 @@
 
 #include <limits>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // According to ISO C standard ISO/IEC 9899, section 6.2.6.2 (2), the three
@@ -74,25 +76,25 @@ class ByteReader;
 template <typename T, unsigned int B>
 class ByteReader<T, B, false> {
  public:
-  static T ReadBigEndian(const uint8_t* data) {
+  static T ReadBigEndian(base::span<const uint8_t> data) {
     static_assert(B <= sizeof(T), kSizeErrorMsg);
     return InternalReadBigEndian(data);
   }
 
-  static T ReadLittleEndian(const uint8_t* data) {
+  static T ReadLittleEndian(base::span<const uint8_t> data) {
     static_assert(B <= sizeof(T), kSizeErrorMsg);
     return InternalReadLittleEndian(data);
   }
 
  private:
-  static T InternalReadBigEndian(const uint8_t* data) {
+  static T InternalReadBigEndian(base::span<const uint8_t> data) {
     T val(0);
     for (unsigned int i = 0; i < B; ++i)
       val |= static_cast<T>(data[i]) << ((B - 1 - i) * 8);
     return val;
   }
 
-  static T InternalReadLittleEndian(const uint8_t* data) {
+  static T InternalReadLittleEndian(base::span<const uint8_t> data) {
     T val(0);
     for (unsigned int i = 0; i < B; ++i)
       val |= static_cast<T>(data[i]) << (i * 8);
@@ -176,14 +178,14 @@ class ByteWriter;
 template <typename T, unsigned int B>
 class ByteWriter<T, B, false> {
  public:
-  static void WriteBigEndian(uint8_t* data, T val) {
+  static void WriteBigEndian(base::span<uint8_t> data, T val) {
     static_assert(B <= sizeof(T), kSizeErrorMsg);
     for (unsigned int i = 0; i < B; ++i) {
       data[i] = val >> ((B - 1 - i) * 8);
     }
   }
 
-  static void WriteLittleEndian(uint8_t* data, T val) {
+  static void WriteLittleEndian(base::span<uint8_t> data, T val) {
     static_assert(B <= sizeof(T), kSizeErrorMsg);
     for (unsigned int i = 0; i < B; ++i) {
       data[i] = val >> (i * 8);
@@ -246,12 +248,12 @@ struct UnsignedOf<int64_t> {
 template <typename T>
 class ByteReader<T, 1, false> {
  public:
-  static T ReadBigEndian(const uint8_t* data) {
+  static T ReadBigEndian(base::span<const uint8_t> data) {
     static_assert(sizeof(T) == 1, kSizeErrorMsg);
     return data[0];
   }
 
-  static T ReadLittleEndian(const uint8_t* data) {
+  static T ReadLittleEndian(base::span<const uint8_t> data) {
     static_assert(sizeof(T) == 1, kSizeErrorMsg);
     return data[0];
   }
@@ -265,7 +267,7 @@ class ByteWriter<T, 1, false> {
     data[0] = val;
   }
 
-  static void WriteLittleEndian(uint8_t* data, T val) {
+  static void WriteLittleEndian(base::span<uint8_t> data, T val) {
     static_assert(sizeof(T) == 1, kSizeErrorMsg);
     data[0] = val;
   }
@@ -280,7 +282,7 @@ class ByteReader<T, 2, false> {
     return (data[0] << 8) | data[1];
   }
 
-  static T ReadLittleEndian(const uint8_t* data) {
+  static T ReadLittleEndian(base::span<const uint8_t> data) {
     static_assert(sizeof(T) >= 2, kSizeErrorMsg);
     return data[0] | (data[1] << 8);
   }
@@ -295,7 +297,7 @@ class ByteWriter<T, 2, false> {
     data[1] = val;
   }
 
-  static void WriteLittleEndian(uint8_t* data, T val) {
+  static void WriteLittleEndian(base::span<uint8_t> data, T val) {
     static_assert(sizeof(T) >= 2, kSizeErrorMsg);
     data[0] = val;
     data[1] = val >> 8;
@@ -328,7 +330,7 @@ class ByteReader<T, 4, false> {
 template <typename T>
 class ByteWriter<T, 4, false> {
  public:
-  static void WriteBigEndian(uint8_t* data, T val) {
+  static void WriteBigEndian(base::span<uint8_t> data, T val) {
     static_assert(sizeof(T) >= 4, kSizeErrorMsg);
     data[0] = val >> 24;
     data[1] = val >> 16;
@@ -336,7 +338,7 @@ class ByteWriter<T, 4, false> {
     data[3] = val;
   }
 
-  static void WriteLittleEndian(uint8_t* data, T val) {
+  static void WriteLittleEndian(base::span<uint8_t> data, T val) {
     static_assert(sizeof(T) >= 4, kSizeErrorMsg);
     data[0] = val;
     data[1] = val >> 8;
@@ -349,14 +351,14 @@ class ByteWriter<T, 4, false> {
 template <typename T>
 class ByteReader<T, 8, false> {
  public:
-  static T ReadBigEndian(const uint8_t* data) {
+  static T ReadBigEndian(base::span<const uint8_t> data) {
     static_assert(sizeof(T) >= 8, kSizeErrorMsg);
     return (Get(data, 0) << 56) | (Get(data, 1) << 48) | (Get(data, 2) << 40) |
            (Get(data, 3) << 32) | (Get(data, 4) << 24) | (Get(data, 5) << 16) |
            (Get(data, 6) << 8) | Get(data, 7);
   }
 
-  static T ReadLittleEndian(const uint8_t* data) {
+  static T ReadLittleEndian(base::span<const uint8_t> data) {
     static_assert(sizeof(T) >= 8, kSizeErrorMsg);
     return Get(data, 0) | (Get(data, 1) << 8) | (Get(data, 2) << 16) |
            (Get(data, 3) << 24) | (Get(data, 4) << 32) | (Get(data, 5) << 40) |
@@ -364,7 +366,7 @@ class ByteReader<T, 8, false> {
   }
 
  private:
-  inline static T Get(const uint8_t* data, unsigned int index) {
+  inline static T Get(base::span<const uint8_t> data, unsigned int index) {
     return static_cast<T>(data[index]);
   }
 };
@@ -372,7 +374,7 @@ class ByteReader<T, 8, false> {
 template <typename T>
 class ByteWriter<T, 8, false> {
  public:
-  static void WriteBigEndian(uint8_t* data, T val) {
+  static void WriteBigEndian(base::span<uint8_t> data, T val) {
     static_assert(sizeof(T) >= 8, kSizeErrorMsg);
     data[0] = val >> 56;
     data[1] = val >> 48;
@@ -384,7 +386,7 @@ class ByteWriter<T, 8, false> {
     data[7] = val;
   }
 
-  static void WriteLittleEndian(uint8_t* data, T val) {
+  static void WriteLittleEndian(base::span<uint8_t> data, T val) {
     static_assert(sizeof(T) >= 8, kSizeErrorMsg);
     data[0] = val;
     data[1] = val >> 8;

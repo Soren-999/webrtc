@@ -15,6 +15,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/resampler/push_sinc_resampler.h"
 #include "rtc_base/checks.h"
@@ -30,9 +31,9 @@ class CopyConverter : public AudioConverter {
       : AudioConverter(src_channels, src_frames, dst_channels, dst_frames) {}
   ~CopyConverter() override {}
 
-  void Convert(const float* const* src,
+  void Convert(base::span<const float* const> src,
                size_t src_size,
-               float* const* dst,
+               base::span<float* const> dst,
                size_t dst_capacity) override {
     CheckSizes(src_size, dst_capacity);
     if (src != dst) {
@@ -51,9 +52,9 @@ class UpmixConverter : public AudioConverter {
       : AudioConverter(src_channels, src_frames, dst_channels, dst_frames) {}
   ~UpmixConverter() override {}
 
-  void Convert(const float* const* src,
+  void Convert(base::span<const float* const> src,
                size_t src_size,
-               float* const* dst,
+               base::span<float* const> dst,
                size_t dst_capacity) override {
     CheckSizes(src_size, dst_capacity);
     for (size_t i = 0; i < dst_frames(); ++i) {
@@ -73,9 +74,9 @@ class DownmixConverter : public AudioConverter {
       : AudioConverter(src_channels, src_frames, dst_channels, dst_frames) {}
   ~DownmixConverter() override {}
 
-  void Convert(const float* const* src,
+  void Convert(base::span<const float* const> src,
                size_t src_size,
-               float* const* dst,
+               base::span<float* const> dst,
                size_t dst_capacity) override {
     CheckSizes(src_size, dst_capacity);
     float* dst_mono = dst[0];
@@ -102,9 +103,9 @@ class ResampleConverter : public AudioConverter {
   }
   ~ResampleConverter() override {}
 
-  void Convert(const float* const* src,
+  void Convert(base::span<const float* const> src,
                size_t src_size,
-               float* const* dst,
+               base::span<float* const> dst,
                size_t dst_capacity) override {
     CheckSizes(src_size, dst_capacity);
     for (size_t i = 0; i < resamplers_.size(); ++i)
@@ -131,9 +132,9 @@ class CompositionConverter : public AudioConverter {
   }
   ~CompositionConverter() override {}
 
-  void Convert(const float* const* src,
+  void Convert(base::span<const float* const> src,
                size_t src_size,
-               float* const* dst,
+               base::span<float* const> dst,
                size_t dst_capacity) override {
     converters_.front()->Convert(src, src_size, buffers_.front()->channels(),
                                  buffers_.front()->size());

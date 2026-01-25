@@ -10,6 +10,7 @@
 
 #include "api/numerics/samples_stats_counter.h"
 
+#include <array>
 #include <cmath>
 #include <random>
 #include <vector>
@@ -120,7 +121,7 @@ TEST(SamplesStatsCounterTest, NumericStabilityForVariance) {
 }
 
 TEST_P(SamplesStatsCounterTest, AddSamples) {
-  double data[SIZE_FOR_MERGE] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+  std::array<double, SIZE_FOR_MERGE> data = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
   // Split the data in different partitions.
   // We have 11 distinct tests:
   //   * Empty merged with full sequence.

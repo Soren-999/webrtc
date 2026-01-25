@@ -93,13 +93,13 @@ TEST(NV12BufferTest, ToI420) {
   constexpr int size_u = (width + 1) / 2 * (height + 1) / 2;
   constexpr int size_v = (width + 1) / 2 * (height + 1) / 2;
   scoped_refptr<I420Buffer> reference(I420Buffer::Create(width, height));
-  memset(reference->MutableDataY(), 8, size_y);
-  memset(reference->MutableDataU(), 4, size_u);
-  memset(reference->MutableDataV(), 2, size_v);
+  memset(reference->MutableDataY().data(), 8, size_y);
+  memset(reference->MutableDataU().data(), 4, size_u);
+  memset(reference->MutableDataV().data(), 2, size_v);
 
   scoped_refptr<NV12Buffer> nv12_buffer(NV12Buffer::Create(width, height));
   // Convert the reference buffer to NV12.
-  memset(nv12_buffer->MutableDataY(), 8, size_y);
+  memset(nv12_buffer->MutableDataY().data(), 8, size_y);
   // Interleaving u/v values.
   for (int i = 0; i < size_u + size_v; i += 2) {
     nv12_buffer->MutableDataUV()[i] = 4;

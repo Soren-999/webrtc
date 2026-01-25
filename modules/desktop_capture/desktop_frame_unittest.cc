@@ -28,7 +28,7 @@ std::unique_ptr<DesktopFrame> CreateTestFrame(DesktopRect rect,
   DesktopSize size = rect.size();
   auto frame = std::make_unique<BasicDesktopFrame>(size);
   frame->set_top_left(rect.top_left());
-  memset(frame->data(), pixels_value, frame->stride() * size.height());
+  memset(frame->data().data(), pixels_value, frame->stride() * size.height());
   return frame;
 }
 
@@ -64,7 +64,7 @@ void RunTest(const TestData& test) {
       SCOPED_TRACE(x);
 
       DesktopVector point(x, y);
-      uint8_t* data = dest_frame->GetFrameDataAtPos(point);
+      uint8_t* data = dest_frame->GetFrameDataAtPos(point).data();
       uint32_t pixel_value = *reinterpret_cast<uint32_t*>(data);
       bool was_copied = pixel_value == 0xffffffff;
       ASSERT_TRUE(was_copied || pixel_value == 0);

@@ -124,7 +124,7 @@ std::optional<SctpPacket> SctpPacket::Parse(
 
   // Create a copy of the packet, which will be held by this object.
   std::vector<uint8_t> data_copy =
-      std::vector<uint8_t>(data.begin(), data.end());
+      std::vector<uint8_t>(data.begin().data(), data.end());
 
   if (options.disable_checksum_verification ||
       (options.zero_checksum_alternate_error_detection_method !=

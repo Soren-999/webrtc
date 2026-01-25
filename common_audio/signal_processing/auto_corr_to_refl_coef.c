@@ -14,14 +14,16 @@
  *
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
-void WebRtcSpl_AutoCorrToReflCoef(const int32_t* R, int use_order, int16_t* K) {
+void WebRtcSpl_AutoCorrToReflCoef(base::span<const int32_t>R, int use_order, base::span<int16_t>K) {
   int i, n;
   int16_t tmp;
-  const int32_t* rptr;
+  base::span<const int32_t>rptr;
   int32_t L_num, L_den;
-  int16_t *acfptr, *pptr, *wptr, *p1ptr, *w1ptr, ACF[WEBRTC_SPL_MAX_LPC_ORDER],
+  base::span<int16_t>w1ptr, ACF[WEBRTC_SPL_MAX_LPC_ORDER],
       P[WEBRTC_SPL_MAX_LPC_ORDER], W[WEBRTC_SPL_MAX_LPC_ORDER];
 
   // Initialize loop and pointers.
@@ -29,47 +31,47 @@ void WebRtcSpl_AutoCorrToReflCoef(const int32_t* R, int use_order, int16_t* K) {
   rptr = R;
   pptr = P;
   p1ptr = &P[1];
-  w1ptr = &W[1];
+  w1ptr = base::span<int16_t>(W).subspan(1u);
   wptr = w1ptr;
 
   // First loop; n=0. Determine shifting.
-  tmp = WebRtcSpl_NormW32(*R);
-  *acfptr = (int16_t)((*rptr++ << tmp) >> 16);
-  *pptr++ = *acfptr++;
+  tmp = WebRtcSpl_NormW32( R[0]);
+   acfptr[0] = (int16_t)(((base::PostIncrementSpan(rptr))[0] << tmp) >> 16);
+  (base::PostIncrementSpan(pptr))[0] = (base::PostIncrementSpan(acfptr))[0];
 
   // Initialize ACF, P and W.
   for (i = 1; i <= use_order; i++) {
-    *acfptr = (int16_t)((*rptr++ << tmp) >> 16);
-    *wptr++ = *acfptr;
-    *pptr++ = *acfptr++;
+     acfptr[0] = (int16_t)(((base::PostIncrementSpan(rptr))[0] << tmp) >> 16);
+    (base::PostIncrementSpan(wptr))[0] =  acfptr[0];
+    (base::PostIncrementSpan(pptr))[0] = (base::PostIncrementSpan(acfptr))[0];
   }
 
   // Compute reflection coefficients.
-  for (n = 1; n <= use_order; n++, K++) {
+  for (n = 1; n <= use_order; n++, base::PostIncrementSpan(K)) {
     tmp = WEBRTC_SPL_ABS_W16(*p1ptr);
-    if (*P < tmp) {
+    if ( P[0] < tmp) {
       for (i = n; i <= use_order; i++)
-        *K++ = 0;
+        (base::PostIncrementSpan(K))[0] = 0;
 
       return;
     }
 
     // Division: WebRtcSpl_div(tmp, *P)
-    *K = 0;
+     K[0] = 0;
     if (tmp != 0) {
       L_num = tmp;
-      L_den = *P;
+      L_den =  P[0];
       i = 15;
       while (i--) {
-        (*K) <<= 1;
+        ( K[0]) <<= 1;
         L_num <<= 1;
         if (L_num >= L_den) {
           L_num -= L_den;
-          (*K)++;
+          ( K[0])++;
         }
       }
       if (*p1ptr > 0)
-        *K = -*K;
+         K[0] = - K[0];
     }
 
     // Last iteration; don't do Schur recursion.
@@ -79,16 +81,16 @@ void WebRtcSpl_AutoCorrToReflCoef(const int32_t* R, int use_order, int16_t* K) {
     // Schur recursion.
     pptr = P;
     wptr = w1ptr;
-    tmp = (int16_t)(((int32_t)*p1ptr * (int32_t)*K + 16384) >> 15);
-    *pptr = WebRtcSpl_AddSatW16(*pptr, tmp);
-    pptr++;
+    tmp = (int16_t)(((int32_t)*p1ptr * (int32_t) K[0] + 16384) >> 15);
+     pptr[0] = WebRtcSpl_AddSatW16( pptr[0], tmp);
+    base::PostIncrementSpan(pptr);
     for (i = 1; i <= use_order - n; i++) {
-      tmp = (int16_t)(((int32_t)*wptr * (int32_t)*K + 16384) >> 15);
-      *pptr = WebRtcSpl_AddSatW16(*(pptr + 1), tmp);
-      pptr++;
-      tmp = (int16_t)(((int32_t)*pptr * (int32_t)*K + 16384) >> 15);
-      *wptr = WebRtcSpl_AddSatW16(*wptr, tmp);
-      wptr++;
+      tmp = (int16_t)(((int32_t) wptr[0] * (int32_t) K[0] + 16384) >> 15);
+       pptr[0] = WebRtcSpl_AddSatW16( (pptr .subspan( 1u)[0]), tmp);
+      base::PostIncrementSpan(pptr);
+      tmp = (int16_t)(((int32_t) pptr[0] * (int32_t) K[0] + 16384) >> 15);
+       wptr[0] = WebRtcSpl_AddSatW16( wptr[0], tmp);
+      base::PostIncrementSpan(wptr);
     }
   }
 }

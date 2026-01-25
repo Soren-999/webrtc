@@ -26,6 +26,7 @@
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/test/result_sink.h"
 #include "modules/audio_coding/neteq/tools/rtp_file_source.h"
 #include "rtc_base/strings/string_builder.h"
@@ -147,8 +148,8 @@ void NetEqDecodingTest::DecodeAndCompare(
     ss << "Lap number " << i++ << " in DecodeAndCompare while loop";
     SCOPED_TRACE(ss.str());  // Print out the parameter values on failure.
     ASSERT_NO_FATAL_FAILURE(Process());
-    ASSERT_NO_FATAL_FAILURE(
-        output.AddResult(out_frame_.data(), out_frame_.samples_per_channel_));
+    ASSERT_NO_FATAL_FAILURE(output.AddResult(out_frame_.data().data(),
+                                             out_frame_.samples_per_channel_));
 
     // Query the network statistics API once per second
     if (clock_.TimeInMilliseconds() % 1000 == 0) {
@@ -192,7 +193,7 @@ void NetEqDecodingTest::PopulateRtpInfo(int frame_index,
 void NetEqDecodingTest::PopulateCng(int frame_index,
                                     int timestamp,
                                     RTPHeader* rtp_info,
-                                    uint8_t* payload,
+                                    base::span<uint8_t> payload,
                                     size_t* payload_len) {
   rtp_info->sequenceNumber = frame_index;
   rtp_info->timestamp = timestamp;
@@ -320,7 +321,8 @@ void NetEqDecodingTest::LongCngWithClockDrift(double drift_factor,
       RTPHeader rtp_info;
       PopulateCng(seq_no, timestamp, &rtp_info, payload, &payload_len);
       ASSERT_EQ(0, neteq_->InsertPacket(
-                       rtp_info, ArrayView<const uint8_t>(payload, payload_len),
+                       rtp_info,
+                       ArrayView<const uint8_t>(payload.data(), payload_len),
                        Timestamp::Millis(t_ms)));
       ++seq_no;
       timestamp += kCngPeriodSamples;
@@ -363,7 +365,8 @@ void NetEqDecodingTest::LongCngWithClockDrift(double drift_factor,
       RTPHeader rtp_info;
       PopulateCng(seq_no, timestamp, &rtp_info, payload, &payload_len);
       ASSERT_EQ(0, neteq_->InsertPacket(
-                       rtp_info, ArrayView<const uint8_t>(payload, payload_len),
+                       rtp_info,
+                       ArrayView<const uint8_t>(payload.data(), payload_len),
                        Timestamp::Millis(t_ms)));
       ++seq_no;
       timestamp += kCngPeriodSamples;

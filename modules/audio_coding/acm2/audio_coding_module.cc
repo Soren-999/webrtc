@@ -183,8 +183,10 @@ class AudioCodingModuleImpl final : public AudioCodingModule {
   AudioPacketizationCallback* packetization_callback_
       RTC_GUARDED_BY(callback_mutex_);
 
-  int codec_histogram_bins_log_[static_cast<size_t>(
-      AudioEncoder::CodecType::kMaxLoggedAudioCodecTypes)];
+  std::array<int,
+             static_cast<size_t>(
+                 AudioEncoder::CodecType::kMaxLoggedAudioCodecTypes)>
+      codec_histogram_bins_log_;
   int number_of_consecutive_empty_packets_;
 
   mutable Mutex stats_mutex_;
@@ -420,7 +422,7 @@ int AudioCodingModuleImpl::Add10MsDataInternal(const AudioFrame& audio_frame,
   } else {
     // When adding data to encoders this pointer is pointing to an audio buffer
     // with correct number of channels.
-    input_data->audio = ptr_frame->data();
+    input_data->audio = ptr_frame->data().data();
   }
 
   return 0;

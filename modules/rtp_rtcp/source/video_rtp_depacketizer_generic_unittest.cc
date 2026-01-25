@@ -15,6 +15,7 @@
 #include <optional>
 #include <variant>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer.h"
 #include "rtc_base/copy_on_write_buffer.h"
@@ -68,7 +69,8 @@ TEST(VideoRtpDepacketizerGeneric, PassRtpPayloadAsVideoPayload) {
   ASSERT_TRUE(parsed);
   // Check there was no memcpy involved by verifying return and original buffers
   // point to the same buffer.
-  EXPECT_EQ(parsed->video_payload.cdata(), rtp_payload.cdata() + 1);
+  EXPECT_EQ(parsed->video_payload.cdata().data(),
+            rtp_payload.cdata().subspan(1u).data());
 }
 
 }  // namespace

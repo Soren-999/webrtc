@@ -20,6 +20,7 @@
 #include "api/environment/environment.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "p2p/test/nat_server.h"
 #include "p2p/test/nat_types.h"
 #include "rtc_base/buffer.h"
@@ -190,7 +191,7 @@ class NATSocket : public Socket {
       // Decode the wire packet into the actual results.
       SocketAddress real_remote_addr;
       size_t addrlength = UnpackAddressFromNAT(buf_, &real_remote_addr);
-      memcpy(data, buf_.data() + addrlength, result - addrlength);
+      memcpy(data, buf_.data().subspan(addrlength).data(), result - addrlength);
 
       // Make sure this packet should be delivered before returning it.
       if (!connected_ || (real_remote_addr == remote_addr_)) {

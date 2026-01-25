@@ -138,7 +138,7 @@ void WritePps(const PpsParser::PpsState& pps,
     bit_buffer.GetCurrentOffset(&byte_offset, &bit_offset);
   }
 
-  H264::WriteRbsp(MakeArrayView(data, byte_offset), out_buffer);
+  H264::WriteRbsp(MakeArrayView(data.data(), byte_offset), out_buffer);
 }
 
 class PpsParserTest : public ::testing::Test {

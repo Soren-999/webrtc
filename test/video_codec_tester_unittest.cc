@@ -94,9 +94,9 @@ scoped_refptr<I420Buffer> CreateYuvBuffer(uint8_t y = 0,
                                           uint8_t v = 0) {
   scoped_refptr<I420Buffer> buffer(I420Buffer::Create(2, 2));
 
-  libyuv::I420Rect(buffer->MutableDataY(), buffer->StrideY(),
-                   buffer->MutableDataU(), buffer->StrideU(),
-                   buffer->MutableDataV(), buffer->StrideV(), 0, 0,
+  libyuv::I420Rect(buffer->MutableDataY().data(), buffer->StrideY(),
+                   buffer->MutableDataU().data(), buffer->StrideU(),
+                   buffer->MutableDataV().data(), buffer->StrideV(), 0, 0,
                    buffer->width(), buffer->height(), y, u, v);
   return buffer;
 }
@@ -115,10 +115,10 @@ std::string CreateYuvFile(int width, int height, int num_frames) {
     uint8_t u = (frame_num * 3 + 1) & 255;
     uint8_t v = (frame_num * 3 + 2) & 255;
     scoped_refptr<I420Buffer> buffer = CreateYuvBuffer(y, u, v);
-    fwrite(buffer->DataY(), 1, width * height, file);
+    fwrite(buffer->DataY().data(), 1, width * height, file);
     int chroma_size_bytes = (width + 1) / 2 * (height + 1) / 2;
-    fwrite(buffer->DataU(), 1, chroma_size_bytes, file);
-    fwrite(buffer->DataV(), 1, chroma_size_bytes, file);
+    fwrite(buffer->DataU().data(), 1, chroma_size_bytes, file);
+    fwrite(buffer->DataV().data(), 1, chroma_size_bytes, file);
   }
   fclose(file);
   return path;

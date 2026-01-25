@@ -10,9 +10,12 @@
 
 #include "rtc_base/crc32.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
+
+#include "base/containers/span.h"
 
 namespace webrtc {
 
@@ -22,8 +25,8 @@ namespace webrtc {
 // See RFC 1952, or http://en.wikipedia.org/wiki/Cyclic_redundancy_check
 static const uint32_t kCrc32Polynomial = 0xEDB88320;
 
-static uint32_t* LoadCrc32Table() {
-  static uint32_t kCrc32Table[256];
+static base::span<uint32_t> LoadCrc32Table() {
+  static std::array<uint32_t, 256> kCrc32Table;
   for (uint32_t i = 0; i < std::size(kCrc32Table); ++i) {
     uint32_t c = i;
     for (size_t j = 0; j < 8; ++j) {
@@ -39,7 +42,7 @@ static uint32_t* LoadCrc32Table() {
 }
 
 uint32_t UpdateCrc32(uint32_t start, const void* buf, size_t len) {
-  static uint32_t* kCrc32Table = LoadCrc32Table();
+  base::span<uint32_t> kCrc32Table = LoadCrc32Table();
 
   uint32_t c = start ^ 0xFFFFFFFF;
   const uint8_t* u = static_cast<const uint8_t*>(buf);

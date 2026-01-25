@@ -151,7 +151,7 @@ bool SpectralFeaturesExtractor::CheckSilenceComputeFeatures(
   // Write the higher bands cepstral coefficients.
   RTC_DCHECK_EQ(cepstrum.size() - kNumLowerBands, higher_bands_cepstrum.size());
   std::copy(cepstrum.begin() + kNumLowerBands, cepstrum.end(),
-            higher_bands_cepstrum.begin());
+            higher_bands_cepstrum.begin().data());
   // Compute and write remaining features.
   ComputeAvgAndDerivatives(average, first_derivative, second_derivative);
   ComputeNormalizedCepstralCorrelation(bands_cross_corr);

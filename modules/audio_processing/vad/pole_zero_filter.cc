@@ -14,18 +14,21 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
-PoleZeroFilter* PoleZeroFilter::Create(const float* numerator_coefficients,
-                                       size_t order_numerator,
-                                       const float* denominator_coefficients,
-                                       size_t order_denominator) {
+PoleZeroFilter* PoleZeroFilter::Create(
+    const float* numerator_coefficients,
+    size_t order_numerator,
+    base::span<const float> denominator_coefficients,
+    size_t order_denominator) {
   if (order_numerator > kMaxFilterOrder ||
       order_denominator > kMaxFilterOrder || denominator_coefficients[0] == 0 ||
       numerator_coefficients == nullptr || denominator_coefficients == nullptr)
     return nullptr;
   return new PoleZeroFilter(numerator_coefficients, order_numerator,
-                            denominator_coefficients, order_denominator);
+                            denominator_coefficients.data(), order_denominator);
 }
 
 PoleZeroFilter::PoleZeroFilter(const float* numerator_coefficients,
@@ -39,9 +42,9 @@ PoleZeroFilter::PoleZeroFilter(const float* numerator_coefficients,
       order_numerator_(order_numerator),
       order_denominator_(order_denominator),
       highest_order_(std::max(order_denominator, order_numerator)) {
-  memcpy(numerator_coefficients_, numerator_coefficients,
+  memcpy(numerator_coefficients_.data(), numerator_coefficients,
          sizeof(numerator_coefficients_[0]) * (order_numerator_ + 1));
-  memcpy(denominator_coefficients_, denominator_coefficients,
+  memcpy(denominator_coefficients_.data(), denominator_coefficients,
          sizeof(denominator_coefficients_[0]) * (order_denominator_ + 1));
 
   if (denominator_coefficients_[0] != 1) {
@@ -53,9 +56,9 @@ PoleZeroFilter::PoleZeroFilter(const float* numerator_coefficients,
 }
 
 template <typename T>
-static float FilterArPast(const T* past,
+static float FilterArPast(base::span<const T> past,
                           size_t order,
-                          const float* coefficients) {
+                          base::span<const float> coefficients) {
   float sum = 0.0f;
   size_t past_index = order - 1;
   for (size_t k = 1; k <= order; k++, past_index--)
@@ -63,9 +66,9 @@ static float FilterArPast(const T* past,
   return sum;
 }
 
-int PoleZeroFilter::Filter(const int16_t* in,
+int PoleZeroFilter::Filter(base::span<const int16_t> in,
                            size_t num_input_samples,
-                           float* output) {
+                           base::span<float> output) {
   if (in == nullptr || output == nullptr)
     return -1;
   // This is the typical case, just a memcpy.
@@ -84,21 +87,23 @@ int PoleZeroFilter::Filter(const int16_t* in,
   if (highest_order_ < num_input_samples) {
     for (size_t m = 0; n < num_input_samples; n++, m++) {
       output[n] = in[n] * numerator_coefficients_[0];
-      output[n] +=
-          FilterArPast(&in[m], order_numerator_, numerator_coefficients_);
-      output[n] -= FilterArPast(&output[m], order_denominator_,
+      output[n] += FilterArPast((&in).data()[m], order_numerator_,
+                                numerator_coefficients_);
+      output[n] -= FilterArPast((&output).data()[m], order_denominator_,
                                 denominator_coefficients_);
     }
     // Record into the past signal.
-    memcpy(past_input_, &in[num_input_samples - order_numerator_],
+    memcpy(past_input_.data(),
+           in.subspan(num_input_samples - order_numerator_).data(),
            sizeof(in[0]) * order_numerator_);
-    memcpy(past_output_, &output[num_input_samples - order_denominator_],
+    memcpy(past_output_.data(),
+           output.subspan(num_input_samples - order_denominator_).data(),
            sizeof(output[0]) * order_denominator_);
   } else {
     // Odd case that the length of the input is shorter that filter order.
-    memmove(past_input_, &past_input_[num_input_samples],
+    memmove(past_input_.data(), &past_input_[num_input_samples],
             order_numerator_ * sizeof(past_input_[0]));
-    memmove(past_output_, &past_output_[num_input_samples],
+    memmove(past_output_.data(), &past_output_[num_input_samples],
             order_denominator_ * sizeof(past_output_[0]));
   }
   return 0;

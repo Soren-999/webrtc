@@ -15,6 +15,7 @@
 #include <optional>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -98,9 +99,10 @@ void FineAudioBuffer::GetPlayoutData(ArrayView<int16_t> audio_buffer,
 
   // Provide the requested number of bytes to the consumer.
   const size_t num_bytes = audio_buffer.size() * sizeof(int16_t);
-  memcpy(audio_buffer.data(), playout_buffer_.data(), num_bytes);
+  memcpy(audio_buffer.data(), playout_buffer_.data().data(), num_bytes);
   // Move remaining samples to start of buffer to prepare for next round.
-  memmove(playout_buffer_.data(), playout_buffer_.data() + audio_buffer.size(),
+  memmove(playout_buffer_.data().data(),
+          playout_buffer_.data().subspan(audio_buffer.size()).data(),
           (playout_buffer_.size() - audio_buffer.size()) * sizeof(int16_t));
   playout_buffer_.SetSize(playout_buffer_.size() - audio_buffer.size());
   // Cache playout latency for usage in DeliverRecordedData();
@@ -125,7 +127,8 @@ void FineAudioBuffer::DeliverRecordedData(
                                             capture_time_ns);
     audio_device_buffer_->SetVQEData(playout_delay_ms_, record_delay_ms);
     audio_device_buffer_->DeliverRecordedData();
-    memmove(record_buffer_.data(), record_buffer_.data() + num_elements_10ms,
+    memmove(record_buffer_.data().data(),
+            record_buffer_.data().subspan(num_elements_10ms).data(),
             (record_buffer_.size() - num_elements_10ms) * sizeof(int16_t));
     record_buffer_.SetSize(record_buffer_.size() - num_elements_10ms);
   }

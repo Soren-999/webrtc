@@ -21,6 +21,7 @@
 #include "absl/memory/memory.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
@@ -156,7 +157,7 @@ int AsyncTCPSocketBase::FlushOutBuffer() {
       res = outbuf_.size() - view.size();
     }
     if (view.size() < outbuf_.size()) {
-      memmove(outbuf_.data(), view.data(), view.size());
+      memmove(outbuf_.data().data(), view.data(), view.size());
       outbuf_.SetSize(view.size());
     }
   }
@@ -183,7 +184,8 @@ void AsyncTCPSocketBase::OnReadEvent(Socket* socket) {
       free_size = inbuf_.capacity() - inbuf_.size();
     }
 
-    int len = socket_->Recv(inbuf_.data() + inbuf_.size(), free_size, nullptr);
+    int len =
+        socket_->Recv(inbuf_.data().subspan(inbuf_.size()), free_size, nullptr);
     if (len < 0) {
       // TODO(stefan): Do something better like forwarding the error to the
       // user.
@@ -212,7 +214,8 @@ void AsyncTCPSocketBase::OnReadEvent(Socket* socket) {
     inbuf_.Clear();
   } else {
     if (bytes_remaining > 0) {
-      memmove(inbuf_.data(), inbuf_.data() + processed, bytes_remaining);
+      memmove(inbuf_.data().data(), inbuf_.data().subspan(processed).data(),
+              bytes_remaining);
     }
     inbuf_.SetSize(bytes_remaining);
   }

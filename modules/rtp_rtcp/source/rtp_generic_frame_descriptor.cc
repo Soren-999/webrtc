@@ -78,7 +78,7 @@ void RtpGenericFrameDescriptor::SetFrameId(uint16_t frame_id) {
 ArrayView<const uint16_t> RtpGenericFrameDescriptor::FrameDependenciesDiffs()
     const {
   RTC_DCHECK(FirstPacketInSubFrame());
-  return MakeArrayView(frame_deps_id_diffs_, num_frame_deps_);
+  return MakeArrayView(frame_deps_id_diffs_.data(), num_frame_deps_);
 }
 
 bool RtpGenericFrameDescriptor::AddFrameDependencyDiff(uint16_t fdiff) {

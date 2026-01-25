@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 
 namespace webrtc {
@@ -32,12 +33,12 @@ namespace rtcp {
 //   :            Feedback Control Information (FCI)                 :
 //   :                                                               :
 
-void Psfb::ParseCommonFeedback(const uint8_t* payload) {
-  SetSenderSsrc(ByteReader<uint32_t>::ReadBigEndian(&payload[0]));
-  SetMediaSsrc(ByteReader<uint32_t>::ReadBigEndian(&payload[4]));
+void Psfb::ParseCommonFeedback(base::span<const uint8_t> payload) {
+  SetSenderSsrc(ByteReader<uint32_t>::ReadBigEndian((&payload).data()[0]));
+  SetMediaSsrc(ByteReader<uint32_t>::ReadBigEndian((&payload).data()[4]));
 }
 
-void Psfb::CreateCommonFeedback(uint8_t* payload) const {
+void Psfb::CreateCommonFeedback(base::span<uint8_t> payload) const {
   ByteWriter<uint32_t>::WriteBigEndian(&payload[0], sender_ssrc());
   ByteWriter<uint32_t>::WriteBigEndian(&payload[4], media_ssrc());
 }

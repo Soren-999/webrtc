@@ -18,6 +18,8 @@
 #include "api/array_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer.h"
 #include "modules/video_coding/codecs/vp8/include/vp8_globals.h"
@@ -59,17 +61,17 @@ namespace {
 constexpr int kFailedToParse = 0;
 
 int ParseVP8Descriptor(RTPVideoHeaderVP8* vp8,
-                       const uint8_t* data,
+                       base::span<const uint8_t> data,
                        size_t data_length) {
   RTC_DCHECK_GT(data_length, 0);
   int parsed_bytes = 0;
   // Parse mandatory first byte of payload descriptor.
-  bool extension = (*data & 0x80) ? true : false;             // X bit
-  vp8->nonReference = (*data & 0x20) ? true : false;          // N bit
-  vp8->beginningOfPartition = (*data & 0x10) ? true : false;  // S bit
-  vp8->partitionId = (*data & 0x07);                          // PID field
+  bool extension = (data[0] & 0x80) ? true : false;             // X bit
+  vp8->nonReference = (data[0] & 0x20) ? true : false;          // N bit
+  vp8->beginningOfPartition = (data[0] & 0x10) ? true : false;  // S bit
+  vp8->partitionId = (data[0] & 0x07);                          // PID field
 
-  data++;
+  base::PostIncrementSpan(data);
   parsed_bytes++;
   data_length--;
 
@@ -79,13 +81,13 @@ int ParseVP8Descriptor(RTPVideoHeaderVP8* vp8,
   if (data_length == 0)
     return kFailedToParse;
   // Optional X field is present.
-  bool has_picture_id = (*data & 0x80) ? true : false;   // I bit
-  bool has_tl0_pic_idx = (*data & 0x40) ? true : false;  // L bit
-  bool has_tid = (*data & 0x20) ? true : false;          // T bit
-  bool has_key_idx = (*data & 0x10) ? true : false;      // K bit
+  bool has_picture_id = (data[0] & 0x80) ? true : false;   // I bit
+  bool has_tl0_pic_idx = (data[0] & 0x40) ? true : false;  // L bit
+  bool has_tid = (data[0] & 0x20) ? true : false;          // T bit
+  bool has_key_idx = (data[0] & 0x10) ? true : false;      // K bit
 
   // Advance data and decrease remaining payload size.
-  data++;
+  base::PostIncrementSpan(data);
   parsed_bytes++;
   data_length--;
 
@@ -93,16 +95,16 @@ int ParseVP8Descriptor(RTPVideoHeaderVP8* vp8,
     if (data_length == 0)
       return kFailedToParse;
 
-    vp8->pictureId = (*data & 0x7F);
-    if (*data & 0x80) {
-      data++;
+    vp8->pictureId = (data[0] & 0x7F);
+    if (data[0] & 0x80) {
+      base::PostIncrementSpan(data);
       parsed_bytes++;
       if (--data_length == 0)
         return kFailedToParse;
       // PictureId is 15 bits
-      vp8->pictureId = (vp8->pictureId << 8) + *data;
+      vp8->pictureId = (vp8->pictureId << 8) + data[0];
     }
-    data++;
+    base::PostIncrementSpan(data);
     parsed_bytes++;
     data_length--;
   }
@@ -111,8 +113,8 @@ int ParseVP8Descriptor(RTPVideoHeaderVP8* vp8,
     if (data_length == 0)
       return kFailedToParse;
 
-    vp8->tl0PicIdx = *data;
-    data++;
+    vp8->tl0PicIdx = data[0];
+    base::PostIncrementSpan(data);
     parsed_bytes++;
     data_length--;
   }
@@ -122,13 +124,13 @@ int ParseVP8Descriptor(RTPVideoHeaderVP8* vp8,
       return kFailedToParse;
 
     if (has_tid) {
-      vp8->temporalIdx = ((*data >> 6) & 0x03);
-      vp8->layerSync = (*data & 0x20) ? true : false;  // Y bit
+      vp8->temporalIdx = ((data[0] >> 6) & 0x03);
+      vp8->layerSync = (data[0] & 0x20) ? true : false;  // Y bit
     }
     if (has_key_idx) {
-      vp8->keyIdx = *data & 0x1F;
+      vp8->keyIdx = data[0] & 0x1F;
     }
-    data++;
+    base::PostIncrementSpan(data);
     parsed_bytes++;
     data_length--;
   }
@@ -139,7 +141,8 @@ int ParseVP8Descriptor(RTPVideoHeaderVP8* vp8,
 
 std::optional<VideoRtpDepacketizer::ParsedRtpPayload>
 VideoRtpDepacketizerVp8::Parse(CopyOnWriteBuffer rtp_payload) {
-  ArrayView<const uint8_t> payload(rtp_payload.cdata(), rtp_payload.size());
+  ArrayView<const uint8_t> payload(rtp_payload.cdata().data(),
+                                   rtp_payload.size());
   std::optional<ParsedRtpPayload> result(std::in_place);
   int offset = ParseRtpPayload(payload, &result->video_header);
   if (offset == kFailedToParse)
@@ -166,7 +169,7 @@ int VideoRtpDepacketizerVp8::ParseRtpPayload(
   vp8_header.InitRTPVideoHeaderVP8();
 
   const int descriptor_size =
-      ParseVP8Descriptor(&vp8_header, rtp_payload.data(), rtp_payload.size());
+      ParseVP8Descriptor(&vp8_header, rtp_payload, rtp_payload.size());
   if (descriptor_size == kFailedToParse)
     return kFailedToParse;
 

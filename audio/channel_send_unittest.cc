@@ -39,6 +39,8 @@
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "call/rtp_transport_config.h"
 #include "call/rtp_transport_controller_send.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -106,10 +108,10 @@ class ChannelSendTest : public ::testing::Test {
     frame->num_channels_ = 1;
     frame->set_absolute_capture_timestamp_ms(
         time_controller_.GetClock()->TimeInMilliseconds());
-    int16_t* dest = frame->mutable_data();
+    base::span<int16_t> dest = frame->mutable_data();
     for (size_t i = 0; i < frame->samples_per_channel_ * frame->num_channels_;
-         i++, dest++) {
-      *dest = data_init_value;
+         i++, base::PostIncrementSpan(dest)) {
+      dest[0] = data_init_value;
     }
     return frame;
   }
@@ -440,8 +442,9 @@ std::unique_ptr<TransformableAudioFrameInterface> CreateMockFrameWithCsrcs(
   EXPECT_CALL(*mock_frame, GetContributingSources)
       .WillRepeatedly(Return(csrcs));
 
-  std::vector<uint8_t> frame_data = std::vector(
-      frame_template->GetData().begin(), frame_template->GetData().end());
+  std::vector<uint8_t> frame_data =
+      std::vector(frame_template->GetData().begin().data(),
+                  frame_template->GetData().end());
   ON_CALL(*mock_frame, GetData).WillByDefault(Return(frame_data));
 
   ON_CALL(*mock_frame, GetTimestamp)
@@ -489,7 +492,7 @@ TEST_F(ChannelSendTest, FrameTransformerTakesPrecedenceOverSetCsrcs) {
             auto audio_frame =
                 static_cast<TransformableAudioFrameInterface*>(frame.get());
             csrcs_provided_to_frame_transformer.assign(
-                audio_frame->GetContributingSources().begin(),
+                audio_frame->GetContributingSources().begin().data(),
                 audio_frame->GetContributingSources().end());
             callback->OnTransformedFrame(CreateMockFrameWithCsrcs(
                 audio_frame, csrcs_output_by_frame_transformer));

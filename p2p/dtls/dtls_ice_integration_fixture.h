@@ -470,7 +470,7 @@ class Base {
                      << "::SetRemoteFingerprint";
     ep.dtls->SetRemoteParameters(
         ep.remote_fingerprint->algorithm,
-        reinterpret_cast<const uint8_t*>(ep.remote_fingerprint->digest.data()),
+        base::as_byte_span(ep.remote_fingerprint->digest.data().data()),
         ep.remote_fingerprint->digest.size(), std::nullopt);
   }
 

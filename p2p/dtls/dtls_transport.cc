@@ -34,6 +34,7 @@
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/events/rtc_event_dtls_transport_state.h"
 #include "logging/rtc_event_log/events/rtc_event_dtls_writable_state.h"
 #include "p2p/base/ice_transport_internal.h"
@@ -129,7 +130,7 @@ constexpr int kDisabledHandshakeTimeoutMs = 3600 * 1000 * 24;
 constexpr uint32_t kMaxCachedClientHello = 4;
 
 static bool IsRtpPacket(ArrayView<const uint8_t> payload) {
-  const uint8_t* u = payload.data();
+  base::span<const uint8_t> u = payload;
   return (payload.size() >= kMinRtpPacketLen && (u[0] & 0xC0) == 0x80);
 }
 

@@ -15,6 +15,8 @@
 #include <memory>
 #include <utility>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/desktop_capture/desktop_capture_metadata.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_capturer.h"
@@ -34,19 +36,19 @@ namespace {
 // Returns true if (0, 0) - (`width`, `height`) vector in `old_buffer` and
 // `new_buffer` are equal. `width` should be less than 32
 // (defined by kBlockSize), otherwise BlockDifference() should be used.
-bool PartialBlockDifference(const uint8_t* old_buffer,
-                            const uint8_t* new_buffer,
+bool PartialBlockDifference(base::span<const uint8_t> old_buffer,
+                            base::span<const uint8_t> new_buffer,
                             int width,
                             int height,
                             int stride) {
   RTC_DCHECK_LT(width, kBlockSize);
   const int width_bytes = width * DesktopFrame::kBytesPerPixel;
   for (int i = 0; i < height; i++) {
-    if (memcmp(old_buffer, new_buffer, width_bytes) != 0) {
+    if (memcmp(old_buffer.data(), new_buffer.data(), width_bytes) != 0) {
       return true;
     }
-    old_buffer += stride;
-    new_buffer += stride;
+    old_buffer = old_buffer.subspan(base::checked_cast<size_t>(stride));
+    new_buffer = new_buffer.subspan(base::checked_cast<size_t>(stride));
   }
   return false;
 }
@@ -55,8 +57,8 @@ bool PartialBlockDifference(const uint8_t* old_buffer,
 // range of [`top`, `top` + `height`), starts from `old_buffer` and
 // `new_buffer`, and outputs updated regions into `output`. `stride` is the
 // DesktopFrame::stride().
-void CompareRow(const uint8_t* old_buffer,
-                const uint8_t* new_buffer,
+void CompareRow(base::span<const uint8_t> old_buffer,
+                base::span<const uint8_t> new_buffer,
                 const int left,
                 const int right,
                 const int top,
@@ -77,7 +79,7 @@ void CompareRow(const uint8_t* old_buffer,
   // We always need to add dirty area into `output` in the last block, so handle
   // it separatedly.
   for (int x = 0; x < block_count; x++) {
-    if (BlockDifference(old_buffer, new_buffer, height, stride)) {
+    if (BlockDifference(old_buffer.data(), new_buffer.data(), height, stride)) {
       if (first_dirty_x_block == -1) {
         // This is the first dirty block in a continuous dirty area.
         first_dirty_x_block = x;
@@ -90,8 +92,8 @@ void CompareRow(const uint8_t* old_buffer,
                                 x * kBlockSize + left, bottom));
       first_dirty_x_block = -1;
     }
-    old_buffer += block_x_offset;
-    new_buffer += block_x_offset;
+    old_buffer = old_buffer.subspan(base::checked_cast<size_t>(block_x_offset));
+    new_buffer = new_buffer.subspan(base::checked_cast<size_t>(block_x_offset));
   }
 
   bool last_block_diff;
@@ -100,7 +102,8 @@ void CompareRow(const uint8_t* old_buffer,
     last_block_diff = PartialBlockDifference(old_buffer, new_buffer,
                                              last_block_width, height, stride);
   } else {
-    last_block_diff = BlockDifference(old_buffer, new_buffer, height, stride);
+    last_block_diff =
+        BlockDifference(old_buffer.data(), new_buffer.data(), height, stride);
   }
   if (last_block_diff) {
     if (first_dirty_x_block == -1) {
@@ -130,9 +133,9 @@ void CompareFrames(const DesktopFrame& old_frame,
   const int last_y_block_height = rect.height() - y_block_count * kBlockSize;
   // Offset from the start of one block-row to the next.
   const int block_y_stride = old_frame.stride() * kBlockSize;
-  const uint8_t* prev_block_row_start =
+  base::span<const uint8_t> prev_block_row_start =
       old_frame.GetFrameDataAtPos(rect.top_left());
-  const uint8_t* curr_block_row_start =
+  base::span<const uint8_t> curr_block_row_start =
       new_frame.GetFrameDataAtPos(rect.top_left());
 
   int top = rect.top();
@@ -141,8 +144,10 @@ void CompareFrames(const DesktopFrame& old_frame,
     CompareRow(prev_block_row_start, curr_block_row_start, rect.left(),
                rect.right(), top, top + kBlockSize, old_frame.stride(), output);
     top += kBlockSize;
-    prev_block_row_start += block_y_stride;
-    curr_block_row_start += block_y_stride;
+    prev_block_row_start = prev_block_row_start.subspan(
+        base::checked_cast<size_t>(block_y_stride));
+    curr_block_row_start = curr_block_row_start.subspan(
+        base::checked_cast<size_t>(block_y_stride));
   }
   CompareRow(prev_block_row_start, curr_block_row_start, rect.left(),
              rect.right(), top, top + last_y_block_height, old_frame.stride(),

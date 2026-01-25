@@ -9,6 +9,8 @@
  *
  */
 
+#include "base/containers/span.h"
+
 // Everything declared/defined in this header is only required when WebRTC is
 // build with H264 support, please do not move anything out of the
 // #ifdef unless needed and tested.
@@ -186,7 +188,8 @@ static void RtpFragmentize(EncodedImage* encoded_image, SFrameBSInfo* info) {
       layer_len += layerInfo.pNalLengthInByte[nal];
     }
     // Copy the entire layer's data (including start codes).
-    memcpy(buffer->data() + encoded_image->size(), layerInfo.pBsBuf, layer_len);
+    memcpy(buffer->data().subspan(encoded_image->size()).data(),
+           layerInfo.pBsBuf, layer_len);
     encoded_image->set_size(encoded_image->size() + layer_len);
   }
 }

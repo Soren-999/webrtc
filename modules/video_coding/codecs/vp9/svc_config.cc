@@ -11,6 +11,7 @@
 #include "modules/video_coding/codecs/vp9/svc_config.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <numeric>
@@ -34,10 +35,14 @@ namespace {
 const size_t kMinVp9SvcBitrateKbps = 30;
 
 const size_t kMaxNumLayersForScreenSharing = 3;
-const float kMaxScreenSharingLayerFramerateFps[] = {5.0, 10.0, 30.0};
-const size_t kMinScreenSharingLayerBitrateKbps[] = {30, 200, 500};
-const size_t kTargetScreenSharingLayerBitrateKbps[] = {150, 350, 950};
-const size_t kMaxScreenSharingLayerBitrateKbps[] = {250, 500, 950};
+const auto kMaxScreenSharingLayerFramerateFps =
+    std::to_array<float>({5.0, 10.0, 30.0});
+const auto kMinScreenSharingLayerBitrateKbps =
+    std::to_array<size_t>({30, 200, 500});
+const auto kTargetScreenSharingLayerBitrateKbps =
+    std::to_array<size_t>({150, 350, 950});
+const auto kMaxScreenSharingLayerBitrateKbps =
+    std::to_array<size_t>({250, 500, 950});
 
 // Gets limited number of layers for given resolution.
 size_t GetLimitedNumSpatialLayers(size_t width, size_t height) {

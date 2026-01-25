@@ -210,7 +210,7 @@ TEST(SingleProcessEncodedImageDataInjectorTest, InjectExtractFromConcatenated) {
   concatenated_buffer.AppendData(intermediate3.data(), intermediate3.size());
   EncodedImage concatenated;
   concatenated.SetEncodedData(EncodedImageBuffer::Create(
-      concatenated_buffer.data(), concatenated_length));
+      concatenated_buffer.data().data(), concatenated_length));
   concatenated.SetSpatialIndex(2);
   concatenated.SetSpatialLayerFrameSize(0, intermediate1.size());
   concatenated.SetSpatialLayerFrameSize(1, intermediate2.size());
@@ -262,7 +262,7 @@ TEST(SingleProcessEncodedImageDataInjector,
   concatenated_buffer.AppendData(intermediate3.data(), intermediate3.size());
   EncodedImage concatenated;
   concatenated.SetEncodedData(EncodedImageBuffer::Create(
-      concatenated_buffer.data(), concatenated_length));
+      concatenated_buffer.data().data(), concatenated_length));
   concatenated.SetSpatialIndex(2);
   concatenated.SetSpatialLayerFrameSize(0, intermediate1.size());
   concatenated.SetSpatialLayerFrameSize(1, intermediate2.size());

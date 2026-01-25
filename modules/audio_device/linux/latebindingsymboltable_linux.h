@@ -11,9 +11,12 @@
 #ifndef AUDIO_DEVICE_LATEBINDINGSYMBOLTABLE_LINUX_H_
 #define AUDIO_DEVICE_LATEBINDINGSYMBOLTABLE_LINUX_H_
 
+#include <array>
 #include <cstddef>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 // This file provides macros for creating "symbol table" classes to simplify the
@@ -39,8 +42,8 @@ void InternalUnloadDll(DllHandle handle);
 
 bool InternalLoadSymbols(DllHandle handle,
                          int num_symbols,
-                         const char* const symbol_names[],
-                         void* symbols[]);
+                         base::span<const char* const> symbol_names,
+                         base::span<void*> symbols);
 
 template <int SYMBOL_TABLE_SIZE,
           const char kDllName[],
@@ -49,7 +52,7 @@ class LateBindingSymbolTable {
  public:
   LateBindingSymbolTable()
       : handle_(kInvalidDllHandle), undefined_symbols_(false) {
-    memset(symbols_, 0, sizeof(symbols_));
+    memset(symbols_, 0, base::SpanificationSizeofForStdArray(symbols_));
   }
 
   ~LateBindingSymbolTable() { Unload(); }
@@ -96,7 +99,7 @@ class LateBindingSymbolTable {
     }
     InternalUnloadDll(handle_);
     handle_ = kInvalidDllHandle;
-    memset(symbols_, 0, sizeof(symbols_));
+    memset(symbols_, 0, base::SpanificationSizeofForStdArray(symbols_));
   }
 
   // Retrieves the given symbol. NOTE: Recommended to use LATESYM_GET below
@@ -110,7 +113,7 @@ class LateBindingSymbolTable {
  private:
   DllHandle handle_;
   bool undefined_symbols_;
-  void* symbols_[SYMBOL_TABLE_SIZE];
+  std::array<void*, SYMBOL_TABLE_SIZE> symbols_;
 };
 
 // This macro must be invoked in a header to declare a symbol table class.

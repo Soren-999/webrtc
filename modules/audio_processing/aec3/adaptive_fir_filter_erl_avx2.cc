@@ -28,7 +28,7 @@ namespace aec3 {
 void ErlComputer_AVX2(
     const std::vector<std::array<float, kFftLengthBy2Plus1>>& H2,
     ArrayView<float> erl) {
-  std::fill(erl.begin(), erl.end(), 0.f);
+  std::fill(erl.begin().data(), erl.end(), 0.f);
   for (auto& H2_j : H2) {
     for (size_t k = 0; k < kFftLengthBy2; k += 8) {
       const __m256 H2_j_k = _mm256_loadu_ps(&H2_j[k]);

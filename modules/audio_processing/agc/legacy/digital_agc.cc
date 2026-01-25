@@ -10,9 +10,11 @@
 
 #include "modules/audio_processing/agc/legacy/digital_agc.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/signal_processing/include/spl_inl.h"
 #include "modules/audio_processing/agc/legacy/gain_control.h"
@@ -42,7 +44,7 @@ namespace {
 
 // Generator table for y=log2(1+e^x) in Q8.
 enum { kGenFuncTableSize = 128 };
-const uint16_t kGenFuncTable[kGenFuncTableSize] = {
+const std::array<uint16_t, kGenFuncTableSize> kGenFuncTable = {
     256,   485,   786,   1126,  1484,  1849,  2217,  2586,  2955,  3324,  3693,
     4063,  4432,  4801,  5171,  5540,  5909,  6279,  6648,  7017,  7387,  7756,
     8125,  8495,  8864,  9233,  9603,  9972,  10341, 10711, 11080, 11449, 11819,
@@ -66,9 +68,9 @@ const int16_t kAvgDecayTime = 250;  // frames; < 3000
 
 }  // namespace
 
-int32_t WebRtcAgc_CalculateGainTable(int32_t* gainTable,       // Q16
-                                     int16_t digCompGaindB,    // Q0
-                                     int16_t targetLevelDbfs,  // Q0
+int32_t WebRtcAgc_CalculateGainTable(base::span<int32_t> gainTable,  // Q16
+                                     int16_t digCompGaindB,          // Q0
+                                     int16_t targetLevelDbfs,        // Q0
                                      uint8_t limiterEnable,
                                      int16_t analogTarget) {  // Q0
   // This function generates the compressor gain table used in the fixed digital
@@ -262,7 +264,7 @@ int32_t WebRtcAgc_InitDigital(DigitalAgc* stt, int16_t agcMode) {
 }
 
 int32_t WebRtcAgc_AddFarendToDigital(DigitalAgc* stt,
-                                     const int16_t* in_far,
+                                     base::span<const int16_t> in_far,
                                      size_t nrSamples) {
   RTC_DCHECK(stt);
   // VAD for far end
@@ -273,13 +275,13 @@ int32_t WebRtcAgc_AddFarendToDigital(DigitalAgc* stt,
 
 // Gains is an 11 element long array (one value per ms, incl start & end).
 int32_t WebRtcAgc_ComputeDigitalGains(DigitalAgc* stt,
-                                      const int16_t* const* in_near,
+                                      base::span<const int16_t* const> in_near,
                                       size_t /* num_bands */,
                                       uint32_t FS,
                                       int16_t lowlevelSignal,
-                                      int32_t gains[11]) {
+                                      base::span<int32_t, 11> gains) {
   int32_t tmp32;
-  int32_t env[10];
+  std::array<int32_t, 10> env;
   int32_t max_nrg;
   int32_t cur_level;
   int32_t gain32;
@@ -476,11 +478,11 @@ int32_t WebRtcAgc_ComputeDigitalGains(DigitalAgc* stt,
   return 0;
 }
 
-int32_t WebRtcAgc_ApplyDigitalGains(const int32_t gains[11],
+int32_t WebRtcAgc_ApplyDigitalGains(base::span<const int32_t, 11> gains,
                                     size_t num_bands,
                                     uint32_t FS,
-                                    const int16_t* const* in_near,
-                                    int16_t* const* out) {
+                                    base::span<const int16_t* const> in_near,
+                                    base::span<int16_t* const> out) {
   // Apply gain
   // handle first sub frame separately
   size_t L;
@@ -572,15 +574,15 @@ void WebRtcAgc_InitVad(AgcVad* state) {
   }
 }
 
-int16_t WebRtcAgc_ProcessVad(AgcVad* state,       // (i) VAD state
-                             const int16_t* in,   // (i) Speech signal
+int16_t WebRtcAgc_ProcessVad(AgcVad* state,                 // (i) VAD state
+                             base::span<const int16_t> in,  // (i) Speech signal
                              size_t nrSamples) {  // (i) number of samples
   uint32_t nrg;
   int32_t out, tmp32, tmp32b;
   uint16_t tmpU16;
   int16_t k, subfr, tmp16;
-  int16_t buf1[8];
-  int16_t buf2[4];
+  std::array<int16_t, 8> buf1;
+  std::array<int16_t, 4> buf2;
   int16_t HPstate;
   int16_t zeros, dB;
   int64_t tmp64;
@@ -596,12 +598,14 @@ int16_t WebRtcAgc_ProcessVad(AgcVad* state,       // (i) VAD state
         tmp32 >>= 1;
         buf1[k] = (int16_t)tmp32;
       }
-      in += 16;
+      in = in.subspan(16u);
 
-      WebRtcSpl_DownsampleBy2(buf1, 8, buf2, state->downState);
+      WebRtcSpl_DownsampleBy2(buf1.data(), 8, buf2.data(),
+                              state->downState.data());
     } else {
-      WebRtcSpl_DownsampleBy2(in, 8, buf2, state->downState);
-      in += 8;
+      WebRtcSpl_DownsampleBy2(in.data(), 8, buf2.data(),
+                              state->downState.data());
+      in = in.subspan(8u);
     }
 
     // high pass filter and compute energy

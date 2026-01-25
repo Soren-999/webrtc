@@ -17,6 +17,7 @@
 #include "api/audio/audio_frame.h"
 #include "api/audio/channel_layout.h"
 #include "audio/utility/channel_mixing_matrix.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
@@ -67,7 +68,7 @@ void ChannelMixer::Transform(AudioFrame* frame) {
     return;
   }
 
-  const int16_t* in_audio = frame->data();
+  base::span<const int16_t> in_audio = frame->data();
 
   // Only allocate fresh memory at first access or if the required size has
   // increased.
@@ -104,7 +105,7 @@ void ChannelMixer::Transform(AudioFrame* frame) {
 
   // Copy the output result to the audio frame in `frame`.
   memcpy(
-      frame->mutable_data(), out_audio,
+      frame->mutable_data().data(), out_audio,
       sizeof(int16_t) * frame->samples_per_channel() * frame->num_channels());
 }
 

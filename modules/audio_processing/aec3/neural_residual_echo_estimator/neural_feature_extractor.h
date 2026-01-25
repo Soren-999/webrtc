@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "third_party/pffft/src/pffft.h"
 
@@ -92,13 +93,13 @@ class FrequencyDomainFeatureExtractor : public FeatureExtractor {
     explicit PffftState(int frame_size)
         : data_(static_cast<float*>(
               pffft_aligned_malloc(frame_size * sizeof(float)))) {
-      std::memset(data_, 0, sizeof(float) * frame_size);
+      std::memset(data_.data(), 0, sizeof(float) * frame_size);
     }
-    float* data() { return data_; }
-    ~PffftState() { pffft_aligned_free(data_); }
+    base::span<float> data() { return data_; }
+    ~PffftState() { pffft_aligned_free(data_.data()); }
 
    private:
-    float* const data_;
+    const base::span<float> data_;
   };
 
   void ComputeAndAddPowerSpectra(ArrayView<const float> frame,
@@ -109,7 +110,7 @@ class FrequencyDomainFeatureExtractor : public FeatureExtractor {
   const size_t step_size_;
   const int frame_size_;
   const std::vector<float> sqrt_hanning_;
-  float* const spectrum_;
+  const base::span<float> spectrum_;
   float* const work_;
   PFFFT_Setup* pffft_setup_;
   // Indexed by [ModelInputEnum][channel].

@@ -20,6 +20,7 @@
 #include "api/environment/environment.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -640,7 +641,7 @@ int32_t AudioDeviceModuleImpl::SetPlayoutDevice(WindowsDeviceType device) {
 
 int32_t AudioDeviceModuleImpl::PlayoutDeviceName(
     uint16_t index,
-    char name[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize> name,
     char guid[kAdmMaxGuidSize]) {
   RTC_LOG(LS_INFO) << __FUNCTION__ << "(" << index << ", ...)";
   CHECKinitialized_();
@@ -651,7 +652,7 @@ int32_t AudioDeviceModuleImpl::PlayoutDeviceName(
     return -1;
   }
   if (name != nullptr) {
-    RTC_LOG(LS_INFO) << "output: name = " << name;
+    RTC_LOG(LS_INFO) << "output: name = " << name.data();
   }
   if (guid != nullptr) {
     RTC_LOG(LS_INFO) << "output: guid = " << guid;
@@ -661,7 +662,7 @@ int32_t AudioDeviceModuleImpl::PlayoutDeviceName(
 
 int32_t AudioDeviceModuleImpl::RecordingDeviceName(
     uint16_t index,
-    char name[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize> name,
     char guid[kAdmMaxGuidSize]) {
   RTC_LOG(LS_INFO) << __FUNCTION__ << "(" << index << ", ...)";
   CHECKinitialized_();
@@ -672,7 +673,7 @@ int32_t AudioDeviceModuleImpl::RecordingDeviceName(
     return -1;
   }
   if (name != nullptr) {
-    RTC_LOG(LS_INFO) << "output: name = " << name;
+    RTC_LOG(LS_INFO) << "output: name = " << name.data();
   }
   if (guid != nullptr) {
     RTC_LOG(LS_INFO) << "output: guid = " << guid;

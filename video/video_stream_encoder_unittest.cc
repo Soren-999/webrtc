@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2016 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -74,6 +76,8 @@
 #include "api/video_codecs/vp8_frame_buffer_controller.h"
 #include "api/video_codecs/vp8_temporal_layers_factory.h"
 #include "api/video_track_source_constraints.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "call/adaptation/test/fake_adaptation_constraint.h"
 #include "call/adaptation/test/fake_resource.h"
 #include "call/adaptation/video_source_restrictions.h"
@@ -1421,9 +1425,8 @@ class VideoStreamEncoderTest : public ::testing::Test {
         RTC_GUARDED_BY(local_mutex_);
     std::unique_ptr<Vp8FrameBufferController> frame_buffer_controller_
         RTC_GUARDED_BY(local_mutex_);
-    std::optional<bool>
-        temporal_layers_supported_[kMaxSpatialLayers] RTC_GUARDED_BY(
-            local_mutex_);
+    std::array<std::optional<bool>, kMaxSpatialLayers>
+        temporal_layers_supported_ RTC_GUARDED_BY(local_mutex_);
     bool force_init_encode_failed_ RTC_GUARDED_BY(local_mutex_) = false;
     double rate_factor_ RTC_GUARDED_BY(local_mutex_) = 1.0;
     uint32_t last_framerate_ RTC_GUARDED_BY(local_mutex_) = 0;
@@ -1587,7 +1590,8 @@ class VideoStreamEncoderTest : public ::testing::Test {
       EXPECT_TRUE(expect_frames_);
       last_encoded_image_ = EncodedImage(encoded_image);
       last_encoded_image_data_ = std::vector<uint8_t>(
-          encoded_image.data(), encoded_image.data() + encoded_image.size());
+          encoded_image.data().data(),
+          encoded_image.data().subspan(encoded_image.size()).data());
       uint32_t timestamp = encoded_image.RtpTimestamp();
       if (last_timestamp_ != timestamp) {
         num_received_layers_ = 1;
@@ -8685,9 +8689,10 @@ TEST_F(VideoStreamEncoderTest, ConfiguresVp9SvcAtOddResolutions) {
 }
 
 TEST_F(VideoStreamEncoderTest, EncoderResetAccordingToParameterChange) {
-  const float downscale_factors[] = {4.0, 2.0, 1.0};
+  const auto downscale_factors = std::to_array<float>({4.0, 2.0, 1.0});
   const int number_layers =
-      sizeof(downscale_factors) / sizeof(downscale_factors[0]);
+      base::SpanificationSizeofForStdArray(downscale_factors) /
+      sizeof(downscale_factors[0]);
   VideoEncoderConfig config;
   test::FillEncoderConfiguration(kVideoCodecVP8, number_layers, &config);
   for (int i = 0; i < number_layers; ++i) {
@@ -8770,9 +8775,10 @@ TEST_F(VideoStreamEncoderTest, EncoderResetAccordingToParameterChange) {
 }
 
 TEST_F(VideoStreamEncoderTest, EncoderResetAccordingToCodecChange) {
-  const float downscale_factors[] = {4.0, 2.0, 1.0};
+  const auto downscale_factors = std::to_array<float>({4.0, 2.0, 1.0});
   const int number_layers =
-      sizeof(downscale_factors) / sizeof(downscale_factors[0]);
+      base::SpanificationSizeofForStdArray(downscale_factors) /
+      sizeof(downscale_factors[0]);
   VideoEncoderConfig config;
   test::FillEncoderConfiguration(kVideoCodecVP8, number_layers, &config);
   for (int i = 0; i < number_layers; ++i) {
@@ -8888,7 +8894,7 @@ TEST_F(VideoStreamEncoderTest, EncoderResolutionsExposedInSimulcast) {
   // to have the appearence of one resolution but optimize its internal buffers
   // for what is actually encoded.
   const size_t kNumSimulcastLayers = 3u;
-  const float kDownscaleFactors[] = {8.0, 4.0, 2.0};
+  const auto kDownscaleFactors = std::to_array<float>({8.0, 4.0, 2.0});
   const int kFrameWidth = 1280;
   const int kFrameHeight = 720;
   const VideoSinkWants::FrameSize kLayer0Size(
@@ -9727,7 +9733,7 @@ TEST_P(VideoStreamEncoderWithRealEncoderTest, EncoderMapsNativeNV12) {
 
 TEST_P(VideoStreamEncoderWithRealEncoderTest, HandlesLayerToggling) {
   const size_t kNumSpatialLayers = 3u;
-  const float kDownscaleFactors[] = {4.0, 2.0, 1.0};
+  const auto kDownscaleFactors = std::to_array<float>({4.0, 2.0, 1.0});
   const int kFrameWidth = 1280;
   const int kFrameHeight = 720;
   const VideoSinkWants::FrameSize kLayer0Size(

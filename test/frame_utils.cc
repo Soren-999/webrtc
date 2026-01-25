@@ -19,21 +19,23 @@
 #include "api/video/nv12_buffer.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 
 namespace webrtc {
 namespace test {
 
-bool EqualPlane(const uint8_t* data1,
-                const uint8_t* data2,
+bool EqualPlane(base::span<const uint8_t> data1,
+                base::span<const uint8_t> data2,
                 int stride1,
                 int stride2,
                 int width,
                 int height) {
   for (int y = 0; y < height; ++y) {
-    if (memcmp(data1, data2, width) != 0)
+    if (memcmp(data1.data(), data2.data(), width) != 0)
       return false;
-    data1 += stride1;
-    data2 += stride2;
+    data1 = data1.subspan(base::checked_cast<size_t>(stride1));
+    data2 = data2.subspan(base::checked_cast<size_t>(stride2));
   }
   return true;
 }
@@ -82,11 +84,11 @@ scoped_refptr<I420Buffer> ReadI420Buffer(int width, int height, FILE* f) {
   size_t size_y = static_cast<size_t>(width) * height;
   size_t size_uv = static_cast<size_t>(half_width) * ((height + 1) / 2);
 
-  if (fread(buffer->MutableDataY(), 1, size_y, f) < size_y)
+  if (fread(buffer->MutableDataY().data(), 1, size_y, f) < size_y)
     return nullptr;
-  if (fread(buffer->MutableDataU(), 1, size_uv, f) < size_uv)
+  if (fread(buffer->MutableDataU().data(), 1, size_uv, f) < size_uv)
     return nullptr;
-  if (fread(buffer->MutableDataV(), 1, size_uv, f) < size_uv)
+  if (fread(buffer->MutableDataV().data(), 1, size_uv, f) < size_uv)
     return nullptr;
   return buffer;
 }
@@ -96,9 +98,9 @@ scoped_refptr<NV12Buffer> ReadNV12Buffer(int width, int height, FILE* f) {
   size_t size_y = static_cast<size_t>(width) * height;
   size_t size_uv = static_cast<size_t>(width + width % 2) * ((height + 1) / 2);
 
-  if (fread(buffer->MutableDataY(), 1, size_y, f) < size_y)
+  if (fread(buffer->MutableDataY().data(), 1, size_y, f) < size_y)
     return nullptr;
-  if (fread(buffer->MutableDataUV(), 1, size_uv, f) < size_uv)
+  if (fread(buffer->MutableDataUV().data(), 1, size_uv, f) < size_uv)
     return nullptr;
   return buffer;
 }

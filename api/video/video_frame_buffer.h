@@ -18,6 +18,7 @@
 #include "api/array_view.h"
 #include "api/ref_count.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -172,9 +173,9 @@ class PlanarYuv8Buffer : public PlanarYuvBuffer {
  public:
   // Returns pointer to the pixel data for a given plane. The memory is owned by
   // the VideoFrameBuffer object and must not be freed by the caller.
-  virtual const uint8_t* DataY() const = 0;
-  virtual const uint8_t* DataU() const = 0;
-  virtual const uint8_t* DataV() const = 0;
+  virtual base::span<const uint8_t> DataY() const = 0;
+  virtual base::span<const uint8_t> DataU() const = 0;
+  virtual base::span<const uint8_t> DataV() const = 0;
 
  protected:
   ~PlanarYuv8Buffer() override {}
@@ -197,7 +198,7 @@ class RTC_EXPORT I420BufferInterface : public PlanarYuv8Buffer {
 class RTC_EXPORT I420ABufferInterface : public I420BufferInterface {
  public:
   Type type() const final;
-  virtual const uint8_t* DataA() const = 0;
+  virtual base::span<const uint8_t> DataA() const = 0;
   virtual int StrideA() const = 0;
 
  protected:
@@ -248,9 +249,9 @@ class PlanarYuv16BBuffer : public PlanarYuvBuffer {
  public:
   // Returns pointer to the pixel data for a given plane. The memory is owned by
   // the VideoFrameBuffer object and must not be freed by the caller.
-  virtual const uint16_t* DataY() const = 0;
-  virtual const uint16_t* DataU() const = 0;
-  virtual const uint16_t* DataV() const = 0;
+  virtual base::span<const uint16_t> DataY() const = 0;
+  virtual base::span<const uint16_t> DataU() const = 0;
+  virtual base::span<const uint16_t> DataV() const = 0;
 
  protected:
   ~PlanarYuv16BBuffer() override {}
@@ -311,8 +312,8 @@ class BiplanarYuvBuffer : public VideoFrameBuffer {
 
 class BiplanarYuv8Buffer : public BiplanarYuvBuffer {
  public:
-  virtual const uint8_t* DataY() const = 0;
-  virtual const uint8_t* DataUV() const = 0;
+  virtual base::span<const uint8_t> DataY() const = 0;
+  virtual base::span<const uint8_t> DataUV() const = 0;
 
  protected:
   ~BiplanarYuv8Buffer() override {}

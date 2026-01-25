@@ -17,6 +17,7 @@
 
 #include "api/array_view.h"
 #include "api/video/video_codec_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_format.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
@@ -144,7 +145,7 @@ class RtpPacketizerVp9Test : public ::testing::Test {
     num_packets_ = packetizer_->NumPackets();
   }
 
-  void CheckPayload(const uint8_t* packet,
+  void CheckPayload(base::span<const uint8_t> packet,
                     size_t start_pos,
                     size_t end_pos,
                     bool last) {
@@ -168,8 +169,8 @@ class RtpPacketizerVp9Test : public ::testing::Test {
       hdr.end_of_frame = (i + 1) == expected_sizes.size();
       ParseAndCheckPacket(rtp_payload.data(), hdr, expected_hdr_sizes[i],
                           rtp_payload.size());
-      CheckPayload(rtp_payload.data(), expected_hdr_sizes[i],
-                   rtp_payload.size(), (i + 1) == expected_sizes.size());
+      CheckPayload(rtp_payload, expected_hdr_sizes[i], rtp_payload.size(),
+                   (i + 1) == expected_sizes.size());
       expected_.ss_data_available = false;
     }
   }

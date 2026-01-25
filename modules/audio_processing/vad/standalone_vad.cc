@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "common_audio/vad/include/webrtc_vad.h"
 #include "modules/audio_processing/vad/common.h"
 #include "rtc_base/checks.h"
@@ -57,7 +58,7 @@ int StandaloneVad::AddAudio(const int16_t* data, size_t length) {
   return 0;
 }
 
-int StandaloneVad::GetActivity(double* p, size_t length_p) {
+int StandaloneVad::GetActivity(base::span<double> p, size_t length_p) {
   if (index_ == 0)
     return -1;
 
@@ -66,7 +67,7 @@ int StandaloneVad::GetActivity(double* p, size_t length_p) {
     return -1;
   RTC_DCHECK_EQ(0, WebRtcVad_ValidRateAndFrameLength(kSampleRateHz, index_));
 
-  int activity = WebRtcVad_Process(vad_, kSampleRateHz, buffer_, index_);
+  int activity = WebRtcVad_Process(vad_, kSampleRateHz, buffer_.data(), index_);
   if (activity < 0)
     return -1;
   else if (activity == 0)

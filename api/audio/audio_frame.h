@@ -21,6 +21,7 @@
 #include "api/audio/audio_view.h"
 #include "api/audio/channel_layout.h"
 #include "api/rtp_packet_infos.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -117,7 +118,7 @@ class AudioFrame {
 
   // data() returns a zeroed static buffer if the frame is muted.
   // TODO: b/335805780 - Return InterleavedView.
-  const int16_t* data() const;
+  base::span<const int16_t> data() const;
 
   // Returns a read-only view of all the valid samples held by the AudioFrame.
   // For a muted AudioFrame, the samples will all be 0.
@@ -126,7 +127,7 @@ class AudioFrame {
   // mutable_frame() always returns a non-static buffer; the first call to
   // mutable_frame() zeros the buffer and marks the frame as unmuted.
   // TODO: b/335805780 - Return an InterleavedView.
-  int16_t* mutable_data();
+  base::span<int16_t> mutable_data();
 
   // Grants write access to the audio buffer. The size of the returned writable
   // view is determined by the `samples_per_channel` and `num_channels`

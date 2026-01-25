@@ -17,6 +17,8 @@
 
 #include <vector>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 namespace rtcp {
 struct ReceiveTimeInfo {
@@ -55,12 +57,12 @@ class Dlrr {
 
   // Second parameter is value read from block header,
   // i.e. size of block in 32bits excluding block header itself.
-  bool Parse(const uint8_t* buffer, uint16_t block_length_32bits);
+  bool Parse(base::span<const uint8_t> buffer, uint16_t block_length_32bits);
 
   size_t BlockLength() const;
   // Fills buffer with the Dlrr.
   // Consumes BlockLength() bytes.
-  void Create(uint8_t* buffer) const;
+  void Create(base::span<uint8_t> buffer) const;
 
   void ClearItems() { sub_blocks_.clear(); }
   void AddDlrrItem(const ReceiveTimeInfo& time_info) {

@@ -19,6 +19,7 @@
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_frame.h"
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "modules/audio_coding/neteq/tools/packet_source.h"
@@ -60,7 +61,7 @@ class AcmSendTestOldApi : public AudioPacketizationCallback,
   int32_t SendData(AudioFrameType frame_type,
                    uint8_t payload_type,
                    uint32_t timestamp,
-                   const uint8_t* payload_data,
+                   base::span<const uint8_t> payload_data,
                    size_t payload_len_bytes,
                    int64_t absolute_capture_timestamp_ms) override;
 

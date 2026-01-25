@@ -75,10 +75,10 @@ void RunWavTest(const std::vector<int16_t>& input_samples,
     WavReader reader(output_filename);
     std::vector<int16_t> read_samples(expected_samples.size());
     EXPECT_EQ(expected_samples.size(),
-              reader.ReadSamples(read_samples.size(), read_samples.data()));
+              reader.ReadSamples(read_samples.size(), read_samples));
     EXPECT_EQ(expected_samples, read_samples);
 
-    EXPECT_EQ(0u, reader.ReadSamples(read_samples.size(), read_samples.data()));
+    EXPECT_EQ(0u, reader.ReadSamples(read_samples.size(), read_samples));
   }
 
   remove(output_filename.c_str());
@@ -345,8 +345,8 @@ TEST(PulsedNoiseCapturerTest, SetMaxAmplitude) {
   // zeroes and actual entries, we need to do the capturing twice.
   capturer->Capture(&recording_buffer);
   capturer->Capture(&recording_buffer);
-  int16_t max_sample =
-      *std::max_element(recording_buffer.begin(), recording_buffer.end());
+  int16_t max_sample = *std::max_element(recording_buffer.begin().data(),
+                                         recording_buffer.end());
   EXPECT_LE(max_sample, kAmplitude);
 
   // Increase the amplitude and verify that the samples can now be louder
@@ -354,8 +354,8 @@ TEST(PulsedNoiseCapturerTest, SetMaxAmplitude) {
   capturer->SetMaxAmplitude(kAmplitude * 2);
   capturer->Capture(&recording_buffer);
   capturer->Capture(&recording_buffer);
-  max_sample =
-      *std::max_element(recording_buffer.begin(), recording_buffer.end());
+  max_sample = *std::max_element(recording_buffer.begin().data(),
+                                 recording_buffer.end());
   EXPECT_GT(max_sample, kAmplitude);
 }
 

@@ -16,6 +16,7 @@
 #include <memory>
 
 #include "api/audio/audio_processing.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/resampler/push_sinc_resampler.h"
@@ -135,7 +136,7 @@ AudioBuffer::AudioBuffer(
 
 AudioBuffer::~AudioBuffer() {}
 
-void AudioBuffer::CopyFrom(const float* const* stacked_data,
+void AudioBuffer::CopyFrom(base::span<const float* const> stacked_data,
                            const StreamConfig& stream_config) {
   RTC_DCHECK_EQ(stream_config.num_frames(), input_num_frames_);
   RTC_DCHECK_EQ(stream_config.num_channels(), input_num_channels_);
@@ -189,15 +190,14 @@ void AudioBuffer::CopyFrom(const float* const* stacked_data,
         downmix[i] = value * kOneByNumChannels;
       }
     }
-    const float* downmixed_data = downmix_by_averaging_
-                                      ? downmix.data()
-                                      : stacked_data[channel_for_downmixing_];
+    base::span<const float> downmixed_data =
+        downmix_by_averaging_ ? downmix : stacked_data[channel_for_downmixing_];
 
     if (resampling_needed) {
-      input_resamplers_[0]->Resample(downmixed_data, input_num_frames_,
+      input_resamplers_[0]->Resample(downmixed_data.data(), input_num_frames_,
                                      data_->channels()[0], buffer_num_frames_);
     }
-    const float* data_to_convert =
+    base::span<const float> data_to_convert =
         resampling_needed ? data_->channels()[0] : downmixed_data;
     FloatToFloatS16(data_to_convert, buffer_num_frames_, data_->channels()[0]);
   } else {
@@ -219,7 +219,7 @@ void AudioBuffer::CopyFrom(const float* const* stacked_data,
 }
 
 void AudioBuffer::CopyTo(const StreamConfig& stream_config,
-                         float* const* stacked_data) {
+                         base::span<float* const> stacked_data) {
   RTC_DCHECK_EQ(stream_config.num_frames(), output_num_frames_);
 
   const bool resampling_needed = output_num_frames_ != buffer_num_frames_;
@@ -239,7 +239,7 @@ void AudioBuffer::CopyTo(const StreamConfig& stream_config,
 
   for (size_t i = num_channels_; i < stream_config.num_channels(); ++i) {
     memcpy(stacked_data[i], stacked_data[0],
-           output_num_frames_ * sizeof(**stacked_data));
+           output_num_frames_ * sizeof(*stacked_data[0]));
   }
 }
 
@@ -256,13 +256,13 @@ void AudioBuffer::CopyTo(AudioBuffer* buffer) const {
   } else {
     for (size_t i = 0; i < num_channels_; ++i) {
       memcpy(buffer->channels()[i], data_->channels()[i],
-             buffer_num_frames_ * sizeof(**buffer->channels()));
+             buffer_num_frames_ * sizeof(*buffer->channels()[0]));
     }
   }
 
   for (size_t i = num_channels_; i < buffer->num_channels(); ++i) {
     memcpy(buffer->channels()[i], buffer->channels()[0],
-           output_num_frames_ * sizeof(**buffer->channels()));
+           output_num_frames_ * sizeof(*buffer->channels()[0]));
   }
 }
 
@@ -284,7 +284,7 @@ void AudioBuffer::set_num_channels(size_t num_channels) {
 }
 
 // The resampler is only for supporting 48kHz to 16kHz in the reverse stream.
-void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
+void AudioBuffer::CopyFrom(const base::span<const int16_t> interleaved_data,
                            const StreamConfig& stream_config) {
   RTC_DCHECK_EQ(stream_config.num_channels(), input_num_channels_);
   RTC_DCHECK_EQ(stream_config.num_frames(), input_num_frames_);
@@ -292,7 +292,7 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
 
   const bool resampling_required = input_num_frames_ != buffer_num_frames_;
 
-  const int16_t* interleaved = interleaved_data;
+  base::span<const int16_t> interleaved = interleaved_data;
 
   const bool use_adaptive_downmixing =
       ((downmix_method_ ==
@@ -304,8 +304,9 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
 
   if (use_adaptive_downmixing) {
     auto deinterleave_channel = [](size_t channel, size_t num_channels,
-                                   size_t samples_per_channel, const int16_t* x,
-                                   float* y) {
+                                   size_t samples_per_channel,
+                                   base::span<const int16_t> x,
+                                   base::span<float> y) {
       for (size_t j = 0, k = channel; j < samples_per_channel;
            ++j, k += num_channels) {
         y[j] = x[k];
@@ -316,7 +317,7 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
       std::array<float, kMaxSamplesPerChannel10ms> float_buffer;
       for (size_t i = 0; i < input_num_channels_; ++i) {
         deinterleave_channel(i, input_num_channels_, input_num_frames_,
-                             interleaved, float_buffer.data());
+                             interleaved, float_buffer);
         input_resamplers_[i]->Resample(float_buffer.data(), input_num_frames_,
                                        data_->channels()[i],
                                        buffer_num_frames_);
@@ -338,7 +339,7 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
     if (input_num_channels_ == 1) {
       if (resampling_required) {
         std::array<float, kMaxSamplesPerChannel10ms> float_buffer;
-        S16ToFloatS16(interleaved, input_num_frames_, float_buffer.data());
+        S16ToFloatS16(interleaved, input_num_frames_, float_buffer);
         input_resamplers_[0]->Resample(float_buffer.data(), input_num_frames_,
                                        data_->channels()[0],
                                        buffer_num_frames_);
@@ -347,8 +348,8 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
       }
     } else {
       std::array<float, kMaxSamplesPerChannel10ms> float_buffer;
-      float* downmixed_data =
-          resampling_required ? float_buffer.data() : data_->channels()[0];
+      base::span<float> downmixed_data =
+          resampling_required ? float_buffer : data_->channels()[0];
       if (downmix_by_averaging_) {
         for (size_t j = 0, k = 0; j < input_num_frames_; ++j) {
           int32_t sum = 0;
@@ -365,15 +366,16 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
       }
 
       if (resampling_required) {
-        input_resamplers_[0]->Resample(downmixed_data, input_num_frames_,
+        input_resamplers_[0]->Resample(downmixed_data.data(), input_num_frames_,
                                        data_->channels()[0],
                                        buffer_num_frames_);
       }
     }
   } else {
     auto deinterleave_channel = [](size_t channel, size_t num_channels,
-                                   size_t samples_per_channel, const int16_t* x,
-                                   float* y) {
+                                   size_t samples_per_channel,
+                                   base::span<const int16_t> x,
+                                   base::span<float> y) {
       for (size_t j = 0, k = channel; j < samples_per_channel;
            ++j, k += num_channels) {
         y[j] = x[k];
@@ -384,7 +386,7 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
       std::array<float, kMaxSamplesPerChannel10ms> float_buffer;
       for (size_t i = 0; i < num_channels_; ++i) {
         deinterleave_channel(i, num_channels_, input_num_frames_, interleaved,
-                             float_buffer.data());
+                             float_buffer);
         input_resamplers_[i]->Resample(float_buffer.data(), input_num_frames_,
                                        data_->channels()[i],
                                        buffer_num_frames_);
@@ -399,7 +401,7 @@ void AudioBuffer::CopyFrom(const int16_t* const interleaved_data,
 }
 
 void AudioBuffer::CopyTo(const StreamConfig& stream_config,
-                         int16_t* const interleaved_data) {
+                         const base::span<int16_t> interleaved_data) {
   const size_t config_num_channels = stream_config.num_channels();
 
   RTC_DCHECK(config_num_channels == num_channels_ || num_channels_ == 1);
@@ -407,16 +409,16 @@ void AudioBuffer::CopyTo(const StreamConfig& stream_config,
 
   const bool resampling_required = buffer_num_frames_ != output_num_frames_;
 
-  int16_t* interleaved = interleaved_data;
+  base::span<int16_t> interleaved = interleaved_data;
   if (num_channels_ == 1) {
     std::array<float, kMaxSamplesPerChannel10ms> float_buffer;
 
     if (resampling_required) {
       output_resamplers_[0]->Resample(data_->channels()[0], buffer_num_frames_,
-                                      float_buffer.data(), output_num_frames_);
+                                      float_buffer, output_num_frames_);
     }
-    const float* deinterleaved =
-        resampling_required ? float_buffer.data() : data_->channels()[0];
+    base::span<const float> deinterleaved =
+        resampling_required ? float_buffer : data_->channels()[0];
 
     if (config_num_channels == 1) {
       for (size_t j = 0; j < output_num_frames_; ++j) {
@@ -432,8 +434,9 @@ void AudioBuffer::CopyTo(const StreamConfig& stream_config,
     }
   } else {
     auto interleave_channel = [](size_t channel, size_t num_channels,
-                                 size_t samples_per_channel, const float* x,
-                                 int16_t* y) {
+                                 size_t samples_per_channel,
+                                 base::span<const float> x,
+                                 base::span<int16_t> y) {
       for (size_t k = 0, j = channel; k < samples_per_channel;
            ++k, j += num_channels) {
         y[j] = FloatS16ToS16(x[k]);
@@ -444,10 +447,10 @@ void AudioBuffer::CopyTo(const StreamConfig& stream_config,
       for (size_t i = 0; i < num_channels_; ++i) {
         std::array<float, kMaxSamplesPerChannel10ms> float_buffer;
         output_resamplers_[i]->Resample(data_->channels()[i],
-                                        buffer_num_frames_, float_buffer.data(),
+                                        buffer_num_frames_, float_buffer,
                                         output_num_frames_);
         interleave_channel(i, config_num_channels, output_num_frames_,
-                           float_buffer.data(), interleaved);
+                           float_buffer, interleaved);
       }
     } else {
       for (size_t i = 0; i < num_channels_; ++i) {
@@ -475,7 +478,7 @@ void AudioBuffer::MergeFrequencyBands() {
 
 void AudioBuffer::ExportSplitChannelData(
     size_t channel,
-    int16_t* const* split_band_data) const {
+    base::span<int16_t* const> split_band_data) const {
   for (size_t k = 0; k < num_bands(); ++k) {
     const float* band_data = split_bands_const(channel)[k];
 
@@ -489,7 +492,7 @@ void AudioBuffer::ExportSplitChannelData(
 
 void AudioBuffer::ImportSplitChannelData(
     size_t channel,
-    const int16_t* const* split_band_data) {
+    base::span<const int16_t* const> split_band_data) {
   for (size_t k = 0; k < num_bands(); ++k) {
     float* band_data = split_bands(channel)[k];
     RTC_DCHECK(split_band_data[k]);

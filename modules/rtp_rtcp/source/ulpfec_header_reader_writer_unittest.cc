@@ -15,6 +15,7 @@
 #include <memory>
 
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/forward_error_correction.h"
 #include "modules/rtp_rtcp/source/forward_error_correction_internal.h"
@@ -53,7 +54,7 @@ std::unique_ptr<Packet> WriteHeader(const uint8_t* packet_mask,
   UlpfecHeaderWriter writer;
   std::unique_ptr<Packet> written_packet(new Packet());
   written_packet->data.SetSize(kMediaPacketLength);
-  uint8_t* data = written_packet->data.MutableData();
+  base::span<uint8_t> data = written_packet->data.MutableData();
   for (size_t i = 0; i < written_packet->data.size(); ++i) {
     data[i] = i;  // Actual content doesn't matter.
   }
@@ -91,14 +92,22 @@ void VerifyHeaders(size_t expected_fec_header_size,
             expected_packet_mask_size);
   EXPECT_EQ(written_packet.data.size() - expected_fec_header_size,
             read_packet.protection_length);
-  EXPECT_EQ(0, memcmp(expected_packet_mask,
-                      read_packet.pkt->data.MutableData() +
-                          read_packet.protected_streams[0].packet_mask_offset,
-                      read_packet.protected_streams[0].packet_mask_size));
+  EXPECT_EQ(
+      0,
+      memcmp(expected_packet_mask,
+             read_packet.pkt->data.MutableData()
+                 .subspan(read_packet.protected_streams[0].packet_mask_offset)
+                 .data(),
+             read_packet.protected_streams[0].packet_mask_size));
   // Verify that the call to ReadFecHeader did not tamper with the payload.
-  EXPECT_EQ(0, memcmp(written_packet.data.data() + expected_fec_header_size,
-                      read_packet.pkt->data.cdata() + expected_fec_header_size,
-                      written_packet.data.size() - expected_fec_header_size));
+  EXPECT_EQ(
+      0,
+      memcmp(
+          written_packet.data.data().subspan(expected_fec_header_size).data(),
+          read_packet.pkt->data.cdata()
+              .subspan(expected_fec_header_size)
+              .data(),
+          written_packet.data.size() - expected_fec_header_size));
 }
 
 }  // namespace
@@ -155,7 +164,7 @@ TEST(UlpfecHeaderWriterTest, FinalizesSmallHeader) {
   auto packet_mask = GeneratePacketMask(packet_mask_size, 0xabcd);
   Packet written_packet;
   written_packet.data.SetSize(kMediaPacketLength);
-  uint8_t* data = written_packet.data.MutableData();
+  base::span<uint8_t> data = written_packet.data.MutableData();
   for (size_t i = 0; i < written_packet.data.size(); ++i) {
     data[i] = i;
   }
@@ -167,15 +176,16 @@ TEST(UlpfecHeaderWriterTest, FinalizesSmallHeader) {
        .packet_mask = {packet_mask.get(), packet_mask_size}}};
   writer.FinalizeFecHeader(protected_streams, written_packet);
 
-  const uint8_t* packet = written_packet.data.cdata();
+  base::span<const uint8_t> packet = written_packet.data.cdata();
   EXPECT_EQ(0x00, packet[0] & 0x80);  // E bit.
   EXPECT_EQ(0x00, packet[0] & 0x40);  // L bit.
-  EXPECT_EQ(kMediaStartSeqNum, ByteReader<uint16_t>::ReadBigEndian(packet + 2));
+  EXPECT_EQ(kMediaStartSeqNum,
+            ByteReader<uint16_t>::ReadBigEndian(packet.subspan(2u).data()));
   EXPECT_EQ(
       static_cast<uint16_t>(kMediaPacketLength - kUlpfecHeaderSizeLBitClear),
-      ByteReader<uint16_t>::ReadBigEndian(packet + 10));
-  EXPECT_EQ(0, memcmp(packet + kUlpfecPacketMaskOffset, packet_mask.get(),
-                      packet_mask_size));
+      ByteReader<uint16_t>::ReadBigEndian(packet.subspan(10u).data()));
+  EXPECT_EQ(0, memcmp(packet.subspan(kUlpfecPacketMaskOffset).data(),
+                      packet_mask.get(), packet_mask_size));
 }
 
 TEST(UlpfecHeaderWriterTest, FinalizesLargeHeader) {
@@ -183,7 +193,7 @@ TEST(UlpfecHeaderWriterTest, FinalizesLargeHeader) {
   auto packet_mask = GeneratePacketMask(packet_mask_size, 0xabcd);
   Packet written_packet;
   written_packet.data.SetSize(kMediaPacketLength);
-  uint8_t* data = written_packet.data.MutableData();
+  base::span<uint8_t> data = written_packet.data.MutableData();
   for (size_t i = 0; i < written_packet.data.size(); ++i) {
     data[i] = i;
   }
@@ -195,15 +205,16 @@ TEST(UlpfecHeaderWriterTest, FinalizesLargeHeader) {
        .packet_mask = {packet_mask.get(), packet_mask_size}}};
   writer.FinalizeFecHeader(protected_streams, written_packet);
 
-  const uint8_t* packet = written_packet.data.cdata();
+  base::span<const uint8_t> packet = written_packet.data.cdata();
   EXPECT_EQ(0x00, packet[0] & 0x80);  // E bit.
   EXPECT_EQ(0x40, packet[0] & 0x40);  // L bit.
-  EXPECT_EQ(kMediaStartSeqNum, ByteReader<uint16_t>::ReadBigEndian(packet + 2));
+  EXPECT_EQ(kMediaStartSeqNum,
+            ByteReader<uint16_t>::ReadBigEndian(packet.subspan(2u).data()));
   EXPECT_EQ(
       static_cast<uint16_t>(kMediaPacketLength - kUlpfecHeaderSizeLBitSet),
-      ByteReader<uint16_t>::ReadBigEndian(packet + 10));
-  EXPECT_EQ(0, memcmp(packet + kUlpfecPacketMaskOffset, packet_mask.get(),
-                      packet_mask_size));
+      ByteReader<uint16_t>::ReadBigEndian(packet.subspan(10u).data()));
+  EXPECT_EQ(0, memcmp(packet.subspan(kUlpfecPacketMaskOffset).data(),
+                      packet_mask.get(), packet_mask_size));
 }
 
 TEST(UlpfecHeaderWriterTest, CalculateSmallHeaderSize) {

@@ -15,6 +15,8 @@
 
 #include <memory>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // Format conversion (remixing and resampling) for audio. Only simple remixing
@@ -40,9 +42,9 @@ class AudioConverter {
   // capacity of `dst_capacity`. Both point to a series of buffers containing
   // the samples for each channel. The sizes must correspond to the format
   // passed to Create().
-  virtual void Convert(const float* const* src,
+  virtual void Convert(base::span<const float* const> src,
                        size_t src_size,
-                       float* const* dst,
+                       base::span<float* const> dst,
                        size_t dst_capacity) = 0;
 
   size_t src_channels() const { return src_channels_; }

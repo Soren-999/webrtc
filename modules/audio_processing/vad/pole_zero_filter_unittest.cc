@@ -10,9 +10,12 @@
 
 #include "modules/audio_processing/vad/pole_zero_filter.h"
 
+#include <array>
 #include <cstdint>
 #include <memory>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/audio_processing/vad/vad_audio_proc_internal.h"
 #include "test/gtest.h"
 
@@ -20,14 +23,14 @@ namespace webrtc {
 
 static const int kInputSamples = 50;
 
-static const int16_t kInput[kInputSamples] = {
+static const std::array<int16_t, kInputSamples> kInput = {
     -2136,  -7116, 10715,  2464,   3164,   8139,   11393, 24013, -32117, -5544,
     -27740, 10181, 14190,  -24055, -15912, 17393,  6359,  -9950, -13894, 32432,
     -23944, 3437,  -8381,  19768,  3087,   -19795, -5920, 13310, 1407,   3876,
     4059,   3524,  -23130, 19121,  -27900, -24840, 4089,  21422, -3625,  3015,
     -11236, 28856, 13424,  6571,   -19761, -6361,  15821, -9469, 29727,  32229};
 
-static const float kReferenceOutput[kInputSamples] = {
+static const std::array<float, kInputSamples> kReferenceOutput = {
     -2082.230472f,  -6878.572941f,  10697.090871f,  2358.373952f,
     2973.936512f,   7738.580650f,   10690.803213f,  22687.091576f,
     -32676.684717f, -5879.621684f,  -27359.297432f, 10368.735888f,
@@ -60,13 +63,17 @@ class PoleZeroFilterTest : public ::testing::Test {
 };
 
 void PoleZeroFilterTest::FilterSubframes(int num_subframes) {
-  float output[kInputSamples];
+  std::array<float, kInputSamples> output;
   const int num_subframe_samples = kInputSamples / num_subframes;
   EXPECT_EQ(num_subframe_samples * num_subframes, kInputSamples);
 
   for (int n = 0; n < num_subframes; n++) {
-    my_filter_->Filter(&kInput[n * num_subframe_samples], num_subframe_samples,
-                       &output[n * num_subframe_samples]);
+    my_filter_->Filter(
+        base::span<const int16_t>(kInput).subspan(
+            base::checked_cast<size_t>(n * num_subframe_samples)),
+        num_subframe_samples,
+        base::span<float>(output).subspan(
+            base::checked_cast<size_t>(n * num_subframe_samples)));
   }
   for (int n = 0; n < kInputSamples; n++) {
     EXPECT_NEAR(output[n], kReferenceOutput[n], 1);

@@ -11,9 +11,11 @@
 #include "modules/audio_coding/neteq/dsp_helper.h"
 
 #include <algorithm>  // Access to min, max.
+#include <array>
 #include <cstdint>
 #include <cstring>  // Access to memset.
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "modules/audio_coding/neteq/audio_multi_vector.h"
 #include "modules/audio_coding/neteq/audio_vector.h"
@@ -22,12 +24,25 @@
 namespace webrtc {
 
 // Table of constants used in method DspHelper::ParabolicFit().
-const int16_t DspHelper::kParabolaCoefficients[17][3] = {
-    {120, 32, 64},   {140, 44, 75},   {150, 50, 80},   {160, 57, 85},
-    {180, 72, 96},   {200, 89, 107},  {210, 98, 112},  {220, 108, 117},
-    {240, 128, 128}, {260, 150, 139}, {270, 162, 144}, {280, 174, 149},
-    {300, 200, 160}, {320, 228, 171}, {330, 242, 176}, {340, 257, 181},
-    {360, 288, 192}};
+const std::array<std::array<const int16_t, 3>, 17> kParabolaCoefficients = {{
+    {120, 32, 64},
+    {140, 44, 75},
+    {150, 50, 80},
+    {160, 57, 85},
+    {180, 72, 96},
+    {200, 89, 107},
+    {210, 98, 112},
+    {220, 108, 117},
+    {240, 128, 128},
+    {260, 150, 139},
+    {270, 162, 144},
+    {280, 174, 149},
+    {300, 200, 160},
+    {320, 228, 171},
+    {330, 242, 176},
+    {340, 257, 181},
+    {360, 288, 192},
+}};
 
 // Filter coefficients used when downsampling from the indicated sample rates
 // (8, 16, 32, 48 kHz) to 4 kHz. Coefficients are in Q12. The corresponding Q0
@@ -47,11 +62,11 @@ const int16_t DspHelper::kDownsample32kHzTbl[7] = {584, 512, 625, 667,
 const int16_t DspHelper::kDownsample48kHzTbl[7] = {1019, 390, 427, 440,
                                                    427,  390, 1019};
 
-int DspHelper::RampSignal(const int16_t* input,
+int DspHelper::RampSignal(base::span<const int16_t> input,
                           size_t length,
                           int factor,
                           int increment,
-                          int16_t* output) {
+                          base::span<int16_t> output) {
   int factor_q20 = (factor << 6) + 32;
   // TODO(hlundin): Add 32 to factor_q20 when converting back to Q14?
   for (size_t i = 0; i < length; ++i) {
@@ -63,7 +78,7 @@ int DspHelper::RampSignal(const int16_t* input,
   return factor;
 }
 
-int DspHelper::RampSignal(int16_t* signal,
+int DspHelper::RampSignal(base::span<int16_t> signal,
                           size_t length,
                           int factor,
                           int increment) {
@@ -105,12 +120,12 @@ int DspHelper::RampSignal(AudioMultiVector* signal,
   return end_factor;
 }
 
-void DspHelper::PeakDetection(int16_t* data,
+void DspHelper::PeakDetection(base::span<int16_t> data,
                               size_t data_length,
                               size_t num_peaks,
                               int fs_mult,
-                              size_t* peak_index,
-                              int16_t* peak_value) {
+                              base::span<size_t> peak_index,
+                              base::span<int16_t> peak_value) {
   size_t min_index = 0;
   size_t max_index = 0;
 
@@ -123,7 +138,7 @@ void DspHelper::PeakDetection(int16_t* data,
       data_length++;
     }
 
-    peak_index[i] = WebRtcSpl_MaxIndexW16(data, data_length - 1);
+    peak_index[i] = WebRtcSpl_MaxIndexW16(data.data(), data_length - 1);
 
     if (i != num_peaks - 1) {
       min_index = (peak_index[i] > 2) ? (peak_index[i] - 2) : 0;
@@ -131,13 +146,13 @@ void DspHelper::PeakDetection(int16_t* data,
     }
 
     if ((peak_index[i] != 0) && (peak_index[i] != (data_length - 2))) {
-      ParabolicFit(&data[peak_index[i] - 1], fs_mult, &peak_index[i],
-                   &peak_value[i]);
+      ParabolicFit(&data[peak_index[i] - 1], fs_mult, (&peak_index).data()[i],
+                   (&peak_value).data()[i]);
     } else {
       if (peak_index[i] == data_length - 2) {
         if (data[peak_index[i]] > data[peak_index[i] + 1]) {
-          ParabolicFit(&data[peak_index[i] - 1], fs_mult, &peak_index[i],
-                       &peak_value[i]);
+          ParabolicFit(&data[peak_index[i] - 1], fs_mult,
+                       (&peak_index).data()[i], (&peak_value).data()[i]);
         } else if (data[peak_index[i]] <= data[peak_index[i] + 1]) {
           // Linear approximation.
           peak_value[i] = (data[peak_index[i]] + data[peak_index[i] + 1]) >> 1;
@@ -150,17 +165,17 @@ void DspHelper::PeakDetection(int16_t* data,
     }
 
     if (i != num_peaks - 1) {
-      memset(&data[min_index], 0,
+      memset(data.subspan(min_index).data(), 0,
              sizeof(data[0]) * (max_index - min_index + 1));
     }
   }
 }
 
-void DspHelper::ParabolicFit(int16_t* signal_points,
+void DspHelper::ParabolicFit(base::span<int16_t> signal_points,
                              int fs_mult,
                              size_t* peak_index,
                              int16_t* peak_value) {
-  uint16_t fit_index[13];
+  std::array<uint16_t, 13> fit_index;
   if (fs_mult == 1) {
     fit_index[0] = 0;
     fit_index[1] = 8;
@@ -249,7 +264,7 @@ void DspHelper::ParabolicFit(int16_t* signal_points,
   }
 }
 
-size_t DspHelper::MinDistortion(const int16_t* signal,
+size_t DspHelper::MinDistortion(base::span<const int16_t> signal,
                                 size_t min_lag,
                                 size_t max_lag,
                                 size_t length,
@@ -258,7 +273,7 @@ size_t DspHelper::MinDistortion(const int16_t* signal,
   int32_t min_distortion = WEBRTC_SPL_WORD32_MAX;
   for (size_t i = min_lag; i <= max_lag; i++) {
     int32_t sum_diff = 0;
-    const int16_t* data1 = signal;
+    base::span<const int16_t> data1 = signal;
     const int16_t* data2 = signal - i;
     for (size_t j = 0; j < length; j++) {
       sum_diff += WEBRTC_SPL_ABS_W32(data1[j] - data2[j]);
@@ -273,12 +288,12 @@ size_t DspHelper::MinDistortion(const int16_t* signal,
   return best_index;
 }
 
-void DspHelper::CrossFade(const int16_t* input1,
-                          const int16_t* input2,
+void DspHelper::CrossFade(base::span<const int16_t> input1,
+                          base::span<const int16_t> input2,
                           size_t length,
                           int16_t* mix_factor,
                           int16_t factor_decrement,
-                          int16_t* output) {
+                          base::span<int16_t> output) {
   int16_t factor = *mix_factor;
   int16_t complement_factor = 16384 - factor;
   for (size_t i = 0; i < length; i++) {
@@ -290,11 +305,11 @@ void DspHelper::CrossFade(const int16_t* input1,
   *mix_factor = factor;
 }
 
-void DspHelper::UnmuteSignal(const int16_t* input,
+void DspHelper::UnmuteSignal(base::span<const int16_t> input,
                              size_t length,
                              int16_t* factor,
                              int increment,
-                             int16_t* output) {
+                             base::span<int16_t> output) {
   uint16_t factor_16b = *factor;
   int32_t factor_32b = (static_cast<int32_t>(factor_16b) << 6) + 32;
   for (size_t i = 0; i < length; i++) {
@@ -305,7 +320,9 @@ void DspHelper::UnmuteSignal(const int16_t* input,
   *factor = factor_16b;
 }
 
-void DspHelper::MuteSignal(int16_t* signal, int mute_slope, size_t length) {
+void DspHelper::MuteSignal(base::span<int16_t> signal,
+                           int mute_slope,
+                           size_t length) {
   int32_t factor = (16384 << 6) + 32;
   for (size_t i = 0; i < length; i++) {
     signal[i] = ((factor >> 6) * signal[i] + 8192) >> 14;
@@ -313,7 +330,7 @@ void DspHelper::MuteSignal(int16_t* signal, int mute_slope, size_t length) {
   }
 }
 
-int DspHelper::DownsampleTo4kHz(const int16_t* input,
+int DspHelper::DownsampleTo4kHz(base::span<const int16_t> input,
                                 size_t input_length,
                                 size_t output_length,
                                 int input_rate_hz,

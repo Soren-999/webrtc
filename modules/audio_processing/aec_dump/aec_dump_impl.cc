@@ -22,6 +22,7 @@
 #include "api/audio/audio_processing.h"
 #include "api/audio/audio_view.h"
 #include "api/task_queue/task_queue_base.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec_dump/aec_dump_factory.h"
 #include "modules/audio_processing/include/aec_dump.h"
 #include "modules/audio_processing/include/audio_frame_view.h"
@@ -168,13 +169,14 @@ void AecDumpImpl::WriteRenderStreamMessage(
 
   for (int i = 0; i < src.num_channels(); ++i) {
     const auto& channel_view = src.channel(i);
-    msg->add_channel(channel_view.begin(), sizeof(float) * channel_view.size());
+    msg->add_channel(channel_view.begin().data(),
+                     sizeof(float) * channel_view.size());
   }
 
   PostWriteToFileTask(std::move(event));
 }
 
-void AecDumpImpl::WriteRenderStreamMessage(const float* const* data,
+void AecDumpImpl::WriteRenderStreamMessage(base::span<const float* const> data,
                                            int num_channels,
                                            int samples_per_channel) {
   auto event = std::make_unique<audioproc::Event>();
@@ -184,7 +186,8 @@ void AecDumpImpl::WriteRenderStreamMessage(const float* const* data,
 
   for (int i = 0; i < num_channels; ++i) {
     MonoView<const float> channel_view(data[i], samples_per_channel);
-    msg->add_channel(channel_view.begin(), sizeof(float) * channel_view.size());
+    msg->add_channel(channel_view.begin().data(),
+                     sizeof(float) * channel_view.size());
   }
 
   PostWriteToFileTask(std::move(event));

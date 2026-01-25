@@ -43,6 +43,7 @@
  * parameters: average loss rate and average burst length.
  */
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -51,6 +52,8 @@
 #include <string>
 
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/source/forward_error_correction_internal.h"
 #include "modules/rtp_rtcp/test/testFec/average_residual_loss_xor_codes.h"
@@ -64,7 +67,8 @@ namespace webrtc {
 enum { kMaxNumberMediaPackets = 48 };
 
 // Maximum number of media packets allowed for each mask type.
-const uint16_t kMaxMediaPackets[] = {kMaxNumberMediaPackets, 12};
+const auto kMaxMediaPackets =
+    std::to_array<uint16_t>({kMaxNumberMediaPackets, 12});
 
 // Maximum gap size for characterizing the consecutiveness of the loss.
 const int kMaxGapSize = 2 * kMaxMediaPacketsTest;
@@ -91,7 +95,7 @@ struct CodeSizeParams {
   // Number of loss configurations, for a given loss number and gap number.
   // The gap number refers to the maximum gap/hole of a loss configuration
   // (used to measure the "consecutiveness" of the loss).
-  int configuration_density[kNumStatesDistribution];
+  std::array<int, kNumStatesDistribution> configuration_density;
 };
 
 // The type of loss models.
@@ -104,19 +108,22 @@ struct LossModel {
 };
 
 // Average loss rates.
-const float kAverageLossRate[] = {0.025f, 0.05f, 0.1f, 0.25f};
+const auto kAverageLossRate =
+    std::to_array<float>({0.025f, 0.05f, 0.1f, 0.25f});
 
 // Average burst lengths. The case of |kAverageBurstLength = 1.0| refers to
 // the random model. Note that for the random (Bernoulli) model, the average
 // burst length is determined by the average loss rate, i.e.,
 // AverageBurstLength = 1 / (1 - AverageLossRate) for random model.
-const float kAverageBurstLength[] = {1.0f, 2.0f, 4.0f};
+const auto kAverageBurstLength = std::to_array<float>({1.0f, 2.0f, 4.0f});
 
 // Total number of loss models: For each burst length case, there are
 // a number of models corresponding to the loss rates.
 const int kNumLossModels =
-    (sizeof(kAverageBurstLength) / sizeof(*kAverageBurstLength)) *
-    (sizeof(kAverageLossRate) / sizeof(*kAverageLossRate));
+    (base::SpanificationSizeofForStdArray(kAverageBurstLength) /
+     sizeof(kAverageBurstLength[0])) *
+    (base::SpanificationSizeofForStdArray(kAverageLossRate) /
+     sizeof(kAverageLossRate[0]));
 
 // Thresholds on the average loss rate of the packet loss model, below which
 // certain properties of the codes are expected.
@@ -137,36 +144,38 @@ struct MetricsFecCode {
   // packet/symbol loss model. The average/variance is computed by averaging
   // over all loss configurations wrt the loss probability given by the
   // underlying loss model.
-  double average_residual_loss[kNumLossModels];
-  double variance_residual_loss[kNumLossModels];
+  std::array<double, kNumLossModels> average_residual_loss;
+  std::array<double, kNumLossModels> variance_residual_loss;
   // The residual loss, as a function of the loss number and the gap number of
   // the loss configurations. The gap number refers to the maximum gap/hole of
   // a loss configuration (used to measure the "consecutiveness" of the loss).
-  double residual_loss_per_loss_gap[kNumStatesDistribution];
+  std::array<double, kNumStatesDistribution> residual_loss_per_loss_gap;
   // The recovery rate as a function of the loss number.
-  double recovery_rate_per_loss[2 * kMaxMediaPacketsTest + 1];
+  std::array<double, 2 * kMaxMediaPacketsTest + 1> recovery_rate_per_loss;
 };
 
-MetricsFecCode kMetricsXorRandom[kNumberCodes];
-MetricsFecCode kMetricsXorBursty[kNumberCodes];
-MetricsFecCode kMetricsReedSolomon[kNumberCodes];
+std::array<MetricsFecCode, kNumberCodes> kMetricsXorRandom;
+std::array<MetricsFecCode, kNumberCodes> kMetricsXorBursty;
+std::array<MetricsFecCode, kNumberCodes> kMetricsReedSolomon;
 
 class FecPacketMaskMetricsTest : public ::testing::Test {
  protected:
   FecPacketMaskMetricsTest() {}
 
   int max_num_codes_;
-  LossModel loss_model_[kNumLossModels];
-  CodeSizeParams code_params_[kNumberCodes];
+  std::array<LossModel, kNumLossModels> loss_model_;
+  std::array<CodeSizeParams, kNumberCodes> code_params_;
 
-  uint8_t fec_packet_masks_[kMaxNumberMediaPackets][kMaxNumberMediaPackets];
+  std::array<std::array<uint8_t, kMaxNumberMediaPackets>,
+             kMaxNumberMediaPackets>
+      fec_packet_masks_;
   FILE* fp_mask_;
 
   // Measure of the gap of the loss for configuration given by `state`.
   // This is to measure degree of consecutiveness for the loss configuration.
   // Useful if the packets are sent out in order of sequence numbers and there
   // is little/no re-ordering during transmission.
-  int GapLoss(int tot_num_packets, uint8_t* state) {
+  int GapLoss(int tot_num_packets, base::span<uint8_t> state) {
     int max_gap_loss = 0;
     // Find the first loss.
     int first_loss = 0;
@@ -249,8 +258,8 @@ class FecPacketMaskMetricsTest : public ::testing::Test {
 
   // Compute the probability of occurence of the loss state/configuration,
   // given by `state`, for all the loss models considered in this test.
-  void ComputeProbabilityWeight(double* prob_weight,
-                                uint8_t* state,
+  void ComputeProbabilityWeight(base::span<double> prob_weight,
+                                base::span<uint8_t> state,
                                 int tot_num_packets) {
     // Loop over the loss models.
     for (int k = 0; k < kNumLossModels; k++) {
@@ -309,17 +318,17 @@ class FecPacketMaskMetricsTest : public ::testing::Test {
 
   void CopyMetrics(MetricsFecCode* metrics_output,
                    MetricsFecCode metrics_input) {
-    memcpy(metrics_output->average_residual_loss,
-           metrics_input.average_residual_loss,
+    memcpy(metrics_output->average_residual_loss.data(),
+           metrics_input.average_residual_loss.data(),
            sizeof(double) * kNumLossModels);
-    memcpy(metrics_output->variance_residual_loss,
-           metrics_input.variance_residual_loss,
+    memcpy(metrics_output->variance_residual_loss.data(),
+           metrics_input.variance_residual_loss.data(),
            sizeof(double) * kNumLossModels);
-    memcpy(metrics_output->residual_loss_per_loss_gap,
-           metrics_input.residual_loss_per_loss_gap,
+    memcpy(metrics_output->residual_loss_per_loss_gap.data(),
+           metrics_input.residual_loss_per_loss_gap.data(),
            sizeof(double) * kNumStatesDistribution);
-    memcpy(metrics_output->recovery_rate_per_loss,
-           metrics_input.recovery_rate_per_loss,
+    memcpy(metrics_output->recovery_rate_per_loss.data(),
+           metrics_input.recovery_rate_per_loss.data(),
            sizeof(double) * 2 * kMaxMediaPacketsTest);
   }
 
@@ -375,11 +384,13 @@ class FecPacketMaskMetricsTest : public ::testing::Test {
   }
 
   void SetMetricsZero(MetricsFecCode* metrics) {
-    memset(metrics->average_residual_loss, 0, sizeof(double) * kNumLossModels);
-    memset(metrics->variance_residual_loss, 0, sizeof(double) * kNumLossModels);
-    memset(metrics->residual_loss_per_loss_gap, 0,
+    memset(metrics->average_residual_loss.data(), 0,
+           sizeof(double) * kNumLossModels);
+    memset(metrics->variance_residual_loss.data(), 0,
+           sizeof(double) * kNumLossModels);
+    memset(metrics->residual_loss_per_loss_gap.data(), 0,
            sizeof(double) * kNumStatesDistribution);
-    memset(metrics->recovery_rate_per_loss, 0,
+    memset(metrics->recovery_rate_per_loss.data(), 0,
            sizeof(double) * 2 * kMaxMediaPacketsTest + 1);
   }
 
@@ -577,9 +588,12 @@ class FecPacketMaskMetricsTest : public ::testing::Test {
   }
 
   void SetLossModels() {
-    int num_loss_rates = sizeof(kAverageLossRate) / sizeof(*kAverageLossRate);
+    int num_loss_rates =
+        base::SpanificationSizeofForStdArray(kAverageLossRate) /
+        sizeof(kAverageLossRate[0]);
     int num_burst_lengths =
-        sizeof(kAverageBurstLength) / sizeof(*kAverageBurstLength);
+        base::SpanificationSizeofForStdArray(kAverageBurstLength) /
+        sizeof(kAverageBurstLength[0]);
     int num_loss_models = 0;
     for (int k = 0; k < num_burst_lengths; k++) {
       for (int k2 = 0; k2 < num_loss_rates; k2++) {
@@ -696,7 +710,7 @@ class FecPacketMaskMetricsTest : public ::testing::Test {
     return 0;
   }
 
-  void GetPacketMaskConvertToBitMask(uint8_t* packet_mask,
+  void GetPacketMaskConvertToBitMask(base::span<uint8_t> packet_mask,
                                      int num_media_packets,
                                      int num_fec_packets,
                                      int mask_bytes_fec_packet,
@@ -789,9 +803,11 @@ TEST_F(FecPacketMaskMetricsTest, FecXorMaxResidualLoss) {
   SetCodeParams();
   ComputeMetricsAllCodes();
   WriteOutMetricsAllFecCodes();
-  int num_loss_rates = sizeof(kAverageLossRate) / sizeof(*kAverageLossRate);
+  int num_loss_rates = base::SpanificationSizeofForStdArray(kAverageLossRate) /
+                       sizeof(kAverageLossRate[0]);
   int num_burst_lengths =
-      sizeof(kAverageBurstLength) / sizeof(*kAverageBurstLength);
+      base::SpanificationSizeofForStdArray(kAverageBurstLength) /
+      sizeof(kAverageBurstLength[0]);
   for (int code_index = 0; code_index < max_num_codes_; code_index++) {
     double sum_residual_loss_random_mask_random_loss = 0.0;
     double sum_residual_loss_bursty_mask_bursty_loss = 0.0;
@@ -855,9 +871,11 @@ TEST_F(FecPacketMaskMetricsTest, FecTrendXorVsRsLossRate) {
   // TODO(marpan): Examine this further to see if the condition can be strictly
   // satisfied (i.e., scale = 1.0) for all codes with different/better masks.
   double scale = 0.90;
-  int num_loss_rates = sizeof(kAverageLossRate) / sizeof(*kAverageLossRate);
+  int num_loss_rates = base::SpanificationSizeofForStdArray(kAverageLossRate) /
+                       sizeof(kAverageLossRate[0]);
   int num_burst_lengths =
-      sizeof(kAverageBurstLength) / sizeof(*kAverageBurstLength);
+      base::SpanificationSizeofForStdArray(kAverageBurstLength) /
+      sizeof(kAverageBurstLength[0]);
   for (int code_index = 0; code_index < max_num_codes_; code_index++) {
     for (int i = 0; i < num_burst_lengths; i++) {
       for (int j = 0; j < num_loss_rates - 1; j++) {

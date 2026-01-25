@@ -13,6 +13,8 @@
  *
  */
 
+#include <array>
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/checks.h"
 
@@ -45,11 +47,11 @@ static const float WebRtcSpl_kAllPassFilter2[3] = {
 //                            `data_length`
 //
 
-static void WebRtcSpl_AllPassQMF(float* in_data,
+static void WebRtcSpl_AllPassQMF(base::span<float>in_data,
                                  size_t data_length,
-                                 float* out_data,
-                                 const float* filter_coefficients,
-                                 float* filter_state) {
+                                 base::span<float>out_data,
+                                 base::span<const float>filter_coefficients,
+                                 base::span<float>filter_state) {
   // The procedure is to filter the input with three first order all pass
   // filters (cascade operations).
   //
@@ -130,18 +132,18 @@ static void WebRtcSpl_AllPassQMF(float* in_data,
       out_data[data_length - 1];  // y[N-1], becomes y[-1] next time
 }
 
-void WebRtcSpl_AnalysisQMF(const float* in_data,
+void WebRtcSpl_AnalysisQMF(base::span<const float>in_data,
                            size_t in_data_length,
-                           float* low_band,
-                           float* high_band,
-                           float* filter_state1,
-                           float* filter_state2) {
+                           base::span<float>low_band,
+                           base::span<float>high_band,
+                           base::span<float>filter_state1,
+                           base::span<float>filter_state2) {
   size_t i;
   int16_t k;
-  float half_in1[kMaxBandFrameLength];
-  float half_in2[kMaxBandFrameLength];
-  float filter1[kMaxBandFrameLength];
-  float filter2[kMaxBandFrameLength];
+  std::array<float, kMaxBandFrameLength> half_in1;
+  std::array<float, kMaxBandFrameLength> half_in2;
+  std::array<float, kMaxBandFrameLength> filter1;
+  std::array<float, kMaxBandFrameLength> filter2;
   const size_t band_length = in_data_length / 2;
   RTC_DCHECK_EQ(0, in_data_length % 2);
   RTC_DCHECK_LE(band_length, kMaxBandFrameLength);
@@ -166,16 +168,16 @@ void WebRtcSpl_AnalysisQMF(const float* in_data,
   }
 }
 
-void WebRtcSpl_SynthesisQMF(const float* low_band,
-                            const float* high_band,
+void WebRtcSpl_SynthesisQMF(base::span<const float>low_band,
+                            base::span<const float>high_band,
                             size_t band_length,
-                            float* out_data,
-                            float* filter_state1,
-                            float* filter_state2) {
-  float half_in1[kMaxBandFrameLength];
-  float half_in2[kMaxBandFrameLength];
-  float filter1[kMaxBandFrameLength];
-  float filter2[kMaxBandFrameLength];
+                            base::span<float>out_data,
+                            base::span<float>filter_state1,
+                            base::span<float>filter_state2) {
+  std::array<float, kMaxBandFrameLength> half_in1;
+  std::array<float, kMaxBandFrameLength> half_in2;
+  std::array<float, kMaxBandFrameLength> filter1;
+  std::array<float, kMaxBandFrameLength> filter2;
   size_t i;
   int16_t k;
   RTC_DCHECK_LE(band_length, kMaxBandFrameLength);

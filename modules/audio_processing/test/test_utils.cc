@@ -91,7 +91,7 @@ bool ChannelBufferWavReader::Read(ChannelBuffer<float>* buffer) {
 
   FloatS16ToFloat(&interleaved_[0], interleaved_.size(), &interleaved_[0]);
   Deinterleave(&interleaved_[0], buffer->num_frames(), buffer->num_channels(),
-               buffer->channels());
+               buffer->channels().data());
   return true;
 }
 
@@ -125,11 +125,11 @@ void ChannelBufferVectorWriter::Write(const ChannelBuffer<float>& buffer) {
   interleaved_buffer_.resize(buffer.size());
   InterleavedView<float> view(&interleaved_buffer_[0], buffer.num_frames(),
                               buffer.num_channels());
-  Interleave(buffer.channels(), buffer.num_frames(), buffer.num_channels(),
-             view);
+  Interleave(buffer.channels().data(), buffer.num_frames(),
+             buffer.num_channels(), view);
   size_t old_size = output_->size();
   output_->resize(old_size + interleaved_buffer_.size());
-  FloatToFloatS16(interleaved_buffer_.data(), interleaved_buffer_.size(),
+  FloatToFloatS16(interleaved_buffer_, interleaved_buffer_.size(),
                   output_->data() + old_size);
 }
 

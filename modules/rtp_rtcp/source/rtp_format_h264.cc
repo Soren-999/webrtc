@@ -17,6 +17,7 @@
 
 #include "absl/algorithm/container.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "common_video/h264/h264_common.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
@@ -247,8 +248,8 @@ void RtpPacketizerH264::NextAggregatePacket(RtpPacketToSend* rtp_packet) {
   // Reserve maximum available payload, set actual payload size later.
   size_t payload_capacity = rtp_packet->FreeCapacity();
   RTC_CHECK_GE(payload_capacity, kNalHeaderSize);
-  uint8_t* buffer = rtp_packet->AllocatePayload(payload_capacity);
-  RTC_DCHECK(buffer);
+  base::span<uint8_t> buffer = rtp_packet->AllocatePayload(payload_capacity);
+  RTC_DCHECK(!buffer.empty());
   PacketUnit* packet = &packets_.front();
   RTC_CHECK(packet->first_fragment);
   // STAP-A NALU header.
@@ -260,10 +261,11 @@ void RtpPacketizerH264::NextAggregatePacket(RtpPacketToSend* rtp_packet) {
     ArrayView<const uint8_t> fragment = packet->source_fragment;
     RTC_CHECK_LE(index + kLengthFieldSize + fragment.size(), payload_capacity);
     // Add NAL unit length field.
-    ByteWriter<uint16_t>::WriteBigEndian(&buffer[index], fragment.size());
+    ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[index],
+                                         fragment.size());
     index += kLengthFieldSize;
     // Add NAL unit.
-    memcpy(&buffer[index], fragment.data(), fragment.size());
+    memcpy(buffer.subspan(index).data(), fragment.data(), fragment.size());
     index += fragment.size();
     packets_.pop();
     input_fragments_.pop_front();
@@ -291,11 +293,12 @@ void RtpPacketizerH264::NextFragmentPacket(RtpPacketToSend* rtp_packet) {
   uint8_t type = packet->header & kH264TypeMask;
   fu_header |= type;
   ArrayView<const uint8_t> fragment = packet->source_fragment;
-  uint8_t* buffer =
+  base::span<uint8_t> buffer =
       rtp_packet->AllocatePayload(kFuAHeaderSize + fragment.size());
   buffer[0] = fu_indicator;
   buffer[1] = fu_header;
-  memcpy(buffer + kFuAHeaderSize, fragment.data(), fragment.size());
+  memcpy(buffer.subspan(kFuAHeaderSize).data(), fragment.data(),
+         fragment.size());
   if (packet->last_fragment)
     input_fragments_.pop_front();
   packets_.pop();

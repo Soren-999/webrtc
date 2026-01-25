@@ -18,6 +18,7 @@
 #include <memory>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "modules/audio_processing/ns/fast_math.h"
 #include "modules/audio_processing/ns/ns_common.h"
@@ -91,11 +92,12 @@ void ApplyFilterBankWindow(ArrayView<float, kFftSize> x) {
 void FormExtendedFrame(ArrayView<const float, kNsFrameSize> frame,
                        ArrayView<float, kFftSize - kNsFrameSize> old_data,
                        ArrayView<float, kFftSize> extended_frame) {
-  std::copy(old_data.begin(), old_data.end(), extended_frame.begin());
-  std::copy(frame.begin(), frame.end(),
-            extended_frame.begin() + old_data.size());
+  std::copy(old_data.begin().data(), old_data.end(),
+            extended_frame.begin().data());
+  std::copy(frame.begin().data(), frame.end(),
+            extended_frame.begin().subspan(old_data.size()).data());
   std::copy(extended_frame.end() - old_data.size(), extended_frame.end(),
-            old_data.begin());
+            old_data.begin().data());
 }
 
 // Uses overlap-and-add to produce an output frame.
@@ -105,11 +107,11 @@ void OverlapAndAdd(ArrayView<const float, kFftSize> extended_frame,
   for (size_t i = 0; i < kOverlapSize; ++i) {
     output_frame[i] = overlap_memory[i] + extended_frame[i];
   }
-  std::copy(extended_frame.begin() + kOverlapSize,
-            extended_frame.begin() + kNsFrameSize,
-            output_frame.begin() + kOverlapSize);
-  std::copy(extended_frame.begin() + kNsFrameSize, extended_frame.end(),
-            overlap_memory.begin());
+  std::copy(extended_frame.begin().subspan(kOverlapSize).data(),
+            extended_frame.begin().subspan(kNsFrameSize).data(),
+            output_frame.begin().subspan(kOverlapSize).data());
+  std::copy(extended_frame.begin().subspan(kNsFrameSize).data(),
+            extended_frame.end(), overlap_memory.begin().data());
 }
 
 // Produces a delayed frame.
@@ -117,12 +119,14 @@ void DelaySignal(ArrayView<const float, kNsFrameSize> frame,
                  ArrayView<float, kFftSize - kNsFrameSize> delay_buffer,
                  ArrayView<float, kNsFrameSize> delayed_frame) {
   constexpr size_t kSamplesFromFrame = kNsFrameSize - (kFftSize - kNsFrameSize);
-  std::copy(delay_buffer.begin(), delay_buffer.end(), delayed_frame.begin());
-  std::copy(frame.begin(), frame.begin() + kSamplesFromFrame,
-            delayed_frame.begin() + delay_buffer.size());
+  std::copy(delay_buffer.begin().data(), delay_buffer.end(),
+            delayed_frame.begin().data());
+  std::copy(frame.begin().data(),
+            frame.begin().subspan(kSamplesFromFrame).data(),
+            delayed_frame.begin().subspan(delay_buffer.size()).data());
 
-  std::copy(frame.begin() + kSamplesFromFrame, frame.end(),
-            delay_buffer.begin());
+  std::copy(frame.begin().subspan(kSamplesFromFrame).data(), frame.end(),
+            delay_buffer.begin().data());
 }
 
 // Computes the energy of an extended frame.
@@ -280,7 +284,7 @@ void NoiseSuppressor::AggregateWienerFilters(
     ArrayView<float, kFftSizeBy2Plus1> filter) const {
   ArrayView<const float, kFftSizeBy2Plus1> filter0 =
       channels_[0]->wiener_filter.get_filter();
-  std::copy(filter0.begin(), filter0.end(), filter.begin());
+  std::copy(filter0.begin().data(), filter0.end(), filter.begin().data());
 
   for (size_t ch = 1; ch < num_channels_; ++ch) {
     ArrayView<const float, kFftSizeBy2Plus1> filter_ch =

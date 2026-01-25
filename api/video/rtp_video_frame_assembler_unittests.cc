@@ -55,7 +55,7 @@ class PacketBuilder {
   }
 
   PacketBuilder& WithPayload(ArrayView<const uint8_t> payload) {
-    payload_.assign(payload.begin(), payload.end());
+    payload_.assign(payload.begin().data(), payload.end());
     return *this;
   }
 
@@ -132,7 +132,7 @@ void AppendFrames(RtpVideoFrameAssembler::FrameVector from,
 }
 
 ArrayView<int64_t> References(const std::unique_ptr<EncodedFrame>& frame) {
-  return MakeArrayView(frame->references, frame->num_references);
+  return MakeArrayView(frame->references.data(), frame->num_references);
 }
 
 ArrayView<const uint8_t> Payload(const std::unique_ptr<EncodedFrame>& frame) {

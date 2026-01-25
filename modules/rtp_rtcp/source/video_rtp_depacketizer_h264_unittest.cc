@@ -228,7 +228,7 @@ TEST(VideoRtpDepacketizerH264Test, DepacketizeWithRewriting) {
   VideoRtpDepacketizerH264 depacketizer;
   auto parsed = depacketizer.Parse(in_buffer);
   ASSERT_TRUE(parsed);
-  EXPECT_THAT(MakeArrayView(parsed->video_payload.cdata(),
+  EXPECT_THAT(MakeArrayView(parsed->video_payload.cdata().data(),
                             parsed->video_payload.size()),
               ElementsAreArray(out_buffer));
 }
@@ -272,8 +272,8 @@ TEST(VideoRtpDepacketizerH264Test, DepacketizeWithDoubleRewriting) {
   auto parsed = depacketizer.Parse(in_buffer);
   ASSERT_TRUE(parsed);
   std::vector<uint8_t> expected_packet_payload(
-      out_buffer.data(), &out_buffer.data()[out_buffer.size()]);
-  EXPECT_THAT(MakeArrayView(parsed->video_payload.cdata(),
+      out_buffer.data().data(), &out_buffer.data()[out_buffer.size()]);
+  EXPECT_THAT(MakeArrayView(parsed->video_payload.cdata().data(),
                             parsed->video_payload.size()),
               ElementsAreArray(out_buffer));
 }
@@ -299,7 +299,7 @@ TEST(VideoRtpDepacketizerH264Test, StapADelta) {
   ASSERT_TRUE(parsed);
 
   EXPECT_EQ(parsed->video_payload.size(), rtp_payload.size());
-  EXPECT_EQ(parsed->video_payload.cdata(), rtp_payload.cdata());
+  EXPECT_EQ(parsed->video_payload.cdata().data(), rtp_payload.cdata().data());
 
   EXPECT_EQ(parsed->video_header.frame_type, VideoFrameType::kVideoFrameDelta);
   EXPECT_EQ(parsed->video_header.codec, kVideoCodecH264);
@@ -343,7 +343,7 @@ TEST(VideoRtpDepacketizerH264Test, FuA) {
   ASSERT_TRUE(parsed1);
   // We expect that the first packet is one byte shorter since the FU-A header
   // has been replaced by the original nal header.
-  EXPECT_THAT(MakeArrayView(parsed1->video_payload.cdata(),
+  EXPECT_THAT(MakeArrayView(parsed1->video_payload.cdata().data(),
                             parsed1->video_payload.size()),
               ElementsAreArray(kExpected1));
   EXPECT_EQ(parsed1->video_header.frame_type, VideoFrameType::kVideoFrameKey);
@@ -363,7 +363,7 @@ TEST(VideoRtpDepacketizerH264Test, FuA) {
   // Following packets will be 2 bytes shorter since they will only be appended
   // onto the first packet.
   auto parsed2 = depacketizer.Parse(CopyOnWriteBuffer(kPayload2));
-  EXPECT_THAT(MakeArrayView(parsed2->video_payload.cdata(),
+  EXPECT_THAT(MakeArrayView(parsed2->video_payload.cdata().data(),
                             parsed2->video_payload.size()),
               ElementsAreArray(kExpected2));
   EXPECT_FALSE(parsed2->video_header.is_first_packet_in_frame);
@@ -378,7 +378,7 @@ TEST(VideoRtpDepacketizerH264Test, FuA) {
   }
 
   auto parsed3 = depacketizer.Parse(CopyOnWriteBuffer(kPayload3));
-  EXPECT_THAT(MakeArrayView(parsed3->video_payload.cdata(),
+  EXPECT_THAT(MakeArrayView(parsed3->video_payload.cdata().data(),
                             parsed3->video_payload.size()),
               ElementsAreArray(kExpected3));
   EXPECT_FALSE(parsed3->video_header.is_first_packet_in_frame);

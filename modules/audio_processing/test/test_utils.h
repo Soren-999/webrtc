@@ -23,6 +23,7 @@
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_processing.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/wav_file.h"
 
@@ -134,7 +135,10 @@ void SetContainerFormat(int sample_rate_hz,
 }
 
 template <typename T>
-float ComputeSNR(const T* ref, const T* test, size_t length, float* variance) {
+float ComputeSNR(base::span<const T> ref,
+                 base::span<const T> test,
+                 size_t length,
+                 float* variance) {
   float mse = 0;
   float mean = 0;
   *variance = 0;

@@ -15,13 +15,14 @@
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/audio_multi_vector.h"
 #include "modules/audio_coding/neteq/time_stretch.h"
 
 namespace webrtc {
 
 PreemptiveExpand::ReturnCodes PreemptiveExpand::Process(
-    const int16_t* input,
+    base::span<const int16_t> input,
     size_t input_length,
     size_t old_data_length,
     AudioMultiVector* output,
@@ -35,7 +36,8 @@ PreemptiveExpand::ReturnCodes PreemptiveExpand::Process(
       old_data_length >= input_length / num_channels_ - overlap_samples_) {
     // Length of input data too short to do preemptive expand. Simply move all
     // data from input to output.
-    output->PushBackInterleaved(ArrayView<const int16_t>(input, input_length));
+    output->PushBackInterleaved(
+        ArrayView<const int16_t>(input.data(), input_length));
     return kError;
   }
   const bool kFastMode = false;  // Fast mode is not available for PE Expand.
@@ -58,7 +60,7 @@ void PreemptiveExpand::SetParametersForPassiveSpeech(size_t len,
 }
 
 PreemptiveExpand::ReturnCodes PreemptiveExpand::CheckCriteriaAndStretch(
-    const int16_t* input,
+    base::span<const int16_t> input,
     size_t input_length,
     size_t peak_index,
     int16_t best_correlation,
@@ -80,17 +82,17 @@ PreemptiveExpand::ReturnCodes PreemptiveExpand::CheckCriteriaAndStretch(
         std::max(old_data_length_per_channel_, fs_mult_120);
     // Copy first part, including cross-fade region.
     output->PushBackInterleaved(ArrayView<const int16_t>(
-        input, (unmodified_length + peak_index) * num_channels_));
+        input.data(), (unmodified_length + peak_index) * num_channels_));
     // Copy the last `peak_index` samples up to 15 ms to `temp_vector`.
     AudioMultiVector temp_vector(num_channels_);
     temp_vector.PushBackInterleaved(ArrayView<const int16_t>(
-        &input[(unmodified_length - peak_index) * num_channels_],
+        (&input).data()[(unmodified_length - peak_index) * num_channels_],
         peak_index * num_channels_));
     // Cross-fade `temp_vector` onto the end of `output`.
     output->CrossFade(temp_vector, peak_index);
     // Copy the last unmodified part, 15 ms + pitch period until the end.
     output->PushBackInterleaved(ArrayView<const int16_t>(
-        &input[unmodified_length * num_channels_],
+        (&input).data()[unmodified_length * num_channels_],
         input_length - unmodified_length * num_channels_));
 
     if (active_speech) {
@@ -100,7 +102,8 @@ PreemptiveExpand::ReturnCodes PreemptiveExpand::CheckCriteriaAndStretch(
     }
   } else {
     // Accelerate not allowed. Simply move all data from decoded to outData.
-    output->PushBackInterleaved(ArrayView<const int16_t>(input, input_length));
+    output->PushBackInterleaved(
+        ArrayView<const int16_t>(input.data(), input_length));
     return kNoStretch;
   }
 }

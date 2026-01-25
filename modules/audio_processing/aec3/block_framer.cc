@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "rtc_base/checks.h"
@@ -70,11 +71,13 @@ void BlockFramer::InsertBlockAndExtractSubFrame(
       const int samples_to_frame =
           kSubFrameLength - buffer_[band][channel].size();
       std::copy(buffer_[band][channel].begin(), buffer_[band][channel].end(),
-                (*sub_frame)[band][channel].begin());
-      std::copy(
-          block.begin(band, channel),
-          block.begin(band, channel) + samples_to_frame,
-          (*sub_frame)[band][channel].begin() + buffer_[band][channel].size());
+                (*sub_frame)[band][channel].begin().data());
+      std::copy(block.begin(band, channel),
+                block.begin(band, channel) + samples_to_frame,
+                (*sub_frame)[band][channel]
+                    .begin()
+                    .subspan(buffer_[band][channel].size())
+                    .data());
       buffer_[band][channel].clear();
       buffer_[band][channel].insert(
           buffer_[band][channel].begin(),

@@ -26,7 +26,7 @@ std::optional<uint32_t> GenericQpParser::Parse(
     ArrayView<const uint8_t> frame_data,
     int operating_point) {
   if (codec_type != kVideoCodecAV1) {
-    return non_av1_parsers_.Parse(codec_type, spatial_idx, frame_data.data(),
+    return non_av1_parsers_.Parse(codec_type, spatial_idx, frame_data,
                                   frame_data.size());
   }
 

@@ -14,41 +14,44 @@
  *
  */
 
+#include <array>
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
-void WebRtcSpl_ReflCoefToLpc(const int16_t* k, int use_order, int16_t* a) {
-  int16_t any[WEBRTC_SPL_MAX_LPC_ORDER + 1];
-  int16_t *aptr, *aptr2, *anyptr;
-  const int16_t* kptr;
+void WebRtcSpl_ReflCoefToLpc(base::span<const int16_t>k, int use_order, base::span<int16_t>a) {
+  std::array<int16_t, WEBRTC_SPL_MAX_LPC_ORDER + 1> any;
+  base::span<int16_t>anyptr;
+  base::span<const int16_t>kptr;
   int m, i;
 
   kptr = k;
-  *a = 4096;  // i.e., (Word16_MAX >> 3)+1.
-  *any = *a;
-  a[1] = *k >> 3;
+   a[0] = 4096;  // i.e., (Word16_MAX >> 3)+1.
+   any[0] =  a[0];
+  a[1] =  k[0] >> 3;
 
   for (m = 1; m < use_order; m++) {
-    kptr++;
+    base::PostIncrementSpan(kptr);
     aptr = a;
-    aptr++;
-    aptr2 = &a[m];
+    base::PostIncrementSpan(aptr);
+    aptr2 = (&a).data()[m];
     anyptr = any;
-    anyptr++;
+    base::PostIncrementSpan(anyptr);
 
-    any[m + 1] = *kptr >> 3;
+    any[m + 1] =  kptr[0] >> 3;
     for (i = 0; i < m; i++) {
-      *anyptr = *aptr + (int16_t)((*aptr2 * *kptr) >> 15);
-      anyptr++;
-      aptr++;
+       anyptr[0] =  aptr[0] + (int16_t)((*aptr2 *  kptr[0]) >> 15);
+      base::PostIncrementSpan(anyptr);
+      base::PostIncrementSpan(aptr);
       aptr2--;
     }
 
     aptr = a;
     anyptr = any;
     for (i = 0; i < (m + 2); i++) {
-      *aptr = *anyptr;
-      aptr++;
-      anyptr++;
+       aptr[0] =  anyptr[0];
+      base::PostIncrementSpan(aptr);
+      base::PostIncrementSpan(anyptr);
     }
   }
 }

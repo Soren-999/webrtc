@@ -140,7 +140,7 @@ class PrioritizedPacketQueue {
     std::array<std::deque<QueuedPacket>, kNumPriorityLevels> DequeueAll();
 
    private:
-    std::deque<QueuedPacket> packets_[kNumPriorityLevels];
+    std::array<std::deque<QueuedPacket>, kNumPriorityLevels> packets_;
     Timestamp last_enqueue_time_;
     int num_keyframe_packets_;
   };
@@ -183,7 +183,7 @@ class PrioritizedPacketQueue {
 
   // For each priority level, a queue of StreamQueues which have at least one
   // packet pending for that prio level.
-  std::deque<StreamQueue*> streams_by_prio_[kNumPriorityLevels];
+  std::array<std::deque<StreamQueue*>, kNumPriorityLevels> streams_by_prio_;
 
   // The first index into `stream_by_prio_` that is non-empty.
   int top_active_prio_level_;

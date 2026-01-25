@@ -18,6 +18,7 @@
 
 #include "api/array_view.h"
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "p2p/test/nat_socket_factory.h"
 #include "p2p/test/nat_types.h"
 #include "rtc_base/async_packet_socket.h"
@@ -102,7 +103,7 @@ class NATProxyServerSocket : public AsyncProxyServerSocket {
   }
 
  protected:
-  void ProcessInput(char* data, size_t* len) override {
+  void ProcessInput(base::span<char> data, size_t* len) override {
     if (*len < 2) {
       return;
     }
@@ -116,11 +117,10 @@ class NATProxyServerSocket : public AsyncProxyServerSocket {
 
     SocketAddress dest_addr;
     size_t address_length = UnpackAddressFromNAT(
-        MakeArrayView(reinterpret_cast<const uint8_t*>(data), *len),
-        &dest_addr);
+        MakeArrayView(base::as_byte_span(data.data()), *len), &dest_addr);
     *len -= address_length;
     if (*len > 0) {
-      memmove(data, data + address_length, *len);
+      memmove(data.data(), data.subspan(address_length).data(), *len);
     }
 
     bool remainder = (*len > 0);

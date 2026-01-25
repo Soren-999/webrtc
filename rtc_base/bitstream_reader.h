@@ -19,6 +19,7 @@
 #include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
@@ -117,7 +118,7 @@ class BitstreamReader {
   void set_last_read_is_verified(bool value) const;
 
   // Next byte with at least one unread bit.
-  const uint8_t* bytes_;
+  base::span<const uint8_t> bytes_;
 
   // Number of bits remained to read.
   int remaining_bits_;
@@ -127,11 +128,10 @@ class BitstreamReader {
 };
 
 inline BitstreamReader::BitstreamReader(ArrayView<const uint8_t> bytes)
-    : bytes_(bytes.data()),
-      remaining_bits_(checked_cast<int>(bytes.size() * 8)) {}
+    : bytes_(bytes), remaining_bits_(checked_cast<int>(bytes.size() * 8)) {}
 
 inline BitstreamReader::BitstreamReader(absl::string_view bytes)
-    : bytes_(reinterpret_cast<const uint8_t*>(bytes.data())),
+    : bytes_(base::as_byte_span(bytes)),
       remaining_bits_(checked_cast<int>(bytes.size() * 8)) {}
 
 inline BitstreamReader::~BitstreamReader() {

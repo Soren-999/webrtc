@@ -10,6 +10,7 @@
 
 #include "modules/audio_device/linux/audio_device_pulse_linux.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -17,6 +18,8 @@
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
 #include "api/units/time_delta.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "modules/audio_device/linux/latebindingsymboltable_linux.h"
@@ -68,15 +71,15 @@ AudioDeviceLinuxPulse::AudioDeviceLinuxPulse()
       _deviceIndex(-1),
       _numPlayDevices(0),
       _numRecDevices(0),
-      _playDeviceName(nullptr),
-      _recDeviceName(nullptr),
-      _playDisplayDeviceName(nullptr),
-      _recDisplayDeviceName(nullptr),
-      _playBuffer(nullptr),
+      _playDeviceName({}),
+      _recDeviceName({}),
+      _playDisplayDeviceName({}),
+      _recDisplayDeviceName({}),
+      _playBuffer({}),
       _playbackBufferSize(0),
       _playbackBufferUnused(0),
       _tempBufferSpace(0),
-      _recBuffer(nullptr),
+      _recBuffer({}),
       _recordBufferSize(0),
       _recordBufferUsed(0),
       _tempSampleData(nullptr),
@@ -97,7 +100,8 @@ AudioDeviceLinuxPulse::AudioDeviceLinuxPulse()
   memset(_paServerVersion, 0, sizeof(_paServerVersion));
   memset(&_playBufferAttr, 0, sizeof(_playBufferAttr));
   memset(&_recBufferAttr, 0, sizeof(_recBufferAttr));
-  memset(_oldKeyState, 0, sizeof(_oldKeyState));
+  memset(_oldKeyState.data(), 0,
+         base::SpanificationSizeofForStdArray(_oldKeyState));
 }
 
 AudioDeviceLinuxPulse::~AudioDeviceLinuxPulse() {
@@ -105,21 +109,21 @@ AudioDeviceLinuxPulse::~AudioDeviceLinuxPulse() {
   RTC_DCHECK(thread_checker_.IsCurrent());
   Terminate();
 
-  if (_recBuffer) {
+  if (!_recBuffer.empty()) {
     delete[] _recBuffer;
-    _recBuffer = nullptr;
+    _recBuffer = {};
   }
-  if (_playBuffer) {
+  if (!_playBuffer.empty()) {
     delete[] _playBuffer;
-    _playBuffer = nullptr;
+    _playBuffer = {};
   }
-  if (_playDeviceName) {
+  if (!_playDeviceName.empty()) {
     delete[] _playDeviceName;
-    _playDeviceName = nullptr;
+    _playDeviceName = {};
   }
-  if (_recDeviceName) {
+  if (!_recDeviceName.empty()) {
     delete[] _recDeviceName;
-    _recDeviceName = nullptr;
+    _recDeviceName = {};
   }
 }
 
@@ -251,7 +255,7 @@ int32_t AudioDeviceLinuxPulse::InitSpeaker() {
   // check if default device
   if (_outputDeviceIndex == 0) {
     uint16_t deviceIndex = 0;
-    GetDefaultDeviceInfo(false, nullptr, deviceIndex);
+    GetDefaultDeviceInfo(false, {}, deviceIndex);
     _paDeviceIndex = deviceIndex;
   } else {
     // get the PA device index from
@@ -288,7 +292,7 @@ int32_t AudioDeviceLinuxPulse::InitMicrophone() {
   // Check if default device
   if (_inputDeviceIndex == 0) {
     uint16_t deviceIndex = 0;
-    GetDefaultDeviceInfo(true, nullptr, deviceIndex);
+    GetDefaultDeviceInfo(true, {}, deviceIndex);
     _paDeviceIndex = deviceIndex;
   } else {
     // Get the PA device index from
@@ -699,7 +703,7 @@ int32_t AudioDeviceLinuxPulse::SetPlayoutDevice(
 
 int32_t AudioDeviceLinuxPulse::PlayoutDeviceName(
     uint16_t index,
-    char name[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize> name,
     char guid[kAdmMaxGuidSize]) {
   RTC_DCHECK(thread_checker_.IsCurrent());
   const uint16_t nDevices = PlayoutDevices();
@@ -708,7 +712,7 @@ int32_t AudioDeviceLinuxPulse::PlayoutDeviceName(
     return -1;
   }
 
-  memset(name, 0, kAdmMaxDeviceNameSize);
+  memset(name.data(), 0, kAdmMaxDeviceNameSize);
 
   if (guid != nullptr) {
     memset(guid, 0, kAdmMaxGuidSize);
@@ -729,7 +733,7 @@ int32_t AudioDeviceLinuxPulse::PlayoutDeviceName(
   PlayoutDevices();
 
   // clear device name and index
-  _playDisplayDeviceName = nullptr;
+  _playDisplayDeviceName = {};
   _deviceIndex = -1;
 
   return 0;
@@ -737,7 +741,7 @@ int32_t AudioDeviceLinuxPulse::PlayoutDeviceName(
 
 int32_t AudioDeviceLinuxPulse::RecordingDeviceName(
     uint16_t index,
-    char name[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize> name,
     char guid[kAdmMaxGuidSize]) {
   RTC_DCHECK(thread_checker_.IsCurrent());
   const uint16_t nDevices(RecordingDevices());
@@ -746,7 +750,7 @@ int32_t AudioDeviceLinuxPulse::RecordingDeviceName(
     return -1;
   }
 
-  memset(name, 0, kAdmMaxDeviceNameSize);
+  memset(name.data(), 0, kAdmMaxDeviceNameSize);
 
   if (guid != nullptr) {
     memset(guid, 0, kAdmMaxGuidSize);
@@ -767,7 +771,7 @@ int32_t AudioDeviceLinuxPulse::RecordingDeviceName(
   RecordingDevices();
 
   // Clear device name and index
-  _recDisplayDeviceName = nullptr;
+  _recDisplayDeviceName = {};
   _deviceIndex = -1;
 
   return 0;
@@ -1142,9 +1146,9 @@ int32_t AudioDeviceLinuxPulse::StopRecording() {
   // Provide the recStream to the mixer
   _mixerManager.SetRecStream(_recStream);
 
-  if (_recBuffer) {
+  if (!_recBuffer.empty()) {
     delete[] _recBuffer;
-    _recBuffer = nullptr;
+    _recBuffer = {};
   }
 
   return 0;
@@ -1258,9 +1262,9 @@ int32_t AudioDeviceLinuxPulse::StopPlayout() {
   // Provide the playStream to the mixer
   _mixerManager.SetPlayStream(_playStream);
 
-  if (_playBuffer) {
+  if (!_playBuffer.empty()) {
     delete[] _playBuffer;
-    _playBuffer = nullptr;
+    _playBuffer = {};
   }
 
   return 0;
@@ -1353,14 +1357,15 @@ void AudioDeviceLinuxPulse::PaSinkInfoCallbackHandler(const pa_sink_info* i,
     // Convert the device index to the one of the sink
     _paDeviceIndex = i->index;
 
-    if (_playDeviceName) {
+    if (!_playDeviceName.empty()) {
       // Copy the sink name
-      strncpy(_playDeviceName, i->name, kAdmMaxDeviceNameSize);
+      strncpy(_playDeviceName.data(), i->name, kAdmMaxDeviceNameSize);
       _playDeviceName[kAdmMaxDeviceNameSize - 1] = '\0';
     }
-    if (_playDisplayDeviceName) {
+    if (!_playDisplayDeviceName.empty()) {
       // Copy the sink display name
-      strncpy(_playDisplayDeviceName, i->description, kAdmMaxDeviceNameSize);
+      strncpy(_playDisplayDeviceName.data(), i->description,
+              kAdmMaxDeviceNameSize);
       _playDisplayDeviceName[kAdmMaxDeviceNameSize - 1] = '\0';
     }
   }
@@ -1382,14 +1387,15 @@ void AudioDeviceLinuxPulse::PaSourceInfoCallbackHandler(const pa_source_info* i,
       // Convert the device index to the one of the source
       _paDeviceIndex = i->index;
 
-      if (_recDeviceName) {
+      if (!_recDeviceName.empty()) {
         // copy the source name
-        strncpy(_recDeviceName, i->name, kAdmMaxDeviceNameSize);
+        strncpy(_recDeviceName.data(), i->name, kAdmMaxDeviceNameSize);
         _recDeviceName[kAdmMaxDeviceNameSize - 1] = '\0';
       }
-      if (_recDisplayDeviceName) {
+      if (!_recDisplayDeviceName.empty()) {
         // Copy the source display name
-        strncpy(_recDisplayDeviceName, i->description, kAdmMaxDeviceNameSize);
+        strncpy(_recDisplayDeviceName.data(), i->description,
+                kAdmMaxDeviceNameSize);
         _recDisplayDeviceName[kAdmMaxDeviceNameSize - 1] = '\0';
       }
     }
@@ -1407,16 +1413,16 @@ void AudioDeviceLinuxPulse::PaServerInfoCallbackHandler(
   strncpy(_paServerVersion, i->server_version, 31);
   _paServerVersion[31] = '\0';
 
-  if (_recDisplayDeviceName) {
+  if (!_recDisplayDeviceName.empty()) {
     // Copy the source name
-    strncpy(_recDisplayDeviceName, i->default_source_name,
+    strncpy(_recDisplayDeviceName.data(), i->default_source_name,
             kAdmMaxDeviceNameSize);
     _recDisplayDeviceName[kAdmMaxDeviceNameSize - 1] = '\0';
   }
 
-  if (_playDisplayDeviceName) {
+  if (!_playDisplayDeviceName.empty()) {
     // Copy the sink name
-    strncpy(_playDisplayDeviceName, i->default_sink_name,
+    strncpy(_playDisplayDeviceName.data(), i->default_sink_name,
             kAdmMaxDeviceNameSize);
     _playDisplayDeviceName[kAdmMaxDeviceNameSize - 1] = '\0';
   }
@@ -1482,17 +1488,17 @@ int32_t AudioDeviceLinuxPulse::InitSamplingFrequency() {
 }
 
 int32_t AudioDeviceLinuxPulse::GetDefaultDeviceInfo(bool recDevice,
-                                                    char* name,
+                                                    base::span<char> name,
                                                     uint16_t& index) {
   char tmpName[kAdmMaxDeviceNameSize] = {0};
   // subtract length of "default: "
   uint16_t nameLen = kAdmMaxDeviceNameSize - 9;
   char* pName = nullptr;
 
-  if (name) {
+  if (!name.empty()) {
     // Add "default: "
-    strcpy(name, "default: ");
-    pName = &name[9];
+    strcpy(name.data(), "default: ");
+    pName = (&name).data()[9];
   }
 
   // Tell the callback that we want
@@ -1535,14 +1541,14 @@ int32_t AudioDeviceLinuxPulse::GetDefaultDeviceInfo(bool recDevice,
   // Set the index
   index = _paDeviceIndex;
 
-  if (name) {
+  if (!name.empty()) {
     // Copy to name string
-    strncpy(pName, tmpName, nameLen);
+    strncpy(pName, tmpName.data(), nameLen);
   }
 
   // Clear members
-  _playDisplayDeviceName = nullptr;
-  _recDisplayDeviceName = nullptr;
+  _playDisplayDeviceName = {};
+  _recDisplayDeviceName = {};
   _paDeviceIndex = -1;
   _deviceIndex = -1;
   _numPlayDevices = 0;
@@ -1925,7 +1931,7 @@ int32_t AudioDeviceLinuxPulse::ReadRecordedData(const void* bufferData,
     }
 
     // Provide data to VoiceEngine.
-    if (ProcessRecordedData(_recBuffer, numRecSamples, recDelay) == -1) {
+    if (ProcessRecordedData(_recBuffer.data(), numRecSamples, recDelay) == -1) {
       // We have stopped recording.
       return -1;
     }
@@ -1951,7 +1957,7 @@ int32_t AudioDeviceLinuxPulse::ReadRecordedData(const void* bufferData,
 
   // Now save any leftovers for later.
   if (size > 0) {
-    memcpy(_recBuffer, bufferData, size);
+    memcpy(_recBuffer.data(), bufferData, size);
     _recordBufferUsed = size;
   }
 
@@ -2004,7 +2010,7 @@ bool AudioDeviceLinuxPulse::PlayThreadProcess() {
     RTC_LOG(LS_VERBOSE) << "_startPlay true, performing initial actions";
 
     _startPlay = false;
-    _playDeviceName = nullptr;
+    _playDeviceName = {};
 
     // Set if not default device
     if (_outputDeviceIndex > 0) {
@@ -2069,9 +2075,9 @@ bool AudioDeviceLinuxPulse::PlayThreadProcess() {
     PaUnLock();
 
     // Clear device name
-    if (_playDeviceName) {
+    if (!_playDeviceName.empty()) {
       delete[] _playDeviceName;
-      _playDeviceName = nullptr;
+      _playDeviceName = {};
     }
 
     _playing = true;
@@ -2175,7 +2181,7 @@ bool AudioDeviceLinuxPulse::RecThreadProcess() {
   if (_startRec) {
     RTC_LOG(LS_VERBOSE) << "_startRec true, performing initial actions";
 
-    _recDeviceName = nullptr;
+    _recDeviceName = {};
 
     // Set if not default device
     if (_inputDeviceIndex > 0) {
@@ -2212,9 +2218,9 @@ bool AudioDeviceLinuxPulse::RecThreadProcess() {
     PaUnLock();
 
     // Clear device name
-    if (_recDeviceName) {
+    if (!_recDeviceName.empty()) {
       delete[] _recDeviceName;
-      _recDeviceName = nullptr;
+      _recDeviceName = {};
     }
 
     _startRec = false;
@@ -2277,7 +2283,7 @@ bool AudioDeviceLinuxPulse::RecThreadProcess() {
 
 bool AudioDeviceLinuxPulse::KeyPressed() const {
 #if defined(WEBRTC_USE_X11)
-  char szKey[32];
+  std::array<char, 32> szKey;
   unsigned int i = 0;
   char state = 0;
 
@@ -2285,14 +2291,15 @@ bool AudioDeviceLinuxPulse::KeyPressed() const {
     return false;
 
   // Check key map status
-  XQueryKeymap(_XDisplay, szKey);
+  XQueryKeymap(_XDisplay, szKey.data());
 
   // A bit change in keymap means a key is pressed
-  for (i = 0; i < sizeof(szKey); i++)
+  for (i = 0; i < base::SpanificationSizeofForStdArray(szKey); i++)
     state |= (szKey[i] ^ _oldKeyState[i]) & szKey[i];
 
   // Save old state
-  memcpy((char*)_oldKeyState, (char*)szKey, sizeof(_oldKeyState));
+  memcpy((char*)_oldKeyState.data(), (char*)szKey.data(),
+         base::SpanificationSizeofForStdArray(_oldKeyState));
   return (state != 0);
 #else
   return false;

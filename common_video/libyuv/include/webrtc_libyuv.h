@@ -23,6 +23,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -66,8 +67,10 @@ size_t CalcBufferSize(VideoType type, int width, int height);
 // Return value: length of buffer if OK, < 0 otherwise.
 int ExtractBuffer(const scoped_refptr<I420BufferInterface>& input_frame,
                   size_t size,
-                  uint8_t* buffer);
-int ExtractBuffer(const VideoFrame& input_frame, size_t size, uint8_t* buffer);
+                  base::span<uint8_t> buffer);
+int ExtractBuffer(const VideoFrame& input_frame,
+                  size_t size,
+                  base::span<uint8_t> buffer);
 // Convert From I420
 // Input:
 //   - src_frame        : Reference to a source frame.
@@ -118,7 +121,7 @@ double I420SSIM(const I420BufferInterface& ref_buffer,
 // then `tmp_buffer` is not used. In other cases, the minimum size of
 // `tmp_buffer` should be:
 //   (src_width/2) * (src_height/2) * 2 + (dst_width/2) * (dst_height/2) * 2
-void NV12Scale(uint8_t* tmp_buffer,
+void NV12Scale(base::span<uint8_t> tmp_buffer,
                const uint8_t* src_y,
                int src_stride_y,
                const uint8_t* src_uv,

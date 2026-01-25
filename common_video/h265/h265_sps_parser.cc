@@ -11,6 +11,7 @@
 #include "common_video/h265/h265_sps_parser.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -113,7 +114,8 @@ std::optional<H265SpsParser::SpsState> H265SpsParser::ParseSps(
 }
 
 bool H265SpsParser::ParseScalingListData(BitstreamReader& reader) {
-  int32_t scaling_list_dc_coef_minus8[kMaxNumSizeIds][kMaxNumMatrixIds] = {};
+  std::array<std::array<int32_t, kMaxNumMatrixIds>, kMaxNumSizeIds>
+      scaling_list_dc_coef_minus8 = {};
   for (int size_id = 0; size_id < kMaxNumSizeIds; size_id++) {
     for (int matrix_id = 0; matrix_id < kMaxNumMatrixIds;
          matrix_id += (size_id == 3) ? 3 : 1) {
@@ -184,10 +186,10 @@ H265SpsParser::ParseShortTermRefPicSet(
         short_term_ref_pic_set[ref_rps_idx].num_delta_pocs;
     IN_RANGE_OR_RETURN_NULL(num_delta_pocs, 0, kMaxShortTermRefPicSets);
     const ShortTermRefPicSet& ref_set = short_term_ref_pic_set[ref_rps_idx];
-    bool used_by_curr_pic_flag[kMaxShortTermRefPicSets] = {};
-    bool use_delta_flag[kMaxShortTermRefPicSets] = {};
+    std::array<bool, kMaxShortTermRefPicSets> used_by_curr_pic_flag = {};
+    std::array<bool, kMaxShortTermRefPicSets> use_delta_flag = {};
     // 7.4.8 - use_delta_flag defaults to 1 if not present.
-    std::fill_n(use_delta_flag, kMaxShortTermRefPicSets, true);
+    std::fill_n(use_delta_flag.data(), kMaxShortTermRefPicSets, true);
 
     for (uint32_t j = 0; j <= num_delta_pocs; j++) {
       // used_by_curr_pic_flag: u(1)
@@ -344,8 +346,8 @@ H265SpsParser::ParseProfileTierLevel(bool profile_present,
     reader.ConsumeBits(1);
   }
   pf_tier_level.general_level_idc = reader.ReadBits(8);
-  bool sub_layer_profile_present_flag[8] = {};
-  bool sub_layer_level_present_flag[8] = {};
+  std::array<bool, 8> sub_layer_profile_present_flag = {};
+  std::array<bool, 8> sub_layer_level_present_flag = {};
   for (int i = 0; i < max_num_sub_layers_minus1; ++i) {
     sub_layer_profile_present_flag[i] = reader.ReadBits(1);
     sub_layer_level_present_flag[i] = reader.ReadBits(1);
@@ -503,7 +505,7 @@ std::optional<H265SpsParser::SpsState> H265SpsParser::ParseSpsInternal(
   uint32_t sps_sub_layer_ordering_info_present_flag = 0;
   // sps_sub_layer_ordering_info_present_flag: u(1)
   sps_sub_layer_ordering_info_present_flag = reader.Read<bool>();
-  uint32_t sps_max_num_reorder_pics[kMaxSubLayers] = {};
+  std::array<uint32_t, kMaxSubLayers> sps_max_num_reorder_pics = {};
   for (uint32_t i = (sps_sub_layer_ordering_info_present_flag != 0)
                         ? 0
                         : sps_max_sub_layers_minus1;

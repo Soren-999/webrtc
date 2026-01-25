@@ -14,10 +14,13 @@
  *
  */
 
+#include <array>
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
 // Hanning table with 256 entries
-static const int16_t kHanningTable[] = {
+static const auto kHanningTable = std::to_array<int16_t>({
     1,     2,     6,     10,    15,    22,    30,    39,    50,    62,    75,
     89,    104,   121,   138,   157,   178,   199,   222,   246,   271,   297,
     324,   353,   383,   413,   446,   479,   513,   549,   586,   624,   663,
@@ -41,11 +44,11 @@ static const int16_t kHanningTable[] = {
     15640, 15681, 15721, 15760, 15798, 15835, 15871, 15905, 15938, 15971, 16001,
     16031, 16060, 16087, 16113, 16138, 16162, 16185, 16206, 16227, 16246, 16263,
     16280, 16295, 16309, 16322, 16334, 16345, 16354, 16362, 16369, 16374, 16378,
-    16382, 16383, 16384};
+    16382, 16383, 16384,});
 
-void WebRtcSpl_GetHanningWindow(int16_t* v, size_t size) {
+void WebRtcSpl_GetHanningWindow(base::span<int16_t>v, size_t size) {
   size_t jj;
-  int16_t* vptr1;
+  base::span<int16_t>vptr1;
 
   int32_t index;
   int32_t factor = ((int32_t)0x40000000);
@@ -59,6 +62,6 @@ void WebRtcSpl_GetHanningWindow(int16_t* v, size_t size) {
 
   for (jj = 0; jj < size; jj++) {
     index += factor;
-    (*vptr1++) = kHanningTable[index >> 22];
+    ((base::PostIncrementSpan(vptr1))[0]) = kHanningTable[index >> 22];
   }
 }

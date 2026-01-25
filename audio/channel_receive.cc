@@ -52,6 +52,7 @@
 #include "audio/channel_receive_frame_transformer_delegate.h"
 #include "audio/nack_tracker.h"
 #include "audio/utility/audio_frame_operations.h"
+#include "base/containers/span.h"
 #include "call/syncable.h"
 #include "logging/rtc_event_log/events/rtc_event_audio_playout.h"
 #include "logging/rtc_event_log/events/rtc_event_neteq_set_minimum_delay.h"
@@ -214,7 +215,7 @@ class ChannelReceive : public ChannelReceiveInterface,
       const RtcpPacketTypeCounter& packet_counter) override;
 
  private:
-  void ReceivePacket(const uint8_t* packet,
+  void ReceivePacket(base::span<const uint8_t> packet,
                      size_t packet_length,
                      const RTPHeader& header,
                      Timestamp receive_time) RTC_RUN_ON(worker_thread_checker_);
@@ -380,7 +381,7 @@ void ChannelReceive::OnReceivedPayloadData(ArrayView<const uint8_t> payload,
     std::vector<uint16_t> nack_list =
         nack_tracker_->GetNackList(round_trip_time.ms());
     if (!nack_list.empty()) {
-      rtp_rtcp_->SendNACK(nack_list.data(), nack_list.size());
+      rtp_rtcp_->SendNACK(nack_list, nack_list.size());
     }
   }
 }
@@ -446,7 +447,7 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
     MutexLock lock(&audio_sink_mutex_);
     if (audio_sink_) {
       AudioSinkInterface::Data data(
-          audio_frame->data(), audio_frame->samples_per_channel_,
+          audio_frame->data().data(), audio_frame->samples_per_channel_,
           audio_frame->sample_rate_hz_, audio_frame->num_channels_,
           audio_frame->timestamp_);
       audio_sink_->OnData(data);
@@ -712,15 +713,14 @@ void ChannelReceive::OnRtpPacket(const RtpPacketReceived& packet) {
           saturated_cast<uint32_t>(packet_copy.payload_type_frequency()),
           header.extension.absolute_capture_time);
 
-  ReceivePacket(packet_copy.data(), packet_copy.size(), header,
-                packet.arrival_time());
+  ReceivePacket(packet_copy, packet_copy.size(), header, packet.arrival_time());
 }
 
-void ChannelReceive::ReceivePacket(const uint8_t* packet,
+void ChannelReceive::ReceivePacket(base::span<const uint8_t> packet,
                                    size_t packet_length,
                                    const RTPHeader& header,
                                    Timestamp receive_time) {
-  const uint8_t* payload = packet + header.headerLength;
+  const uint8_t* payload = packet.subspan(header.headerLength).data();
   RTC_DCHECK_GE(packet_length, header.headerLength);
   size_t payload_length = packet_length - header.headerLength;
 
@@ -734,8 +734,10 @@ void ChannelReceive::ReceivePacket(const uint8_t* packet,
         MediaType::AUDIO, payload_length);
     decrypted_audio_payload.SetSize(max_plaintext_size);
 
-    const std::vector<uint32_t> csrcs(header.arrOfCSRCs,
-                                      header.arrOfCSRCs + header.numCSRCs);
+    const std::vector<uint32_t> csrcs(header.arrOfCSRCs.data(),
+                                      base::span<uint32_t>(header.arrOfCSRCs)
+                                          .subspan(header.numCSRCs)
+                                          .data());
     const FrameDecryptorInterface::Result decrypt_result =
         frame_decryptor_->Decrypt(
             MediaType::AUDIO, csrcs,
@@ -750,7 +752,7 @@ void ChannelReceive::ReceivePacket(const uint8_t* packet,
       decrypted_audio_payload.SetSize(0);
     }
 
-    payload = decrypted_audio_payload.data();
+    payload = decrypted_audio_payload.data().data();
     payload_data_length = decrypted_audio_payload.size();
   } else if (crypto_options_.sframe.require_frame_encryption) {
     RTC_DLOG(LS_ERROR)

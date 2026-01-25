@@ -18,6 +18,8 @@
 #include <type_traits>
 #include <utility>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 namespace bounded_inline_vector_impl {
 
@@ -39,10 +41,10 @@ using AllConvertible = AllTrue<std::is_convertible<Froms, To>::value...>;
 template <typename T>
 void InitializeElements(T* data) {}
 template <typename T, typename U, typename... Us>
-void InitializeElements(T* data, U&& element, Us&&... elements) {
+void InitializeElements(base::span<T> data, U&& element, Us&&... elements) {
   // Placement new, because we construct a new object in uninitialized memory.
   ::new (data) T(std::forward<U>(element));
-  InitializeElements(data + 1, std::forward<Us>(elements)...);
+  InitializeElements(data.subspan(1u), std::forward<Us>(elements)...);
 }
 
 // Default initializes uninitialized array elements.
@@ -77,7 +79,7 @@ void MoveElements(T* src_data, int src_size, T* dst_data, int* dst_size) {
 
 // Destroys elements, leaving them uninitialized.
 template <typename T>
-void DestroyElements(T* data, int size) {
+void DestroyElements(base::span<T> data, int size) {
   if /*constexpr*/ (!std::is_trivially_destructible<T>::value) {
     for (int i = 0; i < size; ++i) {
       data[i].~T();

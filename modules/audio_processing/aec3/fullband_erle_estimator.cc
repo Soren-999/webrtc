@@ -67,7 +67,7 @@ void FullBandErleEstimator::Update(
   for (size_t ch = 0; ch < Y2.size(); ++ch) {
     if (converged_filters[ch]) {
       // Computes the fullband ERLE.
-      const float X2_sum = std::accumulate(X2.begin(), X2.end(), 0.0f);
+      const float X2_sum = std::accumulate(X2.begin().data(), X2.end(), 0.0f);
       if (X2_sum > kX2BandEnergyThreshold * X2.size()) {
         const float Y2_sum =
             std::accumulate(Y2[ch].begin(), Y2[ch].end(), 0.0f);

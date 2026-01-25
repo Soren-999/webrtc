@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -48,31 +49,34 @@ ReportBlock::ReportBlock()
       last_sr_(0),
       delay_since_last_sr_(0) {}
 
-bool ReportBlock::Parse(const uint8_t* buffer, size_t length) {
+bool ReportBlock::Parse(base::span<const uint8_t> buffer, size_t length) {
   RTC_DCHECK(buffer != nullptr);
   if (length < ReportBlock::kLength) {
     RTC_LOG(LS_ERROR) << "Report Block should be 24 bytes long";
     return false;
   }
 
-  source_ssrc_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[0]);
+  source_ssrc_ = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[0]);
   fraction_lost_ = buffer[4];
-  cumulative_lost_ = ByteReader<int32_t, 3>::ReadBigEndian(&buffer[5]);
-  extended_high_seq_num_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[8]);
-  jitter_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[12]);
-  last_sr_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[16]);
-  delay_since_last_sr_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[20]);
+  cumulative_lost_ = ByteReader<int32_t, 3>::ReadBigEndian((&buffer).data()[5]);
+  extended_high_seq_num_ =
+      ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[8]);
+  jitter_ = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[12]);
+  last_sr_ = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[16]);
+  delay_since_last_sr_ =
+      ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[20]);
 
   return true;
 }
 
-void ReportBlock::Create(uint8_t* buffer) const {
+void ReportBlock::Create(base::span<uint8_t> buffer) const {
   // Runtime check should be done while setting cumulative_lost.
   RTC_DCHECK_LT(cumulative_lost(), (1 << 23));  // Have only 3 bytes for it.
 
   ByteWriter<uint32_t>::WriteBigEndian(&buffer[0], source_ssrc());
-  ByteWriter<uint8_t>::WriteBigEndian(&buffer[4], fraction_lost());
-  ByteWriter<int32_t, 3>::WriteBigEndian(&buffer[5], cumulative_lost());
+  ByteWriter<uint8_t>::WriteBigEndian((&buffer).data()[4], fraction_lost());
+  ByteWriter<int32_t, 3>::WriteBigEndian((&buffer).data()[5],
+                                         cumulative_lost());
   ByteWriter<uint32_t>::WriteBigEndian(&buffer[8], extended_high_seq_num());
   ByteWriter<uint32_t>::WriteBigEndian(&buffer[12], jitter());
   ByteWriter<uint32_t>::WriteBigEndian(&buffer[16], last_sr());

@@ -29,6 +29,7 @@
 #include "api/video/video_frame_type.h"
 #include "api/video/video_rotation.h"
 #include "api/video/video_timing.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/system/rtc_export.h"
@@ -42,11 +43,11 @@ class EncodedImageBufferInterface : public RefCountInterface {
  public:
   using value_type = uint8_t;
 
-  virtual const uint8_t* data() const = 0;
+  virtual base::span<const uint8_t> data() const = 0;
   virtual size_t size() const = 0;
 
   const uint8_t* begin() const { return data(); }
-  const uint8_t* end() const { return data() + size(); }
+  const uint8_t* end() const { return data().subspan(size()).data(); }
 };
 
 // Basic implementation of EncodedImageBufferInterface.
@@ -58,8 +59,8 @@ class RTC_EXPORT EncodedImageBuffer : public EncodedImageBufferInterface {
                                                   size_t size);
   static scoped_refptr<EncodedImageBuffer> Create(Buffer buffer);
 
-  const uint8_t* data() const override;
-  uint8_t* data();
+  base::span<const uint8_t> data() const override;
+  base::span<uint8_t> data();
   size_t size() const override;
   void Realloc(size_t t);
 
@@ -197,12 +198,12 @@ class RTC_EXPORT EncodedImage {
     return encoded_data_;
   }
 
-  const uint8_t* data() const {
-    return encoded_data_ ? encoded_data_->data() : nullptr;
+  base::span<const uint8_t> data() const {
+    return encoded_data_ ? *encoded_data_ : {};
   }
 
   const uint8_t* begin() const { return data(); }
-  const uint8_t* end() const { return data() + size(); }
+  const uint8_t* end() const { return data().subspan(size()).data(); }
 
   // Returns whether the encoded image can be considered to be of target
   // quality.

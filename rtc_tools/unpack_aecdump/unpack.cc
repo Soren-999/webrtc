@@ -27,6 +27,7 @@
 #include "absl/flags/parse.h"
 #include "api/audio/audio_view.h"
 #include "api/function_view.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/wav_file.h"
 #include "modules/audio_processing/test/protobuf_utils.h"
@@ -129,7 +130,7 @@ class RawFile final {
   FILE* file_handle_;
 };
 
-void WriteIntData(const int16_t* data,
+void WriteIntData(base::span<const int16_t> data,
                   size_t length,
                   WavWriter* wav_file,
                   RawFile* raw_file) {
@@ -137,7 +138,7 @@ void WriteIntData(const int16_t* data,
     wav_file->WriteSamples(data, length);
   }
   if (raw_file) {
-    raw_file->WriteSamples(data, length);
+    raw_file->WriteSamples(data.data(), length);
   }
 }
 
@@ -362,7 +363,7 @@ int do_main(int argc, char* argv[]) {
         // reverse_samples_per_channel" with "msg.data().size() /
         // sizeof(int16_t)" and so on when this fix in audio_processing has made
         // it into stable: https://webrtc-codereview.appspot.com/15299004/
-        WriteIntData(reinterpret_cast<const int16_t*>(msg.data().data()),
+        WriteIntData(reinterpret_cast<const int16_t*>(msg.data()),
                      num_reverse_channels * reverse_samples_per_channel,
                      reverse_wav_file.get(), reverse_raw_file.get());
       } else if (msg.channel_size() > 0) {
@@ -398,7 +399,7 @@ int do_main(int argc, char* argv[]) {
           input_raw_file.reset(
               new RawFile(absl::GetFlag(FLAGS_input_file) + ".pcm"));
         }
-        WriteIntData(reinterpret_cast<const int16_t*>(msg.input_data().data()),
+        WriteIntData(reinterpret_cast<const int16_t*>(msg.input_data()),
                      num_input_channels * input_samples_per_channel,
                      input_wav_file.get(), input_raw_file.get());
       } else if (msg.input_channel_size() > 0) {
@@ -421,7 +422,7 @@ int do_main(int argc, char* argv[]) {
           output_raw_file.reset(
               new RawFile(absl::GetFlag(FLAGS_output_file) + ".pcm"));
         }
-        WriteIntData(reinterpret_cast<const int16_t*>(msg.output_data().data()),
+        WriteIntData(reinterpret_cast<const int16_t*>(msg.output_data()),
                      num_output_channels * output_samples_per_channel,
                      output_wav_file.get(), output_raw_file.get());
       } else if (msg.output_channel_size() > 0) {

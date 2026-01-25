@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/sanitizer.h"
@@ -36,7 +37,8 @@ class OldStyleEncodedFrame final : public AudioDecoder::EncodedAudioFrame {
       : decoder_(decoder), payload_(std::move(payload)) {}
 
   size_t Duration() const override {
-    const int ret = decoder_->PacketDuration(payload_.data(), payload_.size());
+    const int ret =
+        decoder_->PacketDuration(payload_.data().data(), payload_.size());
     return ret < 0 ? 0 : static_cast<size_t>(ret);
   }
 
@@ -44,8 +46,8 @@ class OldStyleEncodedFrame final : public AudioDecoder::EncodedAudioFrame {
       ArrayView<int16_t> decoded) const override {
     auto speech_type = AudioDecoder::kSpeech;
     const int ret = decoder_->Decode(
-        payload_.data(), payload_.size(), decoder_->SampleRateHz(),
-        decoded.size() * sizeof(int16_t), decoded.data(), &speech_type);
+        payload_.data().data(), payload_.size(), decoder_->SampleRateHz(),
+        decoded.size() * sizeof(int16_t), decoded, &speech_type);
     return ret < 0 ? std::nullopt
                    : std::optional<DecodeResult>(
                          {.num_decoded_samples = static_cast<size_t>(ret),
@@ -91,7 +93,7 @@ int AudioDecoder::Decode(const uint8_t* encoded,
                          size_t encoded_len,
                          int sample_rate_hz,
                          size_t max_decoded_bytes,
-                         int16_t* decoded,
+                         base::span<int16_t> decoded,
                          SpeechType* speech_type) {
   TRACE_EVENT0("webrtc", "AudioDecoder::Decode");
   MsanCheckInitialized(MakeArrayView(encoded, encoded_len));
@@ -108,7 +110,7 @@ int AudioDecoder::DecodeRedundant(const uint8_t* encoded,
                                   size_t encoded_len,
                                   int sample_rate_hz,
                                   size_t max_decoded_bytes,
-                                  int16_t* decoded,
+                                  base::span<int16_t> decoded,
                                   SpeechType* speech_type) {
   TRACE_EVENT0("webrtc", "AudioDecoder::DecodeRedundant");
   MsanCheckInitialized(MakeArrayView(encoded, encoded_len));
@@ -124,7 +126,7 @@ int AudioDecoder::DecodeRedundant(const uint8_t* encoded,
 int AudioDecoder::DecodeRedundantInternal(const uint8_t* encoded,
                                           size_t encoded_len,
                                           int sample_rate_hz,
-                                          int16_t* decoded,
+                                          base::span<int16_t> decoded,
                                           SpeechType* speech_type) {
   return DecodeInternal(encoded, encoded_len, sample_rate_hz, decoded,
                         speech_type);

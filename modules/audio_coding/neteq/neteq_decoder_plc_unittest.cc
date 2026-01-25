@@ -23,6 +23,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/make_ref_counted.h"
 #include "api/neteq/neteq.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/pcm16b/audio_encoder_pcm16b.h"
 #include "modules/audio_coding/neteq/tools/audio_checksum.h"
 #include "modules/audio_coding/neteq/tools/encode_neteq_input.h"
@@ -57,14 +58,14 @@ class AudioDecoderPlc : public AudioDecoder {
   int DecodeInternal(const uint8_t* /*encoded*/,
                      size_t encoded_len,
                      int sample_rate_hz,
-                     int16_t* decoded,
+                     base::span<int16_t> decoded,
                      SpeechType* speech_type) override {
     RTC_CHECK_GE(encoded_len / 2, 10 * sample_rate_hz_ / 1000);
     RTC_CHECK_LE(encoded_len / 2, 2 * 10 * sample_rate_hz_ / 1000);
     RTC_CHECK_EQ(sample_rate_hz, sample_rate_hz_);
-    RTC_CHECK(decoded);
+    RTC_CHECK(!decoded.empty());
     RTC_CHECK(speech_type);
-    RTC_CHECK(input_->Read(encoded_len / 2, decoded));
+    RTC_CHECK(input_->Read(encoded_len / 2, decoded.data()));
     *speech_type = kSpeech;
     last_was_plc_ = false;
     return encoded_len / 2;
@@ -83,7 +84,7 @@ class AudioDecoderPlc : public AudioDecoder {
     std::vector<int16_t> decoded(5760);
     SpeechType speech_type;
     int dec_len = DecodeInternal(nullptr, 2 * 10 * sample_rate_hz_ / 1000,
-                                 sample_rate_hz_, decoded.data(), &speech_type);
+                                 sample_rate_hz_, decoded, &speech_type);
     concealment_audio->AppendData(decoded.data(), dec_len);
     concealed_samples_ += checked_cast<size_t>(dec_len);
 

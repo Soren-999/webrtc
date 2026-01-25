@@ -32,6 +32,7 @@
 #include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/audio_multi_vector.h"
 #include "modules/audio_coding/neteq/packet.h"
 #include "modules/audio_coding/neteq/packet_buffer.h"
@@ -272,7 +273,7 @@ class NetEqImpl : public NetEq {
 
   // Sub-method which calls the Accelerate class to perform the accelerate
   // operation.
-  int DoAccelerate(int16_t* decoded_buffer,
+  int DoAccelerate(base::span<int16_t> decoded_buffer,
                    size_t decoded_length,
                    AudioDecoder::SpeechType speech_type,
                    bool play_dtmf,
@@ -280,7 +281,7 @@ class NetEqImpl : public NetEq {
 
   // Sub-method which calls the PreemptiveExpand class to perform the
   // preemptive expand operation.
-  int DoPreemptiveExpand(int16_t* decoded_buffer,
+  int DoPreemptiveExpand(base::span<int16_t> decoded_buffer,
                          size_t decoded_length,
                          AudioDecoder::SpeechType speech_type,
                          bool play_dtmf);
@@ -301,7 +302,7 @@ class NetEqImpl : public NetEq {
   // Overdub DTMF on top of `output`.
   int DtmfOverdub(const DtmfEvent& dtmf_event,
                   size_t num_channels,
-                  int16_t* output) const;
+                  base::span<int16_t> output) const;
 
   // Extracts packets from `packet_buffer_` to produce at least
   // `required_samples` samples. The packets are inserted into `packet_list`.

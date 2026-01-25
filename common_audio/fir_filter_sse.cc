@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/memory/aligned_malloc.h"
 
@@ -22,17 +23,17 @@ namespace webrtc {
 
 FIRFilterSSE2::~FIRFilterSSE2() {}
 
-FIRFilterSSE2::FIRFilterSSE2(const float* coefficients,
+FIRFilterSSE2::FIRFilterSSE2(base::span<const float> coefficients,
                              size_t coefficients_length,
                              size_t max_input_length)
     :  // Closest higher multiple of four.
       coefficients_length_((coefficients_length + 3) & ~0x03),
       state_length_(coefficients_length_ - 1),
       coefficients_(static_cast<float*>(
-          AlignedMalloc(sizeof(float) * coefficients_length_, 16))),
+          AlignedMalloc(sizeof(float) * coefficients_length_, 16).data())),
       state_(static_cast<float*>(
-          AlignedMalloc(sizeof(float) * (max_input_length + state_length_),
-                        16))) {
+          AlignedMalloc(sizeof(float) * (max_input_length + state_length_), 16)
+              .data())) {
   // Add zeros at the end of the coefficients.
   size_t padding = coefficients_length_ - coefficients_length;
   memset(coefficients_.get(), 0, padding * sizeof(coefficients_[0]));
@@ -45,10 +46,12 @@ FIRFilterSSE2::FIRFilterSSE2(const float* coefficients,
          (max_input_length + state_length_) * sizeof(state_[0]));
 }
 
-void FIRFilterSSE2::Filter(const float* in, size_t length, float* out) {
+void FIRFilterSSE2::Filter(base::span<const float> in,
+                           size_t length,
+                           base::span<float> out) {
   RTC_DCHECK_GT(length, 0);
 
-  memcpy(&state_[state_length_], in, length * sizeof(*in));
+  memcpy(&state_[state_length_], in.data(), length * sizeof(in[0]));
 
   // Convolves the input signal `in` with the filter kernel `coefficients_`
   // taking into account the previous state.
@@ -73,7 +76,8 @@ void FIRFilterSSE2::Filter(const float* in, size_t length, float* out) {
       }
     }
     m_sum = _mm_add_ps(_mm_movehl_ps(m_sum, m_sum), m_sum);
-    _mm_store_ss(out + i, _mm_add_ss(m_sum, _mm_shuffle_ps(m_sum, m_sum, 1)));
+    _mm_store_ss(out.subspan(i).data(),
+                 _mm_add_ss(m_sum, _mm_shuffle_ps(m_sum, m_sum, 1)));
   }
 
   // Update current state.

@@ -106,10 +106,10 @@ class DatagramConnectionTest : public ::testing::Test {
     auto fingerprint2 = SSLFingerprint::CreateFromCertificate(*cert2_);
 
     conn1_->SetRemoteDtlsParameters(
-        fingerprint2->algorithm, fingerprint2->digest.data(),
+        fingerprint2->algorithm, fingerprint2->digest.data().data(),
         fingerprint2->digest.size(), DatagramConnection::SSLRole::kClient);
     conn2_->SetRemoteDtlsParameters(
-        fingerprint1->algorithm, fingerprint1->digest.data(),
+        fingerprint1->algorithm, fingerprint1->digest.data().data(),
         fingerprint1->digest.size(), DatagramConnection::SSLRole::kServer);
 
     ice1_->SetDestination(ice2_);
@@ -193,8 +193,9 @@ TEST_F(DatagramConnectionTest, ObserverCalledOnReceivedRtpPacket) {
           [&](ArrayView<const uint8_t> data,
               const DatagramConnection::Observer::PacketMetadata& metadata) {
             EXPECT_EQ(data.size(), packet_data.size());
-            EXPECT_EQ(
-                memcmp(data.data(), packet_data.data(), packet_data.size()), 0);
+            EXPECT_EQ(memcmp(data.data(), packet_data.data().data(),
+                             packet_data.size()),
+                      0);
             EXPECT_EQ(metadata.receive_time, packet.arrival_time());
             callback_called = true;
             loop_.Quit();
@@ -259,8 +260,9 @@ TEST_F(DatagramConnectionTest, RtpPacketsAreReceived) {
           [&](ArrayView<const uint8_t> received_data,
               const DatagramConnection::Observer::PacketMetadata& metadata) {
             EXPECT_EQ(received_data.size(), data.size());
-            EXPECT_EQ(memcmp(received_data.data(), data.data(), data.size()),
-                      0);
+            EXPECT_EQ(
+                memcmp(received_data.data(), data.data().data(), data.size()),
+                0);
             EXPECT_NE(metadata.receive_time, Timestamp::Zero());
             callbacks.packet_received = true;
             check_done();
@@ -321,7 +323,7 @@ TEST_F(DatagramConnectionTest, SendMultipleRtpPackets) {
       .WillRepeatedly(
           [&](ArrayView<const uint8_t> received_data,
               const DatagramConnection::Observer::PacketMetadata& metadata) {
-            received_packets.emplace_back(received_data.begin(),
+            received_packets.emplace_back(received_data.begin().data(),
                                           received_data.end());
             check_done();
           });

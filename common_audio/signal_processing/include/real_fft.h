@@ -13,6 +13,8 @@
 
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 // For ComplexFFT(), the maximum fft order is 10;
 // WebRTC APM uses orders of only 7 and 8.
 enum { kMaxFFTOrder = 10 };
@@ -58,7 +60,7 @@ void WebRtcSpl_FreeRealFFT(struct RealFFT* self);
 //   0  - FFT calculation is successful.
 //   -1 - Error with bad arguments (null pointers).
 int WebRtcSpl_RealForwardFFT(struct RealFFT* self,
-                             const int16_t* real_data_in,
+                             base::span<const int16_t> real_data_in,
                              int16_t* complex_data_out);
 
 // Compute the inverse FFT for a conjugate-symmetric input sequence of length of
@@ -86,8 +88,8 @@ int WebRtcSpl_RealForwardFFT(struct RealFFT* self,
 //                            correct physical values.
 //   -1 - Error with bad arguments (null pointers).
 int WebRtcSpl_RealInverseFFT(struct RealFFT* self,
-                             const int16_t* complex_data_in,
-                             int16_t* real_data_out);
+                             base::span<const int16_t> complex_data_in,
+                             base::span<int16_t> real_data_out);
 
 #ifdef __cplusplus
 }

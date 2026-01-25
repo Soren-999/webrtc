@@ -10,11 +10,13 @@
 
 #include "common_audio/include/audio_util.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
 
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -23,13 +25,17 @@ namespace {
 
 using ::testing::ElementsAreArray;
 
-void ExpectArraysEq(const int16_t* ref, const int16_t* test, size_t length) {
+void ExpectArraysEq(base::span<const int16_t> ref,
+                    base::span<const int16_t> test,
+                    size_t length) {
   for (size_t i = 0; i < length; ++i) {
     EXPECT_EQ(ref[i], test[i]);
   }
 }
 
-void ExpectArraysEq(const float* ref, const float* test, size_t length) {
+void ExpectArraysEq(base::span<const float> ref,
+                    base::span<const float> test,
+                    size_t length) {
   for (size_t i = 0; i < length; ++i) {
     EXPECT_NEAR(ref[i], test[i], 0.01f);
   }
@@ -96,14 +102,23 @@ TEST(AudioUtilTest, FloatS16ToFloat) {
 }
 
 TEST(AudioUtilTest, DbfsToFloatS16) {
-  static constexpr float kInput[] = {-90.f, -70.f, -30.f, -20.f, -10.f,
-                                     -5.f,  -1.f,  0.f,   1.f};
+  static constexpr auto kInput = std::to_array<float>({
+      -90.f,
+      -70.f,
+      -30.f,
+      -20.f,
+      -10.f,
+      -5.f,
+      -1.f,
+      0.f,
+      1.f,
+  });
   static constexpr float kReference[] = {
       1.036215186f, 10.36215115f, 1036.215088f, 3276.800049f, 10362.15137f,
       18426.80078f, 29204.51172f, 32768.f,      36766.30078f};
   static constexpr size_t kSize = std::size(kInput);
   static_assert(std::size(kReference) == kSize);
-  float output[kSize];
+  std::array<float, kSize> output;
   for (size_t i = 0; i < kSize; ++i) {
     output[i] = DbfsToFloatS16(kInput[i]);
   }
@@ -111,16 +126,24 @@ TEST(AudioUtilTest, DbfsToFloatS16) {
 }
 
 TEST(AudioUtilTest, FloatS16ToDbfs) {
-  static constexpr float kInput[] = {1.036215143f, 10.36215143f,  1036.215143f,
-                                     3276.8f,      10362.151436f, 18426.800543f,
-                                     29204.51074f, 32768.0f,      36766.30071f};
+  static constexpr auto kInput = std::to_array<float>({
+      1.036215143f,
+      10.36215143f,
+      1036.215143f,
+      3276.8f,
+      10362.151436f,
+      18426.800543f,
+      29204.51074f,
+      32768.0f,
+      36766.30071f,
+  });
 
   static constexpr float kReference[] = {
       -90.f, -70.f, -30.f, -20.f, -10.f, -5.f, -1.f, 0.f, 0.9999923706f};
   static constexpr size_t kSize = std::size(kInput);
   static_assert(std::size(kReference) == kSize);
 
-  float output[kSize];
+  std::array<float, kSize> output;
   for (size_t i = 0; i < kSize; ++i) {
     output[i] = FloatS16ToDbfs(kInput[i]);
   }
@@ -139,8 +162,8 @@ TEST(AudioUtilTest, InterleavingStereo) {
                deinterleaved_view);
   const int16_t kRefLeft[] = {2, 4, 8, 16};
   const int16_t kRefRight[] = {3, 9, 27, 81};
-  ExpectArraysEq(kRefLeft, deinterleaved_view[0].data(), kSamplesPerChannel);
-  ExpectArraysEq(kRefRight, deinterleaved_view[1].data(), kSamplesPerChannel);
+  ExpectArraysEq(kRefLeft, deinterleaved_view[0], kSamplesPerChannel);
+  ExpectArraysEq(kRefRight, deinterleaved_view[1], kSamplesPerChannel);
 
   int16_t interleaved[kLength];
   Interleave<int16_t>({&deinterleaved[0], kSamplesPerChannel, kNumChannels},
@@ -155,10 +178,9 @@ TEST(AudioUtilTest, InterleavingMonoIsIdentical) {
   int16_t mono[kSamplesPerChannel];
   DeinterleavedView<int16_t> deinterleaved_view(&mono[0], kSamplesPerChannel,
                                                 kNumChannels);
-  Deinterleave({kInterleaved, kSamplesPerChannel, kNumChannels},
+  Deinterleave({kInterleaved.data(), kSamplesPerChannel, kNumChannels},
                deinterleaved_view);
-  ExpectArraysEq(kInterleaved, deinterleaved_view.AsMono().data(),
-                 kSamplesPerChannel);
+  ExpectArraysEq(kInterleaved, deinterleaved_view.AsMono(), kSamplesPerChannel);
 
   int16_t interleaved[kSamplesPerChannel];
   Interleave<int16_t>(deinterleaved_view,

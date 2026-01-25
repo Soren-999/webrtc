@@ -16,6 +16,7 @@
 
 #include "api/array_view.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer.h"
 #include "modules/video_coding/codecs/vp9/include/vp9_globals.h"
@@ -372,7 +373,8 @@ TEST(VideoRtpDepacketizerVp9Test, ReferencesInputCopyOnWriteBuffer) {
 
   EXPECT_EQ(parsed->video_payload.size(), rtp_payload.size() - kHeaderSize);
   // Compare pointers to check there was no copy on write buffer unsharing.
-  EXPECT_EQ(parsed->video_payload.cdata(), rtp_payload.cdata() + kHeaderSize);
+  EXPECT_EQ(parsed->video_payload.cdata().data(),
+            rtp_payload.cdata().subspan(kHeaderSize).data());
 }
 
 TEST(VideoRtpDepacketizerVp9Test, InterLayerPredOnlyFrameMerkedAsDelta) {

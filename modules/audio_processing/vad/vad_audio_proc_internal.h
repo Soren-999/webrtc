@@ -13,15 +13,34 @@
 
 #include <stddef.h>
 
+#include <array>
+
+#include "base/containers/auto_spanification_helper.h"
+
 namespace webrtc {
 
 // These values should match MATLAB counterparts for unit-tests to pass.
-static const double kCorrWeight[] = {
-    1.000000, 0.985000, 0.970225, 0.955672, 0.941337, 0.927217,
-    0.913308, 0.899609, 0.886115, 0.872823, 0.859730, 0.846834,
-    0.834132, 0.821620, 0.809296, 0.797156, 0.785199};
+static const auto kCorrWeight = std::to_array<double>({
+    1.000000,
+    0.985000,
+    0.970225,
+    0.955672,
+    0.941337,
+    0.927217,
+    0.913308,
+    0.899609,
+    0.886115,
+    0.872823,
+    0.859730,
+    0.846834,
+    0.834132,
+    0.821620,
+    0.809296,
+    0.797156,
+    0.785199,
+});
 
-static const double kLpcAnalWin[] = {
+static const auto kLpcAnalWin = std::to_array<double>({
     0.00000000, 0.01314436, 0.02628645, 0.03942400, 0.05255473, 0.06567639,
     0.07878670, 0.09188339, 0.10496421, 0.11802689, 0.13106918, 0.14408883,
     0.15708358, 0.17005118, 0.18298941, 0.19589602, 0.20876878, 0.22160547,
@@ -61,7 +80,8 @@ static const double kLpcAnalWin[] = {
     0.29774438, 0.28517045, 0.27254725, 0.25987696, 0.24716177, 0.23440387,
     0.22160547, 0.20876878, 0.19589602, 0.18298941, 0.17005118, 0.15708358,
     0.14408883, 0.13106918, 0.11802689, 0.10496421, 0.09188339, 0.07878670,
-    0.06567639, 0.05255473, 0.03942400, 0.02628645, 0.01314436, 0.00000000};
+    0.06567639, 0.05255473, 0.03942400, 0.02628645, 0.01314436, 0.00000000,
+});
 
 static const size_t kFilterOrder = 2;
 static const float kCoeffNumerator[kFilterOrder + 1] = {0.974827f, -1.949650f,
@@ -73,7 +93,8 @@ static_assert(kFilterOrder + 1 ==
                   sizeof(kCoeffNumerator) / sizeof(kCoeffNumerator[0]),
               "numerator coefficients incorrect size");
 static_assert(kFilterOrder + 1 ==
-                  sizeof(kCoeffDenominator) / sizeof(kCoeffDenominator[0]),
+                  base::SpanificationSizeofForStdArray(kCoeffDenominator) /
+                      sizeof(kCoeffDenominator[0]),
               "denominator coefficients incorrect size");
 
 }  // namespace webrtc

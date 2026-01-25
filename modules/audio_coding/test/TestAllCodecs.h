@@ -16,6 +16,7 @@
 #include <memory>
 
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "modules/audio_coding/test/PCMFile.h"
@@ -34,7 +35,7 @@ class TestPack : public AudioPacketizationCallback {
   int32_t SendData(AudioFrameType frame_type,
                    uint8_t payload_type,
                    uint32_t timestamp,
-                   const uint8_t* payload_data,
+                   base::span<const uint8_t> payload_data,
                    size_t payload_size,
                    int64_t absolute_capture_timestamp_ms) override;
 

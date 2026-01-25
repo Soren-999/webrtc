@@ -51,7 +51,7 @@ std::vector<float> ComputeTriangularFiltersWeights() {
 // Checks that the values returned by GetOpusScaleNumBins24kHz20ms() match the
 // Opus scale frequency boundaries.
 TEST(RnnVadTest, TestOpusScaleBoundaries) {
-  constexpr int kBandFrequencyBoundariesHz[kNumBands - 1] = {
+  constexpr std::array<int, kNumBands - 1> kBandFrequencyBoundariesHz = {
       200,  400,  600,  800,  1000, 1200, 1400, 1600,  2000,  2400, 2800,
       3200, 4000, 4800, 5600, 6800, 8000, 9600, 12000, 15600, 20000};
   constexpr auto kOpusScaleNumBins24kHz20ms = GetOpusScaleNumBins24kHz20ms();
@@ -91,7 +91,7 @@ TEST(RnnVadTest, SpectralCorrelatorValidOutput) {
   auto in = fft.CreateBuffer();
   std::array<float, kOpusBands24kHz> out;
   auto in_view = in->GetView();
-  std::fill(in_view.begin(), in_view.end(), 1.f);
+  std::fill(in_view.begin().data(), in_view.end(), 1.f);
   in_view[1] = 0.f;  // Nyquist frequency.
   // Compute and check output.
   SpectralCorrelator e;

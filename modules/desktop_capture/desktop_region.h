@@ -16,6 +16,7 @@
 #include <map>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -93,7 +94,7 @@ class RTC_EXPORT DesktopRegion {
 
   DesktopRegion();
   explicit DesktopRegion(const DesktopRect& rect);
-  DesktopRegion(const DesktopRect* rects, int count);
+  DesktopRegion(base::span<const DesktopRect> rects, int count);
   DesktopRegion(const DesktopRegion& other);
   ~DesktopRegion();
 
@@ -111,7 +112,7 @@ class RTC_EXPORT DesktopRegion {
 
   // Adds specified rect(s) or region to the region.
   void AddRect(const DesktopRect& rect);
-  void AddRects(const DesktopRect* rects, int count);
+  void AddRects(base::span<const DesktopRect> rects, int count);
   void AddRegion(const DesktopRegion& region);
 
   // Finds intersection of two regions and stores them in the current region.

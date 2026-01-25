@@ -17,6 +17,7 @@
 
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
@@ -91,8 +92,9 @@ void AudioFrameOperations::DownmixChannels(size_t dst_channels,
                 AudioFrame::kMaxDataSizeSamples);
   if (frame->num_channels_ > 1 && dst_channels == 1) {
     if (!frame->muted()) {
-      DownmixInterleavedToMono(frame->data(), frame->samples_per_channel_,
-                               frame->num_channels_, frame->mutable_data());
+      DownmixInterleavedToMono(
+          frame->data().data(), frame->samples_per_channel_,
+          frame->num_channels_, frame->mutable_data().data());
     }
     frame->num_channels_ = 1;
   } else if (frame->num_channels_ == 4 && dst_channels == 2) {
@@ -137,7 +139,7 @@ void AudioFrameOperations::SwapStereoChannels(AudioFrame* frame) {
     return;
   }
 
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel_ * 2; i += 2) {
     std::swap(frame_data[i], frame_data[i + 1]);
   }
@@ -186,7 +188,7 @@ void AudioFrameOperations::Mute(AudioFrame* frame,
     }
 
     // Perform fade.
-    int16_t* frame_data = frame->mutable_data();
+    base::span<int16_t> frame_data = frame->mutable_data();
     size_t channels = frame->num_channels_;
     for (size_t j = 0; j < channels; ++j) {
       float g = start_g;
@@ -207,7 +209,7 @@ int AudioFrameOperations::ScaleWithSat(float scale, AudioFrame* frame) {
     return 0;
   }
 
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel_ * frame->num_channels_;
        i++) {
     frame_data[i] = saturated_cast<int16_t>(scale * frame_data[i]);

@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/audio_codecs/audio_decoder.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/g722/g722_interface.h"
 #include "modules/audio_coding/codecs/legacy_encoded_audio_frame.h"
 #include "rtc_base/buffer.h"
@@ -39,12 +40,12 @@ bool AudioDecoderG722Impl::HasDecodePlc() const {
 int AudioDecoderG722Impl::DecodeInternal(const uint8_t* encoded,
                                          size_t encoded_len,
                                          int sample_rate_hz,
-                                         int16_t* decoded,
+                                         base::span<int16_t> decoded,
                                          SpeechType* speech_type) {
   RTC_DCHECK_EQ(SampleRateHz(), sample_rate_hz);
   int16_t temp_type = 1;  // Default is speech.
-  size_t ret =
-      WebRtcG722_Decode(dec_state_, encoded, encoded_len, decoded, &temp_type);
+  size_t ret = WebRtcG722_Decode(dec_state_, encoded, encoded_len,
+                                 decoded.data(), &temp_type);
   *speech_type = ConvertSpeechType(temp_type);
   return static_cast<int>(ret);
 }
@@ -94,7 +95,7 @@ AudioDecoderG722StereoImpl::~AudioDecoderG722StereoImpl() {
 int AudioDecoderG722StereoImpl::DecodeInternal(const uint8_t* encoded,
                                                size_t encoded_len,
                                                int sample_rate_hz,
-                                               int16_t* decoded,
+                                               base::span<int16_t> decoded,
                                                SpeechType* speech_type) {
   RTC_DCHECK_EQ(SampleRateHz(), sample_rate_hz);
   // Adjust the encoded length down to ensure the same number of samples in each
@@ -104,21 +105,24 @@ int AudioDecoderG722StereoImpl::DecodeInternal(const uint8_t* encoded,
                                       2;  // 1/2 byte per sample per channel
   int16_t temp_type = 1;                  // Default is speech.
   // De-interleave the bit-stream into two separate payloads.
-  uint8_t* encoded_deinterleaved = new uint8_t[encoded_len_adjusted];
+  base::span<uint8_t> encoded_deinterleaved = new uint8_t[encoded_len_adjusted];
   SplitStereoPacket(encoded, encoded_len_adjusted, encoded_deinterleaved);
   // Decode left and right.
   size_t decoded_len =
-      WebRtcG722_Decode(dec_state_left_, encoded_deinterleaved,
-                        encoded_len_adjusted / 2, decoded, &temp_type);
+      WebRtcG722_Decode(dec_state_left_, encoded_deinterleaved.data(),
+                        encoded_len_adjusted / 2, decoded.data(), &temp_type);
   size_t ret = WebRtcG722_Decode(
-      dec_state_right_, &encoded_deinterleaved[encoded_len_adjusted / 2],
-      encoded_len_adjusted / 2, &decoded[decoded_len], &temp_type);
+      dec_state_right_,
+      encoded_deinterleaved.subspan(encoded_len_adjusted / 2).data(),
+      encoded_len_adjusted / 2, decoded.subspan(decoded_len).data(),
+      &temp_type);
   if (ret == decoded_len) {
     ret += decoded_len;  // Return total number of samples.
     // Interleave output.
     for (size_t k = ret / 2; k < ret; k++) {
       int16_t temp = decoded[k];
-      memmove(&decoded[2 * k - ret + 2], &decoded[2 * k - ret + 1],
+      memmove(decoded.subspan(2 * k - ret + 2).data(),
+              decoded.subspan(2 * k - ret + 1).data(),
               (ret - k - 1) * sizeof(int16_t));
       decoded[2 * k - ret + 1] = temp;
     }
@@ -161,7 +165,7 @@ std::vector<AudioDecoder::ParseResult> AudioDecoderG722StereoImpl::ParsePayload(
 void AudioDecoderG722StereoImpl::SplitStereoPacket(
     const uint8_t* encoded,
     size_t encoded_len,
-    uint8_t* encoded_deinterleaved) {
+    base::span<uint8_t> encoded_deinterleaved) {
   // Regroup the 4 bits/sample so |l1 l2| |r1 r2| |l3 l4| |r3 r4| ...,
   // where "lx" is 4 bits representing left sample number x, and "rx" right
   // sample. Two samples fit in one byte, represented with |...|.
@@ -177,8 +181,8 @@ void AudioDecoderG722StereoImpl::SplitStereoPacket(
   // where N is the total number of samples.
   for (size_t i = 0; i < encoded_len / 2; i++) {
     uint8_t right_byte = encoded_deinterleaved[i + 1];
-    memmove(&encoded_deinterleaved[i + 1], &encoded_deinterleaved[i + 2],
-            encoded_len - i - 2);
+    memmove(encoded_deinterleaved.subspan(i + 1).data(),
+            encoded_deinterleaved.subspan(i + 2).data(), encoded_len - i - 2);
     encoded_deinterleaved[encoded_len - 1] = right_byte;
   }
 }

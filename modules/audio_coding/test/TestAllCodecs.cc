@@ -27,6 +27,7 @@
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/acm2/acm_resampler.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
@@ -72,7 +73,7 @@ void TestPack::RegisterReceiverNetEq(NetEq* neteq) {
 int32_t TestPack::SendData(AudioFrameType frame_type,
                            uint8_t payload_type,
                            uint32_t timestamp,
-                           const uint8_t* payload_data,
+                           base::span<const uint8_t> payload_data,
                            size_t payload_size,
                            int64_t /* absolute_capture_timestamp_ms */) {
   RTPHeader rtp_header;
@@ -90,7 +91,7 @@ int32_t TestPack::SendData(AudioFrameType frame_type,
   }
 
   // Only run mono for all test cases.
-  memcpy(payload_data_, payload_data, payload_size);
+  memcpy(payload_data_, payload_data.data(), payload_size);
 
   status = neteq_->InsertPacket(
       rtp_header, ArrayView<const uint8_t>(payload_data_, payload_size),
@@ -363,7 +364,7 @@ void TestAllCodecs::Run(TestPack* channel) {
     EXPECT_TRUE(resampler_helper.MaybeResample(out_freq_hz, &audio_frame));
 
     // Write output speech to file.
-    outfile_b_.Write10MsData(audio_frame.data(),
+    outfile_b_.Write10MsData(audio_frame.data().data(),
                              audio_frame.samples_per_channel_);
 
     // Update loop counter

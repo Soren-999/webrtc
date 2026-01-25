@@ -10,6 +10,7 @@
 #ifndef TEST_VIDEO_TEST_CONSTANTS_H_
 #define TEST_VIDEO_TEST_CONSTANTS_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -42,9 +43,9 @@ class VideoTestConstants {
     kPayloadTypeGeneric = 125,
     kFakeVideoSendPayloadType = 126,
   };
-  static constexpr uint32_t kSendRtxSsrcs[kNumSsrcs] = {
+  static constexpr std::array<uint32_t, kNumSsrcs> kSendRtxSsrcs = {
       0xBADCAFD, 0xBADCAFE, 0xBADCAFF, 0xBADCB00, 0xBADCB01, 0xBADCB02};
-  static constexpr uint32_t kVideoSendSsrcs[kNumSsrcs] = {
+  static constexpr std::array<uint32_t, kNumSsrcs> kVideoSendSsrcs = {
       0xC0FFED, 0xC0FFEE, 0xC0FFEF, 0xC0FFF0, 0xC0FFF1, 0xC0FFF2};
   static constexpr uint32_t kAudioSendSsrc = 0xDEADBEEF;
   static constexpr uint32_t kFlexfecSendSsrc = 0xBADBEEF;

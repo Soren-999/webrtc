@@ -149,8 +149,9 @@ void CallbackDeferrer::OnStreamsResetFailed(
         return cb.OnStreamsResetFailed(stream_reset.streams,
                                        stream_reset.message);
       },
-      StreamReset{.streams = {outgoing_streams.begin(), outgoing_streams.end()},
-                  .message = std::string(reason)});
+      StreamReset{
+          .streams = {outgoing_streams.begin().data(), outgoing_streams.end()},
+          .message = std::string(reason)});
 }
 
 void CallbackDeferrer::OnStreamsResetPerformed(
@@ -161,8 +162,8 @@ void CallbackDeferrer::OnStreamsResetPerformed(
         StreamReset stream_reset = std::get<StreamReset>(std::move(data));
         return cb.OnStreamsResetPerformed(stream_reset.streams);
       },
-      StreamReset{
-          .streams = {outgoing_streams.begin(), outgoing_streams.end()}});
+      StreamReset{.streams = {outgoing_streams.begin().data(),
+                              outgoing_streams.end()}});
 }
 
 void CallbackDeferrer::OnIncomingStreamsReset(
@@ -173,8 +174,8 @@ void CallbackDeferrer::OnIncomingStreamsReset(
         StreamReset stream_reset = std::get<StreamReset>(std::move(data));
         return cb.OnIncomingStreamsReset(stream_reset.streams);
       },
-      StreamReset{
-          .streams = {incoming_streams.begin(), incoming_streams.end()}});
+      StreamReset{.streams = {incoming_streams.begin().data(),
+                              incoming_streams.end()}});
 }
 
 void CallbackDeferrer::OnBufferedAmountLow(StreamID stream_id) {

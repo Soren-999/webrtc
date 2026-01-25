@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <map>
@@ -60,8 +61,8 @@ TEST(TransportFeedbackMultiStreamTest, AssignsTransportSequenceNumbers) {
   static constexpr int kSendRtxPayloadType = 98;
   static constexpr TimeDelta kDefaultTimeout = TimeDelta::Seconds(30);
   static constexpr int kNackRtpHistoryMs = 1000;
-  static constexpr uint32_t kSendRtxSsrcs[MultiStreamTester::kNumStreams] = {
-      0xBADCAFD, 0xBADCAFE, 0xBADCAFF};
+  static constexpr std::array<uint32_t, MultiStreamTester::kNumStreams>
+      kSendRtxSsrcs = {0xBADCAFD, 0xBADCAFE, 0xBADCAFF};
 
   class RtpExtensionHeaderObserver : public test::DirectTransport {
    public:

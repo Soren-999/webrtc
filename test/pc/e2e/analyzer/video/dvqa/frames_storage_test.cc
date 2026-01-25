@@ -31,9 +31,9 @@ namespace {
 VideoFrame Create2x2Frame(uint16_t frame_id) {
   scoped_refptr<I420Buffer> buffer =
       I420Buffer::Create(/*width=*/2, /*height=*/2);
-  memset(buffer->MutableDataY(), static_cast<uint8_t>(frame_id), 4);
-  memset(buffer->MutableDataU(), static_cast<uint8_t>(frame_id + 1), 1);
-  memset(buffer->MutableDataV(), static_cast<uint8_t>(frame_id + 2), 1);
+  memset(buffer->MutableDataY().data(), static_cast<uint8_t>(frame_id), 4);
+  memset(buffer->MutableDataU().data(), static_cast<uint8_t>(frame_id + 1), 1);
+  memset(buffer->MutableDataV().data(), static_cast<uint8_t>(frame_id + 2), 1);
   return VideoFrame::Builder()
       .set_id(frame_id)
       .set_video_frame_buffer(buffer)

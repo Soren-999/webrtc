@@ -37,7 +37,7 @@ class UnresolvableAddressCause
 
   explicit UnresolvableAddressCause(
       webrtc::ArrayView<const uint8_t> unresolvable_address)
-      : unresolvable_address_(unresolvable_address.begin(),
+      : unresolvable_address_(unresolvable_address.begin().data(),
                               unresolvable_address.end()) {}
 
   static std::optional<UnresolvableAddressCause> Parse(

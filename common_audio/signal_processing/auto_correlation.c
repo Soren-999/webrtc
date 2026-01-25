@@ -8,13 +8,15 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/checks.h"
 
-size_t WebRtcSpl_AutoCorrelation(const int16_t* in_vector,
+size_t WebRtcSpl_AutoCorrelation(base::span<const int16_t>in_vector,
                                  size_t in_vector_length,
                                  size_t order,
-                                 int32_t* result,
+                                 base::span<int32_t>result,
                                  int* scale) {
   int32_t sum = 0;
   size_t i = 0, j = 0;
@@ -56,7 +58,7 @@ size_t WebRtcSpl_AutoCorrelation(const int16_t* in_vector,
     for (; j < in_vector_length - i; j++) {
       sum += (in_vector[j] * in_vector[i + j]) >> scaling;
     }
-    *result++ = sum;
+    (base::PostIncrementSpan(result))[0] = sum;
   }
 
   *scale = scaling;

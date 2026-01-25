@@ -19,6 +19,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/audio_vector.h"
 
 namespace webrtc {
@@ -79,13 +80,13 @@ class AudioMultiVector {
   // returned, i.e., `length` * number of channels. If the AudioMultiVector
   // contains less than `length` samples per channel, this is reflected in the
   // return value.
-  size_t ReadInterleaved(size_t length, int16_t* destination) const;
+  size_t ReadInterleaved(size_t length, base::span<int16_t> destination) const;
 
   // Like ReadInterleaved() above, but reads from `start_index` instead of from
   // the beginning.
   size_t ReadInterleavedFromIndex(size_t start_index,
                                   size_t length,
-                                  int16_t* destination) const;
+                                  base::span<int16_t> destination) const;
 
   // Reads `dst.samples_per_channel()` from each channel into `dst`, a total of
   // `dst.size()` samples, starting from the position provided by `start_index`.
@@ -102,7 +103,8 @@ class AudioMultiVector {
 
   // Like ReadInterleaved() above, but reads from the end instead of from
   // the beginning.
-  size_t ReadInterleavedFromEnd(size_t length, int16_t* destination) const;
+  size_t ReadInterleavedFromEnd(size_t length,
+                                base::span<int16_t> destination) const;
 
   // Overwrites each channel in this AudioMultiVector with values taken from
   // `insert_this`. The values are taken from the beginning of `insert_this` and

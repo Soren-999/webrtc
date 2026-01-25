@@ -14,13 +14,15 @@
  *
  */
 
+#include <array>
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
 #define SPL_LPC_TO_REFL_COEF_MAX_AR_MODEL_ORDER 50
 
-void WebRtcSpl_LpcToReflCoef(int16_t* a16, int use_order, int16_t* k16) {
+void WebRtcSpl_LpcToReflCoef(base::span<int16_t>a16, int use_order, base::span<int16_t>k16) {
   int m, k;
-  int32_t tmp32[SPL_LPC_TO_REFL_COEF_MAX_AR_MODEL_ORDER];
+  std::array<int32_t, SPL_LPC_TO_REFL_COEF_MAX_AR_MODEL_ORDER> tmp32;
   int32_t tmp_inv_denom32;
   int16_t tmp_inv_denom16;
 

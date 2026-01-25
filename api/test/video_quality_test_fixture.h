@@ -11,6 +11,7 @@
 #ifndef API_TEST_VIDEO_QUALITY_TEST_FIXTURE_H_
 #define API_TEST_VIDEO_QUALITY_TEST_FIXTURE_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <map>
@@ -70,7 +71,9 @@ class VideoQualityTestFixtureInterface {
       size_t capture_device_index = 0;
       CodecParameterMap sdp_params;
       double encoder_overshoot_factor = 0.0;
-    } video[2];
+    };
+    std::array<webrtc::VideoQualityTestFixtureInterface::Params::Video, 2>
+        video;
     struct Audio {
       bool enabled = false;
       bool sync_video = false;
@@ -84,7 +87,9 @@ class VideoQualityTestFixtureInterface {
       int32_t slide_change_interval = 10;
       int32_t scroll_duration = 0;
       std::vector<std::string> slides;
-    } screenshare[2];
+    };
+    std::array<webrtc::VideoQualityTestFixtureInterface::Params::Screenshare, 2>
+        screenshare;
     struct Analyzer {
       std::string test_label;
       double avg_psnr_threshold = 0.0;  // (*)
@@ -112,7 +117,8 @@ class VideoQualityTestFixtureInterface {
       // Setting both this and explicit spatial and/or temporal layers at the
       // same time is considered an error.
       std::optional<ScalabilityMode> scalability_mode;
-    } ss[2];
+    };
+    std::array<webrtc::VideoQualityTestFixtureInterface::Params::SS, 2> ss;
     struct Logging {
       std::string rtc_event_log_name;
       std::string rtp_dump_name;

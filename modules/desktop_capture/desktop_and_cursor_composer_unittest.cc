@@ -10,6 +10,7 @@
 
 #include "modules/desktop_capture/desktop_and_cursor_composer.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <iterator>
@@ -17,6 +18,8 @@
 #include <ostream>
 #include <utility>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
@@ -41,23 +44,24 @@ constexpr int kCursorWidth = 10;
 constexpr int kCursorHeight = 10;
 
 constexpr int kTestCursorSize = 3;
-constexpr uint32_t kTestCursorData[kTestCursorSize][kTestCursorSize] = {
-    {
-        0xffffffff,
-        0x99990000,
-        0xaa222222,
-    },
-    {
-        0x88008800,
-        0xaa0000aa,
-        0xaa333333,
-    },
-    {
-        0x00000000,
-        0xaa0000aa,
-        0xaa333333,
-    },
-};
+constexpr std::array<std::array<uint32_t, kTestCursorSize>, kTestCursorSize>
+    kTestCursorData = {{
+        {
+            0xffffffff,
+            0x99990000,
+            0xaa222222,
+        },
+        {
+            0x88008800,
+            0xaa0000aa,
+            0xaa333333,
+        },
+        {
+            0x00000000,
+            0xaa0000aa,
+            0xaa333333,
+        },
+    }};
 
 uint32_t GetFakeFramePixelValue(const DesktopVector& p) {
   uint32_t r = 100 + p.x();
@@ -67,7 +71,7 @@ uint32_t GetFakeFramePixelValue(const DesktopVector& p) {
 }
 
 uint32_t GetFramePixel(const DesktopFrame& frame, const DesktopVector& pos) {
-  return *reinterpret_cast<uint32_t*>(frame.GetFrameDataAtPos(pos));
+  return reinterpret_cast<uint32_t*>(frame.GetFrameDataAtPos(pos)[0]);
 }
 
 // Blends two pixel values taking into account alpha.
@@ -84,10 +88,11 @@ uint32_t BlendPixels(uint32_t dest, uint32_t src) {
 DesktopFrame* CreateTestFrame(int width = kScreenWidth,
                               int height = kScreenHeight) {
   DesktopFrame* frame = new BasicDesktopFrame(DesktopSize(width, height));
-  uint32_t* data = reinterpret_cast<uint32_t*>(frame->data());
+  base::span<uint32_t> data = reinterpret_cast<uint32_t*>(*frame);
   for (int y = 0; y < height; ++y) {
     for (int x = 0; x < width; ++x) {
-      *(data++) = GetFakeFramePixelValue(DesktopVector(x, y));
+      ((base::PostIncrementSpan(data))[0]) =
+          GetFakeFramePixelValue(DesktopVector(x, y));
     }
   }
   return frame;
@@ -96,7 +101,7 @@ DesktopFrame* CreateTestFrame(int width = kScreenWidth,
 MouseCursor* CreateTestCursor(DesktopVector hotspot) {
   std::unique_ptr<DesktopFrame> image(
       new BasicDesktopFrame(DesktopSize(kCursorWidth, kCursorHeight)));
-  uint32_t* data = reinterpret_cast<uint32_t*>(image->data());
+  base::span<uint32_t> data = reinterpret_cast<uint32_t*>(*image);
   // Set four pixels near the hotspot and leave all other blank.
   for (int y = 0; y < kTestCursorSize; ++y) {
     for (int x = 0; x < kTestCursorSize; ++x) {
@@ -237,11 +242,12 @@ class DesktopAndCursorComposerNoCursorMonitorTest
 };
 
 TEST_F(DesktopAndCursorComposerTest, CursorShouldBeIgnoredIfNoFrameCaptured) {
-  struct {
+  struct Tests {
     int x, y;
     int hotspot_x, hotspot_y;
     bool inside;
-  } tests[] = {
+  };
+  auto tests = std::to_array<Tests>({
       {.x = 0, .y = 0, .hotspot_x = 0, .hotspot_y = 0, .inside = true},
       {.x = 50, .y = 50, .hotspot_x = 0, .hotspot_y = 0, .inside = true},
       {.x = 100, .y = 50, .hotspot_x = 0, .hotspot_y = 0, .inside = true},
@@ -255,7 +261,7 @@ TEST_F(DesktopAndCursorComposerTest, CursorShouldBeIgnoredIfNoFrameCaptured) {
       {.x = 50, .y = 50, .hotspot_x = 5, .hotspot_y = 2, .inside = true},
       {.x = 100, .y = 100, .hotspot_x = 5, .hotspot_y = 2, .inside = true},
       {.x = 0, .y = 0, .hotspot_x = 0, .hotspot_y = 0, .inside = false},
-  };
+  });
 
   for (size_t i = 0; i < std::size(tests); i++) {
     SCOPED_TRACE(i);
@@ -285,16 +291,17 @@ TEST_F(DesktopAndCursorComposerTest, CursorShouldBeIgnoredIfFrameMayContainIt) {
   std::unique_ptr<DesktopFrame> control_frame(CreateTestFrame());
   control_frame->set_top_left(DesktopVector(kFrameXCoord, kFrameYCoord));
 
-  struct {
+  struct Tests {
     int x;
     int y;
     bool may_contain_cursor;
-  } tests[] = {
+  };
+  auto tests = std::to_array<Tests>({
       {.x = 100, .y = 200, .may_contain_cursor = true},
       {.x = 100, .y = 200, .may_contain_cursor = false},
       {.x = 150, .y = 250, .may_contain_cursor = true},
       {.x = 150, .y = 250, .may_contain_cursor = false},
-  };
+  });
   for (size_t i = 0; i < std::size(tests); i++) {
     SCOPED_TRACE(i);
 
@@ -313,16 +320,16 @@ TEST_F(DesktopAndCursorComposerTest, CursorShouldBeIgnoredIfFrameMayContainIt) {
     const DesktopVector rel_pos(abs_pos.subtract(control_frame->top_left()));
     if (tests[i].may_contain_cursor) {
       EXPECT_EQ(
-          *reinterpret_cast<uint32_t*>(frame_->GetFrameDataAtPos(rel_pos)),
-          *reinterpret_cast<uint32_t*>(
-              control_frame->GetFrameDataAtPos(rel_pos)));
+          reinterpret_cast<uint32_t*>(frame_->GetFrameDataAtPos(rel_pos)[0]),
+          reinterpret_cast<uint32_t*>(
+              control_frame->GetFrameDataAtPos(rel_pos)[0]));
 
     } else {
       // `CaptureFrame()` should have modified the frame to have the cursor.
       EXPECT_NE(
-          *reinterpret_cast<uint32_t*>(frame_->GetFrameDataAtPos(rel_pos)),
-          *reinterpret_cast<uint32_t*>(
-              control_frame->GetFrameDataAtPos(rel_pos)));
+          reinterpret_cast<uint32_t*>(frame_->GetFrameDataAtPos(rel_pos)[0]),
+          reinterpret_cast<uint32_t*>(
+              control_frame->GetFrameDataAtPos(rel_pos)[0]));
       EXPECT_TRUE(frame_->may_contain_cursor());
     }
   }

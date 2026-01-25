@@ -18,6 +18,7 @@
 #include "api/audio/audio_view.h"
 #include "api/audio/channel_layout.h"
 #include "api/rtp_packet_infos.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -125,8 +126,8 @@ void AudioFrame::CopyFrom(const AudioFrame& src) {
   }
 }
 
-const int16_t* AudioFrame::data() const {
-  return muted_ ? zeroed_data().begin() : data_.data();
+base::span<const int16_t> AudioFrame::data() const {
+  return muted_ ? zeroed_data().begin() : data_;
 }
 
 InterleavedView<const int16_t> AudioFrame::data_view() const {
@@ -142,7 +143,7 @@ InterleavedView<const int16_t> AudioFrame::data_view() const {
                                         samples_per_channel_, num_channels_);
 }
 
-int16_t* AudioFrame::mutable_data() {
+base::span<int16_t> AudioFrame::mutable_data() {
   // TODO: bugs.webrtc.org/5647 - Can we skip zeroing the buffer?
   // Consider instead if we should rather zero the buffer when `muted_` is set
   // to `true`.

@@ -28,7 +28,7 @@ FrameLengthControllerV2::FrameLengthControllerV2(
     ArrayView<const int> encoder_frame_lengths_ms,
     int min_payload_bitrate_bps,
     bool use_slow_adaptation)
-    : encoder_frame_lengths_ms_(encoder_frame_lengths_ms.begin(),
+    : encoder_frame_lengths_ms_(encoder_frame_lengths_ms.begin().data(),
                                 encoder_frame_lengths_ms.end()),
       min_payload_bitrate_bps_(min_payload_bitrate_bps),
       use_slow_adaptation_(use_slow_adaptation) {

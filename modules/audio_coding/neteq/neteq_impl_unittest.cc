@@ -11,6 +11,7 @@
 #include "modules/audio_coding/neteq/neteq_impl.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -34,6 +35,8 @@
 #include "api/rtp_headers.h"
 #include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/g711/audio_decoder_pcm.h"
 #include "modules/audio_coding/neteq/decision_logic.h"
 #include "modules/audio_coding/neteq/delay_manager.h"
@@ -238,7 +241,8 @@ class NetEqImplTest : public ::testing::Test {
          515,   1512,  2378,  2828,  2674,  1877,  568,   -986,  -2446, -3482,
          -3864, -3516, -2534, -1163});
     ASSERT_GE(kMaxOutputSize, kOutput.size());
-    EXPECT_TRUE(std::equal(kOutput.begin(), kOutput.end(), output.data()));
+    EXPECT_TRUE(
+        std::equal(kOutput.begin(), kOutput.end(), output.data().data()));
   }
 
   std::unique_ptr<NetEqImpl> neteq_;
@@ -514,7 +518,7 @@ TEST_F(NetEqImplTest, VerifyTimestampPropagation) {
     int DecodeInternal(const uint8_t* /* encoded */,
                        size_t encoded_len,
                        int /* sample_rate_hz */,
-                       int16_t* decoded,
+                       base::span<int16_t> decoded,
                        SpeechType* speech_type) override {
       for (size_t i = 0; i < encoded_len; ++i) {
         decoded[i] = next_value_++;
@@ -620,13 +624,15 @@ TEST_F(NetEqImplTest, ReorderedPacket) {
   EXPECT_CALL(mock_decoder, Channels()).WillRepeatedly(Return(1));
   EXPECT_CALL(mock_decoder, PacketDuration(_, kPayloadLengthBytes))
       .WillRepeatedly(Return(checked_cast<int>(kPayloadLengthSamples)));
-  int16_t dummy_output[kPayloadLengthSamples] = {0};
+  std::array<int16_t, kPayloadLengthSamples> dummy_output = {0};
   // The below expectation will make the mock decoder write
   // `kPayloadLengthSamples` zeros to the output array, and mark it as speech.
   EXPECT_CALL(mock_decoder, DecodeInternal(Pointee(0), kPayloadLengthBytes,
                                            kSampleRateHz, _, _))
-      .WillOnce(DoAll(SetArrayArgument<3>(dummy_output,
-                                          dummy_output + kPayloadLengthSamples),
+      .WillOnce(DoAll(SetArrayArgument<3>(dummy_output.data(),
+                                          base::span<int16_t>(dummy_output)
+                                              .subspan(kPayloadLengthSamples)
+                                              .data()),
                       SetArgPointee<4>(AudioDecoder::kSpeech),
                       Return(checked_cast<int>(kPayloadLengthSamples))));
   EXPECT_TRUE(neteq_->RegisterPayloadType(kPayloadType,
@@ -674,8 +680,10 @@ TEST_F(NetEqImplTest, ReorderedPacket) {
   // payload byte).
   EXPECT_CALL(mock_decoder, DecodeInternal(Pointee(2), kPayloadLengthBytes,
                                            kSampleRateHz, _, _))
-      .WillOnce(DoAll(SetArrayArgument<3>(dummy_output,
-                                          dummy_output + kPayloadLengthSamples),
+      .WillOnce(DoAll(SetArrayArgument<3>(dummy_output.data(),
+                                          base::span<int16_t>(dummy_output)
+                                              .subspan(kPayloadLengthSamples)
+                                              .data()),
                       SetArgPointee<4>(AudioDecoder::kSpeech),
                       Return(checked_cast<int>(kPayloadLengthSamples))));
 
@@ -763,28 +771,28 @@ std::vector<uint8_t> CreateRedPayload(size_t num_payloads,
   const size_t size =
       payload_size + 1 + (num_payloads - 1) * (payload_size + kRedHeaderLength);
   std::vector<uint8_t> payload(size, 0);
-  uint8_t* payload_ptr = payload.data();
+  base::span<uint8_t> payload_ptr = payload;
   for (size_t i = 0; i < num_payloads; ++i) {
     // Write the RED headers.
     if (i == num_payloads - 1) {
       // Special case for last payload.
-      *payload_ptr = payload_type & 0x7F;  // F = 0;
-      ++payload_ptr;
+      payload_ptr[0] = payload_type & 0x7F;  // F = 0;
+      base::PreIncrementSpan(payload_ptr);
       break;
     }
-    *payload_ptr = payload_type & 0x7F;
+    payload_ptr[0] = payload_type & 0x7F;
     // Not the last block; set F = 1.
-    *payload_ptr |= 0x80;
-    ++payload_ptr;
+    payload_ptr[0] |= 0x80;
+    base::PreIncrementSpan(payload_ptr);
     const int this_offset =
         checked_cast<int>((num_payloads - i - 1) * timestamp_offset);
-    *payload_ptr = this_offset >> 6;
-    ++payload_ptr;
+    payload_ptr[0] = this_offset >> 6;
+    base::PreIncrementSpan(payload_ptr);
     RTC_DCHECK_LE(payload_size, 1023);  // Max length described by 10 bits.
-    *payload_ptr = ((this_offset & 0x3F) << 2) | (payload_size >> 8);
-    ++payload_ptr;
-    *payload_ptr = payload_size & 0xFF;
-    ++payload_ptr;
+    payload_ptr[0] = ((this_offset & 0x3F) << 2) | (payload_size >> 8);
+    base::PreIncrementSpan(payload_ptr);
+    payload_ptr[0] = payload_size & 0xFF;
+    base::PreIncrementSpan(payload_ptr);
   }
   return payload;
 }
@@ -1049,7 +1057,7 @@ TEST_F(NetEqImplTest, CodecInternalCng) {
       static_cast<size_t>(20 * kSampleRateKhz);  // 20 ms.
   const size_t kPayloadLengthBytes = 10;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  int16_t dummy_output[kPayloadLengthSamples] = {0};
+  std::array<int16_t, kPayloadLengthSamples> dummy_output = {0};
 
   RTPHeader rtp_header;
   rtp_header.payloadType = kPayloadType;
@@ -1100,8 +1108,10 @@ TEST_F(NetEqImplTest, CodecInternalCng) {
     // it possible to verify that the correct payload is fed to Decode().
     EXPECT_CALL(mock_decoder, DecodeInternal(Pointee(i), kPayloadLengthBytes,
                                              kSampleRateKhz * 1000, _, _))
-        .WillOnce(DoAll(SetArrayArgument<3>(
-                            dummy_output, dummy_output + kPayloadLengthSamples),
+        .WillOnce(DoAll(SetArrayArgument<3>(dummy_output.data(),
+                                            base::span<int16_t>(dummy_output)
+                                                .subspan(kPayloadLengthSamples)
+                                                .data()),
                         SetArgPointee<4>(packets[i].decoder_output_type),
                         Return(checked_cast<int>(kPayloadLengthSamples))));
   }
@@ -1109,8 +1119,10 @@ TEST_F(NetEqImplTest, CodecInternalCng) {
   // Expect comfort noise to be returned by the decoder.
   EXPECT_CALL(mock_decoder,
               DecodeInternal(IsNull(), 0, kSampleRateKhz * 1000, _, _))
-      .WillOnce(DoAll(SetArrayArgument<3>(dummy_output,
-                                          dummy_output + kPayloadLengthSamples),
+      .WillOnce(DoAll(SetArrayArgument<3>(dummy_output.data(),
+                                          base::span<int16_t>(dummy_output)
+                                              .subspan(kPayloadLengthSamples)
+                                              .data()),
                       SetArgPointee<4>(AudioDecoder::kComfortNoise),
                       Return(checked_cast<int>(kPayloadLengthSamples))));
 
@@ -1150,7 +1162,7 @@ TEST_F(NetEqImplTest, UnsupportedDecoder) {
       static_cast<size_t>(10 * kSampleRateHz / 1000);  // 10 ms.
   const size_t kPayloadLengthBytes = 1;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  int16_t dummy_output[kPayloadLengthSamples * kChannels] = {0};
+  std::array<int16_t, kPayloadLengthSamples * kChannels> dummy_output = {0};
   RTPHeader rtp_header;
   rtp_header.payloadType = kPayloadType;
   rtp_header.sequenceNumber = 0x1234;
@@ -1172,8 +1184,10 @@ TEST_F(NetEqImplTest, UnsupportedDecoder) {
                                       kPayloadLengthBytes, kSampleRateHz, _, _))
       .Times(1)
       .WillOnce(DoAll(
-          SetArrayArgument<3>(dummy_output,
-                              dummy_output + kPayloadLengthSamples * kChannels),
+          SetArrayArgument<3>(dummy_output.data(),
+                              base::span<int16_t>(dummy_output)
+                                  .subspan(kPayloadLengthSamples * kChannels)
+                                  .data()),
           SetArgPointee<4>(AudioDecoder::kSpeech),
           Return(static_cast<int>(kPayloadLengthSamples * kChannels))));
 
@@ -1289,15 +1303,17 @@ TEST_F(NetEqImplTest, DecodedPayloadTooShort) {
   EXPECT_CALL(mock_decoder, Channels()).WillRepeatedly(Return(1));
   EXPECT_CALL(mock_decoder, PacketDuration(_, _))
       .WillRepeatedly(Return(checked_cast<int>(kPayloadLengthSamples)));
-  int16_t dummy_output[kPayloadLengthSamples] = {0};
+  std::array<int16_t, kPayloadLengthSamples> dummy_output = {0};
   // The below expectation will make the mock decoder write
   // `kPayloadLengthSamples` - 5 zeros to the output array, and mark it as
   // speech. That is, the decoded length is 5 samples shorter than the expected.
   EXPECT_CALL(mock_decoder,
               DecodeInternal(_, kPayloadLengthBytes, kSampleRateHz, _, _))
       .WillOnce(
-          DoAll(SetArrayArgument<3>(dummy_output,
-                                    dummy_output + kPayloadLengthSamples - 5),
+          DoAll(SetArrayArgument<3>(dummy_output.data(),
+                                    base::span<int16_t>(dummy_output)
+                                        .subspan(kPayloadLengthSamples - 5u)
+                                        .data()),
                 SetArgPointee<4>(AudioDecoder::kSpeech),
                 Return(checked_cast<int>(kPayloadLengthSamples - 5))));
   EXPECT_TRUE(neteq_->RegisterPayloadType(kPayloadType,
@@ -1356,7 +1372,7 @@ TEST_F(NetEqImplTest, DecodingError) {
       .WillRepeatedly(Return(checked_cast<int>(kFrameLengthSamples)));
   EXPECT_CALL(mock_decoder, ErrorCode()).WillOnce(Return(kDecoderErrorCode));
   EXPECT_CALL(mock_decoder, HasDecodePlc()).WillOnce(Return(false));
-  int16_t dummy_output[kFrameLengthSamples] = {0};
+  std::array<int16_t, kFrameLengthSamples> dummy_output = {0};
 
   {
     InSequence sequence;  // Dummy variable.
@@ -1365,8 +1381,10 @@ TEST_F(NetEqImplTest, DecodingError) {
                 DecodeInternal(_, kPayloadLengthBytes, kSampleRateHz, _, _))
         .Times(3)
         .WillRepeatedly(
-            DoAll(SetArrayArgument<3>(dummy_output,
-                                      dummy_output + kFrameLengthSamples),
+            DoAll(SetArrayArgument<3>(dummy_output.data(),
+                                      base::span<int16_t>(dummy_output)
+                                          .subspan(kFrameLengthSamples)
+                                          .data()),
                   SetArgPointee<4>(AudioDecoder::kSpeech),
                   Return(checked_cast<int>(kFrameLengthSamples))))
         .RetiresOnSaturation();
@@ -1383,8 +1401,10 @@ TEST_F(NetEqImplTest, DecodingError) {
                 DecodeInternal(_, kPayloadLengthBytes, kSampleRateHz, _, _))
         .Times(2)
         .WillRepeatedly(
-            DoAll(SetArrayArgument<3>(dummy_output,
-                                      dummy_output + kFrameLengthSamples),
+            DoAll(SetArrayArgument<3>(dummy_output.data(),
+                                      base::span<int16_t>(dummy_output)
+                                          .subspan(kFrameLengthSamples)
+                                          .data()),
                   SetArgPointee<4>(AudioDecoder::kSpeech),
                   Return(checked_cast<int>(kFrameLengthSamples))));
   }
@@ -1698,7 +1718,7 @@ class Decoder120ms : public AudioDecoder {
   int DecodeInternal(const uint8_t* /* encoded */,
                      size_t /* encoded_len */,
                      int sample_rate_hz,
-                     int16_t* decoded,
+                     base::span<int16_t> decoded,
                      SpeechType* speech_type) override {
     EXPECT_EQ(sample_rate_hz_, sample_rate_hz);
     size_t decoded_len =

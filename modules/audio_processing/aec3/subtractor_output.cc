@@ -38,7 +38,7 @@ void SubtractorOutput::Reset() {
 
 void SubtractorOutput::ComputeMetrics(ArrayView<const float> y) {
   const auto sum_of_squares = [](float a, float b) { return a + b * b; };
-  y2 = std::accumulate(y.begin(), y.end(), 0.f, sum_of_squares);
+  y2 = std::accumulate(y.begin().data(), y.end(), 0.f, sum_of_squares);
   e2_refined =
       std::accumulate(e_refined.begin(), e_refined.end(), 0.f, sum_of_squares);
   e2_coarse =

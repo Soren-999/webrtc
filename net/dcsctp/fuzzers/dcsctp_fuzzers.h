@@ -67,7 +67,8 @@ class FuzzerCallbacks : public DcSctpSocketCallbacks {
  public:
   static constexpr int kRandomValue = 42;
   void SendPacket(webrtc::ArrayView<const uint8_t> data) override {
-    sent_packets_.emplace_back(std::vector<uint8_t>(data.begin(), data.end()));
+    sent_packets_.emplace_back(
+        std::vector<uint8_t>(data.begin().data(), data.end()));
   }
   std::unique_ptr<Timeout> CreateTimeout(
       webrtc::TaskQueueBase::DelayPrecision /* precision */) override {

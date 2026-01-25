@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/time_stretch.h"
 
 namespace webrtc {
@@ -43,7 +44,7 @@ class PreemptiveExpand : public TimeStretch {
   // `output`. The number of samples added through time-stretching is
   // is provided in the output `length_change_samples`. The method returns
   // the outcome of the operation as an enumerator value.
-  ReturnCodes Process(const int16_t* pw16_decoded,
+  ReturnCodes Process(base::span<const int16_t> pw16_decoded,
                       size_t len,
                       size_t old_data_len,
                       AudioMultiVector* output,
@@ -58,7 +59,7 @@ class PreemptiveExpand : public TimeStretch {
 
   // Checks the criteria for performing the time-stretching operation and,
   // if possible, performs the time-stretching.
-  ReturnCodes CheckCriteriaAndStretch(const int16_t* input,
+  ReturnCodes CheckCriteriaAndStretch(base::span<const int16_t> input,
                                       size_t input_length,
                                       size_t peak_index,
                                       int16_t best_correlation,

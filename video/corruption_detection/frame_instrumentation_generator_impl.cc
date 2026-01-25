@@ -62,9 +62,8 @@ std::optional<CorruptionDetectionFilterSettings> GetCorruptionFilterSettings(
     // QP-based settings instead.
     int qp = encoded_image.qp_;
     if (qp == -1) {
-      std::optional<uint32_t> parsed_qp =
-          QpParser().Parse(video_codec_type, layer_id, encoded_image.data(),
-                           encoded_image.size());
+      std::optional<uint32_t> parsed_qp = QpParser().Parse(
+          video_codec_type, layer_id, encoded_image, encoded_image.size());
       if (!parsed_qp.has_value()) {
         RTC_LOG(LS_VERBOSE)
             << "Missing QP for " << CodecTypeToPayloadString(video_codec_type)

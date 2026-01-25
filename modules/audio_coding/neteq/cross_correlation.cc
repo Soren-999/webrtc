@@ -13,6 +13,8 @@
 #include <cstdint>
 #include <cstdlib>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/signal_processing/include/spl_inl.h"
 
@@ -21,7 +23,7 @@ namespace webrtc {
 // This function decides the overflow-protecting scaling and calls
 // WebRtcSpl_CrossCorrelation.
 int CrossCorrelationWithAutoShift(const int16_t* sequence_1,
-                                  const int16_t* sequence_2,
+                                  base::span<const int16_t> sequence_2,
                                   size_t sequence_1_length,
                                   size_t cross_correlation_length,
                                   int cross_correlation_step,
@@ -33,7 +35,10 @@ int CrossCorrelationWithAutoShift(const int16_t* sequence_1,
   const int sequence_2_shift =
       cross_correlation_step * (static_cast<int>(cross_correlation_length) - 1);
   const int16_t* sequence_2_start =
-      sequence_2_shift >= 0 ? sequence_2 : sequence_2 + sequence_2_shift;
+      sequence_2_shift >= 0
+          ? sequence_2.data()
+          : sequence_2.subspan(base::checked_cast<size_t>(sequence_2_shift))
+                .data();
   const size_t sequence_2_length =
       sequence_1_length + std::abs(sequence_2_shift);
   const int16_t max_2 =

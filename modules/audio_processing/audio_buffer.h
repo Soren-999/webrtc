@@ -19,6 +19,7 @@
 
 #include "api/audio/audio_processing.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "modules/audio_processing/capture_mixer/capture_mixer.h"
@@ -70,7 +71,7 @@ class AudioBuffer {
   // Returns a DeinterleavedView<> over the channel data.
   DeinterleavedView<float> view() {
     return DeinterleavedView<float>(
-        num_channels_ && buffer_num_frames_ ? channels() : nullptr,
+        num_channels_ && buffer_num_frames_ ? channels().data() : nullptr,
         buffer_num_frames_, num_channels_);
   }
 
@@ -85,8 +86,10 @@ class AudioBuffer {
   // Where:
   // 0 <= channel < `buffer_num_channels_`
   // 0 <= sample < `buffer_num_frames_`
-  float* const* channels() { return data_->channels(); }
-  const float* const* channels_const() const { return data_->channels(); }
+  base::span<float* const> channels() { return data_->channels(); }
+  base::span<const float* const> channels_const() const {
+    return data_->channels();
+  }
 
   // Returns pointer arrays to the bands for a specific channel.
   // Usage:
@@ -95,10 +98,10 @@ class AudioBuffer {
   // 0 <= channel < `buffer_num_channels_`
   // 0 <= band < `num_bands_`
   // 0 <= sample < `num_split_frames_`
-  const float* const* split_bands_const(size_t channel) const {
+  base::span<const float* const> split_bands_const(size_t channel) const {
     return split_data_ ? split_data_->bands(channel) : data_->bands(channel);
   }
-  float* const* split_bands(size_t channel) {
+  base::span<float* const> split_bands(size_t channel) {
     return split_data_ ? split_data_->bands(channel) : data_->bands(channel);
   }
 
@@ -109,24 +112,25 @@ class AudioBuffer {
   // 0 <= band < `num_bands_`
   // 0 <= channel < `buffer_num_channels_`
   // 0 <= sample < `num_split_frames_`
-  const float* const* split_channels_const(Band band) const {
+  base::span<const float* const> split_channels_const(Band band) const {
     if (split_data_) {
       return split_data_->channels(band);
     } else {
-      return band == kBand0To8kHz ? data_->channels() : nullptr;
+      return band == kBand0To8kHz ? data_->channels() : {};
     }
   }
 
   // Copies data into the buffer.
-  void CopyFrom(const int16_t* const interleaved_data,
+  void CopyFrom(const base::span<const int16_t> interleaved_data,
                 const StreamConfig& stream_config);
-  void CopyFrom(const float* const* stacked_data,
+  void CopyFrom(base::span<const float* const> stacked_data,
                 const StreamConfig& stream_config);
 
   // Copies data from the buffer.
   void CopyTo(const StreamConfig& stream_config,
-              int16_t* const interleaved_data);
-  void CopyTo(const StreamConfig& stream_config, float* const* stacked_data);
+              const base::span<int16_t> interleaved_data);
+  void CopyTo(const StreamConfig& stream_config,
+              base::span<float* const> stacked_data);
   void CopyTo(AudioBuffer* buffer) const;
 
   // Splits the buffer data into frequency bands.
@@ -137,25 +141,29 @@ class AudioBuffer {
 
   // Copies the split bands data into the integer two-dimensional array.
   void ExportSplitChannelData(size_t channel,
-                              int16_t* const* split_band_data) const;
+                              base::span<int16_t* const> split_band_data) const;
 
   // Copies the data in the integer two-dimensional array into the split_bands
   // data.
   void ImportSplitChannelData(size_t channel,
-                              const int16_t* const* split_band_data);
+                              base::span<const int16_t* const> split_band_data);
 
   static const size_t kMaxSplitFrameLength = 160;
   static const size_t kMaxNumBands = 3;
 
   // Deprecated methods, will be removed soon.
-  float* const* channels_f() { return channels(); }
-  const float* const* channels_const_f() const { return channels_const(); }
-  const float* const* split_bands_const_f(size_t channel) const {
+  base::span<float* const> channels_f() { return channels(); }
+  const float* const* channels_const_f() const {
+    return channels_const().data();
+  }
+  base::span<const float* const> split_bands_const_f(size_t channel) const {
     return split_bands_const(channel);
   }
-  float* const* split_bands_f(size_t channel) { return split_bands(channel); }
+  base::span<float* const> split_bands_f(size_t channel) {
+    return split_bands(channel);
+  }
   const float* const* split_channels_const_f(Band band) const {
-    return split_channels_const(band);
+    return split_channels_const(band).data();
   }
 
  private:

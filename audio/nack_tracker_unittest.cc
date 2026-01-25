@@ -11,12 +11,15 @@
 #include "audio/nack_tracker.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <vector>
 
 #include "api/field_trials.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -33,7 +36,7 @@ constexpr uint32_t kTimestampIncrement = 480;  // 30 ms.
 constexpr int64_t kShortRoundTripTimeMs = 1;
 
 bool IsNackListCorrect(const std::vector<uint16_t>& nack_list,
-                       const uint16_t* lost_sequence_numbers,
+                       base::span<const uint16_t> lost_sequence_numbers,
                        size_t num_lost_packets) {
   if (nack_list.size() != num_lost_packets)
     return false;
@@ -79,15 +82,17 @@ TEST(NackTrackerTest, EmptyListWhenNoPacketLoss) {
 
 TEST(NackTrackerTest, LatePacketsMovedToNackThenNackListDoesNotChange) {
   FieldTrials field_trials = CreateTestFieldTrials();
-  const uint16_t kSequenceNumberLostPackets[] = {2, 3, 4, 5, 6, 7, 8, 9};
-  static const int kNumAllLostPackets = sizeof(kSequenceNumberLostPackets) /
-                                        sizeof(kSequenceNumberLostPackets[0]);
+  const auto kSequenceNumberLostPackets =
+      std::to_array<uint16_t>({2, 3, 4, 5, 6, 7, 8, 9});
+  static const int kNumAllLostPackets =
+      base::SpanificationSizeofForStdArray(kSequenceNumberLostPackets) /
+      sizeof(kSequenceNumberLostPackets[0]);
 
   for (int k = 0; k < 2; k++) {  // Two iteration with/without wrap around.
     NackTracker nack(field_trials);
     nack.UpdateSampleRate(kSampleRateHz);
 
-    uint16_t sequence_num_lost_packets[kNumAllLostPackets];
+    std::array<uint16_t, kNumAllLostPackets> sequence_num_lost_packets;
     for (int n = 0; n < kNumAllLostPackets; n++) {
       sequence_num_lost_packets[n] =
           kSequenceNumberLostPackets[n] +
@@ -127,15 +132,17 @@ TEST(NackTrackerTest, LatePacketsMovedToNackThenNackListDoesNotChange) {
 
 TEST(NackTrackerTest, ArrivedPacketsAreRemovedFromNackList) {
   FieldTrials field_trials = CreateTestFieldTrials();
-  const uint16_t kSequenceNumberLostPackets[] = {2, 3, 4, 5, 6, 7, 8, 9};
-  static const int kNumAllLostPackets = sizeof(kSequenceNumberLostPackets) /
-                                        sizeof(kSequenceNumberLostPackets[0]);
+  const auto kSequenceNumberLostPackets =
+      std::to_array<uint16_t>({2, 3, 4, 5, 6, 7, 8, 9});
+  static const int kNumAllLostPackets =
+      base::SpanificationSizeofForStdArray(kSequenceNumberLostPackets) /
+      sizeof(kSequenceNumberLostPackets[0]);
 
   for (int k = 0; k < 2; ++k) {  // Two iteration with/without wrap around.
     NackTracker nack(field_trials);
     nack.UpdateSampleRate(kSampleRateHz);
 
-    uint16_t sequence_num_lost_packets[kNumAllLostPackets];
+    std::array<uint16_t, kNumAllLostPackets> sequence_num_lost_packets;
     for (int n = 0; n < kNumAllLostPackets; ++n) {
       sequence_num_lost_packets[n] = kSequenceNumberLostPackets[n] +
                                      k * 65531;  // Wrap around for |k == 1|.
@@ -163,9 +170,11 @@ TEST(NackTrackerTest, ArrivedPacketsAreRemovedFromNackList) {
 
       nack.UpdateLastReceivedPacket(seq_num, timestamp);
       nack_list = nack.GetNackList(kShortRoundTripTimeMs);
-      EXPECT_TRUE(IsNackListCorrect(
-          nack_list, &sequence_num_lost_packets[index_retransmitted_rtp],
-          num_lost_packets));
+      EXPECT_TRUE(
+          IsNackListCorrect(nack_list,
+                            base::span<uint16_t>(sequence_num_lost_packets)
+                                .subspan(index_retransmitted_rtp),
+                            num_lost_packets));
       seq_num++;
       timestamp += kTimestampIncrement;
 
@@ -178,7 +187,9 @@ TEST(NackTrackerTest, ArrivedPacketsAreRemovedFromNackList) {
 
       nack_list = nack.GetNackList(kShortRoundTripTimeMs);
       EXPECT_TRUE(IsNackListCorrect(
-          nack_list, &sequence_num_lost_packets[index_retransmitted_rtp],
+          nack_list,
+          base::span<uint16_t>(sequence_num_lost_packets)
+              .subspan(index_retransmitted_rtp),
           num_lost_packets - 1));  // One less lost packet in the list.
     }
     ASSERT_TRUE(nack_list.empty());
@@ -189,10 +200,25 @@ TEST(NackTrackerTest, ArrivedPacketsAreRemovedFromNackList) {
 // combinations that timestamps and sequence numbers might have wrap around.
 TEST(NackTrackerTest, EstimateTimestampAndTimeToPlay) {
   FieldTrials field_trials = CreateTestFieldTrials();
-  const uint16_t kLostPackets[] = {2, 3,  4,  5,  6,  7,  8,
-                                   9, 10, 11, 12, 13, 14, 15};
+  const auto kLostPackets = std::to_array<uint16_t>({
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+  });
   static const int kNumAllLostPackets =
-      sizeof(kLostPackets) / sizeof(kLostPackets[0]);
+      base::SpanificationSizeofForStdArray(kLostPackets) /
+      sizeof(kLostPackets[0]);
 
   for (int k = 0; k < 4; ++k) {
     NackTracker nack(field_trials);
@@ -205,8 +231,8 @@ TEST(NackTrackerTest, EstimateTimestampAndTimeToPlay) {
     uint32_t timestamp_offset =
         (k & 0x1) ? static_cast<uint32_t>(0xffffffff) - 6 : 0;
 
-    uint32_t timestamp_lost_packets[kNumAllLostPackets];
-    uint16_t seq_num_lost_packets[kNumAllLostPackets];
+    std::array<uint32_t, kNumAllLostPackets> timestamp_lost_packets;
+    std::array<uint16_t, kNumAllLostPackets> seq_num_lost_packets;
     for (int n = 0; n < kNumAllLostPackets; ++n) {
       timestamp_lost_packets[n] =
           timestamp_offset + kLostPackets[n] * kTimestampIncrement;

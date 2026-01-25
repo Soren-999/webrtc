@@ -10,6 +10,7 @@
 
 #include "modules/audio_coding/test/opus_test.h"
 
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -219,8 +220,8 @@ void OpusTest::Run(TestPackStereo* channel,
   AudioFrame audio_frame;
   int32_t out_freq_hz_b = out_file_.SamplingFrequency();
   const size_t kBufferSizeSamples = 480 * 12 * 2;  // 120 ms stereo audio.
-  int16_t audio[kBufferSizeSamples];
-  int16_t out_audio[kBufferSizeSamples];
+  std::array<int16_t, kBufferSizeSamples> audio;
+  std::array<int16_t, kBufferSizeSamples> out_audio;
   int16_t audio_type;
   size_t written_samples = 0;
   size_t read_samples = 0;
@@ -282,7 +283,8 @@ void OpusTest::Run(TestPackStereo* channel,
       for (size_t i = 0; i < loop_encode; i++) {
         int bitstream_len_byte_int = WebRtcOpus_Encode(
             (channels == 1) ? opus_mono_encoder_ : opus_stereo_encoder_,
-            &audio[read_samples], frame_length, kMaxBytes, bitstream);
+            audio.subspan(read_samples).data(), frame_length, kMaxBytes,
+            bitstream.data());
         ASSERT_GE(bitstream_len_byte_int, 0);
         bitstream_len_byte = static_cast<size_t>(bitstream_len_byte_int);
 
@@ -305,8 +307,9 @@ void OpusTest::Run(TestPackStereo* channel,
         if (channels == 1) {
           if (!lost_packet) {
             decoded_samples += WebRtcOpus_Decode(
-                opus_mono_decoder_, bitstream, bitstream_len_byte,
-                &out_audio[decoded_samples * channels], &audio_type);
+                opus_mono_decoder_, bitstream.data(), bitstream_len_byte,
+                out_audio.subspan(decoded_samples * channels).data(),
+                &audio_type);
           } else {
             // Call decoder PLC.
             constexpr int kPlcDurationMs = 10;
@@ -315,7 +318,8 @@ void OpusTest::Run(TestPackStereo* channel,
             while (total_plc_samples < frame_length) {
               int ret = WebRtcOpus_Decode(
                   opus_mono_decoder_, nullptr, 0,
-                  &out_audio[decoded_samples * channels], &audio_type);
+                  out_audio.subspan(decoded_samples * channels).data(),
+                  &audio_type);
               EXPECT_EQ(ret, kPlcSamples);
               decoded_samples += ret;
               total_plc_samples += ret;
@@ -325,8 +329,9 @@ void OpusTest::Run(TestPackStereo* channel,
         } else {
           if (!lost_packet) {
             decoded_samples += WebRtcOpus_Decode(
-                opus_stereo_decoder_, bitstream, bitstream_len_byte,
-                &out_audio[decoded_samples * channels], &audio_type);
+                opus_stereo_decoder_, bitstream.data(), bitstream_len_byte,
+                out_audio.subspan(decoded_samples * channels).data(),
+                &audio_type);
           } else {
             // Call decoder PLC.
             constexpr int kPlcDurationMs = 10;
@@ -335,7 +340,8 @@ void OpusTest::Run(TestPackStereo* channel,
             while (total_plc_samples < frame_length) {
               int ret = WebRtcOpus_Decode(
                   opus_stereo_decoder_, nullptr, 0,
-                  &out_audio[decoded_samples * channels], &audio_type);
+                  out_audio.subspan(decoded_samples * channels).data(),
+                  &audio_type);
               EXPECT_EQ(ret, kPlcSamples);
               decoded_samples += ret;
               total_plc_samples += ret;
@@ -367,11 +373,12 @@ void OpusTest::Run(TestPackStereo* channel,
 
     // Write output speech to file.
     out_file_.Write10MsData(
-        audio_frame.data(),
+        audio_frame.data().data(),
         audio_frame.samples_per_channel_ * audio_frame.num_channels_);
 
     // Write stand-alone speech to file.
-    out_file_standalone_.Write10MsData(out_audio, decoded_samples * channels);
+    out_file_standalone_.Write10MsData(out_audio.data(),
+                                       decoded_samples * channels);
 
     if (audio_frame.timestamp_ > start_time_stamp) {
       // Number of channels should be the same for both stand-alone and

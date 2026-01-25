@@ -12,6 +12,7 @@
 #include <utility>
 
 #include "api/environment/environment_factory.h"
+#include "base/containers/span.h"
 #include "p2p/test/stun_server.h"
 #include "rtc_base/async_udp_socket.h"
 #include "rtc_base/checks.h"
@@ -21,7 +22,7 @@
 
 using ::webrtc::StunServer;
 
-int main(int argc, char* argv[]) {
+int main(int argc, base::span<char*> argv) {
   if (argc != 2) {
     std::cerr << "usage: stunserver address" << std::endl;
     return 1;

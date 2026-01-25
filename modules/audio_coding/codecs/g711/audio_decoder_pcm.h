@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "api/audio_codecs/audio_decoder.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 
@@ -45,7 +46,7 @@ class AudioDecoderPcmU final : public AudioDecoder {
   int DecodeInternal(const uint8_t* encoded,
                      size_t encoded_len,
                      int sample_rate_hz,
-                     int16_t* decoded,
+                     base::span<int16_t> decoded,
                      SpeechType* speech_type) override;
 
  private:
@@ -75,7 +76,7 @@ class AudioDecoderPcmA final : public AudioDecoder {
   int DecodeInternal(const uint8_t* encoded,
                      size_t encoded_len,
                      int sample_rate_hz,
-                     int16_t* decoded,
+                     base::span<int16_t> decoded,
                      SpeechType* speech_type) override;
 
  private:

@@ -10,6 +10,7 @@
 
 #include "modules/rtp_rtcp/source/rtcp_transceiver_impl.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -1616,7 +1617,8 @@ TEST_F(RtcpTransceiverImplTest, RotatesSendersWhenAllSenderReportDoNotFit) {
   // Send 6 compound packet, each should contain 5 sender reports,
   // each of 6 senders should be mentioned 5 times.
   static constexpr int kNumSenders = 6;
-  static constexpr uint32_t kSenderSsrc[kNumSenders] = {10, 20, 30, 40, 50, 60};
+  static constexpr std::array<uint32_t, kNumSenders> kSenderSsrc = {10, 20, 30,
+                                                                    40, 50, 60};
   static constexpr int kSendersPerPacket = 5;
   // RtcpPacketParser remembers only latest block for each type, but this test
   // is about sending multiple sender reports in the same packet, thus need
@@ -1624,7 +1626,7 @@ TEST_F(RtcpTransceiverImplTest, RotatesSendersWhenAllSenderReportDoNotFit) {
   RtcpTransceiverConfig receiver_config = DefaultTestConfig();
   RtcpTransceiverImpl rtcp_receiver(receiver_config);
   // Main expectatation: all senders are spread equally across multiple packets.
-  NiceMock<MockMediaReceiverRtcpObserver> receiver[kNumSenders];
+  std::array<NiceMock<MockMediaReceiverRtcpObserver>, kNumSenders> receiver;
   for (int i = 0; i < kNumSenders; ++i) {
     SCOPED_TRACE(i);
     EXPECT_CALL(receiver[i], OnSenderReport(kSenderSsrc[i], _, _))
@@ -1645,7 +1647,7 @@ TEST_F(RtcpTransceiverImplTest, RotatesSendersWhenAllSenderReportDoNotFit) {
   // Sender report without report blocks require 28 bytes.
   config.max_packet_size = kSendersPerPacket * 28;
   RtcpTransceiverImpl rtcp_transceiver(config);
-  NiceMock<MockRtpStreamRtcpHandler> sender[kNumSenders];
+  std::array<NiceMock<MockRtpStreamRtcpHandler>, kNumSenders> sender;
   for (int i = 0; i < kNumSenders; ++i) {
     rtcp_transceiver.AddMediaSender(kSenderSsrc[i], &sender[i]);
   }

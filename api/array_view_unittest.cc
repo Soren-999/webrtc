@@ -17,6 +17,8 @@
 #include <utility>
 #include <vector>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "test/gmock.h"
@@ -40,7 +42,7 @@ void CallFixed(ArrayView<T, N> /* av */) {}
 }  // namespace
 
 TEST(ArrayViewDeathTest, TestConstructFromPtrAndArray) {
-  char arr[] = "Arrr!";
+  std::array<char, 6> arr{"Arrr!"};
   const char carr[] = "Carrr!";
   EXPECT_EQ(6u, Call<const char>(arr));
   EXPECT_EQ(7u, Call<const char>(carr));
@@ -52,26 +54,26 @@ TEST(ArrayViewDeathTest, TestConstructFromPtrAndArray) {
   EXPECT_EQ(nullptr, x.data());
   ArrayView<char> y = arr;
   EXPECT_EQ(6u, y.size());
-  EXPECT_EQ(arr, y.data());
+  EXPECT_EQ(arr.data(), y.data());
   ArrayView<char, 6> yf = arr;
   static_assert(yf.size() == 6, "");
-  EXPECT_EQ(arr, yf.data());
-  ArrayView<const char> z(arr + 1, 3);
+  EXPECT_EQ(arr.data(), yf.data());
+  ArrayView<const char> z(base::span<char>(arr).subspan(1u).data(), 3);
   EXPECT_EQ(3u, z.size());
-  EXPECT_EQ(arr + 1, z.data());
-  ArrayView<const char, 3> zf(arr + 1, 3);
+  EXPECT_EQ(base::span<char>(arr).subspan(1u).data(), z.data());
+  ArrayView<const char, 3> zf(base::span<char>(arr).subspan(1u).data(), 3);
   static_assert(zf.size() == 3, "");
-  EXPECT_EQ(arr + 1, zf.data());
-  ArrayView<const char> w(arr, 2);
+  EXPECT_EQ(base::span<char>(arr).subspan(1u).data(), zf.data());
+  ArrayView<const char> w(arr.data(), 2);
   EXPECT_EQ(2u, w.size());
-  EXPECT_EQ(arr, w.data());
-  ArrayView<const char, 2> wf(arr, 2);
+  EXPECT_EQ(arr.data(), w.data());
+  ArrayView<const char, 2> wf(arr.data(), 2);
   static_assert(wf.size() == 2, "");
-  EXPECT_EQ(arr, wf.data());
-  ArrayView<char> q(arr, 0);
+  EXPECT_EQ(arr.data(), wf.data());
+  ArrayView<char> q(arr.data(), 0);
   EXPECT_EQ(0u, q.size());
   EXPECT_EQ(nullptr, q.data());
-  ArrayView<char, 0> qf(arr, 0);
+  ArrayView<char, 0> qf(arr.data(), 0);
   static_assert(qf.size() == 0, "");
   EXPECT_EQ(nullptr, qf.data());
 #if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
@@ -359,18 +361,18 @@ TEST(ArrayViewTest, TestRtcBuffer) {
   // Call<int8_t>(b);  // Compile error, because incompatible types.
   ArrayView<uint8_t> x = b;
   EXPECT_EQ(10u, x.size());
-  EXPECT_EQ(b.data(), x.data());
+  EXPECT_EQ(b.data().data(), x.data());
   ArrayView<const uint8_t> y;
   y = b;
   EXPECT_EQ(10u, y.size());
-  EXPECT_EQ(b.data(), y.data());
+  EXPECT_EQ(b.data().data(), y.data());
   // ArrayView<char> d = b;  // Compile error, because incompatible types.
   const Buffer cb = "very const";
   EXPECT_EQ(11u, Call<const uint8_t>(cb));
   // Call<uint8_t>(cb);  // Compile error, because can't drop const.
   ArrayView<const uint8_t> z = cb;
   EXPECT_EQ(11u, z.size());
-  EXPECT_EQ(cb.data(), z.data());
+  EXPECT_EQ(cb.data().data(), z.data());
   // ArrayView<uint8_t> w = cb;  // Compile error, because can't drop const.
 }
 
@@ -435,8 +437,8 @@ TEST(ArrayViewDeathTest, TestIndexing) {
 TEST(ArrayViewTest, TestIterationEmpty) {
   // Variable-size.
   ArrayView<std::vector<std::vector<std::vector<std::string>>>> av;
-  EXPECT_EQ(av.begin(), av.end());
-  EXPECT_EQ(av.cbegin(), av.cend());
+  EXPECT_EQ(av.begin().data(), av.end());
+  EXPECT_EQ(av.cbegin().data(), av.cend());
   for (auto& e : av) {
     EXPECT_TRUE(false);
     EXPECT_EQ(42u, e.size());  // Dummy use of e to prevent unused var warning.
@@ -444,8 +446,8 @@ TEST(ArrayViewTest, TestIterationEmpty) {
 
   // Fixed-size.
   ArrayView<std::vector<std::vector<std::vector<std::string>>>, 0> af;
-  EXPECT_EQ(af.begin(), af.end());
-  EXPECT_EQ(af.cbegin(), af.cend());
+  EXPECT_EQ(af.begin().data(), af.end());
+  EXPECT_EQ(af.cbegin().data(), af.cend());
   for (auto& e : af) {
     EXPECT_TRUE(false);
     EXPECT_EQ(42u, e.size());  // Dummy use of e to prevent unused var warning.
@@ -461,27 +463,31 @@ TEST(ArrayViewTest, TestReverseIterationEmpty) {
 
   // Fixed-size.
   ArrayView<std::vector<std::vector<std::vector<std::string>>>, 0> af;
-  EXPECT_EQ(af.begin(), af.end());
-  EXPECT_EQ(af.cbegin(), af.cend());
+  EXPECT_EQ(af.begin().data(), af.end());
+  EXPECT_EQ(af.cbegin().data(), af.cend());
   EXPECT_TRUE(af.empty());
 }
 
 TEST(ArrayViewTest, TestIterationVariable) {
-  char arr[] = "Arrr!";
+  std::array<char, 6> arr{"Arrr!"};
   ArrayView<char> av(arr);
-  EXPECT_EQ('A', *av.begin());
+  EXPECT_EQ('A', av.begin()[0]);
   EXPECT_EQ('A', *av.cbegin());
   EXPECT_EQ('\0', *(av.end() - 1));
   EXPECT_EQ('\0', *(av.cend() - 1));
   char i = 0;
   for (auto& e : av) {
-    EXPECT_EQ(arr + i, &e);
+    EXPECT_EQ(
+        base::span<char>(arr).subspan(base::checked_cast<size_t>(i)).data(),
+        &e);
     e = 's' + i;
     ++i;
   }
   i = 0;
   for (auto& e : ArrayView<const char>(av)) {
-    EXPECT_EQ(arr + i, &e);
+    EXPECT_EQ(
+        base::span<char>(arr).subspan(base::checked_cast<size_t>(i)).data(),
+        &e);
     // e = 'q' + i;  // Compile error, because e is a const char&.
     ++i;
   }
@@ -507,21 +513,25 @@ TEST(ArrayViewTest, TestReverseIterationVariable) {
 }
 
 TEST(ArrayViewTest, TestIterationFixed) {
-  char arr[] = "Arrr!";
+  std::array<char, 6> arr{"Arrr!"};
   ArrayView<char, 6> av(arr);
-  EXPECT_EQ('A', *av.begin());
+  EXPECT_EQ('A', av.begin()[0]);
   EXPECT_EQ('A', *av.cbegin());
   EXPECT_EQ('\0', *(av.end() - 1));
   EXPECT_EQ('\0', *(av.cend() - 1));
   char i = 0;
   for (auto& e : av) {
-    EXPECT_EQ(arr + i, &e);
+    EXPECT_EQ(
+        base::span<char>(arr).subspan(base::checked_cast<size_t>(i)).data(),
+        &e);
     e = 's' + i;
     ++i;
   }
   i = 0;
   for (auto& e : ArrayView<const char, 6>(av)) {
-    EXPECT_EQ(arr + i, &e);
+    EXPECT_EQ(
+        base::span<char>(arr).subspan(base::checked_cast<size_t>(i)).data(),
+        &e);
     // e = 'q' + i;  // Compile error, because e is a const char&.
     ++i;
   }

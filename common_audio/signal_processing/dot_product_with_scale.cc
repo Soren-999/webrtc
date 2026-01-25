@@ -13,10 +13,11 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
-int32_t WebRtcSpl_DotProductWithScale(const int16_t* vector1,
-                                      const int16_t* vector2,
+int32_t WebRtcSpl_DotProductWithScale(base::span<const int16_t> vector1,
+                                      base::span<const int16_t> vector2,
                                       size_t length,
                                       int scaling) {
   int64_t sum = 0;

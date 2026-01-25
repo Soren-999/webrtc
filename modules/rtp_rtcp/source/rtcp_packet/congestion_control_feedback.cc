@@ -20,6 +20,7 @@
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
 #include "rtc_base/checks.h"
@@ -137,13 +138,13 @@ CongestionControlFeedback ::CongestionControlFeedback(
     : packets_(std::move(packets)),
       report_timestamp_compact_ntp_(compact_ntp_timestamp) {}
 
-bool CongestionControlFeedback::Create(uint8_t* buffer,
+bool CongestionControlFeedback::Create(base::span<uint8_t> buffer,
                                        size_t* position,
                                        size_t max_length,
                                        PacketReadyCallback callback) const {
   // Ensure there is enough room for this packet.
   while (*position + BlockLength() > max_length) {
-    if (!OnBufferFull(buffer, position, callback))
+    if (!OnBufferFull(buffer.data(), position, callback))
       return false;
   }
   const size_t position_end = *position + BlockLength();
@@ -172,7 +173,7 @@ bool CongestionControlFeedback::Create(uint8_t* buffer,
     *position += 4;
 
     // begin_seq
-    ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position],
+    ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[*position],
                                          packets[0].sequence_number);
     *position += 2;
     // num_reports
@@ -191,7 +192,8 @@ bool CongestionControlFeedback::Create(uint8_t* buffer,
       RTC_DCHECK_NOTREACHED() << "Unexpected number of reports:" << num_reports;
       return;
     }
-    ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position], num_reports);
+    ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[*position],
+                                         num_reports);
     *position += 2;
 
     for (const PacketInfo& packet : packets) {
@@ -201,12 +203,13 @@ bool CongestionControlFeedback::Create(uint8_t* buffer,
         packet_info = 0x8000 | To2BitEcn(packet.ecn) |
                       To13bitAto(packet.arrival_time_offset);
       }
-      ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position], packet_info);
+      ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[*position],
+                                           packet_info);
       *position += 2;
     }
     // 32bit align per SSRC block.
     if (num_reports % 2 != 0) {
-      ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position], 0);
+      ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[*position], 0);
       *position += 2;
     }
   };
@@ -270,38 +273,40 @@ size_t CongestionControlFeedback::BlockLength() const {
 }
 
 bool CongestionControlFeedback::Parse(const rtcp::CommonHeader& packet) {
-  const uint8_t* payload = packet.payload();
-  const uint8_t* payload_end = packet.payload() + packet.payload_size_bytes();
+  base::span<const uint8_t> payload = packet.payload();
+  const uint8_t* payload_end =
+      packet.payload().subspan(packet.payload_size_bytes()).data();
 
   if (packet.payload_size_bytes() % 4 != 0 ||
       packet.payload_size_bytes() < kSenderSsrcLength + kTimestampLength) {
     return false;
   }
 
-  SetSenderSsrc(ByteReader<uint32_t>::ReadBigEndian(payload));
-  payload += 4;
+  SetSenderSsrc(ByteReader<uint32_t>::ReadBigEndian(payload.data()));
+  payload = payload.subspan(4u);
 
   report_timestamp_compact_ntp_ =
       ByteReader<uint32_t>::ReadBigEndian(payload_end - 4);
   payload_end -= 4;
 
-  while (payload + kHeaderPerMediaSssrcLength < payload_end) {
-    uint32_t ssrc = ByteReader<uint32_t>::ReadBigEndian(payload);
-    payload += 4;
+  while (payload.subspan(kHeaderPerMediaSssrcLength) < payload_end) {
+    uint32_t ssrc = ByteReader<uint32_t>::ReadBigEndian(payload.data());
+    payload = payload.subspan(4u);
 
-    uint16_t base_seqno = ByteReader<uint16_t>::ReadBigEndian(payload);
-    payload += 2;
-    uint16_t num_reports = ByteReader<uint16_t>::ReadBigEndian(payload);
-    payload += 2;
+    uint16_t base_seqno = ByteReader<uint16_t>::ReadBigEndian(payload.data());
+    payload = payload.subspan(2u);
+    uint16_t num_reports = ByteReader<uint16_t>::ReadBigEndian(payload.data());
+    payload = payload.subspan(2u);
 
     constexpr size_t kPerPacketLength = 2;
-    if (payload + kPerPacketLength * num_reports > payload_end) {
+    if (payload.subspan(kPerPacketLength * num_reports) > payload_end) {
       return false;
     }
 
     for (int i = 0; i < num_reports; ++i) {
-      uint16_t packet_info = ByteReader<uint16_t>::ReadBigEndian(payload);
-      payload += 2;
+      uint16_t packet_info =
+          ByteReader<uint16_t>::ReadBigEndian(payload.data());
+      payload = payload.subspan(2u);
 
       uint16_t seq_no = base_seqno + i;
       bool received = (packet_info & 0x8000);
@@ -314,7 +319,7 @@ bool CongestionControlFeedback::Parse(const rtcp::CommonHeader& packet) {
     }
     if (num_reports % 2) {
       // 2 bytes padding
-      payload += 2;
+      payload = payload.subspan(2u);
     }
   }
   return payload == payload_end;

@@ -137,7 +137,7 @@ class SendTransport : public Transport {
       receiver_->IncomingRtcpPacket(data);
     } else {
       ModuleRtpRtcpImpl2* receiver = receiver_;
-      std::vector<uint8_t> packet(data.begin(), data.end());
+      std::vector<uint8_t> packet(data.begin().data(), data.end());
       rtcp_packets_->PostDelayedTask(
           [receiver, packet = std::move(packet)] {
             receiver->IncomingRtcpPacket(packet);

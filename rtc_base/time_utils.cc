@@ -8,12 +8,14 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "rtc_base/time_utils.h"
+
+#include <array>
 #include <cstdint>
 #include <ctime>
 
 #include "rtc_base/checks.h"
 #include "rtc_base/system_time.h"
-#include "rtc_base/time_utils.h"
 
 #if defined(WEBRTC_POSIX)
 #include <sys/time.h>
@@ -183,9 +185,10 @@ int64_t TimeDiff(int64_t later, int64_t earlier) {
 }
 
 int64_t TmToSeconds(const tm& tm) {
-  static short int mdays[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-  static short int cumul_mdays[12] = {0,   31,  59,  90,  120, 151,
-                                      181, 212, 243, 273, 304, 334};
+  static std::array<short, 12> mdays = {31, 28, 31, 30, 31, 30,
+                                        31, 31, 30, 31, 30, 31};
+  static std::array<short, 12> cumul_mdays = {0,   31,  59,  90,  120, 151,
+                                              181, 212, 243, 273, 304, 334};
   int year = tm.tm_year + 1900;
   int month = tm.tm_mon;
   int day = tm.tm_mday - 1;  // Make 0-based like the rest.

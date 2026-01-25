@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "system_wrappers/include/ntp_time.h"
 #include "test/gtest.h"
 
@@ -26,7 +27,7 @@ constexpr uint32_t kNtpSec = 0x12345678;
 constexpr uint32_t kNtpFrac = 0x23456789;
 constexpr uint8_t kBlock[] = {0x04, 0x00, 0x00, 0x02, 0x12, 0x34,
                               0x56, 0x78, 0x23, 0x45, 0x67, 0x89};
-constexpr size_t kBlockSizeBytes = sizeof(kBlock);
+constexpr size_t kBlockSizeBytes = base::SpanificationSizeofForStdArray(kBlock);
 static_assert(
     kBlockSizeBytes == Rrtr::kLength,
     "Size of manually created Rrtr block should match class constant");
@@ -37,7 +38,7 @@ TEST(RtcpPacketRrtrTest, Create) {
   rrtr.SetNtp(NtpTime(kNtpSec, kNtpFrac));
 
   rrtr.Create(buffer);
-  EXPECT_EQ(0, memcmp(buffer, kBlock, kBlockSizeBytes));
+  EXPECT_EQ(0, memcmp(buffer.data(), kBlock.data(), kBlockSizeBytes));
 }
 
 TEST(RtcpPacketRrtrTest, Parse) {

@@ -20,6 +20,7 @@
 #include "api/sequence_checker.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/recovered_packet_receiver.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -179,7 +180,9 @@ bool UlpfecReceiver::AddReceivedRedPacket(const RtpPacketReceived& rtp_packet) {
     payload_type_byte += payload_type;  // Set media payload type.
     // Copy payload and padding data, after the RED header.
     received_packet->pkt->data.AppendData(
-        rtp_packet.data() + rtp_packet.headers_size() + kRedHeaderLength,
+        rtp_packet.data()
+            .subspan(rtp_packet.headers_size() + kRedHeaderLength)
+            .data(),
         rtp_packet.size() - rtp_packet.headers_size() - kRedHeaderLength);
   }
 

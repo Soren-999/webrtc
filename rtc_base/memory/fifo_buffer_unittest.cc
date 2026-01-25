@@ -10,10 +10,13 @@
 
 #include "rtc_base/memory/fifo_buffer.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
+#include <string_view>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/stream.h"
 #include "rtc_base/thread.h"
 #include "test/gtest.h"
@@ -23,8 +26,8 @@ namespace webrtc {
 TEST(FifoBufferTest, TestAll) {
   AutoThread main_thread;
   const size_t kSize = 16;
-  const uint8_t in[kSize * 2 + 1] = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
-  uint8_t out[kSize * 2];
+  const std::string_view in = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
+  std::array<uint8_t, kSize * 2> out;
   void* p;
   const void* q;
   size_t bytes;
@@ -33,51 +36,61 @@ TEST(FifoBufferTest, TestAll) {
   // Test assumptions about base state
   EXPECT_EQ(SS_OPEN, buf.GetState());
   int error;
-  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
   EXPECT_TRUE(nullptr != buf.GetWriteBuffer(&bytes));
   EXPECT_EQ(kSize, bytes);
   buf.ConsumeWriteBuffer(0);
 
   // Try a full write
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize), bytes, error));
   EXPECT_EQ(kSize, bytes);
 
   // Try a write that should block
-  EXPECT_EQ(SR_BLOCK, buf.Write(MakeArrayView(in, kSize), bytes, error));
+  EXPECT_EQ(SR_BLOCK, buf.Write(MakeArrayView(in.data(), kSize), bytes, error));
 
   // Try a full read
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize));
 
   // Try a read that should block
-  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
 
   // Try a too-big write
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize * 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize * 2), bytes, error));
   EXPECT_EQ(bytes, kSize);
 
   // Try a too-big read
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize * 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize * 2), bytes, error));
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize));
 
   // Try some small writes and reads
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize / 2));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize / 2));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize / 2));
 
   // Try wraparound reads and writes in the following pattern
   // WWWWWWWWWWWW.... 0123456789AB....
@@ -88,51 +101,62 @@ TEST(FifoBufferTest, TestAll) {
   // RRRRXXXXXXXXRRRR ....01234567....
   // ....RRRRRRRR.... ................
   EXPECT_EQ(SR_SUCCESS,
-            buf.Write(MakeArrayView(in, kSize * 3 / 4), bytes, error));
+            buf.Write(MakeArrayView(in.data(), kSize * 3 / 4), bytes, error));
   EXPECT_EQ(kSize * 3 / 4, bytes);
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize / 2));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 4), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 4), bytes, error));
   EXPECT_EQ(kSize / 4, bytes);
-  EXPECT_EQ(0, memcmp(in + kSize / 2, out, kSize / 4));
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
+  EXPECT_EQ(0, memcmp(base::span<const uint8_t>(in).subspan(kSize / 2).data(),
+                      out.data(), kSize / 4));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize / 2));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize / 2));
 
   // Use GetWriteBuffer to reset the read_position for the next tests
   buf.GetWriteBuffer(&bytes);
   buf.ConsumeWriteBuffer(0);
 
   // Try using GetReadData to do a full read
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize), bytes, error));
   q = buf.GetReadData(&bytes);
   EXPECT_TRUE(nullptr != q);
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(q, in, kSize));
+  EXPECT_EQ(0, memcmp(q, in.data(), kSize));
   buf.ConsumeReadData(kSize);
-  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
 
   // Try using GetReadData to do some small reads
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize), bytes, error));
   q = buf.GetReadData(&bytes);
   EXPECT_TRUE(nullptr != q);
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(q, in, kSize / 2));
+  EXPECT_EQ(0, memcmp(q, in.data(), kSize / 2));
   buf.ConsumeReadData(kSize / 2);
   q = buf.GetReadData(&bytes);
   EXPECT_TRUE(nullptr != q);
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(q, in + kSize / 2, kSize / 2));
+  EXPECT_EQ(0,
+            memcmp(q, base::span<const uint8_t>(in).subspan(kSize / 2).data(),
+                   kSize / 2));
   buf.ConsumeReadData(kSize / 2);
-  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
 
   // Try using GetReadData in a wraparound case
   // WWWWWWWWWWWWWWWW 0123456789ABCDEF
@@ -140,19 +164,23 @@ TEST(FifoBufferTest, TestAll) {
   // WWWWWWWW....XXXX 01234567....CDEF
   // ............RRRR 01234567........
   // RRRRRRRR........ ................
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize), bytes, error));
   EXPECT_EQ(SR_SUCCESS,
-            buf.Read(MakeArrayView(out, kSize * 3 / 4), bytes, error));
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
+            buf.Write(MakeArrayView(in.data(), kSize), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize * 3 / 4), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
   q = buf.GetReadData(&bytes);
   EXPECT_TRUE(nullptr != q);
   EXPECT_EQ(kSize / 4, bytes);
-  EXPECT_EQ(0, memcmp(q, in + kSize * 3 / 4, kSize / 4));
+  EXPECT_EQ(
+      0, memcmp(q, base::span<const uint8_t>(in).subspan(kSize * 3 / 4).data(),
+                kSize / 4));
   buf.ConsumeReadData(kSize / 4);
   q = buf.GetReadData(&bytes);
   EXPECT_TRUE(nullptr != q);
   EXPECT_EQ(kSize / 2, bytes);
-  EXPECT_EQ(0, memcmp(q, in, kSize / 2));
+  EXPECT_EQ(0, memcmp(q, in.data(), kSize / 2));
   buf.ConsumeReadData(kSize / 2);
 
   // Use GetWriteBuffer to reset the read_position for the next tests
@@ -163,26 +191,28 @@ TEST(FifoBufferTest, TestAll) {
   p = buf.GetWriteBuffer(&bytes);
   EXPECT_TRUE(nullptr != p);
   EXPECT_EQ(kSize, bytes);
-  memcpy(p, in, kSize);
+  memcpy(p, in.data(), kSize);
   buf.ConsumeWriteBuffer(kSize);
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize));
 
   // Try using GetWriteBuffer to do some small writes
   p = buf.GetWriteBuffer(&bytes);
   EXPECT_TRUE(nullptr != p);
   EXPECT_EQ(kSize, bytes);
-  memcpy(p, in, kSize / 2);
+  memcpy(p, in.data(), kSize / 2);
   buf.ConsumeWriteBuffer(kSize / 2);
   p = buf.GetWriteBuffer(&bytes);
   EXPECT_TRUE(nullptr != p);
   EXPECT_EQ(kSize / 2, bytes);
-  memcpy(p, in + kSize / 2, kSize / 2);
+  memcpy(p, base::span<const uint8_t>(in).subspan(kSize / 2).data(), kSize / 2);
   buf.ConsumeWriteBuffer(kSize / 2);
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
   EXPECT_EQ(kSize, bytes);
-  EXPECT_EQ(0, memcmp(in, out, kSize));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize));
 
   // Try using GetWriteBuffer in a wraparound case
   // WWWWWWWWWWWW.... 0123456789AB....
@@ -191,35 +221,43 @@ TEST(FifoBufferTest, TestAll) {
   // WWWW....XXXXXXXX 4567....89AB0123
   // RRRR....RRRRRRRR ................
   EXPECT_EQ(SR_SUCCESS,
-            buf.Write(MakeArrayView(in, kSize * 3 / 4), bytes, error));
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+            buf.Write(MakeArrayView(in.data(), kSize * 3 / 4), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
   p = buf.GetWriteBuffer(&bytes);
   EXPECT_TRUE(nullptr != p);
   EXPECT_EQ(kSize / 4, bytes);
-  memcpy(p, in, kSize / 4);
+  memcpy(p, in.data(), kSize / 4);
   buf.ConsumeWriteBuffer(kSize / 4);
   p = buf.GetWriteBuffer(&bytes);
   EXPECT_TRUE(nullptr != p);
   EXPECT_EQ(kSize / 2, bytes);
-  memcpy(p, in + kSize / 4, kSize / 4);
+  memcpy(p, base::span<const uint8_t>(in).subspan(kSize / 4).data(), kSize / 4);
   buf.ConsumeWriteBuffer(kSize / 4);
   EXPECT_EQ(SR_SUCCESS,
-            buf.Read(MakeArrayView(out, kSize * 3 / 4), bytes, error));
+            buf.Read(MakeArrayView(out.data(), kSize * 3 / 4), bytes, error));
   EXPECT_EQ(kSize * 3 / 4, bytes);
-  EXPECT_EQ(0, memcmp(in + kSize / 2, out, kSize / 4));
-  EXPECT_EQ(0, memcmp(in, out + kSize / 4, kSize / 4));
+  EXPECT_EQ(0, memcmp(base::span<const uint8_t>(in).subspan(kSize / 2).data(),
+                      out.data(), kSize / 4));
+  EXPECT_EQ(
+      0, memcmp(in.data(), base::span<uint8_t>(out).subspan(kSize / 4).data(),
+                kSize / 4));
 
   // Check that the stream is now empty
-  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out, kSize), bytes, error));
+  EXPECT_EQ(SR_BLOCK, buf.Read(MakeArrayView(out.data(), kSize), bytes, error));
 
   // Write to the stream, close it, read the remaining bytes
-  EXPECT_EQ(SR_SUCCESS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
   buf.Close();
   EXPECT_EQ(SS_CLOSED, buf.GetState());
-  EXPECT_EQ(SR_EOS, buf.Write(MakeArrayView(in, kSize / 2), bytes, error));
-  EXPECT_EQ(SR_SUCCESS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
-  EXPECT_EQ(0, memcmp(in, out, kSize / 2));
-  EXPECT_EQ(SR_EOS, buf.Read(MakeArrayView(out, kSize / 2), bytes, error));
+  EXPECT_EQ(SR_EOS,
+            buf.Write(MakeArrayView(in.data(), kSize / 2), bytes, error));
+  EXPECT_EQ(SR_SUCCESS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
+  EXPECT_EQ(0, memcmp(in.data(), out.data(), kSize / 2));
+  EXPECT_EQ(SR_EOS,
+            buf.Read(MakeArrayView(out.data(), kSize / 2), bytes, error));
 }
 
 TEST(FifoBufferTest, FullBufferCheck) {

@@ -14,6 +14,7 @@
  *
  */
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
 // interpolation coefficients
@@ -38,7 +39,7 @@ static const int16_t kCoefficients44To32[4][9] = {
 // * K
 //      K: number of blocks
 
-void WebRtcSpl_Resample48khzTo32khz(const int32_t* In, int32_t* Out, size_t K) {
+void WebRtcSpl_Resample48khzTo32khz(base::span<const int32_t>In, base::span<int32_t>Out, size_t K) {
   /////////////////////////////////////////////////////////////
   // Filter operation:
   //
@@ -71,8 +72,8 @@ void WebRtcSpl_Resample48khzTo32khz(const int32_t* In, int32_t* Out, size_t K) {
     Out[1] = tmp;
 
     // update pointers
-    In += 3;
-    Out += 2;
+    In= In.subspan(3u);
+    Out= Out.subspan(2u);
   }
 }
 
@@ -82,7 +83,7 @@ void WebRtcSpl_Resample48khzTo32khz(const int32_t* In, int32_t* Out, size_t K) {
 // * K
 //      K: number of blocks
 
-void WebRtcSpl_Resample32khzTo24khz(const int32_t* In, int32_t* Out, size_t K) {
+void WebRtcSpl_Resample32khzTo24khz(base::span<const int32_t>In, base::span<int32_t>Out, size_t K) {
   /////////////////////////////////////////////////////////////
   // Filter operation:
   //
@@ -126,8 +127,8 @@ void WebRtcSpl_Resample32khzTo24khz(const int32_t* In, int32_t* Out, size_t K) {
     Out[2] = tmp;
 
     // update pointers
-    In += 4;
-    Out += 3;
+    In= In.subspan(4u);
+    Out= Out.subspan(3u);
   }
 }
 
@@ -138,9 +139,9 @@ void WebRtcSpl_Resample32khzTo24khz(const int32_t* In, int32_t* Out, size_t K) {
 //
 
 // compute two inner-products and store them to output array
-static void WebRtcSpl_ResampDotProduct(const int32_t* in1,
-                                       const int32_t* in2,
-                                       const int16_t* coef_ptr,
+static void WebRtcSpl_ResampDotProduct(base::span<const int32_t>in1,
+                                       base::span<const int32_t>in2,
+                                       base::span<const int16_t>coef_ptr,
                                        int32_t* out1,
                                        int32_t* out2) {
   int32_t tmp1 = 16384;
@@ -190,7 +191,7 @@ static void WebRtcSpl_ResampDotProduct(const int32_t* in1,
 // * K
 //      K: number of blocks
 
-void WebRtcSpl_Resample44khzTo32khz(const int32_t* In, int32_t* Out, size_t K) {
+void WebRtcSpl_Resample44khzTo32khz(base::span<const int32_t>In, base::span<int32_t>Out, size_t K) {
   /////////////////////////////////////////////////////////////
   // Filter operation:
   //
@@ -218,19 +219,19 @@ void WebRtcSpl_Resample44khzTo32khz(const int32_t* In, int32_t* Out, size_t K) {
     Out[4] = tmp;
 
     // sum and accumulate filter coefficients and input samples
-    WebRtcSpl_ResampDotProduct(&In[0], &In[17], kCoefficients44To32[0], &Out[1],
-                               &Out[7]);
+    WebRtcSpl_ResampDotProduct(&In[0], &In[17], kCoefficients44To32[0], (&Out).data()[1],
+                               (&Out).data()[7]);
 
     // sum and accumulate filter coefficients and input samples
-    WebRtcSpl_ResampDotProduct(&In[2], &In[15], kCoefficients44To32[1], &Out[2],
-                               &Out[6]);
+    WebRtcSpl_ResampDotProduct(&In[2], &In[15], kCoefficients44To32[1], (&Out).data()[2],
+                               (&Out).data()[6]);
 
     // sum and accumulate filter coefficients and input samples
-    WebRtcSpl_ResampDotProduct(&In[3], &In[14], kCoefficients44To32[2], &Out[3],
-                               &Out[5]);
+    WebRtcSpl_ResampDotProduct(&In[3], &In[14], kCoefficients44To32[2], (&Out).data()[3],
+                               (&Out).data()[5]);
 
     // update pointers
-    In += 11;
-    Out += 8;
+    In= In.subspan(11u);
+    Out= Out.subspan(8u);
   }
 }

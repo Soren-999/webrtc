@@ -14,6 +14,8 @@
 
 #include <vector>
 
+#include "base/containers/span.h"
+
 struct RingBuffer;
 
 namespace webrtc {
@@ -30,11 +32,13 @@ class AudioRingBuffer final {
 
   // Copies `data` to the buffer and advances the write pointer. `channels` must
   // be the same as at creation time.
-  void Write(const float* const* data, size_t channels, size_t frames);
+  void Write(base::span<const float* const> data,
+             size_t channels,
+             size_t frames);
 
   // Copies from the buffer to `data` and advances the read pointer. `channels`
   // must be the same as at creation time.
-  void Read(float* const* data, size_t channels, size_t frames);
+  void Read(base::span<float* const> data, size_t channels, size_t frames);
 
   size_t ReadFramesAvailable() const;
   size_t WriteFramesAvailable() const;

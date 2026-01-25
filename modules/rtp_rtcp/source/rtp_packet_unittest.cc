@@ -23,6 +23,8 @@
 #include "api/units/time_delta.h"
 #include "api/video/color_space.h"
 #include "api/video/video_timing.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_video/test/utilities.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -230,7 +232,8 @@ TEST(RtpPacketTest, CreateMinimum) {
   packet.SetSequenceNumber(kSeqNum);
   packet.SetTimestamp(kTimestamp);
   packet.SetSsrc(kSsrc);
-  EXPECT_THAT(kMinimumPacket, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kMinimumPacket.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 TEST(RtpPacketTest, CreateWithExtension) {
@@ -242,7 +245,8 @@ TEST(RtpPacketTest, CreateWithExtension) {
   packet.SetTimestamp(kTimestamp);
   packet.SetSsrc(kSsrc);
   packet.SetExtension<TransmissionOffset>(kTimeOffset);
-  EXPECT_THAT(kPacketWithTO, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTO.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 TEST(RtpPacketTest, CreateWith2Extensions) {
@@ -257,8 +261,8 @@ TEST(RtpPacketTest, CreateWith2Extensions) {
   packet.SetExtension<TransmissionOffset>(kTimeOffset);
   packet.SetExtension<AudioLevelExtension>(
       AudioLevel(kVoiceActive, kAudioLevel));
-  EXPECT_THAT(kPacketWithTOAndAL,
-              ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTOAndAL.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 TEST(RtpPacketTest, CreateWithTwoByteHeaderExtensionFirst) {
@@ -279,7 +283,7 @@ TEST(RtpPacketTest, CreateWithTwoByteHeaderExtensionFirst) {
   packet.SetExtension<AudioLevelExtension>(
       AudioLevel(kVoiceActive, kAudioLevel));
   EXPECT_THAT(kPacketWithTwoByteExtensionIdFirst,
-              ElementsAreArray(packet.data(), packet.size()));
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 TEST(RtpPacketTest, CreateWithTwoByteHeaderExtensionLast) {
@@ -296,14 +300,14 @@ TEST(RtpPacketTest, CreateWithTwoByteHeaderExtensionLast) {
   packet.SetExtension<TransmissionOffset>(kTimeOffset);
   packet.SetExtension<AudioLevelExtension>(
       AudioLevel(kVoiceActive, kAudioLevel));
-  EXPECT_THAT(kPacketWithTOAndAL,
-              ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTOAndAL.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
   // Set extension that requires two-byte header.
   VideoPlayoutDelay playout_delay(TimeDelta::Millis(30),
                                   TimeDelta::Millis(340));
   ASSERT_TRUE(packet.SetExtension<PlayoutDelayLimits>(playout_delay));
   EXPECT_THAT(kPacketWithTwoByteExtensionIdLast,
-              ElementsAreArray(packet.data(), packet.size()));
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 TEST(RtpPacketTest, CreateWithDynamicSizedExtensions) {
@@ -315,7 +319,8 @@ TEST(RtpPacketTest, CreateWithDynamicSizedExtensions) {
   packet.SetTimestamp(kTimestamp);
   packet.SetSsrc(kSsrc);
   packet.SetExtension<RtpStreamId>(kStreamId);
-  EXPECT_THAT(kPacketWithRsid, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithRsid,
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 TEST(RtpPacketTest, TryToCreateWithEmptyRsid) {
@@ -505,7 +510,9 @@ TEST(RtpPacketTest, UsesZerosForPadding) {
   RtpPacket packet;
 
   EXPECT_TRUE(packet.SetPadding(kPaddingSize));
-  EXPECT_THAT(MakeArrayView(packet.data() + 12, kPaddingSize - 1), Each(0));
+  EXPECT_THAT(
+      MakeArrayView(packet.data().subspan(12u).data(), kPaddingSize - 1),
+      Each(0));
 }
 
 TEST(RtpPacketTest, CreateOneBytePadding) {
@@ -529,7 +536,8 @@ TEST(RtpPacketTest, FailsToAddPaddingWithoutCapacity) {
 
 TEST(RtpPacketTest, ParseMinimum) {
   RtpPacketReceived packet;
-  EXPECT_TRUE(packet.Parse(kMinimumPacket, sizeof(kMinimumPacket)));
+  EXPECT_TRUE(packet.Parse(
+      kMinimumPacket, base::SpanificationSizeofForStdArray(kMinimumPacket)));
   EXPECT_EQ(kPayloadType, packet.PayloadType());
   EXPECT_EQ(kSeqNum, packet.SequenceNumber());
   EXPECT_EQ(kTimestamp, packet.Timestamp());
@@ -540,11 +548,13 @@ TEST(RtpPacketTest, ParseMinimum) {
 
 TEST(RtpPacketTest, ParseBuffer) {
   CopyOnWriteBuffer unparsed(kMinimumPacket);
-  const uint8_t* raw = unparsed.data();
+  const uint8_t* raw = unparsed.data().data();
 
   RtpPacketReceived packet;
   EXPECT_TRUE(packet.Parse(std::move(unparsed)));
-  EXPECT_EQ(raw, packet.data());  // Expect packet take the buffer without copy.
+  EXPECT_EQ(
+      raw,
+      packet.data().data());  // Expect packet take the buffer without copy.
   EXPECT_EQ(kSeqNum, packet.SequenceNumber());
   EXPECT_EQ(kTimestamp, packet.Timestamp());
   EXPECT_EQ(kSsrc, packet.Ssrc());
@@ -557,7 +567,8 @@ TEST(RtpPacketTest, ParseWithExtension) {
   extensions.Register<TransmissionOffset>(kTransmissionOffsetExtensionId);
 
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithTO, sizeof(kPacketWithTO)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithTO, base::SpanificationSizeofForStdArray(kPacketWithTO)));
   EXPECT_EQ(kPayloadType, packet.PayloadType());
   EXPECT_EQ(kSeqNum, packet.SequenceNumber());
   EXPECT_EQ(kTimestamp, packet.Timestamp());
@@ -645,7 +656,8 @@ TEST(RtpPacketTest, GetExtensionWithoutParametersReturnsOptionalValue) {
   extensions.Register<RtpStreamId>(kRtpStreamIdExtensionId);
 
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithTO, sizeof(kPacketWithTO)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithTO, base::SpanificationSizeofForStdArray(kPacketWithTO)));
 
   auto time_offset = packet.GetExtension<TransmissionOffset>();
   static_assert(
@@ -668,7 +680,8 @@ TEST(RtpPacketTest, GetRawExtensionWhenPresent) {
   RtpPacketToSend::ExtensionManager extensions;
   extensions.Register<RtpMid>(1);
   RtpPacket packet(&extensions);
-  ASSERT_TRUE(packet.Parse(kRawPacket, sizeof(kRawPacket)));
+  ASSERT_TRUE(packet.Parse(kRawPacket,
+                           base::SpanificationSizeofForStdArray(kRawPacket)));
   EXPECT_THAT(packet.GetRawExtension<RtpMid>(), ElementsAre('m', 'i', 'd'));
 }
 
@@ -684,7 +697,8 @@ TEST(RtpPacketTest, GetRawExtensionWhenAbsent) {
   RtpPacketToSend::ExtensionManager extensions;
   extensions.Register<RtpMid>(2);
   RtpPacket packet(&extensions);
-  ASSERT_TRUE(packet.Parse(kRawPacket, sizeof(kRawPacket)));
+  ASSERT_TRUE(packet.Parse(kRawPacket,
+                           base::SpanificationSizeofForStdArray(kRawPacket)));
   EXPECT_THAT(packet.GetRawExtension<RtpMid>(), IsEmpty());
 }
 
@@ -693,8 +707,9 @@ TEST(RtpPacketTest, ParseWithInvalidSizedExtension) {
   extensions.Register<TransmissionOffset>(kTransmissionOffsetExtensionId);
 
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithInvalidExtension,
-                           sizeof(kPacketWithInvalidExtension)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithInvalidExtension,
+      base::SpanificationSizeofForStdArray(kPacketWithInvalidExtension)));
 
   // Extension should be ignored.
   int32_t time_offset;
@@ -721,7 +736,8 @@ TEST(RtpPacketTest, ParseWithOverSizedExtension) {
   RtpPacketReceived packet(&extensions);
 
   // Parse should ignore bad extension and proceed.
-  EXPECT_TRUE(packet.Parse(bad_packet, sizeof(bad_packet)));
+  EXPECT_TRUE(packet.Parse(bad_packet,
+                           base::SpanificationSizeofForStdArray(bad_packet)));
   int32_t time_offset;
   // But extracting extension should fail.
   EXPECT_FALSE(packet.GetExtension<TransmissionOffset>(&time_offset));
@@ -732,7 +748,9 @@ TEST(RtpPacketTest, ParseWith2Extensions) {
   extensions.Register<TransmissionOffset>(kTransmissionOffsetExtensionId);
   extensions.Register<AudioLevelExtension>(kAudioLevelExtensionId);
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithTOAndAL, sizeof(kPacketWithTOAndAL)));
+  EXPECT_TRUE(
+      packet.Parse(kPacketWithTOAndAL,
+                   base::SpanificationSizeofForStdArray(kPacketWithTOAndAL)));
   int32_t time_offset;
   EXPECT_TRUE(packet.GetExtension<TransmissionOffset>(&time_offset));
   EXPECT_EQ(kTimeOffset, time_offset);
@@ -747,12 +765,15 @@ TEST(RtpPacketTest, ParseSecondPacketWithFewerExtensions) {
   extensions.Register<TransmissionOffset>(kTransmissionOffsetExtensionId);
   extensions.Register<AudioLevelExtension>(kAudioLevelExtensionId);
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithTOAndAL, sizeof(kPacketWithTOAndAL)));
+  EXPECT_TRUE(
+      packet.Parse(kPacketWithTOAndAL,
+                   base::SpanificationSizeofForStdArray(kPacketWithTOAndAL)));
   EXPECT_TRUE(packet.HasExtension<TransmissionOffset>());
   EXPECT_TRUE(packet.HasExtension<AudioLevelExtension>());
 
   // Second packet without audio level.
-  EXPECT_TRUE(packet.Parse(kPacketWithTO, sizeof(kPacketWithTO)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithTO, base::SpanificationSizeofForStdArray(kPacketWithTO)));
   EXPECT_TRUE(packet.HasExtension<TransmissionOffset>());
   EXPECT_FALSE(packet.HasExtension<AudioLevelExtension>());
 }
@@ -762,8 +783,9 @@ TEST(RtpPacketTest, ParseWith2ExtensionsInvalidPadding) {
   extensions.Register<TransmissionOffset>(kTransmissionOffsetExtensionId);
   extensions.Register<AudioLevelExtension>(kAudioLevelExtensionId);
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithTOAndALInvalidPadding,
-                           sizeof(kPacketWithTOAndALInvalidPadding)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithTOAndALInvalidPadding,
+      base::SpanificationSizeofForStdArray(kPacketWithTOAndALInvalidPadding)));
   int32_t time_offset;
   EXPECT_TRUE(packet.GetExtension<TransmissionOffset>(&time_offset));
   EXPECT_EQ(kTimeOffset, time_offset);
@@ -777,7 +799,8 @@ TEST(RtpPacketTest, ParseWith2ExtensionsReservedExtensionId) {
   extensions.Register<AudioLevelExtension>(kAudioLevelExtensionId);
   RtpPacketReceived packet(&extensions);
   EXPECT_TRUE(packet.Parse(kPacketWithTOAndALReservedExtensionId,
-                           sizeof(kPacketWithTOAndALReservedExtensionId)));
+                           base::SpanificationSizeofForStdArray(
+                               kPacketWithTOAndALReservedExtensionId)));
   int32_t time_offset;
   EXPECT_TRUE(packet.GetExtension<TransmissionOffset>(&time_offset));
   EXPECT_EQ(kTimeOffset, time_offset);
@@ -789,7 +812,8 @@ TEST(RtpPacketTest, ParseWithAllFeatures) {
   RtpPacketToSend::ExtensionManager extensions;
   extensions.Register<TransmissionOffset>(kTransmissionOffsetExtensionId);
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacket, sizeof(kPacket)));
+  EXPECT_TRUE(
+      packet.Parse(kPacket, base::SpanificationSizeofForStdArray(kPacket)));
   EXPECT_EQ(kPayloadType, packet.PayloadType());
   EXPECT_EQ(kSeqNum, packet.SequenceNumber());
   EXPECT_EQ(kTimestamp, packet.Timestamp());
@@ -805,8 +829,9 @@ TEST(RtpPacketTest, ParseTwoByteHeaderExtension) {
   RtpPacketToSend::ExtensionManager extensions;
   extensions.Register<TransmissionOffset>(kTwoByteExtensionId);
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithTwoByteHeaderExtension,
-                           sizeof(kPacketWithTwoByteHeaderExtension)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithTwoByteHeaderExtension,
+      base::SpanificationSizeofForStdArray(kPacketWithTwoByteHeaderExtension)));
   int32_t time_offset;
   EXPECT_TRUE(packet.GetExtension<TransmissionOffset>(&time_offset));
   EXPECT_EQ(kTimeOffset, time_offset);
@@ -817,7 +842,8 @@ TEST(RtpPacketTest, ParseLongTwoByteHeaderExtension) {
   extensions.Register<RtpMid>(kTwoByteExtensionId);
   RtpPacketReceived packet(&extensions);
   EXPECT_TRUE(packet.Parse(kPacketWithLongTwoByteHeaderExtension,
-                           sizeof(kPacketWithLongTwoByteHeaderExtension)));
+                           base::SpanificationSizeofForStdArray(
+                               kPacketWithLongTwoByteHeaderExtension)));
   std::string long_rtp_mid;
   EXPECT_TRUE(packet.GetExtension<RtpMid>(&long_rtp_mid));
   EXPECT_EQ(kLongMid, long_rtp_mid);
@@ -828,9 +854,9 @@ TEST(RtpPacketTest, ParseTwoByteHeaderExtensionWithPadding) {
   extensions.Register<TransmissionOffset>(kTwoByteExtensionId);
   extensions.Register<AudioLevelExtension>(kAudioLevelExtensionId);
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(
-      packet.Parse(kPacketWithTwoByteHeaderExtensionWithPadding,
-                   sizeof(kPacketWithTwoByteHeaderExtensionWithPadding)));
+  EXPECT_TRUE(packet.Parse(kPacketWithTwoByteHeaderExtensionWithPadding,
+                           base::SpanificationSizeofForStdArray(
+                               kPacketWithTwoByteHeaderExtensionWithPadding)));
   int32_t time_offset;
   EXPECT_TRUE(packet.GetExtension<TransmissionOffset>(&time_offset));
   EXPECT_EQ(kTimeOffset, time_offset);
@@ -842,7 +868,8 @@ TEST(RtpPacketTest, ParseTwoByteHeaderExtensionWithPadding) {
 
 TEST(RtpPacketTest, ParseWithExtensionDelayed) {
   RtpPacketReceived packet;
-  EXPECT_TRUE(packet.Parse(kPacketWithTO, sizeof(kPacketWithTO)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithTO, base::SpanificationSizeofForStdArray(kPacketWithTO)));
   EXPECT_EQ(kPayloadType, packet.PayloadType());
   EXPECT_EQ(kSeqNum, packet.SequenceNumber());
   EXPECT_EQ(kTimestamp, packet.Timestamp());
@@ -882,7 +909,8 @@ TEST(RtpPacketTest, ParseDynamicSizeExtension) {
   extensions.Register<RtpStreamId>(1);
   extensions.Register<RepairedRtpStreamId>(2);
   RtpPacketReceived packet(&extensions);
-  ASSERT_TRUE(packet.Parse(kPacket1, sizeof(kPacket1)));
+  ASSERT_TRUE(
+      packet.Parse(kPacket1, base::SpanificationSizeofForStdArray(kPacket1)));
 
   std::string rsid;
   EXPECT_TRUE(packet.GetExtension<RtpStreamId>(&rsid));
@@ -893,7 +921,8 @@ TEST(RtpPacketTest, ParseDynamicSizeExtension) {
   EXPECT_EQ(repaired_rsid, "HD");
 
   // Parse another packet with RtpStreamId extension of different size.
-  ASSERT_TRUE(packet.Parse(kPacket2, sizeof(kPacket2)));
+  ASSERT_TRUE(
+      packet.Parse(kPacket2, base::SpanificationSizeofForStdArray(kPacket2)));
   EXPECT_TRUE(packet.GetExtension<RtpStreamId>(&rsid));
   EXPECT_EQ(rsid, "HD");
   EXPECT_FALSE(packet.GetExtension<RepairedRtpStreamId>(&repaired_rsid));
@@ -903,7 +932,8 @@ TEST(RtpPacketTest, ParseWithMid) {
   RtpPacketReceived::ExtensionManager extensions;
   extensions.Register<RtpMid>(kRtpMidExtensionId);
   RtpPacketReceived packet(&extensions);
-  ASSERT_TRUE(packet.Parse(kPacketWithMid, sizeof(kPacketWithMid)));
+  ASSERT_TRUE(packet.Parse(
+      kPacketWithMid, base::SpanificationSizeofForStdArray(kPacketWithMid)));
 
   std::string mid;
   EXPECT_TRUE(packet.GetExtension<RtpMid>(&mid));
@@ -1027,8 +1057,9 @@ TEST(RtpPacketTest, ParseLegacyTimingFrameExtension) {
   RtpPacketReceived::ExtensionManager extensions;
   extensions.Register<VideoTimingExtension>(kVideoTimingExtensionId);
   RtpPacketReceived packet(&extensions);
-  EXPECT_TRUE(packet.Parse(kPacketWithLegacyTimingExtension,
-                           sizeof(kPacketWithLegacyTimingExtension)));
+  EXPECT_TRUE(packet.Parse(
+      kPacketWithLegacyTimingExtension,
+      base::SpanificationSizeofForStdArray(kPacketWithLegacyTimingExtension)));
   VideoSendTiming receivied_timing;
   EXPECT_TRUE(packet.GetExtension<VideoTimingExtension>(&receivied_timing));
 
@@ -1264,18 +1295,20 @@ TEST(RtpPacketTest, RemoveMultipleExtensions) {
   packet.SetExtension<AudioLevelExtension>(
       AudioLevel(kVoiceActive, kAudioLevel));
 
-  EXPECT_THAT(kPacketWithTOAndAL,
-              ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTOAndAL.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 
   // Remove one of two extensions.
   EXPECT_TRUE(packet.RemoveExtension(kRtpExtensionAudioLevel));
 
-  EXPECT_THAT(kPacketWithTO, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTO.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 
   // Remove remaining extension.
   EXPECT_TRUE(packet.RemoveExtension(kRtpExtensionTransmissionTimeOffset));
 
-  EXPECT_THAT(kMinimumPacket, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kMinimumPacket.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 // Tests that RtpPacket::RemoveExtension can successfully remove extension when
@@ -1293,8 +1326,8 @@ TEST(RtpPacketTest, RemoveExtensionPreservesOtherUnregisteredExtensions) {
   packet.SetExtension<AudioLevelExtension>(
       AudioLevel(kVoiceActive, kAudioLevel));
 
-  EXPECT_THAT(kPacketWithTOAndAL,
-              ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTOAndAL.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 
   // "Unregister" kRtpExtensionTransmissionTimeOffset.
   RtpPacketToSend::ExtensionManager extensions1;
@@ -1307,7 +1340,8 @@ TEST(RtpPacketTest, RemoveExtensionPreservesOtherUnregisteredExtensions) {
   // Remove registered extension.
   EXPECT_TRUE(packet.RemoveExtension(kRtpExtensionAudioLevel));
 
-  EXPECT_THAT(kPacketWithTO, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTO.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 // Tests that RtpPacket::RemoveExtension fails if extension is not present or
@@ -1323,17 +1357,20 @@ TEST(RtpPacketTest, RemoveExtensionFailure) {
   packet.SetSsrc(kSsrc);
   packet.SetExtension<TransmissionOffset>(kTimeOffset);
 
-  EXPECT_THAT(kPacketWithTO, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTO.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 
   // Try to remove extension, which was registered, but not set.
   EXPECT_FALSE(packet.RemoveExtension(kRtpExtensionAudioLevel));
 
-  EXPECT_THAT(kPacketWithTO, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTO.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 
   // Try to remove extension, which was not registered.
   EXPECT_FALSE(packet.RemoveExtension(kRtpExtensionPlayoutDelay));
 
-  EXPECT_THAT(kPacketWithTO, ElementsAreArray(packet.data(), packet.size()));
+  EXPECT_THAT(kPacketWithTO.data(),
+              ElementsAreArray(packet.data().data(), packet.size()));
 }
 
 TEST(RtpPacketTest, SetExtensionWithArray) {

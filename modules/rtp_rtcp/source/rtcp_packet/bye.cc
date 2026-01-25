@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
 #include "rtc_base/checks.h"
@@ -50,7 +51,7 @@ bool Bye::Parse(const CommonHeader& packet) {
         << "Packet is too small to contain CSRCs it promise to have.";
     return false;
   }
-  const uint8_t* const payload = packet.payload();
+  const base::span<const uint8_t> payload = packet.payload();
   bool has_reason = packet.payload_size_bytes() > 4u * src_count;
   uint8_t reason_length = 0;
   if (has_reason) {
@@ -65,15 +66,17 @@ bool Bye::Parse(const CommonHeader& packet) {
     SetSenderSsrc(0);
     csrcs_.clear();
   } else {
-    SetSenderSsrc(ByteReader<uint32_t>::ReadBigEndian(payload));
+    SetSenderSsrc(ByteReader<uint32_t>::ReadBigEndian(payload.data()));
     csrcs_.resize(src_count - 1);
     for (size_t i = 1; i < src_count; ++i)
-      csrcs_[i - 1] = ByteReader<uint32_t>::ReadBigEndian(&payload[4 * i]);
+      csrcs_[i - 1] =
+          ByteReader<uint32_t>::ReadBigEndian((&payload).data()[4 * i]);
   }
 
   if (has_reason) {
-    reason_.assign(reinterpret_cast<const char*>(&payload[4u * src_count + 1]),
-                   reason_length);
+    reason_.assign(
+        base::as_byte_span(payload.subspan(4u * src_count + 1).data()),
+        reason_length);
   } else {
     reason_.clear();
   }
@@ -81,12 +84,12 @@ bool Bye::Parse(const CommonHeader& packet) {
   return true;
 }
 
-bool Bye::Create(uint8_t* packet,
+bool Bye::Create(base::span<uint8_t> packet,
                  size_t* index,
                  size_t max_length,
                  PacketReadyCallback callback) const {
   while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
+    if (!OnBufferFull(packet.data(), index, callback))
       return false;
   }
   const size_t index_end = *index + BlockLength();
@@ -103,13 +106,13 @@ bool Bye::Create(uint8_t* packet,
   if (!reason_.empty()) {
     uint8_t reason_length = static_cast<uint8_t>(reason_.size());
     packet[(*index)++] = reason_length;
-    memcpy(&packet[*index], reason_.data(), reason_length);
+    memcpy(packet.subspan(*index).data(), reason_.data(), reason_length);
     *index += reason_length;
     // Add padding bytes if needed.
     size_t bytes_to_pad = index_end - *index;
     RTC_DCHECK_LE(bytes_to_pad, 3);
     if (bytes_to_pad > 0) {
-      memset(&packet[*index], 0, bytes_to_pad);
+      memset(packet.subspan(*index).data(), 0, bytes_to_pad);
       *index += bytes_to_pad;
     }
   }

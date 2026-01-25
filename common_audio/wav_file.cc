@@ -18,6 +18,7 @@
 #include <utility>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/wav_header.h"
 #include "rtc_base/checks.h"
@@ -90,7 +91,7 @@ void WavReader::Reset() {
 }
 
 size_t WavReader::ReadSamples(const size_t num_samples,
-                              int16_t* const samples) {
+                              const base::span<int16_t> samples) {
 #ifndef WEBRTC_ARCH_LITTLE_ENDIAN
 #error "Need to convert samples to big-endian when reading from WAV file"
 #endif
@@ -130,7 +131,8 @@ size_t WavReader::ReadSamples(const size_t num_samples,
   return num_samples - num_samples_left_to_read;
 }
 
-size_t WavReader::ReadSamples(const size_t num_samples, float* const samples) {
+size_t WavReader::ReadSamples(const size_t num_samples,
+                              const base::span<float> samples) {
 #ifndef WEBRTC_ARCH_LITTLE_ENDIAN
 #error "Need to convert samples to big-endian when reading from WAV file"
 #endif
@@ -214,7 +216,8 @@ WavWriter::WavWriter(FileWrapper file,
   RTC_CHECK(file_.Write(blank_header, WavHeaderSize(format_)));
 }
 
-void WavWriter::WriteSamples(const int16_t* samples, size_t num_samples) {
+void WavWriter::WriteSamples(base::span<const int16_t> samples,
+                             size_t num_samples) {
 #ifndef WEBRTC_ARCH_LITTLE_ENDIAN
 #error "Need to convert samples to little-endian when writing to WAV file"
 #endif
@@ -244,7 +247,8 @@ void WavWriter::WriteSamples(const int16_t* samples, size_t num_samples) {
   }
 }
 
-void WavWriter::WriteSamples(const float* samples, size_t num_samples) {
+void WavWriter::WriteSamples(base::span<const float> samples,
+                             size_t num_samples) {
 #ifndef WEBRTC_ARCH_LITTLE_ENDIAN
 #error "Need to convert samples to little-endian when writing to WAV file"
 #endif

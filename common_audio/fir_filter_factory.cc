@@ -12,6 +12,7 @@
 
 #include <cstddef>
 
+#include "base/containers/span.h"
 #include "common_audio/fir_filter_c.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/cpu_info.h"
@@ -26,10 +27,11 @@
 
 namespace webrtc {
 
-FIRFilter* CreateFirFilter(const float* coefficients,
+FIRFilter* CreateFirFilter(base::span<const float> coefficients,
                            size_t coefficients_length,
                            size_t max_input_length) {
-  if (!coefficients || coefficients_length <= 0 || max_input_length <= 0) {
+  if (coefficients.empty() || coefficients_length <= 0 ||
+      max_input_length <= 0) {
     RTC_DCHECK_NOTREACHED();
     return nullptr;
   }

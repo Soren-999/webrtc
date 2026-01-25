@@ -14,6 +14,9 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
+
+#include "base/containers/span.h"
 #include "common_audio/vad/include/webrtc_vad.h"
 #include "modules/audio_processing/vad/common.h"
 
@@ -40,7 +43,7 @@ class StandaloneVad {
   // classified as passive. In this way, when probabilities are combined, the
   // effect of the stand-alone VAD is neutral if the input is classified as
   // active.
-  int GetActivity(double* p, size_t length_p);
+  int GetActivity(base::span<double> p, size_t length_p);
 
   // Expecting 10 ms of 16 kHz audio to be pushed in.
   int AddAudio(const int16_t* data, size_t length);
@@ -59,7 +62,7 @@ class StandaloneVad {
 
   // TODO(turajs): Is there a way to use scoped-pointer here?
   VadInst* vad_;
-  int16_t buffer_[kMaxNum10msFrames * kLength10Ms];
+  std::array<int16_t, kMaxNum10msFrames * kLength10Ms> buffer_;
   size_t index_;
   int mode_;
 };

@@ -78,9 +78,9 @@ void IdentifyStrongNarrowBandComponent(const RenderBuffer& render_buffer,
         render_buffer.Spectrum(0)[channel];
 
     // Identify the spectral peak.
-    const int peak_bin =
-        static_cast<int>(std::max_element(X2_latest.begin(), X2_latest.end()) -
-                         X2_latest.begin());
+    const int peak_bin = static_cast<int>(
+        std::max_element(X2_latest.begin().data(), X2_latest.end()) -
+        X2_latest.begin());
 
     // Compute the level around the peak.
     float non_peak_power = 0.f;

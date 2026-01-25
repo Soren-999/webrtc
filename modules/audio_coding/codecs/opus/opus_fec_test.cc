@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -183,9 +184,11 @@ TEST_P(OpusFecTest, RandomPacketLossTest) {
   int time_now_ms, fec_frames;
   int actual_packet_loss_rate;
   bool lost_current, lost_previous;
-  mode mode_set[3] = {{.fec = true, .target_packet_loss_rate = 0},
-                      {.fec = false, .target_packet_loss_rate = 0},
-                      {.fec = true, .target_packet_loss_rate = 50}};
+  std::array<mode, 3> mode_set = {{
+      {.fec = true, .target_packet_loss_rate = 0},
+      {.fec = false, .target_packet_loss_rate = 0},
+      {.fec = true, .target_packet_loss_rate = 50},
+  }};
 
   lost_current = false;
   for (int i = 0; i < 3; i++) {

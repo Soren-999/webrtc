@@ -62,6 +62,7 @@
 #include "absl/strings/str_cat.h"
 #include "absl/strings/string_view.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/system/inline.h"
@@ -356,7 +357,7 @@ ToStringVal MakeVal(const T& x) {
 }
 
 #if RTC_LOG_ENABLED()
-void Log(const LogArgType* fmt, ...);
+void Log(base::span<const LogArgType> fmt, ...);
 #else
 inline void Log(const LogArgType* fmt, ...) {
   // Do nothing, shouldn't be invoked

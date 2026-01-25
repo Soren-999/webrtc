@@ -10,10 +10,12 @@
 
 #include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/random.h"
 #include "test/gtest.h"
 
@@ -34,7 +36,7 @@ constexpr size_t kBufferLength = ReportBlock::kLength;
 
 TEST(RtcpPacketReportBlockTest, ParseChecksLength) {
   uint8_t buffer[kBufferLength];
-  memset(buffer, 0, sizeof(buffer));
+  memset(buffer.data(), 0, base::SpanificationSizeofForStdArray(buffer));
 
   ReportBlock rb;
   EXPECT_FALSE(rb.Parse(buffer, kBufferLength - 1));
@@ -42,7 +44,7 @@ TEST(RtcpPacketReportBlockTest, ParseChecksLength) {
 }
 
 TEST(RtcpPacketReportBlockTest, ParseAnyData) {
-  uint8_t buffer[kBufferLength];
+  std::array<uint8_t, kBufferLength> buffer;
   // Fill buffer with semi-random data.
   Random generator(0x256F8A285EC829ull);
   for (size_t i = 0; i < kBufferLength; ++i)

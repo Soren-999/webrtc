@@ -51,9 +51,10 @@ class OpusFrame : public AudioDecoder::EncodedAudioFrame {
   size_t Duration() const override {
     int ret;
     if (is_primary_payload_) {
-      ret = decoder_->PacketDuration(payload_.data(), payload_.size());
+      ret = decoder_->PacketDuration(payload_.data().data(), payload_.size());
     } else {
-      ret = decoder_->PacketDurationRedundant(payload_.data(), payload_.size());
+      ret = decoder_->PacketDurationRedundant(payload_.data().data(),
+                                              payload_.size());
     }
     return (ret < 0) ? 0 : static_cast<size_t>(ret);
   }
@@ -66,12 +67,12 @@ class OpusFrame : public AudioDecoder::EncodedAudioFrame {
     int ret;
     if (is_primary_payload_) {
       ret = decoder_->Decode(
-          payload_.data(), payload_.size(), decoder_->SampleRateHz(),
-          decoded.size() * sizeof(int16_t), decoded.data(), &speech_type);
+          payload_.data().data(), payload_.size(), decoder_->SampleRateHz(),
+          decoded.size() * sizeof(int16_t), decoded, &speech_type);
     } else {
       ret = decoder_->DecodeRedundant(
-          payload_.data(), payload_.size(), decoder_->SampleRateHz(),
-          decoded.size() * sizeof(int16_t), decoded.data(), &speech_type);
+          payload_.data().data(), payload_.size(), decoder_->SampleRateHz(),
+          decoded.size() * sizeof(int16_t), decoded, &speech_type);
     }
 
     if (ret < 0)

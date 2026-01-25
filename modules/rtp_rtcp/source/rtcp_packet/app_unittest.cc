@@ -62,7 +62,7 @@ TEST(RtcpPacketAppTest, CreateWithoutData) {
 
   Buffer raw = app.Build();
 
-  EXPECT_THAT(make_tuple(raw.data(), raw.size()),
+  EXPECT_THAT(make_tuple(raw.data().data(), raw.size()),
               ElementsAreArray(kPacketWithoutData));
 }
 
@@ -85,7 +85,7 @@ TEST(RtcpPacketAppTest, CreateWithData) {
 
   Buffer raw = app.Build();
 
-  EXPECT_THAT(make_tuple(raw.data(), raw.size()),
+  EXPECT_THAT(make_tuple(raw.data().data(), raw.size()),
               ElementsAreArray(kPacketWithData));
 }
 

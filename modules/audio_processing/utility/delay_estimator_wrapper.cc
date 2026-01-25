@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/utility/delay_estimator.h"
 #include "modules/audio_processing/utility/delay_estimator_internal.h"
 #include "rtc_base/checks.h"
@@ -60,8 +61,8 @@ static void MeanEstimatorFloat(float new_value,
 // Return:
 //      - out                 : Binary spectrum.
 //
-static uint32_t BinarySpectrumFix(const uint16_t* spectrum,
-                                  SpectrumType* threshold_spectrum,
+static uint32_t BinarySpectrumFix(base::span<const uint16_t> spectrum,
+                                  base::span<SpectrumType> threshold_spectrum,
                                   int q_domain,
                                   int* threshold_initialized) {
   int i = kBandFirst;
@@ -95,8 +96,8 @@ static uint32_t BinarySpectrumFix(const uint16_t* spectrum,
   return out;
 }
 
-static uint32_t BinarySpectrumFloat(const float* spectrum,
-                                    SpectrumType* threshold_spectrum,
+static uint32_t BinarySpectrumFloat(base::span<const float> spectrum,
+                                    base::span<SpectrumType> threshold_spectrum,
                                     int* threshold_initialized) {
   int i = kBandFirst;
   uint32_t out = 0;
@@ -132,8 +133,8 @@ void WebRtc_FreeDelayEstimatorFarend(void* handle) {
     return;
   }
 
-  free(self->mean_far_spectrum);
-  self->mean_far_spectrum = nullptr;
+  free(self->mean_far_spectrum.data());
+  self->mean_far_spectrum = {};
 
   WebRtc_FreeBinaryDelayEstimatorFarend(self->binary_farend);
   self->binary_farend = nullptr;
@@ -187,7 +188,7 @@ int WebRtc_InitDelayEstimatorFarend(void* handle) {
   WebRtc_InitBinaryDelayEstimatorFarend(self->binary_farend);
 
   // Set averaged far and near end spectra to zero.
-  memset(self->mean_far_spectrum, 0,
+  memset(self->mean_far_spectrum.data(), 0,
          sizeof(SpectrumType) * self->spectrum_size);
   // Reset initialization indicators.
   self->far_spectrum_initialized = 0;
@@ -202,7 +203,7 @@ void WebRtc_SoftResetDelayEstimatorFarend(void* handle, int delay_shift) {
 }
 
 int WebRtc_AddFarSpectrumFix(void* handle,
-                             const uint16_t* far_spectrum,
+                             base::span<const uint16_t> far_spectrum,
                              int spectrum_size,
                              int far_q) {
   DelayEstimatorFarend* self = (DelayEstimatorFarend*)handle;
@@ -233,7 +234,7 @@ int WebRtc_AddFarSpectrumFix(void* handle,
 }
 
 int WebRtc_AddFarSpectrumFloat(void* handle,
-                               const float* far_spectrum,
+                               base::span<const float> far_spectrum,
                                int spectrum_size) {
   DelayEstimatorFarend* self = (DelayEstimatorFarend*)handle;
   uint32_t binary_spectrum = 0;
@@ -265,8 +266,8 @@ void WebRtc_FreeDelayEstimator(void* handle) {
     return;
   }
 
-  free(self->mean_near_spectrum);
-  self->mean_near_spectrum = nullptr;
+  free(self->mean_near_spectrum.data());
+  self->mean_near_spectrum = {};
 
   WebRtc_FreeBinaryDelayEstimator(self->binary_handle);
   self->binary_handle = nullptr;
@@ -317,7 +318,7 @@ int WebRtc_InitDelayEstimator(void* handle) {
   WebRtc_InitBinaryDelayEstimator(self->binary_handle);
 
   // Set averaged far and near end spectra to zero.
-  memset(self->mean_near_spectrum, 0,
+  memset(self->mean_near_spectrum.data(), 0,
          sizeof(SpectrumType) * self->spectrum_size);
   // Reset initialization indicators.
   self->near_spectrum_initialized = 0;
@@ -416,7 +417,7 @@ int WebRtc_is_robust_validation_enabled(const void* handle) {
 }
 
 int WebRtc_DelayEstimatorProcessFix(void* handle,
-                                    const uint16_t* near_spectrum,
+                                    base::span<const uint16_t> near_spectrum,
                                     int spectrum_size,
                                     int near_q) {
   DelayEstimator* self = (DelayEstimator*)handle;
@@ -447,7 +448,7 @@ int WebRtc_DelayEstimatorProcessFix(void* handle,
 }
 
 int WebRtc_DelayEstimatorProcessFloat(void* handle,
-                                      const float* near_spectrum,
+                                      base::span<const float> near_spectrum,
                                       int spectrum_size) {
   DelayEstimator* self = (DelayEstimator*)handle;
   uint32_t binary_spectrum = 0;

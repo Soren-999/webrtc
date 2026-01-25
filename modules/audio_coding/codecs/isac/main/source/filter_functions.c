@@ -10,6 +10,10 @@
 
 #include <memory.h>
 #include <string.h>
+#include <array>
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+
 #ifdef WEBRTC_ANDROID
 #include <stdlib.h>
 #endif
@@ -17,8 +21,8 @@
 #include "modules/audio_coding/codecs/isac/main/source/isac_vad.h"
 #include "modules/audio_coding/codecs/isac/main/source/pitch_estimator.h"
 
-static void WebRtcIsac_AllPoleFilter(double* InOut,
-                                     double* Coef,
+static void WebRtcIsac_AllPoleFilter(base::span<double>InOut,
+                                     base::span<double>Coef,
                                      size_t lengthInOut,
                                      int orderCoef) {
   /* the state of filter is assumed to be in InOut[-1] to InOut[-orderCoef] */
@@ -34,25 +38,25 @@ static void WebRtcIsac_AllPoleFilter(double* InOut,
       for (k = 2; k <= orderCoef; k++) {
         sum += Coef[k] * InOut[-k];
       }
-      *InOut++ -= sum;
+      (base::PostIncrementSpan(InOut))[0] -= sum;
     }
   } else {
     scal = 1.0 / Coef[0];
     for (n = 0; n < lengthInOut; n++) {
-      *InOut *= scal;
+       InOut[0] *= scal;
       for (k = 1; k <= orderCoef; k++) {
-        *InOut -= scal * Coef[k] * InOut[-k];
+         InOut[0] -= scal * Coef[k] * InOut[-k];
       }
-      InOut++;
+      base::PostIncrementSpan(InOut);
     }
   }
 }
 
-static void WebRtcIsac_AllZeroFilter(double* In,
-                                     double* Coef,
+static void WebRtcIsac_AllZeroFilter(base::span<double>In,
+                                     base::span<double>Coef,
                                      size_t lengthInOut,
                                      int orderCoef,
-                                     double* Out) {
+                                     base::span<double>Out) {
   /* the state of filter is assumed to be in In[-1] to In[-orderCoef] */
 
   size_t n;
@@ -66,17 +70,17 @@ static void WebRtcIsac_AllZeroFilter(double* In,
       tmp += Coef[k] * In[-k];
     }
 
-    *Out++ = tmp;
-    In++;
+    (base::PostIncrementSpan(Out))[0] = tmp;
+    base::PostIncrementSpan(In);
   }
 }
 
-static void WebRtcIsac_ZeroPoleFilter(double* In,
-                                      double* ZeroCoef,
-                                      double* PoleCoef,
+static void WebRtcIsac_ZeroPoleFilter(base::span<double>In,
+                                      base::span<double>ZeroCoef,
+                                      base::span<double>PoleCoef,
                                       size_t lengthInOut,
                                       int orderCoef,
-                                      double* Out) {
+                                      base::span<double>Out) {
   /* the state of the zero section is assumed to be in In[-1] to In[-orderCoef]
    */
   /* the state of the pole section is assumed to be in Out[-1] to
@@ -86,10 +90,10 @@ static void WebRtcIsac_ZeroPoleFilter(double* In,
   WebRtcIsac_AllPoleFilter(Out, PoleCoef, lengthInOut, orderCoef);
 }
 
-void WebRtcIsac_AutoCorr(double* r, const double* x, size_t N, size_t order) {
+void WebRtcIsac_AutoCorr(base::span<double>r, base::span<const double>x, size_t N, size_t order) {
   size_t lag, n;
   double sum, prod;
-  const double* x_lag;
+  base::span<const double>x_lag;
 
   for (lag = 0; lag <= order; lag++) {
     sum = 0.0f;
@@ -104,8 +108,8 @@ void WebRtcIsac_AutoCorr(double* r, const double* x, size_t N, size_t order) {
   }
 }
 
-static void WebRtcIsac_BwExpand(double* out,
-                                double* in,
+static void WebRtcIsac_BwExpand(base::span<double>out,
+                                base::span<double>in,
                                 double coef,
                                 size_t length) {
   size_t i;
@@ -124,26 +128,26 @@ void WebRtcIsac_WeightingFilter(const double* in,
                                 double* weiout,
                                 double* whiout,
                                 WeightFiltstr* wfdata) {
-  double tmpbuffer[PITCH_FRAME_LEN + PITCH_WLPCBUFLEN];
+  std::array<double, PITCH_FRAME_LEN + PITCH_WLPCBUFLEN> tmpbuffer;
   double corr[PITCH_WLPCORDER + 1], rc[PITCH_WLPCORDER + 1];
   double apol[PITCH_WLPCORDER + 1], apolr[PITCH_WLPCORDER + 1];
-  double rho = 0.9, *inp, *dp, *dp2;
-  double whoutbuf[PITCH_WLPCBUFLEN + PITCH_WLPCORDER];
-  double weoutbuf[PITCH_WLPCBUFLEN + PITCH_WLPCORDER];
-  double *weo, *who, opol[PITCH_WLPCORDER + 1], ext[PITCH_WLPCWINLEN];
+  base::span<double>dp2;
+  std::array<double, PITCH_WLPCBUFLEN + PITCH_WLPCORDER> whoutbuf;
+  std::array<double, PITCH_WLPCBUFLEN + PITCH_WLPCORDER> weoutbuf;
+  std::array<double, PITCH_WLPCWINLEN> ext;
   int k, n, endpos, start;
 
   /* Set up buffer and states */
-  memcpy(tmpbuffer, wfdata->buffer, sizeof(double) * PITCH_WLPCBUFLEN);
-  memcpy(tmpbuffer + PITCH_WLPCBUFLEN, in, sizeof(double) * PITCH_FRAME_LEN);
-  memcpy(wfdata->buffer, tmpbuffer + PITCH_FRAME_LEN,
+  memcpy(tmpbuffer.data(), wfdata->buffer.data(), sizeof(double) * PITCH_WLPCBUFLEN);
+  memcpy(base::span<double>(tmpbuffer ).subspan( PITCH_WLPCBUFLEN, in, sizeof(double) * PITCH_FRAME_LEN);
+  memcpy(wfdata->buffer.data(), base::span<double>(tmpbuffer ).subspan( PITCH_FRAME_LEN,
          sizeof(double) * PITCH_WLPCBUFLEN);
 
   dp = weoutbuf;
   dp2 = whoutbuf;
   for (k = 0; k < PITCH_WLPCORDER; k++) {
-    *dp++ = wfdata->weostate[k];
-    *dp2++ = wfdata->whostate[k];
+    (base::PostIncrementSpan(dp))[0] = wfdata->weostate[k];
+    (base::PostIncrementSpan(dp2))[0] = wfdata->whostate[k];
     opol[k] = 0.0;
   }
   opol[0] = 1.0;
@@ -152,7 +156,7 @@ void WebRtcIsac_WeightingFilter(const double* in,
   who = dp2;
 
   endpos = PITCH_WLPCBUFLEN + PITCH_SUBFRAME_LEN;
-  inp = tmpbuffer + PITCH_WLPCBUFLEN;
+  inp = base::span<double>(tmpbuffer ).subspan( PITCH_WLPCBUFLEN;
 
   for (n = 0; n < PITCH_SUBFRAMES; n++) {
     /* Windowing */
@@ -186,6 +190,6 @@ void WebRtcIsac_WeightingFilter(const double* in,
   }
 
   /* Export output data */
-  memcpy(weiout, weoutbuf + PITCH_WLPCORDER, sizeof(double) * PITCH_FRAME_LEN);
-  memcpy(whiout, whoutbuf + PITCH_WLPCORDER, sizeof(double) * PITCH_FRAME_LEN);
+  memcpy(weiout, base::span<double>(weoutbuf ).subspan( PITCH_WLPCORDER, sizeof(double) * PITCH_FRAME_LEN);
+  memcpy(whiout, base::span<double>(whoutbuf ).subspan( PITCH_WLPCORDER, sizeof(double) * PITCH_FRAME_LEN);
 }

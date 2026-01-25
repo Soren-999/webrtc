@@ -16,6 +16,7 @@
 
 #include "api/array_view.h"
 #include "api/function_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 
 namespace webrtc {
@@ -74,7 +75,7 @@ class RtcpPacket {
   // Creates packet in the given buffer at the given position.
   // Calls PacketReadyCallback::OnPacketReady if remaining buffer is too small
   // and assume buffer can be reused after OnPacketReady returns.
-  virtual bool Create(uint8_t* packet,
+  virtual bool Create(base::span<uint8_t> packet,
                       size_t* index,
                       size_t max_length,
                       PacketReadyCallback callback) const = 0;
@@ -87,14 +88,14 @@ class RtcpPacket {
   static void CreateHeader(size_t count_or_format,
                            uint8_t packet_type,
                            size_t block_length,  // Payload size in 32bit words.
-                           uint8_t* buffer,
+                           base::span<uint8_t> buffer,
                            size_t* pos);
 
   static void CreateHeader(size_t count_or_format,
                            uint8_t packet_type,
                            size_t block_length,  // Payload size in 32bit words.
                            bool padding,  // True if there are padding bytes.
-                           uint8_t* buffer,
+                           base::span<uint8_t> buffer,
                            size_t* pos);
 
   bool OnBufferFull(uint8_t* packet,

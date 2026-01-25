@@ -24,6 +24,7 @@
 #include "api/audio/audio_processing.h"
 #include "api/environment/environment.h"
 #include "api/field_trials_view.h"
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "modules/audio_processing/agc/agc.h"
 #include "modules/audio_processing/agc/gain_control.h"
@@ -124,7 +125,7 @@ int LevelFromGainError(int gain_error, int level, int min_mic_level) {
 
 // Returns the proportion of samples in the buffer which are at full-scale
 // (and presumably clipped).
-float ComputeClippedRatio(const float* const* audio,
+float ComputeClippedRatio(base::span<const float* const> audio,
                           size_t num_channels,
                           size_t samples_per_channel) {
   RTC_DCHECK_GT(samples_per_channel, 0);
@@ -550,9 +551,9 @@ void AgcManagerDirect::SetupDigitalGainControl(
 }
 
 void AgcManagerDirect::AnalyzePreProcess(const AudioBuffer& audio_buffer) {
-  const float* const* audio = audio_buffer.channels_const();
+  base::span<const float* const> audio = audio_buffer.channels_const();
   size_t samples_per_channel = audio_buffer.num_frames();
-  RTC_DCHECK(audio);
+  RTC_DCHECK(!audio.empty());
 
   AggregateChannelLevels();
   if (!capture_output_used_) {
@@ -560,8 +561,9 @@ void AgcManagerDirect::AnalyzePreProcess(const AudioBuffer& audio_buffer) {
   }
 
   if (!!clipping_predictor_) {
-    AudioFrameView<const float> frame = AudioFrameView<const float>(
-        audio, num_capture_channels_, static_cast<int>(samples_per_channel));
+    AudioFrameView<const float> frame =
+        AudioFrameView<const float>(audio.data(), num_capture_channels_,
+                                    static_cast<int>(samples_per_channel));
     clipping_predictor_->Analyze(frame);
   }
 
@@ -652,10 +654,10 @@ void AgcManagerDirect::Process(const AudioBuffer& audio_buffer,
   }
   for (size_t ch = 0; ch < channel_agcs_.size(); ++ch) {
     std::array<int16_t, AudioBuffer::kMaxSampleRate / 100> audio_data;
-    int16_t* audio_use = audio_data.data();
+    base::span<int16_t> audio_use = audio_data;
     FloatS16ToS16(audio_buffer.split_bands_const_f(ch)[0], num_frames_per_band,
                   audio_use);
-    channel_agcs_[ch]->Process({audio_use, num_frames_per_band},
+    channel_agcs_[ch]->Process({audio_use.data(), num_frames_per_band},
                                rms_error_override);
     new_compressions_to_set_[ch] = channel_agcs_[ch]->new_compression();
   }

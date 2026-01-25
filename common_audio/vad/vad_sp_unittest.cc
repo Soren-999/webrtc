@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 
@@ -27,12 +28,12 @@ TEST_F(VadTest, vad_sp) {
   const size_t kMaxFrameLenSp = 960;  // Maximum frame length in this unittest.
   int16_t zeros[kMaxFrameLenSp] = {0};
   int32_t state[2] = {0};
-  int16_t data_in[kMaxFrameLenSp];
-  int16_t data_out[kMaxFrameLenSp];
+  std::array<int16_t, kMaxFrameLenSp> data_in;
+  std::array<int16_t, kMaxFrameLenSp> data_out;
 
   // We expect the first value to be 1600 as long as `frame_counter` is zero,
   // which is true for the first iteration.
-  static const int16_t kReferenceMin[32] = {
+  static const std::array<int16_t, 32> kReferenceMin = {
       1600, 720, 509, 512, 532, 552,  570, 588, 606, 624, 642,
       659,  675, 691, 707, 723, 1600, 544, 502, 522, 542, 561,
       579,  597, 615, 633, 651, 667,  683, 699, 715, 731};
@@ -43,14 +44,15 @@ TEST_F(VadTest, vad_sp) {
     data_in[i] = static_cast<int16_t>(i * i);
   }
   // Input values all zeros, expect all zeros out.
-  WebRtcVad_Downsampling(zeros, data_out, state, kMaxFrameLenSp);
+  WebRtcVad_Downsampling(zeros, data_out.data(), state, kMaxFrameLenSp);
   EXPECT_EQ(0, state[0]);
   EXPECT_EQ(0, state[1]);
   for (size_t i = 0; i < kMaxFrameLenSp / 2; ++i) {
     EXPECT_EQ(0, data_out[i]);
   }
   // Make a simple non-zero data test.
-  WebRtcVad_Downsampling(data_in, data_out, state, kMaxFrameLenSp);
+  WebRtcVad_Downsampling(data_in.data(), data_out.data(), state,
+                         kMaxFrameLenSp);
   EXPECT_EQ(207, state[0]);
   EXPECT_EQ(2270, state[1]);
 

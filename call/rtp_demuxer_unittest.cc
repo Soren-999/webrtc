@@ -10,6 +10,7 @@
 
 #include "call/rtp_demuxer.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -288,8 +289,8 @@ TEST_F(RtpDemuxerTest, DISABLED_RejectAddSinkForSamePayloadTypes) {
 // Routing Tests
 
 TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkBySsrc) {
-  constexpr uint32_t ssrcs[] = {101, 202, 303};
-  MockRtpPacketSink sinks[std::size(ssrcs)];
+  constexpr auto ssrcs = std::to_array<uint32_t>({101, 202, 303});
+  std::array<MockRtpPacketSink, std::size(ssrcs)> sinks;
   for (size_t i = 0; i < std::size(ssrcs); i++) {
     AddSinkOnlySsrc(ssrcs[i], &sinks[i]);
   }
@@ -302,8 +303,8 @@ TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkBySsrc) {
 }
 
 TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByRsid) {
-  const std::string rsids[] = {"a", "b", "c"};
-  MockRtpPacketSink sinks[std::size(rsids)];
+  const auto rsids = std::to_array<std::string>({"a", "b", "c"});
+  std::array<MockRtpPacketSink, std::size(rsids)> sinks;
   for (size_t i = 0; i < std::size(rsids); i++) {
     AddSinkOnlyRsid(rsids[i], &sinks[i]);
   }
@@ -316,8 +317,8 @@ TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByRsid) {
 }
 
 TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByMid) {
-  const std::string mids[] = {"a", "v", "s"};
-  MockRtpPacketSink sinks[std::size(mids)];
+  const auto mids = std::to_array<std::string>({"a", "v", "s"});
+  std::array<MockRtpPacketSink, std::size(mids)> sinks;
   for (size_t i = 0; i < std::size(mids); i++) {
     AddSinkOnlyMid(mids[i], &sinks[i]);
   }
@@ -374,7 +375,7 @@ TEST_F(RtpDemuxerTest, PacketsDeliveredInRightOrder) {
   MockRtpPacketSink sink;
   AddSinkOnlySsrc(ssrc, &sink);
 
-  std::unique_ptr<RtpPacketReceived> packets[5];
+  std::array<std::unique_ptr<RtpPacketReceived>, 5> packets;
   for (size_t i = 0; i < std::size(packets); i++) {
     packets[i] = CreatePacketWithSsrc(ssrc);
     packets[i]->SetSequenceNumber(checked_cast<uint16_t>(i));
@@ -507,7 +508,7 @@ TEST_F(RtpDemuxerTest, RsidLearnedAndLaterPacketsDeliveredWithOnlySsrc) {
 
   // Create a sequence of RTP packets, where only the first one actually
   // mentions the RSID.
-  std::unique_ptr<RtpPacketReceived> packets[5];
+  std::array<std::unique_ptr<RtpPacketReceived>, 5> packets;
   constexpr uint32_t rsid_ssrc = 111;
   packets[0] = CreatePacketWithSsrcRsid(rsid_ssrc, rsid);
   for (size_t i = 1; i < std::size(packets); i++) {
@@ -655,7 +656,7 @@ TEST_F(RtpDemuxerTest, FirstSsrcAssociatedWithAnRsidIsNotForgotten) {
 
 TEST_F(RtpDemuxerTest, MultipleRsidsOnSameSink) {
   MockRtpPacketSink sink;
-  const std::string rsids[] = {"a", "b", "c"};
+  const auto rsids = std::to_array<std::string>({"a", "b", "c"});
 
   for (const std::string& rsid : rsids) {
     AddSinkOnlyRsid(rsid, &sink);

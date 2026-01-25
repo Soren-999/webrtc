@@ -16,6 +16,8 @@
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/byte_order.h"
 
 namespace webrtc {
@@ -26,14 +28,14 @@ ByteBufferWriter::ByteBufferWriter(const uint8_t* bytes, size_t len)
     : ByteBufferWriterT(bytes, len) {}
 
 ByteBufferReader::ByteBufferReader(ArrayView<const uint8_t> bytes) {
-  Construct(bytes.data(), bytes.size());
+  Construct(bytes, bytes.size());
 }
 
 ByteBufferReader::ByteBufferReader(const ByteBufferWriter& buf) {
-  Construct(reinterpret_cast<const uint8_t*>(buf.Data()), buf.Length());
+  Construct(base::as_byte_span(buf.Data()), buf.Length());
 }
 
-void ByteBufferReader::Construct(const uint8_t* bytes, size_t len) {
+void ByteBufferReader::Construct(base::span<const uint8_t> bytes, size_t len) {
   bytes_ = bytes;
   size_ = len;
   start_ = 0;
@@ -65,10 +67,11 @@ bool ByteBufferReader::ReadUInt24(uint32_t* val) {
     return false;
 
   uint32_t v = 0;
-  uint8_t* read_into = reinterpret_cast<uint8_t*>(&v);
-  ++read_into;
+  base::span<uint8_t> read_into =
+      base::as_writable_byte_span(base::span_from_ref(v));
+  base::PreIncrementSpan(read_into);
 
-  if (!ReadBytes(read_into, 3)) {
+  if (!ReadBytes(read_into.data(), 3)) {
     return false;
   } else {
     *val = NetworkToHost32(v);
@@ -132,7 +135,7 @@ bool ByteBufferReader::ReadString(std::string* val, size_t len) {
   if (len > Length()) {
     return false;
   } else {
-    val->append(reinterpret_cast<const char*>(bytes_ + start_), len);
+    val->append(base::as_byte_span(bytes_.subspan(start_).data()), len);
     start_ += len;
     return true;
   }
@@ -141,7 +144,8 @@ bool ByteBufferReader::ReadString(std::string* val, size_t len) {
 bool ByteBufferReader::ReadStringView(absl::string_view* val, size_t len) {
   if (!val || len > Length())
     return false;
-  *val = absl::string_view(reinterpret_cast<const char*>(bytes_ + start_), len);
+  *val =
+      absl::string_view(base::as_byte_span(bytes_.subspan(start_).data()), len);
   start_ += len;
   return true;
 }
@@ -161,7 +165,7 @@ bool ByteBufferReader::ReadBytes(uint8_t* val, size_t len) {
   if (len == 0) {
     return true;
   }
-  memcpy(val, bytes_ + start_, len);
+  memcpy(val, bytes_.subspan(start_).data(), len);
   start_ += len;
   return true;
 }

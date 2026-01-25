@@ -14,6 +14,7 @@
 #include <cstring>
 
 #include "api/audio/audio_device_defines.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/linux/audio_device_alsa_linux.h"
 #include "modules/audio_device/linux/latebindingsymboltable_linux.h"
 #include "rtc_base/logging.h"
@@ -136,9 +137,9 @@ int32_t AudioMixerManagerLinuxALSA::CloseMicrophoneLocked() {
   return 0;
 }
 
-int32_t AudioMixerManagerLinuxALSA::OpenSpeaker(char* deviceName) {
+int32_t AudioMixerManagerLinuxALSA::OpenSpeaker(base::span<char> deviceName) {
   RTC_LOG(LS_VERBOSE) << "AudioMixerManagerLinuxALSA::OpenSpeaker(name="
-                      << deviceName << ")";
+                      << deviceName.data() << ")";
 
   MutexLock lock(&mutex_);
 
@@ -177,17 +178,18 @@ int32_t AudioMixerManagerLinuxALSA::OpenSpeaker(char* deviceName) {
   char controlName[kAdmMaxDeviceNameSize] = {0};
   GetControlName(controlName, deviceName);
 
-  RTC_LOG(LS_VERBOSE) << "snd_mixer_attach(_outputMixerHandle, " << controlName
-                      << ")";
+  RTC_LOG(LS_VERBOSE) << "snd_mixer_attach(_outputMixerHandle, "
+                      << controlName.data() << ")";
 
   errVal = LATE(snd_mixer_attach)(_outputMixerHandle, controlName);
   if (errVal < 0) {
-    RTC_LOG(LS_ERROR) << "snd_mixer_attach(_outputMixerHandle, " << controlName
+    RTC_LOG(LS_ERROR) << "snd_mixer_attach(_outputMixerHandle, "
+                      << controlName.data()
                       << ") error: " << LATE(snd_strerror)(errVal);
     _outputMixerHandle = nullptr;
     return -1;
   }
-  strcpy(_outputMixerStr, controlName);
+  strcpy(_outputMixerStr, controlName.data());
 
   errVal = LATE(snd_mixer_selem_register)(_outputMixerHandle, nullptr, nullptr);
   if (errVal < 0) {
@@ -212,9 +214,10 @@ int32_t AudioMixerManagerLinuxALSA::OpenSpeaker(char* deviceName) {
   return 0;
 }
 
-int32_t AudioMixerManagerLinuxALSA::OpenMicrophone(char* deviceName) {
+int32_t AudioMixerManagerLinuxALSA::OpenMicrophone(
+    base::span<char> deviceName) {
   RTC_LOG(LS_VERBOSE) << "AudioMixerManagerLinuxALSA::OpenMicrophone(name="
-                      << deviceName << ")";
+                      << deviceName.data() << ")";
 
   MutexLock lock(&mutex_);
 
@@ -258,18 +261,19 @@ int32_t AudioMixerManagerLinuxALSA::OpenMicrophone(char* deviceName) {
   char controlName[kAdmMaxDeviceNameSize] = {0};
   GetControlName(controlName, deviceName);
 
-  RTC_LOG(LS_VERBOSE) << "snd_mixer_attach(_inputMixerHandle, " << controlName
-                      << ")";
+  RTC_LOG(LS_VERBOSE) << "snd_mixer_attach(_inputMixerHandle, "
+                      << controlName.data() << ")";
 
   errVal = LATE(snd_mixer_attach)(_inputMixerHandle, controlName);
   if (errVal < 0) {
-    RTC_LOG(LS_ERROR) << "snd_mixer_attach(_inputMixerHandle, " << controlName
+    RTC_LOG(LS_ERROR) << "snd_mixer_attach(_inputMixerHandle, "
+                      << controlName.data()
                       << ") error: " << LATE(snd_strerror)(errVal);
 
     _inputMixerHandle = nullptr;
     return -1;
   }
-  strcpy(_inputMixerStr, controlName);
+  strcpy(_inputMixerStr, controlName.data());
 
   errVal = LATE(snd_mixer_selem_register)(_inputMixerHandle, nullptr, nullptr);
   if (errVal < 0) {
@@ -961,24 +965,25 @@ int32_t AudioMixerManagerLinuxALSA::LoadSpeakerMixerElement() const {
   return 0;
 }
 
-void AudioMixerManagerLinuxALSA::GetControlName(char* controlName,
-                                                char* deviceName) const {
+void AudioMixerManagerLinuxALSA::GetControlName(
+    base::span<char> controlName,
+    base::span<char> deviceName) const {
   // Example
   // deviceName: "front:CARD=Intel,DEV=0"
   // controlName: "hw:CARD=Intel"
-  char* pos1 = strchr(deviceName, ':');
-  char* pos2 = strchr(deviceName, ',');
+  char* pos1 = strchr(deviceName.data(), ':');
+  char* pos2 = strchr(deviceName.data(), ',');
   if (!pos2) {
     // Can also be default:CARD=Intel
-    pos2 = &deviceName[strlen(deviceName)];
+    pos2 = (&deviceName).data()[strlen(deviceName.data())];
   }
   if (pos1 && pos2) {
-    strcpy(controlName, "hw");
+    strcpy(controlName.data(), "hw");
     int nChar = (int)(pos2 - pos1);
-    strncpy(&controlName[2], pos1, nChar);
+    strncpy(controlName.subspan(2u).data(), pos1, nChar);
     controlName[2 + nChar] = '\0';
   } else {
-    strcpy(controlName, deviceName);
+    strcpy(controlName.data(), deviceName.data());
   }
 }
 

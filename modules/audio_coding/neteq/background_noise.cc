@@ -15,6 +15,7 @@
 #include <cstring>  // memcpy
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/dot_product_with_scale.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/signal_processing/include/spl_inl.h"
@@ -55,7 +56,8 @@ bool BackgroundNoise::Update(const AudioMultiVector& sync_buffer) {
   for (size_t channel_ix = 0; channel_ix < num_channels_; ++channel_ix) {
     ChannelParameters& parameters = channel_parameters_[channel_ix];
     int16_t temp_signal_array[kVecLen + kMaxLpcOrder] = {0};
-    int16_t* temp_signal = &temp_signal_array[kMaxLpcOrder];
+    base::span<int16_t> temp_signal =
+        base::span<int16_t>(temp_signal_array).subspan(kMaxLpcOrder);
     RTC_DCHECK_GE(sync_buffer.Size(), kVecLen);
     sync_buffer[channel_ix].CopyTo(kVecLen, sync_buffer.Size() - kVecLen,
                                    temp_signal);
@@ -80,16 +82,16 @@ bool BackgroundNoise::Update(const AudioMultiVector& sync_buffer) {
 
       // Only update BGN if filter is stable, i.e., if return value from
       // Levinson-Durbin function is 1.
-      if (WebRtcSpl_LevinsonDurbin(auto_correlation, lpc_coefficients,
+      if (WebRtcSpl_LevinsonDurbin(auto_correlation.data(), lpc_coefficients,
                                    reflection_coefficients,
                                    kMaxLpcOrder) != 1) {
         return filter_params_saved;
       }
 
       // Generate the CNG gain factor by looking at the energy of the residual.
-      WebRtcSpl_FilterMAFastQ12(temp_signal + kVecLen - kResidualLength,
-                                filter_output, lpc_coefficients,
-                                kMaxLpcOrder + 1, kResidualLength);
+      WebRtcSpl_FilterMAFastQ12(
+          temp_signal.subspan(kVecLen - kResidualLength).data(), filter_output,
+          lpc_coefficients, kMaxLpcOrder + 1, kResidualLength);
       int32_t residual_energy = WebRtcSpl_DotProductWithScale(
           filter_output, filter_output, kResidualLength, 0);
 
@@ -105,8 +107,8 @@ bool BackgroundNoise::Update(const AudioMultiVector& sync_buffer) {
         // `kMaxLpcOrder` samples in the residual signal, which will form the
         // filter state for the next noise generation.
         SaveParameters(channel_ix, lpc_coefficients,
-                       temp_signal + kVecLen - kMaxLpcOrder, sample_energy,
-                       residual_energy);
+                       temp_signal.subspan(kVecLen - kMaxLpcOrder).data(),
+                       sample_energy, residual_energy);
         filter_params_saved = true;
       }
     } else {
@@ -124,12 +126,12 @@ void BackgroundNoise::GenerateBackgroundNoise(
     int /* mute_slope */,
     bool /* too_many_expands */,
     size_t num_noise_samples,
-    int16_t* buffer) {
+    base::span<int16_t> buffer) {
   constexpr size_t kNoiseLpcOrder = kMaxLpcOrder;
   int16_t scaled_random_vector[kMaxSampleRate / 8000 * 125];
   RTC_DCHECK_LE(num_noise_samples, (kMaxSampleRate / 8000 * 125));
   RTC_DCHECK_GE(random_vector.size(), num_noise_samples);
-  int16_t* noise_samples = &buffer[kNoiseLpcOrder];
+  base::span<int16_t> noise_samples = &buffer[kNoiseLpcOrder];
   if (initialized()) {
     // Use background noise parameters.
     memcpy(noise_samples - kNoiseLpcOrder, FilterState(channel),
@@ -145,26 +147,26 @@ void BackgroundNoise::GenerateBackgroundNoise(
                                     Scale(channel), dc_offset,
                                     ScaleShift(channel), num_noise_samples);
 
-    WebRtcSpl_FilterARFastQ12(scaled_random_vector, noise_samples,
+    WebRtcSpl_FilterARFastQ12(scaled_random_vector, noise_samples.data(),
                               Filter(channel), kNoiseLpcOrder + 1,
                               num_noise_samples);
 
     SetFilterState(
-        channel,
-        {&(noise_samples[num_noise_samples - kNoiseLpcOrder]), kNoiseLpcOrder});
+        channel, {(&(noise_samples).data()[num_noise_samples - kNoiseLpcOrder]),
+                  kNoiseLpcOrder});
 
     // Unmute the background noise.
     int16_t bgn_mute_factor = MuteFactor(channel);
     if (bgn_mute_factor < 16384) {
-      WebRtcSpl_AffineTransformVector(noise_samples, noise_samples,
-                                      bgn_mute_factor, 8192, 14,
-                                      num_noise_samples);
+      WebRtcSpl_AffineTransformVector(noise_samples.data(),
+                                      noise_samples.data(), bgn_mute_factor,
+                                      8192, 14, num_noise_samples);
     }
     // Update mute_factor in BackgroundNoise class.
     SetMuteFactor(channel, bgn_mute_factor);
   } else {
     // BGN parameters have not been initialized; use zero noise.
-    memset(noise_samples, 0, sizeof(int16_t) * num_noise_samples);
+    memset(noise_samples.data(), 0, sizeof(int16_t) * num_noise_samples);
   }
 }
 
@@ -211,13 +213,13 @@ int16_t BackgroundNoise::ScaleShift(size_t channel) const {
 }
 
 int32_t BackgroundNoise::CalculateAutoCorrelation(
-    const int16_t* signal,
+    base::span<const int16_t> signal,
     size_t length,
-    int32_t* auto_correlation) const {
+    base::span<int32_t> auto_correlation) const {
   static const int kCorrelationStep = -1;
-  const int correlation_scale =
-      CrossCorrelationWithAutoShift(signal, signal, length, kMaxLpcOrder + 1,
-                                    kCorrelationStep, auto_correlation);
+  const int correlation_scale = CrossCorrelationWithAutoShift(
+      signal.data(), signal, length, kMaxLpcOrder + 1, kCorrelationStep,
+      auto_correlation.data());
 
   // Number of shifts to normalize energy to energy/sample.
   int energy_sample_shift = kLogVecLen - correlation_scale;

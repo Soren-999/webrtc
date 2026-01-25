@@ -195,7 +195,7 @@ void ReassemblyQueue::HandleForwardTsn(
     deferred_reset_streams_->deferred_actions.emplace_back(
         [this, new_cumulative_tsn,
          streams = std::vector<AnyForwardTsnChunk::SkippedStream>(
-             skipped_streams.begin(), skipped_streams.end())] {
+             skipped_streams.begin().data(), skipped_streams.end())] {
           HandleForwardTsn(new_cumulative_tsn, streams);
         });
     RTC_DCHECK(IsConsistent());

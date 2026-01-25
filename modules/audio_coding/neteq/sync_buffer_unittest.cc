@@ -14,6 +14,8 @@
 #include <cstdint>
 
 #include "api/audio/audio_frame.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/audio_multi_vector.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "test/gtest.h"
@@ -159,18 +161,18 @@ TEST(SyncBuffer, GetNextAudioInterleaved) {
       output2.mutable_data(samples, kChannels)));
 
   // Verify the data.
-  const int16_t* output_ptr = output1.data();
+  base::span<const int16_t> output_ptr = output1.data();
   for (size_t i = 0; i < samples; ++i) {
     for (size_t channel = 0; channel < kChannels; ++channel) {
-      EXPECT_EQ(new_data[channel][i], *output_ptr);
-      ++output_ptr;
+      EXPECT_EQ(new_data[channel][i], output_ptr[0]);
+      base::PreIncrementSpan(output_ptr);
     }
   }
   output_ptr = output2.data();
   for (size_t i = kNewLen / 2; i < kNewLen; ++i) {
     for (size_t channel = 0; channel < kChannels; ++channel) {
-      EXPECT_EQ(new_data[channel][i], *output_ptr);
-      ++output_ptr;
+      EXPECT_EQ(new_data[channel][i], output_ptr[0]);
+      base::PreIncrementSpan(output_ptr);
     }
   }
 }

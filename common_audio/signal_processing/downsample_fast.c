@@ -8,21 +8,23 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/sanitizer.h"
 
 // TODO(Bjornv): Change the function parameter order to WebRTC code style.
 // C version of WebRtcSpl_DownsampleFast() for generic platforms.
-int WebRtcSpl_DownsampleFastC(const int16_t* data_in,
+int WebRtcSpl_DownsampleFastC(base::span<const int16_t>data_in,
                               size_t data_in_length,
-                              int16_t* data_out,
+                              base::span<int16_t>data_out,
                               size_t data_out_length,
-                              const int16_t* __restrict coefficients,
+                              base::span<const int16_t>coefficients,
                               size_t coefficients_length,
                               int factor,
                               size_t delay) {
-  int16_t* const original_data_out = data_out;
+  const base::span<int16_t>original_data_out = data_out;
   size_t i = 0;
   size_t j = 0;
   int32_t out_s32 = 0;
@@ -53,10 +55,10 @@ int WebRtcSpl_DownsampleFastC(const int16_t* data_in,
     out_s32 >>= 12;  // Q0.
 
     // Saturate and store the output.
-    *data_out++ = WebRtcSpl_SatW32ToW16(out_s32);
+    (base::PostIncrementSpan(data_out))[0] = WebRtcSpl_SatW32ToW16(out_s32);
   }
 
-  RTC_DCHECK_EQ(original_data_out + data_out_length, data_out);
+  UNSAFE_TODO(RTC_DCHECK_EQ(original_data_out.data() + data_out_length, data_out));
   rtc_MsanCheckInitialized(original_data_out, sizeof(original_data_out[0]),
                            data_out_length);
 

@@ -10,6 +10,7 @@
 
 #include "rtc_tools/frame_analyzer/video_color_aligner.h"
 
+#include <array>
 #include <cstdint>
 
 #include "api/scoped_refptr.h"
@@ -131,17 +132,34 @@ TEST_F(VideoColorAlignerTest, CalculateColorTransformationMatrixIdentity) {
 }
 
 TEST_F(VideoColorAlignerTest, CalculateColorTransformationMatrixOffset) {
-  const uint8_t small_data_y[] = {0, 1, 2,  3,  4,  5,  6,  7,
-                                  8, 9, 10, 11, 12, 13, 14, 15};
-  const uint8_t small_data_u[] = {15, 13, 17, 29};
-  const uint8_t small_data_v[] = {3, 200, 170, 29};
+  const auto small_data_y = std::to_array<uint8_t>({
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+  });
+  const auto small_data_u = std::to_array<uint8_t>({15, 13, 17, 29});
+  const auto small_data_v = std::to_array<uint8_t>({3, 200, 170, 29});
   const scoped_refptr<I420BufferInterface> small_i420_buffer = I420Buffer::Copy(
-      /* width= */ 4, /* height= */ 4, small_data_y, /* stride_y= */ 4,
-      small_data_u, /* stride_u= */ 2, small_data_v, /* stride_v= */ 2);
+      /* width= */ 4, /* height= */ 4, small_data_y.data(), /* stride_y= */ 4,
+      small_data_u.data(), /* stride_u= */ 2, small_data_v.data(),
+      /* stride_v= */ 2);
 
-  uint8_t big_data_y[16];
-  uint8_t big_data_u[4];
-  uint8_t big_data_v[4];
+  std::array<uint8_t, 16> big_data_y;
+  std::array<uint8_t, 4> big_data_u;
+  std::array<uint8_t, 4> big_data_v;
   // Create another I420 frame where all values are 10 bigger.
   for (int i = 0; i < 16; ++i)
     big_data_y[i] = small_data_y[i] + 10;
@@ -151,8 +169,9 @@ TEST_F(VideoColorAlignerTest, CalculateColorTransformationMatrixOffset) {
     big_data_v[i] = small_data_v[i] + 10;
 
   const scoped_refptr<I420BufferInterface> big_i420_buffer = I420Buffer::Copy(
-      /* width= */ 4, /* height= */ 4, big_data_y, /* stride_y= */ 4,
-      big_data_u, /* stride_u= */ 2, big_data_v, /* stride_v= */ 2);
+      /* width= */ 4, /* height= */ 4, big_data_y.data(), /* stride_y= */ 4,
+      big_data_u.data(), /* stride_u= */ 2, big_data_v.data(),
+      /* stride_v= */ 2);
 
   const ColorTransformationMatrix color_matrix =
       CalculateColorTransformationMatrix(big_i420_buffer, small_i420_buffer);

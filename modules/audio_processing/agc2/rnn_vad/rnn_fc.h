@@ -18,6 +18,7 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/function_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/agc2/cpu_features.h"
 #include "modules/audio_processing/agc2/rnn_vad/vector_math.h"
 
@@ -49,7 +50,7 @@ class FullyConnectedLayer {
   // Returns the size of the input vector.
   int input_size() const { return input_size_; }
   // Returns the pointer to the first element of the output buffer.
-  const float* data() const { return output_.data(); }
+  base::span<const float> data() const { return output_; }
   // Returns the size of the output buffer.
   int size() const { return output_size_; }
 

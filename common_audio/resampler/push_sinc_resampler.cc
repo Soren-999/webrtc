@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/resampler/sinc_resampler.h"
 #include "rtc_base/checks.h"
@@ -25,16 +26,16 @@ PushSincResampler::PushSincResampler(size_t source_frames,
                                    source_frames,
                                    this)),
       source_ptr_(nullptr),
-      source_ptr_int_(nullptr),
+      source_ptr_int_({}),
       destination_frames_(destination_frames),
       first_pass_(true),
       source_available_(0) {}
 
 PushSincResampler::~PushSincResampler() {}
 
-size_t PushSincResampler::Resample(const int16_t* source,
+size_t PushSincResampler::Resample(base::span<const int16_t> source,
                                    size_t source_length,
-                                   int16_t* destination,
+                                   base::span<int16_t> destination,
                                    size_t /* destination_capacity */) {
   if (!float_buffer_)
     float_buffer_.reset(new float[destination_frames_]);
@@ -43,13 +44,13 @@ size_t PushSincResampler::Resample(const int16_t* source,
   // Pass nullptr as the float source to have Run() read from the int16 source.
   Resample(nullptr, source_length, float_buffer_.get(), destination_frames_);
   FloatS16ToS16(float_buffer_.get(), destination_frames_, destination);
-  source_ptr_int_ = nullptr;
+  source_ptr_int_ = {};
   return destination_frames_;
 }
 
 size_t PushSincResampler::Resample(const float* source,
                                    size_t source_length,
-                                   float* destination,
+                                   base::span<float> destination,
                                    size_t destination_capacity) {
   RTC_CHECK_EQ(source_length, resampler_->request_frames());
   RTC_CHECK_GE(destination_capacity, destination_frames_);
@@ -79,7 +80,7 @@ size_t PushSincResampler::Resample(const float* source,
   return destination_frames_;
 }
 
-void PushSincResampler::Run(size_t frames, float* destination) {
+void PushSincResampler::Run(size_t frames, base::span<float> destination) {
   // Ensure we are only asked for the available samples. This would fail if
   // Run() was triggered more than once per Resample() call.
   RTC_CHECK_EQ(source_available_, frames);
@@ -87,13 +88,14 @@ void PushSincResampler::Run(size_t frames, float* destination) {
   if (first_pass_) {
     // Provide dummy input on the first pass, the output of which will be
     // discarded, as described in Resample().
-    std::memset(destination, 0, frames * sizeof(*destination));
+    std::memset(destination.data(), 0, frames * sizeof(destination[0]));
     first_pass_ = false;
     return;
   }
 
   if (source_ptr_) {
-    std::memcpy(destination, source_ptr_, frames * sizeof(*destination));
+    std::memcpy(destination.data(), source_ptr_,
+                frames * sizeof(destination[0]));
   } else {
     for (size_t i = 0; i < frames; ++i)
       destination[i] = static_cast<float>(source_ptr_int_[i]);

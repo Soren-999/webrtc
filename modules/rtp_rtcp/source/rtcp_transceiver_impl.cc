@@ -126,7 +126,7 @@ class RtcpTransceiverImpl::PacketSender {
   // Sends pending rtcp compound packet.
   void Send() {
     if (index_ > 0) {
-      callback_(ArrayView<const uint8_t>(buffer_, index_));
+      callback_(ArrayView<const uint8_t>(buffer_.data(), index_));
       index_ = 0;
     }
   }
@@ -222,7 +222,7 @@ void RtcpTransceiverImpl::ReceivePacket(ArrayView<const uint8_t> packet,
 
   while (!packet.empty()) {
     rtcp::CommonHeader rtcp_block;
-    if (!rtcp_block.Parse(packet.data(), packet.size()))
+    if (!rtcp_block.Parse(packet, packet.size()))
       break;
 
     HandleReceivedPacket(rtcp_block, now, report_blocks);

@@ -11,6 +11,7 @@
 // Test to verify correct stereo and multi-channel operation.
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -29,6 +30,8 @@
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
 #include "api/units/timestamp.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/pcm16b/pcm16b.h"
 #include "modules/audio_coding/neteq/tools/input_audio_file.h"
 #include "modules/audio_coding/neteq/tools/rtp_generator.h"
@@ -113,11 +116,11 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
   void TearDown() override {}
 
   int GetNewPackets() {
-    if (!input_file_->Read(frame_size_samples_, input_)) {
+    if (!input_file_->Read(frame_size_samples_, input_.data())) {
       return -1;
     }
     payload_size_bytes_ =
-        WebRtcPcm16b_Encode(input_, frame_size_samples_, encoded_);
+        WebRtcPcm16b_Encode(input_.data(), frame_size_samples_, encoded_);
     if (frame_size_samples_ * 2 != payload_size_bytes_) {
       return -1;
     }
@@ -125,7 +128,7 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
         kPayloadTypeMono, frame_size_samples_, &rtp_header_mono_);
     MakeMultiChannelInput();
     multi_payload_size_bytes_ = WebRtcPcm16b_Encode(
-        input_multi_channel_, frame_size_samples_ * num_channels_,
+        input_multi_channel_.data(), frame_size_samples_ * num_channels_,
         encoded_multi_channel_);
     if (frame_size_samples_ * 2 * num_channels_ != multi_payload_size_bytes_) {
       return -1;
@@ -137,12 +140,14 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
 
   virtual void MakeMultiChannelInput() {
     test::InputAudioFile::DuplicateInterleaved(
-        input_, frame_size_samples_, num_channels_, input_multi_channel_);
+        input_.data(), frame_size_samples_, num_channels_,
+        input_multi_channel_.data());
   }
 
   virtual void VerifyOutput(size_t num_samples) {
-    const int16_t* output_data = output_.data();
-    const int16_t* output_multi_channel_data = output_multi_channel_.data();
+    base::span<const int16_t> output_data = output_.data();
+    base::span<const int16_t> output_multi_channel_data =
+        output_multi_channel_.data();
     for (size_t i = 0; i < num_samples; ++i) {
       for (size_t j = 0; j < num_channels_; ++j) {
         ASSERT_EQ(output_data[i],
@@ -229,8 +234,8 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
   std::unique_ptr<NetEq> neteq_;
   test::RtpGenerator rtp_generator_mono_;
   test::RtpGenerator rtp_generator_;
-  int16_t* input_;
-  int16_t* input_multi_channel_;
+  base::span<int16_t> input_;
+  base::span<int16_t> input_multi_channel_;
   uint8_t* encoded_;
   uint8_t* encoded_multi_channel_;
   AudioFrame output_;
@@ -328,8 +333,9 @@ class NetEqStereoTestLosses : public NetEqStereoTest {
   // TODO(hlundin): NetEq is not giving bitexact results for these cases.
   void VerifyOutput(size_t num_samples) override {
     for (size_t i = 0; i < num_samples; ++i) {
-      const int16_t* output_data = output_.data();
-      const int16_t* output_multi_channel_data = output_multi_channel_.data();
+      base::span<const int16_t> output_data = output_.data();
+      base::span<const int16_t> output_multi_channel_data =
+          output_multi_channel_.data();
       auto first_channel_sample = output_multi_channel_data[i * num_channels_];
       for (size_t j = 0; j < num_channels_; ++j) {
         const int kErrorMargin = 200;
@@ -357,7 +363,7 @@ class NetEqStereoTestSingleActiveChannelPlc : public NetEqStereoTestLosses {
   void MakeMultiChannelInput() override {
     // Create a multi-channel input by copying the mono channel from file to the
     // first channel, and setting the others to zero.
-    memset(input_multi_channel_, 0,
+    memset(input_multi_channel_.data(), 0,
            frame_size_samples_ * num_channels_ * sizeof(int16_t));
     for (size_t i = 0; i < frame_size_samples_; ++i) {
       input_multi_channel_[i * num_channels_] = input_[i];
@@ -366,7 +372,8 @@ class NetEqStereoTestSingleActiveChannelPlc : public NetEqStereoTestLosses {
 
   void VerifyOutput(size_t num_samples) override {
     // Simply verify that all samples in channels other than the first are zero.
-    const int16_t* output_multi_channel_data = output_multi_channel_.data();
+    base::span<const int16_t> output_multi_channel_data =
+        output_multi_channel_.data();
     for (size_t i = 0; i < num_samples; ++i) {
       for (size_t j = 1; j < num_channels_; ++j) {
         EXPECT_EQ(0, output_multi_channel_data[i * num_channels_ + j])
@@ -383,8 +390,9 @@ TEST_P(NetEqStereoTestSingleActiveChannelPlc, RunTest) {
 // Creates a list of parameter sets.
 std::list<TestParameters> GetTestParameters() {
   std::list<TestParameters> l;
-  const int sample_rates[] = {8000, 16000, 32000};
-  const int num_rates = sizeof(sample_rates) / sizeof(sample_rates[0]);
+  const auto sample_rates = std::to_array<int>({8000, 16000, 32000});
+  const int num_rates = base::SpanificationSizeofForStdArray(sample_rates) /
+                        sizeof(sample_rates[0]);
   // Loop through sample rates.
   for (int rate_index = 0; rate_index < num_rates; ++rate_index) {
     int sample_rate = sample_rates[rate_index];

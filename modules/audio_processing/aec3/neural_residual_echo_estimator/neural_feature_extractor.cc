@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "common_audio/window_generator.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "rtc_base/checks.h"
@@ -39,7 +40,7 @@ const std::array<FeatureExtractor::ModelInputEnum, 2> kRequiredModelInputs = {
 
 std::vector<float> GetSqrtHanningWindow(int frame_size, float scale) {
   std::vector<float> window(frame_size);
-  WindowGenerator::Hanning(frame_size, window.data());
+  WindowGenerator::Hanning(frame_size, window);
   std::transform(window.begin(), window.end(), window.begin(),
                  [scale](float x) { return scale * std::sqrt(x); });
   return window;
@@ -107,8 +108,8 @@ void TimeDomainFeatureExtractor::PrepareModelInput(ArrayView<float> model_input,
   std::vector<float>& input_buffer =
       input_buffer_[static_cast<size_t>(input_type)];
   RTC_CHECK_EQ(input_buffer.size(), step_size_);
-  std::copy(model_input.cbegin() + step_size_, model_input.cend(),
-            model_input.begin());
+  std::copy(model_input.cbegin().subspan(step_size_).data(), model_input.cend(),
+            model_input.begin().data());
   std::copy(input_buffer.cbegin(), input_buffer.cend(),
             model_input.end() - step_size_);
   input_buffer.clear();
@@ -127,7 +128,7 @@ FrequencyDomainFeatureExtractor::FrequencyDomainFeatureExtractor(int step_size)
           static_cast<size_t>(FeatureExtractor::ModelInputEnum::kNumInputs)),
       input_buffer_(
           static_cast<size_t>(FeatureExtractor::ModelInputEnum::kNumInputs)) {
-  std::memset(spectrum_, 0, sizeof(float) * frame_size_);
+  std::memset(spectrum_.data(), 0, sizeof(float) * frame_size_);
   for (const auto model_input_enum : kRequiredModelInputs) {
     pffft_states_[static_cast<size_t>(model_input_enum)].emplace_back(
         std::make_unique<PffftState>(frame_size_));
@@ -137,7 +138,7 @@ FrequencyDomainFeatureExtractor::FrequencyDomainFeatureExtractor(int step_size)
 FrequencyDomainFeatureExtractor::~FrequencyDomainFeatureExtractor() {
   pffft_destroy_setup(pffft_setup_);
   pffft_aligned_free(work_);
-  pffft_aligned_free(spectrum_);
+  pffft_aligned_free(spectrum_.data());
 }
 
 bool FrequencyDomainFeatureExtractor::ReadyForInference() const {
@@ -161,12 +162,14 @@ void FrequencyDomainFeatureExtractor::ComputeAndAddPowerSpectra(
     pffft_state = std::make_unique<PffftState>(frame_size_);
   }
   RTC_CHECK(pffft_state);
-  float* data = pffft_state->data();
-  std::memcpy(data + step_size_, frame.data(), sizeof(float) * step_size_);
+  base::span<float> data = pffft_state->data();
+  std::memcpy(data.subspan(step_size_).data(), frame.data(),
+              sizeof(float) * step_size_);
   for (int k = 0; k < frame_size_; ++k) {
     data[k] *= sqrt_hanning_[k];
   }
-  pffft_transform_ordered(pffft_setup_, data, spectrum_, work_, PFFFT_FORWARD);
+  pffft_transform_ordered(pffft_setup_, data.data(), spectrum_.data(), work_,
+                          PFFFT_FORWARD);
   RTC_CHECK_EQ(power_spectra.size(), step_size_ + 1);
   power_spectra[0] += kAverageScale * (spectrum_[0] * spectrum_[0]);
   power_spectra[step_size_] += kAverageScale * spectrum_[1] * spectrum_[1];
@@ -176,7 +179,7 @@ void FrequencyDomainFeatureExtractor::ComputeAndAddPowerSpectra(
                          spectrum_[2 * k + 1] * spectrum_[2 * k + 1]);
   }
   // Saving the current frame as it is used when computing the next FFT.
-  std::memcpy(data, frame.data(), sizeof(float) * step_size_);
+  std::memcpy(data.data(), frame.data(), sizeof(float) * step_size_);
 }
 
 void FrequencyDomainFeatureExtractor::UpdateBuffers(
@@ -191,7 +194,7 @@ void FrequencyDomainFeatureExtractor::UpdateBuffers(
   for (size_t ch = 0; ch < all_channels.size(); ++ch) {
     const ArrayView<const float, kBlockSize>& frame_in = all_channels[ch];
     std::vector<float>& input_buffer_ch = input_buffer[ch];
-    input_buffer_ch.insert(input_buffer_ch.end(), frame_in.cbegin(),
+    input_buffer_ch.insert(input_buffer_ch.end(), frame_in.cbegin().data(),
                            frame_in.cend());
   }
 }
@@ -217,7 +220,7 @@ void FrequencyDomainFeatureExtractor::PrepareModelInput(
 
   // Compress the power spectra.
   std::transform(
-      model_input.begin(), model_input.end(), model_input.begin(),
+      model_input.begin().data(), model_input.end(), model_input.begin().data(),
       [](float a) { return std::pow(a, kSpectrumCompressionExponent); });
 }
 }  // namespace webrtc

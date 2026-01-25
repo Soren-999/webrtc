@@ -23,6 +23,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #ifdef OPENSSL_IS_BORINGSSL
 #include "rtc_base/boringssl_identity.h"
@@ -57,7 +58,9 @@ inline int ASN1ReadInt(const unsigned char** pp, size_t* np, size_t n) {
 }  // namespace
 
 // TODO(bugs.webrtc.org/9860) - Remove this code.
-int64_t ASN1TimeToSec(const unsigned char* s, size_t length, bool long_format) {
+int64_t ASN1TimeToSec(base::span<const unsigned char> s,
+                      size_t length,
+                      bool long_format) {
   size_t bytes_left = length;
   // Make sure the string ends with Z.  Doing it here protects the strspn call
   // from running off the end of the string in Z's absense.
@@ -66,7 +69,7 @@ int64_t ASN1TimeToSec(const unsigned char* s, size_t length, bool long_format) {
   }
   // Make sure we only have ASCII digits so that we don't need to clutter the
   // code below and ASN1ReadInt with error checking.
-  size_t n = strspn(reinterpret_cast<const char*>(s), "0123456789");
+  size_t n = strspn(base::as_byte_span(s.data()), "0123456789");
   if (n + 1 != length) {
     return -1;
   }

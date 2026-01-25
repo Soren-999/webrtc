@@ -22,6 +22,8 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/rtc_event_log/rtc_event.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/encoder/var_int.h"
 #include "logging/rtc_event_log/events/rtc_event_field_encoding_parser.h"
 #include "rtc_base/checks.h"
@@ -369,19 +371,19 @@ class RtcEventFieldTest : public ::testing::Test {
     ArrayView<uint64_t> values = result.value().values;
     ArrayView<uint8_t> positions = result.value().positions;
     ASSERT_EQ(positions.size(), expected_values.size());
-    auto value_it = values.begin();
+    base::span<unsigned long> value_it = values.begin();
     for (size_t i = 0; i < expected_values.size(); i++) {
       if (positions[i]) {
-        ASSERT_NE(value_it, values.end());
+        ASSERT_NE(value_it.data(), values.end());
         ASSERT_TRUE(expected_values[i].has_value());
-        EXPECT_EQ(DecodeFromUnsignedToType<T>(*value_it),
+        EXPECT_EQ(DecodeFromUnsignedToType<T>(value_it[0]),
                   expected_values[i].value());
-        ++value_it;
+        base::PreIncrementSpan(value_it);
       } else {
         EXPECT_EQ(std::nullopt, expected_values[i]);
       }
     }
-    EXPECT_EQ(value_it, values.end());
+    EXPECT_EQ(value_it.data(), values.end());
     size_t size_after = parser_.RemainingBytes();
     EXPECT_EQ(size_before - size_after, expected_size);
   }

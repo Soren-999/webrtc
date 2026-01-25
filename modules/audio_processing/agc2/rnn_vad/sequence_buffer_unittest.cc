@@ -73,7 +73,7 @@ TEST(RnnVadTest, SequenceBufferGetters) {
   constexpr std::array<int, chunk_size> chunk = {10, 20, 30, 40,
                                                  50, 60, 70, 80};
   seq_buf.Push(chunk);
-  EXPECT_EQ(10, *seq_buf_view.begin());
+  EXPECT_EQ(10, seq_buf_view.begin()[0]);
   EXPECT_EQ(80, *(seq_buf_view.end() - 1));
 }
 

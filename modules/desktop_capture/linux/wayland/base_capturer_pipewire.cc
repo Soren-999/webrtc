@@ -177,7 +177,7 @@ void BaseCapturerPipeWire::CaptureFrame() {
   std::unique_ptr<DesktopFrame> frame =
       options_.screencast_stream()->CaptureFrame();
 
-  if (!frame || !frame->data()) {
+  if (!frame || frame->data().empty()) {
     callback_->OnCaptureResult(Result::ERROR_TEMPORARY, nullptr);
     return;
   }

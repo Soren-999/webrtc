@@ -15,6 +15,7 @@
 
 #include "api/audio/audio_view.h"
 #include "api/audio/channel_layout.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
 
@@ -87,7 +88,7 @@ TEST(AudioFrameTest, UnmutedFrameIsInitiallyZeroed) {
 
 TEST(AudioFrameTest, MutedFrameBufferIsZeroed) {
   AudioFrame frame;
-  int16_t* frame_data =
+  base::span<int16_t> frame_data =
       frame.mutable_data(kSamplesPerChannel, kNumChannelsMono).begin();
   EXPECT_FALSE(frame.muted());
   // Fill the reserved buffer with non-zero data.
@@ -117,7 +118,7 @@ TEST(AudioFrameTest, UpdateFrameMono) {
   EXPECT_EQ(CHANNEL_LAYOUT_MONO, frame.channel_layout());
 
   EXPECT_FALSE(frame.muted());
-  EXPECT_EQ(0, memcmp(samples, frame.data(), sizeof(samples)));
+  EXPECT_EQ(0, memcmp(samples, frame.data().data(), sizeof(samples)));
 
   frame.UpdateFrame(kTimestamp, nullptr /* data*/, kSamplesPerChannel,
                     kSampleRateHz, AudioFrame::kPLC, AudioFrame::kVadActive,
@@ -168,7 +169,8 @@ TEST(AudioFrameTest, CopyFrom) {
 
   EXPECT_EQ(frame2.data_view().size(), frame1.data_view().size());
   EXPECT_EQ(frame2.muted(), frame1.muted());
-  EXPECT_EQ(0, memcmp(frame2.data(), frame1.data(), sizeof(samples)));
+  EXPECT_EQ(
+      0, memcmp(frame2.data().data(), frame1.data().data(), sizeof(samples)));
 
   frame2.UpdateFrame(kTimestamp, nullptr /* data */, kSamplesPerChannel,
                      kSampleRateHz, AudioFrame::kPLC, AudioFrame::kVadActive,
@@ -176,7 +178,8 @@ TEST(AudioFrameTest, CopyFrom) {
   frame1.CopyFrom(frame2);
 
   EXPECT_EQ(frame2.muted(), frame1.muted());
-  EXPECT_EQ(0, memcmp(frame2.data(), frame1.data(), sizeof(samples)));
+  EXPECT_EQ(
+      0, memcmp(frame2.data().data(), frame1.data().data(), sizeof(samples)));
 }
 
 }  // namespace webrtc

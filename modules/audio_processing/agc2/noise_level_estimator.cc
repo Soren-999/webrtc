@@ -30,7 +30,7 @@ float FrameEnergy(DeinterleavedView<const float> audio) {
   for (size_t k = 0; k < audio.num_channels(); ++k) {
     MonoView<const float> ch = audio[k];
     float channel_energy =
-        std::accumulate(ch.begin(), ch.end(), 0.0f,
+        std::accumulate(ch.begin().data(), ch.end(), 0.0f,
                         [](float a, float b) -> float { return a + b * b; });
     energy = std::max(channel_energy, energy);
   }

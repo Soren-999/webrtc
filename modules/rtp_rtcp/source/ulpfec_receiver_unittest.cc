@@ -18,6 +18,8 @@
 #include <utility>
 
 #include "api/units/timestamp.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/recovered_packet_receiver.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -86,7 +88,7 @@ class UlpfecReceiverTest : public ::testing::Test {
 
   void InjectGarbagePacketLength(size_t fec_garbage_offset);
 
-  static void SurvivesMaliciousPacket(const uint8_t* data,
+  static void SurvivesMaliciousPacket(base::span<const uint8_t> data,
                                       size_t length,
                                       uint8_t ulpfec_payload_type);
 
@@ -163,8 +165,11 @@ void UlpfecReceiverTest::InjectGarbagePacketLength(size_t fec_garbage_offset) {
   PacketizeFrame(2, 0, &augmented_media_packets, &media_packets);
   std::list<ForwardErrorCorrection::Packet*> fec_packets;
   EncodeFec(media_packets, kNumFecPackets, &fec_packets);
-  ByteWriter<uint16_t>::WriteBigEndian(
-      fec_packets.front()->data.MutableData() + fec_garbage_offset, 0x4711);
+  ByteWriter<uint16_t>::WriteBigEndian(fec_packets.front()
+                                           ->data.MutableData()
+                                           .subspan(fec_garbage_offset)
+                                           .data(),
+                                       0x4711);
 
   // Inject first media packet, then first FEC packet, skipping the second media
   // packet to cause a recovery from the FEC packet.
@@ -178,7 +183,7 @@ void UlpfecReceiverTest::InjectGarbagePacketLength(size_t fec_garbage_offset) {
   EXPECT_EQ(0U, counter.num_recovered_packets);
 }
 
-void UlpfecReceiverTest::SurvivesMaliciousPacket(const uint8_t* data,
+void UlpfecReceiverTest::SurvivesMaliciousPacket(base::span<const uint8_t> data,
                                                  size_t length,
                                                  uint8_t ulpfec_payload_type) {
   NullRecoveredPacketReceiver null_callback;
@@ -497,7 +502,9 @@ TEST_F(UlpfecReceiverTest, TruncatedPacketWithFBitSet) {
   const uint8_t kTruncatedPacket[] = {0x80, 0x2a, 0x68, 0x71, 0x29, 0xa1, 0x27,
                                       0x3a, 0x29, 0x12, 0x2a, 0x98, 0xe0, 0x29};
 
-  SurvivesMaliciousPacket(kTruncatedPacket, sizeof(kTruncatedPacket), 100);
+  SurvivesMaliciousPacket(
+      kTruncatedPacket, base::SpanificationSizeofForStdArray(kTruncatedPacket),
+      100);
 }
 
 TEST_F(UlpfecReceiverTest,
@@ -508,7 +515,8 @@ TEST_F(UlpfecReceiverTest,
       0x2a, 0x27, 0xe6, 0xf6, 0x03, 0x3e, 0x29, 0x27, 0x21, 0x27, 0x2a,
       0x29, 0x21, 0x4b, 0x29, 0x3a, 0x28, 0x29, 0xbf, 0x29, 0x2a, 0x26,
       0x29, 0xae, 0x27, 0xa6, 0xf6, 0x00, 0x03, 0x3e};
-  SurvivesMaliciousPacket(kPacket, sizeof(kPacket), 100);
+  SurvivesMaliciousPacket(kPacket,
+                          base::SpanificationSizeofForStdArray(kPacket), 100);
 }
 
 TEST_F(UlpfecReceiverTest, TruncatedPacketWithoutDataPastFirstBlock) {
@@ -516,7 +524,8 @@ TEST_F(UlpfecReceiverTest, TruncatedPacketWithoutDataPastFirstBlock) {
       0x82, 0x38, 0x92, 0x38, 0x92, 0x38, 0xde, 0x2a, 0x11, 0xc8, 0xa3, 0xc4,
       0x82, 0x38, 0x2a, 0x21, 0x2a, 0x28, 0x92, 0x38, 0x92, 0x00, 0x00, 0x0a,
       0x3a, 0xc8, 0xa3, 0x3a, 0x27, 0xc4, 0x2a, 0x21, 0x2a, 0x28};
-  SurvivesMaliciousPacket(kPacket, sizeof(kPacket), 100);
+  SurvivesMaliciousPacket(kPacket,
+                          base::SpanificationSizeofForStdArray(kPacket), 100);
 }
 
 TEST_F(UlpfecReceiverTest, MediaWithPadding) {

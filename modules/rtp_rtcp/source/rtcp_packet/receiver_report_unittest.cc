@@ -85,7 +85,8 @@ TEST(RtcpPacketReceiverReportTest, CreateWithOneReportBlock) {
 
   Buffer raw = rr.Build();
 
-  EXPECT_THAT(make_tuple(raw.data(), raw.size()), ElementsAreArray(kPacket));
+  EXPECT_THAT(make_tuple(raw.data().data(), raw.size()),
+              ElementsAreArray(kPacket));
 }
 
 TEST(RtcpPacketReceiverReportTest, CreateAndParseWithoutReportBlocks) {

@@ -10,6 +10,7 @@
 
 #include "rtc_base/ssl_adapter.h"
 
+#include <array>
 #include <memory>
 #include <string>
 #include <utility>
@@ -19,6 +20,7 @@
 #include "absl/strings/string_view.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/socket.h"
@@ -111,16 +113,17 @@ class SSLAdapterTestDummy {
   }
 
   void OnSSLAdapterReadEvent(Socket* socket) {
-    char buffer[4096] = "";
+    std::array<char, 4096> buffer{""};
 
     // Read data received from the server and store it in our internal buffer.
-    int read = socket->Recv(buffer, sizeof(buffer) - 1, nullptr);
+    int read = socket->Recv(
+        buffer, base::SpanificationSizeofForStdArray(buffer) - 1, nullptr);
     if (read != -1) {
       buffer[read] = '\0';
 
-      RTC_LOG(LS_INFO) << "Received '" << buffer << "'";
+      RTC_LOG(LS_INFO) << "Received '" << buffer.data() << "'";
 
-      data_ += buffer;
+      data_ += buffer.data();
     }
   }
 

@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "rtc_base/system/arch.h"
 
 namespace webrtc {
@@ -37,11 +38,11 @@ RgbaColor::RgbaColor(uint8_t blue, uint8_t green, uint8_t red, uint8_t alpha) {
 RgbaColor::RgbaColor(uint8_t blue, uint8_t green, uint8_t red)
     : RgbaColor(blue, green, red, 0xff) {}
 
-RgbaColor::RgbaColor(const uint8_t* bgra)
+RgbaColor::RgbaColor(base::span<const uint8_t> bgra)
     : RgbaColor(bgra[0], bgra[1], bgra[2], bgra[3]) {}
 
 RgbaColor::RgbaColor(uint32_t bgra)
-    : RgbaColor(reinterpret_cast<uint8_t*>(&bgra)) {}
+    : RgbaColor(base::as_writable_byte_span(base::span_from_ref(bgra))) {}
 
 bool RgbaColor::operator==(const RgbaColor& right) const {
   return blue == right.blue && green == right.green && red == right.red &&

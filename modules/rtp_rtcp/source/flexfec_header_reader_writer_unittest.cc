@@ -16,6 +16,7 @@
 
 #include "api/array_view.h"
 #include "api/make_ref_counted.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/forward_error_correction.h"
 #include "test/gmock.h"
@@ -67,7 +68,7 @@ Packet WritePacket(
     std::vector<FecHeaderWriter::ProtectedStream> protected_streams) {
   Packet written_packet;
   written_packet.data.SetSize(kMediaPacketLength);
-  uint8_t* data = written_packet.data.MutableData();
+  base::span<uint8_t> data = written_packet.data.MutableData();
   for (size_t i = 0; i < written_packet.data.size(); ++i) {
     data[i] = i;
   }
@@ -93,8 +94,9 @@ void VerifyReadHeaders(size_t expected_fec_header_size,
     EXPECT_EQ(protected_stream.packet_mask_size,
               expected[i].stream.packet_mask_size);
     // Ensure that the K-bits are removed and the packet mask has been packed.
-    EXPECT_THAT(MakeArrayView(read_packet.pkt->data.cdata() +
-                                  protected_stream.packet_mask_offset,
+    EXPECT_THAT(MakeArrayView(read_packet.pkt->data.cdata()
+                                  .subspan(protected_stream.packet_mask_offset)
+                                  .data(),
                               protected_stream.packet_mask_size),
                 ElementsAreArray(expected[i].mask));
   }
@@ -105,19 +107,20 @@ void VerifyReadHeaders(size_t expected_fec_header_size,
 void VerifyFinalizedHeaders(
     const Packet& written_packet,
     std::vector<FecPacketStreamWriteProperties> expected) {
-  const uint8_t* packet = written_packet.data.data();
+  base::span<const uint8_t> packet = written_packet.data.data();
   EXPECT_EQ(packet[0] & 0x80, 0x00);  // F bit clear.
   EXPECT_EQ(packet[0] & 0x40, 0x00);  // R bit clear.
   for (size_t i = 0; i < expected.size(); ++i) {
     SCOPED_TRACE(i);
     // Verify value of seq_num_base.
-    EXPECT_EQ(
-        ByteReader<uint16_t>::ReadBigEndian(packet + expected[i].byte_index),
-        expected[i].seq_num_base);
+    EXPECT_EQ(ByteReader<uint16_t>::ReadBigEndian(
+                  packet.subspan(expected[i].byte_index).data()),
+              expected[i].seq_num_base);
     // Verify mask.
-    EXPECT_THAT(MakeArrayView(packet + expected[i].byte_index + 2,
-                              expected[i].mask.size()),
-                ElementsAreArray(expected[i].mask));
+    EXPECT_THAT(
+        MakeArrayView(packet.subspan(expected[i].byte_index + 2u).data(),
+                      expected[i].mask.size()),
+        ElementsAreArray(expected[i].mask));
   }
 }
 
@@ -154,29 +157,32 @@ void VerifyWrittenAndReadHeaders(
     // the rest is 0s.
     FlexfecHeaderWriter writer;
     size_t expected_mask_read_size = writer.MinPacketMaskSize(
-        write_protected_streams[i].packet_mask.data(), mask_write_size);
+        write_protected_streams[i].packet_mask, mask_write_size);
     EXPECT_EQ(read_packet.protected_streams[i].packet_mask_size,
               expected_mask_read_size);
 
-    const uint8_t* read_mask_ptr =
-        read_packet.pkt->data.cdata() +
-        read_packet.protected_streams[i].packet_mask_offset;
+    base::span<const uint8_t> read_mask_ptr =
+        read_packet.pkt->data.cdata().subspan(
+            read_packet.protected_streams[i].packet_mask_offset);
     // Verify actual mask bits.
-    EXPECT_THAT(MakeArrayView(read_mask_ptr, mask_write_size),
+    EXPECT_THAT(MakeArrayView(read_mask_ptr.data(), mask_write_size),
                 ElementsAreArray(write_protected_streams[i].packet_mask));
     // If read mask size is larger than written mask size, verify all other bits
     // are 0.
-    EXPECT_THAT(MakeArrayView(read_mask_ptr + mask_write_size,
+    EXPECT_THAT(MakeArrayView(read_mask_ptr.subspan(mask_write_size).data(),
                               expected_mask_read_size - mask_write_size),
                 Each(0));
   }
 
   // Verify that the call to ReadFecHeader did not tamper with the payload.
   EXPECT_THAT(
-      MakeArrayView(read_packet.pkt->data.cdata() + read_packet.fec_header_size,
+      MakeArrayView(read_packet.pkt->data.cdata()
+                        .subspan(read_packet.fec_header_size)
+                        .data(),
                     read_packet.pkt->data.size() - read_packet.fec_header_size),
-      ElementsAreArray(written_packet.data.cdata() + expected_header_size,
-                       written_packet.data.size() - expected_header_size));
+      ElementsAreArray(
+          written_packet.data.cdata().subspan(expected_header_size).data(),
+          written_packet.data.size() - expected_header_size));
 }
 
 }  // namespace

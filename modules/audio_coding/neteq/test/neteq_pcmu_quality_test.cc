@@ -16,6 +16,7 @@
 #include "api/array_view.h"
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/audio_codecs/audio_format.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/g711/audio_encoder_pcm.h"
 #include "modules/audio_coding/neteq/tools/neteq_quality_test.h"
 #include "rtc_base/buffer.h"
@@ -56,7 +57,7 @@ class NetEqPcmuQualityTest : public NetEqQualityTest {
     NetEqQualityTest::SetUp();
   }
 
-  int EncodeBlock(int16_t* in_data,
+  int EncodeBlock(base::span<int16_t> in_data,
                   size_t /* block_size_samples */,
                   Buffer* payload,
                   size_t /* max_bytes */) override {
@@ -65,10 +66,11 @@ class NetEqPcmuQualityTest : public NetEqQualityTest {
     uint32_t dummy_timestamp = 0;
     AudioEncoder::EncodedInfo info;
     do {
-      info = encoder_->Encode(dummy_timestamp,
-                              ArrayView<const int16_t>(
-                                  in_data + encoded_samples, kFrameSizeSamples),
-                              payload);
+      info = encoder_->Encode(
+          dummy_timestamp,
+          ArrayView<const int16_t>(in_data.subspan(encoded_samples).data(),
+                                   kFrameSizeSamples),
+          payload);
       encoded_samples += kFrameSizeSamples;
     } while (info.encoded_bytes == 0);
     return checked_cast<int>(info.encoded_bytes);

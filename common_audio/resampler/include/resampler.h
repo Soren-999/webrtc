@@ -18,6 +18,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // All methods return 0 on success and -1 on failure.
@@ -34,9 +36,9 @@ class Resampler {
   int ResetIfNeeded(int inFreq, int outFreq, size_t num_channels);
 
   // Resample samplesIn to samplesOut.
-  int Push(const int16_t* samplesIn,
+  int Push(base::span<const int16_t> samplesIn,
            size_t lengthIn,
-           int16_t* samplesOut,
+           base::span<int16_t> samplesOut,
            size_t maxLen,
            size_t& outLen);  // NOLINT: to avoid changing APIs
 

@@ -15,16 +15,19 @@
 
 #include <memory>
 
+#include "base/containers/span.h"
 #include "common_audio/fir_filter.h"
 
 namespace webrtc {
 
 class FIRFilterC : public FIRFilter {
  public:
-  FIRFilterC(const float* coefficients, size_t coefficients_length);
+  FIRFilterC(base::span<const float> coefficients, size_t coefficients_length);
   ~FIRFilterC() override;
 
-  void Filter(const float* in, size_t length, float* out) override;
+  void Filter(base::span<const float> in,
+              size_t length,
+              base::span<float> out) override;
 
  private:
   size_t coefficients_length_;

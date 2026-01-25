@@ -11,6 +11,7 @@
 #include "media/engine/webrtc_media_engine.h"
 
 #include <algorithm>
+#include <array>
 #include <map>
 #include <string>
 #include <vector>
@@ -49,7 +50,7 @@ void DiscardRedundantExtensions(
 
 bool ValidateRtpExtensions(ArrayView<const RtpExtension> extensions,
                            ArrayView<const RtpExtension> old_extensions) {
-  bool id_used[1 + RtpExtension::kMaxId] = {false};
+  std::array<bool, 1 + RtpExtension::kMaxId> id_used = {false};
   for (const auto& extension : extensions) {
     if (extension.id < RtpExtension::kMinId ||
         extension.id > RtpExtension::kMaxId) {
@@ -79,7 +80,7 @@ bool ValidateRtpExtensions(ArrayView<const RtpExtension> extensions,
   //
   // Getting at this seems like a hard slog.
   if (!old_extensions.empty()) {
-    absl::string_view urimap[1 + RtpExtension::kMaxId];
+    std::array<absl::string_view, 1 + RtpExtension::kMaxId> urimap;
     std::map<absl::string_view, int> idmap;
     for (const auto& old_extension : old_extensions) {
       urimap[old_extension.id] = old_extension.uri;

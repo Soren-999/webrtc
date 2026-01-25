@@ -31,14 +31,14 @@ TEST(AudioFrameTest, ConstructFromAudioBuffer) {
       stream_config.sample_rate_hz(), stream_config.num_channels(),
       stream_config.sample_rate_hz(), stream_config.num_channels());
 
-  AudioFrameView<float> non_const_view(buffer.channels(), buffer.num_channels(),
-                                       buffer.num_frames());
+  AudioFrameView<float> non_const_view(
+      buffer.channels().data(), buffer.num_channels(), buffer.num_frames());
   // Modification is allowed.
   non_const_view.channel(0)[0] = kFloatConstant;
   EXPECT_EQ(buffer.channels()[0][0], kFloatConstant);
 
   AudioFrameView<const float> const_view(
-      buffer.channels(), buffer.num_channels(), buffer.num_frames());
+      buffer.channels().data(), buffer.num_channels(), buffer.num_frames());
   // Modification is not allowed.
   // const_view.channel(0)[0] = kFloatConstant;
 
@@ -50,14 +50,14 @@ TEST(AudioFrameTest, ConstructFromAudioBuffer) {
   // non_const_view = other_const_view;
 
   AudioFrameView<float> non_const_float_view(
-      buffer.channels(), buffer.num_channels(), buffer.num_frames());
+      buffer.channels().data(), buffer.num_channels(), buffer.num_frames());
   non_const_float_view.channel(0)[0] = kIntConstant;
   EXPECT_EQ(buffer.channels()[0][0], kIntConstant);
 }
 
 TEST(AudioFrameTest, ConstructFromChannelBuffer) {
   ChannelBuffer<float> buffer(480, 2);
-  AudioFrameView<float> view(buffer.channels(), buffer.num_channels(),
+  AudioFrameView<float> view(buffer.channels().data(), buffer.num_channels(),
                              buffer.num_frames());
   EXPECT_EQ(view.num_channels(), 2);
   EXPECT_EQ(view.samples_per_channel(), 480);
@@ -65,7 +65,7 @@ TEST(AudioFrameTest, ConstructFromChannelBuffer) {
 
 TEST(AudioFrameTest, ToDeinterleavedView) {
   ChannelBuffer<float> buffer(480, 2);
-  AudioFrameView<float> view(buffer.channels(), buffer.num_channels(),
+  AudioFrameView<float> view(buffer.channels().data(), buffer.num_channels(),
                              buffer.num_frames());
 
   DeinterleavedView<float> non_const_view = view.view();

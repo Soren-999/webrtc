@@ -31,6 +31,7 @@
 #include <optional>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "modules/portal/pipewire_utils.h"
 #include "modules/portal/portal_request_response.h"
@@ -156,7 +157,7 @@ void PipeWireNode::OnNodeParam(void* data,
   auto* obj = reinterpret_cast<const spa_pod_object*>(param);
   const spa_pod_prop* prop = nullptr;
   VideoCaptureCapability cap;
-  spa_pod* val;
+  base::span<spa_pod> val;
   uint32_t n_items, choice;
 
   cap.videoType = VideoType::kUnknown;
@@ -168,7 +169,7 @@ void PipeWireNode::OnNodeParam(void* data,
     if (val->type == SPA_TYPE_Fraction) {
       spa_fraction* fract;
 
-      fract = static_cast<spa_fraction*>(SPA_POD_BODY(val));
+      fract = static_cast<spa_fraction*>(UNSAFE_TODO(SPA_POD_BODY(val.data())));
 
       if (choice == SPA_CHOICE_None) {
         cap.maxFPS = 1.0 * fract[0].num / fract[0].denom;
@@ -199,7 +200,7 @@ void PipeWireNode::OnNodeParam(void* data,
     return;
 
   spa_rectangle* rect;
-  rect = static_cast<spa_rectangle*>(SPA_POD_BODY(val));
+  rect = static_cast<spa_rectangle*>(UNSAFE_TODO(SPA_POD_BODY(val.data())));
   cap.width = rect[0].width;
   cap.height = rect[0].height;
 
@@ -228,7 +229,7 @@ bool PipeWireNode::ParseFormat(const spa_pod* param,
   if (media_subtype == SPA_MEDIA_SUBTYPE_raw) {
     const spa_pod_prop* prop = nullptr;
     uint32_t n_items, choice;
-    spa_pod* val;
+    base::span<spa_pod> val;
     uint32_t* id;
 
     prop = spa_pod_object_find_prop(obj, prop, SPA_FORMAT_VIDEO_format);
@@ -242,7 +243,7 @@ bool PipeWireNode::ParseFormat(const spa_pod* param,
     if (choice != SPA_CHOICE_None)
       return false;
 
-    id = static_cast<uint32_t*>(SPA_POD_BODY(val));
+    id = static_cast<uint32_t*>(UNSAFE_TODO(SPA_POD_BODY(val.data())));
 
     cap->videoType = PipeWireRawFormatToVideoType(id[0]);
     if (cap->videoType == VideoType::kUnknown) {

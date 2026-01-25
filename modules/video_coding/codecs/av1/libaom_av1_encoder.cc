@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2020 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -619,9 +621,15 @@ void LibaomAv1Encoder::SetSvcRefFrameConfig(
   // because av1 bitstream format has dedicated fields for these two names.
   // See last_frame_idx and golden_frame_idx in the av1 spec
   // https://aomediacodec.github.io/av1-spec/av1-spec.pdf
-  static constexpr int kPreferedSlotName[] = {0,  // Last
-                                              3,  // Golden
-                                              1, 2, 4, 5, 6};
+  static constexpr auto kPreferedSlotName = std::to_array<int>({
+      0,  // Last
+      3,  // Golden
+      1,
+      2,
+      4,
+      5,
+      6,
+  });
   static constexpr int kAv1NumBuffers = 8;
 
   aom_svc_ref_frame_config_t ref_frame_config = {};

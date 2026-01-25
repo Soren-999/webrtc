@@ -17,6 +17,7 @@
 #include "api/array_view.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/rtpfb.h"
 
@@ -57,7 +58,7 @@ class CongestionControlFeedback : public Rtpfb {
   }
 
   // Serialize the packet.
-  bool Create(uint8_t* packet,
+  bool Create(base::span<uint8_t> packet,
               size_t* position,
               size_t max_length,
               PacketReadyCallback callback) const override;

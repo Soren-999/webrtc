@@ -20,6 +20,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
 #include "api/neteq/neteq.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/acm2/acm_resampler.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
@@ -38,7 +39,7 @@ class TestPacketization : public AudioPacketizationCallback {
   int32_t SendData(AudioFrameType frameType,
                    uint8_t payloadType,
                    uint32_t timeStamp,
-                   const uint8_t* payloadData,
+                   base::span<const uint8_t> payloadData,
                    size_t payloadSize,
                    int64_t absolute_capture_timestamp_ms) override;
 

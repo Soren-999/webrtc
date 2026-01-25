@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
@@ -17,13 +18,18 @@
 #include "absl/debugging/failure_signal_handler.h"
 #include "absl/debugging/symbolize.h"
 #include "absl/flags/parse.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "test/gmock.h"
 #include "test/test_main_lib.h"
 
 namespace {
 
-std::vector<std::string> ReplaceDashesWithUnderscores(int argc, char* argv[]) {
-  std::vector<std::string> args(argv, argv + argc);
+std::vector<std::string> ReplaceDashesWithUnderscores(int argc,
+                                                      base::span<char*> argv) {
+  std::vector<std::string> args(
+      argv.data(),
+      base::span<char*>(argv).subspan(base::checked_cast<size_t>(argc)).data());
   for (std::string& arg : args) {
     // Only replace arguments that starts with a dash.
     if (!arg.empty() && arg[0] == '-') {
@@ -48,10 +54,10 @@ std::vector<char*> VectorOfStringsToVectorOfPointers(
 
 }  // namespace
 
-int main(int argc, char* argv[]) {
+int main(int argc, base::span<char*> argv) {
   // Initialize the symbolizer to get a human-readable stack trace
   absl::InitializeSymbolizer(argv[0]);
-  testing::InitGoogleMock(&argc, argv);
+  testing::InitGoogleMock(&argc, argv.data());
   // Before parsing the arguments with the absl flag library, any internal '-'
   // characters will be converted to '_' characters to make sure the string is a
   // valid attribute name.

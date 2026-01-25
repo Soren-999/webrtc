@@ -41,7 +41,8 @@ Buffer ReadNextPacket(FILE* file) {
 
   // Get length field. This is the total length for this packet written to file,
   // including the kRtpDumpHeaderLength bytes already read.
-  const uint16_t len = ByteReader<uint16_t>::ReadBigEndian(buffer.data());
+  const uint16_t len =
+      ByteReader<uint16_t>::ReadBigEndian(buffer.data().data());
   RTC_CHECK_GE(len, kRtpDumpHeaderLength);
 
   // Read remaining data from file directly into buffer.

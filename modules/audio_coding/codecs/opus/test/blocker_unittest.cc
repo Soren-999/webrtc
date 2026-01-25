@@ -10,11 +10,14 @@
 
 #include "modules/audio_coding/codecs/opus/test/blocker.h"
 
+#include <array>
 #include <cstddef>
 #include <cstring>
 #include <iterator>
 #include <memory>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "test/gtest.h"
 
@@ -23,11 +26,11 @@ namespace {
 // Callback Function to add 3 to every sample in the signal.
 class PlusThreeBlockerCallback : public webrtc::BlockerCallback {
  public:
-  void ProcessBlock(const float* const* input,
+  void ProcessBlock(base::span<const float* const> input,
                     size_t num_frames,
                     size_t /* num_input_channels */,
                     size_t num_output_channels,
-                    float* const* output) override {
+                    base::span<float* const> output) override {
     for (size_t i = 0; i < num_output_channels; ++i) {
       for (size_t j = 0; j < num_frames; ++j) {
         output[i][j] = input[i][j] + 3;
@@ -39,11 +42,11 @@ class PlusThreeBlockerCallback : public webrtc::BlockerCallback {
 // No-op Callback Function.
 class CopyBlockerCallback : public webrtc::BlockerCallback {
  public:
-  void ProcessBlock(const float* const* input,
+  void ProcessBlock(base::span<const float* const> input,
                     size_t num_frames,
                     size_t /* num_input_channels */,
                     size_t num_output_channels,
-                    float* const* output) override {
+                    base::span<float* const> output) override {
     for (size_t i = 0; i < num_output_channels; ++i) {
       for (size_t j = 0; j < num_frames; ++j) {
         output[i][j] = input[i][j];
@@ -64,10 +67,10 @@ class BlockerTest : public ::testing::Test {
   void RunTest(Blocker* blocker,
                size_t chunk_size,
                size_t num_frames,
-               const float* const* input,
-               float* const* input_chunk,
-               float* const* output,
-               float* const* output_chunk,
+               base::span<const float* const> input,
+               base::span<float* const> input_chunk,
+               base::span<float* const> output,
+               base::span<float* const> output_chunk,
                size_t num_input_channels,
                size_t num_output_channels) {
     size_t start = 0;
@@ -83,8 +86,8 @@ class BlockerTest : public ::testing::Test {
     }
   }
 
-  void ValidateSignalEquality(const float* const* expected,
-                              const float* const* actual,
+  void ValidateSignalEquality(base::span<const float* const> expected,
+                              base::span<const float* const> actual,
                               size_t num_channels,
                               size_t num_frames) {
     for (size_t i = 0; i < num_channels; ++i) {
@@ -94,7 +97,7 @@ class BlockerTest : public ::testing::Test {
     }
   }
 
-  void ValidateInitialDelay(const float* const* output,
+  void ValidateInitialDelay(base::span<const float* const> output,
                             size_t num_channels,
                             size_t num_frames,
                             size_t initial_delay) {
@@ -109,12 +112,12 @@ class BlockerTest : public ::testing::Test {
     }
   }
 
-  static void CopyTo(float* const* dst,
+  static void CopyTo(base::span<float* const> dst,
                      size_t start_index_dst,
                      size_t start_index_src,
                      size_t num_channels,
                      size_t num_frames,
-                     const float* const* src) {
+                     base::span<const float* const> src) {
     for (size_t i = 0; i < num_channels; ++i) {
       memcpy(&dst[i][start_index_dst], &src[i][start_index_src],
              num_frames * sizeof(float));
@@ -249,23 +252,73 @@ TEST_F(BlockerTest, InitialDelaysAreMinimum) {
   const size_t kNumInputChannels = 3;
   const size_t kNumOutputChannels = 2;
   const size_t kNumFrames = 1280;
-  const size_t kChunkSize[] = {80,  80,  80,  80,  80,  80,
-                               160, 160, 160, 160, 160, 160};
-  const size_t kBlockSize[] = {64,  64,  64,  128, 128, 128,
-                               128, 128, 128, 256, 256, 256};
-  const size_t kShiftAmount[] = {16, 32, 64,  32, 64,  128,
-                                 32, 64, 128, 64, 128, 256};
-  const size_t kInitialDelay[] = {48, 48, 48, 112, 112, 112,
-                                  96, 96, 96, 224, 224, 224};
+  const auto kChunkSize = std::to_array<size_t>({
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      160,
+      160,
+      160,
+      160,
+      160,
+      160,
+  });
+  const auto kBlockSize = std::to_array<size_t>({
+      64,
+      64,
+      64,
+      128,
+      128,
+      128,
+      128,
+      128,
+      128,
+      256,
+      256,
+      256,
+  });
+  const auto kShiftAmount = std::to_array<size_t>({
+      16,
+      32,
+      64,
+      32,
+      64,
+      128,
+      32,
+      64,
+      128,
+      64,
+      128,
+      256,
+  });
+  const auto kInitialDelay = std::to_array<size_t>({
+      48,
+      48,
+      48,
+      112,
+      112,
+      112,
+      96,
+      96,
+      96,
+      224,
+      224,
+      224,
+  });
 
-  float input[kNumInputChannels][kNumFrames];
+  std::array<std::array<float, kNumFrames>, kNumInputChannels> input;
   for (size_t i = 0; i < kNumInputChannels; ++i) {
     for (size_t j = 0; j < kNumFrames; ++j) {
       input[i][j] = i + 1;
     }
   }
   ChannelBuffer<float> input_cb(kNumFrames, kNumInputChannels);
-  input_cb.SetDataForTesting(input[0], sizeof(input) / sizeof(**input));
+  input_cb.SetDataForTesting(
+      input[0],
+      base::SpanificationSizeofForStdArray(input) / sizeof(*input[0]));
 
   ChannelBuffer<float> output_cb(kNumFrames, kNumOutputChannels);
 

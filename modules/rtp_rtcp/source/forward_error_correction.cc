@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "base/containers/span.h"
 #include "modules/include/module_common_types_public.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -159,7 +160,8 @@ int ForwardErrorCorrection::EncodeFec(const PacketList& media_packets,
   }
   for (int i = 0; i < num_fec_packets; ++i) {
     generated_fec_packets_[i].data.EnsureCapacity(IP_PACKET_SIZE);
-    memset(generated_fec_packets_[i].data.MutableData(), 0, IP_PACKET_SIZE);
+    memset(generated_fec_packets_[i].data.MutableData().data(), 0,
+           IP_PACKET_SIZE);
     // Use this as a marker for untouched packets.
     generated_fec_packets_[i].data.SetSize(0);
     fec_packets->push_back(&generated_fec_packets_[i]);
@@ -167,10 +169,10 @@ int ForwardErrorCorrection::EncodeFec(const PacketList& media_packets,
 
   internal::PacketMaskTable mask_table(fec_mask_type, num_media_packets);
   packet_mask_size_ = internal::PacketMaskSize(num_media_packets);
-  memset(packet_masks_, 0, num_fec_packets * packet_mask_size_);
+  memset(packet_masks_.data(), 0, num_fec_packets * packet_mask_size_);
   internal::GeneratePacketMasks(num_media_packets, num_fec_packets,
                                 num_important_packets, use_unequal_protection,
-                                &mask_table, packet_masks_);
+                                &mask_table, packet_masks_.data());
 
   // Adapt packet masks to missing media packets.
   int num_mask_bits = InsertZerosInPacketMasks(media_packets, num_fec_packets);
@@ -233,7 +235,7 @@ void ForwardErrorCorrection::GenerateFecPayloads(
         if (fec_packet_length > fec_packet->data.size()) {
           size_t old_size = fec_packet->data.size();
           fec_packet->data.SetSize(fec_packet_length);
-          memset(fec_packet->data.MutableData() + old_size, 0,
+          memset(fec_packet->data.MutableData().subspan(old_size).data(), 0,
                  fec_packet_length - old_size);
         }
         XorHeaders(*media_packet, fec_packet);
@@ -281,15 +283,16 @@ int ForwardErrorCorrection::InsertZerosInPacketMasks(
   // Allocate the new mask.
   size_t tmp_packet_mask_size =
       internal::PacketMaskSize(total_missing_seq_nums + num_media_packets);
-  memset(tmp_packet_masks_, 0, num_fec_packets * tmp_packet_mask_size);
+  memset(tmp_packet_masks_.data(), 0, num_fec_packets * tmp_packet_mask_size);
 
   auto media_packets_it = media_packets.cbegin();
   uint16_t prev_seq_num = first_seq_num;
   ++media_packets_it;
 
   // Insert the first column.
-  internal::CopyColumn(tmp_packet_masks_, tmp_packet_mask_size, packet_masks_,
-                       packet_mask_size_, num_fec_packets, 0, 0);
+  internal::CopyColumn(tmp_packet_masks_.data(), tmp_packet_mask_size,
+                       packet_masks_.data(), packet_mask_size_, num_fec_packets,
+                       0, 0);
   size_t new_bit_index = 1;
   size_t old_bit_index = 1;
   // Insert zeros in the bit mask for every hole in the sequence.
@@ -302,14 +305,14 @@ int ForwardErrorCorrection::InsertZerosInPacketMasks(
     const int num_zeros_to_insert =
         static_cast<uint16_t>(seq_num - prev_seq_num - 1);
     if (num_zeros_to_insert > 0) {
-      internal::InsertZeroColumns(num_zeros_to_insert, tmp_packet_masks_,
+      internal::InsertZeroColumns(num_zeros_to_insert, tmp_packet_masks_.data(),
                                   tmp_packet_mask_size, num_fec_packets,
                                   new_bit_index);
     }
     new_bit_index += num_zeros_to_insert;
-    internal::CopyColumn(tmp_packet_masks_, tmp_packet_mask_size, packet_masks_,
-                         packet_mask_size_, num_fec_packets, new_bit_index,
-                         old_bit_index);
+    internal::CopyColumn(tmp_packet_masks_.data(), tmp_packet_mask_size,
+                         packet_masks_.data(), packet_mask_size_,
+                         num_fec_packets, new_bit_index, old_bit_index);
     ++new_bit_index;
     ++old_bit_index;
     prev_seq_num = seq_num;
@@ -323,7 +326,7 @@ int ForwardErrorCorrection::InsertZerosInPacketMasks(
     }
   }
   // Replace the old mask with the new.
-  memcpy(packet_masks_, tmp_packet_masks_,
+  memcpy(packet_masks_.data(), tmp_packet_masks_.data(),
          num_fec_packets * tmp_packet_mask_size);
   return new_bit_index;
 }
@@ -572,13 +575,16 @@ bool ForwardErrorCorrection::StartPacketRecovery(
   // Copy bytes corresponding to minimum RTP header size.
   // Note that the sequence number and SSRC fields will be overwritten
   // at the end of packet recovery.
-  memcpy(recovered_packet->pkt->data.MutableData(),
-         fec_packet.pkt->data.cdata(), kRtpHeaderSize);
+  memcpy(recovered_packet->pkt->data.MutableData().data(),
+         fec_packet.pkt->data.cdata().data(), kRtpHeaderSize);
   // Copy remaining FEC payload.
   if (fec_packet.protection_length > 0) {
-    memcpy(recovered_packet->pkt->data.MutableData() + kRtpHeaderSize,
-           fec_packet.pkt->data.cdata() + fec_packet.fec_header_size,
-           fec_packet.protection_length);
+    memcpy(
+        recovered_packet->pkt->data.MutableData()
+            .subspan(kRtpHeaderSize)
+            .data(),
+        fec_packet.pkt->data.cdata().subspan(fec_packet.fec_header_size).data(),
+        fec_packet.protection_length);
   }
   return true;
 }
@@ -586,13 +592,13 @@ bool ForwardErrorCorrection::StartPacketRecovery(
 bool ForwardErrorCorrection::FinishPacketRecovery(
     const ReceivedFecPacket& /* fec_packet */,
     RecoveredPacket* recovered_packet) {
-  uint8_t* data = recovered_packet->pkt->data.MutableData();
+  base::span<uint8_t> data = recovered_packet->pkt->data.MutableData();
   // Set the RTP version to 2.
   data[0] |= 0x80;  // Set the 1st bit.
   data[0] &= 0xbf;  // Clear the 2nd bit.
   // Recover the packet length, from temporary location.
   const size_t new_size =
-      ByteReader<uint16_t>::ReadBigEndian(&data[2]) + kRtpHeaderSize;
+      ByteReader<uint16_t>::ReadBigEndian((&data).data()[2]) + kRtpHeaderSize;
   if (new_size > size_t{IP_PACKET_SIZE - kRtpHeaderSize}) {
     RTC_LOG(LS_WARNING) << "The recovered packet had a length larger than a "
                            "typical IP packet, and is thus dropped.";
@@ -602,19 +608,20 @@ bool ForwardErrorCorrection::FinishPacketRecovery(
   recovered_packet->pkt->data.SetSize(new_size);
   data = recovered_packet->pkt->data.MutableData();
   if (new_size > old_size) {
-    memset(data + old_size, 0, new_size - old_size);
+    memset(data.subspan(old_size).data(), 0, new_size - old_size);
   }
 
   // Set the SN field.
-  ByteWriter<uint16_t>::WriteBigEndian(&data[2], recovered_packet->seq_num);
+  ByteWriter<uint16_t>::WriteBigEndian((&data).data()[2],
+                                       recovered_packet->seq_num);
   // Set the SSRC field.
   ByteWriter<uint32_t>::WriteBigEndian(&data[8], recovered_packet->ssrc);
   return true;
 }
 
 void ForwardErrorCorrection::XorHeaders(const Packet& src, Packet* dst) {
-  uint8_t* dst_data = dst->data.MutableData();
-  const uint8_t* src_data = src.data.cdata();
+  base::span<uint8_t> dst_data = dst->data.MutableData();
+  base::span<const uint8_t> src_data = src.data.cdata();
   // XOR the first 2 bytes of the header: V, P, X, CC, M, PT fields.
   dst_data[0] ^= src_data[0];
   dst_data[1] ^= src_data[1];
@@ -646,10 +653,11 @@ void ForwardErrorCorrection::XorPayloads(const Packet& src,
     size_t old_size = dst->data.size();
     size_t new_size = dst_offset + payload_length;
     dst->data.SetSize(new_size);
-    memset(dst->data.MutableData() + old_size, 0, new_size - old_size);
+    memset(dst->data.MutableData().subspan(old_size).data(), 0,
+           new_size - old_size);
   }
-  uint8_t* dst_data = dst->data.MutableData();
-  const uint8_t* src_data = src.data.cdata();
+  base::span<uint8_t> dst_data = dst->data.MutableData();
+  base::span<const uint8_t> src_data = src.data.cdata();
   for (size_t i = 0; i < payload_length; ++i) {
     dst_data[dst_offset + i] ^= src_data[kRtpHeaderSize + i];
   }
@@ -774,11 +782,12 @@ bool ForwardErrorCorrection::IsOldFecPacket(
           kOldSequenceThreshold);
 }
 
-uint16_t ForwardErrorCorrection::ParseSequenceNumber(const uint8_t* packet) {
+uint16_t ForwardErrorCorrection::ParseSequenceNumber(
+    base::span<const uint8_t> packet) {
   return (packet[2] << 8) + packet[3];
 }
 
-uint32_t ForwardErrorCorrection::ParseSsrc(const uint8_t* packet) {
+uint32_t ForwardErrorCorrection::ParseSsrc(base::span<const uint8_t> packet) {
   return (packet[8] << 24) + (packet[9] << 16) + (packet[10] << 8) + packet[11];
 }
 

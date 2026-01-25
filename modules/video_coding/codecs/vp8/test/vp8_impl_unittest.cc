@@ -9,6 +9,7 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <memory>
@@ -138,7 +139,7 @@ class TestVp8Impl : public VideoCodecUnitTest {
   void VerifyQpParser(const EncodedImage& encoded_frame) const {
     int qp;
     EXPECT_GT(encoded_frame.size(), 0u);
-    ASSERT_TRUE(vp8::GetQp(encoded_frame.data(), encoded_frame.size(), &qp));
+    ASSERT_TRUE(vp8::GetQp(encoded_frame, encoded_frame.size(), &qp));
     EXPECT_EQ(encoded_frame.qp_, qp) << "Encoder QP != parsed bitstream QP.";
   }
 };
@@ -753,7 +754,7 @@ TEST_F(TestVp8Impl, GetEncoderInfoFpsAllocationNoLayers) {
   FramerateFractions expected_fps_allocation[kMaxSpatialLayers] = {
       FramerateFractions(1, EncoderInfo::kMaxFramerateFraction)};
 
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ElementsAreArray(expected_fps_allocation));
 }
 
@@ -771,7 +772,7 @@ TEST_F(TestVp8Impl, GetEncoderInfoFpsAllocationTwoTemporalLayers) {
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction / 2);
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction);
 
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ElementsAreArray(expected_fps_allocation));
 }
 
@@ -790,7 +791,7 @@ TEST_F(TestVp8Impl, GetEncoderInfoFpsAllocationThreeTemporalLayers) {
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction / 2);
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction);
 
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ElementsAreArray(expected_fps_allocation));
 }
 
@@ -811,7 +812,7 @@ TEST_F(TestVp8Impl, GetEncoderInfoFpsAllocationScreenshareLayers) {
 
   // Expect empty vector, since this mode doesn't have a fixed framerate.
   FramerateFractions expected_fps_allocation[kMaxSpatialLayers];
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ElementsAreArray(expected_fps_allocation));
 }
 
@@ -837,14 +838,14 @@ TEST_F(TestVp8Impl, GetEncoderInfoFpsAllocationSimulcastVideo) {
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK,
             encoder_->InitEncode(&codec_settings_, kSettings));
 
-  FramerateFractions expected_fps_allocation[kMaxSpatialLayers];
+  std::array<FramerateFractions, kMaxSpatialLayers> expected_fps_allocation;
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction / 4);
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction / 2);
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction);
   expected_fps_allocation[1] = expected_fps_allocation[0];
   expected_fps_allocation[2] = expected_fps_allocation[0];
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
-              ElementsAreArray(expected_fps_allocation));
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
+              ElementsAreArray(expected_fps_allocation.data()));
 
   // Release encoder and re-init without temporal layers.
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_OK, encoder_->Release());
@@ -852,7 +853,7 @@ TEST_F(TestVp8Impl, GetEncoderInfoFpsAllocationSimulcastVideo) {
   // Sanity check fps allocation when not inited.
   FramerateFractions default_fps_fraction[kMaxSpatialLayers];
   default_fps_fraction[0].push_back(EncoderInfo::kMaxFramerateFraction);
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ElementsAreArray(default_fps_fraction));
 
   for (int i = 0; i < codec_settings_.numberOfSimulcastStreams; ++i) {
@@ -865,8 +866,8 @@ TEST_F(TestVp8Impl, GetEncoderInfoFpsAllocationSimulcastVideo) {
     expected_fps_allocation[i].clear();
     expected_fps_allocation[i].push_back(EncoderInfo::kMaxFramerateFraction);
   }
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
-              ElementsAreArray(expected_fps_allocation));
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
+              ElementsAreArray(expected_fps_allocation.data()));
 }
 
 class TestVp8ImplWithMaxFrameDropTrial

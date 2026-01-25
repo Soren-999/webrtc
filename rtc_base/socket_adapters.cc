@@ -17,6 +17,7 @@
 #include <cstring>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/async_socket.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -56,10 +57,10 @@ int BufferedReadAdapter::Recv(void* pv, size_t cb, int64_t* timestamp) {
 
   if (data_len_) {
     read = std::min(cb, data_len_);
-    memcpy(pv, buffer_, read);
+    memcpy(pv, buffer_.data(), read);
     data_len_ -= read;
     if (data_len_ > 0) {
-      memmove(buffer_, buffer_ + read, data_len_);
+      memmove(buffer_.data(), buffer_.subspan(read).data(), data_len_);
     }
     pv = static_cast<char*>(pv) + read;
     cb -= read;
@@ -100,7 +101,7 @@ void BufferedReadAdapter::OnReadEvent(Socket* socket) {
     data_len_ = 0;
   }
 
-  int len = AsyncSocketAdapter::Recv(buffer_ + data_len_,
+  int len = AsyncSocketAdapter::Recv(buffer_.subspan(data_len_),
                                      buffer_size_ - data_len_, nullptr);
   if (len < 0) {
     // TODO: Do something better like forwarding the error to the user.
@@ -188,11 +189,11 @@ void AsyncSSLSocket::OnConnectEvent(Socket* socket) {
   }
 }
 
-void AsyncSSLSocket::ProcessInput(char* data, size_t* len) {
+void AsyncSSLSocket::ProcessInput(base::span<char> data, size_t* len) {
   if (*len < sizeof(kSslServerHello))
     return;
 
-  if (memcmp(kSslServerHello, data, sizeof(kSslServerHello)) != 0) {
+  if (memcmp(kSslServerHello, data.data(), sizeof(kSslServerHello)) != 0) {
     RTC_LOG(LS_ERROR) << "Received non-matching fake SSL ServerHello message.";
     Close();
     NotifyCloseEvent(this, 0);  // TODO: error code?
@@ -201,7 +202,7 @@ void AsyncSSLSocket::ProcessInput(char* data, size_t* len) {
 
   *len -= sizeof(kSslServerHello);
   if (*len > 0) {
-    memmove(data, data + sizeof(kSslServerHello), *len);
+    memmove(data.data(), data.subspan(sizeof(kSslServerHello)).data(), *len);
   }
 
   bool remainder = (*len > 0);

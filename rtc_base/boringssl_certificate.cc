@@ -352,8 +352,8 @@ bool BoringSSLCertificate::ComputeDigest(absl::string_view algorithm,
     return false;
   }
   if (!EVP_Digest(CRYPTO_BUFFER_data(cert_buffer_.get()),
-                  CRYPTO_BUFFER_len(cert_buffer_.get()), digest.data(), &n, md,
-                  nullptr)) {
+                  CRYPTO_BUFFER_len(cert_buffer_.get()), digest.data().data(),
+                  &n, md, nullptr)) {
     return false;
   }
   digest.SetSize(n);

@@ -39,7 +39,7 @@ void CascadedBiQuadFilter::Process(ArrayView<const float> x,
       ApplyBiQuad(y, y, &biquads_[k]);
     }
   } else {
-    std::copy(x.begin(), x.end(), y.begin());
+    std::copy(x.begin().data(), x.end(), y.begin().data());
   }
 }
 

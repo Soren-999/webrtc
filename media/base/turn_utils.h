@@ -14,13 +14,14 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
 
 // Finds data location within a TURN Channel Message or TURN Send Indication
 // message.
-bool RTC_EXPORT UnwrapTurnPacket(const uint8_t* packet,
+bool RTC_EXPORT UnwrapTurnPacket(base::span<const uint8_t> packet,
                                  size_t packet_size,
                                  size_t* content_position,
                                  size_t* content_size);

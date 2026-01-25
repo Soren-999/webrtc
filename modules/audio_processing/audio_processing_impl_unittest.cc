@@ -29,6 +29,7 @@
 #include "api/make_ref_counted.h"
 #include "api/ref_count.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/test/echo_canceller_test_tools.h"
 #include "modules/audio_processing/test/echo_control_mock.h"
 #include "modules/audio_processing/test/test_utils.h"
@@ -126,8 +127,8 @@ class TestRenderPreProcessor : public CustomProcessing {
   void Process(AudioBuffer* audio) override {
     for (size_t k = 0; k < audio->num_channels(); ++k) {
       ArrayView<float> channel_view(audio->channels()[k], audio->num_frames());
-      std::transform(channel_view.begin(), channel_view.end(),
-                     channel_view.begin(), ProcessSample);
+      std::transform(channel_view.begin().data(), channel_view.end(),
+                     channel_view.begin().data(), ProcessSample);
     }
   }
   std::string ToString() const override { return "TestRenderPreProcessor"; }
@@ -182,27 +183,24 @@ TEST(AudioProcessingImplTest, AudioParameterChangeTriggersInit) {
   StreamConfig config(16000, 1);
   // Call with the default parameters; there should be an init.
   EXPECT_CALL(mock, InitializeLocked).Times(0);
-  EXPECT_NOERR(mock.ProcessStream(frame.data(), config, config, frame.data()));
-  EXPECT_NOERR(
-      mock.ProcessReverseStream(frame.data(), config, config, frame.data()));
+  EXPECT_NOERR(mock.ProcessStream(frame, config, config, frame));
+  EXPECT_NOERR(mock.ProcessReverseStream(frame, config, config, frame));
 
   // New sample rate. (Only impacts ProcessStream).
   config = StreamConfig(32000, 1);
   EXPECT_CALL(mock, InitializeLocked).Times(1);
-  EXPECT_NOERR(mock.ProcessStream(frame.data(), config, config, frame.data()));
+  EXPECT_NOERR(mock.ProcessStream(frame, config, config, frame));
 
   // New number of channels.
   config = StreamConfig(32000, 2);
   EXPECT_CALL(mock, InitializeLocked).Times(2);
-  EXPECT_NOERR(mock.ProcessStream(frame.data(), config, config, frame.data()));
-  EXPECT_NOERR(
-      mock.ProcessReverseStream(frame.data(), config, config, frame.data()));
+  EXPECT_NOERR(mock.ProcessStream(frame, config, config, frame));
+  EXPECT_NOERR(mock.ProcessReverseStream(frame, config, config, frame));
 
   // A new sample rate passed to ProcessReverseStream should cause an init.
   config = StreamConfig(16000, 2);
   EXPECT_CALL(mock, InitializeLocked).Times(1);
-  EXPECT_NOERR(
-      mock.ProcessReverseStream(frame.data(), config, config, frame.data()));
+  EXPECT_NOERR(mock.ProcessReverseStream(frame, config, config, frame));
 }
 
 TEST(AudioProcessingImplTest, UpdateCapturePreGainRuntimeSetting) {
@@ -220,7 +218,7 @@ TEST(AudioProcessingImplTest, UpdateCapturePreGainRuntimeSetting) {
   std::array<int16_t, kNumChannels * kSampleRateHz / 100> frame;
   StreamConfig config(kSampleRateHz, kNumChannels);
   frame.fill(kAudioLevel);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
   EXPECT_EQ(frame[100], kAudioLevel)
       << "With factor 1, frame shouldn't be modified.";
 
@@ -231,7 +229,7 @@ TEST(AudioProcessingImplTest, UpdateCapturePreGainRuntimeSetting) {
   // Process for two frames to have time to ramp up gain.
   for (int i = 0; i < 2; ++i) {
     frame.fill(kAudioLevel);
-    apm->ProcessStream(frame.data(), config, config, frame.data());
+    apm->ProcessStream(frame, config, config, frame);
   }
   EXPECT_EQ(frame[100], kGainFactor * kAudioLevel)
       << "Frame should be amplified.";
@@ -253,7 +251,7 @@ TEST(AudioProcessingImplTest,
   std::array<int16_t, kNumChannels * kSampleRateHz / 100> frame;
   StreamConfig config(kSampleRateHz, kNumChannels);
   frame.fill(kAudioLevel);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
   EXPECT_EQ(frame[100], kAudioLevel)
       << "With factor 1, frame shouldn't be modified.";
 
@@ -264,7 +262,7 @@ TEST(AudioProcessingImplTest,
   // Process for two frames to have time to ramp up gain.
   for (int i = 0; i < 2; ++i) {
     frame.fill(kAudioLevel);
-    apm->ProcessStream(frame.data(), config, config, frame.data());
+    apm->ProcessStream(frame, config, config, frame);
   }
   EXPECT_EQ(frame[100], kGainFactor * kAudioLevel)
       << "Frame should be amplified.";
@@ -286,7 +284,7 @@ TEST(AudioProcessingImplTest,
   std::array<int16_t, kNumChannels * kSampleRateHz / 100> frame;
   StreamConfig config(kSampleRateHz, kNumChannels);
   frame.fill(kAudioLevel);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
   EXPECT_EQ(frame[100], kAudioLevel)
       << "With factor 1, frame shouldn't be modified.";
 
@@ -297,7 +295,7 @@ TEST(AudioProcessingImplTest,
   // Process for two frames to have time to ramp up gain.
   for (int i = 0; i < 2; ++i) {
     frame.fill(kAudioLevel);
-    apm->ProcessStream(frame.data(), config, config, frame.data());
+    apm->ProcessStream(frame, config, config, frame);
   }
   EXPECT_EQ(frame[100], kGainFactor * kAudioLevel)
       << "Frame should be amplified.";
@@ -327,7 +325,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesSetCaptureUsageChange) {
   // Ensure that SetCaptureOutputUsage is not called when no runtime settings
   // are passed.
   EXPECT_CALL(*echo_control_mock, SetCaptureOutputUsage(testing::_)).Times(0);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 
   // Ensure that SetCaptureOutputUsage is called with the right information when
   // a runtime setting is passed.
@@ -337,7 +335,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesSetCaptureUsageChange) {
   EXPECT_TRUE(apm->PostRuntimeSetting(
       AudioProcessing::RuntimeSetting::CreateCaptureOutputUsedSetting(
           /*capture_output_used=*/false)));
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 
   EXPECT_CALL(*echo_control_mock,
               SetCaptureOutputUsage(/*capture_output_used=*/true))
@@ -345,7 +343,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesSetCaptureUsageChange) {
   EXPECT_TRUE(apm->PostRuntimeSetting(
       AudioProcessing::RuntimeSetting::CreateCaptureOutputUsedSetting(
           /*capture_output_used=*/true)));
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 
   // The number of positions to place items in the queue is equal to the queue
   // size minus 1.
@@ -361,7 +359,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesSetCaptureUsageChange) {
   EXPECT_CALL(*echo_control_mock,
               SetCaptureOutputUsage(/*capture_output_used=*/false))
       .Times(kNumSlotsInQueue - 1);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 
   // Ensure that SetCaptureOutputUsage is properly called with the fallback
   // value when the runtime settings queue becomes full.
@@ -382,7 +380,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesSetCaptureUsageChange) {
   EXPECT_CALL(*echo_control_mock,
               SetCaptureOutputUsage(/*capture_output_used=*/true))
       .Times(1);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 }
 
 TEST(AudioProcessingImplTest,
@@ -417,7 +415,7 @@ TEST(AudioProcessingImplTest,
   EXPECT_CALL(*echo_control_mock,
               ProcessCapture(NotNull(), testing::_, /*echo_path_change=*/false))
       .Times(1);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 
   EXPECT_CALL(*echo_control_mock, AnalyzeCapture(testing::_)).Times(1);
   EXPECT_CALL(*echo_control_mock,
@@ -425,7 +423,7 @@ TEST(AudioProcessingImplTest,
       .Times(1);
   apm->SetRuntimeSetting(
       AudioProcessing::RuntimeSetting::CreateCapturePreGain(2.f));
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 }
 
 TEST(AudioProcessingImplTest,
@@ -460,7 +458,7 @@ TEST(AudioProcessingImplTest,
   EXPECT_CALL(*echo_control_mock,
               ProcessCapture(NotNull(), testing::_, /*echo_path_change=*/false))
       .Times(1);
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 
   EXPECT_CALL(*echo_control_mock, AnalyzeCapture(testing::_)).Times(1);
   EXPECT_CALL(*echo_control_mock,
@@ -468,7 +466,7 @@ TEST(AudioProcessingImplTest,
       .Times(1);
   apm->SetRuntimeSetting(
       AudioProcessing::RuntimeSetting::CreateCapturePreGain(2.f));
-  apm->ProcessStream(frame.data(), config, config, frame.data());
+  apm->ProcessStream(frame, config, config, frame);
 }
 
 TEST(AudioProcessingImplTest,
@@ -508,7 +506,7 @@ TEST(AudioProcessingImplTest,
   EXPECT_CALL(*echo_control_mock,
               ProcessCapture(NotNull(), testing::_, /*echo_path_change=*/false))
       .Times(1);
-  apm->ProcessStream(frame.data(), stream_config, stream_config, frame.data());
+  apm->ProcessStream(frame, stream_config, stream_config, frame);
 
   // Simulate the application of the recommended analog level.
   int recommended_analog_level = apm->recommended_stream_analog_level();
@@ -524,7 +522,7 @@ TEST(AudioProcessingImplTest,
   EXPECT_CALL(*echo_control_mock,
               ProcessCapture(NotNull(), testing::_, /*echo_path_change=*/true))
       .Times(1);
-  apm->ProcessStream(frame.data(), stream_config, stream_config, frame.data());
+  apm->ProcessStream(frame, stream_config, stream_config, frame);
 }
 
 TEST(AudioProcessingImplTest, EchoControllerObservesPlayoutVolumeChange) {
@@ -556,7 +554,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesPlayoutVolumeChange) {
   EXPECT_CALL(*echo_control_mock,
               ProcessCapture(NotNull(), testing::_, /*echo_path_change=*/false))
       .Times(1);
-  apm->ProcessStream(frame.data(), stream_config, stream_config, frame.data());
+  apm->ProcessStream(frame, stream_config, stream_config, frame);
 
   EXPECT_CALL(*echo_control_mock, AnalyzeCapture(testing::_)).Times(1);
   EXPECT_CALL(*echo_control_mock,
@@ -564,7 +562,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesPlayoutVolumeChange) {
       .Times(1);
   apm->SetRuntimeSetting(
       AudioProcessing::RuntimeSetting::CreatePlayoutVolumeChange(50));
-  apm->ProcessStream(frame.data(), stream_config, stream_config, frame.data());
+  apm->ProcessStream(frame, stream_config, stream_config, frame);
 
   EXPECT_CALL(*echo_control_mock, AnalyzeCapture(testing::_)).Times(1);
   EXPECT_CALL(*echo_control_mock,
@@ -572,7 +570,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesPlayoutVolumeChange) {
       .Times(1);
   apm->SetRuntimeSetting(
       AudioProcessing::RuntimeSetting::CreatePlayoutVolumeChange(50));
-  apm->ProcessStream(frame.data(), stream_config, stream_config, frame.data());
+  apm->ProcessStream(frame, stream_config, stream_config, frame);
 
   EXPECT_CALL(*echo_control_mock, AnalyzeCapture(testing::_)).Times(1);
   EXPECT_CALL(*echo_control_mock,
@@ -580,7 +578,7 @@ TEST(AudioProcessingImplTest, EchoControllerObservesPlayoutVolumeChange) {
       .Times(1);
   apm->SetRuntimeSetting(
       AudioProcessing::RuntimeSetting::CreatePlayoutVolumeChange(100));
-  apm->ProcessStream(frame.data(), stream_config, stream_config, frame.data());
+  apm->ProcessStream(frame, stream_config, stream_config, frame);
 }
 
 TEST(AudioProcessingImplTest, RenderPreProcessorBeforeEchoDetector) {
@@ -621,15 +619,14 @@ TEST(AudioProcessingImplTest, RenderPreProcessorBeforeEchoDetector) {
 
   // Analyze a render stream frame.
   frame.fill(kAudioLevel);
-  ASSERT_EQ(AudioProcessing::Error::kNoError,
-            apm->ProcessReverseStream(frame.data(), stream_config,
-                                      stream_config, frame.data()));
+  ASSERT_EQ(
+      AudioProcessing::Error::kNoError,
+      apm->ProcessReverseStream(frame, stream_config, stream_config, frame));
   // Trigger a call to in EchoDetector::AnalyzeRenderAudio() via
   // ProcessStream().
   frame.fill(kAudioLevel);
   ASSERT_EQ(AudioProcessing::Error::kNoError,
-            apm->ProcessStream(frame.data(), stream_config, stream_config,
-                               frame.data()));
+            apm->ProcessStream(frame, stream_config, stream_config, frame));
   // Regardless of how the call to in EchoDetector::AnalyzeRenderAudio() is
   // triggered, the line below checks that the call has occurred. If not, the
   // APM implementation may have changed and this test might need to be adapted.
@@ -702,7 +699,7 @@ class ApmInputVolumeControllerParametrizedTest
   int num_channels() const { return num_channels_; }
   AudioProcessing::Config GetConfig() const { return std::get<2>(GetParam()); }
 
-  float* const* channel_pointers() { return channel_pointers_.data(); }
+  base::span<float* const> channel_pointers() { return channel_pointers_; }
 
  private:
   const int sample_rate_hz_;
@@ -990,9 +987,9 @@ TEST(AudioProcessingImplTest, DoesNotFailProcessReverseStreamAfterApplyConfig) {
   }});
   apm->ApplyConfig(apm_config);
   frame.fill(0);
-  ASSERT_EQ(AudioProcessing::Error::kNoError,
-            apm->ProcessReverseStream(frame.data(), stream_config,
-                                      stream_config, frame.data()));
+  ASSERT_EQ(
+      AudioProcessing::Error::kNoError,
+      apm->ProcessReverseStream(frame, stream_config, stream_config, frame));
 }
 
 }  // namespace webrtc

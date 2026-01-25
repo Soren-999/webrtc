@@ -10,6 +10,7 @@
 
 #include "p2p/base/port.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -1731,8 +1732,8 @@ TEST_F(PortTest, TestDisableInterfaceOfTcpPort) {
 
 void PortTest::TestCrossFamilyPorts(int type) {
   MockPacketSocketFactory factory;
-  std::unique_ptr<Port> ports[4];
-  SocketAddress addresses[4] = {
+  std::array<std::unique_ptr<Port>, 4> ports;
+  std::array<SocketAddress, 4> addresses = {
       SocketAddress("192.168.1.3", 0), SocketAddress("192.168.1.4", 0),
       SocketAddress("2001:db8::1", 0), SocketAddress("2001:db8::2", 0)};
   for (int i = 0; i < 4; i++) {
@@ -1803,8 +1804,8 @@ void PortTest::ExpectPortsCanConnect(bool can_connect, Port* p1, Port* p2) {
 
 TEST_F(PortTest, TestUdpSingleAddressV6CrossTypePorts) {
   MockPacketSocketFactory factory;
-  std::unique_ptr<Port> ports[4];
-  SocketAddress addresses[4] = {
+  std::array<std::unique_ptr<Port>, 4> ports;
+  std::array<SocketAddress, 4> addresses = {
       SocketAddress("2001:db8::1", 0), SocketAddress("fe80::1", 0),
       SocketAddress("fe80::2", 0), SocketAddress("::1", 0)};
   for (int i = 0; i < 4; i++) {
@@ -1834,8 +1835,8 @@ TEST_F(PortTest, TestUdpSingleAddressV6CrossTypePorts) {
 
 TEST_F(PortTest, TestUdpMultipleAddressesV6CrossTypePorts) {
   MockPacketSocketFactory factory;
-  std::unique_ptr<Port> ports[5];
-  SocketAddress addresses[5] = {
+  std::array<std::unique_ptr<Port>, 5> ports;
+  std::array<SocketAddress, 5> addresses = {
       SocketAddress("2001:db8::1", 0), SocketAddress("2001:db8::2", 0),
       SocketAddress("fe80::1", 0), SocketAddress("fe80::2", 0),
       SocketAddress("::1", 0)};
@@ -2629,7 +2630,7 @@ TEST_F(PortTest,
   ByteBufferWriter buf;
   WriteStunMessage(*in_msg, &buf);
   lconn->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      buf.Data(), buf.Length(), /*packet_time_us=*/-1));
+      buf.Data().data(), buf.Length(), /*packet_time_us=*/-1));
   EXPECT_EQ(lconn->LastPingReceived(), Timestamp::Zero());
 }
 
@@ -2690,7 +2691,7 @@ TEST_F(PortTest, TestHandleStunBindingIndication) {
   Thread::Current()->ProcessMessages(100);
   // Pinging lconn using stun indication message.
   lconn->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      buf->Data(), buf->Length(), /*packet_time_us=*/-1));
+      buf->Data().data(), buf->Length(), /*packet_time_us=*/-1));
   Timestamp last_ping_received2 = lconn->LastPingReceived();
   EXPECT_GT(last_ping_received2, last_ping_received1);
 }
@@ -3558,7 +3559,7 @@ TEST_F(PortTest, TestGoogPingUnsupportedVersionInStunBindingResponse) {
 
   // Feeding the modified respone message back.
   ch1.conn()->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      buf.Data(), buf.Length(), /*packet_time_us=*/-1));
+      buf.Data().data(), buf.Length(), /*packet_time_us=*/-1));
 
   port1->Reset();
   port2->Reset();
@@ -3757,7 +3758,7 @@ TEST_F(PortTest, TestErrorResponseMakesGoogPingFallBackToStunBinding) {
   error_response.Write(&buf);
 
   ch1.conn()->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      buf.Data(), buf.Length(), /*packet_time_us=*/-1));
+      buf.Data().data(), buf.Length(), /*packet_time_us=*/-1));
 
   // And now the third ping...this should be a binding.
   port1->Reset();

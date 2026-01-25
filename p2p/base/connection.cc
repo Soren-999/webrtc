@@ -11,6 +11,7 @@
 #include "p2p/base/connection.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -1402,27 +1403,27 @@ uint32_t Connection::ComputeNetworkCost() const {
 std::string Connection::ToString() const {
   RTC_DCHECK_RUN_ON(network_thread_);
   RTC_DCHECK(port_) << ToDebugId() << ": port_ null in ToString()";
-  constexpr absl::string_view CONNECT_STATE_ABBREV[2] = {
+  constexpr std::array<absl::string_view, 2> CONNECT_STATE_ABBREV = {
       "-",  // not connected (false)
       "C",  // connected (true)
   };
-  constexpr absl::string_view RECEIVE_STATE_ABBREV[2] = {
+  constexpr std::array<absl::string_view, 2> RECEIVE_STATE_ABBREV = {
       "-",  // not receiving (false)
       "R",  // receiving (true)
   };
-  constexpr absl::string_view WRITE_STATE_ABBREV[4] = {
+  constexpr std::array<absl::string_view, 4> WRITE_STATE_ABBREV = {
       "W",  // STATE_WRITABLE
       "w",  // STATE_WRITE_UNRELIABLE
       "-",  // STATE_WRITE_INIT
       "x",  // STATE_WRITE_TIMEOUT
   };
-  constexpr absl::string_view ICESTATE[4] = {
+  constexpr std::array<absl::string_view, 4> ICESTATE = {
       "W",  // STATE_WAITING
       "I",  // STATE_INPROGRESS
       "S",  // STATE_SUCCEEDED
       "F"   // STATE_FAILED
   };
-  constexpr absl::string_view SELECTED_STATE_ABBREV[2] = {
+  constexpr std::array<absl::string_view, 2> SELECTED_STATE_ABBREV = {
       "-",  // candidate pair not selected (false)
       "S",  // selected (true)
   };

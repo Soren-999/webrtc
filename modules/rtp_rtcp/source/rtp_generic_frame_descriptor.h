@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
 
 #include "api/array_view.h"
 
@@ -67,7 +68,7 @@ class RtpGenericFrameDescriptor {
   uint8_t spatial_layers_ = 1;
   uint8_t temporal_layer_ = 0;
   size_t num_frame_deps_ = 0;
-  uint16_t frame_deps_id_diffs_[kMaxNumFrameDependencies];
+  std::array<uint16_t, kMaxNumFrameDependencies> frame_deps_id_diffs_;
   int width_ = 0;
   int height_ = 0;
 };

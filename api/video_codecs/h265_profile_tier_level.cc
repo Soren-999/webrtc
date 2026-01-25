@@ -10,6 +10,7 @@
 
 #include "api/video_codecs/h265_profile_tier_level.h"
 
+#include <array>
 #include <optional>
 #include <string>
 
@@ -45,7 +46,7 @@ struct LevelConstraint {
 // max_luma_picture_size is 36864, so pic_width_in_luma_samples <= sqrt(36864 *
 // 8) = 543.06. The largest integer that is multiple of 8 and less than 543.06
 // is 536.
-constexpr LevelConstraint kLevelConstraints[] = {
+constexpr auto kLevelConstraints = std::to_array<LevelConstraint>({
     {.max_luma_picture_size = 36864,
      .max_luma_sample_rate = 552960,
      .max_pic_width_or_height_in_pixels = 536,
@@ -98,7 +99,7 @@ constexpr LevelConstraint kLevelConstraints[] = {
      .max_luma_sample_rate = 4278190080,
      .max_pic_width_or_height_in_pixels = 16888,
      .level = H265Level::kLevel6_2},
-};
+});
 
 }  // anonymous namespace
 
@@ -348,7 +349,7 @@ std::optional<H265Level> GetSupportedH265Level(const Resolution& resolution,
   int aligned_height =
       (resolution.height + kMinCbSizeYMax - 1) & ~(kMinCbSizeYMax - 1);
 
-  for (int i = std::ssize(kLevelConstraints) - 1; i >= 0; --i) {
+  for (int i = std::ssize(kLevelConstraints.data()) - 1; i >= 0; --i) {
     const LevelConstraint& level_constraint = kLevelConstraints[i];
     if (level_constraint.max_luma_picture_size <=
             aligned_width * aligned_height &&

@@ -16,6 +16,7 @@
 
 #include <stdint.h>
 
+#include <array>
 #include <cstddef>
 
 #include "modules/video_coding/codecs/interface/common_constants.h"
@@ -125,10 +126,10 @@ struct GofInfoVP9 {
   }
 
   size_t num_frames_in_gof;
-  uint8_t temporal_idx[kMaxVp9FramesInGof];
-  bool temporal_up_switch[kMaxVp9FramesInGof];
-  uint8_t num_ref_pics[kMaxVp9FramesInGof];
-  uint8_t pid_diff[kMaxVp9FramesInGof][kMaxVp9RefPics];
+  std::array<uint8_t, kMaxVp9FramesInGof> temporal_idx;
+  std::array<bool, kMaxVp9FramesInGof> temporal_up_switch;
+  std::array<uint8_t, kMaxVp9FramesInGof> num_ref_pics;
+  std::array<std::array<uint8_t, kMaxVp9RefPics>, kMaxVp9FramesInGof> pid_diff;
   uint16_t pid_start;
 };
 
@@ -232,16 +233,18 @@ struct RTPVideoHeaderVP9 {
 
   uint8_t num_ref_pics;  // Number of reference pictures used by this layer
                          // frame.
-  uint8_t pid_diff[kMaxVp9RefPics];  // P_DIFF signaled to derive the PictureID
-                                     // of the reference pictures.
-  int16_t ref_picture_id[kMaxVp9RefPics];  // PictureID of reference pictures.
+  std::array<uint8_t, kMaxVp9RefPics>
+      pid_diff;  // P_DIFF signaled to derive the PictureID
+                 // of the reference pictures.
+  std::array<int16_t, kMaxVp9RefPics>
+      ref_picture_id;  // PictureID of reference pictures.
 
   // SS data.
   size_t num_spatial_layers;  // Always populated.
   size_t first_active_layer;  // Not sent on wire, used to adjust ss data.
   bool spatial_layer_resolution_present;
-  uint16_t width[kMaxVp9NumberOfSpatialLayers];
-  uint16_t height[kMaxVp9NumberOfSpatialLayers];
+  std::array<uint16_t, kMaxVp9NumberOfSpatialLayers> width;
+  std::array<uint16_t, kMaxVp9NumberOfSpatialLayers> height;
   GofInfoVP9 gof;
 
   bool end_of_picture;  // This frame is the last frame in picture.

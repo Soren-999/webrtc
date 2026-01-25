@@ -16,6 +16,7 @@
 #include <stdint.h>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/app.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/bye.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
@@ -39,7 +40,9 @@ namespace test {
 // Parse RTCP packet of given type. Assumes RTCP header is valid and that there
 // is excatly one packet of correct type in the buffer.
 template <typename Packet>
-bool ParseSinglePacket(const uint8_t* buffer, size_t size, Packet* packet) {
+bool ParseSinglePacket(base::span<const uint8_t> buffer,
+                       size_t size,
+                       Packet* packet) {
   rtcp::CommonHeader header;
   RTC_CHECK(header.Parse(buffer, size));
   RTC_CHECK_EQ(size, header.NextPacket() - buffer);

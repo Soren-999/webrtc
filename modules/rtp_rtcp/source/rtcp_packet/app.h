@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
 #include "rtc_base/buffer.h"
 
@@ -38,16 +39,16 @@ class App : public RtcpPacket {
   uint8_t sub_type() const { return sub_type_; }
   uint32_t name() const { return name_; }
   size_t data_size() const { return data_.size(); }
-  const uint8_t* data() const { return data_.data(); }
+  const uint8_t* data() const { return data_.data().data(); }
 
   size_t BlockLength() const override;
 
-  bool Create(uint8_t* packet,
+  bool Create(base::span<uint8_t> packet,
               size_t* index,
               size_t max_length,
               PacketReadyCallback callback) const override;
 
-  static inline constexpr uint32_t NameToInt(const char name[5]) {
+  static inline constexpr uint32_t NameToInt(base::span<const char, 5> name) {
     return static_cast<uint32_t>(name[0]) << 24 |
            static_cast<uint32_t>(name[1]) << 16 |
            static_cast<uint32_t>(name[2]) << 8 | static_cast<uint32_t>(name[3]);

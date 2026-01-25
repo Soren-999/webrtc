@@ -8,11 +8,15 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include "modules/audio_coding/codecs/isac/main/source/pitch_estimator.h"
 
 #include <math.h>
 #include <memory.h>
 #include <string.h>
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+
 #ifdef WEBRTC_ANDROID
 #include <stdlib.h>
 #endif
@@ -40,7 +44,7 @@ __inline static void IntrepolFilter(double* data_ptr, double* intrp) {
 /* 2D parabolic interpolation */
 /* probably some 0.5 factors can be eliminated, and the square-roots can be
  * removed from the Cholesky fact. */
-__inline static void Intrpol2D(double T[3][3],
+__inline static void Intrpol2D(base::span<double[3], 3> T[3],
                                double* x,
                                double* y,
                                double* peak_val) {
@@ -92,22 +96,22 @@ __inline static void Intrpol2D(double T[3][3],
   *y += delta2;
 }
 
-static void PCorr(const double* in, double* outcorr) {
+static void PCorr(base::span<const double>in, base::span<double>outcorr) {
   double sum, ysum, prod;
-  const double *x, *inptr;
+  base::span<const double>inptr;
   int k, n;
 
   // ysum = 1e-6;          /* use this with float (i.s.o. double)! */
   ysum = 1e-13;
   sum = 0.0;
-  x = in + PITCH_MAX_LAG / 2 + 2;
+  x = in .subspan( PITCH_MAX_LAG / 2 + 2u);
   for (n = 0; n < PITCH_CORR_LEN2; n++) {
     ysum += in[n] * in[n];
     sum += x[n] * in[n];
   }
 
-  outcorr += PITCH_LAG_SPAN2 - 1; /* index of last element in array */
-  *outcorr = sum / sqrt(ysum);
+  outcorr += PITCH_LAG_SPAN2 - 1)); /* index of last element in array */
+   outcorr[0] = sum / sqrt(ysum);
 
   for (k = 1; k < PITCH_LAG_SPAN2; k++) {
     ysum -= in[k - 1] * in[k - 1];
@@ -121,14 +125,14 @@ static void PCorr(const double* in, double* outcorr) {
     }
     sum += prod;
     outcorr--;
-    *outcorr = sum / sqrt(ysum);
+     outcorr[0] = sum / sqrt(ysum);
   }
 }
 
-static void WebRtcIsac_AllpassFilterForDec(double* InOut,
-                                           const double* APSectionFactors,
+static void WebRtcIsac_AllpassFilterForDec(base::span<double>InOut,
+                                           base::span<const double>APSectionFactors,
                                            size_t lengthInOut,
-                                           double* FilterState) {
+                                           base::span<double>FilterState) {
   // This performs all-pass filtering--a series of first order all-pass
   // sections are used to filter the input in a cascade manner.
   size_t n, j;
@@ -143,26 +147,26 @@ static void WebRtcIsac_AllpassFilterForDec(double* InOut,
 }
 
 static void WebRtcIsac_DecimateAllpass(
-    const double* in,
-    double* state_in,  // array of size: 2*ALLPASSSECTIONS+1
+    base::span<const double>in,
+    base::span<double>state_in,  // array of size: 2*ALLPASSSECTIONS+1
     size_t N,          // number of input samples
-    double* out) {     // array of size N/2
+    base::span<double>out) {     // array of size N/2
 
   static const double APupper[ALLPASSSECTIONS] = {0.0347, 0.3826};
   static const double APlower[ALLPASSSECTIONS] = {0.1544, 0.744};
 
   size_t n;
-  double data_vec[PITCH_FRAME_LEN];
+  std::array<double, PITCH_FRAME_LEN> data_vec;
 
   /* copy input */
-  memcpy(data_vec + 1, in, sizeof(double) * (N - 1));
+  memcpy(base::span<double>(data_vec ).subspan( 1u).data(), in.data(), sizeof(double) * (N - 1));
 
   data_vec[0] = state_in[2 * ALLPASSSECTIONS];  // the z^(-1) state
   state_in[2 * ALLPASSSECTIONS] = in[N - 1];
 
-  WebRtcIsac_AllpassFilterForDec(data_vec + 1, APupper, N, state_in);
+  WebRtcIsac_AllpassFilterForDec(base::span<double>(data_vec ).subspan( 1u), APupper, N, state_in);
   WebRtcIsac_AllpassFilterForDec(data_vec, APlower, N,
-                                 state_in + ALLPASSSECTIONS);
+                                 state_in .subspan( ALLPASSSECTIONS);
 
   for (n = 0; n < N / 2; n++)
     out[n] = data_vec[2 * n] + data_vec[2 * n + 1];
@@ -170,30 +174,30 @@ static void WebRtcIsac_DecimateAllpass(
 
 RTC_PUSH_IGNORING_WFRAME_LARGER_THAN()
 
-static void WebRtcIsac_InitializePitch(const double* in,
+static void WebRtcIsac_InitializePitch(base::span<const double>in,
                                        const double old_lag,
                                        const double old_gain,
                                        PitchAnalysisStruct* State,
-                                       double* lags) {
-  double buf_dec[PITCH_CORR_LEN2 + PITCH_CORR_STEP2 + PITCH_MAX_LAG / 2 + 2];
+                                       base::span<double>lags) {
+  std::array<double, PITCH_CORR_LEN2 + PITCH_CORR_STEP2 + PITCH_MAX_LAG / 2 + 2> buf_dec;
   double ratio, log_lag, gain_bias;
   double bias;
-  double corrvec1[PITCH_LAG_SPAN2];
-  double corrvec2[PITCH_LAG_SPAN2];
+  std::array<double, PITCH_LAG_SPAN2> corrvec1;
+  std::array<double, PITCH_LAG_SPAN2> corrvec2;
   int m, k;
   // Allocating 10 extra entries at the begining of the CorrSurf
-  double corrSurfBuff[10 + (2 * PITCH_BW + 3) * (PITCH_LAG_SPAN2 + 4)];
-  double* CorrSurf[2 * PITCH_BW + 3];
+  std::array<double, 10 + (2 * PITCH_BW + 3) * (PITCH_LAG_SPAN2 + 4)> corrSurfBuff;
+  std::array<double *, 2 * PITCH_BW + 3> CorrSurf;
   double *CorrSurfPtr1, *CorrSurfPtr2;
-  double LagWin[3] = {0.2, 0.5, 0.98};
+  std::array<double, 3> LagWin = {0.2, 0.5, 0.98};
   int ind1, ind2, peaks_ind, peak, max_ind;
-  int peaks[PITCH_MAX_NUM_PEAKS];
+  std::array<int, PITCH_MAX_NUM_PEAKS> peaks;
   double adj, gain_tmp;
   double corr, corr_max;
   double intrp_a, intrp_b, intrp_c, intrp_d;
-  double peak_vals[PITCH_MAX_NUM_PEAKS];
-  double lags1[PITCH_MAX_NUM_PEAKS];
-  double lags2[PITCH_MAX_NUM_PEAKS];
+  std::array<double, PITCH_MAX_NUM_PEAKS> peak_vals;
+  std::array<double, PITCH_MAX_NUM_PEAKS> lags1;
+  std::array<double, PITCH_MAX_NUM_PEAKS> lags2;
   double T[3][3];
   int row;
 
@@ -201,7 +205,7 @@ static void WebRtcIsac_InitializePitch(const double* in,
     CorrSurf[k] = &corrSurfBuff[10 + k * (PITCH_LAG_SPAN2 + 4)];
   }
   /* reset CorrSurf matrix */
-  memset(corrSurfBuff, 0,
+  memset(corrSurfBuff.data(), 0,
          sizeof(double) * (10 + (2 * PITCH_BW + 3) * (PITCH_LAG_SPAN2 + 4)));
 
   // warnings -DH
@@ -209,15 +213,15 @@ static void WebRtcIsac_InitializePitch(const double* in,
   peak = 0;
 
   /* copy old values from state buffer */
-  memcpy(buf_dec, State->dec_buffer,
+  memcpy(buf_dec.data(), State->dec_buffer.data(),
          sizeof(double) * (PITCH_CORR_LEN2 + PITCH_CORR_STEP2 +
                            PITCH_MAX_LAG / 2 - PITCH_FRAME_LEN / 2 + 2));
 
   /* decimation; put result after the old values */
   WebRtcIsac_DecimateAllpass(
       in, State->decimator_state, PITCH_FRAME_LEN,
-      &buf_dec[PITCH_CORR_LEN2 + PITCH_CORR_STEP2 + PITCH_MAX_LAG / 2 -
-               PITCH_FRAME_LEN / 2 + 2]);
+      base::span<double>(buf_dec).subspan(PITCH_CORR_LEN2 + PITCH_CORR_STEP2 + PITCH_MAX_LAG / 2 -
+               PITCH_FRAME_LEN / 2 + 2)));
 
   /* low-pass filtering */
   for (k = PITCH_CORR_LEN2 + PITCH_CORR_STEP2 + PITCH_MAX_LAG / 2 -
@@ -226,13 +230,13 @@ static void WebRtcIsac_InitializePitch(const double* in,
     buf_dec[k] += 0.75 * buf_dec[k - 1] - 0.25 * buf_dec[k - 2];
 
   /* copy end part back into state buffer */
-  memcpy(State->dec_buffer, buf_dec + PITCH_FRAME_LEN / 2,
+  memcpy(State->dec_buffer.data(), base::span<double>(buf_dec ).subspan(base::checked_cast<size_t>( PITCH_FRAME_LEN / 2)).data(),
          sizeof(double) * (PITCH_CORR_LEN2 + PITCH_CORR_STEP2 +
                            PITCH_MAX_LAG / 2 - PITCH_FRAME_LEN / 2 + 2));
 
   /* compute correlation for first and second half of the frame */
   PCorr(buf_dec, corrvec1);
-  PCorr(buf_dec + PITCH_CORR_STEP2, corrvec2);
+  PCorr(base::span<double>(buf_dec ).subspan(base::checked_cast<size_t>( PITCH_CORR_STEP2, corrvec2);
 
   /* bias towards pitch lag of previous frame */
   log_lag = log(0.5 * old_lag);
@@ -534,7 +538,7 @@ RTC_POP_IGNORING_WFRAME_LARGER_THAN()
 /* create weighting matrix by orthogonalizing a basis of polynomials of
  * increasing order t = (0:4)'; A = [t.^0, t.^1, t.^2, t.^3, t.^4]; [Q, dummy] =
  * qr(A); P.Weight = Q * diag([0, .1, .5, 1, 1]) * Q'; */
-static const double kWeight[5][5] = {
+static const std::array<std::array<const double, 5>, 5> kWeight = {{
     {0.29714285714286, -0.30857142857143, -0.05714285714286, 0.05142857142857,
      0.01714285714286},
     {-0.30857142857143, 0.67428571428571, -0.27142857142857, -0.14571428571429,
@@ -544,12 +548,12 @@ static const double kWeight[5][5] = {
     {0.05142857142857, -0.14571428571429, -0.27142857142857, 0.67428571428571,
      -0.30857142857143},
     {0.01714285714286, 0.05142857142857, -0.05714285714286, -0.30857142857143,
-     0.29714285714286}};
+     0.29714285714286},}};
 
 /* second order high-pass filter */
-static void WebRtcIsac_Highpass(const double* in,
-                                double* out,
-                                double* state,
+static void WebRtcIsac_Highpass(base::span<const double>in,
+                                base::span<double>out,
+                                base::span<double>state,
                                 size_t N) {
   /* create high-pass filter ocefficients
    * z = 0.998 * exp(j*2*pi*35/8000);
@@ -562,47 +566,47 @@ static void WebRtcIsac_Highpass(const double* in,
   size_t k;
 
   for (k = 0; k < N; k++) {
-    *out = *in + state[1];
-    state[1] = state[0] + b_coef[0] * *in + a_coef[0] * *out;
-    state[0] = b_coef[1] * *in++ + a_coef[1] * *out++;
+     out[0] =  in[0] + state[1];
+    state[1] = state[0] + b_coef[0] *  in[0] + a_coef[0] *  out[0];
+    state[0] = b_coef[1] * (base::PostIncrementSpan(in))[0] + a_coef[1] * (base::PostIncrementSpan(out))[0];
   }
 }
 
 RTC_PUSH_IGNORING_WFRAME_LARGER_THAN()
 
 void WebRtcIsac_PitchAnalysis(
-    const double* in, /* PITCH_FRAME_LEN samples */
+    base::span<const double>in, /* PITCH_FRAME_LEN samples */
     double* out,      /* PITCH_FRAME_LEN+QLOOKAHEAD samples */
     PitchAnalysisStruct* State,
-    double* lags,
-    double* gains) {
+    base::span<double>lags,
+    base::span<double>gains) {
   double HPin[PITCH_FRAME_LEN];
   double Weighted[PITCH_FRAME_LEN];
-  double Whitened[PITCH_FRAME_LEN + QLOOKAHEAD];
-  double inbuf[PITCH_FRAME_LEN + QLOOKAHEAD];
-  double out_G[PITCH_FRAME_LEN +
-               QLOOKAHEAD];  // could be removed by using out instead
-  double out_dG[4][PITCH_FRAME_LEN + QLOOKAHEAD];
+  std::array<double, PITCH_FRAME_LEN + QLOOKAHEAD> Whitened;
+  std::array<double, PITCH_FRAME_LEN + QLOOKAHEAD> inbuf;
+  std::array<double, PITCH_FRAME_LEN +
+               QLOOKAHEAD> out_G;  // could be removed by using out instead
+  std::array<std::array<double, PITCH_FRAME_LEN + QLOOKAHEAD>, 4> out_dG;
   double old_lag, old_gain;
   double nrg_wht, tmp;
   double Wnrg, Wfluct, Wgain;
-  double H[4][4];
-  double grad[4];
-  double dG[4];
+  std::array<std::array<double, 4>, 4> H;
+  std::array<double, 4> grad;
+  std::array<double, 4> dG;
   int k, m, n, iter;
 
   /* high pass filtering using second order pole-zero filter */
   WebRtcIsac_Highpass(in, HPin, State->hp_state, PITCH_FRAME_LEN);
 
   /* copy from state into buffer */
-  memcpy(Whitened, State->whitened_buf, sizeof(double) * QLOOKAHEAD);
+  memcpy(Whitened.data(), State->whitened_buf.data(), sizeof(double) * QLOOKAHEAD);
 
   /* compute weighted and whitened signals */
-  WebRtcIsac_WeightingFilter(HPin, &Weighted[0], &Whitened[QLOOKAHEAD],
+  WebRtcIsac_WeightingFilter(HPin.data(), &Weighted[0], &Whitened[QLOOKAHEAD],
                              &(State->Wghtstr));
 
   /* copy from buffer into state */
-  memcpy(State->whitened_buf, Whitened + PITCH_FRAME_LEN,
+  memcpy(State->whitened_buf.data(), base::span<double>(Whitened ).subspan( PITCH_FRAME_LEN,
          sizeof(double) * QLOOKAHEAD);
 
   old_lag = State->PFstr_wght.oldlagp[0];
@@ -633,8 +637,8 @@ void WebRtcIsac_PitchAnalysis(
   /* two iterations should be enough */
   for (iter = 0; iter < 2; iter++) {
     /* compute Jacobian of pre-filter output towards gains */
-    WebRtcIsac_PitchfilterPre_gains(Whitened, out_G, out_dG,
-                                    &(State->PFstr_wght), lags, gains);
+    WebRtcIsac_PitchfilterPre_gains(Whitened.data(), out_G.data(), out_dG.data(),
+                                    &(State->PFstr_wght), lags.data(), gains.data());
 
     /* gradient and approximate Hessian (lower triangle) for minimizing the
      * filter's output power */
@@ -720,14 +724,14 @@ void WebRtcIsac_PitchAnalysis(
   }
 
   /* update state for next frame */
-  WebRtcIsac_PitchfilterPre(Whitened, out, &(State->PFstr_wght), lags, gains);
+  WebRtcIsac_PitchfilterPre(Whitened.data(), out, &(State->PFstr_wght), lags.data(), gains.data());
 
   /* concatenate previous input's end and current input */
-  memcpy(inbuf, State->inbuf, sizeof(double) * QLOOKAHEAD);
-  memcpy(inbuf + QLOOKAHEAD, in, sizeof(double) * PITCH_FRAME_LEN);
+  memcpy(inbuf.data(), State->inbuf.data(), sizeof(double) * QLOOKAHEAD);
+  memcpy(base::span<double>(inbuf ).subspan( QLOOKAHEAD, in.data(), sizeof(double) * PITCH_FRAME_LEN);
 
   /* lookahead pitch filtering for masking analysis */
-  WebRtcIsac_PitchfilterPre_la(inbuf, out, &(State->PFstr), lags, gains);
+  WebRtcIsac_PitchfilterPre_la(inbuf.data(), out, &(State->PFstr), lags.data(), gains.data());
 
   /* store last part of input */
   for (k = 0; k < QLOOKAHEAD; k++)

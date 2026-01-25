@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
 
@@ -29,20 +30,21 @@ namespace rtcp {
 //  |             NTP timestamp, least significant word             |
 //  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
-void Rrtr::Parse(const uint8_t* buffer) {
+void Rrtr::Parse(base::span<const uint8_t> buffer) {
   RTC_DCHECK(buffer[0] == kBlockType);
   // reserved = buffer[1];
-  RTC_DCHECK(ByteReader<uint16_t>::ReadBigEndian(&buffer[2]) == kBlockLength);
-  uint32_t seconds = ByteReader<uint32_t>::ReadBigEndian(&buffer[4]);
-  uint32_t fraction = ByteReader<uint32_t>::ReadBigEndian(&buffer[8]);
+  RTC_DCHECK(ByteReader<uint16_t>::ReadBigEndian((&buffer).data()[2]) ==
+             kBlockLength);
+  uint32_t seconds = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[4]);
+  uint32_t fraction = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[8]);
   ntp_.Set(seconds, fraction);
 }
 
-void Rrtr::Create(uint8_t* buffer) const {
+void Rrtr::Create(base::span<uint8_t> buffer) const {
   const uint8_t kReserved = 0;
   buffer[0] = kBlockType;
   buffer[1] = kReserved;
-  ByteWriter<uint16_t>::WriteBigEndian(&buffer[2], kBlockLength);
+  ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[2], kBlockLength);
   ByteWriter<uint32_t>::WriteBigEndian(&buffer[4], ntp_.seconds());
   ByteWriter<uint32_t>::WriteBigEndian(&buffer[8], ntp_.fractions());
 }

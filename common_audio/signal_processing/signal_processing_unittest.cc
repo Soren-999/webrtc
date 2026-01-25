@@ -9,10 +9,12 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/dot_product_with_scale.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/signal_processing/include/spl_inl.h"
@@ -190,26 +192,26 @@ TEST(SplTest, MathOperationsTest) {
 
 TEST(SplTest, BasicArrayOperationsTest) {
   const size_t kVectorSize = 4;
-  int B[] = {4, 12, 133, 1100};
-  int16_t b16[kVectorSize];
-  int32_t b32[kVectorSize];
+  auto B = std::to_array<int>({4, 12, 133, 1100});
+  std::array<int16_t, kVectorSize> b16;
+  std::array<int32_t, kVectorSize> b32;
 
-  int16_t bTmp16[kVectorSize];
-  int32_t bTmp32[kVectorSize];
+  std::array<int16_t, kVectorSize> bTmp16;
+  std::array<int32_t, kVectorSize> bTmp32;
 
-  WebRtcSpl_MemSetW16(b16, 3, kVectorSize);
+  WebRtcSpl_MemSetW16(b16.data(), 3, kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(3, b16[kk]);
   }
-  WebRtcSpl_ZerosArrayW16(b16, kVectorSize);
+  WebRtcSpl_ZerosArrayW16(b16.data(), kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(0, b16[kk]);
   }
-  WebRtcSpl_MemSetW32(b32, 3, kVectorSize);
+  WebRtcSpl_MemSetW32(b32.data(), 3, kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(3, b32[kk]);
   }
-  WebRtcSpl_ZerosArrayW32(b32, kVectorSize);
+  WebRtcSpl_ZerosArrayW32(b32.data(), kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(0, b32[kk]);
   }
@@ -217,7 +219,7 @@ TEST(SplTest, BasicArrayOperationsTest) {
     bTmp16[kk] = (int16_t)kk;
     bTmp32[kk] = (int32_t)kk;
   }
-  WEBRTC_SPL_MEMCPY_W16(b16, bTmp16, kVectorSize);
+  WEBRTC_SPL_MEMCPY_W16(b16.data(), bTmp16.data(), kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(b16[kk], bTmp16[kk]);
   }
@@ -225,7 +227,7 @@ TEST(SplTest, BasicArrayOperationsTest) {
   //    for (int kk = 0; kk < kVectorSize; ++kk) {
   //        EXPECT_EQ(b32[kk], bTmp32[kk]);
   //    }
-  WebRtcSpl_CopyFromEndW16(b16, kVectorSize, 2, bTmp16);
+  WebRtcSpl_CopyFromEndW16(b16.data(), kVectorSize, 2, bTmp16.data());
   for (size_t kk = 0; kk < 2; ++kk) {
     EXPECT_EQ(static_cast<int16_t>(kk + 2), bTmp16[kk]);
   }
@@ -234,20 +236,21 @@ TEST(SplTest, BasicArrayOperationsTest) {
     b32[kk] = B[kk];
     b16[kk] = (int16_t)B[kk];
   }
-  WebRtcSpl_VectorBitShiftW32ToW16(bTmp16, kVectorSize, b32, 1);
+  WebRtcSpl_VectorBitShiftW32ToW16(bTmp16.data(), kVectorSize, b32.data(), 1);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((B[kk] >> 1), bTmp16[kk]);
   }
-  WebRtcSpl_VectorBitShiftW16(bTmp16, kVectorSize, b16, 1);
+  WebRtcSpl_VectorBitShiftW16(bTmp16.data(), kVectorSize, b16.data(), 1);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((B[kk] >> 1), bTmp16[kk]);
   }
-  WebRtcSpl_VectorBitShiftW32(bTmp32, kVectorSize, b32, 1);
+  WebRtcSpl_VectorBitShiftW32(bTmp32.data(), kVectorSize, b32.data(), 1);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((B[kk] >> 1), bTmp32[kk]);
   }
 
-  WebRtcSpl_MemCpyReversedOrder(&bTmp16[3], b16, kVectorSize);
+  WebRtcSpl_MemCpyReversedOrder(bTmp16.subspan(3u).data(), b16.data(),
+                                kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(b16[3 - kk], bTmp16[kk]);
   }
@@ -395,17 +398,18 @@ TEST(SplTest, MinMaxOperationsTest) {
 
 TEST(SplTest, VectorOperationsTest) {
   const size_t kVectorSize = 4;
-  int B[] = {4, 12, 133, 1100};
-  int16_t a16[kVectorSize];
-  int16_t b16[kVectorSize];
-  int16_t bTmp16[kVectorSize];
+  auto B = std::to_array<int>({4, 12, 133, 1100});
+  std::array<int16_t, kVectorSize> a16;
+  std::array<int16_t, kVectorSize> b16;
+  std::array<int16_t, kVectorSize> bTmp16;
 
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     a16[kk] = B[kk];
     b16[kk] = B[kk];
   }
 
-  WebRtcSpl_AffineTransformVector(bTmp16, b16, 3, 7, 2, kVectorSize);
+  WebRtcSpl_AffineTransformVector(bTmp16.data(), b16.data(), 3, 7, 2,
+                                  kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((B[kk] * 3 + 7) >> 2, bTmp16[kk]);
   }
@@ -414,58 +418,65 @@ TEST(SplTest, VectorOperationsTest) {
     EXPECT_EQ((B[kk] * 3 + B[kk] * 2 + 2) >> 2, bTmp16[kk]);
   }
 
-  WebRtcSpl_AddAffineVectorToVector(bTmp16, b16, 3, 7, 2, kVectorSize);
+  WebRtcSpl_AddAffineVectorToVector(bTmp16.data(), b16.data(), 3, 7, 2,
+                                    kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(((B[kk] * 3 + B[kk] * 2 + 2) >> 2) + ((b16[kk] * 3 + 7) >> 2),
               bTmp16[kk]);
   }
 
-  WebRtcSpl_ScaleVector(b16, bTmp16, 13, kVectorSize, 2);
+  WebRtcSpl_ScaleVector(b16.data(), bTmp16.data(), 13, kVectorSize, 2);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((b16[kk] * 13) >> 2, bTmp16[kk]);
   }
-  WebRtcSpl_ScaleVectorWithSat(b16, bTmp16, 13, kVectorSize, 2);
+  WebRtcSpl_ScaleVectorWithSat(b16.data(), bTmp16.data(), 13, kVectorSize, 2);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((b16[kk] * 13) >> 2, bTmp16[kk]);
   }
-  WebRtcSpl_ScaleAndAddVectors(a16, 13, 2, b16, 7, 2, bTmp16, kVectorSize);
+  WebRtcSpl_ScaleAndAddVectors(a16.data(), 13, 2, b16.data(), 7, 2,
+                               bTmp16.data(), kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(((a16[kk] * 13) >> 2) + ((b16[kk] * 7) >> 2), bTmp16[kk]);
   }
 
-  WebRtcSpl_AddVectorsAndShift(bTmp16, a16, b16, kVectorSize, 2);
+  WebRtcSpl_AddVectorsAndShift(bTmp16.data(), a16.data(), b16.data(),
+                               kVectorSize, 2);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(B[kk] >> 1, bTmp16[kk]);
   }
-  WebRtcSpl_ReverseOrderMultArrayElements(bTmp16, a16, &b16[3], kVectorSize, 2);
+  WebRtcSpl_ReverseOrderMultArrayElements(
+      bTmp16.data(), a16.data(), b16.subspan(3u).data(), kVectorSize, 2);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((a16[kk] * b16[3 - kk]) >> 2, bTmp16[kk]);
   }
-  WebRtcSpl_ElementwiseVectorMult(bTmp16, a16, b16, kVectorSize, 6);
+  WebRtcSpl_ElementwiseVectorMult(bTmp16.data(), a16.data(), b16.data(),
+                                  kVectorSize, 6);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ((a16[kk] * b16[kk]) >> 6, bTmp16[kk]);
   }
 
-  WebRtcSpl_SqrtOfOneMinusXSquared(b16, kVectorSize, bTmp16);
+  WebRtcSpl_SqrtOfOneMinusXSquared(b16.data(), kVectorSize, bTmp16.data());
   for (size_t kk = 0; kk < kVectorSize - 1; ++kk) {
     EXPECT_EQ(32767, bTmp16[kk]);
   }
   EXPECT_EQ(32749, bTmp16[kVectorSize - 1]);
 
-  EXPECT_EQ(0, WebRtcSpl_GetScalingSquare(b16, kVectorSize, 1));
+  EXPECT_EQ(0, WebRtcSpl_GetScalingSquare(b16.data(), kVectorSize, 1));
 }
 
 TEST(SplTest, EstimatorsTest) {
   const size_t kOrder = 2;
   const int32_t unstable_filter[] = {4, 12, 133, 1100};
   const int32_t stable_filter[] = {1100, 133, 12, 4};
-  int16_t lpc[kOrder + 2] = {0};
-  int16_t refl[kOrder + 2] = {0};
-  int16_t lpc_result[] = {4096, -497, 15, 0};
-  int16_t refl_result[] = {-3962, 123, 0, 0};
+  std::array<int16_t, kOrder + 2> lpc = {0};
+  std::array<int16_t, kOrder + 2> refl = {0};
+  auto lpc_result = std::to_array<int16_t>({4096, -497, 15, 0});
+  auto refl_result = std::to_array<int16_t>({-3962, 123, 0, 0});
 
-  EXPECT_EQ(0, WebRtcSpl_LevinsonDurbin(unstable_filter, lpc, refl, kOrder));
-  EXPECT_EQ(1, WebRtcSpl_LevinsonDurbin(stable_filter, lpc, refl, kOrder));
+  EXPECT_EQ(0, WebRtcSpl_LevinsonDurbin(unstable_filter, lpc.data(),
+                                        refl.data(), kOrder));
+  EXPECT_EQ(1, WebRtcSpl_LevinsonDurbin(stable_filter, lpc.data(), refl.data(),
+                                        kOrder));
   for (size_t i = 0; i < kOrder + 2; ++i) {
     EXPECT_EQ(lpc_result[i], lpc[i]);
     EXPECT_EQ(refl_result[i], refl[i]);
@@ -475,11 +486,11 @@ TEST(SplTest, EstimatorsTest) {
 TEST(SplTest, FilterTest) {
   const size_t kVectorSize = 4;
   const size_t kFilterOrder = 3;
-  int16_t A[] = {1, 2, 33, 100};
+  auto A = std::to_array<int16_t>({1, 2, 33, 100});
   int16_t A5[] = {1, 2, 33, 100, -5};
   int16_t B[] = {4, 12, 133, 110};
-  int16_t data_in[kVectorSize];
-  int16_t data_out[kVectorSize];
+  std::array<int16_t, kVectorSize> data_in;
+  std::array<int16_t, kVectorSize> data_out;
   int16_t bTmp16Low[kVectorSize];
   int16_t bState[kVectorSize];
   int16_t bStateLow[kVectorSize];
@@ -495,31 +506,32 @@ TEST(SplTest, FilterTest) {
   // MA filters.
   // Note that the input data has `kFilterOrder` states before the actual
   // data (one sample).
-  WebRtcSpl_FilterMAFastQ12(&data_in[kFilterOrder], data_out, B,
-                            kFilterOrder + 1, 1);
+  WebRtcSpl_FilterMAFastQ12(data_in.subspan(kFilterOrder).data(),
+                            data_out.data(), B, kFilterOrder + 1, 1);
   EXPECT_EQ(0, data_out[0]);
   // AR filters.
   // Note that the output data has `kFilterOrder` states before the actual
   // data (one sample).
-  WebRtcSpl_FilterARFastQ12(data_in, &data_out[kFilterOrder], A,
+  WebRtcSpl_FilterARFastQ12(data_in.data(),
+                            data_out.subspan(kFilterOrder).data(), A.data(),
                             kFilterOrder + 1, 1);
   EXPECT_EQ(0, data_out[kFilterOrder]);
 
-  EXPECT_EQ(kVectorSize,
-            WebRtcSpl_FilterAR(A5, 5, data_in, kVectorSize, bState, kVectorSize,
-                               bStateLow, data_out, bTmp16Low));
+  EXPECT_EQ(kVectorSize, WebRtcSpl_FilterAR(A5, 5, data_in.data(), kVectorSize,
+                                            bState, kVectorSize, bStateLow,
+                                            data_out.data(), bTmp16Low));
 }
 
 TEST(SplTest, RandTest) {
   const int kVectorSize = 4;
-  int16_t BU[] = {3653, 12446, 8525, 30691};
-  int16_t b16[kVectorSize];
+  auto BU = std::to_array<int16_t>({3653, 12446, 8525, 30691});
+  std::array<int16_t, kVectorSize> b16;
   uint32_t bSeed = 100000;
 
   EXPECT_EQ(7086, WebRtcSpl_RandU(&bSeed));
   EXPECT_EQ(31565, WebRtcSpl_RandU(&bSeed));
   EXPECT_EQ(-9786, WebRtcSpl_RandN(&bSeed));
-  EXPECT_EQ(kVectorSize, WebRtcSpl_RandUArray(b16, kVectorSize, &bSeed));
+  EXPECT_EQ(kVectorSize, WebRtcSpl_RandUArray(b16.data(), kVectorSize, &bSeed));
   for (int kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(BU[kk], b16[kk]);
   }
@@ -540,7 +552,7 @@ TEST(SplTest, CrossCorrelationTest) {
   const int16_t kVector16[kVector16Size] = {
       1,    4323, 1963, WEBRTC_SPL_WORD16_MAX, WEBRTC_SPL_WORD16_MIN + 5, -3333,
       -876, 8483, 142};
-  int32_t vector32[kCrossCorrelationDimension] = {0};
+  std::array<int32_t, kCrossCorrelationDimension> vector32 = {0};
 
   WebRtcSpl_CrossCorrelation(vector32, vector16, kVector16, kSeqDimension,
                              kCrossCorrelationDimension, kShift, kStep);
@@ -549,7 +561,7 @@ TEST(SplTest, CrossCorrelationTest) {
   // are not bit-exact.
   const int32_t kExpected[kCrossCorrelationDimension] = {-266947903, -15579555,
                                                          -171282001};
-  const int32_t* expected = kExpected;
+  base::span<const int32_t> expected = kExpected;
 #if !defined(MIPS32_LE)
   const int32_t kExpectedNeon[kCrossCorrelationDimension] = {
       -266947901, -15579553, -171281999};
@@ -564,14 +576,14 @@ TEST(SplTest, CrossCorrelationTest) {
 
 TEST(SplTest, AutoCorrelationTest) {
   int scale = 0;
-  int32_t vector32[kVector16Size];
-  const int32_t expected[kVector16Size] = {302681398, 14223410,  -121705063,
-                                           -85221647, -17104971, 61806945,
-                                           6644603,   -669329,   43};
+  std::array<int32_t, kVector16Size> vector32;
+  const std::array<int32_t, kVector16Size> expected = {
+      302681398, 14223410, -121705063, -85221647, -17104971,
+      61806945,  6644603,  -669329,    43};
 
-  EXPECT_EQ(kVector16Size,
-            WebRtcSpl_AutoCorrelation(vector16, kVector16Size,
-                                      kVector16Size - 1, vector32, &scale));
+  EXPECT_EQ(kVector16Size, WebRtcSpl_AutoCorrelation(vector16, kVector16Size,
+                                                     kVector16Size - 1,
+                                                     vector32.data(), &scale));
   EXPECT_EQ(3, scale);
   for (size_t i = 0; i < kVector16Size; ++i) {
     EXPECT_EQ(expected[i], vector32[i]);
@@ -580,11 +592,11 @@ TEST(SplTest, AutoCorrelationTest) {
 
 TEST(SplTest, SignalProcessingTest) {
   const size_t kVectorSize = 4;
-  int A[] = {1, 2, 33, 100};
-  const int16_t kHanning[4] = {2399, 8192, 13985, 16384};
-  int16_t b16[kVectorSize];
+  auto A = std::to_array<int>({1, 2, 33, 100});
+  const std::array<int16_t, 4> kHanning = {2399, 8192, 13985, 16384};
+  std::array<int16_t, kVectorSize> b16;
 
-  int16_t bTmp16[kVectorSize];
+  std::array<int16_t, kVectorSize> bTmp16;
 
   int bScale = 0;
 
@@ -606,7 +618,7 @@ TEST(SplTest, SignalProcessingTest) {
   ////        EXPECT_EQ(aTmp16[kk], bTmp16[kk]);
   ////    }
 
-  WebRtcSpl_GetHanningWindow(bTmp16, kVectorSize);
+  WebRtcSpl_GetHanningWindow(bTmp16.data(), kVectorSize);
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     EXPECT_EQ(kHanning[kk], bTmp16[kk]);
   }
@@ -614,7 +626,7 @@ TEST(SplTest, SignalProcessingTest) {
   for (size_t kk = 0; kk < kVectorSize; ++kk) {
     b16[kk] = A[kk];
   }
-  EXPECT_EQ(11094, WebRtcSpl_Energy(b16, kVectorSize, &bScale));
+  EXPECT_EQ(11094, WebRtcSpl_Energy(b16.data(), kVectorSize, &bScale));
   EXPECT_EQ(0, bScale);
 }
 
@@ -659,12 +671,13 @@ TEST(SplTest, Resample48WithSaturationTest) {
   const int16_t kRefValue16kHz1 = -32768;
   const int16_t kRefValue16kHz2 = 32767;
   // Vector for storing output.
-  int32_t out_vector[2 * kBlockSize];
-  int16_t out_vector_w16[2 * kBlockSize];
+  std::array<int32_t, 2 * kBlockSize> out_vector;
+  std::array<int16_t, 2 * kBlockSize> out_vector_w16;
 
-  WebRtcSpl_Resample48khzTo32khz(kVectorSaturated, out_vector, kBlockSize);
-  WebRtcSpl_VectorBitShiftW32ToW16(out_vector_w16, 2 * kBlockSize, out_vector,
-                                   15);
+  WebRtcSpl_Resample48khzTo32khz(kVectorSaturated, out_vector.data(),
+                                 kBlockSize);
+  WebRtcSpl_VectorBitShiftW32ToW16(out_vector_w16.data(), 2 * kBlockSize,
+                                   out_vector.data(), 15);
 
   // Comparing output values against references. The values at position
   // 12-15 are skipped to account for the filter lag.

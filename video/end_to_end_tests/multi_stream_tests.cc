@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -84,7 +85,7 @@ TEST(MultiStreamEndToEndTest, SendsAndReceivesMultipleStreams) {
     }
 
    private:
-    std::unique_ptr<VideoOutputObserver> observers_[kNumStreams];
+    std::array<std::unique_ptr<VideoOutputObserver>, kNumStreams> observers_;
   } tester;
 
   tester.RunTest();

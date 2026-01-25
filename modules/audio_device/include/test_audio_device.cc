@@ -24,6 +24,8 @@
 #include "api/environment/environment.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/wav_file.h"
 #include "modules/audio_device/audio_device_impl.h"
 #include "modules/audio_device/test_audio_device_impl.h"
@@ -76,9 +78,9 @@ class PulsedNoiseCapturerImpl final
             num_channels_,
         [&](ArrayView<int16_t> data) {
           if (fill_with_zero_) {
-            std::fill(data.begin(), data.end(), 0);
+            std::fill(data.begin().data(), data.end(), 0);
           } else {
-            std::generate(data.begin(), data.end(), [&]() {
+            std::generate(data.begin().data(), data.end(), [&]() {
               return random_generator_.Rand(-max_amplitude, max_amplitude);
             });
           }
@@ -121,12 +123,12 @@ class WavFileReader final : public TestAudioDeviceModule::Capturer {
         TestAudioDeviceModule::SamplesPerFrame(sampling_frequency_in_hz_) *
             num_channels_,
         [&](ArrayView<int16_t> data) {
-          size_t read = wav_reader_->ReadSamples(data.size(), data.data());
+          size_t read = wav_reader_->ReadSamples(data.size(), data);
           if (read < data.size() && repeat_) {
             do {
               wav_reader_->Reset();
-              size_t delta = wav_reader_->ReadSamples(
-                  data.size() - read, data.subview(read).data());
+              size_t delta = wav_reader_->ReadSamples(data.size() - read,
+                                                      data.subview(read));
               RTC_CHECK_GT(delta, 0) << "No new data read from file";
               read += delta;
             } while (read < data.size());
@@ -171,7 +173,7 @@ class WavFileWriter final : public TestAudioDeviceModule::Renderer {
   int NumChannels() const override { return num_channels_; }
 
   bool Render(ArrayView<const int16_t> data) override {
-    wav_writer_->WriteSamples(data.data(), data.size());
+    wav_writer_->WriteSamples(data, data.size());
     return true;
   }
 
@@ -210,16 +212,16 @@ class BoundedWavFileWriter : public TestAudioDeviceModule::Renderer {
   bool Render(ArrayView<const int16_t> data) override {
     const int16_t kAmplitudeThreshold = 5;
 
-    const int16_t* begin = data.begin();
+    base::span<const int16_t> begin = data.begin();
     const int16_t* end = data.end();
     if (!started_writing_) {
       // Cut off silence at the beginning.
       while (begin < end) {
-        if (std::abs(*begin) > kAmplitudeThreshold) {
+        if (std::abs(begin[0]) > kAmplitudeThreshold) {
           started_writing_ = true;
           break;
         }
-        ++begin;
+        base::PreIncrementSpan(begin);
       }
     }
     if (started_writing_) {
@@ -236,7 +238,7 @@ class BoundedWavFileWriter : public TestAudioDeviceModule::Renderer {
         while (trailing_zeros_ > 0) {
           const size_t zeros_to_write =
               std::min(trailing_zeros_, silent_audio_.size());
-          wav_writer_.WriteSamples(silent_audio_.data(), zeros_to_write);
+          wav_writer_.WriteSamples(silent_audio_, zeros_to_write);
           trailing_zeros_ -= zeros_to_write;
         }
         wav_writer_.WriteSamples(begin, end - begin);
@@ -363,16 +365,16 @@ class RawFileWriter : public TestAudioDeviceModule::Renderer {
   bool Render(ArrayView<const int16_t> data) override {
     const int16_t kAmplitudeThreshold = 5;
 
-    const int16_t* begin = data.begin();
+    base::span<const int16_t> begin = data.begin();
     const int16_t* end = data.end();
     if (!started_writing_) {
       // Cut off silence at the beginning.
       while (begin < end) {
-        if (std::abs(*begin) > kAmplitudeThreshold) {
+        if (std::abs(begin[0]) > kAmplitudeThreshold) {
           started_writing_ = true;
           break;
         }
-        ++begin;
+        base::PreIncrementSpan(begin);
       }
     }
     if (started_writing_) {
@@ -392,7 +394,7 @@ class RawFileWriter : public TestAudioDeviceModule::Renderer {
           output_file_.Write(silent_audio_.data(), zeros_to_write * 2);
           trailing_zeros_ -= zeros_to_write;
         }
-        WriteInt16(begin, end);
+        WriteInt16(begin.data(), end);
       }
       // Save the number of zeros we skipped in case this needs to be restored.
       trailing_zeros_ += data.end() - end;

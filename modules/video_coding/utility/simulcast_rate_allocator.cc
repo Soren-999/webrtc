@@ -11,6 +11,7 @@
 #include "modules/video_coding/utility/simulcast_rate_allocator.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <numeric>
@@ -33,14 +34,16 @@ namespace webrtc {
 namespace {
 // Ratio allocation between temporal streams:
 // Values as required for the VP8 codec (accumulating).
-const float kLayerRateAllocation[kMaxTemporalStreams][kMaxTemporalStreams] = {
-    {1.0f, 1.0f, 1.0f, 1.0f},  // 1 layer
-    {0.6f, 1.0f, 1.0f, 1.0f},  // 2 layers {60%, 40%}
-    {0.4f, 0.6f, 1.0f, 1.0f},  // 3 layers {40%, 20%, 40%}
-    {0.25f, 0.4f, 0.6f, 1.0f}  // 4 layers {25%, 15%, 20%, 40%}
-};
+const std::array<std::array<const float, kMaxTemporalStreams>,
+                 kMaxTemporalStreams>
+    kLayerRateAllocation = {{
+        {1.0f, 1.0f, 1.0f, 1.0f},  // 1 layer
+        {0.6f, 1.0f, 1.0f, 1.0f},  // 2 layers {60%, 40%}
+        {0.4f, 0.6f, 1.0f, 1.0f},  // 3 layers {40%, 20%, 40%}
+        {0.25f, 0.4f, 0.6f, 1.0f}  // 4 layers {25%, 15%, 20%, 40%}
+    }};
 
-const float kBaseHeavy3TlRateAllocation[kMaxTemporalStreams] = {
+const std::array<float, kMaxTemporalStreams> kBaseHeavy3TlRateAllocation = {
     0.6f, 0.8f, 1.0f, 1.0f  // 3 layers {60%, 20%, 20%}
 };
 

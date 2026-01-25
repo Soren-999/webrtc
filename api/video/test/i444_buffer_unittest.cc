@@ -88,15 +88,15 @@ TEST(I444BufferTest, ToI420) {
   constexpr int size_u = (width + 1) / 2 * (height + 1) / 2;
   constexpr int size_v = (width + 1) / 2 * (height + 1) / 2;
   scoped_refptr<I420Buffer> reference(I420Buffer::Create(width, height));
-  memset(reference->MutableDataY(), 8, size_y);
-  memset(reference->MutableDataU(), 4, size_u);
-  memset(reference->MutableDataV(), 2, size_v);
+  memset(reference->MutableDataY().data(), 8, size_y);
+  memset(reference->MutableDataU().data(), 4, size_u);
+  memset(reference->MutableDataV().data(), 2, size_v);
 
   scoped_refptr<I444Buffer> i444_buffer(I444Buffer::Create(width, height));
   // Convert the reference buffer to I444.
-  memset(i444_buffer->MutableDataY(), 8, size_y);
-  memset(i444_buffer->MutableDataU(), 4, size_y);
-  memset(i444_buffer->MutableDataV(), 2, size_y);
+  memset(i444_buffer->MutableDataY().data(), 8, size_y);
+  memset(i444_buffer->MutableDataU().data(), 4, size_y);
+  memset(i444_buffer->MutableDataV().data(), 2, size_y);
 
   // Confirm YUV values are as expected.
   for (int row = 0; row < height; row++) {

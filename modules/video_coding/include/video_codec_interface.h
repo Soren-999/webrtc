@@ -11,6 +11,7 @@
 #ifndef MODULES_VIDEO_CODING_INCLUDE_VIDEO_CODEC_INTERFACE_H_
 #define MODULES_VIDEO_CODING_INCLUDE_VIDEO_CODEC_INTERFACE_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -47,9 +48,9 @@ struct CodecSpecificInfoVP8 {
   // encoder-wrappers are updated.
   bool useExplicitDependencies;
   static constexpr size_t kBuffersCount = 3;
-  size_t referencedBuffers[kBuffersCount];
+  std::array<size_t, kBuffersCount> referencedBuffers;
   size_t referencedBuffersCount;
-  size_t updatedBuffers[kBuffersCount];
+  std::array<size_t, kBuffersCount> updatedBuffers;
   size_t updatedBuffersCount;
 };
 static_assert(std::is_trivial_v<CodecSpecificInfoVP8> &&
@@ -75,13 +76,13 @@ struct CodecSpecificInfoVP9 {
   size_t num_spatial_layers;  // Always populated.
   size_t first_active_layer;
   bool spatial_layer_resolution_present;
-  uint16_t width[kMaxVp9NumberOfSpatialLayers];
-  uint16_t height[kMaxVp9NumberOfSpatialLayers];
+  std::array<uint16_t, kMaxVp9NumberOfSpatialLayers> width;
+  std::array<uint16_t, kMaxVp9NumberOfSpatialLayers> height;
   GofInfoVP9 gof;
 
   // Frame reference data.
   uint8_t num_ref_pics;
-  uint8_t p_diff[kMaxVp9RefPics];
+  std::array<uint8_t, kMaxVp9RefPics> p_diff;
 };
 static_assert(std::is_trivial_v<CodecSpecificInfoVP9> &&
                   std::is_standard_layout_v<CodecSpecificInfoVP9>,

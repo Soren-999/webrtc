@@ -14,6 +14,8 @@
 #include <cstring>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/video_coding/codecs/interface/common_constants.h"
 #include "modules/video_coding/codecs/vp9/include/vp9_globals.h"
@@ -346,13 +348,16 @@ bool RtpPacketizerVp9::NextPacket(RtpPacketToSend* packet) {
   if (layer_begin)
     header_size += first_packet_extra_header_size_;
 
-  uint8_t* buffer = packet->AllocatePayload(header_size + packet_payload_len);
-  RTC_CHECK(buffer);
+  base::span<uint8_t> buffer =
+      packet->AllocatePayload(header_size + packet_payload_len);
+  RTC_CHECK(!buffer.empty());
 
-  if (!WriteHeader(layer_begin, layer_end, MakeArrayView(buffer, header_size)))
+  if (!WriteHeader(layer_begin, layer_end,
+                   MakeArrayView(buffer.data(), header_size)))
     return false;
 
-  memcpy(buffer + header_size, remaining_payload_.data(), packet_payload_len);
+  memcpy(buffer.subspan(base::checked_cast<size_t>(header_size)).data(),
+         remaining_payload_.data(), packet_payload_len);
   remaining_payload_ = remaining_payload_.subview(packet_payload_len);
 
   // Ensure end_of_picture is always set on top spatial layer when it is not
@@ -412,7 +417,7 @@ bool RtpPacketizerVp9::WriteHeader(bool layer_begin,
   bool v_bit = hdr_.ss_data_available && b_bit;
   bool z_bit = hdr_.non_ref_for_inter_layer_pred;
 
-  BitBufferWriter writer(buffer.data(), buffer.size());
+  BitBufferWriter writer(buffer, buffer.size());
   RETURN_FALSE_ON_ERROR(writer.WriteBits(i_bit ? 1 : 0, 1));
   RETURN_FALSE_ON_ERROR(writer.WriteBits(p_bit ? 1 : 0, 1));
   RETURN_FALSE_ON_ERROR(writer.WriteBits(l_bit ? 1 : 0, 1));

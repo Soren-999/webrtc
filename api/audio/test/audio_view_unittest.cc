@@ -68,15 +68,15 @@ TEST(AudioViewTest, MonoView) {
 
 TEST(AudioViewTest, InterleavedView) {
   const size_t kArraySize = 100u;
-  int16_t arr[kArraySize];
+  std::array<int16_t, kArraySize> arr;
   FillBuffer(ArrayView<int16_t>(arr));
 
-  InterleavedView<int16_t> interleaved(arr, kArraySize, 1);
+  InterleavedView<int16_t> interleaved(arr.data(), kArraySize, 1);
   EXPECT_EQ(NumChannels(interleaved), 1u);
   EXPECT_TRUE(IsMono(interleaved));
   EXPECT_EQ(SamplesPerChannel(interleaved), kArraySize);
   EXPECT_EQ(interleaved.AsMono().size(), kArraySize);
-  EXPECT_EQ(&interleaved.AsMono()[0], &arr[0]);
+  EXPECT_EQ(&interleaved.AsMono()[0] arr.data());
   EXPECT_EQ(interleaved.AsMono(), interleaved.data());
 
   // Basic iterator test.
@@ -85,8 +85,8 @@ TEST(AudioViewTest, InterleavedView) {
     EXPECT_EQ(s, arr[i++]);
   }
 
-  interleaved = InterleavedView<int16_t>(arr, kArraySize / 2, 2);
-  InterleavedView<const int16_t> const_interleaved(arr, 50, 2);
+  interleaved = InterleavedView<int16_t>(arr.data(), kArraySize / 2, 2);
+  InterleavedView<const int16_t> const_interleaved(arr.data(), 50, 2);
   EXPECT_EQ(NumChannels(interleaved), 2u);
   EXPECT_EQ(NumChannels(const_interleaved), 2u);
   EXPECT_EQ(&const_interleaved[0], &interleaved[0]);
@@ -108,9 +108,9 @@ TEST(AudioViewTest, InterleavedView) {
 
 TEST(AudioViewTest, DeinterleavedView) {
   const size_t kArraySize = 100u;
-  int16_t arr[kArraySize] = {};
-  DeinterleavedView<int16_t> di(arr, 10, 10);
-  DeinterleavedView<const int16_t> const_di(arr, 10, 10);
+  std::array<int16_t, kArraySize> arr = {};
+  DeinterleavedView<int16_t> di(arr.data(), 10, 10);
+  DeinterleavedView<const int16_t> const_di(arr.data(), 10, 10);
   EXPECT_EQ(NumChannels(di), 10u);
   EXPECT_EQ(SamplesPerChannel(di), 10u);
   EXPECT_TRUE(!IsMono(di));
@@ -123,7 +123,7 @@ TEST(AudioViewTest, DeinterleavedView) {
   EXPECT_EQ(SamplesPerChannel(mono_ch), 10u);
   EXPECT_EQ(di[0], mono_ch);  // first channel should be same as mono.
 
-  di = DeinterleavedView<int16_t>(arr, 50, 2);
+  di = DeinterleavedView<int16_t>(arr.data(), 50, 2);
   // Test assignment.
   const_di = di;
   EXPECT_EQ(&di.AsMono()[0], &const_di.AsMono()[0]);
@@ -134,13 +134,13 @@ TEST(AudioViewTest, DeinterleavedView) {
   // by default is the same value as samples per channel.
   mono_ch = di[1];
   EXPECT_EQ(SamplesPerChannel(mono_ch), 50u);
-  EXPECT_EQ(&mono_ch[0], &arr[di.samples_per_channel()]);
+  EXPECT_EQ(&mono_ch[0], arr.subspan(di.samples_per_channel()).data());
 }
 
 TEST(AudioViewTest, CopySamples) {
   const size_t kArraySize = 100u;
-  int16_t source_arr[kArraySize] = {};
-  int16_t dest_arr[kArraySize] = {};
+  std::array<int16_t, kArraySize> source_arr = {};
+  std::array<int16_t, kArraySize> dest_arr = {};
   FillBuffer(ArrayView<int16_t>(source_arr));
 
   InterleavedView<const int16_t> source(source_arr, 2);

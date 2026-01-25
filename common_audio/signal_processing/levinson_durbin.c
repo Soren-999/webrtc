@@ -14,24 +14,25 @@
  *
  */
 
+#include <array>
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/sanitizer.h"
 
 #define SPL_LEVINSON_MAXORDER 20
 
 int16_t RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
-    WebRtcSpl_LevinsonDurbin(const int32_t* R,
-                             int16_t* A,
-                             int16_t* K,
+    WebRtcSpl_LevinsonDurbin(base::span<const int32_t>R,
+                             base::span<int16_t>A,
+                             base::span<int16_t>K,
                              size_t order) {
   size_t i, j;
   // Auto-correlation coefficients in high precision
-  int16_t R_hi[SPL_LEVINSON_MAXORDER + 1], R_low[SPL_LEVINSON_MAXORDER + 1];
+  std::array<int16_t, SPL_LEVINSON_MAXORDER + 1> R_low;
   // LPC coefficients in high precision
-  int16_t A_hi[SPL_LEVINSON_MAXORDER + 1], A_low[SPL_LEVINSON_MAXORDER + 1];
+  std::array<int16_t, SPL_LEVINSON_MAXORDER + 1> A_low;
   // LPC coefficients for next iteration
-  int16_t A_upd_hi[SPL_LEVINSON_MAXORDER + 1],
-      A_upd_low[SPL_LEVINSON_MAXORDER + 1];
+  std::array<int16_t, SPL_LEVINSON_MAXORDER + 1> A_upd_low;
   // Reflection coefficient in high precision
   int16_t K_hi, K_low;
   // Prediction gain Alpha in high precision and with scale factor

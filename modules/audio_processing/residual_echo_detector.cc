@@ -29,7 +29,8 @@ float Power(webrtc::ArrayView<const float> input) {
   if (input.empty()) {
     return 0.f;
   }
-  return std::inner_product(input.begin(), input.end(), input.begin(), 0.f) /
+  return std::inner_product(input.begin().data(), input.end(),
+                            input.begin().data(), 0.f) /
          input.size();
 }
 

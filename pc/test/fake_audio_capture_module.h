@@ -30,6 +30,7 @@
 #include "api/audio/audio_device_defines.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "base/containers/span.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
@@ -63,12 +64,14 @@ class FakeAudioCaptureModule : public webrtc::AudioDeviceModule {
 
   int16_t PlayoutDevices() override;
   int16_t RecordingDevices() override;
-  int32_t PlayoutDeviceName(uint16_t index,
-                            char name[webrtc::kAdmMaxDeviceNameSize],
-                            char guid[webrtc::kAdmMaxGuidSize]) override;
-  int32_t RecordingDeviceName(uint16_t index,
-                              char name[webrtc::kAdmMaxDeviceNameSize],
-                              char guid[webrtc::kAdmMaxGuidSize]) override;
+  int32_t PlayoutDeviceName(
+      uint16_t index,
+      base::span<char, webrtc::kAdmMaxDeviceNameSize> name,
+      char guid[webrtc::kAdmMaxGuidSize]) override;
+  int32_t RecordingDeviceName(
+      uint16_t index,
+      base::span<char, webrtc::kAdmMaxDeviceNameSize> name,
+      char guid[webrtc::kAdmMaxGuidSize]) override;
 
   int32_t SetPlayoutDevice(uint16_t index) override;
   int32_t SetPlayoutDevice(WindowsDeviceType device) override;

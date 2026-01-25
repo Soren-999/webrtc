@@ -85,7 +85,7 @@ void CrossTrafficRouteImpl::SendPacket(size_t packet_size) {
 
 void CrossTrafficRouteImpl::SendPacket(size_t packet_size, uint16_t dest_port) {
   CopyOnWriteBuffer data(packet_size);
-  std::fill_n(data.MutableData(), data.size(), 0);
+  std::fill_n(data.MutableData().data(), data.size(), 0);
   receiver_->OnPacketReceived(EmulatedIpPacket(
       /*from=*/SocketAddress(),
       SocketAddress(endpoint_->GetPeerLocalAddress(), dest_port), data,

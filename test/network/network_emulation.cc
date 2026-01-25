@@ -33,6 +33,7 @@
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/ip_address.h"
@@ -68,7 +69,8 @@ EmulatedNetworkIncomingStats GetOverallIncomingStats(
   return builder.Build();
 }
 
-bool IsDtlsHandshakePacket(const uint8_t* payload, size_t payload_size) {
+bool IsDtlsHandshakePacket(base::span<const uint8_t> payload,
+                           size_t payload_size) {
   if (payload_size < 14) {
     return false;
   }

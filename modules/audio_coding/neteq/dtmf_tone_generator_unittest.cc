@@ -12,6 +12,7 @@
 
 #include "modules/audio_coding/neteq/dtmf_tone_generator.h"
 
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <numbers>
@@ -25,8 +26,8 @@ namespace webrtc {
 
 class DtmfToneGeneratorTest : public ::testing::Test {
  protected:
-  static const double kLowFreqHz[16];
-  static const double kHighFreqHz[16];
+  static const std::array<double, 16> kLowFreqHz;
+  static const std::array<double, 16> kHighFreqHz;
   // This is the attenuation applied to all cases.
   const double kBaseAttenuation = 16141.0 / 16384.0;
   const double k3dbAttenuation = 23171.0 / 32768;
@@ -67,7 +68,8 @@ class DtmfToneGeneratorTest : public ::testing::Test {
     AudioMultiVector signal(channels);
     AudioMultiVector ref_signal(channels);
 
-    const int event_vec[] = {0, 4, 9, 13};  // Test a few events.
+    const auto event_vec =
+        std::to_array<int>({0, 4, 9, 13});  // Test a few events.
     for (int e = 0; e < 4; ++e) {
       int event = event_vec[e];
       // Create full-scale reference.

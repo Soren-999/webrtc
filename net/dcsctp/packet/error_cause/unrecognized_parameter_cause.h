@@ -37,7 +37,7 @@ class UnrecognizedParametersCause
 
   explicit UnrecognizedParametersCause(
       webrtc::ArrayView<const uint8_t> unrecognized_parameters)
-      : unrecognized_parameters_(unrecognized_parameters.begin(),
+      : unrecognized_parameters_(unrecognized_parameters.begin().data(),
                                  unrecognized_parameters.end()) {}
 
   static std::optional<UnrecognizedParametersCause> Parse(

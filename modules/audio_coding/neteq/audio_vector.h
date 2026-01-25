@@ -17,6 +17,7 @@
 #include <memory>
 
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -43,7 +44,9 @@ class AudioVector final {
   void CopyTo(AudioVector* copy_to) const;
 
   // Copies `length` values from `position` in this vector to `copy_to`.
-  void CopyTo(size_t length, size_t position, int16_t* copy_to) const;
+  void CopyTo(size_t length,
+              size_t position,
+              base::span<int16_t> copy_to) const;
 
   // Copies `dst.size()` samples from a given position of the vector.
   // If not enough samples are available, the function will return
@@ -56,7 +59,7 @@ class AudioVector final {
 
   // Same as above, but with an array `prepend_this` with `length` elements as
   // source.
-  void PushFront(const int16_t* prepend_this, size_t length);
+  void PushFront(base::span<const int16_t> prepend_this, size_t length);
 
   // Same as PushFront but will append to the end of this object.
   void PushBack(const AudioVector& append_this);
@@ -66,7 +69,7 @@ class AudioVector final {
   void PushBack(const AudioVector& append_this, size_t length, size_t position);
 
   // Same as PushFront but will append to the end of this object.
-  void PushBack(const int16_t* append_this, size_t length);
+  void PushBack(base::span<const int16_t> append_this, size_t length);
 
   // Removes `length` elements from the beginning of this object.
   void PopFront(size_t length);
@@ -82,7 +85,9 @@ class AudioVector final {
   // them at `position`. The length of the AudioVector is increased by `length`.
   // `position` = 0 means that the new values are prepended to the vector.
   // `position` = Size() means that the new values are appended to the vector.
-  void InsertAt(const int16_t* insert_this, size_t length, size_t position);
+  void InsertAt(base::span<const int16_t> insert_this,
+                size_t length,
+                size_t position);
 
   // Like InsertAt, but inserts `length` zero elements at `position`.
   void InsertZerosAt(size_t length, size_t position);
@@ -101,7 +106,9 @@ class AudioVector final {
   // is the same as for InsertAt(). If `length` and `position` are selected
   // such that the new data extends beyond the end of the current AudioVector,
   // the vector is extended to accommodate the new data.
-  void OverwriteAt(const int16_t* insert_this, size_t length, size_t position);
+  void OverwriteAt(base::span<const int16_t> insert_this,
+                   size_t length,
+                   size_t position);
 
   // Appends `append_this` to the end of the current vector. Lets the two
   // vectors overlap by `fade_length` samples, and cross-fade linearly in this
@@ -144,11 +151,11 @@ class AudioVector final {
 
   void Reserve(size_t n);
 
-  void InsertByPushBack(const int16_t* insert_this,
+  void InsertByPushBack(base::span<const int16_t> insert_this,
                         size_t length,
                         size_t position);
 
-  void InsertByPushFront(const int16_t* insert_this,
+  void InsertByPushFront(base::span<const int16_t> insert_this,
                          size_t length,
                          size_t position);
 

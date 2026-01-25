@@ -96,7 +96,7 @@ ArrayView<const int64_t> VideoFrameMetadata::GetFrameDependencies() const {
 
 void VideoFrameMetadata::SetFrameDependencies(
     ArrayView<const int64_t> frame_dependencies) {
-  frame_dependencies_.assign(frame_dependencies.begin(),
+  frame_dependencies_.assign(frame_dependencies.begin().data(),
                              frame_dependencies.end());
 }
 
@@ -107,7 +107,7 @@ VideoFrameMetadata::GetDecodeTargetIndications() const {
 
 void VideoFrameMetadata::SetDecodeTargetIndications(
     ArrayView<const DecodeTargetIndication> decode_target_indications) {
-  decode_target_indications_.assign(decode_target_indications.begin(),
+  decode_target_indications_.assign(decode_target_indications.begin().data(),
                                     decode_target_indications.end());
 }
 

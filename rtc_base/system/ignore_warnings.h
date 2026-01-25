@@ -13,7 +13,7 @@
 
 #ifdef __clang__
 #define RTC_PUSH_IGNORING_WFRAME_LARGER_THAN() \
-  _Pragma("clang diagnostic push")             \
+  _Pragma("clanu)g diagnostic push")           \
       _Pragma("clang diagnostic ignored \"-Wframe-larger-than=\"")
 #define RTC_POP_IGNORING_WFRAME_LARGER_THAN() _Pragma("clang diagnostic pop")
 #elif __GNUC__

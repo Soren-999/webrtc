@@ -10,6 +10,7 @@
 
 #include "modules/congestion_controller/rtp/transport_feedback_adapter.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -384,7 +385,7 @@ TEST_P(TransportFeedbackAdapterTest, ReceiveTimeWrapsBothWays) {
           BuildRtcpTransportFeedbackPacket(received_packets);
       Buffer raw_packet = feedback.Build();
       std::unique_ptr<rtcp::TransportFeedback> parsed_feedback =
-          rtcp::TransportFeedback::ParseFrom(raw_packet.data(),
+          rtcp::TransportFeedback::ParseFrom(raw_packet.data().data(),
                                              raw_packet.size());
       ASSERT_THAT(parsed_feedback, NotNull());
       result = adapter.ProcessTransportFeedback(*parsed_feedback, TimeNow());
@@ -674,7 +675,7 @@ TEST(TransportFeedbackAdapterCongestionFeedbackTest,
 
   // Send 3 packets with a constant one way delay. // send timestamp and
   // receive timestamp may use different epoch.
-  const PacketTemplate packets[] = {
+  const auto packets = std::to_array<PacketTemplate>({
       {
           .transport_sequence_number = 1,
           .rtp_sequence_number = 101,
@@ -698,7 +699,8 @@ TEST(TransportFeedbackAdapterCongestionFeedbackTest,
           .rtp_sequence_number = 105,
           .send_timestamp = kFirstSendTime + TimeDelta::Millis(55),
           .receive_timestamp = Timestamp::Millis(255),
-      }};
+      },
+  });
 
   for (const PacketTemplate& packet : packets) {
     adapter.AddPacket(CreatePacketToSend(packet), packet.pacing_info,

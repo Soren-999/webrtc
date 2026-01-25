@@ -67,7 +67,7 @@ bool FrameInstrumentationData::SetSampleValues(
       return false;
     }
   }
-  sample_values_.assign(samples.begin(), samples.end());
+  sample_values_.assign(samples.begin().data(), samples.end());
   return true;
 }
 

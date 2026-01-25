@@ -18,6 +18,7 @@
 
 #include "api/audio_codecs/audio_encoder.h"
 #include "api/function_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "rtc_base/checks.h"
 
@@ -37,12 +38,12 @@ class AudioPacketizationCallback {
   virtual int32_t SendData(AudioFrameType frame_type,
                            uint8_t payload_type,
                            uint32_t timestamp,
-                           const uint8_t* payload_data,
+                           base::span<const uint8_t> payload_data,
                            size_t payload_len_bytes,
                            int64_t /* absolute_capture_timestamp_ms */) {
     // TODO(bugs.webrtc.org/10739): Deprecate the old SendData and make this one
     // pure virtual.
-    return SendData(frame_type, payload_type, timestamp, payload_data,
+    return SendData(frame_type, payload_type, timestamp, payload_data.data(),
                     payload_len_bytes);
   }
   virtual int32_t SendData(AudioFrameType /* frame_type */,

@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 // Comfort noise constants
 #define G711_WEBRTC_SPEECH 1
 #define G711_WEBRTC_CNG 2
@@ -39,9 +41,9 @@ extern "C" {
  *                             Always equal to len input parameter.
  */
 
-size_t WebRtcG711_EncodeA(const int16_t* speechIn,
+size_t WebRtcG711_EncodeA(base::span<const int16_t> speechIn,
                           size_t len,
-                          uint8_t* encoded);
+                          base::span<uint8_t> encoded);
 
 /****************************************************************************
  * WebRtcG711_EncodeU(...)
@@ -60,9 +62,9 @@ size_t WebRtcG711_EncodeA(const int16_t* speechIn,
  *                             Always equal to len input parameter.
  */
 
-size_t WebRtcG711_EncodeU(const int16_t* speechIn,
+size_t WebRtcG711_EncodeU(base::span<const int16_t> speechIn,
                           size_t len,
-                          uint8_t* encoded);
+                          base::span<uint8_t> encoded);
 
 /****************************************************************************
  * WebRtcG711_DecodeA(...)
@@ -83,9 +85,9 @@ size_t WebRtcG711_EncodeU(const int16_t* speechIn,
  *                             -1 - Error
  */
 
-size_t WebRtcG711_DecodeA(const uint8_t* encoded,
+size_t WebRtcG711_DecodeA(base::span<const uint8_t> encoded,
                           size_t len,
-                          int16_t* decoded,
+                          base::span<int16_t> decoded,
                           int16_t* speechType);
 
 /****************************************************************************
@@ -107,9 +109,9 @@ size_t WebRtcG711_DecodeA(const uint8_t* encoded,
  *                             -1 - Error
  */
 
-size_t WebRtcG711_DecodeU(const uint8_t* encoded,
+size_t WebRtcG711_DecodeU(base::span<const uint8_t> encoded,
                           size_t len,
-                          int16_t* decoded,
+                          base::span<int16_t> decoded,
                           int16_t* speechType);
 
 /**********************************************************************

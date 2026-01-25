@@ -10,6 +10,7 @@
 
 #include "test/testsupport/test_artifacts.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <string>
@@ -47,11 +48,11 @@ TEST(IsolatedOutputTest, ShouldBeAbleToWriteContent) {
     FileWrapper input = FileWrapper::OpenReadOnly(out_file);
     EXPECT_TRUE(input.is_open());
     EXPECT_TRUE(input.Rewind());
-    uint8_t buffer[32];
+    std::array<uint8_t, 32> buffer;
     EXPECT_EQ(input.Read(buffer, strlen(content)), strlen(content));
     buffer[strlen(content)] = 0;
     EXPECT_EQ(std::string(content),
-              std::string(reinterpret_cast<char*>(buffer)));
+              std::string(base::as_writable_byte_span(buffer.data())));
     input.Close();
 
     EXPECT_TRUE(RemoveFile(out_file));

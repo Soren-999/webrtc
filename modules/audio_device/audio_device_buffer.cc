@@ -399,7 +399,7 @@ int32_t AudioDeviceBuffer::GetPlayoutData(void* audio_buffer) {
     }
   }
 #else
-  memcpy(audio_buffer, play_buffer_.data(),
+  memcpy(audio_buffer, play_buffer_.data().data(),
          play_buffer_.size() * sizeof(int16_t));
 #endif
   // Return samples per channel or number of frames.

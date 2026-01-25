@@ -16,27 +16,29 @@
 
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 static const int32_t kMaxBitCountsQ9 = (32 << 9);  // 32 matching bits in Q9.
 
 typedef struct {
   // Pointer to bit counts.
-  int* far_bit_counts;
+  base::span<int> far_bit_counts;
   // Binary history variables.
-  uint32_t* binary_far_history;
+  base::span<uint32_t> binary_far_history;
   int history_size;
 } BinaryDelayEstimatorFarend;
 
 typedef struct {
   // Pointer to bit counts.
-  int32_t* mean_bit_counts;
+  base::span<int32_t> mean_bit_counts;
   // Array only used locally in ProcessBinarySpectrum() but whose size is
   // determined at run-time.
-  int32_t* bit_counts;
+  base::span<int32_t> bit_counts;
 
   // Binary history variables.
-  uint32_t* binary_near_history;
+  base::span<uint32_t> binary_near_history;
   int near_history_size;
   int history_size;
 
@@ -53,7 +55,7 @@ typedef struct {
   int last_candidate_delay;
   int compare_delay;
   int candidate_hits;
-  float* histogram;
+  base::span<float> histogram;
   float last_delay_histogram;
 
   // For dynamically changing the lookahead when using SoftReset...().

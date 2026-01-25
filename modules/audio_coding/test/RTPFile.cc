@@ -21,6 +21,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/rtp_headers.h"
+#include "base/containers/span.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/synchronization/mutex.h"
 
@@ -35,7 +36,7 @@
 namespace webrtc {
 
 void RTPStream::ParseRTPHeader(RTPHeader* rtp_header,
-                               const uint8_t* rtpHeader) {
+                               base::span<const uint8_t> rtpHeader) {
   rtp_header->payloadType = rtpHeader[1];
   rtp_header->sequenceNumber =
       (static_cast<uint16_t>(rtpHeader[2]) << 8) | rtpHeader[3];
@@ -49,7 +50,7 @@ void RTPStream::ParseRTPHeader(RTPHeader* rtp_header,
                      rtpHeader[11];
 }
 
-void RTPStream::MakeRTPheader(uint8_t* rtpHeader,
+void RTPStream::MakeRTPheader(base::span<uint8_t> rtpHeader,
                               uint8_t payloadType,
                               int16_t seqNo,
                               uint32_t timeStamp,
@@ -221,7 +222,7 @@ size_t RTPFile::Read(RTPHeader* rtp_header,
   *offset = ntohl(*offset);
   EXPECT_GT(plen, 11);
 
-  EXPECT_EQ(1u, fread(rtpHeader, 12, 1, _rtpFile));
+  EXPECT_EQ(1u, fread(rtpHeader.data(), 12, 1, _rtpFile));
   ParseRTPHeader(rtp_header, rtpHeader);
   EXPECT_EQ(lengthBytes, plen + 8);
 

@@ -74,7 +74,7 @@ void ComputeAvgRenderReverb(
            ArrayView<const std::array<float, kFftLengthBy2Plus1>>
                spectrum_band_0,
            ArrayView<float, kFftLengthBy2Plus1> render_power) {
-          std::fill(render_power.begin(), render_power.end(), 0.f);
+          std::fill(render_power.begin().data(), render_power.end(), 0.f);
           for (size_t ch = 0; ch < num_render_channels; ++ch) {
             for (size_t k = 0; k < kFftLengthBy2Plus1; ++k) {
               render_power[k] += spectrum_band_0[ch][k];
@@ -396,7 +396,7 @@ void AecState::FilterDelay::Update(
   } else {
     RTC_DCHECK_EQ(filter_delays_blocks_.size(),
                   analyzer_filter_delay_estimates_blocks.size());
-    std::copy(analyzer_filter_delay_estimates_blocks.begin(),
+    std::copy(analyzer_filter_delay_estimates_blocks.begin().data(),
               analyzer_filter_delay_estimates_blocks.end(),
               filter_delays_blocks_.begin());
   }

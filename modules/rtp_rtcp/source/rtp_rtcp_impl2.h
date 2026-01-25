@@ -29,6 +29,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_bitrate_allocation.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"  // RTCPPacketType
@@ -231,7 +232,8 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
 
   // Send a Negative acknowledgment packet.
   // TODO(philipel): Deprecate SendNACK and use SendNack instead.
-  int32_t SendNACK(const uint16_t* nack_list, uint16_t size) override;
+  int32_t SendNACK(base::span<const uint16_t> nack_list,
+                   uint16_t size) override;
 
   void SendNack(const std::vector<uint16_t>& sequence_numbers) override;
 

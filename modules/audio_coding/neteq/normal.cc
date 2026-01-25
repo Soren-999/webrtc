@@ -11,12 +11,14 @@
 #include "modules/audio_coding/neteq/normal.h"
 
 #include <algorithm>  // min
+#include <array>
 #include <cstdint>
 #include <cstring>  // memset, memcpy
 #include <memory>
 
 #include "api/array_view.h"
 #include "api/neteq/neteq.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "common_audio/signal_processing/dot_product_with_scale.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/signal_processing/include/spl_inl.h"
@@ -160,14 +162,15 @@ int Normal::Process(const int16_t* input,
     RTC_DCHECK_EQ(output->Channels(), 1);  // Not adapted for multi-channel yet.
     static const size_t kCngLength = 48;
     RTC_DCHECK_LE(8 * fs_mult, kCngLength);
-    int16_t cng_output[kCngLength];
+    std::array<int16_t, kCngLength> cng_output;
     ComfortNoiseDecoder* cng_decoder = decoder_database_->GetActiveCngDecoder();
 
     if (cng_decoder) {
       // Generate long enough for 48kHz.
       if (!cng_decoder->Generate(cng_output, false)) {
         // Error returned; set return vector to all zeros.
-        memset(cng_output, 0, sizeof(cng_output));
+        memset(cng_output.data(), 0,
+               base::SpanificationSizeofForStdArray(cng_output));
       }
     } else {
       // If no CNG instance is defined, just copy from the decoded data.

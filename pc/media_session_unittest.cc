@@ -10,6 +10,7 @@
 
 #include "pc/media_session.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <map>
@@ -34,6 +35,8 @@
 #include "api/rtp_transceiver_direction.h"
 #include "api/sctp_transport_interface.h"
 #include "api/video_codecs/sdp_video_format.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "call/fake_payload_type_suggester.h"
 #include "call/payload_type.h"
 #include "media/base/codec.h"
@@ -135,11 +138,11 @@ class CodecLookupHelperForTesting : public CodecLookupHelper {
   }
 
   void SetAudioCodecs(ArrayView<const Codec> codecs) {
-    SetAudioCodecs(std::vector<Codec>(codecs.begin(), codecs.end()));
+    SetAudioCodecs(std::vector<Codec>(codecs.begin().data(), codecs.end()));
   }
 
   void SetVideoCodecs(ArrayView<const Codec> codecs) {
-    SetVideoCodecs(std::vector<Codec>(codecs.begin(), codecs.end()));
+    SetVideoCodecs(std::vector<Codec>(codecs.begin().data(), codecs.end()));
   }
 
   template <typename U, size_t N>
@@ -186,11 +189,11 @@ const Codec kAudioCodecs1[] = {CreateAudioCodec(111, "opus", 48000, 2),
                                CreateAudioCodec(8, "PCMA", 8000, 1),
                                CreateAudioCodec(107, "CN", 48000, 1)};
 
-const Codec kAudioCodecs2[] = {
+const auto kAudioCodecs2 = std::to_array<Codec>({
     CreateAudioCodec(126, "foo", 16000, 1),
     CreateAudioCodec(0, "PCMU", 8000, 1),
     CreateAudioCodec(127, "G722", 16000, 1),
-};
+});
 
 const Codec kAudioCodecsAnswer[] = {
     CreateAudioCodec(103, "G722", 16000, 1),
@@ -3283,7 +3286,8 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   // EXPECT_THAT(acd->codecs(), ElementsAreArray(kAudioCodecs2)),
   // except that we don't want to check the PT numbers.
   EXPECT_EQ(acd->codecs().size(),
-            sizeof(kAudioCodecs2) / sizeof(kAudioCodecs2[0]));
+            base::SpanificationSizeofForStdArray(kAudioCodecs2) /
+                sizeof(kAudioCodecs2[0]));
   for (size_t i = 0; i < acd->codecs().size(); ++i) {
     EXPECT_EQ(acd->codecs()[i].name, kAudioCodecs2[i].name);
   }
@@ -4925,7 +4929,7 @@ void TestAudioCodecsOffer(RtpTransceiverDirection direction) {
   MediaSessionDescriptionFactory sf(env, nullptr, false, &ssrc_generator, &tdf,
                                     &sctpf, &codec_lookup_helper);
   const std::vector<Codec> send_codecs = MAKE_VECTOR(kAudioCodecs1);
-  const std::vector<Codec> recv_codecs = MAKE_VECTOR(kAudioCodecs2);
+  const std::vector<Codec> recv_codecs = MAKE_VECTOR(kAudioCodecs2.data());
   const std::vector<Codec> sendrecv_codecs = MAKE_VECTOR(kAudioCodecsAnswer);
   codec_lookup_helper.SetAudioCodecs(send_codecs, recv_codecs);
 
@@ -5008,7 +5012,8 @@ constexpr int kResultSendrecv_RecvCodecs[] = {1, 6};
 constexpr int kResultSendrecv_SendrecvCodecs[] = {6};
 
 template <typename T, int IDXS>
-std::vector<T> VectorFromIndices(const T* array, const int (&indices)[IDXS]) {
+std::vector<T> VectorFromIndices(base::span<const T> array,
+                                 const int (&indices)[IDXS]) {
   std::vector<T> out;
   out.reserve(IDXS);
   for (int idx : indices)

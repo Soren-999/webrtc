@@ -15,6 +15,7 @@
 #include <cstdint>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 #include "common_audio/wav_header.h"
 #include "rtc_base/system/file_wrapper.h"
 
@@ -56,8 +57,8 @@ class WavWriter final : public WavFile {
   // Write additional samples to the file. Each sample is in the range
   // [-32768.0,32767.0], and there must be the previously specified number of
   // interleaved channels.
-  void WriteSamples(const float* samples, size_t num_samples);
-  void WriteSamples(const int16_t* samples, size_t num_samples);
+  void WriteSamples(base::span<const float> samples, size_t num_samples);
+  void WriteSamples(base::span<const int16_t> samples, size_t num_samples);
 
   int sample_rate() const override { return sample_rate_; }
   size_t num_channels() const override { return num_channels_; }
@@ -90,8 +91,8 @@ class WavReader final : public WavFile {
 
   // Returns the number of samples read. If this is less than requested,
   // verifies that the end of the file was reached.
-  size_t ReadSamples(size_t num_samples, float* samples);
-  size_t ReadSamples(size_t num_samples, int16_t* samples);
+  size_t ReadSamples(size_t num_samples, base::span<float> samples);
+  size_t ReadSamples(size_t num_samples, base::span<int16_t> samples);
 
   int sample_rate() const override { return sample_rate_; }
   size_t num_channels() const override { return num_channels_; }

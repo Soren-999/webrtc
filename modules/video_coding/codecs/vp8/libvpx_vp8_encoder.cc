@@ -11,6 +11,7 @@
 #include "modules/video_coding/codecs/vp8/libvpx_vp8_encoder.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -1072,7 +1073,7 @@ int LibvpxVp8Encoder::Encode(const VideoFrame& frame,
   bool send_key_frame = key_frame_requested;
   bool drop_frame = false;
   bool retransmission_allowed = true;
-  Vp8FrameConfig tl_configs[kMaxSimulcastStreams];
+  std::array<Vp8FrameConfig, kMaxSimulcastStreams> tl_configs;
   for (size_t i = 0; i < encoders_.size(); ++i) {
     tl_configs[i] =
         frame_buffer_controller_->NextFrameConfig(i, frame.rtp_timestamp());
@@ -1087,7 +1088,7 @@ int LibvpxVp8Encoder::Encode(const VideoFrame& frame,
     return WEBRTC_VIDEO_CODEC_OK;
   }
 
-  vpx_enc_frame_flags_t flags[kMaxSimulcastStreams];
+  std::array<vpx_enc_frame_flags_t, kMaxSimulcastStreams> flags;
   for (size_t i = 0; i < encoders_.size(); ++i) {
     flags[i] = send_key_frame ? VPX_EFLAG_FORCE_KF : EncodeFlags(tl_configs[i]);
   }

@@ -25,6 +25,8 @@
 #include "api/rtp_packet_infos.h"
 #include "api/units/timestamp.h"
 #include "audio/utility/audio_frame_operations.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/audio_mixer/gain_change_calculator.h"
 #include "modules/audio_mixer/sine_wave_generator.h"
 #include "rtc_base/checks.h"
@@ -232,11 +234,14 @@ TEST(FrameCombiner, CombiningZeroFramesShouldProduceSilence) {
       const std::vector<AudioFrame*> frames_to_combine;
       combiner.Combine(frames_to_combine, number_of_channels, rate,
                        frames_to_combine.size(), &audio_frame_for_mixing);
-      const int16_t* audio_frame_for_mixing_data =
+      base::span<const int16_t> audio_frame_for_mixing_data =
           audio_frame_for_mixing.data();
       const std::vector<int16_t> mixed_data(
-          audio_frame_for_mixing_data,
-          audio_frame_for_mixing_data + number_of_channels * rate / 100);
+          audio_frame_for_mixing_data.data(),
+          audio_frame_for_mixing_data
+              .subspan(
+                  base::checked_cast<size_t>(number_of_channels * rate / 100))
+              .data());
 
       const std::vector<int16_t> expected(number_of_channels * rate / 100, 0);
       EXPECT_EQ(mixed_data, expected);
@@ -255,17 +260,25 @@ TEST(FrameCombiner, CombiningOneFrameShouldNotChangeFrame) {
       AudioFrame audio_frame_for_mixing;
 
       SetUpFrames(rate, number_of_channels);
-      int16_t* frame1_data = frame1.mutable_data();
-      std::iota(frame1_data, frame1_data + number_of_channels * rate / 100, 0);
+      base::span<int16_t> frame1_data = frame1.mutable_data();
+      std::iota(frame1_data.data(),
+                frame1_data
+                    .subspan(base::checked_cast<size_t>(number_of_channels *
+                                                        rate / 100))
+                    .data(),
+                0);
       const std::vector<AudioFrame*> frames_to_combine = {&frame1};
       combiner.Combine(frames_to_combine, number_of_channels, rate,
                        frames_to_combine.size(), &audio_frame_for_mixing);
 
-      const int16_t* audio_frame_for_mixing_data =
+      base::span<const int16_t> audio_frame_for_mixing_data =
           audio_frame_for_mixing.data();
       const std::vector<int16_t> mixed_data(
-          audio_frame_for_mixing_data,
-          audio_frame_for_mixing_data + number_of_channels * rate / 100);
+          audio_frame_for_mixing_data.data(),
+          audio_frame_for_mixing_data
+              .subspan(
+                  base::checked_cast<size_t>(number_of_channels * rate / 100))
+              .data());
 
       std::vector<int16_t> expected(number_of_channels * rate / 100);
       std::iota(expected.begin(), expected.end(), 0);
@@ -341,8 +354,8 @@ TEST(FrameCombiner, GainCurveIsSmoothForAlternatingNumberOfStreams) {
                        config.sample_rate_hz, number_of_streams,
                        &audio_frame_for_mixing);
       cumulative_change += change_calculator.CalculateGainChange(
-          ArrayView<const int16_t>(frame1.data(), number_of_samples),
-          ArrayView<const int16_t>(audio_frame_for_mixing.data(),
+          ArrayView<const int16_t>(frame1.data().data(), number_of_samples),
+          ArrayView<const int16_t>(audio_frame_for_mixing.data().data(),
                                    number_of_samples));
     }
 

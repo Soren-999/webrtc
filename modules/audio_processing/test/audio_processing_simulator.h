@@ -24,6 +24,7 @@
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_processing.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/wav_file.h"
@@ -54,16 +55,16 @@ struct Int16Frame {
     RTC_CHECK_EQ(samples_per_channel_, dest->num_frames());
     // Copy the data from the input buffer.
     std::vector<float> tmp(samples_per_channel_ * num_channels_);
-    S16ToFloat(data.data(), tmp.size(), tmp.data());
+    S16ToFloat(data, tmp.size(), tmp);
     Deinterleave(tmp.data(), samples_per_channel_, num_channels_,
-                 dest->channels());
+                 dest->channels().data());
   }
 
   void CopyFrom(const ChannelBuffer<float>& src) {
     RTC_CHECK_EQ(src.num_channels(), num_channels_);
     RTC_CHECK_EQ(src.num_frames(), samples_per_channel_);
     data.resize(num_channels_ * samples_per_channel_);
-    int16_t* dest_data = data.data();
+    base::span<int16_t> dest_data = data;
     for (int ch = 0; ch < num_channels_; ++ch) {
       for (int sample = 0; sample < samples_per_channel_; ++sample) {
         dest_data[sample * num_channels_ + ch] =

@@ -10,21 +10,23 @@
 
 #include "rtc_base/zero_memory.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "test/gtest.h"
 
 namespace webrtc {
 
 TEST(ZeroMemoryTest, TestZeroMemory) {
   static const size_t kBufferSize = 32;
-  uint8_t buffer[kBufferSize];
+  std::array<uint8_t, kBufferSize> buffer;
   for (size_t i = 0; i < kBufferSize; i++) {
     buffer[i] = static_cast<uint8_t>(i + 1);
   }
-  ExplicitZeroMemory(buffer, sizeof(buffer));
+  ExplicitZeroMemory(buffer, base::SpanificationSizeofForStdArray(buffer));
   for (size_t i = 0; i < kBufferSize; i++) {
     EXPECT_EQ(buffer[i], 0);
   }
@@ -32,11 +34,12 @@ TEST(ZeroMemoryTest, TestZeroMemory) {
 
 TEST(ZeroMemoryTest, TestZeroArrayView) {
   static const size_t kBufferSize = 32;
-  uint8_t buffer[kBufferSize];
+  std::array<uint8_t, kBufferSize> buffer;
   for (size_t i = 0; i < kBufferSize; i++) {
     buffer[i] = static_cast<uint8_t>(i + 1);
   }
-  ExplicitZeroMemory(ArrayView<uint8_t>(buffer, sizeof(buffer)));
+  ExplicitZeroMemory(ArrayView<uint8_t>(
+      buffer.data(), base::SpanificationSizeofForStdArray(buffer)));
   for (size_t i = 0; i < kBufferSize; i++) {
     EXPECT_EQ(buffer[i], 0);
   }

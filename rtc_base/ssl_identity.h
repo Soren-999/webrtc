@@ -20,6 +20,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -157,7 +158,9 @@ bool operator!=(const SSLIdentity& a, const SSLIdentity& b);
 // Convert from ASN1 time as restricted by RFC 5280 to seconds from 1970-01-01
 // 00.00 ("epoch").  If the ASN1 time cannot be read, return -1.  The data at
 // `s` is not 0-terminated; its char count is defined by `length`.
-int64_t ASN1TimeToSec(const unsigned char* s, size_t length, bool long_format);
+int64_t ASN1TimeToSec(base::span<const unsigned char> s,
+                      size_t length,
+                      bool long_format);
 
 extern const char kPemTypeCertificate[];
 extern const char kPemTypeRsaPrivateKey[];

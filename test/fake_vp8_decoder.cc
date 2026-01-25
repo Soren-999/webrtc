@@ -20,6 +20,7 @@
 #include "api/video/video_frame.h"
 #include "api/video/video_rotation.h"
 #include "api/video_codecs/video_decoder.h"
+#include "base/containers/span.h"
 #include "modules/video_coding/include/video_error_codes.h"
 
 namespace webrtc {
@@ -29,7 +30,9 @@ namespace {
 // Read width and height from the payload of the frame if it is a key frame the
 // same way as the real VP8 decoder.
 // FakeEncoder writes width, height and frame type.
-void ParseFakeVp8(const unsigned char* data, int* width, int* height) {
+void ParseFakeVp8(base::span<const unsigned char> data,
+                  int* width,
+                  int* height) {
   bool key_frame = data[0] == 0;
   if (key_frame) {
     *width = ((data[7] << 8) + data[6]) & 0x3FFF;
@@ -50,7 +53,7 @@ int32_t FakeVp8Decoder::Decode(const EncodedImage& input,
   if (input.size() < kMinPayLoadHeaderLength) {
     return WEBRTC_VIDEO_CODEC_ERROR;
   }
-  ParseFakeVp8(input.data(), &width_, &height_);
+  ParseFakeVp8(input, &width_, &height_);
 
   VideoFrame frame =
       VideoFrame::Builder()

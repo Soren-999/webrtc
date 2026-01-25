@@ -27,6 +27,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/checks.h"
 
@@ -35,7 +36,7 @@
 // TODO(kma): Move the next six functions into min_max_operations_c.c.
 
 // Maximum absolute value of word16 vector. C version for generic platforms.
-int16_t WebRtcSpl_MaxAbsValueW16C(const int16_t* vector, size_t length) {
+int16_t WebRtcSpl_MaxAbsValueW16C(base::span<const int16_t>vector, size_t length) {
   size_t i = 0;
   int absolute = 0, maximum = 0;
 
@@ -58,7 +59,7 @@ int16_t WebRtcSpl_MaxAbsValueW16C(const int16_t* vector, size_t length) {
 }
 
 // Maximum absolute value of word32 vector. C version for generic platforms.
-int32_t WebRtcSpl_MaxAbsValueW32C(const int32_t* vector, size_t length) {
+int32_t WebRtcSpl_MaxAbsValueW32C(base::span<const int32_t>vector, size_t length) {
   // Use uint32_t for the local variables, to accommodate the return value
   // of abs(0x80000000), which is 0x80000000.
 
@@ -81,7 +82,7 @@ int32_t WebRtcSpl_MaxAbsValueW32C(const int32_t* vector, size_t length) {
 }
 
 // Maximum value of word16 vector. C version for generic platforms.
-int16_t WebRtcSpl_MaxValueW16C(const int16_t* vector, size_t length) {
+int16_t WebRtcSpl_MaxValueW16C(base::span<const int16_t>vector, size_t length) {
   int16_t maximum = WEBRTC_SPL_WORD16_MIN;
   size_t i = 0;
 
@@ -95,7 +96,7 @@ int16_t WebRtcSpl_MaxValueW16C(const int16_t* vector, size_t length) {
 }
 
 // Maximum value of word32 vector. C version for generic platforms.
-int32_t WebRtcSpl_MaxValueW32C(const int32_t* vector, size_t length) {
+int32_t WebRtcSpl_MaxValueW32C(base::span<const int32_t>vector, size_t length) {
   int32_t maximum = WEBRTC_SPL_WORD32_MIN;
   size_t i = 0;
 
@@ -109,7 +110,7 @@ int32_t WebRtcSpl_MaxValueW32C(const int32_t* vector, size_t length) {
 }
 
 // Minimum value of word16 vector. C version for generic platforms.
-int16_t WebRtcSpl_MinValueW16C(const int16_t* vector, size_t length) {
+int16_t WebRtcSpl_MinValueW16C(base::span<const int16_t>vector, size_t length) {
   int16_t minimum = WEBRTC_SPL_WORD16_MAX;
   size_t i = 0;
 
@@ -123,7 +124,7 @@ int16_t WebRtcSpl_MinValueW16C(const int16_t* vector, size_t length) {
 }
 
 // Minimum value of word32 vector. C version for generic platforms.
-int32_t WebRtcSpl_MinValueW32C(const int32_t* vector, size_t length) {
+int32_t WebRtcSpl_MinValueW32C(base::span<const int32_t>vector, size_t length) {
   int32_t minimum = WEBRTC_SPL_WORD32_MAX;
   size_t i = 0;
 
@@ -137,7 +138,7 @@ int32_t WebRtcSpl_MinValueW32C(const int32_t* vector, size_t length) {
 }
 
 // Index of maximum absolute value in a word16 vector.
-size_t WebRtcSpl_MaxAbsIndexW16(const int16_t* vector, size_t length) {
+size_t WebRtcSpl_MaxAbsIndexW16(base::span<const int16_t>vector, size_t length) {
   // Use type int for local variables, to accomodate the value of abs(-32768).
 
   size_t i = 0, index = 0;
@@ -157,7 +158,7 @@ size_t WebRtcSpl_MaxAbsIndexW16(const int16_t* vector, size_t length) {
   return index;
 }
 
-int16_t WebRtcSpl_MaxAbsElementW16(const int16_t* vector, size_t length) {
+int16_t WebRtcSpl_MaxAbsElementW16(base::span<const int16_t>vector, size_t length) {
   int16_t min_val, max_val;
   WebRtcSpl_MinMaxW16(vector, length, &min_val, &max_val);
   if (min_val == max_val || min_val < -max_val) {
@@ -167,7 +168,7 @@ int16_t WebRtcSpl_MaxAbsElementW16(const int16_t* vector, size_t length) {
 }
 
 // Index of maximum value in a word16 vector.
-size_t WebRtcSpl_MaxIndexW16(const int16_t* vector, size_t length) {
+size_t WebRtcSpl_MaxIndexW16(base::span<const int16_t>vector, size_t length) {
   size_t i = 0, index = 0;
   int16_t maximum = WEBRTC_SPL_WORD16_MIN;
 
@@ -184,7 +185,7 @@ size_t WebRtcSpl_MaxIndexW16(const int16_t* vector, size_t length) {
 }
 
 // Index of maximum value in a word32 vector.
-size_t WebRtcSpl_MaxIndexW32(const int32_t* vector, size_t length) {
+size_t WebRtcSpl_MaxIndexW32(base::span<const int32_t>vector, size_t length) {
   size_t i = 0, index = 0;
   int32_t maximum = WEBRTC_SPL_WORD32_MIN;
 
@@ -201,7 +202,7 @@ size_t WebRtcSpl_MaxIndexW32(const int32_t* vector, size_t length) {
 }
 
 // Index of minimum value in a word16 vector.
-size_t WebRtcSpl_MinIndexW16(const int16_t* vector, size_t length) {
+size_t WebRtcSpl_MinIndexW16(base::span<const int16_t>vector, size_t length) {
   size_t i = 0, index = 0;
   int16_t minimum = WEBRTC_SPL_WORD16_MAX;
 
@@ -218,7 +219,7 @@ size_t WebRtcSpl_MinIndexW16(const int16_t* vector, size_t length) {
 }
 
 // Index of minimum value in a word32 vector.
-size_t WebRtcSpl_MinIndexW32(const int32_t* vector, size_t length) {
+size_t WebRtcSpl_MinIndexW32(base::span<const int32_t>vector, size_t length) {
   size_t i = 0, index = 0;
   int32_t minimum = WEBRTC_SPL_WORD32_MAX;
 
@@ -235,7 +236,7 @@ size_t WebRtcSpl_MinIndexW32(const int32_t* vector, size_t length) {
 }
 
 // Finds both the minimum and maximum elements in an array of 16-bit integers.
-void WebRtcSpl_MinMaxW16(const int16_t* vector,
+void WebRtcSpl_MinMaxW16(base::span<const int16_t>vector,
                          size_t length,
                          int16_t* min_val,
                          int16_t* max_val) {

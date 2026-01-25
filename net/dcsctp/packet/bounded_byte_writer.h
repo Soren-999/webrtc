@@ -17,6 +17,7 @@
 #include <cstring>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace dcsctp {
@@ -26,18 +27,18 @@ namespace dcsctp {
 // intrinsics as well.
 namespace internal {
 // Stores a 8-bit unsigned word at `data`.
-inline void StoreBigEndian8(uint8_t* data, uint8_t val) {
+inline void StoreBigEndian8(base::span<uint8_t> data, uint8_t val) {
   data[0] = val;
 }
 
 // Stores a 16-bit unsigned word at `data`.
-inline void StoreBigEndian16(uint8_t* data, uint16_t val) {
+inline void StoreBigEndian16(base::span<uint8_t> data, uint16_t val) {
   data[0] = val >> 8;
   data[1] = val;
 }
 
 // Stores a 32-bit unsigned word at `data`.
-inline void StoreBigEndian32(uint8_t* data, uint32_t val) {
+inline void StoreBigEndian32(base::span<uint8_t> data, uint32_t val) {
   data[0] = val >> 24;
   data[1] = val >> 16;
   data[2] = val >> 8;

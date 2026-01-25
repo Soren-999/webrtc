@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright 2018 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -260,7 +262,7 @@ void VideoAnalyzer::DeliverRtpPacket(
     PacketReceiver::OnUndemuxablePacketHandler undemuxable_packet_handler) {
   if (rtp_file_writer_) {
     test::RtpPacket p;
-    memcpy(p.data, packet.Buffer().data(), packet.size());
+    memcpy(p.data.data(), packet.Buffer().data().data(), packet.size());
     p.length = packet.size();
     p.original_length = packet.size();
     p.time_ms = clock_->TimeInMilliseconds() - start_ms_;
@@ -408,7 +410,7 @@ void VideoAnalyzer::Wait() {
     }
 
     // Print some output so test infrastructure won't think we've crashed.
-    const char* kKeepAliveMessages[3] = {
+    std::array<const char*, 3> kKeepAliveMessages = {
         "Uh, I'm-I'm not quite dead, sir.",
         "Uh, I-I think uh, I could pull through, sir.",
         "Actually, I think I'm all right to come with you--"};

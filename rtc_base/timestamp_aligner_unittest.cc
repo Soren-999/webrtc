@@ -11,6 +11,7 @@
 #include "rtc_base/timestamp_aligner.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <limits>
@@ -152,9 +153,10 @@ TEST(TimestampAlignerTest, ClipToMonotonous) {
   // {0, c1, c1 + c2}, we exhibit non-monotonous behaviour if and only
   // if c1 > s1 + 2 s2 + 4 c2.
   const int kNumSamples = 3;
-  const int64_t kCaptureTimeUs[kNumSamples] = {0, 80000, 90001};
-  const int64_t kSystemTimeUs[kNumSamples] = {0, 10000, 20000};
-  const int64_t expected_offset_us[kNumSamples] = {0, -35000, -46667};
+  const std::array<int64_t, kNumSamples> kCaptureTimeUs = {0, 80000, 90001};
+  const std::array<int64_t, kNumSamples> kSystemTimeUs = {0, 10000, 20000};
+  const std::array<int64_t, kNumSamples> expected_offset_us = {0, -35000,
+                                                               -46667};
 
   // Non-monotonic translated timestamps can happen when only for
   // translated timestamps in the future. Which is tolerated if
@@ -190,10 +192,12 @@ TEST(TimestampAlignerTest, TranslateTimestampWithoutStateUpdate) {
   TimestampAligner timestamp_aligner;
 
   constexpr int kNumSamples = 4;
-  constexpr int64_t kCaptureTimeUs[kNumSamples] = {0, 80000, 90001, 100000};
-  constexpr int64_t kSystemTimeUs[kNumSamples] = {0, 10000, 20000, 30000};
-  constexpr int64_t kQueryCaptureTimeOffsetUs[kNumSamples] = {0, 123, -321,
-                                                              345};
+  constexpr std::array<int64_t, kNumSamples> kCaptureTimeUs = {0, 80000, 90001,
+                                                               100000};
+  constexpr std::array<int64_t, kNumSamples> kSystemTimeUs = {0, 10000, 20000,
+                                                              30000};
+  constexpr std::array<int64_t, kNumSamples> kQueryCaptureTimeOffsetUs = {
+      0, 123, -321, 345};
 
   for (int i = 0; i < kNumSamples; i++) {
     int64_t reference_timestamp = timestamp_aligner.TranslateTimestamp(

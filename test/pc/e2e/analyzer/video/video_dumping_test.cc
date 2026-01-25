@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2022 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -23,6 +25,8 @@
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/random.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -45,13 +49,19 @@ uint8_t RandByte(Random& random) {
 VideoFrame CreateRandom2x2VideoFrame(uint16_t id, Random& random) {
   scoped_refptr<I420Buffer> buffer = I420Buffer::Create(2, 2);
 
-  uint8_t data[6] = {RandByte(random), RandByte(random), RandByte(random),
-                     RandByte(random), RandByte(random), RandByte(random)};
+  std::array<uint8_t, 6> data = {RandByte(random), RandByte(random),
+                                 RandByte(random), RandByte(random),
+                                 RandByte(random), RandByte(random)};
 
-  memcpy(buffer->MutableDataY(), data, 2);
-  memcpy(buffer->MutableDataY() + buffer->StrideY(), data + 2, 2);
-  memcpy(buffer->MutableDataU(), data + 4, 1);
-  memcpy(buffer->MutableDataV(), data + 5, 1);
+  memcpy(buffer->MutableDataY().data(), data.data(), 2);
+  memcpy(buffer->MutableDataY()
+             .subspan(base::checked_cast<size_t>(buffer->StrideY()))
+             .data(),
+         base::span<uint8_t>(data).subspan(2u).data(), 2);
+  memcpy(buffer->MutableDataU().data(),
+         base::span<uint8_t>(data).subspan(4u).data(), 1);
+  memcpy(buffer->MutableDataV().data(),
+         base::span<uint8_t>(data).subspan(5u).data(), 1);
 
   return VideoFrame::Builder()
       .set_id(id)
@@ -60,9 +70,9 @@ VideoFrame CreateRandom2x2VideoFrame(uint16_t id, Random& random) {
       .build();
 }
 
-std::vector<uint8_t> AsVector(const uint8_t* data, size_t size) {
+std::vector<uint8_t> AsVector(base::span<const uint8_t> data, size_t size) {
   std::vector<uint8_t> out;
-  out.assign(data, data + size);
+  out.assign(data.data(), data.subspan(size).data());
   return out;
 }
 
@@ -75,13 +85,13 @@ void AssertFramesEqual(scoped_refptr<I420BufferInterface> actual,
   int height = actual->height();
 
   EXPECT_THAT(AsVector(actual->DataY(), actual->StrideY() * height),
-              ElementsAreArray(expected_i420->DataY(),
+              ElementsAreArray(expected_i420->DataY().data(),
                                expected_i420->StrideY() * height));
   EXPECT_THAT(AsVector(actual->DataU(), actual->StrideU() * (height + 1) / 2),
-              ElementsAreArray(expected_i420->DataU(),
+              ElementsAreArray(expected_i420->DataU().data(),
                                expected_i420->StrideU() * (height + 1) / 2));
   EXPECT_THAT(AsVector(actual->DataV(), actual->StrideV() * (height + 1) / 2),
-              ElementsAreArray(expected_i420->DataV(),
+              ElementsAreArray(expected_i420->DataV().data(),
                                expected_i420->StrideV() * (height + 1) / 2));
 }
 

@@ -89,10 +89,10 @@ void RTPVideoHeader::SetFromMetadata(const VideoFrameMetadata& metadata) {
     generic->frame_id = metadata.GetFrameId().value();
     generic->spatial_index = metadata.GetSpatialIndex();
     generic->temporal_index = metadata.GetTemporalIndex();
-    generic->dependencies.assign(metadata.GetFrameDependencies().begin(),
+    generic->dependencies.assign(metadata.GetFrameDependencies().begin().data(),
                                  metadata.GetFrameDependencies().end());
     generic->decode_target_indications.assign(
-        metadata.GetDecodeTargetIndications().begin(),
+        metadata.GetDecodeTargetIndications().begin().data(),
         metadata.GetDecodeTargetIndications().end());
   }
   is_last_frame_in_picture = metadata.GetIsLastFrameInPicture();

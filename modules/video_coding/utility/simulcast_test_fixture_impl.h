@@ -30,6 +30,7 @@
 #include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder.h"
 #include "api/video_codecs/video_encoder_factory.h"
+#include "base/containers/span.h"
 #include "modules/video_coding/utility/simulcast_rate_allocator.h"
 
 namespace webrtc {
@@ -63,7 +64,7 @@ class SimulcastTestFixtureImpl final : public SimulcastTestFixture {
   void TestEncoderInfoForDefaultTemporalLayerProfileHasFpsAllocation() override;
 
   static void DefaultSettings(VideoCodec* settings,
-                              const int* temporal_layer_profile,
+                              base::span<const int> temporal_layer_profile,
                               VideoCodecType codec_type,
                               bool reverse_layer_order = false);
 
@@ -71,7 +72,7 @@ class SimulcastTestFixtureImpl final : public SimulcastTestFixture {
   class TestEncodedImageCallback;
   class TestDecodedImageCallback;
 
-  void SetUpCodec(const int* temporal_layer_profile);
+  void SetUpCodec(base::span<const int> temporal_layer_profile);
   void SetUpRateAllocator();
   void SetRates(uint32_t bitrate_kbps, uint32_t fps);
   void RunActiveStreamsTest(std::vector<bool> active_streams);
@@ -82,8 +83,8 @@ class SimulcastTestFixtureImpl final : public SimulcastTestFixture {
   void ExpectStreams(VideoFrameType frame_type, int expected_video_streams);
   void VerifyTemporalIdxAndSyncForAllSpatialLayers(
       TestEncodedImageCallback* encoder_callback,
-      const int* expected_temporal_idx,
-      const bool* expected_layer_sync,
+      base::span<const int> expected_temporal_idx,
+      base::span<const bool> expected_layer_sync,
       int num_spatial_layers);
   void SwitchingToOneStream(int width, int height);
 

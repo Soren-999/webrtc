@@ -19,6 +19,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/scoped_refptr.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "rtc_base/event.h"
 #include "rtc_base/platform_thread.h"
 #include "rtc_base/random.h"
@@ -443,7 +444,7 @@ void SleepRandomMs(int max_sleep, RandomGenerator* rand_gen) {
 }
 
 // Populates a float audio frame with random data.
-void PopulateAudioFrame(float** frame,
+void PopulateAudioFrame(base::span<float*> frame,
                         float amplitude,
                         size_t num_channels,
                         size_t samples_per_channel,
@@ -630,9 +631,8 @@ void CaptureProcessor::CallApmCaptureSide() {
   int result = AudioProcessing::kNoError;
   switch (test_config_->capture_api_function) {
     case CaptureApiImpl::ProcessStreamImplInteger:
-      result =
-          apm_->ProcessStream(frame_data_.frame.data(), input_stream_config,
-                              output_stream_config, frame_data_.frame.data());
+      result = apm_->ProcessStream(frame_data_.frame, input_stream_config,
+                                   output_stream_config, frame_data_.frame);
       break;
     case CaptureApiImpl::ProcessStreamImplFloat:
       result = apm_->ProcessStream(&frame_data_.input_frame[0],
@@ -859,9 +859,9 @@ void RenderProcessor::CallApmRenderSide() {
   int result = AudioProcessing::kNoError;
   switch (test_config_->render_api_function) {
     case RenderApiImpl::ProcessReverseStreamImplInteger:
-      result = apm_->ProcessReverseStream(
-          frame_data_.frame.data(), input_stream_config, output_stream_config,
-          frame_data_.frame.data());
+      result =
+          apm_->ProcessReverseStream(frame_data_.frame, input_stream_config,
+                                     output_stream_config, frame_data_.frame);
       break;
     case RenderApiImpl::ProcessReverseStreamImplFloat:
       result = apm_->ProcessReverseStream(

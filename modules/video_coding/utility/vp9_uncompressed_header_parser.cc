@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2017 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -45,9 +47,12 @@ void Vp9ReadColorConfig(BitstreamReader& br,
         br.Read<bool>() ? Vp9ColorRange::kFull : Vp9ColorRange::kStudio;
 
     if (frame_info->profile == 1 || frame_info->profile == 3) {
-      static constexpr Vp9YuvSubsampling kSubSamplings[] = {
-          Vp9YuvSubsampling::k444, Vp9YuvSubsampling::k440,
-          Vp9YuvSubsampling::k422, Vp9YuvSubsampling::k420};
+      static constexpr auto kSubSamplings = std::to_array<Vp9YuvSubsampling>({
+          Vp9YuvSubsampling::k444,
+          Vp9YuvSubsampling::k440,
+          Vp9YuvSubsampling::k422,
+          Vp9YuvSubsampling::k420,
+      });
       frame_info->sub_sampling = kSubSamplings[br.ReadBits(2)];
 
       if (br.Read<bool>()) {
@@ -163,9 +168,10 @@ void Vp9ReadQp(BitstreamReader& br, Vp9UncompressedHeader* frame_info) {
 
 void Vp9ReadSegmentationParams(BitstreamReader& br,
                                Vp9UncompressedHeader* frame_info) {
-  constexpr int kSegmentationFeatureBits[kVp9SegLvlMax] = {8, 6, 2, 0};
-  constexpr bool kSegmentationFeatureSigned[kVp9SegLvlMax] = {true, true, false,
-                                                              false};
+  constexpr std::array<int, kVp9SegLvlMax> kSegmentationFeatureBits = {8, 6, 2,
+                                                                       0};
+  constexpr std::array<bool, kVp9SegLvlMax> kSegmentationFeatureSigned = {
+      true, true, false, false};
 
   frame_info->segmentation_enabled = br.Read<bool>();
   if (!frame_info->segmentation_enabled) {
@@ -251,7 +257,7 @@ void Vp9ReadTileInfo(BitstreamReader& br, Vp9UncompressedHeader* frame_info) {
   }
 }
 
-const Vp9InterpolationFilter kLiteralToType[4] = {
+const std::array<Vp9InterpolationFilter, 4> kLiteralToType = {
     Vp9InterpolationFilter::kEightTapSmooth, Vp9InterpolationFilter::kEightTap,
     Vp9InterpolationFilter::kEightTapSharp, Vp9InterpolationFilter::kBilinear};
 }  // namespace

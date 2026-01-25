@@ -25,6 +25,7 @@
 #include "api/array_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "common_video/h264/h264_common.h"
 #include "common_video/h264/pps_parser.h"
 #include "common_video/h264/sps_parser.h"
@@ -499,20 +500,22 @@ bool H26xPacketBuffer::FixH264Packet(Packet& packet) {
   // Insert start code.
   switch (h264_header.packetization_type) {
     case kH264StapA: {
-      const uint8_t* payload_end =
-          packet.video_payload.data() + packet.video_payload.size();
-      const uint8_t* nalu_ptr = packet.video_payload.data() + 1;
+      const uint8_t* payload_end = packet.video_payload.data()
+                                       .subspan(packet.video_payload.size())
+                                       .data();
+      base::span<const uint8_t> nalu_ptr =
+          packet.video_payload.data().subspan(1u);
       while (nalu_ptr < payload_end - 1) {
         // The first two bytes describe the length of the segment, where a
         // segment is the nalu type plus nalu payload.
         uint16_t segment_length = nalu_ptr[0] << 8 | nalu_ptr[1];
-        nalu_ptr += 2;
+        nalu_ptr = nalu_ptr.subspan(2u);
 
-        if (nalu_ptr + segment_length <= payload_end) {
+        if (nalu_ptr.subspan(segment_length) <= payload_end) {
           result.AppendData(kStartCode);
-          result.AppendData(nalu_ptr, segment_length);
+          result.AppendData(nalu_ptr.data(), segment_length);
         }
-        nalu_ptr += segment_length;
+        nalu_ptr = nalu_ptr.subspan(segment_length);
       }
       packet.video_payload = result;
       return true;

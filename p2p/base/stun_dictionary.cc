@@ -346,8 +346,8 @@ std::unique_ptr<StunByteStringAttribute> StunDictionaryWriter::CreateDelta() {
       return nullptr;
     }
   }
-  return std::make_unique<StunByteStringAttribute>(STUN_ATTR_GOOG_DELTA,
-                                                   buf.Data(), buf.Length());
+  return std::make_unique<StunByteStringAttribute>(
+      STUN_ATTR_GOOG_DELTA, buf.Data().data(), buf.Length());
 }
 
 // Apply a delta ack, i.e prune list of pending changes.

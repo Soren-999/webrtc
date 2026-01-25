@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 #ifdef _WIN32
@@ -50,12 +51,12 @@ void* GetRightAlign(const void* pointer, size_t alignment) {
   return reinterpret_cast<void*>(GetRightAlign(start_pos, alignment));
 }
 
-void* AlignedMalloc(size_t size, size_t alignment) {
+base::span<void> AlignedMalloc(size_t size, size_t alignment) {
   if (size == 0) {
-    return nullptr;
+    return {};
   }
   if (!ValidAlignment(alignment)) {
-    return nullptr;
+    return {};
   }
 
   // The memory is aligned towards the lowest address that so only

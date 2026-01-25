@@ -9,6 +9,7 @@
 #ifndef MODULES_VIDEO_CODING_CODECS_VP8_SCREENSHARE_LAYERS_H_
 #define MODULES_VIDEO_CODING_CODECS_VP8_SCREENSHARE_LAYERS_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <map>
@@ -140,7 +141,9 @@ class ScreenshareLayers final : public Vp8FrameBufferController {
     uint32_t target_rate_kbps_;
 
     void UpdateDebt(int64_t delta_ms);
-  } layers_[kMaxNumTemporalLayers];
+  };
+  std::array<webrtc::ScreenshareLayers::TemporalLayer, kMaxNumTemporalLayers>
+      layers_;
 
   void UpdateHistograms();
   FrameDependencyStructure GetTemplateStructure(int num_layers) const;

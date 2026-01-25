@@ -37,7 +37,7 @@ class MissingMandatoryParameterCause
 
   explicit MissingMandatoryParameterCause(
       webrtc::ArrayView<const uint16_t> missing_parameter_types)
-      : missing_parameter_types_(missing_parameter_types.begin(),
+      : missing_parameter_types_(missing_parameter_types.begin().data(),
                                  missing_parameter_types.end()) {}
 
   static std::optional<MissingMandatoryParameterCause> Parse(

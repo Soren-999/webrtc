@@ -27,6 +27,7 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "modules/audio_processing/aec3/block_processor.h"
@@ -52,7 +53,7 @@ using ::testing::StrictMock;
 void PopulateInputFrame(size_t frame_length,
                         size_t num_bands,
                         size_t frame_index,
-                        float* const* frame,
+                        base::span<float* const> frame,
                         int offset) {
   for (size_t k = 0; k < num_bands; ++k) {
     for (size_t i = 0; i < frame_length; ++i) {
@@ -65,7 +66,7 @@ void PopulateInputFrame(size_t frame_length,
 // Populates the frame with linearly increasing sample values.
 void PopulateInputFrame(size_t frame_length,
                         size_t frame_index,
-                        float* frame,
+                        base::span<float> frame,
                         int offset) {
   for (size_t i = 0; i < frame_length; ++i) {
     float value = static_cast<int>(frame_index * frame_length + i) + offset;
@@ -79,10 +80,11 @@ void PopulateInputFrame(size_t frame_length,
 bool VerifyOutputFrameBitexactness(size_t frame_length,
                                    size_t num_bands,
                                    size_t frame_index,
-                                   const float* const* frame,
+                                   base::span<const float* const> frame,
                                    int offset) {
-  float reference_frame_data[kMaxNumBands][2 * kSubFrameLength];
-  float* reference_frame[kMaxNumBands];
+  std::array<std::array<float, 2 * kSubFrameLength>, kMaxNumBands>
+      reference_frame_data;
+  std::array<float*, kMaxNumBands> reference_frame;
   for (size_t k = 0; k < num_bands; ++k) {
     reference_frame[k] = &reference_frame_data[k][0];
   }
@@ -202,10 +204,12 @@ void RunAecInStereo(AudioBuffer& buffer,
                     float channel_1_value) {
   ArrayView<float> data_channel_0(&buffer.channels()[0][0],
                                   buffer.num_frames());
-  std::fill(data_channel_0.begin(), data_channel_0.end(), channel_0_value);
+  std::fill(data_channel_0.begin().data(), data_channel_0.end(),
+            channel_0_value);
   ArrayView<float> data_channel_1(&buffer.channels()[1][0],
                                   buffer.num_frames());
-  std::fill(data_channel_1.begin(), data_channel_1.end(), channel_1_value);
+  std::fill(data_channel_1.begin().data(), data_channel_1.end(),
+            channel_1_value);
   aec3.AnalyzeRender(&buffer);
   aec3.AnalyzeCapture(&buffer);
   aec3.ProcessCapture(&buffer, /*level_change=*/false);
@@ -216,7 +220,8 @@ void RunAecInSMono(AudioBuffer& buffer,
                    float channel_0_value) {
   ArrayView<float> data_channel_0(&buffer.channels()[0][0],
                                   buffer.num_frames());
-  std::fill(data_channel_0.begin(), data_channel_0.end(), channel_0_value);
+  std::fill(data_channel_0.begin().data(), data_channel_0.end(),
+            channel_0_value);
   aec3.AnalyzeRender(&buffer);
   aec3.AnalyzeCapture(&buffer);
   aec3.ProcessCapture(&buffer, /*level_change=*/false);

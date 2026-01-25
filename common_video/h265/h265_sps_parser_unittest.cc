@@ -370,7 +370,7 @@ void WriteSps(uint16_t width,
   }
 
   out_buffer->Clear();
-  H265::WriteRbsp(MakeArrayView(rbsp, byte_count), out_buffer);
+  H265::WriteRbsp(MakeArrayView(rbsp.data(), byte_count), out_buffer);
 }
 
 class H265SpsParserTest : public ::testing::Test {

@@ -14,6 +14,7 @@
 #include <cstring>
 #include <string>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/vad/common.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -48,22 +49,22 @@ TEST(PitchBasedVadTest, VoicingProbabilityTest) {
   AudioFeatures audio_features;
   memset(&audio_features, 0, sizeof(audio_features));
   audio_features.num_frames = 1;
-  while (fread(audio_features.spectral_peak,
+  while (fread(audio_features.spectral_peak.data(),
                sizeof(audio_features.spectral_peak[0]), 1,
                spectral_peak_file) == 1u) {
     double p;
-    ASSERT_EQ(1u, fread(audio_features.log_pitch_gain,
+    ASSERT_EQ(1u, fread(audio_features.log_pitch_gain.data(),
                         sizeof(audio_features.log_pitch_gain[0]), 1,
                         pitch_gain_file));
     ASSERT_EQ(1u,
-              fread(audio_features.pitch_lag_hz,
+              fread(audio_features.pitch_lag_hz.data(),
                     sizeof(audio_features.pitch_lag_hz[0]), 1, pitch_lag_file));
     ASSERT_EQ(1u, fread(&reference_activity_probability,
                         sizeof(reference_activity_probability), 1,
                         voicing_prob_file));
 
     p = 0.5;  // Initialize to the neutral value for combining probabilities.
-    EXPECT_EQ(0, vad_.VoicingProbability(audio_features, &p));
+    EXPECT_EQ(0, vad_.VoicingProbability(audio_features, &p)));
     EXPECT_NEAR(p, reference_activity_probability, 0.01);
   }
 

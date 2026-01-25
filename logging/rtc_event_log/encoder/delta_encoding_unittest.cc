@@ -11,6 +11,7 @@
 #include "logging/rtc_event_log/encoder/delta_encoding.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -21,6 +22,7 @@
 #include <tuple>
 #include <vector>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/random.h"
 #include "test/gmock.h"
@@ -496,14 +498,19 @@ TEST_P(DeltaEncodingCompressionQualityTest, BaseDoesNotAffectEfficiency) {
   // 2. The last base - 0xffffffffffffffff - does cause a wrap-around, but
   //    that still works, because the width is 64 anyway, and does not
   //    need to be conveyed explicitly in the encoding header.
-  const uint64_t bases[] = {0, 0x55, 0xffffffff,
-                            std::numeric_limits<uint64_t>::max()};
+  const auto bases = std::to_array<uint64_t>({
+      0,
+      0x55,
+      0xffffffff,
+      std::numeric_limits<uint64_t>::max(),
+  });
 
   std::vector<uint64_t> deltas(num_of_values_);
 
   // Allows us to make sure that the deltas do not produce a wrap-around.
-  uint64_t last_element[std::size(bases)];
-  memcpy(last_element, bases, sizeof(bases));
+  std::array<uint64_t, std::size(bases)> last_element;
+  memcpy(last_element.data(), bases.data(),
+         base::SpanificationSizeofForStdArray(bases));
 
   // Avoid empty `deltas` due to first element causing wrap-around.
   deltas[0] = 1;
@@ -533,7 +540,7 @@ TEST_P(DeltaEncodingCompressionQualityTest, BaseDoesNotAffectEfficiency) {
     deltas[i] = delta;
   }
 
-  std::string encodings[std::size(bases)];
+  std::array<std::string, std::size(bases)> encodings;
 
   for (size_t i = 0; i < std::size(bases); ++i) {
     const auto values =
@@ -549,7 +556,7 @@ TEST_P(DeltaEncodingCompressionQualityTest, BaseDoesNotAffectEfficiency) {
 
   // Test focus - all of the encodings should be the same, as they are based
   // on the same delta sequence, and do not contain a wrap-around.
-  EXPECT_THAT(encodings, Each(Eq(encodings[0])));
+  EXPECT_THAT(encodings.data(), Each(Eq(encodings[0])));
 }
 
 INSTANTIATE_TEST_SUITE_P(

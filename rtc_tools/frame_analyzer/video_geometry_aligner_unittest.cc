@@ -16,6 +16,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
 #include "rtc_tools/frame_analyzer/video_quality_analysis.h"
 #include "rtc_tools/video_file_reader.h"
 #include "test/gtest.h"
@@ -67,14 +68,14 @@ TEST_F(VideoGeometryAlignerTest, CropAndZoomLeft) {
       CropAndZoom(region, test_frame_);
   EXPECT_EQ(std::vector<uint8_t>(
                 {2, 2, 3, 3, 6, 6, 7, 7, 10, 10, 11, 11, 14, 14, 15, 15}),
-            std::vector<uint8_t>(cropped_frame->DataY(),
-                                 cropped_frame->DataY() + 16));
-  EXPECT_EQ(
-      std::vector<uint8_t>({1, 1, 3, 3}),
-      std::vector<uint8_t>(cropped_frame->DataU(), cropped_frame->DataU() + 4));
-  EXPECT_EQ(
-      std::vector<uint8_t>({1, 1, 3, 3}),
-      std::vector<uint8_t>(cropped_frame->DataV(), cropped_frame->DataV() + 4));
+            std::vector<uint8_t>(cropped_frame->DataY().data(),
+                                 cropped_frame->DataY().subspan(16u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({1, 1, 3, 3}),
+            std::vector<uint8_t>(cropped_frame->DataU().data(),
+                                 cropped_frame->DataU().subspan(4u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({1, 1, 3, 3}),
+            std::vector<uint8_t>(cropped_frame->DataV().data(),
+                                 cropped_frame->DataV().subspan(4u).data()));
 }
 
 // TODO(magjed): Re-enable when libyuv filtering is updated.
@@ -85,14 +86,14 @@ TEST_F(VideoGeometryAlignerTest, DISABLED_CropAndZoomTop) {
       CropAndZoom(region, test_frame_);
   EXPECT_EQ(std::vector<uint8_t>(
                 {8, 9, 10, 11, 10, 11, 12, 13, 12, 13, 14, 15, 12, 13, 14, 15}),
-            std::vector<uint8_t>(cropped_frame->DataY(),
-                                 cropped_frame->DataY() + 16));
-  EXPECT_EQ(
-      std::vector<uint8_t>({2, 3, 2, 3}),
-      std::vector<uint8_t>(cropped_frame->DataU(), cropped_frame->DataU() + 4));
-  EXPECT_EQ(
-      std::vector<uint8_t>({2, 3, 2, 3}),
-      std::vector<uint8_t>(cropped_frame->DataV(), cropped_frame->DataV() + 4));
+            std::vector<uint8_t>(cropped_frame->DataY().data(),
+                                 cropped_frame->DataY().subspan(16u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({2, 3, 2, 3}),
+            std::vector<uint8_t>(cropped_frame->DataU().data(),
+                                 cropped_frame->DataU().subspan(4u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({2, 3, 2, 3}),
+            std::vector<uint8_t>(cropped_frame->DataV().data(),
+                                 cropped_frame->DataV().subspan(4u).data()));
 }
 
 TEST_F(VideoGeometryAlignerTest, CropAndZoomRight) {
@@ -102,14 +103,14 @@ TEST_F(VideoGeometryAlignerTest, CropAndZoomRight) {
       CropAndZoom(region, test_frame_);
   EXPECT_EQ(std::vector<uint8_t>(
                 {0, 0, 1, 1, 4, 4, 5, 5, 8, 8, 9, 9, 12, 12, 13, 13}),
-            std::vector<uint8_t>(cropped_frame->DataY(),
-                                 cropped_frame->DataY() + 16));
-  EXPECT_EQ(
-      std::vector<uint8_t>({0, 0, 2, 2}),
-      std::vector<uint8_t>(cropped_frame->DataU(), cropped_frame->DataU() + 4));
-  EXPECT_EQ(
-      std::vector<uint8_t>({0, 0, 2, 2}),
-      std::vector<uint8_t>(cropped_frame->DataV(), cropped_frame->DataV() + 4));
+            std::vector<uint8_t>(cropped_frame->DataY().data(),
+                                 cropped_frame->DataY().subspan(16u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({0, 0, 2, 2}),
+            std::vector<uint8_t>(cropped_frame->DataU().data(),
+                                 cropped_frame->DataU().subspan(4u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({0, 0, 2, 2}),
+            std::vector<uint8_t>(cropped_frame->DataV().data(),
+                                 cropped_frame->DataV().subspan(4u).data()));
 }
 
 // TODO(magjed): Re-enable when libyuv filtering is updated.
@@ -120,14 +121,14 @@ TEST_F(VideoGeometryAlignerTest, DISABLED_CropAndZoomBottom) {
       CropAndZoom(region, test_frame_);
   EXPECT_EQ(
       std::vector<uint8_t>({0, 1, 2, 3, 2, 3, 4, 5, 4, 5, 6, 7, 4, 5, 6, 7}),
-      std::vector<uint8_t>(cropped_frame->DataY(),
-                           cropped_frame->DataY() + 16));
-  EXPECT_EQ(
-      std::vector<uint8_t>({0, 1, 0, 1}),
-      std::vector<uint8_t>(cropped_frame->DataU(), cropped_frame->DataU() + 4));
-  EXPECT_EQ(
-      std::vector<uint8_t>({0, 1, 0, 1}),
-      std::vector<uint8_t>(cropped_frame->DataV(), cropped_frame->DataV() + 4));
+      std::vector<uint8_t>(cropped_frame->DataY().data(),
+                           cropped_frame->DataY().subspan(16u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({0, 1, 0, 1}),
+            std::vector<uint8_t>(cropped_frame->DataU().data(),
+                                 cropped_frame->DataU().subspan(4u).data()));
+  EXPECT_EQ(std::vector<uint8_t>({0, 1, 0, 1}),
+            std::vector<uint8_t>(cropped_frame->DataV().data(),
+                                 cropped_frame->DataV().subspan(4u).data()));
 }
 
 TEST_F(VideoGeometryAlignerTest, CalculateCropRegionIdentity) {

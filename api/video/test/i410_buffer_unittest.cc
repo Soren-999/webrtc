@@ -91,9 +91,9 @@ TEST(I410BufferTest, ToI420) {
   constexpr int size_v = (width + 1) / 2 * (height + 1) / 2;
   scoped_refptr<I420Buffer> reference(I420Buffer::Create(width, height));
   // I410 is 10-bit while I420 is 8 bit, so last 2 bits would be discarded.
-  memset(reference->MutableDataY(), kYValue >> 2, size_y);
-  memset(reference->MutableDataU(), kUValue >> 2, size_u);
-  memset(reference->MutableDataV(), kVValue >> 2, size_v);
+  memset(reference->MutableDataY().data(), kYValue >> 2, size_y);
+  memset(reference->MutableDataU().data(), kUValue >> 2, size_u);
+  memset(reference->MutableDataV().data(), kVValue >> 2, size_v);
 
   scoped_refptr<I410Buffer> i410_buffer(I410Buffer::Create(width, height));
   FillI410Buffer(i410_buffer);

@@ -20,6 +20,7 @@
 #include "api/array_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "common_video/h265/h265_bitstream_parser.h"
 #include "common_video/h265/h265_common.h"
 #include "common_video/h265/h265_sps_parser.h"
@@ -34,7 +35,7 @@
 namespace webrtc {
 namespace {
 
-bool ParseApStartOffsets(const uint8_t* nalu_ptr,
+bool ParseApStartOffsets(base::span<const uint8_t> nalu_ptr,
                          size_t length_remaining,
                          std::vector<size_t>* offsets) {
   size_t offset = 0;
@@ -43,12 +44,12 @@ bool ParseApStartOffsets(const uint8_t* nalu_ptr,
     if (length_remaining < kH265LengthFieldSizeBytes)
       return false;
     // Read 16-bit NALU size defined in RFC7798 section 4.4.2.
-    uint16_t nalu_size = ByteReader<uint16_t>::ReadBigEndian(nalu_ptr);
-    nalu_ptr += kH265LengthFieldSizeBytes;
+    uint16_t nalu_size = ByteReader<uint16_t>::ReadBigEndian(nalu_ptr.data());
+    nalu_ptr = nalu_ptr.subspan(kH265LengthFieldSizeBytes);
     length_remaining -= kH265LengthFieldSizeBytes;
     if (nalu_size > length_remaining)
       return false;
-    nalu_ptr += nalu_size;
+    nalu_ptr = nalu_ptr.subspan(nalu_size);
     length_remaining -= nalu_size;
 
     offsets->push_back(offset + kH265ApHeaderSizeBytes);
@@ -67,7 +68,7 @@ std::optional<VideoRtpDepacketizer::ParsedRtpPayload> ProcessApOrSingleNalu(
     RTC_LOG(LS_ERROR) << "RTP payload truncated.";
     return std::nullopt;
   }
-  const uint8_t* const payload_data = rtp_payload.cdata();
+  const base::span<const uint8_t> payload_data = rtp_payload.cdata();
   std::optional<VideoRtpDepacketizer::ParsedRtpPayload> parsed_payload(
       std::in_place);
   parsed_payload->video_header.width = 0;
@@ -75,7 +76,8 @@ std::optional<VideoRtpDepacketizer::ParsedRtpPayload> ProcessApOrSingleNalu(
   parsed_payload->video_header.codec = kVideoCodecH265;
   parsed_payload->video_header.is_first_packet_in_frame = false;
 
-  const uint8_t* nalu_start = payload_data + kH265PayloadHeaderSizeBytes;
+  base::span<const uint8_t> nalu_start =
+      payload_data.subspan(kH265PayloadHeaderSizeBytes);
   const size_t nalu_length = rtp_payload.size() - kH265PayloadHeaderSizeBytes;
   uint8_t nal_type = (payload_data[0] & kH265TypeMask) >> 1;
   std::vector<size_t> nalu_start_offsets;
@@ -113,12 +115,12 @@ std::optional<VideoRtpDepacketizer::ParsedRtpPayload> ProcessApOrSingleNalu(
 
     // Insert start code before each NALU in aggregated packet.
     video_payload.AppendData(kStartCode);
-    video_payload.AppendData(&payload_data[start_offset],
+    video_payload.AppendData((&payload_data).data()[start_offset],
                              end_offset - start_offset);
 
     uint8_t nalu_type = (payload_data[start_offset] & kH265TypeMask) >> 1;
     start_offset += kH265NalHeaderSizeBytes;
-    ArrayView<const uint8_t> nalu_data(&payload_data[start_offset],
+    ArrayView<const uint8_t> nalu_data((&payload_data).data()[start_offset],
                                        end_offset - start_offset);
     switch (nalu_type) {
       case H265::NaluType::kBlaWLp:
@@ -213,8 +215,9 @@ std::optional<VideoRtpDepacketizer::ParsedRtpPayload> ParseFuNalu(
           kH265FuHeaderSizeBytes + kH265PayloadHeaderSizeBytes;
       std::optional<bool> first_slice_segment_in_pic_flag =
           H265BitstreamParser::IsFirstSliceSegmentInPic(
-              ArrayView<const uint8_t>(rtp_payload.cdata() + slice_offset,
-                                       rtp_payload.size() - slice_offset));
+              ArrayView<const uint8_t>(
+                  rtp_payload.cdata().subspan(slice_offset).data(),
+                  rtp_payload.size() - slice_offset));
       if (first_slice_segment_in_pic_flag.value_or(false)) {
         is_first_packet_in_frame = true;
       }

@@ -13,9 +13,11 @@
 
 #include <stdio.h>
 
+#include <array>
 #include <cstdint>
 
 #include "api/neteq/neteq.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -42,7 +44,7 @@ struct ACMTestPayloadStats {
   int16_t payloadType;
   size_t lastPayloadLenByte;
   uint32_t lastTimestamp;
-  ACMTestFrameSizeStats frameSizeStats[MAX_NUM_FRAMESIZES];
+  std::array<ACMTestFrameSizeStats, MAX_NUM_FRAMESIZES> frameSizeStats;
 };
 
 class Channel : public AudioPacketizationCallback {
@@ -53,7 +55,7 @@ class Channel : public AudioPacketizationCallback {
   int32_t SendData(AudioFrameType frameType,
                    uint8_t payloadType,
                    uint32_t timeStamp,
-                   const uint8_t* payloadData,
+                   base::span<const uint8_t> payloadData,
                    size_t payloadSize,
                    int64_t absolute_capture_timestamp_ms) override;
 
@@ -95,7 +97,7 @@ class Channel : public AudioPacketizationCallback {
   FILE* _bitStreamFile;
   bool _saveBitStream;
   int16_t _lastPayloadType;
-  ACMTestPayloadStats _payloadStats[MAX_NUM_PAYLOADS];
+  std::array<ACMTestPayloadStats, MAX_NUM_PAYLOADS> _payloadStats;
   bool _isStereo;
   RTPHeader _rtp_header;
   bool _leftChannel;

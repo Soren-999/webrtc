@@ -13,6 +13,7 @@
 
 #include <memory>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/vad/common.h"
 #include "modules/audio_processing/vad/gmm.h"
 
@@ -35,7 +36,8 @@ class PitchBasedVad {
   //               computed prior to the call of this function. The method,
   //               then, computes the voicing probabilities and combine them
   //               with the given values. The result are returned in `p`.
-  int VoicingProbability(const AudioFeatures& features, double* p_combined);
+  int VoicingProbability(const AudioFeatures& features,
+                         base::span<double> p_combined);
 
  private:
   int UpdatePrior(double p);

@@ -12,9 +12,12 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "rtc_base/checks.h"
@@ -52,13 +55,19 @@ void FrameBlocker::InsertSubFrameAndExtractBlock(
       const int samples_to_block = kBlockSize - buffer_[band][channel].size();
       std::copy(buffer_[band][channel].begin(), buffer_[band][channel].end(),
                 block->begin(band, channel));
-      std::copy(sub_frame[band][channel].begin(),
-                sub_frame[band][channel].begin() + samples_to_block,
+      std::copy(sub_frame[band][channel].begin().data(),
+                sub_frame[band][channel]
+                    .begin()
+                    .subspan(base::checked_cast<size_t>(samples_to_block))
+                    .data(),
                 block->begin(band, channel) + kBlockSize - samples_to_block);
       buffer_[band][channel].clear();
       buffer_[band][channel].insert(
           buffer_[band][channel].begin(),
-          sub_frame[band][channel].begin() + samples_to_block,
+          sub_frame[band][channel]
+              .begin()
+              .subspan(base::checked_cast<size_t>(samples_to_block))
+              .data(),
           sub_frame[band][channel].end());
     }
   }

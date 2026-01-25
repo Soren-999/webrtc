@@ -10,6 +10,7 @@
 
 #include "modules/audio_coding/codecs/red/audio_encoder_copy_red.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -369,7 +370,7 @@ TEST_F(AudioEncoderCopyRedTest, CheckPayloads) {
   // payload will have values 0, 1, 2, ..., kPayloadLenBytes - 1.
   static const size_t kPayloadLenBytes = 5;
   static const size_t kHeaderLenBytes = 5;
-  uint8_t payload[kPayloadLenBytes];
+  std::array<uint8_t, kPayloadLenBytes> payload;
   for (uint8_t i = 0; i < kPayloadLenBytes; ++i) {
     payload[i] = i;
   }

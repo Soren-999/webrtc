@@ -130,7 +130,7 @@ void ErlEstimator::Update(
   erl_[kFftLengthBy2] = erl_[kFftLengthBy2 - 1];
 
   // Compute ERL over all frequency bins.
-  const float X2_sum = std::accumulate(X2.begin(), X2.end(), 0.0f);
+  const float X2_sum = std::accumulate(X2.begin().data(), X2.end(), 0.0f);
 
   if (X2_sum > kX2Min * X2.size()) {
     const float Y2_sum = std::accumulate(Y2.begin(), Y2.end(), 0.0f);

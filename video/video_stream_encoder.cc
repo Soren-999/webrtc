@@ -2305,8 +2305,7 @@ EncodedImage VideoStreamEncoder::AugmentEncodedImage(
   if (image_copy.qp_ < 0 && qp_parsing_allowed_) {
     // Parse encoded frame QP if that was not provided by encoder.
     image_copy.qp_ =
-        qp_parser_
-            .Parse(codec_type, stream_idx, image_copy.data(), image_copy.size())
+        qp_parser_.Parse(codec_type, stream_idx, image_copy, image_copy.size())
             .value_or(-1);
   }
 

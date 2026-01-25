@@ -19,6 +19,7 @@
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "rtc_base/platform_thread.h"
@@ -55,10 +56,10 @@ class FileAudioDevice : public AudioDeviceGeneric {
   int16_t PlayoutDevices() override;
   int16_t RecordingDevices() override;
   int32_t PlayoutDeviceName(uint16_t index,
-                            char name[kAdmMaxDeviceNameSize],
+                            base::span<char, kAdmMaxDeviceNameSize> name,
                             char guid[kAdmMaxGuidSize]) override;
   int32_t RecordingDeviceName(uint16_t index,
-                              char name[kAdmMaxDeviceNameSize],
+                              base::span<char, kAdmMaxDeviceNameSize> name,
                               char guid[kAdmMaxGuidSize]) override;
 
   // Device selection

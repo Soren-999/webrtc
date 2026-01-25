@@ -14,6 +14,7 @@
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 
@@ -46,14 +47,14 @@ int16_t AudioDeviceDummy::RecordingDevices() {
 
 int32_t AudioDeviceDummy::PlayoutDeviceName(
     uint16_t /* index */,
-    char /* name */[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize>,
     char /* guid */[kAdmMaxGuidSize]) {
   return -1;
 }
 
 int32_t AudioDeviceDummy::RecordingDeviceName(
     uint16_t /* index */,
-    char /* name */[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize>,
     char /* guid */[kAdmMaxGuidSize]) {
   return -1;
 }

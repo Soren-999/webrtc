@@ -12,6 +12,8 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
+
 #if defined(_MSC_VER)
 #include <intrin.h>
 #else
@@ -21,28 +23,28 @@
 
 namespace webrtc {
 
-extern bool VectorDifference_SSE2_W16(const uint8_t* image1,
-                                      const uint8_t* image2) {
+extern bool VectorDifference_SSE2_W16(base::span<const uint8_t> image1,
+                                      base::span<const uint8_t> image2) {
   __m128i acc = _mm_setzero_si128();
   __m128i v0;
   __m128i v1;
   __m128i sad;
-  const __m128i* i1 = reinterpret_cast<const __m128i*>(image1);
-  const __m128i* i2 = reinterpret_cast<const __m128i*>(image2);
-  v0 = _mm_loadu_si128(i1);
-  v1 = _mm_loadu_si128(i2);
+  base::span<const __m128i> i1 = reinterpret_cast<const __m128i*>(image1);
+  base::span<const __m128i> i2 = reinterpret_cast<const __m128i*>(image2);
+  v0 = _mm_loadu_si128(i1.data());
+  v1 = _mm_loadu_si128(i2.data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 1);
-  v1 = _mm_loadu_si128(i2 + 1);
+  v0 = _mm_loadu_si128(i1.subspan(1u).data());
+  v1 = _mm_loadu_si128(i2.subspan(1u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 2);
-  v1 = _mm_loadu_si128(i2 + 2);
+  v0 = _mm_loadu_si128(i1.subspan(2u).data());
+  v1 = _mm_loadu_si128(i2.subspan(2u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 3);
-  v1 = _mm_loadu_si128(i2 + 3);
+  v0 = _mm_loadu_si128(i1.subspan(3u).data());
+  v1 = _mm_loadu_si128(i2.subspan(3u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
 
@@ -53,44 +55,44 @@ extern bool VectorDifference_SSE2_W16(const uint8_t* image1,
   return _mm_cvtsi128_si32(sad) != 0;
 }
 
-extern bool VectorDifference_SSE2_W32(const uint8_t* image1,
-                                      const uint8_t* image2) {
+extern bool VectorDifference_SSE2_W32(base::span<const uint8_t> image1,
+                                      base::span<const uint8_t> image2) {
   __m128i acc = _mm_setzero_si128();
   __m128i v0;
   __m128i v1;
   __m128i sad;
-  const __m128i* i1 = reinterpret_cast<const __m128i*>(image1);
-  const __m128i* i2 = reinterpret_cast<const __m128i*>(image2);
-  v0 = _mm_loadu_si128(i1);
-  v1 = _mm_loadu_si128(i2);
+  base::span<const __m128i> i1 = reinterpret_cast<const __m128i*>(image1);
+  base::span<const __m128i> i2 = reinterpret_cast<const __m128i*>(image2);
+  v0 = _mm_loadu_si128(i1.data());
+  v1 = _mm_loadu_si128(i2.data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 1);
-  v1 = _mm_loadu_si128(i2 + 1);
+  v0 = _mm_loadu_si128(i1.subspan(1u).data());
+  v1 = _mm_loadu_si128(i2.subspan(1u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 2);
-  v1 = _mm_loadu_si128(i2 + 2);
+  v0 = _mm_loadu_si128(i1.subspan(2u).data());
+  v1 = _mm_loadu_si128(i2.subspan(2u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 3);
-  v1 = _mm_loadu_si128(i2 + 3);
+  v0 = _mm_loadu_si128(i1.subspan(3u).data());
+  v1 = _mm_loadu_si128(i2.subspan(3u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 4);
-  v1 = _mm_loadu_si128(i2 + 4);
+  v0 = _mm_loadu_si128(i1.subspan(4u).data());
+  v1 = _mm_loadu_si128(i2.subspan(4u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 5);
-  v1 = _mm_loadu_si128(i2 + 5);
+  v0 = _mm_loadu_si128(i1.subspan(5u).data());
+  v1 = _mm_loadu_si128(i2.subspan(5u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 6);
-  v1 = _mm_loadu_si128(i2 + 6);
+  v0 = _mm_loadu_si128(i1.subspan(6u).data());
+  v1 = _mm_loadu_si128(i2.subspan(6u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
-  v0 = _mm_loadu_si128(i1 + 7);
-  v1 = _mm_loadu_si128(i2 + 7);
+  v0 = _mm_loadu_si128(i1.subspan(7u).data());
+  v1 = _mm_loadu_si128(i2.subspan(7u).data());
   sad = _mm_sad_epu8(v0, v1);
   acc = _mm_adds_epu16(acc, sad);
 

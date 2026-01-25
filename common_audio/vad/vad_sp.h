@@ -16,6 +16,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
 #include "common_audio/vad/vad_core.h"
 
 // Downsamples the signal by a factor 2, eg. 32->16 or 16->8.
@@ -31,9 +32,9 @@
 //
 // Output:
 //      - signal_out    : Downsampled signal (of length `in_length` / 2).
-void WebRtcVad_Downsampling(const int16_t* signal_in,
-                            int16_t* signal_out,
-                            int32_t* filter_state,
+void WebRtcVad_Downsampling(base::span<const int16_t> signal_in,
+                            base::span<int16_t> signal_out,
+                            base::span<int32_t> filter_state,
                             size_t in_length);
 
 // Updates and returns the smoothed feature minimum. As minimum we use the

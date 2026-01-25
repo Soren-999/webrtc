@@ -120,7 +120,7 @@ VCMFrameBufferEnum VCMFrameBuffer::InsertPacket(const VCMPacket& packet,
       set_size(0);
     } else {
       RTC_CHECK(encoded_image_buffer_ != nullptr);
-      RTC_DCHECK_EQ(encoded_image_buffer_->data(), data());
+      RTC_DCHECK_EQ(encoded_image_buffer_->data().data(), data().data());
       encoded_image_buffer_->Realloc(newSize);
     }
     _sessionInfo.UpdateDataPointers(prevBuffer, data());

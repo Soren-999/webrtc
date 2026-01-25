@@ -24,6 +24,7 @@
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "call/call.h"
 #include "call/fake_network_pipe.h"
 #include "call/simulated_packet_receiver.h"
@@ -44,9 +45,9 @@ namespace test {
 Demuxer::Demuxer(const std::map<uint8_t, MediaType>& payload_type_map)
     : payload_type_map_(payload_type_map) {}
 
-MediaType Demuxer::GetMediaType(const uint8_t* packet_data,
+MediaType Demuxer::GetMediaType(base::span<const uint8_t> packet_data,
                                 const size_t packet_length) const {
-  if (IsRtpPacket(MakeArrayView(packet_data, packet_length))) {
+  if (IsRtpPacket(MakeArrayView(packet_data.data(), packet_length))) {
     RTC_CHECK_GE(packet_length, 2);
     const uint8_t payload_type = packet_data[1] & 0x7f;
     std::map<uint8_t, MediaType>::const_iterator it =
@@ -94,8 +95,8 @@ bool DirectTransport::SendRtp(ArrayView<const uint8_t> data,
   }
 
   const RtpHeaderExtensionMap* extensions = nullptr;
-  MediaType media_type = demuxer_.GetMediaType(data.data(), data.size());
-  switch (demuxer_.GetMediaType(data.data(), data.size())) {
+  MediaType media_type = demuxer_.GetMediaType(data, data.size());
+  switch (demuxer_.GetMediaType(data, data.size())) {
     case MediaType::AUDIO:
       extensions = &audio_extensions_;
       break;

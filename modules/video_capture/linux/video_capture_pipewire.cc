@@ -36,6 +36,7 @@
 
 #include "api/sequence_checker.h"
 #include "api/video/video_rotation.h"
+#include "base/containers/span.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "modules/portal/pipewire_utils.h"
 #include "modules/video_capture/linux/pipewire_session.h"

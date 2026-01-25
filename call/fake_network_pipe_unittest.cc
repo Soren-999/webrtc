@@ -495,7 +495,7 @@ TEST_F(FakeNetworkPipeTest, DeliverRtcpPacket) {
       &fake_clock_, std::move(simulated_network), &receiver));
 
   CopyOnWriteBuffer buffer(100);
-  memset(buffer.MutableData(), 0, 100);
+  memset(buffer.MutableData().data(), 0, 100);
   pipe->DeliverRtcpPacket(std::move(buffer));
 
   // Advance the network delay to get the first packet.

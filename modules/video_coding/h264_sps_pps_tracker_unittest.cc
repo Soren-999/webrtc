@@ -10,11 +10,14 @@
 
 #include "modules/video_coding/h264_sps_pps_tracker.h"
 
+#include <array>
 #include <cstdint>
 #include <vector>
 
 #include "api/array_view.h"
 #include "api/video/video_codec_type.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_video/h264/h264_common.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/video_coding/codecs/h264/include/h264_globals.h"
@@ -28,7 +31,7 @@ namespace {
 using ::testing::ElementsAreArray;
 using ::testing::SizeIs;
 
-const uint8_t start_code[] = {0, 0, 0, 1};
+const auto start_code = std::to_array<uint8_t>({0, 0, 0, 1});
 
 ArrayView<const uint8_t> Bitstream(
     const H264SpsPpsTracker::FixedBitstream& fixed) {
@@ -141,7 +144,10 @@ TEST_F(TestH264SpsPpsTracker, FuAFirstPacket) {
 
   EXPECT_EQ(fixed.action, H264SpsPpsTracker::kInsert);
   std::vector<uint8_t> expected;
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {1, 2, 3});
   EXPECT_THAT(Bitstream(fixed), ElementsAreArray(expected));
 }
@@ -189,11 +195,20 @@ TEST_F(TestH264SpsPpsTracker, ConsecutiveStapA) {
 
   EXPECT_THAT(fixed.action, H264SpsPpsTracker::kInsert);
   std::vector<uint8_t> expected;
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {H264::NaluType::kSps, 13});
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {H264::NaluType::kPps, 27});
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {1, 2, 3, 2, 1});
   EXPECT_THAT(Bitstream(fixed), ElementsAreArray(expected));
 }
@@ -208,7 +223,10 @@ TEST_F(TestH264SpsPpsTracker, SingleNaluInsertStartCode) {
 
   EXPECT_EQ(fixed.action, H264SpsPpsTracker::kInsert);
   std::vector<uint8_t> expected;
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {1, 2, 3});
   EXPECT_THAT(Bitstream(fixed), ElementsAreArray(expected));
 }
@@ -280,7 +298,10 @@ TEST_F(TestH264SpsPpsTracker, SpsPpsPacketThenIdrFirstPacket) {
   EXPECT_EQ(fixed.action, H264SpsPpsTracker::kInsert);
 
   std::vector<uint8_t> expected;
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {1, 2, 3});
   EXPECT_THAT(Bitstream(fixed), ElementsAreArray(expected));
 }
@@ -306,11 +327,20 @@ TEST_F(TestH264SpsPpsTracker, SpsPpsIdrInStapA) {
   EXPECT_THAT(fixed.action, H264SpsPpsTracker::kInsert);
 
   std::vector<uint8_t> expected;
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {H264::NaluType::kSps, 13});
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {H264::NaluType::kPps, 27});
-  expected.insert(expected.end(), start_code, start_code + sizeof(start_code));
+  expected.insert(expected.end(), start_code.data(),
+                  base::span<const uint8_t>(start_code)
+                      .subspan(base::SpanificationSizeofForStdArray(start_code))
+                      .data());
   expected.insert(expected.end(), {1, 2, 3, 2, 1});
   EXPECT_THAT(Bitstream(fixed), ElementsAreArray(expected));
 }

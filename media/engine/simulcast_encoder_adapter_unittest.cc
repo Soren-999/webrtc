@@ -473,7 +473,7 @@ class TestSimulcastEncoderAdapterFakeHelper {
   SdpVideoFormat video_format_;
 };
 
-static const int kTestTemporalLayerProfile[3] = {3, 2, 1};
+static const std::array<int, 3> kTestTemporalLayerProfile = {3, 2, 1};
 
 class TestSimulcastEncoderAdapterFake : public ::testing::Test,
                                         public EncodedImageCallback {
@@ -1700,7 +1700,7 @@ TEST_F(TestSimulcastEncoderAdapterFake, ReportsFpsAllocation) {
   // Simulcast stream 0 has undefined fps behavior.
   // Simulcast stream 1 has three temporal layers.
   // Simulcast stream 2 has 1 temporal layer.
-  FramerateFractions expected_fps_allocation[kMaxSpatialLayers];
+  std::array<FramerateFractions, kMaxSpatialLayers> expected_fps_allocation;
   expected_fps_allocation[1].push_back(EncoderInfo::kMaxFramerateFraction / 4);
   expected_fps_allocation[1].push_back(EncoderInfo::kMaxFramerateFraction / 2);
   expected_fps_allocation[1].push_back(EncoderInfo::kMaxFramerateFraction);
@@ -1712,8 +1712,8 @@ TEST_F(TestSimulcastEncoderAdapterFake, ReportsFpsAllocation) {
     encoder->set_fps_allocation(expected_fps_allocation[i]);
   }
   EXPECT_EQ(0, adapter_->InitEncode(&codec_, kSettings));
-  EXPECT_THAT(adapter_->GetEncoderInfo().fps_allocation,
-              ::testing::ElementsAreArray(expected_fps_allocation));
+  EXPECT_THAT(adapter_->GetEncoderInfo().fps_allocation.data(),
+              ::testing::ElementsAreArray(expected_fps_allocation.data()));
 }
 
 TEST_F(TestSimulcastEncoderAdapterFake, SetRateDistributesBandwithAllocation) {

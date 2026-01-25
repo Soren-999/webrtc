@@ -10,6 +10,7 @@
 
 #include "logging/rtc_event_log/rtc_event_log_unittest_helper.h"
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -34,6 +35,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_codec_type.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/events/logged_rtp_rtcp.h"
 #include "logging/rtc_event_log/events/rtc_event_alr_state.h"
 #include "logging/rtc_event_log/events/rtc_event_audio_network_adaptation.h"
@@ -113,7 +115,7 @@ constexpr int kMaxCsrcs = 3;
 constexpr int kMaxExtensionSizeBytes = 10;
 constexpr int kMaxNumExtensions = 6;
 
-constexpr ExtensionPair kExtensions[kMaxNumExtensions] = {
+constexpr std::array<ExtensionPair, kMaxNumExtensions> kExtensions = {{
     {.type = RTPExtensionType::kRtpExtensionTransmissionTimeOffset,
      .name = RtpExtension::kTimestampOffsetUri},
     {.type = RTPExtensionType::kRtpExtensionAbsoluteSendTime,
@@ -125,7 +127,8 @@ constexpr ExtensionPair kExtensions[kMaxNumExtensions] = {
     {.type = RTPExtensionType::kRtpExtensionVideoRotation,
      .name = RtpExtension::kVideoRotationUri},
     {.type = RTPExtensionType::kRtpExtensionDependencyDescriptor,
-     .name = RtpExtension::kDependencyDescriptorUri}};
+     .name = RtpExtension::kDependencyDescriptorUri},
+}};
 
 template <typename T>
 void ShuffleInPlace(Random* prng, ArrayView<T> array) {
@@ -235,7 +238,7 @@ std::unique_ptr<RtcEventFrameDecoded> EventGenerator::NewFrameDecodedEvent(
   constexpr int kMinHeight = 16;
   constexpr int kNumCodecTypes = 6;
 
-  constexpr VideoCodecType kCodecList[kNumCodecTypes] = {
+  constexpr std::array<VideoCodecType, kNumCodecTypes> kCodecList = {
       kVideoCodecGeneric, kVideoCodecVP8,  kVideoCodecVP9,
       kVideoCodecAV1,     kVideoCodecH264, kVideoCodecH265};
   const int64_t render_time_ms =
@@ -490,7 +493,8 @@ std::unique_ptr<RtcEventRemoteEstimate> EventGenerator::NewRemoteEstimate() {
 }
 
 Buffer EventGenerator::NewRtcpPacket() {
-  static constexpr Buffer (*kSupportedRtcp[])(EventGenerator*) = {
+  static constexpr auto kSupportedRtcp = std::to_array<Buffer (*)(
+      EventGenerator*)>({
       [](EventGenerator* thiz) { return thiz->NewSenderReport().Build(); },
       [](EventGenerator* thiz) { return thiz->NewReceiverReport().Build(); },
       [](EventGenerator* thiz) { return thiz->NewExtendedReports().Build(); },
@@ -500,7 +504,7 @@ Buffer EventGenerator::NewRtcpPacket() {
       [](EventGenerator* thiz) { return thiz->NewRemb().Build(); },
       [](EventGenerator* thiz) { return thiz->NewBye().Build(); },
       [](EventGenerator* thiz) { return thiz->NewTransportFeedback().Build(); },
-  };
+  });
   return kSupportedRtcp[prng_.Rand(std::size(kSupportedRtcp) - 1)](this);
 }
 
@@ -572,7 +576,7 @@ void EventGenerator::RandomizeRtpPacket(
 
   RTC_CHECK_LE(rtp_packet->headers_size() + payload_size, IP_PACKET_SIZE);
 
-  uint8_t* payload = rtp_packet->AllocatePayload(payload_size);
+  base::span<uint8_t> payload = rtp_packet->AllocatePayload(payload_size);
   RTC_DCHECK(payload != nullptr);
   for (size_t i = 0; i < payload_size; i++) {
     payload[i] = prng_.Rand<uint8_t>();
@@ -1123,8 +1127,8 @@ void EventVerifier::VerifyLoggedRtcpPacketIncoming(
 
   ASSERT_EQ(original_event.packet().size(), logged_event.rtcp.raw_data.size());
   EXPECT_EQ(
-      memcmp(original_event.packet().data(), logged_event.rtcp.raw_data.data(),
-             original_event.packet().size()),
+      memcmp(original_event.packet().data().data(),
+             logged_event.rtcp.raw_data.data(), original_event.packet().size()),
       0);
 }
 
@@ -1137,8 +1141,8 @@ void EventVerifier::VerifyLoggedRtcpPacketOutgoing(
 
   ASSERT_EQ(original_event.packet().size(), logged_event.rtcp.raw_data.size());
   EXPECT_EQ(
-      memcmp(original_event.packet().data(), logged_event.rtcp.raw_data.data(),
-             original_event.packet().size()),
+      memcmp(original_event.packet().data().data(),
+             logged_event.rtcp.raw_data.data(), original_event.packet().size()),
       0);
 }
 

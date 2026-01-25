@@ -35,6 +35,7 @@
 #include "api/field_trials_view.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
+#include "base/containers/span.h"
 #include "common_audio/audio_converter.h"
 #include "common_audio/include/audio_util.h"
 #include "modules/audio_processing/aec3/echo_canceller3.h"
@@ -243,12 +244,12 @@ std::pair<int, FormatErrorOutputOption> ChooseErrorOutputOption(
 
 // Checks if the audio format is supported. If not, the output is populated in a
 // best-effort manner and an APM error code is returned.
-int HandleUnsupportedAudioFormats(const int16_t* const src,
+int HandleUnsupportedAudioFormats(const base::span<const int16_t> src,
                                   const StreamConfig& input_config,
                                   const StreamConfig& output_config,
-                                  int16_t* const dest) {
-  RTC_DCHECK(src);
-  RTC_DCHECK(dest);
+                                  const base::span<int16_t> dest) {
+  RTC_DCHECK(!src.empty());
+  RTC_DCHECK(!dest.empty());
 
   auto [error_code, output_option] =
       ChooseErrorOutputOption(input_config, output_config);
@@ -258,7 +259,7 @@ int HandleUnsupportedAudioFormats(const int16_t* const src,
   const size_t num_output_channels = output_config.num_channels();
   switch (output_option) {
     case FormatErrorOutputOption::kOutputSilence:
-      memset(dest, 0, output_config.num_samples() * sizeof(int16_t));
+      memset(dest.data(), 0, output_config.num_samples() * sizeof(int16_t));
       break;
     case FormatErrorOutputOption::kOutputBroadcastCopyOfFirstInputChannel:
       for (size_t i = 0; i < output_config.num_frames(); ++i) {
@@ -269,7 +270,8 @@ int HandleUnsupportedAudioFormats(const int16_t* const src,
       }
       break;
     case FormatErrorOutputOption::kOutputExactCopyOfInput:
-      memcpy(dest, src, output_config.num_samples() * sizeof(int16_t));
+      memcpy(dest.data(), src.data(),
+             output_config.num_samples() * sizeof(int16_t));
       break;
     case FormatErrorOutputOption::kDoNothing:
       break;
@@ -279,12 +281,12 @@ int HandleUnsupportedAudioFormats(const int16_t* const src,
 
 // Checks if the audio format is supported. If not, the output is populated in a
 // best-effort manner and an APM error code is returned.
-int HandleUnsupportedAudioFormats(const float* const* src,
+int HandleUnsupportedAudioFormats(base::span<const float* const> src,
                                   const StreamConfig& input_config,
                                   const StreamConfig& output_config,
-                                  float* const* dest) {
-  RTC_DCHECK(src);
-  RTC_DCHECK(dest);
+                                  base::span<float* const> dest) {
+  RTC_DCHECK(!src.empty());
+  RTC_DCHECK(!dest.empty());
   for (size_t i = 0; i < input_config.num_channels(); ++i) {
     RTC_DCHECK(src[i]);
   }
@@ -906,10 +908,10 @@ void AudioProcessingImpl::MaybeInitializeCapture(
   }
 }
 
-int AudioProcessingImpl::ProcessStream(const float* const* src,
+int AudioProcessingImpl::ProcessStream(base::span<const float* const> src,
                                        const StreamConfig& input_config,
                                        const StreamConfig& output_config,
-                                       float* const* dest) {
+                                       base::span<float* const> dest) {
   TRACE_EVENT0("webrtc", "AudioProcessing::ProcessStream_StreamConfig");
   DenormalDisabler denormal_disabler;
   RETURN_ON_ERR(
@@ -1180,10 +1182,10 @@ void AudioProcessingImpl::EmptyQueuedRenderAudioLocked() {
   }
 }
 
-int AudioProcessingImpl::ProcessStream(const int16_t* const src,
+int AudioProcessingImpl::ProcessStream(const base::span<const int16_t> src,
                                        const StreamConfig& input_config,
                                        const StreamConfig& output_config,
-                                       int16_t* const dest) {
+                                       const base::span<int16_t> dest) {
   TRACE_EVENT0("webrtc", "AudioProcessing::ProcessStream_AudioFrame");
 
   RETURN_ON_ERR(
@@ -1194,7 +1196,7 @@ int AudioProcessingImpl::ProcessStream(const int16_t* const src,
   DenormalDisabler denormal_disabler;
 
   if (aec_dump_) {
-    RecordUnprocessedCaptureStream(src, input_config);
+    RecordUnprocessedCaptureStream(src.data(), input_config);
   }
 
   capture_.capture_audio->CopyFrom(src, input_config);
@@ -1212,7 +1214,7 @@ int AudioProcessingImpl::ProcessStream(const int16_t* const src,
   }
 
   if (aec_dump_) {
-    RecordProcessedCaptureStream(dest, output_config);
+    RecordProcessedCaptureStream(dest.data(), output_config);
   }
   return kNoError;
 }
@@ -1481,7 +1483,7 @@ int AudioProcessingImpl::ProcessCaptureStreamLocked() {
     for (size_t ch = 0; ch < capture_buffer->num_channels(); ++ch) {
       ArrayView<float> channel_view(capture_buffer->channels()[ch],
                                     capture_buffer->num_frames());
-      std::fill(channel_view.begin(), channel_view.end(), 0.f);
+      std::fill(channel_view.begin().data(), channel_view.end(), 0.f);
     }
   }
   capture_.capture_output_used_last_frame = capture_.capture_output_used;
@@ -1496,12 +1498,12 @@ int AudioProcessingImpl::ProcessCaptureStreamLocked() {
 }
 
 int AudioProcessingImpl::AnalyzeReverseStream(
-    const float* const* data,
+    base::span<const float* const> data,
     const StreamConfig& reverse_config) {
   TRACE_EVENT0("webrtc", "AudioProcessing::AnalyzeReverseStream_StreamConfig");
   MutexLock lock(&mutex_render_);
   DenormalDisabler denormal_disabler;
-  RTC_DCHECK(data);
+  RTC_DCHECK(!data.empty());
   for (size_t i = 0; i < reverse_config.num_channels(); ++i) {
     RTC_DCHECK(data[i]);
   }
@@ -1512,10 +1514,11 @@ int AudioProcessingImpl::AnalyzeReverseStream(
   return AnalyzeReverseStreamLocked(data, reverse_config, reverse_config);
 }
 
-int AudioProcessingImpl::ProcessReverseStream(const float* const* src,
-                                              const StreamConfig& input_config,
-                                              const StreamConfig& output_config,
-                                              float* const* dest) {
+int AudioProcessingImpl::ProcessReverseStream(
+    base::span<const float* const> src,
+    const StreamConfig& input_config,
+    const StreamConfig& output_config,
+    base::span<float* const> dest) {
   TRACE_EVENT0("webrtc", "AudioProcessing::ProcessReverseStream_StreamConfig");
   MutexLock lock(&mutex_render_);
   DenormalDisabler denormal_disabler;
@@ -1535,15 +1538,15 @@ int AudioProcessingImpl::ProcessReverseStream(const float* const* src,
     render_.render_converter->Convert(src, input_config.num_samples(), dest,
                                       output_config.num_samples());
   } else {
-    CopyAudioIfNeeded(src, input_config.num_frames(),
-                      input_config.num_channels(), dest);
+    CopyAudioIfNeeded(src.data(), input_config.num_frames(),
+                      input_config.num_channels(), dest.data());
   }
 
   return kNoError;
 }
 
 int AudioProcessingImpl::AnalyzeReverseStreamLocked(
-    const float* const* src,
+    base::span<const float* const> src,
     const StreamConfig& /* input_config */,
     const StreamConfig& /* output_config */) {
   if (aec_dump_) {
@@ -1558,10 +1561,11 @@ int AudioProcessingImpl::AnalyzeReverseStreamLocked(
   return ProcessRenderStreamLocked();
 }
 
-int AudioProcessingImpl::ProcessReverseStream(const int16_t* const src,
-                                              const StreamConfig& input_config,
-                                              const StreamConfig& output_config,
-                                              int16_t* const dest) {
+int AudioProcessingImpl::ProcessReverseStream(
+    const base::span<const int16_t> src,
+    const StreamConfig& input_config,
+    const StreamConfig& output_config,
+    const base::span<int16_t> dest) {
   TRACE_EVENT0("webrtc", "AudioProcessing::ProcessReverseStream_AudioFrame");
 
   MutexLock lock(&mutex_render_);
@@ -1572,7 +1576,7 @@ int AudioProcessingImpl::ProcessReverseStream(const int16_t* const src,
   MaybeInitializeRender(input_config, output_config);
 
   if (aec_dump_) {
-    aec_dump_->WriteRenderStreamMessage(src, input_config.num_frames(),
+    aec_dump_->WriteRenderStreamMessage(src.data(), input_config.num_frames(),
                                         input_config.num_channels());
   }
 
@@ -1656,8 +1660,7 @@ bool AudioProcessingImpl::GetLinearAecOutput(
       ArrayView<const float> channel_view =
           ArrayView<const float>(linear_aec_buffer->channels_const()[ch],
                                  linear_aec_buffer->num_frames());
-      FloatS16ToFloat(channel_view.data(), channel_view.size(),
-                      linear_output[ch].data());
+      FloatS16ToFloat(channel_view, channel_view.size(), linear_output[ch]);
     }
     return true;
   }
@@ -2122,7 +2125,7 @@ void AudioProcessingImpl::WriteAecDumpConfigMessage(bool forced) {
 }
 
 void AudioProcessingImpl::RecordUnprocessedCaptureStream(
-    const float* const* src) {
+    base::span<const float* const> src) {
   RTC_DCHECK(aec_dump_);
   WriteAecDumpConfigMessage(false);
 
@@ -2147,7 +2150,7 @@ void AudioProcessingImpl::RecordUnprocessedCaptureStream(
 }
 
 void AudioProcessingImpl::RecordProcessedCaptureStream(
-    const float* const* processed_capture_stream) {
+    base::span<const float* const> processed_capture_stream) {
   RTC_DCHECK(aec_dump_);
 
   const size_t channel_size = formats_.api_format.output_stream().num_frames();

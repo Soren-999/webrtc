@@ -115,7 +115,8 @@ TEST_F(Y4mFrameGeneratorTest, SingleRepeatMode) {
   for (absl::string_view frame_y : expected_frame_ys) {
     EXPECT_EQ(frame_y.size(), 6u);
     FrameGeneratorInterface::VideoFrameData frame = generator.NextFrame();
-    EXPECT_EQ(memcmp(frame_y.data(), frame.buffer->GetI420()->DataY(), 6), 0);
+    EXPECT_EQ(
+        memcmp(frame_y.data(), frame.buffer->GetI420()->DataY().data(), 6), 0);
   }
   FrameGeneratorInterface::VideoFrameData frame = generator.NextFrame();
   EXPECT_EQ(frame.buffer, nullptr);
@@ -130,7 +131,8 @@ TEST_F(Y4mFrameGeneratorTest, LoopRepeatMode) {
   for (absl::string_view frame_y : expected_frame_ys) {
     EXPECT_EQ(frame_y.size(), 6u);
     FrameGeneratorInterface::VideoFrameData frame = generator.NextFrame();
-    EXPECT_EQ(memcmp(frame_y.data(), frame.buffer->GetI420()->DataY(), 6), 0);
+    EXPECT_EQ(
+        memcmp(frame_y.data(), frame.buffer->GetI420()->DataY().data(), 6), 0);
   }
 }
 
@@ -143,7 +145,8 @@ TEST_F(Y4mFrameGeneratorTest, PingPongRepeatMode) {
   for (absl::string_view frame_y : expected_frame_ys) {
     EXPECT_EQ(frame_y.size(), 6u);
     FrameGeneratorInterface::VideoFrameData frame = generator.NextFrame();
-    EXPECT_EQ(memcmp(frame_y.data(), frame.buffer->GetI420()->DataY(), 6), 0);
+    EXPECT_EQ(
+        memcmp(frame_y.data(), frame.buffer->GetI420()->DataY().data(), 6), 0);
   }
 }
 

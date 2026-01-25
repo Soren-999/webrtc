@@ -10,6 +10,7 @@
 
 #include "modules/audio_coding/codecs/legacy_encoded_audio_frame.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -110,7 +111,7 @@ TEST_P(SplitBySamplesTest, PayloadSizes) {
     size_t payload_size_ms;
     size_t num_frames;
     // For simplicity. We only expect up to two packets per split.
-    size_t frame_sizes[2];
+    std::array<size_t, 2> frame_sizes;
   };
   // The payloads are expected to be split as follows:
   // 10 ms -> 10 ms

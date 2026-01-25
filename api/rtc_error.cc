@@ -10,6 +10,7 @@
 
 #include "api/rtc_error.h"
 
+#include <array>
 #include <iterator>
 #include <string>
 
@@ -18,7 +19,7 @@
 
 namespace {
 
-absl::string_view kRTCErrorTypeNames[] = {
+auto kRTCErrorTypeNames = std::to_array<absl::string_view>({
     "NONE",
     "UNSUPPORTED_OPERATION",
     "UNSUPPORTED_PARAMETER",
@@ -31,14 +32,14 @@ absl::string_view kRTCErrorTypeNames[] = {
     "RESOURCE_EXHAUSTED",
     "INTERNAL_ERROR",
     "OPERATION_ERROR_WITH_DATA",
-};
+});
 static_assert(
     static_cast<int>(webrtc::RTCErrorType::OPERATION_ERROR_WITH_DATA) ==
         (std::size(kRTCErrorTypeNames) - 1),
     "kRTCErrorTypeNames must have as many strings as RTCErrorType "
     "has values.");
 
-absl::string_view kRTCErrorDetailTypeNames[] = {
+auto kRTCErrorDetailTypeNames = std::to_array<absl::string_view>({
     "NONE",
     "DATA_CHANNEL_FAILURE",
     "DTLS_FAILURE",
@@ -47,7 +48,7 @@ absl::string_view kRTCErrorDetailTypeNames[] = {
     "SDP_SYNTAX_ERROR",
     "HARDWARE_ENCODER_NOT_AVAILABLE",
     "HARDWARE_ENCODER_ERROR",
-};
+});
 static_assert(
     static_cast<int>(webrtc::RTCErrorDetailType::HARDWARE_ENCODER_ERROR) ==
         (std::size(kRTCErrorDetailTypeNames) - 1),

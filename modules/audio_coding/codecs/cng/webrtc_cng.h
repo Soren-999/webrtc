@@ -13,6 +13,7 @@
 
 #include <stdint.h>
 
+#include <array>
 #include <cstddef>
 
 #include "api/array_view.h"
@@ -49,8 +50,8 @@ class ComfortNoiseDecoder {
   uint32_t dec_seed_;
   int32_t dec_target_energy_;
   int32_t dec_used_energy_;
-  int16_t dec_target_reflCoefs_[WEBRTC_CNG_MAX_LPC_ORDER + 1];
-  int16_t dec_used_reflCoefs_[WEBRTC_CNG_MAX_LPC_ORDER + 1];
+  std::array<int16_t, WEBRTC_CNG_MAX_LPC_ORDER + 1> dec_target_reflCoefs_;
+  std::array<int16_t, WEBRTC_CNG_MAX_LPC_ORDER + 1> dec_used_reflCoefs_;
   int16_t dec_filtstate_[WEBRTC_CNG_MAX_LPC_ORDER + 1];
   int16_t dec_filtstateLow_[WEBRTC_CNG_MAX_LPC_ORDER + 1];
   uint16_t dec_order_;
@@ -89,7 +90,7 @@ class ComfortNoiseEncoder {
   int16_t enc_interval_;
   int16_t enc_msSinceSid_;
   int32_t enc_Energy_;
-  int16_t enc_reflCoefs_[WEBRTC_CNG_MAX_LPC_ORDER + 1];
+  std::array<int16_t, WEBRTC_CNG_MAX_LPC_ORDER + 1> enc_reflCoefs_;
   int32_t enc_corrVector_[WEBRTC_CNG_MAX_LPC_ORDER + 1];
   uint32_t enc_seed_;
 };

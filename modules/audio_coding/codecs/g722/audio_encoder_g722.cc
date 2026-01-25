@@ -117,7 +117,7 @@ AudioEncoder::EncodedInfo AudioEncoderG722Impl::EncodeImpl(
   for (size_t i = 0; i < num_channels_; ++i) {
     const size_t bytes_encoded = WebRtcG722_Encode(
         encoders_[i].encoder, encoders_[i].speech_buffer.get(),
-        samples_per_channel, encoders_[i].encoded_buffer.data());
+        samples_per_channel, encoders_[i].encoded_buffer.data().data());
     RTC_CHECK_EQ(bytes_encoded, samples_per_channel / 2);
   }
 

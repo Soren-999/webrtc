@@ -15,12 +15,14 @@
 #include <sys/soundcard.h>
 #include <unistd.h>
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "modules/audio_device/linux/alsasymboltable_linux.h"
@@ -56,10 +58,10 @@ class AudioDeviceLinuxALSA : public AudioDeviceGeneric {
   int16_t PlayoutDevices() override;
   int16_t RecordingDevices() override;
   int32_t PlayoutDeviceName(uint16_t index,
-                            char name[kAdmMaxDeviceNameSize],
+                            base::span<char, kAdmMaxDeviceNameSize> name,
                             char guid[kAdmMaxGuidSize]) override;
   int32_t RecordingDeviceName(uint16_t index,
-                              char name[kAdmMaxDeviceNameSize],
+                              base::span<char, kAdmMaxDeviceNameSize> name,
                               char guid[kAdmMaxGuidSize]) override;
 
   // Device selection
@@ -142,7 +144,7 @@ class AudioDeviceLinuxALSA : public AudioDeviceGeneric {
   int32_t GetDevicesInfo(int32_t function,
                          bool playback,
                          int32_t enumDeviceNo = 0,
-                         char* enumDeviceName = NULL,
+                         base::span<char> enumDeviceName = NULL,
                          int32_t ednLen = 0) const;
   int32_t ErrorRecovery(int32_t error, snd_pcm_t* deviceHandle);
 
@@ -191,8 +193,8 @@ class AudioDeviceLinuxALSA : public AudioDeviceGeneric {
   uint8_t _recChannels;
   uint8_t _playChannels;
 
-  int8_t* _recordingBuffer;  // in byte
-  int8_t* _playoutBuffer;    // in byte
+  base::span<int8_t> _recordingBuffer;  // in byte
+  base::span<int8_t> _playoutBuffer;    // in byte
   uint32_t _recordingFramesLeft;
   uint32_t _playoutFramesLeft;
 
@@ -205,7 +207,7 @@ class AudioDeviceLinuxALSA : public AudioDeviceGeneric {
   snd_pcm_sframes_t _recordingDelay;
   snd_pcm_sframes_t _playoutDelay;
 
-  char _oldKeyState[32];
+  std::array<char, 32> _oldKeyState;
 #if defined(WEBRTC_USE_X11)
   Display* _XDisplay;
 #endif

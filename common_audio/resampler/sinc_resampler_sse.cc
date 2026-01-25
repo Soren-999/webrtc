@@ -16,13 +16,14 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "common_audio/resampler/sinc_resampler.h"
 
 namespace webrtc {
 
-float SincResampler::Convolve_SSE(const float* input_ptr,
-                                  const float* k1,
-                                  const float* k2,
+float SincResampler::Convolve_SSE(base::span<const float> input_ptr,
+                                  base::span<const float> k1,
+                                  base::span<const float> k2,
                                   double kernel_interpolation_factor) {
   __m128 m_input;
   __m128 m_sums1 = _mm_setzero_ps();
@@ -32,15 +33,19 @@ float SincResampler::Convolve_SSE(const float* input_ptr,
   // these loops hurt performance in local testing.
   if (reinterpret_cast<uintptr_t>(input_ptr) & 0x0F) {
     for (size_t i = 0; i < kKernelSize; i += 4) {
-      m_input = _mm_loadu_ps(input_ptr + i);
-      m_sums1 = _mm_add_ps(m_sums1, _mm_mul_ps(m_input, _mm_load_ps(k1 + i)));
-      m_sums2 = _mm_add_ps(m_sums2, _mm_mul_ps(m_input, _mm_load_ps(k2 + i)));
+      m_input = _mm_loadu_ps(input_ptr.subspan(i).data());
+      m_sums1 = _mm_add_ps(
+          m_sums1, _mm_mul_ps(m_input, _mm_load_ps(k1.subspan(i).data())));
+      m_sums2 = _mm_add_ps(
+          m_sums2, _mm_mul_ps(m_input, _mm_load_ps(k2.subspan(i).data())));
     }
   } else {
     for (size_t i = 0; i < kKernelSize; i += 4) {
-      m_input = _mm_load_ps(input_ptr + i);
-      m_sums1 = _mm_add_ps(m_sums1, _mm_mul_ps(m_input, _mm_load_ps(k1 + i)));
-      m_sums2 = _mm_add_ps(m_sums2, _mm_mul_ps(m_input, _mm_load_ps(k2 + i)));
+      m_input = _mm_load_ps(input_ptr.subspan(i).data());
+      m_sums1 = _mm_add_ps(
+          m_sums1, _mm_mul_ps(m_input, _mm_load_ps(k1.subspan(i).data())));
+      m_sums2 = _mm_add_ps(
+          m_sums2, _mm_mul_ps(m_input, _mm_load_ps(k2.subspan(i).data())));
     }
   }
 

@@ -16,6 +16,7 @@
 #include <cstdint>
 
 #include "api/audio/audio_device_defines.h"
+#include "base/containers/span.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -23,8 +24,9 @@ namespace webrtc {
 
 class AudioMixerManagerLinuxALSA {
  public:
-  int32_t OpenSpeaker(char* deviceName) RTC_LOCKS_EXCLUDED(mutex_);
-  int32_t OpenMicrophone(char* deviceName) RTC_LOCKS_EXCLUDED(mutex_);
+  int32_t OpenSpeaker(base::span<char> deviceName) RTC_LOCKS_EXCLUDED(mutex_);
+  int32_t OpenMicrophone(base::span<char> deviceName)
+      RTC_LOCKS_EXCLUDED(mutex_);
   int32_t SetSpeakerVolume(uint32_t volume) RTC_LOCKS_EXCLUDED(mutex_);
   int32_t SpeakerVolume(uint32_t& volume) const;
   int32_t MaxSpeakerVolume(uint32_t& maxVolume) const;
@@ -56,7 +58,8 @@ class AudioMixerManagerLinuxALSA {
   int32_t CloseMicrophoneLocked() RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_);
   int32_t LoadMicMixerElement() const;
   int32_t LoadSpeakerMixerElement() const;
-  void GetControlName(char* controlName, char* deviceName) const;
+  void GetControlName(base::span<char> controlName,
+                      base::span<char> deviceName) const;
 
  private:
   Mutex mutex_;

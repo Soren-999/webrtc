@@ -37,8 +37,8 @@ std::optional<UnrecognizedChunkTypeCause> UnrecognizedChunkTypeCause::Parse(
   if (!reader.has_value()) {
     return std::nullopt;
   }
-  std::vector<uint8_t> unrecognized_chunk(reader->variable_data().begin(),
-                                          reader->variable_data().end());
+  std::vector<uint8_t> unrecognized_chunk(
+      reader->variable_data().begin().data(), reader->variable_data().end());
   return UnrecognizedChunkTypeCause(std::move(unrecognized_chunk));
 }
 

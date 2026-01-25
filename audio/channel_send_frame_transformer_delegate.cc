@@ -257,7 +257,7 @@ void ChannelSendFrameTransformerDelegate::SendFrame(
 std::unique_ptr<TransformableAudioFrameInterface> CloneSenderAudioFrame(
     TransformableAudioFrameInterface* original) {
   std::vector<uint32_t> csrcs;
-  csrcs.assign(original->GetContributingSources().begin(),
+  csrcs.assign(original->GetContributingSources().begin().data(),
                original->GetContributingSources().end());
   return std::make_unique<TransformableOutgoingAudioFrame>(
       InterfaceFrameTypeToInternalFrameType(original->Type()),

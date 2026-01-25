@@ -85,7 +85,7 @@ TEST(AlignmentMixer, GeneralAdaptiveMode) {
                 float scaling =
                     ch == strongest_ch ? kStrongestSignalScaling : 1.f;
                 auto x_ch = x.View(/*band=*/0, ch);
-                std::fill(x_ch.begin(), x_ch.end(),
+                std::fill(x_ch.begin().data(), x_ch.end(),
                           channel_value(frame, ch) * scaling);
               }
 
@@ -136,7 +136,7 @@ TEST(AlignmentMixer, DownmixMode) {
     for (int frame = 0; frame < 10; ++frame) {
       for (int ch = 0; ch < num_channels; ++ch) {
         auto x_ch = x.View(/*band=*/0, ch);
-        std::fill(x_ch.begin(), x_ch.end(), channel_value(frame, ch));
+        std::fill(x_ch.begin().data(), x_ch.end(), channel_value(frame, ch));
       }
 
       std::array<float, kBlockSize> y;
@@ -167,7 +167,7 @@ TEST(AlignmentMixer, FixedMode) {
     for (int frame = 0; frame < 10; ++frame) {
       for (int ch = 0; ch < num_channels; ++ch) {
         auto x_ch = x.View(/*band=*/0, ch);
-        std::fill(x_ch.begin(), x_ch.end(), channel_value(frame, ch));
+        std::fill(x_ch.begin().data(), x_ch.end(), channel_value(frame, ch));
       }
 
       std::array<float, kBlockSize> y;

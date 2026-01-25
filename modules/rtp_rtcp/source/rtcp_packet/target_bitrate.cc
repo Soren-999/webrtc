@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
@@ -73,10 +74,12 @@ TargetBitrate::TargetBitrate(const TargetBitrate&) = default;
 TargetBitrate& TargetBitrate::operator=(const TargetBitrate&) = default;
 TargetBitrate::~TargetBitrate() = default;
 
-void TargetBitrate::Parse(const uint8_t* block, uint16_t block_length) {
+void TargetBitrate::Parse(base::span<const uint8_t> block,
+                          uint16_t block_length) {
   // Validate block header (should already have been parsed and checked).
   RTC_DCHECK_EQ(block[0], kBlockType);
-  RTC_DCHECK_EQ(block_length, ByteReader<uint16_t>::ReadBigEndian(&block[2]));
+  RTC_DCHECK_EQ(block_length,
+                ByteReader<uint16_t>::ReadBigEndian((&block).data()[2]));
 
   // Header specifies block length - 1, but since we ignore the header, which
   // occupies exactly on block, we can just treat this as payload length.
@@ -113,12 +116,12 @@ size_t TargetBitrate::BlockLength() const {
          bitrates_.size() * kBitrateItemSizeBytes;
 }
 
-void TargetBitrate::Create(uint8_t* buffer) const {
+void TargetBitrate::Create(base::span<uint8_t> buffer) const {
   buffer[0] = kBlockType;
   buffer[1] = 0;  // Reserved.
   uint16_t block_length_words =
       dchecked_cast<uint16_t>((BlockLength() / 4) - 1);
-  ByteWriter<uint16_t>::WriteBigEndian(&buffer[2], block_length_words);
+  ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[2], block_length_words);
 
   size_t index = kTargetBitrateHeaderSizeBytes;
   for (const BitrateItem& item : bitrates_) {

@@ -14,6 +14,8 @@
 // This is a private header for media_opt_util.cc.
 // It should not be included by other files.
 
+#include <array>
+
 namespace webrtc {
 
 // Table for Protection factor (code rate) of delta frames, for the XOR FEC.
@@ -23,7 +25,7 @@ namespace webrtc {
 // TODO(brandtr): Consider replacing this big static table with a closed-form
 // expression instead.
 static const int kFecRateTableSize = 6450;
-static const unsigned char kFecRateTable[kFecRateTableSize] = {
+static const std::array<unsigned char, kFecRateTableSize> kFecRateTable = {
     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
     0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
     0,   0,   0,   11,  11,  11,  11,  11,  11,  11,  11,  11,  11,  11,  11,

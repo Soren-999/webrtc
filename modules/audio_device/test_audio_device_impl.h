@@ -19,6 +19,7 @@
 #include "api/audio/audio_device_defines.h"
 #include "api/environment/environment.h"
 #include "api/task_queue/task_queue_base.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "modules/audio_device/include/test_audio_device.h"
@@ -59,12 +60,12 @@ class TestAudioDevice : public AudioDeviceGeneric {
   int16_t PlayoutDevices() override { return 0; }
   int16_t RecordingDevices() override { return 0; }
   int32_t PlayoutDeviceName(uint16_t /* index */,
-                            char /* name */[kAdmMaxDeviceNameSize],
+                            base::span<char, kAdmMaxDeviceNameSize>,
                             char /* guid */[kAdmMaxGuidSize]) override {
     return 0;
   }
   int32_t RecordingDeviceName(uint16_t /* index */,
-                              char /* name */[kAdmMaxDeviceNameSize],
+                              base::span<char, kAdmMaxDeviceNameSize>,
                               char /* guid */[kAdmMaxGuidSize]) override {
     return 0;
   }

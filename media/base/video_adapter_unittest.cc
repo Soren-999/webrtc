@@ -10,6 +10,7 @@
 
 #include "media/base/video_adapter.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -1100,8 +1101,10 @@ TEST_P(VideoAdapterTest, AdaptResolutionInStepsFirst3_4) {
 
   // Scale factors: 3/4, 2/3, 3/4, 2/3, ...
   // Scale        : 3/4, 1/2, 3/8, 1/4, 3/16, 1/8.
-  const int kExpectedWidths[] = {960, 640, 480, 320, 240, 160};
-  const int kExpectedHeights[] = {540, 360, 270, 180, 135, 90};
+  const auto kExpectedWidths =
+      std::to_array<int>({960, 640, 480, 320, 240, 160});
+  const auto kExpectedHeights =
+      std::to_array<int>({540, 360, 270, 180, 135, 90});
 
   int request_width = kWidth;
   int request_height = kHeight;
@@ -1129,8 +1132,10 @@ TEST_P(VideoAdapterTest, AdaptResolutionInStepsFirst2_3) {
 
   // Scale factors: 2/3, 3/4, 2/3, 3/4, ...
   // Scale:         2/3, 1/2, 1/3, 1/4, 1/6, 1/8, 1/12.
-  const int kExpectedWidths[] = {1280, 960, 640, 480, 320, 240, 160};
-  const int kExpectedHeights[] = {720, 540, 360, 270, 180, 135, 90};
+  const auto kExpectedWidths =
+      std::to_array<int>({1280, 960, 640, 480, 320, 240, 160});
+  const auto kExpectedHeights =
+      std::to_array<int>({720, 540, 360, 270, 180, 135, 90});
 
   int request_width = kWidth1080p;
   int request_height = kHeight1080p;
@@ -1158,8 +1163,30 @@ TEST_P(VideoAdapterTest, AdaptResolutionInStepsFirst2x2_3) {
 
   // Scale factors: 2/3, 2/3, 3/4, 2/3, 3/4, ...
   // Scale        : 2/3, 4/9, 1/3, 2/9, 1/6, 1/9, 1/12, 1/18, 1/24, 1/36.
-  const int kExpectedWidths[] = {960, 640, 480, 320, 240, 160, 120, 80, 60, 40};
-  const int kExpectedHeights[] = {720, 480, 360, 240, 180, 120, 90, 60, 45, 30};
+  const auto kExpectedWidths = std::to_array<int>({
+      960,
+      640,
+      480,
+      320,
+      240,
+      160,
+      120,
+      80,
+      60,
+      40,
+  });
+  const auto kExpectedHeights = std::to_array<int>({
+      720,
+      480,
+      360,
+      240,
+      180,
+      120,
+      90,
+      60,
+      45,
+      30,
+  });
 
   int request_width = kWidth1080p4to3;
   int request_height = kHeight1080p4to3;

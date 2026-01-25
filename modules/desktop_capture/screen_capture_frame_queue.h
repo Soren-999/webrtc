@@ -11,6 +11,7 @@
 #ifndef MODULES_DESKTOP_CAPTURE_SCREEN_CAPTURE_FRAME_QUEUE_H_
 #define MODULES_DESKTOP_CAPTURE_SCREEN_CAPTURE_FRAME_QUEUE_H_
 
+#include <array>
 #include <memory>
 
 namespace webrtc {
@@ -67,7 +68,7 @@ class ScreenCaptureFrameQueue {
   int current_ = 0;
 
   static const int kQueueLength = 2;
-  std::unique_ptr<FrameType> frames_[kQueueLength];
+  std::array<std::unique_ptr<FrameType>, kQueueLength> frames_;
 };
 
 }  // namespace webrtc

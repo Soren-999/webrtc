@@ -39,6 +39,7 @@
 #include "api/video/video_layers_allocation.h"
 #include "api/video/video_rotation.h"
 #include "api/video/video_timing.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/absolute_capture_time_sender.h"
 #include "modules/rtp_rtcp/source/corruption_detection_extension.h"
@@ -76,14 +77,14 @@ constexpr TimeDelta kMaxUnretransmittableFrameInterval =
 
 void BuildRedPayload(const RtpPacketToSend& media_packet,
                      RtpPacketToSend* red_packet) {
-  uint8_t* red_payload = red_packet->AllocatePayload(
+  base::span<uint8_t> red_payload = red_packet->AllocatePayload(
       kRedForFecHeaderLength + media_packet.payload_size());
-  RTC_DCHECK(red_payload);
+  RTC_DCHECK(!red_payload.empty());
   red_payload[0] = media_packet.PayloadType();
 
   auto media_payload = media_packet.payload();
-  memcpy(&red_payload[kRedForFecHeaderLength], media_payload.data(),
-         media_payload.size());
+  memcpy(red_payload.subspan(kRedForFecHeaderLength).data(),
+         media_payload.data(), media_payload.size());
 }
 
 bool MinimizeDescriptor(RTPVideoHeader* video_header) {

@@ -114,7 +114,7 @@ TEST_F(ReassemblyQueueTest, LargeUnorderedChunkAllPermutations) {
 
       reasm.Add(TSN(tsns[i]),
                 Data(kStreamID, kSSN, kMID, kFSN, kPPID,
-                     std::vector<uint8_t>(span.begin(), span.end()),
+                     std::vector<uint8_t>(span.begin().data(), span.end()),
                      is_beginning, is_end, IsUnordered(false)));
       if (i < 3) {
         EXPECT_FALSE(reasm.HasMessages());
@@ -149,7 +149,7 @@ TEST_F(ReassemblyQueueTest, ManySmallOrderedMessages) {
       SSN ssn(static_cast<uint16_t>(tsns[i] - 10));
       reasm.Add(TSN(tsns[i]),
                 Data(kStreamID, ssn, kMID, kFSN, kPPID,
-                     std::vector<uint8_t>(span.begin(), span.end()),
+                     std::vector<uint8_t>(span.begin().data(), span.end()),
                      is_beginning, is_end, IsUnordered(false)));
     }
     EXPECT_THAT(
@@ -344,10 +344,30 @@ TEST_F(ReassemblyQueueTest, TwoInterleavedChunks) {
 
 TEST_F(ReassemblyQueueTest, UnorderedInterleavedMessagesAllPermutations) {
   std::vector<int> indexes = {0, 1, 2, 3, 4, 5};
-  TSN tsns[] = {TSN(10), TSN(11), TSN(12), TSN(13), TSN(14), TSN(15)};
-  StreamID stream_ids[] = {StreamID(1), StreamID(2), StreamID(1),
-                           StreamID(1), StreamID(2), StreamID(2)};
-  FSN fsns[] = {FSN(0), FSN(0), FSN(1), FSN(2), FSN(1), FSN(2)};
+  auto tsns = std::to_array<TSN>({
+      TSN(10),
+      TSN(11),
+      TSN(12),
+      TSN(13),
+      TSN(14),
+      TSN(15),
+  });
+  auto stream_ids = std::to_array<StreamID>({
+      StreamID(1),
+      StreamID(2),
+      StreamID(1),
+      StreamID(1),
+      StreamID(2),
+      StreamID(2),
+  });
+  auto fsns = std::to_array<FSN>({
+      FSN(0),
+      FSN(0),
+      FSN(1),
+      FSN(2),
+      FSN(1),
+      FSN(2),
+  });
   webrtc::ArrayView<const uint8_t> payload(kSixBytePayload);
   do {
     ReassemblyQueue reasm("log: ", kBufferSize,
@@ -356,9 +376,10 @@ TEST_F(ReassemblyQueueTest, UnorderedInterleavedMessagesAllPermutations) {
       auto span = payload.subview(*fsns[i] * 2, 2);
       Data::IsBeginning is_beginning(fsns[i] == FSN(0));
       Data::IsEnd is_end(fsns[i] == FSN(2));
-      reasm.Add(tsns[i], Data(stream_ids[i], SSN(0), MID(0), fsns[i], kPPID,
-                              std::vector<uint8_t>(span.begin(), span.end()),
-                              is_beginning, is_end, IsUnordered(true)));
+      reasm.Add(tsns[i],
+                Data(stream_ids[i], SSN(0), MID(0), fsns[i], kPPID,
+                     std::vector<uint8_t>(span.begin().data(), span.end()),
+                     is_beginning, is_end, IsUnordered(true)));
     }
     EXPECT_TRUE(reasm.HasMessages());
     EXPECT_THAT(FlushMessages(reasm),

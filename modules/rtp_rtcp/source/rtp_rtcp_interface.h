@@ -28,6 +28,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_bitrate_allocation.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/receive_statistics.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
@@ -421,7 +422,8 @@ class RtpRtcpInterface : public RtcpFeedbackSenderInterface {
   // TODO(philipel): Deprecate this and start using SendNack instead, mostly
   // because we want a function that actually send NACK for the specified
   // packets.
-  virtual int32_t SendNACK(const uint16_t* nack_list, uint16_t size) = 0;
+  virtual int32_t SendNACK(base::span<const uint16_t> nack_list,
+                           uint16_t size) = 0;
 
   // Sends NACK for the packets specified.
   // Note: This assumes the caller keeps track of timing and doesn't rely on

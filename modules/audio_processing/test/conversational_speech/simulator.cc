@@ -143,11 +143,11 @@ void PadLeftWriteChunk(ArrayView<const int16_t> source_samples,
   size_t padding_size = interval_begin - wav_writer->num_samples();
   if (padding_size != 0) {
     const std::vector<int16_t> padding(padding_size, 0);
-    wav_writer->WriteSamples(padding.data(), padding_size);
+    wav_writer->WriteSamples(padding, padding_size);
   }
 
   // Write source samples.
-  wav_writer->WriteSamples(source_samples.data(), source_samples.size());
+  wav_writer->WriteSamples(source_samples, source_samples.size());
 }
 
 // Appends zeros via `wav_writer`. The number of zeros is always non-negative
@@ -159,7 +159,7 @@ void PadRightWrite(WavWriter* wav_writer, size_t pad_samples) {
   size_t padding_size = pad_samples - wav_writer->num_samples();
   if (padding_size != 0) {
     const std::vector<int16_t> padding(padding_size, 0);
-    wav_writer->WriteSamples(padding.data(), padding_size);
+    wav_writer->WriteSamples(padding, padding_size);
   }
 }
 
@@ -168,8 +168,9 @@ void ScaleSignal(ArrayView<const int16_t> source_samples,
                  ArrayView<int16_t> output_samples) {
   const float gain_linear = DbToRatio(gain);
   RTC_DCHECK_EQ(source_samples.size(), output_samples.size());
-  std::transform(source_samples.begin(), source_samples.end(),
-                 output_samples.begin(), [gain_linear](int16_t x) -> int16_t {
+  std::transform(source_samples.begin().data(), source_samples.end(),
+                 output_samples.begin().data(),
+                 [gain_linear](int16_t x) -> int16_t {
                    return saturated_cast<int16_t>(x * gain_linear);
                  });
 }

@@ -10,11 +10,14 @@
 
 #include "media/base/rtp_utils.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "media/base/fake_rtp.h"
 #include "rtc_base/async_packet_socket.h"
 #include "test/gtest.h"
@@ -36,8 +39,8 @@ static const uint8_t kNonCompoundRtcpAppPacket[] = {0x81, 0xCC, 0x00, 0x0C,
 // PT = 202, Source count = 0
 static const uint8_t kNonCompoundRtcpSDESPacket[] = {0x80, 0xCA, 0x00, 0x00};
 
-static uint8_t kFakeTag[4] = {0xba, 0xdd, 0xba, 0xdd};
-static uint8_t kTestKey[] = "12345678901234567890";
+static std::array<uint8_t, 4> kFakeTag = {0xba, 0xdd, 0xba, 0xdd};
+static std::array<uint8_t, 21> kTestKey{"12345678901234567890"};
 static uint8_t kTestAstValue[3] = {0xaa, 0xbb, 0xcc};
 
 // Valid rtp Message with 2 byte header extension.
@@ -54,17 +57,17 @@ static uint8_t kRtpMsgWith2ByteExtnHeader[] = {
 
 // RTP packet with two one-byte header extensions. The last 4 bytes consist of
 // abs-send-time with extension id = 3 and length = 3.
-static uint8_t kRtpMsgWithOneByteAbsSendTimeExtension[] = {
+static auto kRtpMsgWithOneByteAbsSendTimeExtension = std::to_array<uint8_t>({
     0x90, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0xBE, 0xDE, 0x00, 0x02, 0x22, 0x00, 0x02, 0x1c, 0x32, 0xaa, 0xbb, 0xcc,
-};
+});
 
 // RTP packet with two two-byte header extensions. The last 5 bytes consist of
 // abs-send-time with extension id = 3 and length = 3.
-static uint8_t kRtpMsgWithTwoByteAbsSendTimeExtension[] = {
+static auto kRtpMsgWithTwoByteAbsSendTimeExtension = std::to_array<uint8_t>({
     0x90, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x10, 0x00, 0x00, 0x02, 0x02, 0x01, 0x02, 0x03, 0x03, 0xaa, 0xbb, 0xcc,
-};
+});
 
 // Index of AbsSendTimeExtn data in message
 // `kRtpMsgWithOneByteAbsSendTimeExtension`.
@@ -182,16 +185,21 @@ TEST(RtpUtilsTest, UpdateAbsSendTimeExtensionInTurnSendIndication) {
 TEST(RtpUtilsTest, ApplyPacketOptionsWithDefaultValues) {
   PacketTimeUpdateParams packet_time_params;
   std::vector<uint8_t> rtp_packet(
-      kRtpMsgWithOneByteAbsSendTimeExtension,
-      kRtpMsgWithOneByteAbsSendTimeExtension +
-          sizeof(kRtpMsgWithOneByteAbsSendTimeExtension));
-  rtp_packet.insert(rtp_packet.end(), kFakeTag, kFakeTag + sizeof(kFakeTag));
+      kRtpMsgWithOneByteAbsSendTimeExtension.data(),
+      base::span<uint8_t>(kRtpMsgWithOneByteAbsSendTimeExtension)
+          .subspan(base::SpanificationSizeofForStdArray(
+              kRtpMsgWithOneByteAbsSendTimeExtension))
+          .data());
+  rtp_packet.insert(rtp_packet.end(), kFakeTag.data(),
+                    base::span<uint8_t>(kFakeTag)
+                        .subspan(base::SpanificationSizeofForStdArray(kFakeTag))
+                        .data());
   EXPECT_TRUE(ApplyPacketOptions(rtp_packet, packet_time_params, 0));
 
   // Making sure HMAC wasn't updated..
-  EXPECT_EQ(0,
-            memcmp(&rtp_packet[sizeof(kRtpMsgWithOneByteAbsSendTimeExtension)],
-                   kFakeTag, 4));
+  EXPECT_EQ(0, memcmp(&rtp_packet[base::SpanificationSizeofForStdArray(
+                          kRtpMsgWithOneByteAbsSendTimeExtension)],
+                      kFakeTag.data(), 4));
 
   // Verify AbsouluteSendTime extension field wasn't modified.
   EXPECT_EQ(0, memcmp(&rtp_packet[kAstIndexInOneByteRtpMsg], kTestAstValue,
@@ -201,21 +209,29 @@ TEST(RtpUtilsTest, ApplyPacketOptionsWithDefaultValues) {
 // Veirfy HMAC is updated when packet option parameters are set.
 TEST(RtpUtilsTest, ApplyPacketOptionsWithAuthParams) {
   PacketTimeUpdateParams packet_time_params;
-  packet_time_params.srtp_auth_key.assign(kTestKey,
-                                          kTestKey + sizeof(kTestKey));
+  packet_time_params.srtp_auth_key.assign(
+      kTestKey.data(),
+      base::span<uint8_t>(kTestKey)
+          .subspan(base::SpanificationSizeofForStdArray(kTestKey))
+          .data());
   packet_time_params.srtp_auth_tag_len = 4;
 
   std::vector<uint8_t> rtp_packet(
-      kRtpMsgWithOneByteAbsSendTimeExtension,
-      kRtpMsgWithOneByteAbsSendTimeExtension +
-          sizeof(kRtpMsgWithOneByteAbsSendTimeExtension));
-  rtp_packet.insert(rtp_packet.end(), kFakeTag, kFakeTag + sizeof(kFakeTag));
+      kRtpMsgWithOneByteAbsSendTimeExtension.data(),
+      base::span<uint8_t>(kRtpMsgWithOneByteAbsSendTimeExtension)
+          .subspan(base::SpanificationSizeofForStdArray(
+              kRtpMsgWithOneByteAbsSendTimeExtension))
+          .data());
+  rtp_packet.insert(rtp_packet.end(), kFakeTag.data(),
+                    base::span<uint8_t>(kFakeTag)
+                        .subspan(base::SpanificationSizeofForStdArray(kFakeTag))
+                        .data());
   EXPECT_TRUE(ApplyPacketOptions(rtp_packet, packet_time_params, 0));
 
   uint8_t kExpectedTag[] = {0xc1, 0x7a, 0x8c, 0xa0};
-  EXPECT_EQ(0,
-            memcmp(&rtp_packet[sizeof(kRtpMsgWithOneByteAbsSendTimeExtension)],
-                   kExpectedTag, sizeof(kExpectedTag)));
+  EXPECT_EQ(0, memcmp(&rtp_packet[base::SpanificationSizeofForStdArray(
+                          kRtpMsgWithOneByteAbsSendTimeExtension)],
+                      kExpectedTag, sizeof(kExpectedTag)));
 
   // Verify AbsouluteSendTime extension field is not modified.
   EXPECT_EQ(0, memcmp(&rtp_packet[kAstIndexInOneByteRtpMsg], kTestAstValue,
@@ -225,9 +241,11 @@ TEST(RtpUtilsTest, ApplyPacketOptionsWithAuthParams) {
 // Verify finding an extension ID in a raw rtp message.
 TEST(RtpUtilsTest, UpdateOneByteAbsSendTimeExtensionInRtpPacket) {
   std::vector<uint8_t> rtp_packet(
-      kRtpMsgWithOneByteAbsSendTimeExtension,
-      kRtpMsgWithOneByteAbsSendTimeExtension +
-          sizeof(kRtpMsgWithOneByteAbsSendTimeExtension));
+      kRtpMsgWithOneByteAbsSendTimeExtension.data(),
+      base::span<uint8_t>(kRtpMsgWithOneByteAbsSendTimeExtension)
+          .subspan(base::SpanificationSizeofForStdArray(
+              kRtpMsgWithOneByteAbsSendTimeExtension))
+          .data());
 
   EXPECT_TRUE(UpdateRtpAbsSendTimeExtension(rtp_packet, 3, 51183266));
 
@@ -240,9 +258,11 @@ TEST(RtpUtilsTest, UpdateOneByteAbsSendTimeExtensionInRtpPacket) {
 // Verify finding an extension ID in a raw rtp message.
 TEST(RtpUtilsTest, UpdateTwoByteAbsSendTimeExtensionInRtpPacket) {
   std::vector<uint8_t> rtp_packet(
-      kRtpMsgWithTwoByteAbsSendTimeExtension,
-      kRtpMsgWithTwoByteAbsSendTimeExtension +
-          sizeof(kRtpMsgWithTwoByteAbsSendTimeExtension));
+      kRtpMsgWithTwoByteAbsSendTimeExtension.data(),
+      base::span<uint8_t>(kRtpMsgWithTwoByteAbsSendTimeExtension)
+          .subspan(base::SpanificationSizeofForStdArray(
+              kRtpMsgWithTwoByteAbsSendTimeExtension))
+          .data());
 
   EXPECT_TRUE(UpdateRtpAbsSendTimeExtension(rtp_packet, 3, 51183266));
 
@@ -255,23 +275,31 @@ TEST(RtpUtilsTest, UpdateTwoByteAbsSendTimeExtensionInRtpPacket) {
 // Verify we update both AbsSendTime extension header and HMAC.
 TEST(RtpUtilsTest, ApplyPacketOptionsWithAuthParamsAndAbsSendTime) {
   PacketTimeUpdateParams packet_time_params;
-  packet_time_params.srtp_auth_key.assign(kTestKey,
-                                          kTestKey + sizeof(kTestKey));
+  packet_time_params.srtp_auth_key.assign(
+      kTestKey.data(),
+      base::span<uint8_t>(kTestKey)
+          .subspan(base::SpanificationSizeofForStdArray(kTestKey))
+          .data());
   packet_time_params.srtp_auth_tag_len = 4;
   packet_time_params.rtp_sendtime_extension_id = 3;
   // 3 is also present in the test message.
 
   std::vector<uint8_t> rtp_packet(
-      kRtpMsgWithOneByteAbsSendTimeExtension,
-      kRtpMsgWithOneByteAbsSendTimeExtension +
-          sizeof(kRtpMsgWithOneByteAbsSendTimeExtension));
-  rtp_packet.insert(rtp_packet.end(), kFakeTag, kFakeTag + sizeof(kFakeTag));
+      kRtpMsgWithOneByteAbsSendTimeExtension.data(),
+      base::span<uint8_t>(kRtpMsgWithOneByteAbsSendTimeExtension)
+          .subspan(base::SpanificationSizeofForStdArray(
+              kRtpMsgWithOneByteAbsSendTimeExtension))
+          .data());
+  rtp_packet.insert(rtp_packet.end(), kFakeTag.data(),
+                    base::span<uint8_t>(kFakeTag)
+                        .subspan(base::SpanificationSizeofForStdArray(kFakeTag))
+                        .data());
   EXPECT_TRUE(ApplyPacketOptions(rtp_packet, packet_time_params, 51183266));
 
   const uint8_t kExpectedTag[] = {0x81, 0xd1, 0x2c, 0x0e};
-  EXPECT_EQ(0,
-            memcmp(&rtp_packet[sizeof(kRtpMsgWithOneByteAbsSendTimeExtension)],
-                   kExpectedTag, sizeof(kExpectedTag)));
+  EXPECT_EQ(0, memcmp(&rtp_packet[base::SpanificationSizeofForStdArray(
+                          kRtpMsgWithOneByteAbsSendTimeExtension)],
+                      kExpectedTag, sizeof(kExpectedTag)));
 
   // Verify that the timestamp was updated.
   const uint8_t kExpectedTimestamp[3] = {0xcc, 0xbb, 0xaa};

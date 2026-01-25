@@ -10,9 +10,11 @@
 
 #include "modules/audio_coding/codecs/pcm16b/pcm16b.h"
 
-size_t WebRtcPcm16b_Encode(const int16_t* speech,
+#include "base/containers/span.h"
+
+size_t WebRtcPcm16b_Encode(base::span<const int16_t>speech,
                            size_t len,
-                           uint8_t* encoded) {
+                           base::span<uint8_t>encoded) {
   size_t i;
   for (i = 0; i < len; ++i) {
     uint16_t s = speech[i];
@@ -22,9 +24,9 @@ size_t WebRtcPcm16b_Encode(const int16_t* speech,
   return 2 * len;
 }
 
-size_t WebRtcPcm16b_Decode(const uint8_t* encoded,
+size_t WebRtcPcm16b_Decode(base::span<const uint8_t>encoded,
                            size_t len,
-                           int16_t* speech) {
+                           base::span<int16_t>speech) {
   size_t i;
   for (i = 0; i < len / 2; ++i)
     speech[i] = encoded[2 * i] << 8 | encoded[2 * i + 1];

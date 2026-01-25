@@ -17,6 +17,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_frame.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
@@ -27,9 +28,10 @@ void DownMixFrame(const AudioFrame& input, ArrayView<int16_t> output) {
   RTC_DCHECK_EQ(output.size(), input.samples_per_channel_);
 
   if (input.muted()) {
-    std::fill(output.begin(), output.begin() + input.samples_per_channel_, 0);
+    std::fill(output.begin().data(),
+              output.begin().subspan(input.samples_per_channel_).data(), 0);
   } else {
-    const int16_t* const input_data = input.data();
+    const base::span<const int16_t> input_data = input.data();
     for (size_t n = 0; n < input.samples_per_channel_; ++n) {
       output[n] = dchecked_cast<int16_t>(
           (int32_t{input_data[2 * n]} + int32_t{input_data[2 * n + 1]}) >> 1);
@@ -60,7 +62,7 @@ void ReMixFrame(const AudioFrame& input,
     return;
   }
 
-  const int16_t* const input_data = input.data();
+  const base::span<const int16_t> input_data = input.data();
   size_t out_index = 0;
 
   // When upmixing is needed and the input is mono copy the left channel

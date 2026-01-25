@@ -54,8 +54,8 @@ void PredictionError(const Aec3Fft& fft,
   std::array<float, kFftLength> tmp;
   fft.Ifft(S, &tmp);
   constexpr float kScale = 1.0f / kFftLengthBy2;
-  std::transform(y.begin(), y.end(), tmp.begin() + kFftLengthBy2, e->begin(),
-                 [&](float a, float b) { return a - b * kScale; });
+  std::transform(y.begin().data(), y.end(), tmp.begin() + kFftLengthBy2,
+                 e->begin(), [&](float a, float b) { return a - b * kScale; });
 
   if (s) {
     for (size_t k = 0; k < s->size(); ++k) {

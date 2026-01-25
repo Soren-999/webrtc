@@ -267,7 +267,7 @@ void CopyBufferIntoFrame(const AudioBuffer& buffer,
       ArrayView<const float> buffer_view(
           &buffer.split_bands_const(channel)[band][0],
           AudioBuffer::kSplitBandSize);
-      std::copy(buffer_view.begin(), buffer_view.end(),
+      std::copy(buffer_view.begin().data(), buffer_view.end(),
                 (*frame)[band][channel].begin());
     }
   }

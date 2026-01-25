@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/video_coding/codecs/interface/common_constants.h"
 #include "modules/video_coding/codecs/vp8/include/vp8_globals.h"
@@ -83,11 +84,13 @@ bool RtpPacketizerVp8::NextPacket(RtpPacketToSend* packet) {
   size_t packet_payload_len = *current_packet_;
   ++current_packet_;
 
-  uint8_t* buffer = packet->AllocatePayload(hdr_.size() + packet_payload_len);
-  RTC_CHECK(buffer);
+  base::span<uint8_t> buffer =
+      packet->AllocatePayload(hdr_.size() + packet_payload_len);
+  RTC_CHECK(!buffer.empty());
 
-  memcpy(buffer, hdr_.data(), hdr_.size());
-  memcpy(buffer + hdr_.size(), remaining_payload_.data(), packet_payload_len);
+  memcpy(buffer.data(), hdr_.data(), hdr_.size());
+  memcpy(buffer.subspan(hdr_.size()).data(), remaining_payload_.data(),
+         packet_payload_len);
 
   remaining_payload_ = remaining_payload_.subview(packet_payload_len);
   hdr_[0] &= (~kSBit);  //  Clear 'Start of partition' bit.

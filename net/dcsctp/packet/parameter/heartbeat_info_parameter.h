@@ -35,7 +35,7 @@ class HeartbeatInfoParameter : public Parameter,
   static constexpr int kType = HeartbeatInfoParameterConfig::kType;
 
   explicit HeartbeatInfoParameter(webrtc::ArrayView<const uint8_t> info)
-      : info_(info.begin(), info.end()) {}
+      : info_(info.begin().data(), info.end()) {}
 
   static std::optional<HeartbeatInfoParameter> Parse(
       webrtc::ArrayView<const uint8_t> data);

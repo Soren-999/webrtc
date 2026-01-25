@@ -19,6 +19,7 @@
 
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
+#include "base/containers/span.h"
 #include "rtc_base/system/file_wrapper.h"
 
 namespace webrtc {
@@ -63,7 +64,7 @@ class IvfFileReader {
   // Parses codec type from specified position of the buffer. Codec type
   // contains kCodecTypeBytesCount bytes and caller has to ensure that buffer
   // won't overflow.
-  std::optional<VideoCodecType> ParseCodecType(uint8_t* buffer,
+  std::optional<VideoCodecType> ParseCodecType(base::span<uint8_t> buffer,
                                                size_t start_pos);
   std::optional<FrameHeader> ReadNextFrameHeader();
 

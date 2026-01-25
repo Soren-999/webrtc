@@ -24,6 +24,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/ip_address.h"
@@ -514,21 +515,21 @@ class StunByteStringAttribute : public StunAttribute {
   StunAttributeValueType value_type() const override;
 
   [[deprecated("Use array_view")]] const char* bytes() const {
-    return reinterpret_cast<const char*>(bytes_);
+    return base::as_byte_span(bytes_.data());
   }
   // Returns the attribute value as a string.
   // Use this for attributes that are text or text-compatible.
   absl::string_view string_view() const {
-    return absl::string_view(reinterpret_cast<const char*>(bytes_), length());
+    return absl::string_view(base::as_byte_span(bytes_.data()), length());
   }
   // Returns the attribute value as an uint8_t view.
   // Use this function for values that are not text.
   ArrayView<uint8_t> array_view() const {
-    return MakeArrayView(bytes_, length());
+    return MakeArrayView(bytes_.data(), length());
   }
 
   [[deprecated]] std::string GetString() const {
-    return std::string(reinterpret_cast<const char*>(bytes_), length());
+    return std::string(base::as_byte_span(bytes_.data()), length());
   }
 
   std::optional<std::vector<uint32_t>> GetUInt32Vector() const;
@@ -543,9 +544,9 @@ class StunByteStringAttribute : public StunAttribute {
   bool Write(ByteBufferWriter* buf) const override;
 
  private:
-  void SetBytes(uint8_t* bytes, size_t length);
+  void SetBytes(base::span<uint8_t> bytes, size_t length);
 
-  uint8_t* bytes_;
+  base::span<uint8_t> bytes_;
 };
 
 // Implements STUN attributes that record an error code.

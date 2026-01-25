@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright 2018 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -57,12 +59,12 @@ namespace webrtc {
 namespace test {
 namespace {
 constexpr size_t kNumSsrcs = 6;
-const uint32_t kSendRtxSsrcs[kNumSsrcs] = {0xBADCAFD, 0xBADCAFE, 0xBADCAFF,
-                                           0xBADCB00, 0xBADCB01, 0xBADCB02};
-const uint32_t kVideoSendSsrcs[kNumSsrcs] = {0xC0FFED, 0xC0FFEE, 0xC0FFEF,
-                                             0xC0FFF0, 0xC0FFF1, 0xC0FFF2};
-const uint32_t kVideoRecvLocalSsrcs[kNumSsrcs] = {0xDAB001, 0xDAB002, 0xDAB003,
-                                                  0xDAB004, 0xDAB005, 0xDAB006};
+const std::array<uint32_t, kNumSsrcs> kSendRtxSsrcs = {
+    0xBADCAFD, 0xBADCAFE, 0xBADCAFF, 0xBADCB00, 0xBADCB01, 0xBADCB02};
+const std::array<uint32_t, kNumSsrcs> kVideoSendSsrcs = {
+    0xC0FFED, 0xC0FFEE, 0xC0FFEF, 0xC0FFF0, 0xC0FFF1, 0xC0FFF2};
+const std::array<uint32_t, kNumSsrcs> kVideoRecvLocalSsrcs = {
+    0xDAB001, 0xDAB002, 0xDAB003, 0xDAB004, 0xDAB005, 0xDAB006};
 const uint32_t kAudioSendSsrc = 0xDEADBEEF;
 const uint32_t kReceiverLocalAudioSsrc = 0x1234567;
 

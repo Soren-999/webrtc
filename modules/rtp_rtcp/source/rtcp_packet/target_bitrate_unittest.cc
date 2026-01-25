@@ -16,6 +16,7 @@
 #include <optional>
 #include <vector>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/extended_reports.h"
 #include "test/gtest.h"
 #include "test/rtcp_packet_parser.h"
@@ -37,7 +38,7 @@ constexpr uint8_t kPacket[] = {
     0x01, 0x02, 0x03, 0x04,     // S0T1 0x020304 kbps.
     0x10, 0x03, 0x04, 0x05,     // S1T0 0x030405 kbps.
     0x11, 0x04, 0x05, 0x06 };   // S1T1 0x040506 kbps.
-constexpr size_t kPacketLengthBlocks = ((sizeof(kPacket) + 3) / 4) - 1;
+constexpr size_t kPacketLengthBlocks = ((base::SpanificationSizeofForStdArray(kPacket) + 3) / 4) - 1;
 // clang-format on
 
 void ExpectBirateItemEquals(const BitrateItem& expected,
@@ -65,10 +66,12 @@ TEST(TargetBitrateTest, Parse) {
 
 TEST(TargetBitrateTest, FullPacket) {
   const size_t kXRHeaderSize = 8;  // RTCP header (4) + SSRC (4).
-  const size_t kTotalSize = kXRHeaderSize + sizeof(kPacket);
+  const size_t kTotalSize =
+      kXRHeaderSize + base::SpanificationSizeofForStdArray(kPacket);
   uint8_t kRtcpPacket[kTotalSize] = {2 << 6, 207,  0x00, (kTotalSize / 4) - 1,
                                      0x12,   0x34, 0x56, 0x78};  // SSRC.
-  memcpy(&kRtcpPacket[kXRHeaderSize], kPacket, sizeof(kPacket));
+  memcpy(&kRtcpPacket[kXRHeaderSize], kPacket.data(),
+         base::SpanificationSizeofForStdArray(kPacket));
   rtcp::ExtendedReports xr;
   EXPECT_TRUE(ParseSinglePacket(kRtcpPacket, &xr));
   EXPECT_EQ(kSsrc, xr.sender_ssrc());
@@ -84,11 +87,13 @@ TEST(TargetBitrateTest, Create) {
   target_bitrate.AddTargetBitrate(1, 0, 0x030405);
   target_bitrate.AddTargetBitrate(1, 1, 0x040506);
 
-  uint8_t buffer[sizeof(kPacket)] = {};
-  ASSERT_EQ(sizeof(kPacket), target_bitrate.BlockLength());
+  uint8_t buffer[base::SpanificationSizeofForStdArray(kPacket)] = {};
+  ASSERT_EQ(base::SpanificationSizeofForStdArray(kPacket),
+            target_bitrate.BlockLength());
   target_bitrate.Create(buffer);
 
-  EXPECT_EQ(0, memcmp(kPacket, buffer, sizeof(kPacket)));
+  EXPECT_EQ(0, memcmp(kPacket.data(), buffer.data(),
+                      base::SpanificationSizeofForStdArray(kPacket)));
 }
 
 TEST(TargetBitrateTest, ParseNullBitratePacket) {

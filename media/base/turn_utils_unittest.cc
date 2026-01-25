@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -31,7 +32,8 @@ TEST(TurnUtilsTest, InvalidTurnSendIndicationMessages) {
       '4',  '5',  '6',  '7',  '8', '9', 'a', 'b',
   };
   EXPECT_FALSE(UnwrapTurnPacket(kTurnSendIndicationMsgWithNoAttributes,
-                                sizeof(kTurnSendIndicationMsgWithNoAttributes),
+                                base::SpanificationSizeofForStdArray(
+                                    kTurnSendIndicationMsgWithNoAttributes),
                                 &content_pos, &content_size));
   EXPECT_EQ(SIZE_MAX, content_pos);
   EXPECT_EQ(SIZE_MAX, content_size);
@@ -44,7 +46,8 @@ TEST(TurnUtilsTest, InvalidTurnSendIndicationMessages) {
       '4',  '5',  '6',  '7',  '8', '9', 'a', 'b',
   };
   EXPECT_FALSE(UnwrapTurnPacket(kTurnSendIndicationMsgWithInvalidLength,
-                                sizeof(kTurnSendIndicationMsgWithInvalidLength),
+                                base::SpanificationSizeofForStdArray(
+                                    kTurnSendIndicationMsgWithInvalidLength),
                                 &content_pos, &content_size));
   EXPECT_EQ(SIZE_MAX, content_pos);
   EXPECT_EQ(SIZE_MAX, content_size);
@@ -61,10 +64,10 @@ TEST(TurnUtilsTest, InvalidTurnSendIndicationMessages) {
       0x00, 0x00, 0x00, 0x00,
       // clang-format on
   };
-  EXPECT_FALSE(
-      UnwrapTurnPacket(kTurnSendIndicatinMsgWithNoDataAttribute,
-                       sizeof(kTurnSendIndicatinMsgWithNoDataAttribute),
-                       &content_pos, &content_size));
+  EXPECT_FALSE(UnwrapTurnPacket(kTurnSendIndicatinMsgWithNoDataAttribute,
+                                base::SpanificationSizeofForStdArray(
+                                    kTurnSendIndicatinMsgWithNoDataAttribute),
+                                &content_pos, &content_size));
   EXPECT_EQ(SIZE_MAX, content_pos);
   EXPECT_EQ(SIZE_MAX, content_size);
 }
@@ -89,10 +92,10 @@ TEST(TurnUtilsTest, ValidTurnSendIndicationMessage) {
       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
       // clang-format on
   };
-  EXPECT_TRUE(
-      UnwrapTurnPacket(kTurnSendIndicationMsgWithoutRtpExtension,
-                       sizeof(kTurnSendIndicationMsgWithoutRtpExtension),
-                       &content_pos, &content_size));
+  EXPECT_TRUE(UnwrapTurnPacket(kTurnSendIndicationMsgWithoutRtpExtension,
+                               base::SpanificationSizeofForStdArray(
+                                   kTurnSendIndicationMsgWithoutRtpExtension),
+                               &content_pos, &content_size));
   EXPECT_EQ(12U, content_size);
   EXPECT_EQ(32U, content_pos);
 }
@@ -109,9 +112,10 @@ TEST(TurnUtilsTest, ValidTurnChannelMessages) {
   };
 
   size_t content_pos = 0, content_size = 0;
-  EXPECT_TRUE(UnwrapTurnPacket(kTurnChannelMsgWithRtpPacket,
-                               sizeof(kTurnChannelMsgWithRtpPacket),
-                               &content_pos, &content_size));
+  EXPECT_TRUE(UnwrapTurnPacket(
+      kTurnChannelMsgWithRtpPacket,
+      base::SpanificationSizeofForStdArray(kTurnChannelMsgWithRtpPacket),
+      &content_pos, &content_size));
   EXPECT_EQ(12U, content_size);
   EXPECT_EQ(4U, content_pos);
 }
@@ -120,9 +124,10 @@ TEST(TurnUtilsTest, ChannelMessageZeroLength) {
   const uint8_t kTurnChannelMsgWithZeroLength[] = {0x40, 0x00, 0x00, 0x00};
   size_t content_pos = SIZE_MAX;
   size_t content_size = SIZE_MAX;
-  EXPECT_TRUE(UnwrapTurnPacket(kTurnChannelMsgWithZeroLength,
-                               sizeof(kTurnChannelMsgWithZeroLength),
-                               &content_pos, &content_size));
+  EXPECT_TRUE(UnwrapTurnPacket(
+      kTurnChannelMsgWithZeroLength,
+      base::SpanificationSizeofForStdArray(kTurnChannelMsgWithZeroLength),
+      &content_pos, &content_size));
   EXPECT_EQ(4u, content_pos);
   EXPECT_EQ(0u, content_size);
 }

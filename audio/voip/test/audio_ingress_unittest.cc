@@ -29,6 +29,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "audio/voip/audio_egress.h"
+#include "base/containers/span.h"
 #include "modules/audio_mixer/sine_wave_generator.h"
 #include "modules/rtp_rtcp/include/receive_statistics.h"
 #include "modules/rtp_rtcp/source/rtp_rtcp_impl2.h"
@@ -234,7 +235,7 @@ TEST_F(AudioIngressTest, GetMutedAudioFrameAfterRtpReceivedAndStopPlay) {
     EXPECT_EQ(
         ingress_->GetAudioFrameWithInfo(kPcmuFormat.clockrate_hz, &audio_frame),
         AudioMixer::Source::AudioFrameInfo::kMuted);
-    const int16_t* audio_data = audio_frame.data();
+    base::span<const int16_t> audio_data = audio_frame.data();
     size_t length =
         audio_frame.samples_per_channel_ * audio_frame.num_channels_;
     for (size_t j = 0; j < length; ++j) {

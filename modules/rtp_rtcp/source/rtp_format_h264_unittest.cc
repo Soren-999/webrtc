@@ -18,6 +18,7 @@
 
 #include "absl/algorithm/container.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_format.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/video_coding/codecs/h264/include/h264_globals.h"
@@ -116,7 +117,7 @@ Buffer CreateFrame(ArrayView<const Buffer> nalus) {
       frame_view[offset + 1] = 0;
       frame_view[offset + 2] = 1;
       // Copy the nalu unit.
-      memcpy(frame_view.data() + offset + 3, nalu.data(), nalu.size());
+      memcpy(frame_view.data() + offset + 3, nalu.data().data(), nalu.size());
       offset += (kStartCodeSize + nalu.size());
     }
     return offset;
@@ -401,16 +402,17 @@ TEST(RtpPacketizerH264Test, MixedStapAFUA) {
   // First expect two FU-A packets.
   EXPECT_THAT(packets[0].payload().subview(0, kFuAHeaderSize),
               ElementsAre(kFuA, kH264SBit | nalus[0][0]));
-  EXPECT_THAT(
-      packets[0].payload().subview(kFuAHeaderSize),
-      ElementsAreArray(nalus[0].data() + kNalHeaderSize, kFuaPayloadSize));
+  EXPECT_THAT(packets[0].payload().subview(kFuAHeaderSize),
+              ElementsAreArray(nalus[0].data().subspan(kNalHeaderSize).data(),
+                               kFuaPayloadSize));
 
   EXPECT_THAT(packets[1].payload().subview(0, kFuAHeaderSize),
               ElementsAre(kFuA, kH264EBit | nalus[0][0]));
   EXPECT_THAT(
       packets[1].payload().subview(kFuAHeaderSize),
-      ElementsAreArray(nalus[0].data() + kNalHeaderSize + kFuaPayloadSize,
-                       kFuaPayloadSize));
+      ElementsAreArray(
+          nalus[0].data().subspan(kNalHeaderSize + kFuaPayloadSize).data(),
+          kFuaPayloadSize));
 
   // Then expect one STAP-A packet with two nal units.
   EXPECT_THAT(packets[2].payload()[0], kStapA);

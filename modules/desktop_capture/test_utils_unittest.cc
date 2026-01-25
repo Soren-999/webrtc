@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/rgba_color.h"
@@ -26,7 +27,7 @@ void PaintDesktopFrame(DesktopFrame* frame,
                        RgbaColor color) {
   ASSERT_TRUE(frame);
   ASSERT_TRUE(DesktopRect::MakeSize(frame->size()).Contains(pos));
-  *reinterpret_cast<uint32_t*>(frame->GetFrameDataAtPos(pos)) =
+  reinterpret_cast<uint32_t*>(frame->GetFrameDataAtPos(pos)[0]) =
       color.ToUInt32();
 }
 

@@ -18,6 +18,7 @@
 
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "common_video/h264/h264_common.h"
 #include "modules/include/module_common_types_public.h"
 #include "modules/video_coding/codecs/interface/common_constants.h"
@@ -36,7 +37,8 @@ VCMDecodingState::VCMDecodingState()
       tl0_pic_id_(kNoTl0PicIdx),
       full_sync_(true),
       in_initial_state_(true) {
-  memset(frame_decoded_, 0, sizeof(frame_decoded_));
+  memset(frame_decoded_.data(), 0,
+         base::SpanificationSizeofForStdArray(frame_decoded_));
 }
 
 VCMDecodingState::~VCMDecodingState() {}
@@ -50,7 +52,8 @@ void VCMDecodingState::Reset() {
   tl0_pic_id_ = kNoTl0PicIdx;
   full_sync_ = true;
   in_initial_state_ = true;
-  memset(frame_decoded_, 0, sizeof(frame_decoded_));
+  memset(frame_decoded_.data(), 0,
+         base::SpanificationSizeofForStdArray(frame_decoded_));
   received_sps_.clear();
   received_pps_.clear();
 }
@@ -111,7 +114,8 @@ void VCMDecodingState::SetState(const VCMFrameBuffer* frame) {
     if (in_initial_state_) {
       frame_decoded_cleared_to_ = frame_index;
     } else if (frame->FrameType() == VideoFrameType::kVideoFrameKey) {
-      memset(frame_decoded_, 0, sizeof(frame_decoded_));
+      memset(frame_decoded_.data(), 0,
+             base::SpanificationSizeofForStdArray(frame_decoded_));
       frame_decoded_cleared_to_ = frame_index;
     } else {
       if (AheadOfFramesDecodedClearedTo(frame_index)) {
@@ -137,7 +141,8 @@ void VCMDecodingState::CopyFrom(const VCMDecodingState& state) {
   full_sync_ = state.full_sync_;
   in_initial_state_ = state.in_initial_state_;
   frame_decoded_cleared_to_ = state.frame_decoded_cleared_to_;
-  memcpy(frame_decoded_, state.frame_decoded_, sizeof(frame_decoded_));
+  memcpy(frame_decoded_.data(), state.frame_decoded_.data(),
+         base::SpanificationSizeofForStdArray(frame_decoded_));
   received_sps_ = state.received_sps_;
   received_pps_ = state.received_pps_;
 }

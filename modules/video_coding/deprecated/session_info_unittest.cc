@@ -10,11 +10,15 @@
 
 #include "modules/video_coding/deprecated/session_info.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/video_coding/deprecated/packet.h"
 #include "test/gtest.h"
 
@@ -23,12 +27,14 @@ namespace webrtc {
 class TestSessionInfo : public ::testing::Test {
  protected:
   void SetUp() override {
-    memset(packet_buffer_, 0, sizeof(packet_buffer_));
-    memset(frame_buffer_, 0, sizeof(frame_buffer_));
+    memset(packet_buffer_.data(), 0,
+           base::SpanificationSizeofForStdArray(packet_buffer_));
+    memset(frame_buffer_.data(), 0,
+           base::SpanificationSizeofForStdArray(frame_buffer_));
     session_.Reset();
     packet_.video_header.frame_type = VideoFrameType::kVideoFrameDelta;
     packet_.sizeBytes = packet_buffer_size();
-    packet_.dataPtr = packet_buffer_;
+    packet_.dataPtr = packet_buffer_.data();
     packet_.seqNum = 0;
     packet_.timestamp = 0;
     frame_data.rtt_ms = 0;
@@ -40,23 +46,25 @@ class TestSessionInfo : public ::testing::Test {
       packet_buffer_[i] = start_value + i;
   }
 
-  void VerifyPacket(uint8_t* start_ptr, uint8_t start_value) {
+  void VerifyPacket(base::span<uint8_t> start_ptr, uint8_t start_value) {
     for (size_t j = 0; j < packet_buffer_size(); ++j) {
       ASSERT_EQ(start_value + j, start_ptr[j]);
     }
   }
 
   size_t packet_buffer_size() const {
-    return sizeof(packet_buffer_) / sizeof(packet_buffer_[0]);
+    return base::SpanificationSizeofForStdArray(packet_buffer_) /
+           sizeof(packet_buffer_[0]);
   }
   size_t frame_buffer_size() const {
-    return sizeof(frame_buffer_) / sizeof(frame_buffer_[0]);
+    return base::SpanificationSizeofForStdArray(frame_buffer_) /
+           sizeof(frame_buffer_[0]);
   }
 
   enum { kPacketBufferSize = 10 };
 
-  uint8_t packet_buffer_[kPacketBufferSize];
-  uint8_t frame_buffer_[10 * kPacketBufferSize];
+  std::array<uint8_t, kPacketBufferSize> packet_buffer_;
+  std::array<uint8_t, 10 * kPacketBufferSize> frame_buffer_;
 
   VCMSessionInfo session_;
   VCMPacket packet_;
@@ -75,7 +83,9 @@ class TestNalUnits : public TestSessionInfo {
               packets_expected * packet_buffer_size());
     for (int i = 0; i < packets_expected; ++i) {
       int packet_index = (offset + i) * packet_buffer_size();
-      VerifyPacket(frame_buffer_ + packet_index, start_value + i);
+      VerifyPacket(base::span<uint8_t>(frame_buffer_)
+                       .subspan(base::checked_cast<size_t>(packet_index)),
+                   start_value + i);
     }
     return true;
   }
@@ -88,7 +98,8 @@ class TestNackList : public TestSessionInfo {
   void SetUp() override {
     TestSessionInfo::SetUp();
     seq_num_list_length_ = 0;
-    memset(seq_num_list_, 0, sizeof(seq_num_list_));
+    memset(seq_num_list_.data(), 0,
+           base::SpanificationSizeofForStdArray(seq_num_list_));
   }
 
   void BuildSeqNumList(uint16_t low, uint16_t high) {
@@ -111,7 +122,7 @@ class TestNackList : public TestSessionInfo {
       EXPECT_EQ(seq_num_list_[i], value);
   }
 
-  int seq_num_list_[kMaxSeqNumListLength];
+  std::array<int, kMaxSeqNumListLength> seq_num_list_;
   int seq_num_list_length_;
 };
 
@@ -121,16 +132,18 @@ TEST_F(TestSessionInfo, TestSimpleAPIs) {
   packet_.sizeBytes = packet_buffer_size();
   packet_.video_header.frame_type = VideoFrameType::kVideoFrameKey;
   FillPacket(0);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   EXPECT_FALSE(session_.HaveLastPacket());
   EXPECT_EQ(VideoFrameType::kVideoFrameKey, session_.FrameType());
 
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = true;
   packet_.seqNum += 1;
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   EXPECT_TRUE(session_.HaveLastPacket());
   EXPECT_EQ(packet_.seqNum, session_.HighSequenceNumber());
   EXPECT_EQ(0xFFFE, session_.LowSequenceNumber());
@@ -142,7 +155,8 @@ TEST_F(TestSessionInfo, TestSimpleAPIs) {
   packet_.seqNum = 2;
   packet_.sizeBytes = 0;
   packet_.video_header.frame_type = VideoFrameType::kEmptyFrame;
-  EXPECT_EQ(0, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(0,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
   EXPECT_EQ(packet_.seqNum, session_.HighSequenceNumber());
 }
 
@@ -151,27 +165,32 @@ TEST_F(TestSessionInfo, NormalOperation) {
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = false;
   FillPacket(0);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.video_header.is_first_packet_in_frame = false;
   for (int i = 1; i < 9; ++i) {
     packet_.seqNum += 1;
     FillPacket(i);
-    ASSERT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                        packet_, frame_buffer_, frame_data)));
+    ASSERT_EQ(packet_buffer_size(),
+              static_cast<size_t>(session_.InsertPacket(
+                  packet_, frame_buffer_.data(), frame_data)));
   }
 
   packet_.seqNum += 1;
   packet_.markerBit = true;
   FillPacket(9);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   EXPECT_EQ(10 * packet_buffer_size(), session_.SessionLength());
   for (int i = 0; i < 10; ++i) {
     SCOPED_TRACE("Calling VerifyPacket");
-    VerifyPacket(frame_buffer_ + i * packet_buffer_size(), i);
+    VerifyPacket(
+        base::span<uint8_t>(frame_buffer_).subspan(i * packet_buffer_size()),
+        i);
   }
 }
 
@@ -180,19 +199,22 @@ TEST_F(TestSessionInfo, OutOfBoundsPackets1PacketFrame) {
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.seqNum = 0x0004;
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
   packet_.seqNum = 0x0000;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
 }
 
 TEST_F(TestSessionInfo, SetMarkerBitOnce) {
@@ -200,13 +222,15 @@ TEST_F(TestSessionInfo, SetMarkerBitOnce) {
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   ++packet_.seqNum;
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
 }
 
 TEST_F(TestSessionInfo, OutOfBoundsPacketsBase) {
@@ -215,25 +239,29 @@ TEST_F(TestSessionInfo, OutOfBoundsPacketsBase) {
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   // Insert an older packet with a first packet set.
   packet_.seqNum = 0x0004;
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
   packet_.seqNum = 0x0006;
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   packet_.seqNum = 0x0008;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
 }
 
 TEST_F(TestSessionInfo, OutOfBoundsPacketsWrap) {
@@ -241,31 +269,36 @@ TEST_F(TestSessionInfo, OutOfBoundsPacketsWrap) {
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.seqNum = 0x0004;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   packet_.seqNum = 0x0002;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  ASSERT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  ASSERT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   packet_.seqNum = 0xFFF0;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
   packet_.seqNum = 0x0006;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
 }
 
 TEST_F(TestSessionInfo, OutOfBoundsOutOfOrder) {
@@ -275,38 +308,44 @@ TEST_F(TestSessionInfo, OutOfBoundsOutOfOrder) {
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   // Insert an older packet with a first packet set.
   packet_.seqNum = 0x0005;
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   packet_.seqNum = 0x0004;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
   packet_.seqNum = 0x0010;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
   packet_.seqNum = 0x0008;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = true;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.seqNum = 0x0009;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(-3, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(-3,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
 }
 
 TEST_F(TestNalUnits, OnlyReceivedEmptyPacket) {
@@ -316,7 +355,8 @@ TEST_F(TestNalUnits, OnlyReceivedEmptyPacket) {
   packet_.sizeBytes = 0;
   packet_.seqNum = 0;
   packet_.markerBit = false;
-  EXPECT_EQ(0, session_.InsertPacket(packet_, frame_buffer_, frame_data));
+  EXPECT_EQ(0,
+            session_.InsertPacket(packet_, frame_buffer_.data(), frame_data));
 
   EXPECT_EQ(0U, session_.MakeDecodable());
   EXPECT_EQ(0U, session_.SessionLength());
@@ -328,16 +368,18 @@ TEST_F(TestNalUnits, OneIsolatedNaluLoss) {
   packet_.seqNum = 0;
   packet_.markerBit = false;
   FillPacket(0);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.completeNALU = kNaluComplete;
   packet_.seqNum += 2;
   packet_.markerBit = true;
   FillPacket(2);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   EXPECT_EQ(0U, session_.MakeDecodable());
   EXPECT_EQ(2 * packet_buffer_size(), session_.SessionLength());
@@ -353,16 +395,18 @@ TEST_F(TestNalUnits, LossInMiddleOfNalu) {
   packet_.seqNum = 0;
   packet_.markerBit = false;
   FillPacket(0);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.completeNALU = kNaluEnd;
   packet_.seqNum += 2;
   packet_.markerBit = true;
   FillPacket(2);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   EXPECT_EQ(packet_buffer_size(), session_.MakeDecodable());
   EXPECT_EQ(packet_buffer_size(), session_.SessionLength());
@@ -376,16 +420,18 @@ TEST_F(TestNalUnits, StartAndEndOfLastNalUnitLost) {
   packet_.seqNum = 0;
   packet_.markerBit = false;
   FillPacket(0);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.completeNALU = kNaluIncomplete;
   packet_.seqNum += 2;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   EXPECT_EQ(packet_buffer_size(), session_.MakeDecodable());
   EXPECT_EQ(packet_buffer_size(), session_.SessionLength());
@@ -400,24 +446,27 @@ TEST_F(TestNalUnits, ReorderWrapNoLoss) {
   packet_.seqNum += 1;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.video_header.is_first_packet_in_frame = true;
   packet_.completeNALU = kNaluComplete;
   packet_.seqNum -= 1;
   packet_.markerBit = false;
   FillPacket(0);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.completeNALU = kNaluEnd;
   packet_.seqNum += 2;
   packet_.markerBit = true;
   FillPacket(2);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   EXPECT_EQ(0U, session_.MakeDecodable());
   EXPECT_EQ(3 * packet_buffer_size(), session_.SessionLength());
@@ -431,16 +480,18 @@ TEST_F(TestNalUnits, WrapLosses) {
   packet_.completeNALU = kNaluIncomplete;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.completeNALU = kNaluEnd;
   packet_.seqNum += 2;
   packet_.markerBit = true;
   FillPacket(2);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   EXPECT_EQ(2 * packet_buffer_size(), session_.MakeDecodable());
   EXPECT_EQ(0U, session_.SessionLength());
@@ -454,16 +505,18 @@ TEST_F(TestNalUnits, ReorderWrapLosses) {
   packet_.seqNum += 2;
   packet_.markerBit = true;
   FillPacket(2);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   packet_.seqNum -= 2;
   packet_.video_header.is_first_packet_in_frame = false;
   packet_.completeNALU = kNaluIncomplete;
   packet_.markerBit = false;
   FillPacket(1);
-  EXPECT_EQ(packet_buffer_size(), static_cast<size_t>(session_.InsertPacket(
-                                      packet_, frame_buffer_, frame_data)));
+  EXPECT_EQ(packet_buffer_size(),
+            static_cast<size_t>(session_.InsertPacket(
+                packet_, frame_buffer_.data(), frame_data)));
 
   EXPECT_EQ(2 * packet_buffer_size(), session_.MakeDecodable());
   EXPECT_EQ(0U, session_.SessionLength());

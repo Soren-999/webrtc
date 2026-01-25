@@ -14,18 +14,25 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
+
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 class PoleZeroFilter {
  public:
   ~PoleZeroFilter() {}
 
-  static PoleZeroFilter* Create(const float* numerator_coefficients,
-                                size_t order_numerator,
-                                const float* denominator_coefficients,
-                                size_t order_denominator);
+  static PoleZeroFilter* Create(
+      const float* numerator_coefficients,
+      size_t order_numerator,
+      base::span<const float> denominator_coefficients,
+      size_t order_denominator);
 
-  int Filter(const int16_t* in, size_t num_input_samples, float* output);
+  int Filter(base::span<const int16_t> in,
+             size_t num_input_samples,
+             base::span<float> output);
 
  private:
   PoleZeroFilter(const float* numerator_coefficients,
@@ -35,11 +42,11 @@ class PoleZeroFilter {
 
   static const int kMaxFilterOrder = 24;
 
-  int16_t past_input_[kMaxFilterOrder * 2];
-  float past_output_[kMaxFilterOrder * 2];
+  std::array<int16_t, kMaxFilterOrder * 2> past_input_;
+  std::array<float, kMaxFilterOrder * 2> past_output_;
 
-  float numerator_coefficients_[kMaxFilterOrder + 1];
-  float denominator_coefficients_[kMaxFilterOrder + 1];
+  std::array<float, kMaxFilterOrder + 1> numerator_coefficients_;
+  std::array<float, kMaxFilterOrder + 1> denominator_coefficients_;
 
   size_t order_numerator_;
   size_t order_denominator_;

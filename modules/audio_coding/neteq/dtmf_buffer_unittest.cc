@@ -12,6 +12,8 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
+
 #ifdef WIN32
 #include <winsock2.h>  // ntohl()
 #else
@@ -63,7 +65,8 @@ TEST(DtmfBuffer, ParseEvent) {
   int duration = 4711;
   uint32_t timestamp = 0x12345678;
   uint32_t payload = MakeDtmfPayload(event_no, end_bit, volume, duration);
-  uint8_t* payload_ptr = reinterpret_cast<uint8_t*>(&payload);
+  base::span<uint8_t> payload_ptr =
+      base::as_writable_byte_span(base::span_from_ref(payload));
   DtmfEvent event;
   EXPECT_EQ(DtmfBuffer::kOK, DtmfBuffer::ParseEvent(timestamp, payload_ptr,
                                                     sizeof(payload), &event));

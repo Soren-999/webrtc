@@ -220,7 +220,7 @@ std::optional<VideoRtpDepacketizer::ParsedRtpPayload> ProcessStapAOrSingleNalu(
   }
 
   if (modified_buffer) {
-    parsed_payload->video_payload.SetData(output_buffer.data(),
+    parsed_payload->video_payload.SetData(output_buffer.data().data(),
                                           output_buffer.size());
   }
   return parsed_payload;

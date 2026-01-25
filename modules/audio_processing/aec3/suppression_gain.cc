@@ -21,6 +21,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/aec_state.h"
 #include "modules/audio_processing/aec3/block.h"
@@ -191,7 +192,8 @@ float SuppressionGain::UpperBandsGain(
     const auto& cfg = config_.suppressor.high_bands_suppression;
     auto low_frequency_energy = [](ArrayView<const float> spectrum) {
       RTC_DCHECK_LE(16, spectrum.size());
-      return std::accumulate(spectrum.begin() + 1, spectrum.begin() + 16, 0.f);
+      return std::accumulate(spectrum.begin().subspan(1u).data(),
+                             spectrum.begin().subspan(16u).data(), 0.f);
     };
     for (size_t ch = 0; ch < num_capture_channels_; ++ch) {
       const float echo_sum = low_frequency_energy(echo_spectrum[ch]);
@@ -265,7 +267,7 @@ void SuppressionGain::GetMinGain(ArrayView<const float> weighted_residual_echo,
       }
     }
   } else {
-    std::fill(min_gain.begin(), min_gain.end(), 0.f);
+    std::fill(min_gain.begin().data(), min_gain.end(), 0.f);
   }
 }
 

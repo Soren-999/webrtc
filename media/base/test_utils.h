@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "media/base/stream_params.h"
 
 namespace webrtc {
@@ -30,8 +31,8 @@ namespace webrtc {
 #define ARGB_SIZE(w, h) (w * h * 4)
 
 template <class T>
-inline std::vector<T> MakeVector(const T a[], size_t s) {
-  return std::vector<T>(a, a + s);
+inline std::vector<T> MakeVector(base::span<const T> a, size_t s) {
+  return std::vector<T>(a, base::span<const T>(a).subspan(s));
 }
 // Note that MAKE_VECTOR can be used outside of the webrtc namespace.
 #define MAKE_VECTOR(a) webrtc::MakeVector(a, std::size(a))

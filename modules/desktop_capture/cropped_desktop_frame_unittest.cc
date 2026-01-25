@@ -10,11 +10,14 @@
 
 #include "modules/desktop_capture/cropped_desktop_frame.h"
 
+#include <array>
 #include <cstdint>
 #include <memory>
 #include <utility>
 #include <vector>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
@@ -87,11 +90,21 @@ TEST(CroppedDesktopFrameTest, InitializedWithZeros) {
 }
 
 TEST(CroppedDesktopFrameTest, IccProfile) {
-  const uint8_t fake_icc_profile_data_array[] = {0x1a, 0x00, 0x2b, 0x00,
-                                                 0x3c, 0x00, 0x4d};
+  const auto fake_icc_profile_data_array = std::to_array<uint8_t>({
+      0x1a,
+      0x00,
+      0x2b,
+      0x00,
+      0x3c,
+      0x00,
+      0x4d,
+  });
   const std::vector<uint8_t> icc_profile(
-      fake_icc_profile_data_array,
-      fake_icc_profile_data_array + sizeof(fake_icc_profile_data_array));
+      fake_icc_profile_data_array.data(),
+      base::span<const uint8_t>(fake_icc_profile_data_array)
+          .subspan(
+              base::SpanificationSizeofForStdArray(fake_icc_profile_data_array))
+          .data());
 
   std::unique_ptr<DesktopFrame> frame = CreateTestFrame();
   EXPECT_EQ(frame->icc_profile().size(), 0UL);

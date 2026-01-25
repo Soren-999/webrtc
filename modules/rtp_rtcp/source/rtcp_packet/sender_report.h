@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
 #include "system_wrappers/include/ntp_time.h"
@@ -63,7 +64,7 @@ class SenderReport : public RtcpPacket {
 
   size_t BlockLength() const override;
 
-  bool Create(uint8_t* packet,
+  bool Create(base::span<uint8_t> packet,
               size_t* index,
               size_t max_length,
               PacketReadyCallback callback) const override;

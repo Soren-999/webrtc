@@ -16,6 +16,7 @@
 #include <cstdio>
 
 #include "api/audio/audio_frame.h"
+#include "base/containers/span.h"
 #include "common_audio/resampler/include/push_resampler.h"
 #include "test/gtest.h"
 
@@ -56,7 +57,7 @@ void SetMonoFrame(float data, int sample_rate_hz, AudioFrame* frame) {
   frame->num_channels_ = 1;
   frame->sample_rate_hz_ = sample_rate_hz;
   frame->samples_per_channel_ = GetFrameSize(sample_rate_hz);
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel_; i++) {
     frame_data[i] = static_cast<int16_t>(data * i);
   }
@@ -77,7 +78,7 @@ void SetStereoFrame(float left,
   frame->num_channels_ = 2;
   frame->sample_rate_hz_ = sample_rate_hz;
   frame->samples_per_channel_ = GetFrameSize(sample_rate_hz);
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel_; i++) {
     frame_data[i * 2] = static_cast<int16_t>(left * i);
     frame_data[i * 2 + 1] = static_cast<int16_t>(right * i);
@@ -101,7 +102,7 @@ void SetQuadFrame(float ch1,
   frame->num_channels_ = 4;
   frame->sample_rate_hz_ = sample_rate_hz;
   frame->samples_per_channel_ = GetFrameSize(sample_rate_hz);
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel_; i++) {
     frame_data[i * 4] = static_cast<int16_t>(ch1 * i);
     frame_data[i * 4 + 1] = static_cast<int16_t>(ch2 * i);
@@ -128,8 +129,8 @@ float ComputeSNR(const AudioFrame& ref_frame,
   for (size_t delay = 0; delay <= max_delay; delay++) {
     float mse = 0;
     float variance = 0;
-    const int16_t* ref_frame_data = ref_frame.data();
-    const int16_t* test_frame_data = test_frame.data();
+    base::span<const int16_t> ref_frame_data = ref_frame.data();
+    base::span<const int16_t> test_frame_data = test_frame.data();
     for (size_t i = 0;
          i < ref_frame.samples_per_channel_ * ref_frame.num_channels_ - delay;
          i++) {
@@ -152,8 +153,8 @@ float ComputeSNR(const AudioFrame& ref_frame,
 void VerifyFramesAreEqual(const AudioFrame& ref_frame,
                           const AudioFrame& test_frame) {
   VerifyParams(ref_frame, test_frame);
-  const int16_t* ref_frame_data = ref_frame.data();
-  const int16_t* test_frame_data = test_frame.data();
+  base::span<const int16_t> ref_frame_data = ref_frame.data();
+  base::span<const int16_t> test_frame_data = test_frame.data();
   for (size_t i = 0;
        i < ref_frame.samples_per_channel_ * ref_frame.num_channels_; i++) {
     EXPECT_EQ(ref_frame_data[i], test_frame_data[i]);

@@ -15,6 +15,7 @@
 #include <stdint.h>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/forward_error_correction.h"
 
 namespace webrtc {
@@ -71,7 +72,7 @@ class Flexfec03HeaderWriter : public FecHeaderWriter {
   Flexfec03HeaderWriter();
   ~Flexfec03HeaderWriter() override;
 
-  size_t MinPacketMaskSize(const uint8_t* packet_mask,
+  size_t MinPacketMaskSize(base::span<const uint8_t> packet_mask,
                            size_t packet_mask_size) const override;
 
   size_t FecHeaderSize(size_t packet_mask_row_size) const override;

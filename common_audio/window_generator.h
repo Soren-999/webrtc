@@ -13,6 +13,8 @@
 
 #include <stddef.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // Helper class with generators for various signal transform windows.
@@ -22,8 +24,10 @@ class WindowGenerator {
   WindowGenerator(const WindowGenerator&) = delete;
   WindowGenerator& operator=(const WindowGenerator&) = delete;
 
-  static void Hanning(int length, float* window);
-  static void KaiserBesselDerived(float alpha, size_t length, float* window);
+  static void Hanning(int length, base::span<float> window);
+  static void KaiserBesselDerived(float alpha,
+                                  size_t length,
+                                  base::span<float> window);
 };
 
 }  // namespace webrtc

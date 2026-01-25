@@ -28,6 +28,8 @@
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_rotation.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "test/frame_utils.h"
 #include "test/gmock.h"
@@ -44,13 +46,14 @@ void Calc16ByteAlignedStride(int width, int* stride_y, int* stride_uv) {
   *stride_uv = 16 * ((width + 31) / 32);
 }
 
-int PrintPlane(const uint8_t* buf,
+int PrintPlane(base::span<const uint8_t> buf,
                int width,
                int height,
                int stride,
                FILE* file) {
-  for (int i = 0; i < height; i++, buf += stride) {
-    if (fwrite(buf, 1, width, file) != static_cast<unsigned int>(width))
+  for (int i = 0; i < height;
+       i++, buf = buf.subspan(base::checked_cast<size_t>(stride))) {
+    if (fwrite(buf.data(), 1, width, file) != static_cast<unsigned int>(width))
       return -1;
   }
   return 0;
@@ -147,10 +150,10 @@ TEST_F(TestLibYuv, ConvertTest) {
   int ret = libyuv::I420Copy(
       out_i420_buffer.get(), width_, out_i420_buffer.get() + y_size,
       width_ >> 1, out_i420_buffer.get() + y_size + u_size, width_ >> 1,
-      res_i420_buffer->MutableDataY(), res_i420_buffer->StrideY(),
-      res_i420_buffer->MutableDataU(), res_i420_buffer->StrideU(),
-      res_i420_buffer->MutableDataV(), res_i420_buffer->StrideV(), width_,
-      height_);
+      res_i420_buffer->MutableDataY().data(), res_i420_buffer->StrideY(),
+      res_i420_buffer->MutableDataU().data(), res_i420_buffer->StrideU(),
+      res_i420_buffer->MutableDataV().data(), res_i420_buffer->StrideV(),
+      width_, height_);
   EXPECT_EQ(0, ret);
 
   if (PrintVideoFrame(*res_i420_buffer, output_file) < 0) {
@@ -173,9 +176,9 @@ TEST_F(TestLibYuv, ConvertTest) {
                                res_rgb_buffer2.get()));
 
   ret = libyuv::ConvertToI420(
-      res_rgb_buffer2.get(), 0, res_i420_buffer->MutableDataY(),
-      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU(),
-      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV(),
+      res_rgb_buffer2.get(), 0, res_i420_buffer->MutableDataY().data(),
+      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU().data(),
+      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV().data(),
       res_i420_buffer->StrideV(), 0, 0, width_, height_,
       res_i420_buffer->width(), res_i420_buffer->height(), libyuv::kRotate0,
       ConvertVideoType(VideoType::kRGB24));
@@ -197,9 +200,9 @@ TEST_F(TestLibYuv, ConvertTest) {
                                out_uyvy_buffer.get()));
 
   ret = libyuv::ConvertToI420(
-      out_uyvy_buffer.get(), 0, res_i420_buffer->MutableDataY(),
-      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU(),
-      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV(),
+      out_uyvy_buffer.get(), 0, res_i420_buffer->MutableDataY().data(),
+      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU().data(),
+      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV().data(),
       res_i420_buffer->StrideV(), 0, 0, width_, height_,
       res_i420_buffer->width(), res_i420_buffer->height(), libyuv::kRotate0,
       ConvertVideoType(VideoType::kUYVY));
@@ -219,9 +222,9 @@ TEST_F(TestLibYuv, ConvertTest) {
                                out_yuy2_buffer.get()));
 
   ret = libyuv::ConvertToI420(
-      out_yuy2_buffer.get(), 0, res_i420_buffer->MutableDataY(),
-      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU(),
-      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV(),
+      out_yuy2_buffer.get(), 0, res_i420_buffer->MutableDataY().data(),
+      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU().data(),
+      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV().data(),
       res_i420_buffer->StrideV(), 0, 0, width_, height_,
       res_i420_buffer->width(), res_i420_buffer->height(), libyuv::kRotate0,
       ConvertVideoType(VideoType::kYUY2));
@@ -243,9 +246,9 @@ TEST_F(TestLibYuv, ConvertTest) {
                                out_rgb565_buffer.get()));
 
   ret = libyuv::ConvertToI420(
-      out_rgb565_buffer.get(), 0, res_i420_buffer->MutableDataY(),
-      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU(),
-      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV(),
+      out_rgb565_buffer.get(), 0, res_i420_buffer->MutableDataY().data(),
+      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU().data(),
+      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV().data(),
       res_i420_buffer->StrideV(), 0, 0, width_, height_,
       res_i420_buffer->width(), res_i420_buffer->height(), libyuv::kRotate0,
       ConvertVideoType(VideoType::kRGB565));
@@ -270,9 +273,9 @@ TEST_F(TestLibYuv, ConvertTest) {
                                out_argb8888_buffer.get()));
 
   ret = libyuv::ConvertToI420(
-      out_argb8888_buffer.get(), 0, res_i420_buffer->MutableDataY(),
-      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU(),
-      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV(),
+      out_argb8888_buffer.get(), 0, res_i420_buffer->MutableDataY().data(),
+      res_i420_buffer->StrideY(), res_i420_buffer->MutableDataU().data(),
+      res_i420_buffer->StrideU(), res_i420_buffer->MutableDataV().data(),
       res_i420_buffer->StrideV(), 0, 0, width_, height_,
       res_i420_buffer->width(), res_i420_buffer->height(), libyuv::kRotate0,
       ConvertVideoType(VideoType::kARGB));
@@ -315,10 +318,10 @@ TEST_F(TestLibYuv, ConvertAlignedFrame) {
   int ret = libyuv::I420Copy(
       out_i420_buffer.get(), width_, out_i420_buffer.get() + y_size,
       width_ >> 1, out_i420_buffer.get() + y_size + u_size, width_ >> 1,
-      res_i420_buffer->MutableDataY(), res_i420_buffer->StrideY(),
-      res_i420_buffer->MutableDataU(), res_i420_buffer->StrideU(),
-      res_i420_buffer->MutableDataV(), res_i420_buffer->StrideV(), width_,
-      height_);
+      res_i420_buffer->MutableDataY().data(), res_i420_buffer->StrideY(),
+      res_i420_buffer->MutableDataU().data(), res_i420_buffer->StrideU(),
+      res_i420_buffer->MutableDataV().data(), res_i420_buffer->StrideV(),
+      width_, height_);
 
   EXPECT_EQ(0, ret);
 
@@ -340,7 +343,7 @@ TEST_F(TestLibYuv, NV12Scale2x2to2x2) {
   std::vector<uint8_t> dst_y(4);
   std::vector<uint8_t> dst_uv(2);
 
-  uint8_t* tmp_buffer = nullptr;
+  base::span<uint8_t> tmp_buffer = {};
 
   NV12Scale(tmp_buffer, src_y.data(), 2, src_uv.data(), 2, 2, 2, dst_y.data(),
             2, dst_uv.data(), 2, 2, 2);
@@ -365,7 +368,7 @@ TEST_F(TestLibYuv, NV12Scale4x4to2x2) {
                     dst_chroma_width * dst_chroma_height * 2);
   tmp_buffer.shrink_to_fit();
 
-  NV12Scale(tmp_buffer.data(), src_y, 4, src_uv, 4, 4, 4, dst_y.data(), 2,
+  NV12Scale(tmp_buffer, src_y, 4, src_uv, 4, 4, 4, dst_y.data(), 2,
             dst_uv.data(), 2, 2, 2);
 
   EXPECT_THAT(dst_y, ::testing::ElementsAre(

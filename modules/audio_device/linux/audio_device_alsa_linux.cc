@@ -12,6 +12,7 @@
 
 #include <asm-generic/errno.h>
 
+#include <array>
 #include <cerrno>
 #include <cstdint>
 #include <cstdlib>
@@ -20,6 +21,8 @@
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "modules/audio_device/linux/latebindingsymboltable_linux.h"
@@ -102,8 +105,8 @@ AudioDeviceLinuxALSA::AudioDeviceLinuxALSA()
       _playoutFreq(ALSA_PLAYOUT_FREQ),
       _recChannels(ALSA_CAPTURE_CH),
       _playChannels(ALSA_PLAYOUT_CH),
-      _recordingBuffer(nullptr),
-      _playoutBuffer(nullptr),
+      _recordingBuffer({}),
+      _playoutBuffer({}),
       _recordingFramesLeft(0),
       _playoutFramesLeft(0),
       _initialized(false),
@@ -113,7 +116,8 @@ AudioDeviceLinuxALSA::AudioDeviceLinuxALSA()
       _playIsInitialized(false),
       _recordingDelay(0),
       _playoutDelay(0) {
-  memset(_oldKeyState, 0, sizeof(_oldKeyState));
+  memset(_oldKeyState.data(), 0,
+         base::SpanificationSizeofForStdArray(_oldKeyState));
   RTC_DLOG(LS_INFO) << __FUNCTION__ << " created";
 }
 
@@ -127,13 +131,13 @@ AudioDeviceLinuxALSA::~AudioDeviceLinuxALSA() {
   Terminate();
 
   // Clean up the recording buffer and playout buffer.
-  if (_recordingBuffer) {
+  if (!_recordingBuffer.empty()) {
     delete[] _recordingBuffer;
-    _recordingBuffer = nullptr;
+    _recordingBuffer = {};
   }
-  if (_playoutBuffer) {
+  if (!_playoutBuffer.empty()) {
     delete[] _playoutBuffer;
-    _playoutBuffer = nullptr;
+    _playoutBuffer = {};
   }
 }
 
@@ -630,7 +634,7 @@ int32_t AudioDeviceLinuxALSA::SetPlayoutDevice(
 
 int32_t AudioDeviceLinuxALSA::PlayoutDeviceName(
     uint16_t index,
-    char name[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize> name,
     char guid[kAdmMaxGuidSize]) {
   const uint16_t nDevices(PlayoutDevices());
 
@@ -638,7 +642,7 @@ int32_t AudioDeviceLinuxALSA::PlayoutDeviceName(
     return -1;
   }
 
-  memset(name, 0, kAdmMaxDeviceNameSize);
+  memset(name.data(), 0, kAdmMaxDeviceNameSize);
 
   if (guid != nullptr) {
     memset(guid, 0, kAdmMaxGuidSize);
@@ -649,7 +653,7 @@ int32_t AudioDeviceLinuxALSA::PlayoutDeviceName(
 
 int32_t AudioDeviceLinuxALSA::RecordingDeviceName(
     uint16_t index,
-    char name[kAdmMaxDeviceNameSize],
+    base::span<char, kAdmMaxDeviceNameSize> name,
     char guid[kAdmMaxGuidSize]) {
   const uint16_t nDevices(RecordingDevices());
 
@@ -657,7 +661,7 @@ int32_t AudioDeviceLinuxALSA::RecordingDeviceName(
     return -1;
   }
 
-  memset(name, 0, kAdmMaxDeviceNameSize);
+  memset(name.data(), 0, kAdmMaxDeviceNameSize);
 
   if (guid != nullptr) {
     memset(guid, 0, kAdmMaxGuidSize);
@@ -792,7 +796,7 @@ int32_t AudioDeviceLinuxALSA::InitPlayoutLocked() {
   GetDevicesInfo(2, true, _outputDeviceIndex, deviceName,
                  kAdmMaxDeviceNameSize);
 
-  RTC_LOG(LS_VERBOSE) << "InitPlayout open (" << deviceName << ")";
+  RTC_LOG(LS_VERBOSE) << "InitPlayout open (" << deviceName.data() << ")";
 
   errVal = LATE(snd_pcm_open)(&_handlePlayout, deviceName,
                               SND_PCM_STREAM_PLAYBACK, SND_PCM_NONBLOCK);
@@ -916,7 +920,7 @@ int32_t AudioDeviceLinuxALSA::InitRecordingLocked() {
   GetDevicesInfo(2, false, _inputDeviceIndex, deviceName,
                  kAdmMaxDeviceNameSize);
 
-  RTC_LOG(LS_VERBOSE) << "InitRecording open (" << deviceName << ")";
+  RTC_LOG(LS_VERBOSE) << "InitRecording open (" << deviceName.data() << ")";
   errVal = LATE(snd_pcm_open)(&_handleRecord, deviceName,
                               SND_PCM_STREAM_CAPTURE, SND_PCM_NONBLOCK);
 
@@ -1029,9 +1033,9 @@ int32_t AudioDeviceLinuxALSA::StartRecording() {
   _recordingFramesLeft = _recordingFramesIn10MS;
 
   // Make sure we only create the buffer once.
-  if (!_recordingBuffer)
+  if (_recordingBuffer.empty())
     _recordingBuffer = new int8_t[_recordingBufferSizeIn10MS];
-  if (!_recordingBuffer) {
+  if (_recordingBuffer.empty()) {
     RTC_LOG(LS_ERROR) << "failed to alloc recording buffer";
     _recording = false;
     return -1;
@@ -1090,9 +1094,9 @@ int32_t AudioDeviceLinuxALSA::StopRecordingLocked() {
   _ptrThreadRec.Finalize();
 
   _recordingFramesLeft = 0;
-  if (_recordingBuffer) {
+  if (!_recordingBuffer.empty()) {
     delete[] _recordingBuffer;
-    _recordingBuffer = nullptr;
+    _recordingBuffer = {};
   }
 
   // Stop and close pcm recording device.
@@ -1145,9 +1149,9 @@ int32_t AudioDeviceLinuxALSA::StartPlayout() {
   _playing = true;
 
   _playoutFramesLeft = 0;
-  if (!_playoutBuffer)
+  if (_playoutBuffer.empty())
     _playoutBuffer = new int8_t[_playoutBufferSizeIn10MS];
-  if (!_playoutBuffer) {
+  if (_playoutBuffer.empty()) {
     RTC_LOG(LS_ERROR) << "failed to alloc playout buf";
     _playing = false;
     return -1;
@@ -1194,7 +1198,7 @@ int32_t AudioDeviceLinuxALSA::StopPlayoutLocked() {
 
   _playoutFramesLeft = 0;
   delete[] _playoutBuffer;
-  _playoutBuffer = nullptr;
+  _playoutBuffer = {};
 
   // stop and close pcm playout device
   int errVal = LATE(snd_pcm_drop)(_handlePlayout);
@@ -1231,7 +1235,7 @@ bool AudioDeviceLinuxALSA::Playing() const {
 int32_t AudioDeviceLinuxALSA::GetDevicesInfo(const int32_t function,
                                              const bool playback,
                                              const int32_t enumDeviceNo,
-                                             char* enumDeviceName,
+                                             base::span<char> enumDeviceName,
                                              const int32_t ednLen) const {
   // Device enumeration based on libjingle implementation
   // by Tristan Schmelcher at Google Inc.
@@ -1266,7 +1270,7 @@ int32_t AudioDeviceLinuxALSA::GetDevicesInfo(const int32_t function,
     if ((function == FUNC_GET_DEVICE_NAME ||
          function == FUNC_GET_DEVICE_NAME_FOR_AN_ENUM) &&
         enumDeviceNo == 0) {
-      strcpy(enumDeviceName, "default");
+      strcpy(enumDeviceName.data(), "default");
 
       err = LATE(snd_device_name_free_hint)(hints);
       if (err != 0) {
@@ -1312,18 +1316,18 @@ int32_t AudioDeviceLinuxALSA::GetDevicesInfo(const int32_t function,
         }
         if ((FUNC_GET_DEVICE_NAME == function) && (enumDeviceNo == enumCount)) {
           // We have found the enum device, copy the name to buffer.
-          strncpy(enumDeviceName, desc, ednLen);
+          strncpy(enumDeviceName.data(), desc, ednLen);
           enumDeviceName[ednLen - 1] = '\0';
           keepSearching = false;
           // Replace '\n' with '-'.
-          char* pret = strchr(enumDeviceName, '\n' /*0xa*/);  // LF
+          char* pret = strchr(enumDeviceName.data(), '\n' /*0xa*/);  // LF
           if (pret)
             *pret = '-';
         }
         if ((FUNC_GET_DEVICE_NAME_FOR_AN_ENUM == function) &&
             (enumDeviceNo == enumCount)) {
           // We have found the enum device, copy the name to buffer.
-          strncpy(enumDeviceName, name, ednLen);
+          strncpy(enumDeviceName.data(), name, ednLen);
           enumDeviceName[ednLen - 1] = '\0';
           keepSearching = false;
         }
@@ -1630,7 +1634,7 @@ bool AudioDeviceLinuxALSA::RecThreadProcess() {
 
 bool AudioDeviceLinuxALSA::KeyPressed() const {
 #if defined(WEBRTC_USE_X11)
-  char szKey[32];
+  std::array<char, 32> szKey;
   unsigned int i = 0;
   char state = 0;
 
@@ -1638,14 +1642,15 @@ bool AudioDeviceLinuxALSA::KeyPressed() const {
     return false;
 
   // Check key map status
-  XQueryKeymap(_XDisplay, szKey);
+  XQueryKeymap(_XDisplay, szKey.data());
 
   // A bit change in keymap means a key is pressed
-  for (i = 0; i < sizeof(szKey); i++)
+  for (i = 0; i < base::SpanificationSizeofForStdArray(szKey); i++)
     state |= (szKey[i] ^ _oldKeyState[i]) & szKey[i];
 
   // Save old state
-  memcpy((char*)_oldKeyState, (char*)szKey, sizeof(_oldKeyState));
+  memcpy((char*)_oldKeyState.data(), (char*)szKey.data(),
+         base::SpanificationSizeofForStdArray(_oldKeyState));
   return (state != 0);
 #else
   return false;

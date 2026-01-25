@@ -25,16 +25,16 @@ TEST(TestVideoFrameBufferPool, SimpleFrameReuse) {
   EXPECT_EQ(16, buffer->width());
   EXPECT_EQ(16, buffer->height());
   // Extract non-refcounted pointers for testing.
-  const uint8_t* y_ptr = buffer->DataY();
-  const uint8_t* u_ptr = buffer->DataU();
-  const uint8_t* v_ptr = buffer->DataV();
+  const uint8_t* y_ptr = buffer->DataY().data();
+  const uint8_t* u_ptr = buffer->DataU().data();
+  const uint8_t* v_ptr = buffer->DataV().data();
   // Release buffer so that it is returned to the pool.
   buffer = nullptr;
   // Check that the memory is resued.
   buffer = pool.CreateI420Buffer(16, 16);
-  EXPECT_EQ(y_ptr, buffer->DataY());
-  EXPECT_EQ(u_ptr, buffer->DataU());
-  EXPECT_EQ(v_ptr, buffer->DataV());
+  EXPECT_EQ(y_ptr, buffer->DataY().data());
+  EXPECT_EQ(u_ptr, buffer->DataU().data());
+  EXPECT_EQ(v_ptr, buffer->DataV().data());
 }
 
 TEST(TestVideoFrameBufferPool, FailToReuseWrongSize) {
@@ -62,7 +62,7 @@ TEST(TestVideoFrameBufferPool, FrameValidAfterPoolDestruction) {
   EXPECT_EQ(16, buffer->height());
   // Access buffer, so that ASAN could find any issues if buffer
   // doesn't outlive the buffer pool.
-  memset(buffer->MutableDataY(), 0xA5, 16 * buffer->StrideY());
+  memset(buffer->MutableDataY().data(), 0xA5, 16 * buffer->StrideY());
 }
 
 TEST(TestVideoFrameBufferPool, MaxNumberOfBuffers) {

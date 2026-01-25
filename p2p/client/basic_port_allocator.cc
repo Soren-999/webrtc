@@ -11,6 +11,7 @@
 #include "p2p/client/basic_port_allocator.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -1395,7 +1396,8 @@ void AllocationSequence::Stop() {
 
 void AllocationSequence::Process(int epoch) {
   RTC_DCHECK(Thread::Current() == session_->network_thread());
-  const char* const PHASE_NAMES[kNumPhases] = {"Udp", "Relay", "Tcp"};
+  const std::array<const char*, kNumPhases> PHASE_NAMES = {"Udp", "Relay",
+                                                           "Tcp"};
 
   if (epoch != epoch_)
     return;

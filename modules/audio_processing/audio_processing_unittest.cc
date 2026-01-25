@@ -42,6 +42,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "common_audio/resampler/include/push_resampler.h"
@@ -93,7 +94,7 @@ enum StreamDirection { kForward = 0, kReverse };
 void ConvertToFloat(const int16_t* int_data, ChannelBuffer<float>* cb) {
   ChannelBuffer<int16_t> cb_int(cb->num_frames(), cb->num_channels());
   Deinterleave(int_data, cb->num_frames(), cb->num_channels(),
-               cb_int.channels());
+               cb_int.channels().data());
   for (size_t i = 0; i < cb->num_channels(); ++i) {
     S16ToFloat(cb_int.channels()[i], cb->num_frames(), cb->channels()[i]);
   }
@@ -103,27 +104,29 @@ void ConvertToFloat(const Int16FrameData& frame, ChannelBuffer<float>* cb) {
   ConvertToFloat(frame.data.data(), cb);
 }
 
-void MixStereoToMono(const float* stereo,
-                     float* mono,
+void MixStereoToMono(base::span<const float> stereo,
+                     base::span<float> mono,
                      size_t samples_per_channel) {
   for (size_t i = 0; i < samples_per_channel; ++i)
     mono[i] = (stereo[i * 2] + stereo[i * 2 + 1]) / 2;
 }
 
-void MixStereoToMono(const int16_t* stereo,
-                     int16_t* mono,
+void MixStereoToMono(base::span<const int16_t> stereo,
+                     base::span<int16_t> mono,
                      size_t samples_per_channel) {
   for (size_t i = 0; i < samples_per_channel; ++i)
     mono[i] = (stereo[i * 2] + stereo[i * 2 + 1]) >> 1;
 }
 
-void CopyLeftToRightChannel(int16_t* stereo, size_t samples_per_channel) {
+void CopyLeftToRightChannel(base::span<int16_t> stereo,
+                            size_t samples_per_channel) {
   for (size_t i = 0; i < samples_per_channel; i++) {
     stereo[i * 2 + 1] = stereo[i * 2];
   }
 }
 
-void VerifyChannelsAreEqual(const int16_t* stereo, size_t samples_per_channel) {
+void VerifyChannelsAreEqual(base::span<const int16_t> stereo,
+                            size_t samples_per_channel) {
   for (size_t i = 0; i < samples_per_channel; i++) {
     EXPECT_EQ(stereo[i * 2 + 1], stereo[i * 2]);
   }
@@ -258,12 +261,12 @@ void OpenFileAndReadMessage(absl::string_view filename, MessageLite* msg) {
 // `int_data` and `float_data` are just temporary space that must be
 // sufficiently large to hold the 10 ms chunk.
 bool ReadChunk(FILE* file,
-               int16_t* int_data,
-               float* float_data,
+               base::span<int16_t> int_data,
+               base::span<float> float_data,
                ChannelBuffer<float>* cb) {
   // The files always contain stereo audio.
   size_t frame_size = cb->num_frames() * 2;
-  size_t read_count = fread(int_data, sizeof(int16_t), frame_size, file);
+  size_t read_count = fread(int_data.data(), sizeof(int16_t), frame_size, file);
   if (read_count != frame_size) {
     // Check that the file really ended.
     RTC_DCHECK(feof(file));
@@ -274,7 +277,7 @@ bool ReadChunk(FILE* file,
   if (cb->num_channels() == 1) {
     MixStereoToMono(float_data, cb->channels()[0], cb->num_frames());
   } else {
-    Deinterleave(float_data, cb->num_frames(), 2, cb->channels());
+    Deinterleave(float_data.data(), cb->num_frames(), 2, cb->channels().data());
   }
 
   return true;
@@ -530,8 +533,7 @@ bool ApmTest::ReadFrame(FILE* file,
   }
 
   if (frame->num_channels() == 1) {
-    MixStereoToMono(frame->data.data(), frame->data.data(),
-                    frame->samples_per_channel());
+    MixStereoToMono(frame->data, frame->data, frame->samples_per_channel());
   }
 
   if (cb) {
@@ -562,10 +564,9 @@ void ApmTest::ReadFrameWithRewind(FILE* file, Int16FrameData* frame) {
 int ApmTest::ProcessStreamChooser(Format format) {
   if (format == kIntFormat) {
     return apm_->ProcessStream(
-        frame_.data.data(),
+        frame_.data, StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
         StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-        StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-        frame_.data.data());
+        frame_.data);
   }
   return apm_->ProcessStream(
       float_cb_->channels(),
@@ -577,10 +578,10 @@ int ApmTest::ProcessStreamChooser(Format format) {
 int ApmTest::AnalyzeReverseStreamChooser(Format format) {
   if (format == kIntFormat) {
     return apm_->ProcessReverseStream(
-        revframe_.data.data(),
+        revframe_.data,
         StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
         StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
-        revframe_.data.data());
+        revframe_.data);
   }
   return apm_->AnalyzeReverseStream(
       revfloat_cb_->channels(),
@@ -638,21 +639,21 @@ void ApmTest::ProcessDelayVerificationTest(int delay_ms,
     }
     EXPECT_EQ(
         AudioProcessing::kNoError,
-        apm_->ProcessReverseStream(reverse_frame->data.data(),
+        apm_->ProcessReverseStream(reverse_frame->data,
                                    StreamConfig(reverse_frame->sample_rate_hz,
                                                 reverse_frame->num_channels()),
                                    StreamConfig(reverse_frame->sample_rate_hz,
                                                 reverse_frame->num_channels()),
-                                   reverse_frame->data.data()));
+                                   reverse_frame->data));
     EXPECT_EQ(AudioProcessing::kNoError,
               apm_->set_stream_delay_ms(system_delay_ms));
     EXPECT_EQ(AudioProcessing::kNoError,
-              apm_->ProcessStream(process_frame->data.data(),
+              apm_->ProcessStream(process_frame->data,
                                   StreamConfig(process_frame->sample_rate_hz,
                                                process_frame->num_channels()),
                                   StreamConfig(process_frame->sample_rate_hz,
                                                process_frame->num_channels()),
-                                  process_frame->data.data()));
+                                  process_frame->data));
     frame = frame_queue.front();
     frame_queue.pop();
     delete frame;
@@ -754,16 +755,16 @@ void ApmTest::TestChangingChannelsInt16Interface(
 
   EXPECT_EQ(expected_return,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   EXPECT_EQ(expected_return,
             apm_->ProcessReverseStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
 }
 
 void ApmTest::TestChangingForwardChannels(
@@ -858,7 +859,7 @@ TEST_F(ApmTest, PreAmplifier) {
 
   auto compute_power = [](const Int16FrameData& frame) {
     ArrayView<const int16_t> data = frame.view().data();
-    return std::accumulate(data.begin(), data.end(), 0.0f,
+    return std::accumulate(data.begin().data(), data.end(), 0.0f,
                            [](float a, float b) { return a + b * b; }) /
            data.size() / 32768 / 32768;
   };
@@ -961,7 +962,7 @@ TEST_F(ApmTest, CaptureLevelAdjustment) {
 
   auto compute_power = [](const Int16FrameData& frame) {
     ArrayView<const int16_t> data = frame.view().data();
-    return std::accumulate(data.begin(), data.end(), 0.0f,
+    return std::accumulate(data.begin().data(), data.end(), 0.0f,
                            [](float a, float b) { return a + b * b; }) /
            data.size() / 32768 / 32768;
   };
@@ -1152,10 +1153,10 @@ void ApmTest::RunQuantizedVolumeDoesNotGetStuckTest(int sample_rate) {
     apm_->set_stream_analog_level(100);
     EXPECT_EQ(AudioProcessing::kNoError,
               apm_->ProcessStream(
-                  frame_.data.data(),
+                  frame_.data,
                   StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                   StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                  frame_.data.data()));
+                  frame_.data));
     out_analog_level = apm_->recommended_stream_analog_level();
   }
 
@@ -1189,10 +1190,10 @@ void ApmTest::RunManualVolumeChangeIsPossibleTest(int sample_rate) {
     apm_->set_stream_analog_level(out_analog_level);
     EXPECT_EQ(AudioProcessing::kNoError,
               apm_->ProcessStream(
-                  frame_.data.data(),
+                  frame_.data,
                   StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                   StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                  frame_.data.data()));
+                  frame_.data));
     out_analog_level = apm_->recommended_stream_analog_level();
   }
 
@@ -1209,10 +1210,10 @@ void ApmTest::RunManualVolumeChangeIsPossibleTest(int sample_rate) {
     apm_->set_stream_analog_level(out_analog_level);
     EXPECT_EQ(AudioProcessing::kNoError,
               apm_->ProcessStream(
-                  frame_.data.data(),
+                  frame_.data,
                   StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                   StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                  frame_.data.data()));
+                  frame_.data));
     out_analog_level = apm_->recommended_stream_analog_level();
     // Check that AGC respected the manually adjusted volume.
     EXPECT_LT(out_analog_level, highest_level_reached);
@@ -1263,17 +1264,17 @@ TEST_F(ApmTest, NoProcessingWhenAllComponentsDisabledInt) {
     for (int j = 0; j < 1000; j++) {
       EXPECT_EQ(AudioProcessing::kNoError,
                 apm_->ProcessStream(
-                    frame_.data.data(),
+                    frame_.data,
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                    frame_.data.data()));
+                    frame_.data));
       EXPECT_TRUE(frame_.IsEqual(frame_copy));
       EXPECT_EQ(AudioProcessing::kNoError,
                 apm_->ProcessReverseStream(
-                    frame_.data.data(),
+                    frame_.data,
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                    frame_.data.data()));
+                    frame_.data));
       EXPECT_TRUE(frame_.IsEqual(frame_copy));
     }
   }
@@ -1284,29 +1285,29 @@ TEST_F(ApmTest, NoProcessingWhenAllComponentsDisabledFloat) {
   // are disabled.
   const size_t kSamples = 160;
   const int sample_rate = 16000;
-  const float src[kSamples] = {-1.0f, 0.0f, 1.0f};
-  float dest[kSamples] = {};
+  const std::array<float, kSamples> src = {-1.0f, 0.0f, 1.0f};
+  std::array<float, kSamples> dest = {};
 
   auto src_channels = &src[0];
   auto dest_channels = &dest[0];
 
   apm_ = BuiltinAudioProcessingBuilder().Build(CreateEnvironment());
-  EXPECT_NOERR(apm_->ProcessStream(&src_channels, StreamConfig(sample_rate, 1),
+  EXPECT_NOERR(apm_->ProcessStream(&src_channels), StreamConfig(sample_rate, 1),
                                    StreamConfig(sample_rate, 1),
-                                   &dest_channels));
+                                   &dest_channels)));
 
   for (size_t i = 0; i < kSamples; ++i) {
     EXPECT_EQ(src[i], dest[i]);
   }
 
   // Same for ProcessReverseStream.
-  float rev_dest[kSamples] = {};
+  std::array<float, kSamples> rev_dest = {};
   auto rev_dest_channels = &rev_dest[0];
 
   StreamConfig input_stream = {sample_rate, 1};
   StreamConfig output_stream = {sample_rate, 1};
-  EXPECT_NOERR(apm_->ProcessReverseStream(&src_channels, input_stream,
-                                          output_stream, &rev_dest_channels));
+  EXPECT_NOERR(apm_->ProcessReverseStream(&src_channels), input_stream,
+                                          output_stream, &rev_dest_channels)));
 
   for (size_t i = 0; i < kSamples; ++i) {
     EXPECT_EQ(src[i], rev_dest[i]);
@@ -1322,30 +1323,29 @@ TEST_F(ApmTest, IdenticalInputChannelsResultInIdenticalOutputChannels) {
     ASSERT_EQ(0, feof(far_file_));
     ASSERT_EQ(0, feof(near_file_));
     while (ReadFrame(far_file_, &revframe_) && ReadFrame(near_file_, &frame_)) {
-      CopyLeftToRightChannel(revframe_.data.data(),
-                             revframe_.samples_per_channel());
+      CopyLeftToRightChannel(revframe_.data, revframe_.samples_per_channel());
 
       ASSERT_EQ(
           AudioProcessing::kNoError,
           apm_->ProcessReverseStream(
-              revframe_.data.data(),
+              revframe_.data,
               StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
               StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
-              revframe_.data.data()));
+              revframe_.data));
 
-      CopyLeftToRightChannel(frame_.data.data(), frame_.samples_per_channel());
+      CopyLeftToRightChannel(frame_.data, frame_.samples_per_channel());
 
       ASSERT_EQ(AudioProcessing::kNoError, apm_->set_stream_delay_ms(0));
       apm_->set_stream_analog_level(analog_level);
       ASSERT_EQ(AudioProcessing::kNoError,
                 apm_->ProcessStream(
-                    frame_.data.data(),
+                    frame_.data,
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                    frame_.data.data()));
+                    frame_.data));
       analog_level = apm_->recommended_stream_analog_level();
 
-      VerifyChannelsAreEqual(frame_.data.data(), frame_.samples_per_channel());
+      VerifyChannelsAreEqual(frame_.data, frame_.samples_per_channel());
     }
     rewind(far_file_);
     rewind(near_file_);
@@ -1360,16 +1360,16 @@ TEST_F(ApmTest, SplittingFilter) {
   frame_copy.CopyFrom(frame_);
   EXPECT_EQ(AudioProcessing::kNoError,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   EXPECT_EQ(AudioProcessing::kNoError,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   EXPECT_TRUE(frame_.IsEqual(frame_copy));
 
   // 2. Only the level estimator is enabled...
@@ -1379,16 +1379,16 @@ TEST_F(ApmTest, SplittingFilter) {
   apm_->ApplyConfig(apm_config);
   EXPECT_EQ(AudioProcessing::kNoError,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   EXPECT_EQ(AudioProcessing::kNoError,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   EXPECT_TRUE(frame_.IsEqual(frame_copy));
   apm_->ApplyConfig(apm_config);
 
@@ -1402,10 +1402,10 @@ TEST_F(ApmTest, SplittingFilter) {
   EXPECT_EQ(AudioProcessing::kNoError, apm_->set_stream_delay_ms(0));
   EXPECT_EQ(AudioProcessing::kNoError,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   EXPECT_FALSE(frame_.IsEqual(frame_copy));
 }
 
@@ -1598,17 +1598,17 @@ TEST_F(ApmTest, DebugDump) {
   apm_->AttachAecDump(std::move(aec_dump));
   EXPECT_EQ(AudioProcessing::kNoError,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   EXPECT_EQ(
       AudioProcessing::kNoError,
       apm_->ProcessReverseStream(
-          revframe_.data.data(),
+          revframe_.data,
           StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
           StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
-          revframe_.data.data()));
+          revframe_.data));
   apm_->DetachAecDump();
 
   // Verify the file has been written.
@@ -1643,16 +1643,16 @@ TEST_F(ApmTest, DebugDumpFromFileHandle) {
   EXPECT_EQ(
       AudioProcessing::kNoError,
       apm_->ProcessReverseStream(
-          revframe_.data.data(),
+          revframe_.data,
           StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
           StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
-          revframe_.data.data()));
+          revframe_.data));
   EXPECT_EQ(AudioProcessing::kNoError,
             apm_->ProcessStream(
-                frame_.data.data(),
+                frame_.data,
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                 StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                frame_.data.data()));
+                frame_.data));
   apm_->DetachAecDump();
 
   // Verify the file has been written.
@@ -1730,20 +1730,20 @@ TEST_F(ApmTest, Process) {
       EXPECT_EQ(
           AudioProcessing::kNoError,
           apm_->ProcessReverseStream(
-              revframe_.data.data(),
+              revframe_.data,
               StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
               StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
-              revframe_.data.data()));
+              revframe_.data));
 
       EXPECT_EQ(AudioProcessing::kNoError, apm_->set_stream_delay_ms(0));
       apm_->set_stream_analog_level(analog_level);
 
       EXPECT_EQ(AudioProcessing::kNoError,
                 apm_->ProcessStream(
-                    frame_.data.data(),
+                    frame_.data,
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
                     StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                    frame_.data.data()));
+                    frame_.data));
 
       // Ensure the frame was downmixed properly.
       EXPECT_EQ(static_cast<size_t>(test->num_output_channels()),
@@ -1839,7 +1839,7 @@ TEST_F(ApmTest, Process) {
 // Compares the reference and test arrays over a region around the expected
 // delay. Finds the highest SNR in that region and adds the variance and squared
 // error results to the supplied accumulators.
-void UpdateBestSNR(const float* ref,
+void UpdateBestSNR(base::span<const float> ref,
                    const float* test,
                    size_t length,
                    int expected_delay,
@@ -2009,7 +2009,7 @@ class AudioProcessingTest
       // Dump forward output to file.
       RTC_DCHECK_EQ(out_cb.num_bands(), 1u);  // Assumes full frequency band.
       DeinterleavedView<const float> deinterleaved_src(
-          out_cb.channels(), out_cb.num_frames(), out_cb.num_channels());
+          out_cb.channels().data(), out_cb.num_frames(), out_cb.num_channels());
       InterleavedView<float> interleaved_dst(
           float_data.get(), out_cb.num_frames(), out_cb.num_channels());
       Interleave(deinterleaved_src, interleaved_dst);
@@ -2021,7 +2021,7 @@ class AudioProcessingTest
       // Dump reverse output to file.
       RTC_DCHECK_EQ(rev_out_cb.num_bands(), 1u);
       deinterleaved_src = DeinterleavedView<const float>(
-          rev_out_cb.channels(), rev_out_cb.num_frames(),
+          rev_out_cb.channels().data(), rev_out_cb.num_frames(),
           rev_out_cb.num_channels());
       interleaved_dst = InterleavedView<float>(
           float_data.get(), rev_out_cb.num_frames(), rev_out_cb.num_channels());
@@ -2389,12 +2389,12 @@ void RunApmRateAndChannelTest(ArrayView<const int> sample_rates_hz,
                     render_input_num_channels, capture_output_num_channels));
 
                 int result = apm->ProcessReverseStream(
-                    &render_input_frame[0], render_input_stream_config,
-                    render_output_stream_config, &render_output_frame[0]);
+                    render_input_frame, render_input_stream_config,
+                    render_output_stream_configrender_output_frame);
                 EXPECT_EQ(result, AudioProcessing::kNoError);
                 result = apm->ProcessStream(
-                    &capture_input_frame[0], capture_input_stream_config,
-                    capture_output_stream_config, &capture_output_frame[0]);
+                    capture_input_frame, capture_input_stream_config,
+                    capture_output_stream_configcapture_output_frame);
                 EXPECT_EQ(result, AudioProcessing::kNoError);
               }
             }
@@ -2439,10 +2439,9 @@ TEST(ApmConfiguration, EnablePostProcessing) {
                       /* num_channels=*/1);
 
   EXPECT_CALL(*mock_post_processor_ptr, Process(::testing::_)).Times(1);
-  apm->ProcessStream(audio.data.data(),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     audio.data.data());
+  apm->ProcessStream(
+      audio.data, StreamConfig(audio.sample_rate_hz, audio.num_channels()),
+      StreamConfig(audio.sample_rate_hz, audio.num_channels()), audio.data);
 }
 
 TEST(ApmConfiguration, EnablePreProcessing) {
@@ -2463,10 +2462,8 @@ TEST(ApmConfiguration, EnablePreProcessing) {
 
   EXPECT_CALL(*mock_pre_processor_ptr, Process(::testing::_)).Times(1);
   apm->ProcessReverseStream(
-      audio.data.data(),
-      StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-      StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-      audio.data.data());
+      audio.data, StreamConfig(audio.sample_rate_hz, audio.num_channels()),
+      StreamConfig(audio.sample_rate_hz, audio.num_channels()), audio.data);
 }
 
 TEST(ApmConfiguration, EnableCaptureAnalyzer) {
@@ -2486,10 +2483,9 @@ TEST(ApmConfiguration, EnableCaptureAnalyzer) {
                       /* num_channels=*/1);
 
   EXPECT_CALL(*mock_capture_analyzer_ptr, Analyze(::testing::_)).Times(1);
-  apm->ProcessStream(audio.data.data(),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     audio.data.data());
+  apm->ProcessStream(
+      audio.data, StreamConfig(audio.sample_rate_hz, audio.num_channels()),
+      StreamConfig(audio.sample_rate_hz, audio.num_channels()), audio.data);
 }
 
 TEST(ApmConfiguration, PreProcessingReceivesRuntimeSettings) {
@@ -2514,10 +2510,8 @@ TEST(ApmConfiguration, PreProcessingReceivesRuntimeSettings) {
   EXPECT_CALL(*mock_pre_processor_ptr, SetRuntimeSetting(::testing::_))
       .Times(1);
   apm->ProcessReverseStream(
-      audio.data.data(),
-      StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-      StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-      audio.data.data());
+      audio.data, StreamConfig(audio.sample_rate_hz, audio.num_channels()),
+      StreamConfig(audio.sample_rate_hz, audio.num_channels()), audio.data);
 }
 
 class MockEchoControlFactory : public EchoControlFactory {
@@ -2553,19 +2547,15 @@ TEST(ApmConfiguration, EchoControlInjection) {
   audio.SetProperties(AudioProcessing::GetFrameSize(
                           AudioProcessing::NativeRate::kSampleRate16kHz),
                       /* num_channels=*/1);
-  apm->ProcessStream(audio.data.data(),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     audio.data.data());
+  apm->ProcessStream(
+      audio.data, StreamConfig(audio.sample_rate_hz, audio.num_channels()),
+      StreamConfig(audio.sample_rate_hz, audio.num_channels()), audio.data);
   apm->ProcessReverseStream(
-      audio.data.data(),
-      StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-      StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-      audio.data.data());
-  apm->ProcessStream(audio.data.data(),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     StreamConfig(audio.sample_rate_hz, audio.num_channels()),
-                     audio.data.data());
+      audio.data, StreamConfig(audio.sample_rate_hz, audio.num_channels()),
+      StreamConfig(audio.sample_rate_hz, audio.num_channels()), audio.data);
+  apm->ProcessStream(
+      audio.data, StreamConfig(audio.sample_rate_hz, audio.num_channels()),
+      StreamConfig(audio.sample_rate_hz, audio.num_channels()), audio.data);
 }
 
 TEST(ApmConfiguration, EchoDetectorInjection) {
@@ -2596,10 +2586,10 @@ TEST(ApmConfiguration, EchoDetectorInjection) {
                           AudioProcessing::NativeRate::kSampleRate16kHz),
                       /* num_channels=*/1);
 
-  apm->ProcessReverseStream(frame.data.data(), StreamConfig(16000, 1),
-                            StreamConfig(16000, 1), frame.data.data());
-  apm->ProcessStream(frame.data.data(), StreamConfig(16000, 1),
-                     StreamConfig(16000, 1), frame.data.data());
+  apm->ProcessReverseStream(frame.data, StreamConfig(16000, 1),
+                            StreamConfig(16000, 1), frame.data);
+  apm->ProcessStream(frame.data, StreamConfig(16000, 1), StreamConfig(16000, 1),
+                     frame.data);
 
   // When processing rates change, the echo detector is also reinitialized to
   // match those.
@@ -2625,12 +2615,12 @@ TEST(ApmConfiguration, EchoDetectorInjection) {
   frame.SetProperties(AudioProcessing::GetFrameSize(
                           AudioProcessing::NativeRate::kSampleRate48kHz),
                       frame.num_channels());
-  apm->ProcessStream(frame.data.data(), StreamConfig(48000, 1),
-                     StreamConfig(48000, 1), frame.data.data());
-  apm->ProcessReverseStream(frame.data.data(), StreamConfig(48000, 1),
-                            StreamConfig(48000, 1), frame.data.data());
-  apm->ProcessStream(frame.data.data(), StreamConfig(48000, 1),
-                     StreamConfig(48000, 1), frame.data.data());
+  apm->ProcessStream(frame.data, StreamConfig(48000, 1), StreamConfig(48000, 1),
+                     frame.data);
+  apm->ProcessReverseStream(frame.data, StreamConfig(48000, 1),
+                            StreamConfig(48000, 1), frame.data);
+  apm->ProcessStream(frame.data, StreamConfig(48000, 1), StreamConfig(48000, 1),
+                     frame.data);
 }
 
 scoped_refptr<AudioProcessing> CreateApm() {
@@ -2682,7 +2672,7 @@ TEST(MAYBE_ApmStatistics, AECEnabledTest) {
                       /* num_channels=*/1);
 
   // Fill the audio frame with a sawtooth pattern.
-  int16_t* ptr = frame.data.data();
+  base::span<int16_t> ptr = frame.data;
   for (size_t i = 0; i < Int16FrameData::kMaxDataSizeSamples; i++) {
     ptr[i] = 10000 * ((i % 3) - 1);
   }
@@ -2690,17 +2680,17 @@ TEST(MAYBE_ApmStatistics, AECEnabledTest) {
   // Do some processing.
   for (int i = 0; i < 200; i++) {
     EXPECT_EQ(apm->ProcessReverseStream(
-                  frame.data.data(),
+                  frame.data,
                   StreamConfig(frame.sample_rate_hz, frame.num_channels()),
                   StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                  frame.data.data()),
+                  frame.data),
               0);
     EXPECT_EQ(apm->set_stream_delay_ms(0), 0);
     EXPECT_EQ(apm->ProcessStream(
-                  frame.data.data(),
+                  frame.data,
                   StreamConfig(frame.sample_rate_hz, frame.num_channels()),
                   StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                  frame.data.data()),
+                  frame.data),
               0);
   }
 
@@ -2730,7 +2720,7 @@ TEST(ApmStatistics, DoNotReportVoiceDetectedStat) {
                       /* num_channels=*/1);
 
   // Fill the audio frame with a sawtooth pattern.
-  int16_t* ptr = frame.data.data();
+  base::span<int16_t> ptr = frame.data;
   for (size_t i = 0; i < Int16FrameData::kMaxDataSizeSamples; i++) {
     ptr[i] = 10000 * ((i % 3) - 1);
   }
@@ -2740,12 +2730,11 @@ TEST(ApmStatistics, DoNotReportVoiceDetectedStat) {
   apm->Initialize(processing_config);
 
   // No metric should be reported.
-  EXPECT_EQ(apm->ProcessStream(
-                frame.data.data(),
-                StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                frame.data.data()),
-            0);
+  EXPECT_EQ(
+      apm->ProcessStream(
+          frame.data, StreamConfig(frame.sample_rate_hz, frame.num_channels()),
+          StreamConfig(frame.sample_rate_hz, frame.num_channels()), frame.data),
+      0);
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
   EXPECT_FALSE(apm->GetStatistics().voice_detected.has_value());
@@ -2759,12 +2748,11 @@ TEST(ApmStatistics, GetStatisticsReportsNoEchoDetectorStatsWhenDisabled) {
   frame.SetProperties(AudioProcessing::GetFrameSize(
                           AudioProcessing::NativeRate::kSampleRate32kHz),
                       /* num_channels=*/1);
-  ASSERT_EQ(apm->ProcessStream(
-                frame.data.data(),
-                StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                frame.data.data()),
-            0);
+  ASSERT_EQ(
+      apm->ProcessStream(
+          frame.data, StreamConfig(frame.sample_rate_hz, frame.num_channels()),
+          StreamConfig(frame.sample_rate_hz, frame.num_channels()), frame.data),
+      0);
   // Echo detector is disabled by default, no stats reported.
   AudioProcessingStats stats = apm->GetStatistics();
   EXPECT_FALSE(stats.residual_echo_likelihood.has_value());
@@ -2782,12 +2770,11 @@ TEST(ApmStatistics, GetStatisticsReportsEchoDetectorStatsWhenEnabled) {
                           AudioProcessing::NativeRate::kSampleRate32kHz),
                       /* num_channels=*/1);
   // Echo detector enabled: Report stats.
-  ASSERT_EQ(apm->ProcessStream(
-                frame.data.data(),
-                StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                StreamConfig(frame.sample_rate_hz, frame.num_channels()),
-                frame.data.data()),
-            0);
+  ASSERT_EQ(
+      apm->ProcessStream(
+          frame.data, StreamConfig(frame.sample_rate_hz, frame.num_channels()),
+          StreamConfig(frame.sample_rate_hz, frame.num_channels()), frame.data),
+      0);
   AudioProcessingStats stats = apm->GetStatistics();
   EXPECT_TRUE(stats.residual_echo_likelihood.has_value());
   EXPECT_TRUE(stats.residual_echo_likelihood_recent_max.has_value());
@@ -3155,12 +3142,11 @@ TEST_P(ApmFormatHandlingTest, IntApi) {
       BuiltinAudioProcessingBuilder().Build(CreateEnvironment());
   int error;
   if (stream_direction_ == kForward) {
-    error = ap->ProcessStream(input_block.data(), test_params_.input_config,
-                              test_params_.output_config, output_block.data());
+    error = ap->ProcessStream(input_block, test_params_.input_config,
+                              test_params_.output_config, output_block);
   } else {
-    error = ap->ProcessReverseStream(
-        input_block.data(), test_params_.input_config,
-        test_params_.output_config, output_block.data());
+    error = ap->ProcessReverseStream(input_block, test_params_.input_config,
+                                     test_params_.output_config, output_block);
   }
 
   // Check output.

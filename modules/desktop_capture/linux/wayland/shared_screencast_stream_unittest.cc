@@ -140,11 +140,11 @@ TEST_F(MAYBE_PipeWireStreamTest, TestPipeWire) {
 
   // Check frame parameters
   ASSERT_NE(frame, nullptr);
-  ASSERT_NE(frame->data(), nullptr);
+  ASSERT_NE(frame->data().data(), nullptr);
   EXPECT_EQ(frame->rect().width(), kWidth);
   EXPECT_EQ(frame->rect().height(), kHeight);
   EXPECT_EQ(frame->stride(), frame->rect().width() * kBytesPerPixel);
-  EXPECT_EQ(RgbaColor(frame->data()), red_color);
+  EXPECT_EQ(RgbaColor(*frame), red_color);
 
   // Test DesktopFrameQueue
   RgbaColor green_color(0, 255, 0);
@@ -153,16 +153,16 @@ TEST_F(MAYBE_PipeWireStreamTest, TestPipeWire) {
   std::unique_ptr<SharedDesktopFrame> frame2 =
       shared_screencast_stream_->CaptureFrame();
   ASSERT_NE(frame2, nullptr);
-  ASSERT_NE(frame2->data(), nullptr);
+  ASSERT_NE(frame2->data().data(), nullptr);
   EXPECT_EQ(frame2->rect().width(), kWidth);
   EXPECT_EQ(frame2->rect().height(), kHeight);
   EXPECT_EQ(frame2->stride(), frame->rect().width() * kBytesPerPixel);
-  EXPECT_EQ(RgbaColor(frame2->data()), green_color);
+  EXPECT_EQ(RgbaColor(*frame2), green_color);
 
   // Thanks to DesktopFrameQueue we should be able to have two frames shared
   EXPECT_EQ(frame->IsShared(), true);
   EXPECT_EQ(frame2->IsShared(), true);
-  EXPECT_NE(frame->data(), frame2->data());
+  EXPECT_NE(frame->data().data(), frame2->data().data());
 
   // This should result into overwriting a frame in use
   Event frameRecordedEvent;
@@ -176,7 +176,7 @@ TEST_F(MAYBE_PipeWireStreamTest, TestPipeWire) {
 
   // First frame should be now overwritten with blue color
   frameRetrievedEvent.Wait(kShortWait);
-  EXPECT_EQ(RgbaColor(frame->data()), blue_color);
+  EXPECT_EQ(RgbaColor(*frame), blue_color);
 
   // Check we don't process faulty buffers
   Event corruptedMetadataFrameEvent;

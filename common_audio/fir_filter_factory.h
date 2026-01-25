@@ -13,6 +13,8 @@
 
 #include <string.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 class FIRFilter;
@@ -23,7 +25,7 @@ class FIRFilter;
 // `max_input_length`. This is needed because, when vectorizing it is
 // necessary to concatenate the input after the state, and resizing this array
 // dynamically is expensive.
-FIRFilter* CreateFirFilter(const float* coefficients,
+FIRFilter* CreateFirFilter(base::span<const float> coefficients,
                            size_t coefficients_length,
                            size_t max_input_length);
 

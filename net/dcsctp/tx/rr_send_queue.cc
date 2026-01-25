@@ -189,7 +189,8 @@ std::optional<SendQueue::DataToSend> RRSendQueue::OutgoingStream::Produce(
     std::vector<uint8_t> payload =
         is_beginning && is_end
             ? std::move(message).ReleasePayload()
-            : std::vector<uint8_t>(chunk_payload.begin(), chunk_payload.end());
+            : std::vector<uint8_t>(chunk_payload.begin().data(),
+                                   chunk_payload.end());
 
     FSN fsn(item.current_fsn);
     item.current_fsn = FSN(*item.current_fsn + 1);

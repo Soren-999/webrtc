@@ -13,9 +13,12 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
 #include <numeric>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_compare.h"
 
@@ -31,8 +34,9 @@ void ComputeAutoCorrelation(ArrayView<const float> x,
   constexpr int max_lag = auto_corr.size();
   RTC_DCHECK_LT(max_lag, x.size());
   for (int lag = 0; lag < max_lag; ++lag) {
-    auto_corr[lag] =
-        std::inner_product(x.begin(), x.end() - lag, x.begin() + lag, 0.f);
+    auto_corr[lag] = std::inner_product(
+        x.begin().data(), x.end() - lag,
+        x.begin().subspan(base::checked_cast<size_t>(lag)).data(), 0.f);
   }
 }
 
@@ -92,7 +96,7 @@ void ComputeAndPostProcessLpcCoefficients(
   std::array<float, kNumLpcCoefficients> auto_corr;
   ComputeAutoCorrelation(x, auto_corr);
   if (auto_corr[0] == 0.f) {  // Empty frame.
-    std::fill(lpc_coeffs.begin(), lpc_coeffs.end(), 0);
+    std::fill(lpc_coeffs.begin().data(), lpc_coeffs.end(), 0);
     return;
   }
   DenoiseAutoCorrelation(auto_corr);
@@ -124,14 +128,14 @@ void ComputeLpResidual(ArrayView<const float, kNumLpcCoefficients> lpc_coeffs,
   // Edge case: i < kNumLpcCoefficients.
   y[0] = x[0];
   for (int i = 1; i < kNumLpcCoefficients; ++i) {
-    y[i] =
-        std::inner_product(x.crend() - i, x.crend(), lpc_coeffs.cbegin(), x[i]);
+    y[i] = std::inner_product(x.crend() - i, x.crend(),
+                              lpc_coeffs.cbegin().data(), x[i]);
   }
   // Regular case.
   auto last = x.crend();
   for (int i = kNumLpcCoefficients; SafeLt(i, y.size()); ++i, --last) {
     y[i] = std::inner_product(last - kNumLpcCoefficients, last,
-                              lpc_coeffs.cbegin(), x[i]);
+                              lpc_coeffs.cbegin().data(), x[i]);
   }
 }
 

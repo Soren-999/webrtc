@@ -111,7 +111,8 @@ void ReverbModelEstimatorTest::CreateImpulseResponseWithDecay() {
     }
   }
   ArrayView<float> H2_tail(H2_[0][H2_[0].size() - 1]);
-  true_power_tail_ = std::accumulate(H2_tail.begin(), H2_tail.end(), 0.f);
+  true_power_tail_ =
+      std::accumulate(H2_tail.begin().data(), H2_tail.end(), 0.f);
 }
 void ReverbModelEstimatorTest::RunEstimator() {
   const size_t num_capture_channels = H2_.size();
@@ -129,7 +130,7 @@ void ReverbModelEstimatorTest::RunEstimator() {
   mild_estimated_decay_ = estimator.ReverbDecay(/*mild=*/true);
   auto freq_resp_tail = estimator.GetReverbFrequencyResponse();
   estimated_power_tail_ =
-      std::accumulate(freq_resp_tail.begin(), freq_resp_tail.end(), 0.f);
+      std::accumulate(freq_resp_tail.begin().data(), freq_resp_tail.end(), 0.f);
 }
 
 TEST(ReverbModelEstimatorTests, NotChangingDecay) {

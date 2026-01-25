@@ -28,6 +28,7 @@
 #include "api/units/time_delta.h"
 #include "api/voip/voip_statistics.h"
 #include "audio/utility/audio_frame_operations.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "modules/rtp_rtcp/include/receive_statistics.h"
@@ -162,7 +163,7 @@ void AudioIngress::SetReceiveCodecs(
 
 void AudioIngress::ReceivedRTPPacket(ArrayView<const uint8_t> rtp_packet) {
   RtpPacketReceived rtp_packet_received;
-  rtp_packet_received.Parse(rtp_packet.data(), rtp_packet.size());
+  rtp_packet_received.Parse(rtp_packet, rtp_packet.size());
 
   // Set payload type's sampling rate before we feed it into ReceiveStatistics.
   {
@@ -201,7 +202,8 @@ void AudioIngress::ReceivedRTPPacket(ArrayView<const uint8_t> rtp_packet) {
     return;
   }
 
-  const uint8_t* payload = rtp_packet_received.data() + header.headerLength;
+  const uint8_t* payload =
+      rtp_packet_received.data().subspan(header.headerLength).data();
   size_t payload_length = packet_length - header.headerLength;
   size_t payload_data_length = payload_length - header.paddingLength;
   auto data_view = ArrayView<const uint8_t>(payload, payload_data_length);
@@ -219,7 +221,7 @@ void AudioIngress::ReceivedRTPPacket(ArrayView<const uint8_t> rtp_packet) {
 
 void AudioIngress::ReceivedRTCPPacket(ArrayView<const uint8_t> rtcp_packet) {
   rtcp::CommonHeader rtcp_header;
-  if (rtcp_header.Parse(rtcp_packet.data(), rtcp_packet.size()) &&
+  if (rtcp_header.Parse(rtcp_packet, rtcp_packet.size()) &&
       (rtcp_header.type() == rtcp::SenderReport::kPacketType ||
        rtcp_header.type() == rtcp::ReceiverReport::kPacketType)) {
     RTC_DCHECK_GE(rtcp_packet.size(), 8);

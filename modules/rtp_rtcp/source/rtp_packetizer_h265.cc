@@ -17,6 +17,8 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "common_video/h264/h264_common.h"
 #include "common_video/h265/h265_common.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
@@ -223,8 +225,8 @@ bool RtpPacketizerH265::NextPacket(RtpPacketToSend* rtp_packet) {
 void RtpPacketizerH265::NextAggregatePacket(RtpPacketToSend* rtp_packet) {
   size_t payload_capacity = rtp_packet->FreeCapacity();
   RTC_CHECK_GE(payload_capacity, kH265PayloadHeaderSizeBytes);
-  uint8_t* buffer = rtp_packet->AllocatePayload(payload_capacity);
-  RTC_CHECK(buffer);
+  base::span<uint8_t> buffer = rtp_packet->AllocatePayload(payload_capacity);
+  RTC_CHECK(!buffer.empty());
   PacketUnit* packet = &packets_.front();
   RTC_CHECK(packet->first_fragment);
 
@@ -254,10 +256,12 @@ void RtpPacketizerH265::NextAggregatePacket(RtpPacketToSend* rtp_packet) {
     uint8_t temporal_id = fragment[1] & kH265TIDMask;
     temporal_id_min = std::min(temporal_id_min, temporal_id);
 
-    ByteWriter<uint16_t>::WriteBigEndian(&buffer[index], fragment.size());
+    ByteWriter<uint16_t>::WriteBigEndian((&buffer).data()[index],
+                                         fragment.size());
     index += kH265LengthFieldSizeBytes;
     // Add NAL unit.
-    memcpy(&buffer[index], fragment.data(), fragment.size());
+    memcpy(buffer.subspan(base::checked_cast<size_t>(index)).data(),
+           fragment.data(), fragment.size());
     index += fragment.size();
     packets_.pop();
     input_fragments_.pop_front();
@@ -311,15 +315,16 @@ void RtpPacketizerH265::NextFragmentPacket(RtpPacketToSend* rtp_packet) {
   payload_hdr_h = (payload_hdr_h & kH265TypeMaskN) |
                   (H265::NaluType::kFu << 1) | layer_id_h;
   ArrayView<const uint8_t> fragment = packet->source_fragment;
-  uint8_t* buffer = rtp_packet->AllocatePayload(
+  base::span<uint8_t> buffer = rtp_packet->AllocatePayload(
       kH265FuHeaderSizeBytes + kH265PayloadHeaderSizeBytes + fragment.size());
-  RTC_CHECK(buffer);
+  RTC_CHECK(!buffer.empty());
   buffer[0] = payload_hdr_h;
   buffer[1] = payload_hdr_l;
   buffer[2] = fu_header;
 
   // Do not support DONL for fragmentation units, DONL field is not present.
-  memcpy(buffer + kH265FuHeaderSizeBytes + kH265PayloadHeaderSizeBytes,
+  memcpy(buffer.subspan(kH265FuHeaderSizeBytes + kH265PayloadHeaderSizeBytes)
+             .data(),
          fragment.data(), fragment.size());
   if (packet->last_fragment) {
     input_fragments_.pop_front();

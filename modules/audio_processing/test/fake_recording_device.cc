@@ -16,6 +16,7 @@
 #include <optional>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "modules/audio_processing/agc2/gain_map_internal.h"
@@ -75,7 +76,7 @@ class FakeRecordingDeviceLinear final : public FakeRecordingDeviceWorker {
   ~FakeRecordingDeviceLinear() override = default;
   void ModifyBufferInt16(ArrayView<int16_t> buffer) override {
     const size_t number_of_samples = buffer.size();
-    int16_t* data = buffer.data();
+    base::span<int16_t> data = buffer;
     // If an undo level is specified, virtually restore the unmodified
     // microphone level; otherwise simulate the mic gain only.
     const float divisor =
@@ -119,7 +120,7 @@ class FakeRecordingDeviceAgc final : public FakeRecordingDeviceWorker {
     const float scaling_factor =
         ComputeAgcLinearFactor(undo_mic_level_, mic_level_);
     const size_t number_of_samples = buffer.size();
-    int16_t* data = buffer.data();
+    base::span<int16_t> data = buffer;
     for (size_t i = 0; i < number_of_samples; ++i) {
       data[i] = saturated_cast<int16_t>(data[i] * scaling_factor);
     }

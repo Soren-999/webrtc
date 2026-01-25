@@ -294,7 +294,7 @@ class TfLiteModelRunner : public NeuralResidualEchoEstimatorImpl::ModelRunner {
          {ModelInputEnum::kMic, ModelInputEnum::kLinearAecOutput,
           ModelInputEnum::kAecRef}) {
       ArrayView<float> input_tensor = GetInput(input_enum);
-      std::fill(input_tensor.begin(), input_tensor.end(), 0.0f);
+      std::fill(input_tensor.begin().data(), input_tensor.end(), 0.0f);
     }
   }
 
@@ -332,7 +332,8 @@ class TfLiteModelRunner : public NeuralResidualEchoEstimatorImpl::ModelRunner {
 
   bool Invoke() override {
     auto input_state = GetInput(ModelInputEnum::kModelState);
-    std::copy(model_state_.begin(), model_state_.end(), input_state.begin());
+    std::copy(model_state_.begin(), model_state_.end(),
+              input_state.begin().data());
     const TfLiteStatus status = tflite_interpreter_->Invoke();
     if (status != kTfLiteOk && processing_error_log_counter_ <= 0) {
       RTC_LOG(LS_ERROR) << "TfLiteModelRunner::Estimate() "
@@ -345,7 +346,8 @@ class TfLiteModelRunner : public NeuralResidualEchoEstimatorImpl::ModelRunner {
       --processing_error_log_counter_;
     }
     auto output_state = GetOutput(ModelOutputEnum::kModelState);
-    std::copy(output_state.begin(), output_state.end(), model_state_.begin());
+    std::copy(output_state.begin().data(), output_state.end(),
+              model_state_.begin());
     constexpr float kStateDecay = 0.999f;
     for (float& state : model_state_) {
       state *= kStateDecay;

@@ -18,6 +18,7 @@
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 
@@ -47,10 +48,10 @@ scoped_refptr<EncodedImageBuffer> EncodedImageBuffer::Create(Buffer buffer) {
   return make_ref_counted<EncodedImageBuffer>(std::move(buffer));
 }
 
-const uint8_t* EncodedImageBuffer::data() const {
+base::span<const uint8_t> EncodedImageBuffer::data() const {
   return buffer_.data();
 }
-uint8_t* EncodedImageBuffer::data() {
+base::span<uint8_t> EncodedImageBuffer::data() {
   return buffer_.data();
 }
 size_t EncodedImageBuffer::size() const {

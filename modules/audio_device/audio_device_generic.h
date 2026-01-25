@@ -15,6 +15,7 @@
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 
 namespace webrtc {
@@ -43,12 +44,14 @@ class AudioDeviceGeneric {
   // Device enumeration
   virtual int16_t PlayoutDevices() = 0;
   virtual int16_t RecordingDevices() = 0;
-  virtual int32_t PlayoutDeviceName(uint16_t index,
-                                    char name[kAdmMaxDeviceNameSize],
-                                    char guid[kAdmMaxGuidSize]) = 0;
-  virtual int32_t RecordingDeviceName(uint16_t index,
-                                      char name[kAdmMaxDeviceNameSize],
-                                      char guid[kAdmMaxGuidSize]) = 0;
+  virtual int32_t PlayoutDeviceName(
+      uint16_t index,
+      base::span<char, kAdmMaxDeviceNameSize> name,
+      char guid[kAdmMaxGuidSize]) = 0;
+  virtual int32_t RecordingDeviceName(
+      uint16_t index,
+      base::span<char, kAdmMaxDeviceNameSize> name,
+      char guid[kAdmMaxGuidSize]) = 0;
 
   // Device selection
   virtual int32_t SetPlayoutDevice(uint16_t index) = 0;

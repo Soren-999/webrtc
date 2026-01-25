@@ -35,6 +35,7 @@
 #include "api/video/video_bitrate_allocation.h"
 #include "api/video/video_bitrate_allocator.h"
 #include "api/video/video_codec_constants.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/ntp_time_util.h"
@@ -363,7 +364,7 @@ bool RTCPReceiver::ParseCompoundPacket(ArrayView<const uint8_t> packet,
   // block.
   flat_map<uint32_t, RtcpReceivedBlock> received_blocks;
   bool valid = true;
-  for (const uint8_t* next_block = packet.begin();
+  for (base::span<const uint8_t> next_block = packet.begin();
        valid && next_block != packet.end();
        next_block = rtcp_block.NextPacket()) {
     ptrdiff_t remaining_blocks_size = packet.end() - next_block;

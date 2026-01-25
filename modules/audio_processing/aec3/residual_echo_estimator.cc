@@ -140,7 +140,7 @@ void EchoGeneratingPower(size_t num_render_channels,
   GetRenderIndexesToAnalyze(spectrum_buffer, echo_model, filter_delay_blocks,
                             &idx_start, &idx_stop);
 
-  std::fill(X2.begin(), X2.end(), 0.f);
+  std::fill(X2.begin().data(), X2.end(), 0.f);
   if (num_render_channels == 1) {
     for (int k = idx_start; k != idx_stop; k = spectrum_buffer.IncIndex(k)) {
       for (size_t j = 0; j < kFftLengthBy2Plus1; ++j) {

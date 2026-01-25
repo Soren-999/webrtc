@@ -23,6 +23,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/audio_codecs/builtin_audio_encoder_factory.h"
 #include "api/environment/environment_factory.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "modules/audio_coding/neteq/tools/input_audio_file.h"
@@ -108,7 +109,7 @@ std::unique_ptr<RtpPacketReceived> AcmSendTestOldApi::NextPacket() {
     clock_.AdvanceTimeMilliseconds(kBlockSizeMs);
     RTC_CHECK(audio_source_->Read(
         input_block_size_samples_ * input_frame_.num_channels_,
-        input_frame_.mutable_data()));
+        input_frame_.mutable_data().data()));
     data_to_send_ = false;
     RTC_CHECK_GE(acm_->Add10MsData(input_frame_), 0);
     input_frame_.timestamp_ += static_cast<uint32_t>(input_block_size_samples_);
@@ -126,14 +127,15 @@ int32_t AcmSendTestOldApi::SendData(
     AudioFrameType frame_type,
     uint8_t payload_type,
     uint32_t timestamp,
-    const uint8_t* payload_data,
+    base::span<const uint8_t> payload_data,
     size_t payload_len_bytes,
     int64_t /* absolute_capture_timestamp_ms */) {
   // Store the packet locally.
   frame_type_ = frame_type;
   payload_type_ = payload_type;
   timestamp_ = timestamp;
-  last_payload_vec_.assign(payload_data, payload_data + payload_len_bytes);
+  last_payload_vec_.assign(payload_data.data(),
+                           payload_data.subspan(payload_len_bytes).data());
   RTC_DCHECK_EQ(last_payload_vec_.size(), payload_len_bytes);
   data_to_send_ = true;
   return 0;

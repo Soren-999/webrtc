@@ -28,6 +28,7 @@
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_bitrate_allocation.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -582,7 +583,7 @@ void ModuleRtpRtcpImpl2::SetTmmbn(std::vector<rtcp::TmmbItem> bounding_set) {
 }
 
 // Send a Negative acknowledgment packet.
-int32_t ModuleRtpRtcpImpl2::SendNACK(const uint16_t* nack_list,
+int32_t ModuleRtpRtcpImpl2::SendNACK(base::span<const uint16_t> nack_list,
                                      const uint16_t size) {
   uint16_t nack_length = size;
   uint16_t start_id = 0;
@@ -614,7 +615,7 @@ int32_t ModuleRtpRtcpImpl2::SendNACK(const uint16_t* nack_list,
 
   return rtcp_sender_.SendRTCP(
       GetFeedbackState(), kRtcpNack,
-      MakeArrayView(&nack_list[start_id], nack_length));
+      MakeArrayView((&nack_list).data()[start_id], nack_length));
 }
 
 void ModuleRtpRtcpImpl2::SendNack(

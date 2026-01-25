@@ -27,6 +27,7 @@
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "modules/audio_coding/test/RTPFile.h"
@@ -51,11 +52,11 @@ int32_t TestPacketization::SendData(
     const AudioFrameType /* frameType */,
     const uint8_t payloadType,
     const uint32_t timeStamp,
-    const uint8_t* payloadData,
+    base::span<const uint8_t> payloadData,
     const size_t payloadSize,
     int64_t /* absolute_capture_timestamp_ms */) {
-  _rtpStream->Write(payloadType, timeStamp, _seqNo++, payloadData, payloadSize,
-                    _frequency);
+  _rtpStream->Write(payloadType, timeStamp, _seqNo++, payloadData.data(),
+                    payloadSize, _frequency);
   return 1;
 }
 
@@ -210,8 +211,9 @@ bool Receiver::PlayoutData() {
     return false;
   }
   EXPECT_TRUE(_resampler_helper.MaybeResample(_frequency, &audioFrame));
-  _pcmFile.Write10MsData(audioFrame.data(), audioFrame.samples_per_channel_ *
-                                                audioFrame.num_channels_);
+  _pcmFile.Write10MsData(
+      audioFrame.data().data(),
+      audioFrame.samples_per_channel_ * audioFrame.num_channels_);
   return true;
 }
 

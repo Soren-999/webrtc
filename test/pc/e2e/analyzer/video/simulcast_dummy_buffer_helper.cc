@@ -10,29 +10,38 @@
 
 #include "test/pc/e2e/analyzer/video/simulcast_dummy_buffer_helper.h"
 
+#include <cstdint>
 #include <cstring>
+#include <string_view>
 
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 
 namespace webrtc {
 namespace webrtc_pc_e2e {
 namespace {
 
-constexpr char kIrrelatedSimulcastStreamFrameData[] = "Dummy!";
+constexpr std::string_view kIrrelatedSimulcastStreamFrameData = "Dummy!";
 
 }  // namespace
 
 scoped_refptr<VideoFrameBuffer> CreateDummyFrameBuffer() {
   // Use i420 buffer here as default one and supported by all codecs.
   scoped_refptr<I420Buffer> buffer = I420Buffer::Create(2, 2);
-  memcpy(buffer->MutableDataY(), kIrrelatedSimulcastStreamFrameData, 2);
-  memcpy(buffer->MutableDataY() + buffer->StrideY(),
-         kIrrelatedSimulcastStreamFrameData + 2, 2);
-  memcpy(buffer->MutableDataU(), kIrrelatedSimulcastStreamFrameData + 4, 1);
-  memcpy(buffer->MutableDataV(), kIrrelatedSimulcastStreamFrameData + 5, 1);
+  memcpy(buffer->MutableDataY().data(),
+         kIrrelatedSimulcastStreamFrameData.data(), 2);
+  memcpy(buffer->MutableDataY()
+             .subspan(base::checked_cast<size_t>(buffer->StrideY()))
+             .data(),
+         kIrrelatedSimulcastStreamFrameData.subspan(2u).data(), 2);
+  memcpy(buffer->MutableDataU().data(),
+         kIrrelatedSimulcastStreamFrameData.subspan(4u).data(), 1);
+  memcpy(buffer->MutableDataV().data(),
+         kIrrelatedSimulcastStreamFrameData.subspan(5u).data(), 1);
   return buffer;
 }
 
@@ -42,17 +51,22 @@ bool IsDummyFrame(const VideoFrame& video_frame) {
   }
   scoped_refptr<I420BufferInterface> buffer =
       video_frame.video_frame_buffer()->ToI420();
-  if (memcmp(buffer->DataY(), kIrrelatedSimulcastStreamFrameData, 2) != 0) {
+  if (memcmp(buffer->DataY().data(), kIrrelatedSimulcastStreamFrameData.data(),
+             2) != 0) {
     return false;
   }
-  if (memcmp(buffer->DataY() + buffer->StrideY(),
-             kIrrelatedSimulcastStreamFrameData + 2, 2) != 0) {
+  if (memcmp(buffer->DataY()
+                 .subspan(base::checked_cast<size_t>(buffer->StrideY()))
+                 .data(),
+             kIrrelatedSimulcastStreamFrameData.subspan(2u).data(), 2) != 0) {
     return false;
   }
-  if (memcmp(buffer->DataU(), kIrrelatedSimulcastStreamFrameData + 4, 1) != 0) {
+  if (memcmp(buffer->DataU().data(),
+             kIrrelatedSimulcastStreamFrameData.subspan(4u).data(), 1) != 0) {
     return false;
   }
-  if (memcmp(buffer->DataV(), kIrrelatedSimulcastStreamFrameData + 5, 1) != 0) {
+  if (memcmp(buffer->DataV().data(),
+             kIrrelatedSimulcastStreamFrameData.subspan(5u).data(), 1) != 0) {
     return false;
   }
   return true;

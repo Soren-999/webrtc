@@ -100,9 +100,9 @@ TEST(I210BufferTest, ToI420) {
   constexpr int size = width * height;
   constexpr int quartersize = (width + 1) / 2 * (height + 1) / 2;
   scoped_refptr<I420Buffer> reference(I420Buffer::Create(width, height));
-  memset(reference->MutableDataY(), 1, size);
-  memset(reference->MutableDataU(), 2, quartersize);
-  memset(reference->MutableDataV(), 4, quartersize);
+  memset(reference->MutableDataY().data(), 1, size);
+  memset(reference->MutableDataU().data(), 2, quartersize);
+  memset(reference->MutableDataV().data(), 4, quartersize);
 
   scoped_refptr<I210Buffer> i210_buffer(I210Buffer::Create(width, height));
   // Y = 4, U = 8, V = 16.

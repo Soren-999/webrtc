@@ -18,11 +18,13 @@
  *
  */
 
+#include <array>
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
 static const uint32_t kMaxSeedUsed = 0x80000000;
 
-static const int16_t kRandNTable[] = {
+static const auto kRandNTable = std::to_array<int16_t>({
     9178,   -7260,  40,     10189,  4894,   -3531,  -13779, 14764,  -4008,
     -8884,  -8990,  1008,   7368,   5184,   3251,   -5817,  -9786,  5963,
     1770,   8066,   -7135,  10772,  -2298,  1361,   6484,   2241,   -8633,
@@ -79,25 +81,25 @@ static const int16_t kRandNTable[] = {
     13119,  8398,   10644,  -19433, -6446,  -16277, -11793, 16284,  9345,
     15222,  15834,  2009,   -7349,  130,    -14547, 338,    -5998,  3337,
     21492,  2406,   7703,   -951,   11196,  -564,   3406,   2217,   4806,
-    2374,   -5797,  11839,  8940,   -11874, 18213,  2855,   10492};
+    2374,   -5797,  11839,  8940,   -11874, 18213,  2855,   10492,});
 
-static uint32_t IncreaseSeed(uint32_t* seed) {
+static uint32_t IncreaseSeed(base::span<uint32_t>seed) {
   seed[0] = (seed[0] * ((int32_t)69069) + 1) & (kMaxSeedUsed - 1);
   return seed[0];
 }
 
-int16_t WebRtcSpl_RandU(uint32_t* seed) {
+int16_t WebRtcSpl_RandU(base::span<uint32_t>seed) {
   return (int16_t)(IncreaseSeed(seed) >> 16);
 }
 
-int16_t WebRtcSpl_RandN(uint32_t* seed) {
+int16_t WebRtcSpl_RandN(base::span<uint32_t>seed) {
   return kRandNTable[IncreaseSeed(seed) >> 23];
 }
 
 // Creates an array of uniformly distributed variables.
-int16_t WebRtcSpl_RandUArray(int16_t* vector,
+int16_t WebRtcSpl_RandUArray(base::span<int16_t>vector,
                              int16_t vector_length,
-                             uint32_t* seed) {
+                             base::span<uint32_t>seed) {
   int i;
   for (i = 0; i < vector_length; i++) {
     vector[i] = WebRtcSpl_RandU(seed);

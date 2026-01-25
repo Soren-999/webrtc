@@ -17,6 +17,7 @@
 #include <memory>
 
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "common_audio/resampler/sinc_resampler.h"
 
 namespace webrtc {
@@ -47,13 +48,13 @@ class PushSincResampler : public SincResamplerCallback {
                     SamplesPerChannel(destination));
   }
 
-  size_t Resample(const int16_t* source,
+  size_t Resample(base::span<const int16_t> source,
                   size_t source_frames,
-                  int16_t* destination,
+                  base::span<int16_t> destination,
                   size_t destination_capacity);
   size_t Resample(const float* source,
                   size_t source_frames,
-                  float* destination,
+                  base::span<float> destination,
                   size_t destination_capacity);
 
   // Delay due to the filter kernel. Essentially, the time after which an input
@@ -64,7 +65,7 @@ class PushSincResampler : public SincResamplerCallback {
 
  protected:
   // Implements SincResamplerCallback.
-  void Run(size_t frames, float* destination) override;
+  void Run(size_t frames, base::span<float> destination) override;
 
  private:
   friend class PushSincResamplerTest;
@@ -73,7 +74,7 @@ class PushSincResampler : public SincResamplerCallback {
   std::unique_ptr<SincResampler> resampler_;
   std::unique_ptr<float[]> float_buffer_;
   const float* source_ptr_;
-  const int16_t* source_ptr_int_;
+  base::span<const int16_t> source_ptr_int_;
   const size_t destination_frames_;
 
   // True on the first call to Resample(), to prime the SincResampler buffer.

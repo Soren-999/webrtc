@@ -14,12 +14,14 @@
  *
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/sanitizer.h"
 
-void WebRtcSpl_FilterMAFastQ12(const int16_t* in_ptr,
-                               int16_t* out_ptr,
-                               const int16_t* B,
+void WebRtcSpl_FilterMAFastQ12(base::span<const int16_t>in_ptr,
+                               base::span<int16_t>out_ptr,
+                               base::span<const int16_t>B,
                                size_t B_length,
                                size_t length) {
   size_t i, j;
@@ -44,7 +46,7 @@ void WebRtcSpl_FilterMAFastQ12(const int16_t* in_ptr,
     // Saturate the output
     o = WEBRTC_SPL_SAT((int32_t)134215679, o, (int32_t)-134217728);
 
-    *out_ptr++ = (int16_t)((o + (int32_t)2048) >> 12);
+    (base::PostIncrementSpan(out_ptr))[0] = (int16_t)((o + (int32_t)2048) >> 12);
   }
   return;
 }

@@ -8,52 +8,54 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
-void WebRtcSpl_ReverseOrderMultArrayElements(int16_t* out,
-                                             const int16_t* in,
+void WebRtcSpl_ReverseOrderMultArrayElements(base::span<int16_t>out,
+                                             base::span<const int16_t>in,
                                              const int16_t* win,
                                              size_t vector_length,
                                              int16_t right_shifts) {
   size_t i;
-  int16_t* outptr = out;
-  const int16_t* inptr = in;
+  base::span<int16_t>outptr = out;
+  base::span<const int16_t>inptr = in;
   const int16_t* winptr = win;
   for (i = 0; i < vector_length; i++) {
-    *outptr++ = (int16_t)((*inptr++ * *winptr--) >> right_shifts);
+    (base::PostIncrementSpan(outptr))[0] = (int16_t)(((base::PostIncrementSpan(inptr))[0] * *winptr--) >> right_shifts);
   }
 }
 
-void WebRtcSpl_ElementwiseVectorMult(int16_t* out,
-                                     const int16_t* in,
-                                     const int16_t* win,
+void WebRtcSpl_ElementwiseVectorMult(base::span<int16_t>out,
+                                     base::span<const int16_t>in,
+                                     base::span<const int16_t>win,
                                      size_t vector_length,
                                      int16_t right_shifts) {
   size_t i;
-  int16_t* outptr = out;
-  const int16_t* inptr = in;
-  const int16_t* winptr = win;
+  base::span<int16_t>outptr = out;
+  base::span<const int16_t>inptr = in;
+  base::span<const int16_t>winptr = win;
   for (i = 0; i < vector_length; i++) {
-    *outptr++ = (int16_t)((*inptr++ * *winptr++) >> right_shifts);
+    (base::PostIncrementSpan(outptr))[0] = (int16_t)(((base::PostIncrementSpan(inptr))[0] * (base::PostIncrementSpan(winptr))[0]) >> right_shifts);
   }
 }
 
-void WebRtcSpl_AddVectorsAndShift(int16_t* out,
-                                  const int16_t* in1,
-                                  const int16_t* in2,
+void WebRtcSpl_AddVectorsAndShift(base::span<int16_t>out,
+                                  base::span<const int16_t>in1,
+                                  base::span<const int16_t>in2,
                                   size_t vector_length,
                                   int16_t right_shifts) {
   size_t i;
-  int16_t* outptr = out;
-  const int16_t* in1ptr = in1;
-  const int16_t* in2ptr = in2;
+  base::span<int16_t>outptr = out;
+  base::span<const int16_t>in1ptr = in1;
+  base::span<const int16_t>in2ptr = in2;
   for (i = vector_length; i > 0; i--) {
-    (*outptr++) = (int16_t)(((*in1ptr++) + (*in2ptr++)) >> right_shifts);
+    ((base::PostIncrementSpan(outptr))[0]) = (int16_t)((((base::PostIncrementSpan(in1ptr))[0]) + ((base::PostIncrementSpan(in2ptr))[0])) >> right_shifts);
   }
 }
 
-void WebRtcSpl_AddAffineVectorToVector(int16_t* out,
-                                       const int16_t* in,
+void WebRtcSpl_AddAffineVectorToVector(base::span<int16_t>out,
+                                       base::span<const int16_t>in,
                                        int16_t gain,
                                        int32_t add_constant,
                                        int16_t right_shifts,
@@ -65,8 +67,8 @@ void WebRtcSpl_AddAffineVectorToVector(int16_t* out,
   }
 }
 
-void WebRtcSpl_AffineTransformVector(int16_t* out,
-                                     const int16_t* in,
+void WebRtcSpl_AffineTransformVector(base::span<int16_t>out,
+                                     base::span<const int16_t>in,
                                      int16_t gain,
                                      int32_t add_constant,
                                      int16_t right_shifts,

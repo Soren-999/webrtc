@@ -130,13 +130,14 @@ class NetEqEventLogInput : public NetEqInput {
     packet_data->SetTimestamp(logged.header.timestamp);
     packet_data->SetSsrc(logged.header.ssrc);
     packet_data->SetCsrcs(
-        MakeArrayView(logged.header.arrOfCSRCs, logged.header.numCSRCs));
+        MakeArrayView(logged.header.arrOfCSRCs.data(), logged.header.numCSRCs));
     packet_data->set_arrival_time(logged.log_time());
 
     // This is a header-only "dummy" packet. Set the payload to all zeros, with
     // length according to the virtual length.
     size_t payload_size = logged.total_length - logged.header_length;
-    std::fill_n(packet_data->AllocatePayload(payload_size), payload_size, 0);
+    std::fill_n(packet_data->AllocatePayload(payload_size).data(), payload_size,
+                0);
 
     return packet_data;
   }

@@ -13,12 +13,14 @@
 
 #include <pulse/pulseaudio.h>
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
 #include "api/sequence_checker.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "modules/audio_device/linux/audio_mixer_manager_pulse_linux.h"
@@ -122,10 +124,10 @@ class AudioDeviceLinuxPulse : public AudioDeviceGeneric {
   int16_t PlayoutDevices() override;
   int16_t RecordingDevices() override;
   int32_t PlayoutDeviceName(uint16_t index,
-                            char name[kAdmMaxDeviceNameSize],
+                            base::span<char, kAdmMaxDeviceNameSize> name,
                             char guid[kAdmMaxGuidSize]) override;
   int32_t RecordingDeviceName(uint16_t index,
-                              char name[kAdmMaxDeviceNameSize],
+                              base::span<char, kAdmMaxDeviceNameSize> name,
                               char guid[kAdmMaxGuidSize]) override;
 
   // Device selection
@@ -247,7 +249,9 @@ class AudioDeviceLinuxPulse : public AudioDeviceGeneric {
 
   int32_t CheckPulseAudioVersion();
   int32_t InitSamplingFrequency();
-  int32_t GetDefaultDeviceInfo(bool recDevice, char* name, uint16_t& index);
+  int32_t GetDefaultDeviceInfo(bool recDevice,
+                               base::span<char> name,
+                               uint16_t& index);
   int32_t InitPulseAudio();
   int32_t TerminatePulseAudio();
 
@@ -304,17 +308,17 @@ class AudioDeviceLinuxPulse : public AudioDeviceGeneric {
   uint16_t _deviceIndex;
   int16_t _numPlayDevices;
   int16_t _numRecDevices;
-  char* _playDeviceName;
-  char* _recDeviceName;
-  char* _playDisplayDeviceName;
-  char* _recDisplayDeviceName;
+  base::span<char> _playDeviceName;
+  base::span<char> _recDeviceName;
+  base::span<char> _playDisplayDeviceName;
+  base::span<char> _recDisplayDeviceName;
   char _paServerVersion[32];
 
-  int8_t* _playBuffer;
+  base::span<int8_t> _playBuffer;
   size_t _playbackBufferSize;
   size_t _playbackBufferUnused;
   size_t _tempBufferSpace;
-  int8_t* _recBuffer;
+  base::span<int8_t> _recBuffer;
   size_t _recordBufferSize;
   size_t _recordBufferUsed;
   const void* _tempSampleData;
@@ -337,7 +341,7 @@ class AudioDeviceLinuxPulse : public AudioDeviceGeneric {
   pa_buffer_attr _playBufferAttr;
   pa_buffer_attr _recBufferAttr;
 
-  char _oldKeyState[32];
+  std::array<char, 32> _oldKeyState;
 #if defined(WEBRTC_USE_X11)
   Display* _XDisplay;
 #endif

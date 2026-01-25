@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2023 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -392,11 +394,13 @@ H265BitstreamParser::Result H265BitstreamParser::ParseNonParameterSetNalu(
         }
         IN_RANGE_OR_RETURN(chroma_log2_weight_denom, 0, 7);
 
-        bool luma_weight_flag_l0[kMaxRefIdxActive] = {};
-        bool chroma_weight_flag_l0[kMaxRefIdxActive] = {};
-        int32_t delta_chroma_weight_l0[kMaxRefIdxActive][2] = {};
-        int32_t luma_offset_l0[kMaxRefIdxActive] = {};
-        int32_t delta_chroma_offset_l0[kMaxRefIdxActive][2] = {};
+        std::array<bool, kMaxRefIdxActive> luma_weight_flag_l0 = {};
+        std::array<bool, kMaxRefIdxActive> chroma_weight_flag_l0 = {};
+        std::array<std::array<int32_t, 2>, kMaxRefIdxActive>
+            delta_chroma_weight_l0 = {};
+        std::array<int32_t, kMaxRefIdxActive> luma_offset_l0 = {};
+        std::array<std::array<int32_t, 2>, kMaxRefIdxActive>
+            delta_chroma_offset_l0 = {};
         for (uint32_t i = 0; i <= num_ref_idx_l0_active_minus1; i++) {
           // luma_weight_l0_flag: u(1). By syntax this should conditionally
           // check if the POC or layer ID of the reference picture is different,
@@ -412,7 +416,7 @@ H265BitstreamParser::Result H265BitstreamParser::ParseNonParameterSetNalu(
         }
         for (uint32_t i = 0; i <= num_ref_idx_l0_active_minus1; i++) {
           if (luma_weight_flag_l0[i]) {
-            int32_t delta_luma_weight_l0[kMaxRefIdxActive] = {};
+            std::array<int32_t, kMaxRefIdxActive> delta_luma_weight_l0 = {};
             delta_luma_weight_l0[i] =
                 slice_reader.ReadSignedExponentialGolomb();
             IN_RANGE_OR_RETURN(delta_luma_weight_l0[i], -128, 127);
@@ -434,11 +438,13 @@ H265BitstreamParser::Result H265BitstreamParser::ParseNonParameterSetNalu(
           }
         }
         if (slice_type == H265::SliceType::kB) {
-          bool luma_weight_flag_l1[kMaxRefIdxActive] = {};
-          bool chroma_weight_flag_l1[kMaxRefIdxActive] = {};
-          int32_t delta_chroma_weight_l1[kMaxRefIdxActive][2] = {};
-          int32_t luma_offset_l1[kMaxRefIdxActive] = {};
-          int32_t delta_chroma_offset_l1[kMaxRefIdxActive][2] = {};
+          std::array<bool, kMaxRefIdxActive> luma_weight_flag_l1 = {};
+          std::array<bool, kMaxRefIdxActive> chroma_weight_flag_l1 = {};
+          std::array<std::array<int32_t, 2>, kMaxRefIdxActive>
+              delta_chroma_weight_l1 = {};
+          std::array<int32_t, kMaxRefIdxActive> luma_offset_l1 = {};
+          std::array<std::array<int32_t, 2>, kMaxRefIdxActive>
+              delta_chroma_offset_l1 = {};
           for (uint32_t i = 0; i < num_ref_idx_l1_active_minus1; i++) {
             luma_weight_flag_l1[i] = slice_reader.Read<bool>();
           }
@@ -449,7 +455,7 @@ H265BitstreamParser::Result H265BitstreamParser::ParseNonParameterSetNalu(
           }
           for (uint32_t i = 0; i <= num_ref_idx_l1_active_minus1; i++) {
             if (luma_weight_flag_l1[i]) {
-              int32_t delta_luma_weight_l1[kMaxRefIdxActive] = {};
+              std::array<int32_t, kMaxRefIdxActive> delta_luma_weight_l1 = {};
               delta_luma_weight_l1[i] =
                   slice_reader.ReadSignedExponentialGolomb();
               IN_RANGE_OR_RETURN(delta_luma_weight_l1[i], -128, 127);

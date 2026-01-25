@@ -18,6 +18,7 @@
 
 #include "api/array_view.h"
 #include "api/rtp_parameters.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
@@ -83,18 +84,18 @@ void RtpPacket::IdentifyExtensions(ExtensionManager extensions) {
   extensions_ = std::move(extensions);
 }
 
-bool RtpPacket::Parse(const uint8_t* buffer, size_t buffer_size) {
+bool RtpPacket::Parse(base::span<const uint8_t> buffer, size_t buffer_size) {
   if (!ParseBuffer(buffer, buffer_size)) {
     Clear();
     return false;
   }
-  buffer_.SetData(buffer, buffer_size);
+  buffer_.SetData(buffer.data(), buffer_size);
   RTC_DCHECK_EQ(size(), buffer_size);
   return true;
 }
 
 bool RtpPacket::Parse(ArrayView<const uint8_t> packet) {
-  return Parse(packet.data(), packet.size());
+  return Parse(packet, packet.size());
 }
 
 bool RtpPacket::Parse(CopyOnWriteBuffer buffer) {
@@ -152,7 +153,7 @@ void RtpPacket::SetPayloadType(uint8_t payload_type) {
 
 void RtpPacket::SetSequenceNumber(uint16_t seq_no) {
   sequence_number_ = seq_no;
-  ByteWriter<uint16_t>::WriteBigEndian(WriteAt(2), seq_no);
+  ByteWriter<uint16_t>::WriteBigEndian(WriteAt(2).data(), seq_no);
 }
 
 void RtpPacket::SetTimestamp(uint32_t timestamp) {
@@ -178,7 +179,8 @@ void RtpPacket::ZeroMutableExtensions() {
         if (VideoTimingExtension::kPacerExitDeltaOffset < extension.length) {
           memset(
               WriteAt(extension.offset +
-                      VideoTimingExtension::kPacerExitDeltaOffset),
+                      VideoTimingExtension::kPacerExitDeltaOffset)
+                  .data(),
               0,
               extension.length - VideoTimingExtension::kPacerExitDeltaOffset);
         }
@@ -189,7 +191,7 @@ void RtpPacket::ZeroMutableExtensions() {
       case RTPExtensionType::kRtpExtensionTransmissionTimeOffset:
       case RTPExtensionType::kRtpExtensionAbsoluteSendTime: {
         // Nullify whole extension, as it's filled in the pacer.
-        memset(WriteAt(extension.offset), 0, extension.length);
+        memset(WriteAt(extension.offset).data(), 0, extension.length);
         break;
       }
       case RTPExtensionType::kRtpExtensionAudioLevel:
@@ -241,7 +243,7 @@ ArrayView<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
   if (extension_entry != nullptr) {
     // Extension already reserved. Check if same length is used.
     if (extension_entry->length == length)
-      return MakeArrayView(WriteAt(extension_entry->offset), length);
+      return MakeArrayView(WriteAt(extension_entry->offset).data(), length);
 
     RTC_LOG(LS_ERROR) << "Length mismatch for extension id " << id
                       << ": expected "
@@ -272,8 +274,8 @@ ArrayView<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
 
   uint16_t profile_id;
   if (extensions_size_ > 0) {
-    profile_id =
-        ByteReader<uint16_t>::ReadBigEndian(data() + extensions_offset - 4);
+    profile_id = ByteReader<uint16_t>::ReadBigEndian(
+        data().subspan(extensions_offset - 4u).data());
     if (profile_id == kOneByteExtensionProfileId && two_byte_header_required) {
       // Is buffer size big enough to fit promotion and new data field?
       // The header extension will grow with one byte per already allocated
@@ -314,7 +316,7 @@ ArrayView<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
   if (extensions_size_ == 0) {
     RTC_DCHECK_EQ(payload_offset_, kFixedHeaderSize + (num_csrc * 4));
     WriteAt(0, data()[0] | 0x10);  // Set extension bit.
-    ByteWriter<uint16_t>::WriteBigEndian(WriteAt(extensions_offset - 4),
+    ByteWriter<uint16_t>::WriteBigEndian(WriteAt(extensions_offset - 4).data(),
                                          profile_id);
   }
 
@@ -342,7 +344,8 @@ ArrayView<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
       SetExtensionLengthMaybeAddZeroPadding(extensions_offset);
   payload_offset_ = extensions_offset + extensions_size_padded;
   buffer_.SetSize(payload_offset_);
-  return MakeArrayView(WriteAt(extension_info_offset), extension_info_length);
+  return MakeArrayView(WriteAt(extension_info_offset).data(),
+                       extension_info_length);
 }
 
 void RtpPacket::PromoteToTwoByteHeaderExtension() {
@@ -364,7 +367,8 @@ void RtpPacket::PromoteToTwoByteHeaderExtension() {
     // Update offset.
     extension_entry->offset = dchecked_cast<uint16_t>(write_index);
     // Copy data. Use memmove since read/write regions may overlap.
-    memmove(WriteAt(write_index), data() + read_index, extension_entry->length);
+    memmove(WriteAt(write_index).data(), data().subspan(read_index).data(),
+            extension_entry->length);
     // Rewrite id and length.
     WriteAt(--write_index, extension_entry->length);
     WriteAt(--write_index, extension_entry->id);
@@ -372,7 +376,7 @@ void RtpPacket::PromoteToTwoByteHeaderExtension() {
   }
 
   // Update profile header, extensions length, and zero padding.
-  ByteWriter<uint16_t>::WriteBigEndian(WriteAt(extensions_offset - 4),
+  ByteWriter<uint16_t>::WriteBigEndian(WriteAt(extensions_offset - 4).data(),
                                        kTwoByteExtensionProfileId);
   extensions_size_ += extension_entries_.size();
   uint16_t extensions_size_padded =
@@ -386,16 +390,16 @@ uint16_t RtpPacket::SetExtensionLengthMaybeAddZeroPadding(
   // Update header length field.
   uint16_t extensions_words =
       dchecked_cast<uint16_t>((extensions_size_ + 3) / 4);  // Wrap up to 32bit.
-  ByteWriter<uint16_t>::WriteBigEndian(WriteAt(extensions_offset - 2),
+  ByteWriter<uint16_t>::WriteBigEndian(WriteAt(extensions_offset - 2).data(),
                                        extensions_words);
   // Fill extension padding place with zeroes.
   size_t extension_padding_size = 4 * extensions_words - extensions_size_;
-  memset(WriteAt(extensions_offset + extensions_size_), 0,
+  memset(WriteAt(extensions_offset + extensions_size_).data(), 0,
          extension_padding_size);
   return 4 * extensions_words;
 }
 
-uint8_t* RtpPacket::AllocatePayload(size_t size_bytes) {
+base::span<uint8_t> RtpPacket::AllocatePayload(size_t size_bytes) {
   // Reset payload size to 0. If CopyOnWrite buffer_ was shared, this will cause
   // reallocation and memcpy. Keeping just header reduces memcpy size.
   SetPayloadSize(0);
@@ -407,10 +411,11 @@ void RtpPacket::SetPayload(ArrayView<const uint8_t> payload) {
     SetPayloadSize(0);
     return;
   }
-  memcpy(AllocatePayload(payload.size()), payload.data(), payload.size());
+  memcpy(AllocatePayload(payload.size()).data(), payload.data(),
+         payload.size());
 }
 
-uint8_t* RtpPacket::SetPayloadSize(size_t size_bytes) {
+base::span<uint8_t> RtpPacket::SetPayloadSize(size_t size_bytes) {
   RTC_DCHECK_EQ(padding_size_, 0);
   payload_size_ = size_bytes;
   buffer_.SetSize(payload_offset_ + payload_size_);
@@ -430,7 +435,7 @@ bool RtpPacket::SetPadding(size_t padding_bytes) {
   if (padding_size_ > 0) {
     size_t padding_offset = payload_offset_ + payload_size_;
     size_t padding_end = padding_offset + padding_size_;
-    memset(WriteAt(padding_offset), 0, padding_size_ - 1);
+    memset(WriteAt(padding_offset).data(), 0, padding_size_ - 1);
     WriteAt(padding_end - 1, padding_size_);
     WriteAt(0, data()[0] | 0x20);  // Set padding bit.
   } else {
@@ -451,12 +456,12 @@ void RtpPacket::Clear() {
   extensions_size_ = 0;
   extension_entries_.clear();
 
-  memset(WriteAt(0), 0, kFixedHeaderSize);
+  memset(WriteAt(0).data(), 0, kFixedHeaderSize);
   buffer_.SetSize(kFixedHeaderSize);
   WriteAt(0, kRtpVersion << 6);
 }
 
-bool RtpPacket::ParseBuffer(const uint8_t* buffer, size_t size) {
+bool RtpPacket::ParseBuffer(base::span<const uint8_t> buffer, size_t size) {
   if (size < kFixedHeaderSize) {
     return false;
   }
@@ -470,9 +475,9 @@ bool RtpPacket::ParseBuffer(const uint8_t* buffer, size_t size) {
   marker_ = (buffer[1] & 0x80) != 0;
   payload_type_ = buffer[1] & 0x7f;
 
-  sequence_number_ = ByteReader<uint16_t>::ReadBigEndian(&buffer[2]);
-  timestamp_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[4]);
-  ssrc_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[8]);
+  sequence_number_ = ByteReader<uint16_t>::ReadBigEndian((&buffer).data()[2]);
+  timestamp_ = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[4]);
+  ssrc_ = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[8]);
   if (size < kFixedHeaderSize + number_of_crcs * 4) {
     return false;
   }
@@ -495,9 +500,9 @@ bool RtpPacket::ParseBuffer(const uint8_t* buffer, size_t size) {
       return false;
     }
     uint16_t profile =
-        ByteReader<uint16_t>::ReadBigEndian(&buffer[payload_offset_]);
-    size_t extensions_capacity =
-        ByteReader<uint16_t>::ReadBigEndian(&buffer[payload_offset_ + 2]);
+        ByteReader<uint16_t>::ReadBigEndian((&buffer).data()[payload_offset_]);
+    size_t extensions_capacity = ByteReader<uint16_t>::ReadBigEndian(
+        (&buffer).data()[payload_offset_ + 2]);
     extensions_capacity *= 4;
     if (extension_offset + extensions_capacity > size) {
       return false;
@@ -604,7 +609,8 @@ ArrayView<const uint8_t> RtpPacket::FindExtension(ExtensionType type) const {
   if (extension_info == nullptr) {
     return nullptr;
   }
-  return MakeArrayView(data() + extension_info->offset, extension_info->length);
+  return MakeArrayView(data().subspan(extension_info->offset).data(),
+                       extension_info->length);
 }
 
 ArrayView<uint8_t> RtpPacket::AllocateExtension(ExtensionType type,
@@ -683,7 +689,7 @@ bool RtpPacket::RemoveExtension(ExtensionType type) {
 
   // Copy payload data to new packet.
   if (payload_size() > 0) {
-    memcpy(new_packet.AllocatePayload(payload_size()), payload().data(),
+    memcpy(new_packet.AllocatePayload(payload_size()).data(), payload().data(),
            payload_size());
   } else {
     new_packet.SetPayloadSize(0);

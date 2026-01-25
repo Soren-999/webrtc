@@ -16,6 +16,7 @@
 
 #include "api/array_view.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "rtc_base/checks.h"
@@ -60,17 +61,17 @@ bool RtpPacketizerGeneric::NextPacket(RtpPacketToSend* packet) {
 
   size_t next_packet_payload_len = *current_packet_;
 
-  uint8_t* out_ptr =
+  base::span<uint8_t> out_ptr =
       packet->AllocatePayload(header_size_ + next_packet_payload_len);
-  RTC_CHECK(out_ptr);
+  RTC_CHECK(!out_ptr.empty());
 
   if (header_size_ > 0) {
-    memcpy(out_ptr, header_, header_size_);
+    memcpy(out_ptr.data(), header_, header_size_);
     // Remove first-packet bit, following packets are intermediate.
     header_[0] &= ~RtpFormatVideoGeneric::kFirstPacketBit;
   }
 
-  memcpy(out_ptr + header_size_, remaining_payload_.data(),
+  memcpy(out_ptr.subspan(header_size_).data(), remaining_payload_.data(),
          next_packet_payload_len);
 
   remaining_payload_ = remaining_payload_.subview(next_packet_payload_len);

@@ -69,8 +69,7 @@ TEST(AecDumpIntegration,
       .Times(Exactly(1));
 
   apm->AttachAecDump(std::move(mock_aec_dump));
-  apm->ProcessReverseStream(frame.data(), stream_config, stream_config,
-                            frame.data());
+  apm->ProcessReverseStream(frame, stream_config, stream_config, frame);
 }
 
 TEST(AecDumpIntegration, CaptureStreamShouldBeLoggedOnceEveryProcessStream) {
@@ -97,5 +96,5 @@ TEST(AecDumpIntegration, CaptureStreamShouldBeLoggedOnceEveryProcessStream) {
       .Times(Exactly(1));
 
   apm->AttachAecDump(std::move(mock_aec_dump));
-  apm->ProcessStream(frame.data(), stream_config, stream_config, frame.data());
+  apm->ProcessStream(frame, stream_config, stream_config, frame);
 }

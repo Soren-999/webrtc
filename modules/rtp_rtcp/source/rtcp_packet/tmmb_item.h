@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 namespace rtcp {
 // RFC5104, Section 3.5.4
@@ -26,8 +28,8 @@ class TmmbItem {
   TmmbItem() : ssrc_(0), bitrate_bps_(0), packet_overhead_(0) {}
   TmmbItem(uint32_t ssrc, uint64_t bitrate_bps, uint16_t overhead);
 
-  bool Parse(const uint8_t* buffer);
-  void Create(uint8_t* buffer) const;
+  bool Parse(base::span<const uint8_t> buffer);
+  void Create(base::span<uint8_t> buffer) const;
 
   void set_ssrc(uint32_t ssrc) { ssrc_ = ssrc; }
   void set_bitrate_bps(uint64_t bitrate_bps) { bitrate_bps_ = bitrate_bps; }

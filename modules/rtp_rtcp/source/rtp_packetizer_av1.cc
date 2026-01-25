@@ -17,6 +17,9 @@
 
 #include "api/array_view.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/rtp_rtcp/source/leb128.h"
 #include "modules/rtp_rtcp/source/rtp_format.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
@@ -393,31 +396,33 @@ bool RtpPacketizerAv1::NextPacket(RtpPacketToSend* packet) {
       next_packet.last_obu_size,
       obus_[next_packet.first_obu + next_packet.num_obu_elements - 1].size);
 
-  uint8_t* const rtp_payload =
+  const base::span<uint8_t> rtp_payload =
       packet->AllocatePayload(kAggregationHeaderSize + next_packet.packet_size);
-  uint8_t* write_at = rtp_payload;
+  base::span<uint8_t> write_at = rtp_payload;
 
-  *write_at++ = AggregationHeader();
+  (base::PostIncrementSpan(write_at))[0] = AggregationHeader();
 
   int obu_offset = next_packet.first_obu_offset;
   // Store all OBU elements except the last one.
   for (int i = 0; i < next_packet.num_obu_elements - 1; ++i) {
     const Obu& obu = obus_[next_packet.first_obu + i];
     size_t fragment_size = obu.size - obu_offset;
-    write_at += WriteLeb128(fragment_size, write_at);
+    write_at = write_at.subspan(
+        base::checked_cast<size_t>(WriteLeb128(fragment_size, write_at)));
     if (obu_offset == 0) {
-      *write_at++ = obu.header & ~kObuSizePresentBit;
+      (base::PostIncrementSpan(write_at))[0] = obu.header & ~kObuSizePresentBit;
     }
     if (obu_offset <= 1 && ObuHasExtension(obu.header)) {
-      *write_at++ = obu.extension_header;
+      (base::PostIncrementSpan(write_at))[0] = obu.extension_header;
     }
     int payload_offset =
         std::max(0, obu_offset - (ObuHasExtension(obu.header) ? 2 : 1));
     size_t payload_size = obu.payload.size() - payload_offset;
     if (!obu.payload.empty() && payload_size > 0) {
-      memcpy(write_at, obu.payload.data() + payload_offset, payload_size);
+      memcpy(write_at.data(), obu.payload.data() + payload_offset,
+             payload_size);
     }
-    write_at += payload_size;
+    write_at = write_at.subspan(payload_size);
     // All obus are stored from the beginning, except, may be, the first one.
     obu_offset = 0;
   }
@@ -427,23 +432,26 @@ bool RtpPacketizerAv1::NextPacket(RtpPacketToSend* packet) {
   int fragment_size = next_packet.last_obu_size;
   RTC_DCHECK_GT(fragment_size, 0);
   if (next_packet.num_obu_elements > kMaxNumObusToOmitSize) {
-    write_at += WriteLeb128(fragment_size, write_at);
+    write_at = write_at.subspan(
+        base::checked_cast<size_t>(WriteLeb128(fragment_size, write_at)));
   }
   if (obu_offset == 0 && fragment_size > 0) {
-    *write_at++ = last_obu.header & ~kObuSizePresentBit;
+    (base::PostIncrementSpan(write_at))[0] =
+        last_obu.header & ~kObuSizePresentBit;
     --fragment_size;
   }
   if (obu_offset <= 1 && ObuHasExtension(last_obu.header) &&
       fragment_size > 0) {
-    *write_at++ = last_obu.extension_header;
+    (base::PostIncrementSpan(write_at))[0] = last_obu.extension_header;
     --fragment_size;
   }
   RTC_DCHECK_EQ(write_at - rtp_payload + fragment_size,
                 kAggregationHeaderSize + next_packet.packet_size);
   int payload_offset =
       std::max(0, obu_offset - (ObuHasExtension(last_obu.header) ? 2 : 1));
-  memcpy(write_at, last_obu.payload.data() + payload_offset, fragment_size);
-  write_at += fragment_size;
+  memcpy(write_at.data(), last_obu.payload.data() + payload_offset,
+         fragment_size);
+  write_at = write_at.subspan(base::checked_cast<size_t>(fragment_size));
 
   RTC_DCHECK_EQ(write_at - rtp_payload,
                 kAggregationHeaderSize + next_packet.packet_size);

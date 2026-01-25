@@ -18,6 +18,8 @@
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/memory/aligned_malloc.h"
 #include "rtc_base/numerics/safe_conversions.h"
@@ -49,7 +51,8 @@ NV12Buffer::NV12Buffer(int width, int height, int stride_y, int stride_uv)
       stride_uv_(stride_uv),
       data_(static_cast<uint8_t*>(
           AlignedMalloc(NV12DataSize(width, height, stride_y, stride_uv),
-                        kBufferAlignment))) {
+                        kBufferAlignment)
+              .data())) {
   RTC_DCHECK_GE(stride_uv, width + width % 2);
 }
 
@@ -73,20 +76,21 @@ scoped_refptr<NV12Buffer> NV12Buffer::Copy(
     const I420BufferInterface& i420_buffer) {
   scoped_refptr<NV12Buffer> buffer =
       NV12Buffer::Create(i420_buffer.width(), i420_buffer.height());
-  libyuv::I420ToNV12(
-      i420_buffer.DataY(), i420_buffer.StrideY(), i420_buffer.DataU(),
-      i420_buffer.StrideU(), i420_buffer.DataV(), i420_buffer.StrideV(),
-      buffer->MutableDataY(), buffer->StrideY(), buffer->MutableDataUV(),
-      buffer->StrideUV(), buffer->width(), buffer->height());
+  libyuv::I420ToNV12(i420_buffer.DataY().data(), i420_buffer.StrideY(),
+                     i420_buffer.DataU().data(), i420_buffer.StrideU(),
+                     i420_buffer.DataV().data(), i420_buffer.StrideV(),
+                     buffer->MutableDataY().data(), buffer->StrideY(),
+                     buffer->MutableDataUV().data(), buffer->StrideUV(),
+                     buffer->width(), buffer->height());
   return buffer;
 }
 
 scoped_refptr<I420BufferInterface> NV12Buffer::ToI420() {
   scoped_refptr<I420Buffer> i420_buffer = I420Buffer::Create(width(), height());
-  libyuv::NV12ToI420(DataY(), StrideY(), DataUV(), StrideUV(),
-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+  libyuv::NV12ToI420(DataY().data(), StrideY(), DataUV().data(), StrideUV(),
+                     i420_buffer->MutableDataY().data(), i420_buffer->StrideY(),
+                     i420_buffer->MutableDataU().data(), i420_buffer->StrideU(),
+                     i420_buffer->MutableDataV().data(), i420_buffer->StrideV(),
                      width(), height());
   return i420_buffer;
 }
@@ -105,19 +109,19 @@ int NV12Buffer::StrideUV() const {
   return stride_uv_;
 }
 
-const uint8_t* NV12Buffer::DataY() const {
+base::span<const uint8_t> NV12Buffer::DataY() const {
   return data_.get();
 }
 
-const uint8_t* NV12Buffer::DataUV() const {
+base::span<const uint8_t> NV12Buffer::DataUV() const {
   return data_.get() + UVOffset();
 }
 
-uint8_t* NV12Buffer::MutableDataY() {
+base::span<uint8_t> NV12Buffer::MutableDataY() {
   return data_.get();
 }
 
-uint8_t* NV12Buffer::MutableDataUV() {
+base::span<uint8_t> NV12Buffer::MutableDataUV() {
   return data_.get() + UVOffset();
 }
 
@@ -147,14 +151,20 @@ void NV12Buffer::CropAndScaleFrom(const NV12BufferInterface& src,
   offset_x = uv_offset_x * 2;
   offset_y = uv_offset_y * 2;
 
-  const uint8_t* y_plane = src.DataY() + src.StrideY() * offset_y + offset_x;
+  const uint8_t* y_plane = src.DataY()
+                               .subspan(base::checked_cast<size_t>(
+                                   src.StrideY() * offset_y + offset_x))
+                               .data();
   const uint8_t* uv_plane =
-      src.DataUV() + src.StrideUV() * uv_offset_y + uv_offset_x * 2;
+      src.DataUV()
+          .subspan(base::checked_cast<size_t>(src.StrideUV() * uv_offset_y +
+                                              uv_offset_x * 2))
+          .data();
 
   int res = libyuv::NV12Scale(y_plane, src.StrideY(), uv_plane, src.StrideUV(),
-                              crop_width, crop_height, MutableDataY(),
-                              StrideY(), MutableDataUV(), StrideUV(), width(),
-                              height(), libyuv::kFilterBox);
+                              crop_width, crop_height, MutableDataY().data(),
+                              StrideY(), MutableDataUV().data(), StrideUV(),
+                              width(), height(), libyuv::kFilterBox);
 
   RTC_DCHECK_EQ(res, 0);
 }

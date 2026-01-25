@@ -13,6 +13,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 namespace rtcp {
 class CommonHeader {
@@ -23,7 +25,7 @@ class CommonHeader {
   CommonHeader(const CommonHeader&) = default;
   CommonHeader& operator=(const CommonHeader&) = default;
 
-  bool Parse(const uint8_t* buffer, size_t size_bytes);
+  bool Parse(base::span<const uint8_t> buffer, size_t size_bytes);
 
   uint8_t type() const { return packet_type_; }
   // Depending on packet type same header field can be used either as count or
@@ -31,13 +33,13 @@ class CommonHeader {
   uint8_t fmt() const { return count_or_format_; }
   uint8_t count() const { return count_or_format_; }
   size_t payload_size_bytes() const { return payload_size_; }
-  const uint8_t* payload() const { return payload_; }
+  base::span<const uint8_t> payload() const { return payload_; }
   size_t packet_size() const {
     return kHeaderSizeBytes + payload_size_ + padding_size_;
   }
   // Returns pointer to the next RTCP packet in compound packet.
-  const uint8_t* NextPacket() const {
-    return payload_ + payload_size_ + padding_size_;
+  base::span<const uint8_t> NextPacket() const {
+    return payload_.subspan(payload_size_ + padding_size_);
   }
 
  private:
@@ -45,7 +47,7 @@ class CommonHeader {
   uint8_t count_or_format_ = 0;
   uint8_t padding_size_ = 0;
   uint32_t payload_size_ = 0;
-  const uint8_t* payload_ = nullptr;
+  base::span<const uint8_t> payload_ = {};
 };
 }  // namespace rtcp
 }  // namespace webrtc

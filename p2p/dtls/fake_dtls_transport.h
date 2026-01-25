@@ -252,7 +252,7 @@ class FakeDtlsTransport : public DtlsTransportInternal {
   bool ExportSrtpKeyingMaterial(
       ZeroOnFreeBuffer<uint8_t>& keying_material) override {
     if (do_dtls_) {
-      std::memset(keying_material.data(), 0xff, keying_material.size());
+      std::memset(keying_material.data().data(), 0xff, keying_material.size());
     }
     return do_dtls_;
   }

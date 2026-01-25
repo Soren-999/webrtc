@@ -11,10 +11,12 @@
 #include "modules/audio_coding/codecs/opus/test/lapped_transform.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <complex>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
 
@@ -26,14 +28,14 @@ class NoopCallback : public webrtc::LappedTransform::Callback {
  public:
   NoopCallback() : block_num_(0) {}
 
-  void ProcessAudioBlock(const complex<float>* const* in_block,
+  void ProcessAudioBlock(base::span<const complex<float>* const> in_block,
                          size_t in_channels,
                          size_t frames,
                          size_t out_channels,
-                         complex<float>* const* out_block) override {
+                         base::span<complex<float>* const> out_block) override {
     RTC_CHECK_EQ(in_channels, out_channels);
     for (size_t i = 0; i < out_channels; ++i) {
-      memcpy(out_block[i], in_block[i], sizeof(**in_block) * frames);
+      memcpy(out_block[i], in_block[i], sizeof(*in_block[0]) * frames);
     }
     ++block_num_;
   }
@@ -48,11 +50,11 @@ class FftCheckerCallback : public webrtc::LappedTransform::Callback {
  public:
   FftCheckerCallback() : block_num_(0) {}
 
-  void ProcessAudioBlock(const complex<float>* const* in_block,
+  void ProcessAudioBlock(base::span<const complex<float>* const> in_block,
                          size_t in_channels,
                          size_t frames,
                          size_t out_channels,
-                         complex<float>* const* /* out_block */) override {
+                         base::span<complex<float>* const>) override {
     RTC_CHECK_EQ(in_channels, out_channels);
 
     size_t full_length = (frames - 1) * 2;
@@ -75,7 +77,10 @@ class FftCheckerCallback : public webrtc::LappedTransform::Callback {
   size_t block_num_;
 };
 
-void SetFloatArray(float value, int rows, int cols, float* const* array) {
+void SetFloatArray(float value,
+                   int rows,
+                   int cols,
+                   base::span<float* const> array) {
   for (int i = 0; i < rows; ++i) {
     for (int j = 0; j < cols; ++j) {
       array[i][j] = value;
@@ -95,15 +100,15 @@ TEST(LappedTransformTest, Windowless) {
   NoopCallback noop;
 
   // Rectangular window.
-  float window[kBlockLength];
-  std::fill(window, &window[kBlockLength], 1.0f);
+  std::array<float, kBlockLength> window;
+  std::fill(window.data(), window.subspan(kBlockLength).data(), 1.0f);
 
-  LappedTransform trans(kChannels, kChannels, kChunkLength, window,
+  LappedTransform trans(kChannels, kChannels, kChunkLength, window.data(),
                         kBlockLength, kShiftAmount, &noop);
   float in_buffer[kChannels][kChunkLength];
   float* in_chunk[kChannels];
   float out_buffer[kChannels][kChunkLength];
-  float* out_chunk[kChannels];
+  std::array<float*, kChannels> out_chunk;
 
   in_chunk[0] = in_buffer[0];
   in_chunk[1] = in_buffer[1];
@@ -132,20 +137,22 @@ TEST(LappedTransformTest, IdentityProcessor) {
   NoopCallback noop;
 
   // Identity window for |overlap = block_size / 2|.
-  float window[kBlockLength];
-  std::fill(window, &window[kBlockLength], std::sqrt(0.5f));
+  std::array<float, kBlockLength> window;
+  std::fill(window.data(), window.subspan(kBlockLength).data(),
+            std::sqrt(0.5f));
 
-  LappedTransform trans(1, 1, kChunkLength, window, kBlockLength, kShiftAmount,
-                        &noop);
+  LappedTransform trans(1, 1, kChunkLength, window.data(), kBlockLength,
+                        kShiftAmount, &noop);
   float in_buffer[kChunkLength];
   float* in_chunk = in_buffer;
   float out_buffer[kChunkLength];
-  float* out_chunk = out_buffer;
+  base::span<float> out_chunk = out_buffer;
 
-  SetFloatArray(2.0f, 1, kChunkLength, &in_chunk);
-  SetFloatArray(-1.0f, 1, kChunkLength, &out_chunk);
+  SetFloatArray(2.0f, 1, kChunkLength, base::span_from_ref(in_chunk));
+  SetFloatArray(-1.0f, 1, kChunkLength, base::span_from_ref(out_chunk));
 
-  trans.ProcessChunk(&in_chunk, &out_chunk);
+  trans.ProcessChunk(base::span_from_ref(in_chunk),
+                     base::span_from_ref(out_chunk));
 
   for (size_t i = 0; i < kChunkLength; ++i) {
     ASSERT_NEAR(out_chunk[i], (i < kBlockLength - kShiftAmount) ? 0.0f : 2.0f,
@@ -161,20 +168,21 @@ TEST(LappedTransformTest, Callbacks) {
   FftCheckerCallback call;
 
   // Rectangular window.
-  float window[kBlockLength];
-  std::fill(window, &window[kBlockLength], 1.0f);
+  std::array<float, kBlockLength> window;
+  std::fill(window.data(), window.subspan(kBlockLength).data(), 1.0f);
 
-  LappedTransform trans(1, 1, kChunkLength, window, kBlockLength, kBlockLength,
-                        &call);
+  LappedTransform trans(1, 1, kChunkLength, window.data(), kBlockLength,
+                        kBlockLength, &call);
   float in_buffer[kChunkLength];
   float* in_chunk = in_buffer;
   float out_buffer[kChunkLength];
   float* out_chunk = out_buffer;
 
-  SetFloatArray(1.0f, 1, kChunkLength, &in_chunk);
-  SetFloatArray(-1.0f, 1, kChunkLength, &out_chunk);
+  SetFloatArray(1.0f, 1, kChunkLength, base::span_from_ref(in_chunk));
+  SetFloatArray(-1.0f, 1, kChunkLength, base::span_from_ref(out_chunk));
 
-  trans.ProcessChunk(&in_chunk, &out_chunk);
+  trans.ProcessChunk(base::span_from_ref(in_chunk),
+                     base::span_from_ref(out_chunk));
 
   ASSERT_EQ(kChunkLength / kBlockLength, call.block_num());
 }

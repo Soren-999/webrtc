@@ -17,6 +17,7 @@
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/units/data_size.h"
+#include "base/containers/span.h"
 
 namespace webrtc {
 
@@ -30,7 +31,7 @@ class BitBufferWriter {
 
   // Constructs a bit buffer for the writable buffer of `bytes`.
   explicit BitBufferWriter(ArrayView<uint8_t> bytes);
-  BitBufferWriter(uint8_t* bytes, size_t byte_count);
+  BitBufferWriter(base::span<uint8_t> bytes, size_t byte_count);
 
   BitBufferWriter(const BitBufferWriter&) = delete;
   BitBufferWriter& operator=(const BitBufferWriter&) = delete;
@@ -88,7 +89,7 @@ class BitBufferWriter {
   void ConsumeBits(size_t bit_count);
 
   // The buffer, as a writable array.
-  uint8_t* const writable_bytes_;
+  const base::span<uint8_t> writable_bytes_;
   // The total size of `bytes_`.
   const size_t byte_count_;
   // The current offset, in bytes, from the start of `bytes_`.

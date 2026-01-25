@@ -40,6 +40,7 @@
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_decoder.h"
 #include "api/video_codecs/video_encoder.h"
+#include "base/containers/span.h"
 #include "common_video/h264/h264_common.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
@@ -112,28 +113,32 @@ void CalculateFrameQuality(const I420BufferInterface& ref_buffer,
     // Downscale reference frame.
     scoped_refptr<I420Buffer> scaled_buffer =
         I420Buffer::Create(dec_buffer.width(), dec_buffer.height());
-    I420Scale(ref_buffer.DataY(), ref_buffer.StrideY(), ref_buffer.DataU(),
-              ref_buffer.StrideU(), ref_buffer.DataV(), ref_buffer.StrideV(),
+    I420Scale(ref_buffer.DataY().data(), ref_buffer.StrideY(),
+              ref_buffer.DataU().data(), ref_buffer.StrideU(),
+              ref_buffer.DataV().data(), ref_buffer.StrideV(),
               ref_buffer.width(), ref_buffer.height(),
-              scaled_buffer->MutableDataY(), scaled_buffer->StrideY(),
-              scaled_buffer->MutableDataU(), scaled_buffer->StrideU(),
-              scaled_buffer->MutableDataV(), scaled_buffer->StrideV(),
+              scaled_buffer->MutableDataY().data(), scaled_buffer->StrideY(),
+              scaled_buffer->MutableDataU().data(), scaled_buffer->StrideU(),
+              scaled_buffer->MutableDataV().data(), scaled_buffer->StrideV(),
               scaled_buffer->width(), scaled_buffer->height(),
               libyuv::kFilterBox);
 
     CalculateFrameQuality(*scaled_buffer, dec_buffer, frame_stat, calc_ssim);
   } else {
     const uint64_t sse_y = libyuv::ComputeSumSquareErrorPlane(
-        dec_buffer.DataY(), dec_buffer.StrideY(), ref_buffer.DataY(),
-        ref_buffer.StrideY(), dec_buffer.width(), dec_buffer.height());
+        dec_buffer.DataY().data(), dec_buffer.StrideY(),
+        ref_buffer.DataY().data(), ref_buffer.StrideY(), dec_buffer.width(),
+        dec_buffer.height());
 
     const uint64_t sse_u = libyuv::ComputeSumSquareErrorPlane(
-        dec_buffer.DataU(), dec_buffer.StrideU(), ref_buffer.DataU(),
-        ref_buffer.StrideU(), dec_buffer.width() / 2, dec_buffer.height() / 2);
+        dec_buffer.DataU().data(), dec_buffer.StrideU(),
+        ref_buffer.DataU().data(), ref_buffer.StrideU(), dec_buffer.width() / 2,
+        dec_buffer.height() / 2);
 
     const uint64_t sse_v = libyuv::ComputeSumSquareErrorPlane(
-        dec_buffer.DataV(), dec_buffer.StrideV(), ref_buffer.DataV(),
-        ref_buffer.StrideV(), dec_buffer.width() / 2, dec_buffer.height() / 2);
+        dec_buffer.DataV().data(), dec_buffer.StrideV(),
+        ref_buffer.DataV().data(), ref_buffer.StrideV(), dec_buffer.width() / 2,
+        dec_buffer.height() / 2);
 
     const size_t num_y_samples = dec_buffer.width() * dec_buffer.height();
     const size_t num_u_samples =
@@ -560,7 +565,7 @@ void VideoProcessor::WriteDecodedFrame(const I420BufferInterface& decoded_frame,
   RTC_CHECK_EQ(3 * input_video_width * input_video_height / 2,
                frame_writer.FrameLength());
 
-  RTC_CHECK(frame_writer.WriteFrame(scaled_frame->DataY()));
+  RTC_CHECK(frame_writer.WriteFrame(scaled_frame->DataY().data()));
 }
 
 void VideoProcessor::FrameDecoded(const VideoFrame& decoded_frame,
@@ -618,10 +623,11 @@ void VideoProcessor::FrameDecoded(const VideoFrame& decoded_frame,
 
     // Copy decoded frame to a buffer without padding/stride such that we can
     // dump Y, U and V planes into a file in one shot.
-    last_decoded_frame_buffer_[spatial_idx] = I420Buffer::Copy(
-        i420buffer->width(), i420buffer->height(), i420buffer->DataY(),
-        i420buffer->StrideY(), i420buffer->DataU(), i420buffer->StrideU(),
-        i420buffer->DataV(), i420buffer->StrideV());
+    last_decoded_frame_buffer_[spatial_idx] =
+        I420Buffer::Copy(i420buffer->width(), i420buffer->height(),
+                         i420buffer->DataY().data(), i420buffer->StrideY(),
+                         i420buffer->DataU().data(), i420buffer->StrideU(),
+                         i420buffer->DataV().data(), i420buffer->StrideV());
   }
 
   if (analyze_frame_quality_) {
@@ -686,11 +692,11 @@ const EncodedImage* VideoProcessor::BuildAndStoreSuperframe(
 
   auto buffer = EncodedImageBuffer::Create(payload_size_bytes);
   if (base_image.size()) {
-    RTC_CHECK(base_image.data());
-    memcpy(buffer->data(), base_image.data(), base_image.size());
+    RTC_CHECK(!base_image.data().empty());
+    memcpy(buffer->data().data(), base_image.data().data(), base_image.size());
   }
-  memcpy(buffer->data() + base_image.size(), encoded_image.data(),
-         encoded_image.size());
+  memcpy(buffer->data().subspan(base_image.size()).data(),
+         encoded_image.data().data(), encoded_image.size());
 
   EncodedImage copied_image = encoded_image;
   copied_image.SetEncodedData(buffer);

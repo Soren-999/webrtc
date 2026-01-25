@@ -20,6 +20,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 
 namespace webrtc {
@@ -109,7 +110,7 @@ class AudioDecoder {
              size_t encoded_len,
              int sample_rate_hz,
              size_t max_decoded_bytes,
-             int16_t* decoded,
+             base::span<int16_t> decoded,
              SpeechType* speech_type);
 
   // Same as Decode(), but interfaces to the decoders redundant decode function.
@@ -118,7 +119,7 @@ class AudioDecoder {
                       size_t encoded_len,
                       int sample_rate_hz,
                       size_t max_decoded_bytes,
-                      int16_t* decoded,
+                      base::span<int16_t> decoded,
                       SpeechType* speech_type);
 
   // Indicates if the decoder implements the DecodePlc method.
@@ -182,13 +183,13 @@ class AudioDecoder {
   virtual int DecodeInternal(const uint8_t* encoded,
                              size_t encoded_len,
                              int sample_rate_hz,
-                             int16_t* decoded,
+                             base::span<int16_t> decoded,
                              SpeechType* speech_type) = 0;
 
   virtual int DecodeRedundantInternal(const uint8_t* encoded,
                                       size_t encoded_len,
                                       int sample_rate_hz,
-                                      int16_t* decoded,
+                                      base::span<int16_t> decoded,
                                       SpeechType* speech_type);
 };
 

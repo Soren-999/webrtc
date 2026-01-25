@@ -45,7 +45,7 @@ void ProduceDecimatedSinusoidalOutputPower(int sample_rate_hz,
                                            float sinusoidal_frequency_hz,
                                            float* input_power,
                                            float* output_power) {
-  float input[kBlockSize * kNumBlocks];
+  std::array<float, kBlockSize * kNumBlocks> input;
   const size_t sub_block_size = kBlockSize / down_sampling_factor;
 
   // Produce a sinusoid of the specified frequency.
@@ -73,14 +73,14 @@ void ProduceDecimatedSinusoidalOutputPower(int sample_rate_hz,
   ArrayView<const float> output_to_evaluate(
       &output[kNumStartupBlocks * sub_block_size],
       (kNumBlocks - kNumStartupBlocks) * sub_block_size);
-  *input_power =
-      std::inner_product(input_to_evaluate.begin(), input_to_evaluate.end(),
-                         input_to_evaluate.begin(), 0.f) /
-      input_to_evaluate.size();
-  *output_power =
-      std::inner_product(output_to_evaluate.begin(), output_to_evaluate.end(),
-                         output_to_evaluate.begin(), 0.f) /
-      output_to_evaluate.size();
+  *input_power = std::inner_product(input_to_evaluate.begin().data(),
+                                    input_to_evaluate.end(),
+                                    input_to_evaluate.begin().data(), 0.f) /
+                 input_to_evaluate.size();
+  *output_power = std::inner_product(output_to_evaluate.begin().data(),
+                                     output_to_evaluate.end(),
+                                     output_to_evaluate.begin().data(), 0.f) /
+                  output_to_evaluate.size();
 }
 
 }  // namespace

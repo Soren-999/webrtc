@@ -15,6 +15,7 @@
 #include <cstddef>
 #include <numbers>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 using std::complex;
@@ -36,7 +37,7 @@ complex<float> I0(complex<float> x) {
 
 namespace webrtc {
 
-void WindowGenerator::Hanning(int length, float* window) {
+void WindowGenerator::Hanning(int length, base::span<float> window) {
   RTC_CHECK_GT(length, 1);
   RTC_CHECK(window != nullptr);
   for (int i = 0; i < length; ++i) {
@@ -47,7 +48,7 @@ void WindowGenerator::Hanning(int length, float* window) {
 
 void WindowGenerator::KaiserBesselDerived(float alpha,
                                           size_t length,
-                                          float* window) {
+                                          base::span<float> window) {
   RTC_CHECK_GT(length, 1U);
   RTC_CHECK(window != nullptr);
 

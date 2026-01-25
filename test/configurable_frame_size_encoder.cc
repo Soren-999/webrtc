@@ -53,7 +53,7 @@ int32_t ConfigurableFrameSizeEncoder::Encode(
     const std::vector<VideoFrameType>* frame_types) {
   EncodedImage encodedImage;
   auto buffer = EncodedImageBuffer::Create(current_frame_size_);
-  memset(buffer->data(), 0, current_frame_size_);
+  memset(buffer->data().data(), 0, current_frame_size_);
   encodedImage.SetEncodedData(buffer);
   encodedImage._encodedHeight = inputImage.height();
   encodedImage._encodedWidth = inputImage.width();

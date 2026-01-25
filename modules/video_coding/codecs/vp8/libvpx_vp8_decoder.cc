@@ -295,9 +295,9 @@ int LibvpxVp8Decoder::ReturnFrame(const vpx_image_t* img,
     libyuv::I420Copy(img->planes[VPX_PLANE_Y], img->stride[VPX_PLANE_Y],
                      img->planes[VPX_PLANE_U], img->stride[VPX_PLANE_U],
                      img->planes[VPX_PLANE_V], img->stride[VPX_PLANE_V],
-                     i420_buffer->MutableDataY(), i420_buffer->StrideY(),
-                     i420_buffer->MutableDataU(), i420_buffer->StrideU(),
-                     i420_buffer->MutableDataV(), i420_buffer->StrideV(),
+                     i420_buffer->MutableDataY().data(), i420_buffer->StrideY(),
+                     i420_buffer->MutableDataU().data(), i420_buffer->StrideU(),
+                     i420_buffer->MutableDataV().data(), i420_buffer->StrideV(),
                      img->d_w, img->d_h);
   }
 

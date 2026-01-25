@@ -422,7 +422,7 @@ TEST_P(MatchedFilterTest, LagNotReliableForUncorrelatedRenderAndCapture) {
     Block render(kNumBands, kNumChannels);
     std::array<float, kBlockSize> capture_data;
     ArrayView<float> capture(capture_data.data(), sub_block_size);
-    std::fill(capture.begin(), capture.end(), 0.f);
+    std::fill(capture.begin().data(), capture.end(), 0.f);
     ApmDataDumper data_dumper(0);
     std::unique_ptr<RenderDelayBuffer> render_delay_buffer(
         RenderDelayBuffer::Create(config, kSampleRateHz, kNumChannels));

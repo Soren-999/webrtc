@@ -12,10 +12,12 @@
 
 #include <cstdio>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -25,7 +27,7 @@ namespace webrtc {
 /////////////////////////////////////////////////////////////////////////////
 
 namespace {
-const char HEX[] = "0123456789abcdef";
+const std::string_view HEX = "0123456789abcdef";
 
 // Convert an unsigned value from 0 to 15 to the hex character equivalent...
 char hex_encode(unsigned char val) {
@@ -53,14 +55,13 @@ size_t hex_encode_output_length(size_t srclen, char delimiter) {
 
 // hex_encode shows the hex representation of binary data in ascii, with
 // `delimiter` between bytes, or none if `delimiter` == 0.
-void hex_encode_with_delimiter(char* buffer,
+void hex_encode_with_delimiter(base::span<char> buffer,
                                absl::string_view source,
                                char delimiter) {
-  RTC_DCHECK(buffer);
+  RTC_DCHECK(!buffer.empty());
 
   // Init and check bounds.
-  const unsigned char* bsource =
-      reinterpret_cast<const unsigned char*>(source.data());
+  base::span<const unsigned char> bsource = base::as_byte_span(source);
   size_t srcpos = 0, bufpos = 0;
 
   size_t srclen = source.length();
@@ -98,7 +99,7 @@ size_t hex_decode_with_delimiter(ArrayView<char> cbuffer,
     return 0;
 
   // Init and bounds check.
-  unsigned char* bbuffer = reinterpret_cast<unsigned char*>(cbuffer.data());
+  base::span<unsigned char> bbuffer = base::as_writable_byte_span(cbuffer);
   size_t srcpos = 0, bufpos = 0;
   size_t srclen = source.length();
 

@@ -10,6 +10,7 @@
 
 #include "p2p/base/p2p_transport_channel.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -132,8 +133,8 @@ constexpr int kOnlyLocalPorts = PORTALLOCATOR_DISABLE_STUN |
                                 PORTALLOCATOR_DISABLE_TCP;
 constexpr TimeDelta kLowRtt = TimeDelta::Millis(20);
 // Addresses on the public internet.
-const SocketAddress kPublicAddrs[2] = {SocketAddress("11.11.11.11", 0),
-                                       SocketAddress("22.22.22.22", 0)};
+const std::array<SocketAddress, 2> kPublicAddrs = {
+    SocketAddress("11.11.11.11", 0), SocketAddress("22.22.22.22", 0)};
 // IPv6 Addresses on the public internet.
 const SocketAddress kIPv6PublicAddrs[2] = {
     SocketAddress("2400:4030:1:2c00:be30:abcd:efab:cdef", 0),
@@ -145,16 +146,16 @@ const SocketAddress kIPv6AlternateAddrs[2] = {
     SocketAddress("2401:4030:1:2c00:be30:abcd:efab:cdef", 0),
     SocketAddress("2601:0:1000:1b03:2e41:38ff:fea6:f2a4", 0)};
 // Internal addresses for NAT boxes.
-const SocketAddress kNatAddrs[2] = {SocketAddress("192.168.1.1", 0),
-                                    SocketAddress("192.168.2.1", 0)};
+const std::array<SocketAddress, 2> kNatAddrs = {
+    SocketAddress("192.168.1.1", 0), SocketAddress("192.168.2.1", 0)};
 // Private addresses inside the NAT private networks.
-const SocketAddress kPrivateAddrs[2] = {SocketAddress("192.168.1.11", 0),
-                                        SocketAddress("192.168.2.22", 0)};
+const std::array<SocketAddress, 2> kPrivateAddrs = {
+    SocketAddress("192.168.1.11", 0), SocketAddress("192.168.2.22", 0)};
 // For cascaded NATs, the internal addresses of the inner NAT boxes.
-const SocketAddress kCascadedNatAddrs[2] = {SocketAddress("192.168.10.1", 0),
-                                            SocketAddress("192.168.20.1", 0)};
+const std::array<SocketAddress, 2> kCascadedNatAddrs = {
+    SocketAddress("192.168.10.1", 0), SocketAddress("192.168.20.1", 0)};
 // For cascaded NATs, private addresses inside the inner private networks.
-const SocketAddress kCascadedPrivateAddrs[2] = {
+const std::array<SocketAddress, 2> kCascadedPrivateAddrs = {
     SocketAddress("192.168.10.11", 0), SocketAddress("192.168.20.22", 0)};
 // The address of the public STUN server.
 const SocketAddress kStunAddr("99.99.99.1", STUN_SERVER_PORT);
@@ -2584,7 +2585,7 @@ class P2PTransportChannelMultihomedTest : public P2PTransportChannelTest {
     const Connection* selected_connection = channel->selected_connection();
     // Copy the list of connections since the original will be modified.
     ArrayView<Connection* const> view = channel->connections();
-    std::vector<Connection*> connections(view.begin(), view.end());
+    std::vector<Connection*> connections(view.begin().data(), view.end());
     for (Connection* conn : connections) {
       if (conn != selected_connection)
         channel->RemoveConnectionForTest(conn);

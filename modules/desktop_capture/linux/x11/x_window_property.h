@@ -16,6 +16,8 @@
 
 #include <cstddef>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 class XWindowPropertyBase {
@@ -36,7 +38,7 @@ class XWindowPropertyBase {
   size_t size() const { return size_; }
 
  protected:
-  unsigned char* data_ = nullptr;
+  base::span<unsigned char> data_ = {};
 
  private:
   bool is_valid_ = false;
@@ -55,9 +57,11 @@ class XWindowProperty : public XWindowPropertyBase {
   XWindowProperty& operator=(const XWindowProperty&) = delete;
 
   const PropertyType* data() const {
+    return reinterpret_cast<PropertyType*>(data_.data());
+  }
+  base::span<PropertyType> data() {
     return reinterpret_cast<PropertyType*>(data_);
   }
-  PropertyType* data() { return reinterpret_cast<PropertyType*>(data_); }
 };
 
 }  // namespace webrtc

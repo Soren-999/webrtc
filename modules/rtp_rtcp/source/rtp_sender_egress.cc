@@ -201,7 +201,7 @@ void RtpSenderEgress::SendPacket(std::unique_ptr<RtpPacketToSend> packet,
 
       // Copy the media payload into the unpacked buffer.
       uint8_t* payload_buffer =
-          unpacked_packet.SetPayloadSize(packet->payload_size() - 1);
+          unpacked_packet.SetPayloadSize(packet->payload_size() - 1).data();
       std::copy(&packet->payload()[0] + 1,
                 &packet->payload()[0] + packet->payload_size(), payload_buffer);
 

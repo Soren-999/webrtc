@@ -18,6 +18,7 @@
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "modules/audio_device/audio_device_generic.h"
 #include "rtc_base/checks.h"
@@ -84,30 +85,32 @@ int16_t FileAudioDevice::RecordingDevices() {
   return 1;
 }
 
-int32_t FileAudioDevice::PlayoutDeviceName(uint16_t index,
-                                           char name[kAdmMaxDeviceNameSize],
-                                           char guid[kAdmMaxGuidSize]) {
+int32_t FileAudioDevice::PlayoutDeviceName(
+    uint16_t index,
+    base::span<char, kAdmMaxDeviceNameSize> name,
+    char guid[kAdmMaxGuidSize]) {
   const char* kName = "dummy_device";
   const char* kGuid = "dummy_device_unique_id";
   if (index < 1) {
-    memset(name, 0, kAdmMaxDeviceNameSize);
+    memset(name.data(), 0, kAdmMaxDeviceNameSize);
     memset(guid, 0, kAdmMaxGuidSize);
-    memcpy(name, kName, strlen(kName));
+    memcpy(name.data(), kName, strlen(kName));
     memcpy(guid, kGuid, strlen(guid));
     return 0;
   }
   return -1;
 }
 
-int32_t FileAudioDevice::RecordingDeviceName(uint16_t index,
-                                             char name[kAdmMaxDeviceNameSize],
-                                             char guid[kAdmMaxGuidSize]) {
+int32_t FileAudioDevice::RecordingDeviceName(
+    uint16_t index,
+    base::span<char, kAdmMaxDeviceNameSize> name,
+    char guid[kAdmMaxGuidSize]) {
   const char* kName = "dummy_device";
   const char* kGuid = "dummy_device_unique_id";
   if (index < 1) {
-    memset(name, 0, kAdmMaxDeviceNameSize);
+    memset(name.data(), 0, kAdmMaxDeviceNameSize);
     memset(guid, 0, kAdmMaxGuidSize);
-    memcpy(name, kName, strlen(kName));
+    memcpy(name.data(), kName, strlen(kName));
     memcpy(guid, kGuid, strlen(guid));
     return 0;
   }

@@ -39,10 +39,10 @@ void MovingAverage::Average(ArrayView<const float> input,
   RTC_DCHECK(output.size() == num_elem_);
 
   // Sum all contributions.
-  std::copy(input.begin(), input.end(), output.begin());
+  std::copy(input.begin().data(), input.end(), output.begin().data());
   for (auto i = memory_.begin(); i < memory_.end(); i += num_elem_) {
-    std::transform(i, i + num_elem_, output.begin(), output.begin(),
-                   std::plus<float>());
+    std::transform(i, i + num_elem_, output.begin().data(),
+                   output.begin().data(), std::plus<float>());
   }
 
   // Divide by mem_len_.
@@ -52,7 +52,7 @@ void MovingAverage::Average(ArrayView<const float> input,
 
   // Update memory.
   if (mem_len_ > 0) {
-    std::copy(input.begin(), input.end(),
+    std::copy(input.begin().data(), input.end(),
               memory_.begin() + mem_index_ * num_elem_);
     mem_index_ = (mem_index_ + 1) % mem_len_;
   }

@@ -75,13 +75,13 @@ int main(int argc, char* argv[]) {
   while (true) {
     // Read frame at the input sample rate.
     const size_t read_samples =
-        wav_reader.ReadSamples(frame_size_10ms, samples_10ms.data());
+        wav_reader.ReadSamples(frame_size_10ms, samples_10ms);
     if (SafeLt(read_samples, frame_size_10ms)) {
       break;  // EOF.
     }
     // Resample input.
     resampler.Resample(samples_10ms.data(), samples_10ms.size(),
-                       samples_10ms_24kHz.data(), samples_10ms_24kHz.size());
+                       samples_10ms_24kHz, samples_10ms_24kHz.size());
 
     // Extract features and feed the RNN.
     bool is_silence = features_extractor.CheckSilenceComputeFeatures(

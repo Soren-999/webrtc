@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/desktop_region.h"
@@ -25,14 +26,15 @@ namespace {
 // A DesktopFrame implementation which stores data in an external int array.
 class ArrayDesktopFrame : public DesktopFrame {
  public:
-  ArrayDesktopFrame(DesktopSize size, uint32_t* data);
+  ArrayDesktopFrame(DesktopSize size, base::span<uint32_t> data);
   ~ArrayDesktopFrame() override;
 };
 
-ArrayDesktopFrame::ArrayDesktopFrame(DesktopSize size, uint32_t* data)
+ArrayDesktopFrame::ArrayDesktopFrame(DesktopSize size,
+                                     base::span<uint32_t> data)
     : DesktopFrame(size,
                    size.width() * kBytesPerPixel,
-                   reinterpret_cast<uint8_t*>(data),
+                   base::as_writable_byte_span(data),
                    nullptr) {}
 
 ArrayDesktopFrame::~ArrayDesktopFrame() = default;

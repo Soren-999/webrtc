@@ -1420,8 +1420,8 @@ TEST_P(RtcEventLogEncoderSimpleTest, RtcEventLargeCompoundRtcpPacketIncoming) {
   const auto& incoming_rtcp_packets = parsed_log.incoming_rtcp_packets();
   ASSERT_EQ(incoming_rtcp_packets.size(), 1u);
   ASSERT_EQ(incoming_rtcp_packets[0].rtcp.raw_data.size(), packet.size());
-  EXPECT_EQ(memcmp(incoming_rtcp_packets[0].rtcp.raw_data.data(), packet.data(),
-                   packet.size()),
+  EXPECT_EQ(memcmp(incoming_rtcp_packets[0].rtcp.raw_data.data(),
+                   packet.data().data(), packet.size()),
             0);
 }
 

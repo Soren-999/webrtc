@@ -19,6 +19,7 @@
 #include "absl/base/attributes.h"
 #include "api/audio/audio_processing.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/include/audio_frame_view.h"
 
 namespace webrtc {
@@ -104,7 +105,7 @@ class AecDump {
                                         int samples_per_channel) = 0;
   virtual void WriteRenderStreamMessage(
       const AudioFrameView<const float>& src) = 0;
-  virtual void WriteRenderStreamMessage(const float* const* data,
+  virtual void WriteRenderStreamMessage(base::span<const float* const> data,
                                         int num_channels,
                                         int samples_per_channel) = 0;
 

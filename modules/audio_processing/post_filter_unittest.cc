@@ -50,7 +50,7 @@ std::vector<float> ProcessOneFrameAsAudioBuffer(
 
 float ComputePower(ArrayView<const float> audio) {
   double energy = 0.0;
-  std::for_each(audio.begin(), audio.end(),
+  std::for_each(audio.begin().data(), audio.end(),
                 [&energy](float x) { energy += x * x; });
   return energy / audio.size();
 }

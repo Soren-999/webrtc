@@ -15,6 +15,7 @@
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
+#include "base/containers/span.h"
 #include "rtc_base/callback_list.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_adapters.h"
@@ -61,7 +62,7 @@ class AsyncSSLServerSocket : public BufferedReadAdapter {
   AsyncSSLServerSocket& operator=(const AsyncSSLServerSocket&) = delete;
 
  protected:
-  void ProcessInput(char* data, size_t* len) override;
+  void ProcessInput(base::span<char> data, size_t* len) override;
 };
 
 }  //  namespace webrtc

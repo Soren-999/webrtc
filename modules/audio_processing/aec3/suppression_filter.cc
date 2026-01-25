@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "modules/audio_processing/aec3/fft_data.h"
@@ -29,7 +30,7 @@ namespace webrtc {
 namespace {
 
 // Hanning window from Matlab command win = sqrt(hanning(128)).
-const float kSqrtHanning[kFftLength] = {
+const std::array<float, kFftLength> kSqrtHanning = {
     0.00000000000000f, 0.02454122852291f, 0.04906767432742f, 0.07356456359967f,
     0.09801714032956f, 0.12241067519922f, 0.14673047445536f, 0.17096188876030f,
     0.19509032201613f, 0.21910124015687f, 0.24298017990326f, 0.26671275747490f,
@@ -127,7 +128,7 @@ void SuppressionFilter::ApplyGain(
     fft_.Ifft(E, &e_extended);
 
     auto e0 = e->View(/*band=*/0, ch);
-    float* e0_old = e_output_old_[0][ch].data();
+    base::span<float> e0_old = e_output_old_[0][ch];
 
     // Window and add the first half of e_extended with the second half of
     // e_extended from the previous block.
@@ -166,7 +167,7 @@ void SuppressionFilter::ApplyGain(
     // Delay upper bands to match the delay of the filter bank.
     for (int b = 1; b < e->NumBands(); ++b) {
       auto e_band = e->View(b, ch);
-      float* e_band_old = e_output_old_[b][ch].data();
+      base::span<float> e_band_old = e_output_old_[b][ch];
       for (size_t i = 0; i < kFftLengthBy2; ++i) {
         std::swap(e_band[i], e_band_old[i]);
       }

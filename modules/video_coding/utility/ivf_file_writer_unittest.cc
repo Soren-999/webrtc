@@ -17,6 +17,7 @@
 
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/system/file_wrapper.h"
 #include "test/gtest.h"
@@ -76,11 +77,15 @@ class IvfFileWriterTest : public ::testing::Test {
 
     uint8_t dkif[4] = {'D', 'K', 'I', 'F'};
     EXPECT_EQ(0, memcmp(dkif, data, 4));
-    EXPECT_EQ(0u, ByteReader<uint16_t>::ReadLittleEndian(&data[4]));
-    EXPECT_EQ(32u, ByteReader<uint16_t>::ReadLittleEndian(&data[6]));
+    EXPECT_EQ(0u, ByteReader<uint16_t>::ReadLittleEndian(
+                      base::span<uint8_t>(data).subspan(4u)));
+    EXPECT_EQ(32u, ByteReader<uint16_t>::ReadLittleEndian(
+                       base::span<uint8_t>(data).subspan(6u)));
     EXPECT_EQ(0, memcmp(fourcc, &data[8], 4));
-    EXPECT_EQ(width, ByteReader<uint16_t>::ReadLittleEndian(&data[12]));
-    EXPECT_EQ(height, ByteReader<uint16_t>::ReadLittleEndian(&data[14]));
+    EXPECT_EQ(width, ByteReader<uint16_t>::ReadLittleEndian(
+                         base::span<uint8_t>(data).subspan(12u)));
+    EXPECT_EQ(height, ByteReader<uint16_t>::ReadLittleEndian(
+                          base::span<uint8_t>(data).subspan(14u)));
     EXPECT_EQ(use_capture_tims_ms ? 1000u : 90000u,
               ByteReader<uint32_t>::ReadLittleEndian(&data[16]));
     EXPECT_EQ(1u, ByteReader<uint32_t>::ReadLittleEndian(&data[20]));
@@ -97,8 +102,8 @@ class IvfFileWriterTest : public ::testing::Test {
       uint32_t frame_length =
           ByteReader<uint32_t>::ReadLittleEndian(&frame_header[0]);
       EXPECT_EQ(i % 4, frame_length);
-      uint64_t timestamp =
-          ByteReader<uint64_t>::ReadLittleEndian(&frame_header[4]);
+      uint64_t timestamp = ByteReader<uint64_t>::ReadLittleEndian(
+          base::span<uint8_t>(frame_header).subspan(4u));
       EXPECT_EQ(i, timestamp);
 
       uint8_t data[kMaxFrameSize] = {};

@@ -69,7 +69,7 @@ void RmsLevel::Analyze(ArrayView<const int16_t> data) {
   CheckBlockSize(data.size());
 
   const float sum_square =
-      std::accumulate(data.begin(), data.end(), 0.f,
+      std::accumulate(data.begin().data(), data.end(), 0.f,
                       [](float a, int16_t b) { return a + b * b; });
   RTC_DCHECK_GE(sum_square, 0.f);
   sum_square_ += sum_square;

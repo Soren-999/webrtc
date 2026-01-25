@@ -90,6 +90,8 @@
 #include <limits>
 #include <numbers>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/cpu_info.h"
 #include "rtc_base/memory/aligned_malloc.h"
@@ -147,13 +149,13 @@ SincResampler::SincResampler(double io_sample_rate_ratio,
       input_buffer_size_(request_frames_ + kKernelSize),
       // Create input buffers with a 32-byte alignment for SIMD optimizations.
       kernel_storage_(static_cast<float*>(
-          AlignedMalloc(sizeof(float) * kKernelStorageSize, 32))),
+          AlignedMalloc(sizeof(float) * kKernelStorageSize, 32).data())),
       kernel_pre_sinc_storage_(static_cast<float*>(
-          AlignedMalloc(sizeof(float) * kKernelStorageSize, 32))),
+          AlignedMalloc(sizeof(float) * kKernelStorageSize, 32).data())),
       kernel_window_storage_(static_cast<float*>(
-          AlignedMalloc(sizeof(float) * kKernelStorageSize, 32))),
+          AlignedMalloc(sizeof(float) * kKernelStorageSize, 32).data())),
       input_buffer_(static_cast<float*>(
-          AlignedMalloc(sizeof(float) * input_buffer_size_, 32))),
+          AlignedMalloc(sizeof(float) * input_buffer_size_, 32).data())),
       convolve_proc_(nullptr),
       r1_(input_buffer_.get()),
       r2_(input_buffer_.get() + kKernelSize / 2) {
@@ -179,8 +181,8 @@ void SincResampler::UpdateRegions(bool second_load) {
   // Setup various region pointers in the buffer (see diagram above).  If we're
   // on the second load we need to slide r0_ to the right by kKernelSize / 2.
   r0_ = input_buffer_.get() + (second_load ? kKernelSize : kKernelSize / 2);
-  r3_ = r0_ + request_frames_ - kKernelSize;
-  r4_ = r0_ + request_frames_ - kKernelSize / 2;
+  r3_ = r0_.subspan(request_frames_ - kKernelSize).data();
+  r4_ = r0_.subspan(request_frames_ - kKernelSize / 2).data();
   block_size_ = r4_ - r2_;
 
   // r1_ at the beginning of the buffer.
@@ -255,7 +257,7 @@ void SincResampler::SetRatio(double io_sample_rate_ratio) {
   }
 }
 
-void SincResampler::Resample(size_t frames, float* destination) {
+void SincResampler::Resample(size_t frames, base::span<float> destination) {
   size_t remaining_frames = frames;
 
   // Step (1) -- Prime the input buffer at the start of the input stream.
@@ -304,7 +306,7 @@ void SincResampler::Resample(size_t frames, float* destination) {
       // Figure out how much to weight each kernel's "convolution".
       const double kernel_interpolation_factor =
           virtual_offset_idx - offset_idx;
-      *destination++ =
+      (base::PostIncrementSpan(destination))[0] =
           convolve_proc_(input_ptr, k1, k2, kernel_interpolation_factor);
 
       // Advance the virtual index.
@@ -344,9 +346,9 @@ void SincResampler::Flush() {
   UpdateRegions(false);
 }
 
-float SincResampler::Convolve_C(const float* input_ptr,
-                                const float* k1,
-                                const float* k2,
+float SincResampler::Convolve_C(base::span<const float> input_ptr,
+                                base::span<const float> k1,
+                                base::span<const float> k2,
                                 double kernel_interpolation_factor) {
   float sum1 = 0;
   float sum2 = 0;
@@ -355,8 +357,9 @@ float SincResampler::Convolve_C(const float* input_ptr,
   // local testing.
   size_t n = kKernelSize;
   while (n--) {
-    sum1 += *input_ptr * *k1++;
-    sum2 += *input_ptr++ * *k2++;
+    sum1 += input_ptr[0] * (base::PostIncrementSpan(k1))[0];
+    sum2 += (base::PostIncrementSpan(input_ptr))[0] *
+            (base::PostIncrementSpan(k2))[0];
   }
 
   // Linearly interpolate the two "convolutions".

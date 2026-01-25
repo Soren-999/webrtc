@@ -46,7 +46,7 @@ Buffer ExtractI420BufferWithSize(const VideoFrame& frame,
         CalcBufferSize(VideoType::kI420, scaled->width(), scaled->height());
     Buffer buffer = Buffer::CreateWithCapacity(length);
     buffer.AppendData(length, [&](ArrayView<uint8_t> buffer) {
-      RTC_CHECK_NE(ExtractBuffer(scaled, length, buffer.data()), -1);
+      RTC_CHECK_NE(ExtractBuffer(scaled, length, buffer), -1);
       return length;
     });
     return buffer;
@@ -57,7 +57,7 @@ Buffer ExtractI420BufferWithSize(const VideoFrame& frame,
       CalcBufferSize(VideoType::kI420, frame.width(), frame.height());
   Buffer buffer = Buffer::CreateWithCapacity(length);
   buffer.AppendData(length, [&](ArrayView<uint8_t> buffer) {
-    RTC_CHECK_NE(ExtractBuffer(frame, length, buffer.data()), -1);
+    RTC_CHECK_NE(ExtractBuffer(frame, length, buffer), -1);
     return length;
   });
   return buffer;
@@ -86,7 +86,7 @@ Y4mVideoFrameWriterImpl::Y4mVideoFrameWriterImpl(std::string output_file_name,
 bool Y4mVideoFrameWriterImpl::WriteFrame(const VideoFrame& frame) {
   Buffer frame_buffer = ExtractI420BufferWithSize(frame, width_, height_);
   RTC_CHECK_EQ(frame_buffer.size(), frame_writer_->FrameLength());
-  return frame_writer_->WriteFrame(frame_buffer.data());
+  return frame_writer_->WriteFrame(frame_buffer.data().data());
 }
 
 void Y4mVideoFrameWriterImpl::Close() {
@@ -112,7 +112,7 @@ YuvVideoFrameWriterImpl::YuvVideoFrameWriterImpl(std::string output_file_name,
 bool YuvVideoFrameWriterImpl::WriteFrame(const VideoFrame& frame) {
   Buffer frame_buffer = ExtractI420BufferWithSize(frame, width_, height_);
   RTC_CHECK_EQ(frame_buffer.size(), frame_writer_->FrameLength());
-  return frame_writer_->WriteFrame(frame_buffer.data());
+  return frame_writer_->WriteFrame(frame_buffer.data().data());
 }
 
 void YuvVideoFrameWriterImpl::Close() {

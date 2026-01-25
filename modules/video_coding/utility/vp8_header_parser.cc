@@ -12,6 +12,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/logging.h"
 
 namespace webrtc {
@@ -30,7 +32,7 @@ const int kNumModeLfDeltas = 4;
 // Bitstream parser according to
 // https://tools.ietf.org/html/rfc6386#section-7.3
 void VP8InitBitReader(VP8BitReader* const br,
-                      const uint8_t* start,
+                      base::span<const uint8_t> start,
                       const uint8_t* end) {
   br->range_ = 255;
   br->buf_ = start;
@@ -42,7 +44,7 @@ void VP8InitBitReader(VP8BitReader* const br,
   int i = 0;
   while (++i <= 2) {
     if (br->buf_ != br->buf_end_) {
-      br->value_ = br->value_ << 8 | *br->buf_++;
+      br->value_ = br->value_ << 8 | (br->base::PostIncrementSpan(buf_))[0];
     } else {
       br->value_ = br->value_ << 8;
     }
@@ -71,7 +73,7 @@ int Vp8BitReaderGetBool(VP8BitReader* br, int prob) {
     if (++br->bits_ == 8) {
       br->bits_ = 0;
       if (br->buf_ != br->buf_end_) {
-        br->value_ |= *br->buf_++;
+        br->value_ |= (br->base::PostIncrementSpan(buf_))[0];
       }
     }
   }
@@ -156,7 +158,7 @@ static void ParseFilterHeader(VP8BitReader* br) {
   }
 }
 
-bool GetQp(const uint8_t* buf, size_t length, int* qp) {
+bool GetQp(base::span<const uint8_t> buf, size_t length, int* qp) {
   if (length < kCommonPayloadHeaderLength) {
     RTC_LOG(LS_WARNING) << "Failed to get QP, invalid length.";
     return false;
@@ -174,9 +176,9 @@ bool GetQp(const uint8_t* buf, size_t length, int* qp) {
     RTC_LOG(LS_WARNING) << "Failed to get QP, invalid length: " << length;
     return false;
   }
-  buf += header_length;
+  buf = buf.subspan(header_length);
 
-  VP8InitBitReader(&br, buf, buf + partition_length);
+  VP8InitBitReader(&br, buf, buf.subspan(partition_length).data());
   if (key_frame) {
     // Color space and pixel type.
     VP8GetValue(&br, 1);

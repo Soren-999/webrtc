@@ -10,6 +10,7 @@
 
 #include "common_audio/wav_file.h"
 
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -19,6 +20,7 @@
 #include <numbers>
 #include <string>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "common_audio/wav_header.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -114,7 +116,8 @@ TEST(WavWriterTest, MAYBE_CPP) {
     static const float kTruncatedSamples[] = {0.0, 10.0, 32767.0};
     float samples[kNumSamples];
     EXPECT_EQ(kNumSamples, r.ReadSamples(kNumSamples, samples));
-    EXPECT_EQ(0, memcmp(kTruncatedSamples, samples, sizeof(samples)));
+    EXPECT_EQ(0, memcmp(kTruncatedSamples, samples.data(),
+                        base::SpanificationSizeofForStdArray(samples)));
     EXPECT_EQ(0u, r.ReadSamples(kNumSamples, samples));
   }
 }
@@ -132,7 +135,7 @@ TEST(WavWriterTest, LargeFile) {
            {WavFile::SampleFormat::kInt16, WavFile::SampleFormat::kFloat}) {
         std::string outdir = test::OutputPathWithRandomDirectory();
         std::string outfile = outdir + "wavtest3.wav";
-        float samples[kNumSamples];
+        std::array<float, kNumSamples> samples;
         for (size_t i = 0; i < kNumSamples; i += kNumChannels) {
           // A nice periodic beeping sound.
           static const double kToneHz = 440;
@@ -153,7 +156,7 @@ TEST(WavWriterTest, LargeFile) {
           EXPECT_EQ(kNumChannels, w.num_channels());
           EXPECT_EQ(0u, w.num_samples());
           if (write_format == WavFile::SampleFormat::kFloat) {
-            int16_t truncated_samples[kNumSamples];
+            std::array<int16_t, kNumSamples> truncated_samples;
             for (size_t k = 0; k < kNumSamples; ++k) {
               truncated_samples[k] = static_cast<int16_t>(samples[k]);
             }
@@ -178,7 +181,7 @@ TEST(WavWriterTest, LargeFile) {
           EXPECT_EQ(kNumSamples, r.num_samples());
 
           if (read_format == WavFile::SampleFormat::kFloat) {
-            float read_samples[kNumSamples];
+            std::array<float, kNumSamples> read_samples;
             EXPECT_EQ(kNumSamples, r.ReadSamples(kNumSamples, read_samples));
             for (size_t i = 0; i < kNumSamples; ++i) {
               EXPECT_NEAR(samples[i], read_samples[i], 1);
@@ -193,7 +196,7 @@ TEST(WavWriterTest, LargeFile) {
             }
             EXPECT_EQ(0u, r.ReadSamples(kNumSamples, read_samples));
           } else {
-            int16_t read_samples[kNumSamples];
+            std::array<int16_t, kNumSamples> read_samples;
             EXPECT_EQ(kNumSamples, r.ReadSamples(kNumSamples, read_samples));
             for (size_t i = 0; i < kNumSamples; ++i) {
               EXPECT_NEAR(samples[i], static_cast<float>(read_samples[i]), 1);
@@ -280,12 +283,14 @@ TEST(WavReaderTest, MAYBE_CPPReset) {
     static const float kTruncatedSamples[] = {0.0, 10.0, 32767.0};
     float samples[kNumSamples];
     EXPECT_EQ(kNumSamples, r.ReadSamples(kNumSamples, samples));
-    EXPECT_EQ(0, memcmp(kTruncatedSamples, samples, sizeof(samples)));
+    EXPECT_EQ(0, memcmp(kTruncatedSamples, samples.data(),
+                        base::SpanificationSizeofForStdArray(samples)));
     EXPECT_EQ(0u, r.ReadSamples(kNumSamples, samples));
 
     r.Reset();
     EXPECT_EQ(kNumSamples, r.ReadSamples(kNumSamples, samples));
-    EXPECT_EQ(0, memcmp(kTruncatedSamples, samples, sizeof(samples)));
+    EXPECT_EQ(0, memcmp(kTruncatedSamples, samples.data(),
+                        base::SpanificationSizeofForStdArray(samples)));
     EXPECT_EQ(0u, r.ReadSamples(kNumSamples, samples));
   }
 }

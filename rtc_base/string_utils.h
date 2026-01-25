@@ -15,6 +15,8 @@
 #include <string.h>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 
 #if defined(WEBRTC_WIN)
 #include <malloc.h>
@@ -46,7 +48,9 @@ struct AbslStringViewCmp {
 };
 
 // Safe version of strncpy that always nul-terminate.
-size_t strcpyn(char* buffer, size_t buflen, absl::string_view source);
+size_t strcpyn(base::span<char> buffer,
+               size_t buflen,
+               absl::string_view source);
 
 ///////////////////////////////////////////////////////////////////////////////
 // UTF helpers (Windows only)
@@ -103,9 +107,9 @@ struct CompileTimeString {
   constexpr CompileTimeString() = default;
   template <int MPlus1>
   explicit constexpr CompileTimeString(const char (&chars)[MPlus1]) {
-    char* chars_pointer = string;
+    base::span<char> chars_pointer = string;
     for (auto c : chars)
-      *chars_pointer++ = c;
+      (base::PostIncrementSpan(chars_pointer))[0] = c;
   }
   template <int MPlus1>
   constexpr auto Concat(CompileTimeString<MPlus1> b) {
@@ -119,7 +123,7 @@ struct CompileTimeString {
     result.string[NPlus1 + MPlus1 - 2] = 0;
     return result;
   }
-  constexpr operator const char*() { return string; }
+  constexpr operator const char*() { return string.data(); }
 };
 }  // namespace rtc_base_string_utils_internal
 

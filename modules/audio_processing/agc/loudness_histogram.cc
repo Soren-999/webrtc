@@ -10,15 +10,17 @@
 
 #include "modules/audio_processing/agc/loudness_histogram.h"
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
 
-static const double kHistBinCenters[] = {
+static const auto kHistBinCenters = std::to_array<double>({
     7.59621091765857e-02, 9.02036021061016e-02, 1.07115112009343e-01,
     1.27197217770508e-01, 1.51044347572047e-01, 1.79362373905283e-01,
     2.12989507320644e-01, 2.52921107370304e-01, 3.00339145144454e-01,
@@ -44,7 +46,8 @@ static const double kHistBinCenters[] = {
     6.39690865534207e+03, 7.59621091765857e+03, 9.02036021061016e+03,
     1.07115112009343e+04, 1.27197217770508e+04, 1.51044347572047e+04,
     1.79362373905283e+04, 2.12989507320644e+04, 2.52921107370304e+04,
-    3.00339145144454e+04, 3.56647189489147e+04};
+    3.00339145144454e+04, 3.56647189489147e+04,
+});
 
 static const double kProbQDomain = 1024.0;
 // Loudness of -15 dB (smallest expected loudness) in log domain,
@@ -70,7 +73,8 @@ LoudnessHistogram::LoudnessHistogram()
       len_circular_buffer_(0),
       len_high_activity_(0) {
   static_assert(
-      kHistSize == sizeof(kHistBinCenters) / sizeof(kHistBinCenters[0]),
+      kHistSize == base::SpanificationSizeofForStdArray(kHistBinCenters) /
+                       sizeof(kHistBinCenters[0]),
       "histogram bin centers incorrect size");
 }
 
@@ -180,7 +184,8 @@ LoudnessHistogram* LoudnessHistogram::Create(int window_size) {
 
 void LoudnessHistogram::Reset() {
   // Reset the histogram, audio-content and number of updates.
-  memset(bin_count_q10_, 0, sizeof(bin_count_q10_));
+  memset(bin_count_q10_.data(), 0,
+         base::SpanificationSizeofForStdArray(bin_count_q10_));
   audio_content_q10_ = 0;
   num_updates_ = 0;
   // Empty the circular buffer.

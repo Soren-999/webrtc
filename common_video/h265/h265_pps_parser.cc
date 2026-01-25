@@ -10,6 +10,7 @@
 
 #include "common_video/h265/h265_pps_parser.h"
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <vector>
@@ -174,7 +175,7 @@ std::optional<H265PpsParser::PpsState> H265PpsParser::ParseInternal(
     // uniform_spacing_flag: u(1)
     bool uniform_spacing_flag = reader.Read<bool>();
     if (!uniform_spacing_flag) {
-      int column_width_minus1[kMaxNumTileColumnWidth];
+      std::array<int, kMaxNumTileColumnWidth> column_width_minus1;
       column_width_minus1[num_tile_columns_minus1] =
           sps->pic_width_in_ctbs_y - 1;
       for (uint32_t i = 0; i < num_tile_columns_minus1; i++) {
@@ -186,7 +187,7 @@ std::optional<H265PpsParser::PpsState> H265PpsParser::ParseInternal(
         column_width_minus1[num_tile_columns_minus1] -=
             column_width_minus1[i] + 1;
       }
-      int row_height_minus1[kMaxNumTileRowHeight];
+      std::array<int, kMaxNumTileRowHeight> row_height_minus1;
       row_height_minus1[num_tile_rows_minus1] = sps->pic_height_in_ctbs_y - 1;
       for (uint32_t i = 0; i < num_tile_rows_minus1; i++) {
         // row_height_minus1: ue(v)

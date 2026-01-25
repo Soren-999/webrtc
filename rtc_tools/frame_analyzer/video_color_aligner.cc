@@ -22,6 +22,8 @@
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "rtc_tools/frame_analyzer/linear_least_squares.h"
 #include "rtc_tools/video_file_reader.h"
@@ -100,16 +102,16 @@ std::vector<std::vector<uint8_t>> FlattenYuvData(
       4, std::vector<uint8_t>(frame->ChromaWidth() * frame->ChromaHeight()));
 
   // Downscale the Y plane so that all YUV planes are the same size.
-  libyuv::ScalePlane(frame->DataY(), frame->StrideY(), frame->width(),
+  libyuv::ScalePlane(frame->DataY().data(), frame->StrideY(), frame->width(),
                      frame->height(), result[0].data(), frame->ChromaWidth(),
                      frame->ChromaWidth(), frame->ChromaHeight(),
                      libyuv::kFilterBox);
 
-  libyuv::CopyPlane(frame->DataU(), frame->StrideU(), result[1].data(),
+  libyuv::CopyPlane(frame->DataU().data(), frame->StrideU(), result[1].data(),
                     frame->ChromaWidth(), frame->ChromaWidth(),
                     frame->ChromaHeight());
 
-  libyuv::CopyPlane(frame->DataV(), frame->StrideV(), result[2].data(),
+  libyuv::CopyPlane(frame->DataV().data(), frame->StrideV(), result[2].data(),
                     frame->ChromaWidth(), frame->ChromaWidth(),
                     frame->ChromaHeight());
 
@@ -193,7 +195,7 @@ scoped_refptr<I420BufferInterface> AdjustColors(
   // simplify converting the U/V planes.
   std::vector<uint8_t> downscaled_y_plane(frame->ChromaWidth() *
                                           frame->ChromaHeight());
-  libyuv::ScalePlane(frame->DataY(), frame->StrideY(), frame->width(),
+  libyuv::ScalePlane(frame->DataY().data(), frame->StrideY(), frame->width(),
                      frame->height(), downscaled_y_plane.data(),
                      frame->ChromaWidth(), frame->ChromaWidth(),
                      frame->ChromaHeight(), libyuv::kFilterBox);
@@ -201,14 +203,25 @@ scoped_refptr<I420BufferInterface> AdjustColors(
   // Fill in the adjusted data row by row.
   for (int y = 0; y < frame->height(); ++y) {
     const int half_y = y / 2;
-    ArrayView<const uint8_t> y_row(frame->DataY() + frame->StrideY() * y,
-                                   frame->width());
-    ArrayView<const uint8_t> u_row(frame->DataU() + frame->StrideU() * half_y,
-                                   frame->ChromaWidth());
-    ArrayView<const uint8_t> v_row(frame->DataV() + frame->StrideV() * half_y,
-                                   frame->ChromaWidth());
+    ArrayView<const uint8_t> y_row(
+        frame->DataY()
+            .subspan(base::checked_cast<size_t>(frame->StrideY() * y))
+            .data(),
+        frame->width());
+    ArrayView<const uint8_t> u_row(
+        frame->DataU()
+            .subspan(base::checked_cast<size_t>(frame->StrideU() * half_y))
+            .data(),
+        frame->ChromaWidth());
+    ArrayView<const uint8_t> v_row(
+        frame->DataV()
+            .subspan(base::checked_cast<size_t>(frame->StrideV() * half_y))
+            .data(),
+        frame->ChromaWidth());
     ArrayView<uint8_t> output_y_row(
-        adjusted_frame->MutableDataY() + adjusted_frame->StrideY() * y,
+        adjusted_frame->MutableDataY()
+            .subspan(base::checked_cast<size_t>(adjusted_frame->StrideY() * y))
+            .data(),
         frame->width());
 
     CalculateYChannel(y_row, u_row, v_row, color_matrix[0], output_y_row);
@@ -219,10 +232,16 @@ scoped_refptr<I420BufferInterface> AdjustColors(
           downscaled_y_plane.data() + frame->ChromaWidth() * half_y,
           frame->ChromaWidth());
       ArrayView<uint8_t> output_u_row(
-          adjusted_frame->MutableDataU() + adjusted_frame->StrideU() * half_y,
+          adjusted_frame->MutableDataU()
+              .subspan(base::checked_cast<size_t>(adjusted_frame->StrideU() *
+                                                  half_y))
+              .data(),
           frame->ChromaWidth());
       ArrayView<uint8_t> output_v_row(
-          adjusted_frame->MutableDataV() + adjusted_frame->StrideV() * half_y,
+          adjusted_frame->MutableDataV()
+              .subspan(base::checked_cast<size_t>(adjusted_frame->StrideV() *
+                                                  half_y))
+              .data(),
           frame->ChromaWidth());
 
       CalculateUVChannel(downscaled_y_row, u_row, v_row, color_matrix[1],

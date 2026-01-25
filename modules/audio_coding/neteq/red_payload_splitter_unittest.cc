@@ -21,6 +21,8 @@
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/decoder_database.h"
 #include "modules/audio_coding/neteq/packet.h"
 #include "rtc_base/checks.h"
@@ -50,7 +52,7 @@ static const uint32_t kBaseTimestamp = 0x12345678;
 // :                                                               |
 // |                                                               |
 // +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-void CreateOpusFecPayload(uint8_t* payload,
+void CreateOpusFecPayload(base::span<uint8_t> payload,
                           size_t payload_length,
                           uint8_t payload_value) {
   if (payload_length < 2) {
@@ -58,7 +60,7 @@ void CreateOpusFecPayload(uint8_t* payload,
   }
   payload[0] = 0x08;
   payload[1] = 0x40;
-  memset(&payload[2], payload_value, payload_length - 2);
+  memset(payload.subspan(2u).data(), payload_value, payload_length - 2);
 }
 
 // RED headers (according to RFC 2198):
@@ -80,7 +82,7 @@ void CreateOpusFecPayload(uint8_t* payload,
 // `num_payloads`). Each redundant payload is `timestamp_offset` samples
 // "behind" the the previous payload.
 Packet CreateRedPayload(size_t num_payloads,
-                        uint8_t* payload_types,
+                        base::span<uint8_t> payload_types,
                         int timestamp_offset,
                         bool embed_opus_fec = false) {
   Packet packet;
@@ -90,28 +92,28 @@ Packet CreateRedPayload(size_t num_payloads,
   packet.payload.SetSize((kPayloadLength + 1) +
                          (num_payloads - 1) *
                              (kPayloadLength + kRedHeaderLength));
-  uint8_t* payload_ptr = packet.payload.data();
+  base::span<uint8_t> payload_ptr = packet.payload.data();
   for (size_t i = 0; i < num_payloads; ++i) {
     // Write the RED headers.
     if (i == num_payloads - 1) {
       // Special case for last payload.
-      *payload_ptr = payload_types[i] & 0x7F;  // F = 0;
-      ++payload_ptr;
+      payload_ptr[0] = payload_types[i] & 0x7F;  // F = 0;
+      base::PreIncrementSpan(payload_ptr);
       break;
     }
-    *payload_ptr = payload_types[i] & 0x7F;
+    payload_ptr[0] = payload_types[i] & 0x7F;
     // Not the last block; set F = 1.
-    *payload_ptr |= 0x80;
-    ++payload_ptr;
+    payload_ptr[0] |= 0x80;
+    base::PreIncrementSpan(payload_ptr);
     int this_offset =
         checked_cast<int>((num_payloads - i - 1) * timestamp_offset);
-    *payload_ptr = this_offset >> 6;
-    ++payload_ptr;
+    payload_ptr[0] = this_offset >> 6;
+    base::PreIncrementSpan(payload_ptr);
     RTC_DCHECK_LE(kPayloadLength, 1023);  // Max length described by 10 bits.
-    *payload_ptr = ((this_offset & 0x3F) << 2) | (kPayloadLength >> 8);
-    ++payload_ptr;
-    *payload_ptr = kPayloadLength & 0xFF;
-    ++payload_ptr;
+    payload_ptr[0] = ((this_offset & 0x3F) << 2) | (kPayloadLength >> 8);
+    base::PreIncrementSpan(payload_ptr);
+    payload_ptr[0] = kPayloadLength & 0xFF;
+    base::PreIncrementSpan(payload_ptr);
   }
   for (size_t i = 0; i < num_payloads; ++i) {
     // Write `i` to all bytes in each payload.
@@ -119,9 +121,9 @@ Packet CreateRedPayload(size_t num_payloads,
       CreateOpusFecPayload(payload_ptr, kPayloadLength,
                            static_cast<uint8_t>(i));
     } else {
-      memset(payload_ptr, static_cast<int>(i), kPayloadLength);
+      memset(payload_ptr.data(), static_cast<int>(i), kPayloadLength);
     }
-    payload_ptr += kPayloadLength;
+    payload_ptr = payload_ptr.subspan(kPayloadLength);
   }
   return packet;
 }
@@ -140,7 +142,7 @@ Packet CreatePacket(uint8_t payload_type,
     CreateOpusFecPayload(packet.payload.data(), packet.payload.size(),
                          payload_value);
   } else {
-    memset(packet.payload.data(), payload_value, packet.payload.size());
+    memset(packet.payload.data().data(), payload_value, packet.payload.size());
   }
   return packet;
 }

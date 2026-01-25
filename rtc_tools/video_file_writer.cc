@@ -17,6 +17,8 @@
 #include "absl/strings/match.h"
 #include "api/scoped_refptr.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_tools/video_file_reader.h"
@@ -48,20 +50,23 @@ void WriteVideoToFile(const scoped_refptr<Video>& video,
     scoped_refptr<I420BufferInterface> buffer = video->GetFrame(i);
     RTC_CHECK(buffer) << "Frame: " << i
                       << "\nWhile trying to create: " << file_name;
-    const uint8_t* data_y = buffer->DataY();
+    base::span<const uint8_t> data_y = buffer->DataY();
     int stride = buffer->StrideY();
     for (int j = 0; j < video->height(); ++j) {
-      fwrite(data_y + j * stride, /*size=*/1, stride, output_file);
+      fwrite(data_y.subspan(base::checked_cast<size_t>(j * stride)).data(),
+             /*size=*/1, stride, output_file);
     }
-    const uint8_t* data_u = buffer->DataU();
+    base::span<const uint8_t> data_u = buffer->DataU();
     stride = buffer->StrideU();
     for (int j = 0; j < buffer->ChromaHeight(); ++j) {
-      fwrite(data_u + j * stride, /*size=*/1, stride, output_file);
+      fwrite(data_u.subspan(base::checked_cast<size_t>(j * stride)).data(),
+             /*size=*/1, stride, output_file);
     }
-    const uint8_t* data_v = buffer->DataV();
+    base::span<const uint8_t> data_v = buffer->DataV();
     stride = buffer->StrideV();
     for (int j = 0; j < buffer->ChromaHeight(); ++j) {
-      fwrite(data_v + j * stride, /*size=*/1, stride, output_file);
+      fwrite(data_v.subspan(base::checked_cast<size_t>(j * stride)).data(),
+             /*size=*/1, stride, output_file);
     }
   }
   if (ferror(output_file) != 0) {

@@ -19,6 +19,7 @@
 #include <cstring>
 
 #include "api/function_view.h"
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/linux/x11/x_atom_cache.h"
 #include "modules/desktop_capture/linux/x11/x_error_trap.h"
@@ -94,9 +95,9 @@ bool IsDesktopElement(XAtomCache* cache, ::Window window) {
   XWindowProperty<uint32_t> window_type(cache->display(), window,
                                         cache->WindowType());
   if (window_type.is_valid() && window_type.size() > 0) {
-    uint32_t* end = window_type.data() + window_type.size();
-    bool is_normal =
-        (end != std::find(window_type.data(), end, cache->WindowTypeNormal()));
+    uint32_t* end = window_type.data().subspan(window_type.size()).data();
+    bool is_normal = (end != std::find(window_type.data().data(), end,
+                                       cache->WindowTypeNormal()));
     return !is_normal;
   }
 
@@ -122,7 +123,7 @@ int32_t GetWindowState(XAtomCache* cache, ::Window window) {
                                          cache->WmState());
 
   // WM_STATE is considered to be set to WithdrawnState when it missing.
-  return window_state.is_valid() ? *window_state.data() : WithdrawnState;
+  return window_state.is_valid() ? window_state.data()[0] : WithdrawnState;
 }
 
 bool GetWindowList(XAtomCache* cache, FunctionView<bool(::Window)> on_window) {

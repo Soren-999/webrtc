@@ -11,6 +11,8 @@
 #ifndef MODULES_AUDIO_PROCESSING_AGC2_GAIN_MAP_INTERNAL_H_
 #define MODULES_AUDIO_PROCESSING_AGC2_GAIN_MAP_INTERNAL_H_
 
+#include <array>
+
 namespace webrtc {
 
 static constexpr int kGainMapSize = 256;
@@ -21,7 +23,7 @@ static constexpr int kGainMapSize = 256;
 // D = 8/256                     # Quantization factor.
 // x = np.linspace(0, 255, 256)  # Input volumes.
 // y = (SF * x + (SI - SF) * (1 - np.exp(-D*x)) / D - 56).round()
-static const int kGainMap[kGainMapSize] = {
+static const std::array<int, kGainMapSize> kGainMap = {
     -56, -54, -52, -50, -48, -47, -45, -43, -42, -40, -38, -37, -35, -34, -33,
     -31, -30, -29, -27, -26, -25, -24, -23, -22, -20, -19, -18, -17, -16, -15,
     -14, -14, -13, -12, -11, -10, -9,  -8,  -8,  -7,  -6,  -5,  -5,  -4,  -3,

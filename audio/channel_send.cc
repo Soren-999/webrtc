@@ -46,6 +46,7 @@
 #include "api/units/timestamp.h"
 #include "audio/channel_send_frame_transformer_delegate.h"
 #include "audio/utility/audio_frame_operations.h"
+#include "base/containers/span.h"
 #include "call/rtp_transport_controller_send_interface.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
@@ -234,7 +235,7 @@ class ChannelSend : public ChannelSendInterface,
   int32_t SendData(AudioFrameType frameType,
                    uint8_t payloadType,
                    uint32_t rtp_timestamp,
-                   const uint8_t* payloadData,
+                   base::span<const uint8_t> payloadData,
                    size_t payloadSize,
                    int64_t absolute_capture_timestamp_ms) override;
 
@@ -376,7 +377,7 @@ class RtpPacketSenderProxy : public RtpPacketSender {
 int32_t ChannelSend::SendData(AudioFrameType frameType,
                               uint8_t payloadType,
                               uint32_t rtp_timestamp,
-                              const uint8_t* payloadData,
+                              base::span<const uint8_t> payloadData,
                               size_t payloadSize,
                               int64_t absolute_capture_timestamp_ms) {
   RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
@@ -397,11 +398,11 @@ int32_t ChannelSend::SendData(AudioFrameType frameType,
               << encoder_format_.name;
     frame_transformer_delegate_->Transform(
         frameType, payloadType, rtp_timestamp + rtp_rtcp_->StartTimestamp(),
-        payloadData, payloadSize, absolute_capture_timestamp_ms,
+        payloadData.data(), payloadSize, absolute_capture_timestamp_ms,
         rtp_rtcp_->SSRC(), mime_type.str(), audio_level_dbov, csrcs_);
     return 0;
   }
-  Buffer payload(payloadData, payloadSize);
+  Buffer payload(payloadData.data(), payloadSize);
   std::vector<uint32_t> csrcs = csrcs_;
   worker_thread_->PostTask(SafeTask(
       task_safety_.flag(),
@@ -722,8 +723,10 @@ bool ChannelSend::InputMute() const {
 void ChannelSend::SetCsrcs(ArrayView<const uint32_t> csrcs) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   std::vector<uint32_t> csrcs_copy(
-      csrcs.begin(),
-      csrcs.begin() + std::min<size_t>(csrcs.size(), kRtpCsrcSize));
+      csrcs.begin().data(),
+      csrcs.begin()
+          .subspan(std::min<size_t>(csrcs.size(), kRtpCsrcSize))
+          .data());
   encoder_queue_->PostTask([this, csrcs = std::move(csrcs_copy)]() mutable {
     RTC_DCHECK_RUN_ON(&encoder_queue_checker_);
     csrcs_ = csrcs;
@@ -917,7 +920,7 @@ void ChannelSend::ProcessAndEncodeAudio(
             rms_level_.AnalyzeMuted(length);
           } else {
             rms_level_.Analyze(
-                ArrayView<const int16_t>(audio_frame->data(), length));
+                ArrayView<const int16_t>(audio_frame->data().data(), length));
           }
         }
         previous_frame_muted_ = is_muted;

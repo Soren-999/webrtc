@@ -13,6 +13,7 @@
 #include "modules/audio_coding/neteq/packet_buffer.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -211,7 +212,7 @@ TEST(PacketBuffer, ExtractOrderRedundancy) {
   const int kFrameSize = 10;
   const int kPayloadLength = 10;
 
-  PacketsToInsert packet_facts[kPackets] = {
+  std::array<PacketsToInsert, kPackets> packet_facts = {{
       {.sequence_number = 0xFFFD,
        .timestamp = 0xFFFFFFD7,
        .payload_type = 0,
@@ -302,7 +303,7 @@ TEST(PacketBuffer, ExtractOrderRedundancy) {
        .payload_type = 1,
        .primary = false,
        .extract_order = -1},
-  };
+  }};
   MockDecoderDatabase decoder_database;
 
   const size_t kExpectPacketsInBuffer = 9;

@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/logging.h"
 
@@ -29,7 +30,7 @@ namespace rtcp {
 //   --------------------------------+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 //
 // Common header for all RTCP packets, 4 octets.
-bool CommonHeader::Parse(const uint8_t* buffer, size_t size_bytes) {
+bool CommonHeader::Parse(base::span<const uint8_t> buffer, size_t size_bytes) {
   const uint8_t kVersion = 2;
 
   if (size_bytes < kHeaderSizeBytes) {
@@ -51,8 +52,8 @@ bool CommonHeader::Parse(const uint8_t* buffer, size_t size_bytes) {
   bool has_padding = (buffer[0] & 0x20) != 0;
   count_or_format_ = buffer[0] & 0x1F;
   packet_type_ = buffer[1];
-  payload_size_ = ByteReader<uint16_t>::ReadBigEndian(&buffer[2]) * 4;
-  payload_ = buffer + kHeaderSizeBytes;
+  payload_size_ = ByteReader<uint16_t>::ReadBigEndian((&buffer).data()[2]) * 4;
+  payload_ = buffer.subspan(kHeaderSizeBytes);
   padding_size_ = 0;
 
   if (size_bytes < kHeaderSizeBytes + payload_size_) {

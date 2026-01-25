@@ -111,7 +111,7 @@ VideoFrame DeepCopy(const VideoFrame& frame) {
 
 std::vector<StatsSample> GetSortedSamples(const SamplesStatsCounter& counter) {
   ArrayView<const StatsSample> view = counter.GetTimedSamples();
-  std::vector<StatsSample> out(view.begin(), view.end());
+  std::vector<StatsSample> out(view.begin().data(), view.end());
   std::sort(out.begin(), out.end(),
             [](const StatsSample& a, const StatsSample& b) {
               return a.time < b.time;
@@ -121,7 +121,7 @@ std::vector<StatsSample> GetSortedSamples(const SamplesStatsCounter& counter) {
 
 std::vector<double> GetTimeSortedValues(const SamplesStatsCounter& counter) {
   ArrayView<const StatsSample> view = counter.GetTimedSamples();
-  std::vector<StatsSample> sorted(view.begin(), view.end());
+  std::vector<StatsSample> sorted(view.begin().data(), view.end());
   std::sort(sorted.begin(), sorted.end(),
             [](const StatsSample& a, const StatsSample& b) {
               return a.time < b.time;

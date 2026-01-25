@@ -32,6 +32,8 @@
 #include "api/environment/environment_factory.h"
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/vad/include/vad.h"
 #include "modules/audio_coding/codecs/cng/audio_encoder_cng.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
@@ -54,7 +56,7 @@ int32_t MonitoringAudioPacketizationCallback::SendData(
     AudioFrameType frame_type,
     uint8_t payload_type,
     uint32_t timestamp,
-    const uint8_t* payload_data,
+    base::span<const uint8_t> payload_data,
     size_t payload_len_bytes,
     int64_t absolute_capture_timestamp_ms) {
   counter_[static_cast<int>(frame_type)]++;
@@ -74,11 +76,12 @@ void MonitoringAudioPacketizationCallback::PrintStatistics() {
 }
 
 void MonitoringAudioPacketizationCallback::ResetStatistics() {
-  memset(counter_, 0, sizeof(counter_));
+  memset(counter_.data(), 0, base::SpanificationSizeofForStdArray(counter_));
 }
 
 void MonitoringAudioPacketizationCallback::GetStatistics(uint32_t* counter) {
-  memcpy(counter, counter_, sizeof(counter_));
+  memcpy(counter, counter_.data(),
+         base::SpanificationSizeofForStdArray(counter_));
 }
 
 TestVadDtx::TestVadDtx()
@@ -131,7 +134,7 @@ void TestVadDtx::Run(absl::string_view in_filename,
                      int channels,
                      absl::string_view out_filename,
                      bool append,
-                     const int* expects) {
+                     base::span<const int> expects) {
   packetization_callback_->ResetStatistics();
 
   PCMFile in_file;

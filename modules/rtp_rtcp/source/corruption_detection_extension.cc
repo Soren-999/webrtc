@@ -17,6 +17,7 @@
 #include "absl/container/inlined_vector.h"
 #include "api/array_view.h"
 #include "api/transport/rtp/corruption_detection_message.h"
+#include "base/containers/span.h"
 
 namespace webrtc {
 namespace {
@@ -49,8 +50,8 @@ bool CorruptionDetectionExtension::Parse(ArrayView<const uint8_t> data,
   uint8_t channel_error_thresholds = data[2];
   message->luma_error_threshold_ = channel_error_thresholds >> 4;
   message->chroma_error_threshold_ = channel_error_thresholds & 0xF;
-  message->sample_values_.assign(data.cbegin() + kConfigurationBytes,
-                                 data.cend());
+  message->sample_values_.assign(
+      data.cbegin().subspan(kConfigurationBytes).data(), data.cend());
   return true;
 }
 

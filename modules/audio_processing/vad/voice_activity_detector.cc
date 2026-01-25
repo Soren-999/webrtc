@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/vad/common.h"
 #include "modules/audio_processing/vad/standalone_vad.h"
 #include "rtc_base/checks.h"
@@ -38,13 +39,13 @@ VoiceActivityDetector::~VoiceActivityDetector() = default;
 // Because ISAC has a different chunk length, it updates
 // `chunkwise_voice_probabilities_` and `chunkwise_rms_` when there is new data.
 // Otherwise it clears them.
-void VoiceActivityDetector::ProcessChunk(const int16_t* audio,
+void VoiceActivityDetector::ProcessChunk(base::span<const int16_t> audio,
                                          size_t length,
                                          int sample_rate_hz) {
   RTC_DCHECK_EQ(length, sample_rate_hz / 100);
   // TODO(bugs.webrtc.org/7494): Remove resampling and force 16 kHz audio.
   // Resample to the required rate.
-  const int16_t* resampled_ptr = audio;
+  base::span<const int16_t> resampled_ptr = audio;
   if (sample_rate_hz != kSampleRateHz) {
     RTC_CHECK_EQ(
         resampler_.ResetIfNeeded(sample_rate_hz, kSampleRateHz, kNumChannels),
@@ -57,14 +58,16 @@ void VoiceActivityDetector::ProcessChunk(const int16_t* audio,
   // Each chunk needs to be passed into `standalone_vad_`, because internally it
   // buffers the audio and processes it all at once when GetActivity() is
   // called.
-  RTC_CHECK_EQ(standalone_vad_->AddAudio(resampled_ptr, length), 0);
+  RTC_CHECK_EQ(standalone_vad_->AddAudio(resampled_ptr.data(), length), 0);
 
   audio_processing_.ExtractFeatures(resampled_ptr, length, &features_);
 
   chunkwise_voice_probabilities_.resize(features_.num_frames);
   chunkwise_rms_.resize(features_.num_frames);
-  std::copy(features_.rms, features_.rms + chunkwise_rms_.size(),
-            chunkwise_rms_.begin());
+  std::copy(
+      features_.rms.data(),
+      base::span<double>(features_.rms).subspan(chunkwise_rms_.size()).data(),
+      chunkwise_rms_.begin());
   if (features_.num_frames > 0) {
     if (features_.silence) {
       // The other features are invalid, so set the voice probabilities to an

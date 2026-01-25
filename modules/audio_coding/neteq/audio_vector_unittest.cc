@@ -15,6 +15,8 @@
 #include <cstdlib>
 
 #include "api/audio/audio_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "test/gtest.h"
 
@@ -30,10 +32,10 @@ class AudioVectorTest : public ::testing::Test {
   }
 
   constexpr size_t array_length() const {
-    return sizeof(array_) / sizeof(array_[0]);
+    return base::SpanificationSizeofForStdArray(array_) / sizeof(array_[0]);
   }
 
-  int16_t array_[10];
+  std::array<int16_t, 10> array_;
 };
 
 // Create and destroy AudioVector objects, both empty and with a predefined
@@ -100,7 +102,7 @@ TEST_F(AudioVectorTest, CopyTo) {
   vec.PopFront(2);
 
   std::array<int16_t, 2> new_values = {20, 21};
-  vec.PushBack(&new_values[0], new_values.size());
+  vec.PushBack(new_values, new_values.size());
 
   // Now the CopyTo() operation will need to wrap around
   // the end of the internal buffer to fill the view.
@@ -201,7 +203,7 @@ TEST_F(AudioVectorTest, InsertAt) {
   AudioVector vec;
   vec.PushBack(array_, array_length());
   static const int kNewLength = 5;
-  int16_t new_array[kNewLength];
+  std::array<int16_t, kNewLength> new_array;
   // Set array elements to {100, 101, 102, ... }.
   for (int i = 0; i < kNewLength; ++i) {
     new_array[i] = 100 + i;
@@ -250,7 +252,7 @@ TEST_F(AudioVectorTest, InsertAtBeginning) {
   AudioVector vec;
   vec.PushBack(array_, array_length());
   static const int kNewLength = 5;
-  int16_t new_array[kNewLength];
+  std::array<int16_t, kNewLength> new_array;
   // Set array elements to {100, 101, 102, ... }.
   for (int i = 0; i < kNewLength; ++i) {
     new_array[i] = 100 + i;
@@ -276,7 +278,7 @@ TEST_F(AudioVectorTest, InsertAtEnd) {
   AudioVector vec;
   vec.PushBack(array_, array_length());
   static const int kNewLength = 5;
-  int16_t new_array[kNewLength];
+  std::array<int16_t, kNewLength> new_array;
   // Set array elements to {100, 101, 102, ... }.
   for (int i = 0; i < kNewLength; ++i) {
     new_array[i] = 100 + i;
@@ -305,7 +307,7 @@ TEST_F(AudioVectorTest, InsertBeyondEnd) {
   AudioVector vec;
   vec.PushBack(array_, array_length());
   static const int kNewLength = 5;
-  int16_t new_array[kNewLength];
+  std::array<int16_t, kNewLength> new_array;
   // Set array elements to {100, 101, 102, ... }.
   for (int i = 0; i < kNewLength; ++i) {
     new_array[i] = 100 + i;
@@ -331,7 +333,7 @@ TEST_F(AudioVectorTest, OverwriteAt) {
   AudioVector vec;
   vec.PushBack(array_, array_length());
   static const int kNewLength = 5;
-  int16_t new_array[kNewLength];
+  std::array<int16_t, kNewLength> new_array;
   // Set array elements to {100, 101, 102, ... }.
   for (int i = 0; i < kNewLength; ++i) {
     new_array[i] = 100 + i;
@@ -361,7 +363,7 @@ TEST_F(AudioVectorTest, OverwriteBeyondEnd) {
   AudioVector vec;
   vec.PushBack(array_, array_length());
   static const int kNewLength = 5;
-  int16_t new_array[kNewLength];
+  std::array<int16_t, kNewLength> new_array;
   // Set array elements to {100, 101, 102, ... }.
   for (int i = 0; i < kNewLength; ++i) {
     new_array[i] = 100 + i;

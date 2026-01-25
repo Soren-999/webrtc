@@ -16,6 +16,7 @@
 #include <complex>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "common_audio/real_fourier.h"
 
 namespace webrtc {
@@ -25,8 +26,10 @@ class RealFourierOoura : public RealFourier {
   explicit RealFourierOoura(int fft_order);
   ~RealFourierOoura() override;
 
-  void Forward(const float* src, std::complex<float>* dest) const override;
-  void Inverse(const std::complex<float>* src, float* dest) const override;
+  void Forward(base::span<const float> src,
+               base::span<std::complex<float>> dest) const override;
+  void Inverse(base::span<const std::complex<float>> src,
+               base::span<float> dest) const override;
 
   int order() const override;
 

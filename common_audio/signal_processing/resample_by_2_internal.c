@@ -15,6 +15,8 @@
 
 #include "common_audio/signal_processing/resample_by_2_internal.h"
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/sanitizer.h"
 
 // allpass filter coefficients.
@@ -28,10 +30,10 @@ static const int16_t kResampleAllpass[2][3] = {{821, 6110, 12382},
 // state array; length = 8
 
 void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
-    WebRtcSpl_DownBy2IntToShort(int32_t* in,
+    WebRtcSpl_DownBy2IntToShort(base::span<int32_t>in,
                                 int32_t len,
-                                int16_t* out,
-                                int32_t* state) {
+                                base::span<int16_t>out,
+                                base::span<int32_t>state) {
   int32_t tmp0, tmp1, diff;
   int32_t i;
 
@@ -66,7 +68,7 @@ void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
     in[i << 1] = (state[3] >> 1);
   }
 
-  in++;
+  base::PostIncrementSpan(in);
 
   // upper allpass filter (operates on odd input samples)
   for (i = 0; i < len; i++) {
@@ -122,10 +124,10 @@ void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
 // len/2) state:  filter state array; length = 8
 
 void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
-    WebRtcSpl_DownBy2ShortToInt(const int16_t* in,
+    WebRtcSpl_DownBy2ShortToInt(base::span<const int16_t>in,
                                 int32_t len,
-                                int32_t* out,
-                                int32_t* state) {
+                                base::span<int32_t>out,
+                                base::span<int32_t>state) {
   int32_t tmp0, tmp1, diff;
   int32_t i;
 
@@ -160,7 +162,7 @@ void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
     out[i] = (state[3] >> 1);
   }
 
-  in++;
+  base::PostIncrementSpan(in);
 
   // upper allpass filter (operates on odd input samples)
   for (i = 0; i < len; i++) {
@@ -197,10 +199,10 @@ void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
 // input:  int16_t
 // output: int32_t (normalized, not saturated) (of length len*2)
 // state:  filter state array; length = 8
-void WebRtcSpl_UpBy2ShortToInt(const int16_t* in,
+void WebRtcSpl_UpBy2ShortToInt(base::span<const int16_t>in,
                                int32_t len,
-                               int32_t* out,
-                               int32_t* state) {
+                               base::span<int32_t>out,
+                               base::span<int32_t>state) {
   int32_t tmp0, tmp1, diff;
   int32_t i;
 
@@ -231,7 +233,7 @@ void WebRtcSpl_UpBy2ShortToInt(const int16_t* in,
     out[i << 1] = state[7] >> 15;
   }
 
-  out++;
+  base::PostIncrementSpan(out);
 
   // lower allpass filter (generates even output samples)
   for (i = 0; i < len; i++) {
@@ -266,10 +268,10 @@ void WebRtcSpl_UpBy2ShortToInt(const int16_t* in,
 // input:  int32_t (shifted 15 positions to the left, + offset 16384)
 // output: int32_t (shifted 15 positions to the left, + offset 16384) (of length
 // len*2) state:  filter state array; length = 8
-void WebRtcSpl_UpBy2IntToInt(const int32_t* in,
+void WebRtcSpl_UpBy2IntToInt(base::span<const int32_t>in,
                              int32_t len,
-                             int32_t* out,
-                             int32_t* state) {
+                             base::span<int32_t>out,
+                             base::span<int32_t>state) {
   int32_t tmp0, tmp1, diff;
   int32_t i;
 
@@ -300,7 +302,7 @@ void WebRtcSpl_UpBy2IntToInt(const int32_t* in,
     out[i << 1] = state[7];
   }
 
-  out++;
+  base::PostIncrementSpan(out);
 
   // lower allpass filter (generates even output samples)
   for (i = 0; i < len; i++) {
@@ -335,10 +337,10 @@ void WebRtcSpl_UpBy2IntToInt(const int32_t* in,
 // input:  int32_t (shifted 15 positions to the left, + offset 16384)
 // output: int16_t (saturated) (of length len*2)
 // state:  filter state array; length = 8
-void WebRtcSpl_UpBy2IntToShort(const int32_t* in,
+void WebRtcSpl_UpBy2IntToShort(base::span<const int32_t>in,
                                int32_t len,
-                               int16_t* out,
-                               int32_t* state) {
+                               base::span<int16_t>out,
+                               base::span<int32_t>state) {
   int32_t tmp0, tmp1, diff;
   int32_t i;
 
@@ -374,7 +376,7 @@ void WebRtcSpl_UpBy2IntToShort(const int32_t* in,
     out[i << 1] = (int16_t)tmp1;
   }
 
-  out++;
+  base::PostIncrementSpan(out);
 
   // lower allpass filter (generates even output samples)
   for (i = 0; i < len; i++) {
@@ -413,17 +415,17 @@ void WebRtcSpl_UpBy2IntToShort(const int32_t* in,
 // input:  int16_t
 // output: int32_t (normalized, not saturated)
 // state:  filter state array; length = 8
-void WebRtcSpl_LPBy2ShortToInt(const int16_t* in,
+void WebRtcSpl_LPBy2ShortToInt(base::span<const int16_t>in,
                                int32_t len,
-                               int32_t* out,
-                               int32_t* state) {
+                               base::span<int32_t>out,
+                               base::span<int32_t>state) {
   int32_t tmp0, tmp1, diff;
   int32_t i;
 
   len >>= 1;
 
   // lower allpass filter: odd input -> even output samples
-  in++;
+  base::PostIncrementSpan(in);
   // initial state of polyphase delay element
   tmp0 = state[12];
   for (i = 0; i < len; i++) {
@@ -481,7 +483,7 @@ void WebRtcSpl_LPBy2ShortToInt(const int16_t* in,
   }
 
   // switch to odd output samples
-  out++;
+  base::PostIncrementSpan(out);
 
   // lower allpass filter: even input -> odd output samples
   for (i = 0; i < len; i++) {
@@ -511,7 +513,7 @@ void WebRtcSpl_LPBy2ShortToInt(const int16_t* in,
   }
 
   // upper allpass filter: odd input -> odd output samples
-  in++;
+  base::PostIncrementSpan(in);
   for (i = 0; i < len; i++) {
     tmp0 = ((int32_t)in[i << 1] << 15) + (1 << 14);
     diff = tmp0 - state[13];
@@ -544,17 +546,17 @@ void WebRtcSpl_LPBy2ShortToInt(const int16_t* in,
 // output: int32_t (normalized, not saturated)
 // state:  filter state array; length = 8
 void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
-    WebRtcSpl_LPBy2IntToInt(const int32_t* in,
+    WebRtcSpl_LPBy2IntToInt(base::span<const int32_t>in,
                             int32_t len,
-                            int32_t* out,
-                            int32_t* state) {
+                            base::span<int32_t>out,
+                            base::span<int32_t>state) {
   int32_t tmp0, tmp1, diff;
   int32_t i;
 
   len >>= 1;
 
   // lower allpass filter: odd input -> even output samples
-  in++;
+  base::PostIncrementSpan(in);
   // initial state of polyphase delay element
   tmp0 = state[12];
   for (i = 0; i < len; i++) {
@@ -614,7 +616,7 @@ void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
   }
 
   // switch to odd output samples
-  out++;
+  base::PostIncrementSpan(out);
 
   // lower allpass filter: even input -> odd output samples
   for (i = 0; i < len; i++) {
@@ -644,7 +646,7 @@ void RTC_NO_SANITIZE("signed-integer-overflow")  // bugs.webrtc.org/5486
   }
 
   // upper allpass filter: odd input -> odd output samples
-  in++;
+  base::PostIncrementSpan(in);
   for (i = 0; i < len; i++) {
     tmp0 = in[i << 1];
     diff = tmp0 - state[13];

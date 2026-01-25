@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "rtc_base/copy_on_write_buffer.h"
@@ -51,7 +52,7 @@ class RtpPacket {
   // Does not require extension map to be registered (map is only required to
   // read or allocate extensions in methods GetExtension, AllocateExtension,
   // etc.)
-  bool Parse(const uint8_t* buffer, size_t size);
+  bool Parse(base::span<const uint8_t> buffer, size_t size);
   bool Parse(ArrayView<const uint8_t> packet);
 
   // Parse and move given buffer into Packet.
@@ -78,7 +79,7 @@ class RtpPacket {
   bool has_padding() const { return buffer_[0] & 0x20; }
   size_t padding_size() const { return padding_size_; }
   ArrayView<const uint8_t> payload() const {
-    return MakeArrayView(data() + payload_offset_, payload_size_);
+    return MakeArrayView(data().subspan(payload_offset_).data(), payload_size_);
   }
   CopyOnWriteBuffer PayloadBuffer() const {
     return buffer_.Slice(payload_offset_, payload_size_);
@@ -90,7 +91,7 @@ class RtpPacket {
   size_t size() const {
     return payload_offset_ + payload_size_ + padding_size_;
   }
-  const uint8_t* data() const { return buffer_.cdata(); }
+  base::span<const uint8_t> data() const { return buffer_.cdata(); }
   size_t FreeCapacity() const { return capacity() - size(); }
   size_t MaxPayloadSize() const { return capacity() - headers_size(); }
 
@@ -160,10 +161,10 @@ class RtpPacket {
   // Returns pointer to the payload of size at least `size_bytes`.
   // Keeps original payload, if any. If `size_bytes` is larger than current
   // `payload_size()`, remaining bytes are uninitialized.
-  uint8_t* SetPayloadSize(size_t size_bytes);
+  base::span<uint8_t> SetPayloadSize(size_t size_bytes);
 
   // Same as SetPayloadSize but doesn't guarantee to keep current payload.
-  uint8_t* AllocatePayload(size_t size_bytes);
+  base::span<uint8_t> AllocatePayload(size_t size_bytes);
 
   // Sets payload size to `payload.size()` and copies `payload`.
   void SetPayload(ArrayView<const uint8_t> payload);
@@ -185,7 +186,7 @@ class RtpPacket {
 
   // Helper function for Parse. Fill header fields using data in given buffer,
   // but does not touch packet own buffer, leaving packet in invalid state.
-  bool ParseBuffer(const uint8_t* buffer, size_t size);
+  bool ParseBuffer(base::span<const uint8_t> buffer, size_t size);
 
   // Returns pointer to extension info for a given id. Returns nullptr if not
   // found.
@@ -205,11 +206,15 @@ class RtpPacket {
 
   uint16_t SetExtensionLengthMaybeAddZeroPadding(size_t extensions_offset);
 
-  uint8_t* WriteAt(size_t offset) { return buffer_.MutableData() + offset; }
+  base::span<uint8_t> WriteAt(size_t offset) {
+    return buffer_.MutableData().subspan(offset);
+  }
   void WriteAt(size_t offset, uint8_t byte) {
     buffer_.MutableData()[offset] = byte;
   }
-  const uint8_t* ReadAt(size_t offset) const { return buffer_.data() + offset; }
+  const uint8_t* ReadAt(size_t offset) const {
+    return buffer_.data().subspan(offset).data();
+  }
 
   // Header.
   bool marker_;

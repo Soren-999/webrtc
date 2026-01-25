@@ -10,6 +10,7 @@
 
 #include "modules/video_coding/svc/simulcast_to_svc_converter.h"
 
+#include <array>
 #include <cstddef>
 #include <memory>
 #include <optional>
@@ -203,7 +204,7 @@ TEST(SimulcastToSvc, PredictsInternalStateCorrectlyOnFrameDrops) {
   EncodedImage image;
 
   // Simulate complex dropping pattern.
-  const int kDropInterval[3] = {11, 7, 5};
+  const std::array<int, 3> kDropInterval = {11, 7, 5};
   const int kKeyFrameInterval = 13;
   for (int i = 0; i < 100; ++i) {
     bool force_restart = ((i + 1) % kKeyFrameInterval == 0) || (i == 0);

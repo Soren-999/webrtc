@@ -15,6 +15,7 @@
 #include <memory>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_device/mock_audio_device_buffer.h"
 #include "test/create_test_environment.h"
 #include "test/gmock.h"
@@ -37,7 +38,9 @@ constexpr int kSamplesPer10Ms = kSampleRate * 10 / 1000;
 // buffer 2 would contain 3,4,5. Note that SCHAR_MAX is 127 so wrap-around
 // will happen.
 // `buffer` is the audio buffer to verify.
-bool VerifyBuffer(const int16_t* buffer, int buffer_number, int size) {
+bool VerifyBuffer(base::span<const int16_t> buffer,
+                  int buffer_number,
+                  int size) {
   int start_value = (buffer_number * size) % SCHAR_MAX;
   for (int i = 0; i < size; ++i) {
     if (buffer[i] != (i + start_value) % SCHAR_MAX) {
@@ -66,7 +69,7 @@ ACTION_P2(UpdateBuffer, iteration, samples_per_10_ms) {
 
 // Writes a periodic ramp pattern to the supplied `buffer`. See UpdateBuffer()
 // for details.
-void UpdateInputBuffer(int16_t* buffer, int iteration, int size) {
+void UpdateInputBuffer(base::span<int16_t> buffer, int iteration, int size) {
   int start_value = (iteration * size) % SCHAR_MAX;
   for (int i = 0; i < size; ++i) {
     buffer[i] = (i + start_value) % SCHAR_MAX;

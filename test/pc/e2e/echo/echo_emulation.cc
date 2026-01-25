@@ -65,7 +65,7 @@ void EchoEmulatingCapturer::OnAudioRendered(ArrayView<const int16_t> data) {
     }
     recording_started_ = true;
   }
-  queue_input_.assign(data.begin(), data.end());
+  queue_input_.assign(data.begin().data(), data.end());
   if (!renderer_queue_.Insert(&queue_input_)) {
     RTC_LOG(LS_WARNING) << "Echo queue is full";
   }

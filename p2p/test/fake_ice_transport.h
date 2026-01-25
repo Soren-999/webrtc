@@ -604,7 +604,7 @@ class FakeIceTransportInternal : public IceTransportInternal {
     } else {
       received_packets_++;
       NotifyPacketReceived(ReceivedIpPacket::CreateFromLegacy(
-          packet.data(), packet.size(), now));
+          packet.data().data(), packet.size(), now));
     }
   }
 
@@ -614,7 +614,7 @@ class FakeIceTransportInternal : public IceTransportInternal {
     }
 
     std::unique_ptr<IceMessage> stun_msg(new IceMessage());
-    ByteBufferReader buf(MakeArrayView(packet.data(), packet.size()));
+    ByteBufferReader buf(MakeArrayView(packet.data().data(), packet.size()));
     RTC_CHECK(stun_msg->Read(&buf));
     return stun_msg;
   }

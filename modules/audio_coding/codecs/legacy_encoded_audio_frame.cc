@@ -20,6 +20,7 @@
 
 #include "api/array_view.h"
 #include "api/audio_codecs/audio_decoder.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 
@@ -32,7 +33,8 @@ LegacyEncodedAudioFrame::LegacyEncodedAudioFrame(AudioDecoder* decoder,
 LegacyEncodedAudioFrame::~LegacyEncodedAudioFrame() = default;
 
 size_t LegacyEncodedAudioFrame::Duration() const {
-  const int ret = decoder_->PacketDuration(payload_.data(), payload_.size());
+  const int ret =
+      decoder_->PacketDuration(payload_.data().data(), payload_.size());
   return (ret < 0) ? 0 : static_cast<size_t>(ret);
 }
 
@@ -40,8 +42,8 @@ std::optional<AudioDecoder::EncodedAudioFrame::DecodeResult>
 LegacyEncodedAudioFrame::Decode(ArrayView<int16_t> decoded) const {
   AudioDecoder::SpeechType speech_type = AudioDecoder::kSpeech;
   const int ret = decoder_->Decode(
-      payload_.data(), payload_.size(), decoder_->SampleRateHz(),
-      decoded.size() * sizeof(int16_t), decoded.data(), &speech_type);
+      payload_.data().data(), payload_.size(), decoder_->SampleRateHz(),
+      decoded.size() * sizeof(int16_t), decoded, &speech_type);
 
   if (ret < 0)
     return std::nullopt;
@@ -56,7 +58,7 @@ std::vector<AudioDecoder::ParseResult> LegacyEncodedAudioFrame::SplitBySamples(
     uint32_t timestamp,
     size_t bytes_per_ms,
     uint32_t timestamps_per_ms) {
-  RTC_DCHECK(payload.data());
+  RTC_DCHECK(!payload.data().empty());
   std::vector<AudioDecoder::ParseResult> results;
   size_t split_size_bytes = payload.size();
 
@@ -83,7 +85,8 @@ std::vector<AudioDecoder::ParseResult> LegacyEncodedAudioFrame::SplitBySamples(
         timestamp_offset += timestamps_per_chunk) {
       split_size_bytes =
           std::min(split_size_bytes, payload.size() - byte_offset);
-      Buffer new_payload(payload.data() + byte_offset, split_size_bytes);
+      Buffer new_payload(payload.data().subspan(byte_offset).data(),
+                         split_size_bytes);
       std::unique_ptr<LegacyEncodedAudioFrame> frame(
           new LegacyEncodedAudioFrame(decoder, std::move(new_payload)));
       results.emplace_back(timestamp + timestamp_offset, 0, std::move(frame));

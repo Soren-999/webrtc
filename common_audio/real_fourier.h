@@ -16,6 +16,7 @@
 #include <complex>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "rtc_base/memory/aligned_malloc.h"
 
 // Uniform interface class for the real DFT and its inverse, for power-of-2
@@ -62,11 +63,13 @@ class RealFourier {
   // returned. Input and output must be properly aligned (e.g. through
   // AllocRealBuffer and AllocCplxBuffer) and input length must be
   // |2^order| (same as given at construction time).
-  virtual void Forward(const float* src, std::complex<float>* dest) const = 0;
+  virtual void Forward(base::span<const float> src,
+                       base::span<std::complex<float>> dest) const = 0;
 
   // Inverse transform. Same input format as output above, conjugate pairs
   // not needed.
-  virtual void Inverse(const std::complex<float>* src, float* dest) const = 0;
+  virtual void Inverse(base::span<const std::complex<float>> src,
+                       base::span<float> dest) const = 0;
 
   virtual int order() const = 0;
 };

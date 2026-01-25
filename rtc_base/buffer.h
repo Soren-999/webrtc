@@ -22,6 +22,7 @@
 #include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/type_traits.h"
 #include "rtc_base/zero_memory.h"
@@ -144,7 +145,7 @@ class BufferT {
   template <typename U = T,
             typename std::enable_if<
                 internal::BufferCompat<T, U>::value>::type* = nullptr>
-  const U* data() const {
+  base::span<const U> data() const {
     RTC_DCHECK(IsConsistent());
     return reinterpret_cast<U*>(data_.get());
   }
@@ -152,7 +153,7 @@ class BufferT {
   template <typename U = T,
             typename std::enable_if<
                 internal::BufferCompat<T, U>::value>::type* = nullptr>
-  U* data() {
+  base::span<U> data() {
     RTC_DCHECK(IsConsistent());
     return reinterpret_cast<U*>(data_.get());
   }
@@ -213,9 +214,9 @@ class BufferT {
     return data()[index];
   }
 
-  T* begin() { return data(); }
+  base::span<T> begin() { return data(); }
   T* end() { return data() + size(); }
-  const T* begin() const { return data(); }
+  base::span<const T> begin() const { return data(); }
   const T* end() const { return data() + size(); }
   const T* cbegin() const { return data(); }
   const T* cend() const { return data() + size(); }

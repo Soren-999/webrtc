@@ -10,14 +10,15 @@
 
 #include <stddef.h>
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/checks.h"
 
 // TODO(bjornv): Change the return type to report errors.
 
-void WebRtcSpl_FilterARFastQ12(const int16_t* data_in,
-                               int16_t* data_out,
-                               const int16_t* __restrict coefficients,
+void WebRtcSpl_FilterARFastQ12(base::span<const int16_t>data_in,
+                               base::span<int16_t>data_out,
+                               base::span<const int16_t>coefficients,
                                size_t coefficients_length,
                                size_t data_length) {
   size_t i = 0;

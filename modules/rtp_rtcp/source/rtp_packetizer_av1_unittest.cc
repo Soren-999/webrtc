@@ -20,6 +20,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/encoded_image.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_format.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/rtp_rtcp/source/rtp_packetizer_av1_test_helper.h"
@@ -69,7 +70,7 @@ class Av1Frame {
 
   const_iterator begin() const { return frame_ ? frame_->data() : nullptr; }
   const_iterator end() const {
-    return frame_ ? (frame_->data() + frame_->size()) : nullptr;
+    return frame_ ? (frame_->data().subspan(frame_->size())) : nullptr;
   }
 
  private:

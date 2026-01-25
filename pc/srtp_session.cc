@@ -218,7 +218,7 @@ bool SrtpSession::ProtectRtp(CopyOnWriteBuffer& buffer) {
   }
 
   int out_len = buffer.size();
-  int err = srtp_protect(session_, buffer.MutableData<char>(), &out_len);
+  int err = srtp_protect(session_, buffer.MutableData<char>().data(), &out_len);
   int seq_num = ParseRtpSequenceNumber(buffer);
   if (err != srtp_err_status_ok) {
     RTC_LOG(LS_WARNING) << "Failed to protect SRTP packet, seqnum=" << seq_num
@@ -310,7 +310,8 @@ bool SrtpSession::ProtectRtcp(CopyOnWriteBuffer& buffer) {
   }
 
   int out_len = buffer.size();
-  int err = srtp_protect_rtcp(session_, buffer.MutableData<char>(), &out_len);
+  int err =
+      srtp_protect_rtcp(session_, buffer.MutableData<char>().data(), &out_len);
   if (err != srtp_err_status_ok) {
     RTC_LOG(LS_WARNING) << "Failed to protect SRTCP packet, err=" << err;
     return false;
@@ -357,7 +358,8 @@ bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
   }
   int out_len = buffer.size();
 
-  int err = srtp_unprotect(session_, buffer.MutableData<char>(), &out_len);
+  int err =
+      srtp_unprotect(session_, buffer.MutableData<char>().data(), &out_len);
   if (err != srtp_err_status_ok) {
     // Limit the error logging to avoid excessive logs when there are lots of
     // bad packets.
@@ -416,7 +418,8 @@ bool SrtpSession::UnprotectRtcp(CopyOnWriteBuffer& buffer) {
   }
 
   int out_len = buffer.size();
-  int err = srtp_unprotect_rtcp(session_, buffer.MutableData<char>(), &out_len);
+  int err = srtp_unprotect_rtcp(session_, buffer.MutableData<char>().data(),
+                                &out_len);
   if (err != srtp_err_status_ok) {
     RTC_LOG(LS_WARNING) << "Failed to unprotect SRTCP packet, err=" << err;
     RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.SrtcpUnprotectError",

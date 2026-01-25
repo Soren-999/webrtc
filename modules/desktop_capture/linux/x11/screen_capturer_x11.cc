@@ -24,6 +24,7 @@
 #include <memory>
 #include <utility>
 
+#include "base/containers/span.h"
 #include "media/base/video_common.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
@@ -195,9 +196,9 @@ void ScreenCapturerX11::UpdateMonitors() {
   // that the DCHECKs in CaptureScreen() are satisfied.
   queue_.Reset();
 
-  if (monitors_) {
+  if (!monitors_.empty()) {
     free_monitors_(monitors_);
-    monitors_ = nullptr;
+    monitors_ = {};
   }
 
   monitors_ = get_monitors_(display(), root_window_, true, &num_monitors_);
@@ -396,8 +397,8 @@ std::unique_ptr<DesktopFrame> ScreenCapturerX11::CaptureScreen() {
     XDamageSubtract(display(), damage_handle_, None, damage_region_);
     int rects_num = 0;
     XRectangle bounds;
-    XRectangle* rects = XFixesFetchRegionAndBounds(display(), damage_region_,
-                                                   &rects_num, &bounds);
+    base::span<XRectangle> rects = XFixesFetchRegionAndBounds(
+        display(), damage_region_, &rects_num, &bounds);
     for (int i = 0; i < rects_num; ++i) {
       auto damage_rect = DesktopRect::MakeXYWH(rects[i].x, rects[i].y,
                                                rects[i].width, rects[i].height);
@@ -410,7 +411,7 @@ std::unique_ptr<DesktopFrame> ScreenCapturerX11::CaptureScreen() {
       damage_rect.Translate(-frame->top_left());
       updated_region->AddRect(damage_rect);
     }
-    XFree(rects);
+    XFree(rects.data());
     helper_.InvalidateRegion(*updated_region);
 
     // Capture the damaged portions of the desktop.
@@ -482,9 +483,9 @@ void ScreenCapturerX11::SynchronizeFrame() {
 
 RTC_NO_SANITIZE("cfi-icall")
 void ScreenCapturerX11::DeinitXlib() {
-  if (monitors_) {
+  if (!monitors_.empty()) {
     free_monitors_(monitors_);
-    monitors_ = nullptr;
+    monitors_ = {};
   }
 
   if (gc_) {

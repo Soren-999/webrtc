@@ -13,6 +13,8 @@
 #include <X11/X.h>
 #include <X11/Xlib.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 XWindowPropertyBase::XWindowPropertyBase(Display* display,
@@ -27,7 +29,7 @@ XWindowPropertyBase::XWindowPropertyBase(Display* display,
                                   AnyPropertyType, &actual_type, &actual_format,
                                   &size_, &bytes_after, &data_);
   if (status != Success) {
-    data_ = nullptr;
+    data_ = {};
     return;
   }
   if ((expected_size * kBitsPerByte) != actual_format) {
@@ -39,8 +41,8 @@ XWindowPropertyBase::XWindowPropertyBase(Display* display,
 }
 
 XWindowPropertyBase::~XWindowPropertyBase() {
-  if (data_)
-    XFree(data_);
+  if (!data_.empty())
+    XFree(data_.data());
 }
 
 }  // namespace webrtc

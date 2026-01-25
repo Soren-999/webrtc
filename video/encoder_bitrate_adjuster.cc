@@ -11,6 +11,7 @@
 #include "video/encoder_bitrate_adjuster.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -114,7 +115,7 @@ VideoBitrateAllocation EncoderBitrateAdjuster::AdjustRateAllocation(
 
   // First check that overshoot detectors exist, and store per simulcast/spatial
   // layer how many active temporal layers we have.
-  size_t active_tls[kMaxSpatialLayers] = {};
+  std::array<size_t, kMaxSpatialLayers> active_tls = {};
   for (size_t si = 0; si < kMaxSpatialLayers; ++si) {
     active_tls[si] = 0;
     for (size_t ti = 0; ti < kMaxTemporalStreams; ++ti) {

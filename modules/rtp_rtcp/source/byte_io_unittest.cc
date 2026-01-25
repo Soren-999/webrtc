@@ -10,9 +10,12 @@
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 
+#include <array>
 #include <cstdint>
 #include <limits>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -64,7 +67,10 @@ class ByteIoTest : public ::testing::Test {
 
   // Populate byte buffer with value, in big endian format.
   template <typename T>
-  void PopulateTestData(uint8_t* data, T value, int num_bytes, bool bigendian) {
+  void PopulateTestData(base::span<uint8_t> data,
+                        T value,
+                        int num_bytes,
+                        bool bigendian) {
     if (bigendian) {
       for (int i = 0; i < num_bytes; ++i) {
         data[i] = (value >> ((num_bytes - i - 1) * 8)) & 0xFF;
@@ -86,14 +92,17 @@ class ByteIoTest : public ::testing::Test {
 
       // Write test value to byte buffer, in big endian format.
       T test_value = CreateTestValue<T>(negative, B);
-      uint8_t bytes[B + kAlignments];
+      std::array<uint8_t, B + kAlignments> bytes;
 
       // Make one test for each alignment.
       for (int i = 0; i < kAlignments; ++i) {
-        PopulateTestData(bytes + i, test_value, B, big_endian);
+        PopulateTestData(
+            base::span<uint8_t>(bytes).subspan(base::checked_cast<size_t>(i)),
+            test_value, B, big_endian);
 
         // Check that test value is retrieved from buffer when used read method.
-        EXPECT_EQ(test_value, RM(bytes + i));
+        EXPECT_EQ(test_value, RM(base::span<uint8_t>(bytes).subspan(
+                                  base::checked_cast<size_t>(i))));
       }
     }
   }
@@ -108,16 +117,19 @@ class ByteIoTest : public ::testing::Test {
 
       // Write test value to byte buffer, in big endian format.
       T test_value = CreateTestValue<T>(negative, B);
-      uint8_t expected_bytes[B + kAlignments];
-      uint8_t bytes[B + kAlignments];
+      std::array<uint8_t, B + kAlignments> expected_bytes;
+      std::array<uint8_t, B + kAlignments> bytes;
 
       // Make one test for each alignment.
       for (int i = 0; i < kAlignments; ++i) {
-        PopulateTestData(expected_bytes + i, test_value, B, big_endian);
+        PopulateTestData(base::span<uint8_t>(expected_bytes)
+                             .subspan(base::checked_cast<size_t>(i)),
+                         test_value, B, big_endian);
 
         // Zero initialize buffer and let WM populate it.
         memset(bytes, 0, B + kAlignments);
-        WM(bytes + i, test_value);
+        WM(base::span<uint8_t>(bytes).subspan(base::checked_cast<size_t>(i)),
+           test_value);
 
         // Check that data produced by WM is big endian as expected.
         for (int j = 0; j < B; ++j) {
@@ -233,11 +245,11 @@ TEST_F(ByteIoTest, Test64SBitLittleEndian) {
 // uint64_t. Verifies the value with hard-coded reference.
 TEST(ByteIo, SanityCheckFixedByteArrayUnsignedReadBigEndian) {
   uint8_t data[8] = {0xFF, 0xEE, 0xDD, 0xCC, 0xBB, 0xAA, 0x99, 0x88};
-  uint64_t value = ByteReader<uint64_t, 2>::ReadBigEndian(data);
+  uint64_t value = ByteReader<uint64_t, 2>::ReadBigEndian(data.data());
   EXPECT_EQ(static_cast<uint64_t>(0xFFEE), value);
   value = ByteReader<uint64_t, 3>::ReadBigEndian(data);
   EXPECT_EQ(static_cast<uint64_t>(0xFFEEDD), value);
-  value = ByteReader<uint64_t, 4>::ReadBigEndian(data);
+  value = ByteReader<uint64_t, 4>::ReadBigEndian(data.data());
   EXPECT_EQ(static_cast<uint64_t>(0xFFEEDDCC), value);
   value = ByteReader<uint64_t, 5>::ReadBigEndian(data);
   EXPECT_EQ(static_cast<uint64_t>(0xFFEEDDCCBB), value);
@@ -256,7 +268,7 @@ TEST(ByteIo, SanityCheckFixedByteArrayUnsignedReadLittleEndian) {
   EXPECT_EQ(static_cast<uint64_t>(0xEEFF), value);
   value = ByteReader<uint64_t, 3>::ReadLittleEndian(data);
   EXPECT_EQ(static_cast<uint64_t>(0xDDEEFF), value);
-  value = ByteReader<uint64_t, 4>::ReadLittleEndian(data);
+  value = ByteReader<uint64_t, 4>::ReadLittleEndian(data.data());
   EXPECT_EQ(static_cast<uint64_t>(0xCCDDEEFF), value);
   value = ByteReader<uint64_t, 5>::ReadLittleEndian(data);
   EXPECT_EQ(static_cast<uint64_t>(0xBBCCDDEEFF), value);

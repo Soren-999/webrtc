@@ -20,6 +20,7 @@
 #include "api/function_view.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/rtpfb.h"
 
 namespace webrtc {
@@ -100,7 +101,7 @@ class TransportFeedback : public Rtpfb {
   size_t BlockLength() const override;
   size_t PaddingLength() const;
 
-  bool Create(uint8_t* packet,
+  bool Create(base::span<uint8_t> packet,
               size_t* position,
               size_t max_length,
               PacketReadyCallback callback) const override;

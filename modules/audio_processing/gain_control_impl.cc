@@ -19,6 +19,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_processing.h"
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "modules/audio_processing/agc/gain_control.h"
 #include "modules/audio_processing/agc/legacy/gain_control.h"
@@ -47,14 +48,14 @@ int16_t MapSetting(GainControl::Mode mode) {
 
 // Applies the sub-frame `gains` to all the bands in `out` and clamps the output
 // in the signed 16 bit range.
-void ApplyDigitalGain(const int32_t gains[11],
+void ApplyDigitalGain(base::span<const int32_t, 11> gains,
                       size_t num_bands,
-                      float* const* out) {
+                      base::span<float* const> out) {
   constexpr float kScaling = 1.f / 65536.f;
   constexpr int kNumSubSections = 16;
   constexpr float kOneByNumSubSections = 1.f / kNumSubSections;
 
-  float gains_scaled[11];
+  std::array<float, 11> gains_scaled;
   for (int k = 0; k < 11; ++k) {
     gains_scaled[k] = gains[k] * kScaling;
   }
@@ -114,7 +115,7 @@ GainControlImpl::~GainControlImpl() = default;
 void GainControlImpl::ProcessRenderAudio(
     ArrayView<const int16_t> packed_render_audio) {
   for (size_t ch = 0; ch < mono_agcs_.size(); ++ch) {
-    WebRtcAgc_AddFarend(mono_agcs_[ch]->state, packed_render_audio.data(),
+    WebRtcAgc_AddFarend(mono_agcs_[ch]->state, packed_render_audio,
                         packed_render_audio.size());
   }
 }
@@ -129,7 +130,7 @@ void GainControlImpl::PackRenderAudioBuffer(
                                                audio.num_frames_per_band());
   if (audio.num_channels() == 1) {
     FloatS16ToS16(audio.split_bands_const(0)[kBand0To8kHz],
-                  audio.num_frames_per_band(), mixed_16_kHz_render_data.data());
+                  audio.num_frames_per_band(), mixed_16_kHz_render_data);
   } else {
     const int num_channels = static_cast<int>(audio.num_channels());
     for (size_t i = 0; i < audio.num_frames_per_band(); ++i) {

@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -68,10 +69,10 @@ void DtmfBuffer::Flush() {
 //             discard zero-duration events.
 //
 int DtmfBuffer::ParseEvent(uint32_t rtp_timestamp,
-                           const uint8_t* payload,
+                           base::span<const uint8_t> payload,
                            size_t payload_length_bytes,
                            DtmfEvent* event) {
-  RTC_CHECK(payload);
+  RTC_CHECK(!payload.empty());
   RTC_CHECK(event);
   if (payload_length_bytes < 4) {
     RTC_LOG(LS_WARNING) << "ParseEvent payload too short";

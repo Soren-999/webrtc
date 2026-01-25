@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
 
 namespace webrtc {
@@ -35,8 +36,8 @@ class Rtpfb : public RtcpPacket {
 
  protected:
   static constexpr size_t kCommonFeedbackLength = 8;
-  void ParseCommonFeedback(const uint8_t* payload);
-  void CreateCommonFeedback(uint8_t* payload) const;
+  void ParseCommonFeedback(base::span<const uint8_t> payload);
+  void CreateCommonFeedback(base::span<uint8_t> payload) const;
 
  private:
   uint32_t media_ssrc_ = 0;

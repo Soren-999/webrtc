@@ -10,6 +10,7 @@
 
 #include "common_audio/vad/vad_unittest.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 #include <iterator>
@@ -69,7 +70,7 @@ TEST_F(VadTest, ApiTest) {
 
   // Construct a speech signal that will trigger the VAD in all modes. It is
   // known that (i * i) will wrap around, but that doesn't matter in this case.
-  int16_t speech[kMaxFrameLength];
+  std::array<int16_t, kMaxFrameLength> speech;
   for (size_t i = 0; i < kMaxFrameLength; i++) {
     speech[i] = static_cast<int16_t>(i * i);
   }
@@ -77,14 +78,15 @@ TEST_F(VadTest, ApiTest) {
   // nullptr instance tests
   EXPECT_EQ(-1, WebRtcVad_Init(nullptr));
   EXPECT_EQ(-1, WebRtcVad_set_mode(nullptr, kModes[0]));
-  EXPECT_EQ(-1,
-            WebRtcVad_Process(nullptr, kRates[0], speech, kFrameLengths[0]));
+  EXPECT_EQ(-1, WebRtcVad_Process(nullptr, kRates[0], speech.data(),
+                                  kFrameLengths[0]));
 
   // WebRtcVad_Create()
   RTC_CHECK(handle);
 
   // Not initialized tests
-  EXPECT_EQ(-1, WebRtcVad_Process(handle, kRates[0], speech, kFrameLengths[0]));
+  EXPECT_EQ(-1, WebRtcVad_Process(handle, kRates[0], speech.data(),
+                                  kFrameLengths[0]));
   EXPECT_EQ(-1, WebRtcVad_set_mode(handle, kModes[0]));
 
   // WebRtcVad_Init() test
@@ -102,7 +104,8 @@ TEST_F(VadTest, ApiTest) {
   EXPECT_EQ(-1,
             WebRtcVad_Process(handle, kRates[0], nullptr, kFrameLengths[0]));
   // Invalid sampling rate
-  EXPECT_EQ(-1, WebRtcVad_Process(handle, 9999, speech, kFrameLengths[0]));
+  EXPECT_EQ(-1,
+            WebRtcVad_Process(handle, 9999, speech.data(), kFrameLengths[0]));
   // All zeros as input should work
   EXPECT_EQ(0, WebRtcVad_Process(handle, kRates[0], zeros, kFrameLengths[0]));
   for (size_t k = 0; k < kModesSize; k++) {
@@ -112,10 +115,10 @@ TEST_F(VadTest, ApiTest) {
     for (size_t i = 0; i < kRatesSize; i++) {
       for (size_t j = 0; j < kFrameLengthsSize; j++) {
         if (ValidRatesAndFrameLengths(kRates[i], kFrameLengths[j])) {
-          EXPECT_EQ(1, WebRtcVad_Process(handle, kRates[i], speech,
+          EXPECT_EQ(1, WebRtcVad_Process(handle, kRates[i], speech.data(),
                                          kFrameLengths[j]));
         } else {
-          EXPECT_EQ(-1, WebRtcVad_Process(handle, kRates[i], speech,
+          EXPECT_EQ(-1, WebRtcVad_Process(handle, kRates[i], speech.data(),
                                           kFrameLengths[j]));
         }
       }
@@ -129,11 +132,35 @@ TEST_F(VadTest, ValidRatesFrameLengths) {
   // This test verifies valid and invalid rate/frame_length combinations. We
   // loop through some sampling rates and frame lengths from negative values to
   // values larger than possible.
-  const int kInvalidRates[] = {-8000, -4000, 0,     4000,  8000,  8001,
-                               15999, 16000, 32000, 48000, 48001, 96000};
+  const auto kInvalidRates = std::to_array<int>({
+      -8000,
+      -4000,
+      0,
+      4000,
+      8000,
+      8001,
+      15999,
+      16000,
+      32000,
+      48000,
+      48001,
+      96000,
+  });
 
-  const size_t kInvalidFrameLengths[] = {0,   80,  81,  159, 160,  240,
-                                         320, 480, 640, 960, 1440, 2000};
+  const auto kInvalidFrameLengths = std::to_array<size_t>({
+      0,
+      80,
+      81,
+      159,
+      160,
+      240,
+      320,
+      480,
+      640,
+      960,
+      1440,
+      2000,
+  });
 
   for (size_t i = 0; i < std::size(kInvalidRates); i++) {
     for (size_t j = 0; j < std::size(kInvalidFrameLengths); j++) {

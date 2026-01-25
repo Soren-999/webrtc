@@ -68,7 +68,7 @@ std::optional<IDataChunk> IDataChunk::Parse(
   return IDataChunk(tsn, stream_identifier, mid,
                     PPID(options.is_beginning ? ppid_or_fsn : 0),
                     FSN(options.is_beginning ? 0 : ppid_or_fsn),
-                    std::vector<uint8_t>(reader->variable_data().begin(),
+                    std::vector<uint8_t>(reader->variable_data().begin().data(),
                                          reader->variable_data().end()),
                     options);
 }

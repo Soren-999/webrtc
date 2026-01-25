@@ -11,6 +11,7 @@
 #ifndef MODULES_AUDIO_PROCESSING_AGC_LEGACY_ANALOG_AGC_H_
 #define MODULES_AUDIO_PROCESSING_AGC_LEGACY_ANALOG_AGC_H_
 
+#include <array>
 #include <cstdint>
 
 #include "modules/audio_processing/agc/legacy/digital_agc.h"
@@ -74,7 +75,8 @@ typedef struct {
   int32_t Rxx16_LPw32;     // Low pass filtered subframe energies
   int32_t Rxx160_LPw32;    // Low pass filtered frame energies
   int32_t Rxx16_LPw32Max;  // Keeps track of largest energy subframe
-  int32_t Rxx16_vectorw32[kRxxBufferLen];  // Array with subframe energies
+  std::array<int32_t, kRxxBufferLen>
+      Rxx16_vectorw32;                     // Array with subframe energies
   int32_t Rxx16w32_array[2][5];            // Energy values of microphone signal
   int32_t env[2][10];                      // Envelope values of subframes
 

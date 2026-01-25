@@ -16,6 +16,7 @@
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/stream.h"
 
 namespace webrtc {
@@ -42,8 +43,8 @@ class MemoryStream final : public StreamInterface {
   bool GetPosition(size_t* position) const;
   void Rewind();
 
-  char* GetBuffer() { return buffer_; }
-  const char* GetBuffer() const { return buffer_; }
+  char* GetBuffer() { return buffer_.data(); }
+  const char* GetBuffer() const { return buffer_.data(); }
 
   void SetData(const void* data, size_t length);
 
@@ -51,7 +52,7 @@ class MemoryStream final : public StreamInterface {
   StreamResult DoReserve(size_t size, int* error);
 
   // Invariant: 0 <= seek_position <= data_length_ <= buffer_length_
-  char* buffer_ = nullptr;
+  base::span<char> buffer_ = {};
   size_t buffer_length_ = 0;
   size_t data_length_ = 0;
   size_t seek_position_ = 0;

@@ -18,6 +18,8 @@
 #include "api/scoped_refptr.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_rotation.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/memory/aligned_malloc.h"
 #include "rtc_base/numerics/safe_conversions.h"
@@ -60,9 +62,11 @@ I420Buffer::I420Buffer(int width,
       stride_y_(stride_y),
       stride_u_(stride_u),
       stride_v_(stride_v),
-      data_(static_cast<uint8_t*>(AlignedMalloc(
-          I420DataSize(width, height, stride_y, stride_u, stride_v),
-          kBufferAlignment))) {
+      data_(static_cast<uint8_t*>(
+          AlignedMalloc(
+              I420DataSize(width, height, stride_y, stride_u, stride_v),
+              kBufferAlignment)
+              .data())) {
   RTC_DCHECK_GE(stride_u, (width + 1) / 2);
   RTC_DCHECK_GE(stride_v, (width + 1) / 2);
 }
@@ -86,9 +90,9 @@ scoped_refptr<I420Buffer> I420Buffer::Create(int width,
 
 // static
 scoped_refptr<I420Buffer> I420Buffer::Copy(const I420BufferInterface& source) {
-  return Copy(source.width(), source.height(), source.DataY(), source.StrideY(),
-              source.DataU(), source.StrideU(), source.DataV(),
-              source.StrideV());
+  return Copy(source.width(), source.height(), source.DataY().data(),
+              source.StrideY(), source.DataU().data(), source.StrideU(),
+              source.DataV().data(), source.StrideV());
 }
 
 // static
@@ -102,20 +106,21 @@ scoped_refptr<I420Buffer> I420Buffer::Copy(int width,
                                            int stride_v) {
   // Note: May use different strides than the input data.
   scoped_refptr<I420Buffer> buffer = Create(width, height);
-  RTC_CHECK_EQ(0, libyuv::I420Copy(data_y, stride_y, data_u, stride_u, data_v,
-                                   stride_v, buffer->MutableDataY(),
-                                   buffer->StrideY(), buffer->MutableDataU(),
-                                   buffer->StrideU(), buffer->MutableDataV(),
-                                   buffer->StrideV(), width, height));
+  RTC_CHECK_EQ(
+      0, libyuv::I420Copy(data_y, stride_y, data_u, stride_u, data_v, stride_v,
+                          buffer->MutableDataY().data(), buffer->StrideY(),
+                          buffer->MutableDataU().data(), buffer->StrideU(),
+                          buffer->MutableDataV().data(), buffer->StrideV(),
+                          width, height));
   return buffer;
 }
 
 // static
 scoped_refptr<I420Buffer> I420Buffer::Rotate(const I420BufferInterface& src,
                                              VideoRotation rotation) {
-  RTC_CHECK(src.DataY());
-  RTC_CHECK(src.DataU());
-  RTC_CHECK(src.DataV());
+  RTC_CHECK(!src.DataY().empty());
+  RTC_CHECK(!src.DataU().empty());
+  RTC_CHECK(!src.DataV().empty());
 
   int rotated_width = src.width();
   int rotated_height = src.height();
@@ -126,13 +131,14 @@ scoped_refptr<I420Buffer> I420Buffer::Rotate(const I420BufferInterface& src,
   scoped_refptr<I420Buffer> buffer =
       I420Buffer::Create(rotated_width, rotated_height);
 
-  RTC_CHECK_EQ(0,
-               libyuv::I420Rotate(
-                   src.DataY(), src.StrideY(), src.DataU(), src.StrideU(),
-                   src.DataV(), src.StrideV(), buffer->MutableDataY(),
-                   buffer->StrideY(), buffer->MutableDataU(), buffer->StrideU(),
-                   buffer->MutableDataV(), buffer->StrideV(), src.width(),
-                   src.height(), static_cast<libyuv::RotationMode>(rotation)));
+  RTC_CHECK_EQ(
+      0,
+      libyuv::I420Rotate(
+          src.DataY().data(), src.StrideY(), src.DataU().data(), src.StrideU(),
+          src.DataV().data(), src.StrideV(), buffer->MutableDataY().data(),
+          buffer->StrideY(), buffer->MutableDataU().data(), buffer->StrideU(),
+          buffer->MutableDataV().data(), buffer->StrideV(), src.width(),
+          src.height(), static_cast<libyuv::RotationMode>(rotation)));
 
   return buffer;
 }
@@ -150,13 +156,13 @@ int I420Buffer::height() const {
   return height_;
 }
 
-const uint8_t* I420Buffer::DataY() const {
+base::span<const uint8_t> I420Buffer::DataY() const {
   return data_.get();
 }
-const uint8_t* I420Buffer::DataU() const {
+base::span<const uint8_t> I420Buffer::DataU() const {
   return data_.get() + stride_y_ * height_;
 }
-const uint8_t* I420Buffer::DataV() const {
+base::span<const uint8_t> I420Buffer::DataV() const {
   return data_.get() + stride_y_ * height_ + stride_u_ * ((height_ + 1) / 2);
 }
 
@@ -170,22 +176,22 @@ int I420Buffer::StrideV() const {
   return stride_v_;
 }
 
-uint8_t* I420Buffer::MutableDataY() {
+base::span<uint8_t> I420Buffer::MutableDataY() {
   return const_cast<uint8_t*>(DataY());
 }
-uint8_t* I420Buffer::MutableDataU() {
+base::span<uint8_t> I420Buffer::MutableDataU() {
   return const_cast<uint8_t*>(DataU());
 }
-uint8_t* I420Buffer::MutableDataV() {
+base::span<uint8_t> I420Buffer::MutableDataV() {
   return const_cast<uint8_t*>(DataV());
 }
 
 // static
 void I420Buffer::SetBlack(I420Buffer* buffer) {
-  RTC_CHECK(libyuv::I420Rect(buffer->MutableDataY(), buffer->StrideY(),
-                             buffer->MutableDataU(), buffer->StrideU(),
-                             buffer->MutableDataV(), buffer->StrideV(), 0, 0,
-                             buffer->width(), buffer->height(), 0, 128,
+  RTC_CHECK(libyuv::I420Rect(buffer->MutableDataY().data(), buffer->StrideY(),
+                             buffer->MutableDataU().data(), buffer->StrideU(),
+                             buffer->MutableDataV().data(), buffer->StrideV(),
+                             0, 0, buffer->width(), buffer->height(), 0, 128,
                              128) == 0);
 }
 
@@ -207,16 +213,23 @@ void I420Buffer::CropAndScaleFrom(const I420BufferInterface& src,
   offset_x = uv_offset_x * 2;
   offset_y = uv_offset_y * 2;
 
-  const uint8_t* y_plane = src.DataY() + src.StrideY() * offset_y + offset_x;
-  const uint8_t* u_plane =
-      src.DataU() + src.StrideU() * uv_offset_y + uv_offset_x;
-  const uint8_t* v_plane =
-      src.DataV() + src.StrideV() * uv_offset_y + uv_offset_x;
-  int res =
-      libyuv::I420Scale(y_plane, src.StrideY(), u_plane, src.StrideU(), v_plane,
-                        src.StrideV(), crop_width, crop_height, MutableDataY(),
-                        StrideY(), MutableDataU(), StrideU(), MutableDataV(),
-                        StrideV(), width(), height(), libyuv::kFilterBox);
+  const uint8_t* y_plane = src.DataY()
+                               .subspan(base::checked_cast<size_t>(
+                                   src.StrideY() * offset_y + offset_x))
+                               .data();
+  const uint8_t* u_plane = src.DataU()
+                               .subspan(base::checked_cast<size_t>(
+                                   src.StrideU() * uv_offset_y + uv_offset_x))
+                               .data();
+  const uint8_t* v_plane = src.DataV()
+                               .subspan(base::checked_cast<size_t>(
+                                   src.StrideV() * uv_offset_y + uv_offset_x))
+                               .data();
+  int res = libyuv::I420Scale(
+      y_plane, src.StrideY(), u_plane, src.StrideU(), v_plane, src.StrideV(),
+      crop_width, crop_height, MutableDataY().data(), StrideY(),
+      MutableDataU().data(), StrideU(), MutableDataV().data(), StrideV(),
+      width(), height(), libyuv::kFilterBox);
 
   RTC_DCHECK_EQ(res, 0);
 }

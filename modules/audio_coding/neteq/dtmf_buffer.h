@@ -16,6 +16,8 @@
 
 #include <list>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 struct DtmfEvent {
@@ -58,7 +60,7 @@ class DtmfBuffer {
   // and write the parsed information into the struct `event`. Input variable
   // `rtp_timestamp` is simply copied into the struct.
   static int ParseEvent(uint32_t rtp_timestamp,
-                        const uint8_t* payload,
+                        base::span<const uint8_t> payload,
                         size_t payload_length_bytes,
                         DtmfEvent* event);
 

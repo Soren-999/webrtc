@@ -15,6 +15,7 @@
 #include <complex>
 #include <cstddef>
 
+#include "base/containers/span.h"
 #include "common_audio/third_party/ooura/fft_size_256/fft4g.h"
 #include "rtc_base/checks.h"
 
@@ -24,8 +25,8 @@ using std::complex;
 
 namespace {
 
-void Conjugate(complex<float>* array, size_t complex_length) {
-  std::for_each(array, array + complex_length,
+void Conjugate(base::span<complex<float>> array, size_t complex_length) {
+  std::for_each(array.data(), array.subspan(complex_length).data(),
                 [=](complex<float>& v) { v = std::conj(v); });
 }
 
@@ -49,12 +50,13 @@ RealFourierOoura::RealFourierOoura(int fft_order)
 
 RealFourierOoura::~RealFourierOoura() = default;
 
-void RealFourierOoura::Forward(const float* src, complex<float>* dest) const {
+void RealFourierOoura::Forward(base::span<const float> src,
+                               base::span<complex<float>> dest) const {
   {
     // This cast is well-defined since C++11. See "Non-static data members" at:
     // http://en.cppreference.com/w/cpp/numeric/complex
-    auto* dest_float = reinterpret_cast<float*>(dest);
-    std::copy(src, src + length_, dest_float);
+    auto* dest_float = reinterpret_cast<float*>(dest.data());
+    std::copy(src.data(), src.subspan(length_).data(), dest_float);
     WebRtc_rdft(length_, 1, dest_float, work_ip_.get(), work_w_.get());
   }
 
@@ -65,13 +67,16 @@ void RealFourierOoura::Forward(const float* src, complex<float>* dest) const {
   Conjugate(dest, complex_length_);
 }
 
-void RealFourierOoura::Inverse(const complex<float>* src, float* dest) const {
+void RealFourierOoura::Inverse(base::span<const complex<float>> src,
+                               base::span<float> dest) const {
   {
-    auto* dest_complex = reinterpret_cast<complex<float>*>(dest);
+    base::span<complex<float>> dest_complex =
+        reinterpret_cast<complex<float>*>(dest);
     // The real output array is shorter than the input complex array by one
     // complex element.
     const size_t dest_complex_length = complex_length_ - 1;
-    std::copy(src, src + dest_complex_length, dest_complex);
+    std::copy(src.data(), src.subspan(dest_complex_length).data(),
+              dest_complex.data());
     // Restore Ooura's conjugate definition.
     Conjugate(dest_complex, dest_complex_length);
     // Restore real[n/2] to imag[0].
@@ -79,11 +84,12 @@ void RealFourierOoura::Inverse(const complex<float>* src, float* dest) const {
         complex<float>(dest_complex[0].real(), src[complex_length_ - 1].real());
   }
 
-  WebRtc_rdft(length_, -1, dest, work_ip_.get(), work_w_.get());
+  WebRtc_rdft(length_, -1, dest.data(), work_ip_.get(), work_w_.get());
 
   // Ooura returns a scaled version.
   const float scale = 2.0f / length_;
-  std::for_each(dest, dest + length_, [scale](float& v) { v *= scale; });
+  std::for_each(dest.data(), dest.subspan(length_).data(),
+                [scale](float& v) { v *= scale; });
 }
 
 int RealFourierOoura::order() const {

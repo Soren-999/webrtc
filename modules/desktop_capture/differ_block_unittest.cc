@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -21,7 +22,7 @@ namespace webrtc {
 // TODO(fbarchard): Remove benchmark once performance is non-issue.
 static const int kTimesToRun = 900;
 
-static void GenerateData(uint8_t* data, int size) {
+static void GenerateData(base::span<uint8_t> data, int size) {
   for (int i = 0; i < size; ++i) {
     data[i] = i;
   }

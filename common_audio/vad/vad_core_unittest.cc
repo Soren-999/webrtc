@@ -8,10 +8,12 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "common_audio/vad/vad_unittest.h"
 #include "test/gtest.h"
 
@@ -63,27 +65,31 @@ TEST_F(VadTest, DISABLED_CalcVad) {
 TEST_F(VadTest, CalcVad) {
 #endif
   VadInstT* self = reinterpret_cast<VadInstT*>(malloc(sizeof(VadInstT)));
-  int16_t speech[kMaxFrameLength];
+  std::array<int16_t, kMaxFrameLength> speech;
 
   // TODO(bjornv): Add null pointer check if we take care of it in
   // vad_core.c
 
   // Test WebRtcVad_CalcVadXXkhz()
   // Verify that all zeros in gives VAD = 0 out.
-  memset(speech, 0, sizeof(speech));
+  memset(speech.data(), 0, base::SpanificationSizeofForStdArray(speech));
   ASSERT_EQ(0, WebRtcVad_InitCore(self));
   for (size_t j = 0; j < kFrameLengthsSize; ++j) {
     if (ValidRatesAndFrameLengths(8000, kFrameLengths[j])) {
-      EXPECT_EQ(0, WebRtcVad_CalcVad8khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(0,
+                WebRtcVad_CalcVad8khz(self, speech.data(), kFrameLengths[j]));
     }
     if (ValidRatesAndFrameLengths(16000, kFrameLengths[j])) {
-      EXPECT_EQ(0, WebRtcVad_CalcVad16khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(0,
+                WebRtcVad_CalcVad16khz(self, speech.data(), kFrameLengths[j]));
     }
     if (ValidRatesAndFrameLengths(32000, kFrameLengths[j])) {
-      EXPECT_EQ(0, WebRtcVad_CalcVad32khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(0,
+                WebRtcVad_CalcVad32khz(self, speech.data(), kFrameLengths[j]));
     }
     if (ValidRatesAndFrameLengths(48000, kFrameLengths[j])) {
-      EXPECT_EQ(0, WebRtcVad_CalcVad48khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(0,
+                WebRtcVad_CalcVad48khz(self, speech.data(), kFrameLengths[j]));
     }
   }
 
@@ -94,16 +100,20 @@ TEST_F(VadTest, CalcVad) {
   }
   for (size_t j = 0; j < kFrameLengthsSize; ++j) {
     if (ValidRatesAndFrameLengths(8000, kFrameLengths[j])) {
-      EXPECT_EQ(1, WebRtcVad_CalcVad8khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(1,
+                WebRtcVad_CalcVad8khz(self, speech.data(), kFrameLengths[j]));
     }
     if (ValidRatesAndFrameLengths(16000, kFrameLengths[j])) {
-      EXPECT_EQ(1, WebRtcVad_CalcVad16khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(1,
+                WebRtcVad_CalcVad16khz(self, speech.data(), kFrameLengths[j]));
     }
     if (ValidRatesAndFrameLengths(32000, kFrameLengths[j])) {
-      EXPECT_EQ(1, WebRtcVad_CalcVad32khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(1,
+                WebRtcVad_CalcVad32khz(self, speech.data(), kFrameLengths[j]));
     }
     if (ValidRatesAndFrameLengths(48000, kFrameLengths[j])) {
-      EXPECT_EQ(1, WebRtcVad_CalcVad48khz(self, speech, kFrameLengths[j]));
+      EXPECT_EQ(1,
+                WebRtcVad_CalcVad48khz(self, speech.data(), kFrameLengths[j]));
     }
   }
 

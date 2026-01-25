@@ -11,6 +11,7 @@
 #include "modules/congestion_controller/goog_cc/send_side_bandwidth_estimation.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <limits>
@@ -26,6 +27,7 @@
 #include "api/units/data_rate.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "logging/rtc_event_log/events/rtc_event_bwe_update_loss_based.h"
 #include "modules/congestion_controller/goog_cc/loss_based_bwe_v2.h"
 #include "modules/remote_bitrate_estimator/include/bwe_defines.h"
@@ -56,14 +58,16 @@ struct UmaRampUpMetric {
   int bitrate_kbps;
 };
 
-const UmaRampUpMetric kUmaRampupMetrics[] = {
+const auto kUmaRampupMetrics = std::to_array<UmaRampUpMetric>({
     {.metric_name = "WebRTC.BWE.RampUpTimeTo500kbpsInMs", .bitrate_kbps = 500},
     {.metric_name = "WebRTC.BWE.RampUpTimeTo1000kbpsInMs",
      .bitrate_kbps = 1000},
     {.metric_name = "WebRTC.BWE.RampUpTimeTo2000kbpsInMs",
-     .bitrate_kbps = 2000}};
+     .bitrate_kbps = 2000},
+});
 const size_t kNumUmaRampupMetrics =
-    sizeof(kUmaRampupMetrics) / sizeof(kUmaRampupMetrics[0]);
+    base::SpanificationSizeofForStdArray(kUmaRampupMetrics) /
+    sizeof(kUmaRampupMetrics[0]);
 
 const char kBweLosExperiment[] = "WebRTC-BweLossExperiment";
 

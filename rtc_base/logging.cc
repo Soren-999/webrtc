@@ -24,6 +24,8 @@
 #include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
 #include "api/units/timestamp.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/string_encode.h"
@@ -452,13 +454,13 @@ void LogMessage::FinishPrintStream() {
 
 namespace webrtc_logging_impl {
 
-void Log(const LogArgType* fmt, ...) {
+void Log(base::span<const LogArgType> fmt, ...) {
   va_list args;
   va_start(args, fmt);
 
   LogMetadataErr meta;
   const char* tag = nullptr;
-  switch (*fmt) {
+  switch (fmt[0]) {
     case LogArgType::kLogMetadata: {
       meta = {
           .meta = va_arg(args, LogMetadata), .err_ctx = ERRCTX_NONE, .err = 0};
@@ -489,8 +491,9 @@ void Log(const LogArgType* fmt, ...) {
     log_message.AddTag(tag);
   }
 
-  for (++fmt; *fmt != LogArgType::kEnd; ++fmt) {
-    switch (*fmt) {
+  for (base::PreIncrementSpan(fmt); fmt[0] != LogArgType::kEnd;
+       base::PreIncrementSpan(fmt)) {
+    switch (fmt[0]) {
       case LogArgType::kInt:
         log_message.stream() << va_arg(args, int);
         break;

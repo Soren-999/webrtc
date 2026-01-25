@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "api/transport/stun.h"
+#include "base/containers/span.h"
 #include "rtc_base/byte_order.h"
 
 namespace webrtc {
@@ -37,11 +38,11 @@ bool IsTurnSendIndicationPacket(const uint8_t* data, size_t length) {
 
 }  // namespace
 
-bool UnwrapTurnPacket(const uint8_t* packet,
+bool UnwrapTurnPacket(base::span<const uint8_t> packet,
                       size_t packet_size,
                       size_t* content_position,
                       size_t* content_size) {
-  if (IsTurnChannelData(packet, packet_size)) {
+  if (IsTurnChannelData(packet.data(), packet_size)) {
     // Turn Channel Message header format.
     //   0                   1                   2                   3
     //  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -62,7 +63,7 @@ bool UnwrapTurnPacket(const uint8_t* packet,
     return true;
   }
 
-  if (IsTurnSendIndicationPacket(packet, packet_size)) {
+  if (IsTurnSendIndicationPacket(packet.data(), packet_size)) {
     // Validate STUN message length.
     const size_t stun_message_length = GetBE16(&packet[2]);
     if (stun_message_length + kStunHeaderSize != packet_size) {

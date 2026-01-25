@@ -19,6 +19,8 @@
 #include "absl/numeric/bits.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace {
@@ -55,9 +57,9 @@ uint8_t WritePartialByte(uint8_t source,
 namespace webrtc {
 
 BitBufferWriter::BitBufferWriter(ArrayView<uint8_t> bytes)
-    : BitBufferWriter(bytes.data(), bytes.size()) {}
+    : BitBufferWriter(bytes, bytes.size()) {}
 
-BitBufferWriter::BitBufferWriter(uint8_t* bytes, size_t byte_count)
+BitBufferWriter::BitBufferWriter(base::span<uint8_t> bytes, size_t byte_count)
     : writable_bytes_(bytes),
       byte_count_(byte_count),
       byte_offset_(),
@@ -119,7 +121,7 @@ bool BitBufferWriter::ZeroBits(size_t bit_count) {
   if (new_end > old_end) {
     // Zero bytes considered newly written, including the last one that can be
     // considered partially written.
-    memset(writable_bytes_ + old_end, 0, new_end - old_end);
+    memset(writable_bytes_.subspan(old_end).data(), 0, new_end - old_end);
   }
   return true;
 }
@@ -133,7 +135,7 @@ bool BitBufferWriter::WriteBits(uint64_t val, size_t bit_count) {
   // For simplicity, push the bits we want to read from val to the highest bits.
   val <<= (sizeof(uint64_t) * 8 - bit_count);
 
-  uint8_t* bytes = writable_bytes_ + byte_offset_;
+  base::span<uint8_t> bytes = writable_bytes_.subspan(byte_offset_);
 
   if (bit_offset_ > 0) {
     // The first byte is relatively special; the bit offset to write to may put
@@ -142,18 +144,18 @@ bool BitBufferWriter::WriteBits(uint64_t val, size_t bit_count) {
     size_t remaining_bits_in_current_byte = 8 - bit_offset_;
     size_t bits_in_first_byte =
         std::min(bit_count, remaining_bits_in_current_byte);
-    *bytes = WritePartialByte(HighestByte(val), bits_in_first_byte, *bytes,
-                              bit_offset_);
+    bytes[0] = WritePartialByte(HighestByte(val), bits_in_first_byte, bytes[0],
+                                bit_offset_);
 
     // Subtract what we've written from the bit count, shift it off the value,
     // and write the remaining full bytes.
     val <<= bits_in_first_byte;
-    bytes++;
+    base::PostIncrementSpan(bytes);
     bit_count -= bits_in_first_byte;
   }
 
   while (bit_count >= 8) {
-    *bytes++ = HighestByte(val);
+    (base::PostIncrementSpan(bytes))[0] = HighestByte(val);
     val <<= 8;
     bit_count -= 8;
   }
@@ -161,7 +163,7 @@ bool BitBufferWriter::WriteBits(uint64_t val, size_t bit_count) {
   // Last byte may also be partial, so write the remaining bits from the top of
   // val.
   if (bit_count > 0) {
-    *bytes = HighestByte(val);
+    bytes[0] = HighestByte(val);
   }
 
   // All done! Consume the bits we've written.

@@ -62,7 +62,7 @@ class MockDcSctpSocketCallbacks : public DcSctpSocketCallbacks {
     ON_CALL(*this, SendPacketWithStatus)
         .WillByDefault([this](webrtc::ArrayView<const uint8_t> data) {
           sent_packets_.emplace_back(
-              std::vector<uint8_t>(data.begin(), data.end()));
+              std::vector<uint8_t>(data.begin().data(), data.end()));
           return SendPacketStatus::kSuccess;
         });
     ON_CALL(*this, OnMessageReceived)

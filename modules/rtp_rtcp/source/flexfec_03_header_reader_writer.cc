@@ -15,6 +15,7 @@
 
 #include "api/array_view.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/forward_error_correction.h"
 #include "modules/rtp_rtcp/source/forward_error_correction_internal.h"
@@ -93,7 +94,7 @@ bool Flexfec03HeaderReader::ReadFecHeader(
     RTC_LOG(LS_WARNING) << "Discarding truncated FlexFEC packet.";
     return false;
   }
-  uint8_t* const data = fec_packet->pkt->data.MutableData();
+  const base::span<uint8_t> data = fec_packet->pkt->data.MutableData();
   bool r_bit = (data[0] & 0x80) != 0;
   if (r_bit) {
     RTC_LOG(LS_INFO)
@@ -115,8 +116,10 @@ bool Flexfec03HeaderReader::ReadFecHeader(
            "support this, thus discarding packet.";
     return false;
   }
-  uint32_t protected_ssrc = ByteReader<uint32_t>::ReadBigEndian(&data[12]);
-  uint16_t seq_num_base = ByteReader<uint16_t>::ReadBigEndian(&data[16]);
+  uint32_t protected_ssrc =
+      ByteReader<uint32_t>::ReadBigEndian((&data).data()[12]);
+  uint16_t seq_num_base =
+      ByteReader<uint16_t>::ReadBigEndian((&data).data()[16]);
 
   // Parse the FlexFEC packet mask and remove the interleaved K-bits.
   // (See FEC header schematic in flexfec_header_reader_writer.h.)
@@ -132,12 +135,13 @@ bool Flexfec03HeaderReader::ReadFecHeader(
     RTC_LOG(LS_WARNING) << "Discarding truncated FlexFEC03 packet.";
     return false;
   }
-  uint8_t* const packet_mask = data + kPacketMaskOffset;
+  const base::span<uint8_t> packet_mask = data.subspan(kPacketMaskOffset);
   bool k_bit0 = (packet_mask[0] & 0x80) != 0;
-  uint16_t mask_part0 = ByteReader<uint16_t>::ReadBigEndian(&packet_mask[0]);
+  uint16_t mask_part0 =
+      ByteReader<uint16_t>::ReadBigEndian((&packet_mask).data()[0]);
   // Shift away K-bit 0, implicitly clearing the last bit.
   mask_part0 <<= 1;
-  ByteWriter<uint16_t>::WriteBigEndian(&packet_mask[0], mask_part0);
+  ByteWriter<uint16_t>::WriteBigEndian((&packet_mask).data()[0], mask_part0);
   size_t packet_mask_size;
   if (k_bit0) {
     // The first K-bit is set, and the packet mask is thus only 2 bytes long.
@@ -155,7 +159,8 @@ bool Flexfec03HeaderReader::ReadFecHeader(
     // K-bit 0, and one step for the to be removed K-bit 1).
     uint8_t bit15 = (packet_mask[2] >> 6) & 0x01;
     packet_mask[1] |= bit15;
-    uint32_t mask_part1 = ByteReader<uint32_t>::ReadBigEndian(&packet_mask[2]);
+    uint32_t mask_part1 =
+        ByteReader<uint32_t>::ReadBigEndian((&packet_mask).data()[2]);
     // Shift away K-bit 1 and bit 15, implicitly clearing the last two bits.
     mask_part1 <<= 2;
     ByteWriter<uint32_t>::WriteBigEndian(&packet_mask[2], mask_part1);
@@ -214,8 +219,9 @@ Flexfec03HeaderWriter::Flexfec03HeaderWriter()
 
 Flexfec03HeaderWriter::~Flexfec03HeaderWriter() = default;
 
-size_t Flexfec03HeaderWriter::MinPacketMaskSize(const uint8_t* packet_mask,
-                                                size_t packet_mask_size) const {
+size_t Flexfec03HeaderWriter::MinPacketMaskSize(
+    base::span<const uint8_t> packet_mask,
+    size_t packet_mask_size) const {
   if (packet_mask_size == kUlpfecPacketMaskSizeLBitClear &&
       (packet_mask[1] & 0x01) == 0) {
     // Packet mask is 16 bits long, with bit 15 clear.
@@ -254,30 +260,31 @@ void Flexfec03HeaderWriter::FinalizeFecHeader(
   RTC_CHECK_EQ(protected_streams.size(), 1);
   uint32_t media_ssrc = protected_streams[0].ssrc;
   uint16_t seq_num_base = protected_streams[0].seq_num_base;
-  const uint8_t* packet_mask = protected_streams[0].packet_mask.data();
+  base::span<const uint8_t> packet_mask = protected_streams[0].packet_mask;
   size_t packet_mask_size = protected_streams[0].packet_mask.size();
 
-  uint8_t* data = fec_packet.data.MutableData();
+  base::span<uint8_t> data = fec_packet.data.MutableData();
   data[0] &= 0x7f;  // Clear R bit.
   data[0] &= 0xbf;  // Clear F bit.
-  ByteWriter<uint8_t>::WriteBigEndian(&data[8], kSsrcCount);
+  ByteWriter<uint8_t>::WriteBigEndian((&data).data()[8], kSsrcCount);
   ByteWriter<uint32_t, 3>::WriteBigEndian(&data[9], kReservedBits);
   ByteWriter<uint32_t>::WriteBigEndian(&data[12], media_ssrc);
-  ByteWriter<uint16_t>::WriteBigEndian(&data[16], seq_num_base);
+  ByteWriter<uint16_t>::WriteBigEndian((&data).data()[16], seq_num_base);
   // Adapt ULPFEC packet mask to FlexFEC header.
   //
   // We treat the mask parts as unsigned integers with host order endianness
   // in order to simplify the bit shifting between bytes.
-  uint8_t* const written_packet_mask = data + kPacketMaskOffset;
+  const base::span<uint8_t> written_packet_mask =
+      data.subspan(kPacketMaskOffset);
   if (packet_mask_size == kUlpfecPacketMaskSizeLBitSet) {
     // The packet mask is 48 bits long.
     uint16_t tmp_mask_part0 =
-        ByteReader<uint16_t>::ReadBigEndian(&packet_mask[0]);
+        ByteReader<uint16_t>::ReadBigEndian((&packet_mask).data()[0]);
     uint32_t tmp_mask_part1 =
-        ByteReader<uint32_t>::ReadBigEndian(&packet_mask[2]);
+        ByteReader<uint32_t>::ReadBigEndian((&packet_mask).data()[2]);
 
     tmp_mask_part0 >>= 1;  // Shift, thus clearing K-bit 0.
-    ByteWriter<uint16_t>::WriteBigEndian(&written_packet_mask[0],
+    ByteWriter<uint16_t>::WriteBigEndian((&written_packet_mask).data()[0],
                                          tmp_mask_part0);
     tmp_mask_part1 >>= 2;  // Shift, thus clearing K-bit 1 and bit 15.
     ByteWriter<uint32_t>::WriteBigEndian(&written_packet_mask[2],
@@ -290,7 +297,8 @@ void Flexfec03HeaderWriter::FinalizeFecHeader(
     if (!bit46 && !bit47) {
       written_packet_mask[2] |= 0x80;  // Set K-bit 1.
     } else {
-      memset(&written_packet_mask[6], 0, 8);  // Clear all trailing bits.
+      memset(written_packet_mask.subspan(6u).data(), 0,
+             8);                              // Clear all trailing bits.
       written_packet_mask[6] |= 0x80;         // Set K-bit 2.
       if (bit46)
         written_packet_mask[6] |= 0x40;  // Set bit 46.
@@ -300,16 +308,17 @@ void Flexfec03HeaderWriter::FinalizeFecHeader(
   } else if (packet_mask_size == kUlpfecPacketMaskSizeLBitClear) {
     // The packet mask is 16 bits long.
     uint16_t tmp_mask_part0 =
-        ByteReader<uint16_t>::ReadBigEndian(&packet_mask[0]);
+        ByteReader<uint16_t>::ReadBigEndian((&packet_mask).data()[0]);
 
     tmp_mask_part0 >>= 1;  // Shift, thus clearing K-bit 0.
-    ByteWriter<uint16_t>::WriteBigEndian(&written_packet_mask[0],
+    ByteWriter<uint16_t>::WriteBigEndian((&written_packet_mask).data()[0],
                                          tmp_mask_part0);
     bool bit15 = (packet_mask[1] & 0x01) != 0;
     if (!bit15) {
       written_packet_mask[0] |= 0x80;  // Set K-bit 0.
     } else {
-      memset(&written_packet_mask[2], 0U, 4);  // Clear all trailing bits.
+      memset(written_packet_mask.subspan(2u).data(), 0U,
+             4);                               // Clear all trailing bits.
       written_packet_mask[2] |= 0x80;          // Set K-bit 1.
       written_packet_mask[2] |= 0x40;          // Set bit 15.
     }

@@ -42,7 +42,7 @@ scoped_refptr<I420Buffer> MakeSimpleI420FrameBuffer() {
       13, 14, 15, 16, 99
       // clang-format on
   };
-  memcpy(buffer->MutableDataY(), kYContent, sizeof(kYContent));
+  memcpy(buffer->MutableDataY().data(), kYContent, sizeof(kYContent));
 
   const uint8_t kUContent[] = {
       // clang-format off
@@ -50,7 +50,7 @@ scoped_refptr<I420Buffer> MakeSimpleI420FrameBuffer() {
       19, 20, 99
       // clang-format on
   };
-  memcpy(buffer->MutableDataU(), kUContent, sizeof(kUContent));
+  memcpy(buffer->MutableDataU().data(), kUContent, sizeof(kUContent));
 
   const uint8_t kVContent[] = {
       // clang-format off
@@ -58,7 +58,7 @@ scoped_refptr<I420Buffer> MakeSimpleI420FrameBuffer() {
       23, 24, 99
       // clang-format on
   };
-  memcpy(buffer->MutableDataV(), kVContent, sizeof(kVContent));
+  memcpy(buffer->MutableDataV().data(), kVContent, sizeof(kVContent));
 
   return buffer;
 }
@@ -79,7 +79,7 @@ scoped_refptr<I444Buffer> MakeSimpleI444FrameBuffer() {
       13, 14, 15, 16, 99
       // clang-format on
   };
-  memcpy(buffer->MutableDataY(), kYContent, sizeof(kYContent));
+  memcpy(buffer->MutableDataY().data(), kYContent, sizeof(kYContent));
 
   const uint8_t kUContent[] = {
       // clang-format off
@@ -89,7 +89,7 @@ scoped_refptr<I444Buffer> MakeSimpleI444FrameBuffer() {
       19, 19, 20, 20, 99
       // clang-format on
   };
-  memcpy(buffer->MutableDataU(), kUContent, sizeof(kUContent));
+  memcpy(buffer->MutableDataU().data(), kUContent, sizeof(kUContent));
 
   const uint8_t kVContent[] = {
       // clang-format off
@@ -99,7 +99,7 @@ scoped_refptr<I444Buffer> MakeSimpleI444FrameBuffer() {
       23, 23, 24, 24, 99
       // clang-format on
   };
-  memcpy(buffer->MutableDataV(), kVContent, sizeof(kVContent));
+  memcpy(buffer->MutableDataV().data(), kVContent, sizeof(kVContent));
 
   return buffer;
 }

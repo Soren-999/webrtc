@@ -260,7 +260,7 @@ class SSLIdentityTest : public ::testing::Test {
 
     // Repeat digest computation for the identity as a sanity check.
     Buffer digest1(0, MessageDigest::kMaxSize);
-    std::memset(digest1.data(), 0xff, expected_len);
+    std::memset(digest1.data().data(), 0xff, expected_len);
     EXPECT_TRUE(identity->certificate().ComputeDigest(algorithm, digest1));
     EXPECT_EQ(expected_len, digest1.size());
 
@@ -297,7 +297,7 @@ class SSLIdentityTest : public ::testing::Test {
 
     EXPECT_TRUE(test_cert_->ComputeDigest(algorithm, digest));
     EXPECT_EQ(expected_len, digest.size());
-    EXPECT_EQ(0, memcmp(digest.data(), expected_digest, expected_len));
+    EXPECT_EQ(0, memcmp(digest.data().data(), expected_digest, expected_len));
   }
 
   void TestCloningIdentity(const SSLIdentity& identity) {
@@ -573,12 +573,12 @@ class SSLIdentityExpirationTest : public ::testing::Test {
       // clang-format off
     };
 
-    unsigned char buf[EVP_MAX_MD_SIZE];
+    std::array<unsigned char, EVP_MAX_MD_SIZE> buf;
 
     // Run all examples and check for the expected result.
     for (const auto& entry : data) {
       size_t length = strlen(entry.string);
-      memcpy(buf, entry.string, length);    // Copy the ASN1 string...
+      memcpy(buf.data(), entry.string, length);    // Copy the ASN1 string...
       buf[length] = CreateRandomId();  // ...and terminate it with junk.
       int64_t res = ASN1TimeToSec(buf, length, entry.long_format);
       RTC_LOG(LS_VERBOSE) << entry.string;
@@ -587,7 +587,7 @@ class SSLIdentityExpirationTest : public ::testing::Test {
     // Run all examples again, but with an invalid length.
     for (const auto& entry : data) {
       size_t length = strlen(entry.string);
-      memcpy(buf, entry.string, length);    // Copy the ASN1 string...
+      memcpy(buf.data(), entry.string, length);    // Copy the ASN1 string...
       buf[length] = CreateRandomId();  // ...and terminate it with junk.
       int64_t res = ASN1TimeToSec(buf, length - 1, entry.long_format);
       RTC_LOG(LS_VERBOSE) << entry.string;

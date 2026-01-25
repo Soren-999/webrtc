@@ -100,15 +100,15 @@ TEST(I422BufferTest, ToI420) {
   constexpr int halfsize = (width + 1) / 2 * height;
   constexpr int quartersize = (width + 1) / 2 * (height + 1) / 2;
   scoped_refptr<I420Buffer> reference(I420Buffer::Create(width, height));
-  memset(reference->MutableDataY(), 8, size);
-  memset(reference->MutableDataU(), 4, quartersize);
-  memset(reference->MutableDataV(), 2, quartersize);
+  memset(reference->MutableDataY().data(), 8, size);
+  memset(reference->MutableDataU().data(), 4, quartersize);
+  memset(reference->MutableDataV().data(), 2, quartersize);
 
   scoped_refptr<I422Buffer> i422_buffer(I422Buffer::Create(width, height));
   // Convert the reference buffer to I422.
-  memset(i422_buffer->MutableDataY(), 8, size);
-  memset(i422_buffer->MutableDataU(), 4, halfsize);
-  memset(i422_buffer->MutableDataV(), 2, halfsize);
+  memset(i422_buffer->MutableDataY().data(), 8, size);
+  memset(i422_buffer->MutableDataU().data(), 4, halfsize);
+  memset(i422_buffer->MutableDataV().data(), 2, halfsize);
 
   // Confirm YUV values are as expected.
   for (int row = 0; row < height; row++) {

@@ -15,6 +15,7 @@
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/async_socket.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
@@ -43,12 +44,12 @@ class BufferedReadAdapter : public AsyncSocketAdapter {
   }
 
   void BufferInput(bool on = true);
-  virtual void ProcessInput(char* data, size_t* len) = 0;
+  virtual void ProcessInput(base::span<char> data, size_t* len) = 0;
 
   void OnReadEvent(Socket* socket) override;
 
  private:
-  char* buffer_;
+  base::span<char> buffer_;
   size_t buffer_size_, data_len_;
   bool buffering_;
 };
@@ -71,7 +72,7 @@ class AsyncSSLSocket : public BufferedReadAdapter {
 
  protected:
   void OnConnectEvent(Socket* socket) override;
-  void ProcessInput(char* data, size_t* len) override;
+  void ProcessInput(base::span<char> data, size_t* len) override;
 };
 
 }  //  namespace webrtc

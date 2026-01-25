@@ -20,6 +20,7 @@
 
 #include "api/audio/audio_processing.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
 #include "test/testsupport/rtc_expect_death.h"
@@ -53,7 +54,7 @@ void FillChannelWith100HzSine(int channel, float amplitude, AudioBuffer& ab) {
 void FillChannelWith100HzSine(int sample_rate_hz,
                               int channel,
                               float amplitude,
-                              float* const* stacked_data) {
+                              base::span<float* const> stacked_data) {
   constexpr float kPi = std::numbers::pi;
   int num_samples_per_channel;
   if (sample_rate_hz == 16000) {
@@ -75,7 +76,7 @@ void FillChannelWith100HzSine(int sample_rate_hz,
                               int num_channels,
                               int channel,
                               float amplitude,
-                              int16_t* const interleaved_data) {
+                              const base::span<int16_t> interleaved_data) {
   constexpr float kPi = std::numbers::pi;
   int num_samples_per_channel;
   if (sample_rate_hz == 16000) {
@@ -276,7 +277,7 @@ TEST_P(AudioBufferChannelCountAndOneRateTest, DeinterleavedView) {
   // Verify that the DeinterleavedView correctly maps to channels.
   DeinterleavedView<float> view = ab.view();
   ASSERT_EQ(view.num_channels(), ab.num_channels());
-  float* const* channels = ab.channels();
+  base::span<float* const> channels = ab.channels();
   for (size_t c = 0; c < view.num_channels(); ++c) {
     MonoView<float> channel = view[c];
     EXPECT_EQ(SamplesPerChannel(channel), ab.num_frames());
@@ -297,7 +298,7 @@ TEST_P(AudioBufferMonoInputDownmixingTest, MonoCaptureStacked) {
   float energy_ab = 0.0f;
   // Put a sine and compute energy of first buffer (compensating for the
   // internal S16 format in AudioBuffer..
-  FillChannelWith100HzSine(Rate1(), 0, 0.7f, audio.data());
+  FillChannelWith100HzSine(Rate1(), 0, 0.7f, audio);
   for (int i = 0; i < num_frames_per_channel; ++i) {
     energy_input += audio[0][i] * 32768.0f * audio[0][i] * 32768.0f;
     ;
@@ -305,7 +306,7 @@ TEST_P(AudioBufferMonoInputDownmixingTest, MonoCaptureStacked) {
 
   // Copy to audio buffer.
   StreamConfig stream_config(Rate1(), 1);
-  ab.CopyFrom(audio.data(), stream_config);
+  ab.CopyFrom(audio, stream_config);
 
   // Verify that the channel count is correct.
   EXPECT_EQ(ab.num_channels(), 1u);
@@ -328,14 +329,14 @@ TEST_P(AudioBufferMonoInputDownmixingTest, MonoCaptureInterleaved) {
   float energy_ab = 0.0f;
   // Put a sine and compute energy of first buffer (compensating for the
   // internal S16 format in AudioBuffer).
-  FillChannelWith100HzSine(Rate1(), 1, 0, 0.7f, audio.data());
+  FillChannelWith100HzSine(Rate1(), 1, 0, 0.7f, audio);
   for (int i = 0; i < num_frames_per_channel; ++i) {
     energy_input += audio[i] * 32768.0f * audio[i] * 32768.0f;
   }
 
   // Copy to audio buffer.
   StreamConfig stream_config(Rate1(), 1);
-  ab.CopyFrom(audio.data(), stream_config);
+  ab.CopyFrom(audio, stream_config);
 
   // Verify that the channel count is correct.
   EXPECT_EQ(ab.num_channels(), 1u);
@@ -390,8 +391,8 @@ TEST_P(AudioBufferStereoInputDownmixingTest, StereoCapture) {
 
     // Put a sine and compute energy of first buffer (compensating for the
     // internal S16 format in AudioBuffer).
-    FillChannelWith100HzSine(Rate1(), 0, amplitude0, audio.data());
-    FillChannelWith100HzSine(Rate1(), 1, amplitude1, audio.data());
+    FillChannelWith100HzSine(Rate1(), 0, amplitude0, audio);
+    FillChannelWith100HzSine(Rate1(), 1, amplitude1, audio);
     for (int i = 0; i < num_frames_per_channel; ++i) {
       energy_input_ch0 += (audio[0][i] * audio[0][i]) * 32768.0f * 32768.0f;
       energy_input_ch1 += (audio[1][i] * audio[1][i]) * 32768.0f * 32768.0f;
@@ -402,7 +403,7 @@ TEST_P(AudioBufferStereoInputDownmixingTest, StereoCapture) {
     // Copy to audio buffer.
     StreamConfig stream_config(Rate1(), 2);
     for (int k = 0; k < num_frames_to_process; ++k) {
-      ab.CopyFrom(audio.data(), stream_config);
+      ab.CopyFrom(audio, stream_config);
 
       // Verify that the channel count is correct.
       EXPECT_EQ(ab.num_channels(), NumChannels());
@@ -411,8 +412,8 @@ TEST_P(AudioBufferStereoInputDownmixingTest, StereoCapture) {
     std::vector<int16_t> audio(2 * num_frames_per_channel);
     // Put a sine and compute energy of first buffer (compensating for the
     // internal S16 format in AudioBuffer).
-    FillChannelWith100HzSine(Rate1(), 2, 0, amplitude0, audio.data());
-    FillChannelWith100HzSine(Rate1(), 2, 1, amplitude1, audio.data());
+    FillChannelWith100HzSine(Rate1(), 2, 0, amplitude0, audio);
+    FillChannelWith100HzSine(Rate1(), 2, 1, amplitude1, audio);
     for (int i = 0; i < num_frames_per_channel; ++i) {
       energy_input_ch0 += (audio[2 * i] * audio[2 * i]);
       energy_input_ch1 += (audio[2 * i + 1] * audio[2 * i + 1]);
@@ -423,7 +424,7 @@ TEST_P(AudioBufferStereoInputDownmixingTest, StereoCapture) {
     // Copy to audio buffer.
     StreamConfig stream_config(Rate1(), 2);
     for (int k = 0; k < num_frames_to_process; ++k) {
-      ab.CopyFrom(audio.data(), stream_config);
+      ab.CopyFrom(audio, stream_config);
 
       // Verify that the channel count is correct.
       EXPECT_EQ(ab.num_channels(), NumChannels());

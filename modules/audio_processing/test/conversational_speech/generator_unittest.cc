@@ -132,7 +132,7 @@ void CreateSineWavFile(absl::string_view filepath,
   }
 
   WavWriter wav_writer(filepath, params.sample_rate, params.num_channels);
-  wav_writer.WriteSamples(samples.data(), params.num_samples);
+  wav_writer.WriteSamples(samples, params.num_samples);
 }
 
 // Parameters to generate audio tracks with CreateSineWavFile.

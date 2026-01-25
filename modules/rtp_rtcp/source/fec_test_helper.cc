@@ -16,6 +16,7 @@
 #include <memory>
 #include <utility>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/forward_error_correction.h"
@@ -63,7 +64,7 @@ ForwardErrorCorrection::PacketList MediaPacketGenerator::ConstructMediaPackets(
     media_packet->data.SetSize(
         random_->Rand(min_packet_size_, max_packet_size_));
 
-    uint8_t* data = media_packet->data.MutableData();
+    base::span<uint8_t> data = media_packet->data.MutableData();
     // Generate random values for the first 2 bytes
     data[0] = random_->Rand<uint8_t>();
     data[1] = random_->Rand<uint8_t>();
@@ -81,7 +82,7 @@ ForwardErrorCorrection::PacketList MediaPacketGenerator::ConstructMediaPackets(
     // Only push one (fake) frame to the FEC.
     data[1] &= 0x7f;
 
-    ByteWriter<uint16_t>::WriteBigEndian(&data[2], seq_num);
+    ByteWriter<uint16_t>::WriteBigEndian((&data).data()[2], seq_num);
     ByteWriter<uint32_t>::WriteBigEndian(&data[4], time_stamp);
     ByteWriter<uint32_t>::WriteBigEndian(&data[8], ssrc_);
 
@@ -133,7 +134,7 @@ void AugmentedPacketGenerator::NextPacket(size_t offset,
   packet.SetSsrc(ssrc_);
 
   // Generate RTP payload.
-  uint8_t* data = packet.AllocatePayload(length);
+  base::span<uint8_t> data = packet.AllocatePayload(length);
   for (size_t i = 0; i < length; ++i)
     data[i] = offset + i;
 
@@ -172,10 +173,11 @@ RtpPacketReceived UlpfecPacketGenerator::BuildMediaRedPacket(
   // Append header.
   red_packet.CopyHeaderFrom(packet);
   // Find payload type and add it as RED header.
-  uint8_t* rtp_payload = red_packet.SetPayloadSize(1 + packet.payload_size());
+  base::span<uint8_t> rtp_payload =
+      red_packet.SetPayloadSize(1 + packet.payload_size());
   rtp_payload[0] = packet.PayloadType();
   // Append rest of payload/padding.
-  std::memcpy(rtp_payload + 1, packet.payload().data(),
+  std::memcpy(rtp_payload.subspan(1u).data(), packet.payload().data(),
               packet.payload().size());
   red_packet.SetPadding(packet.padding_size());
 
@@ -193,10 +195,12 @@ RtpPacketReceived UlpfecPacketGenerator::BuildUlpfecRedPacket(
       NextPacket<RtpPacketReceived>(0, packet.data.size() + 1);
 
   red_packet.SetMarker(false);
-  uint8_t* rtp_payload = red_packet.AllocatePayload(packet.data.size() + 1);
+  base::span<uint8_t> rtp_payload =
+      red_packet.AllocatePayload(packet.data.size() + 1);
   rtp_payload[0] = kFecPayloadType;
   red_packet.SetPayloadType(kRedPayloadType);
-  memcpy(rtp_payload + 1, packet.data.cdata(), packet.data.size());
+  memcpy(rtp_payload.subspan(1u).data(), packet.data.cdata().data(),
+         packet.data.size());
   red_packet.set_recovered(false);
 
   return red_packet;

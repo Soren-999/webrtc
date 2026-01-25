@@ -24,6 +24,7 @@
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/leb128.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/rtp_rtcp/source/video_rtp_depacketizer.h"
@@ -85,7 +86,7 @@ class ArrayOfArrayViews {
   const_iterator end() const;
   bool empty() const { return data_.empty(); }
   size_t size() const { return size_; }
-  void CopyTo(uint8_t* destination, const_iterator first) const;
+  void CopyTo(base::span<uint8_t> destination, const_iterator first) const;
 
   void Append(const uint8_t* data, size_t size) {
     data_.emplace_back(data, size);
@@ -135,18 +136,19 @@ ArrayOfArrayViews::const_iterator ArrayOfArrayViews::end() const {
   return const_iterator(data_.end(), 0);
 }
 
-void ArrayOfArrayViews::CopyTo(uint8_t* destination,
+void ArrayOfArrayViews::CopyTo(base::span<uint8_t> destination,
                                const_iterator first) const {
   if (first == end()) {
     // Empty OBU payload. E.g. Temporal Delimiters are always empty.
     return;
   }
   size_t first_chunk_size = first.outer_->size() - first.inner_;
-  memcpy(destination, first.outer_->data() + first.inner_, first_chunk_size);
-  destination += first_chunk_size;
+  memcpy(destination.data(), first.outer_->data() + first.inner_,
+         first_chunk_size);
+  destination = destination.subspan(first_chunk_size);
   for (auto it = std::next(first.outer_); it != data_.end(); ++it) {
-    memcpy(destination, it->data(), it->size());
-    destination += it->size();
+    memcpy(destination.data(), it->data(), it->size());
+    destination = destination.subspan(it->size());
   }
 }
 
@@ -353,14 +355,14 @@ scoped_refptr<EncodedImageBuffer> VideoRtpDepacketizerAv1::AssembleFrame(
 
   scoped_refptr<EncodedImageBuffer> bitstream =
       EncodedImageBuffer::Create(frame_size);
-  uint8_t* write_at = bitstream->data();
+  base::span<uint8_t> write_at = *bitstream;
   for (const ObuInfo& obu_info : obu_infos) {
     // Copy the obu_header and obu_size fields.
-    memcpy(write_at, obu_info.prefix.data(), obu_info.prefix_size);
-    write_at += obu_info.prefix_size;
+    memcpy(write_at.data(), obu_info.prefix.data(), obu_info.prefix_size);
+    write_at = write_at.subspan(prefix_size);
     // Copy the obu payload.
     obu_info.data.CopyTo(write_at, obu_info.payload_offset);
-    write_at += obu_info.payload_size;
+    write_at = write_at.subspan(payload_size);
   }
   RTC_CHECK_EQ(write_at - bitstream->data(), bitstream->size());
   return bitstream;

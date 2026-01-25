@@ -53,7 +53,7 @@ SharedDesktopFrame::SharedDesktopFrame(scoped_refptr<Core> core)
     : DesktopFrame((*core)->size(),
                    (*core)->stride(),
                    (*core)->pixel_format(),
-                   (*core)->data(),
+                   *(*core),
                    (*core)->shared_memory()),
       core_(core) {
   CopyFrameInfoFrom(*(core_->get()));

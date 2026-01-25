@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/tools/input_audio_file.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
@@ -91,10 +92,12 @@ void ReadFloatSamplesFromStereoFile(size_t samples_per_channel,
 
   std::vector<float> output_to_verify;
   for (size_t channel_no = 0; channel_no < num_channels; ++channel_no) {
-    output_to_verify.insert(output_to_verify.end(),
-                            output.begin() + channel_no * samples_per_channel,
-                            output.begin() + channel_no * samples_per_channel +
-                                reference_frame_length);
+    output_to_verify.insert(
+        output_to_verify.end(),
+        output.begin().subspan(channel_no * samples_per_channel).data(),
+        output.begin()
+            .subspan(channel_no * samples_per_channel + reference_frame_length)
+            .data());
   }
 
   return VerifyArray(reference, output_to_verify, element_error_bound);

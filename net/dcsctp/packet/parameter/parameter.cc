@@ -74,6 +74,6 @@ std::optional<Parameters> Parameters::Parse(
     }
     span = span.subview(length_with_padding);
   }
-  return Parameters(std::vector<uint8_t>(data.begin(), data.end()));
+  return Parameters(std::vector<uint8_t>(data.begin().data(), data.end()));
 }
 }  // namespace dcsctp

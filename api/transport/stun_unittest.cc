@@ -10,6 +10,7 @@
 
 #include "api/transport/stun.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <memory>
@@ -19,6 +20,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/byte_order.h"
 #include "rtc_base/ip_address.h"
@@ -567,8 +569,12 @@ TEST_F(StunTest, MessageTypes) {
   EXPECT_EQ(-1, GetStunErrorResponseType(STUN_BINDING_RESPONSE));
   EXPECT_EQ(-1, GetStunErrorResponseType(STUN_BINDING_ERROR_RESPONSE));
 
-  int types[] = {STUN_BINDING_REQUEST, STUN_BINDING_INDICATION,
-                 STUN_BINDING_RESPONSE, STUN_BINDING_ERROR_RESPONSE};
+  auto types = std::to_array<int>({
+      STUN_BINDING_REQUEST,
+      STUN_BINDING_INDICATION,
+      STUN_BINDING_RESPONSE,
+      STUN_BINDING_ERROR_RESPONSE,
+  });
   for (size_t i = 0; i < std::size(types); ++i) {
     EXPECT_EQ(i == 0U, IsStunRequestType(types[i]));
     EXPECT_EQ(i == 1U, IsStunIndicationType(types[i]));
@@ -793,8 +799,8 @@ TEST_F(StunTest, SetIPv6XorAddressAttributeOwner) {
   EXPECT_TRUE(addr->Write(&correct_buf));
   EXPECT_TRUE(addr2.Write(&wrong_buf));
   // But when written out, the buffers should look different.
-  ASSERT_NE(0,
-            memcmp(correct_buf.Data(), wrong_buf.Data(), wrong_buf.Length()));
+  ASSERT_NE(0, memcmp(correct_buf.Data().data(), wrong_buf.Data().data(),
+                      wrong_buf.Length()));
   // And when reading a known good value, the address should be wrong.
   ByteBufferReader read_buf(correct_buf);
   addr2.Read(&read_buf);
@@ -840,8 +846,8 @@ TEST_F(StunTest, SetIPv4XorAddressAttributeOwner) {
   EXPECT_TRUE(addr->Write(&correct_buf));
   EXPECT_TRUE(addr2.Write(&wrong_buf));
   // The same address data should be written.
-  ASSERT_EQ(0,
-            memcmp(correct_buf.Data(), wrong_buf.Data(), wrong_buf.Length()));
+  ASSERT_EQ(0, memcmp(correct_buf.Data().data(), wrong_buf.Data().data(),
+                      wrong_buf.Length()));
   // And an attribute should be able to un-XOR an address belonging to a message
   // with a different transaction ID.
   ByteBufferReader read_buf(correct_buf);
@@ -1100,7 +1106,7 @@ TEST_F(StunTest, WriteMessageWithAnErrorCodeAttribute) {
   EXPECT_TRUE(msg.Write(&out));
   ASSERT_EQ(size, out.Length());
   // No padding.
-  ASSERT_EQ(0, memcmp(out.Data(), kStunMessageWithErrorAttribute, size));
+  ASSERT_EQ(0, memcmp(out.Data().data(), kStunMessageWithErrorAttribute, size));
 }
 
 TEST_F(StunTest, WriteMessageWithAUInt16ListAttribute) {
@@ -1122,8 +1128,8 @@ TEST_F(StunTest, WriteMessageWithAUInt16ListAttribute) {
   EXPECT_TRUE(msg.Write(&out));
   ASSERT_EQ(size, out.Length());
   // Check everything up to the padding.
-  ASSERT_EQ(0,
-            memcmp(out.Data(), kStunMessageWithUInt16ListAttribute, size - 2));
+  ASSERT_EQ(0, memcmp(out.Data().data(), kStunMessageWithUInt16ListAttribute,
+                      size - 2));
 }
 
 // Test that we fail to read messages with invalid lengths.
@@ -1215,15 +1221,16 @@ TEST_F(StunTest, ValidateMessageIntegrity) {
 
   // Test that munging a single bit anywhere in the message causes the
   // message-integrity check to fail, unless it is after the M-I attribute.
-  char buf[sizeof(kRfc5769SampleRequest)];
-  memcpy(buf, kRfc5769SampleRequest, sizeof(kRfc5769SampleRequest));
-  for (size_t i = 0; i < sizeof(buf); ++i) {
+  std::array<char, sizeof(kRfc5769SampleRequest)> buf;
+  memcpy(buf.data(), kRfc5769SampleRequest, sizeof(kRfc5769SampleRequest));
+  for (size_t i = 0; i < base::SpanificationSizeofForStdArray(buf); ++i) {
     buf[i] ^= 0x01;
     if (i > 0)
       buf[i - 1] ^= 0x01;
-    EXPECT_EQ(i >= sizeof(buf) - 8,
+    EXPECT_EQ(i >= base::SpanificationSizeofForStdArray(buf) - 8,
               StunMessage::ValidateMessageIntegrityForTesting(
-                  buf, sizeof(buf), kRfc5769SampleMsgPassword));
+                  buf, base::SpanificationSizeofForStdArray(buf),
+                  kRfc5769SampleMsgPassword));
   }
 }
 
@@ -1306,15 +1313,16 @@ TEST_F(StunTest, ValidateMessageIntegrity32) {
 
   // Test that munging a single bit anywhere in the message causes the
   // message-integrity check to fail, unless it is after the M-I attribute.
-  char buf[sizeof(kSampleRequestMI32)];
-  memcpy(buf, kSampleRequestMI32, sizeof(kSampleRequestMI32));
-  for (size_t i = 0; i < sizeof(buf); ++i) {
+  std::array<char, sizeof(kSampleRequestMI32)> buf;
+  memcpy(buf.data(), kSampleRequestMI32, sizeof(kSampleRequestMI32));
+  for (size_t i = 0; i < base::SpanificationSizeofForStdArray(buf); ++i) {
     buf[i] ^= 0x01;
     if (i > 0)
       buf[i - 1] ^= 0x01;
-    EXPECT_EQ(i >= sizeof(buf) - 8,
+    EXPECT_EQ(i >= base::SpanificationSizeofForStdArray(buf) - 8,
               StunMessage::ValidateMessageIntegrity32ForTesting(
-                  buf, sizeof(buf), kRfc5769SampleMsgPassword));
+                  buf, base::SpanificationSizeofForStdArray(buf),
+                  kRfc5769SampleMsgPassword));
   }
 }
 
@@ -1401,17 +1409,19 @@ TEST_F(StunTest, ValidateFingerprint) {
 
   // Test that munging a single bit anywhere in the message causes the
   // fingerprint check to fail.
-  char buf[sizeof(kRfc5769SampleRequest)];
-  memcpy(buf, kRfc5769SampleRequest, sizeof(kRfc5769SampleRequest));
-  for (size_t i = 0; i < sizeof(buf); ++i) {
+  std::array<char, sizeof(kRfc5769SampleRequest)> buf;
+  memcpy(buf.data(), kRfc5769SampleRequest, sizeof(kRfc5769SampleRequest));
+  for (size_t i = 0; i < base::SpanificationSizeofForStdArray(buf); ++i) {
     buf[i] ^= 0x01;
     if (i > 0)
       buf[i - 1] ^= 0x01;
-    EXPECT_FALSE(StunMessage::ValidateFingerprint(buf, sizeof(buf)));
+    EXPECT_FALSE(StunMessage::ValidateFingerprint(
+        buf, base::SpanificationSizeofForStdArray(buf)));
   }
   // Put them all back to normal and the check should pass again.
-  buf[sizeof(buf) - 1] ^= 0x01;
-  EXPECT_TRUE(StunMessage::ValidateFingerprint(buf, sizeof(buf)));
+  buf[base::SpanificationSizeofForStdArray(buf) - 1] ^= 0x01;
+  EXPECT_TRUE(StunMessage::ValidateFingerprint(
+      buf, base::SpanificationSizeofForStdArray(buf)));
 }
 
 TEST_F(StunTest, AddFingerprint) {
@@ -1582,7 +1592,7 @@ TEST_F(StunTest, Clone) {
   EXPECT_TRUE(copy->Write(&out2));
 
   ASSERT_EQ(out1.Length(), out2.Length());
-  EXPECT_EQ(0, memcmp(out1.Data(), out2.Data(), out1.Length()));
+  EXPECT_EQ(0, memcmp(out1.Data().data(), out2.Data().data(), out1.Length()));
 }
 
 // Test EqualAttributes
@@ -1678,7 +1688,7 @@ TEST_F(StunTest, GoogMiscInfo) {
   ASSERT_EQ(size, out.Length());
 
   size_t read_size = ReadStunMessageTestCase(
-      &msg, reinterpret_cast<const uint8_t*>(out.Data()), out.Length());
+      &msg, base::as_byte_span(out.Data().data()), out.Length());
   ASSERT_EQ(read_size + 20, size);
   CheckStunHeader(msg, STUN_BINDING_REQUEST, read_size);
   const StunUInt16ListAttribute* types =

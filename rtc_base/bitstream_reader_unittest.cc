@@ -19,6 +19,7 @@
 
 #include "absl/numeric/bits.h"
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
 
@@ -307,11 +308,16 @@ TEST(BitstreamReaderTest, GolombUint32Values) {
 }
 
 TEST(BitstreamReaderTest, SignedGolombValues) {
-  uint8_t golomb_bits[][1] = {
-      {0b1'0000000}, {0b010'00000}, {0b011'00000}, {0b00100'000}, {0b00111'000},
-  };
-  int expected[] = {0, 1, -1, 2, -3};
-  for (size_t i = 0; i < sizeof(golomb_bits); ++i) {
+  auto golomb_bits = std::to_array<std::array<uint8_t, 1>>({
+      {0b1'0000000},
+      {0b010'00000},
+      {0b011'00000},
+      {0b00100'000},
+      {0b00111'000},
+  });
+  auto expected = std::to_array<int>({0, 1, -1, 2, -3});
+  for (size_t i = 0; i < base::SpanificationSizeofForStdArray(golomb_bits);
+       ++i) {
     BitstreamReader reader(golomb_bits[i]);
     EXPECT_EQ(reader.ReadSignedExponentialGolomb(), expected[i])
         << "Mismatch in expected/decoded value for golomb_bits[" << i

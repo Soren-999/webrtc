@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright (c) 2022 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -15,6 +17,8 @@
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/random.h"
 #include "test/gtest.h"
 
@@ -29,13 +33,19 @@ uint8_t RandByte(Random& random) {
 VideoFrame CreateRandom2x2VideoFrame(uint16_t id, Random& random) {
   scoped_refptr<I420Buffer> buffer = I420Buffer::Create(2, 2);
 
-  uint8_t data[6] = {RandByte(random), RandByte(random), RandByte(random),
-                     RandByte(random), RandByte(random), RandByte(random)};
+  std::array<uint8_t, 6> data = {RandByte(random), RandByte(random),
+                                 RandByte(random), RandByte(random),
+                                 RandByte(random), RandByte(random)};
 
-  memcpy(buffer->MutableDataY(), data, 2);
-  memcpy(buffer->MutableDataY() + buffer->StrideY(), data + 2, 2);
-  memcpy(buffer->MutableDataU(), data + 4, 1);
-  memcpy(buffer->MutableDataV(), data + 5, 1);
+  memcpy(buffer->MutableDataY().data(), data.data(), 2);
+  memcpy(buffer->MutableDataY()
+             .subspan(base::checked_cast<size_t>(buffer->StrideY()))
+             .data(),
+         base::span<uint8_t>(data).subspan(2u).data(), 2);
+  memcpy(buffer->MutableDataU().data(),
+         base::span<uint8_t>(data).subspan(4u).data(), 1);
+  memcpy(buffer->MutableDataV().data(),
+         base::span<uint8_t>(data).subspan(5u).data(), 1);
 
   return VideoFrame::Builder()
       .set_id(id)

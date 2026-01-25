@@ -10,6 +10,7 @@
 
 #include "modules/audio_coding/neteq/audio_multi_vector.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
@@ -17,6 +18,8 @@
 #include <vector>
 
 #include "api/audio/audio_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/audio_vector.h"
 #include "rtc_base/numerics/safe_conversions.h"
 #include "test/gtest.h"
@@ -44,22 +47,24 @@ class AudioMultiVectorTest : public ::testing::TestWithParam<size_t> {
     for (size_t i = 0; i < array_length(); ++i) {
       array_[i] = static_cast<int16_t>(i);
     }
-    int16_t* ptr = array_interleaved_.data();
+    base::span<int16_t> ptr = array_interleaved_;
     // Write 100, 101, 102, ... for first channel.
     // Write 200, 201, 202, ... for second channel.
     // And so on.
     for (size_t i = 0; i < array_length(); ++i) {
       for (size_t j = 1; j <= num_channels_; ++j) {
-        *ptr = checked_cast<int16_t>(j * 100 + i);
-        ++ptr;
+        ptr[0] = checked_cast<int16_t>(j * 100 + i);
+        base::PreIncrementSpan(ptr);
       }
     }
   }
 
-  size_t array_length() const { return sizeof(array_) / sizeof(array_[0]); }
+  size_t array_length() const {
+    return base::SpanificationSizeofForStdArray(array_) / sizeof(array_[0]);
+  }
 
   const size_t num_channels_;
-  int16_t array_[10];
+  std::array<int16_t, 10> array_;
   std::vector<int16_t> array_interleaved_;
 };
 
@@ -248,11 +253,11 @@ TEST_P(AudioMultiVectorTest, PopBack) {
   ASSERT_EQ(array_length() - 1u, vec.Size());
   // Let `ptr` point to the first element of the first channel in the
   // interleaved array.
-  int16_t* ptr = array_interleaved_.data();
+  base::span<int16_t> ptr = array_interleaved_;
   for (size_t i = 0; i < array_length() - 1; ++i) {
     for (size_t channel = 0; channel < num_channels_; ++channel) {
-      EXPECT_EQ(*ptr, vec[channel][i]);
-      ++ptr;
+      EXPECT_EQ(ptr[0], vec[channel][i]);
+      base::PreIncrementSpan(ptr);
     }
   }
   vec.PopBack(array_length());  // Remove more elements than vector size.
@@ -289,16 +294,16 @@ TEST_P(AudioMultiVectorTest, OverwriteAt) {
   // Verify result.
   // Length remains the same.
   ASSERT_EQ(array_length(), vec1.Size());
-  int16_t* ptr = array_interleaved_.data();
+  base::span<int16_t> ptr = array_interleaved_;
   for (size_t i = 0; i < array_length() - 1; ++i) {
     for (size_t channel = 0; channel < num_channels_; ++channel) {
       if (i >= 5 && i <= 7) {
         // Elements 5, 6, 7 should have been replaced with zeros.
         EXPECT_EQ(0, vec1[channel][i]);
       } else {
-        EXPECT_EQ(*ptr, vec1[channel][i]);
+        EXPECT_EQ(ptr[0], vec1[channel][i]);
       }
-      ++ptr;
+      base::PreIncrementSpan(ptr);
     }
   }
 }

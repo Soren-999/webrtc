@@ -99,7 +99,8 @@ TEST(RandomTest, TestCreateRandomForTest) {
       "\xa3\x8d\xaf\x13\x3b\xbc\x83\xbb"
       "\x16\xf1\xcf\x56\x0c\xf5\x4a\x8b",
       kRandomDataLength);
-  EXPECT_EQ(0, memcmp(expected.data(), random.data(), kRandomDataLength));
+  EXPECT_EQ(0,
+            memcmp(expected.data().data(), random.data(), kRandomDataLength));
 
   // Reset and make sure we get the same output.
   SetRandomTestMode(true);
@@ -108,7 +109,8 @@ TEST(RandomTest, TestCreateRandomForTest) {
   EXPECT_EQ("41706e92-cdd3-46d9-a22d-8ff1737ffb11", CreateRandomUuid());
   EXPECT_TRUE(CreateRandomData(kRandomDataLength, &random));
   EXPECT_EQ(kRandomDataLength, random.size());
-  EXPECT_EQ(0, memcmp(expected.data(), random.data(), kRandomDataLength));
+  EXPECT_EQ(0,
+            memcmp(expected.data().data(), random.data(), kRandomDataLength));
 
   // Test different character sets.
   SetRandomTestMode(true);

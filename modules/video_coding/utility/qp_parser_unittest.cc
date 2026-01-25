@@ -16,6 +16,8 @@
 
 #include "api/video/video_codec_constants.h"
 #include "api/video/video_codec_type.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -59,15 +61,17 @@ constexpr uint8_t kCodedFrameH264InterSliceQpDelta0[] = {
 
 TEST(QpParserTest, ParseQpVp8) {
   QpParser parser;
-  std::optional<uint32_t> qp = parser.Parse(
-      kVideoCodecVP8, 0, kCodedFrameVp8Qp25, sizeof(kCodedFrameVp8Qp25));
+  std::optional<uint32_t> qp =
+      parser.Parse(kVideoCodecVP8, 0, kCodedFrameVp8Qp25,
+                   base::SpanificationSizeofForStdArray(kCodedFrameVp8Qp25));
   EXPECT_EQ(qp, 25u);
 }
 
 TEST(QpParserTest, ParseQpVp9) {
   QpParser parser;
-  std::optional<uint32_t> qp = parser.Parse(
-      kVideoCodecVP9, 0, kCodedFrameVp9Qp96, sizeof(kCodedFrameVp9Qp96));
+  std::optional<uint32_t> qp =
+      parser.Parse(kVideoCodecVP9, 0, kCodedFrameVp9Qp96,
+                   base::SpanificationSizeofForStdArray(kCodedFrameVp9Qp96));
   EXPECT_EQ(qp, 96u);
 }
 
@@ -75,32 +79,36 @@ TEST(QpParserTest, ParseQpH264) {
   QpParser parser;
   std::optional<uint32_t> qp = parser.Parse(
       VideoCodecType::kVideoCodecH264, 0, kCodedFrameH264SpsPpsIdrQp38,
-      sizeof(kCodedFrameH264SpsPpsIdrQp38));
+      base::SpanificationSizeofForStdArray(kCodedFrameH264SpsPpsIdrQp38));
   EXPECT_EQ(qp, 38u);
 
-  qp = parser.Parse(kVideoCodecH264, 1, kCodedFrameH264SpsPpsIdrQp49,
-                    sizeof(kCodedFrameH264SpsPpsIdrQp49));
+  qp = parser.Parse(
+      kVideoCodecH264, 1, kCodedFrameH264SpsPpsIdrQp49,
+      base::SpanificationSizeofForStdArray(kCodedFrameH264SpsPpsIdrQp49));
   EXPECT_EQ(qp, 49u);
 
-  qp = parser.Parse(kVideoCodecH264, 0, kCodedFrameH264InterSliceQpDelta0,
-                    sizeof(kCodedFrameH264InterSliceQpDelta0));
+  qp = parser.Parse(
+      kVideoCodecH264, 0, kCodedFrameH264InterSliceQpDelta0,
+      base::SpanificationSizeofForStdArray(kCodedFrameH264InterSliceQpDelta0));
   EXPECT_EQ(qp, 38u);
 
-  qp = parser.Parse(kVideoCodecH264, 1, kCodedFrameH264InterSliceQpDelta0,
-                    sizeof(kCodedFrameH264InterSliceQpDelta0));
+  qp = parser.Parse(
+      kVideoCodecH264, 1, kCodedFrameH264InterSliceQpDelta0,
+      base::SpanificationSizeofForStdArray(kCodedFrameH264InterSliceQpDelta0));
   EXPECT_EQ(qp, 49u);
 }
 
 TEST(QpParserTest, ParseQpUnsupportedCodecType) {
   QpParser parser;
-  std::optional<uint32_t> qp = parser.Parse(
-      kVideoCodecGeneric, 0, kCodedFrameVp8Qp25, sizeof(kCodedFrameVp8Qp25));
+  std::optional<uint32_t> qp =
+      parser.Parse(kVideoCodecGeneric, 0, kCodedFrameVp8Qp25,
+                   base::SpanificationSizeofForStdArray(kCodedFrameVp8Qp25));
   EXPECT_FALSE(qp.has_value());
 }
 
 TEST(QpParserTest, ParseQpNullData) {
   QpParser parser;
-  std::optional<uint32_t> qp = parser.Parse(kVideoCodecVP8, 0, nullptr, 100);
+  std::optional<uint32_t> qp = parser.Parse(kVideoCodecVP8, 0, {}, 100);
   EXPECT_FALSE(qp.has_value());
 }
 
@@ -115,7 +123,7 @@ TEST(QpParserTest, ParseQpSpatialIdxExceedsMax) {
   QpParser parser;
   std::optional<uint32_t> qp =
       parser.Parse(kVideoCodecVP8, kMaxSimulcastStreams, kCodedFrameVp8Qp25,
-                   sizeof(kCodedFrameVp8Qp25));
+                   base::SpanificationSizeofForStdArray(kCodedFrameVp8Qp25));
   EXPECT_FALSE(qp.has_value());
 }
 

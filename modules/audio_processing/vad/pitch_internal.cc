@@ -12,6 +12,8 @@
 
 #include <cmath>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // A 4-to-3 linear interpolation.
@@ -21,21 +23,23 @@ namespace webrtc {
 // like interpolating 4-to-6 and keep the odd samples.
 // The reason behind this is that LPC coefficients are computed for the first
 // half of each 10ms interval.
-static void PitchInterpolation(double old_val, const double* in, double* out) {
+static void PitchInterpolation(double old_val,
+                               base::span<const double> in,
+                               base::span<double> out) {
   out[0] = 1. / 6. * old_val + 5. / 6. * in[0];
   out[1] = 5. / 6. * in[1] + 1. / 6. * in[2];
   out[2] = 0.5 * in[2] + 0.5 * in[3];
 }
 
 void GetSubframesPitchParameters(int sampling_rate_hz,
-                                 double* gains,
-                                 double* lags,
+                                 base::span<double> gains,
+                                 base::span<double> lags,
                                  int num_in_frames,
                                  int num_out_frames,
                                  double* log_old_gain,
                                  double* old_lag,
-                                 double* log_pitch_gain,
-                                 double* pitch_lag_hz) {
+                                 base::span<double> log_pitch_gain,
+                                 base::span<double> pitch_lag_hz) {
   // Gain interpolation is in log-domain, also returned in log-domain.
   for (int n = 0; n < num_in_frames; n++)
     gains[n] = log(gains[n] + 1e-12);

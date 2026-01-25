@@ -25,7 +25,7 @@ TEST(DemuxerTest, Demuxing) {
                    {kAudioPayloadType, MediaType::AUDIO}});
 
   uint8_t data[kPacketSize];
-  memset(data, 0, kPacketSize);
+  memset(data.data(), 0, kPacketSize);
   data[0] = 0x80;
   data[1] = kVideoPayloadType;
   EXPECT_EQ(demuxer.GetMediaType(data, kPacketSize), MediaType::VIDEO);

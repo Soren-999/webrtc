@@ -13,6 +13,7 @@
 #include <cstdio>
 
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "rtc_base/trace_event.h"
 
 #if defined(RTC_USE_PERFETTO)
@@ -122,9 +123,9 @@ class EventLogger final {
                      const unsigned char* category_enabled,
                      char phase,
                      int num_args,
-                     const char** arg_names,
-                     const unsigned char* arg_types,
-                     const unsigned long long* arg_values,
+                     base::span<const char*> arg_names,
+                     base::span<const unsigned char> arg_types,
+                     base::span<const unsigned long long> arg_values,
                      uint64_t timestamp,
                      int /* pid */,
                      PlatformThreadId thread_id) {
@@ -382,9 +383,9 @@ void InternalAddTraceEvent(char phase,
                            const char* name,
                            unsigned long long /* id */,
                            int num_args,
-                           const char** arg_names,
-                           const unsigned char* arg_types,
-                           const unsigned long long* arg_values,
+                           base::span<const char*> arg_names,
+                           base::span<const unsigned char> arg_types,
+                           base::span<const unsigned long long> arg_values,
                            unsigned char /* flags */) {
   // Fast path for when event tracing is inactive.
   if (g_event_logging_active.load() == 0)

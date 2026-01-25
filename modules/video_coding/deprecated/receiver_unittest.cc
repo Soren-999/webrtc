@@ -9,6 +9,7 @@
 
 #include "modules/video_coding/deprecated/receiver.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <memory>
@@ -18,6 +19,7 @@
 #include "api/field_trials.h"
 #include "api/units/time_delta.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/span.h"
 #include "modules/video_coding/deprecated/event_wrapper.h"
 #include "modules/video_coding/deprecated/jitter_buffer_common.h"
 #include "modules/video_coding/deprecated/packet.h"
@@ -292,8 +294,8 @@ class SimulatedClockWithFrames : public SimulatedClock {
   // `arrive_timestamps` determine when we are going to insert frames into the
   // jitter buffer.
   // `render_timestamps` are the timestamps on the frame.
-  void SetFrames(const int64_t* arrive_timestamps,
-                 const int64_t* render_timestamps,
+  void SetFrames(base::span<const int64_t> arrive_timestamps,
+                 base::span<const int64_t> render_timestamps,
                  size_t size) {
     int64_t previous_arrive_timestamp = 0;
     for (size_t i = 0; i < size; i++) {
@@ -397,8 +399,8 @@ class VCMReceiverTimingTest : public ::testing::Test {
 TEST_F(VCMReceiverTimingTest, FrameForDecoding) {
   const size_t kNumFrames = 100;
   const int kFramePeriod = 40;
-  int64_t arrive_timestamps[kNumFrames];
-  int64_t render_timestamps[kNumFrames];
+  std::array<int64_t, kNumFrames> arrive_timestamps;
+  std::array<int64_t, kNumFrames> render_timestamps;
 
   // Construct test samples.
   // render_timestamps are the timestamps stored in the Frame;
@@ -453,8 +455,8 @@ TEST_F(VCMReceiverTimingTest, FrameForDecodingPreferLateDecoding) {
   const size_t kNumFrames = 100;
   const int kFramePeriod = 40;
 
-  int64_t arrive_timestamps[kNumFrames];
-  int64_t render_timestamps[kNumFrames];
+  std::array<int64_t, kNumFrames> arrive_timestamps;
+  std::array<int64_t, kNumFrames> render_timestamps;
 
   auto timings = timing_.GetTimings();
   TimeDelta render_delay = timings.render_delay;

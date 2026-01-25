@@ -10,12 +10,14 @@
 
 #include "rtc_base/string_encode.h"
 
+#include <array>
 #include <cstring>
 #include <string>
 #include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -23,14 +25,15 @@ namespace webrtc {
 class HexEncodeTest : public ::testing::Test {
  public:
   HexEncodeTest() : dec_res_(0) {
-    for (size_t i = 0; i < sizeof(data_); ++i) {
+    for (size_t i = 0; i < base::SpanificationSizeofForStdArray(data_); ++i) {
       data_[i] = (i + 128) & 0xff;
     }
     memset(decoded_, 0x7f, sizeof(decoded_));
   }
 
-  char data_[10];
-  absl::string_view data_view_{data_, sizeof(data_)};
+  std::array<char, 10> data_;
+  absl::string_view data_view_{data_.data(),
+                               base::SpanificationSizeofForStdArray(data_)};
   char decoded_[11];
   size_t dec_res_;
 };
@@ -40,8 +43,8 @@ TEST_F(HexEncodeTest, TestWithNoDelimiter) {
   std::string encoded = hex_encode(data_view_);
   EXPECT_EQ("80818283848586878889", encoded);
   dec_res_ = hex_decode(ArrayView<char>(decoded_), encoded);
-  ASSERT_EQ(sizeof(data_), dec_res_);
-  ASSERT_EQ(0, memcmp(data_, decoded_, dec_res_));
+  ASSERT_EQ(base::SpanificationSizeofForStdArray(data_), dec_res_);
+  ASSERT_EQ(0, memcmp(data_.data(), decoded_, dec_res_));
 }
 
 // Test that we can convert to/from hex with a colon delimiter.
@@ -49,8 +52,8 @@ TEST_F(HexEncodeTest, TestWithDelimiter) {
   std::string encoded = hex_encode_with_delimiter(data_view_, ':');
   EXPECT_EQ("80:81:82:83:84:85:86:87:88:89", encoded);
   dec_res_ = hex_decode_with_delimiter(ArrayView<char>(decoded_), encoded, ':');
-  ASSERT_EQ(sizeof(data_), dec_res_);
-  ASSERT_EQ(0, memcmp(data_, decoded_, dec_res_));
+  ASSERT_EQ(base::SpanificationSizeofForStdArray(data_), dec_res_);
+  ASSERT_EQ(0, memcmp(data_.data(), decoded_, dec_res_));
 }
 
 // Test that encoding with one delimiter and decoding with another fails.
@@ -63,7 +66,7 @@ TEST_F(HexEncodeTest, TestWithWrongDelimiter) {
 // Test that encoding without a delimiter and decoding with one fails.
 TEST_F(HexEncodeTest, TestExpectedDelimiter) {
   std::string encoded = hex_encode(data_view_);
-  EXPECT_EQ(sizeof(data_) * 2, encoded.size());
+  EXPECT_EQ(base::SpanificationSizeofForStdArray(data_) * 2, encoded.size());
   dec_res_ = hex_decode_with_delimiter(ArrayView<char>(decoded_), encoded, ':');
   ASSERT_EQ(0U, dec_res_);
 }
@@ -71,7 +74,8 @@ TEST_F(HexEncodeTest, TestExpectedDelimiter) {
 // Test that encoding with a delimiter and decoding without one fails.
 TEST_F(HexEncodeTest, TestExpectedNoDelimiter) {
   std::string encoded = hex_encode_with_delimiter(data_view_, ':');
-  EXPECT_EQ(sizeof(data_) * 3 - 1, encoded.size());
+  EXPECT_EQ(base::SpanificationSizeofForStdArray(data_) * 3 - 1,
+            encoded.size());
   dec_res_ = hex_decode(ArrayView<char>(decoded_), encoded);
   ASSERT_EQ(0U, dec_res_);
 }

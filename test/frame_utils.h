@@ -15,6 +15,7 @@
 
 #include "api/scoped_refptr.h"
 #include "api/video/nv12_buffer.h"
+#include "base/containers/span.h"
 
 namespace webrtc {
 class I420Buffer;
@@ -22,15 +23,15 @@ class VideoFrame;
 class VideoFrameBuffer;
 namespace test {
 
-bool EqualPlane(const uint8_t* data1,
-                const uint8_t* data2,
+bool EqualPlane(base::span<const uint8_t> data1,
+                base::span<const uint8_t> data2,
                 int stride1,
                 int stride2,
                 int width,
                 int height);
 
-static inline bool EqualPlane(const uint8_t* data1,
-                              const uint8_t* data2,
+static inline bool EqualPlane(base::span<const uint8_t> data1,
+                              base::span<const uint8_t> data2,
                               int stride,
                               int width,
                               int height) {

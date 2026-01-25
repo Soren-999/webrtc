@@ -74,7 +74,8 @@ AudioEncoder::EncodedInfo AudioEncoderPcm::EncodeImpl(
   if (speech_buffer_.empty()) {
     first_timestamp_in_buffer_ = rtp_timestamp;
   }
-  speech_buffer_.insert(speech_buffer_.end(), audio.begin(), audio.end());
+  speech_buffer_.insert(speech_buffer_.end(), audio.begin().data(),
+                        audio.end());
   if (speech_buffer_.size() < full_frame_samples_) {
     return EncodedInfo();
   }

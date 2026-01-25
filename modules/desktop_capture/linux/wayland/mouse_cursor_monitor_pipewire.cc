@@ -55,7 +55,7 @@ void MouseCursorMonitorPipeWire::Capture() {
   std::unique_ptr<MouseCursor> mouse_cursor =
       options_.screencast_stream()->CaptureCursor();
 
-  if (mouse_cursor && mouse_cursor->image()->data()) {
+  if (mouse_cursor && !mouse_cursor->image()->data().empty()) {
     callback_->OnMouseCursor(mouse_cursor.release());
   }
 

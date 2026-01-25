@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/dot_product_with_scale.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/signal_processing/include/spl_inl.h"
@@ -26,7 +27,7 @@
 
 namespace webrtc {
 
-TimeStretch::ReturnCodes TimeStretch::Process(const int16_t* input,
+TimeStretch::ReturnCodes TimeStretch::Process(base::span<const int16_t> input,
                                               size_t input_len,
                                               bool fast_mode,
                                               AudioMultiVector* output,
@@ -35,7 +36,7 @@ TimeStretch::ReturnCodes TimeStretch::Process(const int16_t* input,
   size_t fs_mult_120 =
       static_cast<size_t>(fs_mult_ * 120);  // Corresponds to 15 ms.
 
-  const int16_t* signal;
+  base::span<const int16_t> signal;
   std::unique_ptr<int16_t[]> signal_array;
   size_t signal_len;
   if (num_channels_ == 1) {
@@ -69,7 +70,8 @@ TimeStretch::ReturnCodes TimeStretch::Process(const int16_t* input,
   size_t peak_index;
   int16_t peak_value;
   DspHelper::PeakDetection(auto_correlation_, kCorrelationLen, kNumPeaks,
-                           fs_mult_, &peak_index, &peak_value);
+                           fs_mult_, base::span_from_ref(peak_index),
+                           base::span_from_ref(peak_value));
   // Assert that `peak_index` stays within boundaries.
   RTC_DCHECK_LE(peak_index, (2 * kCorrelationLen - 1) * fs_mult_);
 
@@ -90,9 +92,9 @@ TimeStretch::ReturnCodes TimeStretch::Process(const int16_t* input,
   scaling = std::max(0, scaling);
 
   // `vec1` starts at 15 ms minus one pitch period.
-  const int16_t* vec1 = &signal[fs_mult_120 - peak_index];
+  const int16_t* vec1 = (&signal).data()[fs_mult_120 - peak_index];
   // `vec2` start at 15 ms.
-  const int16_t* vec2 = &signal[fs_mult_120];
+  const int16_t* vec2 = (&signal).data()[fs_mult_120];
   // Calculate energies for `vec1` and `vec2`, assuming they both contain
   // `peak_index` samples.
   int32_t vec1_energy =
@@ -173,7 +175,7 @@ void TimeStretch::AutoCorrelation() {
   // Normalize correlation to 14 bits and write to `auto_correlation_`.
   int32_t max_corr = WebRtcSpl_MaxAbsValueW32(auto_corr, kCorrelationLen);
   int scaling = std::max(0, 17 - WebRtcSpl_NormW32(max_corr));
-  WebRtcSpl_VectorBitShiftW32ToW16(auto_correlation_, kCorrelationLen,
+  WebRtcSpl_VectorBitShiftW32ToW16(auto_correlation_.data(), kCorrelationLen,
                                    auto_corr, scaling);
 }
 

@@ -10,6 +10,7 @@
 #ifndef MODULES_VIDEO_CODING_SVC_SCALABILITY_STRUCTURE_FULL_SVC_H_
 #define MODULES_VIDEO_CODING_SVC_SCALABILITY_STRUCTURE_FULL_SVC_H_
 
+#include <array>
 #include <bitset>
 #include <vector>
 
@@ -47,8 +48,14 @@ class ScalabilityStructureFullSvc : public ScalableVideoController {
     kDeltaT2B,
     kDeltaT0,
   };
-  static constexpr absl::string_view kFramePatternNames[] = {
-      "None", "Key", "DeltaT2A", "DeltaT1", "DeltaT2B", "DeltaT0"};
+  static constexpr auto kFramePatternNames = std::to_array<absl::string_view>({
+      "None",
+      "Key",
+      "DeltaT2A",
+      "DeltaT1",
+      "DeltaT2B",
+      "DeltaT0",
+  });
   static constexpr int kMaxNumSpatialLayers = 3;
   static constexpr int kMaxNumTemporalLayers = 3;
 

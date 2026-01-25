@@ -18,6 +18,8 @@
 
 #include "absl/algorithm/container.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "common_video/h265/h265_common.h"
 #include "modules/rtp_rtcp/source/rtp_format.h"
 #include "modules/rtp_rtcp/source/rtp_packet_h265_common.h"
@@ -112,7 +114,7 @@ Buffer CreateFrame(ArrayView<const Buffer> nalus) {
       frame_view[offset + 1] = 0;
       frame_view[offset + 2] = 1;
       // Copy the nalu unit.
-      memcpy(frame_view.data() + offset + 3, nalu.data(), nalu.size());
+      memcpy(frame_view.data() + offset + 3, nalu.data().data(), nalu.size());
       offset += (kStartCodeSize + nalu.size());
     }
     return offset;
@@ -650,9 +652,12 @@ TEST_P(RtpPacketizerH265ParametrizedTest, MixedApFu) {
       EXPECT_THAT(packets[i].payload().subview(0, kFuHeaderSizeBytes),
                   ElementsAre(99, 2, fu_header));
       EXPECT_THAT(packets[i].payload().subview(kFuHeaderSizeBytes),
-                  ElementsAreArray(nalus[expected_packet.nalu_index].data() +
-                                       kH265NalHeaderSizeBytes +
-                                       expected_packet.start_offset,
+                  ElementsAreArray(nalus[expected_packet.nalu_index]
+                                       .data()
+                                       .subspan(base::checked_cast<size_t>(
+                                           kH265NalHeaderSizeBytes +
+                                           expected_packet.start_offset))
+                                       .data(),
                                    expected_packet.payload_size));
     }
   }

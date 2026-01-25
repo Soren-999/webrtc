@@ -1,4 +1,6 @@
 /*
+#include <cstdint>
+
  *  Copyright (c) 2017 The WebRTC project authors. All Rights Reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -11,6 +13,9 @@
 
 #include <string>
 #include <vector>
+
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 
 // Defines WEBRTC_ARCH_X86_FAMILY, used below.
 #include "rtc_base/system/arch.h"  // IWYU pragma: keep
@@ -299,7 +304,7 @@ void MatchedFilterCore_AccumulatedError_SSE2(size_t x_start_index,
   const int h_size = static_cast<int>(h.size());
   const int x_size = static_cast<int>(x.size());
   RTC_DCHECK_EQ(0, h_size % 8);
-  std::fill(accumulated_error.begin(), accumulated_error.end(), 0.0f);
+  std::fill(accumulated_error.begin().data(), accumulated_error.end(), 0.0f);
   // Process for all samples in the sub-block.
   for (size_t i = 0; i < y.size(); ++i) {
     // Apply the matched filter as filter * x, and compute x * x.
@@ -308,11 +313,16 @@ void MatchedFilterCore_AccumulatedError_SSE2(size_t x_start_index,
         std::min(h_size, static_cast<int>(x_size - x_start_index));
     if (chunk1 != h_size) {
       const int chunk2 = h_size - chunk1;
-      std::copy(x.begin() + x_start_index, x.end(), scratch_memory.begin());
-      std::copy(x.begin(), x.begin() + chunk2, scratch_memory.begin() + chunk1);
+      std::copy(x.begin().subspan(x_start_index).data(), x.end(),
+                scratch_memory.begin().data());
+      std::copy(x.begin().data(),
+                x.begin().subspan(base::checked_cast<size_t>(chunk2)).data(),
+                scratch_memory.begin()
+                    .subspan(base::checked_cast<size_t>(chunk1))
+                    .data());
     }
-    const float* x_p =
-        chunk1 != h_size ? scratch_memory.data() : &x[x_start_index];
+    base::span<const float> x_p =
+        chunk1 != h_size ? scratch_memory : &x[x_start_index];
     const float* h_p = &h[0];
     float* a_p = &accumulated_error[0];
     __m128 s_inst_128;
@@ -320,18 +330,22 @@ void MatchedFilterCore_AccumulatedError_SSE2(size_t x_start_index,
     __m128 x2_sum_128 = _mm_set1_ps(0);
     __m128 x2_sum_128_4 = _mm_set1_ps(0);
     __m128 e_128;
-    float* const s_p = reinterpret_cast<float*>(&s_inst_128);
-    float* const s_4_p = reinterpret_cast<float*>(&s_inst_128_4);
-    float* const e_p = reinterpret_cast<float*>(&e_128);
+    const base::span<float> s_p =
+        reinterpret_cast<float*>(base::span_from_ref(s_inst_128));
+    const base::span<float> s_4_p =
+        reinterpret_cast<float*>(base::span_from_ref(s_inst_128_4));
+    const base::span<float> e_p =
+        reinterpret_cast<float*>(base::span_from_ref(e_128));
     float x2_sum = 0.0f;
     float s_acum = 0;
     // Perform 128 bit vector operations.
     const int limit_by_8 = h_size >> 3;
-    for (int k = limit_by_8; k > 0; --k, h_p += 8, x_p += 8, a_p += 2) {
+    for (int k = limit_by_8; k > 0;
+         --k, h_p += 8, x_p = x_p.subspan(8u), a_p += 2) {
       // Load the data into 128 bit vectors.
-      const __m128 x_k = _mm_loadu_ps(x_p);
+      const __m128 x_k = _mm_loadu_ps(x_p.data());
       const __m128 h_k = _mm_loadu_ps(h_p);
-      const __m128 x_k_4 = _mm_loadu_ps(x_p + 4);
+      const __m128 x_k_4 = _mm_loadu_ps(x_p.subspan(4u).data());
       const __m128 h_k_4 = _mm_loadu_ps(h_p + 4);
       const __m128 xx = _mm_mul_ps(x_k, x_k);
       const __m128 xx_4 = _mm_mul_ps(x_k_4, x_k_4);
@@ -349,7 +363,8 @@ void MatchedFilterCore_AccumulatedError_SSE2(size_t x_start_index,
     }
     // Combine the accumulated vector and scalar values.
     x2_sum_128 = _mm_add_ps(x2_sum_128, x2_sum_128_4);
-    float* v = reinterpret_cast<float*>(&x2_sum_128);
+    base::span<float> v =
+        reinterpret_cast<float*>(base::span_from_ref(x2_sum_128));
     x2_sum += v[0] + v[1] + v[2] + v[3];
     // Compute the matched filter error.
     float e = y[i] - s_acum;
@@ -362,14 +377,14 @@ void MatchedFilterCore_AccumulatedError_SSE2(size_t x_start_index,
       const __m128 alpha_128 = _mm_set1_ps(alpha);
       // filter = filter + smoothing * (y - filter * x) * x / x * x.
       float* h_p2 = &h[0];
-      const float* x_p2 =
-          chunk1 != h_size ? scratch_memory.data() : &x[x_start_index];
+      base::span<const float> x_p2 =
+          chunk1 != h_size ? scratch_memory : &x[x_start_index];
       // Perform 128 bit vector operations.
       const int limit_by_4 = h_size >> 2;
-      for (int k = limit_by_4; k > 0; --k, h_p2 += 4, x_p2 += 4) {
+      for (int k = limit_by_4; k > 0; --k, h_p2 += 4, x_p2 = x_p2.subspan(4u)) {
         // Load the data into 128 bit vectors.
         __m128 h_k = _mm_loadu_ps(h_p2);
-        const __m128 x_k = _mm_loadu_ps(x_p2);
+        const __m128 x_k = _mm_loadu_ps(x_p2.data());
         // Compute h = h + alpha * x.
         const __m128 alpha_x = _mm_mul_ps(alpha_128, x_k);
         h_k = _mm_add_ps(h_k, alpha_x);
@@ -449,10 +464,11 @@ void MatchedFilterCore_SSE2(size_t x_start_index,
     }
     // Combine the accumulated vector and scalar values.
     x2_sum_128 = _mm_add_ps(x2_sum_128, x2_sum_128_4);
-    float* v = reinterpret_cast<float*>(&x2_sum_128);
+    base::span<float> v =
+        reinterpret_cast<float*>(base::span_from_ref(x2_sum_128));
     x2_sum += v[0] + v[1] + v[2] + v[3];
     s_128 = _mm_add_ps(s_128, s_128_4);
-    v = reinterpret_cast<float*>(&s_128);
+    v = reinterpret_cast<float*>(base::span_from_ref(s_128));
     s += v[0] + v[1] + v[2] + v[3];
     // Compute the matched filter error.
     float e = y[i] - s;
@@ -505,7 +521,7 @@ void MatchedFilterCore(size_t x_start_index,
                        bool compute_accumulated_error,
                        ArrayView<float> accumulated_error) {
   if (compute_accumulated_error) {
-    std::fill(accumulated_error.begin(), accumulated_error.end(), 0.0f);
+    std::fill(accumulated_error.begin().data(), accumulated_error.end(), 0.0f);
   }
 
   // Process for all samples in the sub-block.

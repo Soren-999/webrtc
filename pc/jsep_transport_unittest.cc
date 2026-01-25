@@ -26,6 +26,7 @@
 #include "api/jsep.h"
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "media/base/fake_rtp.h"
 #include "p2p/base/ice_transport_internal.h"
 #include "p2p/base/p2p_constants.h"
@@ -1168,11 +1169,11 @@ class JsepTransport2HeaderExtensionTest
     size_t rtp_len = sizeof(kPcmuFrameWithExtensions);
     size_t packet_size = rtp_len + GetRtpAuthLen();
     Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
-    char* rtp_packet_data = rtp_packet_buffer.data<char>();
-    memcpy(rtp_packet_data, kPcmuFrameWithExtensions, rtp_len);
+    base::span<char> rtp_packet_data = rtp_packet_buffer.data<char>();
+    memcpy(rtp_packet_data.data(), kPcmuFrameWithExtensions, rtp_len);
     // In order to be able to run this test function multiple times we can not
     // use the same sequence number twice. Increase the sequence number by one.
-    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data) + 2,
+    SetBE16(reinterpret_cast<uint8_t*>(rtp_packet_data).subspan(2u),
             ++sequence_number_);
     CopyOnWriteBuffer rtp_packet(rtp_packet_data, rtp_len, packet_size);
 

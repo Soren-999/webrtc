@@ -10,6 +10,7 @@
 #ifndef TEST_RTP_FILE_READER_H_
 #define TEST_RTP_FILE_READER_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <set>
@@ -23,7 +24,7 @@ struct RtpPacket {
   // Accommodate for 50 ms packets of 32 kHz PCM16 samples (3200 bytes) plus
   // some overhead.
   static const size_t kMaxPacketBufferSize = 3500;
-  uint8_t data[kMaxPacketBufferSize];
+  std::array<uint8_t, kMaxPacketBufferSize> data;
   size_t length;
   // The length the packet had on wire. Will be different from `length` when
   // reading a header-only RTP dump.

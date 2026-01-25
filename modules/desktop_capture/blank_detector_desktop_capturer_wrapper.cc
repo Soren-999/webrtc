@@ -14,6 +14,7 @@
 #include <memory>
 #include <utility>
 
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_frame.h"
@@ -140,7 +141,7 @@ bool BlankDetectorDesktopCapturerWrapper::IsBlankPixel(
     const DesktopFrame& frame,
     int x,
     int y) const {
-  uint8_t* pixel_data = frame.GetFrameDataAtPos(DesktopVector(x, y));
+  base::span<uint8_t> pixel_data = frame.GetFrameDataAtPos(DesktopVector(x, y));
   return RgbaColor(pixel_data) == blank_pixel_;
 }
 

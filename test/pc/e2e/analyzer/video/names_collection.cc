@@ -22,7 +22,7 @@
 namespace webrtc {
 
 NamesCollection::NamesCollection(ArrayView<const std::string> names) {
-  names_ = std::vector<std::string>(names.begin(), names.end());
+  names_ = std::vector<std::string>(names.begin().data(), names.end());
   for (size_t i = 0; i < names_.size(); ++i) {
     index_.emplace(names_[i], i);
     removed_.emplace_back(false);

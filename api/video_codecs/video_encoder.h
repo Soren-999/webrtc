@@ -11,6 +11,7 @@
 #ifndef API_VIDEO_CODECS_VIDEO_ENCODER_H_
 #define API_VIDEO_CODECS_VIDEO_ENCODER_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -253,8 +254,9 @@ class RTC_EXPORT VideoEncoder {
     //
     // Defaults to a single spatial layer containing a single temporal layer
     // with a 100% frame rate fraction.
-    absl::InlinedVector<uint8_t, kMaxTemporalStreams>
-        fps_allocation[kMaxSpatialLayers];
+    std::array<absl::InlinedVector<uint8_t, kMaxTemporalStreams>,
+               kMaxSpatialLayers>
+        fps_allocation;
 
     // Recommended bitrate limits for different resolutions.
     std::vector<ResolutionBitrateLimits> resolution_bitrate_limits;

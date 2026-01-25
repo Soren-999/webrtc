@@ -18,6 +18,9 @@
 #include "api/array_view.h"
 #include "api/transport/network_types.h"
 #include "api/units/data_rate.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/app.h"
 #include "rtc_base/buffer.h"
@@ -42,7 +45,7 @@ class DataRateSerializer {
 
   uint8_t id() const { return id_; }
 
-  void Read(const uint8_t* src, NetworkStateEstimate* target) const {
+  void Read(base::span<const uint8_t> src, NetworkStateEstimate* target) const {
     int64_t scaled = ByteReader<uint32_t, kFieldValueSize>::ReadBigEndian(src);
     if (scaled == kMaxEncoded) {
       *field_getter_(target) = DataRate::PlusInfinity();
@@ -51,13 +54,15 @@ class DataRateSerializer {
     }
   }
 
-  bool Write(const NetworkStateEstimate& src, uint8_t* target) const {
+  bool Write(const NetworkStateEstimate& src,
+             base::span<uint8_t> target) const {
     auto value = *field_getter_(const_cast<NetworkStateEstimate*>(&src));
     if (value.IsMinusInfinity()) {
       RTC_LOG(LS_WARNING) << "Trying to serialize MinusInfinity";
       return false;
     }
-    ByteWriter<uint8_t>::WriteBigEndian(target++, id_);
+    ByteWriter<uint8_t>::WriteBigEndian(
+        (base::PostIncrementSpan(target)).data(), id_);
     int64_t scaled;
     if (value.IsPlusInfinity()) {
       scaled = kMaxEncoded;
@@ -89,7 +94,7 @@ class RemoteEstimateSerializerImpl : public RemoteEstimateSerializer {
     Buffer buf = Buffer::CreateWithCapacity(max_size);
     for (const auto& field : fields_) {
       buf.AppendData(kFieldSize, [&](ArrayView<uint8_t> dst) {
-        return field.Write(src, dst.data()) ? kFieldSize : 0;
+        return field.Write(src, dst) ? kFieldSize : 0;
       });
     }
     return buf;
@@ -100,12 +105,12 @@ class RemoteEstimateSerializerImpl : public RemoteEstimateSerializer {
     if (src.size() % kFieldSize != 0)
       return false;
     RTC_DCHECK_EQ(src.size() % kFieldSize, 0);
-    for (const uint8_t* data_ptr = src.data(); data_ptr < src.end();
-         data_ptr += kFieldSize) {
+    for (base::span<const uint8_t> data_ptr = src; data_ptr < src.end();
+         data_ptr = data_ptr.subspan(base::checked_cast<size_t>(kFieldSize))) {
       uint8_t field_id = ByteReader<uint8_t>::ReadBigEndian(data_ptr);
       for (const auto& field : fields_) {
         if (field.id() == field_id) {
-          field.Read(data_ptr + 1, target);
+          field.Read(data_ptr.subspan(1u), target);
           break;
         }
       }
@@ -144,7 +149,7 @@ bool RemoteEstimate::ParseData() {
 void RemoteEstimate::SetEstimate(NetworkStateEstimate estimate) {
   estimate_ = estimate;
   auto buf = serializer_->Serialize(estimate);
-  SetData(buf.data(), buf.size());
+  SetData(buf.data().data(), buf.size());
 }
 
 }  // namespace rtcp

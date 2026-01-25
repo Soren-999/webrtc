@@ -10,6 +10,7 @@
 
 #include "modules/rtp_rtcp/source/rtp_video_layers_allocation_extension.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <tuple>
@@ -18,6 +19,9 @@
 #include "api/array_view.h"
 #include "api/units/data_rate.h"
 #include "api/video/video_layers_allocation.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/leb128.h"
 #include "rtc_base/checks.h"
@@ -79,7 +83,7 @@ bool AllocationIsValid(const VideoLayersAllocation& allocation) {
 
 struct SpatialLayersBitmasks {
   int max_rtp_stream_id = 0;
-  uint8_t spatial_layer_bitmask[kMaxNumRtpStreams] = {};
+  std::array<uint8_t, kMaxNumRtpStreams> spatial_layer_bitmask = {};
   bool bitmasks_are_the_same = true;
 };
 
@@ -120,57 +124,60 @@ bool RtpVideoLayersAllocationExtension::Write(
   }
 
   SpatialLayersBitmasks slb = SpatialLayersBitmasksPerRtpStream(allocation);
-  uint8_t* write_at = data.data();
+  base::span<uint8_t> write_at = data;
   // First half of the header byte.
-  *write_at = (allocation.rtp_stream_index << 6);
+  write_at[0] = (allocation.rtp_stream_index << 6);
   // number of rtp stream - 1 is the same as the maximum rtp_stream_id.
-  *write_at |= slb.max_rtp_stream_id << 4;
+  write_at[0] |= slb.max_rtp_stream_id << 4;
   if (slb.bitmasks_are_the_same) {
     // Second half of the header byte.
-    *write_at |= slb.spatial_layer_bitmask[0];
+    write_at[0] |= slb.spatial_layer_bitmask[0];
   } else {
     // spatial layer bitmasks when they are different for different RTP streams.
-    *++write_at =
+    (base::PreIncrementSpan(write_at))[0] =
         (slb.spatial_layer_bitmask[0] << 4) | slb.spatial_layer_bitmask[1];
     if (slb.max_rtp_stream_id >= 2) {
-      *++write_at =
+      (base::PreIncrementSpan(write_at))[0] =
           (slb.spatial_layer_bitmask[2] << 4) | slb.spatial_layer_bitmask[3];
     }
   }
-  ++write_at;
+  base::PreIncrementSpan(write_at);
 
   {  // Number of temporal layers.
     int bit_offset = 8;
-    *write_at = 0;
+    write_at[0] = 0;
     for (const auto& layer : allocation.active_spatial_layers) {
       if (bit_offset == 0) {
         bit_offset = 6;
-        *++write_at = 0;
+        (base::PreIncrementSpan(write_at))[0] = 0;
       } else {
         bit_offset -= 2;
       }
-      *write_at |=
+      write_at[0] |=
           ((layer.target_bitrate_per_temporal_layer.size() - 1) << bit_offset);
     }
-    ++write_at;
+    base::PreIncrementSpan(write_at);
   }
 
   // Target bitrates.
   for (const auto& spatial_layer : allocation.active_spatial_layers) {
     for (const DataRate& bitrate :
          spatial_layer.target_bitrate_per_temporal_layer) {
-      write_at += WriteLeb128(bitrate.kbps(), write_at);
+      write_at = write_at.subspan(
+          base::checked_cast<size_t>(WriteLeb128(bitrate.kbps(), write_at)));
     }
   }
 
   if (allocation.resolution_and_frame_rate_is_valid) {
     for (const auto& spatial_layer : allocation.active_spatial_layers) {
-      ByteWriter<uint16_t>::WriteBigEndian(write_at, spatial_layer.width - 1);
-      write_at += 2;
-      ByteWriter<uint16_t>::WriteBigEndian(write_at, spatial_layer.height - 1);
-      write_at += 2;
-      *write_at = spatial_layer.frame_rate_fps;
-      ++write_at;
+      ByteWriter<uint16_t>::WriteBigEndian(write_at.data(),
+                                           spatial_layer.width - 1);
+      write_at = write_at.subspan(2u);
+      ByteWriter<uint16_t>::WriteBigEndian(write_at.data(),
+                                           spatial_layer.height - 1);
+      write_at = write_at.subspan(2u);
+      write_at[0] = spatial_layer.frame_rate_fps;
+      base::PreIncrementSpan(write_at);
     }
   }
   RTC_DCHECK_EQ(write_at - data.data(), ValueSize(allocation));
@@ -186,20 +193,20 @@ bool RtpVideoLayersAllocationExtension::Parse(
 
   allocation->active_spatial_layers.clear();
 
-  const uint8_t* read_at = data.data();
+  base::span<const uint8_t> read_at = data;
   const uint8_t* const end = data.data() + data.size();
 
-  if (data.size() == 1 && *read_at == 0) {
+  if (data.size() == 1 && read_at[0] == 0) {
     allocation->rtp_stream_index = 0;
     allocation->resolution_and_frame_rate_is_valid = true;
     return AllocationIsValid(*allocation);
   }
 
   // Header byte.
-  allocation->rtp_stream_index = *read_at >> 6;
-  int num_rtp_streams = 1 + ((*read_at >> 4) & 0b11);
-  uint8_t spatial_layers_bitmasks[kMaxNumRtpStreams];
-  spatial_layers_bitmasks[0] = *read_at & 0b1111;
+  allocation->rtp_stream_index = read_at[0] >> 6;
+  int num_rtp_streams = 1 + ((read_at[0] >> 4) & 0b11);
+  std::array<uint8_t, kMaxNumRtpStreams> spatial_layers_bitmasks;
+  spatial_layers_bitmasks[0] = read_at[0] & 0b1111;
 
   if (spatial_layers_bitmasks[0] != 0) {
     for (int i = 1; i < num_rtp_streams; ++i) {
@@ -207,20 +214,20 @@ bool RtpVideoLayersAllocationExtension::Parse(
     }
   } else {
     // Spatial layer bitmasks when they are different for different RTP streams.
-    if (++read_at == end) {
+    if (base::PreIncrementSpan(read_at) == end) {
       return false;
     }
-    spatial_layers_bitmasks[0] = *read_at >> 4;
-    spatial_layers_bitmasks[1] = *read_at & 0b1111;
+    spatial_layers_bitmasks[0] = read_at[0] >> 4;
+    spatial_layers_bitmasks[1] = read_at[0] & 0b1111;
     if (num_rtp_streams > 2) {
-      if (++read_at == end) {
+      if (base::PreIncrementSpan(read_at) == end) {
         return false;
       }
-      spatial_layers_bitmasks[2] = *read_at >> 4;
-      spatial_layers_bitmasks[3] = *read_at & 0b1111;
+      spatial_layers_bitmasks[2] = read_at[0] >> 4;
+      spatial_layers_bitmasks[3] = read_at[0] & 0b1111;
     }
   }
-  if (++read_at == end) {
+  if (base::PreIncrementSpan(read_at) == end) {
     return false;
   }
 
@@ -235,13 +242,13 @@ bool RtpVideoLayersAllocationExtension::Parse(
 
       if (bit_offset == 0) {
         bit_offset = 6;
-        if (++read_at == end) {
+        if (base::PreIncrementSpan(read_at) == end) {
           return false;
         }
       } else {
         bit_offset -= 2;
       }
-      int num_temporal_layers = 1 + ((*read_at >> bit_offset) & 0b11);
+      int num_temporal_layers = 1 + ((read_at[0] >> bit_offset) & 0b11);
       allocation->active_spatial_layers.emplace_back();
       auto& layer = allocation->active_spatial_layers.back();
       layer.rtp_stream_index = stream_idx;
@@ -250,7 +257,7 @@ bool RtpVideoLayersAllocationExtension::Parse(
                                                      DataRate::Zero());
     }
   }
-  if (++read_at == end) {
+  if (base::PreIncrementSpan(read_at) == end) {
     return false;
   }
 
@@ -272,19 +279,19 @@ bool RtpVideoLayersAllocationExtension::Parse(
     return AllocationIsValid(*allocation);
   }
 
-  if (read_at + 5 * allocation->active_spatial_layers.size() != end) {
+  if (read_at.subspan(5 * allocation->active_spatial_layers.size()) != end) {
     // data is left, but it size is not what can be used for resolutions and
     // framerates.
     return false;
   }
   allocation->resolution_and_frame_rate_is_valid = true;
   for (auto& layer : allocation->active_spatial_layers) {
-    layer.width = 1 + ByteReader<uint16_t, 2>::ReadBigEndian(read_at);
-    read_at += 2;
-    layer.height = 1 + ByteReader<uint16_t, 2>::ReadBigEndian(read_at);
-    read_at += 2;
-    layer.frame_rate_fps = *read_at;
-    ++read_at;
+    layer.width = 1 + ByteReader<uint16_t, 2>::ReadBigEndian(read_at.data());
+    read_at = read_at.subspan(2u);
+    layer.height = 1 + ByteReader<uint16_t, 2>::ReadBigEndian(read_at.data());
+    read_at = read_at.subspan(2u);
+    layer.frame_rate_fps = read_at[0];
+    base::PreIncrementSpan(read_at);
   }
 
   return AllocationIsValid(*allocation);

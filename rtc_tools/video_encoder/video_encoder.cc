@@ -10,6 +10,7 @@
 
 #include "api/video_codecs/video_encoder.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -177,7 +178,7 @@ uint32_t GetDefaultTargetBitrate(const VideoCodecType codec,
     // bitrate[0]: for speed and quality performance
     // bitrate[1]: for validation.
     // The three values are for H264/VP8, VP9 and AV1, respectively.
-    double bitrate[2][3];
+    std::array<std::array<double, 3>, 2> bitrate;
   } kBitrateTable[] = {
       {.area = 0, .bitrate = {{77.5, 65.0, 60.0}, {100.0, 100.0, 100.0}}},
       {.area = 240 * 160,
@@ -192,7 +193,7 @@ uint32_t GetDefaultTargetBitrate(const VideoCodecType codec,
        .bitrate = {{1700.0, 990.0, 800.0}, {2500.0, 1500, 1200}}},
       {.area = 1920 * 1080,
        .bitrate = {{2480.0, 2060.0, 1500.0}, {4000.0, 3350.0, 2500.0}}},
-  };
+  });
   size_t codec_index = 0;
   switch (codec) {
     case kVideoCodecVP8:

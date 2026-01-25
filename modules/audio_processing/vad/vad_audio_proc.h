@@ -14,8 +14,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/vad/common.h"  // AudioFeatures, kSampleR...
 
 namespace webrtc {
@@ -31,20 +33,22 @@ class VadAudioProc {
   VadAudioProc();
   ~VadAudioProc();
 
-  int ExtractFeatures(const int16_t* audio_frame,
+  int ExtractFeatures(base::span<const int16_t> audio_frame,
                       size_t length,
                       AudioFeatures* audio_features);
 
   static constexpr size_t kDftSize = 512;
 
  private:
-  void PitchAnalysis(double* pitch_gains, double* pitch_lags_hz, size_t length);
+  void PitchAnalysis(base::span<double> pitch_gains,
+                     base::span<double> pitch_lags_hz,
+                     size_t length);
   void SubframeCorrelation(double* corr,
                            size_t length_corr,
                            size_t subframe_index);
-  void GetLpcPolynomials(double* lpc, size_t length_lpc);
-  void FindFirstSpectralPeaks(double* f_peak, size_t length_f_peak);
-  void Rms(double* rms, size_t length_rms);
+  void GetLpcPolynomials(base::span<double> lpc, size_t length_lpc);
+  void FindFirstSpectralPeaks(base::span<double> f_peak, size_t length_f_peak);
+  void Rms(base::span<double> rms, size_t length_rms);
   void ResetBuffer();
 
   // To compute spectral peak we perform LPC analysis to get spectral envelope.
@@ -72,7 +76,7 @@ class VadAudioProc {
   float w_fft_[kWLength];
 
   // A buffer of 5 ms (past audio) + 30 ms (one iSAC frame ).
-  float audio_buffer_[kBufferLength];
+  std::array<float, kBufferLength> audio_buffer_;
   size_t num_buffer_samples_;
 
   double log_old_gain_;

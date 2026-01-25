@@ -12,6 +12,7 @@
 
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/vad/common.h"
 #include "modules/audio_processing/vad/gmm.h"
 #include "modules/audio_processing/vad/noise_gmm_tables.h"
@@ -61,7 +62,7 @@ PitchBasedVad::PitchBasedVad()
 PitchBasedVad::~PitchBasedVad() {}
 
 int PitchBasedVad::VoicingProbability(const AudioFeatures& features,
-                                      double* p_combined) {
+                                      base::span<double> p_combined) {
   double p;
   double gmm_features[3];
   double pdf_features_given_voice;

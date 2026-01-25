@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "api/field_trials.h"
+#include "base/containers/span.h"
 #include "media/base/fake_rtp.h"
 #include "pc/test/srtp_test_util.h"
 #include "rtc_base/buffer.h"
@@ -54,7 +55,7 @@ class SrtpSessionTest : public ::testing::Test {
     EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
     EXPECT_EQ(rtp_packet_.size(), rtp_len_ + rtp_auth_tag_len(crypto_suite));
     // Check that Protect changed the content (up to the original length).
-    EXPECT_NE(0, std::memcmp(kPcmuFrame, rtp_packet_.data(), rtp_len_));
+    EXPECT_NE(0, std::memcmp(kPcmuFrame, rtp_packet_.data().data(), rtp_len_));
     rtp_len_ = rtp_packet_.size();
   }
   void TestProtectRtcp(int crypto_suite) {
@@ -62,20 +63,21 @@ class SrtpSessionTest : public ::testing::Test {
     EXPECT_EQ(rtcp_packet_.size(),
               rtcp_len_ + 4 + rtcp_auth_tag_len(crypto_suite));
     // Check that Protect changed the content (up to the original length).
-    EXPECT_NE(0, std::memcmp(kRtcpReport, rtcp_packet_.data(), rtcp_len_));
+    EXPECT_NE(0,
+              std::memcmp(kRtcpReport, rtcp_packet_.data().data(), rtcp_len_));
     rtcp_len_ = rtcp_packet_.size();
   }
   void TestUnprotectRtp(int crypto_suite) {
     EXPECT_TRUE(s2_.UnprotectRtp(rtp_packet_));
     EXPECT_EQ(rtp_packet_.size(), sizeof(kPcmuFrame));
-    EXPECT_EQ(0,
-              std::memcmp(kPcmuFrame, rtp_packet_.data(), rtp_packet_.size()));
+    EXPECT_EQ(0, std::memcmp(kPcmuFrame, rtp_packet_.data().data(),
+                             rtp_packet_.size()));
   }
   void TestUnprotectRtcp(int crypto_suite) {
     EXPECT_TRUE(s2_.UnprotectRtcp(rtcp_packet_));
     EXPECT_EQ(rtcp_packet_.size(), sizeof(kRtcpReport));
-    EXPECT_EQ(
-        0, std::memcmp(kRtcpReport, rtcp_packet_.data(), rtcp_packet_.size()));
+    EXPECT_EQ(0, std::memcmp(kRtcpReport, rtcp_packet_.data().data(),
+                             rtcp_packet_.size()));
   }
   FieldTrials field_trials_ = CreateTestFieldTrials();
   SrtpSession s1_;
@@ -108,12 +110,14 @@ TEST_F(SrtpSessionTest, TestBadSetup) {
 
 // Test that we fail keys of the wrong length.
 TEST_F(SrtpSessionTest, TestKeysTooShort) {
-  EXPECT_FALSE(s1_.SetSend(kSrtpAes128CmSha1_80,
-                           ZeroOnFreeBuffer<uint8_t>(kTestKey1.data(), 1),
-                           kEncryptedHeaderExtensionIds));
-  EXPECT_FALSE(s2_.SetReceive(kSrtpAes128CmSha1_80,
-                              ZeroOnFreeBuffer<uint8_t>(kTestKey1.data(), 1),
-                              kEncryptedHeaderExtensionIds));
+  EXPECT_FALSE(
+      s1_.SetSend(kSrtpAes128CmSha1_80,
+                  ZeroOnFreeBuffer<uint8_t>(kTestKey1.data().data(), 1),
+                  kEncryptedHeaderExtensionIds));
+  EXPECT_FALSE(
+      s2_.SetReceive(kSrtpAes128CmSha1_80,
+                     ZeroOnFreeBuffer<uint8_t>(kTestKey1.data().data(), 1),
+                     kEncryptedHeaderExtensionIds));
 }
 
 // Test that we can encrypt and decrypt RTP/RTCP using AES_CM_128_HMAC_SHA1_80.
@@ -192,11 +196,11 @@ TEST_F(SrtpSessionTest, TestBuffersTooSmall) {
   EXPECT_TRUE(s1_.SetSend(kSrtpAes128CmSha1_80, kTestKey1,
                           kEncryptedHeaderExtensionIds));
   // This buffer does not have extra capacity which we treat as an error.
-  CopyOnWriteBuffer rtp_packet(rtp_packet_.data(), rtp_packet_.size(),
+  CopyOnWriteBuffer rtp_packet(rtp_packet_.data().data(), rtp_packet_.size(),
                                rtp_packet_.size());
   EXPECT_FALSE(s1_.ProtectRtp(rtp_packet));
   // This buffer does not have extra capacity which we treat as an error.
-  CopyOnWriteBuffer rtcp_packet(rtcp_packet_.data(), rtcp_packet_.size(),
+  CopyOnWriteBuffer rtcp_packet(rtcp_packet_.data().data(), rtcp_packet_.size(),
                                 rtcp_packet_.size());
   EXPECT_FALSE(s1_.ProtectRtcp(rtcp_packet));
 }
@@ -213,35 +217,35 @@ TEST_F(SrtpSessionTest, TestReplay) {
                              kEncryptedHeaderExtensionIds));
 
   // Initial sequence number.
-  SetBE16(rtp_packet_.MutableData<uint8_t>() + 2, seqnum_big);
+  SetBE16(rtp_packet_.MutableData<uint8_t>().subspan(2u), seqnum_big);
   EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
   rtp_packet_.SetData(kPcmuFrame, sizeof(kPcmuFrame));
 
   // Replay within the 1024 window should succeed.
-  SetBE16(rtp_packet_.MutableData<uint8_t>() + 2,
+  SetBE16(rtp_packet_.MutableData<uint8_t>().subspan(2u),
           seqnum_big - replay_window + 1);
   EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
   rtp_packet_.SetData(kPcmuFrame, sizeof(kPcmuFrame));
 
   // Replay out side of the 1024 window should fail.
-  SetBE16(rtp_packet_.MutableData<uint8_t>() + 2,
+  SetBE16(rtp_packet_.MutableData<uint8_t>().subspan(2u),
           seqnum_big - replay_window - 1);
   EXPECT_FALSE(s1_.ProtectRtp(rtp_packet_));
   rtp_packet_.SetData(kPcmuFrame, sizeof(kPcmuFrame));
 
   // Increment sequence number to a small number.
-  SetBE16(rtp_packet_.MutableData<uint8_t>() + 2, seqnum_small);
+  SetBE16(rtp_packet_.MutableData<uint8_t>().subspan(2u), seqnum_small);
   EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
 
   // Replay around 0 but out side of the 1024 window should fail.
-  SetBE16(rtp_packet_.MutableData<uint8_t>() + 2,
+  SetBE16(rtp_packet_.MutableData<uint8_t>().subspan(2u),
           kMaxSeqnum + seqnum_small - replay_window - 1);
   EXPECT_FALSE(s1_.ProtectRtp(rtp_packet_));
   rtp_packet_.SetData(kPcmuFrame, sizeof(kPcmuFrame));
 
   // Replay around 0 but within the 1024 window should succeed.
   for (uint16_t seqnum = 65000; seqnum < 65003; ++seqnum) {
-    SetBE16(rtp_packet_.MutableData<uint8_t>() + 2, seqnum);
+    SetBE16(rtp_packet_.MutableData<uint8_t>().subspan(2u), seqnum);
     EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
     rtp_packet_.SetData(kPcmuFrame, sizeof(kPcmuFrame));
   }
@@ -251,7 +255,7 @@ TEST_F(SrtpSessionTest, TestReplay) {
   // without the fix, the loop above would keep incrementing local sequence
   // number in libsrtp, eventually the new sequence number would go out side
   // of the window.
-  SetBE16(rtp_packet_.MutableData<uint8_t>() + 2, seqnum_small + 1);
+  SetBE16(rtp_packet_.MutableData<uint8_t>().subspan(2u), seqnum_small + 1);
   EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
 }
 
@@ -264,7 +268,8 @@ TEST_F(SrtpSessionTest, RemoveSsrc) {
   EXPECT_TRUE(s1_.ProtectRtp(rtp_packet_));
   EXPECT_TRUE(s2_.UnprotectRtp(rtp_packet_));
   EXPECT_EQ(sizeof(kPcmuFrame), rtp_packet_.size());
-  EXPECT_EQ(0, std::memcmp(kPcmuFrame, rtp_packet_.data(), rtp_packet_.size()));
+  EXPECT_EQ(0, std::memcmp(kPcmuFrame, rtp_packet_.data().data(),
+                           rtp_packet_.size()));
 
   // Recreate the original packet and encrypt again.
   rtp_packet_.SetData(kPcmuFrame, sizeof(kPcmuFrame));
@@ -280,7 +285,8 @@ TEST_F(SrtpSessionTest, RemoveSsrc) {
   // Since the SRTP state was discarded, this is no longer a replay attack.
   EXPECT_TRUE(s2_.UnprotectRtp(rtp_packet_));
   EXPECT_EQ(sizeof(kPcmuFrame), rtp_packet_.size());
-  EXPECT_EQ(0, std::memcmp(kPcmuFrame, rtp_packet_.data(), rtp_packet_.size()));
+  EXPECT_EQ(0, std::memcmp(kPcmuFrame, rtp_packet_.data().data(),
+                           rtp_packet_.size()));
   EXPECT_TRUE(s2_.RemoveSsrcFromSession(1));
 }
 
@@ -336,12 +342,14 @@ TEST_F(SrtpSessionTest, ProtectUnprotectWrapAroundRocMismatch) {
   // Decrypt frame 1.
   EXPECT_TRUE(s2_.UnprotectRtp(packet1));
   ASSERT_EQ(packet1.size(), 14u);
-  EXPECT_EQ(0, std::memcmp(packet1.data() + 12, kPayload, sizeof(kPayload)));
+  EXPECT_EQ(0, std::memcmp(packet1.data().subspan(12u).data(), kPayload,
+                           sizeof(kPayload)));
   // Now decrypt frame 2 again. A rollover is detected which increases
   // the ROC to 1 so this succeeds.
   EXPECT_TRUE(s2_.UnprotectRtp(packet2));
   ASSERT_EQ(packet2.size(), 14u);
-  EXPECT_EQ(0, std::memcmp(packet2.data() + 12, kPayload, sizeof(kPayload)));
+  EXPECT_EQ(0, std::memcmp(packet2.data().subspan(12u).data(), kPayload,
+                           sizeof(kPayload)));
 }
 
 TEST_F(SrtpSessionTest, ProtectGetPacketIndex) {

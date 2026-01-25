@@ -16,6 +16,7 @@
 
 #include "absl/container/flat_hash_set.h"
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/crc32.h"
@@ -30,7 +31,7 @@ const uint8_t kDtlsHandshakeRecord = 22;
 namespace webrtc {
 
 bool IsDtlsPacket(ArrayView<const uint8_t> payload) {
-  const uint8_t* u = payload.data();
+  base::span<const uint8_t> u = payload;
   return (payload.size() >= kDtlsRecordHeaderLen && (u[0] > 19 && u[0] < 64));
 }
 
@@ -38,7 +39,7 @@ bool IsDtlsClientHelloPacket(ArrayView<const uint8_t> payload) {
   if (!IsDtlsPacket(payload)) {
     return false;
   }
-  const uint8_t* u = payload.data();
+  base::span<const uint8_t> u = payload;
   return payload.size() > 17 && u[0] == kDtlsHandshakeRecord && u[13] == 1;
 }
 
@@ -110,14 +111,14 @@ ArrayView<const uint8_t> PacketStash::GetNext() {
   auto pos = pos_;
   pos_ = (pos + 1) % packets_.size();
   const auto& buffer = packets_[pos].buffer;
-  return ArrayView<const uint8_t>(buffer->data(), buffer->size());
+  return ArrayView<const uint8_t>(buffer->data().data(), buffer->size());
 }
 
 std::vector<ArrayView<const uint8_t>> PacketStash::GetAll() const {
   std::vector<ArrayView<const uint8_t>> ret;
   ret.reserve(packets_.size());
   for (const auto& buffer : packets_) {
-    const uint8_t* ptr = buffer.buffer->data();
+    const uint8_t* ptr = buffer.buffer->data().data();
     ret.push_back(ArrayView<const uint8_t>(ptr, buffer.buffer->size()));
   }
   return ret;

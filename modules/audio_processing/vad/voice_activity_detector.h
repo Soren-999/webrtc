@@ -17,6 +17,7 @@
 #include <memory>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "common_audio/resampler/include/resampler.h"
 #include "modules/audio_processing/vad/common.h"
 #include "modules/audio_processing/vad/pitch_based_vad.h"
@@ -35,7 +36,9 @@ class VoiceActivityDetector {
   // Processes each audio chunk and estimates the voice probability.
   // TODO(bugs.webrtc.org/7494): Switch to ArrayView and remove
   // `sample_rate_hz`.
-  void ProcessChunk(const int16_t* audio, size_t length, int sample_rate_hz);
+  void ProcessChunk(base::span<const int16_t> audio,
+                    size_t length,
+                    int sample_rate_hz);
 
   // Returns a vector of voice probabilities for each chunk. It can be empty for
   // some chunks, but it catches up afterwards returning multiple values at

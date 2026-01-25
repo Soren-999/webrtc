@@ -484,10 +484,15 @@ aom_svc_ref_frame_config_t GetSvcRefFrameConfig(
   // not a priority for now. All aliases can be used to update buffers.
   // TD: Automatically select LAST, GOLDEN and ALTREF depending on previous
   //       buffer usage.
-  static constexpr int kPreferedAlias[] = {0,  // LAST
-                                           3,  // GOLDEN
-                                           6,  // ALTREF
-                                           1, 2, 4, 5};
+  static constexpr auto kPreferedAlias = std::to_array<int>({
+      0,  // LAST
+      3,  // GOLDEN
+      6,  // ALTREF
+      1,
+      2,
+      4,
+      5,
+  });
 
   aom_svc_ref_frame_config_t ref_frame_config = {};
 

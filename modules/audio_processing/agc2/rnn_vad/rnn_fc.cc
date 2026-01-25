@@ -29,7 +29,7 @@ namespace {
 
 std::vector<float> GetScaledParams(ArrayView<const int8_t> params) {
   std::vector<float> scaled_params(params.size());
-  std::transform(params.begin(), params.end(), scaled_params.begin(),
+  std::transform(params.begin().data(), params.end(), scaled_params.begin(),
                  [](int8_t x) -> float {
                    return ::rnnoise::kWeightsScale * static_cast<float>(x);
                  });

@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -112,7 +113,7 @@ class InterleavedView {
   }
 
   T& operator[](size_t idx) const { return data_[idx]; }
-  T* begin() const { return data_.begin(); }
+  base::span<T> begin() const { return data_.begin(); }
   T* end() const { return data_.end(); }
   const T* cbegin() const { return data_.cbegin(); }
   const T* cend() const { return data_.cend(); }

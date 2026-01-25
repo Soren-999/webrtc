@@ -36,7 +36,7 @@ class RtpFileWriterTest : public ::testing::Test {
       packet.length = i;
       packet.original_length = i;
       packet.time_ms = i + time_ms_offset;
-      memset(packet.data, i, packet.length);
+      memset(packet.data.data(), i, packet.length);
       EXPECT_TRUE(rtp_writer_->WritePacket(&packet));
     }
   }

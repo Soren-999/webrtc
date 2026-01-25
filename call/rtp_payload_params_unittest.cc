@@ -10,6 +10,7 @@
 
 #include "call/rtp_payload_params.h"
 
+#include <array>
 #include <cstdint>
 #include <map>
 #include <optional>
@@ -708,7 +709,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest, TemporalScalabilityWith2Layers) {
   info.codecSpecific.VP9.first_frame_in_picture = true;
   info.end_of_picture = true;
 
-  RTPVideoHeader headers[6];
+  std::array<RTPVideoHeader, 6> headers;
   // Key frame.
   image._frameType = VideoFrameType::kVideoFrameKey;
   info.codecSpecific.VP9.inter_pic_predicted = false;
@@ -819,7 +820,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest, TemporalScalabilityWith3Layers) {
   info.codecSpecific.VP9.first_frame_in_picture = true;
   info.end_of_picture = true;
 
-  RTPVideoHeader headers[9];
+  std::array<RTPVideoHeader, 9> headers;
   // Key frame.
   image._frameType = VideoFrameType::kVideoFrameKey;
   info.codecSpecific.VP9.inter_pic_predicted = false;
@@ -972,7 +973,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest, SpatialScalabilityKSvc) {
   info.codecSpecific.VP9.num_spatial_layers = 2;
   info.codecSpecific.VP9.first_frame_in_picture = true;
 
-  RTPVideoHeader headers[4];
+  std::array<RTPVideoHeader, 4> headers;
   // Key frame.
   image._frameType = VideoFrameType::kVideoFrameKey;
   image.SetSpatialIndex(0);
@@ -1081,7 +1082,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest,
   info.codecSpecific.VP9.num_spatial_layers = 1;
   info.codecSpecific.VP9.first_frame_in_picture = true;
 
-  RTPVideoHeader headers[3];
+  std::array<RTPVideoHeader, 3> headers;
   // Key frame.
   image._frameType = VideoFrameType::kVideoFrameKey;
   image.SetSpatialIndex(0);
@@ -1186,7 +1187,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest, ChangeFirstActiveLayer) {
   info.codecSpecific.VP9.first_frame_in_picture = true;
   info.end_of_picture = true;
 
-  RTPVideoHeader headers[8];
+  std::array<RTPVideoHeader, 8> headers;
   // S0 key frame.
   info.codecSpecific.VP9.num_spatial_layers = 2;
   info.codecSpecific.VP9.first_active_layer = 0;

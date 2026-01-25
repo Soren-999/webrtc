@@ -11,6 +11,7 @@
 #ifndef MODULES_AUDIO_CODING_TEST_TESTVADDTX_H_
 #define MODULES_AUDIO_CODING_TEST_TESTVADDTX_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -23,6 +24,7 @@
 #include "api/environment/environment.h"
 #include "api/neteq/neteq.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "common_audio/vad/include/vad.h"
 #include "modules/audio_coding/acm2/acm_resampler.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
@@ -41,7 +43,7 @@ class MonitoringAudioPacketizationCallback : public AudioPacketizationCallback {
   int32_t SendData(AudioFrameType frame_type,
                    uint8_t payload_type,
                    uint32_t timestamp,
-                   const uint8_t* payload_data,
+                   base::span<const uint8_t> payload_data,
                    size_t payload_len_bytes,
                    int64_t absolute_capture_timestamp_ms) override;
 
@@ -53,7 +55,7 @@ class MonitoringAudioPacketizationCallback : public AudioPacketizationCallback {
   // 0 - kEmptyFrame
   // 1 - kAudioFrameSpeech
   // 2 - kAudioFrameCN
-  uint32_t counter_[3];
+  std::array<uint32_t, 3> counter_;
   AudioPacketizationCallback* const next_;
 };
 
@@ -87,7 +89,7 @@ class TestVadDtx {
            int channels,
            absl::string_view out_filename,
            bool append,
-           const int* expects);
+           base::span<const int> expects);
 
   const Environment env_;
   const scoped_refptr<AudioEncoderFactory> encoder_factory_;

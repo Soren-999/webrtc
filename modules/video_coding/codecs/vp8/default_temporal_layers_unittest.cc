@@ -147,14 +147,15 @@ TEST_F(TemporalLayersTest, 2Layers) {
   constexpr size_t kPatternSize = 4;
   constexpr size_t kRepetitions = 4;
 
-  const int expected_flags[kPatternSize] = {
+  const std::array<int, kPatternSize> expected_flags = {
       ToVp8CodecFlags(kLast, kLast, true),
       ToVp8CodecFlags(kLast, kGolden, true),
       ToVp8CodecFlags(kLast, kLast, true),
       ToVp8CodecFlags(kLast | kGolden, kNone, false),
   };
-  const int expected_temporal_idx[kPatternSize] = {0, 1, 0, 1};
-  const bool expected_layer_sync[kPatternSize] = {false, true, false, false};
+  const std::array<int, kPatternSize> expected_temporal_idx = {0, 1, 0, 1};
+  const std::array<bool, kPatternSize> expected_layer_sync = {false, true,
+                                                              false, false};
 
   uint32_t timestamp = 0;
   for (size_t i = 0; i < kPatternSize * kRepetitions; ++i) {
@@ -188,7 +189,7 @@ TEST_F(TemporalLayersTest, 3Layers) {
                     kDefaultFramerate);
   tl.UpdateConfiguration(0);
 
-  int expected_flags[16] = {
+  std::array<int, 16> expected_flags = {
       kTemporalUpdateLast,
       kTemporalUpdateNoneNoRefGoldenAltRef,
       kTemporalUpdateGoldenWithoutDependency,
@@ -206,12 +207,12 @@ TEST_F(TemporalLayersTest, 3Layers) {
       kTemporalUpdateGolden,
       kTemporalUpdateNoneNoRefAltRef,
   };
-  int expected_temporal_idx[16] = {0, 2, 1, 2, 0, 2, 1, 2,
-                                   0, 2, 1, 2, 0, 2, 1, 2};
+  std::array<int, 16> expected_temporal_idx = {0, 2, 1, 2, 0, 2, 1, 2,
+                                               0, 2, 1, 2, 0, 2, 1, 2};
 
-  bool expected_layer_sync[16] = {false, true,  true,  false, false, false,
-                                  false, false, false, true,  true,  false,
-                                  false, false, false, false};
+  std::array<bool, 16> expected_layer_sync = {
+      false, true, true, false, false, false, false, false,
+      false, true, true, false, false, false, false, false};
 
   unsigned int timestamp = 0;
   for (int i = 0; i < 16; ++i) {
@@ -312,7 +313,7 @@ TEST_F(TemporalLayersTest, KeyFrame) {
                     kDefaultFramerate);
   tl.UpdateConfiguration(0);
 
-  int expected_flags[8] = {
+  std::array<int, 8> expected_flags = {
       kTemporalUpdateLastRefAltRef,
       kTemporalUpdateNoneNoRefGoldenAltRef,
       kTemporalUpdateGoldenWithoutDependency,
@@ -322,9 +323,9 @@ TEST_F(TemporalLayersTest, KeyFrame) {
       kTemporalUpdateGolden,
       kTemporalUpdateNone,
   };
-  int expected_temporal_idx[8] = {0, 2, 1, 2, 0, 2, 1, 2};
-  bool expected_layer_sync[8] = {true,  true,  true,  false,
-                                 false, false, false, false};
+  std::array<int, 8> expected_temporal_idx = {0, 2, 1, 2, 0, 2, 1, 2};
+  std::array<bool, 8> expected_layer_sync = {true,  true,  true,  false,
+                                             false, false, false, false};
 
   uint32_t timestamp = 0;
   for (int i = 0; i < 7; ++i) {

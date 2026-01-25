@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "rtc_base/checks.h"
 
@@ -44,7 +45,7 @@ void BlockDelayBuffer::DelaySignal(AudioBuffer* frame) {
   for (size_t ch = 0; ch < num_channels; ++ch) {
     RTC_DCHECK_EQ(buf_[ch].size(), frame->num_bands());
     RTC_DCHECK_EQ(buf_[ch].size(), num_bands);
-    ArrayView<float* const> frame_ch(frame->split_bands(ch), num_bands);
+    ArrayView<float* const> frame_ch(frame->split_bands(ch).data(), num_bands);
     const size_t delay = delay_;
 
     for (size_t band = 0; band < num_bands; ++band) {
@@ -54,7 +55,7 @@ void BlockDelayBuffer::DelaySignal(AudioBuffer* frame) {
       // Offloading these pointers and class variables to local variables allows
       // the compiler to optimize the below loop when compiling with
       // '-fno-strict-aliasing'.
-      float* buf_ch_band = buf_[ch][band].data();
+      base::span<float> buf_ch_band = buf_[ch][band];
       float* frame_ch_band = frame_ch[band];
 
       for (size_t k = 0, frame_length = frame_length_; k < frame_length; ++k) {

@@ -9,10 +9,13 @@
  */
 
 #include <array>
+#include <cstdint>
 #include <cstdlib>
 #include <memory>
 #include <vector>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "common_audio/resampler/push_sinc_resampler.h"
 #include "modules/audio_processing/agc2/cpu_features.h"
 #include "modules/audio_processing/agc2/rnn_vad/common.h"
@@ -87,8 +90,8 @@ TEST_P(RnnVadProbabilityParametrization, RnnVadProbabilityWithinTolerance) {
   float cumulative_error = 0.f;
   for (int i = 0; i < num_frames; ++i) {
     ASSERT_TRUE(samples_reader->ReadChunk(samples_48k));
-    decimator.Resample(samples_48k.data(), samples_48k.size(),
-                       samples_24k.data(), samples_24k.size());
+    decimator.Resample(samples_48k.data(), samples_48k.size(), samples_24k,
+                       samples_24k.size());
     bool is_silence = features_extractor.CheckSilenceComputeFeatures(
         {samples_24k.data(), kFrameSize10ms24kHz},
         {feature_vector.data(), kFeatureVectorSize});
@@ -123,9 +126,11 @@ TEST_P(RnnVadProbabilityParametrization, DISABLED_RnnVadPerformance) {
   prefetched_decimated_samples.resize(num_frames * kFrameSize10ms24kHz);
   for (int i = 0; i < num_frames; ++i) {
     ASSERT_TRUE(samples_reader->ReadChunk(samples));
-    decimator.Resample(samples.data(), samples.size(),
-                       &prefetched_decimated_samples[i * kFrameSize10ms24kHz],
-                       kFrameSize10ms24kHz);
+    decimator.Resample(
+        samples.data(), samples.size(),
+        base::span<float>(prefetched_decimated_samples)
+            .subspan(base::checked_cast<size_t>(i * kFrameSize10ms24kHz)),
+        kFrameSize10ms24kHz);
   }
   // Initialize.
   const AvailableCpuFeatures cpu_features = GetParam();

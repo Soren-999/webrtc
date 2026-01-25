@@ -142,7 +142,8 @@ int32_t Dav1dDecoder::Decode(const EncodedImage& encoded_image,
 
   ScopedDav1dData scoped_dav1d_data;
   Dav1dData& dav1d_data = scoped_dav1d_data.Data();
-  dav1d_data_wrap(&dav1d_data, encoded_image.data(), encoded_image.size(),
+  dav1d_data_wrap(&dav1d_data, encoded_image.data().data(),
+                  encoded_image.size(),
                   /*free_callback=*/&NullFreeCallback,
                   /*user_data=*/nullptr);
 

@@ -17,6 +17,7 @@
 #include "api/array_view.h"
 #include "api/scoped_refptr.h"
 #include "api/video/encoded_image.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -31,10 +32,10 @@ scoped_refptr<EncodedImageBuffer> VideoRtpDepacketizer::AssembleFrame(
   scoped_refptr<EncodedImageBuffer> bitstream =
       EncodedImageBuffer::Create(frame_size);
 
-  uint8_t* write_at = bitstream->data();
+  base::span<uint8_t> write_at = *bitstream;
   for (ArrayView<const uint8_t> payload : rtp_payloads) {
-    memcpy(write_at, payload.data(), payload.size());
-    write_at += payload.size();
+    memcpy(write_at.data(), payload.data(), payload.size());
+    write_at = write_at.subspan(payload.size());
   }
   RTC_DCHECK_EQ(write_at - bitstream->data(), bitstream->size());
   return bitstream;

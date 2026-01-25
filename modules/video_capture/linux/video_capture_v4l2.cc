@@ -24,6 +24,8 @@
 #include <new>
 
 #include "api/sequence_checker.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_video/libyuv/include/webrtc_libyuv.h"
 #include "media/base/video_common.h"
 #include "modules/video_capture/video_capture_defines.h"
@@ -61,7 +63,7 @@ VideoCaptureModuleV4L2::VideoCaptureModuleV4L2(Clock* clock)
       _deviceFd(-1),
       _buffersAllocatedByDevice(-1),
       _captureStarted(false),
-      _pool(nullptr) {}
+      _pool({}) {}
 
 int32_t VideoCaptureModuleV4L2::Init(const char* deviceUniqueIdUTF8) {
   RTC_DCHECK_RUN_ON(&api_checker_);
@@ -166,9 +168,11 @@ int32_t VideoCaptureModuleV4L2::StartCapture(
       V4L2_PIX_FMT_RGB565, V4L2_PIX_FMT_MJPEG,  V4L2_PIX_FMT_JPEG,
   };
   const bool isHd = capability.width > 640 || capability.height > 480;
-  unsigned int* fmts = isHd ? hdFmts : sdFmts;
-  static_assert(sizeof(hdFmts) == sizeof(sdFmts));
-  constexpr int nFormats = sizeof(hdFmts) / sizeof(unsigned int);
+  base::span<unsigned int> fmts = isHd ? hdFmts : sdFmts;
+  static_assert(base::SpanificationSizeofForStdArray(hdFmts) ==
+                base::SpanificationSizeofForStdArray(sdFmts));
+  constexpr int nFormats =
+      base::SpanificationSizeofForStdArray(hdFmts) / sizeof(unsigned int);
 
   // Enumerate image formats.
   struct v4l2_fmtdesc fmt;

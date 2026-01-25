@@ -14,6 +14,7 @@
 #include <math.h>
 #include <stdlib.h>
 
+#include <array>
 #include <cstdint>
 #include <memory>
 
@@ -336,7 +337,7 @@ class VCMLossProtectionLogic {
   int64_t _lastPacketPerFrameUpdateT;
   int64_t _lastPacketPerFrameUpdateTKey;
   ExpFilter _lossPr255;
-  VCMLossProbabilitySample _lossPrHistory[kLossPrHistorySize];
+  std::array<VCMLossProbabilitySample, kLossPrHistorySize> _lossPrHistory;
   uint8_t _shortMaxLossPr255;
   ExpFilter _packetsPerFrame;
   ExpFilter _packetsPerFrameKey;

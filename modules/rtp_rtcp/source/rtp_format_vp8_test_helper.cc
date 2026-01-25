@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtp_format_vp8.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/video_coding/codecs/interface/common_constants.h"
@@ -70,7 +71,7 @@ void RtpFormatVp8TestHelper::GetAllPacketsAndCheck(
     RtpPacketizerVp8* packetizer,
     ArrayView<const size_t> expected_sizes) {
   EXPECT_EQ(packetizer->NumPackets(), expected_sizes.size());
-  const uint8_t* data_ptr = payload_.begin();
+  base::span<const uint8_t> data_ptr = payload_.begin();
   RtpPacketToSend packet(kNoExtensions);
   for (size_t i = 0; i < expected_sizes.size(); ++i) {
     EXPECT_TRUE(packetizer->NextPacket(&packet));
@@ -82,8 +83,9 @@ void RtpFormatVp8TestHelper::GetAllPacketsAndCheck(
     // identical to the expected (as found in data_ptr).
     auto vp8_payload = rtp_payload.subview(payload_offset);
     ASSERT_GE(payload_.end() - data_ptr, static_cast<int>(vp8_payload.size()));
-    EXPECT_THAT(vp8_payload, ElementsAreArray(data_ptr, vp8_payload.size()));
-    data_ptr += vp8_payload.size();
+    EXPECT_THAT(vp8_payload,
+                ElementsAreArray(data_ptr.data(), vp8_payload.size()));
+    data_ptr = data_ptr.subspan(vp8_payload.size());
   }
   EXPECT_EQ(payload_.end() - data_ptr, 0);
 }

@@ -106,7 +106,7 @@ bool TestClient::CheckNextPacket(const char* buf,
   std::unique_ptr<Packet> packet = NextPacket(kTimeoutMs);
   if (packet) {
     res = (packet->buf.size() == size &&
-           memcmp(packet->buf.data(), buf, size) == 0 &&
+           memcmp(packet->buf.data().data(), buf, size) == 0 &&
            CheckTimestamp(packet->packet_time));
     if (addr)
       *addr = packet->addr;
@@ -159,7 +159,7 @@ TestClient::Packet::Packet(const ReceivedIpPacket& received_packet)
 
 TestClient::Packet::Packet(const Packet& p)
     : addr(p.addr),
-      buf(p.buf.data(), p.buf.size()),
+      buf(p.buf.data().data(), p.buf.size()),
       ecn(p.ecn),
       packet_time(p.packet_time) {}
 

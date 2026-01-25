@@ -20,6 +20,7 @@
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
 #include "api/rtp_headers.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/absolute_capture_time_sender.h"
@@ -312,8 +313,8 @@ bool RTPSenderAudio::SendTelephoneEventPacket(bool ended,
     packet->set_capture_time(clock_->CurrentTime());
 
     // Create DTMF data.
-    uint8_t* dtmfbuffer = packet->AllocatePayload(kDtmfSize);
-    RTC_DCHECK(dtmfbuffer);
+    base::span<uint8_t> dtmfbuffer = packet->AllocatePayload(kDtmfSize);
+    RTC_DCHECK(!dtmfbuffer.empty());
     /*    From RFC 2833:
      0                   1                   2                   3
      0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -331,7 +332,8 @@ bool RTPSenderAudio::SendTelephoneEventPacket(bool ended,
     // First byte is Event number, equals key number
     dtmfbuffer[0] = dtmf_current_event_.key;
     dtmfbuffer[1] = E | R | volume;
-    ByteWriter<uint16_t>::WriteBigEndian(dtmfbuffer + 2, duration);
+    ByteWriter<uint16_t>::WriteBigEndian(dtmfbuffer.subspan(2u).data(),
+                                         duration);
 
     packet->set_packet_type(RtpPacketMediaType::kAudio);
     packet->set_allow_retransmission(true);

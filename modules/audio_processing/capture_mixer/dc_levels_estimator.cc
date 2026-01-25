@@ -22,7 +22,7 @@ void UpdateDcEstimate(float one_by_num_samples_per_channel,
                       ArrayView<const float> audio,
                       float& dc_estimate) {
   constexpr float kForgettingFactor = 0.05f;
-  float mean = std::accumulate(audio.begin(), audio.end(), 0.0f) *
+  float mean = std::accumulate(audio.begin().data(), audio.end(), 0.0f) *
                one_by_num_samples_per_channel;
   dc_estimate += kForgettingFactor * (mean - dc_estimate);
 }

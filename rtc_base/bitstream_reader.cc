@@ -15,6 +15,8 @@
 #include <string>
 
 #include "absl/numeric/bits.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
@@ -36,7 +38,7 @@ uint64_t BitstreamReader::ReadBits(int bits) {
     // Reading fewer bits than what's left in the current byte, just
     // return the portion of this byte that is needed.
     int offset = (remaining_bits_in_first_byte - bits);
-    return ((*bytes_) >> offset) & ((1 << bits) - 1);
+    return ((bytes_[0]) >> offset) & ((1 << bits) - 1);
   }
 
   uint64_t result = 0;
@@ -44,20 +46,20 @@ uint64_t BitstreamReader::ReadBits(int bits) {
     // Read all bits that were left in the current byte and consume that byte.
     bits -= remaining_bits_in_first_byte;
     uint8_t mask = (1 << remaining_bits_in_first_byte) - 1;
-    result = static_cast<uint64_t>(*bytes_ & mask) << bits;
-    ++bytes_;
+    result = static_cast<uint64_t>(bytes_[0] & mask) << bits;
+    base::PreIncrementSpan(bytes_);
   }
 
   // Read as many full bytes as we can.
   while (bits >= 8) {
     bits -= 8;
-    result |= uint64_t{*bytes_} << bits;
-    ++bytes_;
+    result |= uint64_t{bytes_[0]} << bits;
+    base::PreIncrementSpan(bytes_);
   }
   // Whatever is left to read is smaller than a byte, so grab just the needed
   // bits and shift them into the lowest bits.
   if (bits > 0) {
-    result |= (*bytes_ >> (8 - bits));
+    result |= (bytes_[0] >> (8 - bits));
   }
   return result;
 }
@@ -73,10 +75,10 @@ int BitstreamReader::ReadBit() {
   int bit_position = remaining_bits_ % 8;
   if (bit_position == 0) {
     // Read the last bit from current byte and move to the next byte.
-    return (*bytes_++) & 0x01;
+    return ((base::PostIncrementSpan(bytes_))[0]) & 0x01;
   }
 
-  return (*bytes_ >> bit_position) & 0x01;
+  return (bytes_[0] >> bit_position) & 0x01;
 }
 
 void BitstreamReader::ConsumeBits(int bits) {
@@ -90,7 +92,7 @@ void BitstreamReader::ConsumeBits(int bits) {
   int remaining_bytes = (remaining_bits_ + 7) / 8;
   remaining_bits_ -= bits;
   int new_remaining_bytes = (remaining_bits_ + 7) / 8;
-  bytes_ += (remaining_bytes - new_remaining_bytes);
+  bytes_= bytes_.subspan(base::checked_cast<size_t>(remaining_bytes - new_remaining_bytes)));
 }
 
 uint32_t BitstreamReader::ReadNonSymmetric(uint32_t num_values) {

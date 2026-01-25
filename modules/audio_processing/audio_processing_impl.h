@@ -31,6 +31,7 @@
 #include "api/environment/environment.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/agc/agc_manager_direct.h"
 #include "modules/audio_processing/agc2/input_volume_stats_reporter.h"
 #include "modules/audio_processing/audio_buffer.h"
@@ -95,14 +96,14 @@ class AudioProcessingImpl : public AudioProcessing {
 
   // Capture-side exclusive methods possibly running APM in a
   // multi-threaded manner. Acquire the capture lock.
-  int ProcessStream(const int16_t* const src,
+  int ProcessStream(const base::span<const int16_t> src,
                     const StreamConfig& input_config,
                     const StreamConfig& output_config,
-                    int16_t* const dest) override;
-  int ProcessStream(const float* const* src,
+                    const base::span<int16_t> dest) override;
+  int ProcessStream(base::span<const float* const> src,
                     const StreamConfig& input_config,
                     const StreamConfig& output_config,
-                    float* const* dest) override;
+                    base::span<float* const> dest) override;
   bool GetLinearAecOutput(
       ArrayView<std::array<float, 160>> linear_output) const override;
   void set_output_will_be_muted(bool muted) override;
@@ -116,16 +117,16 @@ class AudioProcessingImpl : public AudioProcessing {
 
   // Render-side exclusive methods possibly running APM in a
   // multi-threaded manner. Acquire the render lock.
-  int ProcessReverseStream(const int16_t* const src,
+  int ProcessReverseStream(const base::span<const int16_t> src,
                            const StreamConfig& input_config,
                            const StreamConfig& output_config,
-                           int16_t* const dest) override;
-  int AnalyzeReverseStream(const float* const* data,
+                           const base::span<int16_t> dest) override;
+  int AnalyzeReverseStream(base::span<const float* const> data,
                            const StreamConfig& reverse_config) override;
-  int ProcessReverseStream(const float* const* src,
+  int ProcessReverseStream(base::span<const float* const> src,
                            const StreamConfig& input_config,
                            const StreamConfig& output_config,
-                           float* const* dest) override;
+                           base::span<float* const> dest) override;
 
   // Methods only accessed from APM submodules or
   // from AudioProcessing tests in a single-threaded manner.
@@ -306,7 +307,7 @@ class AudioProcessingImpl : public AudioProcessing {
 
   // Render-side exclusive methods possibly running APM in a multi-threaded
   // manner that are called with the render lock already acquired.
-  int AnalyzeReverseStreamLocked(const float* const* src,
+  int AnalyzeReverseStreamLocked(base::span<const float* const> src,
                                  const StreamConfig& input_config,
                                  const StreamConfig& output_config)
       RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_render_);
@@ -321,7 +322,8 @@ class AudioProcessingImpl : public AudioProcessing {
       RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_capture_);
 
   // Notifies attached AecDump of current configuration and capture data.
-  void RecordUnprocessedCaptureStream(const float* const* capture_stream)
+  void RecordUnprocessedCaptureStream(
+      base::span<const float* const> capture_stream)
       RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_capture_);
 
   void RecordUnprocessedCaptureStream(const int16_t* const data,
@@ -332,7 +334,7 @@ class AudioProcessingImpl : public AudioProcessing {
   // processed capture data and issues a capture stream recording
   // request.
   void RecordProcessedCaptureStream(
-      const float* const* processed_capture_stream)
+      base::span<const float* const> processed_capture_stream)
       RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_capture_);
 
   void RecordProcessedCaptureStream(const int16_t* const data,

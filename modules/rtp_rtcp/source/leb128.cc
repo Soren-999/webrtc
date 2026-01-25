@@ -12,6 +12,8 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 int Leb128Size(uint64_t value) {
@@ -48,7 +50,7 @@ uint64_t ReadLeb128(const uint8_t*& read_at, const uint8_t* end) {
   return 0;
 }
 
-int WriteLeb128(uint64_t value, uint8_t* buffer) {
+int WriteLeb128(uint64_t value, base::span<uint8_t> buffer) {
   int size = 0;
   while (value >= 0x80) {
     buffer[size] = 0x80 | (value & 0x7F);

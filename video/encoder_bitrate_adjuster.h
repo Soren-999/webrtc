@@ -11,6 +11,7 @@
 #ifndef VIDEO_ENCODER_BITRATE_ADJUSTER_H_
 #define VIDEO_ENCODER_BITRATE_ADJUSTER_H_
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -75,21 +76,24 @@ class EncoderBitrateAdjuster {
   // FPS allocation of temporal layers, per simulcast/spatial layer. Represented
   // as a Q8 fraction; 0 = 0%, 255 = 100%. See
   // VideoEncoder::EncoderInfo.fps_allocation.
-  absl::InlinedVector<uint8_t, kMaxTemporalStreams>
-      current_fps_allocation_[kMaxSpatialLayers];
+  std::array<absl::InlinedVector<uint8_t, kMaxTemporalStreams>,
+             kMaxSpatialLayers>
+      current_fps_allocation_;
 
   // Frames since layout was changed, mean that any simulcast, spatial or
   // temporal layer was either disabled or enabled.
   size_t frames_since_layout_change_;
-  std::unique_ptr<EncoderOvershootDetector>
-      overshoot_detectors_[kMaxSpatialLayers][kMaxTemporalStreams];
+  std::array<std::array<std::unique_ptr<EncoderOvershootDetector>,
+                        kMaxTemporalStreams>,
+             kMaxSpatialLayers>
+      overshoot_detectors_;
 
   // Per spatial layer track of average media utilization.
-  std::unique_ptr<RateUtilizationTracker>
-      media_rate_trackers_[kMaxSpatialLayers];
+  std::array<std::unique_ptr<RateUtilizationTracker>, kMaxSpatialLayers>
+      media_rate_trackers_;
 
   // Minimum bitrates allowed, per spatial layer.
-  uint32_t min_bitrates_bps_[kMaxSpatialLayers];
+  std::array<uint32_t, kMaxSpatialLayers> min_bitrates_bps_;
 
   // Codec type used for encoding.
   VideoCodecType codec_;

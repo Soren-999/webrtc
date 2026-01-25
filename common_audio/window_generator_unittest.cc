@@ -12,6 +12,7 @@
 
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -19,7 +20,7 @@ namespace webrtc {
 TEST(WindowGeneratorTest, KaiserBesselDerived) {
   float window[7];
 
-  memset(window, 0, sizeof(window));
+  memset(window.data(), 0, base::SpanificationSizeofForStdArray(window));
 
   WindowGenerator::KaiserBesselDerived(0.397856f, 2, window);
   ASSERT_NEAR(window[0], 0.707106f, 1e-6f);
@@ -52,7 +53,7 @@ TEST(WindowGeneratorTest, KaiserBesselDerived) {
 TEST(WindowGeneratorTest, Hanning) {
   float window[7];
 
-  memset(window, 0, sizeof(window));
+  memset(window.data(), 0, base::SpanificationSizeofForStdArray(window));
 
   window[0] = -1.0f;
   window[1] = -1.0f;

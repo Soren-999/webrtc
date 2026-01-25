@@ -107,7 +107,8 @@ class VectorMath {
 #endif
       break;
       default:
-        std::for_each(x.begin(), x.end(), [](float& a) { a = sqrtf(a); });
+        std::for_each(x.begin().data(), x.end(),
+                      [](float& a) { a = sqrtf(a); });
     }
   }
 
@@ -161,8 +162,8 @@ class VectorMath {
       } break;
 #endif
       default:
-        std::transform(x.begin(), x.end(), y.begin(), z.begin(),
-                       std::multiplies<float>());
+        std::transform(x.begin().data(), x.end(), y.begin().data(),
+                       z.begin().data(), std::multiplies<float>());
     }
   }
 
@@ -211,8 +212,8 @@ class VectorMath {
       } break;
 #endif
       default:
-        std::transform(x.begin(), x.end(), z.begin(), z.begin(),
-                       std::plus<float>());
+        std::transform(x.begin().data(), x.end(), z.begin().data(),
+                       z.begin().data(), std::plus<float>());
     }
   }
 

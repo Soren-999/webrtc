@@ -133,10 +133,10 @@ void GetLowestAndHighestQualityStreamIndixes(
     int* highest_quality_stream_idx) {
   const auto lowest_highest_quality_streams =
       absl::c_minmax_element(streams, StreamQualityCompare);
-  *lowest_quality_stream_idx =
-      std::distance(streams.begin(), lowest_highest_quality_streams.first);
-  *highest_quality_stream_idx =
-      std::distance(streams.begin(), lowest_highest_quality_streams.second);
+  *lowest_quality_stream_idx = std::distance(
+      streams.begin().data(), lowest_highest_quality_streams.first);
+  *highest_quality_stream_idx = std::distance(
+      streams.begin().data(), lowest_highest_quality_streams.second);
 }
 
 std::vector<uint32_t> GetStreamStartBitratesKbps(const Environment& env,
@@ -337,7 +337,7 @@ int SimulcastEncoderAdapter::InitEncode(
   int highest_quality_stream_idx = 0;
   if (!is_legacy_singlecast) {
     GetLowestAndHighestQualityStreamIndixes(
-        ArrayView<SimulcastStream>(codec_.simulcastStream,
+        ArrayView<SimulcastStream>(codec_.simulcastStream.data(),
                                    total_streams_count_),
         &lowest_quality_stream_idx, &highest_quality_stream_idx);
   }

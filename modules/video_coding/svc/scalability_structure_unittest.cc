@@ -115,14 +115,14 @@ TEST_P(ScalabilityStructureTest,
       controller->StreamConfig();
   EXPECT_EQ(config.num_spatial_layers, static_config->num_spatial_layers);
   EXPECT_EQ(config.num_temporal_layers, static_config->num_temporal_layers);
-  EXPECT_THAT(
-      MakeArrayView(config.scaling_factor_num, config.num_spatial_layers),
-      ElementsAreArray(static_config->scaling_factor_num,
-                       static_config->num_spatial_layers));
-  EXPECT_THAT(
-      MakeArrayView(config.scaling_factor_den, config.num_spatial_layers),
-      ElementsAreArray(static_config->scaling_factor_den,
-                       static_config->num_spatial_layers));
+  EXPECT_THAT(MakeArrayView(config.scaling_factor_num.data(),
+                            config.num_spatial_layers),
+              ElementsAreArray(static_config->scaling_factor_num.data(),
+                               static_config->num_spatial_layers));
+  EXPECT_THAT(MakeArrayView(config.scaling_factor_den.data(),
+                            config.num_spatial_layers),
+              ElementsAreArray(static_config->scaling_factor_den.data(),
+                               static_config->num_spatial_layers));
 }
 
 TEST_P(ScalabilityStructureTest,

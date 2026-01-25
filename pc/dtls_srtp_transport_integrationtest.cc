@@ -111,7 +111,7 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
 
     transport->SetRemoteParameters(
         fingerprint->algorithm,
-        reinterpret_cast<const uint8_t*>(fingerprint->digest.data()),
+        base::as_byte_span(fingerprint->digest.data().data()),
         fingerprint->digest.size(), std::nullopt);
   }
 
@@ -176,7 +176,7 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
     size_t rtp_len = sizeof(kPcmuFrame);
     size_t packet_size = rtp_len + kRtpAuthTagLen;
     Buffer rtp_packet_buffer = Buffer::CreateUninitializedWithSize(packet_size);
-    char* rtp_packet_data = rtp_packet_buffer.data<char>();
+    char* rtp_packet_data = rtp_packet_buffer.data<char>().data();
     memcpy(rtp_packet_data, kPcmuFrame, rtp_len);
 
     return {rtp_packet_data, rtp_len, packet_size};
@@ -194,11 +194,13 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
             {.timeout = TimeDelta::Millis(kTimeout), .clock = &fake_clock_}),
         IsRtcOk());
     EXPECT_EQ(1, dtls_srtp_transport_observer_.rtp_count());
-    ASSERT_TRUE(dtls_srtp_transport_observer_.last_recv_rtp_packet().data());
+    ASSERT_TRUE(
+        dtls_srtp_transport_observer_.last_recv_rtp_packet().data().data());
     EXPECT_EQ(
         0,
-        std::memcmp(dtls_srtp_transport_observer_.last_recv_rtp_packet().data(),
-                    kPcmuFrame, sizeof(kPcmuFrame)));
+        std::memcmp(
+            dtls_srtp_transport_observer_.last_recv_rtp_packet().data().data(),
+            kPcmuFrame, sizeof(kPcmuFrame)));
   }
 
   void SendRtpPacketFromDtlsSrtpToSrtp() {
@@ -213,10 +215,11 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
             {.timeout = TimeDelta::Millis(kTimeout), .clock = &fake_clock_}),
         IsRtcOk());
     EXPECT_EQ(1, srtp_transport_observer_.rtp_count());
-    ASSERT_TRUE(srtp_transport_observer_.last_recv_rtp_packet().data());
-    EXPECT_EQ(
-        0, std::memcmp(srtp_transport_observer_.last_recv_rtp_packet().data(),
-                       kPcmuFrame, sizeof(kPcmuFrame)));
+    ASSERT_TRUE(srtp_transport_observer_.last_recv_rtp_packet().data().data());
+    EXPECT_EQ(0,
+              std::memcmp(
+                  srtp_transport_observer_.last_recv_rtp_packet().data().data(),
+                  kPcmuFrame, sizeof(kPcmuFrame)));
   }
 
  private:

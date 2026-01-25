@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
@@ -26,6 +27,8 @@
 #include "api/units/timestamp.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "call/rtp_packet_sink_interface.h"
 #include "call/rtp_stream_receiver_controller.h"
 #include "call/rtp_stream_receiver_controller_interface.h"
@@ -174,12 +177,13 @@ class RtpRtcpRtxNackTest : public ::testing::Test {
     media_receiver_ = transport_.stream_receiver_controller_.CreateReceiver(
         kTestSsrc, &media_stream_);
 
-    for (size_t n = 0; n < sizeof(payload_data); n++) {
+    for (size_t n = 0; n < base::SpanificationSizeofForStdArray(payload_data);
+         n++) {
       payload_data[n] = n % 10;
     }
   }
 
-  int BuildNackList(uint16_t* nack_list) {
+  int BuildNackList(base::span<uint16_t> nack_list) {
     media_stream_.sequence_numbers_.sort();
     std::list<uint16_t> missing_sequence_numbers;
     std::list<uint16_t>::iterator it = media_stream_.sequence_numbers_.begin();
@@ -227,7 +231,8 @@ class RtpRtcpRtxNackTest : public ::testing::Test {
       EXPECT_TRUE(rtp_sender_video_->SendVideo(
           kPayloadType, VideoCodecType::kVideoCodecGeneric, timestamp,
           /*capture_time=*/Timestamp::Millis(timestamp / 90), payload_data,
-          sizeof(payload_data), video_header, TimeDelta::Zero(), {}));
+          base::SpanificationSizeofForStdArray(payload_data), video_header,
+          TimeDelta::Zero(), {}));
       // Min required delay until retransmit = 5 + RTT ms (RTT = 0).
       fake_clock_.AdvanceTimeMilliseconds(5);
       int length = BuildNackList(nack_list);
@@ -251,7 +256,7 @@ class RtpRtcpRtxNackTest : public ::testing::Test {
       {kRtxPayloadType, kPayloadType}};
   VerifyingMediaStream media_stream_;
   RtxReceiveStream rtx_stream_;
-  uint8_t payload_data[65000];
+  std::array<uint8_t, 65000> payload_data;
   RateLimiter retransmission_rate_limiter_;
   std::unique_ptr<RtpStreamReceiverInterface> media_receiver_;
   std::unique_ptr<RtpStreamReceiverInterface> rtx_receiver_;
@@ -278,8 +283,9 @@ TEST_F(RtpRtcpRtxNackTest, LongNackList) {
     video_header.frame_type = VideoFrameType::kVideoFrameDelta;
     EXPECT_TRUE(rtp_sender_video_->SendVideo(
         kPayloadType, VideoCodecType::kVideoCodecGeneric, timestamp,
-        Timestamp::Millis(timestamp / 90), payload_data, sizeof(payload_data),
-        video_header, TimeDelta::Zero(), {}));
+        Timestamp::Millis(timestamp / 90), payload_data,
+        base::SpanificationSizeofForStdArray(payload_data), video_header,
+        TimeDelta::Zero(), {}));
     // Prepare next frame.
     timestamp += 3000;
     fake_clock_.AdvanceTimeMilliseconds(33);

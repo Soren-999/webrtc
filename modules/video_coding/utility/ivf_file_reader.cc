@@ -24,6 +24,7 @@
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
 #include "api/video_codecs/video_codec.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/video_coding/utility/ivf_defines.h"
 #include "rtc_base/checks.h"
@@ -75,7 +76,7 @@ bool IvfFileReader::Reset() {
     return false;
   }
 
-  if (memcmp(&ivf_header[0], kFileHeaderStart, 4) != 0) {
+  if (memcmp(ivf_header.data(), kFileHeaderStart, 4) != 0) {
     RTC_LOG(LS_ERROR) << "File is not in IVF format: DKIF header expected";
     return false;
   }
@@ -86,8 +87,10 @@ bool IvfFileReader::Reset() {
   }
   codec_type_ = *codec_type;
 
-  width_ = ByteReader<uint16_t>::ReadLittleEndian(&ivf_header[12]);
-  height_ = ByteReader<uint16_t>::ReadLittleEndian(&ivf_header[14]);
+  width_ = ByteReader<uint16_t>::ReadLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(12u));
+  height_ = ByteReader<uint16_t>::ReadLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(14u));
   if (width_ == 0 || height_ == 0) {
     RTC_LOG(LS_ERROR) << "Invalid IVF header: width or height is 0";
     return false;
@@ -191,27 +194,33 @@ bool IvfFileReader::Close() {
   return true;
 }
 
-std::optional<VideoCodecType> IvfFileReader::ParseCodecType(uint8_t* buffer,
-                                                            size_t start_pos) {
-  if (memcmp(&buffer[start_pos], kVp8Header, kCodecTypeBytesCount) == 0) {
+std::optional<VideoCodecType> IvfFileReader::ParseCodecType(
+    base::span<uint8_t> buffer,
+    size_t start_pos) {
+  if (memcmp(buffer.subspan(start_pos).data(), kVp8Header,
+             kCodecTypeBytesCount) == 0) {
     return VideoCodecType::kVideoCodecVP8;
   }
-  if (memcmp(&buffer[start_pos], kVp9Header, kCodecTypeBytesCount) == 0) {
+  if (memcmp(buffer.subspan(start_pos).data(), kVp9Header,
+             kCodecTypeBytesCount) == 0) {
     return VideoCodecType::kVideoCodecVP9;
   }
-  if (memcmp(&buffer[start_pos], kAv1Header, kCodecTypeBytesCount) == 0) {
+  if (memcmp(buffer.subspan(start_pos).data(), kAv1Header,
+             kCodecTypeBytesCount) == 0) {
     return VideoCodecType::kVideoCodecAV1;
   }
-  if (memcmp(&buffer[start_pos], kH264Header, kCodecTypeBytesCount) == 0) {
+  if (memcmp(buffer.subspan(start_pos).data(), kH264Header,
+             kCodecTypeBytesCount) == 0) {
     return VideoCodecType::kVideoCodecH264;
   }
-  if (memcmp(&buffer[start_pos], kH265Header, kCodecTypeBytesCount) == 0) {
+  if (memcmp(buffer.subspan(start_pos).data(), kH265Header,
+             kCodecTypeBytesCount) == 0) {
     return VideoCodecType::kVideoCodecH265;
   }
   has_error_ = true;
   RTC_LOG(LS_ERROR) << "Unknown codec type: "
                     << std::string(
-                           reinterpret_cast<char const*>(&buffer[start_pos]),
+                           base::as_byte_span(buffer.subspan(start_pos).data()),
                            kCodecTypeBytesCount);
   return std::nullopt;
 }
@@ -230,8 +239,8 @@ std::optional<IvfFileReader::FrameHeader> IvfFileReader::ReadNextFrameHeader() {
   FrameHeader header;
   header.frame_size = static_cast<size_t>(
       ByteReader<uint32_t>::ReadLittleEndian(&ivf_frame_header[0]));
-  header.timestamp =
-      ByteReader<uint64_t>::ReadLittleEndian(&ivf_frame_header[4]);
+  header.timestamp = ByteReader<uint64_t>::ReadLittleEndian(
+      base::span<uint8_t>(ivf_frame_header).subspan(4u));
 
   if (header.frame_size == 0) {
     has_error_ = true;

@@ -15,6 +15,8 @@
 #include <cstdint>
 
 #include "api/audio/audio_frame.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -26,8 +28,9 @@ void FillFrameWithConstants(size_t samples_per_channel,
                             AudioFrame* frame) {
   frame->num_channels_ = number_of_channels;
   frame->samples_per_channel_ = samples_per_channel;
-  int16_t* frame_data = frame->mutable_data();
-  std::fill(frame_data, frame_data + samples_per_channel * number_of_channels,
+  base::span<int16_t> frame_data = frame->mutable_data();
+  std::fill(frame_data.data(),
+            frame_data.subspan(samples_per_channel * number_of_channels).data(),
             value);
 }
 }  // namespace
@@ -44,9 +47,11 @@ TEST(AudioFrameManipulator, CompareForwardRampWithExpectedResultStereo) {
 
   const int total_samples = kSamplesPerChannel * kNumberOfChannels;
   const int16_t expected_result[total_samples] = {0, 0, 1, 1, 2, 2, 3, 3, 4, 4};
-  const int16_t* frame_data = frame.data();
-  EXPECT_TRUE(
-      std::equal(frame_data, frame_data + total_samples, expected_result));
+  base::span<const int16_t> frame_data = frame.data();
+  EXPECT_TRUE(std::equal(
+      frame_data.data(),
+      frame_data.subspan(base::checked_cast<size_t>(total_samples)).data(),
+      expected_result));
 }
 
 TEST(AudioFrameManipulator, CompareBackwardRampWithExpectedResultMono) {
@@ -61,9 +66,11 @@ TEST(AudioFrameManipulator, CompareBackwardRampWithExpectedResultMono) {
 
   const int total_samples = kSamplesPerChannel * kNumberOfChannels;
   const int16_t expected_result[total_samples] = {5, 4, 3, 2, 1};
-  const int16_t* frame_data = frame.data();
-  EXPECT_TRUE(
-      std::equal(frame_data, frame_data + total_samples, expected_result));
+  base::span<const int16_t> frame_data = frame.data();
+  EXPECT_TRUE(std::equal(
+      frame_data.data(),
+      frame_data.subspan(base::checked_cast<size_t>(total_samples)).data(),
+      expected_result));
 }
 
 }  // namespace webrtc

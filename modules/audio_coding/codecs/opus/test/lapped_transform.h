@@ -15,6 +15,7 @@
 #include <cstddef>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "common_audio/real_fourier.h"
 #include "modules/audio_coding/codecs/opus/test/blocker.h"
 #include "rtc_base/checks.h"
@@ -30,11 +31,11 @@ class AlignedArray {
   AlignedArray(size_t rows, size_t cols, size_t alignment)
       : rows_(rows), cols_(cols) {
     RTC_CHECK_GT(alignment, 0);
-    head_row_ =
-        static_cast<T**>(AlignedMalloc(rows_ * sizeof(*head_row_), alignment));
+    head_row_ = static_cast<T**>(
+        AlignedMalloc(rows_ * sizeof(head_row_[0]), alignment));
     for (size_t i = 0; i < rows_; ++i) {
       head_row_[i] = static_cast<T*>(
-          AlignedMalloc(cols_ * sizeof(**head_row_), alignment));
+          AlignedMalloc(cols_ * sizeof(*head_row_[0]), alignment));
     }
   }
 
@@ -45,11 +46,11 @@ class AlignedArray {
     AlignedFree(head_row_);
   }
 
-  T* const* Array() { return head_row_; }
+  base::span<T* const> Array() { return head_row_; }
 
-  const T* const* Array() const { return head_row_; }
+  const T* const* Array() const { return head_row_.data(); }
 
-  T* Row(size_t row) {
+  base::span<T> Row(size_t row) {
     RTC_CHECK_LE(row, rows_);
     return head_row_[row];
   }
@@ -62,7 +63,7 @@ class AlignedArray {
  private:
   size_t rows_;
   size_t cols_;
-  T** head_row_;
+  base::span<T*> head_row_;
 };
 
 // Helper class for audio processing modules which operate on frequency domain
@@ -79,11 +80,12 @@ class LappedTransform {
    public:
     virtual ~Callback() {}
 
-    virtual void ProcessAudioBlock(const std::complex<float>* const* in_block,
-                                   size_t num_in_channels,
-                                   size_t frames,
-                                   size_t num_out_channels,
-                                   std::complex<float>* const* out_block) = 0;
+    virtual void ProcessAudioBlock(
+        base::span<const std::complex<float>* const> in_block,
+        size_t num_in_channels,
+        size_t frames,
+        size_t num_out_channels,
+        base::span<std::complex<float>* const> out_block) = 0;
   };
 
   // Construct a transform instance. `chunk_length` is the number of samples in
@@ -105,7 +107,8 @@ class LappedTransform {
   // blocks, transforms them to frequency domain, calls the callback for each
   // block and returns a de-blocked time domain chunk of audio through
   // `out_chunk`. Both buffers are caller-owned.
-  void ProcessChunk(const float* const* in_chunk, float* const* out_chunk);
+  void ProcessChunk(base::span<const float* const> in_chunk,
+                    base::span<float* const> out_chunk);
 
   // Get the chunk length.
   //
@@ -145,11 +148,11 @@ class LappedTransform {
    public:
     explicit BlockThunk(LappedTransform* parent) : parent_(parent) {}
 
-    void ProcessBlock(const float* const* input,
+    void ProcessBlock(base::span<const float* const> input,
                       size_t num_frames,
                       size_t num_input_channels,
                       size_t num_output_channels,
-                      float* const* output) override;
+                      base::span<float* const> output) override;
 
    private:
     LappedTransform* const parent_;

@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
 /* Tables for data buffer indexes that are bit reversed and thus need to be
@@ -45,7 +46,7 @@ static const int16_t index_8[240] = {
     163, 197, 167, 229, 171, 213, 173, 181, 175, 245, 179, 205, 183, 237, 187,
     221, 191, 253, 199, 227, 203, 211, 207, 243, 215, 235, 223, 251, 239, 247};
 
-void WebRtcSpl_ComplexBitReverse(int16_t* __restrict complex_data, int stages) {
+void WebRtcSpl_ComplexBitReverse(base::span<int16_t>complex_data, int stages) {
   /* For any specific value of stages, we know exactly the indexes that are
    * bit reversed. Currently (Feb. 2012) in WebRTC the only possible values of
    * stages are 7 and 8, so we use tables to save unnecessary iterations and
@@ -54,7 +55,7 @@ void WebRtcSpl_ComplexBitReverse(int16_t* __restrict complex_data, int stages) {
   if (stages == 7 || stages == 8) {
     int m = 0;
     int length = 112;
-    const int16_t* index = index_7;
+    base::span<const int16_t>index = index_7;
 
     if (stages == 8) {
       length = 240;
@@ -67,7 +68,7 @@ void WebRtcSpl_ComplexBitReverse(int16_t* __restrict complex_data, int stages) {
        * and imaginary elements from complex_data in one instruction, reducing
        * complexity.
        */
-      int32_t* complex_data_ptr = (int32_t*)complex_data;
+      base::span<int32_t>complex_data_ptr = (int32_t*)complex_data;
       int32_t temp = 0;
 
       temp = complex_data_ptr[index[m]]; /* Real and imaginary */
@@ -81,7 +82,7 @@ void WebRtcSpl_ComplexBitReverse(int16_t* __restrict complex_data, int stages) {
 
     /* Decimation in time - re-order data */
     for (m = 1; m <= nn; ++m) {
-      int32_t* complex_data_ptr = (int32_t*)complex_data;
+      base::span<int32_t>complex_data_ptr = (int32_t*)complex_data;
       int32_t temp = 0;
 
       /* Find out indexes that are bit-reversed. */

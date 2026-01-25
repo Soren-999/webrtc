@@ -10,6 +10,7 @@
 
 #include "modules/audio_processing/vad/standalone_vad.h"
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -87,7 +88,7 @@ TEST(StandaloneVadTest, ActivityDetection) {
     if (num_frames == kNumVadFramesToProcess) {
       num_frames = 0;
       int referece_activity;
-      double p[kNumVadFramesToProcess];
+      std::array<double, kNumVadFramesToProcess> p;
       EXPECT_EQ(1u, fread(&referece_activity, sizeof(referece_activity), 1,
                           reference_file));
       int activity = vad->GetActivity(p, kNumVadFramesToProcess);

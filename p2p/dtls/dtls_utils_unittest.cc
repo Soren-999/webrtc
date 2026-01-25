@@ -20,7 +20,7 @@
 namespace webrtc {
 
 std::vector<uint8_t> ToVector(ArrayView<const uint8_t> array) {
-  return std::vector<uint8_t>(array.begin(), array.end());
+  return std::vector<uint8_t>(array.begin().data(), array.end());
 }
 
 TEST(PacketStash, Add) {

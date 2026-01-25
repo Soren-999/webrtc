@@ -14,6 +14,8 @@
 #include <cstddef>
 #include <numbers>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 SinusoidalLinearChirpSource::SinusoidalLinearChirpSource(int sample_rate,
@@ -30,7 +32,8 @@ SinusoidalLinearChirpSource::SinusoidalLinearChirpSource(int sample_rate,
   k_ = (max_frequency_ - kMinFrequency) / duration;
 }
 
-void SinusoidalLinearChirpSource::Run(size_t frames, float* destination) {
+void SinusoidalLinearChirpSource::Run(size_t frames,
+                                      base::span<float> destination) {
   for (size_t i = 0; i < frames; ++i, ++current_index_) {
     // Filter out frequencies higher than Nyquist.
     if (Frequency(current_index_) > 0.5 * sample_rate_) {

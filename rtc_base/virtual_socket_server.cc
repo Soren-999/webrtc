@@ -28,6 +28,7 @@
 #include "api/sequence_checker.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
@@ -80,12 +81,12 @@ class VirtualSocketPacket {
       : size_(size), consumed_(0), ecn_(ecn), from_(from) {
     RTC_DCHECK(nullptr != data);
     data_ = new char[size_];
-    memcpy(data_, data, size_);
+    memcpy(data_.data(), data, size_);
   }
 
   ~VirtualSocketPacket() { delete[] data_; }
 
-  const char* data() const { return data_ + consumed_; }
+  const char* data() const { return data_.subspan(consumed_).data(); }
   size_t size() const { return size_ - consumed_; }
   EcnMarking ecn() const { return ecn_; }
   const SocketAddress& from() const { return from_; }
@@ -97,7 +98,7 @@ class VirtualSocketPacket {
   }
 
  private:
-  char* data_;
+  base::span<char> data_;
   size_t size_, consumed_;
   EcnMarking ecn_;
   SocketAddress from_;
@@ -283,7 +284,7 @@ int VirtualSocket::RecvFrom(void* pv,
   ReceiveBuffer receive_buffer(payload);
   int bytes_received = DoRecvFrom(receive_buffer);
   if (bytes_received > 0) {
-    memcpy(pv, payload.data(), bytes_received);
+    memcpy(pv, payload.data().data(), bytes_received);
   }
   *paddr = receive_buffer.source_address;
   return bytes_received;

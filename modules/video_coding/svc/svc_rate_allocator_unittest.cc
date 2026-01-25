@@ -25,6 +25,7 @@
 #include "api/video_codecs/scalability_mode.h"
 #include "api/video_codecs/spatial_layer.h"
 #include "api/video_codecs/video_codec.h"
+#include "base/containers/span.h"
 #include "modules/video_coding/codecs/av1/av1_svc_config.h"
 #include "modules/video_coding/codecs/vp9/svc_config.h"
 #include "rtc_base/checks.h"
@@ -129,7 +130,7 @@ TEST(SvcRateAllocatorTest,
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
 
-  const SpatialLayer* layers = codec.spatialLayers;
+  base::span<const SpatialLayer> layers = codec.spatialLayers;
 
   VideoBitrateAllocation allocation = allocator.Allocate(
       VideoBitrateAllocationParameters(layers[0].minBitrate * 1000 / 2, 30));
@@ -144,7 +145,7 @@ TEST(SvcRateAllocatorTest, Disable640x360Layer) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
 
-  const SpatialLayer* layers = codec.spatialLayers;
+  base::span<const SpatialLayer> layers = codec.spatialLayers;
 
   size_t min_bitrate_for_640x360_layer_kbps =
       layers[0].minBitrate + layers[1].minBitrate;
@@ -162,7 +163,7 @@ TEST(SvcRateAllocatorTest, Disable1280x720Layer) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
 
-  const SpatialLayer* layers = codec.spatialLayers;
+  base::span<const SpatialLayer> layers = codec.spatialLayers;
 
   size_t min_bitrate_for_1280x720_layer_kbps =
       layers[0].minBitrate + layers[1].minBitrate + layers[2].minBitrate;
@@ -181,7 +182,7 @@ TEST(SvcRateAllocatorTest, BitrateIsCapped) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
 
-  const SpatialLayer* layers = codec.spatialLayers;
+  base::span<const SpatialLayer> layers = codec.spatialLayers;
 
   const uint32_t link_mbps = 100;
   VideoBitrateAllocation allocation = allocator.Allocate(
@@ -199,7 +200,7 @@ TEST(SvcRateAllocatorTest, MinBitrateToGetQualityLayer) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SvcRateAllocator allocator = SvcRateAllocator(codec, field_trials);
 
-  const SpatialLayer* layers = codec.spatialLayers;
+  base::span<const SpatialLayer> layers = codec.spatialLayers;
 
   EXPECT_LE(codec.VP9()->numberOfSpatialLayers, 3U);
 

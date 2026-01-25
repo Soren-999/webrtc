@@ -18,6 +18,8 @@
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/units/time_delta.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
@@ -113,7 +115,7 @@ int16_t FakeAudioCaptureModule::RecordingDevices() {
 
 int32_t FakeAudioCaptureModule::PlayoutDeviceName(
     uint16_t /*index*/,
-    char /*name*/[webrtc::kAdmMaxDeviceNameSize],
+    base::span<char, webrtc::kAdmMaxDeviceNameSize>,
     char /*guid*/[webrtc::kAdmMaxGuidSize]) {
   RTC_DCHECK_NOTREACHED();
   return 0;
@@ -121,7 +123,7 @@ int32_t FakeAudioCaptureModule::PlayoutDeviceName(
 
 int32_t FakeAudioCaptureModule::RecordingDeviceName(
     uint16_t /*index*/,
-    char /*name*/[webrtc::kAdmMaxDeviceNameSize],
+    base::span<char, webrtc::kAdmMaxDeviceNameSize>,
     char /*guid*/[webrtc::kAdmMaxGuidSize]) {
   RTC_DCHECK_NOTREACHED();
   return 0;
@@ -403,22 +405,25 @@ bool FakeAudioCaptureModule::Initialize() {
 }
 
 void FakeAudioCaptureModule::SetSendBuffer(int value) {
-  Sample* buffer_ptr = reinterpret_cast<Sample*>(send_buffer_);
+  base::span<Sample> buffer_ptr = reinterpret_cast<Sample*>(send_buffer_);
   const size_t buffer_size_in_samples =
-      sizeof(send_buffer_) / kNumberBytesPerSample;
+      base::SpanificationSizeofForStdArray(send_buffer_) /
+      kNumberBytesPerSample;
   for (size_t i = 0; i < buffer_size_in_samples; ++i) {
     buffer_ptr[i] = value;
   }
 }
 
 void FakeAudioCaptureModule::ResetRecBuffer() {
-  memset(rec_buffer_, 0, sizeof(rec_buffer_));
+  memset(rec_buffer_.data(), 0,
+         base::SpanificationSizeofForStdArray(rec_buffer_));
 }
 
 bool FakeAudioCaptureModule::CheckRecBuffer(int value) {
-  const Sample* buffer_ptr = reinterpret_cast<const Sample*>(rec_buffer_);
+  base::span<const Sample> buffer_ptr =
+      reinterpret_cast<const Sample*>(rec_buffer_);
   const size_t buffer_size_in_samples =
-      sizeof(rec_buffer_) / kNumberBytesPerSample;
+      base::SpanificationSizeofForStdArray(rec_buffer_) / kNumberBytesPerSample;
   for (size_t i = 0; i < buffer_size_in_samples; ++i) {
     if (buffer_ptr[i] >= value)
       return true;

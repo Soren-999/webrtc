@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
 #include <optional>
 
 #include "api/units/timestamp.h"
@@ -83,7 +84,7 @@ class EncodedFrame : public EncodedImage {
   // TODO(philipel): Add simple modify/access functions to prevent adding too
   // many `references`.
   size_t num_references = 0;
-  int64_t references[kMaxFrameReferences];
+  std::array<int64_t, kMaxFrameReferences> references;
   // Is this subframe the last one in the superframe (In RTP stream that would
   // mean that the last packet has a marker bit set).
   bool is_last_spatial_layer = true;

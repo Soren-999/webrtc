@@ -11,6 +11,7 @@
 #include "video/corruption_detection/halton_sequence.h"
 
 #include <algorithm>
+#include <array>
 #include <vector>
 
 #include "rtc_base/checks.h"
@@ -19,7 +20,7 @@ namespace webrtc {
 namespace {
 
 constexpr int kMaxDimensions = 5;
-const int kBases[kMaxDimensions] = {2, 3, 5, 7, 11};
+const std::array<int, kMaxDimensions> kBases = {2, 3, 5, 7, 11};
 
 double GetVanDerCorputSequenceElement(int sequence_idx, int base) {
   if (sequence_idx < 0 || base < 2) {

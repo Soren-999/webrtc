@@ -15,6 +15,8 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -69,9 +71,9 @@ static int BitCount(uint32_t u32) {
 //                            input vector have the same value
 //
 static void BitCountComparison(uint32_t binary_vector,
-                               const uint32_t* binary_matrix,
+                               base::span<const uint32_t> binary_matrix,
                                int matrix_size,
-                               int32_t* bit_counts) {
+                               base::span<int32_t> bit_counts) {
   int n = 0;
 
   // Compare `binary_vector` with all rows of the `binary_matrix`
@@ -274,11 +276,11 @@ void WebRtc_FreeBinaryDelayEstimatorFarend(BinaryDelayEstimatorFarend* self) {
     return;
   }
 
-  free(self->binary_far_history);
-  self->binary_far_history = nullptr;
+  free(self->binary_far_history.data());
+  self->binary_far_history = {};
 
-  free(self->far_bit_counts);
-  self->far_bit_counts = nullptr;
+  free(self->far_bit_counts.data());
+  self->far_bit_counts = {};
 
   free(self);
 }
@@ -297,8 +299,8 @@ BinaryDelayEstimatorFarend* WebRtc_CreateBinaryDelayEstimatorFarend(
   }
 
   self->history_size = 0;
-  self->binary_far_history = nullptr;
-  self->far_bit_counts = nullptr;
+  self->binary_far_history = {};
+  self->far_bit_counts = {};
   if (WebRtc_AllocateFarendBufferMemory(self, history_size) == 0) {
     WebRtc_FreeBinaryDelayEstimatorFarend(self);
     self = nullptr;
@@ -311,10 +313,11 @@ int WebRtc_AllocateFarendBufferMemory(BinaryDelayEstimatorFarend* self,
   RTC_DCHECK(self);
   // (Re-)Allocate memory for history buffers.
   self->binary_far_history = static_cast<uint32_t*>(
-      realloc(self->binary_far_history,
-              history_size * sizeof(*self->binary_far_history)));
-  self->far_bit_counts = static_cast<int*>(realloc(
-      self->far_bit_counts, history_size * sizeof(*self->far_bit_counts)));
+      realloc(self->binary_far_history.data(),
+              history_size * sizeof(self->binary_far_history[0])));
+  self->far_bit_counts = static_cast<int*>(
+      realloc(self->far_bit_counts.data(),
+              history_size * sizeof(self->far_bit_counts[0])));
   if ((self->binary_far_history == nullptr) ||
       (self->far_bit_counts == nullptr)) {
     history_size = 0;
@@ -323,9 +326,9 @@ int WebRtc_AllocateFarendBufferMemory(BinaryDelayEstimatorFarend* self,
   if (history_size > self->history_size) {
     int size_diff = history_size - self->history_size;
     memset(&self->binary_far_history[self->history_size], 0,
-           sizeof(*self->binary_far_history) * size_diff);
+           sizeof(self->binary_far_history[0]) * size_diff);
     memset(&self->far_bit_counts[self->history_size], 0,
-           sizeof(*self->far_bit_counts) * size_diff);
+           sizeof(self->far_bit_counts[0]) * size_diff);
   }
   self->history_size = history_size;
 
@@ -334,8 +337,9 @@ int WebRtc_AllocateFarendBufferMemory(BinaryDelayEstimatorFarend* self,
 
 void WebRtc_InitBinaryDelayEstimatorFarend(BinaryDelayEstimatorFarend* self) {
   RTC_DCHECK(self);
-  memset(self->binary_far_history, 0, sizeof(uint32_t) * self->history_size);
-  memset(self->far_bit_counts, 0, sizeof(int) * self->history_size);
+  memset(self->binary_far_history.data(), 0,
+         sizeof(uint32_t) * self->history_size);
+  memset(self->far_bit_counts.data(), 0, sizeof(int) * self->history_size);
 }
 
 void WebRtc_SoftResetBinaryDelayEstimatorFarend(
@@ -362,13 +366,13 @@ void WebRtc_SoftResetBinaryDelayEstimatorFarend(
   // Shift and zero pad buffers.
   memmove(&self->binary_far_history[dest_index],
           &self->binary_far_history[src_index],
-          sizeof(*self->binary_far_history) * shift_size);
+          sizeof(self->binary_far_history[0]) * shift_size);
   memset(&self->binary_far_history[padding_index], 0,
-         sizeof(*self->binary_far_history) * abs_shift);
+         sizeof(self->binary_far_history[0]) * abs_shift);
   memmove(&self->far_bit_counts[dest_index], &self->far_bit_counts[src_index],
-          sizeof(*self->far_bit_counts) * shift_size);
+          sizeof(self->far_bit_counts[0]) * shift_size);
   memset(&self->far_bit_counts[padding_index], 0,
-         sizeof(*self->far_bit_counts) * abs_shift);
+         sizeof(self->far_bit_counts[0]) * abs_shift);
 }
 
 void WebRtc_AddBinaryFarSpectrum(BinaryDelayEstimatorFarend* handle,
@@ -391,17 +395,17 @@ void WebRtc_FreeBinaryDelayEstimator(BinaryDelayEstimator* self) {
     return;
   }
 
-  free(self->mean_bit_counts);
-  self->mean_bit_counts = nullptr;
+  free(self->mean_bit_counts.data());
+  self->mean_bit_counts = {};
 
-  free(self->bit_counts);
-  self->bit_counts = nullptr;
+  free(self->bit_counts.data());
+  self->bit_counts = {};
 
-  free(self->binary_near_history);
-  self->binary_near_history = nullptr;
+  free(self->binary_near_history.data());
+  self->binary_near_history = {};
 
-  free(self->histogram);
-  self->histogram = nullptr;
+  free(self->histogram.data());
+  self->histogram = {};
 
   // BinaryDelayEstimator does not have ownership of `farend`, hence we do not
   // free the memory here. That should be handled separately by the user.
@@ -433,11 +437,11 @@ BinaryDelayEstimator* WebRtc_CreateBinaryDelayEstimator(
   self->lookahead = max_lookahead;
 
   // Allocate memory for spectrum and history buffers.
-  self->mean_bit_counts = nullptr;
-  self->bit_counts = nullptr;
-  self->histogram = nullptr;
+  self->mean_bit_counts = {};
+  self->bit_counts = {};
+  self->histogram = {};
   self->binary_near_history = static_cast<uint32_t*>(
-      malloc((max_lookahead + 1) * sizeof(*self->binary_near_history)));
+      malloc((max_lookahead + 1) * sizeof(self->binary_near_history[0])));
   if (self->binary_near_history == nullptr ||
       WebRtc_AllocateHistoryBufferMemory(self, farend->history_size) == 0) {
     WebRtc_FreeBinaryDelayEstimator(self);
@@ -459,12 +463,12 @@ int WebRtc_AllocateHistoryBufferMemory(BinaryDelayEstimator* self,
   // element only used while `last_delay` == -2, i.e., before we have a valid
   // estimate.
   self->mean_bit_counts = static_cast<int32_t*>(
-      realloc(self->mean_bit_counts,
-              (history_size + 1) * sizeof(*self->mean_bit_counts)));
-  self->bit_counts = static_cast<int32_t*>(
-      realloc(self->bit_counts, history_size * sizeof(*self->bit_counts)));
-  self->histogram = static_cast<float*>(
-      realloc(self->histogram, (history_size + 1) * sizeof(*self->histogram)));
+      realloc(self->mean_bit_counts.data(),
+              (history_size + 1) * sizeof(self->mean_bit_counts[0])));
+  self->bit_counts = static_cast<int32_t*>(realloc(
+      self->bit_counts.data(), history_size * sizeof(self->bit_counts[0])));
+  self->histogram = static_cast<float*>(realloc(
+      self->histogram.data(), (history_size + 1) * sizeof(self->histogram[0])));
 
   if ((self->mean_bit_counts == nullptr) || (self->bit_counts == nullptr) ||
       (self->histogram == nullptr)) {
@@ -474,11 +478,11 @@ int WebRtc_AllocateHistoryBufferMemory(BinaryDelayEstimator* self,
   if (history_size > self->history_size) {
     int size_diff = history_size - self->history_size;
     memset(&self->mean_bit_counts[self->history_size], 0,
-           sizeof(*self->mean_bit_counts) * size_diff);
+           sizeof(self->mean_bit_counts[0]) * size_diff);
     memset(&self->bit_counts[self->history_size], 0,
-           sizeof(*self->bit_counts) * size_diff);
+           sizeof(self->bit_counts[0]) * size_diff);
     memset(&self->histogram[self->history_size], 0,
-           sizeof(*self->histogram) * size_diff);
+           sizeof(self->histogram[0]) * size_diff);
   }
   self->history_size = history_size;
 
@@ -489,8 +493,8 @@ void WebRtc_InitBinaryDelayEstimator(BinaryDelayEstimator* self) {
   int i = 0;
   RTC_DCHECK(self);
 
-  memset(self->bit_counts, 0, sizeof(int32_t) * self->history_size);
-  memset(self->binary_near_history, 0,
+  memset(self->bit_counts.data(), 0, sizeof(int32_t) * self->history_size);
+  memset(self->binary_near_history.data(), 0,
          sizeof(uint32_t) * self->near_history_size);
   for (i = 0; i <= self->history_size; ++i) {
     self->mean_bit_counts[i] = (20 << 9);  // 20 in Q9.
@@ -626,8 +630,10 @@ int WebRtc_ProcessBinarySpectrum(BinaryDelayEstimator* self,
 
   // Check for nonstationary farend signal.
   const bool non_stationary_farend =
-      std::any_of(self->farend->far_bit_counts,
-                  self->farend->far_bit_counts + self->history_size,
+      std::any_of(self->farend->far_bit_counts.data(),
+                  self->farend->far_bit_counts
+                      .subspan(base::checked_cast<size_t>(self->history_size))
+                      .data(),
                   [](int a) { return a > 0; });
 
   if (non_stationary_farend) {

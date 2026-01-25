@@ -13,13 +13,17 @@
 
 #include <stddef.h>
 
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/isac/main/source/structs.h"
 
 void WebRtcIsac_InitPitchFilter(PitchFiltstr* pitchfiltdata);
 void WebRtcIsac_InitPitchAnalysis(PitchAnalysisStruct* state);
 void WebRtcIsac_InitPreFilterbank(PreFiltBankstr* prefiltdata);
 
-double WebRtcIsac_LevDurb(double* a, double* k, double* r, size_t order);
+double WebRtcIsac_LevDurb(base::span<double> a,
+                          base::span<double> k,
+                          base::span<double> r,
+                          size_t order);
 
 /* The number of all-pass filter factors in an upper or lower channel*/
 #define NUMBEROFCHANNELAPSECTIONS 2
@@ -30,16 +34,16 @@ extern const float WebRtcIsac_kUpperApFactorsFloat[2];
 /* The lower channel all-pass filter factors */
 extern const float WebRtcIsac_kLowerApFactorsFloat[2];
 
-void WebRtcIsac_AllPassFilter2Float(float* InOut,
-                                    const float* APSectionFactors,
+void WebRtcIsac_AllPassFilter2Float(base::span<float> InOut,
+                                    base::span<const float> APSectionFactors,
                                     int lengthInOut,
                                     int NumberOfSections,
-                                    float* FilterState);
-void WebRtcIsac_SplitAndFilterFloat(float* in,
-                                    float* LP,
-                                    float* HP,
-                                    double* LP_la,
-                                    double* HP_la,
+                                    base::span<float> FilterState);
+void WebRtcIsac_SplitAndFilterFloat(base::span<float> in,
+                                    base::span<float> LP,
+                                    base::span<float> HP,
+                                    base::span<double> LP_la,
+                                    base::span<double> HP_la,
                                     PreFiltBankstr* prefiltdata);
 
 #endif  // MODULES_AUDIO_CODING_CODECS_ISAC_MAIN_SOURCE_ISAC_VAD_H_

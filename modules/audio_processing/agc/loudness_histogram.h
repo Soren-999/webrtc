@@ -13,6 +13,7 @@
 
 #include <stdint.h>
 
+#include <array>
 #include <memory>
 
 namespace webrtc {
@@ -69,7 +70,7 @@ class LoudnessHistogram {
   // LoudnessHistogram of input RMS in Q10 with `kHistSize_` bins. In each
   // 'Update(),' we increment the associated histogram-bin with the given
   // probability. The increment is implemented in Q10 to avoid rounding errors.
-  int64_t bin_count_q10_[kHistSize];
+  std::array<int64_t, kHistSize> bin_count_q10_;
 
   // Circular buffer for probabilities
   std::unique_ptr<int[]> activity_probability_;

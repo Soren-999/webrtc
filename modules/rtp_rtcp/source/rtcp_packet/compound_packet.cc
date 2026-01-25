@@ -15,6 +15,7 @@
 #include <memory>
 #include <utility>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
 #include "rtc_base/checks.h"
 
@@ -30,7 +31,7 @@ void CompoundPacket::Append(std::unique_ptr<RtcpPacket> packet) {
   appended_packets_.push_back(std::move(packet));
 }
 
-bool CompoundPacket::Create(uint8_t* packet,
+bool CompoundPacket::Create(base::span<uint8_t> packet,
                             size_t* index,
                             size_t max_length,
                             PacketReadyCallback callback) const {

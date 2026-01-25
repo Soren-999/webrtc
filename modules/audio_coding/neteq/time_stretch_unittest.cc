@@ -17,6 +17,7 @@
 #include <map>
 #include <memory>
 
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/accelerate.h"
 #include "modules/audio_coding/neteq/background_noise.h"
 #include "modules/audio_coding/neteq/preemptive_expand.h"
@@ -68,7 +69,7 @@ class TimeStretchTest : public ::testing::Test {
         audio_(new int16_t[block_size_]),
         background_noise_(kNumChannels) {}
 
-  const int16_t* Next30Ms() {
+  base::span<const int16_t> Next30Ms() {
     RTC_CHECK(input_file_->Read(block_size_, audio_.get()));
     return audio_.get();
   }

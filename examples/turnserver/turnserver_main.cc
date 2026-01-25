@@ -18,6 +18,7 @@
 #include "absl/strings/string_view.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "base/containers/span.h"
 #include "examples/turnserver/read_auth_file.h"
 #include "p2p/base/basic_packet_socket_factory.h"
 #include "p2p/base/port_interface.h"
@@ -54,7 +55,7 @@ class TurnFileAuth : public webrtc::TurnAuthInterface {
 
 }  // namespace
 
-int main(int argc, char* argv[]) {
+int main(int argc, base::span<char*> argv) {
   if (argc != 5) {
     std::cerr << "usage: turnserver int-addr ext-ip realm auth-file"
               << std::endl;

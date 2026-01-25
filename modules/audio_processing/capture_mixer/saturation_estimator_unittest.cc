@@ -185,7 +185,7 @@ TEST_P(SaturationDetectorParametrizedTest,
       EXPECT_GT(saturation_factors[1], 0.0f);
       EXPECT_GT(saturation_factors[0], previous_factors[0]);
       EXPECT_GT(saturation_factors[1], previous_factors[1]);
-      std::copy(saturation_factors.begin(), saturation_factors.end(),
+      std::copy(saturation_factors.begin().data(), saturation_factors.end(),
                 previous_factors.begin());
     }
   }
@@ -237,7 +237,7 @@ TEST_P(SaturationDetectorParametrizedTest, VerifyDecayingSaturationFactor) {
         estimator.GetSaturationFactors();
     EXPECT_GT(saturation_factors[0], 0.0f);
     EXPECT_GT(saturation_factors[1], 0.0f);
-    std::copy(saturation_factors.begin(), saturation_factors.end(),
+    std::copy(saturation_factors.begin().data(), saturation_factors.end(),
               previous_factors.begin());
 
     const std::vector<float> channel(
@@ -248,7 +248,7 @@ TEST_P(SaturationDetectorParametrizedTest, VerifyDecayingSaturationFactor) {
       saturation_factors = estimator.GetSaturationFactors();
       EXPECT_LT(saturation_factors[0], previous_factors[0]);
       EXPECT_LT(saturation_factors[1], previous_factors[1]);
-      std::copy(saturation_factors.begin(), saturation_factors.end(),
+      std::copy(saturation_factors.begin().data(), saturation_factors.end(),
                 previous_factors.begin());
     }
   }

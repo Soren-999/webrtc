@@ -15,6 +15,7 @@
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace dcsctp {
@@ -24,17 +25,17 @@ namespace dcsctp {
 // intrinsics as well.
 namespace internal {
 // Loads a 8-bit unsigned word at `data`.
-inline uint8_t LoadBigEndian8(const uint8_t* data) {
+inline uint8_t LoadBigEndian8(base::span<const uint8_t> data) {
   return data[0];
 }
 
 // Loads a 16-bit unsigned word at `data`.
-inline uint16_t LoadBigEndian16(const uint8_t* data) {
+inline uint16_t LoadBigEndian16(base::span<const uint8_t> data) {
   return (data[0] << 8) | data[1];
 }
 
 // Loads a 32-bit unsigned word at `data`.
-inline uint32_t LoadBigEndian32(const uint8_t* data) {
+inline uint32_t LoadBigEndian32(base::span<const uint8_t> data) {
   return (data[0] << 24) | (data[1] << 16) | (data[2] << 8) | data[3];
 }
 }  // namespace internal

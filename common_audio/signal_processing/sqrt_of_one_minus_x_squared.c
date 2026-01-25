@@ -14,11 +14,12 @@
  *
  */
 
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 
-void WebRtcSpl_SqrtOfOneMinusXSquared(int16_t* xQ15,
+void WebRtcSpl_SqrtOfOneMinusXSquared(base::span<int16_t>xQ15,
                                       size_t vector_length,
-                                      int16_t* yQ15) {
+                                      base::span<int16_t>yQ15) {
   int32_t sq;
   size_t m;
   int16_t tmp;

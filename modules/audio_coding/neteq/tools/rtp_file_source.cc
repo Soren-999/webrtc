@@ -85,7 +85,8 @@ std::unique_ptr<RtpPacketReceived> RtpFileSource::NextPacket() {
         // packet.
         rtp_packet->SetPadding(payload_size);
       } else {
-        std::fill_n(rtp_packet->AllocatePayload(payload_size), payload_size, 0);
+        std::fill_n(rtp_packet->AllocatePayload(payload_size).data(),
+                    payload_size, 0);
       }
     }
     return rtp_packet;

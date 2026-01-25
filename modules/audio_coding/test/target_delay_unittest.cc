@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -51,11 +52,11 @@ class TargetDelayTest : public ::testing::Test {
     rtp_header_.markerBit = false;
     rtp_header_.sequenceNumber = 0;
 
-    int16_t audio[kFrameSizeSamples];
+    std::array<int16_t, kFrameSizeSamples> audio;
     const int kRange = 0x7FF;  // 2047, easy for masking.
     for (size_t n = 0; n < kFrameSizeSamples; ++n)
       audio[n] = (rand() & kRange) - kRange / 2;
-    WebRtcPcm16b_Encode(audio, kFrameSizeSamples, payload_);
+    WebRtcPcm16b_Encode(audio.data(), kFrameSizeSamples, payload_);
   }
 
   void OutOfRangeInput() {

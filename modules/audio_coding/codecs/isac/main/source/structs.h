@@ -20,6 +20,8 @@
 
 #include <stdint.h>
 
+#include <array>
+
 #include "modules/audio_coding/codecs/isac/bandwidth_info.h"
 #include "modules/audio_coding/codecs/isac/main/source/settings.h"
 #include "modules/third_party/fft/fft.h"
@@ -54,19 +56,19 @@ typedef struct {
 
 typedef struct {
   // state vectors for each of the two analysis filters
-  double INSTAT1[2 * (QORDER - 1)];
-  double INSTAT2[2 * (QORDER - 1)];
-  double INSTATLA1[2 * (QORDER - 1)];
-  double INSTATLA2[2 * (QORDER - 1)];
-  double INLABUF1[QLOOKAHEAD];
-  double INLABUF2[QLOOKAHEAD];
+  std::array<double, 2 * (QORDER - 1)> INSTAT1;
+  std::array<double, 2 * (QORDER - 1)> INSTAT2;
+  std::array<double, 2 * (QORDER - 1)> INSTATLA1;
+  std::array<double, 2 * (QORDER - 1)> INSTATLA2;
+  std::array<double, QLOOKAHEAD> INLABUF1;
+  std::array<double, QLOOKAHEAD> INLABUF2;
 
-  float INSTAT1_float[2 * (QORDER - 1)];
-  float INSTAT2_float[2 * (QORDER - 1)];
-  float INSTATLA1_float[2 * (QORDER - 1)];
-  float INSTATLA2_float[2 * (QORDER - 1)];
-  float INLABUF1_float[QLOOKAHEAD];
-  float INLABUF2_float[QLOOKAHEAD];
+  std::array<float, 2 * (QORDER - 1)> INSTAT1_float;
+  std::array<float, 2 * (QORDER - 1)> INSTAT2_float;
+  std::array<float, 2 * (QORDER - 1)> INSTATLA1_float;
+  std::array<float, 2 * (QORDER - 1)> INSTATLA2_float;
+  std::array<float, QLOOKAHEAD> INLABUF1_float;
+  std::array<float, QLOOKAHEAD> INLABUF2_float;
 
   /* High pass filter */
   double HPstates[HPORDER];
@@ -93,10 +95,10 @@ typedef struct {
 
 typedef struct {
   // data buffer for pitch filter
-  double ubuf[PITCH_BUFFSIZE];
+  std::array<double, PITCH_BUFFSIZE> ubuf;
 
   // low pass state vector
-  double ystate[PITCH_DAMPORDER];
+  std::array<double, PITCH_DAMPORDER> ystate;
 
   // old lag and gain
   double oldlagp[1];
@@ -106,28 +108,30 @@ typedef struct {
 
 typedef struct {
   // data buffer
-  double buffer[PITCH_WLPCBUFLEN];
+  std::array<double, PITCH_WLPCBUFLEN> buffer;
 
   // state vectors
-  double istate[PITCH_WLPCORDER];
-  double weostate[PITCH_WLPCORDER];
-  double whostate[PITCH_WLPCORDER];
+  std::array<double, PITCH_WLPCORDER> istate;
+  std::array<double, PITCH_WLPCORDER> weostate;
+  std::array<double, PITCH_WLPCORDER> whostate;
 
   // LPC window   -> should be a global array because constant
-  double window[PITCH_WLPCWINLEN];
+  std::array<double, PITCH_WLPCWINLEN> window;
 
 } WeightFiltstr;
 
 typedef struct {
   // for inital estimator
-  double dec_buffer[PITCH_CORR_LEN2 + PITCH_CORR_STEP2 + PITCH_MAX_LAG / 2 -
-                    PITCH_FRAME_LEN / 2 + 2];
-  double decimator_state[2 * ALLPASSSECTIONS + 1];
-  double hp_state[2];
+  std::array<double,
+             PITCH_CORR_LEN2 + PITCH_CORR_STEP2 + PITCH_MAX_LAG / 2 -
+                 PITCH_FRAME_LEN / 2 + 2>
+      dec_buffer;
+  std::array<double, 2 * ALLPASSSECTIONS + 1> decimator_state;
+  std::array<double, 2> hp_state;
 
-  double whitened_buf[QLOOKAHEAD];
+  std::array<double, QLOOKAHEAD> whitened_buf;
 
-  double inbuf[QLOOKAHEAD];
+  std::array<double, QLOOKAHEAD> inbuf;
 
   PitchFiltstr PFstr_wght;
   PitchFiltstr PFstr;

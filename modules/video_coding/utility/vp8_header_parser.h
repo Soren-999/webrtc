@@ -14,6 +14,8 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 namespace vp8 {
@@ -25,13 +27,13 @@ struct VP8BitReader {
   uint32_t range_;  // Current range (always in [128..255] interval).
   int bits_;        // Number of bits shifted out of value, at most 7.
   // Read buffer.
-  const uint8_t* buf_;      // Next byte to be read.
+  base::span<const uint8_t> buf_;  // Next byte to be read.
   const uint8_t* buf_end_;  // End of read buffer.
 };
 
 // Gets the QP, QP range: [0, 127].
 // Returns true on success, false otherwise.
-bool GetQp(const uint8_t* buf, size_t length, int* qp);
+bool GetQp(base::span<const uint8_t> buf, size_t length, int* qp);
 
 }  // namespace vp8
 

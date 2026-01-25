@@ -25,7 +25,8 @@ RtcEventRtcpPacketIncoming::RtcEventRtcpPacketIncoming(
 
 RtcEventRtcpPacketIncoming::RtcEventRtcpPacketIncoming(
     const RtcEventRtcpPacketIncoming& other)
-    : RtcEvent(other), packet_(other.packet_.data(), other.packet_.size()) {}
+    : RtcEvent(other),
+      packet_(other.packet_.data().data(), other.packet_.size()) {}
 
 RtcEventRtcpPacketIncoming::~RtcEventRtcpPacketIncoming() = default;
 

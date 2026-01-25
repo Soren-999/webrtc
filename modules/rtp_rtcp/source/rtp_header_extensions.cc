@@ -54,14 +54,14 @@ bool AbsoluteSendTime::Parse(ArrayView<const uint8_t> data,
                              uint32_t* time_24bits) {
   if (data.size() != 3)
     return false;
-  *time_24bits = ByteReader<uint32_t, 3>::ReadBigEndian(data.data());
+  *time_24bits = ByteReader<uint32_t, 3>::ReadBigEndian(data);
   return true;
 }
 
 bool AbsoluteSendTime::Write(ArrayView<uint8_t> data, uint32_t time_24bits) {
   RTC_DCHECK_EQ(data.size(), 3);
   RTC_DCHECK_LE(time_24bits, 0x00FFFFFF);
-  ByteWriter<uint32_t, 3>::WriteBigEndian(data.data(), time_24bits);
+  ByteWriter<uint32_t, 3>::WriteBigEndian(data, time_24bits);
   return true;
 }
 
@@ -108,7 +108,7 @@ bool AbsoluteCaptureTimeExtension::Parse(ArrayView<const uint8_t> data,
   }
 
   extension->absolute_capture_timestamp =
-      ByteReader<uint64_t>::ReadBigEndian(data.data());
+      ByteReader<uint64_t>::ReadBigEndian(data);
 
   if (data.size() != kValueSizeBytesWithoutEstimatedCaptureClockOffset) {
     extension->estimated_capture_clock_offset =
@@ -131,7 +131,7 @@ bool AbsoluteCaptureTimeExtension::Write(ArrayView<uint8_t> data,
                                          const AbsoluteCaptureTime& extension) {
   RTC_DCHECK_EQ(data.size(), ValueSize(extension));
 
-  ByteWriter<uint64_t>::WriteBigEndian(data.data(),
+  ByteWriter<uint64_t>::WriteBigEndian(data,
                                        extension.absolute_capture_timestamp);
 
   if (data.size() != kValueSizeBytesWithoutEstimatedCaptureClockOffset) {
@@ -396,7 +396,7 @@ bool PlayoutDelayLimits::Parse(ArrayView<const uint8_t> data,
   RTC_DCHECK(playout_delay);
   if (data.size() != 3)
     return false;
-  uint32_t raw = ByteReader<uint32_t, 3>::ReadBigEndian(data.data());
+  uint32_t raw = ByteReader<uint32_t, 3>::ReadBigEndian(data);
   uint16_t min_raw = (raw >> 12);
   uint16_t max_raw = (raw & 0xfff);
   return playout_delay->Set(min_raw * kGranularity, max_raw * kGranularity);
@@ -417,8 +417,7 @@ bool PlayoutDelayLimits::Write(ArrayView<uint8_t> data,
   RTC_DCHECK_GE(max_delay, 0);
   RTC_DCHECK_LT(max_delay, 1 << 12);
 
-  ByteWriter<uint32_t, 3>::WriteBigEndian(data.data(),
-                                          (min_delay << 12) | max_delay);
+  ByteWriter<uint32_t, 3>::WriteBigEndian(data, (min_delay << 12) | max_delay);
   return true;
 }
 
@@ -484,7 +483,7 @@ bool VideoTimingExtension::Parse(ArrayView<const uint8_t> data,
       off = 1;  // Old wire format without the flags field.
       break;
     case kValueSizeBytes:
-      timing->flags = ByteReader<uint8_t>::ReadBigEndian(data.data());
+      timing->flags = ByteReader<uint8_t>::ReadBigEndian(data);
       break;
     default:
       return false;

@@ -13,6 +13,7 @@
  * functions in ForwardErrorCorrection directly.
  */
 
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -23,6 +24,8 @@
 #include <utility>
 #include <vector>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
@@ -98,13 +101,15 @@ void RunTest(bool use_flexfec) {
   const bool kUseUnequalProtection = true;
 
   // FEC mask types.
-  const FecMaskType kMaskTypes[] = {kFecMaskRandom, kFecMaskBursty};
-  const int kNumFecMaskTypes = sizeof(kMaskTypes) / sizeof(*kMaskTypes);
+  const auto kMaskTypes =
+      std::to_array<FecMaskType>({kFecMaskRandom, kFecMaskBursty});
+  const int kNumFecMaskTypes =
+      base::SpanificationSizeofForStdArray(kMaskTypes) / sizeof(kMaskTypes[0]);
 
   // Maximum number of media packets allowed for the mask type.
-  const uint16_t kMaxMediaPackets[] = {
-      kMaxNumberMediaPackets,
-      sizeof(kPacketMaskBurstyTbl) / sizeof(*kPacketMaskBurstyTbl)};
+  const auto kMaxMediaPackets = std::to_array<uint16_t>(
+      {kMaxNumberMediaPackets,
+       sizeof(kPacketMaskBurstyTbl) / sizeof(*kPacketMaskBurstyTbl)});
 
   ASSERT_EQ(12, kMaxMediaPackets[1]) << "Max media packets for bursty mode not "
                                         "equal to 12.";
@@ -119,14 +124,16 @@ void RunTest(bool use_flexfec) {
   std::list<uint8_t*> fec_mask_list;
 
   // Running over only two loss rates to limit execution time.
-  const float loss_rate[] = {0.05f, 0.01f};
-  const uint32_t loss_rate_size = sizeof(loss_rate) / sizeof(*loss_rate);
+  const auto loss_rate = std::to_array<float>({0.05f, 0.01f});
+  const uint32_t loss_rate_size =
+      base::SpanificationSizeofForStdArray(loss_rate) / sizeof(loss_rate[0]);
   const float reorder_rate = 0.1f;
   const float duplicate_rate = 0.1f;
 
-  uint8_t media_loss_mask[kMaxNumberMediaPackets];
-  uint8_t fec_loss_mask[kMaxNumberFecPackets];
-  uint8_t fec_packet_masks[kMaxNumberFecPackets][kMaxNumberMediaPackets];
+  std::array<uint8_t, kMaxNumberMediaPackets> media_loss_mask;
+  std::array<uint8_t, kMaxNumberFecPackets> fec_loss_mask;
+  std::array<std::array<uint8_t, kMaxNumberMediaPackets>, kMaxNumberFecPackets>
+      fec_packet_masks;
 
   // Seed the random number generator, storing the seed to file in order to
   // reproduce past results.
@@ -262,7 +269,7 @@ void RunTest(bool use_flexfec) {
                   random.Rand(kMinPacketSize, kMaxPacketSize);
               media_packet->data.SetSize(packet_length);
 
-              uint8_t* data = media_packet->data.MutableData();
+              base::span<uint8_t> data = media_packet->data.MutableData();
               // Generate random values for the first 2 bytes.
               data[0] = random.Rand<uint8_t>();
               data[1] = random.Rand<uint8_t>();
@@ -283,7 +290,7 @@ void RunTest(bool use_flexfec) {
               // Only push one (fake) frame to the FEC.
               data[1] &= 0x7f;
 
-              ByteWriter<uint16_t>::WriteBigEndian(&data[2], seq_num);
+              ByteWriter<uint16_t>::WriteBigEndian((&data).data()[2], seq_num);
               ByteWriter<uint32_t>::WriteBigEndian(&data[4], timestamp);
               ByteWriter<uint32_t>::WriteBigEndian(&data[8], media_ssrc);
               // Generate random values for payload
@@ -306,7 +313,8 @@ void RunTest(bool use_flexfec) {
                    "EncodeFec() produced "
                 << fec_packet_list.size();
 
-            memset(media_loss_mask, 0, sizeof(media_loss_mask));
+            memset(media_loss_mask.data(), 0,
+                   base::SpanificationSizeofForStdArray(media_loss_mask));
             uint32_t media_packet_idx = 0;
             for (const auto& media_packet : media_packet_list) {
               // We want a value between 0 and 1.
@@ -321,14 +329,15 @@ void RunTest(bool use_flexfec) {
                 received_packet->pkt->data = media_packet->data;
                 received_packet->ssrc = media_ssrc;
                 received_packet->seq_num = ByteReader<uint16_t>::ReadBigEndian(
-                    media_packet->data.data() + 2);
+                    media_packet->data.data().subspan(2u).data());
                 received_packet->is_fec = false;
                 received_packet_list.push_back(std::move(received_packet));
               }
               media_packet_idx++;
             }
 
-            memset(fec_loss_mask, 0, sizeof(fec_loss_mask));
+            memset(fec_loss_mask.data(), 0,
+                   base::SpanificationSizeofForStdArray(fec_loss_mask));
             uint32_t fec_packet_idx = 0;
             for (auto* fec_packet : fec_packet_list) {
               const float loss_random_variable = random.Rand<float>();
@@ -430,8 +439,8 @@ void RunTest(bool use_flexfec) {
                           media_packet->data.size())
                     << "Recovered packet length not identical to original "
                        "media packet";
-                ASSERT_EQ(0, memcmp(recovered_packet->pkt->data.cdata(),
-                                    media_packet->data.cdata(),
+                ASSERT_EQ(0, memcmp(recovered_packet->pkt->data.cdata().data(),
+                                    media_packet->data.cdata().data(),
                                     media_packet->data.size()))
                     << "Recovered packet payload not identical to original "
                        "media packet";

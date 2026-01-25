@@ -32,6 +32,7 @@
 #include "api/video_codecs/simulcast_stream.h"
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_encoder.h"
+#include "base/containers/span.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
@@ -87,12 +88,13 @@ class FakeEncoder : public VideoEncoder {
     std::vector<SpatialLayer> layers;
   };
 
-  FrameInfo NextFrame(const std::vector<VideoFrameType>* frame_types,
-                      bool keyframe,
-                      uint8_t num_simulcast_streams,
-                      const VideoBitrateAllocation& target_bitrate,
-                      SimulcastStream simulcast_streams[kMaxSimulcastStreams],
-                      int framerate) RTC_LOCKS_EXCLUDED(mutex_);
+  FrameInfo NextFrame(
+      const std::vector<VideoFrameType>* frame_types,
+      bool keyframe,
+      uint8_t num_simulcast_streams,
+      const VideoBitrateAllocation& target_bitrate,
+      base::span<SimulcastStream, kMaxSimulcastStreams> simulcast_streams,
+      int framerate) RTC_LOCKS_EXCLUDED(mutex_);
 
   // Called before the frame is passed to callback_->OnEncodedImage, to let
   // subclasses fill out CodecSpecificInfo, possibly modify `encoded_image` or

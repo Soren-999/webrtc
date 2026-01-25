@@ -8,6 +8,7 @@
  * be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <array>
 #include <cstdint>
 #include <memory>
 #include <optional>
@@ -24,6 +25,7 @@
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_type.h"
 #include "api/video_codecs/scalability_mode.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/ref_counted_object.h"
 #include "test/create_test_environment.h"
 #include "test/gmock.h"
@@ -700,7 +702,7 @@ TEST(FrameInstrumentationGeneratorTest, QueuesAtMostThreeInputFrames) {
   auto generator = std::make_unique<FrameInstrumentationGeneratorImpl>(
       &env, VideoCodecType::kVideoCodecVP8, ScalabilityMode::kL1T1);
 
-  bool frames_destroyed[4] = {};
+  std::array<bool, 4> frames_destroyed = {};
   class TestBuffer : public I420Buffer {
    public:
     TestBuffer(int width, int height, bool* frame_destroyed_indicator)
@@ -720,15 +722,15 @@ TEST(FrameInstrumentationGeneratorTest, QueuesAtMostThreeInputFrames) {
         VideoFrame::Builder()
             .set_video_frame_buffer(make_ref_counted<TestBuffer>(
                 kDefaultScaledWidth, kDefaultScaledHeight,
-                &frames_destroyed[i]))
+                frames_destroyed.subspan(base::checked_cast<size_t>(i)).data()))
             .set_rtp_timestamp(1 + (33 * i))
             .build());
   }
 
-  EXPECT_THAT(frames_destroyed, ElementsAre(true, true, false, false));
+  EXPECT_THAT(frames_destroyed.data(), ElementsAre(true, true, false, false));
 
   generator.reset();
-  EXPECT_THAT(frames_destroyed, ElementsAre(true, true, true, true));
+  EXPECT_THAT(frames_destroyed.data(), ElementsAre(true, true, true, true));
 }
 
 TEST(FrameInstrumentationGeneratorTest,

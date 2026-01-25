@@ -16,6 +16,7 @@
 #include <numbers>
 
 #include "api/audio/audio_frame.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/numerics/safe_conversions.h"
 
@@ -27,7 +28,7 @@ constexpr float kPi = std::numbers::pi_v<float>;
 
 void SineWaveGenerator::GenerateNextFrame(AudioFrame* frame) {
   RTC_DCHECK(frame);
-  int16_t* frame_data = frame->mutable_data();
+  base::span<int16_t> frame_data = frame->mutable_data();
   for (size_t i = 0; i < frame->samples_per_channel_; ++i) {
     for (size_t ch = 0; ch < frame->num_channels_; ++ch) {
       frame_data[frame->num_channels_ * i + ch] =

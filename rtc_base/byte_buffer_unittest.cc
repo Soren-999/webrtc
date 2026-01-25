@@ -37,7 +37,7 @@ TEST(ByteBufferTest, WriterAccessors) {
 
   buffer.WriteUInt8(0);
   EXPECT_STREQ(buffer.DataAsCharPointer(), "abc");
-  EXPECT_STREQ(reinterpret_cast<const char*>(buffer.Data()), "abc");
+  EXPECT_STREQ(base::as_byte_span(buffer.Data().data()), "abc");
 }
 
 TEST(ByteBufferTest, TestByteOrder) {

@@ -41,6 +41,7 @@
 #include "api/neteq/neteq.h"
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "common_audio/vad/include/vad.h"
 #include "modules/audio_coding/acm2/acm_receive_test.h"
 #include "modules/audio_coding/acm2/acm_send_test.h"
@@ -108,14 +109,15 @@ class PacketizationCallbackStubOldApi : public AudioPacketizationCallback {
   int32_t SendData(AudioFrameType frame_type,
                    uint8_t payload_type,
                    uint32_t timestamp,
-                   const uint8_t* payload_data,
+                   base::span<const uint8_t> payload_data,
                    size_t payload_len_bytes,
                    int64_t /* absolute_capture_timestamp_ms */) override {
     ++num_calls_;
     last_frame_type_ = frame_type;
     last_payload_type_ = payload_type;
     last_timestamp_ = timestamp;
-    last_payload_vec_.assign(payload_data, payload_data + payload_len_bytes);
+    last_payload_vec_.assign(payload_data.data(),
+                             payload_data.subspan(payload_len_bytes).data());
     return 0;
   }
 
@@ -303,22 +305,25 @@ class AudioCodingModuleTestWithComfortNoiseOldApi
     // We expect a frame to arrive each time the speech encoder would have
     // produced a packet, and once every 100 ms the frame should be non-empty,
     // that is contain comfort noise.
-    const struct {
+    struct Expectation {
       int ix;
       AudioFrameType type;
-    } expectation[] = {{.ix = 2, .type = AudioFrameType::kAudioFrameCN},
-                       {.ix = 5, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 8, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 11, .type = AudioFrameType::kAudioFrameCN},
-                       {.ix = 14, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 17, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 20, .type = AudioFrameType::kAudioFrameCN},
-                       {.ix = 23, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 26, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 29, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 32, .type = AudioFrameType::kAudioFrameCN},
-                       {.ix = 35, .type = AudioFrameType::kEmptyFrame},
-                       {.ix = 38, .type = AudioFrameType::kEmptyFrame}};
+    };
+    const auto expectation = std::to_array<Expectation>({
+        {.ix = 2, .type = AudioFrameType::kAudioFrameCN},
+        {.ix = 5, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 8, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 11, .type = AudioFrameType::kAudioFrameCN},
+        {.ix = 14, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 17, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 20, .type = AudioFrameType::kAudioFrameCN},
+        {.ix = 23, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 26, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 29, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 32, .type = AudioFrameType::kAudioFrameCN},
+        {.ix = 35, .type = AudioFrameType::kEmptyFrame},
+        {.ix = 38, .type = AudioFrameType::kEmptyFrame},
+    });
     for (int i = 0; i < kLoops; ++i) {
       int num_calls_before = packet_cb_.num_calls();
       EXPECT_EQ(i / blocks_per_packet, num_calls_before);
@@ -1193,7 +1198,8 @@ class AcmSwitchingOutputFrequencyOldApi : public ::testing::Test,
   }
 
   // Inherited from test::AudioSink.
-  bool WriteArray(const int16_t* audio, size_t num_samples) override {
+  bool WriteArray(base::span<const int16_t> audio,
+                  size_t num_samples) override {
     // Skip checking the first output frame, since it has a number of zeros
     // due to how NetEq is initialized.
     if (first_output_) {

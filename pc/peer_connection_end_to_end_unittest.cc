@@ -41,6 +41,7 @@
 #include "api/sctp_transport_interface.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/physical_socket_server.h"
@@ -287,7 +288,8 @@ std::unique_ptr<AudioDecoder> CreateForwardingMockDecoder(
       .Times(AtLeast(1))
       .WillRepeatedly(
           [dec](const uint8_t* encoded, size_t encoded_len, int sample_rate_hz,
-                int16_t* decoded, AudioDecoder::SpeechType* speech_type) {
+                base::span<int16_t> decoded,
+                AudioDecoder::SpeechType* speech_type) {
             return dec->Decode(encoded, encoded_len, sample_rate_hz,
                                std::numeric_limits<size_t>::max(), decoded,
                                speech_type);

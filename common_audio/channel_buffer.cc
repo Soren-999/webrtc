@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "common_audio/include/audio_util.h"
 #include "rtc_base/checks.h"
 
@@ -54,8 +55,8 @@ void IFChannelBuffer::RefreshF() const {
   if (!fvalid_) {
     RTC_DCHECK(ivalid_);
     fbuf_.set_num_channels(ibuf_.num_channels());
-    const int16_t* const* int_channels = ibuf_.channels();
-    float* const* float_channels = fbuf_.channels();
+    base::span<const int16_t* const> int_channels = ibuf_.channels();
+    base::span<float* const> float_channels = fbuf_.channels();
     for (size_t i = 0; i < ibuf_.num_channels(); ++i) {
       for (size_t j = 0; j < ibuf_.num_frames(); ++j) {
         float_channels[i][j] = int_channels[i][j];
@@ -68,9 +69,9 @@ void IFChannelBuffer::RefreshF() const {
 void IFChannelBuffer::RefreshI() const {
   if (!ivalid_) {
     RTC_DCHECK(fvalid_);
-    int16_t* const* int_channels = ibuf_.channels();
+    base::span<int16_t* const> int_channels = ibuf_.channels();
     ibuf_.set_num_channels(fbuf_.num_channels());
-    const float* const* float_channels = fbuf_.channels();
+    base::span<const float* const> float_channels = fbuf_.channels();
     for (size_t i = 0; i < fbuf_.num_channels(); ++i) {
       FloatS16ToS16(float_channels[i], ibuf_.num_frames(), int_channels[i]);
     }

@@ -57,7 +57,7 @@ class NetworkPacket {
   NetworkPacket(NetworkPacket&&);
   NetworkPacket& operator=(NetworkPacket&&);
 
-  const uint8_t* data() const { return packet_.data(); }
+  const uint8_t* data() const { return packet_.data().data(); }
   size_t data_length() const { return packet_.size(); }
   CopyOnWriteBuffer* raw_packet() { return &packet_; }
   int64_t send_time() const { return send_time_; }

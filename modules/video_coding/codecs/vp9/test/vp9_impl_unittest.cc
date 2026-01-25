@@ -1933,7 +1933,7 @@ TEST_F(TestVp9Impl, EncoderInfoFpsAllocation) {
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction);
   expected_fps_allocation[1] = expected_fps_allocation[0];
   expected_fps_allocation[2] = expected_fps_allocation[0];
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ElementsAreArray(expected_fps_allocation));
 }
 
@@ -1975,18 +1975,18 @@ TEST_F(TestVp9Impl, EncoderInfoFpsAllocationFlexibleMode) {
   expected_fps_allocation[0].push_back(EncoderInfo::kMaxFramerateFraction / 3);
   expected_fps_allocation[1].push_back(EncoderInfo::kMaxFramerateFraction / 2);
   expected_fps_allocation[2].push_back(EncoderInfo::kMaxFramerateFraction);
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ::testing::ElementsAreArray(expected_fps_allocation));
 
   // SetRates with current fps does not alter outcome.
   encoder_->SetRates(rate_params);
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ::testing::ElementsAreArray(expected_fps_allocation));
 
   // Higher fps than the codec wants, should still not affect outcome.
   rate_params.framerate_fps *= 2;
   encoder_->SetRates(rate_params);
-  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation,
+  EXPECT_THAT(encoder_->GetEncoderInfo().fps_allocation.data(),
               ::testing::ElementsAreArray(expected_fps_allocation));
 }
 
@@ -2054,7 +2054,7 @@ TEST_P(Vp9ImplWithLayeringTest, FlexibleMode) {
     if (picture_idx == 0) {
       EXPECT_EQ(vp9.num_ref_pics, 0) << "Frame " << i;
     } else {
-      EXPECT_THAT(MakeArrayView(vp9.p_diff, vp9.num_ref_pics),
+      EXPECT_THAT(MakeArrayView(vp9.p_diff.data(), vp9.num_ref_pics),
                   UnorderedElementsAreArray(gof.pid_diff[gof_idx],
                                             gof.num_ref_pics[gof_idx]))
           << "Frame " << i;

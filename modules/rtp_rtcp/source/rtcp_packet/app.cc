@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
 #include "rtc_base/checks.h"
@@ -52,7 +53,7 @@ bool App::Parse(const CommonHeader& packet) {
   sub_type_ = packet.fmt();
   SetSenderSsrc(ByteReader<uint32_t>::ReadBigEndian(&packet.payload()[0]));
   name_ = ByteReader<uint32_t>::ReadBigEndian(&packet.payload()[4]);
-  data_.SetData(packet.payload() + kAppBaseLength,
+  data_.SetData(packet.payload().subspan(kAppBaseLength).data(),
                 packet.payload_size_bytes() - kAppBaseLength);
   return true;
 }
@@ -75,12 +76,12 @@ size_t App::BlockLength() const {
   return kHeaderLength + kAppBaseLength + data_.size();
 }
 
-bool App::Create(uint8_t* packet,
+bool App::Create(base::span<uint8_t> packet,
                  size_t* index,
                  size_t max_length,
                  PacketReadyCallback callback) const {
   while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
+    if (!OnBufferFull(packet.data(), index, callback))
       return false;
   }
   const size_t index_end = *index + BlockLength();
@@ -89,7 +90,8 @@ bool App::Create(uint8_t* packet,
   ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 0], sender_ssrc());
   ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 4], name_);
   if (!data_.empty()) {
-    memcpy(&packet[*index + 8], data_.data(), data_.size());
+    memcpy(packet.subspan(*index + 8).data(), data_.data().data(),
+           data_.size());
   }
   *index += (8 + data_.size());
   RTC_DCHECK_EQ(index_end, *index);

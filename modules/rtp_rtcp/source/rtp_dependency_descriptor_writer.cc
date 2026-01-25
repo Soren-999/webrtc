@@ -64,7 +64,7 @@ RtpDependencyDescriptorWriter::RtpDependencyDescriptorWriter(
     : descriptor_(descriptor),
       structure_(structure),
       active_chains_(active_chains),
-      bit_writer_(data.data(), data.size()) {
+      bit_writer_(data, data.size()) {
   if (SafeNe(descriptor.frame_dependencies.chain_diffs.size(),
              structure_.num_chains)) {
     build_failed_ = true;

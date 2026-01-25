@@ -20,6 +20,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/block.h"
 #include "modules/audio_processing/aec3/render_buffer.h"
@@ -172,8 +173,8 @@ void FilterAnalyzer::PreProcessFilters(
 
     std::fill(h_highpass_[ch].begin() + region_.start_sample_,
               h_highpass_[ch].begin() + region_.end_sample_ + 1, 0.f);
-    float* h_highpass_ch = h_highpass_[ch].data();
-    const float* filters_time_domain_ch = filters_time_domain[ch].data();
+    base::span<float> h_highpass_ch = h_highpass_[ch];
+    base::span<const float> filters_time_domain_ch = filters_time_domain[ch];
     const size_t region_end = region_.end_sample_;
     for (size_t k = std::max(h.size() - 1, region_.start_sample_);
          k <= region_end; ++k) {
@@ -270,8 +271,9 @@ bool FilterAnalyzer::ConsistentFilterDetector::Detect(
     for (int ch = 0; ch < x_block.NumChannels(); ++ch) {
       ArrayView<const float, kBlockSize> x_channel =
           x_block.View(/*band=*/0, ch);
-      const float x_energy = std::inner_product(
-          x_channel.begin(), x_channel.end(), x_channel.begin(), 0.f);
+      const float x_energy =
+          std::inner_product(x_channel.begin().data(), x_channel.end(),
+                             x_channel.begin().data(), 0.f);
       if (x_energy > active_render_threshold_) {
         active_render_block = true;
         break;

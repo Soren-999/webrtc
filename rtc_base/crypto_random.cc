@@ -12,6 +12,7 @@
 
 #include <openssl/rand.h>
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -68,10 +69,10 @@ const char kBase64[64] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K',
                           's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '0', '1', '2',
                           '3', '4', '5', '6', '7', '8', '9', '+', '/'};
 
-const char kHex[16] = {'0', '1', '2', '3', '4', '5', '6', '7',
-                       '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+const std::array<char, 16> kHex = {'0', '1', '2', '3', '4', '5', '6', '7',
+                                   '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
-const char kUuidDigit17[4] = {'8', '9', 'a', 'b'};
+const std::array<char, 4> kUuidDigit17 = {'8', '9', 'a', 'b'};
 
 // Lock for the global random generator, only needed to serialize changing the
 // generator.

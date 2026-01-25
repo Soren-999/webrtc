@@ -18,6 +18,7 @@
 #include "api/audio/audio_processing.h"
 #include "api/audio/audio_view.h"
 #include "api/task_queue/task_queue_base.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec_dump/capture_stream_info.h"
 #include "modules/audio_processing/include/aec_dump.h"
 #include "modules/audio_processing/include/audio_frame_view.h"
@@ -66,7 +67,7 @@ class AecDumpImpl : public AecDump {
                                 int samples_per_channel) override;
   void WriteRenderStreamMessage(
       const AudioFrameView<const float>& src) override;
-  void WriteRenderStreamMessage(const float* const* data,
+  void WriteRenderStreamMessage(base::span<const float* const> data,
                                 int num_channels,
                                 int samples_per_channel) override;
 

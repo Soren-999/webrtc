@@ -9,6 +9,7 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
@@ -21,6 +22,8 @@
 #include "api/environment/environment.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/time_delta.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/async_packet_socket.h"
 #include "rtc_base/async_udp_socket.h"
 #include "rtc_base/fake_clock.h"
@@ -533,14 +536,16 @@ class VirtualSocketServerTest : public ::testing::Test {
     ss_.set_recv_buffer_capacity(kBufferSize);
 
     const size_t kDataSize = 5000;
-    char send_buffer[kDataSize], recv_buffer[kDataSize];
+    std::array<char, kDataSize> recv_buffer;
     for (size_t i = 0; i < kDataSize; ++i)
       send_buffer[i] = static_cast<char>(i % 256);
-    memset(recv_buffer, 0, sizeof(recv_buffer));
+    memset(recv_buffer.data(), 0,
+           base::SpanificationSizeofForStdArray(recv_buffer));
     size_t send_pos = 0, recv_pos = 0;
 
     // Can't send more than send buffer in one write
-    int result = a->Send(send_buffer + send_pos, kDataSize - send_pos);
+    int result = a->Send(base::span<char>(send_buffer).subspan(send_pos),
+                         kDataSize - send_pos);
     EXPECT_EQ(static_cast<int>(kBufferSize), result);
     send_pos += result;
 
@@ -549,7 +554,8 @@ class VirtualSocketServerTest : public ::testing::Test {
     EXPECT_TRUE(sink.Check(b.get(), SSE_READ));
 
     // Receive buffer is already filled, fill send buffer again
-    result = a->Send(send_buffer + send_pos, kDataSize - send_pos);
+    result = a->Send(base::span<char>(send_buffer).subspan(send_pos),
+                     kDataSize - send_pos);
     EXPECT_EQ(static_cast<int>(kBufferSize), result);
     send_pos += result;
 
@@ -558,12 +564,14 @@ class VirtualSocketServerTest : public ::testing::Test {
     EXPECT_FALSE(sink.Check(b.get(), SSE_READ));
 
     // No more room in send or receive buffer
-    result = a->Send(send_buffer + send_pos, kDataSize - send_pos);
+    result = a->Send(base::span<char>(send_buffer).subspan(send_pos),
+                     kDataSize - send_pos);
     EXPECT_EQ(-1, result);
     EXPECT_TRUE(a->IsBlocking());
 
     // Read a subset of the data
-    result = b->Recv(recv_buffer + recv_pos, 500, nullptr);
+    result =
+        b->Recv(base::span<char>(recv_buffer).subspan(recv_pos), 500, nullptr);
     EXPECT_EQ(500, result);
     recv_pos += result;
 
@@ -572,13 +580,15 @@ class VirtualSocketServerTest : public ::testing::Test {
     EXPECT_TRUE(sink.Check(b.get(), SSE_READ));
 
     // Room for more on the sending side
-    result = a->Send(send_buffer + send_pos, kDataSize - send_pos);
+    result = a->Send(base::span<char>(send_buffer).subspan(send_pos),
+                     kDataSize - send_pos);
     EXPECT_EQ(500, result);
     send_pos += result;
 
     // Empty the recv buffer
     while (true) {
-      result = b->Recv(recv_buffer + recv_pos, kDataSize - recv_pos, nullptr);
+      result = b->Recv(base::span<char>(recv_buffer).subspan(recv_pos),
+                       kDataSize - recv_pos, nullptr);
       if (result < 0) {
         EXPECT_EQ(-1, result);
         EXPECT_TRUE(b->IsBlocking());
@@ -592,7 +602,8 @@ class VirtualSocketServerTest : public ::testing::Test {
 
     // Continue to empty the recv buffer
     while (true) {
-      result = b->Recv(recv_buffer + recv_pos, kDataSize - recv_pos, nullptr);
+      result = b->Recv(base::span<char>(recv_buffer).subspan(recv_pos),
+                       kDataSize - recv_pos, nullptr);
       if (result < 0) {
         EXPECT_EQ(-1, result);
         EXPECT_TRUE(b->IsBlocking());
@@ -602,7 +613,8 @@ class VirtualSocketServerTest : public ::testing::Test {
     }
 
     // Send last of the data
-    result = a->Send(send_buffer + send_pos, kDataSize - send_pos);
+    result = a->Send(base::span<char>(send_buffer).subspan(send_pos),
+                     kDataSize - send_pos);
     EXPECT_EQ(500, result);
     send_pos += result;
 
@@ -611,7 +623,8 @@ class VirtualSocketServerTest : public ::testing::Test {
 
     // Receive the last of the data
     while (true) {
-      result = b->Recv(recv_buffer + recv_pos, kDataSize - recv_pos, nullptr);
+      result = b->Recv(base::span<char>(recv_buffer).subspan(recv_pos),
+                       kDataSize - recv_pos, nullptr);
       if (result < 0) {
         EXPECT_EQ(-1, result);
         EXPECT_TRUE(b->IsBlocking());
@@ -626,7 +639,7 @@ class VirtualSocketServerTest : public ::testing::Test {
     // The received data matches the sent data
     EXPECT_EQ(kDataSize, send_pos);
     EXPECT_EQ(kDataSize, recv_pos);
-    EXPECT_EQ(0, memcmp(recv_buffer, send_buffer, kDataSize));
+    EXPECT_EQ(0, memcmp(recv_buffer.data(), send_buffer.data(), kDataSize));
   }
 
   void TcpSendsPacketsInOrderTest(const SocketAddress& initial_addr) {

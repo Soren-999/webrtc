@@ -34,7 +34,7 @@ class CookieEchoChunk : public Chunk, public TLVTrait<CookieEchoChunkConfig> {
   static constexpr int kType = CookieEchoChunkConfig::kType;
 
   explicit CookieEchoChunk(webrtc::ArrayView<const uint8_t> cookie)
-      : cookie_(cookie.begin(), cookie.end()) {}
+      : cookie_(cookie.begin().data(), cookie.end()) {}
 
   static std::optional<CookieEchoChunk> Parse(
       webrtc::ArrayView<const uint8_t> data);

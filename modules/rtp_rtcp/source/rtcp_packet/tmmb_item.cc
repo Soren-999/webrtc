@@ -12,6 +12,7 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -30,10 +31,10 @@ TmmbItem::TmmbItem(uint32_t ssrc, uint64_t bitrate_bps, uint16_t overhead)
 //   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 // 4 | MxTBR Exp |  MxTBR Mantissa                 |Measured Overhead|
 //   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-bool TmmbItem::Parse(const uint8_t* buffer) {
-  ssrc_ = ByteReader<uint32_t>::ReadBigEndian(&buffer[0]);
+bool TmmbItem::Parse(base::span<const uint8_t> buffer) {
+  ssrc_ = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[0]);
   // Read 4 bytes into 1 block.
-  uint32_t compact = ByteReader<uint32_t>::ReadBigEndian(&buffer[4]);
+  uint32_t compact = ByteReader<uint32_t>::ReadBigEndian((&buffer).data()[4]);
   // Split 1 block into 3 components.
   uint8_t exponent = compact >> 26;              // 6 bits.
   uint64_t mantissa = (compact >> 9) & 0x1ffff;  // 17 bits.
@@ -51,7 +52,7 @@ bool TmmbItem::Parse(const uint8_t* buffer) {
   return true;
 }
 
-void TmmbItem::Create(uint8_t* buffer) const {
+void TmmbItem::Create(base::span<uint8_t> buffer) const {
   constexpr uint64_t kMaxMantissa = 0x1ffff;  // 17 bits.
   uint64_t mantissa = bitrate_bps_;
   uint32_t exponent = 0;

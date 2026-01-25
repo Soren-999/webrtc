@@ -8,8 +8,13 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include <cstdint>
+#include <array>
 #include "common_audio/vad/vad_core.h"
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "common_audio/vad/vad_filterbank.h"
 #include "common_audio/vad/vad_gmm.h"
@@ -17,40 +22,40 @@
 #include "rtc_base/sanitizer.h"
 
 // Spectrum Weighting
-static const int16_t kSpectrumWeight[kNumChannels] = {6, 8, 10, 12, 14, 16};
+static const std::array<int16_t, kNumChannels> kSpectrumWeight = {6, 8, 10, 12, 14, 16};
 static const int16_t kNoiseUpdateConst = 655;    // Q15
 static const int16_t kSpeechUpdateConst = 6554;  // Q15
 static const int16_t kBackEta = 154;             // Q8
 // Minimum difference between the two models, Q5
-static const int16_t kMinimumDifference[kNumChannels] = {544, 544, 576,
+static const std::array<int16_t, kNumChannels> kMinimumDifference = {544, 544, 576,
                                                          576, 576, 576};
 // Upper limit of mean value for speech model, Q7
-static const int16_t kMaximumSpeech[kNumChannels] = {11392, 11392, 11520,
+static const std::array<int16_t, kNumChannels> kMaximumSpeech = {11392, 11392, 11520,
                                                      11520, 11520, 11520};
 // Minimum value for mean value
-static const int16_t kMinimumMean[kNumGaussians] = {640, 768};
+static const std::array<int16_t, kNumGaussians> kMinimumMean = {640, 768};
 // Upper limit of mean value for noise model, Q7
-static const int16_t kMaximumNoise[kNumChannels] = {9216, 9088, 8960,
+static const std::array<int16_t, kNumChannels> kMaximumNoise = {9216, 9088, 8960,
                                                     8832, 8704, 8576};
 // Start values for the Gaussian models, Q7
 // Weights for the two Gaussians for the six channels (noise)
-static const int16_t kNoiseDataWeights[kTableSize] = {34, 62, 72, 66, 53, 25,
+static const std::array<int16_t, kTableSize> kNoiseDataWeights = {34, 62, 72, 66, 53, 25,
                                                       94, 66, 56, 62, 75, 103};
 // Weights for the two Gaussians for the six channels (speech)
-static const int16_t kSpeechDataWeights[kTableSize] = {48, 82, 45, 87, 50, 47,
+static const std::array<int16_t, kTableSize> kSpeechDataWeights = {48, 82, 45, 87, 50, 47,
                                                        80, 46, 83, 41, 78, 81};
 // Means for the two Gaussians for the six channels (noise)
-static const int16_t kNoiseDataMeans[kTableSize] = {
+static const std::array<int16_t, kTableSize> kNoiseDataMeans = {
     6738, 4892, 7065, 6715, 6771, 3369, 7646, 3863, 7820, 7266, 5020, 4362};
 // Means for the two Gaussians for the six channels (speech)
-static const int16_t kSpeechDataMeans[kTableSize] = {8306,  10085, 10078, 11823,
+static const std::array<int16_t, kTableSize> kSpeechDataMeans = {8306,  10085, 10078, 11823,
                                                      11843, 6309,  9473,  9571,
                                                      10879, 7581,  8180,  7483};
 // Stds for the two Gaussians for the six channels (noise)
-static const int16_t kNoiseDataStds[kTableSize] = {
+static const std::array<int16_t, kTableSize> kNoiseDataStds = {
     378, 1064, 493, 582, 688, 593, 474, 697, 475, 688, 421, 455};
 // Stds for the two Gaussians for the six channels (speech)
-static const int16_t kSpeechDataStds[kTableSize] = {
+static const std::array<int16_t, kTableSize> kSpeechDataStds = {
     555, 505, 567, 524, 585, 1231, 509, 828, 492, 1540, 1079, 850};
 
 // Constants used in GmmProbability().
@@ -98,9 +103,9 @@ static const int16_t kGlobalThresholdVAG[3] = {1100, 1050, 1100};
 // - weights  [i]   : Weights used for averaging.
 //
 // returns          : The weighted average.
-static int32_t WeightedAverage(int16_t* data,
+static int32_t WeightedAverage(base::span<int16_t>data,
                                int16_t offset,
-                               const int16_t* weights) {
+                               base::span<const int16_t>weights) {
   int k;
   int32_t weighted_average = 0;
 
@@ -132,7 +137,7 @@ static inline int32_t RTC_NO_SANITIZE("signed-integer-overflow")
 //
 // - returns              : the VAD decision (0 - noise, 1 - speech).
 static int16_t GmmProbability(VadInstT* self,
-                              int16_t* features,
+                              base::span<int16_t>features,
                               int16_t total_power,
                               size_t frame_length) {
   int channel, k;
@@ -147,14 +152,14 @@ static int16_t GmmProbability(VadInstT* self,
   int16_t nmk, nmk2, nmk3, smk, smk2, nsk, ssk;
   int16_t delt, ndelt;
   int16_t maxspe, maxmu;
-  int16_t deltaN[kTableSize], deltaS[kTableSize];
-  int16_t ngprvec[kTableSize] = {0};  // Conditional probability = 0.
-  int16_t sgprvec[kTableSize] = {0};  // Conditional probability = 0.
+  std::array<int16_t, kTableSize> deltaS;
+  std::array<int16_t, kTableSize> ngprvec = {0};  // Conditional probability = 0.
+  std::array<int16_t, kTableSize> sgprvec = {0};  // Conditional probability = 0.
   int32_t h0_test, h1_test;
   int32_t tmp1_s32, tmp2_s32;
   int32_t sum_log_likelihood_ratios = 0;
   int32_t noise_global_mean, speech_global_mean;
-  int32_t noise_probability[kNumGaussians], speech_probability[kNumGaussians];
+  std::array<int32_t, kNumGaussians> speech_probability;
   int16_t overhead1, overhead2, individualTest, totalTest;
 
   // Set various thresholds based on frame lengths (80, 160 or 240 samples).
@@ -283,7 +288,7 @@ static int16_t GmmProbability(VadInstT* self,
 
       // Compute the "global" mean, that is the sum of the two means weighted.
       noise_global_mean = WeightedAverage(&self->noise_means[channel], 0,
-                                          &kNoiseDataWeights[channel]);
+                                          base::span<const int16_t>(kNoiseDataWeights).subspan(base::checked_cast<size_t>(channel)));
       tmp1_s16 = (int16_t)(noise_global_mean >> 6);  // Q8
 
       for (k = 0; k < kNumGaussians; k++) {
@@ -411,11 +416,11 @@ static int16_t GmmProbability(VadInstT* self,
       // Separate models if they are too close.
       // `noise_global_mean` in Q14 (= Q7 * Q7).
       noise_global_mean = WeightedAverage(&self->noise_means[channel], 0,
-                                          &kNoiseDataWeights[channel]);
+                                          base::span<const int16_t>(kNoiseDataWeights).subspan(base::checked_cast<size_t>(channel)));
 
       // `speech_global_mean` in Q14 (= Q7 * Q7).
       speech_global_mean = WeightedAverage(&self->speech_means[channel], 0,
-                                           &kSpeechDataWeights[channel]);
+                                           base::span<const int16_t>(kSpeechDataWeights).subspan(base::checked_cast<size_t>(channel)));
 
       // `diff` = "global" speech mean - "global" noise mean.
       // (Q14 >> 9) - (Q14 >> 9) = Q5.
@@ -434,14 +439,14 @@ static int16_t GmmProbability(VadInstT* self,
         // changed after the call.
         speech_global_mean =
             WeightedAverage(&self->speech_means[channel], tmp1_s16,
-                            &kSpeechDataWeights[channel]);
+                            base::span<const int16_t>(kSpeechDataWeights).subspan(base::checked_cast<size_t>(channel)));
 
         // Move Gaussian means for noise model by -`tmp2_s16` and update
         // `noise_global_mean`. Note that `self->noise_means[channel]` is
         // changed after the call.
         noise_global_mean =
             WeightedAverage(&self->noise_means[channel], -tmp2_s16,
-                            &kNoiseDataWeights[channel]);
+                            base::span<const int16_t>(kNoiseDataWeights).subspan(base::checked_cast<size_t>(channel)));
       }
 
       // Control that the speech & noise means do not drift to much.
@@ -502,8 +507,8 @@ int WebRtcVad_InitCore(VadInstT* self) {
   self->num_of_speech = 0;
 
   // Initialization of downsampling filter state.
-  memset(self->downsampling_filter_states, 0,
-         sizeof(self->downsampling_filter_states));
+  memset(self->downsampling_filter_states.data(), 0,
+         base::SpanificationSizeofForStdArray(downsampling_filter_states));
 
   // Initialization of 48 to 8 kHz downsampling.
   WebRtcSpl_ResetResample48khzTo8khz(&self->state_48_to_8);
@@ -523,11 +528,11 @@ int WebRtcVad_InitCore(VadInstT* self) {
   }
 
   // Initialize splitting filter states.
-  memset(self->upper_state, 0, sizeof(self->upper_state));
-  memset(self->lower_state, 0, sizeof(self->lower_state));
+  memset(self->upper_state.data(), 0, base::SpanificationSizeofForStdArray(upper_state));
+  memset(self->lower_state.data(), 0, base::SpanificationSizeofForStdArray(lower_state));
 
   // Initialize high pass filter states.
-  memset(self->hp_filter_state, 0, sizeof(self->hp_filter_state));
+  memset(self->hp_filter_state.data(), 0, base::SpanificationSizeofForStdArray(hp_filter_state));
 
   // Initialize mean value memory, for WebRtcVad_FindMinimum().
   for (i = 0; i < kNumChannels; i++) {
@@ -597,11 +602,11 @@ int WebRtcVad_set_mode_core(VadInstT* self, int mode) {
 // probability for both speech and background noise.
 
 int WebRtcVad_CalcVad48khz(VadInstT* inst,
-                           const int16_t* speech_frame,
+                           base::span<const int16_t>speech_frame,
                            size_t frame_length) {
   int vad;
   size_t i;
-  int16_t speech_nb[240];  // 30 ms in 8 kHz.
+  std::array<int16_t, 240> speech_nb;  // 30 ms in 8 kHz.
   // `tmp_mem` is a temporary memory used by resample function, length is
   // frame length in 10 ms (480 samples) + 256 extra.
   int32_t tmp_mem[480 + 256] = {0};
@@ -611,7 +616,7 @@ int WebRtcVad_CalcVad48khz(VadInstT* inst,
 
   for (i = 0; i < num_10ms_frames; i++) {
     WebRtcSpl_Resample48khzTo8khz(speech_frame,
-                                  &speech_nb[i * kFrameLen10ms8khz],
+                                  base::span<int16_t>(speech_nb).subspan(i * kFrameLen10ms8khz),
                                   &inst->state_48_to_8, tmp_mem);
   }
 
@@ -622,7 +627,7 @@ int WebRtcVad_CalcVad48khz(VadInstT* inst,
 }
 
 int WebRtcVad_CalcVad32khz(VadInstT* inst,
-                           const int16_t* speech_frame,
+                           base::span<const int16_t>speech_frame,
                            size_t frame_length) {
   size_t len;
   int vad;
@@ -645,7 +650,7 @@ int WebRtcVad_CalcVad32khz(VadInstT* inst,
 }
 
 int WebRtcVad_CalcVad16khz(VadInstT* inst,
-                           const int16_t* speech_frame,
+                           base::span<const int16_t>speech_frame,
                            size_t frame_length) {
   size_t len;
   int vad;
@@ -662,7 +667,7 @@ int WebRtcVad_CalcVad16khz(VadInstT* inst,
 }
 
 int WebRtcVad_CalcVad8khz(VadInstT* inst,
-                          const int16_t* speech_frame,
+                          base::span<const int16_t>speech_frame,
                           size_t frame_length) {
   int16_t feature_vector[kNumChannels], total_power;
 

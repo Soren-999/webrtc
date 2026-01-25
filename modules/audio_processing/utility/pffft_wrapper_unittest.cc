@@ -15,6 +15,7 @@
 #include <memory>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "test/gtest.h"
 #include "third_party/pffft/src/pffft.h"
 
@@ -62,7 +63,7 @@ void PffftValidateWrapper(size_t fft_size, bool complex_fft) {
   ASSERT_TRUE(pffft_status) << "FFT size (" << fft_size << ") not supported.";
   size_t num_floats = fft_size * (complex_fft ? 2 : 1);
   int num_bytes = static_cast<int>(num_floats) * sizeof(float);
-  float* in = static_cast<float*>(pffft_aligned_malloc(num_bytes));
+  base::span<float> in = static_cast<float*>(pffft_aligned_malloc(num_bytes));
   float* out = static_cast<float*>(pffft_aligned_malloc(num_bytes));
   float* scratch = AllocateScratchBuffer(fft_size, complex_fft);
 
@@ -75,7 +76,7 @@ void PffftValidateWrapper(size_t fft_size, bool complex_fft) {
   auto out_wrapper = pffft_wrapper.CreateBuffer();
 
   // Input and output buffers views.
-  ArrayView<float> in_view(in, num_floats);
+  ArrayView<float> in_view(in.data(), num_floats);
   ArrayView<float> out_view(out, num_floats);
   auto in_wrapper_view = in_wrapper->GetView();
   EXPECT_EQ(in_wrapper_view.size(), num_floats);
@@ -88,24 +89,24 @@ void PffftValidateWrapper(size_t fft_size, bool complex_fft) {
   }
 
   // Forward transform.
-  pffft_transform(pffft_status, in, out, scratch, PFFFT_FORWARD);
+  pffft_transform(pffft_status, in.data(), out, scratch, PFFFT_FORWARD);
   pffft_wrapper.ForwardTransform(*in_wrapper, out_wrapper.get(),
                                  /*ordered=*/false);
   ExpectArrayViewsEquality(out_view, out_wrapper_view);
 
   // Copy the FFT results into the input buffers to compute the backward FFT.
-  std::copy(out_view.begin(), out_view.end(), in_view.begin());
-  std::copy(out_wrapper_view.begin(), out_wrapper_view.end(),
-            in_wrapper_view.begin());
+  std::copy(out_view.begin().data(), out_view.end(), in_view.begin().data());
+  std::copy(out_wrapper_view.begin().data(), out_wrapper_view.end(),
+            in_wrapper_view.begin().data());
 
   // Backward transform.
-  pffft_transform(pffft_status, in, out, scratch, PFFFT_BACKWARD);
+  pffft_transform(pffft_status, in.data(), out, scratch, PFFFT_BACKWARD);
   pffft_wrapper.BackwardTransform(*in_wrapper, out_wrapper.get(),
                                   /*ordered=*/false);
   ExpectArrayViewsEquality(out_view, out_wrapper_view);
 
   pffft_destroy_setup(pffft_status);
-  pffft_aligned_free(in);
+  pffft_aligned_free(in.data());
   pffft_aligned_free(out);
   pffft_aligned_free(scratch);
 }

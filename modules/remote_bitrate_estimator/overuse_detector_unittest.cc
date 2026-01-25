@@ -11,12 +11,14 @@
 #include "modules/remote_bitrate_estimator/overuse_detector.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 
 #include "api/transport/bandwidth_usage.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "modules/remote_bitrate_estimator/inter_arrival.h"
 #include "modules/remote_bitrate_estimator/overuse_estimator.h"
 #include "rtc_base/random.h"
@@ -114,8 +116,8 @@ class OveruseDetectorTest : public ::testing::Test {
 };
 
 TEST_F(OveruseDetectorTest, GaussianRandom) {
-  int buckets[100];
-  memset(buckets, 0, sizeof(buckets));
+  std::array<int, 100> buckets;
+  memset(buckets.data(), 0, base::SpanificationSizeofForStdArray(buckets));
   for (int i = 0; i < 100000; ++i) {
     int index = random_.Gaussian(49, 10);
     if (index >= 0 && index < 100)

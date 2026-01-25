@@ -16,6 +16,7 @@
 #include <utility>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/decoder_database.h"
 #include "modules/audio_coding/neteq/packet.h"
 #include "rtc_base/buffer.h"
@@ -41,7 +42,7 @@ bool RedPayloadSplitter::SplitRed(PacketList* packet_list) {
   while (it != packet_list->end()) {
     Packet& red_packet = *it;
     RTC_DCHECK(!red_packet.payload.empty());
-    const uint8_t* payload_ptr = red_packet.payload.data();
+    base::span<const uint8_t> payload_ptr = red_packet.payload.data();
     size_t payload_length = red_packet.payload.size();
 
     // Read RED headers (according to RFC 2198):
@@ -73,7 +74,7 @@ bool RedPayloadSplitter::SplitRed(PacketList* packet_list) {
       }
       RedHeader new_header;
       // Check the F bit. If F == 0, this was the last block.
-      last_block = ((*payload_ptr & 0x80) == 0);
+      last_block = ((payload_ptr[0] & 0x80) == 0);
       // Bits 1 through 7 are payload type.
       new_header.payload_type = payload_ptr[0] & 0x7F;
       if (last_block) {
@@ -81,7 +82,8 @@ bool RedPayloadSplitter::SplitRed(PacketList* packet_list) {
         sum_length += kRedLastHeaderLength;  // Account for RED header size.
         new_header.timestamp = red_packet.timestamp;
         new_header.payload_length = red_packet.payload.size() - sum_length;
-        payload_ptr += kRedLastHeaderLength;  // Advance to first payload byte.
+        payload_ptr = payload_ptr.subspan(
+            kRedLastHeaderLength);  // Advance to first payload byte.
         payload_length -= kRedLastHeaderLength;
       } else {
         if (payload_length < kRedHeaderLength) {
@@ -99,7 +101,8 @@ bool RedPayloadSplitter::SplitRed(PacketList* packet_list) {
         sum_length += new_header.payload_length;
         sum_length += kRedHeaderLength;  // Account for RED header size.
 
-        payload_ptr += kRedHeaderLength;  // Advance to next RED header.
+        payload_ptr = payload_ptr.subspan(
+            kRedHeaderLength);  // Advance to next RED header.
         payload_length -= kRedHeaderLength;
       }
       // Store in new list of packets.
@@ -115,8 +118,8 @@ bool RedPayloadSplitter::SplitRed(PacketList* packet_list) {
       for (size_t i = 0; i != new_headers.size(); ++i) {
         const auto& new_header = new_headers[i];
         size_t block_length = new_header.payload_length;
-        if (payload_ptr + block_length >
-            red_packet.payload.data() + red_packet.payload.size()) {
+        if (payload_ptr.subspan(block_length) >
+            red_packet.payload.data().subspan(red_packet.payload.size())) {
           // The block lengths in the RED headers do not match the overall
           // packet length. Something is corrupt. Discard this and the remaining
           // payloads from this packet.
@@ -131,9 +134,9 @@ bool RedPayloadSplitter::SplitRed(PacketList* packet_list) {
         new_packet.sequence_number = red_packet.sequence_number;
         new_packet.priority.red_level =
             dchecked_cast<int>((new_headers.size() - 1) - i);
-        new_packet.payload.SetData(payload_ptr, block_length);
+        new_packet.payload.SetData(payload_ptr.data(), block_length);
         new_packets.push_front(std::move(new_packet));
-        payload_ptr += block_length;
+        payload_ptr = payload_ptr.subspan(block_length);
       }
       // Insert new packets into original list, before the element pointed to by
       // iterator `it`.

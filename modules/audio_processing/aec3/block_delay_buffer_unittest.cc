@@ -14,6 +14,7 @@
 #include <string>
 #include <tuple>
 
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/audio_buffer.h"
 #include "rtc_base/strings/string_builder.h"
@@ -31,7 +32,7 @@ float SampleValue(size_t sample_index) {
 void PopulateInputFrame(size_t frame_length,
                         size_t num_bands,
                         size_t first_sample_index,
-                        float* const* frame) {
+                        base::span<float* const> frame) {
   for (size_t k = 0; k < num_bands; ++k) {
     for (size_t i = 0; i < frame_length; ++i) {
       frame[k][i] = SampleValue(first_sample_index + i);

@@ -10,6 +10,7 @@
 #ifndef MODULES_VIDEO_CODING_SVC_SCALABLE_VIDEO_CONTROLLER_H_
 #define MODULES_VIDEO_CODING_SVC_SCALABLE_VIDEO_CONTROLLER_H_
 
+#include <array>
 #include <vector>
 
 #include "absl/container/inlined_vector.h"
@@ -32,8 +33,10 @@ class ScalableVideoController {
     bool uses_reference_scaling = true;
     // Spatial layers scaling. Frames with spatial_id = i expected to be encoded
     // with original_resolution * scaling_factor_num[i] / scaling_factor_den[i].
-    int scaling_factor_num[DependencyDescriptor::kMaxSpatialIds] = {1, 1, 1, 1};
-    int scaling_factor_den[DependencyDescriptor::kMaxSpatialIds] = {1, 1, 1, 1};
+    std::array<int, DependencyDescriptor::kMaxSpatialIds> scaling_factor_num = {
+        1, 1, 1, 1};
+    std::array<int, DependencyDescriptor::kMaxSpatialIds> scaling_factor_den = {
+        1, 1, 1, 1};
   };
   class LayerFrameConfig {
    public:

@@ -16,6 +16,7 @@
 
 #include <cstddef>
 
+#include "base/containers/span.h"
 #include "common_audio/resampler/sinc_resampler.h"
 
 namespace webrtc {
@@ -38,7 +39,7 @@ class SinusoidalLinearChirpSource : public SincResamplerCallback {
   SinusoidalLinearChirpSource& operator=(const SinusoidalLinearChirpSource&) =
       delete;
 
-  void Run(size_t frames, float* destination) override;
+  void Run(size_t frames, base::span<float> destination) override;
 
   double Frequency(size_t position);
 

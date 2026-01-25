@@ -29,6 +29,7 @@
 #include "api/ref_count.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -542,10 +543,10 @@ class RTC_EXPORT AudioProcessing : public RefCountInterface {
   // Accepts and produces a ~10 ms frame of interleaved 16 bit integer audio as
   // specified in `input_config` and `output_config`. `src` and `dest` may use
   // the same memory, if desired.
-  virtual int ProcessStream(const int16_t* const src,
+  virtual int ProcessStream(const base::span<const int16_t> src,
                             const StreamConfig& input_config,
                             const StreamConfig& output_config,
-                            int16_t* const dest) = 0;
+                            const base::span<int16_t> dest) = 0;
 
   // Accepts deinterleaved float audio with the range [-1, 1]. Each element of
   // `src` points to a channel buffer, arranged according to `input_stream`. At
@@ -554,30 +555,30 @@ class RTC_EXPORT AudioProcessing : public RefCountInterface {
   //
   // The output must have one channel or as many channels as the input. `src`
   // and `dest` may use the same memory, if desired.
-  virtual int ProcessStream(const float* const* src,
+  virtual int ProcessStream(base::span<const float* const> src,
                             const StreamConfig& input_config,
                             const StreamConfig& output_config,
-                            float* const* dest) = 0;
+                            base::span<float* const> dest) = 0;
 
   // Accepts and produces a ~10 ms frame of interleaved 16 bit integer audio for
   // the reverse direction audio stream as specified in `input_config` and
   // `output_config`. `src` and `dest` may use the same memory, if desired.
-  virtual int ProcessReverseStream(const int16_t* const src,
+  virtual int ProcessReverseStream(const base::span<const int16_t> src,
                                    const StreamConfig& input_config,
                                    const StreamConfig& output_config,
-                                   int16_t* const dest) = 0;
+                                   const base::span<int16_t> dest) = 0;
 
   // Accepts deinterleaved float audio with the range [-1, 1]. Each element of
   // `data` points to a channel buffer, arranged according to `reverse_config`.
-  virtual int ProcessReverseStream(const float* const* src,
+  virtual int ProcessReverseStream(base::span<const float* const> src,
                                    const StreamConfig& input_config,
                                    const StreamConfig& output_config,
-                                   float* const* dest) = 0;
+                                   base::span<float* const> dest) = 0;
 
   // Accepts deinterleaved float audio with the range [-1, 1]. Each element
   // of `data` points to a channel buffer, arranged according to
   // `reverse_config`.
-  virtual int AnalyzeReverseStream(const float* const* data,
+  virtual int AnalyzeReverseStream(base::span<const float* const> data,
                                    const StreamConfig& reverse_config) = 0;
 
   // Returns the most recently produced ~10 ms of the linear AEC output at a
@@ -854,7 +855,7 @@ class ProcessingConfig {
     return !(*this == other);
   }
 
-  StreamConfig streams[StreamName::kNumStreamNames];
+  std::array<StreamConfig, StreamName::kNumStreamNames> streams;
 };
 
 // Interface for an echo detector submodule.

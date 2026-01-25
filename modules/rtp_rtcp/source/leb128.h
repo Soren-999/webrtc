@@ -13,6 +13,8 @@
 
 #include <cstdint>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // Returns number of bytes needed to store `value` in leb128 format.
@@ -24,7 +26,7 @@ uint64_t ReadLeb128(const uint8_t*& read_at, const uint8_t* end);
 
 // Encodes `value` in leb128 format. Assumes buffer has size of at least
 // Leb128Size(value). Returns number of bytes consumed.
-int WriteLeb128(uint64_t value, uint8_t* buffer);
+int WriteLeb128(uint64_t value, base::span<uint8_t> buffer);
 
 }  // namespace webrtc
 

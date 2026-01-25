@@ -19,6 +19,7 @@
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/video_codec.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/video_coding/utility/ivf_defines.h"
 #include "rtc_base/checks.h"
@@ -77,8 +78,10 @@ bool IvfFileWriter::WriteHeader() {
   ivf_header[1] = 'K';
   ivf_header[2] = 'I';
   ivf_header[3] = 'F';
-  ByteWriter<uint16_t>::WriteLittleEndian(&ivf_header[4], 0);   // Version.
-  ByteWriter<uint16_t>::WriteLittleEndian(&ivf_header[6], 32);  // Header size.
+  ByteWriter<uint16_t>::WriteLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(4u), 0);  // Version.
+  ByteWriter<uint16_t>::WriteLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(6u), 32);  // Header size.
 
   switch (codec_type_) {
     case kVideoCodecVP8:
@@ -121,16 +124,22 @@ bool IvfFileWriter::WriteHeader() {
       break;
   }
 
-  ByteWriter<uint16_t>::WriteLittleEndian(&ivf_header[12], width_);
-  ByteWriter<uint16_t>::WriteLittleEndian(&ivf_header[14], height_);
+  ByteWriter<uint16_t>::WriteLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(12u), width_);
+  ByteWriter<uint16_t>::WriteLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(14u), height_);
   // Render timestamps are in ms (1/1000 scale), while RTP timestamps use a
   // 90kHz clock.
   ByteWriter<uint32_t>::WriteLittleEndian(
-      &ivf_header[16], using_capture_timestamps_ ? 1000 : 90000);
-  ByteWriter<uint32_t>::WriteLittleEndian(&ivf_header[20], 1);
-  ByteWriter<uint32_t>::WriteLittleEndian(&ivf_header[24],
-                                          static_cast<uint32_t>(num_frames_));
-  ByteWriter<uint32_t>::WriteLittleEndian(&ivf_header[28], 0);  // Reserved.
+      base::span<uint8_t>(ivf_header).subspan(16u),
+      using_capture_timestamps_ ? 1000 : 90000);
+  ByteWriter<uint32_t>::WriteLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(20u), 1);
+  ByteWriter<uint32_t>::WriteLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(24u),
+      static_cast<uint32_t>(num_frames_));
+  ByteWriter<uint32_t>::WriteLittleEndian(
+      base::span<uint8_t>(ivf_header).subspan(28u), 0);  // Reserved.
 
   if (!file_.Write(ivf_header, kIvfHeaderSize)) {
     RTC_LOG(LS_ERROR) << "Unable to write IVF header for ivf output file.";
@@ -190,22 +199,22 @@ bool IvfFileWriter::WriteFrame(const EncodedImage& encoded_image,
 
   bool written_frames = false;
   size_t max_sl_index = encoded_image.SpatialIndex().value_or(0);
-  const uint8_t* data = encoded_image.data();
+  base::span<const uint8_t> data = encoded_image;
   for (size_t sl_idx = 0; sl_idx <= max_sl_index; ++sl_idx) {
     size_t cur_size = encoded_image.SpatialLayerFrameSize(sl_idx).value_or(0);
     if (cur_size > 0) {
       written_frames = true;
-      if (!WriteOneSpatialLayer(timestamp, data, cur_size)) {
+      if (!WriteOneSpatialLayer(timestamp, data.data(), cur_size)) {
         return false;
       }
-      data += cur_size;
+      data = data.subspan(cur_size);
     }
   }
 
   // If frame has only one spatial layer it won't have any spatial layers'
   // sizes. Therefore this case should be addressed separately.
   if (!written_frames) {
-    return WriteOneSpatialLayer(timestamp, data, encoded_image.size());
+    return WriteOneSpatialLayer(timestamp, data.data(), encoded_image.size());
   } else {
     return true;
   }
@@ -223,9 +232,10 @@ bool IvfFileWriter::WriteOneSpatialLayer(int64_t timestamp,
     return false;
   }
   uint8_t frame_header[kFrameHeaderSize] = {};
-  ByteWriter<uint32_t>::WriteLittleEndian(&frame_header[0],
+  ByteWriter<uint32_t>::WriteLittleEndian(frame_header,
                                           static_cast<uint32_t>(size));
-  ByteWriter<uint64_t>::WriteLittleEndian(&frame_header[4], timestamp);
+  ByteWriter<uint64_t>::WriteLittleEndian(
+      base::span<uint8_t>(frame_header).subspan(4u), timestamp);
   if (!file_.Write(frame_header, kFrameHeaderSize) ||
       !file_.Write(data, size)) {
     RTC_LOG(LS_ERROR) << "Unable to write frame to file.";

@@ -21,6 +21,8 @@
 #include "api/units/data_rate.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 
 namespace webrtc {
 namespace struct_parser_impl {
@@ -71,12 +73,12 @@ void AddMembers(MemberParameter* out, const char* key, T* member) {
 }
 
 template <typename T, typename... Args>
-void AddMembers(MemberParameter* out,
+void AddMembers(base::span<MemberParameter> out,
                 const char* key,
                 T* member,
                 Args... args) {
   AddMembers(out, key, member);
-  AddMembers(++out, args...);
+  AddMembers(base::PreIncrementSpan(out), args...);
 }
 }  // namespace struct_parser_impl
 

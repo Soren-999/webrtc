@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "modules/video_capture/video_capture_defines.h"
 #include "modules/video_capture/video_capture_impl.h"
 #include "rtc_base/platform_thread.h"
@@ -56,7 +57,7 @@ class VideoCaptureModuleV4L2 : public VideoCaptureImpl {
     void* start;
     size_t length;
   };
-  Buffer* _pool RTC_GUARDED_BY(capture_lock_);
+  base::span<Buffer> _pool RTC_GUARDED_BY(capture_lock_);
 };
 }  // namespace videocapturemodule
 }  // namespace webrtc

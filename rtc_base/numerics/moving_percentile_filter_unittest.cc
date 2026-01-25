@@ -11,6 +11,7 @@
 #include "rtc_base/numerics/moving_percentile_filter.h"
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -21,8 +22,9 @@ namespace webrtc {
 // 25th percentile can be exactly found with a window of length 4.
 TEST(MovingPercentileFilter, Percentile25ReturnsMovingPercentile25WithWindow4) {
   MovingPercentileFilter<int> perc25(0.25f, 4);
-  const int64_t kSamples[10] = {1, 2, 3, 4, 4, 4, 5, 6, 7, 8};
-  const int64_t kExpectedFilteredValues[10] = {1, 1, 1, 1, 2, 3, 4, 4, 4, 5};
+  const std::array<int64_t, 10> kSamples = {1, 2, 3, 4, 4, 4, 5, 6, 7, 8};
+  const std::array<int64_t, 10> kExpectedFilteredValues = {1, 1, 1, 1, 2,
+                                                           3, 4, 4, 4, 5};
   for (size_t i = 0; i < 10; ++i) {
     perc25.Insert(kSamples[i]);
     EXPECT_EQ(kExpectedFilteredValues[i], perc25.GetFilteredValue());
@@ -34,8 +36,9 @@ TEST(MovingPercentileFilter, Percentile25ReturnsMovingPercentile25WithWindow4) {
 TEST(MovingPercentileFilter, Percentile90ReturnsMovingPercentile67WithWindow4) {
   MovingPercentileFilter<int> perc67(0.67f, 4);
   MovingPercentileFilter<int> perc90(0.9f, 4);
-  const int64_t kSamples[8] = {1, 10, 1, 9, 1, 10, 1, 8};
-  const int64_t kExpectedFilteredValues[9] = {1, 1, 1, 9, 9, 9, 9, 8};
+  const std::array<int64_t, 8> kSamples = {1, 10, 1, 9, 1, 10, 1, 8};
+  const std::array<int64_t, 9> kExpectedFilteredValues = {1, 1, 1, 9,
+                                                          9, 9, 9, 8};
   for (size_t i = 0; i < 8; ++i) {
     perc67.Insert(kSamples[i]);
     perc90.Insert(kSamples[i]);
@@ -52,8 +55,8 @@ TEST(MovingMedianFilterTest, ProcessesNoSamples) {
 
 TEST(MovingMedianFilterTest, ReturnsMovingMedianWindow5) {
   MovingMedianFilter<int> filter(5);
-  const int64_t kSamples[5] = {1, 5, 2, 3, 4};
-  const int64_t kExpectedFilteredValues[5] = {1, 1, 2, 2, 3};
+  const std::array<int64_t, 5> kSamples = {1, 5, 2, 3, 4};
+  const std::array<int64_t, 5> kExpectedFilteredValues = {1, 1, 2, 2, 3};
   for (size_t i = 0; i < 5; ++i) {
     filter.Insert(kSamples[i]);
     EXPECT_EQ(kExpectedFilteredValues[i], filter.GetFilteredValue());
@@ -63,8 +66,8 @@ TEST(MovingMedianFilterTest, ReturnsMovingMedianWindow5) {
 
 TEST(MovingMedianFilterTest, ReturnsMovingMedianWindow3) {
   MovingMedianFilter<int> filter(3);
-  const int64_t kSamples[5] = {1, 5, 2, 3, 4};
-  const int64_t kExpectedFilteredValues[5] = {1, 1, 2, 3, 3};
+  const std::array<int64_t, 5> kSamples = {1, 5, 2, 3, 4};
+  const std::array<int64_t, 5> kExpectedFilteredValues = {1, 1, 2, 3, 3};
   for (int i = 0; i < 5; ++i) {
     filter.Insert(kSamples[i]);
     EXPECT_EQ(kExpectedFilteredValues[i], filter.GetFilteredValue());
@@ -74,8 +77,8 @@ TEST(MovingMedianFilterTest, ReturnsMovingMedianWindow3) {
 
 TEST(MovingMedianFilterTest, ReturnsMovingMedianWindow1) {
   MovingMedianFilter<int> filter(1);
-  const int64_t kSamples[5] = {1, 5, 2, 3, 4};
-  const int64_t kExpectedFilteredValues[5] = {1, 5, 2, 3, 4};
+  const std::array<int64_t, 5> kSamples = {1, 5, 2, 3, 4};
+  const std::array<int64_t, 5> kExpectedFilteredValues = {1, 5, 2, 3, 4};
   for (int i = 0; i < 5; ++i) {
     filter.Insert(kSamples[i]);
     EXPECT_EQ(kExpectedFilteredValues[i], filter.GetFilteredValue());

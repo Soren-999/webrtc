@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // The function calculates the cross-correlation between two sequences
@@ -40,7 +42,7 @@ namespace webrtc {
 //      Number of right shifts in cross_correlation.
 
 int CrossCorrelationWithAutoShift(const int16_t* sequence_1,
-                                  const int16_t* sequence_2,
+                                  base::span<const int16_t> sequence_2,
                                   size_t sequence_1_length,
                                   size_t cross_correlation_length,
                                   int cross_correlation_step,

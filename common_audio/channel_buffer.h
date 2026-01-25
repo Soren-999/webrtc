@@ -18,6 +18,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -25,10 +26,10 @@ namespace webrtc {
 // TODO: b/335805780 - Remove this method. Instead, use Deinterleave() from
 // audio_util.h which requires size checked buffer views.
 template <typename T>
-void Deinterleave(const T* interleaved,
+void Deinterleave(base::span<const T> interleaved,
                   size_t samples_per_channel,
                   size_t num_channels,
-                  T* const* deinterleaved) {
+                  base::span<T* const> deinterleaved) {
   for (size_t i = 0; i < num_channels; ++i) {
     T* channel = deinterleaved[i];
     size_t interleaved_idx = i;
@@ -44,7 +45,7 @@ void Deinterleave(const T* interleaved,
 // TODO: b/335805780 - Remove this method. Instead, use Deinterleave() from
 // audio_util.h which requires size checked buffer views.
 template <typename T>
-void Interleave(const T* const* deinterleaved,
+void Interleave(base::span<const T* const> deinterleaved,
                 size_t samples_per_channel,
                 size_t num_channels,
                 InterleavedView<T>& interleaved) {
@@ -125,11 +126,11 @@ class ChannelBuffer {
   // Where:
   // 0 <= channel < `num_allocated_channels_`
   // 0 <= sample < `num_frames_`
-  const T* const* channels(size_t band = 0) const {
+  base::span<const T* const> channels(size_t band = 0) const {
     RTC_DCHECK_LT(band, num_bands_);
     return &channels_[band * num_allocated_channels_];
   }
-  T* const* channels(size_t band = 0) {
+  base::span<T* const> channels(size_t band = 0) {
     const ChannelBuffer<T>* t = this;
     return const_cast<T* const*>(t->channels(band));
   }
@@ -152,7 +153,7 @@ class ChannelBuffer {
     RTC_DCHECK_GE(channel, 0);
     return &bands_[channel * num_bands_];
   }
-  T* const* bands(size_t channel) {
+  base::span<T* const> bands(size_t channel) {
     const ChannelBuffer<T>* t = this;
     return const_cast<T* const*>(t->bands(channel));
   }
@@ -166,13 +167,14 @@ class ChannelBuffer {
 
   // Sets the `slice` pointers to the `start_frame` position for each channel.
   // Returns `slice` for convenience.
-  const T* const* Slice(T** slice, size_t start_frame) const {
+  base::span<const T* const> Slice(base::span<T*> slice,
+                                   size_t start_frame) const {
     RTC_DCHECK_LT(start_frame, num_frames_);
     for (size_t i = 0; i < num_channels_; ++i)
       slice[i] = &channels_[i][start_frame];
     return slice;
   }
-  T** Slice(T** slice, size_t start_frame) {
+  base::span<T*> Slice(T** slice, size_t start_frame) {
     const ChannelBuffer<T>* t = this;
     return const_cast<T**>(t->Slice(slice, start_frame));
   }

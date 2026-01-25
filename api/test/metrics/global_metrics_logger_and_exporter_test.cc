@@ -56,7 +56,7 @@ struct TestMetricsExporterFactory {
 
     bool Export(ArrayView<const Metric> metrics) override {
       factory_->exported_metrics =
-          std::vector<Metric>(metrics.begin(), metrics.end());
+          std::vector<Metric>(metrics.begin().data(), metrics.end());
       return export_result_;
     }
 

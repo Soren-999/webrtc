@@ -10,6 +10,7 @@
 
 #include "modules/audio_coding/test/PCMFile.h"
 
+#include <array>
 #include <cctype>
 #include <cstdint>
 #include <cstdio>
@@ -19,6 +20,8 @@
 
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_frame.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
 
@@ -60,9 +63,10 @@ PCMFile::~PCMFile() {
 int16_t PCMFile::ChooseFile(std::string* file_name,
                             int16_t max_len,
                             uint16_t* frequency_hz) {
-  char tmp_name[MAX_FILE_NAME_LENGTH_BYTE];
+  std::array<char, MAX_FILE_NAME_LENGTH_BYTE> tmp_name;
 
-  EXPECT_TRUE(fgets(tmp_name, MAX_FILE_NAME_LENGTH_BYTE, stdin) != nullptr);
+  EXPECT_TRUE(fgets(tmp_name.data(), MAX_FILE_NAME_LENGTH_BYTE, stdin) !=
+              nullptr);
   tmp_name[MAX_FILE_NAME_LENGTH_BYTE - 1] = '\0';
   int16_t n = 0;
 
@@ -74,11 +78,13 @@ int16_t PCMFile::ChooseFile(std::string* file_name,
     n++;
   }
   if (n > 0) {
-    memmove(tmp_name, &tmp_name[n], MAX_FILE_NAME_LENGTH_BYTE - n);
+    memmove(tmp_name.data(),
+            tmp_name.subspan(base::checked_cast<size_t>(n)).data(),
+            MAX_FILE_NAME_LENGTH_BYTE - n);
   }
 
   // Removing trailing spaces.
-  n = (int16_t)(strlen(tmp_name) - 1);
+  n = (int16_t)(strlen(tmp_name.data()) - 1);
   if (n >= 0) {
     while ((isspace(static_cast<unsigned char>(tmp_name[n])) ||
             iscntrl(static_cast<unsigned char>(tmp_name[n]))) &&
@@ -90,18 +96,18 @@ int16_t PCMFile::ChooseFile(std::string* file_name,
     tmp_name[n + 1] = '\0';
   }
 
-  int16_t len = (int16_t)strlen(tmp_name);
+  int16_t len = (int16_t)strlen(tmp_name.data());
   if (len > max_len) {
     return -1;
   }
   if (len > 0) {
-    std::string tmp_string(tmp_name, len + 1);
+    std::string tmp_string(tmp_name.data(), len + 1);
     *file_name = tmp_string;
   }
   printf("Enter the sampling frequency (in Hz) of the above file [%u]: ",
          *frequency_hz);
-  EXPECT_TRUE(fgets(tmp_name, 10, stdin) != nullptr);
-  uint16_t tmp_frequency = (uint16_t)atoi(tmp_name);
+  EXPECT_TRUE(fgets(tmp_name.data(), 10, stdin) != nullptr);
+  uint16_t tmp_frequency = (uint16_t)atoi(tmp_name.data());
   if (tmp_frequency > 0) {
     *frequency_hz = tmp_frequency;
   }
@@ -139,10 +145,10 @@ int32_t PCMFile::Read10MsData(AudioFrame& audio_frame) {
   }
 
   int32_t payload_size =
-      (int32_t)fread(audio_frame.mutable_data(), sizeof(uint16_t),
+      (int32_t)fread(audio_frame.mutable_data().data(), sizeof(uint16_t),
                      samples_10ms_ * channels, pcm_file_);
   if (payload_size < samples_10ms_ * channels) {
-    int16_t* frame_data = audio_frame.mutable_data();
+    base::span<int16_t> frame_data = audio_frame.mutable_data();
     for (int k = payload_size; k < samples_10ms_ * channels; k++) {
       frame_data[k] = 0;
     }
@@ -167,19 +173,20 @@ int32_t PCMFile::Read10MsData(AudioFrame& audio_frame) {
 void PCMFile::Write10MsData(const AudioFrame& audio_frame) {
   if (audio_frame.num_channels_ == 1) {
     if (!save_stereo_) {
-      if (fwrite(audio_frame.data(), sizeof(uint16_t),
+      if (fwrite(audio_frame.data().data(), sizeof(uint16_t),
                  audio_frame.samples_per_channel_, pcm_file_) !=
           static_cast<size_t>(audio_frame.samples_per_channel_)) {
         return;
       }
     } else {
-      const int16_t* frame_data = audio_frame.data();
-      int16_t* stereo_audio = new int16_t[2 * audio_frame.samples_per_channel_];
+      base::span<const int16_t> frame_data = audio_frame.data();
+      base::span<int16_t> stereo_audio =
+          new int16_t[2 * audio_frame.samples_per_channel_];
       for (size_t k = 0; k < audio_frame.samples_per_channel_; k++) {
         stereo_audio[k << 1] = frame_data[k];
         stereo_audio[(k << 1) + 1] = frame_data[k];
       }
-      if (fwrite(stereo_audio, sizeof(int16_t),
+      if (fwrite(stereo_audio.data(), sizeof(int16_t),
                  2 * audio_frame.samples_per_channel_, pcm_file_) !=
           static_cast<size_t>(2 * audio_frame.samples_per_channel_)) {
         return;
@@ -187,7 +194,7 @@ void PCMFile::Write10MsData(const AudioFrame& audio_frame) {
       delete[] stereo_audio;
     }
   } else {
-    if (fwrite(audio_frame.data(), sizeof(int16_t),
+    if (fwrite(audio_frame.data().data(), sizeof(int16_t),
                audio_frame.num_channels_ * audio_frame.samples_per_channel_,
                pcm_file_) !=
         static_cast<size_t>(audio_frame.num_channels_ *

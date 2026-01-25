@@ -12,6 +12,7 @@
 
 #include <cstddef>
 
+#include "base/containers/span.h"
 #include "common_audio/ring_buffer.h"
 #include "rtc_base/checks.h"
 
@@ -30,7 +31,7 @@ AudioRingBuffer::~AudioRingBuffer() {
     WebRtc_FreeBuffer(buf);
 }
 
-void AudioRingBuffer::Write(const float* const* data,
+void AudioRingBuffer::Write(base::span<const float* const> data,
                             size_t channels,
                             size_t frames) {
   RTC_DCHECK_EQ(buffers_.size(), channels);
@@ -40,7 +41,9 @@ void AudioRingBuffer::Write(const float* const* data,
   }
 }
 
-void AudioRingBuffer::Read(float* const* data, size_t channels, size_t frames) {
+void AudioRingBuffer::Read(base::span<float* const> data,
+                           size_t channels,
+                           size_t frames) {
   RTC_DCHECK_EQ(buffers_.size(), channels);
   for (size_t i = 0; i < channels; ++i) {
     const size_t read =

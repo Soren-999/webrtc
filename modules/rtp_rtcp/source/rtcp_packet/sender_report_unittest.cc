@@ -50,7 +50,8 @@ TEST(RtcpPacketSenderReportTest, CreateWithoutReportBlocks) {
   sr.SetOctetCount(kOctetCount);
 
   Buffer raw = sr.Build();
-  EXPECT_THAT(make_tuple(raw.data(), raw.size()), ElementsAreArray(kPacket));
+  EXPECT_THAT(make_tuple(raw.data().data(), raw.size()),
+              ElementsAreArray(kPacket));
 }
 
 TEST(RtcpPacketSenderReportTest, ParseWithoutReportBlocks) {

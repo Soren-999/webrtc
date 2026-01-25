@@ -10,6 +10,7 @@
 
 #include "video/corruption_detection/evaluation/utils.h"
 
+#include <array>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -17,6 +18,8 @@
 
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
@@ -36,17 +39,17 @@ constexpr int kChromaHeight = 2;
 constexpr int kFrameRate = 30;
 
 // An arbitrary 4x4 raw YUV420 frame.
-constexpr uint8_t kFrameYContent[kWidth * kHeight] = {
+constexpr std::array<uint8_t, kWidth * kHeight> kFrameYContent = {
     12,  5,   7,   11,  //
     159, 15,  11,  0,   //
     4,   240, 131, 59,  //
     61,  87,  11,  0    //
 };
-constexpr uint8_t kFrameUContent[kChromaWidth * kChromaHeight] = {
+constexpr std::array<uint8_t, kChromaWidth * kChromaHeight> kFrameUContent = {
     248, 184,  //
     139, 229   //
 };
-constexpr uint8_t kFrameVContent[kChromaWidth * kChromaHeight] = {
+constexpr std::array<uint8_t, kChromaWidth * kChromaHeight> kFrameVContent = {
     32, 69,  //
     7, 193   //
 };
@@ -54,12 +57,20 @@ constexpr uint8_t kFrameVContent[kChromaWidth * kChromaHeight] = {
 // Concatenates and returns Y, U and V content into a single vector.
 std::vector<uint8_t> ConcatenateVideoChannels() {
   std::vector<uint8_t> file_content_flattened;
-  file_content_flattened.insert(file_content_flattened.end(), kFrameYContent,
-                                kFrameYContent + kWidth * kHeight);
-  file_content_flattened.insert(file_content_flattened.end(), kFrameUContent,
-                                kFrameUContent + kChromaWidth * kChromaHeight);
-  file_content_flattened.insert(file_content_flattened.end(), kFrameVContent,
-                                kFrameVContent + kChromaWidth * kChromaHeight);
+  file_content_flattened.insert(
+      file_content_flattened.end(), kFrameYContent.data(),
+      kFrameYContent.subspan(base::checked_cast<size_t>(kWidth * kHeight))
+          .data());
+  file_content_flattened.insert(
+      file_content_flattened.end(), kFrameUContent.data(),
+      kFrameUContent
+          .subspan(base::checked_cast<size_t>(kChromaWidth * kChromaHeight))
+          .data());
+  file_content_flattened.insert(
+      file_content_flattened.end(), kFrameVContent.data(),
+      kFrameVContent
+          .subspan(base::checked_cast<size_t>(kChromaWidth * kChromaHeight))
+          .data());
   return file_content_flattened;
 }
 

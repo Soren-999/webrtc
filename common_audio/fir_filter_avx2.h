@@ -15,6 +15,7 @@
 
 #include <memory>
 
+#include "base/containers/span.h"
 #include "common_audio/fir_filter.h"
 #include "rtc_base/memory/aligned_malloc.h"
 
@@ -22,12 +23,14 @@ namespace webrtc {
 
 class FIRFilterAVX2 : public FIRFilter {
  public:
-  FIRFilterAVX2(const float* coefficients,
+  FIRFilterAVX2(base::span<const float> coefficients,
                 size_t coefficients_length,
                 size_t max_input_length);
   ~FIRFilterAVX2() override;
 
-  void Filter(const float* in, size_t length, float* out) override;
+  void Filter(base::span<const float> in,
+              size_t length,
+              base::span<float> out) override;
 
  private:
   const size_t coefficients_length_;

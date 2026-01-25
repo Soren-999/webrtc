@@ -378,7 +378,7 @@ int32_t H264DecoderImpl::Decode(const EncodedImage& input_image,
     ReportError();
     return WEBRTC_VIDEO_CODEC_UNINITIALIZED;
   }
-  if (!input_image.data() || !input_image.size()) {
+  if (input_image.data().empty() || !input_image.size()) {
     ReportError();
     return WEBRTC_VIDEO_CODEC_ERR_PARAMETER;
   }
@@ -482,20 +482,23 @@ int32_t H264DecoderImpl::Decode(const EncodedImage& input_image,
     case VideoFrameBuffer::Type::kI420:
     case VideoFrameBuffer::Type::kI444:
     case VideoFrameBuffer::Type::kI422: {
-      RTC_DCHECK_GE(av_frame_->data[kYPlaneIndex], planar_yuv8_buffer->DataY());
+      RTC_DCHECK_GE(av_frame_->data[kYPlaneIndex],
+                    planar_yuv8_buffer->DataY().data());
       RTC_DCHECK_LE(
           av_frame_->data[kYPlaneIndex] +
               av_frame_->linesize[kYPlaneIndex] * av_frame_->height,
           planar_yuv8_buffer->DataY() +
               planar_yuv8_buffer->StrideY() * planar_yuv8_buffer->height());
-      RTC_DCHECK_GE(av_frame_->data[kUPlaneIndex], planar_yuv8_buffer->DataU());
+      RTC_DCHECK_GE(av_frame_->data[kUPlaneIndex],
+                    planar_yuv8_buffer->DataU().data());
       RTC_DCHECK_LE(
           av_frame_->data[kUPlaneIndex] +
               av_frame_->linesize[kUPlaneIndex] *
                   planar_yuv8_buffer->ChromaHeight(),
           planar_yuv8_buffer->DataU() + planar_yuv8_buffer->StrideU() *
                                             planar_yuv8_buffer->ChromaHeight());
-      RTC_DCHECK_GE(av_frame_->data[kVPlaneIndex], planar_yuv8_buffer->DataV());
+      RTC_DCHECK_GE(av_frame_->data[kVPlaneIndex],
+                    planar_yuv8_buffer->DataV().data());
       RTC_DCHECK_LE(
           av_frame_->data[kVPlaneIndex] +
               av_frame_->linesize[kVPlaneIndex] *
@@ -507,18 +510,18 @@ int32_t H264DecoderImpl::Decode(const EncodedImage& input_image,
     case VideoFrameBuffer::Type::kI010:
     case VideoFrameBuffer::Type::kI210:
     case VideoFrameBuffer::Type::kI410: {
-      RTC_DCHECK_GE(
-          av_frame_->data[kYPlaneIndex],
-          reinterpret_cast<const uint8_t*>(planar_yuv16_buffer->DataY()));
+      RTC_DCHECK_GE(av_frame_->data[kYPlaneIndex],
+                    reinterpret_cast<const uint8_t*>(
+                        planar_yuv16_buffer->DataY().data()));
       RTC_DCHECK_LE(
           av_frame_->data[kYPlaneIndex] +
               av_frame_->linesize[kYPlaneIndex] * av_frame_->height,
           reinterpret_cast<const uint8_t*>(planar_yuv16_buffer->DataY()) +
               planar_yuv16_buffer->StrideY() * 2 *
                   planar_yuv16_buffer->height());
-      RTC_DCHECK_GE(
-          av_frame_->data[kUPlaneIndex],
-          reinterpret_cast<const uint8_t*>(planar_yuv16_buffer->DataU()));
+      RTC_DCHECK_GE(av_frame_->data[kUPlaneIndex],
+                    reinterpret_cast<const uint8_t*>(
+                        planar_yuv16_buffer->DataU().data()));
       RTC_DCHECK_LE(
           av_frame_->data[kUPlaneIndex] +
               av_frame_->linesize[kUPlaneIndex] *
@@ -526,9 +529,9 @@ int32_t H264DecoderImpl::Decode(const EncodedImage& input_image,
           reinterpret_cast<const uint8_t*>(planar_yuv16_buffer->DataU()) +
               planar_yuv16_buffer->StrideU() * 2 *
                   planar_yuv16_buffer->ChromaHeight());
-      RTC_DCHECK_GE(
-          av_frame_->data[kVPlaneIndex],
-          reinterpret_cast<const uint8_t*>(planar_yuv16_buffer->DataV()));
+      RTC_DCHECK_GE(av_frame_->data[kVPlaneIndex],
+                    reinterpret_cast<const uint8_t*>(
+                        planar_yuv16_buffer->DataV().data()));
       RTC_DCHECK_LE(
           av_frame_->data[kVPlaneIndex] +
               av_frame_->linesize[kVPlaneIndex] *

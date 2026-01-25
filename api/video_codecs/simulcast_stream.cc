@@ -10,6 +10,7 @@
 
 #include "api/video_codecs/simulcast_stream.h"
 
+#include <array>
 #include <optional>
 
 #include "api/video_codecs/scalability_mode.h"
@@ -27,7 +28,7 @@ void SimulcastStream::SetNumberOfTemporalLayers(unsigned char n) {
 }
 
 std::optional<ScalabilityMode> SimulcastStream::GetScalabilityMode() const {
-  static const ScalabilityMode scalability_modes[3] = {
+  static const std::array<ScalabilityMode, 3> scalability_modes = {
       ScalabilityMode::kL1T1,
       ScalabilityMode::kL1T2,
       ScalabilityMode::kL1T3,

@@ -309,7 +309,7 @@ TEST(AudioDecoderOpusTest,
   AudioDecoder::SpeechType speech_type;
   const int num_decoded_samples =
       decoder.Decode(/*encoded=*/nullptr, /*encoded_len=*/0, kSampleRateHz,
-                     decoded_frame.size(), decoded_frame.data(), &speech_type);
+                     decoded_frame.size(), decoded_frame, &speech_type);
   ASSERT_EQ(speech_type, AudioDecoder::SpeechType::kComfortNoise);
   RTC_CHECK_GT(num_decoded_samples, 0);
   RTC_CHECK_LE(num_decoded_samples, decoded_frame.size());
@@ -352,7 +352,7 @@ TEST(AudioDecoderOpusTest, MonoEncoderStereoDecoderOutputsTrivialStereoPlc) {
   decoder.GeneratePlc(/*requested_samples_per_channel=*/kIgnored,
                       &concealment_audio);
   RTC_CHECK_GT(concealment_audio.size(), 0);
-  ArrayView<const int16_t> decoded_view(concealment_audio.data(),
+  ArrayView<const int16_t> decoded_view(concealment_audio.data().data(),
                                         concealment_audio.size());
   // Make sure that packet loss concealment is not a muted frame.
   ASSERT_FALSE(IsZeroedFrame(decoded_view));
@@ -446,7 +446,7 @@ TEST(AudioDecoderOpusTest,
   AudioDecoder::SpeechType speech_type;
   const int num_decoded_samples =
       decoder.Decode(/*encoded=*/nullptr, /*encoded_len=*/0, kSampleRateHz,
-                     decoded_frame.size(), decoded_frame.data(), &speech_type);
+                     decoded_frame.size(), decoded_frame, &speech_type);
   ASSERT_EQ(speech_type, AudioDecoder::SpeechType::kComfortNoise);
   RTC_CHECK_GT(num_decoded_samples, 0);
   RTC_CHECK_LE(num_decoded_samples, decoded_frame.size());
@@ -484,7 +484,7 @@ TEST(AudioDecoderOpusTest,
   decoder.GeneratePlc(/*requested_samples_per_channel=*/kIgnored,
                       &concealment_audio);
   RTC_CHECK_GT(concealment_audio.size(), 0);
-  ArrayView<const int16_t> decoded_view(concealment_audio.data(),
+  ArrayView<const int16_t> decoded_view(concealment_audio.data().data(),
                                         concealment_audio.size());
   // Make sure that packet loss concealment is not a muted frame.
   ASSERT_FALSE(IsZeroedFrame(decoded_view));

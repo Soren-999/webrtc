@@ -37,10 +37,10 @@ namespace aec3 {
 // sum of the partition frequency responses.
 void ErlComputer(const std::vector<std::array<float, kFftLengthBy2Plus1>>& H2,
                  ArrayView<float> erl) {
-  std::fill(erl.begin(), erl.end(), 0.f);
+  std::fill(erl.begin().data(), erl.end(), 0.f);
   for (auto& H2_j : H2) {
-    std::transform(H2_j.begin(), H2_j.end(), erl.begin(), erl.begin(),
-                   std::plus<float>());
+    std::transform(H2_j.begin(), H2_j.end(), erl.begin().data(),
+                   erl.begin().data(), std::plus<float>());
   }
 }
 
@@ -69,7 +69,7 @@ void ErlComputer_NEON(
 void ErlComputer_SSE2(
     const std::vector<std::array<float, kFftLengthBy2Plus1>>& H2,
     ArrayView<float> erl) {
-  std::fill(erl.begin(), erl.end(), 0.f);
+  std::fill(erl.begin().data(), erl.end(), 0.f);
   for (auto& H2_j : H2) {
     for (size_t k = 0; k < kFftLengthBy2; k += 4) {
       const __m128 H2_j_k = _mm_loadu_ps(&H2_j[k]);

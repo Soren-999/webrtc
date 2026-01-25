@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/codecs/opus/opus_interface.h"
 #include "modules/audio_coding/neteq/tools/audio_loop.h"
 #include "rtc_base/checks.h"
@@ -133,14 +134,14 @@ class OpusTest
   int EncodeDecode(WebRtcOpusEncInst* encoder,
                    ArrayView<const int16_t> input_audio,
                    WebRtcOpusDecInst* decoder,
-                   int16_t* output_audio,
+                   base::span<int16_t> output_audio,
                    int16_t* audio_type);
 
   void SetMaxPlaybackRate(WebRtcOpusEncInst* encoder,
                           opus_int32 expect,
                           int32_t set);
 
-  void CheckAudioBounded(const int16_t* audio,
+  void CheckAudioBounded(base::span<const int16_t> audio,
                          size_t samples,
                          size_t channels,
                          uint16_t bound) const;
@@ -204,7 +205,7 @@ void OpusTest::SetMaxPlaybackRate(WebRtcOpusEncInst* /* encoder */,
   EXPECT_EQ(expect, bandwidth);
 }
 
-void OpusTest::CheckAudioBounded(const int16_t* audio,
+void OpusTest::CheckAudioBounded(base::span<const int16_t> audio,
                                  size_t samples,
                                  size_t channels,
                                  uint16_t bound) const {
@@ -219,7 +220,7 @@ void OpusTest::CheckAudioBounded(const int16_t* audio,
 int OpusTest::EncodeDecode(WebRtcOpusEncInst* encoder,
                            ArrayView<const int16_t> input_audio,
                            WebRtcOpusDecInst* decoder,
-                           int16_t* output_audio,
+                           base::span<int16_t> output_audio,
                            int16_t* audio_type) {
   const int input_samples_per_channel =
       CheckedDivExact(input_audio.size(), channels_);
@@ -231,7 +232,7 @@ int OpusTest::EncodeDecode(WebRtcOpusEncInst* encoder,
   if (encoded_bytes_ != 0) {
     int est_len = WebRtcOpus_DurationEst(decoder, bitstream_, encoded_bytes_);
     int act_len = WebRtcOpus_Decode(decoder, bitstream_, encoded_bytes_,
-                                    output_audio, audio_type);
+                                    output_audio.data(), audio_type);
     EXPECT_EQ(est_len, act_len);
     return act_len;
   } else {
@@ -241,9 +242,9 @@ int OpusTest::EncodeDecode(WebRtcOpusEncInst* encoder,
                                            encoder_sample_rate_hz_;
     while (total_dtx_len < output_samples_per_channel) {
       int est_len = WebRtcOpus_DurationEst(decoder, nullptr, 0);
-      int act_len = WebRtcOpus_Decode(decoder, nullptr, 0,
-                                      &output_audio[total_dtx_len * channels_],
-                                      audio_type);
+      int act_len = WebRtcOpus_Decode(
+          decoder, nullptr, 0,
+          output_audio.subspan(total_dtx_len * channels_).data(), audio_type);
       EXPECT_EQ(est_len, act_len);
       total_dtx_len += act_len;
     }
@@ -278,7 +279,8 @@ void OpusTest::TestDtxEffect(bool dtx, int block_length_ms) {
                    : WebRtcOpus_DisableDtx(opus_encoder_));
 
   int16_t audio_type;
-  int16_t* output_data_decode = new int16_t[output_samples * channels_];
+  base::span<int16_t> output_data_decode =
+      new int16_t[output_samples * channels_];
 
   for (int i = 0; i < 100; ++i) {
     EXPECT_EQ(output_samples,
@@ -447,10 +449,9 @@ void OpusTest::TestCbrEffect(bool cbr, int block_length_ms) {
   int16_t audio_type;
   std::vector<int16_t> audio_out(output_samples * channels_);
   for (int i = 0; i < 100; ++i) {
-    EXPECT_EQ(output_samples,
-              static_cast<size_t>(
-                  EncodeDecode(opus_encoder_, speech_data_.GetNextBlock(),
-                               opus_decoder_, audio_out.data(), &audio_type)));
+    EXPECT_EQ(output_samples, static_cast<size_t>(EncodeDecode(
+                                  opus_encoder_, speech_data_.GetNextBlock(),
+                                  opus_decoder_, audio_out, &audio_type)));
 
     if (prev_pkt_size > 0) {
       int32_t diff = std::abs((int32_t)encoded_bytes_ - prev_pkt_size);
@@ -542,7 +543,7 @@ TEST_P(OpusTest, OpusEncodeDecode) {
   int16_t audio_type;
   const int decode_samples_per_channel =
       SamplesPerChannel(decoder_sample_rate_hz_, /*ms=*/20);
-  int16_t* output_data_decode =
+  base::span<int16_t> output_data_decode =
       new int16_t[decode_samples_per_channel * channels_];
   EXPECT_EQ(decode_samples_per_channel,
             EncodeDecode(opus_encoder_, speech_data_.GetNextBlock(),
@@ -674,7 +675,7 @@ TEST_P(OpusTest, OpusDecodeInit) {
   int16_t audio_type;
   const int decode_samples_per_channel =
       SamplesPerChannel(decoder_sample_rate_hz_, /*ms=*/20);
-  int16_t* output_data_decode =
+  base::span<int16_t> output_data_decode =
       new int16_t[decode_samples_per_channel * channels_];
   EXPECT_EQ(decode_samples_per_channel,
             EncodeDecode(opus_encoder_, speech_data_.GetNextBlock(),
@@ -684,7 +685,7 @@ TEST_P(OpusTest, OpusDecodeInit) {
 
   EXPECT_EQ(decode_samples_per_channel,
             WebRtcOpus_Decode(opus_decoder_, bitstream_, encoded_bytes_,
-                              output_data_decode, &audio_type));
+                              output_data_decode.data(), &audio_type));
 
   // Free memory.
   delete[] output_data_decode;
@@ -828,7 +829,7 @@ TEST_P(OpusTest, OpusDecodePlc) {
   int16_t audio_type;
   const int decode_samples_per_channel =
       SamplesPerChannel(decoder_sample_rate_hz_, /*ms=*/20);
-  int16_t* output_data_decode =
+  base::span<int16_t> output_data_decode =
       new int16_t[decode_samples_per_channel * channels_];
   EXPECT_EQ(decode_samples_per_channel,
             EncodeDecode(opus_encoder_, speech_data_.GetNextBlock(),

@@ -10,6 +10,7 @@
 
 #include "modules/audio_coding/neteq/dsp_helper.h"
 
+#include <array>
 #include <cstdint>
 
 #include "modules/audio_coding/neteq/audio_multi_vector.h"
@@ -19,8 +20,8 @@ namespace webrtc {
 
 TEST(DspHelper, RampSignalArray) {
   static const int kLen = 100;
-  int16_t input[kLen];
-  int16_t output[kLen];
+  std::array<int16_t, kLen> input;
+  std::array<int16_t, kLen> output;
   // Fill input with 1000.
   for (int i = 0; i < kLen; ++i) {
     input[i] = 1000;

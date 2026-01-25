@@ -1,4 +1,6 @@
 /*
+#include <array>
+
  *  Copyright 2012 The WebRTC Project Authors. All rights reserved.
  *
  *  Use of this source code is governed by a BSD-style license
@@ -824,7 +826,7 @@ class TurnPortTest : public ::testing::Test, public TurnPort::CallbacksForTest {
     // Send some data.
     size_t num_packets = 256;
     for (size_t i = 0; i < num_packets; ++i) {
-      unsigned char buf[256] = {0};
+      std::array<unsigned char, 256> buf = {0};
       for (size_t j = 0; j < i + 1; ++j) {
         buf[j] = 0xFF - static_cast<unsigned char>(j);
       }

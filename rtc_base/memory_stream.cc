@@ -16,6 +16,7 @@
 #include <cstring>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/stream.h"
 
@@ -119,7 +120,7 @@ void MemoryStream::SetData(const void* data, size_t length) {
   data_length_ = buffer_length_ = length;
   delete[] buffer_;
   buffer_ = new char[buffer_length_];
-  memcpy(buffer_, data, data_length_);
+  memcpy(buffer_.data(), data, data_length_);
   seek_position_ = 0;
 }
 
@@ -127,9 +128,9 @@ StreamResult MemoryStream::DoReserve(size_t size, int* error) {
   if (buffer_length_ >= size)
     return SR_SUCCESS;
 
-  if (char* new_buffer = new char[size]) {
+  if (base::span<char> !new_buffer.empty() = new char[size]) {
     if (buffer_ != nullptr && data_length_ > 0) {
-      memcpy(new_buffer, buffer_, data_length_);
+      memcpy(new_buffer.data(), buffer_.data(), data_length_);
     }
     delete[] buffer_;
     buffer_ = new_buffer;

@@ -14,11 +14,14 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <numeric>
 #include <optional>
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/logging/apm_data_dumper.h"
 #include "rtc_base/checks.h"
@@ -39,7 +42,8 @@ float BlockAverage(ArrayView<const float> v, size_t block_index) {
   const int i = block_index * kFftLengthBy2;
   RTC_DCHECK_GE(v.size(), i + kFftLengthBy2);
   const float sum =
-      std::accumulate(v.begin() + i, v.begin() + i + kFftLengthBy2, 0.f);
+      std::accumulate(v.begin().subspan(base::checked_cast<size_t>(i)).data(),
+                      v.begin().subspan(i + kFftLengthBy2).data(), 0.f);
   return sum * kOneByFftLengthBy2;
 }
 
@@ -65,10 +69,10 @@ constexpr float SymmetricArithmetricSum(int N) {
 float BlockEnergyPeak(ArrayView<const float> h, int peak_block) {
   RTC_DCHECK_LE((peak_block + 1) * kFftLengthBy2, h.size());
   RTC_DCHECK_GE(peak_block, 0);
-  float peak_value =
-      *std::max_element(h.begin() + peak_block * kFftLengthBy2,
-                        h.begin() + (peak_block + 1) * kFftLengthBy2,
-                        [](float a, float b) { return a * a < b * b; });
+  float peak_value = *std::max_element(
+      h.begin().subspan(peak_block * kFftLengthBy2).data(),
+      h.begin().subspan((peak_block + 1) * kFftLengthBy2).data(),
+      [](float a, float b) { return a * a < b * b; });
   return peak_value * peak_value;
 }
 
@@ -78,9 +82,10 @@ float BlockEnergyAverage(ArrayView<const float> h, int block_index) {
   RTC_DCHECK_GE(block_index, 0);
   constexpr float kOneByFftLengthBy2 = 1.f / kFftLengthBy2;
   const auto sum_of_squares = [](float a, float b) { return a + b * b; };
-  return std::accumulate(h.begin() + block_index * kFftLengthBy2,
-                         h.begin() + (block_index + 1) * kFftLengthBy2, 0.f,
-                         sum_of_squares) *
+  return std::accumulate(
+             h.begin().subspan(block_index * kFftLengthBy2).data(),
+             h.begin().subspan((block_index + 1) * kFftLengthBy2).data(), 0.f,
+             sum_of_squares) *
          kOneByFftLengthBy2;
 }
 
@@ -225,11 +230,13 @@ void ReverbDecayEstimator::EstimateDecay(ArrayView<const float> filter,
 
 void ReverbDecayEstimator::AnalyzeFilter(ArrayView<const float> filter) {
   auto h = ArrayView<const float>(
-      filter.begin() + block_to_analyze_ * kFftLengthBy2, kFftLengthBy2);
+      filter.begin().subspan(block_to_analyze_ * kFftLengthBy2).data(),
+      kFftLengthBy2);
 
   // Compute squared filter coeffiecients for the block to analyze_;
   std::array<float, kFftLengthBy2> h2;
-  std::transform(h.begin(), h.end(), h2.begin(), [](float a) { return a * a; });
+  std::transform(h.begin().data(), h.end(), h2.begin(),
+                 [](float a) { return a * a; });
 
   // Map out the region for estimating the reverb decay.
   bool adapting;

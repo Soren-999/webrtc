@@ -15,6 +15,7 @@
 #include <cstring>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_adapters.h"
@@ -32,7 +33,7 @@ AsyncSSLServerSocket::AsyncSSLServerSocket(Socket* socket)
   BufferInput(true);
 }
 
-void AsyncSSLServerSocket::ProcessInput(char* data, size_t* len) {
+void AsyncSSLServerSocket::ProcessInput(base::span<char> data, size_t* len) {
   // We only accept client hello messages.
   const ArrayView<const uint8_t> client_hello =
       AsyncSSLSocket::SslClientHello();
@@ -40,7 +41,7 @@ void AsyncSSLServerSocket::ProcessInput(char* data, size_t* len) {
     return;
   }
 
-  if (memcmp(client_hello.data(), data, client_hello.size()) != 0) {
+  if (memcmp(client_hello.data(), data.data(), client_hello.size()) != 0) {
     Close();
     NotifyCloseEvent(this, 0);
     return;

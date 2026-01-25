@@ -25,7 +25,8 @@ RtcEventRtcpPacketOutgoing::RtcEventRtcpPacketOutgoing(
 
 RtcEventRtcpPacketOutgoing::RtcEventRtcpPacketOutgoing(
     const RtcEventRtcpPacketOutgoing& other)
-    : RtcEvent(other), packet_(other.packet_.data(), other.packet_.size()) {}
+    : RtcEvent(other),
+      packet_(other.packet_.data().data(), other.packet_.size()) {}
 
 RtcEventRtcpPacketOutgoing::~RtcEventRtcpPacketOutgoing() = default;
 

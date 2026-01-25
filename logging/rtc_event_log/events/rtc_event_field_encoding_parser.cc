@@ -19,6 +19,8 @@
 
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/encoder/var_int.h"
 #include "logging/rtc_event_log/events/fixed_length_encoding_parameters_v3.h"
 #include "logging/rtc_event_log/events/rtc_event_field_encoding.h"
@@ -59,13 +61,13 @@ uint64_t EventParser::ReadLittleEndian(uint8_t bytes) {
     return value;
   }
 
-  const uint8_t* p = reinterpret_cast<const uint8_t*>(pending_data_.data());
+  base::span<const uint8_t> p = base::as_byte_span(pending_data_);
   unsigned int shift = 0;
   uint8_t remaining = bytes;
   while (remaining > 0) {
-    value += (static_cast<uint64_t>(*p) << shift);
+    value += (static_cast<uint64_t>(p[0]) << shift);
     shift += 8;
-    ++p;
+    base::PreIncrementSpan(p);
     --remaining;
   }
 

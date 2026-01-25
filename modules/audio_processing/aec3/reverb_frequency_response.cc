@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "rtc_base/checks.h"
 
@@ -35,15 +36,16 @@ float AverageDecayWithinFilter(ArrayView<const float> freq_resp_direct_path,
   RTC_CHECK_EQ(freq_resp_direct_path.size(), freq_resp_tail.size());
 
   float direct_path_energy =
-      std::accumulate(freq_resp_direct_path.begin() + kSkipBins,
+      std::accumulate(freq_resp_direct_path.begin().subspan(kSkipBins).data(),
                       freq_resp_direct_path.end(), 0.f);
 
   if (direct_path_energy == 0.f) {
     return 0.f;
   }
 
-  float tail_energy = std::accumulate(freq_resp_tail.begin() + kSkipBins,
-                                      freq_resp_tail.end(), 0.f);
+  float tail_energy =
+      std::accumulate(freq_resp_tail.begin().subspan(kSkipBins).data(),
+                      freq_resp_tail.end(), 0.f);
   return tail_energy / direct_path_energy;
 }
 

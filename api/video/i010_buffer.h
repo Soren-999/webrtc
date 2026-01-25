@@ -18,6 +18,7 @@
 #include "api/scoped_refptr.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_rotation.h"
+#include "base/containers/span.h"
 #include "rtc_base/memory/aligned_malloc.h"
 
 namespace webrtc {
@@ -44,9 +45,9 @@ class I010Buffer : public I010BufferInterface {
   // PlanarYuv16BBuffer implementation.
   int width() const override;
   int height() const override;
-  const uint16_t* DataY() const override;
-  const uint16_t* DataU() const override;
-  const uint16_t* DataV() const override;
+  base::span<const uint16_t> DataY() const override;
+  base::span<const uint16_t> DataU() const override;
+  base::span<const uint16_t> DataV() const override;
   int StrideY() const override;
   int StrideU() const override;
   int StrideV() const override;

@@ -15,6 +15,7 @@
 #include <limits>
 
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/bitstream_reader.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -101,7 +102,7 @@ TEST(BitBufferWriterTest,
   EXPECT_TRUE(writer.WriteNonSymmetric(0x0, /*num_values=*/1 << 4));
   ASSERT_EQ(writer.RemainingBitCount(), 0u);
 
-  EXPECT_THAT(bytes, ElementsAre(0xf3, 0xa0));
+  EXPECT_THAT(bytes.data(), ElementsAre(0xf3, 0xa0));
 }
 
 TEST(BitBufferWriterTest, NonSymmetricReadsMatchesWrites) {
@@ -130,7 +131,7 @@ TEST(BitBufferWriterTest, NonSymmetricReadsMatchesWrites) {
 
   // Bit values are
   // 00.01.100.101.110.111 = 00011001|01110111 = 0x19|77
-  EXPECT_THAT(bytes, ElementsAre(0x19, 0x77));
+  EXPECT_THAT(bytes.data(), ElementsAre(0x19, 0x77));
 
   BitstreamReader reader(bytes);
   EXPECT_EQ(reader.ReadNonSymmetric(/*num_values=*/6), 0u);
@@ -166,7 +167,7 @@ TEST(BitBufferWriterTest, SymmetricReadWrite) {
   // That should be all that fits in the buffer.
   EXPECT_FALSE(buffer.WriteBits(1, 1));
 
-  BitstreamReader reader(MakeArrayView(bytes, 4));
+  BitstreamReader reader(MakeArrayView(bytes.data(), 4));
   EXPECT_EQ(reader.ReadBits(3), 0x2u);
   EXPECT_EQ(reader.ReadBits(2), 0x1u);
   EXPECT_EQ(reader.ReadBits(7), 0x53u);
@@ -225,33 +226,35 @@ TEST(BitBufferWriterTest, ZeroesUnwrittenBitsInUsedBytes) {
 
 TEST(BitBufferWriterTest, WriteLeb128) {
   uint8_t small_number[2];
-  BitBufferWriter small_buffer(small_number, sizeof(small_number));
+  BitBufferWriter small_buffer(
+      small_number, base::SpanificationSizeofForStdArray(small_number));
   EXPECT_TRUE(small_buffer.WriteLeb128(129));
-  EXPECT_THAT(small_number, ElementsAre(0x81, 0x01));
+  EXPECT_THAT(small_number.data(), ElementsAre(0x81, 0x01));
 
   uint8_t large_number[10];
-  BitBufferWriter large_buffer(large_number, sizeof(large_number));
+  BitBufferWriter large_buffer(
+      large_number, base::SpanificationSizeofForStdArray(large_number));
   EXPECT_TRUE(large_buffer.WriteLeb128(std::numeric_limits<uint64_t>::max()));
-  EXPECT_THAT(large_number, ElementsAre(0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
-                                        0xFF, 0xFF, 0xFF, 0x01));
+  EXPECT_THAT(large_number.data(), ElementsAre(0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                               0xFF, 0xFF, 0xFF, 0xFF, 0x01));
 }
 
 TEST(BitBufferWriterTest, WriteLeb128TooSmallBuffer) {
   uint8_t bytes[1];
-  BitBufferWriter buffer(bytes, sizeof(bytes));
+  BitBufferWriter buffer(bytes, base::SpanificationSizeofForStdArray(bytes));
   EXPECT_FALSE(buffer.WriteLeb128(12345));
 }
 
 TEST(BitBufferWriterTest, WriteString) {
   uint8_t buffer[2];
-  BitBufferWriter writer(buffer, sizeof(buffer));
+  BitBufferWriter writer(buffer, base::SpanificationSizeofForStdArray(buffer));
   EXPECT_TRUE(writer.WriteString("ab"));
-  EXPECT_THAT(buffer, ElementsAre('a', 'b'));
+  EXPECT_THAT(buffer.data(), ElementsAre('a', 'b'));
 }
 
 TEST(BitBufferWriterTest, WriteStringTooSmallBuffer) {
   uint8_t buffer[2];
-  BitBufferWriter writer(buffer, sizeof(buffer));
+  BitBufferWriter writer(buffer, base::SpanificationSizeofForStdArray(buffer));
   EXPECT_FALSE(writer.WriteString("abc"));
 }
 

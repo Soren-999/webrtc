@@ -20,6 +20,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/render_buffer.h"
 #include "modules/audio_processing/aec3/spectrum_buffer.h"
@@ -268,8 +269,11 @@ void SignalDependentErleEstimator::UpdateCorrectionFactors(
         for (size_t subband = 0; subband < kSubbands; ++subband) {
           RTC_DCHECK_LE(kBandBoundaries[subband + 1], power_spectrum.size());
           power_spectrum_subbands[subband] = std::accumulate(
-              power_spectrum.begin() + kBandBoundaries[subband],
-              power_spectrum.begin() + kBandBoundaries[subband + 1], 0.f);
+              power_spectrum.begin().subspan(kBandBoundaries[subband]).data(),
+              power_spectrum.begin()
+                  .subspan(kBandBoundaries[subband + 1])
+                  .data(),
+              0.f);
         }
       };
 

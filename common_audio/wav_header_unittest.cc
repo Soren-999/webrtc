@@ -10,10 +10,13 @@
 
 #include "common_audio/wav_header.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <limits>
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -21,7 +24,9 @@ namespace webrtc {
 // Doesn't take ownership of the buffer.
 class WavHeaderBufferReader : public WavHeaderReader {
  public:
-  WavHeaderBufferReader(const uint8_t* buf, size_t size, bool check_read_size)
+  WavHeaderBufferReader(base::span<const uint8_t> buf,
+                        size_t size,
+                        bool check_read_size)
       : buf_(buf),
         size_(size),
         pos_(0),
@@ -72,7 +77,7 @@ class WavHeaderBufferReader : public WavHeaderReader {
   int64_t GetPosition() override { return pos_; }
 
  private:
-  const uint8_t* buf_;
+  base::span<const uint8_t> buf_;
   const size_t size_;
   size_t pos_;
   bool buf_exhausted_;
@@ -129,7 +134,8 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
       0x99, 0xd0, 0x5b, 0x07,  // size of payload: 123457689
         // clang-format on
     };
-    WavHeaderBufferReader r(kBadRiffID, sizeof(kBadRiffID),
+    WavHeaderBufferReader r(kBadRiffID,
+                            base::SpanificationSizeofForStdArray(kBadRiffID),
                             /*check_read_size=*/false);
     EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                                &bytes_per_sample, &num_samples,
@@ -154,8 +160,10 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
       0x99, 0xd0, 0x5b, 0x07,  // size of payload: 123457689
         // clang-format on
     };
-    WavHeaderBufferReader r(kBadBitsPerSample, sizeof(kBadBitsPerSample),
-                            /*check_read_size=*/true);
+    WavHeaderBufferReader r(
+        kBadBitsPerSample,
+        base::SpanificationSizeofForStdArray(kBadBitsPerSample),
+        /*check_read_size=*/true);
     EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                                &bytes_per_sample, &num_samples,
                                &data_start_pos));
@@ -179,7 +187,8 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
       0x99, 0xd0, 0x5b, 0x07,  // size of payload: 123457689
         // clang-format on
     };
-    WavHeaderBufferReader r(kBadByteRate, sizeof(kBadByteRate),
+    WavHeaderBufferReader r(kBadByteRate,
+                            base::SpanificationSizeofForStdArray(kBadByteRate),
                             /*check_read_size=*/true);
     EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                                &bytes_per_sample, &num_samples,
@@ -205,8 +214,10 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
       0x99, 0xd0, 0x5b, 0x07,  // size of payload: 123457689
         // clang-format on
     };
-    WavHeaderBufferReader r(kBadFmtHeaderSize, sizeof(kBadFmtHeaderSize),
-                            /*check_read_size=*/false);
+    WavHeaderBufferReader r(
+        kBadFmtHeaderSize,
+        base::SpanificationSizeofForStdArray(kBadFmtHeaderSize),
+        /*check_read_size=*/false);
     EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                                &bytes_per_sample, &num_samples,
                                &data_start_pos));
@@ -231,9 +242,10 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
       0x99, 0xd0, 0x5b, 0x07,  // size of payload: 123457689
         // clang-format on
     };
-    WavHeaderBufferReader r(kNonZeroExtensionField,
-                            sizeof(kNonZeroExtensionField),
-                            /*check_read_size=*/false);
+    WavHeaderBufferReader r(
+        kNonZeroExtensionField,
+        base::SpanificationSizeofForStdArray(kNonZeroExtensionField),
+        /*check_read_size=*/false);
     EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                                &bytes_per_sample, &num_samples,
                                &data_start_pos));
@@ -255,8 +267,10 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
       8, 0,  // bits per sample: 1 * 8
         // clang-format on
     };
-    WavHeaderBufferReader r(kMissingDataChunk, sizeof(kMissingDataChunk),
-                            /*check_read_size=*/true);
+    WavHeaderBufferReader r(
+        kMissingDataChunk,
+        base::SpanificationSizeofForStdArray(kMissingDataChunk),
+        /*check_read_size=*/true);
     EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                                &bytes_per_sample, &num_samples,
                                &data_start_pos));
@@ -270,9 +284,10 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
       'W', 'A', 'V', 'E',
         // clang-format on
     };
-    WavHeaderBufferReader r(kMissingFmtAndDataChunks,
-                            sizeof(kMissingFmtAndDataChunks),
-                            /*check_read_size=*/true);
+    WavHeaderBufferReader r(
+        kMissingFmtAndDataChunks,
+        base::SpanificationSizeofForStdArray(kMissingFmtAndDataChunks),
+        /*check_read_size=*/true);
     EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                                &bytes_per_sample, &num_samples,
                                &data_start_pos));
@@ -282,11 +297,11 @@ TEST(WavHeaderTest, ReadWavHeaderWithErrors) {
 // Try writing and reading a valid WAV header and make sure it looks OK.
 TEST(WavHeaderTest, WriteAndReadWavHeader) {
   constexpr int kSize = 4 + kPcmWavHeaderSize + 4;
-  uint8_t buf[kSize];
+  std::array<uint8_t, kSize> buf;
   size_t header_size;
-  memset(buf, 0xa4, sizeof(buf));
-  WriteWavHeader(17, 12345, WavFormat::kWavFormatPcm, 123457689, buf + 4,
-                 &header_size);
+  memset(buf.data(), 0xa4, base::SpanificationSizeofForStdArray(buf));
+  WriteWavHeader(17, 12345, WavFormat::kWavFormatPcm, 123457689,
+                 base::span<uint8_t>(buf).subspan(4u).data(), &header_size);
   constexpr uint8_t kExpectedBuf[] = {
       // clang-format off
     // clang formatting doesn't respect inline comments.
@@ -308,7 +323,7 @@ TEST(WavHeaderTest, WriteAndReadWavHeader) {
       // clang-format on
   };
   static_assert(sizeof(kExpectedBuf) == kSize, "buffer size");
-  EXPECT_EQ(0, memcmp(kExpectedBuf, buf, kSize));
+  EXPECT_EQ(0, memcmp(kExpectedBuf, buf.data(), kSize));
 
   size_t num_channels = 0;
   int sample_rate = 0;
@@ -316,7 +331,8 @@ TEST(WavHeaderTest, WriteAndReadWavHeader) {
   size_t bytes_per_sample = 0;
   size_t num_samples = 0;
   int64_t data_start_pos = 0;
-  WavHeaderBufferReader r(buf + 4, sizeof(buf) - 8,
+  WavHeaderBufferReader r(base::span<uint8_t>(buf).subspan(4u),
+                          base::SpanificationSizeofForStdArray(buf) - 8,
                           /*check_read_size=*/true);
   EXPECT_TRUE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                             &bytes_per_sample, &num_samples, &data_start_pos));
@@ -357,7 +373,8 @@ TEST(WavHeaderTest, ReadAtypicalWavHeader) {
   size_t bytes_per_sample = 0;
   size_t num_samples = 0;
   int64_t data_start_pos = 0;
-  WavHeaderBufferReader r(kBuf, sizeof(kBuf), /*check_read_size=*/true);
+  WavHeaderBufferReader r(kBuf, base::SpanificationSizeofForStdArray(kBuf),
+                          /*check_read_size=*/true);
   EXPECT_TRUE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                             &bytes_per_sample, &num_samples, &data_start_pos));
   EXPECT_EQ(17u, num_channels);
@@ -400,7 +417,8 @@ TEST(WavHeaderTest, ReadWavHeaderWithOptionalChunk) {
   size_t bytes_per_sample = 0;
   size_t num_samples = 0;
   int64_t data_start_pos = 0;
-  WavHeaderBufferReader r(kBuf, sizeof(kBuf), /*check_read_size=*/true);
+  WavHeaderBufferReader r(kBuf, base::SpanificationSizeofForStdArray(kBuf),
+                          /*check_read_size=*/true);
   EXPECT_TRUE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                             &bytes_per_sample, &num_samples, &data_start_pos));
   EXPECT_EQ(17u, num_channels);
@@ -439,7 +457,8 @@ TEST(WavHeaderTest, ReadWavHeaderWithDataBeforeFormat) {
   size_t bytes_per_sample = 0;
   size_t num_samples = 0;
   int64_t data_start_pos = 0;
-  WavHeaderBufferReader r(kBuf, sizeof(kBuf), /*check_read_size=*/false);
+  WavHeaderBufferReader r(kBuf, base::SpanificationSizeofForStdArray(kBuf),
+                          /*check_read_size=*/false);
   EXPECT_FALSE(ReadWavHeader(&r, &num_channels, &sample_rate, &format,
                              &bytes_per_sample, &num_samples, &data_start_pos));
 }

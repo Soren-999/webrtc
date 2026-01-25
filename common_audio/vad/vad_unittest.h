@@ -13,24 +13,47 @@
 
 #include <stddef.h>  // size_t
 
+#include <array>
+
+#include "base/containers/auto_spanification_helper.h"
 #include "test/gtest.h"
 
 namespace webrtc {
 namespace test {
 
 // Modes we support
-const int kModes[] = {0, 1, 2, 3};
-const size_t kModesSize = sizeof(kModes) / sizeof(*kModes);
+const auto kModes = std::to_array<int>({0, 1, 2, 3});
+const size_t kModesSize =
+    base::SpanificationSizeofForStdArray(kModes) / sizeof(kModes[0]);
 
 // Rates we support.
-const int kRates[] = {8000, 12000, 16000, 24000, 32000, 48000};
-const size_t kRatesSize = sizeof(kRates) / sizeof(*kRates);
+const auto kRates = std::to_array<int>({
+    8000,
+    12000,
+    16000,
+    24000,
+    32000,
+    48000,
+});
+const size_t kRatesSize =
+    base::SpanificationSizeofForStdArray(kRates) / sizeof(kRates[0]);
 
 // Frame lengths we support.
 const size_t kMaxFrameLength = 1440;
-const size_t kFrameLengths[] = {
-    80, 120, 160, 240, 320, 480, 640, 960, kMaxFrameLength};
-const size_t kFrameLengthsSize = sizeof(kFrameLengths) / sizeof(*kFrameLengths);
+const auto kFrameLengths = std::to_array<size_t>({
+    80,
+    120,
+    160,
+    240,
+    320,
+    480,
+    640,
+    960,
+    kMaxFrameLength,
+});
+const size_t kFrameLengthsSize =
+    base::SpanificationSizeofForStdArray(kFrameLengths) /
+    sizeof(kFrameLengths[0]);
 
 }  // namespace test
 }  // namespace webrtc

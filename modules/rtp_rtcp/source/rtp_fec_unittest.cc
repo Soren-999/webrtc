@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
@@ -84,7 +85,9 @@ class RtpFecTest : public ::testing::Test {
   // The `packet_list` may be a media packet list (is_fec = false), or a
   // FEC packet list (is_fec = true).
   template <typename T>
-  void ReceivedPackets(const T& packet_list, int* loss_mask, bool is_fec);
+  void ReceivedPackets(const T& packet_list,
+                       base::span<int> loss_mask,
+                       bool is_fec);
 
   // Check for complete recovery after FEC decoding.
   bool IsRecoveryComplete();
@@ -118,7 +121,7 @@ template <typename ForwardErrorCorrectionType>
 template <typename PacketListType>
 void RtpFecTest<ForwardErrorCorrectionType>::ReceivedPackets(
     const PacketListType& packet_list,
-    int* loss_mask,
+    base::span<int> loss_mask,
     bool is_fec) {
   uint16_t fec_seq_num = ForwardErrorCorrectionType::GetFirstFecSeqNum(
       media_packet_generator_.GetNextSeqNum());
@@ -166,8 +169,8 @@ bool RtpFecTest<ForwardErrorCorrectionType>::IsRecoveryComplete() {
         if (media_packet->data.size() != recovered_packet->pkt->data.size()) {
           return false;
         }
-        if (memcmp(media_packet->data.cdata(),
-                   recovered_packet->pkt->data.cdata(),
+        if (memcmp(media_packet->data.cdata().data(),
+                   recovered_packet->pkt->data.cdata().data(),
                    media_packet->data.size()) != 0) {
           return false;
         }

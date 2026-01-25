@@ -10,6 +10,8 @@
 #ifndef MODULES_RTP_RTCP_TEST_TESTFEC_AVERAGE_RESIDUAL_LOSS_XOR_CODES_H_
 #define MODULES_RTP_RTCP_TEST_TESTFEC_AVERAGE_RESIDUAL_LOSS_XOR_CODES_H_
 
+#include <array>
+
 namespace webrtc {
 
 // Maximum number of media packets allowed in this test. The burst mask types
@@ -22,7 +24,7 @@ const int kNumberCodes = kMaxMediaPacketsTest * (kMaxMediaPacketsTest + 1) / 2;
 // For the random mask type: reference level for the maximum average residual
 // loss expected for each code size up to:
 // (kMaxMediaPacketsTest, kMaxMediaPacketsTest).
-const float kMaxResidualLossRandomMask[kNumberCodes] = {
+const std::array<float, kNumberCodes> kMaxResidualLossRandomMask = {
     0.009463f, 0.022436f, 0.007376f, 0.033895f, 0.012423f, 0.004644f, 0.043438f,
     0.019937f, 0.008820f, 0.003438f, 0.051282f, 0.025795f, 0.012872f, 0.006458f,
     0.003195f, 0.057728f, 0.032146f, 0.016708f, 0.009242f, 0.005054f, 0.003078f,
@@ -39,7 +41,7 @@ const float kMaxResidualLossRandomMask[kNumberCodes] = {
 // For the bursty mask type: reference level for the maximum average residual
 // loss expected for each code size up to:
 // (kMaxMediaPacketsTestf, kMaxMediaPacketsTest).
-const float kMaxResidualLossBurstyMask[kNumberCodes] = {
+const std::array<float, kNumberCodes> kMaxResidualLossBurstyMask = {
     0.033236f, 0.053344f, 0.026616f, 0.064129f, 0.036589f, 0.021892f, 0.071055f,
     0.043890f, 0.028009f, 0.018524f, 0.075968f, 0.049828f, 0.033288f, 0.022791f,
     0.016088f, 0.079672f, 0.054586f, 0.037872f, 0.026679f, 0.019326f, 0.014293f,

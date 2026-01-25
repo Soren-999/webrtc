@@ -42,7 +42,7 @@ TEST(RtcpPacketTmmbnTest, Create) {
 
   Buffer packet = tmmbn.Build();
 
-  EXPECT_THAT(make_tuple(packet.data(), packet.size()),
+  EXPECT_THAT(make_tuple(packet.data().data(), packet.size()),
               ElementsAreArray(kPacket));
 }
 

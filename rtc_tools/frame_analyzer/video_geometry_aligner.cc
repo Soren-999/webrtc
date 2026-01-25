@@ -18,6 +18,8 @@
 #include "api/scoped_refptr.h"
 #include "api/video/i420_buffer.h"
 #include "api/video/video_frame_buffer.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "rtc_base/checks.h"
 #include "rtc_tools/frame_analyzer/video_quality_analysis.h"
 #include "rtc_tools/video_file_reader.h"
@@ -52,21 +54,31 @@ scoped_refptr<I420BufferInterface> CropAndZoom(
 
   // Crop by only adjusting pointers.
   const uint8_t* y_plane =
-      frame->DataY() + frame->StrideY() * crop_region.top + crop_region.left;
+      frame->DataY()
+          .subspan(base::checked_cast<size_t>(
+              frame->StrideY() * crop_region.top + crop_region.left))
+          .data();
   const uint8_t* u_plane =
-      frame->DataU() + frame->StrideU() * uv_crop_top + uv_crop_left;
+      frame->DataU()
+          .subspan(base::checked_cast<size_t>(frame->StrideU() * uv_crop_top +
+                                              uv_crop_left))
+          .data();
   const uint8_t* v_plane =
-      frame->DataV() + frame->StrideV() * uv_crop_top + uv_crop_left;
+      frame->DataV()
+          .subspan(base::checked_cast<size_t>(frame->StrideV() * uv_crop_top +
+                                              uv_crop_left))
+          .data();
 
   // Stretch the cropped frame to the original size using libyuv.
   scoped_refptr<I420Buffer> adjusted_frame =
       I420Buffer::Create(frame->width(), frame->height());
-  libyuv::I420Scale(y_plane, frame->StrideY(), u_plane, frame->StrideU(),
-                    v_plane, frame->StrideV(), cropped_width, cropped_height,
-                    adjusted_frame->MutableDataY(), adjusted_frame->StrideY(),
-                    adjusted_frame->MutableDataU(), adjusted_frame->StrideU(),
-                    adjusted_frame->MutableDataV(), adjusted_frame->StrideV(),
-                    frame->width(), frame->height(), libyuv::kFilterBox);
+  libyuv::I420Scale(
+      y_plane, frame->StrideY(), u_plane, frame->StrideU(), v_plane,
+      frame->StrideV(), cropped_width, cropped_height,
+      adjusted_frame->MutableDataY().data(), adjusted_frame->StrideY(),
+      adjusted_frame->MutableDataU().data(), adjusted_frame->StrideU(),
+      adjusted_frame->MutableDataV().data(), adjusted_frame->StrideV(),
+      frame->width(), frame->height(), libyuv::kFilterBox);
 
   return adjusted_frame;
 }

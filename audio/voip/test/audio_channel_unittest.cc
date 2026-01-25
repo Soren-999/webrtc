@@ -137,7 +137,7 @@ TEST_F(AudioChannelTest, PlayRtpByLocalLoop) {
   audio_mixer_->Mix(/*number_of_channels*/ 1, &audio_frame);
 
   // We expect now audio frame to pick up something.
-  EXPECT_NE(memcmp(empty_frame.data(), audio_frame.data(),
+  EXPECT_NE(memcmp(empty_frame.data().data(), audio_frame.data().data(),
                    AudioFrame::kMaxDataSizeBytes),
             0);
 }

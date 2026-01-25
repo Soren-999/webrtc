@@ -29,6 +29,7 @@
 #include "api/test/mock_frame_transformer.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "logging/rtc_event_log/mock/mock_rtc_event_log.h"
 #include "modules/audio_device/include/mock_audio_device.h"
 #include "modules/rtp_rtcp/source/ntp_time_util.h"
@@ -102,7 +103,7 @@ class ChannelReceiveTest : public Test {
     packet.SetPayloadType(kPayloadType);
     // Packet size should be enough to give at least 10 ms of data.
     // For PCMA, that's 80 bytes; this should be enough.
-    uint8_t* datapos = packet.SetPayloadSize(100);
+    uint8_t* datapos = packet.SetPayloadSize(100).data();
     memset(datapos, 0, 100);
     return packet;
   }
@@ -116,7 +117,7 @@ class ChannelReceiveTest : public Test {
     report.SetRtpTimestamp(RtpNow());
     report.SetPacketCount(0);
     report.SetOctetCount(0);
-    report.Create(&packet[0], &pos, packet.size(), nullptr);
+    report.Create(packet, &pos, packet.size(), nullptr);
     // No report blocks.
     packet.resize(pos);
     return packet;
@@ -135,7 +136,7 @@ class ChannelReceiveTest : public Test {
 
     std::vector<uint8_t> packet(1024);
     size_t pos = 0;
-    report.Create(&packet[0], &pos, packet.size(), nullptr);
+    report.Create(packet, &pos, packet.size(), nullptr);
     packet.resize(pos);
     return packet;
   }

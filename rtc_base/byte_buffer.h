@@ -19,6 +19,8 @@
 #include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
 #include "api/array_view.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/byte_order.h"
 
@@ -38,7 +40,7 @@ class ByteBufferWriterT {
   ByteBufferWriterT(const ByteBufferWriterT&) = delete;
   ByteBufferWriterT& operator=(const ByteBufferWriterT&) = delete;
 
-  const value_type* Data() const { return buffer_.data(); }
+  base::span<const value_type> Data() const { return buffer_.data(); }
   size_t Length() const { return buffer_.size(); }
   size_t Capacity() const { return buffer_.capacity(); }
   ArrayView<const value_type> DataView() const {
@@ -52,7 +54,7 @@ class ByteBufferWriterT {
     return absl::string_view(reinterpret_cast<const char*>(Data()), Length());
   }
   const char* DataAsCharPointer() const {
-    return reinterpret_cast<const char*>(Data());
+    return base::as_byte_span(Data().data());
   }
 
   // Write value to the buffer. Resizes the buffer when it is
@@ -66,9 +68,10 @@ class ByteBufferWriterT {
   }
   void WriteUInt24(uint32_t val) {
     uint32_t v = HostToNetwork32(val);
-    value_type* start = reinterpret_cast<value_type*>(&v);
-    ++start;
-    WriteBytesInternal(start, 3);
+    base::span<value_type> start =
+        reinterpret_cast<value_type*>(base::span_from_ref(v));
+    base::PreIncrementSpan(start);
+    WriteBytesInternal(start.data(), 3);
   }
   void WriteUInt32(uint32_t val) {
     uint32_t v = HostToNetwork32(val);
@@ -164,12 +167,13 @@ class ByteBufferReader {
   ByteBufferReader(const ByteBufferReader&) = delete;
   ByteBufferReader& operator=(const ByteBufferReader&) = delete;
 
-  const uint8_t* Data() const { return bytes_ + start_; }
+  const uint8_t* Data() const { return bytes_.subspan(start_).data(); }
   // Returns number of unprocessed bytes.
   size_t Length() const { return end_ - start_; }
   // Returns a view of the unprocessed data. Does not move current position.
   ArrayView<const uint8_t> DataView() const {
-    return ArrayView<const uint8_t>(bytes_ + start_, end_ - start_);
+    return ArrayView<const uint8_t>(bytes_.subspan(start_).data(),
+                                    end_ - start_);
   }
 
   // Read a next value from the buffer. Return false if there isn't
@@ -196,10 +200,10 @@ class ByteBufferReader {
   bool Consume(size_t size);
 
  private:
-  void Construct(const uint8_t* bytes, size_t size);
+  void Construct(base::span<const uint8_t> bytes, size_t size);
   bool ReadBytes(uint8_t* val, size_t len);
 
-  const uint8_t* bytes_;
+  base::span<const uint8_t> bytes_;
   size_t size_;
   size_t start_;
   size_t end_;

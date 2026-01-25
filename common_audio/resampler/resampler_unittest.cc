@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <cstring>
 
+#include "base/containers/auto_spanification_helper.h"
 #include "rtc_base/strings/string_builder.h"
 #include "test/gtest.h"
 
@@ -25,8 +26,16 @@ namespace {
 
 // Rates we must support.
 constexpr int kMaxRate = 96000;
-constexpr int kRates[] = {8000, 16000, 32000, 44000, 48000, kMaxRate};
-constexpr size_t kRatesSize = sizeof(kRates) / sizeof(*kRates);
+constexpr auto kRates = std::to_array<int>({
+    8000,
+    16000,
+    32000,
+    44000,
+    48000,
+    kMaxRate,
+});
+constexpr size_t kRatesSize =
+    base::SpanificationSizeofForStdArray(kRates) / sizeof(kRates[0]);
 constexpr int kMaxChannels = 2;
 constexpr size_t kDataSize = static_cast<size_t>(kMaxChannels * kMaxRate / 100);
 
@@ -58,7 +67,7 @@ ResamplerTest::ResamplerTest() {}
 
 void ResamplerTest::SetUp() {
   // Initialize input data with anything. The tests are content independent.
-  memset(data_in_, 1, sizeof(data_in_));
+  memset(data_in_.data(), 1, base::SpanificationSizeofForStdArray(data_in_));
 }
 
 void ResamplerTest::TearDown() {}
@@ -84,7 +93,7 @@ void ResamplerTest::ResetIfNeededAndPush(int in_rate,
 }
 
 TEST_F(ResamplerTest, Reset) {
-  const int kNumChannels[] = {1, 2};
+  const auto kNumChannels = std::to_array<int>({1, 2});
   const size_t kNumChannelsSize = std::size(kNumChannels);
 
   // The only failure mode for the constructor is if Reset() fails. For the

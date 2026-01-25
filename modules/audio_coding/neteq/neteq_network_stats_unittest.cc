@@ -28,6 +28,7 @@
 #include "api/rtp_headers.h"
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/tools/rtp_generator.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
@@ -136,7 +137,7 @@ class MockAudioDecoder final : public AudioDecoder {
   int DecodeInternal(const uint8_t* /* encoded */,
                      size_t /* encoded_len */,
                      int /* sample_rate_hz */,
-                     int16_t* /* decoded */,
+                     base::span<int16_t>,
                      SpeechType* /* speech_type */) override {
     ADD_FAILURE() << "Since going through ParsePayload, DecodeInternal should "
                      "never get called.";

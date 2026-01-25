@@ -145,7 +145,8 @@ class MockOnCompleteFrameCallback
       return;
     }
     if (frame->size() != buffer_.Length() ||
-        memcmp(buffer_.Data(), frame->data(), buffer_.Length()) != 0) {
+        memcmp(buffer_.Data().data(), frame->data().data(), buffer_.Length()) !=
+            0) {
       DoOnCompleteFrameFailBitstream(frame.get());
       return;
     }
@@ -335,7 +336,7 @@ TEST_F(RtpVideoStreamReceiver2Test, CacheColorSpaceFromLastPacketOfKeyframe) {
       rtp_packetizer_->NextPacket(&packet_to_send);
 
       RtpPacketReceived received_packet(&extension_map);
-      received_packet.Parse(packet_to_send.data(), packet_to_send.size());
+      received_packet.Parse(packet_to_send, packet_to_send.size());
       return received_packet;
     }
 
@@ -435,7 +436,7 @@ class ReceivedPacketGenerator {
     rtp_packetizer_->NextPacket(&packet_to_send);
 
     RtpPacketReceived received_packet(&extension_map);
-    received_packet.Parse(packet_to_send.data(), packet_to_send.size());
+    received_packet.Parse(packet_to_send, packet_to_send.size());
     return received_packet;
   }
 
@@ -642,7 +643,7 @@ TEST_F(RtpVideoStreamReceiver2Test, GenericKeyFrame) {
   rtp_packet.SetSequenceNumber(1);
   RTPVideoHeader video_header =
       GetGenericVideoHeader(VideoFrameType::kVideoFrameKey);
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data().data(),
                                                            data.size());
   EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_));
   rtp_video_stream_receiver_->OnReceivedPayloadData(data, rtp_packet,
@@ -677,7 +678,7 @@ TEST_F(RtpVideoStreamReceiver2Test, PacketInfoIsPropagatedIntoVideoFrames) {
 
   RTPVideoHeader video_header =
       GetGenericVideoHeader(VideoFrameType::kVideoFrameKey);
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data().data(),
                                                            data.size());
   EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_))
       .WillOnce([kAbsoluteCaptureTimestamp](EncodedFrame* frame) {
@@ -710,7 +711,7 @@ TEST_F(RtpVideoStreamReceiver2Test,
 
   RTPVideoHeader video_header =
       GetGenericVideoHeader(VideoFrameType::kVideoFrameKey);
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data().data(),
                                                            data.size());
   EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_));
   rtp_video_stream_receiver_->OnReceivedPayloadData(data, rtp_packet,
@@ -745,7 +746,7 @@ TEST_F(RtpVideoStreamReceiver2Test,
       0, 0, 0, 0, 0      // Don't care.
   });
   RtpPacketReceived packet;
-  EXPECT_TRUE(packet.Parse(data.data(), data.size()));
+  EXPECT_TRUE(packet.Parse(data, data.size()));
   rtp_video_stream_receiver_->StartReceive();
   rtp_video_stream_receiver_->OnRtpPacket(packet);
 }
@@ -821,8 +822,8 @@ TEST_P(RtpVideoStreamReceiver2TestH264, InBandSpsPps) {
   sps_video_header.frame_type = VideoFrameType::kEmptyFrame;
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(sps_data.data(),
-                                                           sps_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      sps_data.data().data(), sps_data.size());
   rtp_video_stream_receiver_->OnReceivedPayloadData(sps_data, rtp_packet,
                                                     sps_video_header, 0);
 
@@ -835,8 +836,8 @@ TEST_P(RtpVideoStreamReceiver2TestH264, InBandSpsPps) {
   pps_video_header.frame_type = VideoFrameType::kEmptyFrame;
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(pps_data.data(),
-                                                           pps_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      pps_data.data().data(), pps_data.size());
   rtp_video_stream_receiver_->OnReceivedPayloadData(pps_data, rtp_packet,
                                                     pps_video_header, 0);
 
@@ -853,8 +854,8 @@ TEST_P(RtpVideoStreamReceiver2TestH264, InBandSpsPps) {
   idr_data.AppendData(idr);
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(idr_data.data(),
-                                                           idr_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      idr_data.data().data(), idr_data.size());
   EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_));
   rtp_video_stream_receiver_->OnReceivedPayloadData(idr_data, rtp_packet,
                                                     idr_video_header, 0);
@@ -895,7 +896,7 @@ TEST_P(RtpVideoStreamReceiver2TestH264, OutOfBandFmtpSpsPps) {
   CopyOnWriteBuffer data({'1', '2', '3'});
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data().data(),
                                                            data.size());
   // IDR frames without SPS/PPS are not returned by
   // |H26xPacketBuffer.InsertPacket| until SPS and PPS are received when
@@ -928,8 +929,8 @@ TEST_P(RtpVideoStreamReceiver2TestH264, ForceSpsPpsIdrIsKeyframe) {
   sps_video_header.frame_type = VideoFrameType::kEmptyFrame;
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(sps_data.data(),
-                                                           sps_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      sps_data.data().data(), sps_data.size());
   rtp_video_stream_receiver_->OnReceivedPayloadData(sps_data, rtp_packet,
                                                     sps_video_header, 0);
 
@@ -941,8 +942,8 @@ TEST_P(RtpVideoStreamReceiver2TestH264, ForceSpsPpsIdrIsKeyframe) {
   pps_video_header.frame_type = VideoFrameType::kEmptyFrame;
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(pps_data.data(),
-                                                           pps_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      pps_data.data().data(), pps_data.size());
   rtp_video_stream_receiver_->OnReceivedPayloadData(pps_data, rtp_packet,
                                                     pps_video_header, 0);
 
@@ -958,8 +959,8 @@ TEST_P(RtpVideoStreamReceiver2TestH264, ForceSpsPpsIdrIsKeyframe) {
   idr_data.AppendData(idr);
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(idr_data.data(),
-                                                           idr_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      idr_data.data().data(), idr_data.size());
   EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame)
       .WillOnce(
           [&](EncodedFrame* frame) { EXPECT_TRUE(frame->is_keyframe()); });
@@ -968,8 +969,8 @@ TEST_P(RtpVideoStreamReceiver2TestH264, ForceSpsPpsIdrIsKeyframe) {
   mock_on_complete_frame_callback_.ClearExpectedBitstream();
   mock_on_complete_frame_callback_.AppendExpectedBitstream(
       kH264StartCode, sizeof(kH264StartCode));
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(idr_data.data(),
-                                                           idr_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      idr_data.data().data(), idr_data.size());
   rtp_packet.SetSequenceNumber(3);
   // IDR frames without SPS/PPS are not returned by
   // |H26xPacketBuffer.InsertPacket| until SPS and PPS are received, while
@@ -1007,7 +1008,7 @@ TEST_P(RtpVideoStreamReceiver2TestPadding, PaddingInMediaStream) {
   video_header.is_last_packet_in_frame = true;
   video_header.codec = kVideoCodecGeneric;
   video_header.frame_type = VideoFrameType::kVideoFrameKey;
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data().data(),
                                                            data.size());
 
   EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_));
@@ -1062,11 +1063,10 @@ TEST_P(RtpVideoStreamReceiver2TestPadding, EmptyPaddingInMediaStream) {
   std::vector<uint8_t> expect_frame_with_slice{0x00, 0x00, 0x00, 0x01, 0x01,
                                                0x9a, 0x02, 0x3f, 0xc1, 0x48,
                                                0x9a, 0xeb, 0xea, 0xff};
-  rtp_packet_idr.Parse(raw_rtp_with_sps_pps_idr.data(),
+  rtp_packet_idr.Parse(raw_rtp_with_sps_pps_idr,
                        raw_rtp_with_sps_pps_idr.size());
-  rtp_packet_padding.Parse(raw_rtp_empty_padding.data(),
-                           raw_rtp_empty_padding.size());
-  rtp_packet_slice.Parse(raw_rtp_slice.data(), raw_rtp_slice.size());
+  rtp_packet_padding.Parse(raw_rtp_empty_padding, raw_rtp_empty_padding.size());
+  rtp_packet_slice.Parse(raw_rtp_slice, raw_rtp_slice.size());
 
   // Prepare the receiver for H264.
   CodecParameterMap codec_params;
@@ -1182,7 +1182,7 @@ TEST_F(RtpVideoStreamReceiver2Test, ParseGenericDescriptorOnePacket) {
   ASSERT_TRUE(rtp_packet.SetExtension<RtpGenericFrameDescriptorExtension00>(
       generic_descriptor));
 
-  uint8_t* payload = rtp_packet.SetPayloadSize(data.size());
+  uint8_t* payload = rtp_packet.SetPayloadSize(data.size()).data();
   memcpy(payload, data.data(), data.size());
   // The first byte is the header, so we ignore the first byte of `data`.
   mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data() + 1,
@@ -1223,7 +1223,8 @@ TEST_F(RtpVideoStreamReceiver2Test, ParseGenericDescriptorTwoPackets) {
   ASSERT_TRUE(first_packet.SetExtension<RtpGenericFrameDescriptorExtension00>(
       first_packet_descriptor));
 
-  uint8_t* first_packet_payload = first_packet.SetPayloadSize(data.size());
+  uint8_t* first_packet_payload =
+      first_packet.SetPayloadSize(data.size()).data();
   memcpy(first_packet_payload, data.data(), data.size());
   // The first byte is the header, so we ignore the first byte of `data`.
   mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data() + 1,
@@ -1244,7 +1245,8 @@ TEST_F(RtpVideoStreamReceiver2Test, ParseGenericDescriptorTwoPackets) {
   second_packet.SetPayloadType(kPayloadType);
   second_packet.SetSequenceNumber(2);
 
-  uint8_t* second_packet_payload = second_packet.SetPayloadSize(data.size());
+  uint8_t* second_packet_payload =
+      second_packet.SetPayloadSize(data.size()).data();
   memcpy(second_packet_payload, data.data(), data.size());
   // The first byte is the header, so we ignore the first byte of `data`.
   mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data() + 1,
@@ -1281,7 +1283,7 @@ TEST_F(RtpVideoStreamReceiver2Test, ParseGenericDescriptorRawPayload) {
   ASSERT_TRUE(rtp_packet.SetExtension<RtpGenericFrameDescriptorExtension00>(
       generic_descriptor));
 
-  uint8_t* payload = rtp_packet.SetPayloadSize(data.size());
+  uint8_t* payload = rtp_packet.SetPayloadSize(data.size()).data();
   memcpy(payload, data.data(), data.size());
   mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
                                                            data.size());
@@ -1316,7 +1318,7 @@ TEST_F(RtpVideoStreamReceiver2Test, UnwrapsFrameId) {
     ASSERT_TRUE(rtp_packet.SetExtension<RtpGenericFrameDescriptorExtension00>(
         generic_descriptor));
 
-    uint8_t* payload = rtp_packet.SetPayloadSize(data.size());
+    uint8_t* payload = rtp_packet.SetPayloadSize(data.size()).data();
     ASSERT_TRUE(payload);
     memcpy(payload, data.data(), data.size());
     mock_on_complete_frame_callback_.ClearExpectedBitstream();
@@ -1369,7 +1371,7 @@ class RtpVideoStreamReceiver2DependencyDescriptorTest
     RtpPacketReceived rtp_packet(&extension_map_);
     ASSERT_TRUE(rtp_packet.SetExtension<RtpDependencyDescriptorExtension>(
         stream_structure, dependency_descriptor));
-    uint8_t* payload = rtp_packet.SetPayloadSize(data.size());
+    uint8_t* payload = rtp_packet.SetPayloadSize(data.size()).data();
     ASSERT_TRUE(payload);
     memcpy(payload, data.data(), data.size());
     mock_on_complete_frame_callback_.ClearExpectedBitstream();
@@ -1636,7 +1638,7 @@ TEST_F(RtpVideoStreamReceiver2Test, TransformFrame) {
   rtp_packet.SetSequenceNumber(1);
   RTPVideoHeader video_header =
       GetGenericVideoHeader(VideoFrameType::kVideoFrameKey);
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data().data(),
                                                            data.size());
   std::unique_ptr<TransformableFrameInterface> transformed_frame;
   EXPECT_CALL(*mock_frame_transformer, Transform(_))
@@ -1682,7 +1684,7 @@ TEST_F(RtpVideoStreamReceiver2Test, TransformFrameWithAbsoluteCaptureTime) {
 
   RTPVideoHeader video_header =
       GetGenericVideoHeader(VideoFrameType::kVideoFrameKey);
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data(),
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(data.data().data(),
                                                            data.size());
 
   std::unique_ptr<TransformableFrameInterface> transformed_frame;
@@ -1744,12 +1746,12 @@ TEST_P(RtpVideoStreamReceiver2TestPlayoutDelay, PlayoutDelay) {
   packet_to_send.SetPayload(payload_data);
 
   RtpPacketReceived received_packet(&extension_map);
-  received_packet.Parse(packet_to_send.data(), packet_to_send.size());
+  received_packet.Parse(packet_to_send, packet_to_send.size());
 
   RTPVideoHeader video_header =
       GetGenericVideoHeader(VideoFrameType::kVideoFrameKey);
-  mock_on_complete_frame_callback_.AppendExpectedBitstream(payload_data.data(),
-                                                           payload_data.size());
+  mock_on_complete_frame_callback_.AppendExpectedBitstream(
+      payload_data.data().data(), payload_data.size());
   // Expect the playout delay of encoded frame to be the same as the transmitted
   // playout delay unless it was overridden by a field trial.
   EXPECT_CALL(mock_on_complete_frame_callback_, DoOnCompleteFrame(_))

@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <utility>
 
+#include "base/containers/span.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "rtc_base/checks.h"
 
@@ -36,7 +37,7 @@ DesktopRegion::DesktopRegion(const DesktopRect& rect) {
   AddRect(rect);
 }
 
-DesktopRegion::DesktopRegion(const DesktopRect* rects, int count) {
+DesktopRegion::DesktopRegion(base::span<const DesktopRect> rects, int count) {
   AddRects(rects, count);
 }
 
@@ -143,7 +144,7 @@ void DesktopRegion::AddRect(const DesktopRect& rect) {
     MergeWithPrecedingRow(row);
 }
 
-void DesktopRegion::AddRects(const DesktopRect* rects, int count) {
+void DesktopRegion::AddRects(base::span<const DesktopRect> rects, int count) {
   for (int i = 0; i < count; ++i) {
     AddRect(rects[i]);
   }

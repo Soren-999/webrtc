@@ -42,7 +42,7 @@ Agc::~Agc() = default;
 void Agc::Process(ArrayView<const int16_t> audio) {
   const int sample_rate_hz = audio.size() * kNum10msFramesInOneSecond;
   RTC_DCHECK_LE(sample_rate_hz, kMaxSampleRateHz);
-  vad_.ProcessChunk(audio.data(), audio.size(), sample_rate_hz);
+  vad_.ProcessChunk(audio, audio.size(), sample_rate_hz);
   const std::vector<double>& rms = vad_.chunkwise_rms();
   const std::vector<double>& probabilities =
       vad_.chunkwise_voice_probabilities();

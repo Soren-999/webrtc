@@ -10,6 +10,8 @@
 
 #include "common_audio/vad/vad_filterbank.h"
 
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_audio/signal_processing/include/signal_processing_library.h"
 #include "rtc_base/checks.h"
 
@@ -36,13 +38,13 @@ static const int16_t kOffsetVector[6] = {368, 368, 272, 176, 176, 176};
 // - filter_state [i/o] : State of the filter.
 // - data_out     [o]   : Output audio data in the frequency interval
 //                        80 - 250 Hz.
-static void HighPassFilter(const int16_t* data_in,
+static void HighPassFilter(base::span<const int16_t>data_in,
                            size_t data_length,
-                           int16_t* filter_state,
-                           int16_t* data_out) {
+                           base::span<int16_t>filter_state,
+                           base::span<int16_t>data_out) {
   size_t i;
-  const int16_t* in_ptr = data_in;
-  int16_t* out_ptr = data_out;
+  base::span<const int16_t>in_ptr = data_in;
+  base::span<int16_t>out_ptr = data_out;
   int32_t tmp32 = 0;
 
   // The sum of the absolute values of the impulse response:
@@ -55,18 +57,18 @@ static void HighPassFilter(const int16_t* data_in,
 
   for (i = 0; i < data_length; i++) {
     // All-zero section (filter coefficients in Q14).
-    tmp32 = kHpZeroCoefs[0] * *in_ptr;
+    tmp32 = kHpZeroCoefs[0] *  in_ptr[0];
     tmp32 += kHpZeroCoefs[1] * filter_state[0];
     tmp32 += kHpZeroCoefs[2] * filter_state[1];
     filter_state[1] = filter_state[0];
-    filter_state[0] = *in_ptr++;
+    filter_state[0] = (base::PostIncrementSpan(in_ptr))[0];
 
     // All-pole section (filter coefficients in Q14).
     tmp32 -= kHpPoleCoefs[1] * filter_state[2];
     tmp32 -= kHpPoleCoefs[2] * filter_state[3];
     filter_state[3] = filter_state[2];
     filter_state[2] = (int16_t)(tmp32 >> 14);
-    *out_ptr++ = filter_state[2];
+    (base::PostIncrementSpan(out_ptr))[0] = filter_state[2];
   }
 }
 
@@ -79,11 +81,11 @@ static void HighPassFilter(const int16_t* data_in,
 // - filter_coefficient [i]   : Given in Q15.
 // - filter_state       [i/o] : State of the filter given in Q(-1).
 // - data_out           [o]   : Output audio signal given in Q(-1).
-static void AllPassFilter(const int16_t* data_in,
+static void AllPassFilter(base::span<const int16_t>data_in,
                           size_t data_length,
                           int16_t filter_coefficient,
                           int16_t* filter_state,
-                          int16_t* data_out) {
+                          base::span<int16_t>data_out) {
   // The filter can only cause overflow (in the w16 output variable)
   // if more than 4 consecutive input numbers are of maximum value and
   // has the the same sign as the impulse responses first taps.
@@ -96,12 +98,12 @@ static void AllPassFilter(const int16_t* data_in,
   int32_t state32 = ((int32_t)(*filter_state) * (1 << 16));  // Q15
 
   for (i = 0; i < data_length; i++) {
-    tmp32 = state32 + filter_coefficient * *data_in;
+    tmp32 = state32 + filter_coefficient *  data_in[0];
     tmp16 = (int16_t)(tmp32 >> 16);  // Q(-1)
-    *data_out++ = tmp16;
-    state32 = (*data_in * (1 << 14)) - filter_coefficient * tmp16;  // Q14
+    (base::PostIncrementSpan(data_out))[0] = tmp16;
+    state32 = ( data_in[0] * (1 << 14)) - filter_coefficient * tmp16;  // Q14
     state32 *= 2;                                                   // Q15.
-    data_in += 2;
+    data_in= data_in.subspan(2u);
   }
 
   *filter_state = (int16_t)(state32 >> 16);  // Q(-1)
@@ -118,12 +120,12 @@ static void AllPassFilter(const int16_t* data_in,
 //                        The length is `data_length` / 2.
 // - lp_data_out  [o]   : Output audio data of the lower half of the spectrum.
 //                        The length is `data_length` / 2.
-static void SplitFilter(const int16_t* data_in,
+static void SplitFilter(base::span<const int16_t>data_in,
                         size_t data_length,
                         int16_t* upper_state,
                         int16_t* lower_state,
-                        int16_t* hp_data_out,
-                        int16_t* lp_data_out) {
+                        base::span<int16_t>hp_data_out,
+                        base::span<int16_t>lp_data_out) {
   size_t i;
   size_t half_length = data_length >> 1;  // Downsampling by 2.
   int16_t tmp_out;
@@ -138,9 +140,9 @@ static void SplitFilter(const int16_t* data_in,
 
   // Make LP and HP signals.
   for (i = 0; i < half_length; i++) {
-    tmp_out = *hp_data_out;
-    *hp_data_out++ -= *lp_data_out;
-    *lp_data_out++ += tmp_out;
+    tmp_out =  hp_data_out[0];
+    (base::PostIncrementSpan(hp_data_out))[0] -=  lp_data_out[0];
+    (base::PostIncrementSpan(lp_data_out))[0] += tmp_out;
   }
 }
 
@@ -155,7 +157,7 @@ static void SplitFilter(const int16_t* data_in,
 //                        NOTE: `total_energy` is only updated if
 //                        `total_energy` <= `kMinEnergy`.
 // - log_energy   [o]   : 10 * log10("energy of `data_in`") given in Q4.
-static void LogOfEnergy(const int16_t* data_in,
+static void LogOfEnergy(base::span<const int16_t>data_in,
                         size_t data_length,
                         int16_t offset,
                         int16_t* total_energy,
@@ -249,9 +251,9 @@ static void LogOfEnergy(const int16_t* data_in,
 }
 
 int16_t WebRtcVad_CalculateFeatures(VadInstT* self,
-                                    const int16_t* data_in,
+                                    base::span<const int16_t>data_in,
                                     size_t data_length,
-                                    int16_t* features) {
+                                    base::span<int16_t>features) {
   int16_t total_energy = 0;
   // We expect `data_length` to be 80, 160 or 240 samples, which corresponds to
   // 10, 20 or 30 ms in 8 kHz. Therefore, the intermediate downsampled data will
@@ -265,9 +267,9 @@ int16_t WebRtcVad_CalculateFeatures(VadInstT* self,
 
   // Initialize variables for the first SplitFilter().
   int frequency_band = 0;
-  const int16_t* in_ptr = data_in;  // [0 - 4000] Hz.
-  int16_t* hp_out_ptr = hp_120;     // [2000 - 4000] Hz.
-  int16_t* lp_out_ptr = lp_120;     // [0 - 2000] Hz.
+  base::span<const int16_t>in_ptr = data_in;  // [0 - 4000] Hz.
+  base::span<int16_t>hp_out_ptr = hp_120;     // [2000 - 4000] Hz.
+  base::span<int16_t>lp_out_ptr = lp_120;     // [0 - 2000] Hz.
 
   RTC_DCHECK_LE(data_length, 240);
   RTC_DCHECK_LT(4, kNumChannels - 1);  // Checking maximum `frequency_band`.
@@ -287,10 +289,10 @@ int16_t WebRtcVad_CalculateFeatures(VadInstT* self,
   // Energy in 3000 Hz - 4000 Hz.
   length >>= 1;  // `data_length` / 4 <=> bandwidth = 1000 Hz.
 
-  LogOfEnergy(hp_60, length, kOffsetVector[5], &total_energy, &features[5]);
+  LogOfEnergy(hp_60, length, kOffsetVector[5], &total_energy, (&features).data()[5]);
 
   // Energy in 2000 Hz - 3000 Hz.
-  LogOfEnergy(lp_60, length, kOffsetVector[4], &total_energy, &features[4]);
+  LogOfEnergy(lp_60, length, kOffsetVector[4], &total_energy, (&features).data()[4]);
 
   // For the lower band (0 Hz - 2000 Hz) split at 1000 Hz and downsample.
   frequency_band = 2;
@@ -303,7 +305,7 @@ int16_t WebRtcVad_CalculateFeatures(VadInstT* self,
 
   // Energy in 1000 Hz - 2000 Hz.
   length >>= 1;  // `data_length` / 4 <=> bandwidth = 1000 Hz.
-  LogOfEnergy(hp_60, length, kOffsetVector[3], &total_energy, &features[3]);
+  LogOfEnergy(hp_60, length, kOffsetVector[3], &total_energy, (&features).data()[3]);
 
   // For the lower band (0 Hz - 1000 Hz) split at 500 Hz and downsample.
   frequency_band = 3;
@@ -315,7 +317,7 @@ int16_t WebRtcVad_CalculateFeatures(VadInstT* self,
 
   // Energy in 500 Hz - 1000 Hz.
   length >>= 1;  // `data_length` / 8 <=> bandwidth = 500 Hz.
-  LogOfEnergy(hp_120, length, kOffsetVector[2], &total_energy, &features[2]);
+  LogOfEnergy(hp_120, length, kOffsetVector[2], &total_energy, (&features).data()[2]);
 
   // For the lower band (0 Hz - 500 Hz) split at 250 Hz and downsample.
   frequency_band = 4;
@@ -327,13 +329,13 @@ int16_t WebRtcVad_CalculateFeatures(VadInstT* self,
 
   // Energy in 250 Hz - 500 Hz.
   length >>= 1;  // `data_length` / 16 <=> bandwidth = 250 Hz.
-  LogOfEnergy(hp_60, length, kOffsetVector[1], &total_energy, &features[1]);
+  LogOfEnergy(hp_60, length, kOffsetVector[1], &total_energy, (&features).data()[1]);
 
   // Remove 0 Hz - 80 Hz, by high pass filtering the lower band.
   HighPassFilter(lp_60, length, self->hp_filter_state, hp_120);
 
   // Energy in 80 Hz - 250 Hz.
-  LogOfEnergy(hp_120, length, kOffsetVector[0], &total_energy, &features[0]);
+  LogOfEnergy(hp_120, length, kOffsetVector[0], &total_energy, (&features).data()[0]);
 
   return total_energy;
 }

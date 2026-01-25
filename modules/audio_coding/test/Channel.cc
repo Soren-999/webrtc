@@ -19,6 +19,7 @@
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
 #include "api/units/timestamp.h"
+#include "base/containers/span.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/strings/string_builder.h"
@@ -29,7 +30,7 @@ namespace webrtc {
 int32_t Channel::SendData(AudioFrameType frameType,
                           uint8_t payloadType,
                           uint32_t timeStamp,
-                          const uint8_t* payloadData,
+                          base::span<const uint8_t> payloadData,
                           size_t payloadSize,
                           int64_t /* absolute_capture_timestamp_ms */) {
   RTPHeader rtp_header;
@@ -54,7 +55,7 @@ int32_t Channel::SendData(AudioFrameType frameType,
     return 0;
   }
 
-  memcpy(_payloadData, payloadData, payloadDataSize);
+  memcpy(_payloadData, payloadData.data(), payloadDataSize);
   if (_isStereo) {
     if (_leftChannel) {
       _rtp_header = rtp_header;
@@ -177,7 +178,7 @@ void Channel::CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize) {
       currentPayloadStr->lastPayloadLenByte = payloadSize;
       currentPayloadStr->lastTimestamp = rtp_header.timestamp;
       currentPayloadStr->payloadType = rtp_header.payloadType;
-      memset(currentPayloadStr->frameSizeStats, 0,
+      memset(currentPayloadStr->frameSizeStats.data(), 0,
              MAX_NUM_FRAMESIZES * sizeof(ACMTestFrameSizeStats));
     }
   } else {
@@ -190,7 +191,7 @@ void Channel::CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize) {
     _payloadStats[n].lastPayloadLenByte = payloadSize;
     _payloadStats[n].lastTimestamp = rtp_header.timestamp;
     _payloadStats[n].payloadType = rtp_header.payloadType;
-    memset(_payloadStats[n].frameSizeStats, 0,
+    memset(_payloadStats[n].frameSizeStats.data(), 0,
            MAX_NUM_FRAMESIZES * sizeof(ACMTestFrameSizeStats));
   }
 }

@@ -10,6 +10,7 @@
 
 #include "video/corruption_detection/evaluation/webrtc_picture_pair_provider.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
@@ -84,7 +85,8 @@ constexpr int kQp = 31;
 
 // An arbitrary byte sequence which is used to represent a 2x2 decoded raw
 // YUV420 frame.
-constexpr uint8_t kDecodedChannelYContent[4] = {0x16, 0x21, 0x59, 0x11};
+constexpr std::array<uint8_t, 4> kDecodedChannelYContent = {0x16, 0x21, 0x59,
+                                                            0x11};
 constexpr uint8_t kDecodedChannelUContent[1] = {0x65};
 constexpr uint8_t kDecodedChannelVContent[1] = {0x89};
 constexpr int kDecodedWidth = 2;
@@ -520,9 +522,9 @@ TEST_P(WebRtcPicturePairProviderTest, ProperDecodeTest) {
       });
 
   scoped_refptr<I420Buffer> decoded_frame = I420Buffer::Copy(
-      kDecodedWidth, kDecodedHeight, kDecodedChannelYContent, kDecodedStrideY,
-      kDecodedChannelUContent, kDecodedStrideU, kDecodedChannelVContent,
-      kDecodedStrideV);
+      kDecodedWidth, kDecodedHeight, kDecodedChannelYContent.data(),
+      kDecodedStrideY, kDecodedChannelUContent, kDecodedStrideU,
+      kDecodedChannelVContent, kDecodedStrideV);
 
   VideoFrame decoded_image = VideoFrame::Builder()
                                  .set_video_frame_buffer(decoded_frame)

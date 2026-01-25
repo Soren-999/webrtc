@@ -10,6 +10,7 @@
 
 #include "modules/video_coding/deprecated/jitter_buffer.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -21,6 +22,8 @@
 #include "api/rtp_headers.h"
 #include "api/video/video_codec_type.h"
 #include "api/video/video_frame_type.h"
+#include "base/containers/auto_spanification_helper.h"
+#include "base/containers/span.h"
 #include "common_video/h264/h264_common.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/video_coding/codecs/h264/include/h264_globals.h"
@@ -52,7 +55,8 @@ class TestBasicJitterBuffer : public ::testing::Test {
     data_[1] = 0;
     data_[2] = 0x80;
     int count = 3;
-    for (unsigned int i = 3; i < sizeof(data_) - 3; ++i) {
+    for (unsigned int i = 3;
+         i < base::SpanificationSizeofForStdArray(data_) - 3; ++i) {
       data_[i] = count;
       count++;
       if (count == 10) {
@@ -71,7 +75,7 @@ class TestBasicJitterBuffer : public ::testing::Test {
     video_header.codec = kVideoCodecGeneric;
     video_header.is_first_packet_in_frame = true;
     video_header.frame_type = VideoFrameType::kVideoFrameDelta;
-    packet_.reset(new VCMPacket(data_, size_, rtp_header, video_header,
+    packet_.reset(new VCMPacket(data_.data(), size_, rtp_header, video_header,
                                 /*ntp_time_ms=*/0, clock_->CurrentTime()));
   }
 
@@ -87,7 +91,7 @@ class TestBasicJitterBuffer : public ::testing::Test {
                      bool startCode) {
     ASSERT_TRUE(frame_out);
 
-    const uint8_t* outData = frame_out->data();
+    base::span<const uint8_t> outData = *frame_out;
     unsigned int i = 0;
 
     if (startCode) {
@@ -122,7 +126,7 @@ class TestBasicJitterBuffer : public ::testing::Test {
   uint16_t seq_num_;
   uint32_t timestamp_;
   int size_;
-  uint8_t data_[1500];
+  std::array<uint8_t, 1500> data_;
   FieldTrials field_trials_ = CreateTestFieldTrials();
   std::unique_ptr<VCMPacket> packet_;
   std::unique_ptr<SimulatedClock> clock_;
@@ -546,7 +550,7 @@ TEST_F(TestBasicJitterBuffer, TestReorderingWithPadding) {
   rtp_header.markerBit = false;
   video_header.codec = kVideoCodecGeneric;
   video_header.frame_type = VideoFrameType::kEmptyFrame;
-  VCMPacket empty_packet(data_, 0, rtp_header, video_header,
+  VCMPacket empty_packet(data_.data(), 0, rtp_header, video_header,
                          /*ntp_time_ms=*/0, clock_->CurrentTime());
   EXPECT_EQ(kOldPacket,
             jitter_buffer_->InsertPacket(empty_packet, &retransmitted));

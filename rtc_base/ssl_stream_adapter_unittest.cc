@@ -10,6 +10,10 @@
 
 #include "rtc_base/ssl_stream_adapter.h"
 
+#include <array>
+
+#include "base/containers/span.h"
+
 #ifdef OPENSSL_IS_BORINGSSL
 #include <openssl/digest.h>
 #else
@@ -912,7 +916,7 @@ class SSLStreamAdapterTestDTLSBase : public SSLStreamAdapterTestBase {
   }
 
   void WriteData() override {
-    uint8_t* packet = new uint8_t[1600];
+    base::span<uint8_t> packet = new uint8_t[1600];
 
     while (sent_ < count_) {
       unsigned int rand_state = sent_;
@@ -925,8 +929,8 @@ class SSLStreamAdapterTestDTLSBase : public SSLStreamAdapterTestBase {
 
       size_t sent;
       int error;
-      StreamResult rv =
-          client_ssl_->Write(MakeArrayView(packet, packet_size_), sent, error);
+      StreamResult rv = client_ssl_->Write(
+          MakeArrayView(packet.data(), packet_size_), sent, error);
       if (rv == SR_SUCCESS) {
         RTC_LOG(LS_VERBOSE) << "Sent: " << sent_;
         sent_++;
@@ -943,7 +947,7 @@ class SSLStreamAdapterTestDTLSBase : public SSLStreamAdapterTestBase {
   }
 
   void ReadData(StreamInterface* stream) final {
-    uint8_t buffer[2000];
+    std::array<uint8_t, 2000> buffer;
     size_t bread;
     int err2;
     StreamResult r;

@@ -22,6 +22,7 @@
 
 #include "api/array_view.h"
 #include "api/audio/echo_canceller3_config.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/fft_data.h"
 #include "modules/audio_processing/aec3/vector_math.h"
@@ -47,7 +48,7 @@ float GetNoiseFloorFactor(float noise_floor_dbfs) {
 
 // Table of sqrt(2) * sin(2*pi*i/32).
 // clang-format off
-constexpr float kSqrt2Sin[32] = {
+constexpr std::array<float, 32> kSqrt2Sin = {
     +0.0000000f, +0.2758994f, +0.5411961f, +0.7856950f, +1.0000000f,
     +1.1758756f, +1.3065630f, +1.3870398f, +sqrt2_v<float>, +1.3870398f,
     +1.3065630f, +1.1758756f, +1.0000000f, +0.7856950f, +0.5411961f,
@@ -59,7 +60,7 @@ constexpr float kSqrt2Sin[32] = {
 
 void GenerateComfortNoise(Aec3Optimization optimization,
                           const std::array<float, kFftLengthBy2Plus1>& N2,
-                          uint32_t* seed,
+                          base::span<uint32_t> seed,
                           FftData* lower_band_noise,
                           FftData* upper_band_noise) {
   FftData* N_low = lower_band_noise;
@@ -186,8 +187,8 @@ void ComfortNoiseGenerator::Compute(
   const auto& N2 = N2_initial_ ? (*N2_initial_) : N2_;
 
   for (size_t ch = 0; ch < num_capture_channels_; ++ch) {
-    GenerateComfortNoise(optimization_, N2[ch], &seed_, &lower_band_noise[ch],
-                         &upper_band_noise[ch]);
+    GenerateComfortNoise(optimization_, N2[ch], base::span_from_ref(seed_),
+                         &lower_band_noise[ch], &upper_band_noise[ch]);
   }
 }
 

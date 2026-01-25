@@ -11,8 +11,11 @@
 #include "modules/audio_processing/agc2/rnn_vad/auto_correlation.h"
 
 #include <algorithm>
+#include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "modules/audio_processing/agc2/rnn_vad/common.h"
 #include "modules/audio_processing/utility/pffft_wrapper.h"
 #include "rtc_base/checks.h"
@@ -64,30 +67,40 @@ void AutoCorrelationCalculator::ComputeOnPitchBuffer(
   // Compute the FFT for the reversed reference frame - i.e.,
   // pitch_buf[-kConvolutionLength:].
   std::reverse_copy(pitch_buf.end() - kConvolutionLength, pitch_buf.end(),
-                    tmp.begin());
-  std::fill(tmp.begin() + kConvolutionLength, tmp.end(), 0.f);
+                    tmp.begin().data());
+  std::fill(tmp.begin()
+                .subspan(base::checked_cast<size_t>(kConvolutionLength))
+                .data(),
+            tmp.end(), 0.f);
   fft_.ForwardTransform(*tmp_, H_.get(), /*ordered=*/false);
 
   // Compute the FFT for the sliding frames chunk. The sliding frames are
   // defined as pitch_buf[i:i+kConvolutionLength] where i in
   // [0, kNumLags12kHz). The chunk includes all of them, hence it is
   // defined as pitch_buf[:kNumLags12kHz+kConvolutionLength].
-  std::copy(pitch_buf.begin(),
-            pitch_buf.begin() + kConvolutionLength + kNumLags12kHz,
-            tmp.begin());
-  std::fill(tmp.begin() + kNumLags12kHz + kConvolutionLength, tmp.end(), 0.f);
+  std::copy(pitch_buf.begin().data(),
+            pitch_buf.begin()
+                .subspan(base::checked_cast<size_t>(kConvolutionLength +
+                                                    kNumLags12kHz))
+                .data(),
+            tmp.begin().data());
+  std::fill(tmp.begin()
+                .subspan(base::checked_cast<size_t>(kNumLags12kHz +
+                                                    kConvolutionLength))
+                .data(),
+            tmp.end(), 0.f);
   fft_.ForwardTransform(*tmp_, X_.get(), /*ordered=*/false);
 
   // Convolve in the frequency domain.
   constexpr float kScalingFactor = 1.f / static_cast<float>(kFftFrameSize);
-  std::fill(tmp.begin(), tmp.end(), 0.f);
+  std::fill(tmp.begin().data(), tmp.end(), 0.f);
   fft_.FrequencyDomainConvolve(*X_, *H_, tmp_.get(), kScalingFactor);
   fft_.BackwardTransform(*tmp_, tmp_.get(), /*ordered=*/false);
 
   // Extract the auto-correlation coefficients.
-  std::copy(tmp.begin() + kConvolutionLength - 1,
-            tmp.begin() + kConvolutionLength + kNumLags12kHz - 1,
-            auto_corr.begin());
+  std::copy(tmp.begin().subspan(kConvolutionLength - 1u).data(),
+            tmp.begin().subspan(kConvolutionLength + kNumLags12kHz - 1u).data(),
+            auto_corr.begin().data());
 }
 
 }  // namespace rnn_vad

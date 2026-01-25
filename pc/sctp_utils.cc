@@ -206,7 +206,7 @@ bool WriteDataChannelOpenMessage(const std::string& label,
   buffer.WriteUInt16(static_cast<uint16_t>(protocol.length()));
   buffer.WriteString(label);
   buffer.WriteString(protocol);
-  payload->SetData(buffer.Data(), buffer.Length());
+  payload->SetData(buffer.Data().data(), buffer.Length());
   return true;
 }
 

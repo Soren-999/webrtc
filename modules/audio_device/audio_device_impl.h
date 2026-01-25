@@ -11,6 +11,8 @@
 #ifndef MODULES_AUDIO_DEVICE_AUDIO_DEVICE_IMPL_H_
 #define MODULES_AUDIO_DEVICE_AUDIO_DEVICE_IMPL_H_
 
+#include "base/containers/span.h"
+
 #if defined(WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE)
 
 #include <cstdint>
@@ -76,10 +78,10 @@ class AudioDeviceModuleImpl : public AudioDeviceModuleForTest {
   int16_t PlayoutDevices() override;
   int16_t RecordingDevices() override;
   int32_t PlayoutDeviceName(uint16_t index,
-                            char name[kAdmMaxDeviceNameSize],
+                            base::span<char, kAdmMaxDeviceNameSize> name,
                             char guid[kAdmMaxGuidSize]) override;
   int32_t RecordingDeviceName(uint16_t index,
-                              char name[kAdmMaxDeviceNameSize],
+                              base::span<char, kAdmMaxDeviceNameSize> name,
                               char guid[kAdmMaxGuidSize]) override;
 
   // Device selection

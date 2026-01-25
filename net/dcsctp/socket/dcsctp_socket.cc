@@ -701,7 +701,8 @@ std::optional<Metrics> DcSctpSocket::GetMetrics() const {
 void DcSctpSocket::MaybeSendShutdownOnPacketReceived(const SctpPacket& packet) {
   if (state_ == State::kShutdownSent) {
     bool has_data_chunk =
-        std::find_if(packet.descriptors().begin(), packet.descriptors().end(),
+        std::find_if(packet.descriptors().begin().data(),
+                     packet.descriptors().end(),
                      [](const SctpPacket::ChunkDescriptor& descriptor) {
                        return descriptor.type == DataChunk::kType;
                      }) != packet.descriptors().end();
@@ -981,11 +982,11 @@ bool DcSctpSocket::HandleUnrecognizedChunk(
     // cause."
     if (tcb_ != nullptr) {
       // Need TCB - this chunk must be sent with a correct verification tag.
-      packet_sender_.Send(tcb_->PacketBuilder().Add(
-          ErrorChunk(Parameters::Builder()
-                         .Add(UnrecognizedChunkTypeCause(std::vector<uint8_t>(
-                             descriptor.data.begin(), descriptor.data.end())))
-                         .Build())));
+      packet_sender_.Send(tcb_->PacketBuilder().Add(ErrorChunk(
+          Parameters::Builder()
+              .Add(UnrecognizedChunkTypeCause(std::vector<uint8_t>(
+                  descriptor.data.begin().data(), descriptor.data.end())))
+              .Build())));
     }
   }
   if (!continue_processing) {

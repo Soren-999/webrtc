@@ -14,13 +14,14 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "base/containers/span.h"
 #include "common_audio/resampler/sinc_resampler.h"
 
 namespace webrtc {
 
-float SincResampler::Convolve_AVX2(const float* input_ptr,
-                                   const float* k1,
-                                   const float* k2,
+float SincResampler::Convolve_AVX2(base::span<const float> input_ptr,
+                                   base::span<const float> k1,
+                                   base::span<const float> k2,
                                    double kernel_interpolation_factor) {
   __m256 m_input;
   __m256 m_sums1 = _mm256_setzero_ps();
@@ -31,15 +32,19 @@ float SincResampler::Convolve_AVX2(const float* input_ptr,
   bool aligned_input = (reinterpret_cast<uintptr_t>(input_ptr) & 0x1F) == 0;
   if (!aligned_input) {
     for (size_t i = 0; i < kKernelSize; i += 8) {
-      m_input = _mm256_loadu_ps(input_ptr + i);
-      m_sums1 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k1 + i), m_sums1);
-      m_sums2 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k2 + i), m_sums2);
+      m_input = _mm256_loadu_ps(input_ptr.subspan(i).data());
+      m_sums1 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k1.subspan(i).data()),
+                                m_sums1);
+      m_sums2 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k2.subspan(i).data()),
+                                m_sums2);
     }
   } else {
     for (size_t i = 0; i < kKernelSize; i += 8) {
-      m_input = _mm256_load_ps(input_ptr + i);
-      m_sums1 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k1 + i), m_sums1);
-      m_sums2 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k2 + i), m_sums2);
+      m_input = _mm256_load_ps(input_ptr.subspan(i).data());
+      m_sums1 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k1.subspan(i).data()),
+                                m_sums1);
+      m_sums2 = _mm256_fmadd_ps(m_input, _mm256_load_ps(k2.subspan(i).data()),
+                                m_sums2);
     }
   }
 

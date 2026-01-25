@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <array>
 #include <list>
 #include <memory>
 #include <vector>
@@ -21,6 +22,7 @@
 #include "absl/container/inlined_vector.h"
 #include "api/array_view.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "modules/include/module_fec_types.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/source/forward_error_correction_internal.h"
@@ -250,8 +252,8 @@ class ForwardErrorCorrection {
 
   // TODO(brandtr): Remove these functions when the Packet classes
   // have been refactored.
-  static uint16_t ParseSequenceNumber(const uint8_t* packet);
-  static uint32_t ParseSsrc(const uint8_t* packet);
+  static uint16_t ParseSequenceNumber(base::span<const uint8_t> packet);
+  static uint32_t ParseSsrc(base::span<const uint8_t> packet);
 
  protected:
   ForwardErrorCorrection(std::unique_ptr<FecHeaderReader> fec_header_reader,
@@ -363,8 +365,10 @@ class ForwardErrorCorrection {
   // Arrays used to avoid dynamically allocating memory when generating
   // the packet masks.
   // (There are never more than `kUlpfecMaxMediaPackets` FEC packets generated.)
-  uint8_t packet_masks_[kUlpfecMaxMediaPackets * kUlpfecMaxPacketMaskSize];
-  uint8_t tmp_packet_masks_[kUlpfecMaxMediaPackets * kUlpfecMaxPacketMaskSize];
+  std::array<uint8_t, kUlpfecMaxMediaPackets * kUlpfecMaxPacketMaskSize>
+      packet_masks_;
+  std::array<uint8_t, kUlpfecMaxMediaPackets * kUlpfecMaxPacketMaskSize>
+      tmp_packet_masks_;
   size_t packet_mask_size_;
 };
 
@@ -416,7 +420,7 @@ class FecHeaderWriter {
   // Calculates the minimum packet mask size needed (in bytes),
   // given the discrete options of the ULPFEC masks and the bits
   // set in the current packet mask.
-  virtual size_t MinPacketMaskSize(const uint8_t* packet_mask,
+  virtual size_t MinPacketMaskSize(base::span<const uint8_t> packet_mask,
                                    size_t packet_mask_size) const = 0;
 
   // The header size (in bytes), given the packet mask size.

@@ -16,15 +16,17 @@
 
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 // Find vector difference of dimension 16.
-extern bool VectorDifference_SSE2_W16(const uint8_t* image1,
-                                      const uint8_t* image2);
+extern bool VectorDifference_SSE2_W16(base::span<const uint8_t> image1,
+                                      base::span<const uint8_t> image2);
 
 // Find vector difference of dimension 32.
-extern bool VectorDifference_SSE2_W32(const uint8_t* image1,
-                                      const uint8_t* image2);
+extern bool VectorDifference_SSE2_W32(base::span<const uint8_t> image1,
+                                      base::span<const uint8_t> image2);
 
 }  // namespace webrtc
 

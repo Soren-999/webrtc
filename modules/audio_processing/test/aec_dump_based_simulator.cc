@@ -26,6 +26,7 @@
 #include "absl/base/nullability.h"
 #include "api/audio/audio_processing.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/wav_file.h"
 #include "modules/audio_processing/debug.pb.h"
@@ -48,7 +49,7 @@ bool VerifyFixedBitExactness(const audioproc::Stream& msg,
   if (sizeof(frame.data[0]) * frame.data.size() != msg.output_data().size()) {
     return false;
   } else {
-    const int16_t* frame_data = frame.data.data();
+    base::span<const int16_t> frame_data = frame.data;
     for (int k = 0; k < frame.num_channels_ * frame.samples_per_channel_; ++k) {
       if (msg.output_data().data()[k] != frame_data[k]) {
         return false;
@@ -139,7 +140,7 @@ void AecDumpBasedSimulator::PrepareProcessStreamCall(
     if (artificial_nearend_buffer_reader_->Read(
             artificial_nearend_buf_.get())) {
       if (msg.has_input_data()) {
-        int16_t* fwd_frame_data = fwd_frame_.data.data();
+        base::span<int16_t> fwd_frame_data = fwd_frame_.data;
         for (size_t k = 0; k < in_buf_->num_frames(); ++k) {
           fwd_frame_data[k] = saturated_cast<int16_t>(
               fwd_frame_data[k] +

@@ -490,7 +490,7 @@ bool OpenSSLStreamAdapter::ExportSrtpKeyingMaterial(
   // context/context_len -- a context to bind to for this connection;
   // use_context            optional, can be null, 0 (IN). Not used by WebRTC.
   if (SSL_export_keying_material(
-          ssl_, keying_material.data(), keying_material.size(),
+          ssl_, keying_material.data().data(), keying_material.size(),
           kDtlsSrtpExporterLabel.data(), kDtlsSrtpExporterLabel.size(), nullptr,
           0, false) != 1) {
     return false;

@@ -13,6 +13,7 @@
 #include <cstdint>
 
 #include "api/array_view.h"
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/app.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/bye.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
@@ -41,12 +42,12 @@ RtcpPacketParser::~RtcpPacketParser() = default;
 bool RtcpPacketParser::Parse(ArrayView<const uint8_t> data) {
   ++processed_rtcp_packets_;
 
-  const uint8_t* const buffer = data.data();
-  const uint8_t* const buffer_end = buffer + data.size();
+  const base::span<const uint8_t> buffer = data;
+  const uint8_t* const buffer_end = buffer.subspan(data.size()).data();
 
   rtcp::CommonHeader header;
-  for (const uint8_t* next_packet = buffer; next_packet != buffer_end;
-       next_packet = header.NextPacket()) {
+  for (base::span<const uint8_t> next_packet = buffer;
+       next_packet != buffer_end; next_packet = header.NextPacket()) {
     RTC_DCHECK_GT(buffer_end - next_packet, 0);
     if (!header.Parse(next_packet, buffer_end - next_packet)) {
       RTC_LOG(LS_WARNING)

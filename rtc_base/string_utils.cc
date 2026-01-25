@@ -16,10 +16,13 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "base/containers/span.h"
 
 namespace webrtc {
 
-size_t strcpyn(char* buffer, size_t buflen, absl::string_view source) {
+size_t strcpyn(base::span<char> buffer,
+               size_t buflen,
+               absl::string_view source) {
   if (buflen <= 0)
     return 0;
 
@@ -27,7 +30,7 @@ size_t strcpyn(char* buffer, size_t buflen, absl::string_view source) {
   if (srclen >= buflen) {
     srclen = buflen - 1;
   }
-  memcpy(buffer, source.data(), srclen);
+  memcpy(buffer.data(), source.data(), srclen);
   buffer[srclen] = 0;
   return srclen;
 }

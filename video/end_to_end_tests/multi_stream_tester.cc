@@ -10,6 +10,7 @@
 
 #include "video/end_to_end_tests/multi_stream_tester.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -69,9 +70,9 @@ void MultiStreamTester::RunTest() {
   std::unique_ptr<test::DirectTransport> sender_transport;
   std::unique_ptr<test::DirectTransport> receiver_transport;
 
-  VideoSendStream* send_streams[kNumStreams];
-  VideoReceiveStreamInterface* receive_streams[kNumStreams];
-  test::FrameGeneratorCapturer* frame_generators[kNumStreams];
+  std::array<VideoSendStream*, kNumStreams> send_streams;
+  std::array<VideoReceiveStreamInterface*, kNumStreams> receive_streams;
+  std::array<test::FrameGeneratorCapturer*, kNumStreams> frame_generators;
   test::FunctionVideoEncoderFactory encoder_factory(
       [](const Environment& env, const SdpVideoFormat& format) {
         return CreateVp8Encoder(env);

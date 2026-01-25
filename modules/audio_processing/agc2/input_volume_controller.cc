@@ -18,6 +18,7 @@
 
 #include "api/audio/audio_processing.h"
 #include "api/field_trials_view.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/agc2/clipping_predictor.h"
 #include "modules/audio_processing/agc2/gain_map_internal.h"
 #include "modules/audio_processing/agc2/input_volume_stats_reporter.h"
@@ -84,7 +85,7 @@ int ComputeVolumeUpdate(int gain_error_db,
 
 // Returns the proportion of samples in the buffer which are at full-scale
 // (and presumably clipped).
-float ComputeClippedRatio(const float* const* audio,
+float ComputeClippedRatio(base::span<const float* const> audio,
                           size_t num_channels,
                           size_t samples_per_channel) {
   RTC_DCHECK_GT(samples_per_channel, 0);
@@ -434,9 +435,9 @@ void InputVolumeController::AnalyzeInputAudio(int applied_input_volume,
   SetAppliedInputVolume(applied_input_volume);
 
   RTC_DCHECK_EQ(audio_buffer.num_channels(), channel_controllers_.size());
-  const float* const* audio = audio_buffer.channels_const();
+  base::span<const float* const> audio = audio_buffer.channels_const();
   size_t samples_per_channel = audio_buffer.num_frames();
-  RTC_DCHECK(audio);
+  RTC_DCHECK(!audio.empty());
 
   AggregateChannelLevels();
   if (!capture_output_used_) {
@@ -444,8 +445,9 @@ void InputVolumeController::AnalyzeInputAudio(int applied_input_volume,
   }
 
   if (!!clipping_predictor_) {
-    AudioFrameView<const float> frame = AudioFrameView<const float>(
-        audio, num_capture_channels_, static_cast<int>(samples_per_channel));
+    AudioFrameView<const float> frame =
+        AudioFrameView<const float>(audio.data(), num_capture_channels_,
+                                    static_cast<int>(samples_per_channel));
     clipping_predictor_->Analyze(frame);
   }
 

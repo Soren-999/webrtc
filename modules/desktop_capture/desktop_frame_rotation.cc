@@ -112,9 +112,9 @@ void RotateDesktopFrame(const DesktopFrame& source,
   }
 
   int result = libyuv::ARGBRotate(
-      source.GetFrameDataAtPos(source_rect.top_left()), source.stride(),
-      target->GetFrameDataAtPos(target_rect.top_left()), target->stride(),
-      source_rect.width(), source_rect.height(),
+      source.GetFrameDataAtPos(source_rect.top_left()).data(), source.stride(),
+      target->GetFrameDataAtPos(target_rect.top_left()).data(),
+      target->stride(), source_rect.width(), source_rect.height(),
       ToLibyuvRotationMode(rotation));
   RTC_DCHECK_EQ(result, 0);
 }

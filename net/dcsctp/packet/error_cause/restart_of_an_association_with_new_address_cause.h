@@ -39,7 +39,8 @@ class RestartOfAnAssociationWithNewAddressesCause
 
   explicit RestartOfAnAssociationWithNewAddressesCause(
       webrtc::ArrayView<const uint8_t> new_address_tlvs)
-      : new_address_tlvs_(new_address_tlvs.begin(), new_address_tlvs.end()) {}
+      : new_address_tlvs_(new_address_tlvs.begin().data(),
+                          new_address_tlvs.end()) {}
 
   static std::optional<RestartOfAnAssociationWithNewAddressesCause> Parse(
       webrtc::ArrayView<const uint8_t> data);

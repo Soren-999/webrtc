@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
 #include "modules/audio_coding/neteq/time_stretch.h"
 
 namespace webrtc {
@@ -42,7 +43,7 @@ class Accelerate : public TimeStretch {
   // the outcome of the operation as an enumerator value. If `fast_accelerate`
   // is true, the algorithm will relax the requirements on finding strong
   // correlations, and may remove multiple pitch periods if possible.
-  ReturnCodes Process(const int16_t* input,
+  ReturnCodes Process(base::span<const int16_t> input,
                       size_t input_length,
                       bool fast_accelerate,
                       AudioMultiVector* output,
@@ -57,7 +58,7 @@ class Accelerate : public TimeStretch {
 
   // Checks the criteria for performing the time-stretching operation and,
   // if possible, performs the time-stretching.
-  ReturnCodes CheckCriteriaAndStretch(const int16_t* input,
+  ReturnCodes CheckCriteriaAndStretch(base::span<const int16_t> input,
                                       size_t input_length,
                                       size_t peak_index,
                                       int16_t best_correlation,

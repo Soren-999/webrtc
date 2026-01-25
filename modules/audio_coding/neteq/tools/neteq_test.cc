@@ -217,7 +217,7 @@ NetEqTest::SimulationStepResult NetEqTest::RunToNextGetAudio() {
 
       if (output_) {
         RTC_CHECK(output_->WriteArray(
-            out_frame.data(),
+            out_frame.data().data(),
             out_frame.samples_per_channel_ * out_frame.num_channels_));
       }
 

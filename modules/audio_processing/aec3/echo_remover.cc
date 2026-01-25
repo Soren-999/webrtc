@@ -23,6 +23,7 @@
 #include "api/audio/echo_control.h"
 #include "api/audio/neural_residual_echo_estimator.h"
 #include "api/environment/environment.h"
+#include "base/containers/span.h"
 #include "modules/audio_processing/aec3/aec3_common.h"
 #include "modules/audio_processing/aec3/aec3_fft.h"
 #include "modules/audio_processing/aec3/aec_state.h"
@@ -79,7 +80,7 @@ void SignalTransition(ArrayView<const float> from,
                       ArrayView<float> out) {
   if (from == to) {
     RTC_DCHECK_EQ(to.size(), out.size());
-    std::copy(to.begin(), to.end(), out.begin());
+    std::copy(to.begin().data(), to.end(), out.begin().data());
   } else {
     constexpr size_t kTransitionSize = 30;
     constexpr float kOneByTransitionSizePlusOne = 1.f / (kTransitionSize + 1);
@@ -93,8 +94,8 @@ void SignalTransition(ArrayView<const float> from,
       out[k] = a * to[k] + (1.f - a) * from[k];
     }
 
-    std::copy(to.begin() + kTransitionSize, to.end(),
-              out.begin() + kTransitionSize);
+    std::copy(to.begin().subspan(kTransitionSize).data(), to.end(),
+              out.begin().subspan(kTransitionSize).data());
   }
 }
 
@@ -105,7 +106,7 @@ void WindowedPaddedFft(const Aec3Fft& fft,
                        ArrayView<float> v_old,
                        FftData* V) {
   fft.PaddedFft(v, v_old, Aec3Fft::Window::kSqrtHanning, V);
-  std::copy(v.begin(), v.end(), v_old.begin());
+  std::copy(v.begin().data(), v.end(), v_old.begin().data());
 }
 
 // Class for removing the echo from the capture signal.

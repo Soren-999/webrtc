@@ -15,6 +15,7 @@
 
 #include "api/audio/audio_frame.h"
 #include "api/audio/audio_view.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "test/gtest.h"
 
@@ -68,8 +69,8 @@ void VerifyFramesAreEqual(const AudioFrame& frame1, const AudioFrame& frame2) {
   ASSERT_EQ(frame1.num_channels_, frame2.num_channels_);
   ASSERT_EQ(frame1.samples_per_channel_, frame2.samples_per_channel_);
   EXPECT_EQ(frame1.muted(), frame2.muted());
-  const int16_t* frame1_data = frame1.data();
-  const int16_t* frame2_data = frame2.data();
+  base::span<const int16_t> frame1_data = frame1.data();
+  base::span<const int16_t> frame2_data = frame2.data();
   // TODO(tommi): Use sample_count() or data_view().
   for (size_t i = 0; i < frame1.samples_per_channel_ * frame1.num_channels_;
        i++) {

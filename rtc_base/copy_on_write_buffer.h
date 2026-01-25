@@ -20,6 +20,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/ref_counted_object.h"
@@ -57,7 +58,7 @@ class RTC_EXPORT CopyOnWriteBuffer {
   CopyOnWriteBuffer(const T* data, size_t size, size_t capacity)
       : CopyOnWriteBuffer(size, capacity) {
     if (buffer_) {
-      std::memcpy(buffer_->data(), data, size);
+      std::memcpy(buffer_->data().data(), data, size);
       offset_ = 0;
       size_ = size;
     }
@@ -100,7 +101,7 @@ class RTC_EXPORT CopyOnWriteBuffer {
   template <typename T = uint8_t,
             typename std::enable_if<
                 internal::BufferCompat<uint8_t, T>::value>::type* = nullptr>
-  const T* data() const {
+  base::span<const T> data() const {
     return cdata<T>();
   }
 
@@ -109,10 +110,10 @@ class RTC_EXPORT CopyOnWriteBuffer {
   template <typename T = uint8_t,
             typename std::enable_if<
                 internal::BufferCompat<uint8_t, T>::value>::type* = nullptr>
-  T* MutableData() {
+  base::span<T> MutableData() {
     RTC_DCHECK(IsConsistent());
     if (!buffer_) {
-      return nullptr;
+      return {};
     }
     UnshareAndEnsureCapacity(capacity());
     return buffer_->data<T>() + offset_;
@@ -123,10 +124,10 @@ class RTC_EXPORT CopyOnWriteBuffer {
   template <typename T = uint8_t,
             typename std::enable_if<
                 internal::BufferCompat<uint8_t, T>::value>::type* = nullptr>
-  const T* cdata() const {
+  base::span<const T> cdata() const {
     RTC_DCHECK(IsConsistent());
     if (!buffer_) {
-      return nullptr;
+      return {};
     }
     return buffer_->data<T>() + offset_;
   }
@@ -143,8 +144,8 @@ class RTC_EXPORT CopyOnWriteBuffer {
     return buffer_ ? buffer_->capacity() - offset_ : 0;
   }
 
-  const uint8_t* begin() const { return data(); }
-  const uint8_t* end() const { return data() + size_; }
+  const uint8_t* begin() const { return data().data(); }
+  const uint8_t* end() const { return data().subspan(size_).data(); }
 
   CopyOnWriteBuffer& operator=(const CopyOnWriteBuffer& buf) {
     RTC_DCHECK(IsConsistent());

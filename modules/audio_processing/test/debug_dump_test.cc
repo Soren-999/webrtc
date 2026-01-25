@@ -24,6 +24,7 @@
 #include "api/audio/builtin_audio_processing_builder.h"
 #include "api/environment/environment_factory.h"
 #include "api/scoped_refptr.h"
+#include "base/containers/span.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
 #include "modules/audio_coding/neteq/tools/resample_input_audio_file.h"
@@ -96,7 +97,7 @@ class DebugDumpGenerator {
   static void ReadAndDeinterleave(ResampleInputAudioFile* audio,
                                   int channels,
                                   const StreamConfig& config,
-                                  float* const* buffer);
+                                  base::span<float* const> buffer);
 
   // APM input/output settings.
   StreamConfig input_config_;
@@ -240,7 +241,7 @@ void DebugDumpGenerator::StopRecording() {
 void DebugDumpGenerator::ReadAndDeinterleave(ResampleInputAudioFile* audio,
                                              int channels,
                                              const StreamConfig& config,
-                                             float* const* buffer) {
+                                             base::span<float* const> buffer) {
   const size_t num_frames = config.num_frames();
   const int out_channels = config.num_channels();
 

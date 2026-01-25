@@ -21,6 +21,7 @@
 #include "api/units/timestamp.h"
 #include "api/video/encoded_frame.h"
 #include "api/video/encoded_image.h"
+#include "base/containers/span.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -75,11 +76,11 @@ std::unique_ptr<EncodedFrame> CombineAndDeleteFrames(
   const EncodedFrame& last_frame = *frames.back();
   std::unique_ptr<EncodedFrame> first_frame = std::move(frames[0]);
   auto encoded_image_buffer = EncodedImageBuffer::Create(total_length);
-  uint8_t* buffer = encoded_image_buffer->data();
+  base::span<uint8_t> buffer = *encoded_image_buffer;
   first_frame->SetSpatialLayerFrameSize(first_frame->SpatialIndex().value_or(0),
                                         first_frame->size());
-  memcpy(buffer, first_frame->data(), first_frame->size());
-  buffer += first_frame->size();
+  memcpy(buffer.data(), first_frame->data().data(), first_frame->size());
+  buffer = buffer.subspan(first_frame->size());
 
   // Spatial index of combined frame is set equal to spatial index of its top
   // spatial layer.
@@ -105,8 +106,8 @@ std::unique_ptr<EncodedFrame> CombineAndDeleteFrames(
     std::unique_ptr<EncodedFrame> next_frame = std::move(frames[i]);
     first_frame->SetSpatialLayerFrameSize(
         next_frame->SpatialIndex().value_or(0), next_frame->size());
-    memcpy(buffer, next_frame->data(), next_frame->size());
-    buffer += next_frame->size();
+    memcpy(buffer.data(), next_frame->data().data(), next_frame->size());
+    buffer = buffer.subspan(next_frame->size());
   }
   first_frame->SetEncodedData(encoded_image_buffer);
   return first_frame;

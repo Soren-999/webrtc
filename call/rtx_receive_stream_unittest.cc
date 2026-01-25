@@ -10,6 +10,7 @@
 
 #include "call/rtx_receive_stream.h"
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -20,6 +21,8 @@
 #include "api/rtc_event_log/rtc_event.h"
 #include "api/units/timestamp.h"
 #include "api/video/video_rotation.h"
+#include "base/containers/span.h"
+#include "base/numerics/safe_conversions.h"
 #include "call/test/mock_rtp_packet_sink_interface.h"
 #include "logging/rtc_event_log/events/rtc_event_rtp_packet_incoming.h"
 #include "logging/rtc_event_log/mock/mock_rtc_event_log.h"
@@ -234,10 +237,13 @@ TEST(RtxReceiveStreamTest, SupportsLargePacket) {
   RtpPacketReceived rtx_packet;
   constexpr int kRtxPacketSize = 2000;
   constexpr int kRtxPayloadOffset = 14;
-  uint8_t large_rtx_packet[kRtxPacketSize];
-  memcpy(large_rtx_packet, kRtxPacket, sizeof(kRtxPacket));
-  ArrayView<uint8_t> payload(large_rtx_packet + kRtxPayloadOffset,
-                             kRtxPacketSize - kRtxPayloadOffset);
+  std::array<uint8_t, kRtxPacketSize> large_rtx_packet;
+  memcpy(large_rtx_packet.data(), kRtxPacket, sizeof(kRtxPacket));
+  ArrayView<uint8_t> payload(
+      base::span<uint8_t>(large_rtx_packet)
+          .subspan(base::checked_cast<size_t>(kRtxPayloadOffset))
+          .data(),
+      kRtxPacketSize - kRtxPayloadOffset);
 
   // Fill payload.
   for (size_t i = 0; i < payload.size(); i++) {
@@ -264,14 +270,19 @@ TEST(RtxReceiveStreamTest, SupportsLargePacketWithPadding) {
   constexpr int kRtxPacketSize = 2000;
   constexpr int kRtxPayloadOffset = 14;
   constexpr int kRtxPaddingSize = 50;
-  uint8_t large_rtx_packet[kRtxPacketSize];
-  memcpy(large_rtx_packet, kRtxPacketWithPadding,
+  std::array<uint8_t, kRtxPacketSize> large_rtx_packet;
+  memcpy(large_rtx_packet.data(), kRtxPacketWithPadding,
          sizeof(kRtxPacketWithPadding));
   ArrayView<uint8_t> payload(
-      large_rtx_packet + kRtxPayloadOffset,
+      base::span<uint8_t>(large_rtx_packet)
+          .subspan(base::checked_cast<size_t>(kRtxPayloadOffset))
+          .data(),
       kRtxPacketSize - kRtxPayloadOffset - kRtxPaddingSize);
   ArrayView<uint8_t> padding(
-      large_rtx_packet + kRtxPacketSize - kRtxPaddingSize, kRtxPaddingSize);
+      base::span<uint8_t>(large_rtx_packet)
+          .subspan(base::checked_cast<size_t>(kRtxPacketSize - kRtxPaddingSize))
+          .data(),
+      kRtxPaddingSize);
 
   // Fill payload.
   for (size_t i = 0; i < payload.size(); i++) {

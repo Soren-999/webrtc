@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 
 enum {
@@ -60,7 +62,9 @@ int WebRtcAgc_GetAddFarendError(void* state, size_t samples);
  *                          :  0 - Normal operation.
  *                          : -1 - Error
  */
-int WebRtcAgc_AddFarend(void* agcInst, const int16_t* inFar, size_t samples);
+int WebRtcAgc_AddFarend(void* agcInst,
+                        base::span<const int16_t> inFar,
+                        size_t samples);
 
 /*
  * This function processes a 10 ms frame of microphone speech to determine
@@ -83,7 +87,7 @@ int WebRtcAgc_AddFarend(void* agcInst, const int16_t* inFar, size_t samples);
  *                          : -1 - Error
  */
 int WebRtcAgc_AddMic(void* agcInst,
-                     int16_t* const* inMic,
+                     base::span<int16_t* const> inMic,
                      size_t num_bands,
                      size_t samples);
 
@@ -111,7 +115,7 @@ int WebRtcAgc_AddMic(void* agcInst,
  *                          : -1 - Error
  */
 int WebRtcAgc_VirtualMic(void* agcInst,
-                         int16_t* const* inMic,
+                         base::span<int16_t* const> inMic,
                          size_t num_bands,
                          size_t samples,
                          int32_t micLevelIn,
@@ -151,14 +155,14 @@ int WebRtcAgc_VirtualMic(void* agcInst,
  *                          : -1 - Error
  */
 int WebRtcAgc_Analyze(void* agcInst,
-                      const int16_t* const* inNear,
+                      base::span<const int16_t* const> inNear,
                       size_t num_bands,
                       size_t samples,
                       int32_t inMicLevel,
                       int32_t* outMicLevel,
                       int16_t echo,
                       uint8_t* saturationWarning,
-                      int32_t gains[11]);
+                      base::span<int32_t, 11> gains);
 
 /*
  * This function processes a 10 ms frame by applying precomputed digital gains.
@@ -178,10 +182,10 @@ int WebRtcAgc_Analyze(void* agcInst,
  *                          : -1 - Error
  */
 int WebRtcAgc_Process(const void* agcInst,
-                      const int32_t gains[11],
-                      const int16_t* const* in_near,
+                      base::span<const int32_t, 11> gains,
+                      base::span<const int16_t* const> in_near,
                       size_t num_bands,
-                      int16_t* const* out);
+                      base::span<int16_t* const> out);
 
 /*
  * This function sets the config parameters (targetLevelDbfs,

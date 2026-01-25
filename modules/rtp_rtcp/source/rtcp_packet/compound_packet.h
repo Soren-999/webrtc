@@ -17,6 +17,7 @@
 #include <memory>
 #include <vector>
 
+#include "base/containers/span.h"
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
 
 namespace webrtc {
@@ -35,7 +36,7 @@ class CompoundPacket : public RtcpPacket {
   // Size of this packet in bytes (i.e. total size of nested packets).
   size_t BlockLength() const override;
   // Returns true if all calls to Create succeeded.
-  bool Create(uint8_t* packet,
+  bool Create(base::span<uint8_t> packet,
               size_t* index,
               size_t max_length,
               PacketReadyCallback callback) const override;

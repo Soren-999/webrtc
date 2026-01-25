@@ -70,7 +70,8 @@ struct FftData {
         break;
 #endif
       default:
-        std::transform(re.begin(), re.end(), im.begin(), power_spectrum.begin(),
+        std::transform(re.begin(), re.end(), im.begin(),
+                       power_spectrum.begin().data(),
                        [](float a, float b) { return a * a + b * b; });
     }
   }

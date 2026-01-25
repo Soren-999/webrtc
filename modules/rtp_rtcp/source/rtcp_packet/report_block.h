@@ -15,6 +15,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "base/containers/span.h"
+
 namespace webrtc {
 namespace rtcp {
 
@@ -27,11 +29,11 @@ class ReportBlock {
   ReportBlock();
   ~ReportBlock() {}
 
-  bool Parse(const uint8_t* buffer, size_t length);
+  bool Parse(base::span<const uint8_t> buffer, size_t length);
 
   // Fills buffer with the ReportBlock.
   // Consumes ReportBlock::kLength bytes.
-  void Create(uint8_t* buffer) const;
+  void Create(base::span<uint8_t> buffer) const;
 
   void SetMediaSsrc(uint32_t ssrc) { source_ssrc_ = ssrc; }
   void SetFractionLost(uint8_t fraction_lost) {
