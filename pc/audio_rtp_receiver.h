@@ -109,6 +109,9 @@ class AudioRtpReceiver : public ObserverInterface,
   void SetupMediaChannel(uint32_t ssrc) override;
   void SetupUnsignaledMediaChannel() override;
   std::optional<uint32_t> ssrc() const override;
+  std::optional<uint32_t> ssrc_s() const override;
+  RtpParameters GetParametersInternal() const override;
+
   void NotifyFirstPacketReceived() override;
   void NotifyFirstPacketReceivedAfterReceptiveChange() override;
   void set_stream_ids(std::vector<std::string> stream_ids) override;
@@ -138,7 +141,7 @@ class AudioRtpReceiver : public ObserverInterface,
 
   void RestartMediaChannel(std::optional<uint32_t> ssrc)
       RTC_RUN_ON(&signaling_thread_checker_);
-  void RestartMediaChannel_w(std::optional<uint32_t> ssrc,
+  bool RestartMediaChannel_w(std::optional<uint32_t> ssrc,
                              bool track_enabled,
                              MediaSourceInterface::SourceState state)
       RTC_RUN_ON(worker_thread_);
@@ -147,12 +150,17 @@ class AudioRtpReceiver : public ObserverInterface,
 
   RTC_NO_UNIQUE_ADDRESS SequenceChecker signaling_thread_checker_;
   Thread* const worker_thread_;
+  Thread* const signaling_thread_;
   const std::string id_;
   const scoped_refptr<RemoteAudioSource> source_;
   const scoped_refptr<AudioTrackProxyWithInternal<AudioTrack>> track_;
   VoiceMediaReceiveChannelInterface* media_channel_
       RTC_GUARDED_BY(worker_thread_) = nullptr;
   std::optional<uint32_t> signaled_ssrc_ RTC_GUARDED_BY(worker_thread_);
+  mutable std::optional<uint32_t> cached_ssrc_
+      RTC_GUARDED_BY(&signaling_thread_checker_);
+  mutable std::optional<RtpParameters> cached_parameters_
+      RTC_GUARDED_BY(&signaling_thread_checker_);
   std::vector<scoped_refptr<MediaStreamInterface>> streams_
       RTC_GUARDED_BY(&signaling_thread_checker_);
   bool cached_track_enabled_ RTC_GUARDED_BY(&signaling_thread_checker_);
@@ -171,6 +179,7 @@ class AudioRtpReceiver : public ObserverInterface,
   JitterBufferDelay delay_ RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameTransformerInterface> frame_transformer_
       RTC_GUARDED_BY(worker_thread_);
+  ScopedTaskSafety signaling_thread_safety_;
   const scoped_refptr<PendingTaskSafetyFlag> worker_thread_safety_;
 };
 
