@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2615ae6a_a0d8d635",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-25T23:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "937cb2ca_55814bf3",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cf911e84_d0897951",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -167,6 +191,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dce26fa_5c551553",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-25T23:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cf6d46_4729674d",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 76
+      },
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bdda5ab_50148339",
@@ -190,6 +238,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3429a6_c567abf8",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-25T23:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bdda5ab_50148339",
+      "range": {
+        "startLine": 360,
+        "startChar": 50,
+        "endLine": 360,
+        "endChar": 63
+      },
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b5f336_0f01cac6",
@@ -203,6 +275,30 @@
       "writtenOn": "2026-01-23T08:27:59Z",
       "side": 1,
       "message": "I know I commented about adding RTC_GUARDED_BY in the previous patch set (and adding it is great!). But looking more closely, I am not sure about this part.\n\nThese methods are all signalling methods and I would expect them to run on the signaling thread (e.g. maybe with a sequence checker to ensure that: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/sequence_checker.h;l\u003d138-140;drc\u003dd4871e2ca1dc0650acbf9adcf50ec7000c6c462c).\n\nAdding a Mutex of course fixes the problem, but since you are here can you try to understand more about this and the threading expectations of this class?",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "cc166bb305bf736bf73faab2cd5e8c61c43a7198",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "051e324e_538e0fe3",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-25T23:36:02Z",
+      "side": 1,
+      "message": "I investigated the threading here. Since the callbacks come from the gRPC runtime (which uses a thread pool), SendIceCandidate and SendDescription are called concurrently from different threads. A SequenceChecker caused crashes in my testing, so the Mutex is required to prevent race conditions.",
+      "parentUuid": "43b5f336_0f01cac6",
       "range": {
         "startLine": 109,
         "startChar": 2,

@@ -126,6 +126,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b12103_55171514",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-25T23:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd61764c_15f476ba",
+      "revId": "134d73a2302c513e6c7e4bfd04c20efc1c321325",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d0dd2c_f4a9e7dc",
@@ -139,6 +157,24 @@
       "writtenOn": "2026-01-23T11:33:09Z",
       "side": 1,
       "message": "why is this lock needed?\n- somwewhat of a retorical question because part of introducing synchronization should include a rationale or some information about how things work.\n\nCan we instead have specific thread expectations for stream_ using a SequenceChecker? That could also serve as documentation for how things work.",
+      "revId": "134d73a2302c513e6c7e4bfd04c20efc1c321325",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a72f3d_884f3c2e",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-25T23:36:02Z",
+      "side": 1,
+      "message": "I added a comment in the code explaining the rationale.\n\nRegarding SequenceChecker: The gRPC callbacks (OnIceCandidate, OnAnswer) run on a thread pool and can happen concurrently with main thread operations. Since this is actual concurrency (not just running on the \u0027wrong\u0027 thread), we need a Mutex to synchronize access, rather than just a checker",
+      "parentUuid": "f7d0dd2c_f4a9e7dc",
       "revId": "134d73a2302c513e6c7e4bfd04c20efc1c321325",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
