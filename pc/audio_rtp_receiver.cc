@@ -81,6 +81,7 @@ AudioRtpReceiver::AudioRtpReceiver(
     VoiceMediaReceiveChannelInterface* voice_channel,
     RemoteAudioSource::OnAudioChannelGoneAction source_gone_action)
     : worker_thread_(worker_thread),
+      signaling_thread_(Thread::Current()),
       id_(receiver_id),
       source_(make_ref_counted<RemoteAudioSource>(worker_thread,
                                                   source_gone_action)),
@@ -204,20 +205,31 @@ void AudioRtpReceiver::RestartMediaChannel(std::optional<uint32_t> ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
   bool enabled = track_->internal()->enabled();
   MediaSourceInterface::SourceState state = source_->state();
-  worker_thread_->BlockingCall([&]() {
+  RtpParameters current_parameters;
+  bool restart_succeeded = worker_thread_->BlockingCall([&]() {
     RTC_DCHECK_RUN_ON(worker_thread_);
-    RestartMediaChannel_w(std::move(ssrc), enabled, state);
+    if (!RestartMediaChannel_w(ssrc, enabled, state)) {
+      return false;
+    }
+    current_parameters = GetParameters();
+    return true;
   });
+
+  if (restart_succeeded) {
+    cached_ssrc_ = ssrc;
+    cached_parameters_ = std::move(current_parameters);
+  }
+
   source_->SetState(MediaSourceInterface::kLive);
 }
 
-void AudioRtpReceiver::RestartMediaChannel_w(
+bool AudioRtpReceiver::RestartMediaChannel_w(
     std::optional<uint32_t> ssrc,
     bool track_enabled,
     MediaSourceInterface::SourceState state) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   if (!media_channel_)
-    return;  // Can't restart.
+    return false;  // Can't restart.
 
   // Make sure the safety flag is marked as `alive` for cases where the media
   // channel was provided via the ctor and not an explicit call to
@@ -226,7 +238,7 @@ void AudioRtpReceiver::RestartMediaChannel_w(
 
   if (state != MediaSourceInterface::kInitializing) {
     if (signaled_ssrc_ == ssrc)
-      return;
+      return true;
     source_->Stop(media_channel_, signaled_ssrc_);
   }
 
@@ -238,6 +250,7 @@ void AudioRtpReceiver::RestartMediaChannel_w(
   }
 
   Reconfigure(track_enabled);
+  return true;
 }
 
 void AudioRtpReceiver::SetupMediaChannel(uint32_t ssrc) {
@@ -256,6 +269,36 @@ std::optional<uint32_t> AudioRtpReceiver::ssrc() const {
     return media_channel_->GetUnsignaledSsrc();
   }
   return signaled_ssrc_;
+}
+
+std::optional<uint32_t> AudioRtpReceiver::ssrc_s() const {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  return cached_ssrc_;
+}
+
+RtpParameters AudioRtpReceiver::GetParametersInternal() const {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  if (cached_parameters_) {
+    return *cached_parameters_;
+  }
+  RtpParameters parameters;
+  std::optional<uint32_t> current_ssrc;
+  bool ret = worker_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    if (!media_channel_)
+      return false;
+    current_ssrc = ssrc();
+    parameters =
+        current_ssrc.has_value()
+            ? media_channel_->GetRtpReceiverParameters(current_ssrc.value())
+            : media_channel_->GetDefaultRtpReceiveParameters();
+    return true;
+  });
+  if (ret) {
+    cached_parameters_ = parameters;
+    cached_ssrc_ = current_ssrc;
+  }
+  return parameters;
 }
 
 void AudioRtpReceiver::set_stream_ids(std::vector<std::string> stream_ids) {
@@ -369,6 +412,21 @@ void AudioRtpReceiver::SetMediaChannel(
                 : worker_thread_safety_->SetNotAlive();
   media_channel_ =
       static_cast<VoiceMediaReceiveChannelInterface*>(media_channel);
+
+  // TODO(tommi): Remove this.
+  if (signaling_thread_) {
+    signaling_thread_->PostTask(
+        SafeTask(signaling_thread_safety_.flag(), [this] {
+          RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+          cached_parameters_ = std::nullopt;
+          if (worker_thread_) {
+            cached_ssrc_ = worker_thread_->BlockingCall([&] {
+              RTC_DCHECK_RUN_ON(worker_thread_);
+              return ssrc();
+            });
+          }
+        }));
+  }
 }
 
 void AudioRtpReceiver::NotifyFirstPacketReceived() {
