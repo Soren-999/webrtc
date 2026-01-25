@@ -27,6 +27,7 @@
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/rtp/rtp_source.h"
 #include "api/video/recordable_encoded_frame.h"
 #include "api/video/video_frame.h"
@@ -57,6 +58,7 @@ VideoRtpReceiver::VideoRtpReceiver(
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
     VideoMediaReceiveChannelInterface* media_channel)
     : worker_thread_(worker_thread),
+      signaling_thread_(Thread::Current()),
       id_(receiver_id),
       media_channel_(media_channel),
       source_(make_ref_counted<VideoRtpTrackSource>(&source_callback_)),
@@ -140,26 +142,32 @@ void VideoRtpReceiver::RestartMediaChannel(std::optional<uint32_t> ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
   MediaSourceInterface::SourceState state = source_->state();
   // TODO(tommi): Can we restart the media channel without blocking?
-  worker_thread_->BlockingCall([&] {
+  bool restart_succeeded = worker_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(worker_thread_);
-    RestartMediaChannel_w(std::move(ssrc), state);
+    return RestartMediaChannel_w(ssrc, state);
   });
+  if (restart_succeeded) {
+    cached_ssrc_ = ssrc;
+    // TODO(tommi): Should we fetch the parameters on the worker thread
+    // when restart was successful?
+    cached_parameters_ = std::nullopt;
+  }
   source_->SetState(MediaSourceInterface::kLive);
 }
 
-void VideoRtpReceiver::RestartMediaChannel_w(
+bool VideoRtpReceiver::RestartMediaChannel_w(
     std::optional<uint32_t> ssrc,
     MediaSourceInterface::SourceState state) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   if (!media_channel_) {
-    return;  // Can't restart.
+    return false;  // Can't restart.
   }
 
   const bool encoded_sink_enabled = saved_encoded_sink_enabled_;
 
   if (state != MediaSourceInterface::kInitializing) {
     if (ssrc == signaled_ssrc_)
-      return;
+      return true;
 
     // Disconnect from a previous ssrc.
     SetSink(nullptr);
@@ -188,6 +196,7 @@ void VideoRtpReceiver::RestartMediaChannel_w(
     media_channel_->SetBaseMinimumPlayoutDelayMs(*signaled_ssrc_,
                                                  delay_.GetMs());
   }
+  return true;
 }
 
 void VideoRtpReceiver::SetSink(VideoSinkInterface<VideoFrame>* sink) {
@@ -215,6 +224,28 @@ std::optional<uint32_t> VideoRtpReceiver::ssrc() const {
     return media_channel_->GetUnsignaledSsrc();
   }
   return signaled_ssrc_;
+}
+
+std::optional<uint32_t> VideoRtpReceiver::ssrc_s() const {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  return cached_ssrc_;
+}
+
+RtpParameters VideoRtpReceiver::GetParametersInternal() const {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  if (cached_parameters_) {
+    return *cached_parameters_;
+  }
+  cached_parameters_ = worker_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(worker_thread_);
+    if (!media_channel_)
+      return RtpParameters();
+    auto current_ssrc = ssrc();
+    return current_ssrc.has_value()
+               ? media_channel_->GetRtpReceiverParameters(current_ssrc.value())
+               : media_channel_->GetDefaultRtpReceiveParameters();
+  });
+  return *cached_parameters_;
 }
 
 void VideoRtpReceiver::set_stream_ids(std::vector<std::string> stream_ids) {
@@ -287,6 +318,20 @@ void VideoRtpReceiver::SetMediaChannel(
              media_channel->media_type() == media_type());
 
   SetMediaChannel_w(media_channel);
+
+  if (signaling_thread_) {
+    signaling_thread_->PostTask(
+        SafeTask(signaling_thread_safety_.flag(), [this] {
+          RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+          cached_parameters_ = std::nullopt;
+          if (worker_thread_) {
+            cached_ssrc_ = worker_thread_->BlockingCall([&] {
+              RTC_DCHECK_RUN_ON(worker_thread_);
+              return ssrc();
+            });
+          }
+        }));
+  }
 }
 
 void VideoRtpReceiver::SetMediaChannel_w(
