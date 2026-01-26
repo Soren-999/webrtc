@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "532b31ba_a5019914",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-26T16:02:32Z",
+      "side": 1,
+      "message": "Yes. That\u0027s as it was before actually but what has changed is that the work that is done on the worker thread is no longer done directly inside of `PrepareTransceiverStatsInfosAndCallStats_s_w` but PostTask:ed below instead and then this part is sequenced to run after that. So the ordering of events is still the same but the code reads differently.",
+      "parentUuid": "551447ad_943d085b",
+      "revId": "0f72ab80c5a4c7967a88137973b6b59eb82e9a27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6f164d_932ac348",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-01-26T14:01:17Z",
       "side": 1,
       "message": "I wonder if those flags really belong in the collection context. Flipping safety flags in an object that\u0027s not dying always seemed somewhat unnatural to me.\n(Could we then reduce the flag-stuff in the RTCStatsCollector to just \"delete collection_context_\"?)",
+      "revId": "0f72ab80c5a4c7967a88137973b6b59eb82e9a27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dd476f_04d37217",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-26T16:02:32Z",
+      "side": 1,
+      "message": "The CollectionContext will become less relevant in the next couple of CLs and necessarily so once most of the report population logic moves to the signaling thread.\n\nThis method is though about stopping operations in the collector just before it goes out of scope. So, in theory it could be moved to the destructor except for the need to be able to queue up the shutdown tasks (and batch them up with other cleanup tasks).",
+      "parentUuid": "7f6f164d_932ac348",
       "revId": "0f72ab80c5a4c7967a88137973b6b59eb82e9a27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
