@@ -98,7 +98,7 @@ class MediaCodecVideoDecoderFactory implements VideoDecoderFactory {
     return null; // No support for this type.
   }
 
-  // Returns true if the given MediaCodecInfo indicates a supported encoder for the given type.
+  // Returns true if the given MediaCodecInfo indicates a supported decoder for the given type.
   private boolean isSupportedCodec(MediaCodecInfo info, VideoCodecMimeType type) {
     if (!MediaCodecUtils.codecSupportsType(info, type)) {
       return false;
@@ -108,6 +108,12 @@ class MediaCodecVideoDecoderFactory implements VideoDecoderFactory {
             MediaCodecUtils.DECODER_COLOR_FORMATS, info.getCapabilitiesForType(type.mimeType()))
         == null) {
       return false;
+    }
+    // H265 requires Android Q+ where isHardwareAccelerated() is available.
+    if (type == VideoCodecMimeType.H265) {
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !info.isHardwareAccelerated()) {
+        return false;
+      }
     }
     return isCodecAllowed(info);
   }
