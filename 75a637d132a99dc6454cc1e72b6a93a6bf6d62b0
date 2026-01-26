@@ -34,6 +34,23 @@
       "parentUuid": "5343324d_5d9caa58",
       "revId": "75a637d132a99dc6454cc1e72b6a93a6bf6d62b0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e94f70_3039327f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T08:37:21Z",
+      "side": 1,
+      "message": "Where to go with ArrayView has been a source of much discussion. We eventually want to end up with std::span, but there are a few gotchas on the way.\n\nSee https://docs.google.com/document/d/1G58k81NXOUWSa9KgAjlVFClgFqMwOHdlqz6uQ3aek1U/r/0-YNp2v7ZRfgzsBhhhJy_jXA/edit?tab\u003dt.0#heading\u003dh.17wg41voij6q for a discussion (Google-internal only).\n\nI also have https://webrtc-review.googlesource.com/c/src/+/362960 lying around, which died for lack of priority, basically.",
+      "revId": "75a637d132a99dc6454cc1e72b6a93a6bf6d62b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
