@@ -63,6 +63,30 @@
       },
       "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfe68fa_48203801",
+        "filename": "sdk/android/src/java/org/webrtc/MediaCodecVideoDecoderFactory.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-26T14:24:45Z",
+      "side": 1,
+      "message": "This change disables H265 decoding on pre-Q. Is this an expected outcome? If yes, why do you think we should drop H265 support on pre-Q?",
+      "parentUuid": "adf9cf22_83d6030f",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
