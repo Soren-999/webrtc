@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f64240_b9c60103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T14:01:17Z",
+      "side": 1,
+      "message": "Seems good to me.",
+      "revId": "0f72ab80c5a4c7967a88137973b6b59eb82e9a27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551447ad_943d085b",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T14:01:17Z",
+      "side": 1,
+      "message": "So if I understand it correctly, the stuff on the signaling thread is now done after the worker thread has done the work it was supposed to do?",
+      "revId": "0f72ab80c5a4c7967a88137973b6b59eb82e9a27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6f164d_932ac348",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T14:01:17Z",
+      "side": 1,
+      "message": "I wonder if those flags really belong in the collection context. Flipping safety flags in an object that\u0027s not dying always seemed somewhat unnatural to me.\n(Could we then reduce the flag-stuff in the RTCStatsCollector to just \"delete collection_context_\"?)",
+      "revId": "0f72ab80c5a4c7967a88137973b6b59eb82e9a27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
