@@ -33,6 +33,24 @@
       "message": "Example error, https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/objc/components/audio/RTCAudioSession.h;l\u003d24;drc\u003d725f931f2fc2d4c4cf99e24cc567f45a0b5b4d84\n\nsdk/objc/components/audio/RTCAudioSession.h:24:8: error: expected \u0027;\u0027 after @class\n   24 | @class RTC_OBJC_TYPE(RTCAudioSession);\n      |        ^\nsdk/objc/base/RTCMacros.h:53:21: note: expanded from macro \u0027RTC_OBJC_TYPE\u0027\n   53 |   RTC_SYMBOL_CONCAT(RTC_OBJC_TYPE_PREFIX, type_name)\n      |                     ^\nsdk/objc/base/RTCMacros.h:55:41: note: expanded from macro \u0027RTC_OBJC_TYPE_PREFIX\u0027\n   55 | #define RTC_OBJC_TYPE_PREFIX GOOG_STRING(x) #x",
       "revId": "ab6e5c4be6630ebc36b07ece5fc473ab98e479b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26250fcc_58b38720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-26T15:48:04Z",
+      "side": 1,
+      "message": "oh so your RTC_OBJC_TYPE_PREFIX is a macro? Will try that, should require just another level of cpp indirection.",
+      "parentUuid": "f79fc94b_80e8f7e2",
+      "revId": "ab6e5c4be6630ebc36b07ece5fc473ab98e479b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
