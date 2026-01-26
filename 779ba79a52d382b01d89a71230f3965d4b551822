@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de4670f_5cd493a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T08:33:57Z",
+      "side": 1,
+      "message": "This should probably be split at least on top-level directory. I\u0027d recommend starting with \"rtc_base\", because that\u0027s utilities used by \"everyone\" else.\n\nWe don\u0027t want to use base::span at all, simply because this library is consumed by many consumers that don\u0027t want to depend on Chromium. Because of this, there are several utility functions that are copied from Chromium to here and modified to be Chromiuim\u0027s version when we import it - this may be confusing.",
+      "revId": "779ba79a52d382b01d89a71230f3965d4b551822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
