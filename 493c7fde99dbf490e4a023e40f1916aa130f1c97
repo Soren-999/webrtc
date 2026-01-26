@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be24cfc_5ea19548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-01-26T14:52:20Z",
+      "side": 1,
+      "message": "Can you show some examples which confirms the statement in the bug \"lamp to zero instead of asserting, consistent with the pattern used elsewhere.\"?\n\nIMHO, hitting a DCHECK is not exactly the same as a crash.",
+      "revId": "493c7fde99dbf490e4a023e40f1916aa130f1c97",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
