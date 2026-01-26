@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5343324d_5d9caa58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3525017
+      },
+      "writtenOn": "2026-01-26T04:22:42Z",
+      "side": 1,
+      "message": "Textual \"LGTM,\" as I don\u0027t have voting rights for Code-Review 😊",
+      "revId": "75a637d132a99dc6454cc1e72b6a93a6bf6d62b0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
