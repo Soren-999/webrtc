@@ -27,6 +27,7 @@ using ::testing::ElementsAre;
 using ::testing::Eq;
 using ::testing::Field;
 using ::testing::Matcher;
+using ::testing::Ne;
 using ::testing::SizeIs;
 
 using Frame = DecodabilitySimulator::Frame;
@@ -134,6 +135,39 @@ TEST(DecodabilitySimulatorTest, VideoRecvSequentialJoinVp8Vp9Av1) {
                                 Field(&Stream::frames, SizeIs(1157))),
                           AllOf(Field(&Stream::ssrc, Eq(1934275846)),
                                 Field(&Stream::frames, SizeIs(361)))));
+}
+
+// This log starts experiencing packet losses after half the duration.
+TEST(DecodabilitySimulatorTest, VideoRecvVp8Lossy) {
+  std::unique_ptr<ParsedRtcEventLog> parsed_log =
+      ParsedRtcEventLogFromResources("video_recv_vp8_pt96_lossy");
+
+  DecodabilitySimulator::Config config;
+  DecodabilitySimulator simulator(config);
+  DecodabilitySimulator::Results results = simulator.Simulate(*parsed_log);
+
+  ASSERT_THAT(results.streams, SizeIs(1));
+  const auto& stream = results.streams.front();
+  EXPECT_THAT(stream.creation_timestamp, Eq(Timestamp::Millis(821417933)));
+  EXPECT_THAT(stream.ssrc, Eq(4096673911));
+  EXPECT_THAT(stream.frames, SizeIs(1145));
+
+  // Find the last decodable frame.
+  EXPECT_TRUE(absl::c_is_sorted(stream.frames,
+                                ArrivalOrder<DecodabilitySimulator::Frame>));
+  auto it = stream.frames.rbegin();
+  while (it != stream.frames.rend() && !it->ArrivalTimestamp().IsFinite()) {
+    ++it;
+  }
+  ASSERT_THAT(it, Ne(stream.frames.rend()));
+
+  // Spot check the last decodable frame.
+  EXPECT_THAT(
+      *it, EqualsFrame({.num_packets = 4,
+                        .size = DataSize::Bytes(3902),
+                        .unwrapped_rtp_timestamp = 2607363343,
+                        .assembled_timestamp = Timestamp::Millis(821457158),
+                        .decodable_timestamp = Timestamp::Millis(821457158)}));
 }
 
 }  // namespace
