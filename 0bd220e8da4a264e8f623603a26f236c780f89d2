@@ -33,6 +33,24 @@
       "message": "clobber all the things!",
       "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25072f6_da01e943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-26T17:17:38Z",
+      "side": 1,
+      "message": "ios bots are green though, do you really need to clobber ?\n\ni\u0027m not super familiar with the clobber thing, thought the landmine diff had to be in the same commit",
+      "parentUuid": "6a09cfd6_5bd5f54d",
+      "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
