@@ -16,6 +16,23 @@
       "message": "Firefox issue: https://bugzilla.mozilla.org/show_bug.cgi?id\u003d2012006",
       "revId": "e4237f3cbfab9db2e8c32b314a78ddc07a9959a2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d876b3_b89c5154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-01-26T07:34:44Z",
+      "side": 1,
+      "message": "Btw. it fixes the crash in Firefox for me as well as for the reporter.",
+      "revId": "e4237f3cbfab9db2e8c32b314a78ddc07a9959a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
