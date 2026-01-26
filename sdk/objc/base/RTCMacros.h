@@ -52,6 +52,9 @@
 #define RTC_OBJC_TYPE(type_name) \
   RTC_SYMBOL_CONCAT(RTC_OBJC_TYPE_PREFIX, type_name)
 
+#define RTC_OBJC_TYPE_PREFIX_STRING_HELPER(x) #x
+#define RTC_OBJC_TYPE_PREFIX_STRING(x) RTC_OBJC_TYPE_PREFIX_STRING_HELPER(x)
+
 #if defined(__cplusplus)
 #define RTC_EXTERN extern "C" RTC_OBJC_EXPORT
 #else
