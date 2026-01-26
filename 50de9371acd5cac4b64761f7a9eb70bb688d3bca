@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa7d3c3_6215046c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T14:27:06Z",
+      "side": 1,
+      "message": "Now code and test looks reasonable. I\u0027ll give a second +1 once a real video expert has given the first +1.",
+      "revId": "50de9371acd5cac4b64761f7a9eb70bb688d3bca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f07cba_a826ebf0",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T14:27:06Z",
+      "side": 1,
+      "message": "```suggestion\n  // Counts the frames since last keyframe, in order to enforce the `key_frame_interval` constraint.\n```",
+      "revId": "50de9371acd5cac4b64761f7a9eb70bb688d3bca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
