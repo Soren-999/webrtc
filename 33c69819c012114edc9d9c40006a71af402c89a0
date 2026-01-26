@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018be418_26a0d937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-26T09:20:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this change is needed.",
+      "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6823b1_224ceae9",
+        "filename": "sdk/android/src/java/org/webrtc/MediaCodecVideoDecoderFactory.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-26T09:20:35Z",
+      "side": 1,
+      "message": "MediaCodecVideoDecoderFactory supports both SW and HW codecs. Consider using HardwareVideoDecoderFactory if you want HW-only.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
