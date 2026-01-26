@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1359bd6_7bb312c0",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-26T12:33:24Z",
+      "side": 1,
+      "message": "nit: this should be `else`",
+      "range": {
+        "startLine": 995,
+        "startChar": 8,
+        "endLine": 995,
+        "endChar": 57
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f0b78485_f65b5bd8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 995,
+                "startChar": 0,
+                "endLine": 1003,
+                "endChar": 0
+              },
+              "replacement": "        // Second encoding dropped frame, but not the first. This is\n        // unexpected. Use baseline encoding as main frame instead.\n        output \u003d *baseline_output;\n        baseline_output.reset();\n        RTC_LOG(LS_WARNING) \u003c\u003c \"AV1 Encoder unexpectecdly dropped frame on \"\n                            \u003c\u003c \"second encoding of PSNR probe.\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b778c54217998fbf3bf7fb1051388c867f88e7f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9c0ef3_3ad7af5e",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-26T12:33:24Z",
+      "side": 1,
+      "message": "I\u0027m concerned about the logic change here. Now speed controller can overrider the flags, i.e. flags tell to compute it, but the controller decided not to. Is it really what we want to do? In my understanding, the build flag should have precendence.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 0,
+        "endLine": 1029,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a7b18a6c_be14f7f2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+              "range": {
+                "startLine": 950,
+                "startChar": 0,
+                "endLine": 951,
+                "endChar": 0
+              },
+              "replacement": "      // Enable PSNR calculation if requested by the speed controller or if\n      // the PSNR experiment is active.\n      bool calculate_psnr \u003d settings.calculate_psnr;\n#if defined(WEBRTC_ENCODER_PSNR_STATS) \u0026\u0026 defined(AOM_EFLAG_CALCULATE_PSNR)\n      if (psnr_experiment_.IsEnabled() \u0026\u0026\n          psnr_frame_sampler_.ShouldBeSampled(frame)) {\n        calculate_psnr \u003d true;\n      }\n#endif\n      if (calculate_psnr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b778c54217998fbf3bf7fb1051388c867f88e7f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
