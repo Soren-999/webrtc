@@ -16,6 +16,24 @@
       "message": "This was added with https://webrtc-review.googlesource.com/c/src/+/313240, don\u0027t understand why it was added only on release and not sure if it should be spread",
       "revId": "17facb0780b1fc46de38a2136d96078c9efb7c9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1aa2535_90938637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-26T08:23:27Z",
+      "side": 1,
+      "message": "This trick was introduced years ago because Apple exposed WebRTC through WebCore.framework causing ODRs between the WebRTC compiled by apps and the one the linker was seeing from WebCore.\n\nThis CL LGTM since allows to spot inconsistencies in accessing symbols as early as possible.",
+      "parentUuid": "20441512_859f0819",
+      "revId": "17facb0780b1fc46de38a2136d96078c9efb7c9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
