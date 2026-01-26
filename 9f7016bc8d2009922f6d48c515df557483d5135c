@@ -16,6 +16,58 @@
       "message": "kdlee: Is this an example of the way you want to see this file evolve?\nThis would eventually turn into a burndown chart....",
       "revId": "9f7016bc8d2009922f6d48c515df557483d5135c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50156ff8_6d3b20e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3525017
+      },
+      "writtenOn": "2026-01-26T04:23:39Z",
+      "side": 1,
+      "message": "Textual \"LGTM\" as I don\u0027t have Code-Review voting rights in WebRTC 😊",
+      "revId": "9f7016bc8d2009922f6d48c515df557483d5135c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f7c3d1_0ad0bdf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3525017
+      },
+      "writtenOn": "2026-01-26T04:23:39Z",
+      "side": 1,
+      "message": "tl;dr looks good to me!\n\nFor completeness, I note that this differs from [the approach used by Chromium](https://source.chromium.org/chromium/chromium/src/+/main:docs/unsafe_buffers.md;l\u003d89;drc\u003db445e206af81bffdc43268b819c57354010e1d01). However, I count \u003c4000 `*.cc` and `*.mm` files in WebRTC (extremely fuzzy heuristic - I excluded `third_party/` and arbitrarily omitted header files from this count). This would be a ceiling for how many lines could go in this file, and I think that looks manageable. (Chromium\u0027s approach is nice, but is a touch more intrusive WRT the history of each file.)",
+      "parentUuid": "247f1b1c_f8b7116e",
+      "revId": "9f7016bc8d2009922f6d48c515df557483d5135c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4356d92f_55f7a337",
+        "filename": "unsafe_buffers_paths.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3525017
+      },
+      "writtenOn": "2026-01-26T04:23:39Z",
+      "side": 1,
+      "message": "I\u0027m guessing this is a leftover from your first go at touching this file --- if so, I would suggest removing it. As long as the file is kept sorted, hopefully line breaks would suffice to denote sections.",
+      "revId": "9f7016bc8d2009922f6d48c515df557483d5135c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
