@@ -39,6 +39,30 @@
       },
       "revId": "21b352460c40df9620dad74ef82286f57076bfde",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdefebb6_1fea310a",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-26T12:52:15Z",
+      "side": 1,
+      "message": "They are not exactly the same thing. `end_of_picture` is the last _encoded_ picture of a temporal unit, while the `end_of_temporal_unit` flag can be set on either an encoded image or be used in the OnFrameDropped callback. After that flag is set (exactly once per input frame), there is no more output for that temporal unit. In essence it tells you when the encoder is done with a particular input frame.",
+      "parentUuid": "4a71735c_66425187",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 75
+      },
+      "revId": "21b352460c40df9620dad74ef82286f57076bfde",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
