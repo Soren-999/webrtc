@@ -34,6 +34,24 @@
       "parentUuid": "20441512_859f0819",
       "revId": "17facb0780b1fc46de38a2136d96078c9efb7c9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90630729_d8ebf144",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-26T08:30:05Z",
+      "side": 1,
+      "message": "oh it has also been used by SDK vendors because some apps use more than one webrtc vendor (binary size? Pah!)",
+      "parentUuid": "b1aa2535_90938637",
+      "revId": "17facb0780b1fc46de38a2136d96078c9efb7c9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
