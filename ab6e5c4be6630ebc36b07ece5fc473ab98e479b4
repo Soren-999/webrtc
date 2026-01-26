@@ -51,6 +51,24 @@
       "parentUuid": "f79fc94b_80e8f7e2",
       "revId": "ab6e5c4be6630ebc36b07ece5fc473ab98e479b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e7dce3_72bb7ee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-26T16:12:59Z",
+      "side": 1,
+      "message": "Gemini explained it nicely:\n  This is a standard preprocessor technique to correctly stringify a macro argument that is itself a macro.                                                                                                                          1. If you call RTC_OBJC_TYPE_PREFIX_STRING(x) where x is a macro (e.g., SOME_MACRO), the preprocessor first evaluates the arguments.                                                                                              2. The call becomes RTC_OBJC_TYPE_PREFIX_STRING_HELPER(expanded_value_of_x). The key is that x is expanded before the helper macro is called.                                                                                     3. The helper macro then takes the expanded value and turns it into a string literal with the # operator.                                                                                                                        \n  Without this indirection, the preprocessor would not expand x first and would incorrectly stringify it to \"x\" instead of the string representation of what x expands to.\n  \nSo this is safer but actually I just had a nasty bug missing the _PREFIX... new way should still be safer ;-)",
+      "parentUuid": "26250fcc_58b38720",
+      "revId": "ab6e5c4be6630ebc36b07ece5fc473ab98e479b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
