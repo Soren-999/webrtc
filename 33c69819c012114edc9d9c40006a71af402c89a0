@@ -39,6 +39,30 @@
       },
       "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf9cf22_83d6030f",
+        "filename": "sdk/android/src/java/org/webrtc/MediaCodecVideoDecoderFactory.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-26T12:58:03Z",
+      "side": 1,
+      "message": "The issue with HardwareVideoDecoderFactory is that for pre-Q it might use H265 even though it does not have hw support (because pre-Q we guess on vendor string).",
+      "parentUuid": "dd6823b1_224ceae9",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
