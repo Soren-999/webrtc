@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "324ef026_77582e18",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-26T14:49:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e1359bd6_7bb312c0",
+      "range": {
+        "startLine": 995,
+        "startChar": 8,
+        "endLine": 995,
+        "endChar": 57
+      },
+      "revId": "b778c54217998fbf3bf7fb1051388c867f88e7f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d9c0ef3_3ad7af5e",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "b778c54217998fbf3bf7fb1051388c867f88e7f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0ec40c_a0739edd",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-26T14:49:27Z",
+      "side": 1,
+      "message": "I\u0027ve refactored it a bit so we now respect `WEBRTC_ENCODER_PSNR_STATS` even with the new code path - though I moved the #define block. Not that this is a pure kill-switch. Even with it on you\u0027re not guaranteed PSNR stats.\n\nAs for `AOM_EFLAG_CALCULATE_PSNR`, I think that guards isn\u0027t really needed. If that isn\u0027t defined it means that someone is building a new version of webrtc together with an old version of libaom. I don\u0027t think that\u0027s a case we should be supporting. If you want your own encoder dependency, make a forked webrtc::VideoEncoder implementation too. Just to be safe, I now just define the flag for old versions too. libaom doesn\u0027t complain if you pass it an unknown flag.",
+      "parentUuid": "6d9c0ef3_3ad7af5e",
+      "range": {
+        "startLine": 1029,
+        "startChar": 0,
+        "endLine": 1029,
+        "endChar": 75
+      },
       "revId": "b778c54217998fbf3bf7fb1051388c867f88e7f6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
