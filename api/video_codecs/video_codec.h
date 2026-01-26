@@ -99,12 +99,14 @@ struct VideoCodecH264 {
 
 struct VideoCodecAV1 {
   bool operator==(const VideoCodecAV1& other) const {
-    return automatic_resize_on == other.automatic_resize_on;
+    return automatic_resize_on == other.automatic_resize_on &&
+           key_frame_interval == other.key_frame_interval;
   }
   bool operator!=(const VideoCodecAV1& other) const {
     return !(*this == other);
   }
   bool automatic_resize_on;
+  int key_frame_interval;
 };
 
 // Translates from name of codec to codec type and vice versa.
