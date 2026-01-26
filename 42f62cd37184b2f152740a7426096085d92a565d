@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ff3213_db61bf43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-26T09:14:33Z",
+      "side": 1,
+      "message": "Why do we need a manual roll? Is this to unblock the automatic roll?",
+      "revId": "42f62cd37184b2f152740a7426096085d92a565d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
