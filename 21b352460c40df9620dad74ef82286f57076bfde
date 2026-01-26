@@ -16,6 +16,29 @@
       "message": "Made some further refactoring. Ptal\n\nNote that this CL makes a minor change to how `CodecSpecificInfo.end_of_picture` is assigned. Previously there were edge cases where it would not be set if the top layer dropped a frame, not it is always set on the last encoded frame of the temporal unit.\n+danilchap@ fyi",
       "revId": "21b352460c40df9620dad74ef82286f57076bfde",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a71735c_66425187",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-26T12:44:04Z",
+      "side": 1,
+      "message": "end_of_picture and end_of_temporal_unit suppose to be the same two names for the same thing.\nWhy they are set differently?",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 75
+      },
+      "revId": "21b352460c40df9620dad74ef82286f57076bfde",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
