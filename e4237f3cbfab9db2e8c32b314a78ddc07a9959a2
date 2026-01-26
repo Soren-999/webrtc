@@ -33,6 +33,23 @@
       "message": "Btw. it fixes the crash in Firefox for me as well as for the reporter.",
       "revId": "e4237f3cbfab9db2e8c32b314a78ddc07a9959a2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b0efa8_be1c0b85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-01-26T07:38:01Z",
+      "side": 1,
+      "message": "SGTM",
+      "revId": "e4237f3cbfab9db2e8c32b314a78ddc07a9959a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
