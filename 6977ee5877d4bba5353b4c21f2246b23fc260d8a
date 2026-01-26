@@ -16,6 +16,41 @@
       "message": "Please",
       "revId": "6977ee5877d4bba5353b4c21f2246b23fc260d8a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658c14af_6528e772",
+        "filename": "pc/session_description.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T15:37:23Z",
+      "side": 1,
+      "message": "For completeness, maybe mention that in answers, this is incompatible with rtcp_fb_ack_ccfb() (only one of them can be true)?",
+      "fixSuggestions": [
+        {
+          "fixId": "a741d163_75fe371a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/session_description.h",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "  // In answers, this is incompatible with rtcp_fb_ack_ccfb() (only one of them\n  // can be true).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6977ee5877d4bba5353b4c21f2246b23fc260d8a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
