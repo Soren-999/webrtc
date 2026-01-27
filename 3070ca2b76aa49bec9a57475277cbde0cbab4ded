@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0d08c58_ffab9137",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-27T10:38:32Z",
+      "side": 1,
+      "message": "Thanks for calling that out. I tried implementing a consumer to address your concern and wanted to get your take before uploading: SEA still aggregates `enable_cpu_overuse_detection`, and `VideoStreamEncoderResourceManager::ConfigureEncodeUsageResource()` would now gate CPU overuse detection on the aggregated value. Default remains true, so behavior is unchanged unless an encoder opts out. Does this approach look reasonable to you?",
+      "parentUuid": "f60c71f7_7d468da8",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 37
+      },
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "811c3888_a7bb092a",
         "filename": "media/engine/simulcast_encoder_adapter.cc",
         "patchSetId": 1
