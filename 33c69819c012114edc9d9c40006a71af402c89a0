@@ -87,6 +87,30 @@
       },
       "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974fbf94_10658576",
+        "filename": "sdk/android/src/java/org/webrtc/MediaCodecVideoDecoderFactory.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-27T08:25:56Z",
+      "side": 1,
+      "message": "Sorry for being unclear. Yes, the issue we are having is that the pre-Q hw support check is not reliable, so we would like to drop H265 for all pre-Q to avoid selecting H265 when only sw is available. I understand we don\u0027t want to drop support pre-Q for all webRTC. Are there any apis available to enforce this stricter codec selection, without changing webrtc src?",
+      "parentUuid": "3cfe68fa_48203801",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
