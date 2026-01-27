@@ -22,6 +22,30 @@
       },
       "revId": "4d7febbc1ff2dd1cf3a555a5deefea9be4acf679",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3609f1f3_cc9b09e5",
+        "filename": "video/timing/simulator/receiver.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-01-27T15:12:38Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "76a3b3fb_8095e3ae",
+      "range": {
+        "startLine": 70,
+        "startChar": 28,
+        "endLine": 70,
+        "endChar": 29
+      },
+      "revId": "4d7febbc1ff2dd1cf3a555a5deefea9be4acf679",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
