@@ -16,6 +16,57 @@
       "message": "This seems to be passing more bots than ever before.",
       "revId": "42f621cb20f56495ef17162576d644f276352181",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba34a33_0dea4247",
+        "filename": "unsafe_buffers_paths.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-27T14:47:28Z",
+      "side": 1,
+      "message": "similar to directory-level, do you want to have section for permanent file-level exceptions?\n\nFor example, I suspect array_view exception would permanent [while it exists].\n\nAnd those file that would need work would either be cleaned [most of them], or moved to permanent section.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ec0e8d08_29511c63",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "unsafe_buffers_paths.txt",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "# File-level exceptions, permanent\n"
+            },
+            {
+              "path": "unsafe_buffers_paths.txt",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\n# File-level exceptions, to be worked on\n"
+            }
+          ]
+        }
+      ],
+      "revId": "42f621cb20f56495ef17162576d644f276352181",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
