@@ -3191,7 +3191,7 @@ PeerConnection::InitializeUnDemuxablePacketHandler() {
   };
 }
 
-bool PeerConnection::CanAttemptDtlsStunPiggybacking() {
+bool PeerConnection::CanAttemptDtlsStunPiggybacking() const {
   return dtls_enabled_ &&
          env_.field_trials().IsEnabled("WebRTC-IceHandshakeDtls");
 }
