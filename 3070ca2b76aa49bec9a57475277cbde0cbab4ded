@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b11e6b5f_75b30c89",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-27T12:06:21Z",
+      "side": 1,
+      "message": "\u003e VideoStreamEncoderResourceManager::ConfigureEncodeUsageResource() would now gate CPU overuse detection on the aggregated value.\n\nAny reason this logic is not a part of this CL?\n\nDid you consider using https://w3c.github.io/mst-content-hint/#dom-rtcdegradationpreference-maintain-framerate-and-resolution ? It disables both CPU and quality adaptation.",
+      "parentUuid": "f0d08c58_ffab9137",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 37
+      },
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "811c3888_a7bb092a",
         "filename": "media/engine/simulcast_encoder_adapter.cc",
         "patchSetId": 1
