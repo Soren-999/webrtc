@@ -89,6 +89,9 @@ void PacketStash::Prune(const absl::flat_hash_set<uint32_t>& hashes) {
   if (pos_ >= removed) {
     pos_ -= removed;
   }
+  if (pos_ >= packets_.size() && !packets_.empty()) {
+    pos_ = packets_.size() - 1;
+  }
 }
 
 void PacketStash::Prune(uint32_t max_size) {
