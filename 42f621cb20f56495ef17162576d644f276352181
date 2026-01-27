@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "967fde97_bbb918ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-27T14:52:23Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "42f621cb20f56495ef17162576d644f276352181",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bba34a33_0dea4247",
         "filename": "unsafe_buffers_paths.txt",
         "patchSetId": 14
@@ -65,6 +82,30 @@
           ]
         }
       ],
+      "revId": "42f621cb20f56495ef17162576d644f276352181",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5123db1_1b48a54d",
+        "filename": "unsafe_buffers_paths.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-27T14:52:23Z",
+      "side": 1,
+      "message": "There\u0027s markup you can put within the file to cause clang not to object; I think that in the end, we want to have such markup in the few files that really need them, and that this list should be empty.\n(Haven\u0027t checked out what the markup looks like yet)",
+      "parentUuid": "bba34a33_0dea4247",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
       "revId": "42f621cb20f56495ef17162576d644f276352181",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
