@@ -111,6 +111,30 @@
       },
       "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8353f6ba_bbec65e1",
+        "filename": "sdk/android/src/java/org/webrtc/MediaCodecVideoDecoderFactory.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-27T09:03:50Z",
+      "side": 1,
+      "message": "Implement a custom decoder factory with your required logic and inject it into the WebRTC within your app. https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/api/org/webrtc/PeerConnectionFactory.java;l\u003d176",
+      "parentUuid": "974fbf94_10658576",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "33c69819c012114edc9d9c40006a71af402c89a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
