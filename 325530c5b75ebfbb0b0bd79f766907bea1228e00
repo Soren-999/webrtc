@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af36c28_0486e751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-01-27T08:20:36Z",
+      "side": 1,
+      "message": "New error\n\nIn file included from sdk/objc/base/RTCVideoDecoder.h:\nsdk/objc/base/RTCCodecSpecificInfo.h: error: method type specifier must start with \u0027-\u0027 or \u0027+\u0027\n   21 | @protocol RTC_OBJC_TYPE",
+      "revId": "325530c5b75ebfbb0b0bd79f766907bea1228e00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
