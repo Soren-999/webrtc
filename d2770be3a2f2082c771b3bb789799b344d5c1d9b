@@ -16,6 +16,24 @@
       "message": "I guess there is still some work to be done wrt tests here; the patch appears to have unintended side effects.",
       "revId": "d2770be3a2f2082c771b3bb789799b344d5c1d9b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03e36e7_6e2a0d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-27T08:18:51Z",
+      "side": 1,
+      "message": "Im having trouble reproducing the failing tests locally. Could you re-run the CI?",
+      "parentUuid": "578c0cea_a703f300",
+      "revId": "d2770be3a2f2082c771b3bb789799b344d5c1d9b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
