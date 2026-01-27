@@ -254,7 +254,7 @@ void VideoStreamBufferController::OnFrameReady(
     }
 
     static constexpr float kRttMult = 0.9f;
-    static constexpr TimeDelta kRttMultAddCap = TimeDelta::Millis(200);
+    static constexpr TimeDelta kRttMultAddCap = TimeDelta::Millis(500);
     timing_->SetJitterDelay(
         jitter_estimator_.GetJitterEstimate(kRttMult, kRttMultAddCap));
     timing_->UpdateCurrentDelay(render_time, now);

@@ -86,6 +86,8 @@ RenderingTracker::RenderingTracker(const Environment& env,
   // Setup.
   ResetVideoStreamBufferControllerObserverStats();
   video_timing_->set_render_delay(config_.render_delay);
+  // TODO(brandtr): Fix this for real!
+  // video_stream_buffer_controller_.UpdateRtt(400);
   video_stream_buffer_controller_.StartNextDecode(/*keyframe_required=*/true);
 }
 
