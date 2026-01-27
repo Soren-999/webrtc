@@ -731,6 +731,7 @@
 -video/rtp_video_stream_receiver2_unittest.cc
 -video/send_statistics_proxy.cc
 -video/sv_loopback.cc
+-video/timing/simulator/receiver_unittest.cc
 -video/video_analyzer.cc
 -video/video_quality_test.cc
 -video/video_send_stream_tests.cc
