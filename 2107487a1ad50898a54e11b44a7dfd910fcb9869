@@ -16,6 +16,291 @@
       "message": "I won\u0027t try to prettify the API of libsrtp. And this is basically a layer papering over that interface.\nDoing this just to get some feel for what will pass as \"safe stuff\".",
       "revId": "2107487a1ad50898a54e11b44a7dfd910fcb9869",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34aaffd_7437de6f",
+        "filename": "pc/external_hmac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T10:19:45Z",
+      "side": 1,
+      "message": "while removing \u0027static\u0027 may be also migrate from const to constexpr",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "681d3e3e_328afe8e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "constexpr uint8_t kExternalHmacTestCase0Key[20] \u003d {\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "constexpr uint8_t kExternalHmacTestCase0Data[8] \u003d {\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "constexpr uint8_t kExternalHmacFakeTag[10] \u003d {0xba, 0xdd, 0xba, 0xdd, 0xba,\n                                             0xdd, 0xba, 0xdd, 0xba, 0xdd};\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "constexpr srtp_auth_test_case_t kExternalHmacTestCase0 \u003d {\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "constexpr char kExternalHmacDescription[] \u003d \"external hmac sha-1 authentication\";\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "constexpr srtp_auth_type_t external_hmac \u003d {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2107487a1ad50898a54e11b44a7dfd910fcb9869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2155b6_7709e86d",
+        "filename": "pc/external_hmac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T10:19:45Z",
+      "side": 1,
+      "message": "may be keep \u0027pointer\u0027 name for the variable that is just the pointer (raw_pointer),\nand rename this one to \u0027buffer\u0027",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8b31195_fce38f1a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "  uint8_t* pointer \u003d new uint8_t[needed_size];\n  if (pointer \u003d\u003d nullptr)\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "  ArrayView\u003cuint8_t\u003e buffer(pointer, needed_size);\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "  *a \u003d reinterpret_cast\u003csrtp_auth_t*\u003e(buffer.data());\n"
+            },
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  (*a)-\u003estate \u003d \u0026buffer[sizeof(srtp_auth_t)];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2107487a1ad50898a54e11b44a7dfd910fcb9869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43bad8f_44d108c5",
+        "filename": "pc/external_hmac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T10:19:45Z",
+      "side": 1,
+      "message": "may be rewrite this line to be explicit about \u0027state\u0027 size:\n\n`pointer.subview(sizeof(srtp_auth_t), sizeof(ExternalHmacContext)).data();`",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c908b30_c841a217",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  (*a)-\u003estate \u003d\n      pointer.subview(sizeof(srtp_auth_t), sizeof(ExternalHmacContext)).data();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2107487a1ad50898a54e11b44a7dfd910fcb9869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56279771_a5d32397",
+        "filename": "pc/external_hmac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T10:19:45Z",
+      "side": 1,
+      "message": "you can remove \u0027webrtc::\u0027 here now",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b013f636_07616351",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "  ExplicitZeroMemory(a, sizeof(ExternalHmacContext) + sizeof(srtp_auth_t));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2107487a1ad50898a54e11b44a7dfd910fcb9869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51afc164_8fd6bc72",
+        "filename": "pc/external_hmac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T10:19:45Z",
+      "side": 1,
+      "message": "I suspect this should be \ndelete[] reinterpret_cast\u003cuint8_t*\u003e(a);\n\nto match \u0027new\u0027 above\u0027",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "85d4448d_b53159a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/external_hmac.cc",
+              "range": {
+                "startLine": 104,
+                "startChar": 0,
+                "endLine": 105,
+                "endChar": 0
+              },
+              "replacement": "  delete[] reinterpret_cast\u003cuint8_t*\u003e(a);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2107487a1ad50898a54e11b44a7dfd910fcb9869",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
