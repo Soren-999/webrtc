@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466fe4a5_3c4a8b4e",
+        "filename": "video/timing/simulator/test/test_resources_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5492
+      },
+      "writtenOn": "2026-01-28T10:13:53Z",
+      "side": 1,
+      "message": "Unset",
+      "range": {
+        "startLine": 69,
+        "startChar": 58,
+        "endLine": 69,
+        "endChar": 73
+      },
+      "revId": "ca861f09cce9f6717ea49a41b58edc7c826aca1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
