@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42b8125_656254b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-28T07:53:41Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "6c1ab301bd5d41e6e3d5e4aa8344f775a06c18ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c4c1a74_171462ef",
@@ -55,6 +72,30 @@
           ]
         }
       ],
+      "revId": "6c1ab301bd5d41e6e3d5e4aa8344f775a06c18ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d8a2fc_71fcacc6",
+        "filename": "unsafe_buffers_paths.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-28T07:53:41Z",
+      "side": 1,
+      "message": "Try deleting the line from the exclusion file and compiling - the error message will show exactly what it dislikes.\n\nIn general, it dislikes indexing into C-style arrays, because C-style arrays don\u0027t have any bounds checking.",
+      "parentUuid": "5c4c1a74_171462ef",
+      "range": {
+        "startLine": 734,
+        "startChar": 24,
+        "endLine": 734,
+        "endChar": 44
+      },
       "revId": "6c1ab301bd5d41e6e3d5e4aa8344f775a06c18ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
