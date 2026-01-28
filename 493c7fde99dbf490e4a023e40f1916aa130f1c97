@@ -16,6 +16,24 @@
       "message": "Can you show some examples which confirms the statement in the bug \"lamp to zero instead of asserting, consistent with the pattern used elsewhere.\"?\n\nIMHO, hitting a DCHECK is not exactly the same as a crash.",
       "revId": "493c7fde99dbf490e4a023e40f1916aa130f1c97",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9501ead_929f0280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-28T10:30:11Z",
+      "side": 1,
+      "message": "I should have phrased it differently. Clamping to zero is consistent with code elsewhere, like eg repeating_task.cc:89. The reason to remove DCHECK was it triggered frequently when pausing the process under a debugger.",
+      "parentUuid": "6be24cfc_5ea19548",
+      "revId": "493c7fde99dbf490e4a023e40f1916aa130f1c97",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
