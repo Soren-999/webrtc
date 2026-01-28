@@ -340,6 +340,12 @@ OpenSSLStreamAdapter::OpenSSLStreamAdapter(
                                                  "WebRTC-DisableSslGroupIds")) {
   stream_->SetEventCallback(
       [this](int events, int err) { OnEvent(events, err); });
+  if (field_trials && !field_trials->Lookup("WebRTC-MTU").empty()) {
+    auto res = StringToNumber<int>(field_trials->Lookup("WebRTC-MTU"));
+    if (res) {
+      dtls_mtu_ = *res;
+    }
+  }
 }
 
 OpenSSLStreamAdapter::~OpenSSLStreamAdapter() {
@@ -659,10 +665,12 @@ void OpenSSLStreamAdapter::UpdateRetransmissionTimeout(int timeout_ms) {
 }
 
 void OpenSSLStreamAdapter::SetMTU(int mtu) {
+  /*
   dtls_mtu_ = mtu;
   if (ssl_) {
     RTC_CHECK(SSL_set_mtu(ssl_, dtls_mtu_)) << "Call to SSL_set_mtu failed.";
   }
+  */
 }
 
 //
