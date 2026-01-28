@@ -1340,25 +1340,26 @@ int AudioProcessingImpl::ProcessCaptureStreamLocked() {
     submodules_.noise_suppressor->Analyze(*capture_buffer);
   }
 
-    if (submodules_.echo_controller) {
-      data_dumper_->DumpRaw("stream_delay", stream_delay_ms());
+  if (submodules_.echo_controller) {
+    data_dumper_->DumpRaw("stream_delay", stream_delay_ms());
 
-      if (capture_.was_stream_delay_set) {
-        submodules_.echo_controller->SetAudioBufferDelay(stream_delay_ms());
-      }
-
-      submodules_.echo_controller->ProcessCapture(
-          capture_buffer, linear_aec_buffer, capture_.echo_path_gain_change);
+    if (capture_.was_stream_delay_set) {
+      submodules_.echo_controller->SetAudioBufferDelay(
+          TimeDelta::Millis(stream_delay_ms()));
     }
 
-    if (config_.noise_suppression.analyze_linear_aec_output_when_available &&
-        linear_aec_buffer && submodules_.noise_suppressor) {
-      submodules_.noise_suppressor->Analyze(*linear_aec_buffer);
-    }
+    submodules_.echo_controller->ProcessCapture(
+        capture_buffer, linear_aec_buffer, capture_.echo_path_gain_change);
+  }
 
-    if (submodules_.noise_suppressor) {
-      submodules_.noise_suppressor->Process(capture_buffer);
-    }
+  if (config_.noise_suppression.analyze_linear_aec_output_when_available &&
+      linear_aec_buffer && submodules_.noise_suppressor) {
+    submodules_.noise_suppressor->Analyze(*linear_aec_buffer);
+  }
+
+  if (submodules_.noise_suppressor) {
+    submodules_.noise_suppressor->Process(capture_buffer);
+  }
 
   if (submodules_.agc_manager) {
     submodules_.agc_manager->Process(*capture_buffer);
@@ -1446,7 +1447,7 @@ int AudioProcessingImpl::ProcessCaptureStreamLocked() {
     capture_.stats.echo_return_loss = ec_metrics.echo_return_loss;
     capture_.stats.echo_return_loss_enhancement =
         ec_metrics.echo_return_loss_enhancement;
-    capture_.stats.delay_ms = ec_metrics.delay_ms;
+    capture_.stats.delay_ms = ec_metrics.delay.ms<int>();
   }
 
   // Pass stats for reporting.

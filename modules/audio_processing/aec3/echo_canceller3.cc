@@ -945,9 +945,9 @@ EchoControl::Metrics EchoCanceller3::GetMetrics() const {
   return metrics;
 }
 
-void EchoCanceller3::SetAudioBufferDelay(int delay_ms) {
+void EchoCanceller3::SetAudioBufferDelay(TimeDelta delay) {
   RTC_DCHECK_RUNS_SERIALIZED(&capture_race_checker_);
-  block_processor_->SetAudioBufferDelay(delay_ms);
+  block_processor_->SetAudioBufferDelay(delay.ms<int>());
 }
 
 void EchoCanceller3::SetCaptureOutputUsage(bool capture_output_used) {
