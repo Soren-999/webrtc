@@ -223,6 +223,9 @@ class LibaomAv1Encoder final : public VideoEncoder {
       speed_controllers_;
   // Don't use when setting input frame timestamps!
   Clock* const realtime_clock_;
+  // Counts the frames since last keyframe, in order to enforce the
+  // `key_frame_interval` constraint.
+  size_t pics_since_key_;
 };
 
 int32_t VerifyCodecSettings(const VideoCodec& codec_settings) {
@@ -270,7 +273,8 @@ LibaomAv1Encoder::LibaomAv1Encoder(const Environment& env,
       drop_repeat_frames_on_enhancement_layers_(env.field_trials().IsEnabled(
           "WebRTC-LibaomAv1Encoder-DropRepeatFramesOnEnhancementLayers")),
       encoder_speed_experiment_(env.field_trials()),
-      realtime_clock_(Clock::GetRealTimeClock()) {}
+      realtime_clock_(Clock::GetRealTimeClock()),
+      pics_since_key_(0) {}
 
 LibaomAv1Encoder::~LibaomAv1Encoder() {
   Release();
@@ -370,6 +374,7 @@ int LibaomAv1Encoder::InitEncode(const VideoCodec* codec_settings,
   }
 
   inited_ = true;
+  pics_since_key_ = 0;
 
   // Set control parameters
   SET_ENCODER_PARAM_OR_RETURN_ERROR(AOME_SET_CPUUSED,
@@ -776,6 +781,13 @@ int32_t LibaomAv1Encoder::Encode(
       frame_types != nullptr &&
       absl::c_linear_search(*frame_types, VideoFrameType::kVideoFrameKey);
 
+  // Check if key_frame_interval requires a keyframe.
+  const int key_frame_interval = encoder_settings_.AV1()->key_frame_interval;
+  if (key_frame_interval > 0 &&
+      pics_since_key_ + 1 >= static_cast<size_t>(key_frame_interval)) {
+    keyframe_required = true;
+  }
+
   std::vector<ScalableVideoController::LayerFrameConfig> layer_frames =
       svc_controller_->NextFrameConfig(keyframe_required);
 
@@ -1017,6 +1029,13 @@ int32_t LibaomAv1Encoder::Encode(
       last_encoded_timestamp_by_sid_[*encoded_image.SpatialIndex()] =
           frame.rtp_timestamp();
     }
+  }
+
+  // Update pics_since_key_ counter for key_frame_interval enforcement.
+  if (!layer_frames.empty() && layer_frames.front().IsKeyframe()) {
+    pics_since_key_ = 0;
+  } else {
+    ++pics_since_key_;
   }
 
   return WEBRTC_VIDEO_CODEC_OK;

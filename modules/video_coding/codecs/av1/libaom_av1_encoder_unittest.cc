@@ -566,6 +566,40 @@ TEST_P(LibaomAv1EncoderTest, DisableAutomaticResize) {
             std::nullopt);
 }
 
+TEST_P(LibaomAv1EncoderTest, KeyFrameInterval) {
+  std::unique_ptr<VideoEncoder> encoder =
+      CreateLibaomAv1Encoder(CreateTestEnvironment());
+  ASSERT_TRUE(encoder);
+  VideoCodec codec_settings = DefaultCodecSettings();
+  codec_settings.SetScalabilityMode(ScalabilityMode::kL1T1);
+  // Set key frame interval to 5 frames.
+  codec_settings.AV1()->key_frame_interval = 5;
+  ASSERT_EQ(encoder->InitEncode(&codec_settings, DefaultEncoderSettings()),
+            WEBRTC_VIDEO_CODEC_OK);
+
+  VideoEncoder::RateControlParameters rate_parameters;
+  rate_parameters.framerate_fps = 30;
+  rate_parameters.bitrate.SetBitrate(/*spatial_index=*/0, 0, 300'000);
+  encoder->SetRates(rate_parameters);
+
+  // Encode 12 frames to verify keyframes at frames 0, 5, and 10.
+  std::vector<EncodedVideoFrameProducer::EncodedFrame> encoded_frames =
+      EncodedVideoFrameProducer(*encoder).SetNumInputFrames(12).Encode();
+  ASSERT_THAT(encoded_frames, SizeIs(12));
+
+  for (size_t i = 0; i < encoded_frames.size(); ++i) {
+    if (i % 5 == 0) {
+      EXPECT_EQ(encoded_frames[i].encoded_image._frameType,
+                VideoFrameType::kVideoFrameKey)
+          << "Frame " << i << " should be a keyframe";
+    } else {
+      EXPECT_EQ(encoded_frames[i].encoded_image._frameType,
+                VideoFrameType::kVideoFrameDelta)
+          << "Frame " << i << " should be a delta frame";
+    }
+  }
+}
+
 TEST_P(LibaomAv1EncoderTest, PostEncodeFrameDrop) {
   // To trigger post-encode frame drop, encode a frame of a high complexity
   // using a medium bitrate, then reduce the bitrate and encode the same frame
