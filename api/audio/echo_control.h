@@ -16,6 +16,7 @@
 #include "absl/base/nullability.h"
 #include "api/audio/neural_residual_echo_estimator.h"
 #include "api/environment/environment.h"
+#include "api/units/time_delta.h"
 
 namespace webrtc {
 
@@ -42,13 +43,19 @@ class EchoControl {
     double echo_return_loss;
     double echo_return_loss_enhancement;
     int delay_ms;
+    TimeDelta delay;
   };
 
   // Collect current metrics from the echo controller.
   virtual Metrics GetMetrics() const = 0;
 
   // Provides an optional external estimate of the audio buffer delay.
-  virtual void SetAudioBufferDelay(int delay_ms) = 0;
+  virtual void SetAudioBufferDelay(int delay_ms) {
+    SetAudioBufferDelay(TimeDelta::Millis(delay_ms));
+  }
+  virtual void SetAudioBufferDelay(TimeDelta delay) {
+    SetAudioBufferDelay(static_cast<int>(delay.ms()));
+  }
 
   // Specifies whether the capture output will be used. The purpose of this is
   // to allow the echo controller to deactivate some of the processing when the

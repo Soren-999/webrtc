@@ -12,6 +12,7 @@
 #define MODULES_AUDIO_PROCESSING_TEST_ECHO_CONTROL_MOCK_H_
 
 #include "api/audio/echo_control.h"
+#include "api/units/time_delta.h"
 #include "test/gmock.h"
 
 namespace webrtc {
@@ -34,6 +35,7 @@ class MockEchoControl : public EchoControl {
               (override));
   MOCK_METHOD(EchoControl::Metrics, GetMetrics, (), (const, override));
   MOCK_METHOD(void, SetAudioBufferDelay, (int delay_ms), (override));
+  MOCK_METHOD(void, SetAudioBufferDelay, (TimeDelta delay), (override));
   MOCK_METHOD(void,
               SetCaptureOutputUsage,
               (bool capture_output_used),

@@ -168,6 +168,7 @@ rtc_source_set("echo_control") {
     ":neural_residual_echo_estimator_api",
     "../../rtc_base:checks",
     "../environment",
+    "../units:time_delta",
     "//third_party/abseil-cpp/absl/base:nullability",
   ]
 }

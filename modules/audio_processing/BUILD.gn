@@ -318,6 +318,7 @@ if (rtc_include_tests) {
       "../../api/audio:echo_control",
       "../../api/environment",
       "../../api/task_queue",
+      "../../api/units:time_delta",
       "../../test:test_support",
       "//third_party/abseil-cpp/absl/base:nullability",
       "//third_party/abseil-cpp/absl/strings:string_view",

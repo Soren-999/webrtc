@@ -223,7 +223,9 @@ void BlockProcessorImpl::GetMetrics(EchoControl::Metrics* metrics) const {
   echo_remover_->GetMetrics(metrics);
   constexpr int block_size_ms = 4;
   std::optional<size_t> delay = render_buffer_->Delay();
-  metrics->delay_ms = delay ? static_cast<int>(*delay) * block_size_ms : 0;
+  int delay_ms_value = delay ? static_cast<int>(*delay) * block_size_ms : 0;
+  metrics->delay_ms = delay_ms_value;
+  metrics->delay = TimeDelta::Millis(delay_ms_value);
 }
 
 void BlockProcessorImpl::SetAudioBufferDelay(int delay_ms) {

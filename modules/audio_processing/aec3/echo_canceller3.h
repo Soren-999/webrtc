@@ -123,7 +123,7 @@ class EchoCanceller3 : public EchoControl {
   // Collect current metrics from the echo canceller.
   Metrics GetMetrics() const override;
   // Provides an optional external estimate of the audio buffer delay.
-  void SetAudioBufferDelay(int delay_ms) override;
+  void SetAudioBufferDelay(TimeDelta delay) override;
 
   // Specifies whether the capture output will be used. The purpose of this is
   // to allow the echo controller to deactivate some of the processing when the
