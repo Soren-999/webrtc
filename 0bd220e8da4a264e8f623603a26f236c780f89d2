@@ -69,6 +69,24 @@
       "parentUuid": "d25072f6_da01e943",
       "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4f9364_da03dc2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-01-28T15:10:01Z",
+      "side": 1,
+      "message": "Maybe clobbering is not needed. If nothing fails I would not do it.\n\nBut I think what is needed is to connect these new binaries to the CQ/CI. Like for example entries in:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/infra/specs/test_suites.pyl\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/infra/specs/gn_isolate_map.pyl\n\nYou want to run these rtc_test that were executables on CQ/CI, right?",
+      "parentUuid": "a0429a44_bc42214a",
+      "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
