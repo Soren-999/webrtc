@@ -427,9 +427,9 @@ class FakePacketRoute : public EmulatedNetworkReceiverInterface {
   }
 
   void OnPacketReceived(EmulatedIpPacket packet) override {
-    int packet_id = reinterpret_cast<const int*>(packet.data.data())[0];
-    action_(std::move(sent_[packet_id]), packet.arrival_time);
-    sent_.erase(packet_id);
+    auto n = sent_.extract(*reinterpret_cast<const int*>(packet.data.data()));
+    RTC_CHECK(!n.empty());
+    action_(std::move(n.mapped()), packet.arrival_time);
   }
 
  private:
