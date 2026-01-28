@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0bcf9f_54f45862",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T13:55:05Z",
+      "side": 1,
+      "message": "```suggestion\nBug: webrtc:478527839\n```\n(to satisfy presubmit bot)",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "7025bdd82228b1c29d3e2e4a3dbb12ecf68d4bd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d834470_64ef0ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T13:55:05Z",
+      "side": 1,
+      "message": "few optional nits + please check iwyu bot (add includes for the TimeDelta where it is now used)",
+      "revId": "7025bdd82228b1c29d3e2e4a3dbb12ecf68d4bd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2275ce_a092f49c",
+        "filename": "modules/audio_processing/aec3/echo_canceller3.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T13:55:05Z",
+      "side": 1,
+      "message": "Marked as resolved.\n```suggestion\n  block_processor_-\u003eSetAudioBufferDelay(delay.ms\u003cint\u003e());\n```",
+      "range": {
+        "startLine": 955,
+        "startChar": 40,
+        "endLine": 955,
+        "endChar": 68
+      },
+      "revId": "7025bdd82228b1c29d3e2e4a3dbb12ecf68d4bd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "769737dd_7b19516b",
+        "filename": "modules/audio_processing/aec3/echo_canceller3.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T13:55:05Z",
+      "side": 1,
+      "message": "if you wish, you can remove old implementation right away and rely on the interface to route call to the new implementation.",
+      "fixSuggestions": [
+        {
+          "fixId": "3f4feee0_8301bfdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_processing/aec3/echo_canceller3.h",
+              "range": {
+                "startLine": 126,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7025bdd82228b1c29d3e2e4a3dbb12ecf68d4bd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
