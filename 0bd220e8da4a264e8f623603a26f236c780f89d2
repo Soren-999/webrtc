@@ -105,6 +105,24 @@
       "parentUuid": "8d4f9364_da03dc2d",
       "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466a6192_b090de14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-28T19:18:57Z",
+      "side": 1,
+      "message": "Missed the fact that the clobber was part of the chain, then it makes sense that it works since it is included in this commit.\n\nMirko has a point, the new rtc_test should probably be added to the CQ at some point.",
+      "parentUuid": "cf4153c7_2a851682",
+      "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
