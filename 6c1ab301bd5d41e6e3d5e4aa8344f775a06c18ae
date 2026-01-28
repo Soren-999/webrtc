@@ -16,6 +16,47 @@
       "message": "This should fix it ....",
       "revId": "6c1ab301bd5d41e6e3d5e4aa8344f775a06c18ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4c1a74_171462ef",
+        "filename": "unsafe_buffers_paths.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-01-28T07:13:33Z",
+      "side": 1,
+      "message": "Do you know if there is a problem in this file that I should fix?",
+      "range": {
+        "startLine": 734,
+        "startChar": 24,
+        "endLine": 734,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "72e19bbb_5993d79e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "unsafe_buffers_paths.txt",
+              "range": {
+                "startLine": 734,
+                "startChar": 0,
+                "endLine": 735,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "6c1ab301bd5d41e6e3d5e4aa8344f775a06c18ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
