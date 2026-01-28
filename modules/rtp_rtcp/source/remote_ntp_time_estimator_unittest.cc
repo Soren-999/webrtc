@@ -134,5 +134,72 @@ TEST_F(RemoteNtpTimeEstimatorTest, AveragesErrorsOut) {
               *estimator_.EstimateRemoteToLocalClockOffset(), kEpsilon);
 }
 
+TEST_F(RemoteNtpTimeEstimatorTest, EstimateWithRrtrAndDlrrRtt) {
+  // 1. Simulate receiver sending RRTR.
+  const NtpTime T1 = local_clock_.CurrentNtpTime();
+
+  // 2. Simulate sender receiving RRTR and sending DLRR.
+  // Assume a one-way delay of 10ms and a remote processing delay of 5ms.
+  const TimeDelta kOneWayDelay = TimeDelta::Millis(10);
+  const TimeDelta kRemoteProcessingDelay = TimeDelta::Millis(5);
+
+  AdvanceTime(kOneWayDelay);            // Remote receives RRTR at T2.
+  AdvanceTime(kRemoteProcessingDelay);  // Remote sends DLRR at T3.
+
+  // 3. Receiver receives DLRR.
+  AdvanceTime(kOneWayDelay);  // Local receives DLRR at T4.
+  const NtpTime T4 = local_clock_.CurrentNtpTime();
+
+  // RTT calculation (as done in RTCPReceiver::HandleXrDlrrReportBlock):
+  // RTT = (T4 - T1) - (T3 - T2)
+  const uint32_t last_rr = CompactNtp(T1);
+  const uint32_t delay_since_last_rr =
+      SaturatedToCompactNtp(kRemoteProcessingDelay);
+  const uint32_t now_ntp = CompactNtp(T4);
+  const uint32_t rtt_compact = now_ntp - delay_since_last_rr - last_rr;
+  const TimeDelta rtt = CompactNtpRttToTimeDelta(rtt_compact);
+
+  // Expect RTT to be approximately 20ms (2 * kOneWayDelay).
+  EXPECT_NEAR(rtt.ms(), 20, 1);
+
+  // 4. Remote sends Sender Report.
+  AdvanceTime(TimeDelta::Millis(100));
+  const uint32_t rtp_sr = GetRemoteTimestamp();
+  const NtpTime ntp_sr = remote_clock_.CurrentNtpTime();
+
+  // 5. Receiver receives SR.
+  AdvanceTime(kOneWayDelay);
+
+  // 6. Update estimator with RTT from DLRR and SR.
+  EXPECT_TRUE(estimator_.UpdateRtcpTimestamp(rtt, ntp_sr, rtp_sr));
+
+  // Local peer needs at least 2 RTCP SR to calculate the capture time.
+  EXPECT_EQ(estimator_.EstimateRemoteToLocalClockOffset(), std::nullopt);
+
+  // 7. Second SR update.
+  AdvanceTime(TimeDelta::Millis(800));
+  const uint32_t rtp_sr_2 = GetRemoteTimestamp();
+  const NtpTime ntp_sr_2 = remote_clock_.CurrentNtpTime();
+  AdvanceTime(kOneWayDelay);
+  EXPECT_TRUE(estimator_.UpdateRtcpTimestamp(rtt, ntp_sr_2, rtp_sr_2));
+
+  // 8. Third SR update.
+  AdvanceTime(TimeDelta::Millis(800));
+  const uint32_t rtp_sr_3 = GetRemoteTimestamp();
+  const NtpTime ntp_sr_3 = remote_clock_.CurrentNtpTime();
+  AdvanceTime(kOneWayDelay);
+  EXPECT_TRUE(estimator_.UpdateRtcpTimestamp(rtt, ntp_sr_3, rtp_sr_3));
+
+  // 9. Verify that the estimated offset is correct.
+  // There can be small rounding differences when converting to the
+  // sub nano second precision of the NTP timestamps.
+  // Epsilon is increased here compared to other tests because RTT is calculated
+  // using compact NTP representation (1/2^16 sec precision) which introduces
+  // more rounding errors.
+  constexpr int64_t kDlrrEpsilon = 10000;
+  EXPECT_NEAR(*estimator_.EstimateRemoteToLocalClockOffset(),
+              kRemoteToLocalClockOffsetNtp, kDlrrEpsilon);
+}
+
 }  // namespace
 }  // namespace webrtc

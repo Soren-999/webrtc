@@ -265,6 +265,7 @@ class ModuleRtpRtcpImpl2 final : public RtpRtcpInterface,
  private:
   FRIEND_TEST_ALL_PREFIXES(RtpRtcpImpl2Test, Rtt);
   FRIEND_TEST_ALL_PREFIXES(RtpRtcpImpl2Test, RttForReceiverOnly);
+  FRIEND_TEST_ALL_PREFIXES(RtpRtcpImpl2Test, EstimateNtpOffsetWithRrtrAndDlrr);
 
   struct RtpSenderContext {
     explicit RtpSenderContext(const Environment& env,
