@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c64e18_902cf411",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T20:38:37Z",
+      "side": 1,
+      "message": "I agree it would be nice to have a smaller integration test,\nbut proposed test does not look right to me. I think it concentrate on the wrong details - calculation of RTT same as RRTR/DLRR does it instead of ensuring that receive-only channel still has access to RTT (either by starting sending RRTR, or by sharing RTT with the sending modules, or by other means)\n\nHere I see a test that checks that value produced by one component can be passed to another component.\n\nWould this test catch the issue you had?",
+      "parentUuid": "35d02b0b_1a766452",
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cb18247_661db259",
@@ -184,6 +202,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f857d24_bb347194",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T20:38:37Z",
+      "side": 1,
+      "message": "SR/RR RTT and RRTR/DLRR estimation algorithms are exactly the same, they just use different messages to pass (same) information there and back.\n\nwe already have test that DLRR/RRTR is possible to do.\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc#456\n\nI\u0027m struggling to understand what this test adds on top of that.",
+      "parentUuid": "734e2615_564a1e8a",
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9555b47_f6445e8e",
         "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
         "patchSetId": 1
@@ -219,6 +255,30 @@
       "side": 1,
       "message": "Integration between RtpRtcpImpl2 and RemoteNtpTimeEstimator.\nIt seemed a bit of overkill to start a new unittest file just for this integration.",
       "parentUuid": "b9555b47_f6445e8e",
+      "range": {
+        "startLine": 1219,
+        "startChar": 25,
+        "endLine": 1219,
+        "endChar": 57
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d2b8f0_c494bc2d",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T20:38:37Z",
+      "side": 1,
+      "message": "May be more comments can be helpful.\nAs is I\u0027m not sure what this test verified based on the test name.\n\nThough even reading through code I\u0027m still not too sure what exactly it verifies.\nMay be some comments can help, for example, \u0027sender_ and receiver_ use the same clock, thus expect clock offset to be close to 0.\nMay be more advance scenario (for example one where sender_ and receiver_ use different clocks, and thus offset is different to 0)",
+      "parentUuid": "a0724953_b26fd348",
       "range": {
         "startLine": 1219,
         "startChar": 25,
@@ -284,6 +344,30 @@
       "side": 1,
       "message": "I think the right value here is the granularity of the \"middle 32 bits of the NTP time\" in microseconds, multiplied by a low number (1 or 2). I\u0027ll investigate some more.",
       "parentUuid": "c1ea4aeb_544cbb2b",
+      "range": {
+        "startLine": 1270,
+        "startChar": 36,
+        "endLine": 1270,
+        "endChar": 41
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339e15f1_02c27b45",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T20:38:37Z",
+      "side": 1,
+      "message": "middle 32 bits use 16 bits for seconds, and 16 bits for fraction of the second.\nso compact NTP granularity is \u00272^-16\u0027 seconds ~\u003d 15 microseconds.\nThough RTT is sometimes converted to ms reducing the precision.",
+      "parentUuid": "3b4174a1_6b7e7eca",
       "range": {
         "startLine": 1270,
         "startChar": 36,
