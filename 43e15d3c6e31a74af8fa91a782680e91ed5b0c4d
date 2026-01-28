@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d250cbd_b0400bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T15:35:10Z",
+      "side": 1,
+      "message": "My main concern with these tests is usefulness.\nin particular what is special about receive-only method of deriving RTT for the purpose of the clock offset calculation.\n\nDescription is very detailed on what it is doing, but I do not understand why add such tests.\n\nhttps://google.github.io/eng-practices/review/developer/cl-descriptions.html\n“A CL description is a public record of change, and it is important that it communicates:\n...\n2. Why are these changes being made?”",
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb18247_661db259",
+        "filename": "modules/rtp_rtcp/g3doc/remote_timestamp_estimation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T15:35:10Z",
+      "side": 1,
+      "message": "why duplicate RFC documentation? wouldn\u0027t linking to the right section be enough?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21904915_8d98a333",
+        "filename": "modules/rtp_rtcp/g3doc/remote_timestamp_estimation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T15:35:10Z",
+      "side": 1,
+      "message": "My worry about \"used by\" documentation that it is not easy to keep up to date.\nhttp://go/totw/138",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d637f2_d5f7005f",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T15:35:10Z",
+      "side": 1,
+      "message": "I do not understand the purpose of this test:\nRemoteNtpTimeEstimator indeed needs RTT to do its job, but it is agnostic to how the RTT is estimated:\n\nit could be estimated through Sender Reports and Report block reply,\nit could be estimated through RRTR and DLRR reply,\nor it could be provided by application that used other ways to estimate it.\n\nSo this test combines two practically independent features.\n\nAnd RTT calculated doesn\u0027t even test code that handles and produces DLRR/RRTR...\nit repeats it. Then it is unclear why even mention DLRR/RRTR - RTT calculation based on SenderReport and ReportBlocks does exactly the same.",
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9555b47_f6445e8e",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T15:35:10Z",
+      "side": 1,
+      "message": "Reading this test it is unclear what is the code under test here.\nRtpRtcpImpl2?\nRemoteNtpTimeEstimator?\nintegration between these two classes? (and this code is an example how they should be integrated)\n\nThe test name has the same issue for me as standalone test for RemoteNtpTimeEstimator - that class is agnostic to how RTT is calculated.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 25,
+        "endLine": 1219,
+        "endChar": 57
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ea4aeb_544cbb2b",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-28T15:35:10Z",
+      "side": 1,
+      "message": "what are the units here?\nmay be use suffix to note that",
+      "range": {
+        "startLine": 1270,
+        "startChar": 36,
+        "endLine": 1270,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "702c762b_61245a6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+              "range": {
+                "startLine": 1270,
+                "startChar": 0,
+                "endLine": 1271,
+                "endChar": 0
+              },
+              "replacement": "  constexpr int64_t kToleranceUs \u003d 30000;\n  EXPECT_NEAR(*estimated_offset, 0, kToleranceUs);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
