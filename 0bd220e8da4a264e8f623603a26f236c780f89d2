@@ -87,6 +87,24 @@
       "parentUuid": "a0429a44_bc42214a",
       "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4153c7_2a851682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-28T15:30:41Z",
+      "side": 1,
+      "message": "clobber is needed. The errors that changing the target type causes can be seen in this CL:\nhttps://webrtc-review.googlesource.com/c/src/+/433542?checksPatchset\u003d7\u0026tab\u003dchecks\nrtc_test creates a directory, rtc_executable a binary.\n\nAnd looking at the comments in https://webrtc-review.googlesource.com/c/src/+/443560/1/tools_webrtc/get_landmines.py this was solved by clobber/landmines before.\n\nIt does not fail here because the chain contains the clobber.",
+      "parentUuid": "8d4f9364_da03dc2d",
+      "revId": "0bd220e8da4a264e8f623603a26f236c780f89d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
