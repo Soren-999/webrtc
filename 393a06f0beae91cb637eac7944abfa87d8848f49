@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbf6e39_c428a724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-01-28T10:30:58Z",
+      "side": 1,
+      "message": "I think failing CI tests are fixed now and can be rerun",
+      "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
