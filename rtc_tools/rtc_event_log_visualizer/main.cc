@@ -8,7 +8,6 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-
 #include <cstdio>
 #include <fstream>
 #include <iostream>
@@ -36,6 +35,7 @@
 #include "rtc_base/logging.h"
 #include "rtc_tools/rtc_event_log_visualizer/alerts.h"
 #include "rtc_tools/rtc_event_log_visualizer/analyze_audio.h"
+#include "rtc_tools/rtc_event_log_visualizer/analyze_video.h"
 #include "rtc_tools/rtc_event_log_visualizer/analyzer.h"
 #include "rtc_tools/rtc_event_log_visualizer/analyzer_common.h"
 #include "rtc_tools/rtc_event_log_visualizer/conversational_speech_en.h"
@@ -257,6 +257,10 @@ int main(int argc, char* argv[]) {
         "simulated_neteq_concealment_events", "simulated_neteq_preemptive_rate",
         "simulated_neteq_accelerate_rate", "simulated_neteq_speech_expand_rate",
         "simulated_neteq_expand_rate"}},
+      {"simulated_video",
+       {"simulated_video_fps", "simulated_video_decodable_frame_timings",
+        "simulated_video_rendered_frame_timings",
+        "simulated_video_jitter_buffer_durations"}},
       {"l4s",
        {"incoming_bitrate", "outgoing_bitrate", "incoming_ecn_feedback",
         "outgoing_ecn_feedback"}},
@@ -274,6 +278,9 @@ int main(int argc, char* argv[]) {
     }
     // The following flags don't fit the model used for the other plots.
     for (const auto& plot_name : flag_aliases["simulated_neteq_stats"]) {
+      std::cerr << " " << plot_name;
+    }
+    for (const auto& plot_name : flag_aliases["simulated_video"]) {
       std::cerr << " " << plot_name;
     }
     std::cerr << std::endl;
@@ -308,6 +315,11 @@ int main(int argc, char* argv[]) {
   std::vector<std::string> all_known_plots = known_analyzer_plots;
   all_known_plots.insert(all_known_plots.end(), known_neteq_plots.begin(),
                          known_neteq_plots.end());
+  const std::vector<std::string> known_simulated_video_plots =
+      flag_aliases["simulated_video"];
+  all_known_plots.insert(all_known_plots.end(),
+                         known_simulated_video_plots.begin(),
+                         known_simulated_video_plots.end());
   for (const std::string& flag : plot_flags) {
     if (flag == "all") {
       plot_names = all_known_plots;
@@ -430,7 +442,7 @@ int main(int argc, char* argv[]) {
   // can be mapped to a lambda that will produce exactly one plot. The
   // simulated_neteq_jitter_buffer_delay plot doesn't fit this model since it
   // creates multiple plots, and would need some state kept between the lambda
-  // calls.
+  // calls...
   if (absl::c_find(plot_names, "simulated_neteq_jitter_buffer_delay") !=
       plot_names.end()) {
     if (!neteq_stats) {
@@ -442,6 +454,29 @@ int main(int argc, char* argv[]) {
           parsed_log, config, it->first, it->second.get(),
           collection.AppendNewPlot("simulated_neteq_jitter_buffer_delay"));
     }
+  }
+
+  // ...and the same goes for the `simulated_video` plots.
+  webrtc::LazyVideoTimingSimulatorResults simulated_video_results(&parsed_log,
+                                                                  field_trials);
+  if (absl::c_find(plot_names, "simulated_video_fps") != plot_names.end()) {
+    webrtc::CreateVideoFrameSimulatorGraphs_Fps(
+        parsed_log, config, simulated_video_results, collection);
+  }
+  if (absl::c_find(plot_names, "simulated_video_decodable_frame_timings") !=
+      plot_names.end()) {
+    webrtc::CreateVideoFrameSimulatorGraphs_DecodableFrameTimings(
+        parsed_log, config, simulated_video_results, collection);
+  }
+  if (absl::c_find(plot_names, "simulated_video_rendered_frame_timings") !=
+      plot_names.end()) {
+    webrtc::CreateVideoFrameSimulatorGraphs_RenderedFrameTimings(
+        parsed_log, config, simulated_video_results, collection);
+  }
+  if (absl::c_find(plot_names, "simulated_video_jitter_buffer_durations") !=
+      plot_names.end()) {
+    webrtc::CreateVideoFrameSimulatorGraphs_JitterBufferDurations(
+        parsed_log, config, simulated_video_results, collection);
   }
 
   collection.SetCallTimeToUtcOffsetMs(config.CallTimeToUtcOffsetMs());
