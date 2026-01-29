@@ -22,6 +22,30 @@
       },
       "revId": "50e8e388dc757f4c84092808d99ecff5aeb3f6d3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407a6059_2bb5d990",
+        "filename": "test/network/network_emulation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-29T09:54:24Z",
+      "side": 1,
+      "message": "Restored packet_id variable.\nExact type is std::map\u003cint, FakePacketType\u003e::node_type,\nSo treating it the same as container iterators and preferring auto.",
+      "parentUuid": "29aa9fff_696a4a65",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 78
+      },
+      "revId": "50e8e388dc757f4c84092808d99ecff5aeb3f6d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
