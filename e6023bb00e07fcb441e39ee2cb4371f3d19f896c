@@ -16,6 +16,24 @@
       "message": "Mention that patchset 2 contains the bug fix?\n\nRelands should always tell why it\u0027s now safe to land them.",
       "revId": "e6023bb00e07fcb441e39ee2cb4371f3d19f896c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce5c41e_41cebdbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-29T08:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad6e215_d915e4c9",
+      "revId": "e6023bb00e07fcb441e39ee2cb4371f3d19f896c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
