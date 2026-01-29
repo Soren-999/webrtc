@@ -16,6 +16,24 @@
       "message": "Don\u0027t doubt it, but why isn\u0027t this file compiled under the \"default\" target?",
       "revId": "cf9dcae2d645f865923b28952cefe53d0fdc3d99",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9146e5f6_18e7d778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-01-29T08:10:16Z",
+      "side": 1,
+      "message": "This file is excluded from most binaries, used only for dumping signals when running some test binaries. This is a very specific use case; I am not sure if it fits the \u0027default\u0027 target\u0027s purpose.",
+      "parentUuid": "46fdd58f_f1c9ee96",
+      "revId": "cf9dcae2d645f865923b28952cefe53d0fdc3d99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
