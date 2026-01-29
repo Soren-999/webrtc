@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a06bc856_b9e8c320",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-29T21:03:50Z",
+      "side": 1,
+      "message": "actually this code shows that after an initial RRTR/DLRR exchange, SR blocks will suffice to make the offset estimate compute. This was a surprise to me - especially since there is no re-evaluation of the RTT involved here. Using SR doesn\u0027t allow the receiver to recompute RTT.\n\nBut I agree that this test is the least valuable part of the CL.",
+      "parentUuid": "6f6190f2_d4faeeed",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecd7ebdd_7e977198",
         "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2026-01-29T19:55:20Z",
       "side": 1,
       "message": "This test probably adds a bit of value, but I think it deserves more explanation.\nAs is it looks like this test verifies that RtpRtcpImpls provide RTTs and do sr_stats, but use complicated \u0027RemoteNtpTimeEstimator\u0027 to do such verification - My first reaction looking at this would be to simplify it by throwing out the \u0027RemoteNtpTimeEstimator\u0027, and then check if the test repeats any other existent test.\n\nBut reading your comments and staring at this test for some time I guess the point of the test is different.\nIt verifies that \u0027rtt\u0027 and \u0027sr_stats\u0027 produced by RtpRtcpImpl are a good fit for \u0027RemoteNtpTimeEstimator\u0027 to provide the right offset calculation.\n\nI\u0027m still unsure if this test adds more value or more confusion and maintenance cost.\n\nI would rather see a test for \u0027ChannelReceive\u0027 or \u0027RtpVideoStreamReceiver2\u0027 as such test would verify that these classes correctly integrate RtpRtcpModule and RemoteNtpTimeEstimator components.",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb7eb43_14613f8b",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-29T21:03:50Z",
+      "side": 1,
+      "message": "Agree that those unit tests are noeeded. That\u0027s a next step.",
+      "parentUuid": "ecd7ebdd_7e977198",
       "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
