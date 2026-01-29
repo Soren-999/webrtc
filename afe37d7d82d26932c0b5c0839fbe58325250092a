@@ -16,6 +16,40 @@
       "message": "Now it\u0027s uploaded!",
       "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6190f2_d4faeeed",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-29T19:55:20Z",
+      "side": 1,
+      "message": "code above basically verify arithmetic operations:\n20 ~\u003d (T4 - T1) - (T3 - T2).\n\nif you won\u0027t use \u0027local_clock_\u0027, and omit conversions between different representation of the delay, then it become something like.\n```\nt1 \u003d kStartTime;\nt2 \u003d t1 + kNetworkDelay\nt3 \u003d t2 + kRemoteDelay; \nt4 \u003d t3 + kNetworkDelay;\nrtt \u003d t4 - kRemoteDelay - t1\nEXPECT_NEAR(rtt, 2 * kNetworkDelay);\n```\n\ncode below uses value \u0027rtt\u0027 and doesn\u0027t use anything else from the code above (it reuse some constants, but they as well can be different).\n\nSo it is still unclear to me what is the value in combining these two blocks into a single test.",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd7ebdd_7e977198",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-29T19:55:20Z",
+      "side": 1,
+      "message": "This test probably adds a bit of value, but I think it deserves more explanation.\nAs is it looks like this test verifies that RtpRtcpImpls provide RTTs and do sr_stats, but use complicated \u0027RemoteNtpTimeEstimator\u0027 to do such verification - My first reaction looking at this would be to simplify it by throwing out the \u0027RemoteNtpTimeEstimator\u0027, and then check if the test repeats any other existent test.\n\nBut reading your comments and staring at this test for some time I guess the point of the test is different.\nIt verifies that \u0027rtt\u0027 and \u0027sr_stats\u0027 produced by RtpRtcpImpl are a good fit for \u0027RemoteNtpTimeEstimator\u0027 to provide the right offset calculation.\n\nI\u0027m still unsure if this test adds more value or more confusion and maintenance cost.\n\nI would rather see a test for \u0027ChannelReceive\u0027 or \u0027RtpVideoStreamReceiver2\u0027 as such test would verify that these classes correctly integrate RtpRtcpModule and RemoteNtpTimeEstimator components.",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

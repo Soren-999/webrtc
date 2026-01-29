@@ -137,6 +137,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "959cc096_3b6cdaf8",
+        "filename": "modules/rtp_rtcp/g3doc/remote_timestamp_estimation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-29T19:55:20Z",
+      "side": 1,
+      "message": "right, procedure is described in rfc 3550 at the very bottom of the section-6.4.1\nhttps://datatracker.ietf.org/doc/html/rfc3550#page-41\nRFC3661 just refer to that figure.",
+      "parentUuid": "97a0772a_002a42c7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "21904915_8d98a333",
         "filename": "modules/rtp_rtcp/g3doc/remote_timestamp_estimation.md",
         "patchSetId": 1
