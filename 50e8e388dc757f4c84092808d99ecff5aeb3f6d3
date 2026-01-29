@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29aa9fff_696a4a65",
+        "filename": "test/network/network_emulation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-01-29T09:31:08Z",
+      "side": 1,
+      "message": "Maybe make the type explicit?\nOr maybe split the line into two:\n```\nint packet_id \u003d *reinterpret_cast\u003cconst int*\u003e(packet.data.data());\nauto node_handle \u003d sent.extract(packet_id);\n```",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 78
+      },
+      "revId": "50e8e388dc757f4c84092808d99ecff5aeb3f6d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
