@@ -207,6 +207,7 @@ rtc_library("frame_dumping_decoder") {
     "../api/video_codecs:video_codecs_api",
     "../modules/video_coding:video_coding_utility",
     "../rtc_base/system:file_wrapper",
+    "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 }
 
