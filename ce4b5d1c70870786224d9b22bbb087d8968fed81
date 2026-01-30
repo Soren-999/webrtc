@@ -33,6 +33,23 @@
       "message": "Gentle ping: I believe I have addressed all pending feedback (added the Mutex documentation and switched to std::unique_ptr for safety). Please let me know if there are any other changes needed. Thanks!",
       "revId": "ce4b5d1c70870786224d9b22bbb087d8968fed81",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e6073e_a38b9b08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T19:45:45Z",
+      "side": 1,
+      "message": "Sorry about the delay - a few other things unfortunately came up.\n\nHowever, I still don\u0027t think we need the mutex. What about something like this instead (split the Start() method into Connect, Start and make the stream_ variable const):\n\nhttps://webrtc-review.googlesource.com/c/src/+/444860",
+      "revId": "ce4b5d1c70870786224d9b22bbb087d8968fed81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
