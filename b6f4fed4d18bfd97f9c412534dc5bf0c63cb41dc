@@ -87,6 +87,30 @@
       },
       "revId": "b6f4fed4d18bfd97f9c412534dc5bf0c63cb41dc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a963d85_00a11e28",
+        "filename": "infra/specs/test_suites.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-30T11:12:11Z",
+      "side": 1,
+      "message": "yep let\u0027s remove the shards (each shard took a few seconds to run)\n\nwould also remove the shard_timeout from the BUILD.gn file",
+      "parentUuid": "cd776e3e_91812cda",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "b6f4fed4d18bfd97f9c412534dc5bf0c63cb41dc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
