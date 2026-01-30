@@ -21,7 +21,6 @@
 #include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
 #include "modules/video_coding/utility/ivf_file_writer.h"
-#include "rtc_base/system/file_wrapper.h"
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 
@@ -77,7 +76,7 @@ class IvfFileReaderTest : public ::testing::Test {
                       bool use_capture_tims_ms,
                       int spatial_layers_count) {
     std::unique_ptr<IvfFileWriter> file_writer =
-        IvfFileWriter::Wrap(FileWrapper::OpenWriteOnly(file_name_), 0);
+        IvfFileWriter::Wrap(file_name_, /*byte_limit=*/0);
     ASSERT_TRUE(file_writer.get());
     ASSERT_TRUE(WriteDummyTestFrames(file_writer.get(), codec_type, kWidth,
                                      kHeight, kNumFrames, use_capture_tims_ms,

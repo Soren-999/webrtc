@@ -196,7 +196,6 @@ if (!is_component_build) {
       "../rtc_base:rtc_json",
       "../rtc_base:stringutils",
       "../rtc_base:threading",
-      "../rtc_base/system:file_wrapper",
       "../system_wrappers",
       "../test:call_config_utils",
       "../test:encoder_settings",
