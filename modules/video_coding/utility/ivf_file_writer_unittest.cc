@@ -186,9 +186,8 @@ TEST_F(IvfFileWriterTest, ClosesWhenReachesLimit) {
   const int kNumFramesToFit = 1;
 
   file_writer_ = IvfFileWriter::Wrap(
-      FileWrapper::OpenWriteOnly(file_name_),
-      kHeaderSize +
-          kNumFramesToFit * (kFrameHeaderSize + sizeof(dummy_payload)));
+      file_name_, kHeaderSize + kNumFramesToFit *
+                                    (kFrameHeaderSize + sizeof(dummy_payload)));
   ASSERT_TRUE(file_writer_.get());
 
   ASSERT_FALSE(WriteDummyTestFrames(kVideoCodecVP8, kWidth, kHeight,
@@ -210,9 +209,8 @@ TEST_F(IvfFileWriterTest, UseDefaultValueWhenWidthAndHeightAreZero) {
   const int kNumFramesToFit = 1;
 
   file_writer_ = IvfFileWriter::Wrap(
-      FileWrapper::OpenWriteOnly(file_name_),
-      kHeaderSize +
-          kNumFramesToFit * (kFrameHeaderSize + sizeof(dummy_payload)));
+      file_name_, kHeaderSize + kNumFramesToFit *
+                                    (kFrameHeaderSize + sizeof(dummy_payload)));
   ASSERT_TRUE(file_writer_.get());
 
   ASSERT_FALSE(WriteDummyTestFrames(kVideoCodecVP8, kWidth, kHeight,
@@ -238,9 +236,8 @@ TEST_F(IvfFileWriterTest, UseDefaultValueWhenOnlyWidthIsZero) {
   const int kNumFramesToFit = 1;
 
   file_writer_ = IvfFileWriter::Wrap(
-      FileWrapper::OpenWriteOnly(file_name_),
-      kHeaderSize +
-          kNumFramesToFit * (kFrameHeaderSize + sizeof(dummy_payload)));
+      file_name_, kHeaderSize + kNumFramesToFit *
+                                    (kFrameHeaderSize + sizeof(dummy_payload)));
   ASSERT_TRUE(file_writer_.get());
 
   ASSERT_FALSE(WriteDummyTestFrames(kVideoCodecVP8, kWidth, kHeight,
@@ -266,9 +263,8 @@ TEST_F(IvfFileWriterTest, UseDefaultValueWhenOnlyHeightIsZero) {
   const int kNumFramesToFit = 1;
 
   file_writer_ = IvfFileWriter::Wrap(
-      FileWrapper::OpenWriteOnly(file_name_),
-      kHeaderSize +
-          kNumFramesToFit * (kFrameHeaderSize + sizeof(dummy_payload)));
+      file_name_, kHeaderSize + kNumFramesToFit *
+                                    (kFrameHeaderSize + sizeof(dummy_payload)));
   ASSERT_TRUE(file_writer_.get());
 
   ASSERT_FALSE(WriteDummyTestFrames(kVideoCodecVP8, kWidth, kHeight,
@@ -294,9 +290,8 @@ TEST_F(IvfFileWriterTest, UseDefaultValueWhenHeightAndWidthAreNotZero) {
   const int kNumFramesToFit = 1;
 
   file_writer_ = IvfFileWriter::Wrap(
-      FileWrapper::OpenWriteOnly(file_name_),
-      kHeaderSize +
-          kNumFramesToFit * (kFrameHeaderSize + sizeof(dummy_payload)));
+      file_name_, kHeaderSize + kNumFramesToFit *
+                                    (kFrameHeaderSize + sizeof(dummy_payload)));
   ASSERT_TRUE(file_writer_.get());
 
   ASSERT_FALSE(WriteDummyTestFrames(kVideoCodecVP8, kWidth, kHeight,

@@ -21,7 +21,7 @@ namespace webrtc {
 // Creates a decoder wrapper that writes the encoded frames to an IVF file.
 std::unique_ptr<VideoDecoder> CreateFrameDumpingDecoderWrapper(
     std::unique_ptr<VideoDecoder> decoder,
-    FileWrapper file);
+    absl::string_view filename);
 
 }  // namespace webrtc
 

@@ -278,8 +278,7 @@ class DecoderBitstreamFileWriter : public test::FakeDecoder {
 class DecoderIvfFileWriter : public test::FakeDecoder {
  public:
   explicit DecoderIvfFileWriter(const char* filename, const std::string& codec)
-      : file_writer_(
-            IvfFileWriter::Wrap(FileWrapper::OpenWriteOnly(filename), 0)) {
+      : file_writer_(IvfFileWriter::Wrap(filename, /*byte_limit=*/0) {
     RTC_DCHECK(file_writer_.get());
     if (codec == "VP8") {
       video_codec_type_ = VideoCodecType::kVideoCodecVP8;

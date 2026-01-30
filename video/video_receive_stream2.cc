@@ -588,8 +588,8 @@ void VideoReceiveStream2::CreateAndRegisterExternalDecoder(
     SimpleStringBuilder ssb(filename_buffer);
     ssb << decoded_output_file << "/webrtc_receive_stream_" << remote_ssrc()
         << "-" << env_.clock().TimeInMicroseconds() << ".ivf";
-    video_decoder = CreateFrameDumpingDecoderWrapper(
-        std::move(video_decoder), FileWrapper::OpenWriteOnly(ssb.str()));
+    video_decoder =
+        CreateFrameDumpingDecoderWrapper(std::move(video_decoder), ssb.str());
   }
 
   video_receiver_.RegisterExternalDecoder(std::move(video_decoder),
