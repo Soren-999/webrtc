@@ -25,7 +25,8 @@ namespace {
 
 class FrameDumpingDecoder : public VideoDecoder {
  public:
-  FrameDumpingDecoder(std::unique_ptr<VideoDecoder> decoder, FileWrapper file);
+  FrameDumpingDecoder(std::unique_ptr<VideoDecoder> decoder,
+                      absl::string_view filename);
   ~FrameDumpingDecoder() override;
 
   bool Configure(const Settings& settings) override;
@@ -44,9 +45,9 @@ class FrameDumpingDecoder : public VideoDecoder {
 };
 
 FrameDumpingDecoder::FrameDumpingDecoder(std::unique_ptr<VideoDecoder> decoder,
-                                         FileWrapper file)
+                                         absl::string_view filename)
     : decoder_(std::move(decoder)),
-      writer_(IvfFileWriter::Wrap(std::move(file),
+      writer_(IvfFileWriter::Wrap(filename,
                                   /* byte_limit= */ 100000000)) {}
 
 FrameDumpingDecoder::~FrameDumpingDecoder() = default;
