@@ -22,6 +22,30 @@
       },
       "revId": "e6245f3146f8751fcd3f1c97e243779a389f00ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472033e9_80ed2e06",
+        "filename": "modules/video_coding/utility/ivf_file_writer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-30T12:54:26Z",
+      "side": 1,
+      "message": "it can\u0027t because IvfFileWriter constructor is private (https://stackoverflow.com/questions/65286678/make-unique-cannot-access-private-constructor-in-static-member)",
+      "parentUuid": "448104d3_69a608fb",
+      "range": {
+        "startLine": 66,
+        "startChar": 40,
+        "endLine": 66,
+        "endChar": 43
+      },
+      "revId": "e6245f3146f8751fcd3f1c97e243779a389f00ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
