@@ -121,6 +121,12 @@ class BufferT {
                 internal::BufferCompat<T, U>::value>::type* = nullptr>
   BufferT(U (&array)[N]) : BufferT(array, N) {}
 
+  // Construct a buffer from any type with a data() and size() member.
+  template <typename W,
+            typename std::enable_if<
+                HasDataAndSize<const W, const T>::value>::type* = nullptr>
+  BufferT(const W& w) : BufferT(w.data(), w.size()) {}
+
   ~BufferT() { MaybeZeroCompleteBuffer(); }
 
   // Implicit conversion to absl::string_view if T is compatible with char.
@@ -205,20 +211,24 @@ class BufferT {
 
   T& operator[](size_t index) {
     RTC_DCHECK_LT(index, size_);
-    return data()[index];
+    return ArrayView<T>(*this)[index];
   }
 
   T operator[](size_t index) const {
     RTC_DCHECK_LT(index, size_);
-    return data()[index];
+    return ArrayView<const T>(*this)[index];
   }
 
   T* begin() { return data(); }
-  T* end() { return data() + size(); }
+  T* end() { return ArrayView<T>(*this).subview(size()).data(); }
   const T* begin() const { return data(); }
-  const T* end() const { return data() + size(); }
+  const T* end() const {
+    return ArrayView<const T>(*this).subview(size()).data();
+  }
   const T* cbegin() const { return data(); }
-  const T* cend() const { return data() + size(); }
+  const T* cend() const {
+    return ArrayView<const T>(*this).subview(size()).data();
+  }
 
   // The SetData functions replace the contents of the buffer. They accept the
   // same input types as the constructors.
@@ -288,7 +298,10 @@ class BufferT {
     const size_t new_size = size_ + size;
     EnsureCapacityWithHeadroom(new_size, true);
     static_assert(sizeof(T) == sizeof(U), "");
-    std::memcpy(data_.get() + size_, data, size * sizeof(U));
+    ArrayView<const U> source = ArrayView<const U>(data, size);
+    ArrayView<T> destination =
+        ArrayView<T>(data_.get(), capacity_).subview(size_, size);
+    std::copy(source.begin(), source.end(), destination.begin());
     size_ = new_size;
     RTC_DCHECK(IsConsistent());
   }
@@ -332,8 +345,8 @@ class BufferT {
     RTC_DCHECK(IsConsistent());
     const size_t old_size = size_;
     SetSize(old_size + max_elements);
-    U* base_ptr = data<U>() + old_size;
-    size_t written_elements = setter(ArrayView<U>(base_ptr, max_elements));
+    size_t written_elements = setter(
+        ArrayView<U>(data<U>(), max_elements + old_size).subview(old_size));
 
     RTC_CHECK_LE(written_elements, max_elements);
     size_ = old_size + written_elements;
@@ -410,7 +423,7 @@ class BufferT {
       // It would be sufficient to only zero "size_" elements, as all other
       // methods already ensure that the unused capacity contains no sensitive
       // data---but better safe than sorry.
-      ExplicitZeroMemory(data_.get(), capacity_ * sizeof(T));
+      ExplicitZeroMemory(ArrayView<T>(data_.get(), capacity_));
     }
   }
 
@@ -418,7 +431,7 @@ class BufferT {
   void ZeroTrailingData(size_t count) {
     RTC_DCHECK(IsConsistent());
     RTC_DCHECK_LE(count, capacity_ - size_);
-    ExplicitZeroMemory(data_.get() + size_, count * sizeof(T));
+    ExplicitZeroMemory(ArrayView<T>(data_.get(), count).subview(size_));
   }
 
   // Precondition for all methods except Clear, operator= and the destructor.
