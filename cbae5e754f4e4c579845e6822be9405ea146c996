@@ -16,6 +16,225 @@
       "message": "Advice sought on the commented-out test.\nThis seems to be a direct consequence of using plain T* as the type of the iterator over buffers. Should we be more creative?",
       "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99488caa_615b325f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T16:17:00Z",
+      "side": 1,
+      "message": "1st pass, I haven\u0027t check unit test changes.\nMay be Buffer implementation should annotate \u0027unsafe\u0027 usage rather that try to use other classes.\nThis class job is to make work with raw memory in a safer way.",
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7da9bf3_d32fc1dd",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T16:17:00Z",
+      "side": 1,
+      "message": "This constructor sort of contradict reasons for deleting the copy constructor (and, in fact, this would re-enable the copy constructor as `Buffer` has .data() and .size() accessors itself.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0e358c_03b00623",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T16:17:00Z",
+      "side": 1,
+      "message": "subview(size()) would return an empty ArrayView, that thus might choose to use \u0027nullptr\u0027 as pointer, which would be wrong here.",
+      "range": {
+        "startLine": 223,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 55
+      },
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a99284_af4d1e7a",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T16:17:00Z",
+      "side": 1,
+      "message": "please prefer `T var(args...)` over  `T var \u003d T(args...)`",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e04b91db_f426490a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": "    ArrayView\u003cconst U\u003e source(data, size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fe7c85_b41272ce",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T16:17:00Z",
+      "side": 1,
+      "message": "consider absl::c_copy instead of std::copy here.\n\n(side note... wonder why copy is considered safer than memcpy....\nthis call doesn\u0027t has a way to check size of the `destination` too)",
+      "fixSuggestions": [
+        {
+          "fixId": "7ee02557_faccf0b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/algorithm/container.h\"\n"
+            },
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "    absl::c_copy(source, destination.begin());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02613cc_f1c0fa1e",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T16:17:00Z",
+      "side": 1,
+      "message": "May be use size() instead recalculating it.",
+      "fixSuggestions": [
+        {
+          "fixId": "ef016c00_7e2729cc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 350,
+                "endChar": 0
+              },
+              "replacement": "    size_t written_elements \u003d\n        setter(ArrayView\u003cU\u003e(data\u003cU\u003e(), size()).subview(old_size));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14061549_bb2f38c1",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T16:17:00Z",
+      "side": 1,
+      "message": "MakeArrayView(data(), capacity_).subview(size_, count)",
+      "fixSuggestions": [
+        {
+          "fixId": "2297ce6d_ede1c897",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 434,
+                "startChar": 0,
+                "endLine": 435,
+                "endChar": 0
+              },
+              "replacement": "    ExplicitZeroMemory(ArrayView\u003cT\u003e(data(), capacity_).subview(size_, count));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
