@@ -116,7 +116,7 @@ class ChannelReceiveTest : public Test {
     report.SetRtpTimestamp(RtpNow());
     report.SetPacketCount(0);
     report.SetOctetCount(0);
-    report.Create(&packet[0], &pos, packet.size(), nullptr);
+    report.Create(&packet[0], &pos, packet.size(), [](auto) { ADD_FAILURE(); });
     // No report blocks.
     packet.resize(pos);
     return packet;
@@ -135,7 +135,7 @@ class ChannelReceiveTest : public Test {
 
     std::vector<uint8_t> packet(1024);
     size_t pos = 0;
-    report.Create(&packet[0], &pos, packet.size(), nullptr);
+    report.Create(&packet[0], &pos, packet.size(), [](auto) { ADD_FAILURE(); });
     packet.resize(pos);
     return packet;
   }

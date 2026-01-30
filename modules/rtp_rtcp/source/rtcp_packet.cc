@@ -23,10 +23,12 @@ namespace rtcp {
 
 Buffer RtcpPacket::Build() const {
   Buffer packet = Buffer::CreateWithCapacity(BlockLength());
-
   packet.AppendData(BlockLength(), [&](ArrayView<uint8_t> data) {
     size_t length = 0;
-    bool created = Create(data.data(), &length, data.size(), nullptr);
+    bool created =
+        Create(data.data(), &length, data.size(), [](ArrayView<const uint8_t>) {
+          RTC_DCHECK_NOTREACHED() << "Fragmentation not supported.";
+        });
     RTC_DCHECK(created) << "Invalid packet is not supported.";
     RTC_DCHECK_EQ(length, data.size())
         << "BlockLength mispredicted size used by Create";
@@ -49,7 +51,6 @@ bool RtcpPacket::OnBufferFull(uint8_t* packet,
                               PacketReadyCallback callback) const {
   if (*index == 0)
     return false;
-  RTC_DCHECK(callback) << "Fragmentation not supported.";
   callback(ArrayView<const uint8_t>(packet, *index));
   *index = 0;
   return true;

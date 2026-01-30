@@ -1400,8 +1400,8 @@ TEST_P(RtcEventLogEncoderSimpleTest, RtcEventLargeCompoundRtcpPacketIncoming) {
     bye.SetReason(reason);
     bye.SetSenderSsrc(0x12345678);
     packet.SetSize(packet.size() + bye.BlockLength());
-    bool created =
-        bye.Create(packet.data(), &index, packet.capacity(), nullptr);
+    bool created = bye.Create(packet.data(), &index, packet.capacity(),
+                              [](auto) { ADD_FAILURE(); });
     ASSERT_TRUE(created);
     ASSERT_EQ(index, packet.size());
   }
