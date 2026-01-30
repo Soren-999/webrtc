@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9cc788_719a8cc7",
+        "filename": "modules/video_coding/utility/ivf_file_writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-01-30T12:05:27Z",
+      "side": 1,
+      "message": "This is a bit of a behavior change. Iiuc, the previous version would return a valid IvfFileWriter but with a closed file (as if the byte_limit had already been exceeded) if failing to open the file.",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "2e6e500503e9bc872804cea9dcc60b2244bccde9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
