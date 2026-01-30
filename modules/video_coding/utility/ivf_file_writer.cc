@@ -61,9 +61,13 @@ std::unique_ptr<IvfFileWriter> IvfFileWriter::Wrap(FileWrapper file,
 }
 
 std::unique_ptr<IvfFileWriter> IvfFileWriter::Wrap(absl::string_view filename,
-                                                   size_t byte_limit) {
+                                                   size_t byte_limit,
+                                                   int* error /*=nullptr*/) {
+  FileWrapper ivf_file = FileWrapper::OpenWriteOnly(filename, error);
+  if (error && *error != 0)
+    return nullptr;
   return std::unique_ptr<IvfFileWriter>(
-      new IvfFileWriter(FileWrapper::OpenWriteOnly(filename), byte_limit));
+      new IvfFileWriter(std::move(ivf_file), byte_limit));
 }
 
 bool IvfFileWriter::WriteHeader() {
