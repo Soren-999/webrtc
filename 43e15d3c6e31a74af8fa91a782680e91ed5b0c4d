@@ -307,6 +307,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7628d4_eab37d52",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "i think we\u0027ve settled on this one.",
+      "parentUuid": "7f857d24_bb347194",
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9555b47_f6445e8e",
@@ -392,6 +410,30 @@
       "side": 1,
       "message": "There\u0027s plenty of tests that could be written. And some should - when I was working on the abs-capture-timestamp extension, I landed UMAs that show pretty conclusively that there\u0027s something wrong in the way we calculate these things now. But I left that off because it was too many layers of code to understand in order to understand what was happening, and because there didn\u0027t seem to be organizational energy to push that.\n\nHaving this test at that time would have made my life easier.",
       "parentUuid": "c2d2b8f0_c494bc2d",
+      "range": {
+        "startLine": 1219,
+        "startChar": 25,
+        "endLine": 1219,
+        "endChar": 57
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd55855d_ebab2b97",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8d2c89be_6589f7ae",
       "range": {
         "startLine": 1219,
         "startChar": 25,

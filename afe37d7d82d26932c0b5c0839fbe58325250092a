@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4cbadb9_7321506e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Thanks! Fixed the nits.",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c51a07e4_4a745fba",
@@ -186,6 +203,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76b14a9_7524a9a0",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51a07e4_4a745fba",
+      "range": {
+        "startLine": 152,
+        "startChar": 16,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f6190f2_d4faeeed",
@@ -264,6 +305,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9ba4fbf5_bd679589",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9b9b20_32beedc3",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 50
+      },
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "11557867_53e27f94",
         "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
         "patchSetId": 2
@@ -328,6 +393,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e10f1455_0c755a71",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1792e57_849c6e05",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 25
+      },
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2f302dd5_66148f05",
         "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
         "patchSetId": 2
@@ -380,6 +469,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c27068f5_1325d839",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2cb7eb43_14613f8b",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "41f2e081_3fbf871c",
         "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
         "patchSetId": 2
@@ -391,6 +498,30 @@
       "writtenOn": "2026-01-30T10:28:20Z",
       "side": 1,
       "message": "Is this call needed?\n\nThis one does some RTT related processing, but later code in this test doesn\u0027t rely on that processing - it queries NonSender and Sender stats that are populated when handling incoming RTCP message, not on periodic process.\n\n(and it seems this is the only call into non-public function of the RtpRtcpImpl, so if this one is removed, befriending can be removed to)",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1244,
+        "endChar": 38
+      },
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751ff78e_53b4ce93",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Apparently this is the call that triggers the receiver to process the incoming DLRR, but it seems that it\u0027s called internally on a clock based thread, so AdvanceTime() will cause it to trigger. Removed call (and FRIEND) - the test still passes.",
+      "parentUuid": "41f2e081_3fbf871c",
       "range": {
         "startLine": 1243,
         "startChar": 0,
@@ -438,6 +569,30 @@
           ]
         }
       ],
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038f1764_52e9f8df",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T12:43:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b9c830e1_1fe4ee81",
+      "range": {
+        "startLine": 1269,
+        "startChar": 49,
+        "endLine": 1269,
+        "endChar": 54
+      },
       "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
