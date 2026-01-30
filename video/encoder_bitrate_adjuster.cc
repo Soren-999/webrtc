@@ -385,12 +385,7 @@ void EncoderBitrateAdjuster::OnEncodedFrame(DataSize size,
   // Detectors may not exist, for instance if ScreenshareLayers is used.
   auto& detector = overshoot_detectors_[stream_index][temporal_index];
   if (detector) {
-    // Due to http://bugs.webrtc.org/439515766, and sensitivity of some
-    // bandwidth estimation algorithms, this must round down to maintain
-    // behavior with TimeMillis. This may be removed either by migrating the
-    // whole algorithm to use Timestamp/TimeDelta, or when TimeMillis has been
-    // removed.
-    detector->OnEncodedFrame(size.bytes(), clock_.TimeInMicroseconds() / 1000);
+    detector->OnEncodedFrame(size.bytes(), clock_.TimeInMilliseconds());
   }
   if (media_rate_trackers_[stream_index]) {
     media_rate_trackers_[stream_index]->OnDataProduced(size,

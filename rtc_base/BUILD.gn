@@ -598,6 +598,7 @@ rtc_library("timeutils") {
     ":checks",
     ":safe_conversions",
     ":stringutils",
+    "../api/units:timestamp",
     "system:rtc_export",
   ]
 
