@@ -16,6 +16,23 @@
       "message": "ptal ?",
       "revId": "4e02bc15178b162e93e76f0e561f3236822baf4e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60dc3681_8f0082a4",
+        "filename": "p2p/dtls/dtls_ice_integration_fixture.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T21:16:57Z",
+      "side": 1,
+      "message": "Not sure configuring the network to make the DTLS default the truth makes sense. There\u0027s nothing magical about that value, apart from being in an RFC.",
+      "revId": "4e02bc15178b162e93e76f0e561f3236822baf4e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
