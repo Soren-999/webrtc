@@ -22,6 +22,30 @@
       },
       "revId": "2a077cce497ca2ea61c9aad476645a6162b34b28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d12b4e_6eecdaab",
+        "filename": "test/network/network_emulation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T14:22:27Z",
+      "side": 1,
+      "message": "Expanded to \u0027node_handle\u0027.\n\nhttp://go/cppref/cpp/container/map/extract.html#Version_3\n“unlinks the node that contains that element from the container and returns a node handle that owns it.”\n\nhttps://google.github.io/styleguide/cppguide.html#General_Naming_Rules\n“descriptiveness should be proportional to the name\u0027s scope of visibility.”",
+      "parentUuid": "31abc809_74904f4e",
+      "range": {
+        "startLine": 431,
+        "startChar": 9,
+        "endLine": 431,
+        "endChar": 10
+      },
+      "revId": "2a077cce497ca2ea61c9aad476645a6162b34b28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
