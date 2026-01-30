@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0602dd93_214cb3b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T20:50:21Z",
+      "side": 1,
+      "message": "Short term yes, we can wrap T* into child iterators class, but that would require lots of boiler-plate (need iterator, const_iterator, conversion between them, might need to update some code that assume iterators is a pointer, hopefully reverse iterators are not needed).\n\nBut may be long term better time investment could be replacing all usages of Buffer with std::vector, and removing Buffer class altogether. I suspect the main advantage it has is ability to write to uninitialized memory, so might need to think how not to loose performance when we do such writes.\n\nI\u0027ll think a bit more when I\u0027ll be at computer and can experiment with coding and that test in particular.",
+      "parentUuid": "6260618a_c25afa7b",
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7da9bf3_d32fc1dd",
