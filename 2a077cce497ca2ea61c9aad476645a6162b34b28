@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31abc809_74904f4e",
+        "filename": "test/network/network_emulation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-01-30T14:14:35Z",
+      "side": 1,
+      "message": "I\u0027d prefer a more explicit name, especially when the type is hidden.",
+      "range": {
+        "startLine": 431,
+        "startChar": 9,
+        "endLine": 431,
+        "endChar": 10
+      },
+      "revId": "2a077cce497ca2ea61c9aad476645a6162b34b28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
