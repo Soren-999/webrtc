@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3b841f_e510dbe3",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T12:49:39Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/119\n\n“When declaring namespace aliases and using-declarations, use fully qualified names (with leading `::`)”",
+      "revId": "1dc43c7ec2284a0ed7bf892b667b5fcd9cd05d13",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
