@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8882721f_2d5f1f96",
+        "filename": "api/video_codecs/video_encoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-30T16:05:13Z",
+      "side": 1,
+      "message": "There was a merging issue which left it out initially.\n\nand thanks for the suggestion. I read up on maintain-framerate-and-resolution. But I\u0027d say our use case is narrower: async GPU encoders can trip CPU overuse detection spuriously, so we want a per‑encoder opt‑out of CPU overuse detection only while leaving other adaptation behavior unchanged. Thats why we wanted to add enable_cpu_overuse_detection in EncoderInfo and have SEA preserve it.",
+      "parentUuid": "b11e6b5f_75b30c89",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 37
+      },
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "811c3888_a7bb092a",
         "filename": "media/engine/simulcast_encoder_adapter.cc",
         "patchSetId": 1
@@ -137,6 +161,24 @@
           ]
         }
       ],
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89bb8a4_cf647178",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-01-30T16:05:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "811c3888_a7bb092a",
       "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
