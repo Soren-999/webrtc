@@ -22,6 +22,30 @@
       },
       "revId": "2e6e500503e9bc872804cea9dcc60b2244bccde9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94bc8a4_4a2731c4",
+        "filename": "modules/video_coding/utility/ivf_file_writer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-01-30T12:41:53Z",
+      "side": 1,
+      "message": "good point, I updated the code to keep the same behavior",
+      "parentUuid": "fd9cc788_719a8cc7",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "2e6e500503e9bc872804cea9dcc60b2244bccde9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
