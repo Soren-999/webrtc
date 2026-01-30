@@ -819,12 +819,10 @@ bool VideoCodecTestFixtureImpl::SetUpAndInitObjects(
           const std::string output_file_path = output_filename_base + "tl" +
                                                std::to_string(temporal_idx) +
                                                ".ivf";
-          FileWrapper ivf_file = FileWrapper::OpenWriteOnly(output_file_path);
-
           const VideoProcessor::LayerKey layer_key(simulcast_svc_idx,
                                                    temporal_idx);
           encoded_frame_writers_[layer_key] =
-              IvfFileWriter::Wrap(std::move(ivf_file), /*byte_limit=*/0);
+              IvfFileWriter::Wrap(output_file_path, /*byte_limit=*/0);
         }
       }
 

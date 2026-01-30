@@ -116,9 +116,8 @@ class FrameDumpingEncoder : public VideoEncoder, public EncodedImageCallback {
     if (it != writers_by_simulcast_index_.end()) {
       return *it->second;
     }
-    auto writer = IvfFileWriter::Wrap(
-        FileWrapper::OpenWriteOnly(FilenameFromSimulcastIndex(index)),
-        /*byte_limit=*/100'000'000);
+    auto writer = IvfFileWriter::Wrap(FilenameFromSimulcastIndex(index),
+                                      /*byte_limit=*/100'000'000);
     auto* writer_ptr = writer.get();
     writers_by_simulcast_index_.insert(
         std::make_pair(index, std::move(writer)));

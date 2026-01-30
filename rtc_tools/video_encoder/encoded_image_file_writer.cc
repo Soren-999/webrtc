@@ -53,8 +53,7 @@ EncodedImageFileWriter::EncodedImageFileWriter(
            << j << ".ivf";
 
       decode_target_writers_.emplace_back(std::make_pair(
-          IvfFileWriter::Wrap(FileWrapper::OpenWriteOnly(name.str()), 0),
-          name.str()));
+          IvfFileWriter::Wrap(name.str(), /*byte_limit=*/0), name.str()));
     }
   }
 }
