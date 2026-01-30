@@ -50,6 +50,24 @@
       "message": "Sorry about the delay - a few other things unfortunately came up.\n\nHowever, I still don\u0027t think we need the mutex. What about something like this instead (split the Start() method into Connect, Start and make the stream_ variable const):\n\nhttps://webrtc-review.googlesource.com/c/src/+/444860",
       "revId": "ce4b5d1c70870786224d9b22bbb087d8968fed81",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f616998_3df8795a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-01-30T22:21:46Z",
+      "side": 1,
+      "message": "Thanks, Tommi! I\u0027ve updated the code to match your suggestion: split Start() into Connect() and Start(), and removed the Mutex entirely. I also verified the benchmark client logic to ensure Connect() is called before Start()",
+      "parentUuid": "71e6073e_a38b9b08",
+      "revId": "ce4b5d1c70870786224d9b22bbb087d8968fed81",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
