@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e31b9e7_b1ccca7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T21:22:38Z",
+      "side": 1,
+      "message": "After cleaning up a lot of the cases, I think the main user of uninitalized memory is the video buffer. That\u0027s probably where it has the most impact. It would be nice to make a special case for that (VideoBuffer?) and declare [[deprecated]] Buffer \u003d std::vector....",
+      "parentUuid": "0602dd93_214cb3b1",
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7da9bf3_d32fc1dd",
