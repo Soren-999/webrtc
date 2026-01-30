@@ -18,6 +18,174 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19863bd_5de32482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "since you find these tests helpful, let them be.\n\nadding some style nits",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51a07e4_4a745fba",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "use lower case for local variables.",
+      "range": {
+        "startLine": 152,
+        "startChar": 16,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42d45ee6_4488d928",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": "  const NtpTime t1 \u003d local_clock_.CurrentNtpTime();\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "  const TimeDelta one_way_delay \u003d TimeDelta::Millis(10);\n  const TimeDelta remote_processing_delay \u003d TimeDelta::Millis(5);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "  AdvanceTime(one_way_delay);            // Remote receives RRTR at T2.\n  AdvanceTime(remote_processing_delay);  // Remote sends DLRR at T3.\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 165,
+                "endChar": 0
+              },
+              "replacement": "  AdvanceTime(one_way_delay);  // Local receives DLRR at T4.\n  const NtpTime t4 \u003d local_clock_.CurrentNtpTime();\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 168,
+                "startChar": 0,
+                "endLine": 169,
+                "endChar": 0
+              },
+              "replacement": "  const uint32_t last_rr \u003d CompactNtp(t1);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "      SaturatedToCompactNtp(remote_processing_delay);\n  const uint32_t now_ntp \u003d CompactNtp(t4);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 175,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "  // Expect RTT to be approximately 20ms (2 * one_way_delay).\n  EXPECT_NEAR(rtt.ms(), 2 * one_way_delay.ms(), 1);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "  ReceiveRemoteSr(one_way_delay, rtt);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 186,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": "  ReceiveRemoteSr(one_way_delay, rtt);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 190,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": "  ReceiveRemoteSr(one_way_delay, rtt);\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "  constexpr int64_t dlrr_epsilon \u003d 10000;\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 197,
+                "startChar": 0,
+                "endLine": 198,
+                "endChar": 0
+              },
+              "replacement": "              kRemoteToLocalClockOffsetNtp, dlrr_epsilon);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f6190f2_d4faeeed",
@@ -53,6 +221,128 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cd39be_05bf6c4f",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "I failed to see that as I do not see connection between computing rtt, and passing it multiple times into the estimator_.",
+      "parentUuid": "a06bc856_b9e8c320",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9b9b20_32beedc3",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "prefer compare TimeDelta comparision without converting to milliseconds.\n\n```\n#include \"test/near_matcher.h\"\nEXPECT_THAT(rtt, Near(2 * kOneWayDelay, TimeDelta::Millis(1)));\n```",
+      "range": {
+        "startLine": 176,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 50
+      },
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11557867_53e27f94",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "please add thousand separator to make it easier to read.",
+      "range": {
+        "startLine": 195,
+        "startChar": 35,
+        "endLine": 195,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "603029d5_2e71b10b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "  constexpr int64_t kDlrrEpsilon \u003d 10\u0027000;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1792e57_849c6e05",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "consider not to silently assume returned values is not nullopt, i.e. avoid crash on failure, e.g.:\n```\nEXPECT_THAT(estimator_.EstimateRemoteToLocalClockOffset(),\n            Optional(Near(kRemoteToLocalClockOffsetNtp, kDlrrEpsilon)));\n```",
+      "range": {
+        "startLine": 196,
+        "startChar": 14,
+        "endLine": 196,
+        "endChar": 25
+      },
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f302dd5_66148f05",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "befriending tests is generally discouraged:\nhttps://abseil.io/tips/135\n“(Avoid) Using FRIEND_TEST”",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd7ebdd_7e977198",
@@ -84,6 +374,70 @@
       "side": 1,
       "message": "Agree that those unit tests are noeeded. That\u0027s a next step.",
       "parentUuid": "ecd7ebdd_7e977198",
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f2e081_3fbf871c",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "Is this call needed?\n\nThis one does some RTT related processing, but later code in this test doesn\u0027t rely on that processing - it queries NonSender and Sender stats that are populated when handling incoming RTCP message, not on periodic process.\n\n(and it seems this is the only call into non-public function of the RtpRtcpImpl, so if this one is removed, befriending can be removed to)",
+      "range": {
+        "startLine": 1243,
+        "startChar": 0,
+        "endLine": 1244,
+        "endChar": 38
+      },
+      "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c830e1_1fe4ee81",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "please add thousand separator to make lots of zeros in a row easier to read.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 49,
+        "endLine": 1269,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c58a17e0_f5a5c04e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_rtcp_impl2_unittest.cc",
+              "range": {
+                "startLine": 1268,
+                "startChar": 0,
+                "endLine": 1270,
+                "endChar": 0
+              },
+              "replacement": "  // 40\u0027000 ticks \u003d~0.08 milliseconds.\n  constexpr int64_t kNtpTimeTicksOffsetEpsilon \u003d 40\u0027000;\n"
+            }
+          ]
+        }
+      ],
       "revId": "afe37d7d82d26932c0b5c0839fbe58325250092a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

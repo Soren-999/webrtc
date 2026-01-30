@@ -185,6 +185,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3df49e0b_f1b4a41c",
+        "filename": "modules/rtp_rtcp/g3doc/remote_timestamp_estimation.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-30T10:28:20Z",
+      "side": 1,
+      "message": "Yes, RFC3661 refer to that figure because it exactly the same for RRTR/DLRR.\n\nRTT calculation for SR/RR in this test would only differ in comments and variable names:\n```\n// 1. Simulate sending SR.\nconst NtpTime t1 \u003d local_clock_.CurrentNtpTime();\n\n// 2. Simulate receiving SR and sending RR with ReportBlock.\n// Assume a one-way delay of 10ms and a remote processing delay of 5ms.\nconst TimeDelta kOneWayDelay \u003d TimeDelta::Millis(10);\nconst TimeDelta kRemoteProcessingDelay \u003d TimeDelta::Millis(5);\n\nAdvanceTime(kOneWayDelay);            // Remote receives SR at T2.\nAdvanceTime(kRemoteProcessingDelay);  // Remote sends RR at T3.\n\n// 3. Sender receives RR.\nAdvanceTime(kOneWayDelay);  // Local receives DLRR at T4.\nconst NtpTime t4 \u003d local_clock_.CurrentNtpTime();\n\n// RTT calculation (as done in RTCPReceiver::HandleReportBlock):\n// RTT \u003d (T4 - T1) - (T3 - T2)\nconst uint32_t send_time_ntp \u003d CompactNtp(T1);\nconst uint32_t delay_ntp \u003d SaturatedToCompactNtp(kRemoteProcessingDelay);\nconst uint32_t receive_time_ntp  \u003d CompactNtp(T4);\nconst uint32_t rtt_ntp \u003d receive_time_ntp - delay_ntp  - send_time_ntp;\nconst TimeDelta rtt \u003d CompactNtpRttToTimeDelta(rtt_ntp);\n```",
+      "parentUuid": "28dffbf6_aabb7d78",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "43e15d3c6e31a74af8fa91a782680e91ed5b0c4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "21904915_8d98a333",
         "filename": "modules/rtp_rtcp/g3doc/remote_timestamp_estimation.md",
         "patchSetId": 1
