@@ -1473,123 +1473,6 @@ TEST_P(PeerConnectionIntegrationTest,
   ASSERT_TRUE(ExpectNewFrames(media_expectations));
 }
 
-// Test that we can receive the audio output level from a remote audio track.
-// TODO(deadbeef): Use a fake audio source and verify that the output level is
-// exactly what the source on the other side was configured with.
-TEST_P(PeerConnectionIntegrationTest, GetAudioOutputLevelStatsWithOldStatsApi) {
-  ASSERT_TRUE(CreatePeerConnectionWrappers());
-  ConnectFakeSignaling();
-  // Just add an audio track.
-  caller()->AddAudioTrack();
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-
-  // Get the audio output level stats. Note that the level is not available
-  // until an RTCP packet has been received.
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->OldGetStats()->AudioOutputLevel(); },
-                Gt(0), {.timeout = kMaxWaitForFrames}),
-      IsRtcOk());
-}
-
-// Test that an audio input level is reported.
-// TODO(deadbeef): Use a fake audio source and verify that the input level is
-// exactly what the source was configured with.
-TEST_P(PeerConnectionIntegrationTest, GetAudioInputLevelStatsWithOldStatsApi) {
-  ASSERT_TRUE(CreatePeerConnectionWrappers());
-  ConnectFakeSignaling();
-  // Just add an audio track.
-  caller()->AddAudioTrack();
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-
-  // Get the audio input level stats. The level should be available very
-  // soon after the test starts.
-  EXPECT_THAT(
-      WaitUntil([&] { return caller()->OldGetStats()->AudioInputLevel(); },
-                Gt(0), {.timeout = kMaxWaitForStats}),
-      IsRtcOk());
-}
-
-// Test that we can get incoming byte counts from both audio and video tracks.
-TEST_P(PeerConnectionIntegrationTest, GetBytesReceivedStatsWithOldStatsApi) {
-  ASSERT_TRUE(CreatePeerConnectionWrappers());
-  ConnectFakeSignaling();
-  caller()->AddAudioVideoTracks();
-  // Do offer/answer, wait for the callee to receive some frames.
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-
-  MediaExpectations media_expectations;
-  media_expectations.CalleeExpectsSomeAudioAndVideo();
-  ASSERT_TRUE(ExpectNewFrames(media_expectations));
-
-  // Get a handle to the remote tracks created, so they can be used as GetStats
-  // filters.
-  for (const auto& receiver : callee()->pc()->GetReceivers()) {
-    // We received frames, so we definitely should have nonzero "received bytes"
-    // stats at this point.
-    EXPECT_GT(
-        callee()->OldGetStatsForTrack(receiver->track().get())->BytesReceived(),
-        0);
-  }
-}
-
-// Test that we can get outgoing byte counts from both audio and video tracks.
-TEST_P(PeerConnectionIntegrationTest, GetBytesSentStatsWithOldStatsApi) {
-  ASSERT_TRUE(CreatePeerConnectionWrappers());
-  ConnectFakeSignaling();
-  auto audio_track = caller()->CreateLocalAudioTrack();
-  auto video_track = caller()->CreateLocalVideoTrack();
-  caller()->AddTrack(audio_track);
-  caller()->AddTrack(video_track);
-  // Do offer/answer, wait for the callee to receive some frames.
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-  MediaExpectations media_expectations;
-  media_expectations.CalleeExpectsSomeAudioAndVideo();
-  ASSERT_TRUE(ExpectNewFrames(media_expectations));
-
-  // The callee received frames, so we definitely should have nonzero "sent
-  // bytes" stats at this point.
-  EXPECT_GT(caller()->OldGetStatsForTrack(audio_track.get())->BytesSent(), 0);
-  EXPECT_GT(caller()->OldGetStatsForTrack(video_track.get())->BytesSent(), 0);
-}
-
-// Test that the track ID is associated with all local and remote SSRC stats
-// using the old GetStats() and more than 1 audio and more than 1 video track.
-// This is a regression test for crbug.com/906988
-TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
-       OldGetStatsAssociatesTrackIdForManyMediaSections) {
-  ASSERT_TRUE(CreatePeerConnectionWrappers());
-  ConnectFakeSignaling();
-  auto audio_sender_1 = caller()->AddAudioTrack();
-  auto video_sender_1 = caller()->AddVideoTrack();
-  auto audio_sender_2 = caller()->AddAudioTrack();
-  auto video_sender_2 = caller()->AddVideoTrack();
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-
-  MediaExpectations media_expectations;
-  media_expectations.CalleeExpectsSomeAudioAndVideo();
-  ASSERT_THAT(
-      WaitUntil([&] { return ExpectNewFrames(media_expectations); }, IsTrue()),
-      IsRtcOk());
-
-  std::vector<std::string> track_ids = {
-      audio_sender_1->track()->id(), video_sender_1->track()->id(),
-      audio_sender_2->track()->id(), video_sender_2->track()->id()};
-
-  auto caller_stats = caller()->OldGetStats();
-  EXPECT_THAT(caller_stats->TrackIds(), UnorderedElementsAreArray(track_ids));
-  auto callee_stats = callee()->OldGetStats();
-  EXPECT_THAT(callee_stats->TrackIds(), UnorderedElementsAreArray(track_ids));
-}
 
 // Test that the new GetStats() returns stats for all outgoing/incoming streams
 // with the correct track identifiers if there are more than one audio and more
@@ -1687,29 +1570,6 @@ TEST_P(PeerConnectionIntegrationTest,
   ASSERT_GT(*inbound_stream_stats[0]->bytes_received, 0U);
 }
 
-// Same as above but for the legacy stats implementation.
-TEST_P(PeerConnectionIntegrationTest,
-       GetStatsForUnsignaledStreamWithOldStatsApi) {
-  ASSERT_TRUE(CreatePeerConnectionWrappers());
-  ConnectFakeSignaling();
-  caller()->AddAudioTrack();
-  // Remove SSRCs and MSIDs from the received offer SDP.
-  callee()->SetReceivedSdpMunger(RemoveSsrcsAndMsids);
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
-              IsRtcOk());
-
-  // Note that, since the old stats implementation associates SSRCs with tracks
-  // using SDP, when SSRCs aren't signaled in SDP these stats won't have an
-  // associated track ID. So we can't use the track "selector" argument.
-  //
-  // Also, we use "EXPECT_TRUE_WAIT" because the stats collector may decide to
-  // return cached stats if not enough time has passed since the last update.
-  EXPECT_THAT(
-      WaitUntil([&] { return callee()->OldGetStats()->BytesReceived(); },
-                Gt(0)),
-      IsRtcOk());
-}
 
 // Test that we can successfully get the media related stats (audio level
 // etc.) for the unsignaled stream.
@@ -1767,14 +1627,17 @@ TEST_P(PeerConnectionIntegrationTest, Dtls10CipherStatsAndUmaMetrics) {
   callee()->AddAudioVideoTracks();
   caller()->CreateAndSetAndSignalOffer();
   ASSERT_THAT(WaitUntil([&] { return DtlsConnected(); }, IsTrue()), IsRtcOk());
+  std::string dtls_cipher;
+  std::string srtp_cipher;
   EXPECT_THAT(WaitUntil(
                   [&] {
-                    return SSLStreamAdapter::IsAcceptableCipher(
-                        caller()->OldGetStats()->DtlsCipher(), KT_DEFAULT);
+                    dtls_cipher = caller()->DtlsCipher();
+                    return SSLStreamAdapter::IsAcceptableCipher(dtls_cipher,
+                                                                KT_DEFAULT);
                   },
                   IsTrue()),
               IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return caller()->OldGetStats()->SrtpCipher(); },
+  EXPECT_THAT(WaitUntil([&] { return caller()->SrtpCipher(); },
                         Eq(SrtpCryptoSuiteToName(kDefaultSrtpCryptoSuite))),
               IsRtcOk());
 }
@@ -1790,14 +1653,17 @@ TEST_P(PeerConnectionIntegrationTest, Dtls12CipherStatsAndUmaMetrics) {
   callee()->AddAudioVideoTracks();
   caller()->CreateAndSetAndSignalOffer();
   ASSERT_THAT(WaitUntil([&] { return DtlsConnected(); }, IsTrue()), IsRtcOk());
+  std::string dtls_cipher;
+  std::string srtp_cipher;
   EXPECT_THAT(WaitUntil(
                   [&] {
-                    return SSLStreamAdapter::IsAcceptableCipher(
-                        caller()->OldGetStats()->DtlsCipher(), KT_DEFAULT);
+                    dtls_cipher = caller()->DtlsCipher();
+                    return SSLStreamAdapter::IsAcceptableCipher(dtls_cipher,
+                                                                KT_DEFAULT);
                   },
                   IsTrue()),
               IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return caller()->OldGetStats()->SrtpCipher(); },
+  EXPECT_THAT(WaitUntil([&] { return caller()->SrtpCipher(); },
                         Eq(SrtpCryptoSuiteToName(kDefaultSrtpCryptoSuite))),
               IsRtcOk());
 }

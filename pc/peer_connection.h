@@ -177,10 +177,6 @@ class PeerConnection : public PeerConnectionInternal,
   RTCErrorOr<scoped_refptr<DataChannelInterface>> CreateDataChannelOrError(
       const std::string& label,
       const DataChannelInit* config) override;
-  // WARNING: LEGACY. See peerconnectioninterface.h
-  [[deprecated]] bool GetStats(StatsObserver* observer,
-                               MediaStreamTrackInterface* track,
-                               StatsOutputLevel level) override;
   // Spec-complaint GetStats(). See peerconnectioninterface.h
   void GetStats(RTCStatsCollectorCallback* callback) override;
   void GetStats(scoped_refptr<RtpSenderInterface> selector,

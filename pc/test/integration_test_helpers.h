@@ -504,28 +504,6 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
     return min_frames;
   }
 
-  // Returns a MockStatsObserver in a state after stats gathering finished,
-  // which can be used to access the gathered stats.
-  scoped_refptr<MockStatsObserver> OldGetStatsForTrack(
-      MediaStreamTrackInterface* track) {
-    auto observer = make_ref_counted<MockStatsObserver>();
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    EXPECT_TRUE(peer_connection_->GetStats(
-        observer.get(), nullptr,
-        PeerConnectionInterface::kStatsOutputLevelStandard));
-#pragma clang diagnostic pop
-    EXPECT_THAT(
-        WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
-        IsRtcOk());
-    return observer;
-  }
-
-  // Version that doesn't take a track "filter", and gathers all stats.
-  scoped_refptr<MockStatsObserver> OldGetStats() {
-    return OldGetStatsForTrack(nullptr);
-  }
-
   // Synchronously gets stats and returns them. If it times out, fails the test
   // and returns null.
   scoped_refptr<const RTCStatsReport> NewGetStats() {
@@ -535,6 +513,26 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
         WaitUntil([&] { return callback->called(); }, ::testing::IsTrue()),
         IsRtcOk());
     return callback->report();
+  }
+
+  std::string DtlsCipher() {
+    auto report = NewGetStats();
+    if (!report)
+      return "";
+    auto stats = report->GetStatsOfType<RTCTransportStats>();
+    if (stats.empty() || !stats[0]->dtls_cipher.has_value())
+      return "";
+    return *stats[0]->dtls_cipher;
+  }
+
+  std::string SrtpCipher() {
+    auto report = NewGetStats();
+    if (!report)
+      return "";
+    auto stats = report->GetStatsOfType<RTCTransportStats>();
+    if (stats.empty() || !stats[0]->srtp_cipher.has_value())
+      return "";
+    return *stats[0]->srtp_cipher;
   }
 
   int rendered_width() {
@@ -1873,8 +1871,20 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
     ASSERT_THAT(WaitUntil([&] { return DtlsConnected(); }, ::testing::IsTrue()),
                 IsRtcOk());
     EXPECT_THAT(
-        WaitUntil([&] { return caller()->OldGetStats()->SrtpCipher(); },
-                  ::testing::Eq(SrtpCryptoSuiteToName(expected_cipher_suite))),
+        WaitUntil(
+            [&] {
+              auto report = caller()->NewGetStats();
+              if (!report) {
+                return std::string();
+              }
+              auto transport_stats =
+                  report->GetStatsOfType<RTCTransportStats>();
+              if (transport_stats.empty()) {
+                return std::string();
+              }
+              return *transport_stats[0]->srtp_cipher;
+            },
+            ::testing::Eq(SrtpCryptoSuiteToName(expected_cipher_suite))),
         IsRtcOk());
   }
 

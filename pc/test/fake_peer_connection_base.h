@@ -157,12 +157,6 @@ class FakePeerConnectionBase : public PeerConnectionInternal {
     return {};
   }
 
-  [[deprecated]] bool GetStats(StatsObserver* observer,
-                               MediaStreamTrackInterface* track,
-                               StatsOutputLevel level) override {
-    return false;
-  }
-
   void GetStats(RTCStatsCollectorCallback* callback) override {}
   void GetStats(scoped_refptr<RtpSenderInterface> selector,
                 scoped_refptr<RTCStatsCollectorCallback> callback) override {}

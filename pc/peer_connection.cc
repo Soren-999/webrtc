@@ -1335,33 +1335,6 @@ PeerConnection::GetTransceivers() const {
   return all_transceivers;
 }
 
-bool PeerConnection::GetStats(StatsObserver* observer,
-                              MediaStreamTrackInterface* track,
-                              StatsOutputLevel level) {
-  TRACE_EVENT0("webrtc", "PeerConnection::GetStats (legacy)");
-  RTC_DCHECK_RUN_ON(signaling_thread());
-  if (!observer) {
-    RTC_LOG(LS_ERROR) << "Legacy GetStats - observer is NULL.";
-    return false;
-  }
-  RTC_LOG_THREAD_BLOCK_COUNT();
-
-  legacy_stats_->UpdateStats(level);
-
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(4);
-
-  // The LegacyStatsCollector is used to tell if a track is valid because it may
-  // remember tracks that the PeerConnection previously removed.
-  if (track && !legacy_stats_->IsValidTrack(track->id())) {
-    RTC_LOG(LS_WARNING) << "Legacy GetStats is called with an invalid track: "
-                        << track->id();
-    return false;
-  }
-  message_handler_.PostGetStats(observer, legacy_stats_.get(), track);
-
-  return true;
-}
-
 void PeerConnection::GetStats(RTCStatsCollectorCallback* callback) {
   TRACE_EVENT0("webrtc", "PeerConnection::GetStats");
   RTC_DCHECK_RUN_ON(signaling_thread());

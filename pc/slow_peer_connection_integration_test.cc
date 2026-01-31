@@ -232,38 +232,6 @@ TEST_P(PeerConnectionIntegrationTest,
   EXPECT_GT(client_2_cert_verifier->call_count_, 0u);
 }
 
-// Test that we can get capture start ntp time.
-TEST_P(PeerConnectionIntegrationTest, GetCaptureStartNtpTimeWithOldStatsApi) {
-  ASSERT_TRUE(CreatePeerConnectionWrappers());
-  ConnectFakeSignaling();
-  caller()->AddAudioTrack();
-
-  callee()->AddAudioTrack();
-
-  // Do offer/answer, wait for the callee to receive some frames.
-  caller()->CreateAndSetAndSignalOffer();
-  ASSERT_THAT(
-      WaitUntil([&] { return SignalingStateStable(); }, ::testing::IsTrue()),
-      IsRtcOk());
-
-  // Get the remote audio track created on the receiver, so they can be used as
-  // GetStats filters.
-  auto receivers = callee()->pc()->GetReceivers();
-  ASSERT_EQ(1u, receivers.size());
-  auto remote_audio_track = receivers[0]->track();
-
-  // Get the audio output level stats. Note that the level is not available
-  // until an RTCP packet has been received.
-  EXPECT_THAT(WaitUntil(
-                  [&] {
-                    return callee()
-                        ->OldGetStatsForTrack(remote_audio_track.get())
-                        ->CaptureStartNtpTime();
-                  },
-                  ::testing::Gt(0), {.timeout = 2 * kMaxWaitForFrames}),
-              IsRtcOk());
-}
-
 // Test that firewalling the ICE connection causes the clients to identify the
 // disconnected state and then removing the firewall causes them to reconnect.
 class PeerConnectionIntegrationIceStatesTest

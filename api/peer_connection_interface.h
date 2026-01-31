@@ -922,26 +922,6 @@ class RTC_EXPORT PeerConnectionInterface : public RefCountInterface {
   virtual std::vector<scoped_refptr<RtpTransceiverInterface>> GetTransceivers()
       const = 0;
 
-  // The legacy non-compliant GetStats() API. This correspond to the
-  // callback-based version of getStats() in JavaScript. The returned metrics
-  // are UNDOCUMENTED and many of them rely on implementation-specific details.
-  // The goal is to DELETE THIS VERSION but we can't today because it is heavily
-  // relied upon by third parties. See https://crbug.com/822696.
-  //
-  // This version is wired up into Chrome. Any stats implemented are
-  // automatically exposed to the Web Platform. This has BYPASSED the Chrome
-  // release processes for years and lead to cross-browser incompatibility
-  // issues and web application reliance on Chrome-only behavior.
-  //
-  // This API is in "maintenance mode", serious regressions should be fixed but
-  // adding new stats is highly discouraged.
-  //
-  // TODO(hbos): Deprecate and remove this when third parties have migrated to
-  // the spec-compliant GetStats() API. https://crbug.com/822696
-  [[deprecated]] virtual bool GetStats(
-      StatsObserver* observer,
-      MediaStreamTrackInterface* track,  // Optional
-      StatsOutputLevel level) = 0;
   // The spec-compliant GetStats() API. This correspond to the promise-based
   // version of getStats() in JavaScript. Implementation status is described in
   // api/stats/rtcstats_objects.h. For more details on stats, see spec:

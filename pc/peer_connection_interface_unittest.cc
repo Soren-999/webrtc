@@ -928,14 +928,12 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
   // It does not verify the values in the StatReports since a RTCP packet might
   // be required.
   bool DoGetStats(MediaStreamTrackInterface* track) {
-    auto observer = make_ref_counted<MockStatsObserver>();
-    if (!pc_->GetStats(observer.get(), track,
-                       PeerConnectionInterface::kStatsOutputLevelStandard))
-      return false;
-    EXPECT_THAT(WaitUntil([&] { return observer->called(); }, IsTrue(),
+    auto callback = make_ref_counted<MockRTCStatsCollectorCallback>();
+    pc_->GetStats(callback.get());
+    EXPECT_THAT(WaitUntil([&] { return callback->called(); }, IsTrue(),
                           {.timeout = TimeDelta::Millis(kTimeout)}),
                 IsRtcOk());
-    return observer->called();
+    return callback->called();
   }
 
   // Call the standards-compliant GetStats function.

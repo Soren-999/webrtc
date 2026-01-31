@@ -102,15 +102,11 @@ class StatsObserverAdapter : public StatsObserver {
     completionHandler:
         (void (^)(NSArray<RTC_OBJC_TYPE(RTCLegacyStatsReport) *> *stats))
             completionHandler {
-  webrtc::scoped_refptr<webrtc::StatsObserverAdapter> observer =
-      webrtc::make_ref_counted<webrtc::StatsObserverAdapter>(completionHandler);
-  webrtc::PeerConnectionInterface::StatsOutputLevel nativeOutputLevel =
-      [[self class] nativeStatsOutputLevelForLevel:statsOutputLevel];
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-  self.nativePeerConnection->GetStats(
-      observer.get(), mediaStreamTrack.nativeTrack.get(), nativeOutputLevel);
-#pragma clang diagnostic pop
+  // GetStats is deprecated and removed.
+  // TODO(tommi): Remove this method from the interface.
+  if (completionHandler) {
+    completionHandler(@[]);
+  }
 }
 
 @end
