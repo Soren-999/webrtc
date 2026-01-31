@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006134e8_d8c6b4ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-31T10:47:25Z",
+      "side": 1,
+      "message": "almost there",
+      "revId": "80e26f85cb433173c73e0b9c0804abdc586d7dcf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ba4bfd_c66c2c12",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-31T10:47:25Z",
+      "side": 1,
+      "message": "since now it seems that SessionData must have a valid stream_ member variable, you could add a check for that here.",
+      "fixSuggestions": [
+        {
+          "fixId": "916f68fc_c80ecbf7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "  explicit SessionData(T* stream) : stream_(stream) {\n    RTC_CHECK(stream_);\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80e26f85cb433173c73e0b9c0804abdc586d7dcf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6308c87e_adf4b5ce",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-31T10:47:25Z",
+      "side": 1,
+      "message": "and then you can remove these sort of checks, since stream_ will always be non nullptr.",
+      "fixSuggestions": [
+        {
+          "fixId": "7733d4e7_ac591067",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "80e26f85cb433173c73e0b9c0804abdc586d7dcf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58fa8bb_a6655e0e",
+        "filename": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-31T10:47:25Z",
+      "side": 1,
+      "message": "You can remove this now",
+      "fixSuggestions": [
+        {
+          "fixId": "b180e989_4566edfb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/data_channel_benchmark/grpc_signaling.cc",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "80e26f85cb433173c73e0b9c0804abdc586d7dcf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
