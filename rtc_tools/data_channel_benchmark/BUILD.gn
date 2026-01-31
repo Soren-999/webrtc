@@ -84,3 +84,4 @@ rtc_executable("data_channel_benchmark") {
     "//third_party/abseil-cpp/absl/time",
   ]
 }
+
