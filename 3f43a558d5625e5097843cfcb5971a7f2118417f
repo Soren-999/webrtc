@@ -16,6 +16,203 @@
       "message": "Last scratching at the uninitialized-memory itch before I go on vacation.\nThere\u0027s a micro-CL in Chromiuim that needs to land before this one.",
       "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74828e07_af27b653",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-31T18:15:26Z",
+      "side": 1,
+      "message": "Why inherit rather than alias?\nIn addition to forwarding constructors this type has only static factories, but they can be in CoWBuffer itself",
+      "fixSuggestions": [
+        {
+          "fixId": "9bbc1c3e_981535da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/copy_on_write_buffer.h",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "      buffer_ \u003d size \u003e 0 ? make_ref_counted\u003cRefCountedBuffer\u003e(data, size, size)\n                         : nullptr;\n"
+            },
+            {
+              "path": "rtc_base/copy_on_write_buffer.h",
+              "range": {
+                "startLine": 193,
+                "startChar": 0,
+                "endLine": 194,
+                "endChar": 0
+              },
+              "replacement": "      buffer_ \u003d make_ref_counted\u003cRefCountedBuffer\u003e(data, size,\n                                                    std::max(size, capacity()));\n"
+            },
+            {
+              "path": "rtc_base/copy_on_write_buffer.h",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "      buffer_ \u003d make_ref_counted\u003cRefCountedBuffer\u003e(data, size);\n"
+            },
+            {
+              "path": "rtc_base/copy_on_write_buffer.h",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "  using RefCountedBuffer \u003d RefCountedObjectWithoutRefCountInterface\u003cBuffer\u003e;\n"
+            },
+            {
+              "path": "rtc_base/copy_on_write_buffer.h",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 325,
+                "endChar": 0
+              },
+              "replacement": "  static scoped_refptr\u003cRefCountedBuffer\u003e CreateRefCountedBufferWithCapacity(\n      size_t capacity) {\n    return make_ref_counted\u003cRefCountedBuffer\u003e(\n        Buffer::CreateWithCapacity(capacity));\n  }\n  static scoped_refptr\u003cRefCountedBuffer\u003e\n  CreateRefCountedBufferUninitializedWithSize(size_t size) {\n    return make_ref_counted\u003cRefCountedBuffer\u003e(\n        Buffer::CreateUninitializedWithSize(size));\n  }\n  static scoped_refptr\u003cRefCountedBuffer\u003e\n  CreateRefCountedBufferUninitializedWithSizeAndCapacity(size_t size,\n                                                         size_t capacity) {\n    return make_ref_counted\u003cRefCountedBuffer\u003e(\n        Buffer::CreateUninitializedWithSizeAndCapacity(size, capacity));\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc07064_fe9d880d",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-31T18:15:26Z",
+      "side": 1,
+      "message": "Nor should it...\nThis is not a move constructor,\nThis look like regular constructor so should follow rules\n\u0027make single parameter constructor explicit\u0027\nAnd\n\u0027avoid rvalue references, pass by value instead\u0027.",
+      "fixSuggestions": [
+        {
+          "fixId": "31b47e89_3d05da44",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/copy_on_write_buffer.h",
+              "range": {
+                "startLine": 300,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": "    explicit RefCountedBuffer(Buffer buffer)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917871f0_9e855841",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-31T18:15:26Z",
+      "side": 1,
+      "message": "There is simpler sintqx for forwarding all constructors.",
+      "fixSuggestions": [
+        {
+          "fixId": "802ffeff_7054cd80",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/copy_on_write_buffer.h",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 309,
+                "endChar": 0
+              },
+              "replacement": "    // Forward all constructors from RefCountedObjectWithoutRefCountInterface.\n    using RefCountedObjectWithoutRefCountInterface\u003c\n        Buffer\u003e::RefCountedObjectWithoutRefCountInterface;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddfef11_6302a737",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-31T18:15:26Z",
+      "side": 1,
+      "message": "Some time ago I looked into this class and realize CowBuffer doesn\u0027t really need or use use buffer-\u003esize(). Instead it keeps own size fields as two CowBuffers may share the same buffer, but have differet sizes.\nI can check my drafts and polish them with unsafe buffers in mind.",
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7f31c8_271cf315",
+        "filename": "rtc_base/ref_counted_object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-31T18:15:26Z",
+      "side": 1,
+      "message": "This class has non-virtual destructor, but same time it is responsible for deallocation \nThat imply that destructor of the derived class will not be called, making this class error prone.\n\nI prefer not to introduce such class.",
+      "fixSuggestions": [
+        {
+          "fixId": "387b1820_bba82978",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ref_counted_object.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
