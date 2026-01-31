@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d8c63a_c19b1cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-31T20:50:49Z",
+      "side": 1,
+      "message": "I bet this became flaky after I moved DC ID assignment from DTLS handshake finish to SCTP handshake finish ... (and we may need to move it back again....)\n\nWaiting for SCTP finish (DC declared open) is the current right thing to do!",
+      "revId": "4888297c9cdffc9485331bac78b7196eac91857a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
