@@ -90,12 +90,9 @@ class BufferT {
   ABSL_DEPRECATED("Use CreateUninitializedWithSize()")
   explicit BufferT(size_t size) : BufferT(size, size) {}
 
+  [[deprecated("Use CreateUninitializedWithSizeAndCapacity()")]]
   BufferT(size_t size, size_t capacity)
-      : size_(size),
-        capacity_(std::max(size, capacity)),
-        data_(capacity_ > 0 ? new T[capacity_] : nullptr) {
-    RTC_DCHECK(IsConsistent());
-  }
+      : BufferT(InternalTag{}, size, capacity) {}
 
   // Construct a buffer and copy the specified number of elements into it.
   template <typename U,
@@ -106,10 +103,14 @@ class BufferT {
   template <typename U,
             typename std::enable_if<
                 internal::BufferCompat<T, U>::value>::type* = nullptr>
-  BufferT(U* data, size_t size, size_t capacity) : BufferT(size, capacity) {
+  BufferT(U* data, size_t size, size_t capacity)
+      : BufferT(InternalTag{}, size, capacity) {
     static_assert(sizeof(T) == sizeof(U), "");
     if (size > 0) {
       RTC_DCHECK(data);
+      RTC_DCHECK(size <= capacity)
+          << "Asking to fill buffer with too much data. Size " << size
+          << " capacity " << capacity;
       std::memcpy(data_.get(), data, size * sizeof(U));
     }
   }
@@ -132,10 +133,17 @@ class BufferT {
 
   // Static methods to construct a buffer with size and/or capacity.
   static BufferT CreateWithCapacity(size_t capacity) {
-    return BufferT(0, capacity);
+    return BufferT(InternalTag{}, 0, capacity);
   }
   static BufferT CreateUninitializedWithSize(size_t size) {
-    return BufferT(size, size);
+    return BufferT(InternalTag{}, size, size);
+  }
+  static BufferT CreateUninitializedWithSizeAndCapacity(size_t size,
+                                                        size_t capacity) {
+    // Note: when size == 0, using this "scary" function is unnecessary.
+    // We could detect this, for instance, by:
+    // RTC_DCHECK(size > 0) << "You should have used CreateWithCapacity()";
+    return BufferT(InternalTag{}, size, capacity);
   }
 
   // Get a pointer to the data. Just .data() will give you a (const) T*, but if
@@ -380,6 +388,17 @@ class BufferT {
   }
 
  private:
+  // Internal constructor that allows uninitialized memory to be created.
+  // Used by CreateUninitialized* functions and by the deprecated constructors
+  // that are replaced by CreateUninitialized functions.
+  struct InternalTag {};
+  BufferT(InternalTag tag, size_t size, size_t capacity)
+      : size_(size),
+        capacity_(std::max(size, capacity)),
+        data_(capacity_ > 0 ? new T[capacity_] : nullptr) {
+    RTC_DCHECK(IsConsistent());
+  }
+
   void EnsureCapacityWithHeadroom(size_t capacity, bool extra_headroom) {
     RTC_DCHECK(IsConsistent());
     if (capacity <= capacity_)
