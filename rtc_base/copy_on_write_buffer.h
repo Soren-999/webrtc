@@ -19,6 +19,7 @@
 #include <utility>
 
 #include "absl/strings/string_view.h"
+#include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
@@ -187,7 +188,7 @@ class RTC_EXPORT CopyOnWriteBuffer {
   void SetData(const T* data, size_t size) {
     RTC_DCHECK(IsConsistent());
     if (!buffer_) {
-      buffer_ = size > 0 ? new RefCountedBuffer(data, size) : nullptr;
+      buffer_ = size > 0 ? new RefCountedBuffer(data, size, size) : nullptr;
     } else if (!buffer_->HasOneRef()) {
       buffer_ = new RefCountedBuffer(data, size, capacity());
     } else {
@@ -291,7 +292,35 @@ class RTC_EXPORT CopyOnWriteBuffer {
   }
 
  private:
-  using RefCountedBuffer = FinalRefCountedObject<Buffer>;
+  class RefCountedBuffer
+      : public RefCountedObjectWithoutRefCountInterface<Buffer> {
+   public:
+    // This constructor doesn't seem to be automatically created.
+    RefCountedBuffer(Buffer&& buffer)
+        : RefCountedObjectWithoutRefCountInterface<Buffer>(std::move(buffer)) {}
+    // Forward all other constructors
+    template <class P0, class P1, class... Args>
+    RefCountedBuffer(P0&& p0, P1&& p1, Args&&... args)
+        : RefCountedObjectWithoutRefCountInterface(
+              std::forward<P0>(p0),
+              std::forward<P1>(p1),
+              std::forward<Args>(args)...) {}
+
+    static scoped_refptr<RefCountedBuffer> CreateWithCapacity(size_t capacity) {
+      return make_ref_counted<RefCountedBuffer>(
+          Buffer::CreateWithCapacity(capacity));
+    }
+    static scoped_refptr<RefCountedBuffer> CreateUninitializedWithSize(
+        size_t size) {
+      return make_ref_counted<RefCountedBuffer>(
+          Buffer::CreateUninitializedWithSize(size));
+    }
+    static scoped_refptr<RefCountedBuffer>
+    CreateUninitializedWithSizeAndCapacity(size_t size, size_t capacity) {
+      return make_ref_counted<RefCountedBuffer>(
+          Buffer::CreateUninitializedWithSizeAndCapacity(size, capacity));
+    }
+  };
   // Create a copy of the underlying data if it is referenced from other Buffer
   // objects or there is not enough capacity.
   void UnshareAndEnsureCapacity(size_t new_capacity);
