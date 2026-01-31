@@ -58,6 +58,52 @@ class RefCountedObject : public T {
   mutable webrtc_impl::RefCounter ref_count_{0};
 };
 
+// Template compatible with FinalRefCountedObject, does not insist on
+// inheritance from RefCountInterface, but does not insist that it be final.
+template <class T>
+class RefCountedObjectWithoutRefCountInterface : public T {
+ public:
+  RefCountedObjectWithoutRefCountInterface() {}
+
+  RefCountedObjectWithoutRefCountInterface(
+      const RefCountedObjectWithoutRefCountInterface&) = delete;
+  RefCountedObjectWithoutRefCountInterface& operator=(
+      const RefCountedObjectWithoutRefCountInterface&) = delete;
+
+  template <class P0>
+  explicit RefCountedObjectWithoutRefCountInterface(P0&& p0)
+      : T(std::forward<P0>(p0)) {}
+
+  template <class P0, class P1, class... Args>
+  RefCountedObjectWithoutRefCountInterface(P0&& p0, P1&& p1, Args&&... args)
+      : T(std::forward<P0>(p0),
+          std::forward<P1>(p1),
+          std::forward<Args>(args)...) {}
+
+  void AddRef() const { ref_count_.IncRef(); }
+
+  RefCountReleaseStatus Release() const {
+    const auto status = ref_count_.DecRef();
+    if (status == RefCountReleaseStatus::kDroppedLastRef) {
+      delete this;
+    }
+    return status;
+  }
+
+  // Return whether the reference count is one. If the reference count is used
+  // in the conventional way, a reference count of 1 implies that the current
+  // thread owns the reference and no other thread shares it. This call
+  // performs the test for a reference count of one, and performs the memory
+  // barrier needed for the owning thread to act on the object, knowing that it
+  // has exclusive access to the object.
+  virtual bool HasOneRef() const { return ref_count_.HasOneRef(); }
+
+ protected:
+  virtual ~RefCountedObjectWithoutRefCountInterface() {}
+
+  mutable webrtc_impl::RefCounter ref_count_{0};
+};
+
 template <class T>
 class FinalRefCountedObject final : public T {
  public:

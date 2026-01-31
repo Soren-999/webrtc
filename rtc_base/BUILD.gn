@@ -184,6 +184,7 @@ rtc_library("copy_on_write_buffer") {
     ":checks",
     ":refcount",
     ":type_traits",
+    "../api:make_ref_counted",
     "../api:scoped_refptr",
     "system:rtc_export",
     "//third_party/abseil-cpp/absl/strings:string_view",
