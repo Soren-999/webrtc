@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dbc6825_d8c80677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-31T16:38:32Z",
+      "side": 1,
+      "message": "Last scratching at the uninitialized-memory itch before I go on vacation.\nThere\u0027s a micro-CL in Chromiuim that needs to land before this one.",
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
