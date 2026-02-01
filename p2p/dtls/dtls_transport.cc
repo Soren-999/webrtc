@@ -55,7 +55,6 @@
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/stream.h"
-#include "rtc_base/thread.h"
 #include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/metrics.h"
 
@@ -817,7 +816,7 @@ void DtlsTransportInternalImpl::OnWritableState(
         // Dtls1.3 has one remaining packet after it has become kConnected (?),
         // make sure that this packet is sent too.
         UpdateHandshakeTimeout();
-        PeriodicRetransmitDtlsPacketUntilDtlsConnected();
+        FlushPendingDtlsPackets();
       }
       set_writable(ice_transport()->writable());
       break;
@@ -827,7 +826,7 @@ void DtlsTransportInternalImpl::OnWritableState(
         // on the DTLS object (which is then different from the
         // inital kDisabledHandshakeTimeoutMs)
         UpdateHandshakeTimeout();
-        PeriodicRetransmitDtlsPacketUntilDtlsConnected();
+        FlushPendingDtlsPackets();
       }
       break;
     case DtlsTransportState::kFailed:
@@ -1240,56 +1239,21 @@ bool DtlsTransportInternalImpl::WasDtlsCompletedByPiggybacking() {
                                DtlsStunPiggybackController::State::PENDING);
 }
 
-void DtlsTransportInternalImpl::
-    PeriodicRetransmitDtlsPacketUntilDtlsConnected() {
+void DtlsTransportInternalImpl::FlushPendingDtlsPackets() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
 
-  if (pending_periodic_retransmit_dtls_packet_ == true) {
-    // PeriodicRetransmitDtlsPacketUntilDtlsConnected is called in two places
-    // a) Either by PostTask, where pending_ping_until_dtls_connected_ is FALSE
-    // b) When Ice get connected, in which it is unknown if
-    // pending_periodic_retransmit_dtls_packet_ is true or false.
-    return;
-  }
-
-  if (dtls_stun_piggyback_controller_.state() ==
-      DtlsStunPiggybackController::State::COMPLETE) {
-    // We're done.
-    return;
-  }
-
   if (ice_transport()->writable() && dtls_in_stun_) {
-    auto data_to_send = dtls_stun_piggyback_controller_.GetPending();
-    if (data_to_send.empty()) {
-      // No data to send, we're done.
-      return;
-    }
-    for (const auto& packet : data_to_send) {
+    int count = 0;
+    for (const auto& packet : dtls_stun_piggyback_controller_.GetPending()) {
+      count++;
       AsyncSocketPacketOptions packet_options;
       ice_transport()->SendPacket(reinterpret_cast<const char*>(packet.data()),
                                   packet.size(), packet_options,
                                   /* flags= */ 0);
     }
+    RTC_LOG(LS_INFO) << "Flush: " << count
+                     << " packets when ICE became writable";
   }
-
-  const auto rtt_ms = ice_transport()->GetRttEstimate().value_or(
-      kDefaultHandshakeEstimateRttMs);
-  const int delay_ms = ComputeRetransmissionTimeout(rtt_ms);
-
-  // Set pending before we post task.
-  pending_periodic_retransmit_dtls_packet_ = true;
-  Thread::Current()->PostDelayedHighPrecisionTask(
-      SafeTask(safety_flag_.flag(),
-               [this] {
-                 RTC_DCHECK_RUN_ON(&thread_checker_);
-                 // Clear pending then the PostTask runs.
-                 pending_periodic_retransmit_dtls_packet_ = false;
-                 PeriodicRetransmitDtlsPacketUntilDtlsConnected();
-               }),
-      TimeDelta::Millis(delay_ms));
-  RTC_LOG(LS_INFO) << ToString()
-                   << ": Scheduled retransmit of DTLS packet, delay_ms: "
-                   << delay_ms;
 }
 
 int DtlsTransportInternalImpl::GetRetransmissionCount() const {
