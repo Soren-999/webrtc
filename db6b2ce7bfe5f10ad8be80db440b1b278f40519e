@@ -16,6 +16,23 @@
       "message": "Fixed the missing dependency in BUILD.gn that caused the linux_ubsan failure.\nCould you please re-apply the +1? Thanks!",
       "revId": "db6b2ce7bfe5f10ad8be80db440b1b278f40519e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6257de72_a1889955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-01T11:28:20Z",
+      "side": 1,
+      "message": "@mbonadei@webrtc.org - It looks like the submit requirements ask for 2 votes for this change. Could you please take a look and add a +1 if it looks good? Thanks!",
+      "revId": "db6b2ce7bfe5f10ad8be80db440b1b278f40519e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
