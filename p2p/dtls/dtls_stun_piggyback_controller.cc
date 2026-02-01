@@ -77,12 +77,16 @@ void DtlsStunPiggybackController::CapturePacket(ArrayView<const uint8_t> data) {
   // BoringSSL writes burst of packets...but the interface
   // is made for 1-packet at a time. Use the writing_packets_ variable to keep
   // track of a full flight. The writing_packets_ is reset in Flush.
+  bool new_flight = !writing_packets_;
   if (!writing_packets_) {
     pending_packets_.clear();
     writing_packets_ = true;
   }
 
   pending_packets_.Add(data);
+  RTC_LOG(LS_INFO) << "state = " << state_
+                   << " capture: " << ComputeDtlsPacketHash(data)
+                   << " (new_flight= " << new_flight << ")";
 }
 
 void DtlsStunPiggybackController::ClearCachedPacketForTesting() {
@@ -120,6 +124,9 @@ DtlsStunPiggybackController::GetDataToPiggyback(
   }
 
   const auto packet = pending_packets_.GetNext();
+  RTC_LOG(LS_INFO) << "state = " << state_ << " send: "
+                   << ComputeDtlsPacketHash(ArrayView<const uint8_t>(
+                          packet.data(), packet.size()));
   return absl::string_view(reinterpret_cast<const char*>(packet.data()),
                            packet.size());
 }
@@ -183,8 +190,8 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
       for (const auto& ack : *acks) {
         acked_packets.insert(ack);
       }
-      RTC_LOG(LS_VERBOSE) << "DTLS-STUN piggybacking ACK: "
-                          << StrJoin(acked_packets, ",");
+      RTC_LOG(LS_INFO) << "DTLS-STUN piggybacking ACK: "
+                       << StrJoin(acked_packets, ",");
 
       // Remove all acked packets from pending_packets_.
       pending_packets_.Prune(acked_packets);
@@ -219,6 +226,7 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
   }
   data_recv_count_++;
 
+  RTC_LOG(LS_WARNING) << "process packet: " << ComputeDtlsPacketHash(*data);
   ReportDtlsPacket(*data);
 
   // Forwards the data to the DTLS layer. Note that this will call
@@ -231,6 +239,8 @@ void DtlsStunPiggybackController::ReportDtlsPacket(
   RTC_DCHECK_RUN_ON(&sequence_checker_);
 
   if (state_ == State::OFF || state_ == State::COMPLETE) {
+    RTC_LOG(LS_WARNING) << "state = " << state_
+                        << " not storing hash: " << ComputeDtlsPacketHash(data);
     return;
   }
 

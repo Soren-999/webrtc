@@ -20,6 +20,10 @@
 #include "test/gtest.h"
 
 ABSL_FLAG(int32_t, bench_iterations, 100, "");
+ABSL_FLAG(int32_t,
+          bench_lite,
+          1,
+          "Benchmark lite setups, 0=no, 1=yes (default), 2=only");
 ABSL_FLAG(std::vector<std::string>,
           bench_pct_loss,
           std::vector<std::string>({"0", "5", "10", "25"}),
@@ -93,6 +97,15 @@ TEST_P(DtlsIceIntegrationBenchmark, Benchmark) {
   if (iter == 0) {
     GTEST_SKIP() << "SKIP " << GetParam()
                  << " - filtered by bench_iterations command line argument.";
+  }
+
+  int lite = absl::GetFlag(FLAGS_bench_lite);
+  if (lite == 0 && GetParam().ice_lite) {
+    GTEST_SKIP() << "SKIP " << GetParam()
+                 << " - filtered by lite=0 command line argument.";
+  } else if (lite == 2 && GetParam().ice_lite) {
+    GTEST_SKIP() << "SKIP " << GetParam()
+                 << " - filtered by lite=2 command line argument.";
   }
 
   auto pct_loss_filter = ToIntSet(absl::GetFlag(FLAGS_bench_pct_loss));
