@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce846ca4_f673637d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-01T01:36:39Z",
+      "side": 1,
+      "message": "i reduced size of patch, to make it 100% stable...\nwill put \"the rest\" in a next version...that will hence will slightly \nslower.",
+      "revId": "2dd20c64963525ab80462d721bed6283f9bee486",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

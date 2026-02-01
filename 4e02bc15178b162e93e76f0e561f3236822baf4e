@@ -33,6 +33,24 @@
       "message": "Not sure configuring the network to make the DTLS default the truth makes sense. There\u0027s nothing magical about that value, apart from being in an RFC.",
       "revId": "4e02bc15178b162e93e76f0e561f3236822baf4e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66662083_0c452a56",
+        "filename": "p2p/dtls/dtls_ice_integration_fixture.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-01T01:36:39Z",
+      "side": 1,
+      "message": "agree.\nBut it a better value that \"a random different value\",\nand the ICE Lite agent, has that value hard-coded since it does not\nhave an RTT estimate.",
+      "parentUuid": "60dc3681_8f0082a4",
+      "revId": "4e02bc15178b162e93e76f0e561f3236822baf4e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
