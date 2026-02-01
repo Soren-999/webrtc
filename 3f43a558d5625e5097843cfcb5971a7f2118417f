@@ -18,6 +18,40 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1af5cd_0b151794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-01T04:56:08Z",
+      "side": 1,
+      "message": "I\u0027ll return to this in a week, but happy if we can find less convoluted ways forward.",
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99382f80_839f1161",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-01T04:56:08Z",
+      "side": 1,
+      "message": "This was actually an ugly footgun.... and triggered once in the tests....",
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74828e07_af27b653",
@@ -89,6 +123,24 @@
           ]
         }
       ],
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b6361d_ad108c89",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-01T04:56:08Z",
+      "side": 1,
+      "message": "I would prefer to not touch the class, but ....\n\nI need to construct a RefCountedBuffer with size and capacity using a constructor that is not private and is not deprecated. There\u0027s a private constructor that can do that - but it\u0027s using a private tag class in order to disambiguate itself from the deprecated 2-argument constructor.\n\nThis amount of shenanigans allowed me to call the constructor with a Buffer argument so that I could use the non-deprecated create functions in Buffer instead of invoking the deprecated constructor.\n\nAnother alternative (that I thought of when reading your comment) is to make CopyOnWriteBuffer a friend of Buffer so that it can call the internal constructor directly (and use the tag class). I\u0027ll have to make the internal constructor Protected so that RefCountedBuffer can see it.\n\nWhat\u0027s the less convoluted solution?",
+      "parentUuid": "74828e07_af27b653",
       "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -180,6 +232,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae37a946_b35200c6",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-01T04:56:08Z",
+      "side": 1,
+      "message": "I think CoWBuffer has been designed to allow one CoW buffer to be a substring of another buffer. The buffer-\u003esize() should still be the arbiter of truth for what part of the buffer can be considered valid.",
+      "parentUuid": "bddfef11_6302a737",
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f7f31c8_271cf315",
@@ -211,6 +281,24 @@
           ]
         }
       ],
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505a0f95_b5435992",
+        "filename": "rtc_base/ref_counted_object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-01T04:56:08Z",
+      "side": 1,
+      "message": "Huh? There\u0027s a virtual destructor at line 101.\n\nI\u0027m happy to abandon this change if we can find a less convoluted way, though.",
+      "parentUuid": "3f7f31c8_271cf315",
       "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
