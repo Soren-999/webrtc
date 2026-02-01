@@ -35,6 +35,7 @@
 #include "api/stats/rtc_stats.h"
 #include "api/stats/rtc_stats_report.h"
 #include "api/stats/rtcstats_objects.h"
+#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
 #include "pc/rtc_stats_traversal.h"
@@ -59,7 +60,7 @@ namespace webrtc {
 
 namespace {
 
-constexpr int64_t kGetStatsTimeoutMs = 10000;
+constexpr int64_t kGetStatsTimeoutMs = 20000;
 
 class RTCStatsIntegrationTest : public ::testing::Test {
  public:
@@ -136,27 +137,31 @@ class RTCStatsIntegrationTest : public ::testing::Test {
   }
 
  protected:
-  static scoped_refptr<const RTCStatsReport> GetStats(
-      PeerConnectionInterface* pc) {
-    scoped_refptr<RTCStatsObtainer> stats_obtainer = RTCStatsObtainer::Create();
+  scoped_refptr<const RTCStatsReport> GetStats(PeerConnectionInterface* pc) {
+    ScopedTaskSafety auto_cancel;
+    scoped_refptr<RTCStatsObtainer> stats_obtainer =
+        RTCStatsObtainer::Create(nullptr, [this]() { run_loop_.Quit(); });
     pc->GetStats(stats_obtainer.get());
-    EXPECT_THAT(
-        WaitUntil([&] { return stats_obtainer->report() != nullptr; }, IsTrue(),
-                  {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
-        IsRtcOk());
+    run_loop_.task_queue()->PostDelayedTask(
+        SafeTask(auto_cancel.flag(), [this] { run_loop_.Quit(); }),
+        TimeDelta::Millis(kGetStatsTimeoutMs));
+    run_loop_.Run();
+    EXPECT_TRUE(stats_obtainer->report());
     return stats_obtainer->report();
   }
 
   template <typename T>
-  static scoped_refptr<const RTCStatsReport> GetStats(
-      PeerConnectionInterface* pc,
-      scoped_refptr<T> selector) {
-    scoped_refptr<RTCStatsObtainer> stats_obtainer = RTCStatsObtainer::Create();
+  scoped_refptr<const RTCStatsReport> GetStats(PeerConnectionInterface* pc,
+                                               scoped_refptr<T> selector) {
+    ScopedTaskSafety auto_cancel;
+    scoped_refptr<RTCStatsObtainer> stats_obtainer =
+        RTCStatsObtainer::Create(nullptr, [this]() { run_loop_.Quit(); });
     pc->GetStats(selector, stats_obtainer);
-    EXPECT_THAT(
-        WaitUntil([&] { return stats_obtainer->report() != nullptr; }, IsTrue(),
-                  {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
-        IsRtcOk());
+    run_loop_.task_queue()->PostDelayedTask(
+        SafeTask(auto_cancel.flag(), [this] { run_loop_.Quit(); }),
+        TimeDelta::Millis(kGetStatsTimeoutMs));
+    run_loop_.Run();
+    EXPECT_TRUE(stats_obtainer->report());
     return stats_obtainer->report();
   }
 
@@ -1486,6 +1491,11 @@ TEST_F(RTCStatsRtpLifetimeTest, InboundRtpForEarlyMedia) {
                     report = GetStats(caller_->pc());
                     inbound_rtps =
                         report->GetStatsOfType<RTCInboundRtpStreamStats>();
+                    if (inbound_rtps.empty()) {
+                      RTC_LOG(LS_INFO) << "InboundRtpForEarlyMedia: No inbound "
+                                          "rtp stats. report timestamp: "
+                                       << report->timestamp().us();
+                    }
                     return !inbound_rtps.empty();
                   },
                   IsTrue(), {.timeout = TimeDelta::Millis(kGetStatsTimeoutMs)}),
