@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9c9b81_cf0e445b",
+        "filename": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-02T13:41:52Z",
+      "side": 1,
+      "message": "Can a frame_types[] be kEmptyFrame? What would that mean?",
+      "range": {
+        "startLine": 489,
+        "startChar": 8,
+        "endLine": 489,
+        "endChar": 61
+      },
+      "revId": "76ea6247ae59f4f24c9a68a3bff6517fa5cb6904",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
