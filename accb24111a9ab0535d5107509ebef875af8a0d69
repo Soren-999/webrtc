@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa2cf0f_eaf6d4c6",
+        "filename": "rtc_tools/video_replay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-02T19:32:31Z",
+      "side": 1,
+      "message": "we don\u0027t use std::istreambuf_iterator in the code base so I\u0027d rather not introduce it here. Instead, can we just use the FILE api to read the file into the `raw_json` string variable?\n\nThere might be some code elsewhere that does this, but for video_replay.cc, you could put a small utility method in an anonymous namespace at the top of the file.",
+      "fixSuggestions": [
+        {
+          "fixId": "1fd0d04e_9ad6053e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/video_replay.cc",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_replay.cc",
+              "range": {
+                "startLine": 210,
+                "startChar": 0,
+                "endLine": 210,
+                "endChar": 0
+              },
+              "replacement": "\nstd::string ReadFileToString(const std::string\u0026 file_path) {\n  FILE* file \u003d fopen(file_path.c_str(), \"rb\");\n  if (!file) {\n    return \"\";\n  }\n  fseek(file, 0, SEEK_END);\n  long length \u003d ftell(file);\n  if (length \u003c 0) {\n    fclose(file);\n    return \"\";\n  }\n  fseek(file, 0, SEEK_SET);\n  std::string content(length, \u0027\\0\u0027);\n  fread(\u0026content[0], 1, length, file);\n  fclose(file);\n  return content;\n}\n\n"
+            },
+            {
+              "path": "rtc_tools/video_replay.cc",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 331,
+                "endChar": 0
+              },
+              "replacement": "  std::string raw_json \u003d ReadFileToString(config_path);\n  if (raw_json.empty()) {\n    fprintf(stderr, \"Error reading config file: %s\\n\", config_path.c_str());\n    return nullptr;\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "accb24111a9ab0535d5107509ebef875af8a0d69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
