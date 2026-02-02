@@ -224,6 +224,11 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+  void SetPacketTransformer(
+      scoped_refptr<PacketTransformerInterface> packet_transformer) override;
+#endif
+
   void SetEncoderSelector(
       std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>
           encoder_selector) override;
@@ -322,6 +327,9 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   bool sent_first_packet_ = false;
 
   scoped_refptr<FrameTransformerInterface> frame_transformer_;
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+  scoped_refptr<PacketTransformerInterface> packet_transformer_;
+#endif
   // Guard with RTC_GUARDED_BY(worker_thread_) after refactoring.
   std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>
       encoder_selector_;

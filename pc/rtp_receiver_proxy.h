@@ -55,6 +55,11 @@ PROXY_SECONDARY_CONSTMETHOD0(scoped_refptr<FrameDecryptorInterface>,
 PROXY_SECONDARY_METHOD1(void,
                         SetFrameTransformer,
                         scoped_refptr<FrameTransformerInterface>)
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+PROXY_SECONDARY_METHOD1(void,
+                        SetPacketTransformer,
+                        scoped_refptr<PacketTransformerInterface>)
+#endif
 END_PROXY_MAP(RtpReceiver)
 
 }  // namespace webrtc

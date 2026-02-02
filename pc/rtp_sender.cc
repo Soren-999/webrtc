@@ -881,6 +881,15 @@ void RtpSenderBase::SetFrameTransformer(
   }
 }
 
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+void RtpSenderBase::SetPacketTransformer(
+    scoped_refptr<PacketTransformerInterface> packet_transformer) {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+
+  packet_transformer_ = std::move(packet_transformer);
+}
+#endif
+
 LocalAudioSinkAdapter::LocalAudioSinkAdapter() : sink_(nullptr) {}
 
 LocalAudioSinkAdapter::~LocalAudioSinkAdapter() {

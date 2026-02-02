@@ -128,6 +128,11 @@ class AudioRtpReceiver : public ObserverInterface,
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+  void SetPacketTransformer(
+      scoped_refptr<PacketTransformerInterface> packet_transformer) override;
+#endif
+
  private:
   AudioRtpReceiver(
       Thread* worker_thread,
@@ -171,6 +176,10 @@ class AudioRtpReceiver : public ObserverInterface,
   JitterBufferDelay delay_ RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameTransformerInterface> frame_transformer_
       RTC_GUARDED_BY(worker_thread_);
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+  scoped_refptr<PacketTransformerInterface> packet_transformer_
+      RTC_GUARDED_BY(worker_thread_);
+#endif
   const scoped_refptr<PendingTaskSafetyFlag> worker_thread_safety_;
 };
 
