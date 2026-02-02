@@ -1,0 +1,65 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4219583b_8be5ac3f",
+        "filename": "test/run_loop.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-02T12:36:47Z",
+      "side": 1,
+      "message": "run_for_flag is now longer needed I think",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "75744f40_60f6a353",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/run_loop.cc",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  if (run_for_) {\n"
+            },
+            {
+              "path": "test/run_loop.cc",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "    run_for_-\u003eSetNotAlive();\n"
+            },
+            {
+              "path": "test/run_loop.cc",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "  if (run_for_) {\n    run_for_-\u003eSetNotAlive();\n    run_for_ \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d6776b576b04c5cbaad5c880a23fb33468566e4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
