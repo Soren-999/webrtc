@@ -322,6 +322,14 @@ void AudioRtpReceiver::SetFrameTransformer(
   frame_transformer_ = std::move(frame_transformer);
 }
 
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+void AudioRtpReceiver::SetPacketTransformer(
+    scoped_refptr<PacketTransformerInterface> packet_transformer) {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  packet_transformer_ = std::move(packet_transformer);
+}
+#endif
+
 void AudioRtpReceiver::Reconfigure(bool track_enabled) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   RTC_DCHECK(media_channel_);

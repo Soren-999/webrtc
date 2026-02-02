@@ -881,6 +881,13 @@ void RtpSenderBase::SetFrameTransformer(
   }
 }
 
+void RtpSenderBase::SetPacketTransformer(
+    scoped_refptr<PacketTransformerInterface> packet_transformer) {
+  RTC_DCHECK_RUN_ON(signaling_thread_);
+
+  packet_transformer_ = std::move(packet_transformer);
+}
+
 LocalAudioSinkAdapter::LocalAudioSinkAdapter() : sink_(nullptr) {}
 
 LocalAudioSinkAdapter::~LocalAudioSinkAdapter() {
