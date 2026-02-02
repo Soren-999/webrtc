@@ -319,6 +319,9 @@ declare_args() {
 
   # Enables PSNR calculation for video getStats.
   rtc_video_psnr = true
+
+  # Enables Packet Transformer support
+  rtc_enable_packet_transformer = false
 }
 
 declare_args() {

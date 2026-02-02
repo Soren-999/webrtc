@@ -130,6 +130,14 @@ void VideoRtpReceiver::SetFrameTransformer(
   }
 }
 
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+void VideoRtpReceiver::SetPacketTransformer(
+    scoped_refptr<PacketTransformerInterface> packet_transformer) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+  packet_transformer_ = std::move(packet_transformer);
+}
+#endif
+
 void VideoRtpReceiver::Stop() {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
   source_->SetState(MediaSourceInterface::kEnded);
