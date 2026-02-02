@@ -184,6 +184,24 @@ class FrameTransformerInterface : public RefCountInterface {
   ~FrameTransformerInterface() override = default;
 };
 
+class PacketTransformerInterface : public RefCountInterface {
+ public:
+  // Transforms `frame` using the implementing class' processing logic.
+  virtual void Transform(
+      std::unique_ptr<TransformableFrameInterface> transformable_packet) = 0;
+
+  virtual void RegisterTransformedPacketCallback(
+      scoped_refptr<TransformedFrameCallback>) {}
+  virtual void RegisterTransformedPacketSinkCallback(
+      scoped_refptr<TransformedFrameCallback>,
+      uint32_t /* ssrc */) {}
+  virtual void UnregisterTransformedPacketCallback() {}
+  virtual void UnregisterTransformedPacketSinkCallback(uint32_t /* ssrc */) {}
+
+ protected:
+  ~PacketTransformerInterface() override = default;
+};
+
 // An interface implemented by classes that can host a transform.
 // Currently this is implemented by the RTCRtpSender and RTCRtpReceiver.
 class FrameTransformerHost {
@@ -191,6 +209,8 @@ class FrameTransformerHost {
   virtual ~FrameTransformerHost() {}
   virtual void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) = 0;
+  virtual void SetPacketTransformer(
+      scoped_refptr<PacketTransformerInterface> packet_transformer) = 0;
   // TODO: bugs.webrtc.org/15929 - To be added:
   // virtual AddIncomingMediaType(RtpCodec codec) = 0;
   // virtual AddOutgoingMediaType(RtpCodec codec) = 0;

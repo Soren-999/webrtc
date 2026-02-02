@@ -131,6 +131,11 @@ class RTC_EXPORT RtpReceiverInterface : public RefCountInterface,
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+  // Default implementation of SetPacketTransformer.
+  void SetPacketTransformer(
+      scoped_refptr<PacketTransformerInterface> /* packet_transformer */)
+      override {}
+
  protected:
   ~RtpReceiverInterface() override = default;
 };
