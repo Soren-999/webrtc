@@ -60,10 +60,11 @@ absl::AnyInvocable<void()> RunLoop::QuitClosure() {
 }
 
 void RunLoop::RunFor(TimeDelta max_wait_duration) {
-  RTC_CHECK(run_for_flag_ == nullptr) << "RunFor already called";
-  run_for_flag_ = PendingTaskSafetyFlag::Create();
+  // If Quit is called before the timeout expires, then we'll cancel this post
+  // task automatically.
+  ScopedTaskSafety auto_cancel;
   worker_thread_.PostDelayedHighPrecisionTask(
-      SafeTask(run_for_flag_, QuitClosure()), max_wait_duration);
+      SafeTask(auto_cancel.flag(), QuitClosure()), max_wait_duration);
   Run();
 }
 
