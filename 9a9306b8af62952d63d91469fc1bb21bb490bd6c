@@ -16,6 +16,24 @@
       "message": "I think this hides rather than fixes the issue:\nIt is an UB to call a member function of an object on one thread and destroy it on another thread at the same time.\n\nSo I think the root cause is in the AsyncDnsResolver that calls \u0027PostTask\u0027 in the `PostToCallbackTaskQueue` without ensuring the task queue is still alive.\nThe fact that PostTask is a virtual function makes it even more risky.\n\nI won\u0027t be surprised if there are more such misuses, so adding workaround in the \u0027Thread\u0027 would reduce chance of UB, but won\u0027t eliminate it.",
       "revId": "9a9306b8af62952d63d91469fc1bb21bb490bd6c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3e01d9_0e55ecdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-02T15:56:29Z",
+      "side": 1,
+      "message": "yes - I\u0027ll look into this",
+      "parentUuid": "3e05b3ab_870d3357",
+      "revId": "9a9306b8af62952d63d91469fc1bb21bb490bd6c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
