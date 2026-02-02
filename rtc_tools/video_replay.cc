@@ -12,9 +12,9 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <iterator>
 #include <map>
 #include <memory>
-#include <sstream>  // no-presubmit-check TODO(webrtc:8982)
 #include <string>
 #include <string_view>
 #include <utility>
@@ -326,9 +326,8 @@ std::unique_ptr<StreamState> ConfigureFromFile(const std::string& config_path,
   auto stream_state = std::make_unique<StreamState>();
   // Parse the configuration file.
   std::ifstream config_file(config_path);
-  std::stringstream raw_json_buffer;
-  raw_json_buffer << config_file.rdbuf();
-  std::string raw_json = raw_json_buffer.str();
+  std::string raw_json((std::istreambuf_iterator<char>(config_file)),  // no-presubmit-check TODO(webrtc:8982)
+                           std::istreambuf_iterator<char>());              // no-presubmit-check TODO(webrtc:8982)
   Json::CharReaderBuilder builder;
   Json::Value json_configs;
   std::string error_message;
