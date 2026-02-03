@@ -28,7 +28,10 @@
 
 #include <stdio.h>
 
+#include <optional>
+
 #include "absl/strings/string_view.h"
+#include "api/environment/environment.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -75,7 +78,10 @@ class EventTracer {
 namespace tracing {
 // Set up internal event tracer.
 // TODO(webrtc:15917): Implement for perfetto.
-RTC_EXPORT void SetupInternalTracer(bool enable_all_categories = true);
+RTC_EXPORT void SetupInternalTracer(
+    bool enable_all_categories = true,
+    std::optional<Environment> env = std::nullopt);
+
 RTC_EXPORT bool StartInternalCapture(absl::string_view filename);
 RTC_EXPORT void StartInternalCaptureToFile(FILE* file);
 RTC_EXPORT void StopInternalCapture();
@@ -84,6 +90,5 @@ RTC_EXPORT void ShutdownInternalTracer();
 }  // namespace tracing
 
 }  // namespace webrtc
-
 
 #endif  // RTC_BASE_EVENT_TRACER_H_
