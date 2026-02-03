@@ -21,13 +21,13 @@
 #else
 #include <atomic>
 #include <cinttypes>
-#include <cstdint>
 #include <cstring>
 #include <string>
 #include <vector>
 
 #include "absl/strings/string_view.h"
 #include "api/sequence_checker.h"
+#include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
 #include "rtc_base/logging.h"
@@ -35,7 +35,7 @@
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
-#include "rtc_base/time_utils.h"
+#include "system_wrappers/include/clock.h"
 #endif
 
 namespace webrtc {
@@ -116,6 +116,7 @@ std::atomic<int> g_event_logging_active(0);
 // TODO(pbos): Log metadata for all threads, etc.
 class EventLogger final {
  public:
+  explicit EventLogger(Clock& clock) : clock_(clock) {}
   ~EventLogger() { RTC_DCHECK(thread_checker_.IsCurrent()); }
 
   void AddTraceEvent(const char* name,
@@ -125,9 +126,9 @@ class EventLogger final {
                      const char** arg_names,
                      const unsigned char* arg_types,
                      const unsigned long long* arg_values,
-                     uint64_t timestamp,
                      int /* pid */,
                      PlatformThreadId thread_id) {
+    Timestamp now = clock_.CurrentTime();
     std::vector<TraceArg> args(num_args);
     for (int i = 0; i < num_args; ++i) {
       TraceArg& arg = args[i];
@@ -149,7 +150,7 @@ class EventLogger final {
                              .category_enabled = category_enabled,
                              .phase = phase,
                              .args = args,
-                             .timestamp = timestamp,
+                             .timestamp = now,
                              .pid = 1,
                              .tid = thread_id});
   }
@@ -206,7 +207,7 @@ class EventLogger final {
                 "%s"
                 "}\n",
                 has_logged_event ? "," : " ", e.name, e.category_enabled,
-                e.phase, e.timestamp, e.pid, e.tid, args_str.c_str());
+                e.phase, e.timestamp.us(), e.pid, e.tid, args_str.c_str());
         has_logged_event = true;
       }
       if (shutting_down)
@@ -285,7 +286,7 @@ class EventLogger final {
     const unsigned char* category_enabled;
     char phase;
     std::vector<TraceArg> args;
-    uint64_t timestamp;
+    Timestamp timestamp;
     int pid;
     PlatformThreadId tid;
   };
@@ -350,6 +351,7 @@ class EventLogger final {
     return output;
   }
 
+  Clock& clock_;
   Mutex mutex_;
   std::vector<TraceEvent> trace_events_ RTC_GUARDED_BY(mutex_);
   PlatformThread logging_thread_;
@@ -391,16 +393,16 @@ void InternalAddTraceEvent(char phase,
     return;
 
   g_event_logger.load()->AddTraceEvent(name, category_enabled, phase, num_args,
-                                       arg_names, arg_types, arg_values,
-                                       TimeMicros(), 1, CurrentThreadId());
+                                       arg_names, arg_types, arg_values, 1,
+                                       CurrentThreadId());
 }
 
 }  // namespace
 
-void SetupInternalTracer(bool enable_all_categories) {
+void SetupInternalTracer(bool enable_all_categories, Clock& clock) {
   EventLogger* null_logger = nullptr;
-  RTC_CHECK(
-      g_event_logger.compare_exchange_strong(null_logger, new EventLogger()));
+  RTC_CHECK(g_event_logger.compare_exchange_strong(null_logger,
+                                                   new EventLogger(clock)));
   SetupEventTracer(enable_all_categories ? InternalEnableAllCategories
                                          : InternalGetCategoryEnabled,
                    InternalAddTraceEvent);

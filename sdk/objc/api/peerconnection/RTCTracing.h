@@ -11,8 +11,14 @@
 #import <Foundation/Foundation.h>
 
 #import "sdk/objc/base/RTCMacros.h"
+#include "system_wrappers/include/clock.h"
 
-RTC_EXTERN void RTCSetupInternalTracer(void);
+RTCSetupInternalTracer(BOOL enable_all_categories, ::webrtc::Clock& clock);
+
+RTC_OBJC_DEPRECATED("Use RTCSetupInternalTracer(BOOL, Clock)")
+RTC_EXTERN inline void RTCSetupInternalTracer(void){
+    RTCSetupInternalTracer(/*enable_all_categories*/ true,
+                           *::webrtc::Clock::GetRealTimeClock())}
 /** Starts capture to specified file. Must be a valid writable path.
  *  Returns YES if capture starts.
  */
