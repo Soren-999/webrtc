@@ -16,6 +16,51 @@
       "message": "Have to admit that I am not familiar with the details in this code but the fix looks clean and I can\u0027t see any harm in landing it.\n\nAFAIK, `std::call_once` should ensure that `Load()` happens lazily (on first use) and exactly once, regardless of how many threads call `GetAlsaSymbolTable()` simultaneously. This prevents race conditions where two threads might try to load the libraries at the same time. \n\nSo, yes, it looks good to me.",
       "revId": "c4a4f3dc8583b0adba5715f56899a19a7eab7d9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99dc7da_83d0c63a",
+        "filename": "modules/audio_device/linux/audio_device_alsa_linux.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-03T09:19:19Z",
+      "side": 1,
+      "message": "mutex is among banned headers (inherited from chromium),\nhttps://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++-features.md#thread-support-library-banned\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md\n“We only allow the subset of C++20 (language and library) that is not banned by Chromium; see the list of banned C++ features in Chromium.”\n\nbut you can achieve the same functionality using lambda.",
+      "fixSuggestions": [
+        {
+          "fixId": "c3f5a3ba_672a70a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/linux/audio_device_alsa_linux.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/audio_device/linux/audio_device_alsa_linux.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  static WebRTCAlsaSymbolTable* alsa_symbol_table \u003d []() {\n    auto* table \u003d new WebRTCAlsaSymbolTable();\n    table-\u003eLoad();\n    return table;\n  }();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c4a4f3dc8583b0adba5715f56899a19a7eab7d9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
