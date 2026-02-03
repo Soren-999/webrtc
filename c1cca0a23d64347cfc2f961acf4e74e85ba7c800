@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7bb6c2_4a11b3b1",
+        "filename": "modules/audio_device/linux/audio_device_pulse_linux.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-03T09:36:19Z",
+      "side": 1,
+      "message": "can you please apply similar change here",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a73e12cc_fbaeb572",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/audio_device/linux/audio_device_pulse_linux.cc",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "modules/audio_device/linux/audio_device_pulse_linux.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "  static WebRTCPulseSymbolTable* pulse_symbol_table \u003d []() {\n    auto* table \u003d new WebRTCPulseSymbolTable();\n    table-\u003eLoad();\n    return table;\n  }();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c1cca0a23d64347cfc2f961acf4e74e85ba7c800",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
