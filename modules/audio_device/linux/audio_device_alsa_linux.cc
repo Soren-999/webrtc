@@ -16,6 +16,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <mutex>
 #include <vector>
 
 #include "api/audio/audio_device.h"
@@ -35,6 +36,8 @@
 
 WebRTCAlsaSymbolTable* GetAlsaSymbolTable() {
   static WebRTCAlsaSymbolTable* alsa_symbol_table = new WebRTCAlsaSymbolTable();
+  static std::once_flag alsa_loaded;
+  std::call_once(alsa_loaded, []() { alsa_symbol_table->Load(); });
   return alsa_symbol_table;
 }
 
@@ -161,7 +164,7 @@ AudioDeviceGeneric::InitStatus AudioDeviceLinuxALSA::Init() {
   MutexLock lock(&mutex_);
 
   // Load libasound
-  if (!GetAlsaSymbolTable()->Load()) {
+  if (!GetAlsaSymbolTable()->IsLoaded()) {
     // Alsa is not installed on this system
     RTC_LOG(LS_ERROR) << "failed to load symbol table";
     return InitStatus::OTHER_ERROR;
