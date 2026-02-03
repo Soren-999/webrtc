@@ -50,6 +50,30 @@
       ],
       "revId": "c1cca0a23d64347cfc2f961acf4e74e85ba7c800",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d18e4a2_314e6f95",
+        "filename": "modules/audio_device/linux/audio_device_pulse_linux.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-02-03T09:39:24Z",
+      "side": 1,
+      "message": "Yes sorry still a bit unfamiliar with the gerrit ui. Thanks for the review",
+      "parentUuid": "2d7bb6c2_4a11b3b1",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "c1cca0a23d64347cfc2f961acf4e74e85ba7c800",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
