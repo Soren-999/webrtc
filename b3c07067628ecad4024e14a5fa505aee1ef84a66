@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ab6e4d_7b4603ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-03T13:58:52Z",
+      "side": 1,
+      "message": "Here is by counter-proposal (to https://webrtc-review.googlesource.com/c/src/+/445040)\nfor spanifying CopyOnWriteBuffer\n\n(If you agree with the general direction, but find that there are too many changes mixed together, I do not mind splitting these refactorings into several steps)",
+      "revId": "b3c07067628ecad4024e14a5fa505aee1ef84a66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
