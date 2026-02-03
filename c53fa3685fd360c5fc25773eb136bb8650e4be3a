@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4191eefa_889a7aac",
+        "filename": "api/audio/echo_control.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-03T09:53:37Z",
+      "side": 1,
+      "message": "I agree that a TODO is needed here.\n\nBut I also think that it would be good to explicitly state this in the CL description.",
+      "parentUuid": "42a4e275_551638c0",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "c53fa3685fd360c5fc25773eb136bb8650e4be3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93fe6131_68fb8a52",
         "filename": "modules/audio_processing/aec3/block_processor.cc",
         "patchSetId": 4
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "to allow downstream users to migrate from one to another.\n\n(there are alternative solutions where \u0027metrics\u0027 would be de-facto converted into a class, get accessors, ...., but such migration requires more steps)",
       "parentUuid": "93fe6131_68fb8a52",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 53
+      },
+      "revId": "c53fa3685fd360c5fc25773eb136bb8650e4be3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c6edd0_94ecbfc9",
+        "filename": "modules/audio_processing/aec3/block_processor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-03T09:53:37Z",
+      "side": 1,
+      "message": "Ah, of course. \n\nGood to add a TODO for that and it would be good to include this into the CL description.",
+      "parentUuid": "dc3dfc26_839c7b02",
       "range": {
         "startLine": 227,
         "startChar": 2,
