@@ -28,8 +28,10 @@
 
 #include <stdio.h>
 
+#include "absl/base/macros.h"
 #include "absl/strings/string_view.h"
 #include "rtc_base/system/rtc_export.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -75,7 +77,15 @@ class EventTracer {
 namespace tracing {
 // Set up internal event tracer.
 // TODO(webrtc:15917): Implement for perfetto.
-RTC_EXPORT void SetupInternalTracer(bool enable_all_categories = true);
+RTC_EXPORT void SetupInternalTracer(bool enable_all_categories,
+                                    ::webrtc::Clock& clock);
+
+ABSL_DEPRECATE_AND_INLINE()
+RTC_EXPORT inline void SetupInternalTracer(bool enable_all_categories = true) {
+  return SetupInternalTracer(enable_all_categories,
+                             *::webrtc::Clock::GetRealTimeClock());
+}
+
 RTC_EXPORT bool StartInternalCapture(absl::string_view filename);
 RTC_EXPORT void StartInternalCaptureToFile(FILE* file);
 RTC_EXPORT void StopInternalCapture();
@@ -84,6 +94,5 @@ RTC_EXPORT void ShutdownInternalTracer();
 }  // namespace tracing
 
 }  // namespace webrtc
-
 
 #endif  // RTC_BASE_EVENT_TRACER_H_
