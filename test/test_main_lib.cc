@@ -23,6 +23,8 @@
 
 #include "absl/flags/flag.h"
 #include "absl/strings/string_view.h"
+#include "api/environment/environment.h"
+#include "api/environment/environment_factory.h"
 #include "api/test/metrics/chrome_perf_dashboard_metrics_exporter.h"
 #include "api/test/metrics/global_metrics_logger_and_exporter.h"
 #include "api/test/metrics/metric.h"
@@ -34,6 +36,7 @@
 #include "rtc_base/ssl_adapter.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "system_wrappers/include/metrics.h"
+#include "test/create_test_environment.h"
 #include "test/gtest.h"
 #include "test/test_flags.h"
 #include "test/testsupport/file_utils.h"
@@ -128,6 +131,9 @@ constexpr char kPlotAllMetrics[] = "all";
 
 class TestMainImpl : public TestMain {
  public:
+  TestMainImpl() : env_(CreateTestEnvironment()) {}
+  ~TestMainImpl() override = default;
+
   int Init(int* argc, char* argv[]) override { return Init(); }
 
   int Init() override {
@@ -263,8 +269,6 @@ class TestMainImpl : public TestMain {
     return exit_code;
   }
 
-  ~TestMainImpl() override = default;
-
  private:
 #if defined(WEBRTC_WIN)
   std::unique_ptr<WinsockInitializer> winsock_init_;
@@ -273,6 +277,7 @@ class TestMainImpl : public TestMain {
   std::unique_ptr<perfetto::TracingSession> tracing_session_;
   FILE* tracing_output_file_ = nullptr;
 #endif
+  Environment env_;
 
   void StartTracingCapture(absl::string_view trace_output_file) {
 #if defined(RTC_USE_PERFETTO)
@@ -295,7 +300,7 @@ class TestMainImpl : public TestMain {
         << trace_output_file << "\"";
     tracing_session_->StartBlocking();
 #else
-    tracing::SetupInternalTracer();
+    tracing::SetupInternalTracer(/*enable_all_categories=*/true, env_);
     tracing::StartInternalCapture(trace_output_file);
 #endif
   }

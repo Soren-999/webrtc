@@ -12,7 +12,7 @@
 
 #include "rtc_base/event_tracer.h"
 
-void RTCSetupInternalTracer(void) {
+void RTCSetupInternalTracer() {
   webrtc::tracing::SetupInternalTracer();
 }
 
