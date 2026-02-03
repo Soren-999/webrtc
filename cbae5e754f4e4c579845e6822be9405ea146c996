@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1e1486_d3582e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-03T16:24:29Z",
+      "side": 1,
+      "message": "with iterator aliasing pointer to T, I\u0027m not sure how to avoid unsafe buffer warnings.\nEven if we create own iterator class that wraps \u0027T*\", it still need to be able to advance the pointer and avoid \u0027unsafe memory operation\u0027 warning.\n\nI managed to avoid warnings by reusing std::span::iterator:\n```\nclass Buffer {\n  using iterator \u003d std::span\u003cT\u003e::iterator;\n  using const_iterator \u003d std::span\u003cconst T\u003e::iterator;\n  ...\n  iterator begin() { return std::span(*this).begin(); }\n  iterator end() { return std::span(*this).end(); }\n  const_iterator begin() const { return std::span(*this).begin(); }\n  const_iterator end() const { return std::span(*this).end(); }\n  const_iterator cbegin() const { return begin(); }\n  const_iterator cend() const { return end(); }\n}\n\n\nTEST(BufferTest, TestBeginEnd) {\n  const Buffer cbuf(kTestData);\n  Buffer buf(kTestData);\n  auto b1 \u003d cbuf.begin();\n  for (auto\u0026 x : buf) {\n    EXPECT_EQ(*b1, x);\n    ASSERT_NE(b1, cbuf.end());\n    ++b1;\n    ++x;\n  }\n  EXPECT_EQ(cbuf.end(), b1);\n  auto b2 \u003d buf.begin();\n  for (auto\u0026 y : cbuf) {\n    EXPECT_EQ(*b2, y + 1);\n    ++b2;\n  }\n  EXPECT_EQ(buf.end(), b2);\n}\n\n```\n\nWithin webrtc I found only one place that assumed that Buffer::begin() returns a pointer (\u0027RtpFormatVp8TestHelper::GetAllPacketsAndCheck\u0027). It wasn\u0027t too hard to migrate that block of code to use iterators instead.",
+      "parentUuid": "3e31b9e7_b1ccca7e",
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7da9bf3_d32fc1dd",
