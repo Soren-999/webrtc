@@ -61,6 +61,24 @@
       ],
       "revId": "c4a4f3dc8583b0adba5715f56899a19a7eab7d9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de3de13_99fb06a9",
+        "filename": "modules/audio_device/linux/audio_device_alsa_linux.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-02-03T09:34:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a99dc7da_83d0c63a",
+      "revId": "c4a4f3dc8583b0adba5715f56899a19a7eab7d9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
