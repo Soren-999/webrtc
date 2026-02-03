@@ -92,7 +92,7 @@ RTC_EXPORT int64_t TimeMicros();
 RTC_EXPORT int64_t TimeNanos();
 
 // Returns a future timestamp, 'elapsed' milliseconds from now.
-int64_t TimeAfter(int64_t elapsed);
+[[deprecated]] int64_t TimeAfter(int64_t elapsed);
 
 // Number of milliseconds that would elapse between 'earlier' and 'later'
 // timestamps.  The value is negative if 'later' occurs before 'earlier'.
@@ -100,12 +100,12 @@ int64_t TimeDiff(int64_t later, int64_t earlier);
 int32_t TimeDiff32(uint32_t later, uint32_t earlier);
 
 // The number of milliseconds that have elapsed since 'earlier'.
-inline int64_t TimeSince(int64_t earlier) {
+[[deprecated]] inline int64_t TimeSince(int64_t earlier) {
   return TimeMillis() - earlier;
 }
 
 // The number of milliseconds that will elapse between now and 'later'.
-inline int64_t TimeUntil(int64_t later) {
+[[deprecated]] inline int64_t TimeUntil(int64_t later) {
   return later - TimeMillis();
 }
 
@@ -131,6 +131,5 @@ RTC_EXPORT int64_t TimeUTCMicros();
 RTC_EXPORT int64_t TimeUTCMillis();
 
 }  //  namespace webrtc
-
 
 #endif  // RTC_BASE_TIME_UTILS_H_

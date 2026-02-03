@@ -36,25 +36,11 @@ TEST(TimeTest, TimeInMs) {
 
 TEST(TimeTest, Intervals) {
   int64_t ts_earlier = TimeMillis();
-  int64_t ts_later = TimeAfter(500);
+  int64_t ts_later = TimeMillis() + 500;
 
   // We can't depend on ts_later and ts_earlier to be exactly 500 apart
-  // since time elapses between the calls to TimeMillis() and TimeAfter(500)
-  EXPECT_LE(500, TimeDiff(ts_later, ts_earlier));
+  // since time elapses between the calls to TimeMillis() and 500ms after.
   EXPECT_GE(-500, TimeDiff(ts_earlier, ts_later));
-
-  // Time has elapsed since ts_earlier
-  EXPECT_GE(TimeSince(ts_earlier), 0);
-
-  // ts_earlier is earlier than now, so TimeUntil ts_earlier is -ve
-  EXPECT_LE(TimeUntil(ts_earlier), 0);
-
-  // ts_later likely hasn't happened yet, so TimeSince could be -ve
-  // but within 500
-  EXPECT_GE(TimeSince(ts_later), -500);
-
-  // TimeUntil ts_later is at most 500
-  EXPECT_LE(TimeUntil(ts_later), 500);
 }
 
 TEST(TimeTest, TestTimeDiff64) {
@@ -169,7 +155,7 @@ TEST(FakeClock, TimeFunctionsUseFakeClock) {
   EXPECT_EQ(987, TimeMillis());
   EXPECT_EQ(987654, TimeMicros());
   EXPECT_EQ(987654000, TimeNanos());
-  EXPECT_EQ(1000u, TimeAfter(13));
+  EXPECT_EQ(1000u, TimeMillis() + 13);
 
   SetClockForTesting(nullptr);
   // After it's unset, we should get a normal time.

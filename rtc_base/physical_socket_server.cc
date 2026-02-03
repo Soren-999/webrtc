@@ -9,6 +9,8 @@
  */
 #include "rtc_base/physical_socket_server.h"
 
+#include <stdio.h>
+
 #include <array>
 #include <cerrno>
 #include <cstdint>
@@ -1702,7 +1704,7 @@ bool PhysicalSocketServer::WaitEpoll(int cmsWait) {
   int64_t msStop = -1;
   if (cmsWait != kForeverMs) {
     msWait = cmsWait;
-    msStop = TimeAfter(cmsWait);
+    msStop = TimeMillis() + cmsWait;
   }
 
   fWait_ = true;
@@ -1764,7 +1766,7 @@ bool PhysicalSocketServer::WaitPollOneDispatcher(int cmsWait,
   int64_t msStop = -1;
   if (cmsWait != kForeverMs) {
     msWait = cmsWait;
-    msStop = TimeAfter(cmsWait);
+    msStop = TimeMillis() + cmsWait;
   }
 
   fWait_ = true;
@@ -1816,7 +1818,7 @@ bool PhysicalSocketServer::WaitPoll(int cmsWait, bool process_io) {
   int64_t msStop = -1;
   if (cmsWait != kForeverMs) {
     msWait = cmsWait;
-    msStop = TimeAfter(cmsWait);
+    msStop = TimeMillis() + (cmsWait);
   }
 
   std::vector<pollfd> pollfds;
@@ -1895,7 +1897,7 @@ bool PhysicalSocketServer::Wait(TimeDelta max_wait_duration, bool process_io) {
   int cmsWait = ToCmsWait(max_wait_duration);
   int64_t cmsTotal = cmsWait;
   int64_t cmsElapsed = 0;
-  int64_t msStart = Time();
+  int64_t msStart = TimeMillis();
 
   fWait_ = true;
   while (fWait_) {
@@ -2054,7 +2056,7 @@ bool PhysicalSocketServer::Wait(TimeDelta max_wait_duration, bool process_io) {
     // Break?
     if (!fWait_)
       break;
-    cmsElapsed = TimeSince(msStart);
+    cmsElapsed = TimeMillis() - msStart;
     if ((cmsWait != kForeverMs) && (cmsElapsed >= cmsWait)) {
       break;
     }

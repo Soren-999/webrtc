@@ -90,7 +90,6 @@ class ScopedAutoReleasePool {
 
 namespace webrtc {
 
-
 ThreadManager* ThreadManager::Instance() {
   static ThreadManager* const thread_manager = new ThreadManager();
   return thread_manager;
@@ -512,7 +511,7 @@ void Thread::PostDelayedTaskImpl(absl::AnyInvocable<void() &&> task,
   // Signal for the multiplexer to return.
 
   int64_t delay_ms = delay.RoundUpTo(TimeDelta::Millis(1)).ms<int>();
-  int64_t run_time_ms = TimeAfter(delay_ms);
+  int64_t run_time_ms = TimeMillis() + delay_ms;
   {
     MutexLock lock(&mutex_);
     delayed_messages_.push({.delay_ms = delay_ms,
@@ -535,7 +534,7 @@ int Thread::GetDelay() {
     return 0;
 
   if (!delayed_messages_.empty()) {
-    int delay = TimeUntil(delayed_messages_.top().run_time_ms);
+    int delay = delayed_messages_.top().run_time_ms - TimeMillis();
     if (delay < 0)
       delay = 0;
     return delay;
@@ -864,7 +863,7 @@ bool Thread::ProcessMessages(int cmsLoop) {
   // clock's time, and may get stuck in an infinite loop.
   RTC_DCHECK(GetClockForTesting() == nullptr || cmsLoop == 0 ||
              cmsLoop == kForever);
-  int64_t msEnd = (kForever == cmsLoop) ? 0 : TimeAfter(cmsLoop);
+  int64_t msEnd = (kForever == cmsLoop) ? 0 : TimeMillis() + cmsLoop;
   int cmsNext = cmsLoop;
 
   while (true) {
