@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f18d20c_c040a85b",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 17375
+      },
+      "writtenOn": "2026-02-03T14:17:14Z",
+      "side": 1,
+      "message": "uint16_t",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c688b20_49a2c492",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "net/dcsctp/public/dcsctp_handover_state.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    uint16_t stream_id \u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd90b58_fabeccd4",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 17375
+      },
+      "writtenOn": "2026-02-03T14:17:14Z",
+      "side": 1,
+      "message": "Can we avoid using -1 as placeholder, and use uint32_t as type? Same with ssn, use uint16_t. It should be set when remaining_offset \u003e 0 (or fsn \u003e 0?) - that should be the indicator.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c61a643_cf4b5596",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 17375
+      },
+      "writtenOn": "2026-02-03T14:17:14Z",
+      "side": 1,
+      "message": "The uint32_t mid should also be here",
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a157b4_ee8f9f3e",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 17375
+      },
+      "writtenOn": "2026-02-03T14:17:14Z",
+      "side": 1,
+      "message": "Hmm... why is this needed on the sender side?",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 36
+      },
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
