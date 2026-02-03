@@ -53,11 +53,7 @@ namespace webrtc {
 // All tests in this file require SCTP support.
 #ifdef WEBRTC_HAVE_SCTP
 
-class PeerConnectionDataChannelOpenTest
-    : public ::testing::TestWithParam<
-          std::tuple</*field_trials=*/std::string,
-                     /*signal_candidates_from_client=*/bool,
-                     /*dtls_role=*/ConnectionRole>> {
+class PeerConnectionDataChannelOpenTest : public ::testing::TestWithParam<int> {
  public:
   PeerConnectionDataChannelOpenTest()
       : env_(CreateTestEnvironment()),
@@ -181,65 +177,26 @@ class PeerConnectionDataChannelOpenTest
 };
 
 TEST_P(PeerConnectionDataChannelOpenTest, OpenAtCaller) {
-  std::string trials = std::get<0>(GetParam());
-  bool skip_candidates_from_caller = std::get<1>(GetParam());
-  ConnectionRole role = std::get<2>(GetParam());
-  std::string role_string;
-  ASSERT_TRUE(ConnectionRoleToString(role, &role_string));
+  int mtu = GetParam();
+  std::string trials = "WebRTC-MTU/" + std::to_string(mtu) +
+                       "/WebRTC-IceHandshakeDtls/Enabled/WebRTC-EnableDtlsPqc/"
+                       "Enabled/WebRTC-ForceDtls13/Enabled/";
 
+  RTC_LOG(LS_ERROR) << "COMPUTE MTU " + std::to_string(mtu);
   scoped_refptr<PeerConnectionTestWrapper> local_pc_wrapper = CreatePc(trials);
   scoped_refptr<PeerConnectionTestWrapper> remote_pc_wrapper = CreatePc(trials);
 
-  if (!skip_candidates_from_caller) {
-    SignalIceCandidates(local_pc_wrapper, remote_pc_wrapper);
-  }
+  SignalIceCandidates(local_pc_wrapper, remote_pc_wrapper);
   SignalIceCandidates(remote_pc_wrapper, local_pc_wrapper);
 
   auto dc = local_pc_wrapper->CreateDataChannel("test", {});
-  Negotiate(local_pc_wrapper, remote_pc_wrapper, role);
-  Timestamp start_time = env_.clock().CurrentTime();
+  Negotiate(local_pc_wrapper, remote_pc_wrapper, CONNECTIONROLE_ACTIVE);
   EXPECT_TRUE(WaitForDataChannelOpen(dc));
-  Timestamp open_time = env_.clock().CurrentTime();
-  TimeDelta setup_time = open_time - start_time;
-
-  double setup_time_millis = setup_time.ms<double>();
-  std::string test_description =
-      "emulate_server=" + absl::StrCat(skip_candidates_from_caller) +
-      "/dtls_role=" + role_string + "/trials=" + trials;
-  GetGlobalMetricsLogger()->LogSingleValueMetric(
-      "TimeToOpenDataChannel", test_description, setup_time_millis,
-      Unit::kMilliseconds, ImprovementDirection::kSmallerIsBetter);
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    PeerConnectionDataChannelOpenTest,
-    PeerConnectionDataChannelOpenTest,
-    ::testing::Combine(
-        testing::Values(  // Field trials to use.
-                          // WebRTC 1.0 + DTLS 1.2
-            "WebRTC-IceHandshakeDtls/Disabled/WebRTC-ForceDtls13/"
-            "Disabled/",
-            // SPED + DTLS 1.2
-            "WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/"
-            "Disabled/",
-            // WebRTC 1.0 + DTLS 1.3
-            "WebRTC-IceHandshakeDtls/Disabled/WebRTC-ForceDtls13/"
-            "Enabled/",
-            // SPED + DTLS 1.3
-            "WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/"
-            "Enabled/",
-            // SPED + DTLS 1.3 + SNAP
-            "WebRTC-IceHandshakeDtls/Enabled/WebRTC-ForceDtls13/"
-            "Enabled/WebRTC-Sctp-Snap/Enabled/"),
-        testing::Bool(),  // Whether to skip signaling candidates from
-                          // first connection.
-        testing::Values(
-            // Default, other side will send
-            // the DTLS handshake.
-            CONNECTIONROLE_ACTIVE,
-            // Local side will send the DTLS
-            // handshake.
-            CONNECTIONROLE_PASSIVE)));
+INSTANTIATE_TEST_SUITE_P(PeerConnectionDataChannelOpenTest,
+                         PeerConnectionDataChannelOpenTest,
+                         ::testing::Range(256, 1201, 1));
 
 #endif  // WEBRTC_HAVE_SCTP
 

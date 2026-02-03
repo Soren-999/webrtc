@@ -340,6 +340,12 @@ OpenSSLStreamAdapter::OpenSSLStreamAdapter(
                                                  "WebRTC-DisableSslGroupIds")) {
   stream_->SetEventCallback(
       [this](int events, int err) { OnEvent(events, err); });
+  if (field_trials && !field_trials->Lookup("WebRTC-MTU").empty()) {
+    auto res = StringToNumber<int>(field_trials->Lookup("WebRTC-MTU"));
+    if (res) {
+      dtls_mtu_ = *res;
+    }
+  }
 }
 
 OpenSSLStreamAdapter::~OpenSSLStreamAdapter() {
@@ -659,10 +665,12 @@ void OpenSSLStreamAdapter::UpdateRetransmissionTimeout(int timeout_ms) {
 }
 
 void OpenSSLStreamAdapter::SetMTU(int mtu) {
+  /*
   dtls_mtu_ = mtu;
   if (ssl_) {
     RTC_CHECK(SSL_set_mtu(ssl_, dtls_mtu_)) << "Call to SSL_set_mtu failed.";
   }
+  */
 }
 
 //
@@ -1199,6 +1207,7 @@ SSL_CTX* OpenSSLStreamAdapter::SetupSSLContext() {
 #ifdef OPENSSL_IS_BORINGSSL
   // Use CRYPTO_BUFFER version of the callback if building with BoringSSL.
   SSL_CTX_set_custom_verify(ctx, mode, SSLVerifyCallback);
+  SSL_CTX_set_split_handshake_evenly(ctx, true);
 #else
   // Note the second argument to SSL_CTX_set_verify is to override individual
   // errors in the default verification logic, which is not what we want here.

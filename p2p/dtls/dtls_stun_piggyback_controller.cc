@@ -54,6 +54,7 @@ void DtlsStunPiggybackController::SetDtlsHandshakeComplete(bool is_dtls_client,
   if (state_ == State::OFF) {
     return;
   }
+  RTC_LOG(LS_ERROR) << "COMPUTE DONE";
   state_ = State::PENDING;
 }
 
@@ -80,8 +81,10 @@ void DtlsStunPiggybackController::CapturePacket(ArrayView<const uint8_t> data) {
   if (!writing_packets_) {
     pending_packets_.clear();
     writing_packets_ = true;
+    RTC_LOG(LS_ERROR) << "COMPUTE START OF FLIGHT";
   }
 
+  RTC_LOG(LS_ERROR) << "COMPUTE CAPTURE " << data.size();
   pending_packets_.Add(data);
 }
 
