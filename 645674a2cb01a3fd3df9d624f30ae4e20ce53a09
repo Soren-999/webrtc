@@ -70,6 +70,24 @@
       "parentUuid": "65b7ae8f_bbc70615",
       "revId": "645674a2cb01a3fd3df9d624f30ae4e20ce53a09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2616e9a5_140dbee9",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-03T17:26:41Z",
+      "side": 1,
+      "message": "OK - the main reason I asked is ArrayView currently uses `RTC_DCHECK`* and this is the first introduction of `ABSL_HARDENING_ASSERT` to the codebase.",
+      "parentUuid": "597dcf1f_485de065",
+      "revId": "645674a2cb01a3fd3df9d624f30ae4e20ce53a09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
