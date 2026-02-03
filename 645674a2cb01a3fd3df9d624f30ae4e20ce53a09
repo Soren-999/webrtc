@@ -34,6 +34,24 @@
       ],
       "revId": "645674a2cb01a3fd3df9d624f30ae4e20ce53a09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b7ae8f_bbc70615",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-03T09:10:33Z",
+      "side": 1,
+      "message": "not sure about better, but different:\nDCHECK triggers when compiled in debug mode and removed in release\nHARDENING triggers when hardening mode is enabled, including release builds.\n\nstd::span::span mention \u0027hardened\u0027 mode (though only c++26).\nwhen describes these preconditions.\nhttp://go/cppref/cpp/container/span/subspan.html\n“If the implementation is hardened, a contract violation occurs.”\n\nAFAIK, chrome is compiled in hardening mode.",
+      "parentUuid": "fc465f54_efea8d18",
+      "revId": "645674a2cb01a3fd3df9d624f30ae4e20ce53a09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
