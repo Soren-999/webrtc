@@ -413,6 +413,12 @@ class AndroidVideoDecoder implements VideoDecoder, VideoSink {
         codec.releaseOutputBuffer(index, false);
         return; // We are still waiting for texture for the previous frame, drop this one.
       }
+
+      if (width <= 0 || height <= 0) {
+        codec.releaseOutputBuffer(index, false);
+        return; // No valid dimensions yet; drop to avoid setTextureSize() crash.
+      }
+
       surfaceTextureHelper.setTextureSize(width, height);
       surfaceTextureHelper.setFrameRotation(rotation);
       renderedTextureMetadata = new DecodedTextureMetadata(info.presentationTimeUs, decodeTimeMs);
