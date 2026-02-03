@@ -1895,7 +1895,7 @@ bool PhysicalSocketServer::Wait(TimeDelta max_wait_duration, bool process_io) {
   int cmsWait = ToCmsWait(max_wait_duration);
   int64_t cmsTotal = cmsWait;
   int64_t cmsElapsed = 0;
-  int64_t msStart = Time();
+  int64_t msStart = TimeMillis();
 
   fWait_ = true;
   while (fWait_) {
@@ -2054,7 +2054,7 @@ bool PhysicalSocketServer::Wait(TimeDelta max_wait_duration, bool process_io) {
     // Break?
     if (!fWait_)
       break;
-    cmsElapsed = TimeSince(msStart);
+    cmsElapsed = TimeMillis() - msStart;
     if ((cmsWait != kForeverMs) && (cmsElapsed >= cmsWait)) {
       break;
     }

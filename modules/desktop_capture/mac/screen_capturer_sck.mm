@@ -306,7 +306,8 @@ void ScreenCapturerSck::CaptureFrame() {
   if (frame) {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this
                         << " CaptureFrame() -> SUCCESS";
-    frame->set_capture_time_ms(webrtc::TimeSince(capture_start_time_millis));
+    frame->set_capture_time_ms(webrtc::TimeMillis() -
+                               capture_start_time_millis);
     callback_->OnCaptureResult(Result::SUCCESS, std::move(frame));
   } else {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this

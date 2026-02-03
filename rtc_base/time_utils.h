@@ -100,7 +100,7 @@ int64_t TimeDiff(int64_t later, int64_t earlier);
 int32_t TimeDiff32(uint32_t later, uint32_t earlier);
 
 // The number of milliseconds that have elapsed since 'earlier'.
-inline int64_t TimeSince(int64_t earlier) {
+[[deprecated]] inline int64_t TimeSince(int64_t earlier) {
   return TimeMillis() - earlier;
 }
 
@@ -131,6 +131,5 @@ RTC_EXPORT int64_t TimeUTCMicros();
 RTC_EXPORT int64_t TimeUTCMillis();
 
 }  //  namespace webrtc
-
 
 #endif  // RTC_BASE_TIME_UTILS_H_
