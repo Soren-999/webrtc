@@ -29,7 +29,6 @@
 #include "api/data_channel_interface.h"
 #include "api/dtls_transport_interface.h"
 #include "api/environment/environment.h"
-#include "api/environment/environment_factory.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
 #include "api/media_stream_track.h"
@@ -80,7 +79,6 @@
 #include "pc/transport_stats.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
-#include "rtc_base/fake_clock.h"
 #include "rtc_base/fake_ssl_identity.h"
 #include "rtc_base/network_constants.h"
 #include "rtc_base/rtc_certificate.h"
@@ -92,9 +90,12 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
+#include "system_wrappers/include/clock.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
+#include "test/time_controller/simulated_time_controller.h"
 
 using ::testing::_;
 using ::testing::Return;
@@ -394,7 +395,7 @@ class RTCStatsCollectorWrapper {
   explicit RTCStatsCollectorWrapper(
       scoped_refptr<FakePeerConnectionForStats> pc,
       const Environment& env)
-      : pc_(pc), stats_collector_(pc_.get(), env) {}
+      : pc_(pc), env_(env), stats_collector_(pc_.get(), env) {}
 
   RTCStatsCollector& stats_collector() { return stats_collector_; }
 
@@ -403,14 +404,14 @@ class RTCStatsCollectorWrapper {
     stats_collector_.GetStatsReport(
         RTCStatsObtainer::Create(&report, [&loop] { loop.Quit(); }));
     loop.Run();
-    int64_t after = TimeUTCMicros();
+    Timestamp after = env_.clock().CurrentTime();
     for (const RTCStats& stats : *report) {
       if (stats.type() == RTCRemoteInboundRtpStreamStats::kType ||
           stats.type() == RTCRemoteOutboundRtpStreamStats::kType) {
         // Ignore remote timestamps.
         continue;
       }
-      EXPECT_LE(stats.timestamp().us(), after);
+      EXPECT_LE(stats.timestamp(), after);
     }
     return report;
   }
@@ -609,17 +610,31 @@ class RTCStatsCollectorWrapper {
 
  private:
   scoped_refptr<FakePeerConnectionForStats> pc_;
+  const Environment env_;
   RTCStatsCollector stats_collector_;
 };
 
 class RTCStatsCollectorTest : public ::testing::Test {
  public:
   RTCStatsCollectorTest()
-      : pc_(make_ref_counted<FakePeerConnectionForStats>()),
-        stats_(std::make_unique<RTCStatsCollectorWrapper>(pc_,
-                                                          CreateEnvironment())),
-        data_channel_controller_(std::make_unique<FakeDataChannelController>(
-            pc_->network_thread())) {}
+      : env_(CreateTestEnvironment({.time = &clock_})),
+        pc_(make_ref_counted<FakePeerConnectionForStats>(env_)) {
+    PeerConnectionInterface::RTCConfiguration config = pc_->GetConfiguration();
+    config.set_stats_timestamp_with_environment_clock(true);
+    pc_->SetConfiguration(config);
+    stats_ = std::make_unique<RTCStatsCollectorWrapper>(pc_, env_);
+    data_channel_controller_ =
+        std::make_unique<FakeDataChannelController>(pc_->network_thread());
+  }
+
+  void SetStatsTimestampWithEnvironmentClock(bool enabled) {
+    PeerConnectionInterface::RTCConfiguration config = pc_->GetConfiguration();
+    config.set_stats_timestamp_with_environment_clock(enabled);
+    pc_->SetConfiguration(config);
+    // RTCStatsCollector reads this flag in the constructor, so we need to
+    // recreate it.
+    stats_ = std::make_unique<RTCStatsCollectorWrapper>(pc_, env_);
+  }
 
   void ExpectReportContainsCertificateInfo(
       const scoped_refptr<const RTCStatsReport>& report,
@@ -799,6 +814,8 @@ class RTCStatsCollectorTest : public ::testing::Test {
       graph.remote_outbound_rtp_id = "ROA4";
       media_info.receivers[0].last_sender_report_utc_timestamp =
           kRemoteOutboundStatsTimestamp;
+      media_info.receivers[0].last_sender_report_timestamp =
+          kRemoteOutboundStatsTimestamp;
       media_info.receivers[0].last_sender_report_remote_utc_timestamp =
           kRemoteOutboundStatsRemoteTimestamp;
       media_info.receivers[0].sender_reports_packets_sent =
@@ -864,7 +881,8 @@ class RTCStatsCollectorTest : public ::testing::Test {
   }
 
  protected:
-  ScopedFakeClock fake_clock_;
+  SimulatedClock clock_{Timestamp::Zero()};
+  Environment env_;
   RunLoop main_thread_;
   scoped_refptr<FakePeerConnectionForStats> pc_;
   std::unique_ptr<RTCStatsCollectorWrapper> stats_;
@@ -911,7 +929,7 @@ TEST_F(RTCStatsCollectorTest, CachedStatsReports) {
   scoped_refptr<const RTCStatsReport> c = stats_->GetStatsReport(main_thread_);
   EXPECT_NE(b.get(), c.get());
   // Invalidate cache by advancing time.
-  fake_clock_.AdvanceTime(TimeDelta::Millis(51));
+  clock_.AdvanceTime(TimeDelta::Millis(51));
   scoped_refptr<const RTCStatsReport> d = stats_->GetStatsReport(main_thread_);
   EXPECT_TRUE(d);
   EXPECT_NE(c.get(), d.get());
@@ -930,7 +948,7 @@ TEST_F(RTCStatsCollectorTest, MultipleCallbacksWithInvalidatedCacheInBetween) {
       RTCStatsObtainer::Create(&b, on_complete));
   // Cache is invalidated after 50 ms.
   main_thread_.Flush();
-  fake_clock_.AdvanceTime(TimeDelta::Millis(51));
+  clock_.AdvanceTime(TimeDelta::Millis(51));
   stats_->stats_collector().GetStatsReport(
       RTCStatsObtainer::Create(&c, on_complete));
   main_thread_.Run();
@@ -1426,7 +1444,6 @@ TEST_F(RTCStatsCollectorTest, CollectRTCCertificateStatsChain) {
 
 TEST_F(RTCStatsCollectorTest, CertificateStatsCache) {
   const char kTransportName[] = "transport";
-  ScopedFakeClock fake_clock;
 
   pc_->AddVoiceChannel("audio", kTransportName);
 
@@ -1456,10 +1473,10 @@ TEST_F(RTCStatsCollectorTest, CertificateStatsCache) {
   ASSERT_TRUE(first_local_cert1);
   ASSERT_TRUE(first_remote_cert0);
   ASSERT_TRUE(first_remote_cert1);
-  EXPECT_EQ(first_local_cert0->timestamp().us(), TimeMicros());
-  EXPECT_EQ(first_local_cert1->timestamp().us(), TimeMicros());
-  EXPECT_EQ(first_remote_cert0->timestamp().us(), TimeMicros());
-  EXPECT_EQ(first_remote_cert1->timestamp().us(), TimeMicros());
+  EXPECT_EQ(first_local_cert0->timestamp(), env_.clock().CurrentTime());
+  EXPECT_EQ(first_local_cert1->timestamp(), env_.clock().CurrentTime());
+  EXPECT_EQ(first_remote_cert0->timestamp(), env_.clock().CurrentTime());
+  EXPECT_EQ(first_remote_cert1->timestamp(), env_.clock().CurrentTime());
 
   // Replace all certificates.
   std::unique_ptr<CertificateInfo> updated_local_certinfo =
@@ -1481,7 +1498,7 @@ TEST_F(RTCStatsCollectorTest, CertificateStatsCache) {
 
   // Advance time to ensure a fresh stats report, but don't clear the
   // certificate stats cache.
-  fake_clock.AdvanceTime(TimeDelta::Seconds(1));
+  clock_.AdvanceTime(TimeDelta::Seconds(1));
   scoped_refptr<const RTCStatsReport> second_report =
       stats_->GetStatsReport(main_thread_);
   // We expect to see the same certificates as before due to not clearing the
@@ -1508,10 +1525,10 @@ TEST_F(RTCStatsCollectorTest, CertificateStatsCache) {
   EXPECT_EQ(*second_remote_cert1->fingerprint,
             initial_remote_certinfo->fingerprints[1]);
   // But timestamps are up-to-date, because this is a fresh stats report.
-  EXPECT_EQ(second_local_cert0->timestamp().us(), TimeMicros());
-  EXPECT_EQ(second_local_cert1->timestamp().us(), TimeMicros());
-  EXPECT_EQ(second_remote_cert0->timestamp().us(), TimeMicros());
-  EXPECT_EQ(second_remote_cert1->timestamp().us(), TimeMicros());
+  EXPECT_EQ(second_local_cert0->timestamp(), env_.clock().CurrentTime());
+  EXPECT_EQ(second_local_cert1->timestamp(), env_.clock().CurrentTime());
+  EXPECT_EQ(second_remote_cert0->timestamp(), env_.clock().CurrentTime());
+  EXPECT_EQ(second_remote_cert1->timestamp(), env_.clock().CurrentTime());
   // The updated certificates are not part of the report yet.
   EXPECT_FALSE(GetCertificateStatsFromFingerprint(
       second_report, updated_local_certinfo->fingerprints[0]));
@@ -3369,6 +3386,7 @@ class RTCStatsCollectorTestWithParamKind
 // RTCCodecStats (codecId, jitter) and without setting up an RTCP transport.
 TEST_P(RTCStatsCollectorTestWithParamKind,
        RTCRemoteInboundRtpStreamStatsCollectedFromReportBlock) {
+  SetStatsTimestampWithEnvironmentClock(true);
   const Timestamp kReportBlockTimestampUtc = Timestamp::Micros(123456789);
   const Timestamp kReportBlockTimestamp = Timestamp::Micros(12345678);
   const uint8_t kFractionLost = 12;
@@ -3377,7 +3395,7 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
 
   // The report block's timestamp cannot be from the future, set the fake clock
   // to match.
-  fake_clock_.SetTime(kReportBlockTimestampUtc);
+  clock_.AdvanceTime(kReportBlockTimestampUtc - clock_.CurrentTime());
   uint32_t ssrcs[] = {12, 13};
   std::vector<ReportBlockData> report_block_datas;
   Call::Stats call_stats;
@@ -3453,6 +3471,7 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
 
 TEST_P(RTCStatsCollectorTestWithParamKind,
        RTCRemoteInboundRtpStreamStatsRttMissingBeforeMeasurement) {
+  SetStatsTimestampWithEnvironmentClock(true);
   constexpr Timestamp kReportBlockTimestampUtc = Timestamp::Micros(123456789);
   const Timestamp kReportBlockTimestamp = Timestamp::Micros(12345678);
 
@@ -3482,9 +3501,10 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
 
 TEST_P(RTCStatsCollectorTestWithParamKind,
        RTCRemoteInboundRtpStreamStatsWithTimestampFromReportBlock) {
+  SetStatsTimestampWithEnvironmentClock(true);
   const Timestamp kReportBlockTimestampUtc = Timestamp::Micros(123456789);
   const Timestamp kReportBlockTimestamp = Timestamp::Micros(12345678);
-  fake_clock_.SetTime(kReportBlockTimestampUtc);
+  clock_.AdvanceTime(kReportBlockTimestampUtc - clock_.CurrentTime());
 
   rtcp::ReportBlock report_block;
   // The remote-inbound-rtp SSRC and the outbound-rtp SSRC is the same as the
@@ -3498,7 +3518,7 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
                                std::nullopt);
 
   // Advance time, it should be OK to have fresher reports than report blocks.
-  fake_clock_.AdvanceTime(TimeDelta::Micros(1234));
+  clock_.AdvanceTime(TimeDelta::Micros(1234));
 
   scoped_refptr<const RTCStatsReport> report =
       stats_->GetStatsReport(main_thread_);
@@ -3512,14 +3532,15 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
   // is of the time that the report block was received.
   EXPECT_EQ(report->timestamp(),
             kReportBlockTimestampUtc + TimeDelta::Micros(1234));
-  EXPECT_EQ(remote_inbound_rtp.timestamp(), kReportBlockTimestampUtc);
+  EXPECT_EQ(remote_inbound_rtp.timestamp(), kReportBlockTimestamp);
 }
 
 TEST_P(RTCStatsCollectorTestWithParamKind,
        RTCRemoteInboundRtpStreamStatsWithCodecBasedMembers) {
+  SetStatsTimestampWithEnvironmentClock(true);
   const Timestamp kReportBlockTimestampUtc = Timestamp::Micros(123456789);
   const Timestamp kReportBlockTimestamp = Timestamp::Micros(12345678);
-  fake_clock_.SetTime(kReportBlockTimestampUtc);
+  clock_.AdvanceTime(kReportBlockTimestampUtc - clock_.CurrentTime());
 
   rtcp::ReportBlock report_block;
   // The remote-inbound-rtp SSRC and the outbound-rtp SSRC is the same as the
@@ -3556,9 +3577,10 @@ TEST_P(RTCStatsCollectorTestWithParamKind,
 
 TEST_P(RTCStatsCollectorTestWithParamKind,
        RTCRemoteInboundRtpStreamStatsWithRtcpTransport) {
+  SetStatsTimestampWithEnvironmentClock(true);
   const Timestamp kReportBlockTimestampUtc = Timestamp::Micros(123456789);
   const Timestamp kReportBlockTimestamp = Timestamp::Micros(12345678);
-  fake_clock_.SetTime(kReportBlockTimestampUtc);
+  clock_.AdvanceTime(kReportBlockTimestampUtc - clock_.CurrentTime());
 
   rtcp::ReportBlock report_block;
   // The remote-inbound-rtp SSRC and the outbound-rtp SSRC is the same as the
@@ -3995,8 +4017,8 @@ class FakeRTCStatsCollector final : public RTCStatsCollector {
 // * Issue the `OnStatsDelivered` callback on the signaling thread.
 TEST(RTCStatsCollectorSafetyTest, WaitPendingRequestGetsCallback) {
   RunLoop loop;
-  auto pc = make_ref_counted<FakePeerConnectionForStats>();
-  auto env = CreateEnvironment();
+  auto env = CreateTestEnvironment();
+  auto pc = make_ref_counted<FakePeerConnectionForStats>(env);
   RTCStatsCollectorWrapper wrapper(pc, env);
   auto callback = make_ref_counted<MockStatsCollectorCallback>();
   EXPECT_CALL(*callback, OnStatsDelivered(_)).WillOnce([&] { loop.Quit(); });
@@ -4016,9 +4038,10 @@ TEST(RTCStatsCollectorSafetyTest, CancelPendingRequestReturnsImmediately) {
   std::unique_ptr<Thread> worker_and_network = Thread::Create();
   worker_and_network->Start();
 
+  auto env = CreateTestEnvironment();
   auto pc = make_ref_counted<FakePeerConnectionForStats>(
-      worker_and_network.get(), worker_and_network.get());
-  RTCStatsCollectorWrapper wrapper(pc, CreateEnvironment());
+      env, worker_and_network.get(), worker_and_network.get());
+  RTCStatsCollectorWrapper wrapper(pc, env);
   auto callback = make_ref_counted<MockStatsCollectorCallback>();
 
   // The callback that should not be called.
@@ -4065,8 +4088,9 @@ TEST(RTCStatsCollectorSafetyTest, CancelPendingRequestReturnsImmediately) {
 // * The task for the network thread will be dropped, no further work done.
 TEST(RTCStatsCollectorSafetyTest, NetworkThreadSafetyPreventsCallback) {
   RunLoop loop;
-  auto pc = make_ref_counted<FakePeerConnectionForStats>();
-  RTCStatsCollectorWrapper wrapper(pc, CreateEnvironment());
+  auto env = CreateTestEnvironment();
+  auto pc = make_ref_counted<FakePeerConnectionForStats>(env);
+  RTCStatsCollectorWrapper wrapper(pc, env);
   auto callback = make_ref_counted<MockStatsCollectorCallback>();
   EXPECT_CALL(*callback, OnStatsDelivered(_)).Times(0);
   // Start by canceling any ongoing tasks. There aren't actually any ongoing
@@ -4088,28 +4112,16 @@ TEST(RTCStatsCollectorSafetyTest, NetworkThreadSafetyPreventsCallback) {
   loop.Flush();
 }
 
-class RTCStatsCollectorTestWithFakeCollector : public ::testing::Test {
- public:
-  RTCStatsCollectorTestWithFakeCollector()
-      : pc_(make_ref_counted<FakePeerConnectionForStats>()) {
-    stats_collector_ =
-        FakeRTCStatsCollector::Create(pc_.get(), CreateEnvironment());
-  }
-
-  void VerifyThreadUsageAndResultsMerging() {
-    stats_collector_->GetStatsReport(stats_collector_->callback());
-    time_controller_.AdvanceTime(TimeDelta::Zero());
-    EXPECT_TRUE(stats_collector_->HasVerifiedResults());
-  }
-
-  RunLoop main_thread_;
-  scoped_refptr<FakePeerConnectionForStats> pc_;
-  std::unique_ptr<FakeRTCStatsCollector> stats_collector_;
-  ScopedFakeClock time_controller_;
-};
-
-TEST_F(RTCStatsCollectorTestWithFakeCollector, ThreadUsageAndResultsMerging) {
-  VerifyThreadUsageAndResultsMerging();
+TEST(RTCStatsCollectorTestWithFakeCollector, ThreadUsageAndResultsMerging) {
+  GlobalSimulatedTimeController time_controller{Timestamp::Seconds(1234)};
+  Environment env = CreateTestEnvironment({.time = &time_controller});
+  scoped_refptr<FakePeerConnectionForStats> pc =
+      make_ref_counted<FakePeerConnectionForStats>(env);
+  std::unique_ptr<FakeRTCStatsCollector> stats_collector =
+      FakeRTCStatsCollector::Create(pc.get(), env);
+  stats_collector->GetStatsReport(stats_collector->callback());
+  time_controller.AdvanceTime(TimeDelta::Zero());
+  EXPECT_TRUE(stats_collector->HasVerifiedResults());
 }
 
 }  // namespace
