@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597760af_37ba17b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-03T08:50:39Z",
+      "side": 1,
+      "message": "Thanks for this CL!\nI have some initial comments. PTAL",
+      "revId": "c53fa3685fd360c5fc25773eb136bb8650e4be3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72f1f5f_fb70b1fa",
+        "filename": "api/audio/echo_control.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-03T08:50:39Z",
+      "side": 1,
+      "message": "What is the plan here? Is there a plan for a follow-up CL that removes delay_ms?\nWe cannot have a design where the delay is stored in two places so if the intended new design is to use delay instead of delay_ms, the delay member variable has to be removed.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "c53fa3685fd360c5fc25773eb136bb8650e4be3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4836c7_887e4b44",
+        "filename": "api/audio/echo_control.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-03T08:50:39Z",
+      "side": 1,
+      "message": "It seems like each of the method calls the other?\n\nThis works if one (or both) methods are overridden, but not if neither is overridden. \nDue to that, I think this construct is more fragile than needed, and is also confusing to the reader. \n\nIs the plan to follow-up with another CL that removes SetAudioBufferDelay(int delay_ms)?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 3
+      },
+      "revId": "c53fa3685fd360c5fc25773eb136bb8650e4be3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fe6131_68fb8a52",
+        "filename": "modules/audio_processing/aec3/block_processor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-03T08:50:39Z",
+      "side": 1,
+      "message": "Why store the delay in two members variables? Is there a need to keep using delay_ms?",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 53
+      },
+      "revId": "c53fa3685fd360c5fc25773eb136bb8650e4be3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
