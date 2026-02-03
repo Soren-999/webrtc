@@ -374,6 +374,15 @@ config("common_config") {
     defines += [ "WEBRTC_EXCLUDE_AUDIO_PROCESSING_MODULE" ]
   }
 
+  # Toggles hardening, primarily `RTC_HARDENING_ASSERT()`.
+  # Defaults true, but can be overridden false in
+  # `//build_overrides/build.gni`.
+  if (defined(rtc_hardening) && !rtc_hardening) {
+    # Do nothing.
+  } else {
+    defines += [ "RTC_HARDENING" ]
+  }
+
   if (is_clang) {
     cflags += [
       # TODO(webrtc:13219): Fix -Wshadow instances and enable.
