@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <mutex>
 
 #include "api/audio/audio_device.h"
 #include "api/audio/audio_device_defines.h"
@@ -33,6 +34,8 @@
 WebRTCPulseSymbolTable* GetPulseSymbolTable() {
   static WebRTCPulseSymbolTable* pulse_symbol_table =
       new WebRTCPulseSymbolTable();
+  static std::once_flag pulse_loaded;
+  std::call_once(pulse_loaded, []() { pulse_symbol_table->Load(); });
   return pulse_symbol_table;
 }
 
@@ -1555,7 +1558,7 @@ int32_t AudioDeviceLinuxPulse::InitPulseAudio() {
   int retVal = 0;
 
   // Load libpulse
-  if (!GetPulseSymbolTable()->Load()) {
+  if (!GetPulseSymbolTable()->IsLoaded()) {
     // Most likely the Pulse library and sound server are not installed on
     // this system
     RTC_LOG(LS_ERROR) << "failed to load symbol table";
