@@ -10,6 +10,7 @@
 
 #import "ARDAppDelegate.h"
 
+#include "api/environment/environment.h"
 #import "sdk/objc/api/peerconnection/RTCSSLAdapter.h"
 #import "sdk/objc/api/peerconnection/RTCTracing.h"
 #import "sdk/objc/base/RTCLogging.h"
@@ -18,14 +19,16 @@
 
 @implementation ARDAppDelegate {
   UIWindow *_window;
+  ::webrtc::Environment _env;
 }
 
 #pragma mark - UIApplicationDelegate methods
 
 - (BOOL)application:(UIApplication *)application
     didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+  _env = ::webrtc::CreateEnvironment();
   RTCInitializeSSL();
-  RTCSetupInternalTracer();
+  RTCSetupInternalTracer(_env);
   _window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
   [_window makeKeyAndVisible];
   ARDMainViewController *viewController = [[ARDMainViewController alloc] init];
