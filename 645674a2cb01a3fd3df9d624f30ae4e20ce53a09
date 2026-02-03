@@ -52,6 +52,24 @@
       "parentUuid": "fc465f54_efea8d18",
       "revId": "645674a2cb01a3fd3df9d624f30ae4e20ce53a09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597dcf1f_485de065",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-03T10:12:14Z",
+      "side": 1,
+      "message": "Chromium compiles with ABSL_HARDENING turned on in all builds, I believe.",
+      "parentUuid": "65b7ae8f_bbc70615",
+      "revId": "645674a2cb01a3fd3df9d624f30ae4e20ce53a09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
