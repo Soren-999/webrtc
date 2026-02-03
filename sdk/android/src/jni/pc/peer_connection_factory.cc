@@ -217,7 +217,8 @@ static void JNI_PeerConnectionFactory_InitializeFieldTrials(
 }
 
 static void JNI_PeerConnectionFactory_InitializeInternalTracer(JNIEnv* jni) {
-  tracing::SetupInternalTracer();
+  tracing::SetupInternalTracer(/*enable_all_categories=*/true,
+                               *Clock::GetRealTimeClock());
 }
 
 static jboolean JNI_PeerConnectionFactory_StartInternalTracingCapture(

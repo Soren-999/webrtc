@@ -12,11 +12,12 @@
 
 #include "rtc_base/event_tracer.h"
 
-void RTCSetupInternalTracer(void) {
-  webrtc::tracing::SetupInternalTracer();
+void RTCSetupInternalTracer(BOOL enable_all_categories,
+                            ::webrtc::Clock& clock) {
+  webrtc::tracing::SetupInternalTracer(enable_all_categories, clock);
 }
 
-BOOL RTCStartInternalCapture(NSString *filePath) {
+BOOL RTCStartInternalCapture(NSString* filePath) {
   return webrtc::tracing::StartInternalCapture(filePath.UTF8String);
 }
 
