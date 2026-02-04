@@ -23,6 +23,7 @@ rtc_library("audio_encoder_opus_config") {
   deps = [
     "..:audio_codecs_api",
     "../../../rtc_base/system:rtc_export",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
   ]
   defines = []
   if (rtc_opus_variable_complexity) {
@@ -40,7 +41,12 @@ rtc_source_set("audio_decoder_opus_config") {
   ]
   deps = [
     "..:audio_codecs_api",
+    "../../:array_view",
+    "../../:scoped_refptr",
+    "../../../api:ref_count",
+    "../../../rtc_base:refcount",
     "../../../rtc_base/system:rtc_export",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
   ]
 }
 

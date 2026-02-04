@@ -11,8 +11,11 @@
 #ifndef API_AUDIO_CODECS_OPUS_AUDIO_DECODER_OPUS_CONFIG_H_
 #define API_AUDIO_CODECS_OPUS_AUDIO_DECODER_OPUS_CONFIG_H_
 
+#include <cstdint>
 #include <optional>
 
+#include "absl/functional/any_invocable.h"
+#include "api/array_view.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -28,6 +31,8 @@ struct RTC_EXPORT AudioDecoderOpusConfig {
 
   int sample_rate_hz = 48'000;
   std::optional<int> num_channels;
+  bool e2e_latency_enabled = false;
+  absl::AnyInvocable<void(ArrayView<const uint8_t>)> on_latency_metadata;
 };
 
 }  // namespace webrtc
