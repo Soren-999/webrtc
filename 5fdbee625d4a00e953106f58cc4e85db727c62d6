@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef96893_e29eb0a6",
+        "filename": "rtc_base/event_tracer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T16:10:07Z",
+      "side": 1,
+      "message": "now that you pass in Environment, I think it would be safer to pass Environment into EventLogger too:\n\nif Environment own a Clock, rather than just keeps a pointer to it, then such Clock might be destroyed when this function returns.... or some time later when PeerConnectionFactory sharing the same Environment is destroyed.\n\n```\nclass EventLogger {\n explicit EventLogger(std::optional\u003cEnvironment\u003e env)\n   : env_(env),\n     clock_(env_.has_value() ? env_-\u003eclock() : *Clock::GetRealTimeClock())\n     ...\n\n private:\n  // Keep a copy of the Environment to ensure `clock_` is alive when `env_` is alive.\n  std::optional\u003cEnvironment\u003e env_;\n  Clock\u0026 clock_;\n};\n```",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 76
+      },
+      "revId": "5fdbee625d4a00e953106f58cc4e85db727c62d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37844bd2_d6b18f3d",
+        "filename": "rtc_base/event_tracer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T16:10:07Z",
+      "side": 1,
+      "message": "May be add a second function so that it could be marked deprecated, and to have different argument order:\n\n```\n// TODO: b/... - Deprecate, ... or move to own build target that can be poisoned with the (default) Environment construction.\nRTC_EXPORT void SetupInternalTracer(\n    bool enable_all_categories \u003d true);\n\nRTC_EXPORT void SetupInternalTracer(\n    const Environment\u0026 env,\n    bool enable_all_categories \u003d true);\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4cb1c10d_698375ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/event_tracer.h",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/339624944): Deprecate, prefer the overload taking `Environment`.\n"
+            },
+            {
+              "path": "rtc_base/event_tracer.h",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    bool enable_all_categories \u003d true);\n\nRTC_EXPORT void SetupInternalTracer(\n    const Environment\u0026 env,\n    bool enable_all_categories \u003d true);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5fdbee625d4a00e953106f58cc4e85db727c62d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
