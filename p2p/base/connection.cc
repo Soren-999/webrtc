@@ -1638,10 +1638,12 @@ void Connection::OnConnectionRequestErrorResponse(ConnectionRequest* request,
 
 void Connection::OnConnectionRequestTimeout(ConnectionRequest* request) {
   // Log at LS_INFO if we miss a ping on a writable connection.
+  /*
   LoggingSeverity sev = writable() ? LS_INFO : LS_VERBOSE;
   RTC_LOG_V(sev) << ToString() << ": Timing-out STUN ping "
                  << hex_encode(request->id()) << " after " << request->Elapsed()
                  << " ms";
+                 */
 }
 
 void Connection::OnConnectionRequestSent(ConnectionRequest* request) {
