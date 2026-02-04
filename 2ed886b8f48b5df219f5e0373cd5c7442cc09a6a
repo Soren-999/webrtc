@@ -1,0 +1,328 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c96206_15aac4a3",
+        "filename": "modules/desktop_capture/linux/x11/window_capturer_x11.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "shouldn\u0027t this undef follow #include \u003cX11/... block right away?\n\n(e.g., \u0027media/base/video_common\u0027, or some other header might transitivly include the clock.h breaking this again)",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7e9ed5f4_bf85a5eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/linux/x11/window_capturer_x11.cc",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "// X11 creates a CurrentTime macro, which causes compilation errors when\n// including webrtc::Clock.\n#undef CurrentTime\n"
+            },
+            {
+              "path": "modules/desktop_capture/linux/x11/window_capturer_x11.cc",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4a0b29_0201ddf1",
+        "filename": "rtc_base/event_tracer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "pass by pointer (mark with absl_nonnull), keep by reference.\nAnd here `ABSL_ATTRIBUTE_LIFETIME_BOUND` is applicable (go/totw/220).\n\n(ai suggestion still beleive absl::Nonnull exists, even though it is already replaced by absl_nonnull attribte....)",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53add352_7b6b569c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/event_tracer.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/base/attributes.h\"\n#include \"absl/base/nullability.h\"\n"
+            },
+            {
+              "path": "rtc_base/event_tracer.cc",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "  explicit EventLogger(absl::Nonnull\u003cClock*\u003e clock ABSL_ATTRIBUTE_LIFETIME_BOUND)\n      : clock_(*clock) {}\n"
+            },
+            {
+              "path": "rtc_base/event_tracer.cc",
+              "range": {
+                "startLine": 405,
+                "startChar": 0,
+                "endLine": 406,
+                "endChar": 0
+              },
+              "replacement": "                                                   new EventLogger(\u0026clock)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7da27b_1b377460",
+        "filename": "rtc_base/event_tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "why namespace is needed here?\nthis is not a macro, but a regular function that is already in webrtc namespace.",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a532d99b_3f7740d3",
+        "filename": "rtc_base/event_tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "have you considered passing \u0027const Environment\u0026\u0027 rather than Clock?\nThat avoids lifetime warnings.\nand might be helpful in the future (e.g. if text logging and/or RTC_CHECK would benefit from the Environment too, or tracer would like to check for a field trial for some reason)",
+      "range": {
+        "startLine": 81,
+        "startChar": 46,
+        "endLine": 81,
+        "endChar": 58
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47de07a3_57574b7d",
+        "filename": "rtc_base/event_tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n\n“Avoid defining functions that require a reference parameter to outlive the call.\"\n... \n\"Instead ... pass retained parameters by pointer and document the lifetime and non-null requirements.”\n\ne.g.\n```\nvoid SetupInternalTracer(bool enable_all_categories, Clock* absl_nonnull clock);\n```\n\n(was considering also \n`ABSL_ATTRIBUTE_LIFETIME_BOUND`, but seems it is not applicable here as there is nothing to attach lifetime to - no object, no return value)",
+      "range": {
+        "startLine": 81,
+        "startChar": 35,
+        "endLine": 81,
+        "endChar": 58
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2689ef57_60584fd4",
+        "filename": "sdk/objc/api/peerconnection/RTCTracing.mm",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "please document this parameter.\n/*enable_all_categories\u003d*/",
+      "range": {
+        "startLine": 17,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5c819c3_edb7a038",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/objc/api/peerconnection/RTCTracing.mm",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "  webrtc::tracing::SetupInternalTracer(/*enable_all_categories\u003d*/true,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fadf93af_be27e0c2",
+        "filename": "sdk/objc/api/peerconnection/RTCTracing.mm",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "AFAIK objc style prefer attach \u0027*\u0027 to the variable name, not type.",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "985fd192_37621bdf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/objc/api/peerconnection/RTCTracing.mm",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "BOOL RTCStartInternalCapture(NSString *filePath) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df98318_5c294225",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-04T11:22:57Z",
+      "side": 1,
+      "message": "prefer CreateTestEnvironment (from test/create_test_environment.h\") in test code",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32166d11_079b491f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "#include \"test/create_test_environment.h\"\n"
+            },
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "  TestMainImpl() : env_(CreateTestEnvironment()) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
