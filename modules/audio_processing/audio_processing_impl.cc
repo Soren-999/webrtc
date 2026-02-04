@@ -567,7 +567,7 @@ void AudioProcessingImpl::InitializeLocked() {
   }
 
   const bool use_echo_controller =
-      NeedEchoController(config_, !!echo_control_factory_);
+      NeedEchoController(config_, echo_control_factory_ != nullptr);
   const bool multi_channel_capture = config_.pipeline.multi_channel_capture &&
                                      constants_.multi_channel_capture_support;
   // Enforce adaptive downmixing when the echo canceller is active and
