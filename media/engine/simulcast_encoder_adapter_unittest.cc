@@ -16,6 +16,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -28,6 +29,7 @@
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/test/create_simulcast_test_fixture.h"
+#include "api/test/mock_video_bitrate_allocator.h"
 #include "api/test/mock_video_decoder.h"
 #include "api/test/simulcast_test_fixture.h"
 #include "api/test/video/function_video_decoder_factory.h"
@@ -59,6 +61,7 @@
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 
 using ::testing::_;
 using ::testing::Return;
@@ -298,11 +301,12 @@ class MockVideoEncoder : public VideoEncoder {
 
   EncodedImageCallback* callback() const { return callback_; }
 
-  void SendEncodedImage(int width, int height) {
+  void SendEncodedImage(int width, int height, uint32_t rtp_timestamp = 0) {
     // Sends a fake image of the given width/height.
     EncodedImage image;
     image._encodedWidth = width;
     image._encodedHeight = height;
+    image.SetRtpTimestamp(rtp_timestamp);
     CodecSpecificInfo codec_specific_info;
     codec_specific_info.codecType = kVideoCodecVP8;
     callback_->OnEncodedImage(image, &codec_specific_info);
@@ -517,6 +521,17 @@ class TestSimulcastEncoderAdapterFake : public ::testing::Test,
     return Result(Result::OK, encoded_image.RtpTimestamp());
   }
 
+  void OnFrameDropped(uint32_t rtp_timestamp,
+                      int spatial_id,
+                      bool is_end_of_temporal_unit) override {
+    dropped_frames_.emplace_back(rtp_timestamp, spatial_id,
+                                 is_end_of_temporal_unit);
+  }
+
+  const std::vector<std::tuple<uint32_t, int, bool>>& GetDroppedFrames() const {
+    return dropped_frames_;
+  }
+
   bool GetLastEncodedImageInfo(std::optional<int>* out_width,
                                std::optional<int>* out_height,
                                std::optional<int>* out_simulcast_index) {
@@ -680,9 +695,11 @@ class TestSimulcastEncoderAdapterFake : public ::testing::Test,
   std::optional<int> last_encoded_image_width_;
   std::optional<int> last_encoded_image_height_;
   std::optional<int> last_encoded_image_simulcast_index_;
-  std::unique_ptr<SimulcastRateAllocator> rate_allocator_;
+  std::unique_ptr<VideoBitrateAllocator> rate_allocator_;
   bool use_fallback_factory_;
   CodecParameterMap sdp_video_parameters_;
+  test::RunLoop run_loop_;
+  std::vector<std::tuple<uint32_t, int, bool>> dropped_frames_;
 };
 
 TEST_F(TestSimulcastEncoderAdapterFake, InitEncode) {
@@ -718,7 +735,7 @@ TEST_F(TestSimulcastEncoderAdapterFake, EncodedCallbackForDifferentEncoders) {
 
   // Set bitrates so that we send all layers.
   adapter_->SetRates(VideoEncoder::RateControlParameters(
-      rate_allocator_->Allocate(VideoBitrateAllocationParameters(1200, 30)),
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
       30.0));
 
   // At this point, the simulcast encoder adapter should have 3 streams: HD,
@@ -728,6 +745,17 @@ TEST_F(TestSimulcastEncoderAdapterFake, EncodedCallbackForDifferentEncoders) {
   // image.
   std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
   ASSERT_EQ(3u, encoders.size());
+
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame = VideoFrame::Builder()
+                               .set_video_frame_buffer(buffer)
+                               .set_rtp_timestamp(0)
+                               .set_timestamp_ms(0)
+                               .set_rotation(kVideoRotation_0)
+                               .build();
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+  EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
+
   encoders[0]->SendEncodedImage(1152, 704);
   std::optional<int> width;
   std::optional<int> height;
@@ -737,8 +765,9 @@ TEST_F(TestSimulcastEncoderAdapterFake, EncodedCallbackForDifferentEncoders) {
   EXPECT_EQ(1152, width.value());
   ASSERT_TRUE(height.has_value());
   EXPECT_EQ(704, height.value());
-  // SEA doesn't intercept frame encode complete callback for the lowest stream.
-  EXPECT_FALSE(simulcast_index.has_value());
+  // SEA should intercept frame encode complete callback for all streams.
+  EXPECT_TRUE(simulcast_index.has_value());
+  EXPECT_EQ(0, simulcast_index.value());
 
   encoders[1]->SendEncodedImage(300, 620);
   EXPECT_TRUE(GetLastEncodedImageInfo(&width, &height, &simulcast_index));
@@ -939,6 +968,298 @@ TEST_F(TestSimulcastEncoderAdapterFake, ReinitDoesNotReorderEncoderSettings) {
   }
 }
 
+TEST_F(TestSimulcastEncoderAdapterFake, FrameDroppingAllLayers) {
+  SetupCodec();
+  VideoBitrateAllocation allocation;
+  allocation.SetBitrate(0, 0, 100000);
+  allocation.SetBitrate(1, 0, 500000);
+  allocation.SetBitrate(2, 0, 1500000);
+  auto mock_allocator = std::make_unique<MockVideoBitrateAllocator>();
+  EXPECT_CALL(*mock_allocator, Allocate(_)).WillRepeatedly(Return(allocation));
+  rate_allocator_ = std::move(mock_allocator);
+  adapter_->SetRates(VideoEncoder::RateControlParameters(allocation, 30.0));
+
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, encoders.size());
+
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame = VideoFrame::Builder()
+                               .set_video_frame_buffer(buffer)
+                               .set_rtp_timestamp(100)
+                               .set_timestamp_ms(1000)
+                               .set_rotation(kVideoRotation_0)
+                               .build();
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+  EXPECT_CALL(*encoders[0], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[1], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[2], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
+
+  // Simulate all 3 internal encoders dropping the frame.
+  // Simulate all 3 internal encoders dropping the frame.
+  encoders[0]->callback()->OnFrameDropped(100, 0, true);
+  encoders[1]->callback()->OnFrameDropped(100, 0, true);
+  encoders[2]->callback()->OnFrameDropped(100, 0, true);
+
+  // We should receive 3 drops.
+  // The first two should NOT match the end of temporal unit logic,
+  // but the LAST one (which empties the pending list for this timestamp)
+  // SHOULD. Note: OnFrameDropped in adapter calls callback with (timestamp,
+  // stream_idx). The spatial indices are 0, 1, 2.
+  auto dropped = GetDroppedFrames();
+  ASSERT_EQ(3u, dropped.size());
+  EXPECT_EQ(dropped[0], std::make_tuple(100u, 0, false));
+  EXPECT_EQ(dropped[1], std::make_tuple(100u, 1, false));
+  EXPECT_EQ(dropped[2], std::make_tuple(100u, 2, true));
+}
+
+TEST_F(TestSimulcastEncoderAdapterFake, FrameDroppingMixed) {
+  SetupCodec();
+  adapter_->SetRates(VideoEncoder::RateControlParameters(
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
+      30.0));
+
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, encoders.size());
+
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame = VideoFrame::Builder()
+                               .set_video_frame_buffer(buffer)
+                               .set_rtp_timestamp(100)
+                               .set_timestamp_ms(1000)
+                               .set_rotation(kVideoRotation_0)
+                               .build();
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+  EXPECT_CALL(*encoders[0], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[1], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[2], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
+
+  // Layer 0 sends encoded image.
+  encoders[0]->SendEncodedImage(1152, 704, 100);
+  // Layer 1 drops frame.
+  encoders[1]->callback()->OnFrameDropped(100, 0, true);
+  // Layer 2 sends encoded image.
+  encoders[2]->SendEncodedImage(120, 240, 100);
+
+  // Verify encoded images.
+  std::optional<int> width;
+  std::optional<int> height;
+  std::optional<int> simulcast_index;
+  EXPECT_TRUE(GetLastEncodedImageInfo(&width, &height, &simulcast_index));
+  // The last encoded image was from layer 2.
+  ASSERT_TRUE(width.has_value());
+  EXPECT_EQ(120, width.value());
+
+  // Verify dropped frame.
+  auto dropped = GetDroppedFrames();
+  ASSERT_EQ(1u, dropped.size());
+  // Stream index 1.
+  EXPECT_EQ(dropped[0], std::make_tuple(100u, 1, false));
+}
+
+TEST_F(TestSimulcastEncoderAdapterFake, FrameDroppingOutOfOrder) {
+  SetupCodec();
+  adapter_->SetRates(VideoEncoder::RateControlParameters(
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
+      30.0));
+
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, encoders.size());
+
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame = VideoFrame::Builder()
+                               .set_video_frame_buffer(buffer)
+                               .set_rtp_timestamp(100)
+                               .set_timestamp_ms(1000)
+                               .set_rotation(kVideoRotation_0)
+                               .build();
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+  EXPECT_CALL(*encoders[0], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[1], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[2], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
+
+  // Simulate out of order completion.
+  // Layer 2 finishes FIRST (dropped).
+  encoders[2]->callback()->OnFrameDropped(100, 0, true);
+  auto dropped = GetDroppedFrames();
+  ASSERT_EQ(1u, dropped.size());
+  EXPECT_EQ(dropped[0], std::make_tuple(100u, 2, false));
+
+  // Layer 0 finishes SECOND (encoded).
+  encoders[0]->SendEncodedImage(1152, 704, 100);
+  // No new dropped frame.
+  EXPECT_EQ(1u, GetDroppedFrames().size());
+
+  // Layer 1 finishes LAST (dropped).
+  encoders[1]->callback()->OnFrameDropped(100, 0, true);
+  dropped = GetDroppedFrames();
+  ASSERT_EQ(2u, dropped.size());
+  // This last drop should have is_end_of_temporal_unit = true.
+  EXPECT_EQ(dropped[1], std::make_tuple(100u, 1, true));
+}
+
+TEST_F(TestSimulcastEncoderAdapterFake, InterleavedFrames) {
+  SetupCodec();
+  adapter_->SetRates(VideoEncoder::RateControlParameters(
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
+      30.0));
+  // We only care about 2 layers for simplicity.
+  // Use `ReusesEncodersInOrder` style to reduce layers?
+  // Or just use the 3 layers but ignore layer 2.
+  // Actually let's use all 3, but only trigger 0 and 1.
+
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, encoders.size());
+
+  // Frame 1 (ts=100)
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame1 = VideoFrame::Builder()
+                                .set_video_frame_buffer(buffer)
+                                .set_rtp_timestamp(100)
+                                .set_timestamp_ms(1000)
+                                .set_rotation(kVideoRotation_0)
+                                .build();
+  // Frame 2 (ts=200)
+  VideoFrame input_frame2 = VideoFrame::Builder()
+                                .set_video_frame_buffer(buffer)
+                                .set_rtp_timestamp(200)
+                                .set_timestamp_ms(2000)
+                                .set_rotation(kVideoRotation_0)
+                                .build();
+
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+
+  // Expect Encode calls.
+  EXPECT_CALL(*encoders[0], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[1], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[2], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+
+  EXPECT_EQ(0, adapter_->Encode(input_frame1, &frame_types));
+  EXPECT_EQ(0, adapter_->Encode(input_frame2, &frame_types));
+
+  // Interleaved results.
+  // Frame 1 Layer 0 (Dropped)
+  encoders[0]->callback()->OnFrameDropped(100, 0, true);
+  auto dropped = GetDroppedFrames();
+  ASSERT_EQ(1u, dropped.size());
+  EXPECT_EQ(dropped[0], std::make_tuple(100u, 0, false));
+
+  // Frame 2 Layer 0 (Dropped)
+  encoders[0]->callback()->OnFrameDropped(200, 0, true);
+  dropped = GetDroppedFrames();
+  ASSERT_EQ(2u, dropped.size());
+  EXPECT_EQ(dropped[1], std::make_tuple(200u, 0, false));
+
+  // Frame 2 Layer 1 (Dropped)
+  encoders[1]->callback()->OnFrameDropped(200, 0, true);
+  dropped = GetDroppedFrames();
+  ASSERT_EQ(4u, dropped.size());
+  EXPECT_EQ(dropped[2], std::make_tuple(100u, 1, false));
+  EXPECT_EQ(dropped[3], std::make_tuple(200u, 1, false));
+
+  // We still have Frame 1 Layer 2 and Frame 2 Layer 2 pending.
+  // Finish Frame 1 Layer 2 (Dropped) -> This completes Frame 1!
+  encoders[2]->callback()->OnFrameDropped(100, 0, true);
+  dropped = GetDroppedFrames();
+  ASSERT_EQ(5u, dropped.size());
+  EXPECT_EQ(dropped[4],
+            std::make_tuple(100u, 2, true));  // End of TU for Frame 1
+
+  // Finish Frame 2 Layer 2 (Dropped) -> This completes Frame 2!
+  encoders[2]->callback()->OnFrameDropped(200, 0, true);
+  dropped = GetDroppedFrames();
+  ASSERT_EQ(6u, dropped.size());
+  EXPECT_EQ(dropped[5],
+            std::make_tuple(200u, 2, true));  // End of TU for Frame 2
+}
+
+TEST_F(TestSimulcastEncoderAdapterFake, OldFramesAreCulled) {
+  SetupCodec();
+  adapter_->SetRates(VideoEncoder::RateControlParameters(
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
+      30.0));
+
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, encoders.size());
+
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame1 = VideoFrame::Builder()
+                                .set_video_frame_buffer(buffer)
+                                .set_rtp_timestamp(100)
+                                .set_timestamp_ms(1000)
+                                .set_rotation(kVideoRotation_0)
+                                .build();
+  VideoFrame input_frame2 = VideoFrame::Builder()
+                                .set_video_frame_buffer(buffer)
+                                .set_rtp_timestamp(200)
+                                .set_timestamp_ms(2000)
+                                .set_rotation(kVideoRotation_0)
+                                .build();
+
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+
+  EXPECT_CALL(*encoders[0], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[1], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[2], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+
+  EXPECT_EQ(0, adapter_->Encode(input_frame1, &frame_types));
+  EXPECT_EQ(0, adapter_->Encode(input_frame2, &frame_types));
+
+  // Encoder returns Frame 2 result for Layer 0 immediately.
+  // This implies Frame 1 is lost/culled IF the adapter sees a newer frame.
+  // The adapter logic `MaybeCullOldTimestamps` is called on callbacks.
+  encoders[0]->callback()->OnFrameDropped(200, 0, true);
+
+  auto dropped = GetDroppedFrames();
+  // Frame 1 (ts=100) should be dropped for Layer 0 implicitly BEFORE Frame 2.
+  // Actually, `MaybeCullOldTimestamps` will drop Frame 1 for ALL layers if they
+  // are pending? Wait, `MaybeCullOldTimestamps` uses `StreamContext`. It only
+  // culls for THAT stream context? Let's check logic:
+  // `StreamContext::OnFrameDropped` calls
+  // `MaybeCullOldTimestamps(rtp_timestamp)`. `MaybeCullOldTimestamps` iterates
+  // `pending_rtp_timestamps_` for THAT stream. If we receive ts=200 for Stream
+  // 0, it calls `MaybeCullOldTimestamps(200)`. It should find ts=100 in
+  // `pending_rtp_timestamps_` (if it was pushed). Yes, `Encode` pushes to
+  // `pending_rtp_timestamps_`. So it drops ts=100 for Stream 0.
+
+  // So we expect:
+  // 1. Drop 100 on Stream 0.
+  // 2. Drop 200 on Stream 0 (the explicit call).
+
+  ASSERT_GE(dropped.size(), 2u);
+  EXPECT_EQ(dropped[0], std::make_tuple(100u, 0, false));
+  EXPECT_EQ(dropped[1], std::make_tuple(200u, 0, false));
+
+  // What about Stream 1? It hasn't received anything yet.
+  // Send Frame 2 for Stream 1.
+  encoders[1]->callback()->OnFrameDropped(200, 0, true);
+  dropped = GetDroppedFrames();
+  ASSERT_GE(dropped.size(), 4u);
+  EXPECT_EQ(
+      dropped[2],
+      std::make_tuple(100u, 1, false));  // Implicit drop of 100 on Stream 1
+  EXPECT_EQ(
+      dropped[3],
+      std::make_tuple(200u, 1, false));  // Explicit drop of 200 on Stream 1
+}
+
 // This test is similar to the one above, except that it tests the simulcastIdx
 // from the CodecSpecificInfo that is connected to an encoded frame. The
 // PayloadRouter demuxes the incoming encoded frames on different RTP modules
@@ -948,20 +1269,32 @@ TEST_F(TestSimulcastEncoderAdapterFake, ReinitDoesNotReorderEncoderSettings) {
 TEST_F(TestSimulcastEncoderAdapterFake, ReinitDoesNotReorderFrameSimulcastIdx) {
   SetupCodec();
   adapter_->SetRates(VideoEncoder::RateControlParameters(
-      rate_allocator_->Allocate(VideoBitrateAllocationParameters(1200, 30)),
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
       30.0));
   VerifyCodecSettings();
 
   // Send frames on all streams.
   std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
   ASSERT_EQ(3u, encoders.size());
+
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame = VideoFrame::Builder()
+                               .set_video_frame_buffer(buffer)
+                               .set_rtp_timestamp(0)
+                               .set_timestamp_ms(0)
+                               .set_rotation(kVideoRotation_0)
+                               .build();
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+  EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
+
   encoders[0]->SendEncodedImage(1152, 704);
   std::optional<int> width;
   std::optional<int> height;
   std::optional<int> simulcast_index;
   EXPECT_TRUE(GetLastEncodedImageInfo(&width, &height, &simulcast_index));
-  // SEA doesn't intercept frame encode complete callback for the lowest stream.
-  EXPECT_FALSE(simulcast_index.has_value());
+  // SEA should intercept frame encode complete callback for all streams.
+  ASSERT_TRUE(simulcast_index.has_value());
+  EXPECT_EQ(0, simulcast_index.value());
 
   encoders[1]->SendEncodedImage(300, 620);
   EXPECT_TRUE(GetLastEncodedImageInfo(&width, &height, &simulcast_index));
@@ -977,13 +1310,15 @@ TEST_F(TestSimulcastEncoderAdapterFake, ReinitDoesNotReorderFrameSimulcastIdx) {
   EXPECT_EQ(0, adapter_->Release());
   EXPECT_EQ(0, adapter_->InitEncode(&codec_, kSettings));
   adapter_->SetRates(VideoEncoder::RateControlParameters(
-      rate_allocator_->Allocate(VideoBitrateAllocationParameters(1200, 30)),
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
       30.0));
 
   // Verify that the same encoder sends out frames on the same simulcast index.
+  EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
   encoders[0]->SendEncodedImage(1152, 704);
   EXPECT_TRUE(GetLastEncodedImageInfo(&width, &height, &simulcast_index));
-  EXPECT_FALSE(simulcast_index.has_value());
+  ASSERT_TRUE(simulcast_index.has_value());
+  EXPECT_EQ(0, simulcast_index.value());
 
   encoders[1]->SendEncodedImage(300, 620);
   EXPECT_TRUE(GetLastEncodedImageInfo(&width, &height, &simulcast_index));
@@ -1365,6 +1700,70 @@ TEST_F(TestSimulcastEncoderAdapterFake, TestFailureReturnCodesFromEncodeCalls) {
   std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
   EXPECT_EQ(WEBRTC_VIDEO_CODEC_FALLBACK_SOFTWARE,
             adapter_->Encode(input_frame, &frame_types));
+}
+
+TEST_F(TestSimulcastEncoderAdapterFake, TestPendingFramesQueueLimit) {
+  SimulcastTestFixtureImpl::DefaultSettings(
+      &codec_, static_cast<const int*>(kTestTemporalLayerProfile),
+      kVideoCodecVP8);
+  std::vector<const char*> names;
+  names.push_back("codec1");
+  names.push_back("codec2");
+  names.push_back("codec3");
+  helper_->factory()->SetEncoderNames(names);
+  adapter_->RegisterEncodeCompleteCallback(this);
+  EXPECT_EQ(0, adapter_->InitEncode(&codec_, kSettings));
+  rate_allocator_ = std::make_unique<SimulcastRateAllocator>(env_, codec_);
+  adapter_->SetRates(VideoEncoder::RateControlParameters(
+      rate_allocator_->Allocate(VideoBitrateAllocationParameters(5000000, 30)),
+      30.0));
+
+  std::vector<MockVideoEncoder*> encoders = helper_->factory()->encoders();
+  ASSERT_EQ(3u, encoders.size());
+
+  // Encoders will accept the frame but NOT call OnEncodedImage, duplicating a
+  // stuck encoder scenario.
+  EXPECT_CALL(*encoders[0], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[1], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+  EXPECT_CALL(*encoders[2], Encode(_, _))
+      .WillRepeatedly(Return(WEBRTC_VIDEO_CODEC_OK));
+
+  // Fill the queue up to the limit (15).
+  for (int i = 0; i < 15; ++i) {
+    scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+    VideoFrame input_frame = VideoFrame::Builder()
+                                 .set_video_frame_buffer(buffer)
+                                 .set_rtp_timestamp(100 + i * 10)
+                                 .set_timestamp_ms(1000 + i * 100)
+                                 .set_rotation(kVideoRotation_0)
+                                 .build();
+    std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+    EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
+  }
+
+  // The 16th frame should cause the 1st frame (timestamp 100) to be dropped.
+  // Expect OnFrameDropped for timestamp 100, spatial_idx 0, 1, 2.
+  // 3 streams active.
+
+  scoped_refptr<VideoFrameBuffer> buffer(I420Buffer::Create(1280, 720));
+  VideoFrame input_frame = VideoFrame::Builder()
+                               .set_video_frame_buffer(buffer)
+                               .set_rtp_timestamp(9000)
+                               .set_timestamp_ms(9000)
+                               .set_rotation(kVideoRotation_0)
+                               .build();
+  std::vector<VideoFrameType> frame_types(3, VideoFrameType::kVideoFrameKey);
+  EXPECT_EQ(0, adapter_->Encode(input_frame, &frame_types));
+
+  const std::vector<std::tuple<uint32_t, int, bool>>& dropped_frames =
+      GetDroppedFrames();
+  ASSERT_EQ(3u, dropped_frames.size());
+  // order is likely 0, 1, 2 due to loop in Encode
+  EXPECT_EQ(std::make_tuple(100u, 0, false), dropped_frames[0]);
+  EXPECT_EQ(std::make_tuple(100u, 1, false), dropped_frames[1]);
+  EXPECT_EQ(std::make_tuple(100u, 2, true), dropped_frames[2]);
 }
 
 TEST_F(TestSimulcastEncoderAdapterFake, TestInitFailureCleansUpEncoders) {
