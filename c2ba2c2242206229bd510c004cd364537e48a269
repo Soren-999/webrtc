@@ -39,6 +39,30 @@
       },
       "revId": "c2ba2c2242206229bd510c004cd364537e48a269",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5580b77b_3be12e57",
+        "filename": "modules/audio_processing/audio_processing_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-04T07:08:04Z",
+      "side": 1,
+      "message": "Sorry, I missed this comment.\n\nYes, thanks, I agree. I\u0027ll do that in a follow-up CL.",
+      "parentUuid": "00f93a56_885d130a",
+      "range": {
+        "startLine": 577,
+        "startChar": 34,
+        "endLine": 577,
+        "endChar": 57
+      },
+      "revId": "c2ba2c2242206229bd510c004cd364537e48a269",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
