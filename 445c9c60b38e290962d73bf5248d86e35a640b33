@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "413d4186_644e2e31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-04T08:01:55Z",
+      "side": 1,
+      "message": "LGTM % tommi@\u0027s comment about tab.",
+      "revId": "445c9c60b38e290962d73bf5248d86e35a640b33",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46ca6c3d_bd5a3cf0",
