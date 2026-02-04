@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c52c42_909afbee",
+        "filename": "video/adaptation/video_stream_encoder_resource_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-04T08:24:07Z",
+      "side": 1,
+      "message": "Could you add test for this logic? third_party/webrtc/video/video_stream_encoder_unittest.cc would probably be the right place.",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "4b856a0773fa27cd4e59d827fe080e056b5fdd6e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
