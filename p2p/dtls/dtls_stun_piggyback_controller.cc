@@ -219,19 +219,22 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
   }
   data_recv_count_++;
 
-  ReportDtlsPacket(*data);
+  if (!ReportDtlsPacket(*data)) {
+    RTC_LOG(LS_ERROR) << "IGNORING DUPE";
+    return;
+  }
 
   // Forwards the data to the DTLS layer. Note that this will call
   // ProcessDtlsPacket() again which does not change the state.
   dtls_data_callback_(*data);
 }
 
-void DtlsStunPiggybackController::ReportDtlsPacket(
+bool DtlsStunPiggybackController::ReportDtlsPacket(
     ArrayView<const uint8_t> data) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
 
   if (state_ == State::OFF || state_ == State::COMPLETE) {
-    return;
+    return true;
   }
 
   // Extract the received message id of the handshake
@@ -247,7 +250,9 @@ void DtlsStunPiggybackController::ReportDtlsPacket(
       handshake_messages_received_.erase(handshake_messages_received_.begin());
     }
     handshake_messages_received_.push_back(hash);
+    return false;
   }
+  return true;
 }
 
 }  // namespace webrtc

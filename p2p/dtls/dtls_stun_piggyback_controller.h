@@ -89,7 +89,8 @@ class DtlsStunPiggybackController {
   // * DTLSTransport when receiving a DTLS packet (possibly after the packet
   //   was emitted by this class).
   // * This class when processing a DTLS packet.
-  void ReportDtlsPacket(ArrayView<const uint8_t> data);
+  // Returns true if this packet was not seen before.
+  bool ReportDtlsPacket(ArrayView<const uint8_t> data);
 
   int GetCountOfReceivedData() const { return data_recv_count_; }
 
