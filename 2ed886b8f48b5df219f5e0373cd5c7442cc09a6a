@@ -52,6 +52,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebc8d6f_3a7fe8ba",
+        "filename": "modules/desktop_capture/linux/x11/window_capturer_x11.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37c96206_15aac4a3",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed4a0b29_0201ddf1",
@@ -109,6 +133,30 @@
           ]
         }
       ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae596d7c_54f45f79",
+        "filename": "rtc_base/event_tracer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Acknowledged, moved to environment.",
+      "parentUuid": "ed4a0b29_0201ddf1",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 55
+      },
       "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -182,6 +230,78 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c6c164_ad614a41",
+        "filename": "rtc_base/event_tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Done. Used default CreateEnvironment in the deprecated call.",
+      "parentUuid": "a532d99b_3f7740d3",
+      "range": {
+        "startLine": 81,
+        "startChar": 46,
+        "endLine": 81,
+        "endChar": 58
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f28396a_8b61922b",
+        "filename": "rtc_base/event_tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47de07a3_57574b7d",
+      "range": {
+        "startLine": 81,
+        "startChar": 35,
+        "endLine": 81,
+        "endChar": 58
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495afc18_b310856f",
+        "filename": "rtc_base/event_tracer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "be7da27b_1b377460",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2689ef57_60584fd4",
@@ -223,6 +343,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5fbb36_f2938d21",
+        "filename": "sdk/objc/api/peerconnection/RTCTracing.mm",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2689ef57_60584fd4",
+      "range": {
+        "startLine": 17,
+        "startChar": 39,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fadf93af_be27e0c2",
@@ -260,6 +404,30 @@
           ]
         }
       ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f276432_8e1b33a0",
+        "filename": "sdk/objc/api/peerconnection/RTCTracing.mm",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fadf93af_be27e0c2",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 39
+      },
       "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -321,6 +489,30 @@
           ]
         }
       ],
+      "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6b598a_d45da687",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-04T15:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df98318_5c294225",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 41
+      },
       "revId": "2ed886b8f48b5df219f5e0373cd5c7442cc09a6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
