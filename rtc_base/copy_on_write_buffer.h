@@ -15,14 +15,16 @@
 
 #include <algorithm>
 #include <cstring>
+#include <memory>
 #include <type_traits>
 #include <utility>
 
+#include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
 #include "api/scoped_refptr.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/ref_counted_object.h"
+#include "rtc_base/ref_counter.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/type_traits.h"
 
@@ -115,7 +117,7 @@ class RTC_EXPORT CopyOnWriteBuffer {
       return nullptr;
     }
     UnshareAndEnsureCapacity(capacity());
-    return buffer_->data<T>() + offset_;
+    return reinterpret_cast<T*>(buffer_->data() + offset_);
   }
 
   // Get const pointer to the data. This will not create a copy of the
@@ -128,7 +130,7 @@ class RTC_EXPORT CopyOnWriteBuffer {
     if (!buffer_) {
       return nullptr;
     }
-    return buffer_->data<T>() + offset_;
+    return reinterpret_cast<const T*>(buffer_->data() + offset_);
   }
 
   bool empty() const { return size_ == 0; }
@@ -186,12 +188,11 @@ class RTC_EXPORT CopyOnWriteBuffer {
                 internal::BufferCompat<uint8_t, T>::value>::type* = nullptr>
   void SetData(const T* data, size_t size) {
     RTC_DCHECK(IsConsistent());
-    if (!buffer_) {
-      buffer_ = size > 0 ? new RefCountedBuffer(data, size) : nullptr;
-    } else if (!buffer_->HasOneRef()) {
-      buffer_ = new RefCountedBuffer(data, size, capacity());
-    } else {
-      buffer_->SetData(data, size);
+    if (size > 0) {
+      if (!buffer_ || !buffer_->HasOneRef() || buffer_->capacity() < size) {
+        buffer_ = RefCountedBuffer::Create(std::max(capacity(), size));
+      }
+      std::memcpy(buffer_->data(), data, size);
     }
     offset_ = 0;
     size_ = size;
@@ -223,8 +224,12 @@ class RTC_EXPORT CopyOnWriteBuffer {
                 internal::BufferCompat<uint8_t, T>::value>::type* = nullptr>
   void AppendData(const T* data, size_t size) {
     RTC_DCHECK(IsConsistent());
+    if (size == 0) {
+      return;
+    }
     if (!buffer_) {
-      buffer_ = new RefCountedBuffer(data, size);
+      buffer_ = RefCountedBuffer::Create(size);
+      std::memcpy(buffer_->data(), data, size);
       offset_ = 0;
       size_ = size;
       RTC_DCHECK(IsConsistent());
@@ -232,10 +237,7 @@ class RTC_EXPORT CopyOnWriteBuffer {
     }
 
     UnshareAndEnsureCapacity(std::max(capacity(), size_ + size));
-
-    buffer_->SetSize(offset_ +
-                     size_);  // Remove data to the right of the slice.
-    buffer_->AppendData(data, size);
+    std::memcpy(buffer_->data() + offset_ + size_, data, size);
     size_ += size;
 
     RTC_DCHECK(IsConsistent());
@@ -291,7 +293,27 @@ class RTC_EXPORT CopyOnWriteBuffer {
   }
 
  private:
-  using RefCountedBuffer = FinalRefCountedObject<Buffer>;
+  class RTC_EXPORT RefCountedBuffer {
+   public:
+    static absl_nullable scoped_refptr<RefCountedBuffer> Create(
+        size_t capacity);
+
+    void Release();
+    void AddRef() { ref_count_.IncRef(); }
+    bool HasOneRef() { return ref_count_.HasOneRef(); }
+
+    uint8_t* absl_nonnull data() { return data_.get(); }
+    size_t capacity() const { return capacity_; }
+
+   private:
+    explicit RefCountedBuffer(size_t capacity);
+    ~RefCountedBuffer() = default;
+
+    webrtc_impl::RefCounter ref_count_;
+    const size_t capacity_;
+    const absl_nonnull std::unique_ptr<uint8_t[]> data_;
+  };
+
   // Create a copy of the underlying data if it is referenced from other Buffer
   // objects or there is not enough capacity.
   void UnshareAndEnsureCapacity(size_t new_capacity);
@@ -299,8 +321,8 @@ class RTC_EXPORT CopyOnWriteBuffer {
   // Pre- and postcondition of all methods.
   bool IsConsistent() const {
     if (buffer_) {
-      return buffer_->capacity() > 0 && offset_ <= buffer_->size() &&
-             offset_ + size_ <= buffer_->size();
+      return buffer_->capacity() > 0 && offset_ <= buffer_->capacity() &&
+             offset_ + size_ <= buffer_->capacity();
     } else {
       return size_ == 0 && offset_ == 0;
     }
