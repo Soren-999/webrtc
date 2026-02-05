@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72ae4f3_755825dd",
+        "filename": "rtc_base/event_tracer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-05T13:26:08Z",
+      "side": 1,
+      "message": "you mean \"Make Environment non-optional and remove clock\"?",
+      "range": {
+        "startLine": 361,
+        "startChar": 48,
+        "endLine": 361,
+        "endChar": 54
+      },
+      "revId": "3800759d898c44232bf64769e9fcb5fdf731d5d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
