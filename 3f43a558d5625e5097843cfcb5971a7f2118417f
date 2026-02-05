@@ -147,6 +147,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b56ef1e_e2c5410e",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-05T19:09:09Z",
+      "side": 1,
+      "message": "One option I propose in a dedicated patch - disconnect Buffer and CowBuffer.\n\nSimplest option I can think of is similar to what you do, but without inheritance and extra types:\n```\nclass CowBuffer {\n private:\n  using RefCountedBuffer \u003d FinalRefCountedObject\u003cBuffer\u003e;\n  static scoped_refptr\u003cRefCountedBuffer\u003e CreateWithCapacity(size_t capacity) {\n    return make_ref_counted\u003cRefCountedBuffer\u003e(\n        Buffer::CreateWithCapacity(capacity));\n  }\n  ...\n```\n\nAnother option is indeed make Buffer friend of the CopyOnWriteBuffer and use the private constructor\n\nYet another option might be to expose tokens in Buffer class, make them and constructors they use public:\n```\nclass Buffer {\n public:\n  struct WithCapacity {};\n  struct UninitializedWithSize {};\n  \n  Buffer(WithCapacity, size_t capacity);\n  Buffer(UninitializedWithSize, size_t size);\n  Buffer(UninitializedWithSize, size_t size, size_t capacity);\n};\n...\n\nnew RefCountedBufer(Buffer::WithCapacity{}, capacity);\nnew RefCountedBufer(Buffer::UnititalizedWithSize{}, size);\nnew RefCountedBufer(Buffer::UnititalizedWithSize{}, size, capacity);\n```",
+      "parentUuid": "b2b6361d_ad108c89",
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcc07064_fe9d880d",
         "filename": "rtc_base/copy_on_write_buffer.h",
         "patchSetId": 4
@@ -299,6 +317,24 @@
       "side": 1,
       "message": "Huh? There\u0027s a virtual destructor at line 101.\n\nI\u0027m happy to abandon this change if we can find a less convoluted way, though.",
       "parentUuid": "3f7f31c8_271cf315",
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16345f3_7e831d60",
+        "filename": "rtc_base/ref_counted_object.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-05T19:09:09Z",
+      "side": 1,
+      "message": "sorry, missed it, indeed it is not as dangerous as I worried.\n(though I still believe this extra class is not really needed)",
+      "parentUuid": "505a0f95_b5435992",
       "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
