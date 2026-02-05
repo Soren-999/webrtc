@@ -12,13 +12,38 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <cstring>
+#include <memory>
 #include <utility>
 
+#include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
+#include "api/ref_count.h"
+#include "api/scoped_refptr.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
+
+CopyOnWriteBuffer::RefCountedBuffer::RefCountedBuffer(size_t capacity)
+    : ref_count_(0),
+      capacity_(capacity),
+      data_(std::make_unique<uint8_t[]>(capacity)) {}
+
+absl_nullable scoped_refptr<CopyOnWriteBuffer::RefCountedBuffer>
+CopyOnWriteBuffer::RefCountedBuffer::Create(size_t capacity) {
+  if (capacity == 0) {
+    return nullptr;
+  }
+  // Use 'new' to avoid exposing private constructor.
+  return scoped_refptr<RefCountedBuffer>(new RefCountedBuffer(capacity));
+}
+
+void CopyOnWriteBuffer::RefCountedBuffer::Release() {
+  if (ref_count_.DecRef() == RefCountReleaseStatus::kDroppedLastRef) {
+    delete this;
+  }
+}
 
 CopyOnWriteBuffer::CopyOnWriteBuffer() : offset_(0), size_(0) {
   RTC_DCHECK(IsConsistent());
@@ -38,7 +63,7 @@ CopyOnWriteBuffer::CopyOnWriteBuffer(absl::string_view s)
     : CopyOnWriteBuffer(s.data(), s.length()) {}
 
 CopyOnWriteBuffer::CopyOnWriteBuffer(size_t size)
-    : buffer_(size > 0 ? new RefCountedBuffer(size, size) : nullptr),
+    : buffer_(RefCountedBuffer::Create(size)),
       // note - the RefCountedBuffer will be created uninitialized.
       offset_(0),
       size_(size) {
@@ -46,8 +71,7 @@ CopyOnWriteBuffer::CopyOnWriteBuffer(size_t size)
 }
 
 CopyOnWriteBuffer::CopyOnWriteBuffer(size_t size, size_t capacity)
-    : buffer_(size > 0 || capacity > 0 ? new RefCountedBuffer(size, capacity)
-                                       : nullptr),
+    : buffer_(RefCountedBuffer::Create(std::max(size, capacity))),
       offset_(0),
       size_(size) {
   RTC_DCHECK(IsConsistent());
@@ -67,7 +91,7 @@ void CopyOnWriteBuffer::SetSize(size_t size) {
   RTC_DCHECK(IsConsistent());
   if (!buffer_) {
     if (size > 0) {
-      buffer_ = new RefCountedBuffer(size, size);
+      buffer_ = RefCountedBuffer::Create(size);
       // Note - the new buffer will be created uninitialized.
       offset_ = 0;
       size_ = size;
@@ -82,7 +106,6 @@ void CopyOnWriteBuffer::SetSize(size_t size) {
   }
 
   UnshareAndEnsureCapacity(std::max(capacity(), size));
-  buffer_->SetSize(size + offset_);
   size_ = size;
   RTC_DCHECK(IsConsistent());
 }
@@ -91,7 +114,7 @@ void CopyOnWriteBuffer::EnsureCapacity(size_t new_capacity) {
   RTC_DCHECK(IsConsistent());
   if (!buffer_) {
     if (new_capacity > 0) {
-      buffer_ = new RefCountedBuffer(0, new_capacity);
+      buffer_ = RefCountedBuffer::Create(new_capacity);
       offset_ = 0;
       size_ = 0;
     }
@@ -109,10 +132,8 @@ void CopyOnWriteBuffer::Clear() {
   if (!buffer_)
     return;
 
-  if (buffer_->HasOneRef()) {
-    buffer_->Clear();
-  } else {
-    buffer_ = new RefCountedBuffer(0, capacity());
+  if (!buffer_->HasOneRef()) {
+    buffer_ = RefCountedBuffer::Create(capacity());
   }
   offset_ = 0;
   size_ = 0;
@@ -124,8 +145,11 @@ void CopyOnWriteBuffer::UnshareAndEnsureCapacity(size_t new_capacity) {
     return;
   }
 
-  buffer_ =
-      new RefCountedBuffer(buffer_->data() + offset_, size_, new_capacity);
+  scoped_refptr<RefCountedBuffer> b = RefCountedBuffer::Create(new_capacity);
+  if (size_ > 0) {
+    std::memcpy(b->data(), buffer_->data() + offset_, size_);
+  }
+  buffer_ = b;
   offset_ = 0;
   RTC_DCHECK(IsConsistent());
 }
