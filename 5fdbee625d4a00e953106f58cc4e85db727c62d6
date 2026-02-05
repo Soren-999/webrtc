@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9a56618_1b37f4ce",
+        "filename": "rtc_base/event_tracer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-05T13:19:46Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "2ef96893_e29eb0a6",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 76
+      },
+      "revId": "5fdbee625d4a00e953106f58cc4e85db727c62d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37844bd2_d6b18f3d",
         "filename": "rtc_base/event_tracer.h",
         "patchSetId": 11
