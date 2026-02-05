@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c32a2d2_8d67f15d",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-05T08:51:08Z",
+      "side": 1,
+      "message": "Can use the WaitUntil that returns a bool here. Removes the need for the variables.\n\nEXPECT_TRUE(WaitUntil[\u0026] { return SSLStreamAdapter::IsAcceptableCipher(caller()-\u003eDtlsCipher(), KT_DEFAULT); });",
+      "range": {
+        "startLine": 1772,
+        "startChar": 14,
+        "endLine": 1772,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8a1ae6c0_8a6b1d51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 1770,
+                "startChar": 0,
+                "endLine": 1779,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(WaitUntil([\u0026] {\n    return SSLStreamAdapter::IsAcceptableCipher(caller()-\u003eDtlsCipher(),\n                                                KT_DEFAULT);\n  }, IsTrue()),\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 1796,
+                "startChar": 0,
+                "endLine": 1805,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(WaitUntil([\u0026] {\n    return SSLStreamAdapter::IsAcceptableCipher(caller()-\u003eDtlsCipher(),\n                                                KT_DEFAULT);\n  }, IsTrue()),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "742390882e4885743376a6720aaebe712de25c8d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
