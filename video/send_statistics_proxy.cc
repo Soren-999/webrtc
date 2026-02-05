@@ -516,6 +516,69 @@ void SendStatisticsProxy::UmaSamplesContainer::UpdateHistograms(
     }
   }
 
+  for (const auto& it : psnr_counters_) {
+    std::optional<float> psnr_y = it.second.psnr_y.Avg(kMinRequiredPsnrSamples);
+    if (psnr_y.has_value()) {
+      int spatial_idx = it.first;
+      if (spatial_idx == -1) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.Y",
+                                  *psnr_y);
+      } else if (spatial_idx == 0) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.Y.S0",
+                                  *psnr_y);
+      } else if (spatial_idx == 1) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.Y.S1",
+                                  *psnr_y);
+      } else if (spatial_idx == 2) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.Y.S2",
+                                  *psnr_y);
+      } else {
+        RTC_LOG(LS_WARNING)
+            << "PSNR stats not recorded for Y spatial idx " << spatial_idx;
+      }
+    }
+    std::optional<float> psnr_u = it.second.psnr_u.Avg(kMinRequiredPsnrSamples);
+    if (psnr_u.has_value()) {
+      int spatial_idx = it.first;
+      if (spatial_idx == -1) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.U",
+                                  *psnr_u);
+      } else if (spatial_idx == 0) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.U.S0",
+                                  *psnr_u);
+      } else if (spatial_idx == 1) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.U.S1",
+                                  *psnr_u);
+      } else if (spatial_idx == 2) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.U.S2",
+                                  *psnr_u);
+      } else {
+        RTC_LOG(LS_WARNING)
+            << "PSNR stats not recorded for U spatial idx " << spatial_idx;
+      }
+    }
+    std::optional<float> psnr_v = it.second.psnr_v.Avg(kMinRequiredPsnrSamples);
+    if (psnr_v.has_value()) {
+      int spatial_idx = it.first;
+      if (spatial_idx == -1) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.V",
+                                  *psnr_v);
+      } else if (spatial_idx == 0) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.V.S0",
+                                  *psnr_v);
+      } else if (spatial_idx == 1) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.V.S1",
+                                  *psnr_v);
+      } else if (spatial_idx == 2) {
+        RTC_HISTOGRAMS_COUNTS_200(kIndex, uma_prefix_ + "Encoded.Psnr.V.S2",
+                                  *psnr_v);
+      } else {
+        RTC_LOG(LS_WARNING)
+            << "PSNR stats not recorded for V spatial idx " << spatial_idx;
+      }
+    }
+  }
+
   if (first_rtp_stats_time_ms_ != -1) {
     quality_adapt_timer_.Stop(clock_->TimeInMilliseconds());
     int64_t elapsed_sec = quality_adapt_timer_.total_ms / 1000;
@@ -1061,6 +1124,11 @@ void SendStatisticsProxy::OnSendEncodedImage(
     stats->psnr_sum.u += psnr->u;
     stats->psnr_sum.v += psnr->v;
     stats->psnr_measurements += 1;
+
+    int spatial_idx = (rtp_config_.ssrcs.size() == 1) ? -1 : simulcast_idx;
+    uma_container_->psnr_counters_[spatial_idx].psnr_y.Add(psnr->y);
+    uma_container_->psnr_counters_[spatial_idx].psnr_u.Add(psnr->u);
+    uma_container_->psnr_counters_[spatial_idx].psnr_v.Add(psnr->v);
   }
 
   // If any of the simulcast streams have a huge frame, it should be counted
@@ -1573,6 +1641,18 @@ int SendStatisticsProxy::BoolSampleCounter::Fraction(
   if (num_samples < min_required_samples || num_samples == 0)
     return -1;
   return static_cast<int>((sum * multiplier / num_samples) + 0.5f);
+}
+
+void SendStatisticsProxy::FloatSampleCounter::Add(float sample) {
+  sum_ += sample;
+  ++num_samples_;
+}
+
+std::optional<float> SendStatisticsProxy::FloatSampleCounter::Avg(
+    int64_t min_required_samples) const {
+  if (num_samples_ < min_required_samples || num_samples_ == 0)
+    return std::nullopt;
+  return static_cast<float>((sum_ + (num_samples_ / 2)) / num_samples_);
 }
 
 SendStatisticsProxy::MaskedAdaptationCounts

@@ -3136,4 +3136,25 @@ TEST_F(ForcedFallbackEnabled, FallbackIfAtMaxPixels) {
       1, metrics::NumSamples(kPrefix + "FallbackChangesPerMinute.Vp8"));
 }
 
+TEST_F(SendStatisticsProxyTest, PsnrHistogramsUpdated) {
+  for (int i = 0; i < SendStatisticsProxy::kMinRequiredPsnrSamples; ++i) {
+    EncodedImage encoded_image;
+    encoded_image.SetRtpTimestamp(i);
+    encoded_image.set_psnr(EncodedImage::Psnr{.y = 40, .u = 41, .v = 42});
+    statistics_proxy_->OnSendEncodedImage(encoded_image, nullptr);
+  }
+
+  // Histograms are updated when the statistics proxy is destroyed.
+  statistics_proxy_.reset();
+
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Encoded.Psnr.Y.S0"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Encoded.Psnr.Y.S0", 40));
+
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Encoded.Psnr.U.S0"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Encoded.Psnr.U.S0", 41));
+
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Encoded.Psnr.V.S0"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Encoded.Psnr.V.S0", 42));
+}
+
 }  // namespace webrtc
