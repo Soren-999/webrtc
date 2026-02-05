@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1853d1f_64a0e95e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-05T14:29:25Z",
+      "side": 1,
+      "message": "Hi Jesús, PTAL!",
+      "revId": "514b5cb613fab210b1d8fc17a5c91e059e80015b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
