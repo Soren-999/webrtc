@@ -104,6 +104,18 @@ RtpParameters VideoRtpReceiver::GetParameters() const {
              : media_channel_->GetDefaultRtpReceiveParameters();
 }
 
+std::vector<RtpEncodingParameters> VideoRtpReceiver::GetReadOnlyEncodings()
+    const {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  std::vector<RtpEncodingParameters> encodings;
+  if (cached_ssrc_) {
+    RtpEncodingParameters encoding;
+    encoding.ssrc = cached_ssrc_;
+    encodings.push_back(std::move(encoding));
+  }
+  return encodings;
+}
+
 void VideoRtpReceiver::SetFrameDecryptor(
     scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
   RTC_DCHECK_RUN_ON(worker_thread_);
@@ -138,6 +150,7 @@ void VideoRtpReceiver::Stop() {
 
 void VideoRtpReceiver::RestartMediaChannel(std::optional<uint32_t> ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  cached_ssrc_ = ssrc;
   MediaSourceInterface::SourceState state = source_->state();
   // TODO(tommi): Can we restart the media channel without blocking?
   worker_thread_->BlockingCall([&] {
@@ -359,6 +372,7 @@ void VideoRtpReceiver::SetupMediaChannel(
     MediaReceiveChannelInterface* media_channel) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
   RTC_DCHECK(media_channel);
+  cached_ssrc_ = ssrc;
   MediaSourceInterface::SourceState state = source_->state();
   worker_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(worker_thread_);
