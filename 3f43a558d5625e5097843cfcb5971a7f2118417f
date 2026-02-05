@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c81b5d67_7600190a",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-05T19:12:22Z",
+      "side": 1,
+      "message": "can you please move factories above constructors.\n\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order\n\n“prefer the following order:\n...\n4. Factory functions\n5. Constructors and assignment operators”",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 3
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c208add0_7b2eeb20",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "\n  // Static methods to construct a buffer with size and/or capacity.\n  static BufferT CreateWithCapacity(size_t capacity) {\n    return BufferT(InternalTag{}, 0, capacity);\n  }\n  static BufferT CreateUninitializedWithSize(size_t size) {\n    return BufferT(InternalTag{}, size, size);\n  }\n  static BufferT CreateUninitializedWithSizeAndCapacity(size_t size,\n                                                        size_t capacity) {\n    // Note: when size \u003d\u003d 0, using this \"scary\" function is unnecessary.\n    // We could detect this, for instance, by:\n    // RTC_DCHECK(size \u003e 0) \u003c\u003c \"You should have used CreateWithCapacity()\";\n    return BufferT(InternalTag{}, size, capacity);\n  }\n"
+            },
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3f43a558d5625e5097843cfcb5971a7f2118417f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99382f80_839f1161",
         "filename": "rtc_base/copy_on_write_buffer.h",
         "patchSetId": 4
