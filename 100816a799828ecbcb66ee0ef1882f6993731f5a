@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971e3d56_bb9455ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-02-06T10:11:12Z",
+      "side": 1,
+      "message": "It has been an honor to steward this codebase, but it is now time for me to pass the torch to the next generation.",
+      "revId": "100816a799828ecbcb66ee0ef1882f6993731f5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
