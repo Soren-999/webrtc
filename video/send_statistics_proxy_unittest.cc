@@ -3136,4 +3136,121 @@ TEST_F(ForcedFallbackEnabled, FallbackIfAtMaxPixels) {
       1, metrics::NumSamples(kPrefix + "FallbackChangesPerMinute.Vp8"));
 }
 
+TEST_F(SendStatisticsProxyTest, PsnrHistogramsRealtimeVideoSingleStream) {
+  // Reconfigure to single stream to test "WebRTC.Video.Psnr.Y" (no spatial
+  // index).
+  VideoSendStream::Config config(nullptr);
+  config.rtp.ssrcs.push_back(kFirstSsrc);
+  statistics_proxy_.reset(new SendStatisticsProxy(
+      &fake_clock_, config, VideoEncoderConfig::ContentType::kRealtimeVideo,
+      field_trials_));
+
+  for (int i = 0; i < SendStatisticsProxy::kMinRequiredPsnrSamples; ++i) {
+    EncodedImage encoded_image;
+    encoded_image.SetRtpTimestamp(i);
+    encoded_image.set_psnr(EncodedImage::Psnr{.y = 40, .u = 41, .v = 42});
+    statistics_proxy_->OnSendEncodedImage(encoded_image, nullptr);
+  }
+
+  // Verify internal stats first
+  EXPECT_EQ(5u, statistics_proxy_->GetStats().frames_encoded);
+  // Check PSNR measurements if possible, usually exposed in substreams
+  uint32_t ssrc = config.rtp.ssrcs[0];
+  EXPECT_EQ(5u,
+            statistics_proxy_->GetStats().substreams[ssrc].psnr_measurements);
+
+  // FloatSampleCounter::Avg adds (num_samples / 2) to sum before dividing.
+  // For 5 samples: (200 + 2) / 5 = 40.4 -> * 10 = 404.
+  // For 10 samples: (400 + 5) / 10 = 40.5 -> * 10 = 405.
+
+  statistics_proxy_.reset();
+
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.Y"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.Y", 404));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.U"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.U", 414));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.V"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.V", 424));
+}
+
+TEST_F(SendStatisticsProxyTest, PsnrHistogramsRealtimeVideoSimulcast) {
+  // Use more samples than min required to be safe.
+  const int kNumSamples = SendStatisticsProxy::kMinRequiredPsnrSamples + 5;
+  for (int i = 0; i < kNumSamples; ++i) {
+    EncodedImage encoded_image;
+    encoded_image.SetRtpTimestamp(i * 3000);
+    encoded_image.SetSimulcastIndex(0);
+    encoded_image.set_psnr(EncodedImage::Psnr{.y = 40, .u = 41, .v = 42});
+    statistics_proxy_->OnSendEncodedImage(encoded_image, nullptr);
+
+    EncodedImage encoded_image_s1;
+    encoded_image_s1.SetRtpTimestamp(i * 3000);
+    encoded_image_s1.SetSimulcastIndex(1);
+    encoded_image_s1.set_psnr(EncodedImage::Psnr{.y = 50, .u = 51, .v = 52});
+    statistics_proxy_->OnSendEncodedImage(encoded_image_s1, nullptr);
+    fake_clock_.AdvanceTimeMilliseconds(33);
+  }
+
+  // Verify internal stats
+  EXPECT_EQ(2u * kNumSamples, statistics_proxy_->GetStats().frames_encoded);
+  uint32_t ssrc0 = config_.rtp.ssrcs[0];
+  uint32_t ssrc1 = config_.rtp.ssrcs[1];
+  EXPECT_EQ(static_cast<uint32_t>(kNumSamples),
+            statistics_proxy_->GetStats().substreams[ssrc0].psnr_measurements);
+  EXPECT_EQ(static_cast<uint32_t>(kNumSamples),
+            statistics_proxy_->GetStats().substreams[ssrc1].psnr_measurements);
+
+  statistics_proxy_.reset();
+  // 10 samples so we get .5 rounding -> +5 offset.
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.S0.Y"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.S0.Y", 405));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.S0.U"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.S0.U", 415));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.S0.V"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.S0.V", 425));
+
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.S1.Y"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.S1.Y", 505));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.S1.U"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.S1.U", 515));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Psnr.S1.V"));
+  EXPECT_METRIC_EQ(1, metrics::NumEvents("WebRTC.Video.Psnr.S1.V", 525));
+}
+
+TEST_F(SendStatisticsProxyTest, PsnrHistogramsScreenshare) {
+  // Reconfigure to single stream screenshare.
+  VideoSendStream::Config config(nullptr);
+  config.rtp.ssrcs.push_back(kFirstSsrc);
+  statistics_proxy_.reset(new SendStatisticsProxy(
+      &fake_clock_, config, VideoEncoderConfig::ContentType::kScreen,
+      field_trials_));
+
+  const int kNumSamples = SendStatisticsProxy::kMinRequiredPsnrSamples + 5;
+  for (int i = 0; i < kNumSamples; ++i) {
+    EncodedImage encoded_image;
+    encoded_image.SetRtpTimestamp(i * 3000);
+    encoded_image.set_psnr(EncodedImage::Psnr{.y = 40, .u = 41, .v = 42});
+    statistics_proxy_->OnSendEncodedImage(encoded_image, nullptr);
+    fake_clock_.AdvanceTimeMilliseconds(33);
+  }
+
+  // Verify internal stats
+  EXPECT_EQ(static_cast<uint32_t>(kNumSamples),
+            statistics_proxy_->GetStats().frames_encoded);
+  uint32_t ssrc = config.rtp.ssrcs[0];
+  EXPECT_EQ(static_cast<uint32_t>(kNumSamples),
+            statistics_proxy_->GetStats().substreams[ssrc].psnr_measurements);
+
+  statistics_proxy_.reset();
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Screenshare.Psnr.Y"));
+  EXPECT_METRIC_EQ(1,
+                   metrics::NumEvents("WebRTC.Video.Screenshare.Psnr.Y", 405));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Screenshare.Psnr.U"));
+  EXPECT_METRIC_EQ(1,
+                   metrics::NumEvents("WebRTC.Video.Screenshare.Psnr.U", 415));
+  EXPECT_METRIC_EQ(1, metrics::NumSamples("WebRTC.Video.Screenshare.Psnr.V"));
+  EXPECT_METRIC_EQ(1,
+                   metrics::NumEvents("WebRTC.Video.Screenshare.Psnr.V", 425));
+}
+
 }  // namespace webrtc
