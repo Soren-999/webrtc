@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b825e8_499eb2bb",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-06T11:12:31Z",
+      "side": 0,
+      "message": "This is an expectation on the hard-coded SNRs in the tables on lines 2237 and below. My guess is that it is a guard against someone setting the expected SNR to be zero.\nThis is removed as part of this CL as it causes this code-path becomes activated for a case where expected_snr in the table below is 0. \nThe rest of the test passess in spite of this.\n\n\nThere are already several SNRs that are set to 0 in the table below, and from inspection of this code it seems clear that this test is no longer relevant. A follow-up CL will be made to clean it up.",
+      "range": {
+        "startLine": 2220,
+        "startChar": 8,
+        "endLine": 2220,
+        "endChar": 35
+      },
+      "revId": "349a90051c43cb6a50318a8c6d403e55215fca80",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
