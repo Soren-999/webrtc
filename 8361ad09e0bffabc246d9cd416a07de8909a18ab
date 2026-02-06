@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78c63dbc_5edfc863",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-06T12:24:36Z",
+      "side": 1,
+      "message": "obsolete",
+      "range": {
+        "startLine": 1840,
+        "startChar": 31,
+        "endLine": 1840,
+        "endChar": 49
+      },
+      "revId": "8361ad09e0bffabc246d9cd416a07de8909a18ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fccfe41_5f345a85",
         "filename": "modules/audio_processing/audio_processing_unittest.cc",
         "patchSetId": 2
@@ -31,6 +54,29 @@
       "writtenOn": "2026-02-06T12:18:32Z",
       "side": 1,
       "message": "Is this still used anywhere?",
+      "range": {
+        "startLine": 1850,
+        "startChar": 46,
+        "endLine": 1850,
+        "endChar": 64
+      },
+      "revId": "8361ad09e0bffabc246d9cd416a07de8909a18ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bd2a83_8e6f0f82",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-06T12:24:36Z",
+      "side": 1,
+      "message": "now unused",
       "range": {
         "startLine": 1850,
         "startChar": 46,
@@ -59,6 +105,29 @@
         "startChar": 6,
         "endLine": 1919,
         "endChar": 53
+      },
+      "revId": "8361ad09e0bffabc246d9cd416a07de8909a18ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ac5758_1bb31910",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-06T12:24:36Z",
+      "side": 1,
+      "message": "now obsolete?",
+      "range": {
+        "startLine": 1903,
+        "startChar": 0,
+        "endLine": 1921,
+        "endChar": 59
       },
       "revId": "8361ad09e0bffabc246d9cd416a07de8909a18ab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"

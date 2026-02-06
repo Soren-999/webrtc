@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6ec962_23760cce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-06T12:24:36Z",
+      "side": 1,
+      "message": "LGTM, happy to see less reliance on more or less arbitrary limits!\n\n\n\nI realize I have some overlap with Henrik\u0027s comments",
+      "revId": "ba0271edb2ad3b999fdd8a24b8d7b9ed43cf80ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
