@@ -16,6 +16,23 @@
       "message": "I think failing CI tests are fixed now and can be rerun",
       "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e864bbc_cc581cca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-02-06T12:42:40Z",
+      "side": 1,
+      "message": "If possible, could we run run CI tests",
+      "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
