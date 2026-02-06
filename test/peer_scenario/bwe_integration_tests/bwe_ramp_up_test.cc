@@ -255,11 +255,9 @@ TEST_P(BweRampupWithInitialProbeTest, BweRampUpBothDirectionsWithoutMedia) {
                           ->NodeBuilder()
                           .capacity_kbps(test_params.network_capacity.kbps())
                           .delay_ms(20);
-  std::unique_ptr<NetworkQueueFactory> queue_factory;
   if (test_params.l4s_network) {
-    queue_factory = std::make_unique<DualPi2NetworkQueueFactory>(
-        DualPi2NetworkQueue::Config({.target_delay = TimeDelta::Millis(25)}));
-    node_builder.queue_factory(*queue_factory);
+    node_builder.queue_factory(std::make_unique<DualPi2NetworkQueueFactory>(
+        DualPi2NetworkQueue::Config({.target_delay = TimeDelta::Millis(25)})));
   }
 
   auto caller_node = node_builder.Build().node;
