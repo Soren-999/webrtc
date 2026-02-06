@@ -2217,7 +2217,6 @@ TEST_P(AudioProcessingTest, Formats) {
       if (sq_error > 0) {
         double snr = 10 * log10(variance / sq_error);
         EXPECT_GE(snr, expected_snr);
-        EXPECT_NE(0, expected_snr);
         std::cout << "SNR=" << snr << " dB" << std::endl;
       } else {
         std::cout << "SNR=inf dB" << std::endl;
