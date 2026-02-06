@@ -22,6 +22,30 @@
       },
       "revId": "4b856a0773fa27cd4e59d827fe080e056b5fdd6e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed0fc59_0e6a9e1d",
+        "filename": "video/adaptation/video_stream_encoder_resource_manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-06T16:37:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "85c52c42_909afbee",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 352,
+        "endChar": 3
+      },
+      "revId": "4b856a0773fa27cd4e59d827fe080e056b5fdd6e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
