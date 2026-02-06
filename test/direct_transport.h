@@ -17,6 +17,7 @@
 
 #include "api/array_view.h"
 #include "api/call/transport.h"
+#include "api/environment/environment.h"
 #include "api/media_types.h"
 #include "api/rtp_parameters.h"
 #include "api/task_queue/task_queue_base.h"
@@ -49,7 +50,8 @@ class Demuxer {
 // same task-queue - the one that's passed in via the constructor.
 class DirectTransport : public Transport {
  public:
-  DirectTransport(TaskQueueBase* task_queue,
+  DirectTransport(const Environment& env,
+                  TaskQueueBase* task_queue,
                   std::unique_ptr<SimulatedPacketReceiverInterface> pipe,
                   Call* send_call,
                   const std::map<uint8_t, MediaType>& payload_type_map,
@@ -78,6 +80,7 @@ class DirectTransport : public Transport {
   void LegacySendPacket(const uint8_t* data, size_t length);
   void Start();
 
+  const Environment env_;
   Call* const send_call_;
 
   TaskQueueBase* const task_queue_;
