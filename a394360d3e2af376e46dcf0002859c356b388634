@@ -50,6 +50,30 @@
       ],
       "revId": "a394360d3e2af376e46dcf0002859c356b388634",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafe1287_207a64ca",
+        "filename": "test/call_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-06T15:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2283e4d_f55a9c11",
+      "range": {
+        "startLine": 653,
+        "startChar": 6,
+        "endLine": 653,
+        "endChar": 16
+      },
+      "revId": "a394360d3e2af376e46dcf0002859c356b388634",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
