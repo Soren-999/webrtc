@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3756717a_1bc3e5d0",
+        "filename": "rtc_tools/video_file_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-06T18:35:45Z",
+      "side": 1,
+      "message": "you might need to update build dependencies for this too btw. To check for that run `gn check` (if run directly from the build directory, it\u0027s `gn check .`)",
+      "fixSuggestions": [
+        {
+          "fixId": "d22af988_5cc15cd7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/video_file_writer.cc",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_writer.cc",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "#include \"third_party/absl/strings/string_view.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4d9457c35755064a639786bc8f1ad921e7c3d76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
