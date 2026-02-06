@@ -61,8 +61,8 @@ NetworkEmulationManager::SimulatedNetworkNode::Builder::config(
 
 NetworkEmulationManager::SimulatedNetworkNode::Builder&
 NetworkEmulationManager::SimulatedNetworkNode::Builder::queue_factory(
-    NetworkQueueFactory& queue_factory) {
-  queue_factory_ = &queue_factory;
+    std::unique_ptr<NetworkQueueFactory> queue_factory) {
+  queue_factory_ = queue_factory;
   return *this;
 }
 

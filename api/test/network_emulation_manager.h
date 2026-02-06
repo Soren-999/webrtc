@@ -192,7 +192,8 @@ class NetworkEmulationManager {
       // values.
       Builder& config(BuiltInNetworkBehaviorConfig config);
       // If set, `queue_factory` must outlive the Builder.
-      Builder& queue_factory(NetworkQueueFactory& queue_factory);
+      Builder& queue_factory(
+          std::unique_ptr<NetworkQueueFactory> queue_factory);
       Builder& delay_ms(int queue_delay_ms);
       Builder& capacity(DataRate link_capacity);
       Builder& capacity_kbps(int link_capacity_kbps);
@@ -210,7 +211,7 @@ class NetworkEmulationManager {
      private:
       NetworkEmulationManager* const net_;
       BuiltInNetworkBehaviorConfig config_;
-      NetworkQueueFactory* queue_factory_ = nullptr;
+      std::unique_ptr<NetworkQueueFactory> queue_factory_;
     };
   };
   virtual ~NetworkEmulationManager() = default;
