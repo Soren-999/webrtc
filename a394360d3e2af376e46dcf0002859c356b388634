@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2283e4d_f55a9c11",
+        "filename": "test/call_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-06T15:12:10Z",
+      "side": 1,
+      "message": "\u0027PacketTransport\u0027 connects sender and receiver,\nso \u0027env_\u0027 might be a bit more natural to use for them",
+      "range": {
+        "startLine": 653,
+        "startChar": 6,
+        "endLine": 653,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8398a05a_8eade5de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/call_test.cc",
+              "range": {
+                "startLine": 653,
+                "startChar": 0,
+                "endLine": 654,
+                "endChar": 0
+              },
+              "replacement": "      env_, task_queue(), sender_call_.get(), observer,\n"
+            },
+            {
+              "path": "test/call_test.cc",
+              "range": {
+                "startLine": 666,
+                "startChar": 0,
+                "endLine": 667,
+                "endChar": 0
+              },
+              "replacement": "      env_, task_queue(), nullptr, observer,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a394360d3e2af376e46dcf0002859c356b388634",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
