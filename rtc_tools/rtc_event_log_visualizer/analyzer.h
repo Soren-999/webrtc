@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "api/environment/environment.h"
+#include "api/field_trials.h"
 #include "api/function_view.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"

@@ -11,15 +11,19 @@
 #ifndef RTC_TOOLS_RTC_EVENT_LOG_VISUALIZER_ANALYZER_COMMON_H_
 #define RTC_TOOLS_RTC_EVENT_LOG_VISUALIZER_ANALYZER_COMMON_H_
 
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "api/function_view.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
+#include "rtc_base/checks.h"
+#include "rtc_base/numerics/sequence_number_unwrapper.h"
 #include "rtc_tools/rtc_event_log_visualizer/plot_base.h"
 
 namespace webrtc {
@@ -33,6 +37,18 @@ constexpr float kTopMargin = 0.05f;
 
 class AnalyzerConfig {
  public:
+  AnalyzerConfig() = default;
+
+  AnalyzerConfig(const ParsedRtcEventLog& parsed_log, bool normalize_time)
+      : normalize_time_(normalize_time) {
+    begin_time_ = parsed_log.first_timestamp();
+    end_time_ = parsed_log.last_timestamp();
+    if (!parsed_log.start_log_events().empty()) {
+      rtc_to_utc_offset_ =
+          parsed_log.start_log_events().front().utc_time() - begin_time_;
+    }
+  }
+
   float GetCallTimeSec(Timestamp timestamp) const {
     Timestamp offset = normalize_time_ ? begin_time_ : Timestamp::Zero();
     return static_cast<float>((timestamp - offset).us()) / 1000000;
@@ -98,7 +114,18 @@ bool IsAudioSsrc(const ParsedRtcEventLog& parsed_log,
 std::string GetStreamName(const ParsedRtcEventLog& parsed_log,
                           PacketDirection direction,
                           uint32_t ssrc);
+std::string SsrcToString(uint32_t ssrc);
+
 std::string GetLayerName(LayerDescription layer);
+
+std::string GetDirectionAsString(PacketDirection direction);
+std::string GetDirectionAsShortString(PacketDirection direction);
+
+int64_t WrappingDifference(uint32_t later, uint32_t earlier, int64_t modulus);
+
+// Checks whether an SSRC is contained in the list of desired SSRCs.
+// Note that an empty SSRC list matches every SSRC.
+bool MatchingSsrc(uint32_t ssrc, const std::vector<uint32_t>& desired_ssrc);
 
 // For each element in data_view, use `f()` to extract a y-coordinate and
 // store the result in a TimeSeries.
