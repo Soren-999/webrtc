@@ -346,6 +346,7 @@ if (rtc_enable_protobuf) {
       "../../api:simulated_network_api",
       "../../api/task_queue",
       "../../api/test/network_emulation:network_config_schedule_proto",
+      "../../api/test/network_emulation:network_queue",
       "../../api/units:data_rate",
       "../../api/units:time_delta",
       "../../api/units:timestamp",
