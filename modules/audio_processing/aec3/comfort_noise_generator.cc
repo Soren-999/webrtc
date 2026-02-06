@@ -112,8 +112,8 @@ ComfortNoiseGenerator::ComfortNoiseGenerator(const EchoCanceller3Config& config,
                                              Aec3Optimization optimization,
                                              size_t num_capture_channels)
     : optimization_(optimization),
-      seed_(42),
       num_capture_channels_(num_capture_channels),
+      seed_(num_capture_channels_, 42),
       noise_floor_(GetNoiseFloorFactor(config.comfort_noise.noise_floor_dbfs)),
       N2_initial_(
           std::make_unique<std::vector<std::array<float, kFftLengthBy2Plus1>>>(
@@ -186,8 +186,8 @@ void ComfortNoiseGenerator::Compute(
   const auto& N2 = N2_initial_ ? (*N2_initial_) : N2_;
 
   for (size_t ch = 0; ch < num_capture_channels_; ++ch) {
-    GenerateComfortNoise(optimization_, N2[ch], &seed_, &lower_band_noise[ch],
-                         &upper_band_noise[ch]);
+    GenerateComfortNoise(optimization_, N2[ch], &seed_[ch],
+                         &lower_band_noise[ch], &upper_band_noise[ch]);
   }
 }
 

@@ -64,8 +64,8 @@ class ComfortNoiseGenerator {
 
  private:
   const Aec3Optimization optimization_;
-  uint32_t seed_;
   const size_t num_capture_channels_;
+  std::vector<uint32_t> seed_;
   const float noise_floor_;
   std::unique_ptr<std::vector<std::array<float, kFftLengthBy2Plus1>>>
       N2_initial_;
