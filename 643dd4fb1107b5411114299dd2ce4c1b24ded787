@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c87f9d_0d68e6a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-06T10:42:08Z",
+      "side": 1,
+      "message": "Multiple REMB messages in single RTCP packet is indeed unsupported,\nand it is unclear what it should represent.\n\nREMB design to signal _total bitrate sent on the RTP session_\n\nhttps://datatracker.ietf.org/doc/draft-alvestrand-rmcat-remb/00/#content\n“The reception of a REMB message by a media sender conforming to this\n   specification SHALL result in the total bit rate sent on the RTP\n   session this message applies to being equal to or lower than the bit\n   rate in this message.”\n\nsupporting bitrate limit per-ssrc likely require more propagation, and probably a different message (may be TMMBR from RFC 5104 can be a better fit)",
+      "revId": "643dd4fb1107b5411114299dd2ce4c1b24ded787",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
