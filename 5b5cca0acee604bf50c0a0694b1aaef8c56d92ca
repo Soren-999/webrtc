@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4701eb_a528c9be",
+        "filename": "rtc_tools/video_file_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-06T17:56:03Z",
+      "side": 1,
+      "message": "nit: looks like you need to run `git cl format`.",
+      "fixSuggestions": [
+        {
+          "fixId": "310895c3_1326f8b5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "      continue;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b5cca0acee604bf50c0a0694b1aaef8c56d92ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
