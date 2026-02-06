@@ -954,7 +954,9 @@ void RTCPReceiver::HandlePsfbApp(const CommonHeader& rtcp_block,
     if (remb.Parse(rtcp_block)) {
       packet_information->packet_type_flags |= kRtcpRemb;
       packet_information->receiver_estimated_max_bitrate_bps =
-          remb.bitrate_bps();
+          std::max<uint32_t>(
+              remb.bitrate_bps(),
+              packet_information->receiver_estimated_max_bitrate_bps);
       return;
     }
   }
