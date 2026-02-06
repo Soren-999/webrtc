@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641fa5bf_67d0e519",
+        "filename": "rtc_tools/video_file_writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-06T17:55:01Z",
+      "side": 1,
+      "message": "can we use frame.length() here instead of 6?\nYou could also skip allocating memory for this and use absl::string_view.",
+      "fixSuggestions": [
+        {
+          "fixId": "92d32e21_47ce2fe0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/video_file_writer.cc",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/strings/string_view.h\"\n"
+            },
+            {
+              "path": "rtc_tools/video_file_writer.cc",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "      absl::string_view frame \u003d \"FRAME\\n\";\n      RTC_CHECK_EQ(fwrite(frame.data(), 1, frame.length(), output_file),\n                   frame.length());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3420f1410461637a34998b489b1887f6196815f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
