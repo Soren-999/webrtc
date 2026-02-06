@@ -24,6 +24,8 @@ rtc_library("primitives") {
     "desktop_capture_types.h",
     "desktop_frame.cc",
     "desktop_frame.h",
+    "desktop_frame_texture.cc",
+    "desktop_frame_texture.h",
     "desktop_geometry.cc",
     "desktop_geometry.h",
     "desktop_region.cc",
@@ -599,6 +601,8 @@ rtc_library("desktop_capture") {
       "win/wgc_capturer_win.h",
       "win/wgc_desktop_frame.cc",
       "win/wgc_desktop_frame.h",
+      "win/wgc_texture_desktop_frame.cc",
+      "win/wgc_texture_desktop_frame.h",
     ]
     libs += [ "dwmapi.lib" ]
     deps += [
