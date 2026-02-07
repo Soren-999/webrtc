@@ -829,8 +829,11 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
  private:
   // Constructor used by friend class PeerConnectionIntegrationBaseTest.
   explicit PeerConnectionIntegrationWrapper(const std::string& debug_name,
-                                            Environment env)
-      : debug_name_(debug_name), env_(env) {}
+                                            Environment env,
+                                            test::RunLoop& run_loop)
+      : run_loop_(run_loop), debug_name_(debug_name), env_(env) {}
+
+  test::RunLoop& run_loop() const { return run_loop_; }
 
   bool Init(const PeerConnectionFactory::Options* options,
             const PeerConnectionInterface::RTCConfiguration* config,
@@ -1178,6 +1181,7 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
     return false;
   }
 
+  test::RunLoop& run_loop_;
   std::string debug_name_;
   const Environment env_;
 
@@ -1485,7 +1489,8 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
     env.Set(CreateTestFieldTrialsPtr(field_trials));
 
     std::unique_ptr<PeerConnectionIntegrationWrapper> client(
-        new PeerConnectionIntegrationWrapper(debug_name, env.Create()));
+        new PeerConnectionIntegrationWrapper(debug_name, env.Create(),
+                                             run_loop()));
 
     if (!client->Init(options, &modified_config, std::move(dependencies),
                       fss_.get(), network_thread_.get(), worker_thread_.get(),
