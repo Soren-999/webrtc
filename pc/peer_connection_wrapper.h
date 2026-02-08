@@ -30,8 +30,11 @@
 #include "api/stats/rtc_stats_report.h"
 #include "pc/peer_connection.h"
 #include "pc/test/mock_peer_connection_observers.h"
+#include "test/run_loop.h"
 
 namespace webrtc {
+
+constexpr int kDefaultIceCandidatesTimeout = 10000;
 
 // Class that wraps a PeerConnection so that it is easier to use in unit tests.
 // Namely, gives a synchronous API for the event-callback-based API of
@@ -87,6 +90,11 @@ class PeerConnectionWrapper {
       std::string* error_out = nullptr);
   // Calls CreateAnswer with the default options.
   std::unique_ptr<SessionDescriptionInterface> CreateAnswer();
+
+  // Returns true if ICE gathering is complete. Re-evaluates based on the
+  // observer callback.
+  bool WaitForIceGatheringDone(test::RunLoop& run_loop,
+                               int timeout_ms = kDefaultIceCandidatesTimeout);
   // Calls CreateAnswer and sets a copy of the offer as the local description.
   std::unique_ptr<SessionDescriptionInterface> CreateAnswerAndSetAsLocal(
       const PeerConnectionInterface::RTCOfferAnswerOptions& options);
