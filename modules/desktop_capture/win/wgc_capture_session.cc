@@ -166,6 +166,12 @@ WgcCaptureSession::WgcCaptureSession(intptr_t source_id,
 
 WgcCaptureSession::~WgcCaptureSession() {
   RemoveEventHandlers();
+  if (frame_pool_) {
+    HRESULT hr = frame_pool_->Close();
+    if (FAILED(hr)) {
+      RTC_LOG(LS_WARNING) << "Failed to close frame pool: " << hr;
+    }
+  }
 }
 
 HRESULT WgcCaptureSession::StartCapture(const DesktopCaptureOptions& options) {
@@ -748,7 +754,9 @@ HRESULT WgcCaptureSession::OnItemClosed(WGC::IGraphicsCaptureItem* sender,
 
 void WgcCaptureSession::RemoveEventHandlers() {
   RemoveItemClosedEventHandler();
-  RemoveFrameArrivedEventHandler();
+  if (frame_pool_) {
+      RemoveFrameArrivedEventHandler();
+  }
 }
 
 void WgcCaptureSession::RemoveItemClosedEventHandler() {
