@@ -30,6 +30,7 @@
 #include "api/scoped_refptr.h"
 #include "api/stats/rtc_stats_report.h"
 #include "api/test/rtc_error_matchers.h"
+#include "api/units/time_delta.h"
 #include "pc/peer_connection.h"
 #include "pc/peer_connection_proxy.h"
 #include "pc/test/fake_video_track_source.h"
@@ -38,6 +39,7 @@
 #include "rtc_base/logging.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/wait_until.h"
 
 namespace webrtc {
@@ -382,6 +384,20 @@ scoped_refptr<const RTCStatsReport> PeerConnectionWrapper::GetStats() {
       WaitUntil([&] { return callback->called(); }, ::testing::IsTrue()),
       IsRtcOk());
   return callback->report();
+}
+
+bool PeerConnectionWrapper::WaitForIceGatheringDone(test::RunLoop& run_loop,
+                                                    int timeout_ms) {
+  if (observer()->ice_gathering_complete()) {
+    return true;
+  }
+  observer()->SetIceGatheringCompleteCallback(run_loop.QuitClosure());
+  run_loop.RunFor(TimeDelta::Millis(timeout_ms));
+
+  // Clear the callback just in case the timeout happened before it fired.
+  observer()->SetIceGatheringCompleteCallback(nullptr);
+
+  return observer()->ice_gathering_complete();
 }
 
 }  // namespace webrtc
