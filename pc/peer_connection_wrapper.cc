@@ -384,4 +384,18 @@ scoped_refptr<const RTCStatsReport> PeerConnectionWrapper::GetStats() {
   return callback->report();
 }
 
+bool PeerConnectionWrapper::WaitForIceGatheringDone(test::RunLoop& run_loop,
+                                                    int timeout_ms) {
+  if (observer()->ice_gathering_complete()) {
+    return true;
+  }
+  observer()->SetIceGatheringCompleteCallback(run_loop.QuitClosure());
+  run_loop.RunFor(TimeDelta::Millis(timeout_ms));
+
+  // Clear the callback just in case the timeout happened before it fired.
+  observer()->SetIceGatheringCompleteCallback(nullptr);
+
+  return observer()->ice_gathering_complete();
+}
+
 }  // namespace webrtc
