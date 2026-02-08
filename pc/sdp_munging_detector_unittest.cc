@@ -545,14 +545,19 @@ TEST_F(SdpMungingTest, IceUfragRestrictedAddresses) {
     std::optional<RTCError> result;
     const std::string candidate = StringFormat(
         tmpl, absl::StrReplaceAll(address_test.first, {{":", " "}}).c_str());
+
+    Event event;
     caller->pc()->AddIceCandidate(
         std::unique_ptr<IceCandidate>(
             CreateIceCandidate("", 0, candidate, nullptr)),
-        [&result](RTCError error) { result = error; });
+        [&](RTCError error) {
+          result = error;
+          event.Set();
+        });
 
-    ASSERT_THAT(
-        WaitUntil([&] { return result.has_value(); }, ::testing::IsTrue()),
-        IsRtcOk());
+    ASSERT_TRUE(event.Wait(kDefaultTimeout));
+    EXPECT_TRUE(result.has_value());
+
     if (address_test.second == true) {
       EXPECT_TRUE(result.value().ok());
     } else {

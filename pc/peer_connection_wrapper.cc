@@ -153,11 +153,20 @@ PeerConnectionWrapper::CreateRollback() {
 std::unique_ptr<SessionDescriptionInterface> PeerConnectionWrapper::CreateSdp(
     FunctionView<void(CreateSessionDescriptionObserver*)> fn,
     std::string* error_out) {
-  auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>();
+  const bool signaling_is_current =
+      GetInternalPeerConnection()->signaling_thread()->IsCurrent();
+  Event done;
+  auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>(
+      [&]() { done.Set(); });
   fn(observer.get());
-  EXPECT_THAT(
-      WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
-      IsRtcOk());
+  if (signaling_is_current) {
+    EXPECT_THAT(
+        WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
+        IsRtcOk());
+  } else {
+    done.Wait(Event::kForever);
+    EXPECT_TRUE(observer->called());
+  }
   if (error_out && !observer->result()) {
     *error_out = observer->error();
   }
@@ -382,6 +391,20 @@ scoped_refptr<const RTCStatsReport> PeerConnectionWrapper::GetStats() {
       WaitUntil([&] { return callback->called(); }, ::testing::IsTrue()),
       IsRtcOk());
   return callback->report();
+}
+
+bool PeerConnectionWrapper::WaitForIceGatheringDone(test::RunLoop& run_loop,
+                                                    int timeout_ms) {
+  if (observer()->ice_gathering_complete()) {
+    return true;
+  }
+  observer()->SetIceGatheringCompleteCallback(run_loop.QuitClosure());
+  run_loop.RunFor(TimeDelta::Millis(timeout_ms));
+
+  // Clear the callback just in case the timeout happened before it fired.
+  observer()->SetIceGatheringCompleteCallback(nullptr);
+
+  return observer()->ice_gathering_complete();
 }
 
 }  // namespace webrtc
