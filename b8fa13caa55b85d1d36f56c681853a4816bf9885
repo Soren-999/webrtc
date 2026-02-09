@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221988fc_b6fb0012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-02-09T08:29:41Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "b8fa13caa55b85d1d36f56c681853a4816bf9885",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c70cc3_b317d757",
+        "filename": "api/test/network_emulation/schedulable_network_node_builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-02-09T08:29:41Z",
+      "side": 1,
+      "message": "align with  SimulatedNetworkNode::Builder\n      Builder\u0026 queue_factory(NetworkQueueFactory\u0026 queue_factory);\n\nDont force user to create a factory for every Builder?",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b4c7bf23_ce0362c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/network_emulation/schedulable_network_node_builder.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  SchedulableNetworkNodeBuilder\u0026 queue_factory(\n      NetworkQueueFactory\u0026 queue_factory);\n"
+            },
+            {
+              "path": "api/test/network_emulation/schedulable_network_node_builder.h",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "  NetworkQueueFactory* queue_factory_ \u003d nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8fa13caa55b85d1d36f56c681853a4816bf9885",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
