@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71bf9041_1eb0ab13",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:08:50Z",
+      "side": 1,
+      "message": "We could probably get away from recreating copy by a std::enable_if, but it is not essential. Was written in irritation over the fact that AppendData allows a Buffer, but the constructor doesn\u0027t.....",
+      "parentUuid": "c7da9bf3_d32fc1dd",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c0e358c_03b00623",
         "filename": "rtc_base/buffer.h",
         "patchSetId": 1
@@ -125,6 +149,30 @@
       "writtenOn": "2026-01-30T16:17:00Z",
       "side": 1,
       "message": "subview(size()) would return an empty ArrayView, that thus might choose to use \u0027nullptr\u0027 as pointer, which would be wrong here.",
+      "range": {
+        "startLine": 223,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 55
+      },
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0342a4a_17913b78",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:08:50Z",
+      "side": 1,
+      "message": "There turned out to be a test that was hit by that one.\nNew approach is much safer.",
+      "parentUuid": "5c0e358c_03b00623",
       "range": {
         "startLine": 223,
         "startChar": 20,
@@ -178,6 +226,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca5b0ce4_156a298a",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a99284_af4d1e7a",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 63
+      },
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f4fe7c85_b41272ce",
         "filename": "rtc_base/buffer.h",
         "patchSetId": 1
@@ -223,6 +295,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "765814aa_d9e8a925",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:08:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f4fe7c85_b41272ce",
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a02613cc_f1c0fa1e",
         "filename": "rtc_base/buffer.h",
         "patchSetId": 1
@@ -252,6 +342,24 @@
           ]
         }
       ],
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6045ba88_897abd2b",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:08:50Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a02613cc_f1c0fa1e",
       "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -287,6 +395,24 @@
           ]
         }
       ],
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f788bd_dceccfa9",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14061549_bb2f38c1",
       "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
