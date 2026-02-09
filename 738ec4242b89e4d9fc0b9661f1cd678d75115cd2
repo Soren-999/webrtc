@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2af2a2_f8f977e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4625563
+      },
+      "writtenOn": "2026-02-09T13:07:52Z",
+      "side": 1,
+      "message": "Hi :) any chance you can remove this CL? see linked bug for in-depth explanation of the underlying issue",
+      "revId": "738ec4242b89e4d9fc0b9661f1cd678d75115cd2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
