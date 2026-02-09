@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcb8ef8_2a9b4169",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T17:09:18Z",
+      "side": 1,
+      "message": "I note a comment next to IsBufferCompatible\u003c\u003e that says that we don\u0027t want to do this going forward. So perhaps it\u0027s not needed.\nI can\u0027t find any tests for compatible buffers either. Perhaps nobody cares?",
+      "parentUuid": "d34d2c61_1210fd06",
+      "revId": "1cf9abafa11f3672500268b9a5c2a34bbf61d181",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d22d7095_df6dd500",
@@ -144,6 +162,24 @@
           ]
         }
       ],
+      "revId": "1cf9abafa11f3672500268b9a5c2a34bbf61d181",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e44f8a5_d75ce7f1",
+        "filename": "rtc_base/buffer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T17:09:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d22d7095_df6dd500",
       "revId": "1cf9abafa11f3672500268b9a5c2a34bbf61d181",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
