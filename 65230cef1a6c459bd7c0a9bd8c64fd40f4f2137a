@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edf618d_49b2f281",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-02-09T09:57:02Z",
+      "side": 1,
+      "message": "The reason I\u0027m hesitant to do that for `OnEncodedImage` is that I think we\u0027ll need to create a copy of the encoded image to make that safe. I\u0027d rather not do that as of this CL but perhaps we should consider it in a follow-up to simplify threading downstream overall.",
+      "parentUuid": "0572d551_4b9b5db7",
+      "range": {
+        "startLine": 844,
+        "startChar": 2,
+        "endLine": 849,
+        "endChar": 3
+      },
+      "revId": "65230cef1a6c459bd7c0a9bd8c64fd40f4f2137a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38f7de8_5a624612",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-02-09T08:34:38Z",
       "side": 1,
       "message": "Is this needed given that L844-849 ensure this code runs on the encoder queue?",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 28
+      },
+      "revId": "65230cef1a6c459bd7c0a9bd8c64fd40f4f2137a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751c49c4_2c79bdf3",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-02-09T09:57:02Z",
+      "side": 1,
+      "message": "We access the same thing in `OnEncodedImage`. I think for now it\u0027s safer to remove the task posting and just use the lock for this one member. Let\u0027s follow up on the task queue in a separate CL.",
+      "parentUuid": "f38f7de8_5a624612",
       "range": {
         "startLine": 853,
         "startChar": 4,
