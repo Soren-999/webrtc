@@ -8,6 +8,8 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#include "modules/desktop_capture/win/wgc_capture_session.h"
+
 #include <DispatcherQueue.h>
 #include <windows.graphics.capture.interop.h>
 #include <windows.graphics.directX.direct3d11.interop.h>
@@ -26,8 +28,8 @@
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
+#include "modules/desktop_capture/win/dxgi_desktop_frame.h"
 #include "modules/desktop_capture/win/screen_capture_utils.h"
-#include "modules/desktop_capture/win/wgc_capture_session.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/thread.h"
@@ -284,6 +286,8 @@ HRESULT WgcCaptureSession::StartCapture(const DesktopCaptureOptions& options) {
 
   allow_zero_hertz_ = options.allow_wgc_zero_hertz();
 
+  allow_using_texture_ = options.allow_wgc_using_texture();
+
   hr = session_->StartCapture();
   if (FAILED(hr)) {
     RTC_LOG(LS_ERROR) << "Failed to start CaptureSession: " << hr;
@@ -443,6 +447,9 @@ HRESULT WgcCaptureSession::CreateMappedTexture(
     UINT width,
     UINT height) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
+  if (allow_using_texture_) {
+    return S_OK;
+  }
 
   D3D11_TEXTURE2D_DESC src_desc;
   src_texture->GetDesc(&src_desc);
@@ -554,6 +561,12 @@ HRESULT WgcCaptureSession::ProcessFrame() {
       RecordGetFrameResult(GetFrameResult::kRecreateFramePoolFailed);
       return hr;
     }
+  }
+
+  if (allow_using_texture_) {
+    // Save captured frame to prevent it from being released.
+    last_frame_ = capture_frame;
+    return ProcessTexture(texture_2D);
   }
 
   // If the size has changed since the last capture, we must be sure to use
@@ -727,6 +740,59 @@ HRESULT WgcCaptureSession::ProcessFrame() {
   size_ = new_size;
   RecordGetFrameResult(GetFrameResult::kSuccess);
   return hr;
+}
+
+HRESULT WgcCaptureSession::ProcessTexture(ComPtr<ID3D11Texture2D> texture) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+
+  D3D11_TEXTURE2D_DESC desc;
+  texture->GetDesc(&desc);
+  DesktopSize size(desc.Width, desc.Height);
+
+  std::unique_ptr<DesktopFrame> texture_frame =
+      DXGIDesktopFrame::Create(size, std::move(texture));
+  if (!texture_frame) {
+    return E_FAIL;
+  }
+
+  if (queue_.current_frame() && queue_.current_frame()->IsShared()) {
+    RTC_LOG(LS_VERBOSE) << "Overwriting texture frame that is still shared.";
+  }
+
+  // Update the monitor and scale factor information for the new frame.
+  if (is_window_source_) {
+    monitor_ = ::MonitorFromWindow(reinterpret_cast<HWND>(source_id_),
+                                   MONITOR_DEFAULTTONEAREST);
+  } else if (!monitor_.has_value()) {
+    HMONITOR monitor;
+    if (GetHmonitorFromDeviceIndex(source_id_, &monitor)) {
+      monitor_ = monitor;
+    }
+  }
+
+  if (monitor_.has_value()) {
+    DEVICE_SCALE_FACTOR device_scale_factor = DEVICE_SCALE_FACTOR_INVALID;
+    HRESULT hr =
+        GetScaleFactorForMonitor(monitor_.value(), &device_scale_factor);
+    if (SUCCEEDED(hr) && device_scale_factor != DEVICE_SCALE_FACTOR_INVALID) {
+      texture_frame->set_device_scale_factor(
+          static_cast<float>(device_scale_factor) / 100.0f);
+    }
+  }
+
+  queue_.ReplaceCurrentFrame(
+      SharedDesktopFrame::Wrap(std::move(texture_frame)));
+
+  // When using GPU textures, we currently don't perform frame comparison for
+  // 0Hz detection, so we mark the entire frame as damaged to ensure delivery.
+  damage_region_.SetRect(DesktopRect::MakeSize(size));
+
+  // Sync the session size with the captured texture size.
+  size_.Width = size.width();
+  size_.Height = size.height();
+
+  RecordGetFrameResult(GetFrameResult::kSuccess);
+  return S_OK;
 }
 
 HRESULT WgcCaptureSession::OnItemClosed(WGC::IGraphicsCaptureItem* sender,
