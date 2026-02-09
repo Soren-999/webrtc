@@ -16,6 +16,136 @@
       "message": "More fixes. Hope the Rust toolchain has started working again :-)",
       "revId": "1cf9abafa11f3672500268b9a5c2a34bbf61d181",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34d2c61_1210fd06",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T16:14:46Z",
+      "side": 1,
+      "message": "I wonder if this work when `U !\u003d T`.\nIf it is needed, but doesn\u0027t work, then may be convert source when construction arrayview:\n\nauto source \u003d MakeArrayView(reinterpret_cast\u003cconst T*\u003e(data), size);\n\nIf such scenario is never needed, then this function doesn\u0027t need to be templated, thought that can be changed later.\nIt it is needed, and does work, nevermind.",
+      "fixSuggestions": [
+        {
+          "fixId": "560583b2_59ddb8a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 300,
+                "startChar": 0,
+                "endLine": 301,
+                "endChar": 0
+              },
+              "replacement": "    auto source \u003d MakeArrayView(reinterpret_cast\u003cconst T*\u003e(data), size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1cf9abafa11f3672500268b9a5c2a34bbf61d181",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22d7095_df6dd500",
+        "filename": "rtc_base/buffer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T16:14:46Z",
+      "side": 1,
+      "message": "here and next two tests \u0027SetSize\u0027 can zero memory and thus test may pass for the wrong reason.\n\nConsider saving \u0027to_be_zeroed\u0027 same as it is done above, before Buffer is modified with \u0027SetData\u0027",
+      "fixSuggestions": [
+        {
+          "fixId": "19e84096_56b45bb8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 512,
+                "startChar": 0,
+                "endLine": 512,
+                "endChar": 0
+              },
+              "replacement": "  // Pointer to the last five bytes of the underlying buffer.\n  auto to_be_zeroed \u003d ArrayView\u003cconst uint8_t\u003e(buf).subspan(2);\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 520,
+                "startChar": 0,
+                "endLine": 524,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(to_be_zeroed, Each(Eq(0)));\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 530,
+                "startChar": 0,
+                "endLine": 530,
+                "endChar": 0
+              },
+              "replacement": "  // Pointer to the last five bytes of the underlying buffer.\n  auto to_be_zeroed \u003d ArrayView\u003cconst uint8_t\u003e(buf).subspan(2);\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 538,
+                "startChar": 0,
+                "endLine": 538,
+                "endChar": 0
+              },
+              "replacement": "  // Restore size to check the zeroed part.\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 539,
+                "startChar": 0,
+                "endLine": 542,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(to_be_zeroed, Each(Eq(0)));\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 548,
+                "startChar": 0,
+                "endLine": 548,
+                "endChar": 0
+              },
+              "replacement": "  // Pointer to the entire underlying buffer.\n  auto to_be_zeroed \u003d ArrayView\u003cconst uint8_t\u003e(buf);\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 554,
+                "startChar": 0,
+                "endLine": 557,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(to_be_zeroed, Each(Eq(0)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1cf9abafa11f3672500268b9a5c2a34bbf61d181",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
