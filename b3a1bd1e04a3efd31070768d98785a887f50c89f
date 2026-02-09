@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173d30b9_5d0f5817",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:31:52Z",
+      "side": 1,
+      "message": "Should there be a TODO: bug - replace callers and delete here?",
+      "fixSuggestions": [
+        {
+          "fixId": "390031a4_47c74605",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/integration_test_helpers.h",
+              "range": {
+                "startLine": 532,
+                "startChar": 0,
+                "endLine": 532,
+                "endChar": 0
+              },
+              "replacement": "  // TODO: b/334916221 - Replace usage of this synchronous version with the one\n  // that takes a test::RunLoop.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b3a1bd1e04a3efd31070768d98785a887f50c89f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
