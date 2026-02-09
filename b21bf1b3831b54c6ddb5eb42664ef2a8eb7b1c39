@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d536db_5a4ce668",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-09T08:34:38Z",
+      "side": 1,
+      "message": "Seems something is missing here",
+      "range": {
+        "startLine": 566,
+        "startChar": 7,
+        "endLine": 566,
+        "endChar": 27
+      },
+      "revId": "b21bf1b3831b54c6ddb5eb42664ef2a8eb7b1c39",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbea7216_783b4409",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-09T08:34:38Z",
+      "side": 1,
+      "message": "This copy looks unnecessary. Remove?",
+      "range": {
+        "startLine": 802,
+        "startChar": 2,
+        "endLine": 802,
+        "endChar": 63
+      },
+      "revId": "b21bf1b3831b54c6ddb5eb42664ef2a8eb7b1c39",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

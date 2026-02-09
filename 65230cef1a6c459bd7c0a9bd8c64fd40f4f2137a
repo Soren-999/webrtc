@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0572d551_4b9b5db7",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-09T08:34:38Z",
+      "side": 1,
+      "message": "Do we need the same in OnEncodedImage?",
+      "range": {
+        "startLine": 844,
+        "startChar": 2,
+        "endLine": 849,
+        "endChar": 3
+      },
+      "revId": "65230cef1a6c459bd7c0a9bd8c64fd40f4f2137a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38f7de8_5a624612",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-09T08:34:38Z",
+      "side": 1,
+      "message": "Is this needed given that L844-849 ensure this code runs on the encoder queue?",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 28
+      },
+      "revId": "65230cef1a6c459bd7c0a9bd8c64fd40f4f2137a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
