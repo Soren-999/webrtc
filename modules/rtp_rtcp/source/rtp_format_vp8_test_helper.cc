@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <iterator>
 
 #include "api/array_view.h"
 #include "modules/rtp_rtcp/source/rtp_format_vp8.h"
@@ -70,7 +71,7 @@ void RtpFormatVp8TestHelper::GetAllPacketsAndCheck(
     RtpPacketizerVp8* packetizer,
     ArrayView<const size_t> expected_sizes) {
   EXPECT_EQ(packetizer->NumPackets(), expected_sizes.size());
-  const uint8_t* data_ptr = payload_.begin();
+  Buffer::const_iterator data_ptr = payload_.begin();
   RtpPacketToSend packet(kNoExtensions);
   for (size_t i = 0; i < expected_sizes.size(); ++i) {
     EXPECT_TRUE(packetizer->NextPacket(&packet));
@@ -81,11 +82,13 @@ void RtpFormatVp8TestHelper::GetAllPacketsAndCheck(
     // Verify that the payload (i.e., after the headers) of the packet is
     // identical to the expected (as found in data_ptr).
     auto vp8_payload = rtp_payload.subspan(payload_offset);
-    ASSERT_GE(payload_.end() - data_ptr, static_cast<int>(vp8_payload.size()));
-    EXPECT_THAT(vp8_payload, ElementsAreArray(data_ptr, vp8_payload.size()));
+    ASSERT_GE(std::distance(data_ptr, payload_.cend()),
+              static_cast<ptrdiff_t>(vp8_payload.size()));
+    EXPECT_THAT(vp8_payload,
+                ElementsAreArray(data_ptr, data_ptr + vp8_payload.size()));
     data_ptr += vp8_payload.size();
   }
-  EXPECT_EQ(payload_.end() - data_ptr, 0);
+  EXPECT_EQ(payload_.end(), data_ptr);
 }
 
 int RtpFormatVp8TestHelper::CheckHeader(ArrayView<const uint8_t> buffer,
