@@ -117,13 +117,14 @@ class RenderingSimulator {
     TimeDelta RenderBufferDuration() const {
       return rendered_timestamp - decoded_timestamp;
     }
+
     // Margin between render timestamp (target) and
-    // assembled timestamp (actual):
-    //   * A frame that is assembled early w.r.t. the target (<=> arriving
+    // rendered timestamp (actual):
+    //   * A frame that is rendered early w.r.t. the target (<=> arriving
     //     on time from the network) has a positive margin.
-    //   * A frame that is assembled on time w.r.t. the target (<=> arriving
+    //   * A frame that is rendered on time w.r.t. the target (<=> arriving
     //     slightly late from the network) has zero margin.
-    //   * A frame that is assembled late w.r.t. the target (<=> arriving
+    //   * A frame that is rendered late w.r.t. the target (<=> arriving
     //     very late from the network) has negative margin.
     // Positive margins mean no video freezes, at the cost of receiver delay.
     // A jitter buffer needs to strike a balance between video freezes and
@@ -131,8 +132,14 @@ class RenderingSimulator {
     // couple of frames with zero margin, and very few frames with
     // negative margin.
     TimeDelta RenderMargin() const {
-      return render_timestamp - assembled_timestamp;
+      // Subtract `kRenderDelay`, since that is what `VCMTiming` and
+      // `VideoRenderFrames` also do.
+      return (render_timestamp - kRenderDelay) - rendered_timestamp;
     }
+
+    // Convenience accessor for checking the sign of the render margin.
+    bool RenderedOnTime() const { return RenderMargin() >= TimeDelta::Zero(); }
+
     // Split the margin along zero: "excess margin" for positive margins and
     // "deficit margin" for negative margins.
     // A jitter buffer would generally want to minimize the number of frames
@@ -141,14 +148,14 @@ class RenderingSimulator {
     // (early frames spending a long time in the buffer => high latency).
     std::optional<TimeDelta> RenderExcessMargin() const {
       TimeDelta margin = RenderMargin();
-      if (margin < TimeDelta::Zero()) {
+      if (!RenderedOnTime()) {
         return std::nullopt;
       }
       return margin;
     }
     std::optional<TimeDelta> RenderDeficitMargin() const {
       TimeDelta margin = RenderMargin();
-      if (margin > TimeDelta::Zero()) {
+      if (RenderedOnTime()) {
         return std::nullopt;
       }
       return margin;
