@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2442d633_08b46a08",
+        "filename": "rtc_base/copy_on_write_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T07:41:40Z",
+      "side": 1,
+      "message": "Gemini says that it will be initialized to zeroes, but that C++ 20 has make_unique_for_overwrite\u003cT[]\u003e(capacity) for this precise purpose.",
+      "parentUuid": "846a61d8_326fa710",
+      "revId": "b3c07067628ecad4024e14a5fa505aee1ef84a66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b2b747d_1a622fd9",
         "filename": "rtc_base/copy_on_write_buffer.cc",
         "patchSetId": 6
