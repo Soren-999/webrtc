@@ -16,6 +16,303 @@
       "message": "Now with much more sensible iterators.",
       "revId": "979d3a444dd79bff8a8177b359beb92389660556",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db2e543_0578432c",
+        "filename": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T12:54:15Z",
+      "side": 1,
+      "message": "may be rename this variable to communicate it is an iterator, not a pointer.",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "84d92140_2151bb41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  Buffer::const_iterator data_it \u003d payload_.begin();\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    // identical to the expected (as found starting from data_it).\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_GE(std::distance(data_it, payload_.cend()),\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "                ElementsAreArray(data_it, data_it + vp8_payload.size()));\n    data_it +\u003d vp8_payload.size();\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(payload_.end(), data_it);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "979d3a444dd79bff8a8177b359beb92389660556",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46271a7f_4f18961f",
+        "filename": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T12:54:15Z",
+      "side": 1,
+      "message": "I think\n`payload_.cend() - data_ptr` would still work too.\n\nstd::distance works not just for random access operators [at constant time], but also for any input iterator [at linear time]\nBut operator- works just for the random access operators.",
+      "range": {
+        "startLine": 85,
+        "startChar": 14,
+        "endLine": 85,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "96be2a37_b081b3b1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_format_vp8_test_helper.cc",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "    ASSERT_GE(payload_.cend() - data_ptr,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "979d3a444dd79bff8a8177b359beb92389660556",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acde0fa7_c3a9f5b8",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T12:54:15Z",
+      "side": 1,
+      "message": "I\u0027ve recently added \u0027subspan\u0027 function to replace \u0027subview\u0027\nDo you mind using that function directly.",
+      "range": {
+        "startLine": 348,
+        "startChar": 47,
+        "endLine": 348,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7eaf4c88_73d8c1d9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer.h",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 349,
+                "endChar": 0
+              },
+              "replacement": "        setter(ArrayView\u003cU\u003e(data\u003cU\u003e(), size()).subspan(old_size));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "979d3a444dd79bff8a8177b359beb92389660556",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d03c4ac_7fc481e3",
+        "filename": "rtc_base/buffer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T12:54:15Z",
+      "side": 1,
+      "message": "In the draft where all of ArrayView is migrated to std::span\nI\u0027ve discovered that just calling `span::data()` produces an unsafe-buffer warning.\n`ArrayView::data` is not annotated to produce such a warning.\n\nSo I\u0027ll guess we\u0027ll need to return to this file when doing such conversion and come up with some other way to work with buffers in safe way here.",
+      "range": {
+        "startLine": 37,
+        "startChar": 53,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "979d3a444dd79bff8a8177b359beb92389660556",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6205b39_ae186d93",
+        "filename": "rtc_base/buffer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T12:54:15Z",
+      "side": 1,
+      "message": "`SetSize` itself can zero bytes, so this test no longer properly verifies \u0027SetData\u0027\n\nSo I guess you\u0027ll need to save the old span to verify before \u0027SetData\u0027 is called to check it is zeroed afterwards (and still verify buffer is not re-allocated).\n\nsomething like\n```\nauto to_be_zeroed \u003d ArrayView\u003cconst uint8_t\u003e(buf).subspan(2);\nbuf.SetData(TestDataAtIndex(offset, 2));\n...\nEXPECT_THAT(to_be_zeored, Each(Eq(0));\n```",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a9fd28a_8780d5cd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::Each;\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::Eq;\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 486,
+                "startChar": 0,
+                "endLine": 486,
+                "endChar": 0
+              },
+              "replacement": "\n  // Capture the view of the data that should be zeroed by SetData.\n  auto to_be_zeroed \u003d ArrayView\u003cconst uint8_t\u003e(buf).subspan(2);\n\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 490,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": "  // The first two elements have been overwritten.\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 494,
+                "startChar": 0,
+                "endLine": 499,
+                "endChar": 0
+              },
+              "replacement": "  // The remaining five elements should have been zeroed by SetData.\n  EXPECT_THAT(to_be_zeroed, Each(Eq(0)));\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 512,
+                "startChar": 0,
+                "endLine": 512,
+                "endChar": 0
+              },
+              "replacement": "\n  // Capture the view of the data that should be zeroed by SetData.\n  auto to_be_zeroed \u003d ArrayView\u003cconst uint8_t\u003e(buf).subspan(2);\n\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 516,
+                "startChar": 0,
+                "endLine": 518,
+                "endChar": 0
+              },
+              "replacement": "  // The first two elements have been overwritten.\n"
+            },
+            {
+              "path": "rtc_base/buffer_unittest.cc",
+              "range": {
+                "startLine": 520,
+                "startChar": 0,
+                "endLine": 524,
+                "endChar": 0
+              },
+              "replacement": "  // The remaining five elements should have been zeroed by SetData.\n  EXPECT_THAT(to_be_zeroed, Each(Eq(0)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "979d3a444dd79bff8a8177b359beb92389660556",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

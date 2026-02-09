@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7304094_2c61a96f",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T12:54:15Z",
+      "side": 1,
+      "message": "I agree that avoiding copy constructor is not essential.\nIf we want Buffer to behave more list std::vector, then latter class has a copy constructor, though it lacks a constructor from generic span that Buffer has.\n(for a generic construction from a range it got tagged constructor in c++23:\n`vector(std::from_range_t, R\u0026\u0026 range)` \nhttps://en.cppreference.com/w/cpp/container/vector/vector.html (6)\n)\n\nIf you find this constructor helpful, I do not mind, but make it `explicit`, as  single parameter constructors should be in general.\nAlternatively mimic std::vector and add a tag type as a 1st paramter (that would also avoid conflict with the copy constructor)\n\nhttps://google.github.io/styleguide/cppguide.html#Implicit_Conversions\n“Use the explicit keyword for conversion operators and single-argument constructors.”",
+      "parentUuid": "71bf9041_1eb0ab13",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c0e358c_03b00623",
         "filename": "rtc_base/buffer.h",
         "patchSetId": 1
