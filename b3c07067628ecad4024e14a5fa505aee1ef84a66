@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34ded2d_3e0a3521",
+        "filename": "rtc_base/copy_on_write_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T11:11:14Z",
+      "side": 1,
+      "message": "Thank you, I\u0027ve overlooked this behavior change.\n\nmake_unique documentation tells the same\nhttps://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique\nit would use value-initialization, I.e., would zero the buffer.\n\nChanged to `make_unique_for_overwrite` to keep existent behavior.",
+      "parentUuid": "2442d633_08b46a08",
+      "revId": "b3c07067628ecad4024e14a5fa505aee1ef84a66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2b747d_1a622fd9",
@@ -171,6 +189,24 @@
           ]
         }
       ],
+      "revId": "b3c07067628ecad4024e14a5fa505aee1ef84a66",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a238fe73_d88433dd",
+        "filename": "rtc_base/copy_on_write_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T11:11:14Z",
+      "side": 1,
+      "message": "Yes, that\u0027s an option with less code and less change.\n\nI had another idea where re-impelementing ref counter could be helpful, but not sure I\u0027ll go that way, so no need to re-implement RefCountedObject for now.",
+      "parentUuid": "1b2b747d_1a622fd9",
       "revId": "b3c07067628ecad4024e14a5fa505aee1ef84a66",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
