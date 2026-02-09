@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7c2428_0f641f59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-09T13:39:46Z",
+      "side": 1,
+      "message": "With couroutines it\u0027ll become easier to read again 😊\n\nBut, I hope to be able to make the wrapper class aware of the thread that the PC belongs to. That way the calling pattern can be pretty simple and methods don\u0027t need a RunLoop parameter. The problem I hit with this is that usage of the wrapper class isn\u0027t consistent. The SdpMungingTest suite calls methods from different (\"wrong\") threads and the Ice tests used a single thread, which made the generic test construct difficult to modify.\n\nSo, in this CL and the previous, it\u0027s a step in the direction of avoiding the poll loops in some cases but not all. Once things are more consistent, this can be simpler again.",
+      "parentUuid": "9a8deb41_ecab2c0c",
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde7e262_40e24951",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3105be_844e9c73",
+        "filename": "pc/peer_connection_wrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-09T13:39:46Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "dde7e262_40e24951",
       "revId": "116dc210033e94f497f27739b394c723ef828fda",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -88,6 +124,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4336c47e_4e9468cf",
+        "filename": "pc/peer_connection_wrapper.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-09T13:39:46Z",
+      "side": 1,
+      "message": "For example, yes it is. Done",
+      "parentUuid": "581829dc_6757016e",
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81db0320_b71fe676",
@@ -101,6 +155,24 @@
       "writtenOn": "2026-02-09T12:18:08Z",
       "side": 1,
       "message": "Can we use EXPECT_TRUE(WaitUntil([\u0026]{return observer-\u003ecalled(); })) here? (simpler to read)",
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06147e6b_164b095d",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-09T13:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81db0320_b71fe676",
       "revId": "116dc210033e94f497f27739b394c723ef828fda",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
