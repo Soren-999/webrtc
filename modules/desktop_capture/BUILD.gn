@@ -24,6 +24,8 @@ rtc_library("primitives") {
     "desktop_capture_types.h",
     "desktop_frame.cc",
     "desktop_frame.h",
+    "desktop_frame_texture.cc",
+    "desktop_frame_texture.h",
     "desktop_geometry.cc",
     "desktop_geometry.h",
     "desktop_region.cc",
@@ -591,6 +593,8 @@ rtc_library("desktop_capture") {
 
   if (rtc_enable_win_wgc) {
     sources += [
+      "win/dxgi_desktop_frame.cc",
+      "win/dxgi_desktop_frame.h",
       "win/wgc_capture_session.cc",
       "win/wgc_capture_session.h",
       "win/wgc_capture_source.cc",
