@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8deb41_ecab2c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:18:08Z",
+      "side": 1,
+      "message": "Reviewing this style of tests is going to take some getting used to...",
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde7e262_40e24951",
+        "filename": "pc/peer_connection_wrapper.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:18:08Z",
+      "side": 1,
+      "message": "We\u0027re mostly using Wait for functions that wait until some other things are done. Should we adopt the convention that functions that actively poke the run loop while waiting are called RunUntil?",
+      "fixSuggestions": [
+        {
+          "fixId": "6012cc4d_7066241a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_wrapper.cc",
+              "range": {
+                "startLine": 400,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "bool PeerConnectionWrapper::RunUntilIceGatheringDone(test::RunLoop\u0026 run_loop,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581829dc_6757016e",
+        "filename": "pc/peer_connection_wrapper.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:18:08Z",
+      "side": 1,
+      "message": "Is TimeDelta::Seconds(10) more readable?",
+      "fixSuggestions": [
+        {
+          "fixId": "5bea2dad_e3fd9438",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_wrapper.h",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "                               TimeDelta timeout \u003d TimeDelta::Seconds(10));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81db0320_b71fe676",
+        "filename": "pc/test/integration_test_helpers.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:18:08Z",
+      "side": 1,
+      "message": "Can we use EXPECT_TRUE(WaitUntil([\u0026]{return observer-\u003ecalled(); })) here? (simpler to read)",
+      "revId": "116dc210033e94f497f27739b394c723ef828fda",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
