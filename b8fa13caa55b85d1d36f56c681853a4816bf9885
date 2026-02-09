@@ -67,6 +67,30 @@
       ],
       "revId": "b8fa13caa55b85d1d36f56c681853a4816bf9885",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd964c7d_77c2d698",
+        "filename": "api/test/network_emulation/schedulable_network_node_builder.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-02-09T08:37:51Z",
+      "side": 1,
+      "message": "is it costly to create a queue_factory ?\n\nwould have preferred to align the SimulatedNetworkNode::Builder with this code, \ndon\u0027t really like the fact that the factory must outlive the builder",
+      "parentUuid": "87c70cc3_b317d757",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "b8fa13caa55b85d1d36f56c681853a4816bf9885",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
