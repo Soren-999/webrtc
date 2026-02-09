@@ -160,6 +160,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaecdd83_4192f275",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T16:05:00Z",
+      "side": 1,
+      "message": "It was the many Buffer objects that were constructed from ktestDta in buffer_unittest.cc that compelled me - when I changed kTestData from [] to std::array, it became irritating to not be able to use a constructor.\n\nMade it explicit.",
+      "parentUuid": "e7304094_2c61a96f",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "cbae5e754f4e4c579845e6822be9405ea146c996",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c0e358c_03b00623",
