@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba63e914_074867e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:28:21Z",
+      "side": 1,
+      "message": "Looks helpful now. If all the tests pass - go for it!\n\n(I can return to my jihad against unintialized buffers another time...)",
+      "revId": "a055aef55579b5cc67cf3480f4de0e033c5a5a3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "119b51dd_56b2364a",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-09T12:28:21Z",
+      "side": 1,
+      "message": "I like this naming better!",
+      "revId": "a055aef55579b5cc67cf3480f4de0e033c5a5a3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
