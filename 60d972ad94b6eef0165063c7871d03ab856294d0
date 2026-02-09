@@ -39,6 +39,30 @@
       },
       "revId": "60d972ad94b6eef0165063c7871d03ab856294d0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8af1ef_4f0e8e78",
+        "filename": "modules/audio_processing/aec3/comfort_noise_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-09T11:14:39Z",
+      "side": 1,
+      "message": "Good point!\nI\u0027m not sure of the cost CPU-cycle-wise, and neither of how to weigh that against the increased stack usage required to avoid recomputing this for all channels, but I think it is good for the code and the code readability to not compute that twice.\n\nI added a new patchset that adds an approach for that.\nPTAL",
+      "parentUuid": "45f3e79d_35624176",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 52
+      },
+      "revId": "60d972ad94b6eef0165063c7871d03ab856294d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
