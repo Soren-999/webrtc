@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700ae41a_f73f0172",
+        "filename": "logging/rtc_event_log/events/rtc_event_field_encoding_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T15:05:25Z",
+      "side": 0,
+      "message": "this call adds \u0027old_size+new_elements\u0027, so new size the new size would be \"2*old_size + new_elements\".\nbased on the RTC_DCHECK_EQ below that is not intended.",
+      "revId": "5aa2cd68e4a3627ff5c6fca6e131abd4ba40c452",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3956e6f_c489226a",
+        "filename": "logging/rtc_event_log/events/rtc_event_field_encoding_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-09T15:05:25Z",
+      "side": 0,
+      "message": "because subview result above is discarded, the .size() here would actually be the same as \u0027output.size()\u0027 which would be equal to \u0027new_elements\u0027 only when \u0027old_size \u003d\u003d 0\u0027\nIt seems that is the only scenario this function is used with, however I have check if callera ensures that, instead fixed this function to work when \u0027old_size \u003e 0\u0027",
+      "revId": "5aa2cd68e4a3627ff5c6fca6e131abd4ba40c452",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
