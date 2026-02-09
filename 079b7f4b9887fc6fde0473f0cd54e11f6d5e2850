@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da307013_d011b6fe",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-09T09:22:37Z",
+      "side": 1,
+      "message": "I think it would be safer to remove this line and preserve pre-this-CL behavior.",
+      "range": {
+        "startLine": 1010,
+        "startChar": 2,
+        "endLine": 1010,
+        "endChar": 52
+      },
+      "revId": "079b7f4b9887fc6fde0473f0cd54e11f6d5e2850",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
