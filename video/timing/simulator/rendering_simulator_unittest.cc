@@ -301,5 +301,55 @@ TEST(RenderingSimulatorTest, VideoRecvVp8Lossy) {
            .jitter_buffer_delay = TimeDelta::Micros(21065)}));
 }
 
+TEST(RenderingSimulatorFrameTest, BufferDurationsAndMarginsForInTimeFrame) {
+  RenderingSimulator::Frame frame;
+  frame.first_packet_arrival_timestamp = Timestamp::Zero();
+  frame.assembled_timestamp = Timestamp::Millis(1);
+  frame.render_timestamp =
+      Timestamp::Millis(10) + RenderingSimulator::kRenderDelay;
+  frame.decoded_timestamp = Timestamp::Millis(9);
+  frame.rendered_timestamp = Timestamp::Millis(10);
+
+  // Buffer durations.
+  EXPECT_EQ(frame.PacketBufferDuration(), TimeDelta::Millis(1));
+  EXPECT_EQ(frame.FrameBufferDuration(), TimeDelta::Millis(8));
+  EXPECT_EQ(frame.RenderBufferDuration(), TimeDelta::Millis(1));
+  EXPECT_EQ(frame.TotalBufferDuration(), TimeDelta::Millis(10));
+
+  // Margins.
+  EXPECT_EQ(frame.AssembledMargin(), TimeDelta::Millis(9));
+  EXPECT_TRUE(frame.AssembledInTime());
+  EXPECT_TRUE(frame.AssembledMarginExcess().has_value());
+  EXPECT_FALSE(frame.AssembledMarginDeficit().has_value());
+  EXPECT_EQ(frame.RenderedMargin(), TimeDelta::Zero());
+  EXPECT_TRUE(frame.RenderedInTime());
+  EXPECT_FALSE(frame.RenderedMarginDeficit().has_value());
+}
+
+TEST(RenderingSimulatorFrameTest, BufferDurationsAndMarginsForDelayedFrame) {
+  RenderingSimulator::Frame frame;
+  frame.first_packet_arrival_timestamp = Timestamp::Millis(12);
+  frame.assembled_timestamp = Timestamp::Millis(12);
+  frame.render_timestamp =
+      Timestamp::Millis(10) + RenderingSimulator::kRenderDelay;
+  frame.decoded_timestamp = Timestamp::Millis(12);
+  frame.rendered_timestamp = Timestamp::Millis(12);
+
+  // Buffer durations.
+  EXPECT_EQ(frame.PacketBufferDuration(), TimeDelta::Zero());
+  EXPECT_EQ(frame.FrameBufferDuration(), TimeDelta::Zero());
+  EXPECT_EQ(frame.RenderBufferDuration(), TimeDelta::Zero());
+  EXPECT_EQ(frame.TotalBufferDuration(), TimeDelta::Zero());
+
+  // Margins.
+  EXPECT_EQ(frame.AssembledMargin(), TimeDelta::Millis(-2));
+  EXPECT_FALSE(frame.AssembledInTime());
+  EXPECT_FALSE(frame.AssembledMarginExcess().has_value());
+  EXPECT_TRUE(frame.AssembledMarginDeficit().has_value());
+  EXPECT_EQ(frame.RenderedMargin(), TimeDelta::Millis(-2));
+  EXPECT_FALSE(frame.RenderedInTime());
+  EXPECT_TRUE(frame.RenderedMarginDeficit().has_value());
+}
+
 }  // namespace
 }  // namespace webrtc::video_timing_simulator
