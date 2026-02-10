@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1aacd3_bc94a6d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-10T10:09:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "079b7f4b9887fc6fde0473f0cd54e11f6d5e2850",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da307013_d011b6fe",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Thanks for the suggestion but I want to make sure im not missing something..\nso if we remove the `encoder_info.enable_cpu_overuse_detection \u003d false` init, the aggregate starts true, and with `|\u003d` it can never become false?, so simulcast still can\u0027t honor an explicit opt‑out. \nIs that what you intended?\nor would you prefer a different aggregation policy (e.g., \u0027\u0026\u003d\u0027 so a single opt‑out disables)? I’m happy to align with the semantics you want, as long as the API still allows an explicit opt‑out to take effect",
       "parentUuid": "da307013_d011b6fe",
+      "range": {
+        "startLine": 1010,
+        "startChar": 2,
+        "endLine": 1010,
+        "endChar": 52
+      },
+      "revId": "079b7f4b9887fc6fde0473f0cd54e11f6d5e2850",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c41a3af_eab9031e",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-10T10:09:51Z",
+      "side": 1,
+      "message": "Sorry, with the current aggregation logic this line is needed.\n\nNot sure what the right aggregation should be. Potentially SEA can use a mix of SW and HW encoders. Should we do CPU adaptation if SW signals `enable_cpu_overuse_detection\u003dtrue` while HW encoder signals `enable_cpu_overuse_detection\u003dfalse`?\n\nFinal value of enable_cpu_overuse_detection will be true in the above scenario with the current implementation. That LGTM.",
+      "parentUuid": "6be0573b_f334eb2f",
       "range": {
         "startLine": 1010,
         "startChar": 2,
