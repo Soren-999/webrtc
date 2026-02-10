@@ -181,6 +181,24 @@
       "parentUuid": "811c3888_a7bb092a",
       "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b9415d_2bd96dd8",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-10T09:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b89bb8a4_cf647178",
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
