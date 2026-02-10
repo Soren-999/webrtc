@@ -105,6 +105,7 @@ class RenderingSimulator {
     TimeDelta PacketBufferDuration() const {
       return assembled_timestamp - first_packet_arrival_timestamp;
     }
+
     // Time spent waiting to be decoded, after assembly. (This includes a,
     // currently, zero decode duration.) Note that this is similar to
     // `jitter_buffer_delay`, except that the latter is 1) recorded by the
@@ -113,12 +114,20 @@ class RenderingSimulator {
     TimeDelta FrameBufferDuration() const {
       return decoded_timestamp - assembled_timestamp;
     }
+
     // Time spent waiting to be rendered, after decode.
     TimeDelta RenderBufferDuration() const {
       return rendered_timestamp - decoded_timestamp;
     }
-    // Margin between render timestamp (target) and
-    // assembled timestamp (actual):
+
+    // Total duration in all three buffers: from first packet to rendered.
+    TimeDelta TotalDuration() const {
+      return PacketBufferDuration() + FrameBufferDuration() +
+             RenderBufferDuration();
+    }
+
+    // Pre-buffer margin between render timestamp (target) and
+    // assembled timestamp (actual arrival):
     //   * A frame that is assembled early w.r.t. the target (<=> arriving
     //     on time from the network) has a positive margin.
     //   * A frame that is assembled on time w.r.t. the target (<=> arriving
@@ -130,29 +139,46 @@ class RenderingSimulator {
     // delay. In terms of margin, that means low positive margin values, a
     // couple of frames with zero margin, and very few frames with
     // negative margin.
+    // TODO: b/423646186 - Change this to be `DecodabilityMargin`.
+    TimeDelta AssemblyMargin() const {
+      // Subtract `kRenderDelay`, since that is what `VCMTiming` and
+      // `VideoRenderFrames` also do.
+      return (render_timestamp - kRenderDelay) - assembled_timestamp;
+    }
+    bool AssembledInTime() const {
+      return AssemblyMargin() >= TimeDelta::Zero();
+    }
+
+    // Split the assembly margin along zero: "excess margin" for positive
+    // margins and "deficit margin" for negative margins. A jitter buffer would
+    // generally want to minimize the number of frames with a deficit margin
+    // (delayed frames/buffer underruns => video freezes), while also minimizing
+    // the stream-level min/p10 of the excess margin (early frames spending a
+    // long time in the buffer => high latency).
+    std::optional<TimeDelta> AssemblyMarginExcess() const {
+      TimeDelta margin = AssemblyMargin();
+      if (!AssembledInTime()) {
+        return std::nullopt;
+      }
+      return margin;
+    }
+    std::optional<TimeDelta> AssemblyMarginDeficit() const {
+      TimeDelta margin = AssemblyMargin();
+      if (AssembledInTime()) {
+        return std::nullopt;
+      }
+      return margin;
+    }
+
+    // Post-buffer margin between render timestamp (target) and
+    // rendered timestamp (actual render):
+    //   * Frames should not be rendered early, if the timing works well.
+    //   * A frame that is rendered on time w.r.t. the target has zero margin.
+    //   * A frame that is rendered late w.r.t. the target has negative margin.
     TimeDelta RenderMargin() const {
-      return render_timestamp - assembled_timestamp;
+      return (render_timestamp - kRenderDelay) - rendered_timestamp;
     }
-    // Split the margin along zero: "excess margin" for positive margins and
-    // "deficit margin" for negative margins.
-    // A jitter buffer would generally want to minimize the number of frames
-    // with a deficit margin (delayed frames/buffer underruns => video freezes),
-    // while also minimizing the stream-level min/p10 of the excess margin
-    // (early frames spending a long time in the buffer => high latency).
-    std::optional<TimeDelta> RenderExcessMargin() const {
-      TimeDelta margin = RenderMargin();
-      if (margin < TimeDelta::Zero()) {
-        return std::nullopt;
-      }
-      return margin;
-    }
-    std::optional<TimeDelta> RenderDeficitMargin() const {
-      TimeDelta margin = RenderMargin();
-      if (margin > TimeDelta::Zero()) {
-        return std::nullopt;
-      }
-      return margin;
-    }
+    bool RenderedInTime() const { return RenderMargin() >= TimeDelta::Zero(); }
   };
 
   // All frames in one stream.
