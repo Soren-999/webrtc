@@ -13,6 +13,8 @@
 
 #include <cstddef>
 #include <iterator>
+#include <span>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -112,8 +114,8 @@ class InterleavedView {
   }
 
   T& operator[](size_t idx) const { return data_[idx]; }
-  T* begin() const { return data_.begin(); }
-  T* end() const { return data_.end(); }
+  auto begin() const { return data_.begin(); }
+  auto end() const { return data_.end(); }
   const T* cbegin() const { return data_.cbegin(); }
   const T* cend() const { return data_.cend(); }
   std::reverse_iterator<T*> rbegin() const { return data_.rbegin(); }
@@ -206,8 +208,8 @@ class DeinterleavedView {
   // Zeros out all samples in channels represented by the view.
   void Clear() {
     for (size_t i = 0u; i < num_channels_; ++i) {
-      MonoView<T> view = (*this)[i];
-      ClearSamples(view);
+      auto bytes = std::as_writable_bytes((*this)[i]);
+      memset(bytes.data(), 0, bytes.size());
     }
   }
 
@@ -308,16 +310,17 @@ void CopySamples(D& destination, const S& source) {
 // wrapper around `memset()` but adds the benefit of automatically calculating
 // the byte size from the number of samples and sample type.
 template <typename T>
-void ClearSamples(T& view) {
-  memset(&view[0], 0, view.size() * sizeof(typename T::value_type));
+void ClearSamples(T&& view) {
+  auto bytes = std::as_writable_bytes(std::span(std::forward<T>(view)));
+  memset(bytes.data(), 0, bytes.size());
 }
 
 // Same as `ClearSamples()` above but allows for clearing only the first
 // `sample_count` number of samples.
 template <typename T>
-void ClearSamples(T& view, size_t sample_count) {
+void ClearSamples(T&& view, size_t sample_count) {
   RTC_DCHECK_LE(sample_count, view.size());
-  memset(&view[0], 0, sample_count * sizeof(typename T::value_type));
+  ClearSamples(std::span(view).subspan(0, sample_count));
 }
 
 }  // namespace webrtc

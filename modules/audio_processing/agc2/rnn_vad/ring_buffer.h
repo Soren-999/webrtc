@@ -13,6 +13,7 @@
 
 #include <array>
 #include <cstring>
+#include <span>
 #include <type_traits>
 
 #include "api/array_view.h"
@@ -22,10 +23,10 @@ namespace webrtc {
 namespace rnn_vad {
 
 // Ring buffer for N arrays of type T each one with size S.
-template <typename T, int S, int N>
+template <typename T, size_t S, int N>
 class RingBuffer {
-  static_assert(S > 0, "");
-  static_assert(N > 0, "");
+  static_assert(S > 0);
+  static_assert(N > 0);
   static_assert(std::is_arithmetic<T>::value,
                 "Integral or floating point required.");
 
@@ -52,7 +53,7 @@ class RingBuffer {
     int offset = tail_ - 1 - delay;
     if (offset < 0)
       offset += N;
-    return {buffer_.data() + S * offset, S};
+    return std::span<const T, S>(buffer_.data() + S * offset, S);
   }
 
  private:

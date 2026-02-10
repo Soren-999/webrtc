@@ -266,6 +266,10 @@ TEST_F(RtpSenderVideoFrameTransformerDelegateTest, MetadataAfterSetMetadata) {
   EXPECT_EQ(metadata.GetCsrcs(), actual_metadata.GetCsrcs());
 }
 
+MATCHER_P(SameSpanAs, p0, "") {
+  return std::size(arg) == std::size(p0) && std::data(arg) == std::data(p0);
+}
+
 TEST_F(RtpSenderVideoFrameTransformerDelegateTest,
        ReceiverFrameConvertedToSenderFrame) {
   auto delegate = make_ref_counted<RTPSenderVideoFrameTransformerDelegate>(
@@ -286,8 +290,8 @@ TEST_F(RtpSenderVideoFrameTransformerDelegateTest,
   metadata.SetRTPVideoHeaderCodecSpecifics(RTPVideoHeaderVP8());
   metadata.SetCsrcs(frame_csrcs);
   ON_CALL(*mock_receiver_frame, Metadata).WillByDefault(Return(metadata));
-  ArrayView<const uint8_t> buffer =
-      (ArrayView<const uint8_t>)*EncodedImageBuffer::Create(1);
+  const uint8_t frame[1] = {};
+  ArrayView<const uint8_t> buffer = frame;
   ON_CALL(*mock_receiver_frame, GetData).WillByDefault(Return(buffer));
   ON_CALL(*mock_receiver_frame, GetPayloadType)
       .WillByDefault(Return(payload_type));
@@ -300,12 +304,12 @@ TEST_F(RtpSenderVideoFrameTransformerDelegateTest,
   ASSERT_TRUE(callback);
 
   Event event;
-  EXPECT_CALL(
-      test_sender_,
-      SendVideo(payload_type, kVideoCodecVP8, timestamp,
-                /*capture_time=*/Timestamp::MinusInfinity(), buffer, _, _,
-                /*expected_retransmission_time=*/TimeDelta::Millis(10),
-                frame_csrcs))
+  EXPECT_CALL(test_sender_,
+              SendVideo(payload_type, kVideoCodecVP8, timestamp,
+                        /*capture_time=*/Timestamp::MinusInfinity(),
+                        SameSpanAs(buffer), _, _,
+                        /*expected_retransmission_time=*/TimeDelta::Millis(10),
+                        frame_csrcs))
       .WillOnce(WithoutArgs([&] {
         event.Set();
         return true;

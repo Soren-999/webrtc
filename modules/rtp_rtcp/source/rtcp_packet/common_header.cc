@@ -30,12 +30,16 @@ namespace rtcp {
 //
 // Common header for all RTCP packets, 4 octets.
 bool CommonHeader::Parse(const uint8_t* buffer, size_t size_bytes) {
+  return Parse(std::span(buffer, size_bytes));
+}
+
+bool CommonHeader::Parse(std::span<const uint8_t> buffer) {
   const uint8_t kVersion = 2;
 
-  if (size_bytes < kHeaderSizeBytes) {
+  if (buffer.size() < kHeaderSizeBytes) {
     RTC_LOG(LS_WARNING)
-        << "Too little data (" << size_bytes << " byte"
-        << (size_bytes != 1 ? "s" : "")
+        << "Too little data (" << buffer.size() << " byte"
+        << (buffer.size() != 1 ? "s" : "")
         << ") remaining in buffer to parse RTCP header (4 bytes).";
     return false;
   }
@@ -52,11 +56,11 @@ bool CommonHeader::Parse(const uint8_t* buffer, size_t size_bytes) {
   count_or_format_ = buffer[0] & 0x1F;
   packet_type_ = buffer[1];
   payload_size_ = ByteReader<uint16_t>::ReadBigEndian(&buffer[2]) * 4;
-  payload_ = buffer + kHeaderSizeBytes;
+  payload_ = buffer.subspan(kHeaderSizeBytes);
   padding_size_ = 0;
 
-  if (size_bytes < kHeaderSizeBytes + payload_size_) {
-    RTC_LOG(LS_WARNING) << "Buffer too small (" << size_bytes
+  if (buffer.size() < kHeaderSizeBytes + payload_size_) {
+    RTC_LOG(LS_WARNING) << "Buffer too small (" << buffer.size()
                         << " bytes) to fit an RtcpPacket with a header and "
                         << payload_size_ << " bytes.";
     return false;

@@ -30,6 +30,8 @@ constexpr int kGruLayerMaxUnits = 24;
 // activation functions for the update/reset and output gates respectively.
 class GatedRecurrentLayer {
  public:
+  using const_iterator = std::span<const float>::iterator;
+
   // Ctor. `output_size` cannot be greater than `kGruLayerMaxUnits`.
   GatedRecurrentLayer(int input_size,
                       int output_size,
@@ -48,6 +50,9 @@ class GatedRecurrentLayer {
   const float* data() const { return state_.data(); }
   // Returns the size of the output buffer.
   int size() const { return output_size_; }
+
+  const_iterator begin() const { return std::span(state_).begin(); }
+  const_iterator end() const { return begin() + size(); }
 
   // Resets the GRU state.
   void Reset();

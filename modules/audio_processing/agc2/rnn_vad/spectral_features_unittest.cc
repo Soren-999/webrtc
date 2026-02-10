@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <array>
+#include <span>
 
 #include "api/array_view.h"
 #include "modules/audio_processing/agc2/rnn_vad/common.h"
@@ -36,28 +37,30 @@ void WriteTestData(ArrayView<float> samples) {
 
 ArrayView<float, kNumBands - kNumLowerBands> GetHigherBandsSpectrum(
     std::array<float, kTestFeatureVectorSize>* feature_vector) {
-  return {feature_vector->data() + kNumLowerBands, kNumBands - kNumLowerBands};
+  return std::span(*feature_vector)
+      .subspan<kNumLowerBands, kNumBands - kNumLowerBands>();
 }
 
 ArrayView<float, kNumLowerBands> GetAverage(
     std::array<float, kTestFeatureVectorSize>* feature_vector) {
-  return {feature_vector->data(), kNumLowerBands};
+  return std::span(*feature_vector).subspan<0, kNumLowerBands>();
 }
 
 ArrayView<float, kNumLowerBands> GetFirstDerivative(
     std::array<float, kTestFeatureVectorSize>* feature_vector) {
-  return {feature_vector->data() + kNumBands, kNumLowerBands};
+  return std::span(*feature_vector).subspan<kNumBands, kNumLowerBands>();
 }
 
 ArrayView<float, kNumLowerBands> GetSecondDerivative(
     std::array<float, kTestFeatureVectorSize>* feature_vector) {
-  return {feature_vector->data() + kNumBands + kNumLowerBands, kNumLowerBands};
+  return std::span(*feature_vector)
+      .subspan<kNumBands + kNumLowerBands, kNumLowerBands>();
 }
 
 ArrayView<float, kNumLowerBands> GetCepstralCrossCorrelation(
     std::array<float, kTestFeatureVectorSize>* feature_vector) {
-  return {feature_vector->data() + kNumBands + 2 * kNumLowerBands,
-          kNumLowerBands};
+  return std::span(*feature_vector)
+      .subspan<kNumBands + 2 * kNumLowerBands, kNumLowerBands>();
 }
 
 float* GetCepstralVariability(
