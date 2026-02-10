@@ -16,6 +16,23 @@
       "message": "Let me know what ya\u0027ll think when convienient.",
       "revId": "3dc93da522ac420c7b48a8c5f5b21087febbcc37",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4761c0aa_a2173698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-10T08:53:06Z",
+      "side": 1,
+      "message": "I guess this is now ready to submit to CQ?",
+      "revId": "3dc93da522ac420c7b48a8c5f5b21087febbcc37",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
