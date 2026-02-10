@@ -43,6 +43,7 @@
 #include "api/test/rtc_error_matchers.h"
 #include "api/test/time_controller.h"
 #include "api/units/data_rate.h"
+#include "api/units/frequency.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "api/video/builtin_video_bitrate_allocator_factory.h"
@@ -1148,6 +1149,9 @@ class VideoStreamEncoderTest : public ::testing::Test {
       if (is_qp_trusted_.has_value()) {
         info.is_qp_trusted = is_qp_trusted_;
       }
+      if (has_trusted_rate_controller_.has_value()) {
+        info.has_trusted_rate_controller = *has_trusted_rate_controller_;
+      }
       return info;
     }
 
@@ -1295,6 +1299,11 @@ class VideoStreamEncoderTest : public ::testing::Test {
     void SetIsQpTrusted(std::optional<bool> trusted) {
       MutexLock lock(&local_mutex_);
       is_qp_trusted_ = trusted;
+    }
+
+    void SetIsRateControlTrusted(bool trusted) {
+      MutexLock lock(&local_mutex_);
+      has_trusted_rate_controller_ = trusted;
     }
 
     VideoCodecComplexity LastEncoderComplexity() {
@@ -1445,6 +1454,8 @@ class VideoStreamEncoderTest : public ::testing::Test {
     absl::InlinedVector<VideoFrameBuffer::Type, kMaxPreferredPixelFormats>
         preferred_pixel_formats_ RTC_GUARDED_BY(local_mutex_);
     std::optional<bool> is_qp_trusted_ RTC_GUARDED_BY(local_mutex_);
+    std::optional<bool> has_trusted_rate_controller_
+        RTC_GUARDED_BY(local_mutex_);
     VideoCodecComplexity last_encoder_complexity_ RTC_GUARDED_BY(local_mutex_){
         VideoCodecComplexity::kComplexityNormal};
   };
@@ -1968,6 +1979,48 @@ TEST_F(VideoStreamEncoderTest, DropsPendingFramesOnSlowEncode) {
   WaitForEncodedFrame(2);
   video_stream_encoder_->Stop();
   EXPECT_EQ(1, dropped_count);
+}
+
+TEST_F(VideoStreamEncoderTest, DropsFramesOnBitrateOvershoot) {
+  ConfigureEncoder(video_encoder_config_.Copy());
+  video_stream_encoder_->OnBitrateUpdatedAndWaitForManagedResources(
+      kTargetBitrate, kTargetBitrate, 0, 0, 0);
+
+  // Set encoder rate control as not trusted - so that the external frame
+  // dropper is activated.
+  fake_encoder_.SetIsRateControlTrusted(false);
+
+  DataSize ideal_size_per_frame =
+      kTargetBitrate / Frequency::Hertz(kDefaultFramerate);
+  // Create an image buffer that is consistently four times larger than
+  // expected.
+  scoped_refptr<EncodedImageBuffer> encoded_image_buffer =
+      EncodedImageBuffer::Create(ideal_size_per_frame.bytes() * 4);
+
+  bool has_media_opt_frame_drop = false;
+  stats_proxy_->SetDroppedFrameCallback(
+      [&has_media_opt_frame_drop](
+          VideoStreamEncoderObserver::DropReason reason) {
+        if (reason ==
+            VideoStreamEncoderObserver::DropReason::kMediaOptimization) {
+          has_media_opt_frame_drop = true;
+        }
+      });
+
+  for (int i = 0; i < 30; ++i) {
+    int64_t timestamp = CurrentTimeMs();
+    fake_encoder_.SetEncodedImageData(encoded_image_buffer);
+    video_source_.IncomingCapturedFrame(
+        CreateFrame(timestamp, codec_width_, codec_height_));
+    AdvanceTime(TimeDelta::Millis(kFrameIntervalMs));
+    if (has_media_opt_frame_drop) {
+      break;
+    }
+  }
+
+  EXPECT_TRUE(has_media_opt_frame_drop);
+
+  video_stream_encoder_->Stop();
 }
 
 TEST_F(VideoStreamEncoderTest, NativeFrameWithoutI420SupportGetsDelivered) {
