@@ -16,6 +16,24 @@
       "message": "Do we have tests for this (drops signaled all the way down to QualityScaler)?",
       "revId": "33106dce16026033ee4142136b0f77752398b933",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f28eb4_2d5cc700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-02-10T12:28:52Z",
+      "side": 1,
+      "message": "There are some integration tests for the quality scaler, but I didn\u0027t see one that exactly did this. I added two new tests to increase the coverage. Ptal.",
+      "parentUuid": "d3a8a05b_01e067d5",
+      "revId": "33106dce16026033ee4142136b0f77752398b933",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
