@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3deae2f2_8c307f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-10T09:05:07Z",
+      "side": 1,
+      "message": "Not updating unsafe_buffers_paths seems to fix the bots (sadly).\nBut needs a restamp - Danil?",
+      "revId": "0014c123de3fb7e9b5186537e53d8d7fb6d867ca",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
