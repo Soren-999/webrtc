@@ -118,19 +118,17 @@ std::vector<EmulatedNetworkNode*> CreateNetworkPathWithPauseBetween3sAnd6s(
 std::vector<EmulatedNetworkNode*> CreateNetworkPathWithRepeatedPause(
     PeerScenario& s,
     DataRate link_capacity,
-    TimeDelta pause_duration) {
+    TimeDelta pause_duration,
+    TimeDelta repeat_pause_interval) {
   network_behaviour::NetworkConfigSchedule schedule;
   auto initial_config = schedule.add_item();
   initial_config->set_link_capacity_kbps(link_capacity.kbps());
   initial_config->set_queue_delay_ms(10);
   auto updated_capacity = schedule.add_item();
-  updated_capacity->set_time_since_first_sent_packet_ms(1000);
+  updated_capacity->set_time_since_first_sent_packet_ms(
+      repeat_pause_interval.ms());
   updated_capacity->set_link_capacity_kbps(0);
-  updated_capacity = schedule.add_item();
-  updated_capacity->set_time_since_first_sent_packet_ms(1000 +
-                                                        pause_duration.ms());
-  updated_capacity->set_link_capacity_kbps(link_capacity.kbps());
-  schedule.set_repeat_schedule_after_last_ms(4000 + pause_duration.ms());
+  schedule.set_repeat_schedule_after_last_ms(pause_duration.ms());
   SchedulableNetworkNodeBuilder schedulable_builder(*s.net(),
                                                     std::move(schedule));
   return {schedulable_builder.Build()};
@@ -199,6 +197,7 @@ struct SendMediaTestParams {
                         }}};
 
   TimeDelta test_duration = TimeDelta::Seconds(10);
+  TimeDelta stats_interval = TimeDelta::Seconds(1);
 };
 
 // Sends audio and video from a caller to a callee with symmetric
@@ -223,7 +222,7 @@ SendMediaTestResult SendMediaInOneDirection(SendMediaTestParams params,
 
   Timestamp end_time = s.net()->Now() + params.test_duration;
   while (s.net()->Now() < end_time) {
-    s.ProcessMessages(TimeDelta::Seconds(1));
+    s.ProcessMessages(params.stats_interval);
     result.caller_stats.push_back(GetStatsAndProcess(s, caller));
     result.callee_stats.push_back(GetStatsAndProcess(s, callee));
   }
@@ -568,7 +567,8 @@ TEST(ScreamTest, MaybeTest(ScreencastSlideChangeRepeatedDelaySpikes)) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params{.test_duration = TimeDelta::Seconds(20)};
   params.caller_to_callee_path = CreateNetworkPathWithRepeatedPause(
-      s, DataRate::KilobitsPerSec(4000), TimeDelta::Millis(500));
+      s, DataRate::KilobitsPerSec(4000), TimeDelta::Millis(500),
+      TimeDelta::Seconds(4));
   params.callee_to_caller_path =
       CreateNetworkPath(s, /*use_dual_pi= */ false,
                         DataRate::KilobitsPerSec(2000), TimeDelta::Millis(25));
@@ -584,6 +584,60 @@ TEST(ScreamTest, MaybeTest(ScreencastSlideChangeRepeatedDelaySpikes)) {
   EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(100),
                                               DataRate::KilobitsPerSec(4000))));
+}
+
+TEST(ScreamTest, MaybeTest(LinkCapacity5MbitRepeatedDelaySpikesNoEcn)) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  SendMediaTestParams params{.test_duration = TimeDelta::Seconds(20)};
+  params.caller_to_callee_path = CreateNetworkPathWithRepeatedPause(
+      s, DataRate::KilobitsPerSec(5000), TimeDelta::Millis(100),
+      TimeDelta::Millis(200));
+  params.callee_to_caller_path = CreateNetworkPathWithRepeatedPause(
+      s, DataRate::KilobitsPerSec(5000), TimeDelta::Millis(100),
+      TimeDelta::Millis(200));
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+
+  // TODO: bugs.webrtc.org/447037083 - consider improving resilience by limiting
+  // queue delay from one feedback.
+  EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
+                                              DataRate::KilobitsPerSec(500),
+                                              DataRate::KilobitsPerSec(5000))));
+}
+
+TEST(ScreamTest, MaybeTest(RampupFastOnLinkCapacity50Mbit20MsRttNoEcn)) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  SendMediaTestParams params{.test_duration = TimeDelta::Millis(300),
+                             .stats_interval = TimeDelta::Millis(100)};
+  params.caller_to_callee_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(50000), TimeDelta::Millis(10));
+  params.callee_to_caller_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(50000), TimeDelta::Millis(10));
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+
+  // TODO: bugs.webrtc.org/447037083 - On a good network, we should be able to
+  // let the bitrate increase by 50% every RTT.
+  EXPECT_THAT(result.caller_stats.back(),
+              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(500),
+                                            DataRate::KilobitsPerSec(5000)));
+}
+
+TEST(ScreamTest, MaybeTest(LinkCapacity100Kbit50msRttNoEcn)) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  SendMediaTestParams params;
+  params.caller_to_callee_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(100), TimeDelta::Millis(25));
+  params.callee_to_caller_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(100), TimeDelta::Millis(25));
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+
+  // TODO: bugs.webrtc.org/447037083 - Investigate how the delay can be reduced.
+  EXPECT_THAT(result.caller(), Each(AvailableSendBitrateIsBetween(
+                                   DataRate::KilobitsPerSec(30),
+                                   DataRate::KilobitsPerSec(150))));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity1MbitRtt50msWithShortQueuesNoEcn)) {
