@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f636deb1_49a1e302",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-10T15:48:18Z",
+      "side": 1,
+      "message": "Documentation states that this also require updating `tools/metrics/histograms/metadata/web_rtc/enums.xml`, however, it\u0027s a part of the tools directory which should be kept in loose sync with chromium\u0027s metrics.\nNot sure if i can do it myself",
+      "revId": "1453f6603e35f92bee9213f67f7ad19777828ab3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "611db3cf_d2864d83",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 1
