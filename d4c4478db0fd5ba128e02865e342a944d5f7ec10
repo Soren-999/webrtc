@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683123f0_5223a3a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-10T13:17:34Z",
+      "side": 1,
+      "message": "I saw that the CQ Dry run got a test coverage warning in patchset 3.\nAdded more test cases for CL lines in `video_stream_encoder_unittest.cc`, hopefully this is enough to pass",
+      "revId": "d4c4478db0fd5ba128e02865e342a944d5f7ec10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
