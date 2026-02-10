@@ -133,6 +133,7 @@ scoped_refptr<Video> OpenY4mFile(const std::string& file_name) {
       parse_file_header_result == -1) {
     RTC_LOG(LS_ERROR) << "File " << file_name
                       << " does not start with YUV4MPEG2 header";
+    fclose(file);
     return nullptr;
   }
 
@@ -141,10 +142,16 @@ scoped_refptr<Video> OpenY4mFile(const std::string& file_name) {
     const int c = fgetc(file);
     if (c == EOF) {
       RTC_LOG(LS_ERROR) << "Could not read header line";
+      fclose(file);
       return nullptr;
     }
     if (c == '\n')
       break;
+    if (header_line.size() >= 64) {
+      RTC_LOG(LS_ERROR) << "Header line too long, file might be corrupted.";
+      fclose(file);
+      return nullptr;
+    }
     header_line.push_back(static_cast<char>(c));
   }
 
@@ -173,6 +180,7 @@ scoped_refptr<Video> OpenY4mFile(const std::string& file_name) {
               << "Does not support any other color space than I420 or "
                  "420mpeg2, but was: "
               << suffix;
+          fclose(file);
           return nullptr;
         }
         break;
@@ -192,10 +200,12 @@ scoped_refptr<Video> OpenY4mFile(const std::string& file_name) {
   }
   if (!width || !height) {
     RTC_LOG(LS_ERROR) << "Could not find width and height in file header";
+    fclose(file);
     return nullptr;
   }
   if (!fps) {
     RTC_LOG(LS_ERROR) << "Could not find fps in file header";
+    fclose(file);
     return nullptr;
   }
   RTC_LOG(LS_INFO) << "Video has resolution: " << *width << "x" << *height
@@ -204,6 +214,7 @@ scoped_refptr<Video> OpenY4mFile(const std::string& file_name) {
     RTC_LOG(LS_ERROR)
         << "Only supports even width/height so that chroma size is a "
            "whole number.";
+    fclose(file);
     return nullptr;
   }
 
@@ -227,6 +238,7 @@ scoped_refptr<Video> OpenY4mFile(const std::string& file_name) {
   }
   if (frame_positions.empty()) {
     RTC_LOG(LS_ERROR) << "Could not find any frames in the file";
+    fclose(file);
     return nullptr;
   }
   RTC_LOG(LS_INFO) << "Video has " << frame_positions.size() << " frames";
