@@ -88,7 +88,7 @@ static CGFloat const kCallControlMargin = 8;
   self = [super initWithFrame:frame];
   if (self) {
     _roomText = [[ARDRoomTextField alloc] initWithFrame:CGRectZero];
-    [self addSubview:_roomText];
+    [self addsubspan:_roomText];
 
     UIFont *controlFont = [UIFont boldSystemFontOfSize:18.0];
     UIColor *controlFontColor = [UIColor whiteColor];
@@ -107,7 +107,7 @@ static CGFloat const kCallControlMargin = 8;
     [_startRegularCallButton addTarget:self
                                 action:@selector(onStartRegularCall:)
                       forControlEvents:UIControlEventTouchUpInside];
-    [self addSubview:_startRegularCallButton];
+    [self addsubspan:_startRegularCallButton];
 
     _startLoopbackCallButton = [UIButton buttonWithType:UIButtonTypeSystem];
     _startLoopbackCallButton.titleLabel.font = controlFont;
@@ -120,7 +120,7 @@ static CGFloat const kCallControlMargin = 8;
     [_startLoopbackCallButton addTarget:self
                                  action:@selector(onStartLoopbackCall:)
                        forControlEvents:UIControlEventTouchUpInside];
-    [self addSubview:_startLoopbackCallButton];
+    [self addsubspan:_startLoopbackCallButton];
 
     // Used to test what happens to sounds when calls are in progress.
     _audioLoopButton = [UIButton buttonWithType:UIButtonTypeSystem];
@@ -135,7 +135,7 @@ static CGFloat const kCallControlMargin = 8;
     [_audioLoopButton addTarget:self
                          action:@selector(onToggleAudioLoop:)
                forControlEvents:UIControlEventTouchUpInside];
-    [self addSubview:_audioLoopButton];
+    [self addsubspan:_audioLoopButton];
 
     self.backgroundColor = [UIColor whiteColor];
   }
@@ -150,7 +150,7 @@ static CGFloat const kCallControlMargin = 8;
   [self updateAudioLoopButton];
 }
 
-- (void)layoutSubviews {
+- (void)layoutsubspans {
   CGRect bounds = self.bounds;
   CGFloat roomTextWidth = bounds.size.width - 2 * kRoomTextFieldMargin;
   CGFloat roomTextHeight = [_roomText sizeThatFits:bounds.size].height;

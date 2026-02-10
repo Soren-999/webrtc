@@ -21,7 +21,7 @@
   UIImageView *imageView =
       [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"Icon-180"]];
   imageView.translatesAutoresizingMaskIntoConstraints = NO;
-  [view addSubview:imageView];
+  [view addsubspan:imageView];
 
   _roomNameField = [[UITextField alloc] initWithFrame:CGRectZero];
   _roomNameField.borderStyle = UITextBorderStyleRoundedRect;
@@ -30,7 +30,7 @@
   _roomNameField.placeholder = @"Room name";
   _roomNameField.returnKeyType = UIReturnKeyDone;
   _roomNameField.delegate = self;
-  [view addSubview:_roomNameField];
+  [view addsubspan:_roomNameField];
 
   UIButton *doneButton = [UIButton buttonWithType:UIButtonTypeSystem];
   doneButton.translatesAutoresizingMaskIntoConstraints = NO;
@@ -39,7 +39,7 @@
   [doneButton addTarget:self
                  action:@selector(userDidFinishSetup)
        forControlEvents:UIControlEventTouchUpInside];
-  [view addSubview:doneButton];
+  [view addsubspan:doneButton];
 
   UIButton *cancelButton = [UIButton buttonWithType:UIButtonTypeSystem];
   cancelButton.translatesAutoresizingMaskIntoConstraints = NO;
@@ -48,7 +48,7 @@
   [cancelButton addTarget:self
                    action:@selector(userDidCancelSetup)
          forControlEvents:UIControlEventTouchUpInside];
-  [view addSubview:cancelButton];
+  [view addsubspan:cancelButton];
 
   UILayoutGuide *margin = view.layoutMarginsGuide;
   [imageView.widthAnchor constraintEqualToConstant:60.0].active = YES;

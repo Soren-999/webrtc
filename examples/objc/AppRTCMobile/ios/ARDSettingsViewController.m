@@ -287,7 +287,7 @@ typedef NS_ENUM(int, ARDAudioSettingsOptions) {
     [numberToolbar sizeToFit];
 
     textField.inputAccessoryView = numberToolbar;
-    [cell addSubview:textField];
+    [cell addsubspan:textField];
   }
   return cell;
 }

@@ -430,6 +430,7 @@ if (rtc_include_tests) {
         "vad:vad_unittests",
         "//testing/gtest",
         "//third_party/abseil-cpp/absl/strings:string_view",
+        "//third_party/googletest:gmock",
       ]
 
       defines = []

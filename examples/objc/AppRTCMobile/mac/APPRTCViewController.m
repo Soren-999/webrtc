@@ -199,7 +199,7 @@ static NSUInteger const kBottomViewHeight = 200;
 #pragma mark - Private
 
 - (void)setupViews {
-  NSParameterAssert([[self subviews] count] == 0);
+  NSParameterAssert([[self subspans] count] == 0);
 
   _logView = [[NSTextView alloc] initWithFrame:NSZeroRect];
   [_logView setMinSize:NSMakeSize(0, kBottomViewHeight)];
@@ -218,7 +218,7 @@ static NSUInteger const kBottomViewHeight = 200;
   [_scrollView setTranslatesAutoresizingMaskIntoConstraints:NO];
   [_scrollView setHasVerticalScroller:YES];
   [_scrollView setDocumentView:_logView];
-  [self addSubview:_scrollView];
+  [self addsubspan:_scrollView];
 
   _remoteVideoView =
       [[RTC_OBJC_TYPE(RTCMTLNSVideoView) alloc] initWithFrame:NSZeroRect];
@@ -226,20 +226,20 @@ static NSUInteger const kBottomViewHeight = 200;
       [[RTC_OBJC_TYPE(RTCMTLNSVideoView) alloc] initWithFrame:NSZeroRect];
 
   [_remoteVideoView setTranslatesAutoresizingMaskIntoConstraints:NO];
-  [self addSubview:_remoteVideoView];
+  [self addsubspan:_remoteVideoView];
   [_localVideoView setTranslatesAutoresizingMaskIntoConstraints:NO];
-  [self addSubview:_localVideoView];
+  [self addsubspan:_localVideoView];
 }
 
 - (void)setupActionItemsView {
   _actionItemsView = [[NSView alloc] initWithFrame:NSZeroRect];
   [_actionItemsView setTranslatesAutoresizingMaskIntoConstraints:NO];
-  [self addSubview:_actionItemsView];
+  [self addsubspan:_actionItemsView];
 
   _roomField = [[NSTextField alloc] initWithFrame:NSZeroRect];
   [_roomField setTranslatesAutoresizingMaskIntoConstraints:NO];
   [[_roomField cell] setPlaceholderString:@"Enter AppRTC room id"];
-  [_actionItemsView addSubview:_roomField];
+  [_actionItemsView addsubspan:_roomField];
   [_roomField setEditable:YES];
 
   _connectButton = [[NSButton alloc] initWithFrame:NSZeroRect];
@@ -248,13 +248,13 @@ static NSUInteger const kBottomViewHeight = 200;
   _connectButton.bezelStyle = NSBezelStyleSmallSquare;
   _connectButton.target = self;
   _connectButton.action = @selector(startCall:);
-  [_actionItemsView addSubview:_connectButton];
+  [_actionItemsView addsubspan:_connectButton];
 
   _loopbackButton = [[NSButton alloc] initWithFrame:NSZeroRect];
   [_loopbackButton setTranslatesAutoresizingMaskIntoConstraints:NO];
   _loopbackButton.title = @"Loopback";
   [_loopbackButton setButtonType:NSButtonTypeSwitch];
-  [_actionItemsView addSubview:_loopbackButton];
+  [_actionItemsView addsubspan:_loopbackButton];
 }
 
 - (NSSize)remoteVideoViewSize {

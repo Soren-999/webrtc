@@ -50,12 +50,12 @@
   _remoteVideoView =
       [[RTC_OBJC_TYPE(RTCMTLVideoView) alloc] initWithFrame:CGRectZero];
   _remoteVideoView.translatesAutoresizingMaskIntoConstraints = NO;
-  [_view addSubview:_remoteVideoView];
+  [_view addsubspan:_remoteVideoView];
 
   _localVideoView =
       [[RTC_OBJC_TYPE(RTCCameraPreviewView) alloc] initWithFrame:CGRectZero];
   _localVideoView.translatesAutoresizingMaskIntoConstraints = NO;
-  [_view addSubview:_localVideoView];
+  [_view addsubspan:_localVideoView];
 
   _callButton = [UIButton buttonWithType:UIButtonTypeSystem];
   _callButton.translatesAutoresizingMaskIntoConstraints = NO;
@@ -63,7 +63,7 @@
   [_callButton addTarget:self
                   action:@selector(call:)
         forControlEvents:UIControlEventTouchUpInside];
-  [_view addSubview:_callButton];
+  [_view addsubspan:_callButton];
 
   _hangUpButton = [UIButton buttonWithType:UIButtonTypeSystem];
   _hangUpButton.translatesAutoresizingMaskIntoConstraints = NO;
@@ -71,7 +71,7 @@
   [_hangUpButton addTarget:self
                     action:@selector(hangUp:)
           forControlEvents:UIControlEventTouchUpInside];
-  [_view addSubview:_hangUpButton];
+  [_view addsubspan:_hangUpButton];
 
   UILayoutGuide *margin = _view.layoutMarginsGuide;
   [_remoteVideoView.leadingAnchor constraintEqualToAnchor:margin.leadingAnchor]

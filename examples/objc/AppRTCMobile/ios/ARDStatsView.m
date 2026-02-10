@@ -28,7 +28,7 @@
     _statsLabel.adjustsFontSizeToFitWidth = YES;
     _statsLabel.minimumScaleFactor = 0.6;
     _statsLabel.textColor = [UIColor greenColor];
-    [self addSubview:_statsLabel];
+    [self addsubspan:_statsLabel];
     self.backgroundColor = [UIColor colorWithWhite:0 alpha:.6];
     _statsBuilder = [[ARDStatsBuilder alloc] init];
   }
@@ -40,7 +40,7 @@
   _statsLabel.text = _statsBuilder.statsString;
 }
 
-- (void)layoutSubviews {
+- (void)layoutsubspans {
   _statsLabel.frame = self.bounds;
 }
 

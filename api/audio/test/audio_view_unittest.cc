@@ -77,7 +77,8 @@ TEST(AudioViewTest, InterleavedView) {
   EXPECT_EQ(SamplesPerChannel(interleaved), kArraySize);
   EXPECT_EQ(interleaved.AsMono().size(), kArraySize);
   EXPECT_EQ(&interleaved.AsMono()[0], &arr[0]);
-  EXPECT_EQ(interleaved.AsMono(), interleaved.data());
+  EXPECT_EQ(interleaved.AsMono().data(), interleaved.data().data());
+  EXPECT_EQ(interleaved.AsMono().size(), interleaved.data().size());
 
   // Basic iterator test.
   int i = 0;
@@ -121,7 +122,10 @@ TEST(AudioViewTest, DeinterleavedView) {
   auto mono_ch = di.AsMono();
   EXPECT_EQ(NumChannels(mono_ch), 1u);
   EXPECT_EQ(SamplesPerChannel(mono_ch), 10u);
-  EXPECT_EQ(di[0], mono_ch);  // first channel should be same as mono.
+  EXPECT_EQ(di[0].data(),
+            mono_ch.data());  // first channel should be same as mono.
+  EXPECT_EQ(di[0].size(),
+            mono_ch.size());  // first channel should be same as mono.
 
   di = DeinterleavedView<int16_t>(arr, 50, 2);
   // Test assignment.

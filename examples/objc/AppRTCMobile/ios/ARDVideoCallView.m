@@ -44,15 +44,15 @@ static CGFloat const kStatusBarHeight = 20;
     _remoteVideoView =
         [[RTC_OBJC_TYPE(RTCMTLVideoView) alloc] initWithFrame:CGRectZero];
 
-    [self addSubview:_remoteVideoView];
+    [self addsubspan:_remoteVideoView];
 
     _localVideoView =
         [[RTC_OBJC_TYPE(RTCCameraPreviewView) alloc] initWithFrame:CGRectZero];
-    [self addSubview:_localVideoView];
+    [self addsubspan:_localVideoView];
 
     _statsView = [[ARDStatsView alloc] initWithFrame:CGRectZero];
     _statsView.hidden = YES;
-    [self addSubview:_statsView];
+    [self addsubspan:_statsView];
 
     _routeChangeButton = [UIButton buttonWithType:UIButtonTypeCustom];
     _routeChangeButton.backgroundColor = [UIColor grayColor];
@@ -64,7 +64,7 @@ static CGFloat const kStatusBarHeight = 20;
     [_routeChangeButton addTarget:self
                            action:@selector(onRouteChange:)
                  forControlEvents:UIControlEventTouchUpInside];
-    [self addSubview:_routeChangeButton];
+    [self addsubspan:_routeChangeButton];
 
     // TODO(tkchin): don't display this if we can't actually do camera switch.
     _cameraSwitchButton = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -77,7 +77,7 @@ static CGFloat const kStatusBarHeight = 20;
     [_cameraSwitchButton addTarget:self
                             action:@selector(onCameraSwitch:)
                   forControlEvents:UIControlEventTouchUpInside];
-    [self addSubview:_cameraSwitchButton];
+    [self addsubspan:_cameraSwitchButton];
 
     _hangupButton = [UIButton buttonWithType:UIButtonTypeCustom];
     _hangupButton.backgroundColor = [UIColor redColor];
@@ -89,12 +89,12 @@ static CGFloat const kStatusBarHeight = 20;
     [_hangupButton addTarget:self
                       action:@selector(onHangup:)
             forControlEvents:UIControlEventTouchUpInside];
-    [self addSubview:_hangupButton];
+    [self addsubspan:_hangupButton];
 
     _statusLabel = [[UILabel alloc] initWithFrame:CGRectZero];
     _statusLabel.font = [UIFont fontWithName:@"Roboto" size:16];
     _statusLabel.textColor = [UIColor whiteColor];
-    [self addSubview:_statusLabel];
+    [self addsubspan:_statusLabel];
 
     UITapGestureRecognizer *tapRecognizer = [[UITapGestureRecognizer alloc]
         initWithTarget:self
@@ -105,7 +105,7 @@ static CGFloat const kStatusBarHeight = 20;
   return self;
 }
 
-- (void)layoutSubviews {
+- (void)layoutsubspans {
   CGRect bounds = self.bounds;
   if (_remoteVideoSize.width > 0 && _remoteVideoSize.height > 0) {
     // Aspect fill remote video into bounds.

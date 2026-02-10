@@ -34,6 +34,8 @@ constexpr int kFullyConnectedLayerMaxUnits = 24;
 // buffer.
 class FullyConnectedLayer {
  public:
+  using const_iterator = std::span<const float>::iterator;
+
   // Ctor. `output_size` cannot be greater than `kFullyConnectedLayerMaxUnits`.
   FullyConnectedLayer(int input_size,
                       int output_size,
@@ -52,6 +54,9 @@ class FullyConnectedLayer {
   const float* data() const { return output_.data(); }
   // Returns the size of the output buffer.
   int size() const { return output_size_; }
+
+  const_iterator begin() const { return std::span(output_).begin(); }
+  const_iterator end() const { return begin() + size(); }
 
   // Computes the fully-connected layer output.
   void ComputeOutput(ArrayView<const float> input);

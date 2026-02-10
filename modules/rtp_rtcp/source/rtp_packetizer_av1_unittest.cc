@@ -41,14 +41,15 @@ constexpr uint8_t kNewCodedVideoSequenceBit = 0b00'00'1000;
 // Wrapper around rtp_packet to make it look like container of payload bytes.
 struct RtpPayload {
   using value_type = ArrayView<const uint8_t>::value_type;
-  using const_iterator = ArrayView<const uint8_t>::const_iterator;
+  using iterator = ArrayView<const uint8_t>::iterator;
+  using const_iterator = ArrayView<const uint8_t>::iterator;
 
   RtpPayload() : rtp_packet(/*extensions=*/nullptr) {}
   RtpPayload& operator=(RtpPayload&&) = default;
   RtpPayload(RtpPayload&&) = default;
 
-  const_iterator begin() const { return rtp_packet.payload().begin(); }
-  const_iterator end() const { return rtp_packet.payload().end(); }
+  iterator begin() const { return rtp_packet.payload().begin(); }
+  iterator end() const { return rtp_packet.payload().end(); }
   const uint8_t* data() const { return rtp_packet.payload().data(); }
   size_t size() const { return rtp_packet.payload().size(); }
 

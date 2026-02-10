@@ -11,11 +11,14 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
+#include <span>
 #include <utility>
 #include <vector>
 
 #include "api/array_view.h"
+#include "api/scoped_refptr.h"
 #include "api/video/encoded_frame.h"
+#include "api/video/encoded_image.h"
 #include "api/video/rtp_video_frame_assembler.h"
 #include "api/video/video_frame_type.h"
 #include "modules/rtp_rtcp/source/rtp_format.h"
@@ -87,7 +90,8 @@ void AppendFrames(RtpVideoFrameAssembler::FrameVector&& from,
             std::make_move_iterator(from.end()));
 }
 
-ArrayView<int64_t> References(const std::unique_ptr<EncodedFrame>& frame) {
+ArrayView<const int64_t> References(
+    const std::unique_ptr<EncodedFrame>& frame) {
   return MakeArrayView(frame->references, frame->num_references);
 }
 

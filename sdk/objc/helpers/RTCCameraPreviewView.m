@@ -68,8 +68,8 @@
                     }];
 }
 
-- (void)layoutSubviews {
-  [super layoutSubviews];
+- (void)layoutsubspans {
+  [super layoutsubspans];
 
   // Update the video orientation based on the device orientation.
   [self setCorrectVideoOrientation];
