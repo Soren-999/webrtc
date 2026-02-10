@@ -6,6 +6,8 @@
 # * Chromium's documentation on the Clang unsafe buffers plugin.
 # * Chromium's version of this file is under `//build/config/`.
 
+# Gratuitous modification to test a theory.
+
 # Directory-level exceptions, permanent
 -common_audio/third_party/
 -modules/third_party/
