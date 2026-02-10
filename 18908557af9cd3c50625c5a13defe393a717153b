@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0b0f38_9f3b05e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-10T15:01:46Z",
+      "side": 1,
+      "message": "Done. I updated both OpenY4mFile and OpenYuvFile to use absl::Cleanup.\n\nI also verified the dependencies with gn check out/Default rtc_tools and autoninja, and confirmed that absl/cleanup is already available (likely via transitive deps), so no changes to BUILD.gn were needed",
+      "revId": "18908557af9cd3c50625c5a13defe393a717153b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
