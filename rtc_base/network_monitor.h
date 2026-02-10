@@ -47,6 +47,7 @@ enum class NetworkSlice {
 };
 
 const char* NetworkPreferenceToString(NetworkPreference preference);
+const char* NetworkSliceToString(NetworkSlice network_slice);
 
 // This interface is set onto a socket server,
 // where only the ip address is known at the time of binding.

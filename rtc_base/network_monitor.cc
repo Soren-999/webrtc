@@ -24,6 +24,16 @@ const char* NetworkPreferenceToString(NetworkPreference preference) {
   RTC_CHECK_NOTREACHED();
 }
 
+const char* NetworkSliceToString(NetworkSlice network_slice) {
+  switch (network_slice) {
+    case NetworkSlice::NO_SLICE:
+      return "NO_SLICE";
+    case NetworkSlice::UNIFIED_COMMUNICATIONS:
+      return "UNIFIED_COMMUNICATIONS";
+  }
+  RTC_CHECK_NOTREACHED();
+}
+
 NetworkMonitorInterface::NetworkMonitorInterface() {}
 NetworkMonitorInterface::~NetworkMonitorInterface() {}
 
