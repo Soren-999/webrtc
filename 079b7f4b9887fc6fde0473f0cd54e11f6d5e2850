@@ -87,6 +87,30 @@
       },
       "revId": "079b7f4b9887fc6fde0473f0cd54e11f6d5e2850",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c1090d_83ff1792",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-10T12:31:00Z",
+      "side": 1,
+      "message": "Sounds good. That was my thought: with the current aggregation, mixed SW/HW (true/false) behaves like pre‑this-CL (stays enabled), so this patchset is low‑risk",
+      "parentUuid": "0c41a3af_eab9031e",
+      "range": {
+        "startLine": 1010,
+        "startChar": 2,
+        "endLine": 1010,
+        "endChar": 52
+      },
+      "revId": "079b7f4b9887fc6fde0473f0cd54e11f6d5e2850",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
