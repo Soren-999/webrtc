@@ -22,6 +22,30 @@
       },
       "revId": "079b7f4b9887fc6fde0473f0cd54e11f6d5e2850",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be0573b_f334eb2f",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-10T09:17:07Z",
+      "side": 1,
+      "message": "Thanks for the suggestion but I want to make sure im not missing something..\nso if we remove the `encoder_info.enable_cpu_overuse_detection \u003d false` init, the aggregate starts true, and with `|\u003d` it can never become false?, so simulcast still can\u0027t honor an explicit opt‑out. \nIs that what you intended?\nor would you prefer a different aggregation policy (e.g., \u0027\u0026\u003d\u0027 so a single opt‑out disables)? I’m happy to align with the semantics you want, as long as the API still allows an explicit opt‑out to take effect",
+      "parentUuid": "da307013_d011b6fe",
+      "range": {
+        "startLine": 1010,
+        "startChar": 2,
+        "endLine": 1010,
+        "endChar": 52
+      },
+      "revId": "079b7f4b9887fc6fde0473f0cd54e11f6d5e2850",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
