@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcad41c5_3bbe4011",
+        "filename": "rtc_base/network_monitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-02-10T14:23:19Z",
+      "side": 1,
+      "message": "Done. AI review agent was really insistent that I add it.",
+      "parentUuid": "0aa32c95_d5f54e53",
+      "revId": "ed4deda43a15ce9fa12d9c068534f171850e5754",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f93b8ee_389e56c5",
@@ -66,6 +84,24 @@
           ]
         }
       ],
+      "revId": "ed4deda43a15ce9fa12d9c068534f171850e5754",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67a62ef_8ee81108",
+        "filename": "rtc_base/network_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-02-10T14:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f93b8ee_389e56c5",
       "revId": "ed4deda43a15ce9fa12d9c068534f171850e5754",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
