@@ -9,13 +9,18 @@
  */
 
 #include <cstddef>
+#include <optional>
+#include <utility>
 #include <vector>
 
 #include "absl/algorithm/container.h"
+#include "absl/functional/any_invocable.h"
+#include "api/numerics/samples_stats_counter.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/moving_percentile_filter.h"
+#include "video/timing/simulator/frame_base.h"
 
 #ifndef VIDEO_TIMING_SIMULATOR_STREAM_BASE_H_
 #define VIDEO_TIMING_SIMULATOR_STREAM_BASE_H_
@@ -23,7 +28,7 @@
 namespace webrtc::video_timing_simulator {
 
 // CRTP base struct for code reuse.
-template <typename StreamT>
+template <typename StreamT, typename FrameT>
 struct StreamBase {
   // Data members are defined in derived struct.
 
@@ -34,7 +39,7 @@ struct StreamBase {
   // -- Helpers --
   bool IsEmpty() const { return self().frames.empty(); }
 
-  // -- Metric population --
+  // -- Per-frame metric population --
   void PopulateFrameDelayVariations(float baseline_percentile = 0.0,
                                     size_t baseline_window_size = 300) {
     auto& frames = self().frames;
@@ -74,6 +79,140 @@ struct StreamBase {
       frame.frame_delay_variation =
           one_way_delay - baseline_filter.GetFilteredValue();
     }
+  }
+
+  // -- Per stream-metric aggregation --
+
+  // Count number of true booleans accessed through `accessor`.
+  int CountTrue(absl::AnyInvocable<bool(const FrameT&) const> accessor) const {
+    return absl::c_count_if(
+        self().frames, [accessor = std::move(accessor)](const auto& frame) {
+          return accessor(frame);
+        });
+  }
+
+  // Count number of finite timestamps accessed through `accessor`.
+  int CountFiniteTimestamps(
+      absl::AnyInvocable<Timestamp(const FrameT&) const> accessor) const {
+    return absl::c_count_if(
+        self().frames, [accessor = std::move(accessor)](const auto& frame) {
+          return accessor(frame).IsFinite();
+        });
+  }
+
+  // Sum all non-negative int field values accessed through `accessor`.
+  int SumNonNegativeIntField(
+      absl::AnyInvocable<int(const FrameT&) const> accessor) const {
+    return absl::c_accumulate(
+        self().frames, 0,
+        [accessor = std::move(accessor)](int sum, const auto& frame) {
+          int value = accessor(frame);
+          if (value <= 0) {
+            return sum;
+          }
+          return sum + value;
+        });
+  }
+
+  // Build time series of all non-negative int field values accessed through
+  // `accessor`.
+  SamplesStatsCounter BuildSamples(
+      absl::AnyInvocable<int(const FrameT&) const> accessor) const {
+    SamplesStatsCounter stats(self().frames.size());
+    for (const auto& frame : self().frames) {
+      Timestamp time = frame.ArrivalTimestamp();
+      if (!time.IsFinite()) {
+        continue;
+      }
+      int value = accessor(frame);
+      if (value <= 0) {
+        continue;
+      }
+      stats.AddSample(
+          {.value = static_cast<double>(value), .time = time, .metadata = {}});
+    }
+    return stats;
+  }
+
+  // Build time series of all set and finite TimeDelta field values accessed
+  // through `accessor`.
+  SamplesStatsCounter BuildSamplesMs(
+      absl::AnyInvocable<std::optional<TimeDelta>(const FrameT&) const>
+          accessor) const {
+    SamplesStatsCounter stats(self().frames.size());
+    for (const auto& frame : self().frames) {
+      Timestamp time = frame.ArrivalTimestamp();
+      if (!time.IsFinite()) {
+        continue;
+      }
+      std::optional<TimeDelta> metric = accessor(frame);
+      if (!metric.has_value() || !metric->IsFinite()) {
+        continue;
+      }
+      stats.AddSample(
+          {.value = metric->ms<double>(), .time = time, .metadata = {}});
+    }
+    return stats;
+  }
+
+  // Build time series of all TimeDelta inter-calculated metrics provided by
+  // `calculator`.
+  SamplesStatsCounter BuildSamplesMs(
+      absl::AnyInvocable<TimeDelta(const FrameT&, const FrameT&) const>
+          calculator) const {
+    SamplesStatsCounter stats(self().frames.size());
+    for (int i = 1; i < self().frames.size(); ++i) {
+      const auto& cur = self().frames[i];
+      const auto& prev = self().frames[i - 1];
+      Timestamp time = cur.ArrivalTimestamp();
+      if (!time.IsFinite()) {
+        continue;
+      }
+      TimeDelta inter = calculator(cur, prev);
+      if (!inter.IsFinite()) {
+        continue;
+      }
+      stats.AddSample(
+          {.value = inter.ms<double>(), .time = time, .metadata = {}});
+    }
+  }
+
+  // -- Per-stream metrics --
+
+  // Total number of assembled frames.
+  int NumAssembledFrames() const {
+    return CountFiniteTimestamps(&FrameT::assembled_timestamp);
+  }
+
+  // Time series of per-frame `num_packets`.
+  SamplesStatsCounter NumPackets() const {
+    return BuildNonNegativeIntSamples(&FrameT::num_packets);
+  }
+
+  // Time series of per-frame `size` in bytes.
+  SamplesStatsCounter SizeBytes() const {
+    return BuildNonNegativeIntSamples(
+        [](const auto& frame) { return frame.size.bytes(); });
+  }
+
+  // Time series of per-frame `frame_delay_variation` in ms.
+  SamplesStatsCounter FrameDelayVariationMs() const {
+    return BuildSamplesMs()(&FrameT::frame_delay_variation);
+  }
+
+  // Time series of per-frame inter departure time in ms.
+  SamplesStatsCounter InterDepartureTimeMs() const {
+    return BuildSamplesMs(&InterDepartureTime);
+  }
+
+  // Time series of per-frame inter arrival time in ms.
+  SamplesStatsCounter InterArrivalTimeMs() const {
+    return BuildSamplesMs(&InterArrivalTime);
+  }
+
+  // Time series of per-frame inter frame delay variation in ms.
+  SamplesStatsCounter InterFrameDelayVariationTimeMs() const {
+    return BuildSamplesMs(&InterFrameDelayVariation);
   }
 };
 

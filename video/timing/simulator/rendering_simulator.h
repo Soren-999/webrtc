@@ -21,6 +21,7 @@
 #include "absl/algorithm/container.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
+#include "api/numerics/samples_stats_counter.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -182,10 +183,72 @@ class RenderingSimulator {
   };
 
   // All frames in one stream.
-  struct Stream : public StreamBase<Stream> {
+  struct Stream : public StreamBase<Stream, Frame> {
     Timestamp creation_timestamp = Timestamp::PlusInfinity();
     uint32_t ssrc = 0;
     std::vector<Frame> frames;
+
+    // -- Per-stream metrics --
+
+    // Total number of decoded frames.
+    int NumDecodedFrames() const {
+      return CountFiniteTimestamps(&Frame::decoded_timestamp);
+    }
+
+    // Total number of rendered frames.
+    int NumRenderedFrames() const {
+      return CountFiniteTimestamps(&Frame::rendered_timestamp);
+    }
+
+    // Total number of dropped frames.
+    int NumDroppedFrames() const {
+      return SumNonNegativeIntField(&Frame::frames_dropped);
+    }
+
+    // Total number of frames that were rendered in time.
+    int NumRenderedInTimeFrames() const {
+      return CountTrue(&Frame::RenderedInTime);
+    }
+
+    // Total number of frames that were rendered late.
+    int NumRenderedLateFrames() const {
+      return NumRenderedFrames() - NumRenderedInTimeFrames();
+    }
+
+    // Time series of `jitter_buffer_minimum_delay` in ms.
+    SamplesStatsCounter JitterBufferMinimumDelayMs() const {
+      return BuildSamplesMs(&Frame::jitter_buffer_minimum_delay);
+    }
+
+    // Time series of `jitter_buffer_delay` in ms.
+    SamplesStatsCounter JitterBufferDelayMs() const {
+      return BuildSamplesMs(&Frame::jitter_buffer_delay);
+    }
+
+    // Time series of packet buffer duration in ms.
+    SamplesStatsCounter PacketBufferDurationMs() const {
+      return BuildSamplesMs(&Frame::PacketBufferDuration);
+    }
+
+    // Time series of frame buffer duration in ms.
+    SamplesStatsCounter FrameBufferDurationMs() const {
+      return BuildSamplesMs(&Frame::FrameBufferDuration);
+    }
+
+    // Time series of render buffer duration in ms.
+    SamplesStatsCounter RenderBufferDurationMs() const {
+      return BuildSamplesMs(&Frame::RenderBufferDuration);
+    }
+
+    // Time series of render margin in ms.
+    SamplesStatsCounter AssemblyMarginMs() const {
+      return BuildSamplesMs(&Frame::AssemblyMargin);
+    }
+
+    // Time series of render margin in ms.
+    SamplesStatsCounter RenderMarginMs() const {
+      return BuildSamplesMs(&Frame::RenderMargin);
+    }
   };
 
   // All streams.

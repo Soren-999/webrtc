@@ -33,7 +33,7 @@ struct TestFrame : public FrameBase<TestFrame> {
   TimeDelta frame_delay_variation = TimeDelta::PlusInfinity();
 };
 
-struct TestStream : public StreamBase<TestStream> {
+struct TestStream : public StreamBase<TestStream, TestFrame> {
   Timestamp creation_timestamp = Timestamp::PlusInfinity();
   uint32_t ssrc = 0;
   std::vector<TestFrame> frames;
