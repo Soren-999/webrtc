@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaf42a9_5247b6c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-10T08:42:01Z",
+      "side": 1,
+      "message": "I have one worry about naming - names of functions should indicate what they do, and having a name that implies action while the function actually does nothing makes the code hard to read.\n\nMy other worry (which is general to the \"collect tasks and execute them later\" pattern) is whether or not we\u0027re sure those functions get called on all paths - is it possible to \"poison\" the returned lambda in such a way that it causes a DCHECK if it\u0027s destroyed without being executed? Is such a check worth it?",
+      "revId": "16eb5b0b91eae31afb2e20625e73cb5bf611506a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773a3bfb_8c9c0606",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-10T08:42:01Z",
+      "side": 1,
+      "message": "Should these be renamed \"GetSetupForMediaChannel\"?",
+      "fixSuggestions": [
+        {
+          "fixId": "b0eb6a8d_b3ea846c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/audio_rtp_receiver.h",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "  absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e GetSetupForMediaChannel(uint32_t ssrc) override;\n  absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e GetSetupForUnsignaledMediaChannel() override;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "16eb5b0b91eae31afb2e20625e73cb5bf611506a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5022c576_45b7f088",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-10T08:42:01Z",
+      "side": 1,
+      "message": "Same kind of rename here - \"GetRestartFunctionForMediaChannel\"?",
+      "fixSuggestions": [
+        {
+          "fixId": "4beb1e84_8a73e934",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/audio_rtp_receiver.h",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "  absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e GetRestartFunctionForMediaChannel(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "16eb5b0b91eae31afb2e20625e73cb5bf611506a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
