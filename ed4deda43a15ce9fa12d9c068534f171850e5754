@@ -16,6 +16,58 @@
       "message": "PTAL thanks.",
       "revId": "ed4deda43a15ce9fa12d9c068534f171850e5754",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa32c95_d5f54e53",
+        "filename": "rtc_base/network_monitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-10T14:00:06Z",
+      "side": 1,
+      "message": "is this label necessary? If you leave it out and someone adds a value, this will allow us to catch an oversight via a compilation error.",
+      "revId": "ed4deda43a15ce9fa12d9c068534f171850e5754",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f93b8ee_389e56c5",
+        "filename": "rtc_base/network_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-10T14:00:06Z",
+      "side": 1,
+      "message": "let\u0027s use absl::string_view. Can you also update NetworkPreferenceToString while you\u0027re here?",
+      "fixSuggestions": [
+        {
+          "fixId": "e2f2d089_36519c35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/network_monitor.h",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "absl::string_view NetworkPreferenceToString(NetworkPreference preference);\nabsl::string_view NetworkSliceToString(NetworkSlice network_slice);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed4deda43a15ce9fa12d9c068534f171850e5754",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
