@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c442d21_aa6370be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-02-10T07:58:06Z",
+      "side": 1,
+      "message": "Sam, would you be able to re-review? There has been some CLs landing that has paved the way for this to land, and your last +1 has expired.",
+      "revId": "a7bafe6039edf47e4c14b8fe0cb448eea9b546d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
