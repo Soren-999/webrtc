@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58af37c0_91e75082",
+        "filename": "rtc_tools/video_file_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-10T14:41:04Z",
+      "side": 1,
+      "message": "can we instead use absl::Cleanup? (or absl::MakeCleanup)",
+      "fixSuggestions": [
+        {
+          "fixId": "5f88c72c_46fc8270",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/cleanup/cleanup.h\"\n"
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "  absl::Cleanup file_closer \u003d [\u0026file] { fclose(file); };\n"
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 208,
+                "startChar": 0,
+                "endLine": 209,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 217,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "  // Release the file from the cleanup since VideoFile now owns it.\n  std::move(file_closer).Cancel();\n"
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 261,
+                "endChar": 0
+              },
+              "replacement": "  absl::Cleanup file_closer \u003d [\u0026file] { fclose(file); };\n"
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_tools/video_file_reader.cc",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 292,
+                "endChar": 0
+              },
+              "replacement": "  // Release the file from the cleanup since VideoFile now owns it.\n  std::move(file_closer).Cancel();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "677efdc787c5b9d77b6dc7b35340e06f839bf715",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c863b7_530b1d63",
+        "filename": "rtc_tools/video_file_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-10T14:41:04Z",
+      "side": 1,
+      "message": "is this a new max header line length requirement? Can it be defined + docuemnted somewhere? Either at the top of this file or in the header?",
+      "revId": "677efdc787c5b9d77b6dc7b35340e06f839bf715",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
