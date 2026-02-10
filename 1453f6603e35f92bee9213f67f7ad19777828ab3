@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611db3cf_d2864d83",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-10T12:35:16Z",
+      "side": 1,
+      "message": "Changes just formatting... Was applied while calling `git cl format`.",
+      "revId": "1453f6603e35f92bee9213f67f7ad19777828ab3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6ed7ce_1e8a4bde",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-10T12:35:16Z",
+      "side": 1,
+      "message": "Same as above, formatted while calling `git cl format`",
+      "revId": "1453f6603e35f92bee9213f67f7ad19777828ab3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722421cb_163c028a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2460,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-10T12:35:16Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s the best place and way to stop the transceiver as spec states.",
+      "revId": "1453f6603e35f92bee9213f67f7ad19777828ab3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
