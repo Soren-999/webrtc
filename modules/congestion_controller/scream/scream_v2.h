@@ -38,6 +38,9 @@ class ScreamV2 {
   ~ScreamV2() = default;
 
   void SetTargetBitrateConstraints(DataRate min, DataRate max, DataRate start);
+  void SetPacingWindow(TimeDelta pacing_window) {
+    configured_pacing_window_ = pacing_window;
+  }
 
   void OnPacketSent(DataSize data_in_flight);
   void OnTransportPacketsFeedback(const TransportPacketsFeedback& msg);
@@ -48,6 +51,13 @@ class ScreamV2 {
   DataRate pacing_rate() const {
     return target_rate_ * params_.pacing_factor.Get();
   }
+  TimeDelta pacing_window() const {
+    return (delay_based_congestion_control().IsQueueDelayDetected() ||
+            l4s_alpha() > 0.001)
+               ? TimeDelta::Millis(10)
+               : configured_pacing_window_;
+  }
+
   TimeDelta rtt() const { return delay_based_congestion_control_.rtt(); }
 
   // Max data in flight before the send window is full.
@@ -59,6 +69,10 @@ class ScreamV2 {
 
   // Last inflection point where ref_window started to decrease.
   DataSize ref_window_i() const { return ref_window_i_; }
+
+  // Returns the maximum allowed reference window based on data in flight during
+  // the last RTT.
+  DataSize max_allowed_ref_window() const;
 
   // Returns the average fraction of ECN-CE marked data units per RTT.
   double l4s_alpha() const { return l4s_alpha_; }
@@ -78,6 +92,10 @@ class ScreamV2 {
   // Ratio between `max_segment_size` and `ref_window_`.
   double ref_window_mss_ratio() const {
     return std::min(1.0, params_.max_segment_size.Get() / ref_window_);
+  }
+
+  double last_ref_window_increase_scale_factor() const {
+    return last_ref_window_increase_scale_factor_;
   }
 
  private:
@@ -109,6 +127,9 @@ class ScreamV2 {
   const Environment env_;
   const ScreamV2Parameters params_;
 
+  TimeDelta configured_pacing_window_ = TimeDelta::Millis(40);
+  TimeDelta pacing_window_ = TimeDelta::Millis(40);
+
   DataRate max_target_bitrate_ = DataRate::PlusInfinity();
   DataRate min_target_bitrate_ = DataRate::Zero();
   DataRate target_rate_ = DataRate::Zero();
@@ -123,6 +144,8 @@ class ScreamV2 {
   // `allow_ref_window_i_update_` is set to true if `ref_window_` has increased
   // since `ref_window_i_` was last set.
   bool allow_ref_window_i_update_ = true;
+
+  double last_ref_window_increase_scale_factor_ = 1.0;
 
   // `l4s_alpha_` tracks the average fraction of ECN-CE marked data units per
   // Round-Trip Time.

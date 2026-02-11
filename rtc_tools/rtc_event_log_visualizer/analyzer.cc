@@ -1587,6 +1587,8 @@ void EventLogAnalyzer::CreateScreamSimulationRefWindowGraph(Plot* plot) const {
   using SendWindowUsage = LogScreamSimulation::State::SendWindowUsage;
   TimeSeries ref_window_series("RefWindow", LineStyle::kStep);
   TimeSeries ref_window_i_series("RefWindowI", LineStyle::kStep);
+  TimeSeries max_allowed_ref_window_series("Max allowed ref window",
+                                           LineStyle::kStep);
   TimeSeries max_data_in_flight("Max allowed data in flight", LineStyle::kStep);
   TimeSeries data_in_flight("Data in flight", LineStyle::kStep);
   IntervalSeries send_window_above_max_series(
@@ -1614,6 +1616,9 @@ void EventLogAnalyzer::CreateScreamSimulationRefWindowGraph(Plot* plot) const {
                                           state.ref_window.bytes());
     ref_window_i_series.points.emplace_back(config_.GetCallTimeSec(state.time),
                                             state.ref_window_i.bytes());
+    max_allowed_ref_window_series.points.emplace_back(
+        config_.GetCallTimeSec(state.time),
+        state.max_allowed_ref_window.bytes());
     max_data_in_flight.points.emplace_back(config_.GetCallTimeSec(state.time),
                                            state.max_data_in_flight.bytes());
     data_in_flight.points.emplace_back(config_.GetCallTimeSec(state.time),
@@ -1641,6 +1646,7 @@ void EventLogAnalyzer::CreateScreamSimulationRefWindowGraph(Plot* plot) const {
   plot->AppendTimeSeries(std::move(ref_window_series));
   plot->AppendTimeSeries(std::move(ref_window_i_series));
   plot->AppendTimeSeries(std::move(max_data_in_flight));
+  plot->AppendTimeSeries(std::move(max_allowed_ref_window_series));
   plot->AppendTimeSeries(std::move(data_in_flight));
   plot->AppendIntervalSeries(std::move(send_window_above_max_series));
   plot->AppendIntervalSeries(std::move(send_window_below_ref_window_series));
@@ -1660,6 +1666,10 @@ void EventLogAnalyzer::CreateScreamSimulationRatiosGraph(Plot* plot) const {
       "RefWindowScaleFactorDueToIncreasedDelay", LineStyle::kStep);
   TimeSeries ref_window_scale_factor_due_to_delay_variation(
       "RefWindowScaleFactorDueToDelayVariation", LineStyle::kStep);
+  TimeSeries ref_window_scale_factor_due_to_delay_variation_max(
+      "RefWindowScaleFactorDueToDelayVariationMax", LineStyle::kStep);
+  TimeSeries ref_window_combined_increase_scale_factor(
+      "RefWindowCombinedIncreaseScaleFactor", LineStyle::kStep);
 
   LogScreamSimulation simulation({.rate_window = config_.window_duration_},
                                  env_);
@@ -1678,6 +1688,12 @@ void EventLogAnalyzer::CreateScreamSimulationRatiosGraph(Plot* plot) const {
     ref_window_scale_factor_due_to_delay_variation.points.emplace_back(
         config_.GetCallTimeSec(state.time),
         state.ref_window_scale_factor_due_to_delay_variation);
+    ref_window_scale_factor_due_to_delay_variation_max.points.emplace_back(
+        config_.GetCallTimeSec(state.time),
+        state.ref_window_scale_factor_due_to_delay_variation_max);
+    ref_window_combined_increase_scale_factor.points.emplace_back(
+        config_.GetCallTimeSec(state.time),
+        state.ref_window_combined_increase_scale_factor);
   }
   plot->AppendTimeSeries(std::move(queue_delay_dev_norm_series));
   plot->AppendTimeSeries(std::move(l4s_alpha_series));
@@ -1686,6 +1702,9 @@ void EventLogAnalyzer::CreateScreamSimulationRatiosGraph(Plot* plot) const {
       std::move(ref_window_scale_factor_due_to_increased_delay));
   plot->AppendTimeSeries(
       std::move(ref_window_scale_factor_due_to_delay_variation));
+  plot->AppendTimeSeries(
+      std::move(ref_window_scale_factor_due_to_delay_variation_max));
+  plot->AppendTimeSeries(std::move(ref_window_combined_increase_scale_factor));
 
   plot->SetXAxis(config_.CallBeginTimeSec(), config_.CallEndTimeSec(),
                  "Time (s)", kLeftMargin, kRightMargin);
