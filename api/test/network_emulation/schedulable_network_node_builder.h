@@ -11,10 +11,12 @@
 #define API_TEST_NETWORK_EMULATION_SCHEDULABLE_NETWORK_NODE_BUILDER_H_
 
 #include <cstdint>
+#include <memory>
 #include <optional>
 
 #include "absl/functional/any_invocable.h"
 #include "api/test/network_emulation/network_config_schedule.pb.h"
+#include "api/test/network_emulation/network_queue.h"
 #include "api/test/network_emulation_manager.h"
 #include "api/units/timestamp.h"
 
@@ -31,6 +33,7 @@ class SchedulableNetworkNodeBuilder {
   // NetworkConfigScheduleItem is used. There is no guarantee on which
   // thread/task queue that will be used.
   void set_start_condition(absl::AnyInvocable<bool(Timestamp)> start_condition);
+  void set_queue_factory(NetworkQueueFactory queue_factory);
 
   // If no random seed is provided, one will be created.
   // The random seed is required for loss rate and to delay standard deviation.
@@ -41,6 +44,7 @@ class SchedulableNetworkNodeBuilder {
   NetworkEmulationManager& net_;
   network_behaviour::NetworkConfigSchedule schedule_;
   absl::AnyInvocable<bool(Timestamp)> start_condition_;
+  NetworkQueueFactory* queue_factory_ = nullptr;
 };
 
 }  // namespace webrtc
