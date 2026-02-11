@@ -227,7 +227,9 @@ TEST_F(PeerConnectionJsepTest,
        StoppedTransceiverHasNoMediaSectionInInitialOffer) {
   auto caller = CreatePeerConnection();
   auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   std::unique_ptr<SessionDescriptionInterface> offer = caller->CreateOffer();
   EXPECT_EQ(0u, offer->description()->contents().size());
@@ -373,7 +375,9 @@ TEST_F(PeerConnectionJsepTest, SetRemoteOfferDoesNotReuseStoppedTransceiver) {
   caller->AddAudioTrack("a");
   auto callee = CreatePeerConnection();
   callee->AddAudioTrack("a");
-  callee->pc()->GetTransceivers()[0]->StopInternal();
+  auto stop_task = callee->pc()->GetTransceivers()[0]->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
 
@@ -448,7 +452,9 @@ TEST_F(PeerConnectionJsepTest, CreateAnswerRejectsStoppedTransceiver) {
 
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
 
-  callee->pc()->GetTransceivers()[0]->StopInternal();
+  auto stop_task = callee->pc()->GetTransceivers()[0]->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   std::unique_ptr<SessionDescriptionInterface> answer = callee->CreateAnswer();
   auto contents = answer->description()->contents();
@@ -595,7 +601,9 @@ TEST_F(PeerConnectionJsepTest,
       caller->SetRemoteDescription(callee->CreateAnswerAndSetAsLocal()));
 
   ASSERT_TRUE(transceiver->mid());
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   auto reoffer = caller->CreateOffer();
   auto contents = reoffer->description()->contents();
@@ -616,7 +624,9 @@ TEST_F(PeerConnectionJsepTest,
   ASSERT_TRUE(
       caller->SetRemoteDescription(callee->CreateAnswerAndSetAsLocal()));
 
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
 
@@ -640,7 +650,9 @@ TEST_F(PeerConnectionJsepTest,
       caller->SetRemoteDescription(callee->CreateAnswerAndSetAsLocal()));
 
   auto second_transceiver = caller->AddTransceiver(MediaType::AUDIO);
-  first_transceiver->StopInternal();
+  auto stop_task = first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   auto reoffer = caller->CreateOffer();
   auto contents = reoffer->description()->contents();
@@ -661,7 +673,9 @@ TEST_F(PeerConnectionJsepTest,
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
   std::string first_mid = *first_transceiver->mid();
   ASSERT_EQ(1u, callee->pc()->GetTransceivers().size());
-  callee->pc()->GetTransceivers()[0]->StopInternal();
+  auto stop_task = callee->pc()->GetTransceivers()[0]->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
   ASSERT_EQ(1u, callee->pc()->GetTransceivers().size());
   ASSERT_TRUE(
       caller->SetRemoteDescription(callee->CreateAnswerAndSetAsLocal()));
@@ -718,7 +732,9 @@ TEST_F(PeerConnectionJsepTest, CreateOfferRecyclesWhenOfferingTwice) {
   auto first_transceiver = caller->AddTransceiver(MediaType::AUDIO);
   auto callee = CreatePeerConnection();
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
-  first_transceiver->StopInternal();
+  auto stop_task = first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
   caller->AddAudioTrack("audio2");
 
@@ -782,7 +798,9 @@ TEST_P(RecycleMediaSectionTest, CurrentLocalAndCurrentRemoteRejected) {
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
   auto first_mid = *first_transceiver->mid();
-  first_transceiver->StopInternal();
+  auto stop_task = first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
@@ -842,7 +860,9 @@ TEST_P(RecycleMediaSectionTest, CurrentRemoteOnlyRejected) {
   std::string first_mid = *caller_first_transceiver->mid();
   ASSERT_EQ(1u, callee->pc()->GetTransceivers().size());
   auto callee_first_transceiver = callee->pc()->GetTransceivers()[0];
-  callee_first_transceiver->StopInternal();
+  auto stop_task = callee_first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   // The answer will have a rejected m= section.
   ASSERT_TRUE(
@@ -903,7 +923,9 @@ TEST_P(RecycleMediaSectionTest, CurrentLocalOnlyRejected) {
   std::string first_mid = *caller_first_transceiver->mid();
   ASSERT_EQ(1u, callee->pc()->GetTransceivers().size());
   auto callee_first_transceiver = callee->pc()->GetTransceivers()[0];
-  callee_first_transceiver->StopInternal();
+  auto stop_task = callee_first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   // The answer will have a rejected m= section.
   ASSERT_TRUE(
@@ -962,7 +984,9 @@ TEST_P(RecycleMediaSectionTest, PendingLocalRejectedAndNoRemote) {
   ASSERT_TRUE(caller->SetLocalDescription(caller->CreateOffer()));
 
   auto first_mid = *caller_first_transceiver->mid();
-  caller_first_transceiver->StopInternal();
+  auto stop_task = caller_first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   // The reoffer will have a rejected m= section.
   ASSERT_TRUE(caller->SetLocalDescription(caller->CreateOffer()));
@@ -1000,7 +1024,9 @@ TEST_P(RecycleMediaSectionTest, PendingLocalRejectedAndNotRejectedRemote) {
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
   auto first_mid = *caller_first_transceiver->mid();
-  caller_first_transceiver->StopInternal();
+  auto stop_task = caller_first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   // The reoffer will have a rejected m= section.
   ASSERT_TRUE(caller->SetLocalDescription(caller->CreateOffer()));
@@ -1040,7 +1066,9 @@ TEST_P(RecycleMediaSectionTest, PendingRemoteRejectedAndNoLocal) {
   ASSERT_EQ(1u, callee->pc()->GetTransceivers().size());
   auto callee_first_transceiver = callee->pc()->GetTransceivers()[0];
   std::string first_mid = *callee_first_transceiver->mid();
-  caller_first_transceiver->StopInternal();
+  auto stop_task = caller_first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   // The reoffer will have a rejected m= section.
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
@@ -1077,7 +1105,9 @@ TEST_P(RecycleMediaSectionTest, PendingRemoteRejectedAndNotRejectedLocal) {
   ASSERT_EQ(1u, callee->pc()->GetTransceivers().size());
   auto callee_first_transceiver = callee->pc()->GetTransceivers()[0];
   std::string first_mid = *callee_first_transceiver->mid();
-  caller_first_transceiver->StopInternal();
+  auto stop_task = caller_first_transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   // The reoffer will have a rejected m= section.
   ASSERT_TRUE(callee->SetRemoteDescription(caller->CreateOfferAndSetAsLocal()));
@@ -1120,7 +1150,9 @@ TEST_F(PeerConnectionJsepTest, DataChannelDoesNotRecycleMediaSection) {
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
@@ -1423,7 +1455,9 @@ TEST_F(PeerConnectionJsepTest, RemoveMsidIfTransceiverStopped) {
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
 
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
@@ -1580,7 +1614,9 @@ TEST_F(PeerConnectionJsepTest, CurrentDirectionResetWhenRtpTransceiverStopped) {
   ASSERT_TRUE(caller->ExchangeOfferAnswerWith(callee.get()));
 
   ASSERT_TRUE(transceiver->current_direction());
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
   EXPECT_EQ(transceiver->current_direction(),
             RtpTransceiverDirection::kStopped);
 }
