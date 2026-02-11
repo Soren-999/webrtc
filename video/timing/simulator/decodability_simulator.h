@@ -17,6 +17,7 @@
 
 #include "absl/algorithm/container.h"
 #include "api/array_view.h"
+#include "api/numerics/samples_stats_counter.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -71,10 +72,22 @@ class DecodabilitySimulator {
   };
 
   // All frames in one stream.
-  struct Stream : public StreamBase<Stream> {
+  struct Stream : public StreamBase<Stream, Frame> {
     Timestamp creation_timestamp = Timestamp::PlusInfinity();
     uint32_t ssrc = 0;
     std::vector<Frame> frames;
+
+    // -- Per-stream metrics --
+
+    // Total number of decodable frames.
+    int NumDecodableFrames() const {
+      return CountFiniteTimestamps(&Frame::decodable_timestamp);
+    }
+
+    // Time series of undecodable durations in ms.
+    SamplesStatsCounter UndecodableDurationMs() const {
+      return BuildSamplesMs(&Frame::UndecodableDuration);
+    }
   };
 
   // All streams.
