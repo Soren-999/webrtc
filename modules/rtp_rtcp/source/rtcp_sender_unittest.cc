@@ -127,7 +127,8 @@ class RtcpSenderTest : public ::testing::Test {
 
   std::unique_ptr<RTCPSender> CreateRtcpSender(RTCPSender::Configuration config,
                                                bool init_timestamps = true) {
-    auto rtcp_sender = std::make_unique<RTCPSender>(env_, std::move(config));
+    auto rtcp_sender = std::make_unique<RTCPSender>(env_, /* is_sender= */ true,
+                                                    std::move(config));
     rtcp_sender->SetRemoteSSRC(kRemoteSsrc);
     if (init_timestamps) {
       rtcp_sender->SetTimestampOffset(kStartRtpTimestamp);
