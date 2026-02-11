@@ -496,7 +496,7 @@ void VideoStreamEncoderResourceManager::OnEncodeCompleted(
 }
 
 void VideoStreamEncoderResourceManager::OnFrameDropped(
-    VideoStreamEncoderObserver::DropReason reason) {
+    EncodedImageCallback::DropReason reason) {
   RTC_DCHECK_RUN_ON(encoder_queue_);
   quality_scaler_resource_->OnFrameDropped(reason);
 }

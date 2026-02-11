@@ -46,8 +46,7 @@ enum class NetworkSlice {
   UNIFIED_COMMUNICATIONS = 1,
 };
 
-absl::string_view NetworkPreferenceToString(NetworkPreference preference);
-absl::string_view NetworkSliceToString(NetworkSlice network_slice);
+const char* NetworkPreferenceToString(NetworkPreference preference);
 
 // This interface is set onto a socket server,
 // where only the ip address is known at the time of binding.
