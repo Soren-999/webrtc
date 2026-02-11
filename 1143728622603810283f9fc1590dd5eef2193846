@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a687cb02_6c5f88ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-11T10:03:20Z",
+      "side": 1,
+      "message": "There seemed to have been a small merge conflict in patchset4 at `video_stream_encoder_unittest.cc`. Resolved it now.",
+      "revId": "1143728622603810283f9fc1590dd5eef2193846",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
