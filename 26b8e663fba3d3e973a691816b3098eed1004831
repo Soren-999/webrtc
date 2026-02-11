@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "907501d0_c4b97f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-02-11T13:32:31Z",
+      "side": 1,
+      "message": "moved it here to handle LKGR in the same revision",
+      "revId": "26b8e663fba3d3e973a691816b3098eed1004831",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
