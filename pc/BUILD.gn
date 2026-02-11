@@ -1804,6 +1804,7 @@ rtc_library("rtp_receiver") {
     ":media_stream_proxy",
     "../api:dtls_transport_interface",
     "../api:media_stream_interface",
+    "../api:rtp_parameters",
     "../api:rtp_receiver_interface",
     "../api:scoped_refptr",
     "../media:media_channel",

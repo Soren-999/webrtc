@@ -51,6 +51,17 @@ RtpParameters CreateRtpParametersWithSsrcs(
   return params;
 }
 
+std::vector<RtpEncodingParameters> CreateEncodingsWithSsrcs(
+    std::initializer_list<uint32_t> ssrcs) {
+  std::vector<RtpEncodingParameters> encodings;
+  for (uint32_t ssrc : ssrcs) {
+    RtpEncodingParameters encoding_params;
+    encoding_params.ssrc = ssrc;
+    encodings.push_back(encoding_params);
+  }
+  return encodings;
+}
+
 scoped_refptr<MockRtpSenderInternal> CreateMockRtpSender(
     MediaType media_type,
     std::initializer_list<uint32_t> ssrcs,
@@ -84,6 +95,8 @@ scoped_refptr<MockRtpReceiverInternal> CreateMockRtpReceiver(
       .WillRepeatedly(::testing::Return(media_type));
   EXPECT_CALL(*receiver, GetParameters())
       .WillRepeatedly(::testing::Return(CreateRtpParametersWithSsrcs(ssrcs)));
+  EXPECT_CALL(*receiver, GetReadOnlyEncodings())
+      .WillRepeatedly(::testing::Return(CreateEncodingsWithSsrcs(ssrcs)));
   EXPECT_CALL(*receiver, AttachmentId()).WillRepeatedly(::testing::Return(1));
   return receiver;
 }
@@ -183,14 +196,13 @@ class TrackMediaInfoMapTest : public ::testing::Test {
       });
     }
     std::vector<TrackMediaInfoMap::RtpReceiverSignalInfo> receiver_infos;
-    std::vector<RtpParameters> receiver_params;
     for (const auto& receiver : rtp_receivers_) {
       receiver_infos.push_back({
           .track_id = receiver->track() ? receiver->track()->id() : "",
           .attachment_id = receiver->AttachmentId(),
           .media_type = receiver->media_type(),
+          .encodings = receiver->GetReadOnlyEncodings(),
       });
-      receiver_params.push_back(receiver->GetParameters());
     }
     std::optional<VoiceMediaInfo> voice_media_info;
     if (!voice_media_info_.senders.empty() ||
@@ -204,7 +216,7 @@ class TrackMediaInfoMapTest : public ::testing::Test {
     }
     return TrackMediaInfoMap(std::move(voice_media_info),
                              std::move(video_media_info), sender_infos,
-                             receiver_infos, receiver_params);
+                             receiver_infos);
   }
 
  private:
