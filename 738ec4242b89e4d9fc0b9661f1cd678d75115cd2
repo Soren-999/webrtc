@@ -51,6 +51,23 @@
       "message": "hi @ilnik@webrtc.org, would appreciate your review here :)",
       "revId": "738ec4242b89e4d9fc0b9661f1cd678d75115cd2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6a1383_ee1b4387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-02-11T09:27:27Z",
+      "side": 1,
+      "message": "Please change the description to\n\"Bug:chromium:482343989\"\n\nAlso run `git cl format`\n\nSurprisingly, it doesn\u0027t compile because IDirect3D11CaptureFramePool doesn\u0027t have `Close()` method. This is strange as it is in the documentation: https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.direct3d11captureframepool.close?view\u003dwinrt-26100\n\nMaybe it\u0027s not available on all the builds? Then you\u0027ll have to cast it to something like IDirect3D11CaptureFramePool4 before trying to use the method.",
+      "revId": "738ec4242b89e4d9fc0b9661f1cd678d75115cd2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
