@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735cddf7_9285be71",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T19:54:36Z",
+      "side": 1,
+      "message": "You need to run `git cl format`",
+      "revId": "3265106b5e394e54db74030ef59acdd710ac81be",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
