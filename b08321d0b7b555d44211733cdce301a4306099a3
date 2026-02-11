@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e3e5e7_38a88470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-11T10:16:06Z",
+      "side": 1,
+      "message": "I\u0027m updating subview-\u003esubspan in small chunks as their behavior are slightly different:\nsubspan require valid range, subview adjusts invalid input parameters to always return something.\nMost code do not rely on that extra subview feature, but some does, thus I prefer to be careful.",
+      "revId": "b08321d0b7b555d44211733cdce301a4306099a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
