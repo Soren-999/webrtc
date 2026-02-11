@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8986adcc_5189b5f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-11T12:45:42Z",
+      "side": 1,
+      "message": "Done. Removed the unused dependency and the old TODO in BUILD.gn, and added the tracking TODO in main.cc.",
+      "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
