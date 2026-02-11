@@ -2464,6 +2464,16 @@ void SdpOfferAnswerHandler::ApplyRemoteDescriptionUpdateTransceiverState(
       }
     });
   }
+
+  if (!worker_tasks.empty()) {
+    context_->worker_thread()->BlockingCall([&worker_tasks] {
+      for (auto& task : worker_tasks) {
+        if (task) {
+          std::move(task)();
+        }
+      }
+    });
+  }
   // Once all processing has finished, fire off callbacks.
   pc_->RunWithObserver([&](auto observer) {
     for (const auto& transceiver : now_receiving_transceivers) {
