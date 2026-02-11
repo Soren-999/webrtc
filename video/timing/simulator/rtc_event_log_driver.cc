@@ -138,8 +138,19 @@ void RtcEventLogDriver::OnLoggedVideoRecvConfig(
     const webrtc::LoggedVideoRecvConfig& config) {
   uint32_t ssrc = config.config.remote_ssrc;
   uint32_t rtx_ssrc = config.config.rtx_ssrc;
+
   HandleEvent(config.log_time(), [this, ssrc, rtx_ssrc]() {
     RTC_DCHECK_RUN_ON(simulator_queue_.get());
+
+    // Skip setting up stream if not included in the filter.
+    if (!config_.ssrc_filter.empty() && !config_.ssrc_filter.contains(ssrc)) {
+      RTC_LOG(LS_INFO) << "OnLoggedVideoRecvConfig being skipped for "
+                       << "ssrc=" << ssrc << ", rtx_ssrc=" << rtx_ssrc
+                       << " (simulated_ts=" << env_.clock().CurrentTime()
+                       << ")";
+      return;
+    }
+
     RTC_LOG(LS_INFO) << "OnLoggedVideoRecvConfig for "
                      << "ssrc=" << ssrc << ", rtx_ssrc=" << rtx_ssrc
                      << " (simulated_ts=" << env_.clock().CurrentTime() << ")";

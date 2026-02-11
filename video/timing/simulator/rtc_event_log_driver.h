@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <set>
 
 #include "absl/base/nullability.h"
 #include "absl/container/flat_hash_map.h"
@@ -57,6 +58,10 @@ class RtcEventLogDriver {
     // `LoggedVideoRecvConfig` was logged for the same stream. (This might
     // happen around `SetRemoteDescription`s.)
     bool reuse_streams = false;
+
+    // If non-empty, will only simulate video streams whose main SSRCs is
+    // contained in the set.
+    std::set<uint32_t> ssrc_filter = {};
   };
 
   // A stream that is driven by simulated RTP packets coming from the log.
