@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16500c9a_55eee8f0",
+        "filename": "rtc_tools/video_file_reader_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T20:12:29Z",
+      "side": 1,
+      "message": "nit: comment isn\u0027t necessary (I\u0027m guessing that the code might be written by AI so some grooming of the comments/code before uploading can be a good thing)",
+      "revId": "f392130f3f5c4aa860e5f46ed35f4a8f11c0c093",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
