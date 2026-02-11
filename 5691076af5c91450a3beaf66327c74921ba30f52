@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ffd7bd_30043c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-02-11T13:00:01Z",
+      "side": 1,
+      "message": "let\u0027s wait for the issue with https://webrtc-review.git.corp.google.com/c/src/+/447001 to be resolved before submitting",
+      "revId": "5691076af5c91450a3beaf66327c74921ba30f52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
