@@ -2043,7 +2043,13 @@ TEST_F(VideoStreamEncoderTest, QualityScalerTriggersOnFrameDropping) {
   // Set resolution high so there is a lower resolution to adapt to.
   codec_width_ = 1280;
   codec_height_ = 720;
-  ConfigureEncoder(video_encoder_config_.Copy());
+  // Set the quality scaler checker frequency high to prevent flakiness.
+  FieldTrials trials = SetFieldTrial("WebRTC-Video-QualityScalerSettings",
+                                     "sampling_period_ms:250");
+  ConfigureEncoder(
+      video_encoder_config_.Copy(),
+      VideoStreamEncoder::BitrateAllocationCallbackType::kVideoLayersAllocation,
+      /* num_cores= */ 1, &trials);
   video_stream_encoder_->OnBitrateUpdatedAndWaitForManagedResources(
       kTargetBitrate, kTargetBitrate, 0, 0, 0);
 
