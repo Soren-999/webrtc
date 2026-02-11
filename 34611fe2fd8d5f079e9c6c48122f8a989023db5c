@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "828bacab_fadfc9a7",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-11T16:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3cc8f9_c35006aa",
+      "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074b4476_996dee82",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-02-11T16:21:45Z",
       "side": 1,
       "message": "and revert this change",
+      "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d25400_df820e53",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-11T16:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074b4476_996dee82",
       "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
