@@ -21,6 +21,7 @@
 #include "absl/algorithm/container.h"
 #include "api/array_view.h"
 #include "api/environment/environment.h"
+#include "api/numerics/samples_stats_counter.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -77,7 +78,7 @@ class RenderingSimulator {
 
     // Frame timestamps.
     Timestamp assembled_timestamp = Timestamp::PlusInfinity();
-    Timestamp render_timestamp = Timestamp::PlusInfinity();
+    Timestamp render_timestamp = Timestamp::MinusInfinity();
     Timestamp decoded_timestamp = Timestamp::PlusInfinity();
     Timestamp rendered_timestamp = Timestamp::PlusInfinity();
 
@@ -193,10 +194,78 @@ class RenderingSimulator {
   };
 
   // All frames in one stream.
-  struct Stream : public StreamBase<Stream> {
+  struct Stream : public StreamBase<Stream, Frame> {
     Timestamp creation_timestamp = Timestamp::PlusInfinity();
     uint32_t ssrc = 0;
     std::vector<Frame> frames;
+
+    // -- Per-stream metrics --
+
+    // Total number of decoded frames.
+    int NumDecodedFrames() const {
+      return CountFiniteTimestamps(&Frame::decoded_timestamp);
+    }
+
+    // Total number of rendered frames.
+    int NumRenderedFrames() const {
+      return CountFiniteTimestamps(&Frame::rendered_timestamp);
+    }
+
+    // Total number of frames that were rendered in time.
+    int NumRenderedInTimeFrames() const {
+      return CountTrue(&Frame::RenderedInTime);
+    }
+
+    // Total number of frames that were rendered late.
+    int NumRenderedLateFrames() const {
+      return NumRenderedFrames() - NumRenderedInTimeFrames();
+    }
+
+    // Total number of dropped frames.
+    int NumDroppedFrames() const {
+      return SumNonNegativeIntField(&Frame::frames_dropped);
+    }
+
+    // Time series of webrtc-stats values in ms.
+    SamplesStatsCounter JitterBufferMinimumDelayMs() const {
+      return BuildSamplesMs(&Frame::jitter_buffer_minimum_delay);
+    }
+    SamplesStatsCounter JitterBufferDelayMs() const {
+      return BuildSamplesMs(&Frame::jitter_buffer_delay);
+    }
+
+    // Time series of buffer durations in ms.
+    SamplesStatsCounter PacketBufferDurationMs() const {
+      return BuildSamplesMs(&Frame::PacketBufferDuration);
+    }
+    SamplesStatsCounter FrameBufferDurationMs() const {
+      return BuildSamplesMs(&Frame::FrameBufferDuration);
+    }
+    SamplesStatsCounter RenderBufferDurationMs() const {
+      return BuildSamplesMs(&Frame::RenderBufferDuration);
+    }
+
+    // Time series of assembled margin in ms.
+    SamplesStatsCounter AssembledMarginMs() const {
+      return BuildSamplesMs(&Frame::AssembledMargin);
+    }
+    SamplesStatsCounter AssembledMarginExcessMs() const {
+      return BuildSamplesMs(&Frame::AssembledMarginExcess);
+    }
+    SamplesStatsCounter AssembledMarginDeficitMs() const {
+      return BuildSamplesMs(&Frame::AssembledMarginDeficit);
+    }
+
+    // Time series of render margin in ms.
+    SamplesStatsCounter RenderedMarginMs() const {
+      return BuildSamplesMs(&Frame::RenderedMargin);
+    }
+    SamplesStatsCounter RenderedMarginExcessMs() const {
+      return BuildSamplesMs(&Frame::RenderedMarginExcess);
+    }
+    SamplesStatsCounter RenderedMarginDeficitMs() const {
+      return BuildSamplesMs(&Frame::RenderedMarginDeficit);
+    }
   };
 
   // All streams.
