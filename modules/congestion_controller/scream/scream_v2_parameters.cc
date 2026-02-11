@@ -18,13 +18,13 @@
 namespace webrtc {
 
 ScreamV2Parameters::ScreamV2Parameters(const FieldTrialsView& trials)
-    : min_ref_window("MinRefWindow", DataSize::Bytes(3000)),
+    : min_ref_window("MinRefWindow", DataSize::Bytes(1000)),
       l4s_avg_g_up("L4sAvgGUp", 1.0 / 8.0),
       l4s_avg_g_down("L4sAvgGDown", 1.0 / 128.0),
       smoothed_rtt_avg_g_up("SmoothedRttAvgGUp", 1.0 / 8.0),
       smoothed_rtt_avg_g_down("SmoothedRttAvgGDown", 1.0 / 8.0),
       max_segment_size("MaxSegmentSize", DataSize::Bytes(1000)),
-      bytes_in_flight_head_room("BytesInFlightHeadRoom", 1.1),
+      bytes_in_flight_head_room("BytesInFlightHeadRoom", 1.2),
       beta_loss("BetaLoss", 0.7),
       post_congestion_delay_rtts("PostCongestionDelayRtts", 100),
       multiplicative_increase_factor("MultiplicativeIncreaseFactor", 0.02),
@@ -40,7 +40,7 @@ ScreamV2Parameters::ScreamV2Parameters(const FieldTrialsView& trials)
           100),
       ref_window_overhead_min("RefWinMin", 1.5),
       ref_window_overhead_max("RefWinMax", 3.0),
-      queue_delay_avg_g("QDelayAvgG", 1.0 / 4.0),
+      queue_delay_avg_g("QDelayAvgG", 1.0 / 2.0),
       queue_delay_dev_avg_g("QDelayDevAvgG", 1.0 / 64.0),
       queue_delay_dev_normalization("QDelayDevNorm", TimeDelta::Millis(25)),
       base_delay_window_length("BaseDelayWindowLength", 10),
