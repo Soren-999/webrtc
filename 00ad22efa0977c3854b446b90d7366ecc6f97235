@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f6db857_e492db6e",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-11T10:27:00Z",
+      "side": 1,
+      "message": "Yes, I agree that the bug is unresolved. The bug is referenced twice though. I\u0027d prefer to remove this one (as it seems to mainly be about the deprecated declarations) and keep the other reference (where the temporary files are used).",
+      "parentUuid": "cfecee4d_61e6eeef",
+      "revId": "00ad22efa0977c3854b446b90d7366ecc6f97235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0e821a7_e2628af3",
         "filename": "rtc_tools/BUILD.gn",
         "patchSetId": 1
