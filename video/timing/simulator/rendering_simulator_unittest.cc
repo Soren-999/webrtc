@@ -14,6 +14,7 @@
 
 #include "absl/algorithm/container.h"
 #include "absl/strings/string_view.h"
+#include "api/numerics/samples_stats_counter.h"
 #include "api/units/data_size.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
@@ -29,6 +30,7 @@ namespace {
 using ::testing::AllOf;
 using ::testing::Eq;
 using ::testing::Field;
+using ::testing::IsEmpty;
 using ::testing::Matcher;
 using ::testing::Ne;
 using ::testing::SizeIs;
@@ -124,6 +126,93 @@ TEST(RenderingSimulatorFrameTest,
   EXPECT_TRUE(frame.AssembledInTime());
   EXPECT_EQ(frame.RenderedMargin(), TimeDelta::Micros(500));
   EXPECT_TRUE(frame.RenderedInTime());
+}
+
+TEST(RenderingSimulatorStreamTest, NumDecodedFrames) {
+  RenderingSimulator::Stream stream{
+      .frames = {{}, {.decoded_timestamp = Timestamp::Millis(10)}}};
+
+  EXPECT_EQ(stream.NumDecodedFrames(), 1);
+}
+
+TEST(RenderingSimulatorStreamTest, NumRenderedInTimeAndLateFrames) {
+  RenderingSimulator::Stream stream{
+      .frames = {{},
+                 {.render_timestamp =
+                      Timestamp::Millis(10) + RenderingSimulator::kRenderDelay,
+                  .rendered_timestamp = Timestamp::Millis(10)},
+                 {.render_timestamp =
+                      Timestamp::Millis(20) + RenderingSimulator::kRenderDelay,
+                  .rendered_timestamp = Timestamp::Millis(30)}}};
+
+  EXPECT_EQ(stream.NumRenderedFrames(), 2);
+  EXPECT_EQ(stream.NumRenderedInTimeFrames(), 1);
+  EXPECT_EQ(stream.NumRenderedLateFrames(), 1);
+}
+
+TEST(RenderingSimulatorStreamTest, WebrtcStatsSamples) {
+  RenderingSimulator::Stream stream{
+      .frames = {{},
+                 {.rendered_timestamp = Timestamp::Zero(),
+                  .jitter_buffer_minimum_delay = TimeDelta::Millis(20),
+                  .jitter_buffer_delay = TimeDelta::Millis(30)}}};
+
+  EXPECT_THAT(
+      stream.JitterBufferMinimumDelayMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(20))));
+  EXPECT_THAT(
+      stream.JitterBufferDelayMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(30))));
+}
+
+TEST(RenderingSimulatorStreamTest, BufferDurations) {
+  RenderingSimulator::Stream stream{
+      .frames = {{},
+                 {.first_packet_arrival_timestamp = Timestamp::Millis(1),
+                  .assembled_timestamp = Timestamp::Millis(3),
+                  .decoded_timestamp = Timestamp::Millis(7),
+                  .rendered_timestamp = Timestamp::Millis(14)}}};
+
+  EXPECT_THAT(
+      stream.PacketBufferDurationMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(2))));
+  EXPECT_THAT(
+      stream.FrameBufferDurationMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(4))));
+  EXPECT_THAT(
+      stream.RenderBufferDurationMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(7))));
+}
+
+TEST(RenderingSimulatorStreamTest, Margins) {
+  RenderingSimulator::Stream stream{
+      .frames = {{},
+                 {.assembled_timestamp = Timestamp::Millis(0),
+                  .render_timestamp =
+                      Timestamp::Millis(10) + RenderingSimulator::kRenderDelay,
+                  .rendered_timestamp = Timestamp::Millis(15)}}};
+
+  EXPECT_THAT(
+      stream.AssembledMarginMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(10))));
+  EXPECT_THAT(
+      stream.AssembledMarginExcessMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(10))));
+  EXPECT_THAT(stream.AssembledMarginDeficitMs().GetTimedSamples(), IsEmpty());
+
+  EXPECT_THAT(
+      stream.RenderedMarginMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(-5))));
+  EXPECT_THAT(stream.RenderedMarginExcessMs().GetTimedSamples(), IsEmpty());
+  EXPECT_THAT(
+      stream.RenderedMarginDeficitMs().GetTimedSamples(),
+      ElementsAre(Field(&SamplesStatsCounter::StatsSample::value, Eq(-5))));
+}
+
+TEST(RenderingSimulatorStreamTest, NumDroppedFrames) {
+  RenderingSimulator::Stream stream{.frames = {{}, {.frames_dropped = 3}}};
+
+  EXPECT_EQ(stream.NumDroppedFrames(), 3);
 }
 
 Matcher<const Frame&> EqualsFrame(const Frame& expected) {
