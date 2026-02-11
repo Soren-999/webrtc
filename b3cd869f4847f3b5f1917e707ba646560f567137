@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6044dbc2_7633abdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T16:20:17Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "b3cd869f4847f3b5f1917e707ba646560f567137",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b7279c_cb992835",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T16:20:17Z",
+      "side": 1,
+      "message": "Actually, I think that the way this was, is much more common (and also contradicts with the line directly above it). Suggest reverting the change in this file.",
+      "revId": "b3cd869f4847f3b5f1917e707ba646560f567137",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2363c86a_6b6048c9",
+        "filename": "rtc_tools/video_file_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T16:20:17Z",
+      "side": 1,
+      "message": "empty line after the constant.",
+      "revId": "b3cd869f4847f3b5f1917e707ba646560f567137",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
