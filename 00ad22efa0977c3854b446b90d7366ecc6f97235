@@ -16,6 +16,24 @@
       "message": "Can you update the TODO?\nreplace `std::tmpnam` with `a temporary file`",
       "revId": "00ad22efa0977c3854b446b90d7366ecc6f97235",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4c75a1_5d237a8a",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-11T09:38:04Z",
+      "side": 1,
+      "message": "I interpret this TODO as referring to the `cflags_cc \u003d [ \"-Wno-deprecated-declarations\" ]`. If so, it could be removed altogether.",
+      "parentUuid": "9f8f6ffc_a6887da6",
+      "revId": "00ad22efa0977c3854b446b90d7366ecc6f97235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
