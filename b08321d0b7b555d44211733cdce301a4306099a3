@@ -63,6 +63,30 @@
       },
       "revId": "b08321d0b7b555d44211733cdce301a4306099a3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f84a6cf_3acd0f8d",
+        "filename": "common_video/h265/h265_bitstream_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-11T10:20:54Z",
+      "side": 1,
+      "message": "not really:\n`std::size(kH265SliceChunk) \u003d\u003d 48,`\nso `slice_data.subview(50) \u003d\u003d {}`\n(`slice_data.subspan(50)` would crash)",
+      "parentUuid": "826c4588_5ec65aa6",
+      "range": {
+        "startLine": 198,
+        "startChar": 60,
+        "endLine": 198,
+        "endChar": 62
+      },
+      "revId": "b08321d0b7b555d44211733cdce301a4306099a3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
