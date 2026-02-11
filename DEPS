@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '974282c604825b4b9a3bcff508fa433e1b84dc5b',
+  'chromium_revision': '008cacef903d10c4026f8b0c284a03f2f6388a9f',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@66d45f56c2145b9f0bbe28b26aae967c546bb94b',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@963d369e5847db829551ed2314fdf61753e55ff4',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@4b9107b4d692153ec821742de16cf049435318c7',
+    'https://chromium.googlesource.com/chromium/src/testing@ea2ecced1233464c1306670fa21e5bb11b5ef2f5',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@0cee9b0c86b98cc0ce990de4d7bd8bf036e8f2df',
+    'https://chromium.googlesource.com/chromium/src/third_party@b8485f96c9c17f3c18e5c9911d3ccc7300d74ae5',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -488,7 +488,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@ec1c593db0ef36ed47634f9795022e102ec17f71',
+    'https://boringssl.googlesource.com/boringssl.git@ae830b196326f053c99b042269140057d91e86c0',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@79099fdf668ae097c9eca7052fd5c4c5de6c9098',
   'src/third_party/catapult':
@@ -644,7 +644,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/r8',
-              'version': 'TozMGRBtGJuZp31wJjyY7VkLaQ6SI8lsRnLVsSlmmogC',
+              'version': 'YvVZKKYTZDYMrvAXwMFbMGMUQaJJMb5LIirLrGcOLS0C',
           },
       ],
       'condition': 'checkout_android',
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@b503bfc8210edd598e2006ceae2f9287869b533d',
+    'https://chromium.googlesource.com/chromium/src/tools@b0677cbde5043c74d9756a54b48d7a0896969fac',
 
   'src/third_party/espresso': {
       'packages': [
