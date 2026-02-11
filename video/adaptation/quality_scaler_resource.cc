@@ -23,6 +23,7 @@
 #include "api/video_codecs/video_encoder.h"
 #include "modules/video_coding/utility/quality_scaler.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "video/adaptation/video_stream_encoder_resource.h"
 #include "video/video_stream_encoder_observer.h"
 
@@ -88,6 +89,9 @@ void QualityScalerResource::OnFrameDropped(
                VideoStreamEncoderObserver::DropReason::kMediaOptimization) {
       quality_scaler_->ReportDroppedFrameByMediaOpt();
     }
+  } else {
+    RTC_LOG(LS_WARNING)
+        << "QualityScalerResource::OnFrameDropped: No quality scaler started.";
   }
 }
 
