@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c15c81c_54e1d88c",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-11T11:01:21Z",
+      "side": 1,
+      "message": "Should we put everything behind a compile time flag?\nUp until the point everything is implemented for packet transformer for all senders/receivers?\nOr it\u0027s ok to do changes partially without having this flag?",
+      "revId": "0e54e0af79120c4cfbbc4876e10918c792fa6b0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
