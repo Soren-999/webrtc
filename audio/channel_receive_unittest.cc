@@ -53,7 +53,7 @@ using ::testing::NotNull;
 using ::testing::Return;
 using ::testing::Test;
 
-constexpr uint32_t kLocalSsrc = 1111;
+constexpr uint32_t kLocalSsrc = kFallbackRtcpSsrcForAudio;
 constexpr uint32_t kRemoteSsrc = 2222;
 // We run RTP data with 8 kHz PCMA (fixed payload type 8).
 constexpr char kPayloadName[] = "PCMA";
@@ -74,7 +74,7 @@ class ChannelReceiveTest : public Test {
     auto channel = CreateChannelReceive(
         CreateEnvironment(time_controller_.GetClock(), &log_),
         /* neteq_factory= */ nullptr, audio_device_module_.get(), &transport_,
-        kLocalSsrc, kRemoteSsrc,
+        kRemoteSsrc,
         /* jitter_buffer_max_packets= */ 0,
         /* jitter_buffer_fast_playout= */ false,
         /* jitter_buffer_min_delay_ms= */ 0,

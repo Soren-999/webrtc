@@ -128,6 +128,7 @@ class MockModuleRtpRtcp : public RTCPReceiver::ModuleRtpRtcp {
               OnReceivedRtcpReportBlocks,
               (ArrayView<const ReportBlockData>),
               (override));
+  MOCK_METHOD(uint32_t, SsrcForSendingRtcpForReceiver, (), (override));
 };
 
 class MockVideoBitrateAllocationObserver

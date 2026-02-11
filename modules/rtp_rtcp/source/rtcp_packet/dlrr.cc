@@ -44,6 +44,7 @@ Dlrr::Dlrr(const Dlrr& other) = default;
 Dlrr::~Dlrr() = default;
 
 bool Dlrr::Parse(const uint8_t* buffer, uint16_t block_length_32bits) {
+  RTC_LOG(LS_ERROR) << "DEBUG: DLRR parse";
   RTC_DCHECK(buffer[0] == kBlockType);
   // kReserved = buffer[1];
   RTC_DCHECK_EQ(block_length_32bits,
@@ -52,7 +53,6 @@ bool Dlrr::Parse(const uint8_t* buffer, uint16_t block_length_32bits) {
     RTC_LOG(LS_WARNING) << "Invalid size for dlrr block.";
     return false;
   }
-
   size_t blocks_count = block_length_32bits / 3;
   const uint8_t* read_at = buffer + kBlockHeaderLength;
   sub_blocks_.resize(blocks_count);
@@ -63,6 +63,7 @@ bool Dlrr::Parse(const uint8_t* buffer, uint16_t block_length_32bits) {
         ByteReader<uint32_t>::ReadBigEndian(&read_at[8]);
     read_at += kSubBlockLength;
   }
+  RTC_LOG(LS_ERROR) << "DEBUG: DLRR parse success";
   return true;
 }
 
@@ -73,6 +74,7 @@ size_t Dlrr::BlockLength() const {
 }
 
 void Dlrr::Create(uint8_t* buffer) const {
+  RTC_LOG(LS_ERROR) << "DEBUG: DLRR Create";
   if (sub_blocks_.empty())  // No subblocks, no need to write header either.
     return;
   // Create block header.
@@ -84,6 +86,7 @@ void Dlrr::Create(uint8_t* buffer) const {
   // Create sub blocks.
   uint8_t* write_at = buffer + kBlockHeaderLength;
   for (const ReceiveTimeInfo& sub_block : sub_blocks_) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Writing for subblock " << sub_block.ssrc;
     ByteWriter<uint32_t>::WriteBigEndian(&write_at[0], sub_block.ssrc);
     ByteWriter<uint32_t>::WriteBigEndian(&write_at[4], sub_block.last_rr);
     ByteWriter<uint32_t>::WriteBigEndian(&write_at[8],
