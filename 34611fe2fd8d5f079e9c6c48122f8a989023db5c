@@ -16,6 +16,57 @@
       "message": "Done. Removed the unused dependency and the old TODO in BUILD.gn, and added the tracking TODO in main.cc.",
       "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21af2477_b8d51b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T16:21:45Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3cc8f9_c35006aa",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T16:21:45Z",
+      "side": 1,
+      "message": "suggest `../test:fileutils` for consistency",
+      "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074b4476_996dee82",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T16:21:45Z",
+      "side": 1,
+      "message": "and revert this change",
+      "revId": "34611fe2fd8d5f079e9c6c48122f8a989023db5c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
