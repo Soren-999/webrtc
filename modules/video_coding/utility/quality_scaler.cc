@@ -247,11 +247,15 @@ void QualityScaler::ReportDroppedFrameByMediaOpt() {
   RTC_DCHECK_RUN_ON(&task_checker_);
   framedrop_percent_media_opt_.AddSample(100);
   framedrop_percent_all_.AddSample(100);
+  RTC_LOG(LS_WARNING) << "QualityScaler::ReportDroppedFrameByMediaOpt: "
+                         "Dropped frame due to media optimization.";
 }
 
 void QualityScaler::ReportDroppedFrameByEncoder() {
   RTC_DCHECK_RUN_ON(&task_checker_);
   framedrop_percent_all_.AddSample(100);
+  RTC_LOG(LS_WARNING) << "QualityScaler::ReportDroppedFrameByEncoder: "
+                         "Dropped frame due to encoder";
 }
 
 void QualityScaler::ReportQp(int qp, int64_t time_sent_us) {
@@ -270,6 +274,8 @@ QualityScaler::CheckQpResult QualityScaler::CheckQp() const {
   // Should be set through InitEncode -> Should be set by now.
   RTC_DCHECK_GE(thresholds_.low, 0);
 
+  RTC_LOG(LS_WARNING) << "QualityScaler::CheckQp()";
+
   // If we have not observed at least this many frames we can't make a good
   // scaling decision.
   const size_t frames = config_.use_all_drop_reasons
@@ -287,6 +293,8 @@ QualityScaler::CheckQpResult QualityScaler::CheckQp() const {
   if (drop_rate && *drop_rate >= kFramedropPercentThreshold) {
     RTC_LOG(LS_INFO) << "Reporting high QP, framedrop percent " << *drop_rate;
     return CheckQpResult::kHighQp;
+  } else {
+    RTC_LOG(LS_WARNING) << "No high QP, framedrop percent " << *drop_rate;
   }
 
   // Check if we should scale up or down based on QP.

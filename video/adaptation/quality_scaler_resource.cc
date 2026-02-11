@@ -88,6 +88,9 @@ void QualityScalerResource::OnFrameDropped(
                VideoStreamEncoderObserver::DropReason::kMediaOptimization) {
       quality_scaler_->ReportDroppedFrameByMediaOpt();
     }
+  } else {
+    RTC_LOG(LS_WARNING)
+        << "QualityScalerResource::OnFrameDropped: No quality scaler started.";
   }
 }
 
