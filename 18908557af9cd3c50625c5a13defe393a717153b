@@ -16,6 +16,57 @@
       "message": "Done. I updated both OpenY4mFile and OpenYuvFile to use absl::Cleanup.\n\nI also verified the dependencies with gn check out/Default rtc_tools and autoninja, and confirmed that absl/cleanup is already available (likely via transitive deps), so no changes to BUILD.gn were needed",
       "revId": "18908557af9cd3c50625c5a13defe393a717153b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec0bee3_262a62c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T08:49:09Z",
+      "side": 1,
+      "message": "FYI - I started the dry run since it looks like you\u0027ll still need to resolve the iwyu/gn issues.",
+      "revId": "18908557af9cd3c50625c5a13defe393a717153b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c01f95_2b8a4e0a",
+        "filename": "rtc_tools/video_file_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T08:49:09Z",
+      "side": 1,
+      "message": "Can you add documentation for how the 64 value is arrived at/determined?\nIf the value is arbitrary, you can just say that that\u0027s the case. If it is, why not 256? (64 seems somewhat restrictive, but probably fine)",
+      "revId": "18908557af9cd3c50625c5a13defe393a717153b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05178a0_54a2ded1",
+        "filename": "rtc_tools/video_file_reader_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-11T08:49:09Z",
+      "side": 1,
+      "message": "since this variable is still dynamically allocated and not a compile time constant, just call it `file_name`.",
+      "revId": "18908557af9cd3c50625c5a13defe393a717153b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
