@@ -16,6 +16,24 @@
       "message": "Ahmad - can you acknowledge that you have read and are following these guidelines?\nhttps://chromium.googlesource.com/chromium/src.git/+/HEAD/agents/ai_policy.md",
       "revId": "eac896b36dcebc02946170c1760c87836770debb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d245a0ab_8d64afbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-12T13:52:58Z",
+      "side": 1,
+      "message": "Hi Tommi,\n\nYes, I have read the policy and I am following the guidelines. I do use an AI assistant to help me better understand and organise the feedback I receive, but I personally review all the code changes myself and verify everything with local builds before uploading.\n\nThanks for sharing the link",
+      "parentUuid": "a5725587_126a283a",
+      "revId": "eac896b36dcebc02946170c1760c87836770debb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
