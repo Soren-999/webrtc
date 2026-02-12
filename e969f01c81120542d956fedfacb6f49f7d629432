@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "079d1774_cca81a65",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-12T12:51:54Z",
+      "side": 1,
+      "message": "And having Start as a prefix (StartStopSendingAndReceiving) is just Not Readable in this context :-)\n\nI think you should add a comment to the declaration saying that this both stops the receivers (synchronously) and gets the operations to stop the senders - then we\u0027ll just live with the somewhat-problematic naming!",
+      "parentUuid": "7c627731_b3757644",
+      "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "247c5fee_68a81a70",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 6
