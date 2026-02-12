@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99dbb0c8_0d9fe2e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-12T10:59:19Z",
+      "side": 1,
+      "message": "This is a pretty massive CL, with lots of twisty little details, but it\u0027s moving stuff from one place to another, so it\u0027s pretty hard to divide into smaller pieces.\n\nMy stream-of-consciousness notes for the exercise might be illuminating if you want more - see go/webrtc-ssrc-channel-split",
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
