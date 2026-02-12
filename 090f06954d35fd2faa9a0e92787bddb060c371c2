@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de16733e_6d5d06fe",
+        "filename": "g3doc/implementation_basics.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T09:31:10Z",
+      "side": 1,
+      "message": "May be add that \n\"For non-null raw pointers prefer to use a reference.\"\n\n(there are some drafts in style guide on these annotations, and they suggest to be less strict regarding absl_nonnull annotations: \n\"its widespread use can be syntactically noisy\"\n\"Use absl_nonnull where the benefit of automated enforcement outweighs the syntactic noise.\")",
+      "revId": "090f06954d35fd2faa9a0e92787bddb060c371c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
