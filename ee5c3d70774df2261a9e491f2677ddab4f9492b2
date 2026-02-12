@@ -16,6 +16,23 @@
       "message": "I missed your LGTM and had to rebase, can I get another +1?",
       "revId": "ee5c3d70774df2261a9e491f2677ddab4f9492b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6089ef29_8651b141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 16458
+      },
+      "writtenOn": "2026-02-12T14:32:42Z",
+      "side": 1,
+      "message": "Actually +asapersson@ for video/ approval",
+      "revId": "ee5c3d70774df2261a9e491f2677ddab4f9492b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
