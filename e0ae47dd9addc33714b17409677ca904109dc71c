@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e8bb13c_545d32fd",
+        "filename": "video/frame_encode_metadata_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-12T15:46:14Z",
+      "side": 1,
+      "message": "Move to L209?",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 43
+      },
+      "revId": "e0ae47dd9addc33714b17409677ca904109dc71c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b44d0f_0102f8f1",
+        "filename": "video/frame_encode_metadata_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-02-12T15:46:14Z",
+      "side": 1,
+      "message": "Just `int spatial_id_to_skip`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 58
+      },
+      "revId": "e0ae47dd9addc33714b17409677ca904109dc71c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
