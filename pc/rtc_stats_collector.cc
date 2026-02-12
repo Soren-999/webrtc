@@ -2286,7 +2286,8 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
       stats.receiver_infos.push_back(
           {.track_id = receiver->track() ? receiver->track()->id() : "",
            .attachment_id = receiver->internal()->AttachmentId(),
-           .media_type = receiver->media_type()});
+           .media_type = receiver->media_type(),
+           .encodings = receiver->internal()->GetReadOnlyEncodings()});
       stats.receivers.push_back(
           scoped_refptr<RtpReceiverInternal>(receiver->internal()));
     }
@@ -2357,11 +2358,6 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
         continue;
       }
 
-      std::vector<RtpParameters> receiver_parameters;
-      for (const auto& receiver : stats.receivers) {
-        receiver_parameters.push_back(receiver->GetParameters());
-      }
-
       std::optional<VoiceMediaInfo> voice_media_info;
       std::optional<VideoMediaInfo> video_media_info;
       if (stats.has_channel) {
@@ -2385,8 +2381,7 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
 
       stats.track_media_info_map = std::make_unique<TrackMediaInfoMap>(
           std::move(voice_media_info), std::move(video_media_info),
-          std::move(stats.sender_infos), std::move(stats.receiver_infos),
-          std::move(receiver_parameters));
+          std::move(stats.sender_infos), std::move(stats.receiver_infos));
       if (stats.media_type == MediaType::AUDIO) {
         has_audio_receiver |= stats.has_receivers;
       }
