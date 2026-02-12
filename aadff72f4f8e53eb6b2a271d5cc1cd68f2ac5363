@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b8353c_290ad4d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "First pass, I\u0027ve checked only modules/rtp_rtcp to start with.\n\n(also lightly reviewed general idea of pulling out decision what to use as \u0027send ssrc\u0027 for receiver RtpRtcp modules, which sounds good to me)",
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23a362a_96f75790",
@@ -58,6 +75,75 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ed6f9e_f6414964",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "why change how \"inlined\" is checked?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 16
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "def368c9_0687f2d0",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "why?\nthe main point of \u0027RegisteredSsrcs::contains\u0027 is to filter out report blocks that are not for this endpoint, but not for this stream.\nIf receive-only accepts all the RTCP packets, it might be at least confusing\n\nI found 4 uses:\nDlrr - there it might be good idea to just skip this filtering altogether - in p2p scenario RTT should be accurate regardless which SSRC pair is used (and WebRTC doesn\u0027t support RTP topologies other than p2p)\nReportBlock - there it is a bit questinable - RTT part would be helpful to calculate regardless of the SSRC match, but rest of the report block related code might be confusing.\nCongestionControl\u0026TransportFeedback - there it will be confusing. These are really per-transport, not per-channel messages. Currently incoming RTCP packet is multiplied to each channel, and then one of the channels pass CCFB\u0026TWFB to the bandwidth estimator. Now each receiver would duplicate that message, and BWE would see multiple copies of it. That might be confusing.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08b8bef_424ad133",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "this should probably updated too for symmetry with the HandleTransportFeedback",
+      "range": {
+        "startLine": 1071,
+        "startChar": 32,
+        "endLine": 1071,
+        "endChar": 51
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "264df311_b9a04de7",
@@ -76,6 +162,191 @@
         "startChar": 0,
         "endLine": 2087,
         "endChar": 0
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a1d599_b9999e25",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "browsing code it seems \u0027set_local_media_ssrc\u0027 for receiver is called when a sender is addded to the receiver-only call.\nIt seems like this change is a step to make that use case obsolete, and instead inject right send SSRC via callback provided at construction.",
+      "parentUuid": "264df311_b9a04de7",
+      "range": {
+        "startLine": 2087,
+        "startChar": 0,
+        "endLine": 2087,
+        "endChar": 0
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed8dd17_d21cc4cf",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "this comment looks confusing,\nI think it would be good to clarify what does it mean:\n\u0027when this is part of the RtpRtcp module for receiving RTP\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 58,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dc2fbd_a339f8bd",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "May be `is_rtp_sender`\n\n(As this is always rtcp sender and never rtcp_receiver).\n\nBtw, why add it as an extra argument, seems more appropriate to add it to the Configuration struct above.\nIn particular it can be put next to recv_ssrc_callback, or even merged with it - \nrecv_ssrc_callback might be nullptr for RTP sender, and present for the RTP receiver.",
+      "range": {
+        "startLine": 99,
+        "startChar": 42,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606367a6_7bcf8af4",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "I think this class manages multiple SSRCs,\nwould be good to clarify which SSRC is computed here.",
+      "range": {
+        "startLine": 180,
+        "startChar": 11,
+        "endLine": 180,
+        "endChar": 22
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51709c2d_481a001a",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "\u0027sending_\u0027 or \u0027is_sender_\u0027 ?\n(now that there are two similarly named booleans, might be helpful to document what each of them mean)",
+      "range": {
+        "startLine": 237,
+        "startChar": 36,
+        "endLine": 237,
+        "endChar": 44
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cdff4b5_4c819ba9",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "capturing \u0027this\u0027 here might be brittle:\nIf RtcpSender decides to send an RTCP packet while another thread starts destroying ModuleRtpRtcpImpl2, then the `recv_ssrc_callback_` could be destroyed before RtcpSender, thus leading to use-after-free during shutdown.\nThis can be mitigated by saving `recv_ssrc_callback_` before rtcp_sender_ and thus ensuring it would outlive the `rtcp_sender_`\n\nAnother brittle issue - if recv_ssrc_callback is nullptr, this lambda still won\u0027t be nullptr, thus RtcpSender wouldn\u0027t be aware it is not safe to use.\n\nBoth issues can be fixed if you would ask for std::function rather than AnyInvocable and pass one copy to RtcpSender, and another to RtcpReceiver as  suggested in another comment.",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7463a85b_c0cc2ff1",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "for RTCPSender you pass callback,\nfor RTCPReceiver for the same purpose you are extending interface.\nMay be use the same way to pass SSRC they should treat as own.\ne.g. take `std::function\u003cuint32_t()\u003e` that is copyable",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5859ea49_fb366cc1",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 1,
+      "message": "you can annotate it \u0027absl_nonnull\u0027",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 6
       },
       "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"

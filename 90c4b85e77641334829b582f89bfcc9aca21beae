@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e36b49_1688c1d7",
+        "filename": "modules/rtp_rtcp/source/remote_ntp_time_estimator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-12T12:52:21Z",
+      "side": 0,
+      "message": "to make change smaller and easier to review, please undo whitespace-only changes, especially when that is the only change in a file.",
+      "revId": "90c4b85e77641334829b582f89bfcc9aca21beae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a3a90e2_40759d0d",
