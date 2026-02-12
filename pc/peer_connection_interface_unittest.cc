@@ -125,9 +125,9 @@ constexpr char kTurnPassword[] = "password";
 constexpr char kTurnHostname[] = "turn.example.org";
 constexpr uint32_t kTimeout = 10000U;
 
-constexpr char kStreams[][8] = {"stream1", "stream2"};
-constexpr char kAudioTracks[][32] = {"audiotrack0", "audiotrack1"};
-constexpr char kVideoTracks[][32] = {"videotrack0", "videotrack1"};
+constexpr std::array<std::string, 2> kStreams{"stream1", "stream2"};
+constexpr std::array<std::string, 2> kAudioTracks{"audiotrack0", "audiotrack1"};
+constexpr std::array<std::string, 2> kVideoTracks{"videotrack0", "videotrack1"};
 
 constexpr char kRecvonly[] = "recvonly";
 constexpr char kSendrecv[] = "sendrecv";
