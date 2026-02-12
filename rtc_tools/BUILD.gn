@@ -62,6 +62,7 @@ rtc_library("video_file_reader") {
     "../rtc_base:logging",
     "../rtc_base:refcount",
     "../rtc_base:stringutils",
+    "//third_party/abseil-cpp/absl/cleanup",
     "//third_party/abseil-cpp/absl/strings",
   ]
 }
@@ -548,6 +549,7 @@ if (rtc_include_tests) {
         ":video_file_reader",
         ":video_file_writer",
         ":video_quality_analysis",
+        "..//test:fileutils",
         "../api:scoped_refptr",
         "../api/test/metrics:metric",
         "../api/test/metrics:metrics_logger",
@@ -558,7 +560,6 @@ if (rtc_include_tests) {
         "../rtc_base:null_socket_server",
         "../rtc_base:threading",
         "../system_wrappers",
-        "../test:fileutils",
         "../test:test_support",
         "//testing/gtest",
         "//third_party/libyuv",

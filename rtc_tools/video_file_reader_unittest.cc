@@ -124,5 +124,30 @@ TEST_F(YuvFileReaderTest, TestPixelContent) {
   }
 }
 
+TEST(VideoFileReaderTest, OpenY4mFileAbortsOnLargeHeader) {
+  // 1. Use TempFilename to get a safe path (matches other tests)
+  const std::string file_name =
+      TempFilename(test::OutputPath(), "temp_large_header.y4m");
+
+  FILE* file = fopen(file_name.c_str(), "wb");
+  ASSERT_TRUE(file != nullptr);
+
+  // Write the start of a valid header
+  fprintf(file, "YUV4MPEG2 ");
+
+  // Write 2000 'A's without a newline (Simulate the attack)
+  for (int i = 0; i < 2000; ++i) {
+    fputc('A', file);
+  }
+  fclose(file);
+
+  // 2. calling OpenY4mFile works here because we are inside the namespace
+  // The function should detect the massive header and return nullptr (fail
+  // safely)
+  EXPECT_EQ(nullptr, OpenY4mFile(file_name));
+
+  // Clean up
+  remove(file_name.c_str());
+}
 }  // namespace test
 }  // namespace webrtc
