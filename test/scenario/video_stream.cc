@@ -47,6 +47,7 @@
 #include "media/engine/internal_decoder_factory.h"
 #include "media/engine/internal_encoder_factory.h"
 #include "media/engine/webrtc_video_engine.h"
+#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/video_coding/svc/scalability_mode_util.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/strings/string_builder.h"
@@ -319,11 +320,9 @@ VideoReceiveStreamInterface::Config CreateVideoReceiveStreamConfig(
     VideoDecoderFactory* decoder_factory,
     VideoReceiveStreamInterface::Decoder decoder,
     VideoSinkInterface<VideoFrame>* renderer,
-    uint32_t local_ssrc,
     uint32_t ssrc,
     uint32_t rtx_ssrc) {
   VideoReceiveStreamInterface::Config recv(feedback_transport);
-  recv.rtp.local_ssrc = local_ssrc;
 
   RTC_DCHECK(!config.stream.use_rtx ||
              config.stream.nack_history_time > TimeDelta::Zero());
@@ -571,15 +570,16 @@ ReceiveVideoStream::ReceiveVideoStream(CallClient* receiver,
     }
     auto recv_config = CreateVideoReceiveStreamConfig(
         config, feedback_transport, decoder_factory_.get(), decoder, renderer,
-        receiver_->GetNextVideoLocalSsrc(), send_stream->ssrcs_[i],
-        send_stream->rtx_ssrcs_[i]);
+        send_stream->ssrcs_[i], send_stream->rtx_ssrcs_[i]);
     if (config.stream.use_flexfec) {
       RTC_DCHECK(num_streams == 1);
       FlexfecReceiveStream::Config flexfec(feedback_transport);
       flexfec.payload_type = VideoTestConstants::kFlexfecPayloadType;
       flexfec.remote_ssrc = VideoTestConstants::kFlexfecSendSsrc;
       flexfec.protected_media_ssrcs = send_stream->rtx_ssrcs_;
-      flexfec.local_ssrc = recv_config.rtp.local_ssrc;
+      // TODO: issues.webrtc.org/41480926 - figure out if anyone cares
+      // about this value.
+      flexfec.local_ssrc = kFallbackRtcpSsrcForVideo;
       receiver_->ssrc_media_types_[flexfec.remote_ssrc] = MediaType::VIDEO;
 
       receiver_->SendTask([this, &flexfec] {

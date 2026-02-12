@@ -84,7 +84,6 @@ NtpTime RemoteNtpTimeEstimator::EstimateNtp(uint32_t rtp_timestamp) {
   if (!sender_capture.Valid()) {
     return sender_capture;
   }
-
   int64_t remote_to_local_clocks_offset =
       ntp_clocks_offset_estimator_.GetFilteredValue();
   NtpTime receiver_capture = Add(sender_capture, remote_to_local_clocks_offset);
