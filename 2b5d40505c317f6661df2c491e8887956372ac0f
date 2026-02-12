@@ -16,6 +16,23 @@
       "message": "Need a second reviewer since I am untrusted. PTAL.",
       "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ba172c_ee7aa5bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9522
+      },
+      "writtenOn": "2026-02-12T20:03:23Z",
+      "side": 1,
+      "message": "Stefan, mind taking a look?",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
