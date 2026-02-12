@@ -16,6 +16,52 @@
       "message": "Done. I have rebased the branch on the latest main and resolved the merge conflicts.\n\nBUILD.gn: I\u0027ve removed the accidental changes to event_log_visualizer that were already merged in a previous CL, ensuring this patch only contains the absl/cleanup dependency for the OOM fix.\n\nUnit Tests: I have addressed the nit regarding the unnecessary comment in the video_file_reader_unittest.cc.\n\nValidation: Verified the build configuration locally with gn gen --check.\n\nReady for final review and CQ!",
       "revId": "500cc604591dce984c742bb723b7b2309df0e4c4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d6b8f8_fee2332e",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-12T13:31:42Z",
+      "side": 1,
+      "message": "Let\u0027s move this back to the previous place. Better to keep deps alphabetically sorted.",
+      "range": {
+        "startLine": 552,
+        "startChar": 8,
+        "endLine": 552,
+        "endChar": 28
+      },
+      "revId": "500cc604591dce984c742bb723b7b2309df0e4c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e6a8b6_d2c03825",
+        "filename": "rtc_tools/video_file_reader_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-12T13:31:42Z",
+      "side": 1,
+      "message": "No need to add these comments. From the test name it is clear what is happening.\n\nMaybe just keep the:\n\n```\n // Write 2000 \u0027A\u0027s without a newline (Simulate the attack)\n```\n\nbut the others can be removed.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 12
+      },
+      "revId": "500cc604591dce984c742bb723b7b2309df0e4c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
