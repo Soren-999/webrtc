@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c627731_b3757644",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-12T12:42:16Z",
+      "side": 1,
+      "message": "Yes - I added the `Get` prefix to align with the previous requests, but this does affect state on at least one thread, possibly two or even three. In was thinking that maybe `Batch` could be a better prefix? Ultimately batching together tasks common to a thread/tq is the purpose. Completing tasks asynchronously is also possible with this mechanism, but \"tasks\" are also a common thing across the methods.\nPossible alternatives could also be Create*Task as in CreateStopSendingTask. Prepare*Action or Collect*Tasks?\n\nStopReceiversAndGetStopSendingAndReceivingActions is a bit reduntant and hard to read though 😊 I\u0027d rather have it clear that there is one way of stop sending and receiving. Bundling in more implementation details into the function name can end up making things more confusing.",
+      "parentUuid": "7bc235cc_ea6b9bc1",
+      "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "247c5fee_68a81a70",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 6
@@ -48,6 +66,24 @@
       "writtenOn": "2026-02-12T11:40:26Z",
       "side": 1,
       "message": "the variable name is opaque. stop_sender_actions?",
+      "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c74658_8cac620d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-12T12:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247c5fee_68a81a70",
       "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "435706d2_81e7d68e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-12T12:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f5c1016_f58a4ff1",
+      "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b4fe5b0_587936cb",
@@ -86,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e216069_225ab1f6",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-12T12:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b4fe5b0_587936cb",
+      "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7775f3e1_0f147965",
@@ -99,6 +171,24 @@
       "writtenOn": "2026-02-12T11:40:26Z",
       "side": 1,
       "message": "Alternatively, one could initialize it to []{} here, and avoid the special handling of null.",
+      "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4863249_075fc579",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-12T12:42:16Z",
+      "side": 1,
+      "message": "I considered that but since the side effect of doing that can cost a BlockingCall just to run a noop function, I decided against introducing that pattern.",
+      "parentUuid": "7775f3e1_0f147965",
       "revId": "e969f01c81120542d956fedfacb6f49f7d629432",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
