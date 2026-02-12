@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9ca271_72f02cd7",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-12T14:34:56Z",
+      "side": 1,
+      "message": "this part of the CL needs to be removed upon reland due to downstream code dependencies.",
+      "revId": "20101b211bdf290d52bbf04822593364deaee443",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
