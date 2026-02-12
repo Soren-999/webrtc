@@ -175,7 +175,7 @@ ScopedJavaLocalRef<jobject> JNI_RtpTransceiver_SetCodecPreferences(
 void JNI_RtpTransceiver_StopInternal(JNIEnv* jni,
                                      jlong j_rtp_transceiver_pointer) {
   reinterpret_cast<RtpTransceiverInterface*>(j_rtp_transceiver_pointer)
-      ->StopInternal();
+      ->StopStandard();
 }
 
 void JNI_RtpTransceiver_StopStandard(JNIEnv* jni,
