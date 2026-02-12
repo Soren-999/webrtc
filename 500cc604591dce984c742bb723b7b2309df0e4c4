@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd34101_47bfbde7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-12T12:30:01Z",
+      "side": 1,
+      "message": "Done. I have rebased the branch on the latest main and resolved the merge conflicts.\n\nBUILD.gn: I\u0027ve removed the accidental changes to event_log_visualizer that were already merged in a previous CL, ensuring this patch only contains the absl/cleanup dependency for the OOM fix.\n\nUnit Tests: I have addressed the nit regarding the unnecessary comment in the video_file_reader_unittest.cc.\n\nValidation: Verified the build configuration locally with gn gen --check.\n\nReady for final review and CQ!",
+      "revId": "500cc604591dce984c742bb723b7b2309df0e4c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
