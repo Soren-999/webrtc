@@ -16,6 +16,69 @@
       "message": "This is a pretty massive CL, with lots of twisty little details, but it\u0027s moving stuff from one place to another, so it\u0027s pretty hard to divide into smaller pieces.\n\nMy stream-of-consciousness notes for the exercise might be illuminating if you want more - see go/webrtc-ssrc-channel-split",
       "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c81560_0240db56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-12T11:25:55Z",
+      "side": 1,
+      "message": "The Review Agent had some comments. Will address them.",
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23a362a_96f75790",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3085,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-12T11:25:55Z",
+      "side": 1,
+      "message": "Instead of hardcoding a fallback SSRC, could the `FlexfecReceiveStream` also use the `PacketRouter` to determine the SSRC for RTCP reports, similar to how it\u0027s now done for video and audio streams?\n\nThis would make the implementation more consistent across stream types.",
+      "range": {
+        "startLine": 3085,
+        "startChar": 0,
+        "endLine": 3085,
+        "endChar": 0
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264df311_b9a04de7",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-12T11:25:55Z",
+      "side": 1,
+      "message": "Why is this test disabled instead of being updated or removed? If `ChangeLocalMediaSsrc` is no longer a valid scenario for a receiver, perhaps this test should be removed or adapted to test the sender-side behavior.",
+      "range": {
+        "startLine": 2087,
+        "startChar": 0,
+        "endLine": 2087,
+        "endChar": 0
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

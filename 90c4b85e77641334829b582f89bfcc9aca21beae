@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3a90e2_40759d0d",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-12T11:25:55Z",
+      "side": 0,
+      "message": "This `DCHECK` was useful to prevent SSRC collisions. With this check removed, how are collisions between `remote_ssrc` and the SSRC used for sending receiver reports handled, especially when the fallback SSRC is used (e.g. `kFallbackRtcpSsrcForVideo \u003d 1`)?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "90c4b85e77641334829b582f89bfcc9aca21beae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
