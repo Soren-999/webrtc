@@ -57,6 +57,7 @@ RemoteNtpTimeEstimator::RemoteNtpTimeEstimator(Clock* clock)
 bool RemoteNtpTimeEstimator::UpdateRtcpTimestamp(TimeDelta rtt,
                                                  NtpTime sender_send_time,
                                                  uint32_t rtp_timestamp) {
+  RTC_LOG(LS_ERROR) << "DEBUG: UpdateRtcpTimestamp";
   switch (rtp_to_ntp_.UpdateMeasurements(sender_send_time, rtp_timestamp)) {
     case RtpToNtpEstimator::kInvalidMeasurement:
       return false;
@@ -84,7 +85,7 @@ NtpTime RemoteNtpTimeEstimator::EstimateNtp(uint32_t rtp_timestamp) {
   if (!sender_capture.Valid()) {
     return sender_capture;
   }
-
+  RTC_LOG(LS_ERROR) << "DEBUG: EstimateNtp continuing";
   int64_t remote_to_local_clocks_offset =
       ntp_clocks_offset_estimator_.GetFilteredValue();
   NtpTime receiver_capture = Add(sender_capture, remote_to_local_clocks_offset);
