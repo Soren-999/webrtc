@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d813e97_28a57e70",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-12T09:00:59Z",
+      "side": 1,
+      "message": "This change belongs to https://webrtc-review.googlesource.com/c/src/+/448160, right?",
+      "range": {
+        "startLine": 448,
+        "startChar": 8,
+        "endLine": 448,
+        "endChar": 23
+      },
+      "revId": "2ab54abd0c55a91b6e438f9bc8928269629fdf71",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
