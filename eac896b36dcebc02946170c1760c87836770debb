@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5725587_126a283a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-12T13:49:03Z",
+      "side": 1,
+      "message": "Ahmad - can you acknowledge that you have read and are following these guidelines?\nhttps://chromium.googlesource.com/chromium/src.git/+/HEAD/agents/ai_policy.md",
+      "revId": "eac896b36dcebc02946170c1760c87836770debb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
