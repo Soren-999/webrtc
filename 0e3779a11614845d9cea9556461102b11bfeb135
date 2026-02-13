@@ -16,6 +16,52 @@
       "message": "Do you mind double-checking if range indeed always valid?\nTwo places I\u0027ve added \u0027min\u0027 as I wasn\u0027t sure from surrounded code range is valid, but may be it is, and min is not needed.",
       "revId": "0e3779a11614845d9cea9556461102b11bfeb135",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e784885_310557eb",
+        "filename": "modules/audio_processing/agc2/rnn_vad/features_extraction.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-13T12:23:49Z",
+      "side": 1,
+      "message": "Checked, OK without the `min`.\n\n(\n\n`offset \u003c\u003d kMaxPitch24kHz`\n\nand\n\n`pitch_buf_24kHz_view_.size() \u003d\u003d kMaxPitch24kHz + kFrameSize20ms24kHz`\n\n)",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "0e3779a11614845d9cea9556461102b11bfeb135",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04db0a6_d95b1179",
+        "filename": "modules/audio_processing/agc2/rnn_vad/pitch_search_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-13T12:23:49Z",
+      "side": 1,
+      "message": "Just doing `.subspan(inverted_lag, kFrameSize20ms24kHz)` is OK here.\n\n`pitch_buffer` has size `kBufSize24kHz \u003d kMaxPitch24kHz + kFrameSize20ms24kHz`\n\nwhile\n\n`0 \u003c\u003d inverted_lag \u003c\u003d kMaxPitch24kHz`\n\nbased on the logic in calling code.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "0e3779a11614845d9cea9556461102b11bfeb135",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
