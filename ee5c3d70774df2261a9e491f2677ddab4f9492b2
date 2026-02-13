@@ -33,6 +33,23 @@
       "message": "Actually +asapersson@ for video/ approval",
       "revId": "ee5c3d70774df2261a9e491f2677ddab4f9492b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44940f7_f4390054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-02-13T10:39:36Z",
+      "side": 1,
+      "message": "I am not an owner in video/",
+      "revId": "ee5c3d70774df2261a9e491f2677ddab4f9492b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
