@@ -60,6 +60,14 @@ SimulatedThread::SimulatedThread(
   std::copy_n(name.begin(), name.size(), name_);
 }
 
+SimulatedThread::SimulatedThread(
+    sim_time_impl::SimulatedTimeControllerImpl* handler,
+    absl::string_view name,
+    SocketServer* socket_server)
+    : Thread(socket_server), handler_(handler), name_(new char[name.size()]) {
+  std::copy_n(name.begin(), name.size(), name_);
+}
+
 SimulatedThread::~SimulatedThread() {
   handler_->Unregister(this);
   delete[] name_;
@@ -119,6 +127,11 @@ void SimulatedThread::Stop() {
 SimulatedMainThread::SimulatedMainThread(
     sim_time_impl::SimulatedTimeControllerImpl* handler)
     : SimulatedThread(handler, "main", nullptr), current_setter_(this) {}
+
+SimulatedMainThread::SimulatedMainThread(
+    sim_time_impl::SimulatedTimeControllerImpl* handler,
+    SocketServer* socket_server)
+    : SimulatedThread(handler, "main", socket_server), current_setter_(this) {}
 
 SimulatedMainThread::~SimulatedMainThread() {
   // Removes pending tasks in case they keep shared pointer references to
