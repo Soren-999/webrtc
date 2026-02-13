@@ -18,6 +18,57 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ef5690_519f1cf3",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:06:39Z",
+      "side": 1,
+      "message": "`PrepareTransceiverStatsInfosAndCallStats_s_w` is called here.",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc0ac1b_866c8c8d",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:06:39Z",
+      "side": 1,
+      "message": "here is where the worker thread lambda runs (line 2368).",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc250587_500fb737",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:06:39Z",
+      "side": 1,
+      "message": "the loop below (`signaling_task`), that clears the transceiver and receivers, is here.",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62fc96e9_6035b902",
@@ -31,6 +82,24 @@
       "writtenOn": "2026-02-13T11:14:50Z",
       "side": 1,
       "message": "Don\u0027t understand how this can work, but the tests pass....\n\nPrepareTransceiverStatsInfosAndCallStats_s_w() (called on line 1356) contains a reference to results.transceiver_stats_infos.transceiver in the lambda it returns on line 2368.\n\nI\u0027m not sure this is referring to the same object as the one that\u0027s being cleared here. If it is, surely some test would have caught it?\nOr it should really have crashed on the unguarded dereference on line 2370?\n\nWhat it\u0027s being used for is to get the mediachannel objects.",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86f6d0a_91f4c278",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:06:39Z",
+      "side": 1,
+      "message": "It\u0027s the same object. It\u0027s just that it can be a bit tricky to read the code and immediately understand the sequence of events. Which is why I added the diagram above 😊\n\nAdded comments above for where each of these steps are. This loop runs after the worker thread lambda has used the objects.\n\nBtw, I\u0027m working on a follow up CL to separate the lifetime of these objects away from the info structs to make this clearer.",
+      "parentUuid": "62fc96e9_6035b902",
       "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
