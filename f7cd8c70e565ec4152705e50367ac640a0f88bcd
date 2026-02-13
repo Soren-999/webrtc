@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b169d6_53590c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-02-13T15:19:11Z",
+      "side": 1,
+      "message": "lgtm, i updated the description to fix the presubmit error",
+      "revId": "f7cd8c70e565ec4152705e50367ac640a0f88bcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
