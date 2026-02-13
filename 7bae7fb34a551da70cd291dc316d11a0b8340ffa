@@ -75,6 +75,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a69af5_346db807",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05a6d61_bc7fa62e",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 75
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8679ad9e_1ba9e9a8",
@@ -88,6 +112,30 @@
       "writtenOn": "2026-02-13T13:12:56Z",
       "side": 1,
       "message": "For consistency and to avoid pointer arithmetic, it would be better to create an `ArrayView` of the whole buffer and then use `subspan`.\n\n```c++\n*value \u003d GetBE32(\n    ArrayView\u003cconst uint8_t\u003e(static_cast\u003cconst uint8_t*\u003e(data), len).subspan(4, 4));\n```",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d895042_7e6728e4",
+        "filename": "media/base/rtp_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Ignoring for now.",
+      "parentUuid": "8679ad9e_1ba9e9a8",
       "range": {
         "startLine": 149,
         "startChar": 0,
@@ -123,6 +171,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aa6b3edf_9a91bb90",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2791,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Ignoring for now.",
+      "parentUuid": "b3976404_668abe06",
+      "range": {
+        "startLine": 2791,
+        "startChar": 0,
+        "endLine": 2791,
+        "endChar": 0
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "62bd20d9_b8726382",
         "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red.cc",
         "patchSetId": 1
@@ -134,6 +206,30 @@
       "writtenOn": "2026-02-13T13:30:22Z",
       "side": 1,
       "message": "cast is not needed here\n```suggestion\n        ArrayView\u003cuint8_t\u003e(*encoded)\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 78
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b508fdb_1490db74",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "62bd20d9_b8726382",
       "range": {
         "startLine": 164,
         "startChar": 8,
@@ -167,6 +263,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c6f55a_aaf98bc7",
+        "filename": "p2p/base/async_stun_tcp_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "I\u0027m finding \"tell Gemini to fix this, and also fix other occurences of the same\" to be rather powerful :-)",
+      "parentUuid": "ff0fd129_403bb4f3",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 50
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6231de7_9a7b0bfe",
@@ -180,6 +300,30 @@
       "writtenOn": "2026-02-13T13:12:56Z",
       "side": 1,
       "message": "To align with the goal of removing pointer arithmetic, this could be changed to use `subspan`:\n\n```c++\nSetBE32(\n    ArrayView\u003cuint8_t\u003e(\n        reinterpret_cast\u003cuint8_t*\u003e(packet.get()), size).subspan(kPacketNumOffset, 4),\n    static_cast\u003cuint32_t\u003e(sent));\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061204ec_e0b9490c",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Ignoring for now.",
+      "parentUuid": "b6231de7_9a7b0bfe",
       "range": {
         "startLine": 281,
         "startChar": 0,
@@ -215,6 +359,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b22131f8_45648d1b",
+        "filename": "pc/jsep_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a23e2302_8751ba74",
+      "range": {
+        "startLine": 1176,
+        "startChar": 0,
+        "endLine": 1178,
+        "endChar": 31
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a9d4bf0c_f2649fba",
         "filename": "pc/srtp_transport_unittest.cc",
         "patchSetId": 1
@@ -226,6 +394,30 @@
       "writtenOn": "2026-02-13T13:30:22Z",
       "side": 1,
       "message": "you do not have to reinterpret_cast back to uint8_t here\n\n```suggestion\n    SetBE16(MakeArrayView(rtp_packet_buffer.data(),\n                          rtp_packet_buffer.size())\n                .subspan(2, 2),\n```\n\n```suggestion\n    SetBE16(ArrayView\u003cuint8_t\u003e(rtp_packet_buffer)\n                .subspan(2, 2),\n```",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1a45de_8214d1e9",
+        "filename": "pc/srtp_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a9d4bf0c_f2649fba",
       "range": {
         "startLine": 145,
         "startChar": 0,
@@ -261,6 +453,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7e47ecef_463c4d55",
+        "filename": "rtc_base/byte_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Not changing this one. I don\u0027t like this style of casting much.... would want to look for a different way.",
+      "parentUuid": "ea039515_7e1a64cc",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 74
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4395e658_212425f2",
         "filename": "rtc_base/byte_order.h",
         "patchSetId": 1
@@ -278,6 +494,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22ae3559_98ac5bf8",
+        "filename": "rtc_base/byte_order.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "4395e658_212425f2",
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "668f30f2_ec418618",
         "filename": "rtc_base/byte_order.h",
         "patchSetId": 1
@@ -289,6 +523,30 @@
       "writtenOn": "2026-02-13T13:30:22Z",
       "side": 1,
       "message": "may be \u0027sizeof(v)\u0027\nor use constant 4 instead of \u0027sizeof(val)\u0027 below too.\nFor consistency.",
+      "range": {
+        "startLine": 128,
+        "startChar": 29,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e84aab_33e590fd",
+        "filename": "rtc_base/byte_order.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T14:09:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "668f30f2_ec418618",
       "range": {
         "startLine": 128,
         "startChar": 29,
