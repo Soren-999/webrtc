@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab3c4693_cfec3e97",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-02-13T10:52:33Z",
+      "side": 1,
+      "message": "This should be `using`.\n\nCurrently doesn\u0027t compile:\n```\nwin/wgc_capture_session.cc /Foobj/modules/deskt...(too long)\n../../modules/desktop_capture/win/wgc_capture_session.cc(42,49): error: expected namespace name\n   42 | namespace IClosable \u003d ABI::Windows::Foundation::IClosable;\n      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n../../modules/desktop_capture/win/wgc_capture_session.cc(171,12): error: unknown type name \u0027IClosable\u0027; did you mean \u0027ABI::Windows::Foundation::IClosable\u0027?\n  171 |     ComPtr\u003cIClosable\u003e closable;\n      |            ^~~~~~~~~\n      |            ABI::Windows::Foundation::IClosable\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "fcfc34c534b5f8dd7400f205bf9355c4ec7b88a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60bd067a_d8caadf9",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 8
