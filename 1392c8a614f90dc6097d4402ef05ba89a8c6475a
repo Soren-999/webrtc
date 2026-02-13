@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de5a162_db856b80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "marked all the comments as unresolved for visibility",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a431f3c4_3bba5702",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "this is step 1 on the signaling thread.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a1a631_d65bee6b",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "this is step 3, fresh after the worker task has run.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a03834_be32cb1f",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "here is step 4, onto the network thread. At this point, we\u0027re done with getting state from the signaling thread and worker thread objects.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66708b0_c99ae551",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "this is step 2, posted from s to w",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbd3353_eab43f84",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "here we\u0027ve just executed the worker task and post back to the signaling thread.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de16af0_e71970bc",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "Here is step 5, done with the network thread and just need to do the last part on the signaling thread.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35b4d4f_3e352cc6",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:54:43Z",
+      "side": 1,
+      "message": "and here we\u0027re in the last step (or task), step 6.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
