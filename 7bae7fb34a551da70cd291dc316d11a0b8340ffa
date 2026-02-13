@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1c8566_b6c4dc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T12:51:24Z",
+      "side": 1,
+      "message": "Of course I had to spend an hour with Gemini trying this ...",
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
