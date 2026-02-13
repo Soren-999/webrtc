@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c068d19e_f484a897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T11:27:17Z",
+      "side": 1,
+      "message": "Do you mind double-checking if range indeed always valid?\nTwo places I\u0027ve added \u0027min\u0027 as I wasn\u0027t sure from surrounded code range is valid, but may be it is, and min is not needed.",
+      "revId": "0e3779a11614845d9cea9556461102b11bfeb135",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
