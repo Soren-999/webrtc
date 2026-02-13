@@ -487,14 +487,17 @@ int PhysicalSocket::RecvFrom(ReceiveBuffer& buffer) {
   int64_t timestamp = -1;
   static constexpr int BUF_SIZE = 64 * 1024;
   buffer.payload.EnsureCapacity(BUF_SIZE);
-
-  int received = DoReadFromSocket(
-      buffer.payload.data(), buffer.payload.capacity(), &buffer.source_address,
-      &timestamp, ecn_ ? &buffer.ecn : nullptr);
-  buffer.payload.SetSize(received > 0 ? received : 0);
-  if (received > 0 && timestamp != -1) {
-    buffer.arrival_time = Timestamp::Micros(timestamp);
-  }
+  int received;
+  buffer.payload.SetData(BUF_SIZE, [&](ArrayView<uint8_t> payload) {
+    received =
+        DoReadFromSocket(payload.data(), payload.size(), &buffer.source_address,
+                         &timestamp, ecn_ ? &buffer.ecn : nullptr);
+    if (received > 0 && timestamp != -1) {
+      buffer.arrival_time = Timestamp::Micros(timestamp);
+    }
+    // return 0 if received is -1, indicating error.
+    return std::max(received, 0);
+  });
   UpdateLastError();
   int error = GetError();
   bool success = (received >= 0) || IsBlockingError(error);
