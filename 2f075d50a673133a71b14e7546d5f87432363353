@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c9fd15_0a4fedf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T12:32:18Z",
+      "side": 1,
+      "message": "Thank you!\nI suspected those clamping wasn\u0027t needed, but couldn\u0027t prove it.",
+      "revId": "2f075d50a673133a71b14e7546d5f87432363353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

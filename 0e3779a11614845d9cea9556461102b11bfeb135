@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c83cd36_0e3abc3d",
+        "filename": "modules/audio_processing/agc2/rnn_vad/features_extraction.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T12:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e784885_310557eb",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 52
+      },
+      "revId": "0e3779a11614845d9cea9556461102b11bfeb135",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c04db0a6_d95b1179",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-02-13T12:23:49Z",
       "side": 1,
       "message": "Just doing `.subspan(inverted_lag, kFrameSize20ms24kHz)` is OK here.\n\n`pitch_buffer` has size `kBufSize24kHz \u003d kMaxPitch24kHz + kFrameSize20ms24kHz`\n\nwhile\n\n`0 \u003c\u003d inverted_lag \u003c\u003d kMaxPitch24kHz`\n\nbased on the logic in calling code.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "0e3779a11614845d9cea9556461102b11bfeb135",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93e3f32_de521485",
+        "filename": "modules/audio_processing/agc2/rnn_vad/pitch_search_internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T12:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c04db0a6_d95b1179",
       "range": {
         "startLine": 37,
         "startChar": 0,
