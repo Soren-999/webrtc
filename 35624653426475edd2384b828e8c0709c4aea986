@@ -112,6 +112,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29cded7_d3b9276e",
+        "filename": "pc/ice_server_parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T12:48:19Z",
+      "side": 1,
+      "message": "I found one place where the `kValidIceServiceTypes` is used - it is passed into std::string_view::compare as 3rd argument, and that should work with string_view argument.\n\nI tried locally, this compiles:\n\n```suggestion\nconstexpr std::array\u003cabsl::string_view, 4\u003e kValidIceServiceTypes \u003d {\"stun\", \"stuns\", \"turn\", \"turns\"};\n```",
+      "parentUuid": "c8b34440_47881edd",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bc3b07b7_c1c0f89c",
@@ -232,6 +256,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "375d8aa7_1b44b7b4",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T12:48:19Z",
+      "side": 1,
+      "message": "here indeed it is a problem.\n\nlong term solution is sure update functions to take string_view instead \u0027const std::string\u0026\u0027 which is a topic for another cleanup.",
+      "parentUuid": "983ecd60_b269da94",
+      "range": {
+        "startLine": 129,
+        "startChar": 21,
+        "endLine": 129,
+        "endChar": 32
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0ae62e15_8a2fb79a",
         "filename": "pc/test/fake_audio_capture_module.cc",
         "patchSetId": 3
@@ -314,6 +362,30 @@
       "side": 1,
       "message": "Same problem as above.",
       "parentUuid": "0304655c_2f78d003",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0554bed0_bd86b4fc",
+        "filename": "pc/test/fake_rtc_certificate_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T12:48:19Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "e651ac50_4ceffc1b",
       "range": {
         "startLine": 32,
         "startChar": 24,
