@@ -34,6 +34,9 @@ class SimulatedThread : public Thread,
   SimulatedThread(sim_time_impl::SimulatedTimeControllerImpl* handler,
                   absl::string_view name,
                   std::unique_ptr<SocketServer> socket_server);
+  SimulatedThread(sim_time_impl::SimulatedTimeControllerImpl* handler,
+                  absl::string_view name,
+                  SocketServer* socket_server);
   ~SimulatedThread() override;
 
   void RunReady(Timestamp at_time) override;
@@ -70,6 +73,8 @@ class SimulatedMainThread : public SimulatedThread {
  public:
   explicit SimulatedMainThread(
       sim_time_impl::SimulatedTimeControllerImpl* handler);
+  SimulatedMainThread(sim_time_impl::SimulatedTimeControllerImpl* handler,
+                      SocketServer* socket_server);
   ~SimulatedMainThread() override;
 
  private:
