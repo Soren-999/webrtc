@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802dbf4d_0f55dbf8",
+        "filename": "pc/dtls_srtp_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T10:25:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried about this way of addressing unsafe buffers:\nIt does silence unsafe-buffer warning, however.\n- it is not really safer (if rtp_packet_buffer has size 3, then this wouldn\u0027t catch the issue same way as old code doesn\u0027t)\n- this would complicate migrating from ArrayView to span because just using std::span::data triggers unsafe-buffers warning.\n\nCan we add a buffer-safe version of the SetBE16 and alike, then one that takes ArrayView as the first parameter (and at least dchecks data.size() \u003e\u003d sizeof(uint16_t))",
+      "range": {
+        "startLine": 141,
+        "startChar": 60,
+        "endLine": 141,
+        "endChar": 67
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7945e2_de2b7c21",
+        "filename": "pc/ice_server_parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T10:25:19Z",
+      "side": 1,
+      "message": "prefer absl::string_view and make this constant constexpr\n\n(std::string constructor is not constexpr, so this would trigger dynamic initialization)",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3b07b7_c1c0f89c",
+        "filename": "pc/peer_connection_histogram_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T10:25:19Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/88\n\n“Use assignment syntax when initializing directly ... with containers”\n\n\n```suggestion\nconst std::array kLocalAddrs \u003d {SocketAddress(\"1.1.1.1\", 0),\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 29
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc52e920_18fc05b6",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T10:25:19Z",
+      "side": 1,
+      "message": "Prefer absl::string_view here too.",
+      "range": {
+        "startLine": 129,
+        "startChar": 21,
+        "endLine": 129,
+        "endChar": 32
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae62e15_8a2fb79a",
+        "filename": "pc/test/fake_audio_capture_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T10:25:19Z",
+      "side": 1,
+      "message": "you do not even need \u0027i\u0027 here\n```suggestion\n  for (Sample sample : rec_buffer_) {\n    if (sample \u003e\u003d value) {\n      return true;\n    }\n  }\n```",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 3
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0304655c_2f78d003",
+        "filename": "pc/test/fake_rtc_certificate_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T10:25:19Z",
+      "side": 1,
+      "message": "```suggestion\nstatic const std::array kRsaPems \u003d {\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
