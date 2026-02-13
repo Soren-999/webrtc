@@ -52,6 +52,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9bd1df_dadc292c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T13:49:48Z",
+      "side": 1,
+      "message": "One thing I can do in follow up CLs is to extract much of the code out of the lambdas into member functions. Then it\u0027ll hopefully be easier to see the execution flow.",
+      "parentUuid": "7f4364a9_03fec6c0",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d53b7e2_f976b41b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T13:49:48Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093efadb_39434b61",
