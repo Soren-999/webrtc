@@ -374,7 +374,7 @@ bool ApplyPacketOptions(ArrayView<uint8_t> data,
   }
 
   // Making sure we have a valid RTP packet at the end.
-  auto packet = data.subview(rtp_start_pos, rtp_length);
+  auto packet = data.subspan(rtp_start_pos, rtp_length);
   if (!IsRtpPacket(packet) || !ValidateRtpHeader(packet, nullptr)) {
     RTC_DCHECK_NOTREACHED();
     return false;

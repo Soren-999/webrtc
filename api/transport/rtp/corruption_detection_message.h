@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <optional>
+#include <span>
 
 #include "absl/container/inlined_vector.h"
 #include "api/array_view.h"
@@ -95,7 +96,7 @@ class CorruptionDetectionMessage::Builder {
   Builder& WithStdDev(double std_dev);
   Builder& WithLumaErrorThreshold(int luma_error_threshold);
   Builder& WithChromaErrorThreshold(int chroma_error_threshold);
-  Builder& WithSampleValues(const ArrayView<const double>& sample_values);
+  Builder& WithSampleValues(ArrayView<const double> sample_values);
 
  private:
   CorruptionDetectionMessage message_;

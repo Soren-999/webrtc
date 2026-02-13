@@ -84,7 +84,7 @@ srtp_err_status_t external_hmac_alloc(srtp_auth_t** a,
   ArrayView<uint8_t> pointer(raw_pointer, needed_size);
 
   // Set pointers
-  *a = reinterpret_cast<srtp_auth_t*>(pointer.data());
+  *a = reinterpret_cast<srtp_auth_t*>(raw_pointer);
   // `external_hmac` is const and libsrtp expects `type` to be non-const.
   // const conversion is required. `external_hmac` is constant because we don't
   // want to increase global count in Chrome.

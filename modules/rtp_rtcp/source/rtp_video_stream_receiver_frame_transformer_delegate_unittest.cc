@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <memory>
 #include <optional>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -342,7 +343,7 @@ TEST(RtpVideoStreamReceiverFrameTransformerDelegateTest,
   scoped_refptr<EncodedImageBufferInterface> buffer =
       EncodedImageBuffer::Create(1);
   ON_CALL(*mock_sender_frame, GetData)
-      .WillByDefault(Return(ArrayView<const uint8_t>(*buffer)));
+      .WillByDefault(Return(std::span(buffer->data(), buffer->size())));
 
   scoped_refptr<TransformedFrameCallback> callback;
   EXPECT_CALL(*mock_frame_transformer, RegisterTransformedFrameSinkCallback)

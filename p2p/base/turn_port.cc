@@ -1136,8 +1136,8 @@ void TurnPort::HandleChannelData(uint16_t channel_id,
                         << channel_id;
     return;
   }
-  ReceivedIpPacket unwrapped_packet = ReceivedIpPacket(
-      packet.payload().subview(TURN_CHANNEL_HEADER_SIZE, len), entry->address(),
+  ReceivedIpPacket unwrapped_packet(
+      packet.payload().subspan(TURN_CHANNEL_HEADER_SIZE, len), entry->address(),
       packet.arrival_time(), packet.ecn(), packet.decryption_info());
   DispatchPacket(unwrapped_packet, PROTO_UDP);
 }

@@ -17,6 +17,7 @@
 #include "api/audio/audio_view.h"
 #include "common_audio/channel_buffer.h"
 #include "modules/audio_processing/audio_buffer.h"
+#include "test/gmock.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -80,14 +81,18 @@ TEST(AudioFrameTest, ToDeinterleavedView) {
   }
 }
 
+MATCHER_P(SameView, p0, "") {
+  return arg.size() == p0.size() && arg.data() == p0.data();
+}
+
 TEST(AudioFrameTest, FromDeinterleavedView) {
   std::array<float, 480 * 2> buffer;
   DeinterleavedView<float> view(buffer.data(), buffer.size() / 2u, 2u);
   AudioFrameView<float> frame_view(view);
   EXPECT_EQ(static_cast<size_t>(frame_view.num_channels()),
             view.num_channels());
-  EXPECT_EQ(frame_view[0], view[0]);
-  EXPECT_EQ(frame_view[1], view[1]);
+  EXPECT_THAT(frame_view[0], SameView(view[0]));
+  EXPECT_THAT(frame_view[1], SameView(view[1]));
 }
 
 }  // namespace webrtc

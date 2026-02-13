@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <span>
 
 #include "api/audio/audio_view.h"
 #include "api/audio/channel_layout.h"
@@ -87,8 +88,8 @@ TEST(AudioFrameTest, UnmutedFrameIsInitiallyZeroed) {
 
 TEST(AudioFrameTest, MutedFrameBufferIsZeroed) {
   AudioFrame frame;
-  int16_t* frame_data =
-      frame.mutable_data(kSamplesPerChannel, kNumChannelsMono).begin();
+  std::span<int16_t> frame_data =
+      frame.mutable_data(kSamplesPerChannel, kNumChannelsMono).data();
   EXPECT_FALSE(frame.muted());
   // Fill the reserved buffer with non-zero data.
   for (size_t i = 0; i < frame.max_16bit_samples(); i++) {
