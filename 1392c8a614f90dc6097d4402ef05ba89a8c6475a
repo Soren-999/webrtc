@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4364a9_03fec6c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Understanding dawns at last!\n\nI wonder if, with long lambdas, we should adopt a convention of // end \u003clambda name\u003e like we do with namespaces.....",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093efadb_39434b61",
@@ -48,6 +65,24 @@
       "writtenOn": "2026-02-13T13:07:35Z",
       "side": 1,
       "message": "From reading the code, it seems that this arrow should be moved to line 1278 - both tasks are fired without waiting for the other to complete.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be6656d_a6445811",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Matching the parentheses at last, so this is OBE.",
+      "parentUuid": "093efadb_39434b61",
       "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +104,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9778f5d_95ab1c93",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a431f3c4_3bba5702",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68a1a631_d65bee6b",
@@ -86,6 +139,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2275ed4a_c5cef010",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a1a631_d65bee6b",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a03834_be32cb1f",
@@ -99,6 +170,24 @@
       "writtenOn": "2026-02-13T12:54:43Z",
       "side": 1,
       "message": "here is step 4, onto the network thread. At this point, we\u0027re done with getting state from the signaling thread and worker thread objects.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c88d61e_1674b689",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a03834_be32cb1f",
       "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -156,6 +245,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49ac37d_cea95952",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Ah ...now I see which parenthesis I missed (I think). This *is* hard to read.",
+      "parentUuid": "96df7fe7_3e2f9daf",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fbd3353_eab43f84",
@@ -169,6 +276,24 @@
       "writtenOn": "2026-02-13T12:54:43Z",
       "side": 1,
       "message": "here we\u0027ve just executed the worker task and post back to the signaling thread.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a04883_515dc737",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbd3353_eab43f84",
       "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -190,6 +315,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32ec996_e93a4435",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0de16af0_e71970bc",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d35b4d4f_3e352cc6",
@@ -203,6 +346,24 @@
       "writtenOn": "2026-02-13T12:54:43Z",
       "side": 1,
       "message": "and here we\u0027re in the last step (or task), step 6.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f722b3_4b9172f6",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:30:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35b4d4f_3e352cc6",
       "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
