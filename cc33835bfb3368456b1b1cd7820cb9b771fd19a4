@@ -192,6 +192,24 @@
       "parentUuid": "228bb432_155f5547",
       "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba345154_1e15c16c",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T12:57:25Z",
+      "side": 1,
+      "message": "oh and re:\n```\nwhich is on the same thread as the clearing of transceiver,\nand after the clearing of transceiver.\n```\nIt\u0027s on the same thread as clearing the transceiver, but it is *before* clearing the tranceiver. Hopefully the \"steps\" comments help with explaining that.",
+      "parentUuid": "13987a03_fc5ab390",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
