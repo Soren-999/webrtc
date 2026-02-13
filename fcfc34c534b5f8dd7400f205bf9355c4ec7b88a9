@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bd067a_d8caadf9",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-02-13T10:41:49Z",
+      "side": 1,
+      "message": "Are you sure it shouldn\u0027t be IDisposable?",
+      "range": {
+        "startLine": 171,
+        "startChar": 11,
+        "endLine": 171,
+        "endChar": 20
+      },
+      "revId": "fcfc34c534b5f8dd7400f205bf9355c4ec7b88a9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
