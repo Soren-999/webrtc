@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53593eeb_5bfc7d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T11:14:50Z",
+      "side": 1,
+      "message": "Feel like I shouldn\u0027t approve this without understanding why it works....",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fc96e9_6035b902",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T11:14:50Z",
+      "side": 1,
+      "message": "Don\u0027t understand how this can work, but the tests pass....\n\nPrepareTransceiverStatsInfosAndCallStats_s_w() (called on line 1356) contains a reference to results.transceiver_stats_infos.transceiver in the lambda it returns on line 2368.\n\nI\u0027m not sure this is referring to the same object as the one that\u0027s being cleared here. If it is, surely some test would have caught it?\nOr it should really have crashed on the unguarded dereference on line 2370?\n\nWhat it\u0027s being used for is to get the mediachannel objects.",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
