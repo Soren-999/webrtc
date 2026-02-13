@@ -16,6 +16,92 @@
       "message": "Of course I had to spend an hour with Gemini trying this ...",
       "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5012a8a5_7d2d4c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:12:56Z",
+      "side": 1,
+      "message": "Preserving review agent comments...",
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8679ad9e_1ba9e9a8",
+        "filename": "media/base/rtp_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:12:56Z",
+      "side": 1,
+      "message": "For consistency and to avoid pointer arithmetic, it would be better to create an `ArrayView` of the whole buffer and then use `subspan`.\n\n```c++\n*value \u003d GetBE32(\n    ArrayView\u003cconst uint8_t\u003e(static_cast\u003cconst uint8_t*\u003e(data), len).subspan(4, 4));\n```",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 0
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3976404_668abe06",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2791,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:12:56Z",
+      "side": 1,
+      "message": "To avoid pointer arithmetic, you could create an `ArrayView` of the whole packet and then use `subspan`:\n\n```c++\nSetBE32(ArrayView\u003cuint8_t\u003e(packets[i]).subspan(8, 4), static_cast\u003cuint32_t\u003e(i));\n```",
+      "range": {
+        "startLine": 2791,
+        "startChar": 0,
+        "endLine": 2791,
+        "endChar": 0
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6231de7_9a7b0bfe",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:12:56Z",
+      "side": 1,
+      "message": "To align with the goal of removing pointer arithmetic, this could be changed to use `subspan`:\n\n```c++\nSetBE32(\n    ArrayView\u003cuint8_t\u003e(\n        reinterpret_cast\u003cuint8_t*\u003e(packet.get()), size).subspan(kPacketNumOffset, 4),\n    static_cast\u003cuint32_t\u003e(sent));\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
