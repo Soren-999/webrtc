@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a9d88a_f80e01e6",
+        "filename": "pc/dtls_srtp_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:22:21Z",
+      "side": 1,
+      "message": "Wrote another CL (with Gemini) to do that change.....",
+      "parentUuid": "5dc6c3b6_91f3bd86",
+      "range": {
+        "startLine": 141,
+        "startChar": 60,
+        "endLine": 141,
+        "endChar": 67
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7945e2_de2b7c21",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "I found one place where the `kValidIceServiceTypes` is used - it is passed into std::string_view::compare as 3rd argument, and that should work with string_view argument.\n\nI tried locally, this compiles:\n\n```suggestion\nconstexpr std::array\u003cabsl::string_view, 4\u003e kValidIceServiceTypes \u003d {\"stun\", \"stuns\", \"turn\", \"turns\"};\n```",
       "parentUuid": "c8b34440_47881edd",
+      "range": {
+        "startLine": 56,
+        "startChar": 17,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "35624653426475edd2384b828e8c0709c4aea986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "918dbf71_09260a0c",
+        "filename": "pc/ice_server_parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:22:21Z",
+      "side": 1,
+      "message": "This one actually worked. It\u0027s the other one that gave compile errors.",
+      "parentUuid": "f29cded7_d3b9276e",
       "range": {
         "startLine": 56,
         "startChar": 17,
