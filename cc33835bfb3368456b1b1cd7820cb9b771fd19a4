@@ -210,6 +210,24 @@
       "parentUuid": "13987a03_fc5ab390",
       "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd68889_1576e0aa",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:07:35Z",
+      "side": 1,
+      "message": "Aha - you made the comments on the CL, not in the code. That\u0027s why I was confused.",
+      "parentUuid": "13987a03_fc5ab390",
+      "revId": "cc33835bfb3368456b1b1cd7820cb9b771fd19a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

@@ -18,6 +18,40 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c157f95_0b1497c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:07:35Z",
+      "side": 1,
+      "message": "I must be really dense today.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093efadb_39434b61",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:07:35Z",
+      "side": 1,
+      "message": "From reading the code, it seems that this arrow should be moved to line 1278 - both tasks are fired without waiting for the other to complete.",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a431f3c4_3bba5702",
@@ -82,6 +116,24 @@
       "writtenOn": "2026-02-13T12:54:43Z",
       "side": 1,
       "message": "this is step 2, posted from s to w",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5162eb5_7f58d5d0",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-13T13:07:35Z",
+      "side": 1,
+      "message": "But it\u0027s posted after step 4 is posted, so the order of arrows in the diagram is wrong?\n\nThat\u0027s the one I don\u0027t get. It\u0027s posted after the clearing, so if the \"results\" variable updated by that operation is the same as the \"results\" variable updated by the worker_task, it should have no transceivers. If it\u0027s a copy captured at the time of lambda creation, it should have transceivers.\n\nGiven that the code works, it seems that the \"results\" in the worker_task is a copy, not a reference. And will still have pointers to the transceivers when it returns.",
+      "parentUuid": "e66708b0_c99ae551",
       "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
