@@ -140,6 +140,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96df7fe7_3e2f9daf",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-13T13:19:49Z",
+      "side": 1,
+      "message": "No, this is the first PostTask. At this point all the code between lines 1358-1390, has _not_ run.\n\nStep 1 is on the signaling thread where we call `PrepareTransceiverStatsInfosAndCallStats_s_w`.\n\nThe next thing to happen is this PostTask. Inside of the task we post here, is where the second PostTask is and only then do we get to the `signaling_task` above.\n\nThe results are created by the worker task here on line 1395. The results are then posted to the signaling thread and passed as a parameter to signaling_task`.",
+      "parentUuid": "c5162eb5_7f58d5d0",
+      "revId": "1392c8a614f90dc6097d4402ef05ba89a8c6475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fbd3353_eab43f84",
         "filename": "pc/rtc_stats_collector.cc",
         "patchSetId": 4
