@@ -35,6 +35,46 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8943149_fa82ca93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "bunch of small comments for further improvements in the changed lines.",
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05a6d61_bc7fa62e",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "please name them as constants\n\n(they really should also be constexpr, but ArrayView constructor is not properly marked to make that possible, const would do for now)\n\n```suggestion\nconst ArrayView\u003cconst uint8_t\u003e kZeroLenView(kStunMessageWithZeroLength);\nconst ArrayView\u003cconst uint8_t\u003e kExcessLenView(kStunMessageWithExcessLength);\nconst ArrayView\u003cconst uint8_t\u003e kSmallLenView(kStunMessageWithSmallLength);\n```",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 75
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8679ad9e_1ba9e9a8",
@@ -81,6 +121,52 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bd20d9_b8726382",
+        "filename": "modules/audio_coding/codecs/red/audio_encoder_copy_red.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "cast is not needed here\n```suggestion\n        ArrayView\u003cuint8_t\u003e(*encoded)\n```",
+      "range": {
+        "startLine": 164,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 78
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0fd129_403bb4f3",
+        "filename": "p2p/base/async_stun_tcp_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "`view` has to be at least 2 bytes, but doesn\u0027t have to be exactly 2 bytes\n\n```suggestion\n  uint16_t msg_type \u003d GetBE16(view));\n```",
+      "range": {
+        "startLine": 135,
+        "startChar": 22,
+        "endLine": 135,
+        "endChar": 50
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6231de7_9a7b0bfe",
@@ -99,6 +185,115 @@
         "startChar": 0,
         "endLine": 281,
         "endChar": 0
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23e2302_8751ba74",
+        "filename": "pc/jsep_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "```suggestion\n    SetBE16(ArrayView\u003cuint8_t\u003e(rtp_packet_buffer).subspan(2, 2),\n```",
+      "range": {
+        "startLine": 1176,
+        "startChar": 0,
+        "endLine": 1178,
+        "endChar": 31
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d4bf0c_f2649fba",
+        "filename": "pc/srtp_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "you do not have to reinterpret_cast back to uint8_t here\n\n```suggestion\n    SetBE16(MakeArrayView(rtp_packet_buffer.data(),\n                          rtp_packet_buffer.size())\n                .subspan(2, 2),\n```\n\n```suggestion\n    SetBE16(ArrayView\u003cuint8_t\u003e(rtp_packet_buffer)\n                .subspan(2, 2),\n```",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea039515_7e1a64cc",
+        "filename": "rtc_base/byte_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "or use MakeArrayView to avoid writing \u0027const uint8_t\u0027 twice\n```suggestion\n    EXPECT_EQ(n16 \u003e\u003e 8, GetBE16(MakeArrayView(\n                            reinterpret_cast\u003cconst uint8_t*\u003e(\u0026n16), 2)));\n    EXPECT_EQ(n32 \u003e\u003e 24, GetBE32(MakeArrayView(\n                             reinterpret_cast\u003cconst uint8_t*\u003e(\u0026n32), 4)));\n    EXPECT_EQ(n64 \u003e\u003e 56, GetBE64(MakeArrayView(\n                             reinterpret_cast\u003cconst uint8_t*\u003e(\u0026n64), 8)));\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 74
+      },
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4395e658_212425f2",
+        "filename": "rtc_base/byte_order.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "DEPRECATED_AND_INLINE suggests (bots) to replace calls of the functions with it\u0027s body.\n\nAre you suggesting that callers should use static cast directly?\nI would suggest just deprecating this function without the inline.",
+      "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668f30f2_ec418618",
+        "filename": "rtc_base/byte_order.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-13T13:30:22Z",
+      "side": 1,
+      "message": "may be \u0027sizeof(v)\u0027\nor use constant 4 instead of \u0027sizeof(val)\u0027 below too.\nFor consistency.",
+      "range": {
+        "startLine": 128,
+        "startChar": 29,
+        "endLine": 128,
+        "endChar": 31
       },
       "revId": "7bae7fb34a551da70cd291dc316d11a0b8340ffa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
