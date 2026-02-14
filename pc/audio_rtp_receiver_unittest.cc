@@ -41,22 +41,28 @@ namespace webrtc {
 class AudioRtpReceiverTest : public ::testing::Test {
  protected:
   AudioRtpReceiverTest()
-      : worker_(Thread::Current()),
+      : worker_thread_(Thread::Create()),
         receiver_(
-            make_ref_counted<AudioRtpReceiver>(worker_,
+            make_ref_counted<AudioRtpReceiver>(worker_thread_.get(),
                                                std::string(),
                                                std::vector<std::string>())) {
+    worker_thread_->Start();
     EXPECT_CALL(receive_channel_, SetRawAudioSink(kSsrc, _));
     EXPECT_CALL(receive_channel_, SetBaseMinimumPlayoutDelayMs(kSsrc, _));
   }
 
   ~AudioRtpReceiverTest() override {
     EXPECT_CALL(receive_channel_, SetOutputVolume(kSsrc, kVolumeMuted));
-    receiver_->SetMediaChannel(nullptr);
+    SetMediaChannel(nullptr);
   }
 
-  AutoThread main_thread_;
-  Thread* worker_;
+  void SetMediaChannel(MediaReceiveChannelInterface* media_channel) {
+    worker_thread_->BlockingCall(
+        [&]() { receiver_->SetMediaChannel(media_channel); });
+  }
+
+  test::RunLoop loop_;
+  std::unique_ptr<Thread> worker_thread_;
   scoped_refptr<AudioRtpReceiver> receiver_;
   MockVoiceMediaReceiveChannelInterface receive_channel_;
 };
@@ -72,10 +78,11 @@ TEST_F(AudioRtpReceiverTest, SetOutputVolumeIsCalled) {
 
   receiver_->track();
   receiver_->track()->set_enabled(true);
-  receiver_->SetMediaChannel(&receive_channel_);
+  SetMediaChannel(&receive_channel_);
   EXPECT_CALL(receive_channel_, SetDefaultRawAudioSink(_)).Times(0);
   auto setup_task = receiver_->GetSetupForMediaChannel(kSsrc);
-  std::move(setup_task)();
+  worker_thread_->BlockingCall(
+      [task = std::move(setup_task)]() mutable { std::move(task)(); });
 
   EXPECT_CALL(receive_channel_, SetOutputVolume(kSsrc, kVolume))
       .WillOnce(InvokeWithoutArgs([&] {
@@ -95,14 +102,15 @@ TEST_F(AudioRtpReceiverTest, VolumesSetBeforeStartingAreRespected) {
   receiver_->OnSetVolume(kVolume);
 
   receiver_->track()->set_enabled(true);
-  receiver_->SetMediaChannel(&receive_channel_);
+  SetMediaChannel(&receive_channel_);
 
   // The previosly set initial volume should be propagated to the provided
   // media_channel_ as soon as GetSetupForMediaChannel is called.
   EXPECT_CALL(receive_channel_, SetOutputVolume(kSsrc, kVolume));
 
   auto setup_task = receiver_->GetSetupForMediaChannel(kSsrc);
-  std::move(setup_task)();
+  worker_thread_->BlockingCall(
+      [task = std::move(setup_task)]() mutable { std::move(task)(); });
 }
 
 // Tests that OnChanged notifications are processed correctly on the worker
@@ -110,15 +118,19 @@ TEST_F(AudioRtpReceiverTest, VolumesSetBeforeStartingAreRespected) {
 // constructor.
 TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
   test::RunLoop loop;
-  auto* thread = Thread::Current();  // Points to loop's thread.
+
+  std::unique_ptr<Thread> worker_thread = Thread::Create();
+  worker_thread->Start();
   MockVoiceMediaReceiveChannelInterface receive_channel;
   auto receiver = make_ref_counted<AudioRtpReceiver>(
-      thread, std::string(), std::vector<std::string>(), &receive_channel);
+      worker_thread.get(), std::string(), std::vector<std::string>(),
+      &receive_channel);
 
   EXPECT_CALL(receive_channel, SetDefaultRawAudioSink(_)).Times(1);
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kDefaultVolume)).Times(1);
   auto setup_task = receiver->GetSetupForUnsignaledMediaChannel();
-  std::move(setup_task)();
+  worker_thread->BlockingCall(
+      [task = std::move(setup_task)]() mutable { std::move(task)(); });
 
   // Mark the track as disabled.
   receiver->track()->set_enabled(false);
@@ -128,10 +140,10 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
   // of the media channel to be set to kVolumeMuted.
   // Flush the worker thread, but set the expectation first for the call.
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kVolumeMuted)).Times(1);
-  loop.Flush();
+  worker_thread->BlockingCall([] {});
 
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kVolumeMuted)).Times(1);
-  receiver->SetMediaChannel(nullptr);
+  worker_thread->BlockingCall([&]() { receiver->SetMediaChannel(nullptr); });
 }
 
 }  // namespace webrtc
