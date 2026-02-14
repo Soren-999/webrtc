@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f20974_3c5fc524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-14T10:16:56Z",
+      "side": 1,
+      "message": "Makes separation of concerns much cleaner - approved with pleasure!",
+      "revId": "81f4b33535d2310ba0bb53bd12ebb6fce5cffb3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
