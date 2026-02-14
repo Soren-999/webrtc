@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce394644_4b517236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-14T11:07:53Z",
+      "side": 1,
+      "message": "big improvement - looks like some issues with the test harness",
+      "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5c879c_80243568",
+        "filename": "rtc_base/virtual_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-14T11:07:53Z",
+      "side": 1,
+      "message": "do we need both span and ArrayView?",
+      "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93423e29_efd0324f",
+        "filename": "rtc_base/virtual_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-14T11:07:53Z",
+      "side": 1,
+      "message": "intentionally using std::span?",
+      "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da21978c_8d8f6b75",
+        "filename": "rtc_base/virtual_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-14T11:07:53Z",
+      "side": 1,
+      "message": "no need for `webrtc::`",
+      "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
