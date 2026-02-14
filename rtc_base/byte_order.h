@@ -98,19 +98,23 @@ inline void Set8(ArrayView<uint8_t> data, size_t offset, uint8_t v) {
   data[offset] = v;
 }
 
+/*
 [[deprecated("Use version with ArrayView")]]
 inline void Set8(void* memory, size_t offset, uint8_t v) {
   static_cast<uint8_t*>(memory)[offset] = v;
 }
+*/
 
 inline uint8_t Get8(ArrayView<const uint8_t> data, size_t offset) {
   return data[offset];
 }
 
+/*
 [[deprecated("Use version with ArrayView")]]
 inline uint8_t Get8(const void* memory, size_t offset) {
   return static_cast<const uint8_t*>(memory)[offset];
 }
+*/
 
 inline void SetBE16(ArrayView<uint8_t> data, uint16_t v) {
   RTC_DCHECK_GE(data.size(), sizeof(v));
@@ -118,11 +122,13 @@ inline void SetBE16(ArrayView<uint8_t> data, uint16_t v) {
   memcpy(data.data(), &val, sizeof(val));
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline void SetBE16(void* memory,
                                                                  uint16_t v) {
   uint16_t val = htobe16(v);
   memcpy(memory, &val, sizeof(val));
 }
+*/
 
 inline void SetBE32(ArrayView<uint8_t> data, uint32_t v) {
   RTC_DCHECK_GE(data.size(), sizeof(v));
@@ -143,11 +149,13 @@ inline void SetBE64(ArrayView<uint8_t> data, uint64_t v) {
   memcpy(data.data(), &val, sizeof(val));
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline void SetBE64(void* memory,
                                                                  uint64_t v) {
   uint64_t val = htobe64(v);
   memcpy(memory, &val, sizeof(val));
 }
+*/
 
 inline uint16_t GetBE16(ArrayView<const uint8_t> data) {
   uint16_t val;
@@ -156,12 +164,14 @@ inline uint16_t GetBE16(ArrayView<const uint8_t> data) {
   return be16toh(val);
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline uint16_t GetBE16(
     const void* memory) {
   uint16_t val;
   memcpy(&val, memory, sizeof(val));
   return be16toh(val);
 }
+*/
 
 inline uint32_t GetBE32(ArrayView<const uint8_t> data) {
   uint32_t val;
@@ -185,12 +195,14 @@ inline uint64_t GetBE64(ArrayView<const uint8_t> data) {
   return be64toh(val);
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline uint64_t GetBE64(
     const void* memory) {
   uint64_t val;
   memcpy(&val, memory, sizeof(val));
   return be64toh(val);
 }
+*/
 
 inline void SetLE16(ArrayView<uint8_t> data, uint16_t v) {
   RTC_DCHECK_GE(data.size(), sizeof(v));
@@ -198,11 +210,13 @@ inline void SetLE16(ArrayView<uint8_t> data, uint16_t v) {
   memcpy(data.data(), &val, sizeof(val));
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline void SetLE16(void* memory,
                                                                  uint16_t v) {
   uint16_t val = htole16(v);
   memcpy(memory, &val, sizeof(val));
 }
+*/
 
 inline void SetLE32(ArrayView<uint8_t> data, uint32_t v) {
   RTC_DCHECK_GE(data.size(), sizeof(v));
@@ -210,11 +224,13 @@ inline void SetLE32(ArrayView<uint8_t> data, uint32_t v) {
   memcpy(data.data(), &val, sizeof(val));
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline void SetLE32(void* memory,
                                                                  uint32_t v) {
   uint32_t val = htole32(v);
   memcpy(memory, &val, sizeof(val));
 }
+*/
 
 inline void SetLE64(ArrayView<uint8_t> data, uint64_t v) {
   RTC_DCHECK_GE(data.size(), sizeof(v));
@@ -222,11 +238,13 @@ inline void SetLE64(ArrayView<uint8_t> data, uint64_t v) {
   memcpy(data.data(), &val, sizeof(val));
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline void SetLE64(void* memory,
                                                                  uint64_t v) {
   uint64_t val = htole64(v);
   memcpy(memory, &val, sizeof(val));
 }
+*/
 
 inline uint16_t GetLE16(ArrayView<const uint8_t> data) {
   uint16_t val;
@@ -235,12 +253,14 @@ inline uint16_t GetLE16(ArrayView<const uint8_t> data) {
   return le16toh(val);
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline uint16_t GetLE16(
     const void* memory) {
   uint16_t val;
   memcpy(&val, memory, sizeof(val));
   return le16toh(val);
 }
+*/
 
 inline uint32_t GetLE32(ArrayView<const uint8_t> data) {
   uint32_t val;
@@ -249,12 +269,14 @@ inline uint32_t GetLE32(ArrayView<const uint8_t> data) {
   return le32toh(val);
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline uint32_t GetLE32(
     const void* memory) {
   uint32_t val;
   memcpy(&val, memory, sizeof(val));
   return le32toh(val);
 }
+*/
 
 inline uint64_t GetLE64(ArrayView<const uint8_t> data) {
   uint64_t val;
@@ -263,12 +285,14 @@ inline uint64_t GetLE64(ArrayView<const uint8_t> data) {
   return le64toh(val);
 }
 
+/*
 [[deprecated("Use version with ArrayView")]] inline uint64_t GetLE64(
     const void* memory) {
   uint64_t val;
   memcpy(&val, memory, sizeof(val));
   return le64toh(val);
 }
+*/
 
 // Check if the current host is big endian.
 inline bool IsHostBigEndian() {
