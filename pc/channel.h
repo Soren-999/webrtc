@@ -148,9 +148,9 @@ class BaseChannel : public ChannelInterface,
   }
 
   // Used for latency measurements.
-  void SetFirstPacketReceivedCallback(
+  void SetFirstPacketReceivedCallback_n(
       absl::AnyInvocable<void() &&> callback) override;
-  void SetFirstPacketSentCallback(
+  void SetFirstPacketSentCallback_n(
       absl::AnyInvocable<void() &&> callback) override;
 
   void SetPacketReceivedCallback_n(absl::AnyInvocable<void()> callback) override

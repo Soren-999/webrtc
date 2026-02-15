@@ -75,9 +75,9 @@ class ChannelInterface {
   virtual void Enable(bool enable) = 0;
 
   // Used for latency measurements.
-  virtual void SetFirstPacketReceivedCallback(
+  virtual void SetFirstPacketReceivedCallback_n(
       absl::AnyInvocable<void() &&> callback) = 0;
-  virtual void SetFirstPacketSentCallback(
+  virtual void SetFirstPacketSentCallback_n(
       absl::AnyInvocable<void() &&> callback) = 0;
 
   // Used to unmute.

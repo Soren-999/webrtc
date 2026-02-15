@@ -60,11 +60,11 @@ class MockChannelInterface : public ChannelInterface {
   MOCK_METHOD(const std::string&, mid, (), (const, override));
   MOCK_METHOD(void, Enable, (bool), (override));
   MOCK_METHOD(void,
-              SetFirstPacketReceivedCallback,
+              SetFirstPacketReceivedCallback_n,
               (absl::AnyInvocable<void() &&>),
               (override));
   MOCK_METHOD(void,
-              SetFirstPacketSentCallback,
+              SetFirstPacketSentCallback_n,
               (absl::AnyInvocable<void() &&>),
               (override));
   MOCK_METHOD(void,
