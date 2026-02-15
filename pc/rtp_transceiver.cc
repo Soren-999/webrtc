@@ -546,20 +546,23 @@ RTCError RtpTransceiver::SetChannel(
         if (transport) {
           transport_name = transport->transport_name();
         }
-        channel->SetFirstPacketReceivedCallback([thread = thread_, flag = flag,
-                                                 this]() mutable {
-          thread->PostTask(
-              SafeTask(std::move(flag), [this]() { OnFirstPacketReceived(); }));
-        });
-        channel->SetFirstPacketSentCallback([thread = thread_, flag = flag,
-                                             this]() mutable {
-          thread->PostTask(
-              SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
-        });
-        channel->SetPacketReceivedCallback_n([this, flag = flag]() {
-          RTC_DCHECK_RUN_ON(context()->network_thread());
-          OnPacketReceived(flag);
-        });
+        channel->SetFirstPacketReceivedCallback_n(
+            [thread = thread_, flag = flag,
+             this](const webrtc::RtpPacketReceived& packet) mutable {
+              thread->PostTask(SafeTask(std::move(flag),
+                                        [this]() { OnFirstPacketReceived(); }));
+            });
+        channel->SetFirstPacketSentCallback_n(
+            [thread = thread_, flag = flag,
+             this](const CopyOnWriteBuffer& packet) mutable {
+              thread->PostTask(
+                  SafeTask(std::move(flag), [this]() { OnFirstPacketSent(); }));
+            });
+        channel->SetPacketReceivedCallback_n(
+            [this, flag = flag](const webrtc::RtpPacketReceived& packet) {
+              RTC_DCHECK_RUN_ON(context()->network_thread());
+              OnPacketReceived(flag);
+            });
         return RTCError::OK();
       });
 
@@ -592,8 +595,8 @@ absl::AnyInvocable<void() &&> RtpTransceiver::GetClearChannelNetworkTask() {
   ChannelInterface* channel = channel_.get();
   return [channel, flag = network_thread_safety_] {
     flag->SetNotAlive();
-    channel->SetFirstPacketReceivedCallback(nullptr);
-    channel->SetFirstPacketSentCallback(nullptr);
+    channel->SetFirstPacketReceivedCallback_n(nullptr);
+    channel->SetFirstPacketSentCallback_n(nullptr);
     channel->SetPacketReceivedCallback_n(nullptr);
     channel->SetRtpTransport(nullptr);
   };

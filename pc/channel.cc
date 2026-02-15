@@ -428,12 +428,12 @@ void BaseChannel::OnNetworkRouteChanged(
   media_send_channel()->OnNetworkRouteChanged(transport_name(), new_route);
 }
 
-void BaseChannel::SetFirstPacketReceivedCallback(
-    absl::AnyInvocable<void() &&> callback) {
+void BaseChannel::SetFirstPacketReceivedCallback_n(
+    absl::AnyInvocable<void(const webrtc::RtpPacketReceived&) &&> callback) {
   RTC_DCHECK_RUN_ON(network_thread());
   RTC_DCHECK(!on_first_packet_received_ || !callback);
 
-  // TODO(bugs.webrtc.org/11992): Rename SetFirstPacketReceivedCallback to
+  // TODO(bugs.webrtc.org/11992): Rename SetFirstPacketReceivedCallback_n to
   // something that indicates network thread initialization/uninitialization and
   // call Init_n() / Deinit_n() respectively.
   // if (!callback)
@@ -442,8 +442,8 @@ void BaseChannel::SetFirstPacketReceivedCallback(
   on_first_packet_received_ = std::move(callback);
 }
 
-void BaseChannel::SetFirstPacketSentCallback(
-    absl::AnyInvocable<void() &&> callback) {
+void BaseChannel::SetFirstPacketSentCallback_n(
+    absl::AnyInvocable<void(const CopyOnWriteBuffer&) &&> callback) {
   RTC_DCHECK_RUN_ON(network_thread());
   RTC_DCHECK(!on_first_packet_sent_ || !callback);
 
@@ -451,7 +451,7 @@ void BaseChannel::SetFirstPacketSentCallback(
 }
 
 void BaseChannel::SetPacketReceivedCallback_n(
-    absl::AnyInvocable<void()> callback) {
+    absl::AnyInvocable<void(const webrtc::RtpPacketReceived&)> callback) {
   RTC_DCHECK_RUN_ON(network_thread());
   RTC_DCHECK(!on_packet_received_n_ || !callback);
 
@@ -507,7 +507,7 @@ bool BaseChannel::SendPacket(bool rtcp,
   }
 
   if (on_first_packet_sent_ && options.info_signaled_after_sent.is_media) {
-    std::move(on_first_packet_sent_)();
+    std::move(on_first_packet_sent_)(*packet);
     on_first_packet_sent_ = nullptr;
   }
 
@@ -520,7 +520,7 @@ void BaseChannel::OnRtpPacket(const RtpPacketReceived& parsed_packet) {
   RTC_DCHECK(network_initialized());
 
   if (on_first_packet_received_) {
-    std::move(on_first_packet_received_)();
+    std::move(on_first_packet_received_)(parsed_packet);
     on_first_packet_received_ = nullptr;
   }
 
@@ -542,7 +542,7 @@ void BaseChannel::OnRtpPacket(const RtpPacketReceived& parsed_packet) {
     return;
   }
   if (on_packet_received_n_) {
-    on_packet_received_n_();
+    on_packet_received_n_(parsed_packet);
   }
   media_receive_channel()->OnPacketReceived(parsed_packet);
 }
