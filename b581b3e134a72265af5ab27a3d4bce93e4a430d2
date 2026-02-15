@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf9968b_da72eee0",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-15T10:00:38Z",
+      "side": 1,
+      "message": "wait, this differs from what aom/aom_encoder.h typically which is (1 \u003c\u003c 1) while nothing is (1 \u003c\u003c 3)?",
+      "revId": "b581b3e134a72265af5ab27a3d4bce93e4a430d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
