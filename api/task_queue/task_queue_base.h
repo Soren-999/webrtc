@@ -145,6 +145,10 @@ class RTC_LOCKABLE RTC_EXPORT TaskQueueBase {
   static TaskQueueBase* Current();
   bool IsCurrent() const { return Current() == this; }
 
+  // Used to signal the task queue to yield from long-running operations.
+  // Default implementation does nothing.
+  virtual void RequestYield() {}
+
  protected:
   // This is currently only present here to simplify introduction of future
   // planned task queue changes.

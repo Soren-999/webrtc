@@ -544,6 +544,11 @@ void BaseChannel::OnRtpPacket(const RtpPacketReceived& parsed_packet) {
   if (on_packet_received_n_) {
     on_packet_received_n_(parsed_packet);
   }
+
+  if (media_type() == MediaType::AUDIO) {
+    worker_thread_->RequestYield();
+  }
+
   media_receive_channel()->OnPacketReceived(parsed_packet);
 }
 
