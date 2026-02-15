@@ -126,6 +126,15 @@ namespace webrtc {
 
 namespace {
 
+// Batches operations to be executed synchronously on the worker thread.
+//
+// When the batcher goes out of scope (or `Run()` is explicitly called), it
+// executes all queued tasks in a single `BlockingCall` to the worker thread.
+//
+// Tasks can either have a `void` return type, or return a new task.
+// Any tasks returned by the executed worker thread tasks are collected
+// and subsequently executed on the calling thread (typically the signaling
+// thread) after the worker thread operations have completed.
 class ScopedOperationsBatcher {
  public:
   explicit ScopedOperationsBatcher(Thread* worker_thread)
@@ -136,13 +145,29 @@ class ScopedOperationsBatcher {
   ~ScopedOperationsBatcher() { Run(); }
 
   void Run() {
-    if (!tasks_.empty()) {
-      worker_thread_->BlockingCall([tasks = std::move(tasks_)]() mutable {
-        for (auto& task : tasks) {
-          std::move(task)();
-        }
-      });
+    std::vector<absl::AnyInvocable<void() &&>> signaling_tasks;
+    if (!tasks_.empty() || !tasks_returning_tasks_.empty()) {
+      signaling_tasks = worker_thread_->BlockingCall(
+          [tasks = std::move(tasks_), tasks_returning_tasks = std::move(
+                                          tasks_returning_tasks_)]() mutable {
+            std::vector<absl::AnyInvocable<void() &&>> return_tasks;
+            for (auto& task : tasks) {
+              std::move(task)();
+            }
+            for (auto& task : tasks_returning_tasks) {
+              auto ret = std::move(task)();
+              if (ret) {
+                return_tasks.push_back(std::move(ret));
+              }
+            }
+            return return_tasks;
+          });
       RTC_DCHECK(tasks_.empty());
+      RTC_DCHECK(tasks_returning_tasks_.empty());
+    }
+
+    for (auto& task : signaling_tasks) {
+      std::move(task)();
     }
   }
 
@@ -154,9 +179,17 @@ class ScopedOperationsBatcher {
     }
   }
 
+  void push_back(absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&> task) {
+    if (task) {
+      tasks_returning_tasks_.push_back(std::move(task));
+    }
+  }
+
  private:
   Thread* const worker_thread_;
   std::vector<absl::AnyInvocable<void() &&>> tasks_;
+  std::vector<absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>>
+      tasks_returning_tasks_;
 };
 
 struct DtlsTransportAndName {
