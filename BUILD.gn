@@ -364,6 +364,10 @@ config("common_config") {
     defines += [ "WEBRTC_ENCODER_PSNR_STATS" ]
   }
 
+  if (rtc_enable_packet_transformer) {
+    defines += [ "WEBRTC_ENABLE_PACKET_TRANSFORMER" ]
+  }
+
   if (is_clang) {
     cflags += [
       "-Wshadow",

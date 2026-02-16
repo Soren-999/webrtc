@@ -135,6 +135,13 @@ class RTC_EXPORT RtpSenderInterface : public RefCountInterface,
   void SetFrameTransformer(scoped_refptr<FrameTransformerInterface>
                            /* frame_transformer */) override {}
 
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+  // Default implementation of SetPacketTransformer.
+  void SetPacketTransformer(
+      scoped_refptr<PacketTransformerInterface> /* packet_transformer */)
+      override {}
+#endif
+
   // TODO(crbug.com/1354101): make pure virtual again after Chrome roll.
   virtual RTCError GenerateKeyFrame(const std::vector<std::string>& rids) {
     return RTCError::OK();

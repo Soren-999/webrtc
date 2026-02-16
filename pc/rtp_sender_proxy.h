@@ -58,6 +58,11 @@ PROXY_METHOD1(void, SetStreams, const std::vector<std::string>&)
 PROXY_METHOD1(void,
               SetFrameTransformer,
               scoped_refptr<FrameTransformerInterface>)
+#ifdef WEBRTC_ENABLE_PACKET_TRANSFORMER
+PROXY_METHOD1(void,
+              SetPacketTransformer,
+              scoped_refptr<PacketTransformerInterface>)
+#endif
 PROXY_METHOD1(void,
               SetEncoderSelector,
               std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>)
