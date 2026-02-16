@@ -16,6 +16,24 @@
       "message": "I very welcome this change,\nbut I suspect downstream code need to be updated first to make this landable.",
       "revId": "303a34e2088eb17196527a453cb6a65093f02ab3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97644f9d_1dd2f9dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-16T13:20:05Z",
+      "side": 1,
+      "message": "Yep. Let the bots speak.",
+      "parentUuid": "5f946230_7cb6a37c",
+      "revId": "303a34e2088eb17196527a453cb6a65093f02ab3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
