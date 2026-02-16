@@ -59,6 +59,9 @@ PROXY_METHOD1(void,
               SetFrameTransformer,
               scoped_refptr<FrameTransformerInterface>)
 PROXY_METHOD1(void,
+              SetPacketTransformer,
+              scoped_refptr<PacketTransformerInterface>)
+PROXY_METHOD1(void,
               SetEncoderSelector,
               std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>)
 PROXY_METHOD1(RTCError, GenerateKeyFrame, const std::vector<std::string>&)
