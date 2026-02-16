@@ -145,6 +145,30 @@
       },
       "revId": "c96863dc6e9d0d54debdf8eea9e077b8eacd7a11",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea2ac91_c229ed5b",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-16T13:27:02Z",
+      "side": 1,
+      "message": "no, we also do not support C++23 downstream.\nArrayView currently has const_iterator,\nbut to replace ArrayView with std::span someone would need to remove that alias.",
+      "parentUuid": "2160e0b6_5067750e",
+      "range": {
+        "startLine": 149,
+        "startChar": 51,
+        "endLine": 149,
+        "endChar": 65
+      },
+      "revId": "c96863dc6e9d0d54debdf8eea9e077b8eacd7a11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
