@@ -33,6 +33,24 @@
       "message": "It seems a little strange to me why initDecode would be called with 0 width/height and also why the stream would not have the metadata before the actual frames. It would be interesting to hear the actual repro scenario for this.",
       "revId": "9f2bef966b460b835c59e9297219a83a6bbec2e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dfa218_fbe8e325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-16T14:40:42Z",
+      "side": 1,
+      "message": "The concern is valid, but the issue, as we have identified it, is not `initDecode()` being called with 0x0 res. In the surface decode path, width/height come from `MediaCodec` output format updates, which are asynchronous.\n\nOn some devices, an output buffer can arrive before that format update, so width/height are still zero when `deliverTextureFrame()` runs. We have reports of this happening on older google pixel devices. And hasn\u0027t been reproduced on any other from what we know.\n\nThat said, this guard only drops those early invalid-dimension frames and does not affect steady-state decode behavior.",
+      "parentUuid": "1749226c_970e5182",
+      "revId": "9f2bef966b460b835c59e9297219a83a6bbec2e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
