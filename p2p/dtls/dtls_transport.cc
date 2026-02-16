@@ -182,17 +182,17 @@ StreamResult StreamInterfaceChannel::Write(ArrayView<const uint8_t> data,
                                            int& /* error */) {
   RTC_DCHECK_RUN_ON(&callback_sequence_);
 
-  // If we use DTLS-in-STUN, DTLS packets will be sent as part of STUN
-  // packets, they are captured by the controller.
-  if (dtls_stun_piggyback_controller_) {
-    dtls_stun_piggyback_controller_->CapturePacket(data);
-  }
-
   AsyncSocketPacketOptions packet_options;
   if (next_packet_options_) {
     packet_options = std::move(*next_packet_options_);
     next_packet_options_.reset();
+  } else if (dtls_stun_piggyback_controller_) {
+    // If we use DTLS-in-STUN, DTLS packets will be sent as part of STUN
+    // packets, they are captured by the controller.
+    RTC_DCHECK(IsDtlsPacket(data));
+    dtls_stun_piggyback_controller_->CapturePacket(data);
   }
+
   ice_transport_->SendPacket(reinterpret_cast<const char*>(data.data()),
                              data.size(), packet_options);
   written = data.size();
@@ -266,7 +266,8 @@ DtlsTransportInternalImpl::DtlsTransportInternalImpl(
             piggybacked_dtls_callback_(
                 this,
                 ReceivedIpPacket(piggybacked_dtls_packet, SocketAddress()));
-          }) {
+          },
+          [this]() { CompleteDtlsInStun(); }) {
   RTC_DCHECK(ice_transport_);
   ConnectToIceTransport();
   dtls_in_stun_ = env_.field_trials().IsEnabled("WebRTC-IceHandshakeDtls");
@@ -286,8 +287,24 @@ DtlsTransportInternalImpl::DtlsTransportInternalImpl(
           ssl_stream_factory) {}
 
 DtlsTransportInternalImpl::~DtlsTransportInternalImpl() {
-  ice_transport()->ResetDtlsStunPiggybackCallbacks();
-  ice_transport()->DeregisterReceivedPacketCallback(this);
+  if (downward_) {
+    downward_->SetDtlsStunPiggybackController(nullptr);
+  }
+  auto ice_transport = this->ice_transport();
+  if (ice_transport) {
+    ice_transport->ResetDtlsStunPiggybackCallbacks();
+    ice_transport->DeregisterReceivedPacketCallback(this);
+  }
+}
+
+void DtlsTransportInternalImpl::CompleteDtlsInStun() {
+  if (downward_) {
+    downward_->SetDtlsStunPiggybackController(nullptr);
+  }
+  auto ice_transport = this->ice_transport();
+  if (ice_transport) {
+    ice_transport->ResetDtlsStunPiggybackCallbacks();
+  }
 }
 
 DtlsTransportState DtlsTransportInternalImpl::dtls_state() const {
@@ -502,6 +519,7 @@ bool DtlsTransportInternalImpl::SetupDtls() {
   RTC_DCHECK(dtls_role_);
 
   dtls_in_stun_ = ice_transport()->config().dtls_handshake_in_stun;
+
   {
     auto downward = std::make_unique<StreamInterfaceChannel>(ice_transport());
     StreamInterfaceChannel* downward_ptr = downward.get();
@@ -976,7 +994,6 @@ void DtlsTransportInternalImpl::OnDtlsEvent(int sig, int err) {
       RTC_DCHECK(ret);
       dtls_stun_piggyback_controller_.SetDtlsHandshakeComplete(
           dtls_role_ == SSL_CLIENT, ssl_version_bytes == kDtls13VersionBytes);
-      downward_->SetDtlsStunPiggybackController(nullptr);
       set_dtls_state(DtlsTransportState::kConnected);
       set_writable(true);
     }
@@ -1004,6 +1021,7 @@ void DtlsTransportInternalImpl::OnDtlsEvent(int sig, int err) {
         set_writable(false);
         set_dtls_state(DtlsTransportState::kClosed);
         NotifyOnClose();
+        CompleteDtlsInStun();
       } else if (ret == SR_ERROR) {
         // Remote peer shut down the association with an error.
         RTC_LOG(LS_INFO)
@@ -1013,6 +1031,7 @@ void DtlsTransportInternalImpl::OnDtlsEvent(int sig, int err) {
         set_writable(false);
         set_dtls_state(DtlsTransportState::kFailed);
         NotifyOnClose();
+        CompleteDtlsInStun();
       }
     } while (ret == SR_SUCCESS);
   }

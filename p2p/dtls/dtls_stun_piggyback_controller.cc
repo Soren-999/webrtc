@@ -30,10 +30,16 @@
 namespace webrtc {
 
 DtlsStunPiggybackController::DtlsStunPiggybackController(
-    absl::AnyInvocable<void(ArrayView<const uint8_t>)> dtls_data_callback)
-    : dtls_data_callback_(std::move(dtls_data_callback)) {}
+    absl::AnyInvocable<void(ArrayView<const uint8_t>)> dtls_data_callback,
+    absl::AnyInvocable<void()> complete_callback)
+    : dtls_data_callback_(std::move(dtls_data_callback)),
+      complete_callback_(std::move(complete_callback)) {}
 
-DtlsStunPiggybackController::~DtlsStunPiggybackController() {}
+DtlsStunPiggybackController::~DtlsStunPiggybackController() {
+  complete_callback_ = [&]() {
+    RTC_DCHECK(false) << "Calling CompleteCallback after destructor!";
+  };
+}
 
 void DtlsStunPiggybackController::SetDtlsHandshakeComplete(bool is_dtls_client,
                                                            bool is_dtls13) {
@@ -66,6 +72,7 @@ void DtlsStunPiggybackController::SetDtlsFailed() {
         << "DTLS-STUN piggybacking DTLS failed during negotiation.";
   }
   state_ = State::OFF;
+  CompleteCallback();
 }
 
 void DtlsStunPiggybackController::CapturePacket(ArrayView<const uint8_t> data) {
@@ -168,6 +175,7 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
     state_ = State::COMPLETE;
     pending_packets_.clear();
     handshake_messages_received_.clear();
+    CompleteCallback();
     return;
   }
 
@@ -206,6 +214,7 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
     state_ = State::COMPLETE;
     pending_packets_.clear();
     handshake_messages_received_.clear();
+    CompleteCallback();
     return;
   }
 
@@ -248,6 +257,13 @@ void DtlsStunPiggybackController::ReportDtlsPacket(
     }
     handshake_messages_received_.push_back(hash);
   }
+}
+
+void DtlsStunPiggybackController::CompleteCallback() {
+  complete_callback_();
+  complete_callback_ = [&]() {
+    RTC_DCHECK(false) << "CompleteCallback called twice!";
+  };
 }
 
 }  // namespace webrtc
