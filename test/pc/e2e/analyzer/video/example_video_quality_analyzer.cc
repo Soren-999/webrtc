@@ -75,9 +75,7 @@ void ExampleVideoQualityAnalyzer::OnFrameEncoded(
   ++frames_encoded_;
 }
 
-void ExampleVideoQualityAnalyzer::OnFrameDropped(
-    absl::string_view peer_name,
-    EncodedImageCallback::DropReason reason) {
+void ExampleVideoQualityAnalyzer::OnFrameDropped(absl::string_view peer_name) {
   RTC_LOG(LS_INFO) << "Frame dropped by encoder";
   MutexLock lock(&lock_);
   ++frames_dropped_;
