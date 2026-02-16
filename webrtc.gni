@@ -1267,6 +1267,11 @@ if (is_android) {
                                "suppressed_configs",
                                "visibility",
                              ])
+
+      # Add any arguments defined by the invoker.
+      if (defined(invoker.errorprone_args)) {
+        errorprone_args = invoker.errorprone_args
+      }
     }
   }
 
@@ -1280,6 +1285,12 @@ if (is_android) {
                                "suppressed_configs",
                                "visibility",
                              ])
+
+      # Add any arguments defined by the invoker.
+      if (defined(invoker.errorprone_args)) {
+        errorprone_args = invoker.errorprone_args
+      }
+
       deps += [ "//third_party/jni_zero:jni_zero_java" ]
     }
   }
