@@ -51,6 +51,24 @@
       "parentUuid": "1749226c_970e5182",
       "revId": "9f2bef966b460b835c59e9297219a83a6bbec2e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85580076_7b008e48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6425
+      },
+      "writtenOn": "2026-02-16T14:51:17Z",
+      "side": 1,
+      "message": "Looking at the code initDecode always has width / height in the settings object, so it must be these are zero then.\n\nFor dynamic updates there is check:\n```\n    if (frame.encodedWidth * frame.encodedHeight \u003e 0\n        \u0026\u0026 (frame.encodedWidth !\u003d width || frame.encodedHeight !\u003d height)) {\n```\n\nWhich would filter out any zero values.\n\nI\u0027m not sure if the zero width / height in initDecode is expected or if that would be a bug somewhere else then?",
+      "parentUuid": "c9dfa218_fbe8e325",
+      "revId": "9f2bef966b460b835c59e9297219a83a6bbec2e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
