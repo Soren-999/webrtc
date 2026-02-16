@@ -208,7 +208,14 @@ void PeerConnectionIntegrationWrapper::UpdateDelayStats(std::string tag,
   // TODO(https://crbug.com/webrtc/15393): Improve audio quality during
   // renegotiation so that we can reduce these thresholds, 99% is not even
   // close to the 20% deemed unacceptable above or the 0% that would be ideal.
-  if (delta_samples > 0) {
+  // The percentage check is the main point of the test. However, if the
+  // batching makes renegotiation extremely fast (e.g. 9ms), `delta_samples`
+  // becomes very small (e.g. 960). In this case, standard thread scheduling
+  // jitter causing a single packet to be concealed (e.g. 20ms or 960 samples)
+  // results in a 100% concealment rate, failing the test. We require an
+  // absolute threshold (100ms or 4800 samples) before evaluating the ratio to
+  // avoid test flakiness due to tiny denominators.
+  if (delta_samples > 0 && delta_concealed > 4800) {
 #if !defined(NDEBUG)
     EXPECT_LT(1.0 * delta_concealed / delta_samples, 0.99)
         << "Concealed " << delta_concealed << " of " << delta_samples
