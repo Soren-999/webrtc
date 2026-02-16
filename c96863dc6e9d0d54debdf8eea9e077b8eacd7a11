@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c1ca41_a5c9a7fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-16T11:27:50Z",
+      "side": 1,
+      "message": "I asked Gemini to switch ArrayView to nicer iterators, and it pulled in a couple of other ones too. Makes sense?",
+      "revId": "c96863dc6e9d0d54debdf8eea9e077b8eacd7a11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
