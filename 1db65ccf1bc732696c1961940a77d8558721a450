@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1439fd8_877bed5a",
+        "filename": "rtc_base/virtual_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-16T09:22:28Z",
+      "side": 1,
+      "message": "Because I am using the std::as_bytes utility. That only works with std::span.",
+      "parentUuid": "6e5c879c_80243568",
+      "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93423e29_efd0324f",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bed4739_b0a8198e",
+        "filename": "rtc_base/virtual_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-16T09:22:28Z",
+      "side": 1,
+      "message": "Yes - the `as_bytes` call is the safe way to convert a span of ints to a byte span. We don\u0027t have that utility in ArrayView.",
+      "parentUuid": "93423e29_efd0324f",
+      "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da21978c_8d8f6b75",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-02-14T11:07:53Z",
       "side": 1,
       "message": "no need for `webrtc::`",
+      "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038ff5fb_aed946ad",
+        "filename": "rtc_base/virtual_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-16T09:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da21978c_8d8f6b75",
       "revId": "1db65ccf1bc732696c1961940a77d8558721a450",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
