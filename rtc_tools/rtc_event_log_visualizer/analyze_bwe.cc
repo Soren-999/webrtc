@@ -700,7 +700,7 @@ void CreateScreamSimulationRefWindowGraph(const ParsedRtcEventLog& parsed_log,
   float send_window_state_switch =
       config.GetCallTimeSec(simulation.updates().front().time);
   SendWindowUsage send_window_usage = SendWindowUsage::kBelowRefWindow;
-
+  float last_time = config.CallBeginTimeSec();
   for (const LogScreamSimulation::State& state : simulation.updates()) {
     ref_window_series.points.emplace_back(config.GetCallTimeSec(state.time),
                                           state.ref_window.bytes());
@@ -708,8 +708,8 @@ void CreateScreamSimulationRefWindowGraph(const ParsedRtcEventLog& parsed_log,
                                             state.ref_window_i.bytes());
     max_data_in_flight.points.emplace_back(config.GetCallTimeSec(state.time),
                                            state.max_data_in_flight.bytes());
-    data_in_flight.points.emplace_back(config.GetCallTimeSec(state.time),
-                                       state.data_in_flight.bytes());
+    // Plot the max data in flight before the feedback.
+    data_in_flight.points.emplace_back(last_time, state.data_in_flight.bytes());
     if (state.send_window_usage != send_window_usage) {
       last_series->intervals.emplace_back(send_window_state_switch,
                                           config.GetCallTimeSec(state.time));
@@ -727,6 +727,7 @@ void CreateScreamSimulationRefWindowGraph(const ParsedRtcEventLog& parsed_log,
           break;
       }
     }
+    last_time = config.GetCallTimeSec(state.time);
   }
   last_series->intervals.emplace_back(send_window_state_switch,
                                       config.CallEndTimeSec());
@@ -754,6 +755,10 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
       "RefWindowScaleFactorDueToIncreasedDelay", LineStyle::kStep);
   TimeSeries ref_window_scale_factor_due_to_delay_variation(
       "RefWindowScaleFactorDueToDelayVariation", LineStyle::kStep);
+  TimeSeries ref_window_scale_factor_close_to_ref_window_i(
+      "RefWindowScaleFactorCloseToRefWindowI", LineStyle::kStep);
+  TimeSeries ref_window_combined_increase_scale_factor(
+      "RefWindowCombinedIncreaseScaleFactor", LineStyle::kStep);
 
   LogScreamSimulation simulation({.rate_window = config.window_duration_},
                                  config.env_);
@@ -772,6 +777,12 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
     ref_window_scale_factor_due_to_delay_variation.points.emplace_back(
         config.GetCallTimeSec(state.time),
         state.ref_window_scale_factor_due_to_delay_variation);
+    ref_window_scale_factor_close_to_ref_window_i.points.emplace_back(
+        config.GetCallTimeSec(state.time),
+        state.ref_window_scale_factor_close_to_ref_window_i);
+    ref_window_combined_increase_scale_factor.points.emplace_back(
+        config.GetCallTimeSec(state.time),
+        state.ref_window_combined_increase_scale_factor);
   }
   plot->AppendTimeSeries(std::move(queue_delay_dev_norm_series));
   plot->AppendTimeSeries(std::move(l4s_alpha_series));
@@ -780,6 +791,9 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
       std::move(ref_window_scale_factor_due_to_increased_delay));
   plot->AppendTimeSeries(
       std::move(ref_window_scale_factor_due_to_delay_variation));
+  plot->AppendTimeSeries(
+      std::move(ref_window_scale_factor_close_to_ref_window_i));
+  plot->AppendTimeSeries(std::move(ref_window_combined_increase_scale_factor));
 
   plot->SetXAxis(config.CallBeginTimeSec(), config.CallEndTimeSec(), "Time (s)",
                  kLeftMargin, kRightMargin);
