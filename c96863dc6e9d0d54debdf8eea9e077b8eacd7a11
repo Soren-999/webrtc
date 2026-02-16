@@ -16,6 +16,69 @@
       "message": "I asked Gemini to switch ArrayView to nicer iterators, and it pulled in a couple of other ones too. Makes sense?",
       "revId": "c96863dc6e9d0d54debdf8eea9e077b8eacd7a11",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c2d1be_6c4fe202",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-16T12:00:54Z",
+      "side": 1,
+      "message": "May be do not introduce an `iterator` as it is unclear if it will be helpful for this type.\n(`const_iterator` is clearly helpful)",
+      "revId": "c96863dc6e9d0d54debdf8eea9e077b8eacd7a11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017284b4_7945eaba",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-16T12:00:54Z",
+      "side": 1,
+      "message": "can you please alias const_iterator just to iterator:\n\n`using const_iterator \u003d ArrayView\u003cconst uint8_t\u003e::iterator;`\n\nThat iterator is as safe as const_iterator as it also doesn\u0027t allow to modify the elements.\nHowever std::span doesn\u0027t have a const_iterator until c++23, so that would save an extra edit for issues.webrtc.org/439801349",
+      "range": {
+        "startLine": 149,
+        "startChar": 51,
+        "endLine": 149,
+        "endChar": 65
+      },
+      "revId": "c96863dc6e9d0d54debdf8eea9e077b8eacd7a11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d919b8_0b93f0f7",
+        "filename": "rtc_base/copy_on_write_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-16T12:00:54Z",
+      "side": 1,
+      "message": "Prefer to put aliases at the very top\n\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order\n\n“Within each section, prefer grouping similar kinds of declarations together, and prefer the following order:\n\n 1. Types and type aliases (typedef, using, enum, nested structs and classes, and friend types)\n 2. ...\n 3. ...\n 4. ...\n 5. Constructors and assignment operators\n”",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 66
+      },
+      "revId": "c96863dc6e9d0d54debdf8eea9e077b8eacd7a11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
