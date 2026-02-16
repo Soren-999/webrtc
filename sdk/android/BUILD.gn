@@ -1599,6 +1599,10 @@ if (is_android) {
       min_sdk_version = 23
       target_sdk_version = 24
 
+      # This test intentionally uses android.util.Log to avoid
+      # depending on //base.
+      errorprone_args = [ "-Xep:NoAndroidLog:OFF" ]
+
       sources = [
         "instrumentationtests/src/org/webrtc/AndroidVideoDecoderInstrumentationTest.java",
         "instrumentationtests/src/org/webrtc/BuiltinAudioCodecsFactoryFactoryTest.java",
