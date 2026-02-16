@@ -207,11 +207,11 @@ NetworkControlUpdate ScreamNetworkController::CreateUpdate(Timestamp now) {
 }
 
 std::optional<PacerConfig> ScreamNetworkController::MaybeCreatePacerConfig() {
-  // Allow sending packets in larger bursts if data in flight is lower than
-  // reference window.
+  // Allow sending packets in larger bursts if it was a long time since last
+  // congestion event.
   TimeDelta pacing_window =
-      (scream_->delay_based_congestion_control().IsQueueDelayDetected() ||
-       scream_->l4s_alpha() > 0.001)
+      (env_.clock().CurrentTime() -
+       scream_->last_reaction_to_congestion_time()) < TimeDelta::Seconds(30)
           ? TimeDelta::Millis(10)
           : default_pacing_window_;
   DataRate target_rate = scream_->target_rate();

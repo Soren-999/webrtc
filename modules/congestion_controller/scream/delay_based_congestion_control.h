@@ -31,7 +31,8 @@ class DelayBasedCongestionControl {
  public:
   explicit DelayBasedCongestionControl(ScreamV2Parameters params);
 
-  void OnTransportPacketsFeedback(const TransportPacketsFeedback& msg);
+  void OnTransportPacketsFeedback(const TransportPacketsFeedback& msg,
+                                  TimeDelta pacing_window);
 
   // Set a limit on how much the reference window can be reduced due to
   // increased delay.
@@ -64,6 +65,7 @@ class DelayBasedCongestionControl {
   TimeDelta queue_delay() const { return queue_delay_avg_; }
 
   double queue_delay_dev_norm() const { return queue_delay_dev_norm_; }
+  double queue_delay_dev_norm_max() const { return queue_delay_dev_norm_max_; }
 
   // Scales the reference window increase/decrease due to increased delay if L4S
   // does not appear to be used. See 4.2.2.1.
@@ -87,6 +89,17 @@ class DelayBasedCongestionControl {
                       0.0, 1.0);
   }
 
+  double ref_window_scale_factor_due_to_delay_variation_max(
+      double ref_window_mss_ratio) const {
+    // 4.2.1.4.
+    double queue_delay_dev_norm_threshold =
+        std::max(0.05, 0.1 * (1.0 - ref_window_mss_ratio / 0.1));
+    return std::clamp(
+        (queue_delay_dev_norm_threshold - queue_delay_dev_norm_max_) /
+            queue_delay_dev_norm_threshold,
+        0.0, 1.0);
+  }
+
   TimeDelta rtt() const { return last_smoothed_rtt_; }
 
   double l4s_alpha_v() const;
@@ -96,7 +109,10 @@ class DelayBasedCongestionControl {
     return std::min(next_base_delay_, base_delay_history_.GetMin());
   }
   void UpdateSmoothedRtt(TimeDelta rtt_sample);
-  void UpdateQueueDelayAverage(TimeDelta one_way_delay);
+  void UpdateQueueDelayAverage(TimeDelta min_qdelay_per_feedback);
+  void UpdateQueueDelayDevNorm(TimeDelta packet_qdelay);
+  void UpdateQueueDelayDevNormMax(TimeDelta packet_qdelay,
+                                  TimeDelta pacing_window);
 
   const ScreamV2Parameters params_;
 
@@ -110,9 +126,12 @@ class DelayBasedCongestionControl {
 
   Timestamp min_queue_delay_above_threshold_start_ = Timestamp::MinusInfinity();
   TimeDelta last_smoothed_rtt_ = TimeDelta::Zero();
+  TimeDelta last_min_rtt_sample_ = TimeDelta::PlusInfinity();
   Timestamp last_update_qdelay_avg_time_ = Timestamp::MinusInfinity();
+  TimeDelta last_min_queue_delay_sample_ = TimeDelta::PlusInfinity();
   TimeDelta queue_delay_avg_ = TimeDelta::PlusInfinity();
   double queue_delay_dev_norm_ = 0.0;
+  double queue_delay_dev_norm_max_ = 0.0;
 };
 
 }  // namespace webrtc

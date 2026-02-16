@@ -42,6 +42,7 @@ namespace webrtc {
 namespace {
 
 using test::GetAvailableSendBitrate;
+using test::GetCurrentRoundTripTime;
 using test::GetFirstReportAtOrAfter;
 using test::GetPacketsLost;
 using test::GetPacketsReceived;
@@ -52,8 +53,11 @@ using test::GetPacketsSentWithEct1;
 using test::GetStatsAndProcess;
 using test::PeerScenario;
 using test::PeerScenarioClient;
+using ::testing::AllOf;
 using ::testing::Each;
+using ::testing::Gt;
 using ::testing::HasSubstr;
+using ::testing::Lt;
 using ::testing::TestWithParam;
 
 #if defined(ADDRESS_SANITIZER)
@@ -71,6 +75,18 @@ MATCHER_P2(AvailableSendBitrateIsBetween, low, high, "") {
   *result_listener << "the available send bitrate is " << available_bwe.kbps()
                    << "kbps, which is not between " << low.kbps() << "kbps and "
                    << high.kbps() << " kbps";
+
+  return false;
+}
+
+MATCHER_P2(CurrentRoundTripTimeIsBetween, low, high, "") {
+  TimeDelta rtt = GetCurrentRoundTripTime(arg);
+  if (rtt > low && rtt < high) {
+    return true;
+  }
+  *result_listener << "the current round trip time is " << rtt.ms()
+                   << "ms, which is not between " << low.ms() << "ms and "
+                   << high.ms() << " ms";
 
   return false;
 }
@@ -188,6 +204,7 @@ struct SendMediaTestParams {
       {"WebRTC-Bwe-ScreamV2", "Enabled"}};
 
   bool send_audio = true;
+  bool video_start_muted = false;
   PeerScenarioClient::VideoSendTrackConfig caller_video_conf = {
       .generator = {.squares_video =
                         test::FrameGeneratorCapturerConfig::SquaresVideo{
@@ -214,7 +231,11 @@ SendMediaTestResult SendMediaInOneDirection(SendMediaTestParams params,
   if (params.send_audio) {
     caller->CreateAudio("AUDIO_1", {});
   }
-  caller->CreateVideo("VIDEO_1", params.caller_video_conf);
+  test::PeerScenarioClient::VideoSendTrack track =
+      caller->CreateVideo("VIDEO_1", params.caller_video_conf);
+  if (params.video_start_muted) {
+    track.source->Stop();
+  }
 
   s.SimpleConnection(caller, callee, std::move(params.caller_to_callee_path),
                      std::move(params.callee_to_caller_path));
@@ -225,6 +246,9 @@ SendMediaTestResult SendMediaInOneDirection(SendMediaTestParams params,
     s.ProcessMessages(params.stats_interval);
     result.caller_stats.push_back(GetStatsAndProcess(s, caller));
     result.callee_stats.push_back(GetStatsAndProcess(s, callee));
+    RTC_LOG(LS_INFO) << "Caller stats: "
+                     << GetAvailableSendBitrate(result.caller_stats.back())
+                     << "time " << s.net()->Now();
   }
   return result;
 }
@@ -281,6 +305,31 @@ TEST(ScreamTest,
   EXPECT_THAT(result.caller().subview(9), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(1200),
                                               DataRate::KilobitsPerSec(5000))));
+}
+
+TEST(ScreamTest,
+     MaybeTest(LinkCapacityIncreaseFrom80KbitTo5MbpsAfter5sVideoMutedNoEcn)) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  SendMediaTestParams params;
+  params.video_start_muted = true;
+  params.caller_to_callee_path = CreateNetworkPathWithChangedCapacityAfter5s(
+      s, DataRate::KilobitsPerSec(80), DataRate::KilobitsPerSec(5000));
+  params.callee_to_caller_path =
+      CreateNetworkPath(s, /*use_dual_pi= */ false,
+                        DataRate::KilobitsPerSec(3000), TimeDelta::Millis(25));
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+  // Stats 2-5s
+  EXPECT_THAT(
+      result.caller().subview(1, 3),
+      Each(AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(10),
+                                         DataRate::KilobitsPerSec(100))));
+  EXPECT_THAT(result.caller()[4],
+              CurrentRoundTripTimeIsBetween(TimeDelta::Millis(40),
+                                            TimeDelta::Millis(100)));
+  // Stats after 9s
+  EXPECT_THAT(result.caller_stats.back(),
+              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(1200),
+                                            DataRate::KilobitsPerSec(5000)));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity600KbpsRtt20msNoEcn)) {
@@ -406,7 +455,7 @@ TEST(ScreamTest, MaybeTest(LinkCapacity1500KbpsRtt30msNoEcn)) {
 TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcn)) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;
-  params.test_duration = TimeDelta::Seconds(30);
+  params.test_duration = TimeDelta::Seconds(60);
   params.callee_to_caller_path =
       CreateNetworkPath(s, /*use_dual_pi= */ false,
                         DataRate::KilobitsPerSec(2000), TimeDelta::Millis(25));
@@ -417,7 +466,7 @@ TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcn)) {
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(1500),
-                                              DataRate::KilobitsPerSec(2300))));
+                                              DataRate::KilobitsPerSec(2400))));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msEcn)) {
@@ -582,7 +631,7 @@ TEST(ScreamTest, MaybeTest(ScreencastSlideChangeRepeatedDelaySpikes)) {
   // TODO: bugs.webrtc.org/447037083 - consider improving resilience by limiting
   // queue delay from one feedback.
   EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(100),
+                                              DataRate::KilobitsPerSec(500),
                                               DataRate::KilobitsPerSec(4000))));
 }
 
@@ -597,16 +646,14 @@ TEST(ScreamTest, MaybeTest(LinkCapacity5MbitRepeatedDelaySpikesNoEcn)) {
       TimeDelta::Millis(200));
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
 
-  // TODO: bugs.webrtc.org/447037083 - consider improving resilience by limiting
-  // queue delay from one feedback.
-  EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(500),
-                                              DataRate::KilobitsPerSec(5000))));
+  EXPECT_THAT(result.caller(), Each(AvailableSendBitrateIsBetween(
+                                   DataRate::KilobitsPerSec(1200),
+                                   DataRate::KilobitsPerSec(5000))));
 }
 
 TEST(ScreamTest, MaybeTest(RampupFastOnLinkCapacity50Mbit20MsRttNoEcn)) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
-  SendMediaTestParams params{.test_duration = TimeDelta::Millis(300),
+  SendMediaTestParams params{.test_duration = TimeDelta::Millis(400),
                              .stats_interval = TimeDelta::Millis(100)};
   params.caller_to_callee_path =
       CreateNetworkPath(s, /*use_dual_pi= */ false,
@@ -619,7 +666,7 @@ TEST(ScreamTest, MaybeTest(RampupFastOnLinkCapacity50Mbit20MsRttNoEcn)) {
   // TODO: bugs.webrtc.org/447037083 - On a good network, we should be able to
   // let the bitrate increase by 50% every RTT.
   EXPECT_THAT(result.caller_stats.back(),
-              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(500),
+              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(1100),
                                             DataRate::KilobitsPerSec(5000)));
 }
 
@@ -634,10 +681,14 @@ TEST(ScreamTest, MaybeTest(LinkCapacity100Kbit50msRttNoEcn)) {
                         DataRate::KilobitsPerSec(100), TimeDelta::Millis(25));
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
 
-  // TODO: bugs.webrtc.org/447037083 - Investigate how the delay can be reduced.
+  // CurrentRountTrimeTime is using STUN pings for calculating RTT, not
+  // RTP/RTCP.
+  EXPECT_THAT(result.caller_stats.back(),
+              CurrentRoundTripTimeIsBetween(TimeDelta::Millis(50),
+                                            TimeDelta::Millis(120)));
   EXPECT_THAT(result.caller(), Each(AvailableSendBitrateIsBetween(
-                                   DataRate::KilobitsPerSec(30),
-                                   DataRate::KilobitsPerSec(150))));
+                                   DataRate::KilobitsPerSec(10),
+                                   DataRate::KilobitsPerSec(110))));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity1MbitRtt50msWithShortQueuesNoEcn)) {
@@ -655,6 +706,10 @@ TEST(ScreamTest, MaybeTest(LinkCapacity1MbitRtt50msWithShortQueuesNoEcn)) {
   EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(200),
                                               DataRate::KilobitsPerSec(1100))));
+  EXPECT_THAT(
+      GetPacketsLost(result.callee_stats.back()) /
+          static_cast<double>(GetPacketsSent(result.caller_stats.back())),
+      Lt(0.05));
 }
 
 TEST(ScreamTest,
@@ -672,10 +727,9 @@ TEST(ScreamTest,
 
   ASSERT_GE(GetPacketsLost(result.callee_stats.back()),
             0.05 * GetPacketsSent(result.caller_stats.back()));
-  // Ignore estimate during rampup.
-  EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(200),
-                                              DataRate::KilobitsPerSec(1100))));
+  EXPECT_THAT(result.caller(), Each(AvailableSendBitrateIsBetween(
+                                   DataRate::KilobitsPerSec(100),
+                                   DataRate::KilobitsPerSec(1100))));
 }
 
 TEST(ScreamTest, MaybeTest(ReturnLinkWithBurstLoss)) {
@@ -744,12 +798,13 @@ TEST(ScreamTest, MaybeTest(LinkCapacity5MbitPolicedTo256Kbit)) {
 
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
 
-  // TODO: bugs.webrtc.org/447037083 - Improve Scream at low bitrates with
-  // policed networks. Make it less aggressive to ramp up after backdown due to
-  // loss. Consider lowering min ref window.
   EXPECT_THAT(result.caller().subview(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(50),
-                                              DataRate::KilobitsPerSec(1100))));
+                                              DataRate::KilobitsPerSec(150),
+                                              DataRate::KilobitsPerSec(900))));
+  EXPECT_THAT(
+      GetPacketsLost(result.callee_stats.back()) /
+          static_cast<double>(GetPacketsSent(result.caller_stats.back())),
+      AllOf(Lt(0.08), Gt(0.01)));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity5MbitWithCrossTrafficNoEcn)) {
