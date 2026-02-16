@@ -16,6 +16,24 @@
       "message": "wait, this differs from what aom/aom_encoder.h typically which is (1 \u003c\u003c 1) while nothing is (1 \u003c\u003c 3)?",
       "revId": "b581b3e134a72265af5ab27a3d4bce93e4a430d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eda1dd5_a1a1813c",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-02-16T08:39:28Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right - I must have looked at another enum. Thankfully it doesn\u0027t make any functional difference. If the libaom version used doesn\u0027t support psnr (1\u003c\u003c1) then it definitely won\u0027t support this flag either, and any unknown flag will just result in a silent ignore.\n\nOn this topic, I think it would be good to remove this whole section. If you\u0027re compiling the libwebrtc aom wrapper, then it\u0027s reasonable to expect you use the libwebrtc aom dependency. If you\u0027re going to roll your own custom libaom version it\u0027s probably better that you fork the libaom wrapper too.",
+      "parentUuid": "ddf9968b_da72eee0",
+      "revId": "b581b3e134a72265af5ab27a3d4bce93e4a430d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
