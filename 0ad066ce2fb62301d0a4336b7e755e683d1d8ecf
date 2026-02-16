@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f030bd8d_3ea3eba1",
+        "filename": "pc/audio_rtp_receiver_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-16T13:24:01Z",
+      "side": 1,
+      "message": "Wouldn\u0027t use passing std::move(setup_task) work here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 30
+      },
+      "revId": "0ad066ce2fb62301d0a4336b7e755e683d1d8ecf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
