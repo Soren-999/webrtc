@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6be20e2_cc4d4b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-16T14:36:25Z",
+      "side": 1,
+      "message": "I\u0027ve noticed that there are a flow (both offerer and answerer) creating transceiver which is still not covered. I will update it, and then mark PR as ready for the reviw",
+      "revId": "e24aaa9ea4d94df9a866af048f24c353af0cb141",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
