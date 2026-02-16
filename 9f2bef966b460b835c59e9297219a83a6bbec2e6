@@ -69,6 +69,24 @@
       "parentUuid": "c9dfa218_fbe8e325",
       "revId": "9f2bef966b460b835c59e9297219a83a6bbec2e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90046c1_e0f0ef4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-16T16:17:58Z",
+      "side": 1,
+      "message": "Good point, I see what you mean. I\u0027ll dig through the init/config path and call sites in more detail to verify whether initDecode can legitimately receive 0x0 in this flow.",
+      "parentUuid": "85580076_7b008e48",
+      "revId": "9f2bef966b460b835c59e9297219a83a6bbec2e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
