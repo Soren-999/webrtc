@@ -250,4 +250,19 @@ RenderingSimulator::Results RenderingSimulator::Simulate(
   return results;
 }
 
+SamplesStatsCounter RenderingSimulator::Stream::InterRenderTimeMs() {
+  SortByRenderOrder(frames);
+  return BuildSamplesMs(&InterRenderTime);
+}
+
+SamplesStatsCounter RenderingSimulator::Stream::InterDecodedTimeMs() {
+  SortByDecodedOrder(frames);
+  return BuildSamplesMs(&InterDecodedTime);
+}
+
+SamplesStatsCounter RenderingSimulator::Stream::InterRenderedTimeMs() {
+  SortByRenderedOrder(frames);
+  return BuildSamplesMs(&InterRenderedTime);
+}
+
 }  // namespace webrtc::video_timing_simulator
