@@ -171,7 +171,7 @@ RTCError MaybeIgnorePacketization(const MediaChannelParameters& new_params,
 }  // namespace
 
 BaseChannel::BaseChannel(
-    TaskQueueBase* worker_thread,
+    Thread* worker_thread,
     Thread* network_thread,
     TaskQueueBase* signaling_thread,
     std::unique_ptr<MediaSendChannelInterface> send_media_channel_impl,
@@ -544,7 +544,12 @@ void BaseChannel::OnRtpPacket(const RtpPacketReceived& parsed_packet) {
   if (on_packet_received_n_) {
     on_packet_received_n_(parsed_packet);
   }
+
   media_receive_channel()->OnPacketReceived(parsed_packet);
+
+  if (media_type() == MediaType::AUDIO) {
+    worker_thread_->RequestYield();
+  }
 }
 
 bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
@@ -926,7 +931,7 @@ void BaseChannel::SignalSentPacket_n(const SentPacketInfo& sent_packet) {
 }
 
 VoiceChannel::VoiceChannel(
-    TaskQueueBase* worker_thread,
+    Thread* worker_thread,
     Thread* network_thread,
     TaskQueueBase* signaling_thread,
     std::unique_ptr<VoiceMediaSendChannelInterface> media_send_channel,
@@ -1093,7 +1098,7 @@ bool VoiceChannel::SetRemoteContent_w(const MediaContentDescription* content,
 }
 
 VideoChannel::VideoChannel(
-    TaskQueueBase* worker_thread,
+    Thread* worker_thread,
     Thread* network_thread,
     TaskQueueBase* signaling_thread,
     std::unique_ptr<VideoMediaSendChannelInterface> media_send_channel,
@@ -1110,8 +1115,7 @@ VideoChannel::VideoChannel(
                   mid,
                   srtp_required,
                   crypto_options,
-                  ssrc_generator) {
-}
+                  ssrc_generator) {}
 
 VideoChannel::~VideoChannel() {
   TRACE_EVENT0("webrtc", "VideoChannel::~VideoChannel");
