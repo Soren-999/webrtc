@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece063a1_0897387d",
+        "filename": "sdk/android/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-16T12:34:26Z",
+      "side": 1,
+      "message": "Add also something like https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni;l\u003d1251-1254;drc\u003d36df3ba0f1ee3c299d181018ced5e058cd3e39e4 to https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni;l\u003d1273;drc\u003d36df3ba0f1ee3c299d181018ced5e058cd3e39e4.",
+      "range": {
+        "startLine": 1602,
+        "startChar": 0,
+        "endLine": 1604,
+        "endChar": 51
+      },
+      "revId": "de4048ea747f63e1b2f0b762fe64608a856c6f5b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
