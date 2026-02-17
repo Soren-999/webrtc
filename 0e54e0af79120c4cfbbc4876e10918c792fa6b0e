@@ -16,6 +16,24 @@
       "message": "Should we put everything behind a compile time flag?\nUp until the point everything is implemented for packet transformer for all senders/receivers?\nOr it\u0027s ok to do changes partially without having this flag?",
       "revId": "0e54e0af79120c4cfbbc4876e10918c792fa6b0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a514d1_4a9ef438",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T03:16:25Z",
+      "side": 1,
+      "message": "When we build new interfaces that pull in large new dependencies, we land them behind a compile time flag. It\u0027s important that the binary size growth only happens when the feature is in fact wanted.\n\nWhen the change isn\u0027t that big, it\u0027s preferable to land them behind a *runtime* flag (using g3doc/field-trials.md) - this ensures that things like forgetting to add new functions to derived classes that are configuration dependent get caught early. Otherwise, bringing the feature out from behind a compile flag can be quite costly.\n\nIf a compile time flag is used, there should also be a bot that compiles the source with that flag set, so that breaking changes are caught early.",
+      "parentUuid": "0c15c81c_54e1d88c",
+      "revId": "0e54e0af79120c4cfbbc4876e10918c792fa6b0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
