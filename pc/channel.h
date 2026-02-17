@@ -82,7 +82,7 @@ class BaseChannel : public ChannelInterface,
 
   // Constructor for use when the MediaChannels are split
   BaseChannel(
-      TaskQueueBase* worker_thread,
+      Thread* worker_thread,
       Thread* network_thread,
       TaskQueueBase* signaling_thread,
       std::unique_ptr<MediaSendChannelInterface> media_send_channel,
@@ -93,7 +93,7 @@ class BaseChannel : public ChannelInterface,
       UniqueRandomIdGenerator* ssrc_generator);
   ~BaseChannel() override;
 
-  TaskQueueBase* worker_thread() const { return worker_thread_; }
+  Thread* worker_thread() const { return worker_thread_; }
   Thread* network_thread() const { return network_thread_; }
   const std::string& mid() const override { return demuxer_criteria_.mid(); }
   // TODO(deadbeef): This is redundant; remove this.
@@ -317,7 +317,7 @@ class BaseChannel : public ChannelInterface,
   void DisconnectFromRtpTransport_n() RTC_RUN_ON(network_thread());
   void SignalSentPacket_n(const SentPacketInfo& sent_packet);
 
-  TaskQueueBase* const worker_thread_;
+  Thread* const worker_thread_;
   Thread* const network_thread_;
   TaskQueueBase* const signaling_thread_;
   scoped_refptr<PendingTaskSafetyFlag> alive_;
@@ -380,7 +380,7 @@ class BaseChannel : public ChannelInterface,
 class VoiceChannel : public BaseChannel {
  public:
   VoiceChannel(
-      TaskQueueBase* worker_thread,
+      Thread* worker_thread,
       Thread* network_thread,
       TaskQueueBase* signaling_thread,
       std::unique_ptr<VoiceMediaSendChannelInterface> send_channel_impl,
@@ -448,7 +448,7 @@ class VoiceChannel : public BaseChannel {
 class VideoChannel : public BaseChannel {
  public:
   VideoChannel(
-      TaskQueueBase* worker_thread,
+      Thread* worker_thread,
       Thread* network_thread,
       TaskQueueBase* signaling_thread,
       std::unique_ptr<VideoMediaSendChannelInterface> media_send_channel,

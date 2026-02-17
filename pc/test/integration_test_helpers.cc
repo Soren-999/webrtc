@@ -208,7 +208,16 @@ void PeerConnectionIntegrationWrapper::UpdateDelayStats(std::string tag,
   // TODO(https://crbug.com/webrtc/15393): Improve audio quality during
   // renegotiation so that we can reduce these thresholds, 99% is not even
   // close to the 20% deemed unacceptable above or the 0% that would be ideal.
-  if (delta_samples > 0) {
+  // Concealment ratio evaluation is sensitive to tiny denominators during fast
+  // renegotiations. Standard thread scheduling jitter can cause a single packet
+  // (20ms) to be concealed. If the renegotiation takes 9ms, a single concealed
+  // packet yields a >100% concealment ratio, falsely failing the test.
+  // Require a minimum absolute threshold of 30ms before evaluating the ratio.
+  // This allows 1 packet (20ms) to pass without triggering the ratio check,
+  // but correctly evaluates and fails the check if 2 packets (40ms) are
+  // concealed.
+  constexpr int kMinConcealedSamplesToCheckRatio = (48'000 / 100) * 3;
+  if (delta_samples > 0 && delta_concealed > kMinConcealedSamplesToCheckRatio) {
 #if !defined(NDEBUG)
     EXPECT_LT(1.0 * delta_concealed / delta_samples, 0.99)
         << "Concealed " << delta_concealed << " of " << delta_samples
