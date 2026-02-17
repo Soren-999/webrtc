@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b306da_e4d73b4a",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-17T09:49:20Z",
+      "side": 1,
+      "message": "What about this constructor?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 40
+      },
+      "revId": "585226511374672852a3744e030a4790da3cd010",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
