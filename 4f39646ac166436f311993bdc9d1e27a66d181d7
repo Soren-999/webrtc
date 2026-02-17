@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cc1dce_920ca31b",
+        "filename": "logging/rtc_event_log/rtc_event_log_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2663,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-02-17T09:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e5b48b_18180fd1",
+      "range": {
+        "startLine": 2663,
+        "startChar": 7,
+        "endLine": 2663,
+        "endChar": 26
+      },
+      "revId": "4f39646ac166436f311993bdc9d1e27a66d181d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50056c4f_60f9c703",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-02-17T09:23:30Z",
       "side": 1,
       "message": "nit: comma?",
+      "range": {
+        "startLine": 2667,
+        "startChar": 13,
+        "endLine": 2667,
+        "endChar": 15
+      },
+      "revId": "4f39646ac166436f311993bdc9d1e27a66d181d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f9a7f8_eae58d8e",
+        "filename": "logging/rtc_event_log/rtc_event_log_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-02-17T09:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50056c4f_60f9c703",
       "range": {
         "startLine": 2667,
         "startChar": 13,
