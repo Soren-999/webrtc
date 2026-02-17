@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06ef33a_e63a0c1c",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-17T14:29:12Z",
+      "side": 1,
+      "message": "good name!",
+      "parentUuid": "10afcd75_dc4ba4a8",
+      "revId": "709e82d933f926004ff21e0c1374b82d27089dad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "780b226b_15908e60",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80ee2d3_abed857b",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-17T14:29:12Z",
+      "side": 1,
+      "message": "current version will get DCHECK failure...and non-DCHECK nop. Right ?\nfeels safer.",
+      "parentUuid": "780b226b_15908e60",
+      "revId": "709e82d933f926004ff21e0c1374b82d27089dad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d81e771_322ee2ad",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-02-17T13:24:32Z",
       "side": 1,
       "message": "This is a change n behavior. Previously, the options handling would occur whether or not CapturePacket() was called. Intentional?",
+      "revId": "709e82d933f926004ff21e0c1374b82d27089dad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddc0a2e_557f343d",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-17T14:29:12Z",
+      "side": 1,
+      "message": "yes and no...\nI added a big comment to code and to cl description.",
+      "parentUuid": "0d81e771_322ee2ad",
       "revId": "709e82d933f926004ff21e0c1374b82d27089dad",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
