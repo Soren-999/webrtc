@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10afcd75_dc4ba4a8",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T13:24:32Z",
+      "side": 1,
+      "message": "Naming is confusing - suggest CallCompleteCallback.",
+      "revId": "709e82d933f926004ff21e0c1374b82d27089dad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780b226b_15908e60",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T13:24:32Z",
+      "side": 1,
+      "message": "Note that you will get exactly the same effect (failure on being called twice) more consistently by using this:\n```suggestion\n  std::move(complete_callback_)();\n```",
+      "revId": "709e82d933f926004ff21e0c1374b82d27089dad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d81e771_322ee2ad",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T13:24:32Z",
+      "side": 1,
+      "message": "This is a change n behavior. Previously, the options handling would occur whether or not CapturePacket() was called. Intentional?",
+      "revId": "709e82d933f926004ff21e0c1374b82d27089dad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
