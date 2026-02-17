@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7eebee4_8b010313",
+        "filename": "rtc_base/async_tcp_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T11:13:14Z",
+      "side": 1,
+      "message": "May be make it consistent with the change above that also copies data into itself.\n\ninbuf_.SetData(ArrayView(inbuf_).subspan(processed)) should work here:\n`SetData` uses absl::c_copy internally, so would work when copying to the left (beginning of the destination range is outside the source range)\n\nhttps://en.cppreference.com/w/cpp/algorithm/copy.html#Notes",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 37
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8066fc08_cb57204a",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T11:13:14Z",
+      "side": 1,
+      "message": "RTC_DCHECK_LE",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 14
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2c8e1f_f16651b1",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T11:13:14Z",
+      "side": 1,
+      "message": "this block likely belong outside \u0027SetData\u0027",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 5
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e710b21e_65f13ac2",
+        "filename": "rtc_base/socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T11:13:14Z",
+      "side": 1,
+      "message": "namespace is not needed here",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6beec95_ab653842",
+        "filename": "rtc_base/socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T11:13:14Z",
+      "side": 1,
+      "message": "either continue to use `len \u003e 0`\nor prefer `!buffer.payload.empty()` to align with \nhttps://clang.llvm.org/extra/clang-tidy/checks/readability/container-size-empty.html",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
