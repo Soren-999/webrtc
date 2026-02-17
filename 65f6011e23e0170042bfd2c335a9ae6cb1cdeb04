@@ -16,6 +16,23 @@
       "message": "Just replying to the question - haven\u0027t looked at the code yet.",
       "revId": "65f6011e23e0170042bfd2c335a9ae6cb1cdeb04",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5d7502_09b8a0c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-17T11:36:10Z",
+      "side": 1,
+      "message": "Looks like code coverage is complaining about coverage in the rtp_sender_interface.h. (empty default implementations)\nShould i add some unit tests for it as well? Those unittests won\u0027t really test anything, but it could make coverage happy...",
+      "revId": "65f6011e23e0170042bfd2c335a9ae6cb1cdeb04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
