@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8463ef_52fd2672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T02:58:13Z",
+      "side": 1,
+      "message": "The upstream requirement has landed; this needs a rebase. Suggest @mbonadei as a reviewer.",
+      "revId": "92c38af7767674e56fb3275885b049a23b8075ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
