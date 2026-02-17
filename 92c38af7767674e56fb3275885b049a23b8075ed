@@ -16,6 +16,29 @@
       "message": "The upstream requirement has landed; this needs a rebase. Suggest @mbonadei as a reviewer.",
       "revId": "92c38af7767674e56fb3275885b049a23b8075ed",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43905eaf_cc2d48e5",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-17T08:10:58Z",
+      "side": 1,
+      "message": "Do we want this in //build_overrides/build.gni or should it be in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni?\n\nIf we put this into webrtc.gni and default it to true, users can override it to false as a gn arg.\n\nAnd this will become similar to the other ones:\n\n```\n  if (rtc_hardening) {\n    defines +\u003d [ \"RTC_HARDENING\" ]\n  }\n```\n\nNote that I think we should send out a PSA to say this is ON by default since it is a change compared to today.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 3
+      },
+      "revId": "92c38af7767674e56fb3275885b049a23b8075ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
