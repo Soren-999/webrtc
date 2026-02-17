@@ -156,7 +156,7 @@ class ArrayView final : public array_view_internal::ArrayViewBase<T, Size> {
   using const_reference = const value_type&;
   using pointer = value_type*;
   using const_pointer = const value_type*;
-  using const_iterator = const T*;
+  using iterator = T*;
 
   // Construct an ArrayView from a pointer and a length.
   template <typename U>
@@ -276,19 +276,21 @@ class ArrayView final : public array_view_internal::ArrayViewBase<T, Size> {
   }
   T* begin() const { return this->data(); }
   T* end() const { return this->data() + this->size(); }
-  const T* cbegin() const { return this->data(); }
-  const T* cend() const { return this->data() + this->size(); }
+  ABSL_DEPRECATE_AND_INLINE()
+  const T* cbegin() const { return begin(); }
+  ABSL_DEPRECATE_AND_INLINE()
+  const T* cend() const { return end(); }
   std::reverse_iterator<T*> rbegin() const {
     return std::make_reverse_iterator(end());
   }
   std::reverse_iterator<T*> rend() const {
     return std::make_reverse_iterator(begin());
   }
-  std::reverse_iterator<const T*> crbegin() const {
-    return std::make_reverse_iterator(cend());
+  ABSL_DEPRECATE_AND_INLINE() std::reverse_iterator<const T*> crbegin() const {
+    return rbegin();
   }
-  std::reverse_iterator<const T*> crend() const {
-    return std::make_reverse_iterator(cbegin());
+  ABSL_DEPRECATE_AND_INLINE() std::reverse_iterator<const T*> crend() const {
+    return rend();
   }
 
   constexpr ArrayView<T> subspan(size_t offset,
