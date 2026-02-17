@@ -22,6 +22,30 @@
       },
       "revId": "eb08fb57a06e57cb60e0e36f781e58fee03d7175",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5f7260_94b7060c",
+        "filename": "api/audio/test/audio_view_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T12:16:33Z",
+      "side": 1,
+      "message": "It would, but it would check a different behavior:\nElementsAreArray does deep comparison (compare size and then that each element match),\nBut this test is about views and I think it wants to ensure that view points to exactly the same data.\n\n[In modules/rtp_rtcp I did change what behavior is tested, but there focus is not on views, but on actual data]",
+      "parentUuid": "8102e1da_5982a817",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 11
+      },
+      "revId": "eb08fb57a06e57cb60e0e36f781e58fee03d7175",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
