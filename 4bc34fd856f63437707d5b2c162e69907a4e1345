@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dbb13535_bb5443df",
+        "filename": "rtc_base/async_tcp_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T12:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7eebee4_8b010313",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 37
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8066fc08_cb57204a",
         "filename": "rtc_base/buffer.h",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2026-02-17T11:13:14Z",
       "side": 1,
       "message": "RTC_DCHECK_LE",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 14
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ad6949_7d2fb44c",
+        "filename": "rtc_base/buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T12:03:08Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8066fc08_cb57204a",
       "range": {
         "startLine": 368,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d194cd7_46770f8f",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T12:03:08Z",
+      "side": 1,
+      "message": "Done. Leftover from trying to get received inside SetData (it\u0027s used later).",
+      "parentUuid": "da2c8e1f_f16651b1",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 5
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e710b21e_65f13ac2",
@@ -93,6 +165,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21031eb0_fcc7f9f1",
+        "filename": "rtc_base/socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T12:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e710b21e_65f13ac2",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6beec95_ab653842",
@@ -106,6 +202,30 @@
       "writtenOn": "2026-02-17T11:13:14Z",
       "side": 1,
       "message": "either continue to use `len \u003e 0`\nor prefer `!buffer.payload.empty()` to align with \nhttps://clang.llvm.org/extra/clang-tidy/checks/readability/container-size-empty.html",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "4bc34fd856f63437707d5b2c162e69907a4e1345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a1a409_60db3b2f",
+        "filename": "rtc_base/socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T12:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6beec95_ab653842",
       "range": {
         "startLine": 32,
         "startChar": 6,
