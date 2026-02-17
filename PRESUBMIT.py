@@ -11,6 +11,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from contextlib import contextmanager
@@ -253,10 +254,8 @@ def CheckNoPragmaOnce(input_api, output_api, source_file_filter):
     return []
 
 
-def CheckNoFRIEND_TEST(# pylint: disable=invalid-name
-        input_api,
-        output_api,
-        source_file_filter):
+def CheckNoFRIEND_TEST(  # pylint: disable=invalid-name
+        input_api, output_api, source_file_filter):
     """Make sure that gtest's FRIEND_TEST() macro is not used, the
   FRIEND_TEST_ALL_PREFIXES() macro from testsupport/gtest_prod_util.h should be
   used instead since that allows for FLAKY_, FAILS_ and DISABLED_ prefixes."""
@@ -287,7 +286,8 @@ def IsLintDisabled(disabled_paths, file_path):
     return False
 
 
-def CheckApprovedFilesLintClean(input_api, output_api,
+def CheckApprovedFilesLintClean(input_api,
+                                output_api,
                                 source_file_filter=None):
     """Checks that all new or non-exempt .cc and .h files pass cpplint.py.
   This check is based on CheckChangeLintsClean in
@@ -372,6 +372,7 @@ def CheckNoMixingSources(input_api, gn_files, output_api):
 
   See bugs.webrtc.org/7743 for more context.
   """
+
     def _MoreThanOneSourceUsed(*sources_lists):
         sources_used = 0
         for source_list in sources_lists:
@@ -662,6 +663,29 @@ def CheckGnGen(input_api, output_api):
     return []
 
 
+def CheckTestRegistration(input_api, output_api):
+    """Verifies that all rtc_unittest targets are registered in a test suite.
+    This check uses static analysis of BUILD.gn files to ensure that every
+    rtc_unittest target is listed in at least one rtc_test_suite.
+    """
+    root_dir = input_api.change.RepositoryRoot()
+    script_path = os.path.join(root_dir, 'tools_webrtc',
+                               'check_test_registration.py')
+
+    try:
+        subprocess.check_output([sys.executable, script_path],
+                                cwd=root_dir,
+                                stderr=subprocess.STDOUT).decode('utf-8')
+        return []
+    except subprocess.CalledProcessError as e:
+        return [
+            output_api.PresubmitError(
+                'Test registration check failed. Every rtc_unittest must be '
+                'registered in an rtc_test_suite.\n' +
+                e.output.decode('utf-8'))
+        ]
+
+
 def CheckDeps(input_api, output_api):
     """Runs checkdeps """
     repo_root = input_api.change.RepositoryRoot()
@@ -678,6 +702,7 @@ def CheckDeps(input_api, output_api):
             output_api.PresubmitError('\n'.join(
                 deps_checker.results_formatter.GetResults())))
     return results
+
 
 def CheckUnwantedDependencies(input_api, output_api, source_file_filter):
     """Runs checkdeps on #include statements added in this
@@ -796,6 +821,7 @@ def CheckChangeHasBugField(input_api, output_api):
 
 def CheckJSONParseErrors(input_api, output_api, source_file_filter):
     """Check that JSON files do not contain syntax errors."""
+
     def FilterFile(affected_file):
         return (input_api.os_path.splitext(affected_file.LocalPath())[1]
                 == '.json' and source_file_filter(affected_file))
@@ -822,6 +848,7 @@ def CheckJSONParseErrors(input_api, output_api, source_file_filter):
 
 
 def RunPythonTests(input_api, output_api):
+
     def Join(*args):
         return input_api.os_path.join(input_api.PresubmitLocalPath(), *args)
 
@@ -1291,6 +1318,7 @@ def CheckChangeOnUpload(input_api, output_api):
     results = []
     results.extend(CommonChecks(input_api, output_api))
     results.extend(CheckGnGen(input_api, output_api))
+    results.extend(CheckTestRegistration(input_api, output_api))
     results.extend(
         input_api.canned_checks.CheckGNFormatted(input_api, output_api))
     return results
@@ -1378,6 +1406,7 @@ def CheckLFNewline(input_api, output_api, source_file_filter):
                     output_api.PresubmitError(error_msg.format(file_path)))
     return results
 
+
 def _ExtractAddRulesFromParsedDeps(parsed_deps):
     """Extract the rules that add dependencies from a parsed DEPS file.
 
@@ -1401,6 +1430,7 @@ def _ParseDeps(contents):
 
     # Stubs for handling special syntax in the root DEPS file.
     class VarImpl:
+
         def __init__(self, local_scope):
             self._local_scope = local_scope
 
