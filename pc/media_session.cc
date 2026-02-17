@@ -554,6 +554,12 @@ bool SetCodecsInAnswer(const MediaContentDescription* offer,
   return true;
 }
 
+// Negotiates SFrame support between the offer and the local answerer options.
+bool NegotiateSFrame(const MediaContentDescription* offer,
+                     const MediaDescriptionOptions& media_description_options) {
+  return offer->use_sframe() && media_description_options.use_sframe;
+}
+
 // Create a media content to be answered for the given `sender_options`
 // according to the given session_options.rtcp_mux, session_options.streams,
 // codecs, crypto, and current_streams.  If we don't currently have crypto (in
@@ -608,6 +614,7 @@ bool CreateMediaContentAnswer(
 
   answer->set_direction(NegotiateRtpTransceiverDirection(
       offer->direction(), media_description_options.direction));
+  answer->set_use_sframe(NegotiateSFrame(offer, media_description_options));
 
   return true;
 }
@@ -1215,6 +1222,7 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
   SetMediaProtocol(secure_transport, content_description.get());
 
   content_description->set_direction(media_description_options.direction);
+  content_description->set_use_sframe(media_description_options.use_sframe);
   bool has_codecs = !content_description->codecs().empty();
 
   session_description->AddContent(
