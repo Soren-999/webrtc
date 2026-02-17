@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9c1904_239b1928",
+        "filename": "api/uma_metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-17T10:51:29Z",
+      "side": 1,
+      "message": "This as documentation states should also result in the update to the `tools/metrics/histograms/metadata/web_rtc/enums.xml`. However, i think i don\u0027t have possibility to do the update there.",
+      "revId": "9b4c5ba35223083a3f8c83e7f79fbbc23cdc6a69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
