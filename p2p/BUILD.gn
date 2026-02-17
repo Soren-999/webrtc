@@ -1096,9 +1096,52 @@ if (rtc_include_tests) {
     ]
   }
 
-  rtc_library("rtc_p2p_unittests") {
-    testonly = true
+  rtc_unittest("stun_port_unittest") {
+    sources = [ "base/stun_port_unittest.cc" ]
+    deps = [
+      ":basic_packet_socket_factory",
+      ":p2p_test_utils",
+      ":port",
+      ":stun_port",
+      ":stun_request",
+      "../api:candidate",
+      "../api:field_trials",
+      "../api:field_trials_view",
+      "../api:mock_async_dns_resolver",
+      "../api:packet_socket_factory",
+      "../api:rtc_error_matchers",
+      "../api/environment",
+      "../api/environment:environment_factory",
+      "../api/transport:stun_types",
+      "../api/units:time_delta",
+      "../rtc_base:async_packet_socket",
+      "../rtc_base:checks",
+      "../rtc_base:crypto_random",
+      "../rtc_base:dscp",
+      "../rtc_base:gunit_helpers",
+      "../rtc_base:ip_address",
+      "../rtc_base:mdns_responder_interface",
+      "../rtc_base:net_helpers",
+      "../rtc_base:network",
+      "../rtc_base:network_constants",
+      "../rtc_base:rtc_base_tests_utils",
+      "../rtc_base:socket",
+      "../rtc_base:socket_address",
+      "../rtc_base:socket_factory",
+      "../rtc_base:socket_server",
+      "../rtc_base:threading",
+      "../rtc_base/network:received_packet",
+      "../system_wrappers:metrics",
+      "../test:create_test_environment",
+      "../test:create_test_field_trials",
+      "../test:test_support",
+      "../test:wait_until",
+      "//third_party/abseil-cpp/absl/functional:any_invocable",
+      "//third_party/abseil-cpp/absl/strings:string_view",
+    ]
+  }
 
+  rtc_unittest("rtc_p2p_unittests") {
     sources = [
       "base/async_stun_tcp_socket_unittest.cc",
       "base/connection_unittest.cc",
@@ -1109,7 +1152,6 @@ if (rtc_include_tests) {
       "base/port_allocator_unittest.cc",
       "base/port_unittest.cc",
       "base/stun_dictionary_unittest.cc",
-      "base/stun_port_unittest.cc",
       "base/stun_request_unittest.cc",
       "base/tcp_port_unittest.cc",
       "base/transport_description_factory_unittest.cc",
