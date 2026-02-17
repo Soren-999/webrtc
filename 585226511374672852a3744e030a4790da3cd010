@@ -46,6 +46,30 @@
       },
       "revId": "585226511374672852a3744e030a4790da3cd010",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71093c5_23fa02e2",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-17T10:02:09Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to work for me, https://godbolt.org/z/GYEerz5xa but feel free to take care of it in a followup.",
+      "parentUuid": "bed3ea12_9436d36a",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 40
+      },
+      "revId": "585226511374672852a3744e030a4790da3cd010",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
