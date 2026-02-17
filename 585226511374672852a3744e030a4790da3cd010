@@ -22,6 +22,30 @@
       },
       "revId": "585226511374672852a3744e030a4790da3cd010",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed3ea12_9436d36a",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T09:53:32Z",
+      "side": 1,
+      "message": "I haven\u0027t check if it is a problem, but I suspect\n`std::span(It first, size_type count)` would take over it.\n\nhttps://en.cppreference.com/w/cpp/container/span/span.html (2)\n\nIf I\u0027m wrong, I\u0027ll take care of this constructor in another patch.",
+      "parentUuid": "29b306da_e4d73b4a",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 40
+      },
+      "revId": "585226511374672852a3744e030a4790da3cd010",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
