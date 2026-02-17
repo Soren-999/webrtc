@@ -70,6 +70,24 @@
       "tag": "mailMessageId\u003d\u003cCANDN_yVAa8WJHZR6OzipFL81Wsx_uiubqjNZoSAuW1hKC_SghQ@mail.gmail.com\u003e",
       "revId": "5c1465ebc3d7ad2c6c005b1e512a0d08e4749371",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6554f3f_ecb47cd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-17T13:24:01Z",
+      "side": 1,
+      "message": "Thanks. I see, this is related to safe buffers. \n\n```\nclang: error: unable to load plugin \u0027/.../libunittests_unsafe_buffers.so\n```\n\nI will pass it to the right person.\n\nBut for this CL, I think you can remove the `No-Iwyu` and like tommi@ said, read the error and fix it in another patch set. But it looks green https://ci.chromium.org/ui/p/webrtc/builders/try/iwyu_verifier/11163/overview. So just remove the `No-Iwyu` from the CL description and you should be OK.",
+      "parentUuid": "aaac20ad_9802b32a",
+      "revId": "5c1465ebc3d7ad2c6c005b1e512a0d08e4749371",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
