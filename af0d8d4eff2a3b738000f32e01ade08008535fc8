@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb31363_990986b9",
+        "filename": "g3doc/style-guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-17T14:31:18Z",
+      "side": 1,
+      "message": "I think the only thing we cannot match is https://chromium.googlesource.com/chromium/src.git/+/HEAD/agents/ai_policy.md#recommendations.\n\nChromium created https://source.chromium.org/chromium/chromium/src/+/main:agents/prompts/eval/, which I am not sure we want to do.\n\nOpinions?",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 39
+      },
+      "revId": "af0d8d4eff2a3b738000f32e01ade08008535fc8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
