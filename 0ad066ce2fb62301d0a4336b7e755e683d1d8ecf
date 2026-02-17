@@ -22,6 +22,30 @@
       },
       "revId": "0ad066ce2fb62301d0a4336b7e755e683d1d8ecf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37dc9933_ebb21464",
+        "filename": "pc/audio_rtp_receiver_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-17T10:14:18Z",
+      "side": 1,
+      "message": "Not possible exactly like that since BlockingCall wants the callback param to be an lvalue, while `setup_task` must be invoked as an rvalue. However, I simplified this slightly now (1 line instead of 2).\nWould be nice though if BlockingCall was more like PostTask in this sense...",
+      "parentUuid": "f030bd8d_3ea3eba1",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 30
+      },
+      "revId": "0ad066ce2fb62301d0a4336b7e755e683d1d8ecf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
