@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33411bb3_1693f449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T11:00:06Z",
+      "side": 1,
+      "message": "Looks good, with comments.",
+      "revId": "512c9368810d7784eaaa908ccec00c1e5874c4ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b952d78_56482c1e",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2223,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T11:00:06Z",
+      "side": 1,
+      "message": "any particular reason for only testing those 2 combos of ICE and SSL role?",
+      "revId": "512c9368810d7784eaaa908ccec00c1e5874c4ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d80cf95_224c47b0",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T11:00:06Z",
+      "side": 1,
+      "message": "Question (not CL-blocking, so marking resolved): will the un-decodable packets be retransmitted at the DTLS layer, or will they be dropped and must be recovered at a higher level?\nSince this is usually the 1st packet of an iframe, this may be performance impacting. But packet loss has performance impact anyway, so no big deal.",
+      "revId": "512c9368810d7784eaaa908ccec00c1e5874c4ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ddbcb6_e18fb95f",
+        "filename": "p2p/dtls/dtls_transport_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T11:00:06Z",
+      "side": 1,
+      "message": "I don\u0027t think we should deviate from the naming convention for emphasis. if you want emphasis, do it in comments.\n```suggestion\n       VerifyThatDtls13ServerCannotDecodeBeforeBecomingWritable) {\n```",
+      "revId": "512c9368810d7784eaaa908ccec00c1e5874c4ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
