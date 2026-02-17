@@ -223,6 +223,24 @@
       "parentUuid": "b89bb8a4_cf647178",
       "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4510e5d_7fba982d",
+        "filename": "media/engine/simulcast_encoder_adapter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 4476281
+      },
+      "writtenOn": "2026-02-17T15:44:18Z",
+      "side": 1,
+      "message": "It looks like this CL passed the run now and has satisfactory test coverage. Can we Submit this to CQ next?",
+      "parentUuid": "34b9415d_2bd96dd8",
+      "revId": "3070ca2b76aa49bec9a57475277cbde0cbab4ded",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
