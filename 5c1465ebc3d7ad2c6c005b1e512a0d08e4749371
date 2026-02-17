@@ -106,6 +106,24 @@
       "parentUuid": "a6554f3f_ecb47cd9",
       "revId": "5c1465ebc3d7ad2c6c005b1e512a0d08e4749371",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7b3b08_6884b036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-17T14:54:39Z",
+      "side": 1,
+      "message": "Hi Tommi, I was able to see the output from the bot after Mirko triggered the run. It turns out the manual cleanup of the headers (removing the redundant \u003cstdio.h\u003e) was sufficient to satisfy the iwyu_verifier.\n\nThe bot is now green, so I have removed the No-Iwyu bypass tag from the description. I\u0027ve also filed the bug for the macOS tool failure as Mirko requested: https://issues.webrtc.org/issues/485150285",
+      "parentUuid": "ea0c6985_b4873aa5",
+      "revId": "5c1465ebc3d7ad2c6c005b1e512a0d08e4749371",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
