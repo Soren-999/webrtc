@@ -13,6 +13,7 @@
 
 #include <cstdio>
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -25,23 +26,33 @@
 
 namespace webrtc {
 
+class LazyNetEqSimulator;
+
 class EventLogAnalyzer {
   struct PlotDeclaration {
-    PlotDeclaration(const std::string& label, std::function<void(Plot*)> f)
+    PlotDeclaration(const std::string& label,
+                    std::function<void(PlotCollection*)> f)
         : label(label), plot_func(f) {}
     const std::string label;
     // TODO(terelius): Add a help text/explanation.
-    const std::function<void(Plot*)> plot_func;
+    const std::function<void(PlotCollection*)> plot_func;
   };
 
   class PlotMap {
    public:
-    void RegisterPlot(const std::string& label, std::function<void(Plot*)> f) {
+    void RegisterPlot(const std::string& label,
+                      std::function<void(PlotCollection*)> f) {
       for (const auto& plot : plots_) {
         RTC_DCHECK(plot.label != label)
             << "Can't use the same label for multiple plots";
       }
       plots_.push_back({label, f});
+    }
+
+    void RegisterPlot(const std::string& label, std::function<void(Plot*)> f) {
+      RegisterPlot(label, [f, label](PlotCollection* collection) {
+        f(collection->AppendNewPlot(label));
+      });
     }
 
     std::vector<PlotDeclaration>::const_iterator begin() const {
@@ -61,6 +72,7 @@ class EventLogAnalyzer {
   // modified while the EventLogAnalyzer is being used.
   EventLogAnalyzer(const ParsedRtcEventLog& log, bool normalize_time);
   EventLogAnalyzer(const ParsedRtcEventLog& log, const AnalyzerConfig& config);
+  ~EventLogAnalyzer();
 
   void CreateGraphsByName(const std::vector<std::string>& names,
                           PlotCollection* collection) const;
@@ -144,12 +156,17 @@ class EventLogAnalyzer {
   void CreateTriageNotifications() const;
   void PrintNotifications(FILE* file) const;
 
+  void SetNetEqReplacementFile(absl::string_view replacement_file_name,
+                               int file_sample_rate_hz);
+
  private:
   const ParsedRtcEventLog& parsed_log_;
 
   AnalyzerConfig config_;
 
   PlotMap plots_;
+
+  std::unique_ptr<LazyNetEqSimulator> neteq_simulator_;
 };
 
 }  // namespace webrtc

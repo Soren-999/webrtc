@@ -245,8 +245,7 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
     const ParsedRtcEventLog& parsed_log,
     uint32_t ssrc,
     absl::string_view replacement_file_name,
-    int file_sample_rate_hz,
-    absl::string_view field_trials) {
+    int file_sample_rate_hz) {
   std::unique_ptr<test::NetEqInput> input =
       test::CreateNetEqEventLogInput(parsed_log, ssrc);
   if (!input) {
@@ -281,7 +280,7 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
   NetEq::Config config;
   test::NetEqTest test(config, decoder_factory, codecs, /*text_log=*/nullptr,
                        /*neteq_factory=*/nullptr, std::move(input),
-                       std::move(output), callbacks, field_trials);
+                       std::move(output), callbacks);
   test.Run();
   return neteq_stats_getter;
 }
@@ -290,13 +289,11 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
 NetEqStatsGetterMap SimulateNetEq(const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,
                                   absl::string_view replacement_file_name,
-                                  int file_sample_rate_hz,
-                                  absl::string_view field_trials) {
+                                  int file_sample_rate_hz) {
   NetEqStatsGetterMap neteq_stats;
   for (uint32_t ssrc : parsed_log.incoming_audio_ssrcs()) {
-    std::unique_ptr<test::NetEqStatsGetter> stats =
-        CreateNetEqTestAndRun(parsed_log, ssrc, replacement_file_name,
-                              file_sample_rate_hz, field_trials);
+    std::unique_ptr<test::NetEqStatsGetter> stats = CreateNetEqTestAndRun(
+        parsed_log, ssrc, replacement_file_name, file_sample_rate_hz);
     if (stats) {
       neteq_stats[ssrc] = std::move(stats);
     }
@@ -510,6 +507,25 @@ void CreateAudioLevelGraph(const ParsedRtcEventLog& parsed_log,
                  kLeftMargin, kRightMargin);
   plot->SetYAxis(-127, 0, "Audio level (dBov)", kBottomMargin, kTopMargin);
   plot->SetTitle(GetDirectionAsString(direction) + " audio level");
+}
+
+LazyNetEqSimulator::LazyNetEqSimulator(const ParsedRtcEventLog& parsed_log,
+                                       const AnalyzerConfig& config)
+    : parsed_log_(parsed_log), config_(config) {}
+
+void LazyNetEqSimulator::SetReplacementAudioFile(
+    absl::string_view replacement_file_name,
+    int file_sample_rate_hz) {
+  replacement_file_name_ = std::string(replacement_file_name);
+  file_sample_rate_hz_ = file_sample_rate_hz;
+}
+
+const NetEqStatsGetterMap& LazyNetEqSimulator::GetStats() const {
+  if (!neteq_stats_) {
+    neteq_stats_ = SimulateNetEq(parsed_log_, config_, replacement_file_name_,
+                                 file_sample_rate_hz_);
+  }
+  return *neteq_stats_;
 }
 
 }  // namespace webrtc
