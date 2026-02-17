@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8102e1da_5982a817",
+        "filename": "api/audio/test/audio_view_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-17T12:11:00Z",
+      "side": 1,
+      "message": "EXPECT_THAT(di, ::testing::ElementsAreArray(mono_ch)); should work here I think.",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 11
+      },
+      "revId": "eb08fb57a06e57cb60e0e36f781e58fee03d7175",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
