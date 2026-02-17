@@ -16,6 +16,24 @@
       "message": "this is missing the complete callback here? Complete but failed...\n\nNow if you add that and then run\nrtc_p2p_unittests --gtest_filter\u003dDtlsStunPiggybackingIntegrationTest/DtlsIceIntegrationTest.SmokeTest/\"22\"\nyou will see a failure. \nThe first flight from the DTLS server gets sent but the lite transport is not yet connected so it gets dropped by P2PTransportChannel::SendPacket (maybe fake lite is waiting for nomination or becoming writable in the wrong order?)\n\nThat works currently because the periodic resend has access to a captured packet that is currently captured in OFF state. Don\u0027t think it should work.",
       "revId": "766c7241a1c8a73a4745c2f3be54db290f9fbb4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6157a4bc_ff43e556",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-17T15:29:41Z",
+      "side": 1,
+      "message": "awesome, thanks!",
+      "parentUuid": "927870bd_bcd272d8",
+      "revId": "766c7241a1c8a73a4745c2f3be54db290f9fbb4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
