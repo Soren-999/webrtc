@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17ed441_d46ffcbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T16:59:14Z",
+      "side": 1,
+      "message": "For curiosity - have you written up the plan yet?",
+      "revId": "427151ac4492cf2b5faaec7a8efa1615b8f1cb1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8c3b1a_4976eff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-17T16:59:14Z",
+      "side": 1,
+      "message": "Is this intended to be a permanent or temporary assignment?\nsolenberg@ is in charge of the overall OWNERS file review.",
+      "revId": "427151ac4492cf2b5faaec7a8efa1615b8f1cb1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
