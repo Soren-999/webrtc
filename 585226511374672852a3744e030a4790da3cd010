@@ -70,6 +70,30 @@
       },
       "revId": "585226511374672852a3744e030a4790da3cd010",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71096313_24bb4609",
+        "filename": "api/array_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T10:35:33Z",
+      "side": 1,
+      "message": "Yes, I guessed wrong.\nLooking through my large CL (https://webrtc-review.googlesource.com/c/src/+/448081)\n\nI see that I had to update those usages too. Will update in a followup.",
+      "parentUuid": "a71093c5_23fa02e2",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 40
+      },
+      "revId": "585226511374672852a3744e030a4790da3cd010",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ],
   "submitRequirementResults": [
