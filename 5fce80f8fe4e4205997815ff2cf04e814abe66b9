@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "5fce80f8fe4e4205997815ff2cf04e814abe66b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7086a283_48d29f94",
+        "filename": "rtc_base/async_tcp_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-17T12:11:49Z",
+      "side": 1,
+      "message": "I do not think this branch is needed:\n`inbuf_.SetData(empty_array_view)`\nshould behave the same as `inbuf_.Clear()`;",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 30
+      },
+      "revId": "5fce80f8fe4e4205997815ff2cf04e814abe66b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
