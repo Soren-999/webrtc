@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d8500a_837cd641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-17T11:25:39Z",
+      "side": 1,
+      "message": "PR containing documentation related to the offer/answer of SFrame:\nhttps://github.com/webex/webrtc-sframe/pull/9\n\nArchitecture doc of SFrame can be found here:\nhttps://github.com/webex/webrtc-sframe",
+      "revId": "242717208e5077383c1bc41f219f262229ca85d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
