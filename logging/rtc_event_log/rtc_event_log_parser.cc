@@ -2658,6 +2658,23 @@ std::vector<LoggedPacketInfo> ParsedRtcEventLog::GetPacketInfos(
                       PacketDirection::kOutgoingPacket);
   }
   process.ProcessEventsInOrder();
+
+  if (!ccfb_indices.empty()) {
+    // rtp_packets_by_ssrc() does not maintain the original packet order. Since
+    // there is no transport sequence number, the order can not be reconstructed
+    // using those. process.ProcessEventsInOrder() will set log feedback time
+    // per packet based on when feedback was originally received/sent for a
+    // packet. and we can use that to ensure packets are at least ordered as
+    // originally seen in feedback.
+    std::stable_sort(packets.begin(), packets.end(),
+                     [](const LoggedPacketInfo& a, const LoggedPacketInfo& b) {
+                       if (a.log_packet_time == b.log_packet_time) {
+                         return a.log_feedback_time < b.log_feedback_time;
+                       }
+                       return a.log_packet_time < b.log_packet_time;
+                     });
+  }
+
   return packets;
 }
 
