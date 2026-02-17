@@ -500,6 +500,8 @@ template("rtc_test") {
                              "public_configs",
                              "suppressed_configs",
                              "visibility",
+                             "is_test_suite",
+                             "suppress_unittest_check",
                            ])
 
     # Always override to public because when target_os is Android the `test`
@@ -549,6 +551,18 @@ template("rtc_test") {
       }
     }
 
+    is_test_suite = false
+    if (defined(invoker.is_test_suite)) {
+      is_test_suite = invoker.is_test_suite
+    }
+    if (!defined(assert_no_deps)) {
+      assert_no_deps = []
+    }
+    if (!is_test_suite && (!defined(invoker.suppress_unittest_check) ||
+                           !invoker.suppress_unittest_check)) {
+      assert_no_deps = [ webrtc_root + ":unittest_dependency_not_allowed" ]
+    }
+
     assert(
         !defined(absl_deps),
         "`absl_deps` has been deprecated, add your Abseil dependencies to the `deps` variable.")
@@ -587,6 +601,7 @@ template("rtc_source_set") {
                              "public_configs",
                              "suppressed_configs",
                              "visibility",
+                             "suppress_unittest_check",
                            ])
     forward_variables_from(invoker, [ "visibility" ])
     if (!defined(visibility)) {
@@ -599,6 +614,14 @@ template("rtc_source_set") {
              "rtc_source_set shall not contain cc files")
     }
 
+    if (!defined(assert_no_deps)) {
+      assert_no_deps = []
+    }
+    if (!defined(invoker.suppress_unittest_check) ||
+        !invoker.suppress_unittest_check) {
+      assert_no_deps += [ webrtc_root + ":unittest_dependency_not_allowed" ]
+    }
+
     # What's your poison?
     if (defined(testonly) && testonly) {
       assert(!defined(poisonous))
@@ -609,9 +632,6 @@ template("rtc_source_set") {
       }
       if (!defined(allow_poison)) {
         allow_poison = []
-      }
-      if (!defined(assert_no_deps)) {
-        assert_no_deps = []
       }
       if (!defined(deps)) {
         deps = []
@@ -700,10 +720,19 @@ template("rtc_static_library") {
                              "public_configs",
                              "suppressed_configs",
                              "visibility",
+                             "suppress_unittest_check",
                            ])
     forward_variables_from(invoker, [ "visibility" ])
     if (!defined(visibility)) {
       visibility = webrtc_default_visibility
+    }
+
+    if (!defined(assert_no_deps)) {
+      assert_no_deps = []
+    }
+    if (!defined(invoker.suppress_unittest_check) ||
+        !invoker.suppress_unittest_check) {
+      assert_no_deps += [ webrtc_root + ":unittest_dependency_not_allowed" ]
     }
 
     # What's your poison?
@@ -716,9 +745,6 @@ template("rtc_static_library") {
       }
       if (!defined(allow_poison)) {
         allow_poison = []
-      }
-      if (!defined(assert_no_deps)) {
-        assert_no_deps = []
       }
       if (!defined(deps)) {
         deps = []
@@ -819,6 +845,7 @@ template("rtc_library") {
   } else {
     target_type = "static_library"
   }
+
   target(target_type, target_name) {
     forward_variables_from(invoker,
                            "*",
@@ -827,10 +854,19 @@ template("rtc_library") {
                              "public_configs",
                              "suppressed_configs",
                              "visibility",
+                             "suppress_unittest_check",
                            ])
     forward_variables_from(invoker, [ "visibility" ])
     if (!defined(visibility)) {
       visibility = webrtc_default_visibility
+    }
+
+    if (!defined(assert_no_deps)) {
+      assert_no_deps = []
+    }
+    if (!defined(invoker.suppress_unittest_check) ||
+        !invoker.suppress_unittest_check) {
+      assert_no_deps += [ webrtc_root + ":unittest_dependency_not_allowed" ]
     }
 
     # What's your poison?
@@ -843,9 +879,6 @@ template("rtc_library") {
       }
       if (!defined(allow_poison)) {
         allow_poison = []
-      }
-      if (!defined(assert_no_deps)) {
-        assert_no_deps = []
       }
       if (!defined(deps)) {
         deps = []
@@ -935,6 +968,7 @@ template("rtc_executable") {
                              "public_configs",
                              "suppressed_configs",
                              "visibility",
+                             "suppress_unittest_check",
                            ])
     forward_variables_from(invoker, [ "visibility" ])
     if (!defined(visibility)) {
@@ -944,6 +978,14 @@ template("rtc_executable") {
     configs -= rtc_remove_configs
     configs -= invoker.suppressed_configs
     deps = invoker.deps
+
+    if (!defined(assert_no_deps)) {
+      assert_no_deps = []
+    }
+    if (!defined(invoker.suppress_unittest_check) ||
+        !invoker.suppress_unittest_check) {
+      assert_no_deps += [ webrtc_root + ":unittest_dependency_not_allowed" ]
+    }
 
     public_configs = [
       rtc_common_inherited_config,
@@ -992,10 +1034,19 @@ template("rtc_shared_library") {
                              "public_configs",
                              "suppressed_configs",
                              "visibility",
+                             "suppress_unittest_check",
                            ])
     forward_variables_from(invoker, [ "visibility" ])
     if (!defined(visibility)) {
       visibility = webrtc_default_visibility
+    }
+
+    if (!defined(assert_no_deps)) {
+      assert_no_deps = []
+    }
+    if (!defined(invoker.suppress_unittest_check) ||
+        !invoker.suppress_unittest_check) {
+      assert_no_deps += [ webrtc_root + ":unittest_dependency_not_allowed" ]
     }
 
     # What's your poison?
@@ -1008,9 +1059,6 @@ template("rtc_shared_library") {
       }
       if (!defined(allow_poison)) {
         allow_poison = []
-      }
-      if (!defined(assert_no_deps)) {
-        assert_no_deps = []
       }
       if (!defined(deps)) {
         deps = []
@@ -1282,5 +1330,171 @@ if (is_android) {
                              ])
       deps += [ "//third_party/jni_zero:jni_zero_java" ]
     }
+  }
+}
+
+# Defines a unit test target.
+#
+# This template generates:
+# 1. A static library containing the test sources.
+# 2. An executable to run the test locally.
+# 3. A verification step to ensure the test is included in at least one
+#    `rtc_test_suite` (when not building with Chromium).
+#
+# The target is marked with poison "unittest_dependency" to prevent
+# unintentional dependencies from other targets. Only targets that
+# explicitly allow "unittest_dependency" (like rtc_test_suite) can
+# depend on this.
+#
+# Arguments:
+#   sources: List of source files.
+#   deps: List of dependencies.
+#   data_deps: List of data dependencies.
+#   ... (other standard rtc_library arguments)
+template("rtc_unittest") {
+  _main_target_name = target_name
+  _lib_target_name = "${target_name}"
+
+  rtc_library(_lib_target_name) {
+    forward_variables_from(invoker,
+                           "*",
+                           [
+                             "configs",
+                             "public_configs",
+                             "suppressed_configs",
+                             "deps",
+                             "visibility",
+                             "suppress_unittest_check",
+                           ])
+    testonly = true
+    suppress_unittest_check = true
+
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    } else {
+      deps = []
+    }
+    deps += [ webrtc_root + ":unittest_dependency_not_allowed" ]
+
+    # Adds a metadata key "unittest" with a value of this test. This is used
+    # to confirm this test is included in a test suite.
+    metadata = {
+      unittest = [ get_label_info(":$_lib_target_name", "label_no_toolchain") ]
+    }
+  }
+
+  if (!build_with_chromium) {
+    # Verify that this test is included in at least one rtc_test_suite.
+    # This action depends on the generated tests_in_suites.json file, which
+    # contains the list of all tests reachable from defined rtc_test_suites.
+    # If this test's label is not found in that list, building the standalone
+    # test binary will fail.
+    action("verify_test_registration_${target_name}") {
+      testonly = true
+      script = "//tools_webrtc/ensure_test_in_suite.py"
+      outputs = [ "$target_gen_dir/${target_name}_registration.stamp" ]
+      args = [
+        rebase_path("$root_gen_dir/tests_in_suites.json", root_build_dir),
+        get_label_info(":${_lib_target_name}", "label_no_toolchain"),
+        rebase_path("$target_gen_dir/${target_name}_registration.stamp",
+                    root_build_dir),
+      ]
+      deps = [ webrtc_root + ":unittests_in_suites" ]
+    }
+  }
+
+  _test_output_name = _main_target_name
+
+  # Android uses its own test wrapper which will output in root. In this case
+  # the output name neds to use the whole path.
+  if (is_android) {
+    _test_output_name = rebase_path(".", "//") + "_${_test_output_name}"
+    _test_output_name = string_replace(_test_output_name, "/", "_")
+    _test_output_name = string_replace(_test_output_name, ":", "_")
+  }
+
+  rtc_test("${target_name}_bin") {
+    testonly = true
+    suppress_unittest_check = true
+    output_name = _test_output_name
+    output_dir = "$root_out_dir/" + rebase_path(".", "//")
+    deps = [ ":${_lib_target_name}" ]
+    if (defined(invoker.data_deps)) {
+      data_deps = invoker.data_deps
+    }
+    if (!build_with_chromium) {
+      deps += [ ":verify_test_registration_${_main_target_name}" ]
+    }
+  }
+}
+
+# Defines a test suite that aggregates multiple unit tests.
+#
+# This template is used to create "mega-targets" for CI/CQ. It collects
+# dependencies (which should be rtc_unittest targets) and verifies that
+# they are reachable. The `tests_in_suites.json` file is generated by
+# walking the dependency graph starting from these suites.
+#
+# It automatically allows the "unittest_dependency" poison so it can
+# depend on rtc_unittest targets.
+#
+# Arguments:
+#   tests: List of rtc_unittest targets to include in this suite.
+#   deps: Additional dependencies (e.g. groups of tests).
+template("rtc_test_suite") {
+  _suite_name = target_name
+
+  # This checks that all of the tests strings listed are an rtc_unittest by
+  # extracting their "unittest" metadata into a file. This uses a simple
+  # set comparison in //tools_webrtc/verify_test_suite_metadata.py.
+  _metadata_map = []
+  _metadata_check_deps = []
+  assert(defined(invoker.tests))
+  foreach(t, invoker.tests) {
+    _test_label = get_label_info(t, "label_no_toolchain")
+    _safe_label = string_replace(_test_label, "//", "")
+    _safe_label = string_replace(_safe_label, "/", "_")
+    _safe_label = string_replace(_safe_label, ":", "_")
+    _output_file = "$target_gen_dir/${_suite_name}_${_safe_label}_metadata.json"
+    _check_target = "${_suite_name}_${_safe_label}_check"
+
+    generated_file(_check_target) {
+      testonly = true
+      outputs = [ _output_file ]
+      data_keys = [ "unittest" ]
+      output_conversion = "json"
+      deps = [ t ]
+    }
+    _metadata_check_deps += [ ":${_check_target}" ]
+    _metadata_map += [
+      {
+        label = _test_label
+        output = rebase_path(_output_file, root_build_dir)
+      },
+    ]
+  }
+
+  write_file("$target_gen_dir/${_suite_name}_metadata_map.json",
+             _metadata_map,
+             "json")
+
+  action("${_suite_name}_verify_metadata") {
+    testonly = true
+    script = "//tools_webrtc/verify_test_suite_metadata.py"
+    inputs = [ "$target_gen_dir/${_suite_name}_metadata_map.json" ]
+    outputs = [ "$target_gen_dir/${_suite_name}_metadata.stamp" ]
+    args = [
+      rebase_path(inputs[0], root_build_dir),
+      rebase_path(outputs[0], root_build_dir),
+    ]
+    deps = _metadata_check_deps
+  }
+
+  rtc_test(_suite_name) {
+    forward_variables_from(invoker, "*", [ "tests" ])
+    is_test_suite = true
+
+    deps = invoker.tests
+    deps += [ ":${_suite_name}_verify_metadata" ]
   }
 }
