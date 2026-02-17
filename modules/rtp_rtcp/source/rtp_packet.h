@@ -91,6 +91,9 @@ class RtpPacket {
     return payload_offset_ + payload_size_ + padding_size_;
   }
   const uint8_t* data() const { return buffer_.cdata(); }
+  const uint8_t* begin() const { return data(); }
+  const uint8_t* end() const { return data() + size(); }
+  // std::span<const uint8_t> Unparsed() const { return buffer_; }
   size_t FreeCapacity() const { return capacity() - size(); }
   size_t MaxPayloadSize() const { return capacity() - headers_size(); }
 

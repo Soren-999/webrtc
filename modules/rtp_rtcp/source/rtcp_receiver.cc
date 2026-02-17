@@ -363,12 +363,11 @@ bool RTCPReceiver::ParseCompoundPacket(ArrayView<const uint8_t> packet,
   // block.
   flat_map<uint32_t, RtcpReceivedBlock> received_blocks;
   bool valid = true;
-  for (const uint8_t* next_block = packet.begin();
-       valid && next_block != packet.end();
-       next_block = rtcp_block.NextPacket()) {
-    ptrdiff_t remaining_blocks_size = packet.end() - next_block;
+  for (std::span<const uint8_t> next_block = packet;
+       valid && !next_block.empty(); next_block = rtcp_block.tail()) {
+    size_t remaining_blocks_size = next_block.size();
     RTC_DCHECK_GT(remaining_blocks_size, 0);
-    if (!rtcp_block.Parse(next_block, remaining_blocks_size)) {
+    if (!rtcp_block.Parse(next_block)) {
       valid = false;
       break;
     }

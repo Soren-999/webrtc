@@ -17,6 +17,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
 #include <utility>
 #include <vector>
@@ -734,11 +735,10 @@ void ChannelReceive::ReceivePacket(const uint8_t* packet,
     const std::vector<uint32_t> csrcs(header.arrOfCSRCs,
                                       header.arrOfCSRCs + header.numCSRCs);
     const FrameDecryptorInterface::Result decrypt_result =
-        frame_decryptor_->Decrypt(
-            MediaType::AUDIO, csrcs,
-            /*additional_data=*/{},
-            ArrayView<const uint8_t>(payload, payload_data_length),
-            decrypted_audio_payload);
+        frame_decryptor_->Decrypt(MediaType::AUDIO, csrcs,
+                                  /*additional_data=*/{},
+                                  std::span(payload, payload_data_length),
+                                  decrypted_audio_payload);
 
     if (decrypt_result.IsOk()) {
       decrypted_audio_payload.SetSize(decrypt_result.bytes_written);

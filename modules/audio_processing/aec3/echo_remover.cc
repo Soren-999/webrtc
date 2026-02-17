@@ -77,7 +77,7 @@ void LinearEchoPower(const FftData& E,
 void SignalTransition(ArrayView<const float> from,
                       ArrayView<const float> to,
                       ArrayView<float> out) {
-  if (from == to) {
+  if (from.data() == to.data() && from.size() == to.size()) {
     RTC_DCHECK_EQ(to.size(), out.size());
     std::copy(to.begin(), to.end(), out.begin());
   } else {
