@@ -21,6 +21,7 @@
 #include <memory>
 #include <numeric>
 #include <queue>
+#include <random>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -41,6 +42,7 @@
 #include "api/scoped_refptr.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
+#include "common_audio/wav_file.h"
 #include "modules/audio_processing/aec_dump/aec_dump_factory.h"
 #include "modules/audio_processing/include/mock_audio_processing.h"
 #include "modules/audio_processing/test/protobuf_utils.h"
@@ -3064,6 +3066,220 @@ TEST(ApmAnalyzeReverseStreamFormatTest, AnalyzeReverseStream) {
       EXPECT_EQ(error, AudioProcessing::kNoError);
     }
   }
+}
+
+// The following tests verify that the most important effects (AEC, NS, AGC) are
+// applied correctly by APM.
+
+constexpr int kSampleRateHz = 48000;
+constexpr int kNumChannels = 1;
+
+class AudioSource {
+ public:
+  virtual ~AudioSource() = default;
+  // Reads data into `destination` and returns true, or false on error or EOF.
+  virtual bool Read(ChannelBuffer<float>* destination) = 0;
+};
+
+class WavFileAudioSource : public AudioSource {
+ public:
+  explicit WavFileAudioSource(const std::string& filename)
+      : reader_(std::make_unique<WavReader>(filename)),
+        cb_reader_(
+            std::make_unique<ChannelBufferWavReader>(std::move(reader_))) {}
+
+  bool Read(ChannelBuffer<float>* destination) override {
+    return cb_reader_->Read(destination);
+  }
+
+ private:
+  std::unique_ptr<WavReader> reader_;
+  std::unique_ptr<ChannelBufferWavReader> cb_reader_;
+};
+
+class WhiteNoiseAudioSource : public AudioSource {
+ public:
+  explicit WhiteNoiseAudioSource(float variance)
+      : amplitude_(std::sqrt(3.0f * variance)),
+        gen_(42),
+        dist_(-amplitude_, amplitude_) {}
+
+  bool Read(ChannelBuffer<float>* destination) override {
+    for (size_t ch = 0; ch < destination->num_channels(); ++ch) {
+      for (size_t i = 0; i < destination->num_frames(); ++i) {
+        destination->channels()[ch][i] = dist_(gen_);
+      }
+    }
+    return true;
+  }
+
+ private:
+  const float amplitude_;
+  std::mt19937 gen_;
+  std::uniform_real_distribution<float> dist_;
+};
+
+scoped_refptr<AudioProcessing> Create48kHzMonoApm(
+    AudioProcessing::Config config) {
+  config.pipeline.maximum_internal_processing_rate = 48000;
+  config.pipeline.multi_channel_capture = false;
+  config.pipeline.multi_channel_render = false;
+  scoped_refptr<AudioProcessing> apm =
+      BuiltinAudioProcessingBuilder().SetConfig(config).Build(
+          CreateEnvironment());
+  ProcessingConfig processing_config = {{{kSampleRateHz, kNumChannels},
+                                         {kSampleRateHz, kNumChannels},
+                                         {kSampleRateHz, kNumChannels},
+                                         {kSampleRateHz, kNumChannels}}};
+  apm->Initialize(processing_config);
+  return apm;
+}
+
+// Runs APM on input and reverse streams for 12 seconds.
+// Returns power {input_dbfs, output_dbfs} for the last 6 seconds.
+std::pair<float, float> RunProcessLoop(AudioProcessing* apm,
+                                       AudioSource* input_source,
+                                       AudioSource* reverse_source) {
+  ChannelBuffer<float> fwd_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                              kNumChannels);
+  ChannelBuffer<float> rev_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                              kNumChannels);
+  ChannelBuffer<float> out_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                              kNumChannels);
+  ChannelBuffer<float> rev_out_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                                  kNumChannels);
+
+  const int kTotalFrames = 1200;
+  // Measure power over the last 6 seconds.
+  const int kMeasurementStartFrame = 600;
+  double accumulated_input_sum_of_squares = 0.0;
+  double accumulated_output_sum_of_squares = 0.0;
+  int frames_measured = 0;
+  for (int frame_idx = 0; frame_idx < kTotalFrames; ++frame_idx) {
+    // Process reverse stream
+    if (reverse_source) {
+      if (!reverse_source->Read(&rev_cb)) {
+        ADD_FAILURE() << "Reverse source ended prematurely at frame "
+                      << frame_idx;
+        break;
+      }
+      StreamConfig rev_config(kSampleRateHz, kNumChannels);
+      EXPECT_EQ(AudioProcessing::kNoError,
+                apm->ProcessReverseStream(rev_cb.channels(), rev_config,
+                                          rev_config, rev_out_cb.channels()));
+    }
+
+    // Process forward stream
+    if (!input_source->Read(&fwd_cb)) {
+      ADD_FAILURE() << "Input source ended prematurely at frame " << frame_idx;
+      break;
+    }
+    StreamConfig fwd_config(kSampleRateHz, kNumChannels);
+    EXPECT_EQ(AudioProcessing::kNoError, apm->set_stream_delay_ms(0));
+    EXPECT_EQ(AudioProcessing::kNoError,
+              apm->ProcessStream(fwd_cb.channels(), fwd_config, fwd_config,
+                                 out_cb.channels()));
+
+    // Measure energy
+    if (frame_idx >= kMeasurementStartFrame) {
+      for (size_t ch = 0; ch < fwd_cb.num_channels(); ++ch) {
+        for (size_t i = 0; i < fwd_cb.num_frames(); ++i) {
+          float sample = fwd_cb.channels()[ch][i];
+          accumulated_input_sum_of_squares += sample * sample;
+          sample = out_cb.channels()[ch][i];
+          accumulated_output_sum_of_squares += sample * sample;
+        }
+      }
+      frames_measured++;
+    }
+  }
+  EXPECT_GE(frames_measured, 600);
+  auto calculate_dbfs = [](double power) -> float {
+    if (power <= 0.0)
+      return -100.0f;
+    return static_cast<float>(10.0 * std::log10(power));
+  };
+  const double total_samples =
+      frames_measured * kNumChannels * fwd_cb.num_frames();
+  return {calculate_dbfs(accumulated_input_sum_of_squares / total_samples),
+          calculate_dbfs(accumulated_output_sum_of_squares / total_samples)};
+}
+
+TEST(ApmFunctionalTest, EchoCancellerSingleTalkEchoIsSuppressed) {
+  auto apm = Create48kHzMonoApm({.echo_canceller = {.enabled = true}});
+
+  WavFileAudioSource echo_source(
+      test::ResourcePath("apm_functional_test_echo", "wav"));
+  WavFileAudioSource speech_source(
+      test::ResourcePath("apm_functional_test_clean_speech", "wav"));
+
+  auto [input_dbfs, output_dbfs] =
+      RunProcessLoop(apm.get(), /*input_source=*/&echo_source,
+                     /*reverse_source=*/&speech_source);
+
+  // Expect at least 10 dB suppression.
+  EXPECT_GT(input_dbfs, -60.0f);
+  EXPECT_LT(output_dbfs, input_dbfs - 10.0f);
+}
+
+TEST(ApmFunctionalTest, EchoCancellerSingleTalkNearendIsPreserved) {
+  auto apm = Create48kHzMonoApm({.echo_canceller = {.enabled = true}});
+
+  WavFileAudioSource echo_source(
+      test::ResourcePath("apm_functional_test_echo", "wav"));
+  WhiteNoiseAudioSource silence_source(
+      /*variance=*/1e-8f);  // noise at -80 dBFS.
+
+  auto [input_dbfs, output_dbfs] =
+      RunProcessLoop(apm.get(), /*input_source=*/&echo_source,
+                     /*reverse_source=*/&silence_source);
+
+  // Expect level unchanged within +/- 6 dB.
+  EXPECT_GT(input_dbfs, -60.0f);
+  EXPECT_NEAR(output_dbfs, input_dbfs, 6.0f);
+}
+
+TEST(ApmFunctionalTest, NoiseSuppressorRemovesNoise) {
+  auto apm = Create48kHzMonoApm({.noise_suppression = {.enabled = true}});
+
+  WhiteNoiseAudioSource noise_source(
+      /*variance=*/0.001f);  // noise at -30 dBFS.
+  auto [input_dbfs, output_dbfs] = RunProcessLoop(
+      apm.get(), /*input_source=*/&noise_source, /*reverse_source=*/nullptr);
+
+  // Expect at least 10 dB suppression.
+  EXPECT_NEAR(input_dbfs, -30.0f, 1.0f);
+  EXPECT_LT(output_dbfs, input_dbfs - 10.0f);
+}
+
+TEST(ApmFunctionalTest, NoiseSuppressorPreservesSpeech) {
+  auto apm = Create48kHzMonoApm({.noise_suppression = {.enabled = true}});
+
+  WavFileAudioSource speech_source(
+      test::ResourcePath("apm_functional_test_clean_speech", "wav"));
+
+  auto [input_dbfs, output_dbfs] = RunProcessLoop(
+      apm.get(), /*input_source=*/&speech_source, /*reverse_source=*/nullptr);
+
+  // Expect level unchanged within +/- 6 dB.
+  EXPECT_GT(input_dbfs, -40.0f);
+  EXPECT_NEAR(output_dbfs, input_dbfs, 6.0f);
+}
+
+TEST(ApmFunctionalTest, GainControllerAppliesFixedGain) {
+  auto apm = Create48kHzMonoApm(
+      {.gain_controller2 = {.enabled = true,
+                            .fixed_digital = {.gain_db = 12.0f}}});
+
+  WavFileAudioSource speech_source(
+      test::ResourcePath("apm_functional_test_clean_speech", "wav"));
+
+  auto [input_dbfs, output_dbfs] = RunProcessLoop(
+      apm.get(), /*input_source=*/&speech_source, /*reverse_source=*/nullptr);
+
+  // Expect level amplified by 12 dB +/- 3 dB.
+  EXPECT_GT(input_dbfs, -60.0f);
+  EXPECT_NEAR(output_dbfs, input_dbfs + 12.0f, 3.0f);
 }
 
 }  // namespace
