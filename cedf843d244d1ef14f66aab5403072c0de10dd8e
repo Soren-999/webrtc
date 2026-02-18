@@ -33,6 +33,24 @@
       "message": "@mbonadei@webrtc.org Hi Mirko, the dry run for Patchset 18 has passed all checks, including IWYU. I\u0027ve also removed the No-Iwyu tag from the description as we discussed. Ready for your final review when you have a moment!",
       "revId": "cedf843d244d1ef14f66aab5403072c0de10dd8e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f9b444_812c76e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-18T12:12:34Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "b4becb5c_7079b80a",
+      "revId": "cedf843d244d1ef14f66aab5403072c0de10dd8e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
