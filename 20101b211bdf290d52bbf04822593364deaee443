@@ -16,6 +16,24 @@
       "message": "this part of the CL needs to be removed upon reland due to downstream code dependencies.",
       "revId": "20101b211bdf290d52bbf04822593364deaee443",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756c89b0_709e56ce",
+        "filename": "rtc_tools/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-18T13:04:10Z",
+      "side": 1,
+      "message": "Acknowledged. I will remove the testonly \u003d true requirement and the associated build change in the reland CL",
+      "parentUuid": "3e9ca271_72f02cd7",
+      "revId": "20101b211bdf290d52bbf04822593364deaee443",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
