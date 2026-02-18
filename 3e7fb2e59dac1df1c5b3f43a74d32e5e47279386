@@ -33,6 +33,23 @@
       "message": "I leave it to the owners of this code to decide this log level.",
       "revId": "3e7fb2e59dac1df1c5b3f43a74d32e5e47279386",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167cd365_2c9cc293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-02-18T09:17:17Z",
+      "side": 1,
+      "message": "You can poll GetStats from your application to get the current bitrate?\nThere is a risk that this could get spammy with adaptive bitrate, which could change bitrate every time the BWE changes.",
+      "revId": "3e7fb2e59dac1df1c5b3f43a74d32e5e47279386",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
