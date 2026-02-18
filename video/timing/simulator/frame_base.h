@@ -121,24 +121,43 @@ std::optional<int64_t> InterFrameSizeBytes(const FrameT& cur,
 // Difference in departure timestamp between two frames.
 template <typename FrameT>
 TimeDelta InterDepartureTime(const FrameT& cur, const FrameT& prev) {
-  return cur.DepartureTimestamp() - prev.DepartureTimestamp();
+  Timestamp cur_t = cur.DepartureTimestamp();
+  Timestamp prev_t = prev.DepartureTimestamp();
+  if (!cur_t.IsFinite() || !prev_t.IsFinite()) {
+    return TimeDelta::PlusInfinity();
+  }
+  return cur_t - prev_t;
 }
 
 // Difference in arrival timestamp between two frames.
 template <typename FrameT>
 TimeDelta InterArrivalTime(const FrameT& cur, const FrameT& prev) {
-  return cur.ArrivalTimestamp() - prev.ArrivalTimestamp();
+  Timestamp cur_t = cur.ArrivalTimestamp();
+  Timestamp prev_t = prev.ArrivalTimestamp();
+  if (!cur_t.IsFinite() || !prev_t.IsFinite()) {
+    return TimeDelta::PlusInfinity();
+  }
+  return cur_t - prev_t;
 }
 
 // https://datatracker.ietf.org/doc/html/rfc5481#section-1
 template <typename FrameT>
 TimeDelta InterFrameDelayVariation(const FrameT& cur, const FrameT& prev) {
-  return InterArrivalTime(cur, prev) - InterDepartureTime(cur, prev);
+  TimeDelta iat = InterArrivalTime(cur, prev);
+  TimeDelta idt = InterDepartureTime(cur, prev);
+  if (!iat.IsFinite() || !idt.IsFinite()) {
+    return TimeDelta::PlusInfinity();
+  }
+  return iat - idt;
 }
 
 // Difference in assembled timestamp between two frames.
 template <typename FrameT>
 TimeDelta InterAssembledTime(const FrameT& cur, const FrameT& prev) {
+  if (!cur.assembled_timestamp.IsFinite() ||
+      !prev.assembled_timestamp.IsFinite()) {
+    return TimeDelta::PlusInfinity();
+  }
   return cur.assembled_timestamp - prev.assembled_timestamp;
 }
 
