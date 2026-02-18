@@ -144,8 +144,8 @@ struct Receiver {
     count += packet.payload().size();
     sec_count += packet.payload().size();
 
-    uint32_t send_time =
-        *reinterpret_cast<const uint32_t*>(packet.payload().data());
+    uint32_t send_time;
+    memcpy(&send_time, packet.payload().data(), sizeof(uint32_t));
     uint32_t recv_time = env.clock().TimeInMilliseconds();
     uint32_t delay = recv_time - send_time;
     sum += delay;

@@ -113,8 +113,9 @@ class SocketClient : public TestGenerator {
 
   void OnPacket(AsyncPacketSocket* socket, const ReceivedIpPacket& packet) {
     EXPECT_EQ(packet.payload().size(), sizeof(uint32_t));
-    uint32_t prev =
-        reinterpret_cast<const uint32_t*>(packet.payload().data())[0];
+#pragma clang unsafe_buffer_usage begin
+    uint32_t prev = *reinterpret_cast<const uint32_t*>(packet.payload().data());
+#pragma clang unsafe_buffer_usage end
     uint32_t result = Next(prev);
 
     post_thread_->PostDelayedTask([post_handler_ = post_handler_,

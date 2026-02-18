@@ -17,6 +17,7 @@
 #include "api/audio/audio_view.h"
 #include "common_audio/channel_buffer.h"
 #include "modules/audio_processing/audio_buffer.h"
+#include "test/gmock.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -78,6 +79,10 @@ TEST(AudioFrameTest, ToDeinterleavedView) {
     EXPECT_EQ(non_const_view[i].data(), const_view[i].data());
     EXPECT_EQ(non_const_view[i].data(), view.channel(i).data());
   }
+}
+
+MATCHER_P(SameView, p0, "") {
+  return arg.size() == p0.size() && arg.data() == p0.data();
 }
 
 TEST(AudioFrameTest, FromDeinterleavedView) {

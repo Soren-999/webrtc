@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "absl/strings/string_view.h"
 #include "common_audio/wav_header.h"
@@ -58,6 +59,12 @@ class WavWriter final : public WavFile {
   // interleaved channels.
   void WriteSamples(const float* samples, size_t num_samples);
   void WriteSamples(const int16_t* samples, size_t num_samples);
+  void WriteSamples(std::span<const float> samples) {
+    WriteSamples(samples.data(), samples.size());
+  }
+  void WriteSamples(std::span<const int16_t> samples) {
+    WriteSamples(samples.data(), samples.size());
+  }
 
   int sample_rate() const override { return sample_rate_; }
   size_t num_channels() const override { return num_channels_; }

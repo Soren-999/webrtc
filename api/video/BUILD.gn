@@ -250,10 +250,12 @@ if (rtc_use_h265) {
 
     deps = [
       ":encoded_frame",
+      ":encoded_image",
       ":rtp_video_frame_assembler",
       ":video_frame",
       ":video_frame_type",
       "..:array_view",
+      "..:scoped_refptr",
       "../../modules/rtp_rtcp",
       "../../modules/rtp_rtcp:rtp_rtcp_format",
       "../../modules/rtp_rtcp:rtp_video_header",

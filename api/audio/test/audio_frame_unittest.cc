@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <span>
 
 #include "api/audio/audio_view.h"
 #include "api/audio/channel_layout.h"
