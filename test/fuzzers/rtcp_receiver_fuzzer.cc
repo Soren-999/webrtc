@@ -37,6 +37,7 @@ class NullModuleRtpRtcp : public RTCPReceiver::ModuleRtpRtcp {
   void OnReceivedNack(const std::vector<uint16_t>&) override {}
   void OnReceivedRtcpReportBlocks(
       webrtc::ArrayView<const ReportBlockData> report_blocks) override {}
+  uint32_t SsrcForSendingRtcpForReceiver() override { return 0; }
 };
 
 }  // namespace
