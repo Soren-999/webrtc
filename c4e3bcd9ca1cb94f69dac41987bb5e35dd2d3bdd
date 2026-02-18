@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5971248_abf7e78e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-18T23:14:35Z",
+      "side": 1,
+      "message": "Now the switch has landed, so rebasing should make it fine.",
+      "revId": "c4e3bcd9ca1cb94f69dac41987bb5e35dd2d3bdd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
