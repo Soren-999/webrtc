@@ -16,6 +16,23 @@
       "message": "Not a bug but suggestion to consider changing log level for opus bitrate changing",
       "revId": "3e7fb2e59dac1df1c5b3f43a74d32e5e47279386",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7ea54b_cf742969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-18T09:07:34Z",
+      "side": 1,
+      "message": "I leave it to the owners of this code to decide this log level.",
+      "revId": "3e7fb2e59dac1df1c5b3f43a74d32e5e47279386",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
