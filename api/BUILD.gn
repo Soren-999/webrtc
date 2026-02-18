@@ -1923,7 +1923,6 @@ if (rtc_include_tests) {
     testonly = true
 
     sources = [
-      "array_view_unittest.cc",
       "candidate_unittest.cc",
       "field_trials_unittest.cc",
       "function_view_unittest.cc",

@@ -63,6 +63,9 @@ class RTC_EXPORT EncodedImageBuffer : public EncodedImageBufferInterface {
   size_t size() const override;
   void Realloc(size_t t);
 
+  uint8_t* begin() { return data(); }
+  uint8_t* end() { return data() + size(); }
+
  protected:
   explicit EncodedImageBuffer(size_t size);
   EncodedImageBuffer(const uint8_t* data, size_t size);

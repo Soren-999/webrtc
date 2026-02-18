@@ -11,6 +11,7 @@
 #include "modules/audio_processing/agc2/rnn_vad/pitch_search.h"
 
 #include <algorithm>
+#include <span>
 #include <vector>
 
 #include "modules/audio_processing/agc2/cpu_features.h"
@@ -41,7 +42,8 @@ TEST(RnnVadTest, PitchSearchWithinTolerance) {
       ASSERT_TRUE(reader.reader->ReadValue(expected_pitch_period));
       ASSERT_TRUE(reader.reader->ReadValue(expected_pitch_strength));
       int pitch_period =
-          pitch_estimator.Estimate({lp_residual.data(), kBufSize24kHz});
+          pitch_estimator.Estimate(std::span<const float, kBufSize24kHz>(
+              lp_residual.data(), kBufSize24kHz));
       EXPECT_EQ(expected_pitch_period, pitch_period);
       EXPECT_NEAR(expected_pitch_strength,
                   pitch_estimator.GetLastPitchStrengthForTesting(), 15e-6f);

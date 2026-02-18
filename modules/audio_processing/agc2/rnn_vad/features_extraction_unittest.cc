@@ -11,6 +11,7 @@
 #include "modules/audio_processing/agc2/rnn_vad/features_extraction.h"
 
 #include <cmath>
+#include <span>
 #include <vector>
 
 #include "api/array_view.h"
@@ -61,7 +62,8 @@ bool FeedTestData(FeaturesExtractor& features_extractor,
   const int num_frames = samples.size() / kFrameSize10ms24kHz;
   for (int i = 0; i < num_frames; ++i) {
     is_silence = features_extractor.CheckSilenceComputeFeatures(
-        {samples.data() + i * kFrameSize10ms24kHz, kFrameSize10ms24kHz},
+        std::span<const float, kFrameSize10ms24kHz>(
+            samples.subspan(i * kFrameSize10ms24kHz, kFrameSize10ms24kHz)),
         feature_vector);
   }
   return is_silence;

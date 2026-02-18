@@ -436,7 +436,6 @@ TEST(ArrayViewTest, TestIterationEmpty) {
   // Variable-size.
   ArrayView<std::vector<std::vector<std::vector<std::string>>>> av;
   EXPECT_EQ(av.begin(), av.end());
-  EXPECT_EQ(av.cbegin(), av.cend());
   for (auto& e : av) {
     EXPECT_TRUE(false);
     EXPECT_EQ(42u, e.size());  // Dummy use of e to prevent unused var warning.
@@ -445,7 +444,6 @@ TEST(ArrayViewTest, TestIterationEmpty) {
   // Fixed-size.
   ArrayView<std::vector<std::vector<std::vector<std::string>>>, 0> af;
   EXPECT_EQ(af.begin(), af.end());
-  EXPECT_EQ(af.cbegin(), af.cend());
   for (auto& e : af) {
     EXPECT_TRUE(false);
     EXPECT_EQ(42u, e.size());  // Dummy use of e to prevent unused var warning.
@@ -456,13 +454,11 @@ TEST(ArrayViewTest, TestReverseIterationEmpty) {
   // Variable-size.
   ArrayView<std::vector<std::vector<std::vector<std::string>>>> av;
   EXPECT_EQ(av.rbegin(), av.rend());
-  EXPECT_EQ(av.crbegin(), av.crend());
   EXPECT_TRUE(av.empty());
 
   // Fixed-size.
   ArrayView<std::vector<std::vector<std::vector<std::string>>>, 0> af;
   EXPECT_EQ(af.begin(), af.end());
-  EXPECT_EQ(af.cbegin(), af.cend());
   EXPECT_TRUE(af.empty());
 }
 
@@ -470,9 +466,7 @@ TEST(ArrayViewTest, TestIterationVariable) {
   char arr[] = "Arrr!";
   ArrayView<char> av(arr);
   EXPECT_EQ('A', *av.begin());
-  EXPECT_EQ('A', *av.cbegin());
   EXPECT_EQ('\0', *(av.end() - 1));
-  EXPECT_EQ('\0', *(av.cend() - 1));
   char i = 0;
   for (auto& e : av) {
     EXPECT_EQ(arr + i, &e);
@@ -491,14 +485,7 @@ TEST(ArrayViewTest, TestReverseIterationVariable) {
   char arr[] = "Arrr!";
   ArrayView<char> av(arr);
   EXPECT_EQ('\0', *av.rbegin());
-  EXPECT_EQ('\0', *av.crbegin());
   EXPECT_EQ('A', *(av.rend() - 1));
-  EXPECT_EQ('A', *(av.crend() - 1));
-
-  auto cit = av.cend() - 1;
-  for (auto crit = av.crbegin(); crit != av.crend(); ++crit, --cit) {
-    EXPECT_EQ(*cit, *crit);
-  }
 
   auto it = av.end() - 1;
   for (auto rit = av.rbegin(); rit != av.rend(); ++rit, --it) {
@@ -510,9 +497,7 @@ TEST(ArrayViewTest, TestIterationFixed) {
   char arr[] = "Arrr!";
   ArrayView<char, 6> av(arr);
   EXPECT_EQ('A', *av.begin());
-  EXPECT_EQ('A', *av.cbegin());
   EXPECT_EQ('\0', *(av.end() - 1));
-  EXPECT_EQ('\0', *(av.cend() - 1));
   char i = 0;
   for (auto& e : av) {
     EXPECT_EQ(arr + i, &e);
@@ -531,7 +516,6 @@ TEST(ArrayViewTest, TestReverseIterationFixed) {
   char arr[] = "Arrr!";
   ArrayView<char, 6> av(arr);
   EXPECT_EQ('\0', *av.rbegin());
-  EXPECT_EQ('\0', *av.crbegin());
   EXPECT_EQ('A', *(av.rend() - 1));
   EXPECT_EQ('A', *(av.crend() - 1));
 
@@ -555,25 +539,6 @@ TEST(ArrayViewTest, TestEmpty) {
   static_assert(!ArrayView<int, 3>::empty(), "");
 }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-TEST(ArrayViewTest, TestSubViewVariable) {
-  int a[] = {1, 2, 3};
-  ArrayView<int> av(a);
-
-  EXPECT_THAT(av.subview(0), ElementsAre(1, 2, 3));
-  EXPECT_THAT(av.subview(1), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(2), ElementsAre(3));
-  EXPECT_THAT(av.subview(3), IsEmpty());
-  EXPECT_THAT(av.subview(4), IsEmpty());
-
-  EXPECT_THAT(av.subview(1, 0), IsEmpty());
-  EXPECT_THAT(av.subview(1, 1), ElementsAre(2));
-  EXPECT_THAT(av.subview(1, 2), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(1, 3), ElementsAre(2, 3));
-}
-#pragma clang diagnostic pop
-
 TEST(ArrayViewTest, TestSubSpanVariable) {
   int a[] = {1, 2, 3};
   ArrayView<int> av(a);
@@ -594,25 +559,6 @@ TEST(ArrayViewTest, TestSubSpanWithInvalidInput) {
   EXPECT_DEATH_IF_SUPPORTED(av.subspan(4), "");
   EXPECT_DEATH_IF_SUPPORTED(av.subspan(1, 3), "");
 }
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-TEST(ArrayViewTest, TestSubViewFixed) {
-  int a[] = {1, 2, 3};
-  ArrayView<int, 3> av(a);
-
-  EXPECT_THAT(av.subview(0), ElementsAre(1, 2, 3));
-  EXPECT_THAT(av.subview(1), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(2), ElementsAre(3));
-  EXPECT_THAT(av.subview(3), IsEmpty());
-  EXPECT_THAT(av.subview(4), IsEmpty());
-
-  EXPECT_THAT(av.subview(1, 0), IsEmpty());
-  EXPECT_THAT(av.subview(1, 1), ElementsAre(2));
-  EXPECT_THAT(av.subview(1, 2), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(1, 3), ElementsAre(2, 3));
-}
-#pragma clang diagnostic pop
 
 TEST(ArrayViewTest, TestReinterpretCastFixedSize) {
   uint8_t bytes[] = {1, 2, 3};

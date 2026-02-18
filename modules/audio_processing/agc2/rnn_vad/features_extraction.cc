@@ -77,17 +77,18 @@ bool FeaturesExtractor::CheckSilenceComputeFeatures(
   feature_vector[kFeatureVectorSize - 2] = 0.01f * (pitch_period_48kHz_ - 300);
   // Extract lagged frames (according to the estimated pitch period).
   RTC_DCHECK_LE(pitch_period_48kHz_ / 2, kMaxPitch24kHz);
-  auto lagged_frame = pitch_buf_24kHz_view_.subspan(
-      kMaxPitch24kHz - pitch_period_48kHz_ / 2, kFrameSize20ms24kHz);
+  std::span<const float, kFrameSize20ms24kHz> lagged_frame(
+      pitch_buf_24kHz_view_.subspan(kMaxPitch24kHz - pitch_period_48kHz_ / 2,
+                                    kFrameSize20ms24kHz));
   // Analyze reference and lagged frames checking if silence has been detected
   // and write the feature vector.
   return spectral_features_extractor_.CheckSilenceComputeFeatures(
-      reference_frame_view_, {lagged_frame.data(), kFrameSize20ms24kHz},
-      {feature_vector.data() + kNumLowerBands, kNumBands - kNumLowerBands},
-      {feature_vector.data(), kNumLowerBands},
-      {feature_vector.data() + kNumBands, kNumLowerBands},
-      {feature_vector.data() + kNumBands + kNumLowerBands, kNumLowerBands},
-      {feature_vector.data() + kNumBands + 2 * kNumLowerBands, kNumLowerBands},
+      reference_frame_view_, lagged_frame,
+      feature_vector.subspan<kNumLowerBands, kNumBands - kNumLowerBands>(),
+      feature_vector.subspan<0, kNumLowerBands>(),
+      feature_vector.subspan<kNumBands, kNumLowerBands>(),
+      feature_vector.subspan<kNumBands + kNumLowerBands, kNumLowerBands>(),
+      feature_vector.subspan<kNumBands + 2 * kNumLowerBands, kNumLowerBands>(),
       &feature_vector[kFeatureVectorSize - 1]);
 }
 
