@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffff5e4_5e46a751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-18T09:17:37Z",
+      "side": 1,
+      "message": "This has obvious merge conflicts with \nhttps://webrtc-review.googlesource.com/c/src/+/449660\n\nshould I wait until that one could be submitted?",
+      "revId": "e36b801f3c7dd3cf281930ae5997ac3522cbbc36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68053c34_18b3a03a",
+        "filename": "api/array_view.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-18T09:17:37Z",
+      "side": 1,
+      "message": "const_iterator need to be either kept non-deprecated or removed. Both worked.\n\nMarking `const_iterator` deprecated would confuse some gtest code that notice it exists, then tries to rely on it, and hit the deprecated warning.\nRemoving `const_iterator` works as in such case gtest would fallback to `iterator`",
+      "revId": "e36b801f3c7dd3cf281930ae5997ac3522cbbc36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
