@@ -33,6 +33,23 @@
       "message": "If possible, could we run run CI tests",
       "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b16a7f_4e738e98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-02-18T07:33:06Z",
+      "side": 1,
+      "message": "Hi, is it possible to re run CI tests for this CL?",
+      "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
