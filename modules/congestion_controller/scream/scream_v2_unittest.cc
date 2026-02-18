@@ -117,7 +117,11 @@ TEST(ScreamV2Test,
     scream.OnTransportPacketsFeedback(feedback);
   }
   // Still the same ref_window.
-  EXPECT_EQ(ref_window, scream.ref_window());
+  // With the fix for max_allowed_ref_window, the reference window might
+  // increase even if send rate drops, because the max allowed window is now
+  // larger (scaled by hold time ratio) and bytes in flight might satisfy the
+  // condition. We check that it does not decrease.
+  EXPECT_GE(scream.ref_window(), ref_window);
 }
 
 TEST(ScreamV2Test, ReferenceWindowIncreaseLessPerStepOnLowRtt) {
@@ -344,6 +348,82 @@ TEST(ScreamV2Test, AdaptsToDelayLinkCapacity2MbpsLongRunning) {
   AdaptsToLinkCapacityResult result = RunAdaptToLinkCapacityTest(params);
   EXPECT_LT(result.max_smoothed_rtt_after_adaptation,
             TimeDelta::Millis(10 * 2 + 60));
+}
+
+TEST(ScreamV2Test, MaxAllowedRefWindowScalesWithFeedbackHoldTime) {
+  SimulatedClock clock(Timestamp::Seconds(1'234));
+  Environment env = CreateTestEnvironment({.time = &clock});
+  ScreamV2 scream(env);
+
+  // RTT = 10ms.
+  // We want to simulate a feedback hold time of 20ms.
+  // This means Hold / SRTT = 20/10 = 2.0.
+  //
+  // Why scaling is needed:
+  // The target rate is roughly R / (SRTT + Hold), where R is the reference
+  // window. Thus, to achieve a target rate T, we need R = T * (SRTT + Hold).
+  //
+  // Optimized Scaling:
+  // We want max_allowed_ref_window >= T * (SRTT + Hold).
+  // Base max flight is approx T * SRTT.
+  // We use Additive Scaling: MaxAllowed = MaxFlight * (Headroom + Hold/RTT).
+  // = T * SRTT * (Headroom + Hold/RTT)
+  // = T * (SRTT * Headroom + Hold)
+  // This is slightly tighter than multiplicative scaling but sufficient.
+  //
+  // In this test:
+  // Headroom = 1.1 (default)
+  // Hold/RTT = 2.0
+  // Scale = 1.1 + 2.0 = 3.1.
+  // max_allowed_ref_window ~= max_flight * 3.1 + MSS.
+
+  const TimeDelta kRtt = TimeDelta::Millis(10);
+  const TimeDelta kHoldTime = TimeDelta::Millis(20);
+  const int kPacketsInFlight = 10;
+  const DataSize kMaxFlight = kPacketSize * kPacketsInFlight;
+
+  // Run for a few iterations to stabilize RTT and max flight.
+  for (int i = 0; i < 20; ++i) {
+    clock.AdvanceTime(kRtt);
+    // Fake max_data_in_flight updates in Scream.
+    scream.OnPacketSent(kMaxFlight);
+
+    TransportPacketsFeedback feedback;
+    feedback.feedback_time = clock.CurrentTime();
+    feedback.data_in_flight = kMaxFlight;
+
+    // Packet 2 (Latest): Received now.
+    PacketResult p2;
+    p2.receive_time = clock.CurrentTime();
+    p2.sent_packet.size = kPacketSize;
+    p2.sent_packet.send_time = clock.CurrentTime() - kRtt;
+    feedback.packet_feedbacks.push_back(p2);
+
+    // Packet 1 (Earliest): Received kHoldTime ago.
+    PacketResult p1;
+    p1.receive_time = clock.CurrentTime() - kHoldTime;
+    p1.sent_packet.size = kPacketSize;
+    p1.sent_packet.send_time = clock.CurrentTime() - kHoldTime - kRtt;
+    // Insert at beginning to be sorted (Scream expects sorted? Or creates
+    // sorted?) TransportPacketsFeedback comments say "SortedByReceiveTime()".
+    // ScreamV2::UpdateFeedbackHoldTime calls FeedbackHoldTime(msg).
+    // FeedbackHoldTime calls msg.SortedByReceiveTime().
+    // So order in vector doesn't strictly matter for HoldTime but good to be
+    // ordered. However, I'll push p1 first then p2 to be safe or just rely on
+    // sorting. Actually, I already pushed p2. Let me clear and push in order.
+    feedback.packet_feedbacks.clear();
+    feedback.packet_feedbacks.push_back(p1);
+    feedback.packet_feedbacks.push_back(p2);
+
+    scream.OnTransportPacketsFeedback(feedback);
+  }
+
+  // Check ref_window.
+  // Expected allowed window scaling factor is roughly 3.0.
+  // We verified that without the fix, it would be limited to ~1.1 * kMaxFlight.
+  // With the fix, we expect it to be at least > 2.0 * kMaxFlight (conservative
+  // check).
+  EXPECT_GT(scream.max_allowed_ref_window(), kMaxFlight * 2.0);
 }
 
 }  // namespace

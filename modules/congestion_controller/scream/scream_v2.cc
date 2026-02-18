@@ -168,8 +168,6 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
       // per RTT
       backoff /= std::max(
           1.0, delay_based_congestion_control_.rtt() / params_.virtual_rtt);
-      //  Increase stability for very small ref_wnd
-      backoff *= std::max(0.5, 1.0 - ref_window_mss_ratio());
 
       if (!delay_based_congestion_control_.IsQueueDelayDetected()) {
         // Scale down backoff if close to the last known max reference window
@@ -208,11 +206,6 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
       ref_window_ = delay_based_congestion_control_.UpdateReferenceWindow(
           ref_window_, ref_window_mss_ratio());
     }
-
-    if (allow_ref_window_i_update_) {
-      ref_window_i_ = ref_window_;
-      allow_ref_window_i_update_ = false;
-    }
   }
 
   // Increase ref_window.
@@ -239,10 +232,6 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
     increase_scale_factor =
         increase_scale_factor *
         std::max(0.25, ref_window_scale_factor_close_to_ref_window_i());
-
-    // Limit increase when the reference window close to max segment size.
-    increase_scale_factor =
-        increase_scale_factor * std::max(0.5, 1.0 - ref_window_mss_ratio());
 
     // Limit increase if L4S not enabled and queue delay is increased.
     if (l4s_alpha_ < 0.0001) {
@@ -295,6 +284,10 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
   }
   if (previous_ref_window > ref_window_) {
     last_ref_window_decrease_time_ = msg.feedback_time;
+    if (allow_ref_window_i_update_) {
+      ref_window_i_ = previous_ref_window;
+      allow_ref_window_i_update_ = false;
+    }
   }
 
   RTC_LOG_IF(LS_VERBOSE, previous_ref_window != ref_window_)
@@ -330,11 +323,33 @@ DataSize ScreamV2::max_allowed_ref_window() const {
   // Increase ref_window only if bytes in flight is large enough.
   // Quite a lot of slack is allowed here to avoid that bitrate locks to low
   // values.
-  return std::max(
-      params_.max_segment_size.Get() +
-          std::max(max_data_in_flight_this_rtt_, max_data_in_flight_prev_rtt_) *
-              params_.bytes_in_flight_head_room.Get(),
-      params_.min_ref_window.Get());
+
+  // The target rate is roughly ref_window / (SRTT + Hold time).
+  // Thus, to achieve a target rate T, we need ref_window = T * (SRTT + Hold
+  // time). Without scaling, max_allowed_ref_window ~= T * SRTT * kHeadRoom.
+  // If (SRTT + Hold time) > SRTT * kHeadRoom, the reference window is capped
+  // too low, preventing the target rate from reaching the link capacity T.
+
+  // Note, hold time is not part of the specificatio yet.
+  double hold_time_scale = 1.0;
+  if (delay_based_congestion_control_.rtt() > TimeDelta::Zero()) {
+    hold_time_scale =
+        (delay_based_congestion_control_.rtt() + feedback_hold_time_) /
+        delay_based_congestion_control_.rtt();
+  }
+  // Optimization:
+  // Instead of scaling the entire window (including headroom) by the hold time
+  // ratio, we decouple the components:
+  // 1. Base Window: MaxFlight * Headroom (covers RTT-based flight + noise)
+  // 2. Hold Time Extension: MaxFlight * (Hold / RTT) (covers predictable
+  // additional flight due to hold time) New Formula: MaxAllowed = MaxFlight *
+  // (Headroom + Hold/RTT) + MSS
+  double scale =
+      params_.bytes_in_flight_head_room.Get() + (hold_time_scale - 1.0);
+  DataSize max_flight =
+      std::max(max_data_in_flight_this_rtt_, max_data_in_flight_prev_rtt_);
+  return std::max({max_flight * scale + params_.max_segment_size.Get(),
+                   params_.min_ref_window.Get()});
 }
 
 void ScreamV2::UpdateFeedbackHoldTime(const TransportPacketsFeedback& msg) {
