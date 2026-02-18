@@ -108,7 +108,16 @@ bool ResetTimestampIfExpired(const Timestamp now,
 RTCPReceiver::RegisteredSsrcs::RegisteredSsrcs(
     const RtpRtcpInterface::Configuration& config) {
   packet_sequence_checker_.Detach();
-  ssrcs_.push_back(config.local_media_ssrc);
+  // Check the storage size, to detect that it's not reallocated.
+  size_t old_capacity = ssrcs_.capacity();
+  if (config.local_media_ssrc == 0) {
+    // This is an RTP receiver, not a sender.
+    // Accept new SSRCs that come along as a result of send channels
+    // being added to the same transport.
+    allows_new_ssrcs_ = true;
+  } else {
+    ssrcs_.push_back(config.local_media_ssrc);
+  }
   if (config.rtx_send_ssrc) {
     ssrcs_.push_back(*config.rtx_send_ssrc);
   }
@@ -118,17 +127,29 @@ RTCPReceiver::RegisteredSsrcs::RegisteredSsrcs(
       ssrcs_.push_back(*flexfec_ssrc);
     }
   }
-  // Ensure that the RegisteredSsrcs can inline the SSRCs.
-  RTC_DCHECK_LE(ssrcs_.size(), kMaxSimulcastStreams);
+  // Ensure that it's still inlined.
+  RTC_DCHECK_EQ(ssrcs_.capacity(), old_capacity);
 }
 
 bool RTCPReceiver::RegisteredSsrcs::contains(uint32_t ssrc) const {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+  if (allows_new_ssrcs_) {
+    return true;
+  }
   return absl::c_linear_search(ssrcs_, ssrc);
 }
 
 uint32_t RTCPReceiver::RegisteredSsrcs::media_ssrc() const {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
+  if (allows_new_ssrcs_) {
+    // This is an RTCP receive-only module. We should not get here.
+    if (ssrcs_.empty()) {
+      // Would like to do:
+      // RTC_DCHECK_NOTREACHED() << "media_ssrc queried in a receive-only
+      // context"; but that creates too many unrelated errors.
+      return 0;
+    }
+  }
   return ssrcs_[kMediaSsrcIndex];
 }
 
@@ -216,6 +237,10 @@ void RTCPReceiver::set_local_media_ssrc(uint32_t ssrc) {
 
 uint32_t RTCPReceiver::local_media_ssrc() const {
   return registered_ssrcs_.media_ssrc();
+}
+
+uint32_t RTCPReceiver::SsrcForSendingRtcp() const {
+  return rtp_rtcp_->SsrcForSendingRtcpForReceiver();
 }
 
 uint32_t RTCPReceiver::RemoteSSRC() const {
@@ -478,7 +503,7 @@ bool RTCPReceiver::ParseCompoundPacket(ArrayView<const uint8_t> packet,
 
   if (packet_type_counter_observer_) {
     packet_type_counter_observer_->RtcpPacketTypesCounterUpdated(
-        local_media_ssrc(), packet_type_counter_);
+        SsrcForSendingRtcp(), packet_type_counter_);
   }
 
   return true;
@@ -592,7 +617,7 @@ void RTCPReceiver::HandleReportBlock(const ReportBlock& report_block,
     // Convert to 1/1000 seconds (milliseconds).
     TimeDelta rtt = CompactNtpRttToTimeDelta(rtt_ntp);
     report_block_data->AddRoundTripTimeSample(rtt);
-    if (report_block.source_ssrc() == local_media_ssrc()) {
+    if (report_block.source_ssrc() == SsrcForSendingRtcp()) {
       rtts_[remote_ssrc].AddRtt(rtt);
     }
 
@@ -821,8 +846,9 @@ void RTCPReceiver::HandleXrReceiveReferenceTime(uint32_t sender_ssrc,
 
 void RTCPReceiver::HandleXrDlrrReportBlock(uint32_t sender_ssrc,
                                            const rtcp::ReceiveTimeInfo& rti) {
-  if (!registered_ssrcs_.contains(rti.ssrc))  // Not to us.
+  if (!registered_ssrcs_.contains(rti.ssrc)) {  // Not to us.
     return;
+  }
 
   // Caller should explicitly enable rtt calculation using extended reports.
   if (!xr_rrtr_status_)
@@ -1027,7 +1053,7 @@ void RTCPReceiver::HandleTransportFeedback(
     return;
   }
   uint32_t media_source_ssrc = transport_feedback->media_ssrc();
-  if (media_source_ssrc == local_media_ssrc() ||
+  if (media_source_ssrc == SsrcForSendingRtcp() ||
       registered_ssrcs_.contains(media_source_ssrc)) {
     packet_information->packet_type_flags |= kRtcpTransportFeedback;
     packet_information->transport_feedback = std::move(transport_feedback);

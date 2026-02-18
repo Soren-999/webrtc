@@ -76,14 +76,18 @@ ModuleRtpRtcpImpl2::RtpSenderContext::RtpSenderContext(
           &packet_history,
           config.paced_sender ? config.paced_sender : &non_paced_sender) {}
 
-ModuleRtpRtcpImpl2::ModuleRtpRtcpImpl2(const Environment& env,
-                                       const Configuration& configuration)
+ModuleRtpRtcpImpl2::ModuleRtpRtcpImpl2(
+    const Environment& env,
+    const Configuration& configuration,
+    absl::AnyInvocable<uint32_t(void) const> recv_ssrc_callback)
     : env_(env),
       worker_queue_(TaskQueueBase::Current()),
       rtcp_sender_(
           env_,
+          !configuration.receiver_only,
           {.audio = configuration.audio,
            .local_media_ssrc = configuration.local_media_ssrc,
+           .recv_ssrc_callback = [this] { return recv_ssrc_callback_(); },
            .outgoing_transport = configuration.outgoing_transport,
            .non_sender_rtt_measurement =
                configuration.non_sender_rtt_measurement,
@@ -104,7 +108,8 @@ ModuleRtpRtcpImpl2::ModuleRtpRtcpImpl2(const Environment& env,
       nack_last_time_sent_full_ms_(0),
       nack_last_seq_number_sent_(0),
       rtt_stats_(configuration.rtt_stats),
-      rtt_ms_(0) {
+      rtt_ms_(0),
+      recv_ssrc_callback_(std::move(recv_ssrc_callback)) {
   RTC_DCHECK(worker_queue_);
   rtcp_thread_checker_.Detach();
   if (!configuration.receiver_only) {
