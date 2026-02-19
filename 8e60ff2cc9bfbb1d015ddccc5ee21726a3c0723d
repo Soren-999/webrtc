@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda6fb8d_ca0fe4ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-19T13:27:58Z",
+      "side": 1,
+      "message": "Hi Per, could you PTAL? This adds APM-output-signal tests that we discussed over chat a few weeks back.",
+      "revId": "8e60ff2cc9bfbb1d015ddccc5ee21726a3c0723d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

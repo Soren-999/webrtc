@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b55448_ced83261",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-19T13:27:58Z",
+      "side": 0,
+      "message": "This is an old AEC2 test.",
+      "range": {
+        "startLine": 572,
+        "startChar": 14,
+        "endLine": 572,
+        "endChar": 42
+      },
+      "revId": "49900f4cf11dc97310624fa418872879fd83fdc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120909be_71a27cfc",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-02-19T13:27:58Z",
+      "side": 0,
+      "message": "Stats are checked in `ApmStatistics.AECEnabledTest`",
+      "range": {
+        "startLine": 1753,
+        "startChar": 0,
+        "endLine": 1783,
+        "endChar": 9
+      },
+      "revId": "49900f4cf11dc97310624fa418872879fd83fdc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
