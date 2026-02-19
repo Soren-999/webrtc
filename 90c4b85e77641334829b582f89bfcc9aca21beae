@@ -39,6 +39,30 @@
       },
       "revId": "90c4b85e77641334829b582f89bfcc9aca21beae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22fd2b6_a93417c0",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-19T17:30:24Z",
+      "side": 0,
+      "message": "In theory such collision shouldn\u0027t be an issue.\nEach SSRC placement should (clearly) represent if it is local or remote.\n\nWith RTP star topology such collision should be avoided because it would be an issue for the 3rd participant to distinguish RTP packets arriving from 1st and 2nd participants, but WebRTC works only with P2P topology.",
+      "parentUuid": "4a3a90e2_40759d0d",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 0
+      },
+      "revId": "90c4b85e77641334829b582f89bfcc9aca21beae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

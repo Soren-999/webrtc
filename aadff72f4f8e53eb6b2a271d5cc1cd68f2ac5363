@@ -195,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34718e4f_31902b36",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-19T17:30:24Z",
+      "side": 1,
+      "message": "The issues with current ModuleRtpRtcp design is that each send channel and each receive channel has own module.\nwhen an RTCP packet arrives, it is then duplicated into each RtpRtcp module.\nEach RtpRtcp module parses it, and filters out RTCP blocks it is not interesting in.\nEach module parses CCFB and TWFB blocks, but pass it to the one and only bandwidth estimator only when sender_ssrc matches to this module sender ssrc.\n\nWithout such filtering, or with multiple receive module using the same send SSRC multiple modules would pass the same feedback to the bandwidth estimator. hopefully BWE can handle it and discard the duplicate.\nIf we want to be more explicit that the same CCFB and TWFB passed to BWE multiple times, then we should remove filtering on ssrc while handling these messages.\n\nchanging functions \u0027contains\u0027 to ignore its parameter looks very confusing.\n\n\nLong term I dream to replace RtcpReceiver\u0026RtcpSender with RtcpTransceiver - that one assumes different design: there is single RtcpTransceiver [per transport], RTCP packet is parsed first, then demuxed into individual RTPReceivers and RTPSenders. CCFB and TWFB and not passed to those receivers and senders, but passed to the BWE module through the `NetworkLinkRtcpObserver` interface.",
+      "parentUuid": "b7cadf89_2ba60904",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e08b8bef_424ad133",
         "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
         "patchSetId": 19
