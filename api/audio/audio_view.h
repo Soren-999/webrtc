@@ -16,6 +16,7 @@
 #include <variant>
 #include <vector>
 
+#include "absl/algorithm/container.h"
 #include "api/array_view.h"
 #include "rtc_base/checks.h"
 
@@ -211,7 +212,7 @@ class DeinterleavedView {
   void Clear() {
     for (size_t i = 0u; i < num_channels_; ++i) {
       MonoView<T> view = (*this)[i];
-      ClearSamples(view);
+      absl::c_fill(view, 0);
     }
   }
 
