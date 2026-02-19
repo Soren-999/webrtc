@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f5e4e2_2f44abea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Don\u0027t think this is ready. Lots of naming concerns.\n\nBiggest structural concern is lack of handing the sframe/spacket distinction.\n\nOne bugaboo: The CL is inconsistent between SFrame and Sframe. Given that the Google style guide is saying that even acronyms are to be cased like names (Html, not HTML), please settle on Sframe.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361c553b_2826d1af",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "This seems to be missing something. The sender needs to know whether it\u0027s using packet level or frame level Sframe. Probably the transceiver should too.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cebae0ed_28f68bd0",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "NegotiateSframeUsage",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f482cf_2c6a1750",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4565,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Are there any real differences between the audio and the video tests?\nIf they\u0027re all the same, use a TEST_P and INSTANTIATE_TEST_SUITE iterating over MediaType::VIDEO and MediaType::AUDIO.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4529de09_9ef5b2a1",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Don\u0027t use webrtc:: as a prefix unless you have to. You\u0027re already within the webrtc namespace.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283dbcd4_a9e389fa",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "GetContentByName(kAudioMid) indicates that you\u0027re using Plan B sematics. Don\u0027t do that.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3aacb8_53f89db5",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Given that this is not a setter, PascalCase is appropriate, but the name may not be. Suggest EnableSframe.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77000825_885f3ebe",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "This level of indirection is not warranted.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153b1e65_7fddd674",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Suggest calling this SframeEnabled. UseSFrame sounds like an active word, and this is just a getter.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd17117_47e4b8f7",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Having both of these just looks strange.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271bbf62_3898f438",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Make this RTC_GUARDED_BY(thread_). The only reason to have members that are not guarded is because they were implemented before we realized that guards were a Good Thing.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab303fe_c73920f5",
+        "filename": "pc/session_description.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T13:15:38Z",
+      "side": 1,
+      "message": "Suggest naming this variable sframe_enabled. Variables named like verbs is usually hard to read.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
