@@ -533,25 +533,6 @@ TEST(ArrayViewTest, TestEmpty) {
   static_assert(!ArrayView<int, 3>::empty(), "");
 }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-TEST(ArrayViewTest, TestSubViewVariable) {
-  int a[] = {1, 2, 3};
-  ArrayView<int> av(a);
-
-  EXPECT_THAT(av.subview(0), ElementsAre(1, 2, 3));
-  EXPECT_THAT(av.subview(1), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(2), ElementsAre(3));
-  EXPECT_THAT(av.subview(3), IsEmpty());
-  EXPECT_THAT(av.subview(4), IsEmpty());
-
-  EXPECT_THAT(av.subview(1, 0), IsEmpty());
-  EXPECT_THAT(av.subview(1, 1), ElementsAre(2));
-  EXPECT_THAT(av.subview(1, 2), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(1, 3), ElementsAre(2, 3));
-}
-#pragma clang diagnostic pop
-
 TEST(ArrayViewTest, TestSubSpanVariable) {
   int a[] = {1, 2, 3};
   ArrayView<int> av(a);
@@ -572,25 +553,6 @@ TEST(ArrayViewTest, TestSubSpanWithInvalidInput) {
   EXPECT_DEATH_IF_SUPPORTED(av.subspan(4), "");
   EXPECT_DEATH_IF_SUPPORTED(av.subspan(1, 3), "");
 }
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-TEST(ArrayViewTest, TestSubViewFixed) {
-  int a[] = {1, 2, 3};
-  ArrayView<int, 3> av(a);
-
-  EXPECT_THAT(av.subview(0), ElementsAre(1, 2, 3));
-  EXPECT_THAT(av.subview(1), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(2), ElementsAre(3));
-  EXPECT_THAT(av.subview(3), IsEmpty());
-  EXPECT_THAT(av.subview(4), IsEmpty());
-
-  EXPECT_THAT(av.subview(1, 0), IsEmpty());
-  EXPECT_THAT(av.subview(1, 1), ElementsAre(2));
-  EXPECT_THAT(av.subview(1, 2), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(1, 3), ElementsAre(2, 3));
-}
-#pragma clang diagnostic pop
 
 TEST(ArrayViewTest, TestReinterpretCastFixedSize) {
   uint8_t bytes[] = {1, 2, 3};
