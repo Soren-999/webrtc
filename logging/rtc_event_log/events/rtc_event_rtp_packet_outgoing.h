@@ -49,7 +49,7 @@ class RtcEventRtpPacketOutgoing final : public RtcEvent {
   size_t packet_length() const { return packet_.size(); }
 
   ArrayView<const uint8_t> RawHeader() const {
-    return MakeArrayView(packet_.data(), header_length());
+    return packet_.buffer().first(header_length());
   }
   uint32_t Ssrc() const { return packet_.Ssrc(); }
   uint32_t Timestamp() const { return packet_.Timestamp(); }
