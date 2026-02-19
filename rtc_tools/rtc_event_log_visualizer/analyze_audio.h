@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 
 #include "absl/strings/string_view.h"
@@ -61,11 +62,29 @@ void CreateAudioLevelGraph(const ParsedRtcEventLog& parsed_log,
 
 using NetEqStatsGetterMap =
     std::map<uint32_t, std::unique_ptr<test::NetEqStatsGetter>>;
+
+class LazyNetEqSimulator {
+ public:
+  LazyNetEqSimulator(const ParsedRtcEventLog& parsed_log,
+                     const AnalyzerConfig& config);
+
+  void SetReplacementAudioFile(absl::string_view replacement_file_name,
+                               int file_sample_rate_hz);
+
+  const NetEqStatsGetterMap& GetStats() const;
+
+ private:
+  const ParsedRtcEventLog& parsed_log_;
+  const AnalyzerConfig config_;
+  std::string replacement_file_name_;
+  int file_sample_rate_hz_ = 48000;
+  mutable std::optional<NetEqStatsGetterMap> neteq_stats_;
+};
+
 NetEqStatsGetterMap SimulateNetEq(const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,
                                   absl::string_view replacement_file_name,
-                                  int file_sample_rate_hz,
-                                  const FieldTrialsView* field_trials);
+                                  int file_sample_rate_hz);
 
 void CreateAudioJitterBufferGraph(const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,
