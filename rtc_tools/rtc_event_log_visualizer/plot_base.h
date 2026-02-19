@@ -17,7 +17,6 @@
 #include <utility>
 #include <vector>
 
-#include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
 
 // Generated at build-time by the protobuf compiler.
@@ -100,11 +99,6 @@ struct IntervalSeries {
 // the Draw() method.
 class Plot {
  public:
-  virtual ~Plot() {}
-
-  ABSL_DEPRECATED("Use PrintPythonCode() or ExportProtobuf() instead.")
-  virtual void Draw() {}
-
   // Sets the lower x-axis limit to min_value (if left_margin == 0).
   // Sets the upper x-axis limit to max_value (if right_margin == 0).
   // The margins are measured as fractions of the interval
@@ -191,14 +185,9 @@ class Plot {
 
 class PlotCollection {
  public:
-  virtual ~PlotCollection() {}
+  Plot* AppendNewPlot();
 
-  ABSL_DEPRECATED("Use PrintPythonCode() or ExportProtobuf() instead.")
-  virtual void Draw() {}
-
-  virtual Plot* AppendNewPlot();
-
-  virtual Plot* AppendNewPlot(absl::string_view);
+  Plot* AppendNewPlot(absl::string_view);
 
   void SetCallTimeToUtcOffsetMs(int64_t calltime_to_utc_ms) {
     calltime_to_utc_ms_ = calltime_to_utc_ms;
