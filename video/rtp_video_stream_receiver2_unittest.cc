@@ -335,7 +335,7 @@ TEST_F(RtpVideoStreamReceiver2Test, CacheColorSpaceFromLastPacketOfKeyframe) {
       rtp_packetizer_->NextPacket(&packet_to_send);
 
       RtpPacketReceived received_packet(&extension_map);
-      received_packet.Parse(packet_to_send.data(), packet_to_send.size());
+      received_packet.Parse(packet_to_send.Buffer());
       return received_packet;
     }
 
@@ -435,7 +435,7 @@ class ReceivedPacketGenerator {
     rtp_packetizer_->NextPacket(&packet_to_send);
 
     RtpPacketReceived received_packet(&extension_map);
-    received_packet.Parse(packet_to_send.data(), packet_to_send.size());
+    received_packet.Parse(packet_to_send.Buffer());
     return received_packet;
   }
 
@@ -1744,7 +1744,7 @@ TEST_P(RtpVideoStreamReceiver2TestPlayoutDelay, PlayoutDelay) {
   packet_to_send.SetPayload(payload_data);
 
   RtpPacketReceived received_packet(&extension_map);
-  received_packet.Parse(packet_to_send.data(), packet_to_send.size());
+  received_packet.Parse(packet_to_send.Buffer());
 
   RTPVideoHeader video_header =
       GetGenericVideoHeader(VideoFrameType::kVideoFrameKey);

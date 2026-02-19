@@ -294,6 +294,9 @@ class ArrayView final : public array_view_internal::ArrayViewBase<T, Size> {
   ABSL_DEPRECATE_AND_INLINE()
   std::reverse_iterator<const_iterator> crend() const { return rend(); }
 
+  constexpr reference front() const { return *begin(); }
+  constexpr reference back() const { return *rbegin(); }
+
   constexpr ArrayView<T> subspan(size_t offset,
                                  size_t count = std::dynamic_extent) const {
     ABSL_HARDENING_ASSERT(offset <= this->size());
@@ -303,6 +306,16 @@ class ArrayView final : public array_view_internal::ArrayViewBase<T, Size> {
       ABSL_HARDENING_ASSERT(count <= this->size() - offset);
     }
     return ArrayView<T>(this->data() + offset, count);
+  }
+
+  constexpr ArrayView<T> first(size_t count) const {
+    RTC_HARDENING_ASSERT(count <= this->size());
+    return ArrayView<T>(this->data(), count);
+  }
+
+  constexpr ArrayView<T> last(size_t count) const {
+    RTC_HARDENING_ASSERT(count <= this->size());
+    return ArrayView<T>(this->data() + this->size() - count, count);
   }
 
   [[deprecated("Use subspan")]]
