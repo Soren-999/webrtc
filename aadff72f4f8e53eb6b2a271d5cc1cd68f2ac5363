@@ -77,6 +77,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32dc8b68_43325637",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3085,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T11:26:32Z",
+      "side": 1,
+      "message": "The paths that update this value have all been deleted in this CL, but it looks as if the value was supposed to be the same as for the video stream (in the old code, WebRtcVideoReceiveChannel::WebRtcVideoReceiveStream::SetLocalSsrc sets both).\n\nThat argues for using the same lambda for both kinds of stream; this has been done in the latest patchset.",
+      "parentUuid": "b23a362a_96f75790",
+      "range": {
+        "startLine": 3085,
+        "startChar": 0,
+        "endLine": 3085,
+        "endChar": 0
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8ed6f9e_f6414964",
         "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
         "patchSetId": 19
@@ -88,6 +112,30 @@
       "writtenOn": "2026-02-12T12:52:21Z",
       "side": 1,
       "message": "why change how \"inlined\" is checked?",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 16
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2963b00f_b5d1e07e",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T11:26:32Z",
+      "side": 1,
+      "message": "This is a change resulting from an intermediate CL - I tried to enter the SSRC for reporting into the array. I didn\u0027t like the previous code, so switched to this - capacity() never decreases.",
+      "parentUuid": "e8ed6f9e_f6414964",
       "range": {
         "startLine": 130,
         "startChar": 2,
@@ -111,6 +159,30 @@
       "writtenOn": "2026-02-12T12:52:21Z",
       "side": 1,
       "message": "why?\nthe main point of \u0027RegisteredSsrcs::contains\u0027 is to filter out report blocks that are not for this endpoint, but not for this stream.\nIf receive-only accepts all the RTCP packets, it might be at least confusing\n\nI found 4 uses:\nDlrr - there it might be good idea to just skip this filtering altogether - in p2p scenario RTT should be accurate regardless which SSRC pair is used (and WebRTC doesn\u0027t support RTP topologies other than p2p)\nReportBlock - there it is a bit questinable - RTT part would be helpful to calculate regardless of the SSRC match, but rest of the report block related code might be confusing.\nCongestionControl\u0026TransportFeedback - there it will be confusing. These are really per-transport, not per-channel messages. Currently incoming RTCP packet is multiplied to each channel, and then one of the channels pass CCFB\u0026TWFB to the bandwidth estimator. Now each receiver would duplicate that message, and BWE would see multiple copies of it. That might be confusing.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cadf89_2ba60904",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T11:26:32Z",
+      "side": 1,
+      "message": "In CongestionControl and TransportFeedback, it\u0027s nonsensical to process these, since that\u0027s only information that is going from receiver to sender.\n\nDLRR is the place where we need to process this. If we filter on SSRC, should this be the last SSRC the corresponding sender used to send, any value the corresponding sender has used to send, or just the current value of the \"get receiver\" SSRC?\n\nAnd interesting ... all RTCP receiver modules for receive-only RtpRtcpModules associated with a Channel will be wired to the *same* send SSRC - and in the case of no associated send channel, all RTCP receiver modules will be wired to the default value. So previously they were all getting the same callbacks too.\n\nHave to think about that one.",
+      "parentUuid": "def368c9_0687f2d0",
       "range": {
         "startLine": 136,
         "startChar": 0,
