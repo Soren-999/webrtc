@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c364c5_8bb2e3fe",
+        "filename": "api/audio/audio_view.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-19T13:25:54Z",
+      "side": 0,
+      "message": "Here it is called before defined.\nMonoView is aliased to ArrayView\nwhile ArrayView is defined in webrtc namespaces, that works,\nbut if ArrayView (and thus MonoView) is aliased to std::span, then this fails to compile because it can\u0027t find ClearSamples function defined later.",
+      "revId": "bf4fd8bccf85db2abc25cd92b2749ce7a4e8d893",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
