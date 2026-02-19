@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9a31fa_762e6585",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T21:13:29Z",
+      "side": 1,
+      "message": "Bug number needs webrtc: prefix.",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b36a17_ea12ed64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T21:13:29Z",
+      "side": 1,
+      "message": "Bunch of questions...",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd65085_602ec55e",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T21:13:29Z",
+      "side": 1,
+      "message": "Do you really need to change these runtime?\nIt\u0027s simpler to reason about the logic of the class if these are constructor arguments, and \"const\" thereafter.\n\nThe CL doesn\u0027t have either commentary on when these are used or an example of usage, so it\u0027s hard to tell from context where you\u0027re going with this.",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9580d00_1dcab95f",
+        "filename": "pc/audio_rtp_receiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T21:13:29Z",
+      "side": 1,
+      "message": "Why do you want to specialize these into audio and video versions?\nMight as well attach it to the RtpReceiverInternal class, unless there\u0027s a reason to diverge between the two.\n\n(note: RtpReceiverInternal is currently pure virtual. That might be an argument in the other direction.)",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

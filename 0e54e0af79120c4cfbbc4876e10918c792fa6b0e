@@ -52,6 +52,24 @@
       "parentUuid": "00a514d1_4a9ef438",
       "revId": "0e54e0af79120c4cfbbc4876e10918c792fa6b0e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72f7926_209769d1",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-19T21:13:29Z",
+      "side": 1,
+      "message": "Sounds good. No compile flags needed here, then.",
+      "parentUuid": "6d54d9a0_6833eff6",
+      "revId": "0e54e0af79120c4cfbbc4876e10918c792fa6b0e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
