@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d366ea_6d19d97f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-19T19:07:55Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/448081 keeps shrinking...\n\ntwo issues with constructors are left (explicit for static extent, \nand stricter range requirements for implicit dynamic extent constructor)\nPlus few minor nits.\n\nThis is a step to address explicit static extent constructors.",
+      "revId": "445720e32ecd16015d46c24095ece0be79c2c960",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
