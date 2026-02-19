@@ -90,7 +90,6 @@ class ScopedAutoReleasePool {
 
 namespace webrtc {
 
-
 ThreadManager* ThreadManager::Instance() {
   static ThreadManager* const thread_manager = new ThreadManager();
   return thread_manager;
@@ -389,8 +388,8 @@ void Thread::DoDestroy() {
   ThreadManager::Remove(this);
   // Clear.
   CurrentTaskQueueSetter set_current(this);
-  messages_ = {};
-  delayed_messages_ = {};
+  messages_.clear();
+  delayed_messages_ = std::priority_queue<DelayedMessage>();
 }
 
 SocketServer* Thread::socketserver() {
@@ -436,13 +435,13 @@ absl::AnyInvocable<void() &&> Thread::Get(int cmsWait) {
               TimeDiff(delayed_messages_.top().run_time_ms, msCurrent);
           break;
         }
-        messages_.push(std::move(delayed_messages_.top().functor));
+        messages_.push_back(std::move(delayed_messages_.top().functor));
         delayed_messages_.pop();
       }
       // Pull a message off the message queue, if available.
       if (!messages_.empty()) {
         absl::AnyInvocable<void() &&> task = std::move(messages_.front());
-        messages_.pop();
+        messages_.pop_front();
         return task;
       }
     }
@@ -491,10 +490,21 @@ void Thread::PostTaskImpl(absl::AnyInvocable<void() &&> task,
   // Keep thread safe
   // Add the message to the end of the queue
   // Signal for the multiplexer to return
+  Thread* const posting_thread = Thread::Current();
+  bool high_priority = false;
+  if (posting_thread) {
+    RTC_DCHECK_RUN_ON(posting_thread);
+    high_priority = posting_thread->next_task_is_high_priority_;
+  }
 
   {
     MutexLock lock(&mutex_);
-    messages_.push(std::move(task));
+    if (high_priority) {
+      RequestYield();
+      messages_.push_front(std::move(task));
+    } else {
+      messages_.push_back(std::move(task));
+    }
     WakeUpSocketServer();
   }
 }
@@ -762,8 +772,12 @@ void Thread::BlockingCallImpl(FunctionView<void()> functor,
     RTC_DCHECK(this->IsInvokeToThreadAllowed(this));
     RTC_DCHECK_RUN_ON(this);
     could_be_blocking_call_count_++;
+    running_synchronous_blocking_call_count_++;
 #endif
     functor();
+#if RTC_DCHECK_IS_ON
+    running_synchronous_blocking_call_count_--;
+#endif
     return;
   }
 
@@ -779,8 +793,10 @@ void Thread::BlockingCallImpl(FunctionView<void()> functor,
 #endif
 
   Event done;
-  absl::Cleanup cleanup = [&done] { done.Set(); };
-  PostTask([functor, cleanup = std::move(cleanup)] { functor(); });
+  PostTask([functor, &done] {
+    functor();
+    done.Set();
+  });
   done.Wait(Event::kForever);
 }
 
@@ -960,6 +976,43 @@ AutoSocketServerThread::~AutoSocketServerThread() {
   ThreadManager::Instance()->SetCurrentThread(old_thread_);
   if (old_thread_) {
     ThreadManager::Add(old_thread_);
+  }
+}
+
+bool Thread::IsYieldRequested() const {
+  RTC_DCHECK_RUN_ON(this);
+#if RTC_DCHECK_IS_ON
+  // You should not be calling this from a synchronous blocking call.
+  // That would mean that you're about to yield, but since we're in a
+  // blocking call, that would result in the blocking call returning
+  // prematurely.
+  if (IsCurrent()) {
+    // We only enforce that we are not in a *nested* blocking call.
+    // Yielding from a top-level blocking call is permitted (though it may
+    // return early).
+    RTC_DCHECK_EQ(running_synchronous_blocking_call_count_, 0);
+  }
+#endif
+  return yield_requested_.load(std::memory_order_relaxed);
+}
+
+void Thread::RequestYield() {
+  yield_requested_.store(true, std::memory_order_relaxed);
+}
+
+Thread::ScopedPostTaskHighPriority::ScopedPostTaskHighPriority()
+    : thread_(Thread::Current()) {
+  if (thread_) {
+    RTC_DCHECK_RUN_ON(thread_);
+    previous_value_ = thread_->next_task_is_high_priority_;
+    thread_->next_task_is_high_priority_ = true;
+  }
+}
+
+Thread::ScopedPostTaskHighPriority::~ScopedPostTaskHighPriority() {
+  if (thread_) {
+    RTC_DCHECK_RUN_ON(thread_);
+    thread_->next_task_is_high_priority_ = previous_value_;
   }
 }
 
