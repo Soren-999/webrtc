@@ -2294,6 +2294,7 @@ if (rtc_include_tests) {
         "rtc_certificate_unittest.cc",
         "rtp_to_ntp_estimator_unittest.cc",
         "test_client_unittest.cc",
+        "thread_cooperative_unittest.cc",
         "thread_unittest.cc",
         "unique_id_generator_unittest.cc",
       ]
@@ -2364,6 +2365,7 @@ if (rtc_include_tests) {
         "../test:create_test_field_trials",
         "../test:fileutils",
         "../test:rtc_expect_death",
+        "../test:run_loop",
         "../test:test_support",
         "../test:wait_until",
         "memory:fifo_buffer",
