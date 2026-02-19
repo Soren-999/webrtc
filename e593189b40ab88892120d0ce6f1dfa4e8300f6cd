@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c3dfa4_904c349d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-02-19T11:24:24Z",
+      "side": 1,
+      "message": "+magjed@ for rtc_tools/",
+      "revId": "e593189b40ab88892120d0ce6f1dfa4e8300f6cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
