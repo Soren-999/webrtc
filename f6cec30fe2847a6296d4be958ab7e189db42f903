@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "715cbb0a_5467bc91",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "As we have described it in architecture doc, sender will be controlled with the transformer type.\nhttps://github.com/webex/webrtc-sframe?tab\u003dreadme-ov-file#architecture-overview\n\nTransceiver itself might not need to have this information, as it\u0027s something that\u0027s not necessary during the SDP negotiation. Receiver will be controlled by the \u0027T\u0027 bit inside the sframe header.",
+      "parentUuid": "361c553b_2826d1af",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cebae0ed_28f68bd0",
         "filename": "pc/media_session.cc",
         "patchSetId": 10
@@ -48,6 +66,24 @@
       "writtenOn": "2026-02-19T13:15:38Z",
       "side": 1,
       "message": "NegotiateSframeUsage",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731d9f05_53d06ebe",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cebae0ed_28f68bd0",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16d8629_bd8af2b8",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4565,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f7f482cf_2c6a1750",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4529de09_9ef5b2a1",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-02-19T13:15:38Z",
       "side": 1,
       "message": "Don\u0027t use webrtc:: as a prefix unless you have to. You\u0027re already within the webrtc namespace.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b20330_abdb3054",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4567,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4529de09_9ef5b2a1",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -103,6 +175,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63dc0d7c_d6196170",
+        "filename": "pc/media_session_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "283dbcd4_a9e389fa",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f3aacb8_53f89db5",
@@ -116,6 +206,24 @@
       "writtenOn": "2026-02-19T13:15:38Z",
       "side": 1,
       "message": "Given that this is not a setter, PascalCase is appropriate, but the name may not be. Suggest EnableSframe.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40cbdaaa_3d34162d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f3aacb8_53f89db5",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -139,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ba77b47_fb65df44",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "May I ask for some more context? set_use_sframe or new set_sframe_enabled is necessary to be able to do a \"lock\" to true/false from sdp_offer_answer.",
+      "parentUuid": "77000825_885f3ebe",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "153b1e65_7fddd674",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 10
@@ -150,6 +276,24 @@
       "writtenOn": "2026-02-19T13:15:38Z",
       "side": 1,
       "message": "Suggest calling this SframeEnabled. UseSFrame sounds like an active word, and this is just a getter.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "849a16b4_16e0350c",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "153b1e65_7fddd674",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -173,6 +317,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b21852d7_88969c17",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "set_use_sframe is necessary to lock after initial createOffer/SetLocalDescription transceiver sframe mode. From the API perspective Sframe can be true/false or undefined, while undefined(std::nullopt).\nAfter initial negotiation it should be locked(true/false), so we need to have a possibility to have some way to apply mode from sdp.",
+      "parentUuid": "9dd17117_47e4b8f7",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "271bbf62_3898f438",
         "filename": "pc/rtp_transceiver.h",
         "patchSetId": 10
@@ -184,6 +346,24 @@
       "writtenOn": "2026-02-19T13:15:38Z",
       "side": 1,
       "message": "Make this RTC_GUARDED_BY(thread_). The only reason to have members that are not guarded is because they were implemented before we realized that guards were a Good Thing.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2f91dc_2f2ba440",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "271bbf62_3898f438",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -201,6 +381,24 @@
       "writtenOn": "2026-02-19T13:15:38Z",
       "side": 1,
       "message": "Suggest naming this variable sframe_enabled. Variables named like verbs is usually hard to read.",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335ea8b2_71ad66bc",
+        "filename": "pc/session_description.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-19T16:46:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab303fe_c73920f5",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
