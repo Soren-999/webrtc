@@ -14,6 +14,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <map>
 #include <memory>
 #include <queue>
@@ -316,6 +317,30 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   // ProcessMessages occasionally.
   virtual void Run();
 
+  // Returns true if a yield is requested.
+  // This is thread-safe.
+  bool IsYieldRequested() const;
+
+  // Requests a yield.
+  // This is thread-safe.
+  void RequestYield();
+
+  // Helper class to temporarily set the high priority flag for PostTask.
+  // When this object is in scope, the next PostTask call will trigger
+  // RequestYield() on the target thread.
+  class ScopedPostTaskHighPriority {
+   public:
+    ScopedPostTaskHighPriority();
+    ~ScopedPostTaskHighPriority();
+    ScopedPostTaskHighPriority(const ScopedPostTaskHighPriority&) = delete;
+    ScopedPostTaskHighPriority& operator=(const ScopedPostTaskHighPriority&) =
+        delete;
+
+   private:
+    Thread* const thread_;
+    bool previous_value_;
+  };
+
   // Convenience method to invoke a functor on another thread.
   // Blocks the current thread until execution is complete.
   // Ex: thread.BlockingCall([&] { result = MyFunctionReturningBool(); });
@@ -497,7 +522,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   // Called by the ThreadManager when being unset as the current thread.
   void ClearCurrentTaskQueue();
 
-  std::queue<absl::AnyInvocable<void() &&>> messages_ RTC_GUARDED_BY(mutex_);
+  std::deque<absl::AnyInvocable<void() &&>> messages_ RTC_GUARDED_BY(mutex_);
   std::priority_queue<DelayedMessage> delayed_messages_ RTC_GUARDED_BY(mutex_);
   uint32_t delayed_next_num_ RTC_GUARDED_BY(mutex_);
 #if RTC_DCHECK_IS_ON
@@ -545,6 +570,13 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   friend class ThreadManager;
 
   int dispatch_warning_ms_ RTC_GUARDED_BY(this) = kSlowDispatchLoggingThreshold;
+
+  std::atomic<bool> yield_requested_{false};
+  bool next_task_is_high_priority_ RTC_GUARDED_BY(this) = false;
+
+#if RTC_DCHECK_IS_ON
+  int running_synchronous_blocking_call_count_ RTC_GUARDED_BY(this) = 0;
+#endif
 };
 
 // AutoThread automatically installs itself at construction
