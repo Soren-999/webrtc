@@ -48,6 +48,8 @@ modules_unittests_resources = [
   "audio_processing/agc/agc_vad.dat",
   "audio_processing/agc/agc_voicing_prob.dat",
   "audio_processing/agc/agc_with_circular_buffer.dat",
+  "audio_processing/apm_functional_test_clean_speech.wav",
+  "audio_processing/apm_functional_test_echo.wav",
   "audio_processing/output_data_fixed.pb",
   "audio_processing/output_data_float.pb",
   "audio_processing/output_data_float_avx2.pb",
