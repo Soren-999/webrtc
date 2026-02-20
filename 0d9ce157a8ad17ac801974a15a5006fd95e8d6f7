@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da5b3d7_fb6420d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T12:43:46Z",
+      "side": 1,
+      "message": "Every time I see a cast disappear, I smile a little more :-)",
+      "revId": "0d9ce157a8ad17ac801974a15a5006fd95e8d6f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
