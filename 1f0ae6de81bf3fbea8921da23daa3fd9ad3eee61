@@ -16,6 +16,23 @@
       "message": "Still not sure if this is the right solution.",
       "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4772ecc_d2df74d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-20T16:14:55Z",
+      "side": 1,
+      "message": "doesn\u0027t it make more sense to simply move NotifyPacketRecevied\nto after the line 2278 ? (e.g. to line 2282)\n\nif not, why not ?\n\nand regardless, please a test case...",
+      "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
