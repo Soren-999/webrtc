@@ -2267,10 +2267,16 @@ void P2PTransportChannel::OnReadPacket(Connection* connection,
   last_data_received_ =
       std::max(last_data_received_, connection->LastDataReceived());
 
+  // May need to switch the sending connection based so responses can be
+  // sent back immediately as a result of the packet getting notified.
+  if (ice_role_ == ICEROLE_CONTROLLED && selected_connection_ == nullptr) {
+    ice_controller_->OnImmediateSwitchRequest(IceSwitchReason::DATA_RECEIVED,
+                                              connection);
+  }
   NotifyPacketReceived(packet);
 
   // May need to switch the sending connection based on the receiving media
-  // path if this is the controlled side.
+  // path if this is the controlled side (unless that already happened above).
   if (ice_role_ == ICEROLE_CONTROLLED && connection != selected_connection_) {
     ice_controller_->OnImmediateSwitchRequest(IceSwitchReason::DATA_RECEIVED,
                                               connection);
