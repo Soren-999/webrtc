@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5c6b9fc8_8595bf96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T15:09:40Z",
+      "side": 1,
+      "message": "It might be time to remove it.\nIt was hard when ModuleRtpRtcpImpl1 existed as that one provided different threading guarantees and used the same RtcpSender and RtcpReceiver,\nbut that code is gone.",
+      "parentUuid": "ef41b6dc_8066d029",
+      "revId": "bf6eef0c8b5d9c0489e10f54b9154c1bf0e2cfe2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "de2f62a5_bcd7f632",
         "filename": "video/end_to_end_tests/fec_tests.cc",
         "patchSetId": 28
