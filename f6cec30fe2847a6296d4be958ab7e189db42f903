@@ -391,6 +391,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1d1164e_e062bf96",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T15:33:41Z",
+      "side": 1,
+      "message": "I was planning to do channel updates code as a separate PR, but it might be good idea to add it to this CL to make my intentions clearer",
+      "parentUuid": "d611a6f3_571b6d0b",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "153b1e65_7fddd674",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 10
