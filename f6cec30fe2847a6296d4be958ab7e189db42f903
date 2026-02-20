@@ -124,6 +124,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49338ed8_6e9d7017",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T11:02:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "731d9f05_53d06ebe",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f482cf_2c6a1750",
@@ -313,6 +331,24 @@
       "side": 1,
       "message": "It is only called from EnableSFrame and from tests, it seems.\nIt also allows the full set of transitions (true-\u003efalse, false-\u003etrue, undef-\u003efalse, undef-\u003etrue, true-\u003eundef, false-\u003eundef), it seems.\n\nQuandary: If it\u0027s a simple setter, it allows overriding the state machine.\nIf it\u0027s guarding the state machine, it shouldn\u0027t be named as a simple setter.\n\nI would prefer SetSframeEnabled and having it guard the state machine (only undef-\u003efalse, undef-\u003etrue and no-change operations allowed).",
       "parentUuid": "4ba77b47_fb65df44",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee99d3c_fcfa8bd2",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T11:02:11Z",
+      "side": 1,
+      "message": "It\u0027s also called in those two places in the sdp_offer_answer:\n\nHere with createOffer/SetLocalDescription to lock the offerer sframe state.\nSDP will be generated with sframe enabled or not, so that while parsing local description, we will apply sframe mode to the transceiver.\nhttps://webrtc-review.googlesource.com/c/src/+/448041/12/pc/sdp_offer_answer.cc#2029\n\nAnd here while creating transceiver from the remote offer.\nhttps://webrtc-review.googlesource.com/c/src/+/448041/12/pc/sdp_offer_answer.cc#4333\n\nI went for the user facing API without bool argument to make user clear that he can only enable sframe, and disabling sframe is not supported. If you would prefer to remove `set_sframe_enabled` at all, and update EnableSFrame-\u003eSetSFrameEnabled(bool) and use it also inside the sdp_offer_answer.cc I\u0027m ok with it",
+      "parentUuid": "7cb3258b_78184915",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
