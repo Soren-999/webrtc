@@ -130,6 +130,9 @@ class AudioRtpReceiver : public ObserverInterface,
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+  void SetPacketTransformer(
+      scoped_refptr<PacketTransformerInterface> packet_transformer) override;
+
  private:
   AudioRtpReceiver(
       Thread* worker_thread,
@@ -172,6 +175,8 @@ class AudioRtpReceiver : public ObserverInterface,
   // `SetJitterBufferMinimumDelay` is called before start.
   JitterBufferDelay delay_ RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<FrameTransformerInterface> frame_transformer_
+      RTC_GUARDED_BY(worker_thread_);
+  scoped_refptr<PacketTransformerInterface> packet_transformer_
       RTC_GUARDED_BY(worker_thread_);
   const scoped_refptr<PendingTaskSafetyFlag> worker_thread_safety_;
 };

@@ -131,6 +131,14 @@ class RTC_EXPORT RtpReceiverInterface : public RefCountInterface,
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+  // Default implementation of SetPacketTransformer.
+  // TODO: bugs.webrtc.org/479862368 - remove when all implementations are
+  // updated
+  void SetPacketTransformer(scoped_refptr<PacketTransformerInterface>
+                            /* packet_transformer */) override {
+    RTC_CHECK_NOTREACHED();
+  }
+
  protected:
   ~RtpReceiverInterface() override = default;
 };
