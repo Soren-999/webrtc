@@ -266,16 +266,13 @@ class DtlsTransportInternalImpl : public DtlsTransportInternal {
     return sb.Release();
   }
 
-  // Number of times "DTLS retransmission" has been triggered.
-  // Currently used for testing but maybe put into stats in the future?
+  // Methods for testing.
   int GetRetransmissionCount() const;
-
-  // Number of times data has been received from a STUN BINDING.
   int GetStunDataCount() const;
-
-  // Two methods for testing.
+  int GetStunAckCount() const;
   bool IsDtlsPiggybackSupportedByPeer();
   bool WasDtlsCompletedByPiggybacking();
+  bool IsDtlsInStunHandshakeComplete();
   void SetFakeIceLite() { fake_ice_lite_ = true; }
 
  private:
