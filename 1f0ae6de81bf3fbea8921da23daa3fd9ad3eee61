@@ -87,6 +87,24 @@
       "parentUuid": "863589df_3d5a8446",
       "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e25e67_295b1994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-20T16:37:27Z",
+      "side": 1,
+      "message": "Not disagreeing, this is what I tried first. But I am worried about the case where data comes in on a new connection when there is an existing connection (e.g. an ICE restart). The way it is currently written it only changes the behavior in a very uncommon case.\n\nThe controller won\u0027t be called twice as it will select the current connection if there is none so this won\u0027t be called twice.",
+      "parentUuid": "863589df_3d5a8446",
+      "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
