@@ -130,7 +130,11 @@ constexpr int kMaxPitchPeriods24kHz =
 
 // Collection of inverted lags.
 class InvertedLagsIndex {
+  using InvertedLagsImpl = std::array<int, kMaxPitchPeriods24kHz>;
+
  public:
+  using const_iterator = typename InvertedLagsImpl::const_iterator;
+
   InvertedLagsIndex() : num_entries_(0) {}
   // Adds an inverted lag to the index. Cannot add more than
   // `kMaxPitchPeriods24kHz` values.
@@ -138,11 +142,15 @@ class InvertedLagsIndex {
     RTC_DCHECK_LT(num_entries_, kMaxPitchPeriods24kHz);
     inverted_lags_[num_entries_++] = inverted_lag;
   }
+
+  const_iterator begin() const { return inverted_lags_.begin(); }
+  const_iterator end() const { return inverted_lags_.end(); }
+
   const int* data() const { return inverted_lags_.data(); }
   int size() const { return num_entries_; }
 
  private:
-  std::array<int, kMaxPitchPeriods24kHz> inverted_lags_;
+  InvertedLagsImpl inverted_lags_;
   int num_entries_;
 };
 
