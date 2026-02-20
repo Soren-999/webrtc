@@ -177,6 +177,24 @@
       "parentUuid": "f24b0b05_d44dccc1",
       "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d3cef2_99321a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-20T17:50:44Z",
+      "side": 1,
+      "message": "I believe this could also happen to a controlled client that receives data but isn\u0027t writable.",
+      "parentUuid": "2328f610_3aade4e9",
+      "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
