@@ -832,7 +832,7 @@ void DtlsTransportInternalImpl::OnWritableState(
       break;
     case DtlsTransportState::kConnected:
       // Note: SignalWritableState fired by set_writable.
-      if (dtls_in_stun_ && dtls_ && first_ice_writable) {
+      if (dtls_in_stun_ && dtls_ && first_ice_writable && !fake_ice_lite_) {
         // Dtls1.3 has one remaining packet after it has become kConnected (?),
         // make sure that this packet is sent too.
         UpdateHandshakeTimeout();
@@ -841,7 +841,7 @@ void DtlsTransportInternalImpl::OnWritableState(
       set_writable(ice_transport()->writable());
       break;
     case DtlsTransportState::kConnecting:
-      if (dtls_in_stun_ && dtls_) {
+      if (dtls_in_stun_ && dtls_ && !fake_ice_lite_) {
         // If DTLS piggybacking is enabled, we set the timeout
         // on the DTLS object (which is then different from the
         // inital kDisabledHandshakeTimeoutMs)
@@ -1214,7 +1214,7 @@ void DtlsTransportInternalImpl::ConfigureHandshakeTimeout() {
     RTC_LOG(LS_INFO) << ToString() << ": configuring DTLS handshake timeout "
                      << initial_timeout_ms << "ms based on ICE RTT " << *rtt_ms;
     dtls_->SetInitialRetransmissionTimeout(initial_timeout_ms);
-  } else if (dtls_in_stun_) {
+  } else if (dtls_in_stun_ && !fake_ice_lite_) {
     // Configure a very high timeout to effectively disable the DTLS timeout
     // and avoid fragmented resends. This is ok since DTLS-in-STUN caches
     // the handshake pacets and resends them using the pacing of ICE.

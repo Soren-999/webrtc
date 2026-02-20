@@ -118,7 +118,12 @@ TEST_P(DtlsIceIntegrationTest, SmokeTest) {
   }
 
   EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
-  EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+
+  if (!config_.server_config.ice_lite) {
+    // The server ice-lite part is only a fake to allow us to test
+    // the client, we don't care if there it has a retransmit.
+    EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  }
 }
 
 TEST_P(DtlsIceIntegrationTest, AddCandidates) {
@@ -196,7 +201,11 @@ TEST_P(DtlsIceIntegrationTest, ClientLateCertificate) {
   });
 
   EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
-  EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  if (!config_.server_config.ice_lite) {
+    // The server ice-lite part is only a fake to allow us to test
+    // the client, we don't care if there it has a retransmit.
+    EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  }
 }
 
 TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
@@ -382,7 +391,11 @@ TEST_P(DtlsIceIntegrationTest, AlmostFullSTUN_BINDING) {
   });
 
   EXPECT_EQ(client_.dtls->GetRetransmissionCount(), 0);
-  EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  if (!config_.server_config.ice_lite) {
+    // The server ice-lite part is only a fake to allow us to test
+    // the client, we don't care if there it has a retransmit.
+    EXPECT_EQ(server_.dtls->GetRetransmissionCount(), 0);
+  }
 }
 
 INSTANTIATE_TEST_SUITE_P(DtlsStunPiggybackingIntegrationTest,

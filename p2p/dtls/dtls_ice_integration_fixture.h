@@ -266,6 +266,7 @@ class Base {
                              config_.server_interface_count);
     Prepare();
 
+    RTC_LOG(LS_INFO) << "START:";
     SamplesStatsCounter stats(iter);
     for (int i = 0; i < iter; i++) {
       int client_sent = 0;
@@ -319,6 +320,8 @@ class Base {
         }
       }
       auto end = CurrentTime();
+      RTC_LOG(LS_INFO) << "RESULT: " << (end - start);
+
       stats.AddSample(SamplesStatsCounter::StatsSample{
           .value = static_cast<double>((end - start).ms()),
           .time = end,
