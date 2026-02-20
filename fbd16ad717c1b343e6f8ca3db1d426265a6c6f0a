@@ -16,6 +16,23 @@
       "message": "Ping on this one :) I need it for a downstream change, where I found an \"inf-inf\" calculation happening.",
       "revId": "fbd16ad717c1b343e6f8ca3db1d426265a6c6f0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57e5ee9_303c603d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-02-20T11:51:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "fbd16ad717c1b343e6f8ca3db1d426265a6c6f0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
