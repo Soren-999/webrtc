@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97264f2f_fe952c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-20T17:30:16Z",
+      "side": 1,
+      "message": "with nit",
+      "revId": "026f73cffd31695647153622f1060ea8dfc7092e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9b4a3e_38589dbe",
+        "filename": "p2p/dtls/dtls_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-20T17:30:16Z",
+      "side": 1,
+      "message": "please document that it returns no of elements removed\nas an alternatives could have been that it returned no of elements remaining...\n(which I would find more natural personally...but doesn\u0027t really matter)",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "026f73cffd31695647153622f1060ea8dfc7092e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
