@@ -123,6 +123,24 @@
       "parentUuid": "a2e25e67_295b1994",
       "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302db64e_fe070083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-20T16:52:54Z",
+      "side": 1,
+      "message": "Moving works too but how do you propose we test the change in behavior?\n\nThe current block is hit by TestSelectConnectionBasedOnMediaReceived (and the two tests below) but there is no way we can make assertions about the order of data and selection. It doesn\u0027t look like anything is relying on the order (i.e. no other test breaks) apart from the fake lite transport.",
+      "parentUuid": "3ed2eade_7e5aa344",
+      "revId": "1f0ae6de81bf3fbea8921da23daa3fd9ad3eee61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
