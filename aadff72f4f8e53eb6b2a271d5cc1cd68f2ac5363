@@ -217,6 +217,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "043399d0_e82fe572",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T11:48:00Z",
+      "side": 1,
+      "message": "I found another, simpler approach that seems to more closely reflect the previous behavior - and make no changes to the RTCPReceiver class. That seems like an improvement.",
+      "parentUuid": "34718e4f_31902b36",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08b8bef_424ad133",
@@ -230,6 +254,30 @@
       "writtenOn": "2026-02-12T12:52:21Z",
       "side": 1,
       "message": "this should probably updated too for symmetry with the HandleTransportFeedback",
+      "range": {
+        "startLine": 1071,
+        "startChar": 32,
+        "endLine": 1071,
+        "endChar": 51
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d840ad0_f8651698",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T11:48:00Z",
+      "side": 1,
+      "message": "OBE.",
+      "parentUuid": "e08b8bef_424ad133",
       "range": {
         "startLine": 1071,
         "startChar": 32,
@@ -287,6 +335,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1821b8_fc0a8cff",
+        "filename": "modules/rtp_rtcp/source/rtcp_receiver_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T11:48:00Z",
+      "side": 1,
+      "message": "Reverted this file too, so OBE.",
+      "parentUuid": "99a1d599_b9999e25",
+      "range": {
+        "startLine": 2087,
+        "startChar": 0,
+        "endLine": 2087,
+        "endChar": 0
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ed8dd17_d21cc4cf",
@@ -310,6 +382,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2953cf44_cb30bc1a",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T11:48:00Z",
+      "side": 1,
+      "message": "Clarified.",
+      "parentUuid": "0ed8dd17_d21cc4cf",
+      "range": {
+        "startLine": 58,
+        "startChar": 58,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03dc2fbd_a339f8bd",
@@ -323,6 +419,30 @@
       "writtenOn": "2026-02-12T12:52:21Z",
       "side": 1,
       "message": "May be `is_rtp_sender`\n\n(As this is always rtcp sender and never rtcp_receiver).\n\nBtw, why add it as an extra argument, seems more appropriate to add it to the Configuration struct above.\nIn particular it can be put next to recv_ssrc_callback, or even merged with it - \nrecv_ssrc_callback might be nullptr for RTP sender, and present for the RTP receiver.",
+      "range": {
+        "startLine": 99,
+        "startChar": 42,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45cca16b_3eab79e8",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T11:48:00Z",
+      "side": 1,
+      "message": "Got rid of it.",
+      "parentUuid": "03dc2fbd_a339f8bd",
       "range": {
         "startLine": 99,
         "startChar": 42,
@@ -379,6 +499,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e9ffaa_ec866e37",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T11:48:00Z",
+      "side": 1,
+      "message": "is_rtp_sender_ seems much more expressive.",
+      "parentUuid": "51709c2d_481a001a",
+      "range": {
+        "startLine": 237,
+        "startChar": 36,
+        "endLine": 237,
+        "endChar": 44
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cdff4b5_4c819ba9",
@@ -418,6 +562,30 @@
       "range": {
         "startLine": 90,
         "startChar": 0,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "aadff72f4f8e53eb6b2a271d5cc1cd68f2ac5363",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f84347d_61bdf1e1",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T11:48:00Z",
+      "side": 1,
+      "message": "Good point. Moving declaration of recv_ssrc_callback_ before rtcp_sender_, so that the sender will be destroyed first.",
+      "parentUuid": "7cdff4b5_4c819ba9",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
         "endLine": 90,
         "endChar": 74
       },
