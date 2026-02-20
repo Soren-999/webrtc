@@ -11,6 +11,7 @@
 #include "modules/audio_processing/agc2/rnn_vad/features_extraction.h"
 
 #include <cmath>
+#include <span>
 #include <vector>
 
 #include "api/array_view.h"
