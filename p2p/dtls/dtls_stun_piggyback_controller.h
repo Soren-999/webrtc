@@ -37,7 +37,8 @@ class DtlsStunPiggybackController {
   // piggybacked.
   DtlsStunPiggybackController(
       absl::AnyInvocable<void(ArrayView<const uint8_t>)> dtls_data_callback,
-      absl::AnyInvocable<void()> complete_callback);
+      // NOLINTNEXTLINE(readability/casting) - not a cast; false positive!
+      absl::AnyInvocable<void(bool) &&> piggyback_complete_callback);
 
   ~DtlsStunPiggybackController();
 
@@ -96,21 +97,27 @@ class DtlsStunPiggybackController {
   void ReportDtlsPacket(ArrayView<const uint8_t> data);
 
   int GetCountOfReceivedData() const { return data_recv_count_; }
+  int GetCountOfReceivedAcks() const { return ack_recv_count_; }
 
  private:
   State state_ RTC_GUARDED_BY(sequence_checker_) = State::TENTATIVE;
   bool writing_packets_ RTC_GUARDED_BY(sequence_checker_) = false;
   PacketStash pending_packets_ RTC_GUARDED_BY(sequence_checker_);
-  absl::AnyInvocable<void(ArrayView<const uint8_t>)> dtls_data_callback_;
-  absl::AnyInvocable<void()> complete_callback_;
+  absl::AnyInvocable<void(ArrayView<const uint8_t>)> dtls_data_callback_
+      RTC_GUARDED_BY(sequence_checker_);
+  // NOLINTNEXTLINE(readability/casting) - not a cast; false positive!
+  absl::AnyInvocable<void(bool) &&> piggyback_complete_callback_
+      RTC_GUARDED_BY(sequence_checker_);
 
   std::vector<uint32_t> handshake_messages_received_
       RTC_GUARDED_BY(sequence_checker_);
 
   // Count of embedded data attributes received.
   int data_recv_count_ = 0;
+  // Count of acked packets received (without duplicates).
+  int ack_recv_count_ = 0;
 
-  void CallCompleteCallback();
+  void CallCompleteCallback(bool success);
 
   // In practice this will be the network thread.
   RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_;
