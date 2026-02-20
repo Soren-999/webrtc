@@ -373,6 +373,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d611a6f3_571b6d0b",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T15:14:29Z",
+      "side": 1,
+      "message": "Ah, I think it won\u0027t work this way for the transceiver created with the AddTrack. Such transceiver `CreateChannel` will be called with the offer, which would incorrectly set offerer configuration, instead of maintaining local preference. I believe transceiver created with `AddTrack` sframe mode should be locked only after calling createAnswer/SetLocalDescription.\n\nTo sum up, `set_sframe_enabled` will be necessary to perform update of underlying media channels to use `sframe`.\n\nThat\u0027s how i understand the flow, please correct me if I\u0027m wrong.",
+      "parentUuid": "dffdf587_e66f1987",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "153b1e65_7fddd674",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 10
