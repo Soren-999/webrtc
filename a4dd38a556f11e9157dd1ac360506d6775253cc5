@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d5b942_9d0df456",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "several AI generated code smells.\njonaso and hta - can I ask you to take a look at this once more? I know the CL has already landed, but I think it\u0027s word a second round.",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732a2566_574a69f9",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "did this land with the CL? Looks like it was only meant for local debugging.",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db7ee73_12d2a32a",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "elsehwere in the code, this callback is issued without checking for null. Seems like it is a requirement that this never be null and therefore there should be an enforcement of that here.",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f861325_a1d895ea",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "what is going on here? How could the callback be called after the destructor has run? This emphasises the need for thread safety guards in the CLs.",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21878e46_2edb05a8",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "btw - this doesn\u0027t match the regular formatting for TODOs",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91aae91_0763a611",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "this looks strange. Why isn\u0027t `complete_callback_` a move only type instead?\n\n(and then `CallCompleteCallback()` isn\u0027t a necessary additional function on top of the callback)",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dacf46_b981a43b",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "does \"our local DTLS agent\" refer to a class?\nAny chance that this is AI generated leftovers?",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21927b8b_b557c208",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "missing guards. Looks like `dtls_data_callback_` could do with guards as well.",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a98f04_0608695c",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "previously, `ice_transport()` was already required to be non-nullptr. The `if()` check here, indicates that this may have changed. What changed?\n\n(otherwise, I\u0027m wondering if this is AI generated code)",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5e4811_90214724",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "it\u0027s a bit strange to introduce the same name here as the getter and then work around the ambiguity by using `this-\u003e`.",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87391d8_79f4705a",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "when can ice_transport be nullptr here?",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9e9c35_f830811d",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T14:44:27Z",
+      "side": 1,
+      "message": "why these types of changes? (another AI hint)",
+      "revId": "a4dd38a556f11e9157dd1ac360506d6775253cc5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
