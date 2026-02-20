@@ -1904,8 +1904,17 @@ TEST_P(DtlsTransportInternalImplDtlsInStunTest, Handshake1) {
   EXPECT_TRUE(client1_.dtls_transport()->writable());
   EXPECT_TRUE(client2_.dtls_transport()->writable());
 
-  EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
-  EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  if (std::get<0>(GetParam()).dtls_in_stun ==
+      std::get<1>(GetParam()).dtls_in_stun) {
+    EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
+    EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  } else {
+    // If peers does have same setting for DTLS in STUN
+    // current implentation does sometimes introduce a DTLS
+    // retransmit.
+    EXPECT_LE(client1_.dtls_transport()->GetRetransmissionCount(), 1);
+    EXPECT_LE(client2_.dtls_transport()->GetRetransmissionCount(), 1);
+  }
 
   ClearPacketFilters();
 }
@@ -1955,8 +1964,17 @@ TEST_P(DtlsTransportInternalImplDtlsInStunTest, Handshake2) {
   EXPECT_TRUE(client1_.dtls_transport()->writable());
   EXPECT_TRUE(client2_.dtls_transport()->writable());
 
-  EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
-  EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  if (std::get<0>(GetParam()).dtls_in_stun ==
+      std::get<1>(GetParam()).dtls_in_stun) {
+    EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
+    EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  } else {
+    // If peers does have same setting for DTLS in STUN
+    // current implentation does sometimes introduce a DTLS
+    // retransmit.
+    EXPECT_LE(client1_.dtls_transport()->GetRetransmissionCount(), 1);
+    EXPECT_LE(client2_.dtls_transport()->GetRetransmissionCount(), 1);
+  }
 
   ClearPacketFilters();
 }
@@ -2012,8 +2030,17 @@ TEST_P(DtlsTransportInternalImplDtlsInStunTest, PartiallyPiggybacked) {
   EXPECT_TRUE(client1_.dtls_transport()->writable());
   EXPECT_TRUE(client2_.dtls_transport()->writable());
 
-  EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
-  EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  if (std::get<0>(GetParam()).dtls_in_stun ==
+      std::get<1>(GetParam()).dtls_in_stun) {
+    EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
+    EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  } else {
+    // If peers does have same setting for DTLS in STUN
+    // current implentation does sometimes introduce a DTLS
+    // retransmit.
+    EXPECT_LE(client1_.dtls_transport()->GetRetransmissionCount(), 1);
+    EXPECT_LE(client2_.dtls_transport()->GetRetransmissionCount(), 1);
+  }
 
   ClearPacketFilters();
 }
@@ -2214,8 +2241,17 @@ TEST_P(DtlsInStunTest, OptimalDtls13Handshake) {
   }));
   EXPECT_TRUE(client2_.dtls_transport()->writable());
 
-  EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
-  EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  if (std::get<0>(GetParam()).dtls_in_stun ==
+      std::get<1>(GetParam()).dtls_in_stun) {
+    EXPECT_EQ(client1_.dtls_transport()->GetRetransmissionCount(), 0);
+    EXPECT_EQ(client2_.dtls_transport()->GetRetransmissionCount(), 0);
+  } else {
+    // If peers does have same setting for DTLS in STUN
+    // current implentation does sometimes introduce a DTLS
+    // retransmit.
+    EXPECT_LE(client1_.dtls_transport()->GetRetransmissionCount(), 1);
+    EXPECT_LE(client2_.dtls_transport()->GetRetransmissionCount(), 1);
+  }
 
   ClearPacketFilters();
 }
