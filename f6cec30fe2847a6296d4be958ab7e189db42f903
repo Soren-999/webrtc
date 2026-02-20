@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3cd597_fee365ac",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T10:36:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "715cbb0a_5467bc91",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cebae0ed_28f68bd0",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "cebae0ed_28f68bd0",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d204ec_b8f2f2c3",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T10:36:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "731d9f05_53d06ebe",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -265,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cb3258b_78184915",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T10:36:44Z",
+      "side": 1,
+      "message": "It is only called from EnableSFrame and from tests, it seems.\nIt also allows the full set of transitions (true-\u003efalse, false-\u003etrue, undef-\u003efalse, undef-\u003etrue, true-\u003eundef, false-\u003eundef), it seems.\n\nQuandary: If it\u0027s a simple setter, it allows overriding the state machine.\nIf it\u0027s guarding the state machine, it shouldn\u0027t be named as a simple setter.\n\nI would prefer SetSframeEnabled and having it guard the state machine (only undef-\u003efalse, undef-\u003etrue and no-change operations allowed).",
+      "parentUuid": "4ba77b47_fb65df44",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "153b1e65_7fddd674",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 10
@@ -329,6 +383,24 @@
       "side": 1,
       "message": "set_use_sframe is necessary to lock after initial createOffer/SetLocalDescription transceiver sframe mode. From the API perspective Sframe can be true/false or undefined, while undefined(std::nullopt).\nAfter initial negotiation it should be locked(true/false), so we need to have a possibility to have some way to apply mode from sdp.",
       "parentUuid": "9dd17117_47e4b8f7",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5122ab23_1607902f",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T10:36:44Z",
+      "side": 1,
+      "message": "Hm. It\u0027s possible that these names belong in different sections.\nCommentary in the .h file on what the functions do is usually a Good Thing when it\u0027s not obvious from the name.",
+      "parentUuid": "b21852d7_88969c17",
       "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
