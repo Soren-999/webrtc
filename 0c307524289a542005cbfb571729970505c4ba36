@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf456acb_7c6649f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T14:19:34Z",
+      "side": 1,
+      "message": "polished slice of the https://webrtc-review.googlesource.com/c/src/+/448081",
+      "revId": "0c307524289a542005cbfb571729970505c4ba36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf6ad19_d7d0aa5b",
+        "filename": "modules/audio_processing/agc2/rnn_vad/rnn_vad_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T14:19:34Z",
+      "side": 1,
+      "message": "span\u003cT, count\u003e constructor that takes a generic range (vector) is explicit,\nspan\u003cT, count\u003e constructor that takes an std::array\u003cT, count\u003e is implicit.",
+      "revId": "0c307524289a542005cbfb571729970505c4ba36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
