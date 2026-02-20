@@ -355,6 +355,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dffdf587_e66f1987",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T13:55:20Z",
+      "side": 1,
+      "message": "My idea behind having extra function (set_sframe_enabled) was that it would in the future CL\u0027s also trigger update of the underlying channel.\n```\nvoid RtpTransceiver::set_sframe_enabled(bool sframe_enabled) {\n  sframe_enabled_ \u003d sframe_enabled;\n\n  channel_-\u003emedia_send_channel()-\u003eenable_sfame();\n  channel_-\u003emedia_receive_channel()-\u003eenable_sframe();\n}\n```\n\nHowever, as i think of it, maybe instead of having set_sframe_enabled or using SetSFrameEnabled, i should pass the enable_sfame as a parameter to the `RtpTransceiver::CreateChannel` method. Then i won\u0027t need any setters on the channel interface, and extra setter for the Transceiver itself.\n`RtpTransceiver::CreateChannel` would do the lock on the local variable, and propagate the configuration to the channels via constructors",
+      "parentUuid": "eee99d3c_fcfa8bd2",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "153b1e65_7fddd674",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 10
