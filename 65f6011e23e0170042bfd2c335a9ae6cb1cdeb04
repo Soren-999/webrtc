@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4049e260_cae6f1cf",
+        "filename": "api/rtp_sender_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T15:15:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c83ec4bc_c60726d5",
+      "revId": "65f6011e23e0170042bfd2c335a9ae6cb1cdeb04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b559987_d2e1f220",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-02-19T21:13:29Z",
       "side": 1,
       "message": "add RTC_CHECK_NOTREACHED() - if anyone calls the default implementation, we need to break quick.",
+      "revId": "65f6011e23e0170042bfd2c335a9ae6cb1cdeb04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f483909_0be76086",
+        "filename": "api/rtp_sender_interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T15:15:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b559987_d2e1f220",
       "revId": "65f6011e23e0170042bfd2c335a9ae6cb1cdeb04",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d6d2cea_6ea9b8c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T15:15:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c9a31fa_762e6585",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "82b36a17_ea12ed64",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34be0e1a_6854037e",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T15:15:35Z",
+      "side": 1,
+      "message": "1. Current `PacketTransformerInterface` mirrors `FrameTransformerInterface` intentionally. The Register/Unregister pattern exists because of the lifecycle: the application (Blink) creates a `PacketTransformer` (which derives from `PacketTransformerInterface`) and passes it to WebRTC via `SetPacketTransformer()`. Only at that point does the internal delegate — which *is* the `TransformedFrameCallback` — get created and register itself with the transformer. The transformer and the callback are owned by different layers and created at different times, so a constructor argument isn\u0027t possible — the user doesn\u0027t have access to the callback when they create the transformer.\n\nThat said, these are called exactly once each (init/teardown) and are internal wiring that the API consumer doesn\u0027t interact with directly.\n\nOne alternative we\u0027ve considered is inverting the ownership: instead of the user creating a `PacketTransformer` and WebRTC wiring callbacks into it, WebRTC would create the transformer internally and hand it to the user. The API would become bidirectional:\n\n```\nclass PacketTransformerInterface : public RefCountInterface {\n public:\n  class Observer {\n   public:\n    virtual ~Observer() \u003d default;\n\n    virtual void OnTransformablePacket(\n        std::unique_ptr\u003cTransformableFrameInterface\u003e packet) \u003d 0;\n  };\n\n  virtual void SendTransformedPacket(\n      std::unique_ptr\u003cTransformableFrameInterface\u003e packet) \u003d 0;\n\n protected:\n  ~PacketTransformerInterface2() override \u003d default;\n};\n```\n\nThen we could make a sender/receiver API to `create` a object which now will serve now rather as a delegate to inform user about the available to transform packet, and give user API to send back transformed packet.\n\n```\nclass RTC_EXPORT RtpSenderInterface : public RefCountInterface,\n                                      public FrameTransformerHost {\n public:\n  scoped_refptr\u003cPacketTransformerInterface\u003e CreatePacketTransformer(PacketTransformerInterface::Observer* observer)\n      override {\n    return nullptr;\n  }\n};\n```\n\nThis eliminates Register/Unregister entirely — the callback wiring becomes a private implementation detail, invisible to the user.\n\nConcerns with this approach:\n- Diverges from `FrameTransformerInterface`\u0027s shape. Anyone familiar with the frame transformer pattern will expect packet transformers to work the same way. The inconsistency could be confusing.\n- Changes how the user integrates. Instead of `sender-\u003eSetPacketTransformer(my_transformer)`, the user would need to receive the transformer from WebRTC (e.g., via a factory or getter), which changes the integration pattern.\n\nHappy to go either direction — keep consistency with `FrameTransformerInterface`, or go with a different packet-specific API.\n\n\n\n\n\n2. The `PacketTransformerInterface` is part of the SFrame (Secure Frame) encryption integration into WebRTC, supporting per-packet encryption as an alternative to the existing per-frame encryption via `FrameTransformerInterface`.\n\nSFrame encryption (draft-ietf-avtcore-rtp-sframe) can be applied at two levels:\n- **Per-frame (T\u003d0)**: Encrypts complete video/audio frames before packetization (uses `FrameTransformerInterface`)\n- **Per-packet (T\u003d1)**: Encrypts individual RTP packets after packetization (uses `PacketTransformerInterface`)\n\n**Sender side** (in `RTPSenderVideo`): the sender chooses one mode based on SDP negotiation:\n1. Encoder produces an encoded frame\n2. Frame transformer runs (if present) — encrypts the whole frame\n3. Packetizer splits the frame into RTP packets\n4. **Packet transformer runs (if present) — encrypts individual packets**\n5. Packets are sent to the network\n\n**Receiver side**: the receiver always installs **both** transformers. The T bit in the SFrame payload descriptor of each incoming RTP packet determines which path is invoked at runtime:\n- **T\u003d0**: Packets are reassembled into a complete SFrame ciphertext and routed to the frame transformer for frame-level decryption\n- **T\u003d1**: Each packet is individually routed to the packet transformer for packet-level decryption; the assembled frame bypasses the frame transformer entirely and goes straight to the decoder\n\nThis dual-transformer design means the receiver can handle streams from any sender regardless of which SFrame mode the sender chose, and can even adapt mid-session if the sender switches modes — no out-of-band mode signaling is needed on the receive side.\n\n`GetMaxAdditionalDataSize()` exists specifically for the packet path — since the packet transformer runs *after* packetization, the packetizer needs to know in advance how many bytes the transformer will add (SFrame header + authentication tag) so it can reserve space and avoid exceeding the MTU.\n\nThe delegate plumbing (analogous to `RTPSenderVideoFrameTransformerDelegate`) that intercepts the RTP send/receive path and wires up the `Transform()` → callback loop is planned for a follow-up CL. This CL establishes the interface and the integration points user API level.",
+      "parentUuid": "9dd65085_602ec55e",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9580d00_1dcab95f",
         "filename": "pc/audio_rtp_receiver.cc",
         "patchSetId": 8
@@ -65,6 +101,24 @@
       "writtenOn": "2026-02-19T21:13:29Z",
       "side": 1,
       "message": "Why do you want to specialize these into audio and video versions?\nMight as well attach it to the RtpReceiverInternal class, unless there\u0027s a reason to diverge between the two.\n\n(note: RtpReceiverInternal is currently pure virtual. That might be an argument in the other direction.)",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a843ba9_4d7e10a2",
+        "filename": "pc/audio_rtp_receiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-20T15:15:35Z",
+      "side": 1,
+      "message": "Good point. Right now the audio and video receiver implementations of `SetPacketTransformer` are identical (just storing the ref). `SetFrameTransformer` is also effectively the same between the two — both store the ref and call `SetDepacketizerToDecoderFrameTransformer` on the media channel.\n\nAs you noted, `RtpReceiverInternal` is currently pure virtual with no data members. Rather than adding state to the pure interface, I could introduce an `RtpReceiverBase` (analogous to `RtpSenderBase` on the sender side) to hold both `SetPacketTransformer` and `SetFrameTransformer`, along with their respective member fields. That would eliminate the duplication for both methods while keeping `RtpReceiverInternal` clean.",
+      "parentUuid": "b9580d00_1dcab95f",
       "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
