@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ca17c4_4b5ead20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T20:37:51Z",
+      "side": 1,
+      "message": "I\u0027ll update this CL to more clearly avoid the TaskQueue implementation. The intention for this particular change is supposed to be much narrower.",
+      "parentUuid": "03a8246a_e7c2bd36",
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd31a65d_d4feed9d",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e77365d_3d7081a7",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T20:37:51Z",
+      "side": 1,
+      "message": "I\u0027ll clarify this in an upcoming patch. The intent of the `Thread::ScopedPostTaskHighPriority` class is/was to make sure that this was specific to the Thread class, not a general mechanism for task queues.\n\nHowever, as you point out, since it\u0027s here in the TQ implementation path, it does take effect regardless of if the caller is calling Thread::PostTask() or TaskQueue::PostTask(). Only the former is what I want, so I\u0027ll update the CL.",
+      "parentUuid": "fd31a65d_d4feed9d",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 44
+      },
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f621cb3_41995660",
         "filename": "rtc_base/thread.cc",
         "patchSetId": 9
@@ -54,6 +96,30 @@
       "writtenOn": "2026-02-20T12:32:09Z",
       "side": 1,
       "message": "this won\u0027t run if thread is quiting and task is discarded rather than run.\n\n(and looks unrelated to the main topic of the change)",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 799,
+        "endChar": 15
+      },
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1e5fbf_b3b2365a",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T20:37:51Z",
+      "side": 1,
+      "message": "yes, this wasn\u0027t supposed to be a part of this CL. Thanks for catching.",
+      "parentUuid": "1f621cb3_41995660",
       "range": {
         "startLine": 799,
         "startChar": 4,
