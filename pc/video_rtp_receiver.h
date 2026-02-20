@@ -86,6 +86,9 @@ class VideoRtpReceiver : public RtpReceiverInternal {
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+  void SetPacketTransformer(
+      scoped_refptr<PacketTransformerInterface> packet_transformer) override;
+
   // RtpReceiverInternal implementation.
   void Stop() override;
   absl::AnyInvocable<void() &&> GetSetupForMediaChannel(uint32_t ssrc) override;
@@ -170,6 +173,8 @@ class VideoRtpReceiver : public RtpReceiverInternal {
       RTC_GUARDED_BY(&signaling_thread_checker_);
   scoped_refptr<FrameTransformerInterface> frame_transformer_
       RTC_GUARDED_BY(worker_thread_);
+  scoped_refptr<PacketTransformerInterface> packet_transformer_
+      RTC_GUARDED_BY(&worker_thread_);
   // Stores the minimum jitter buffer delay. Handles caching cases
   // if `SetJitterBufferMinimumDelay` is called before start.
   JitterBufferDelay delay_ RTC_GUARDED_BY(worker_thread_);

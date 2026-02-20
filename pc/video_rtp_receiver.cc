@@ -131,6 +131,13 @@ void VideoRtpReceiver::SetFrameTransformer(
   }
 }
 
+void VideoRtpReceiver::SetPacketTransformer(
+    scoped_refptr<PacketTransformerInterface> packet_transformer) {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+
+  packet_transformer_ = std::move(packet_transformer);
+}
+
 void VideoRtpReceiver::Stop() {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
   source_->SetState(MediaSourceInterface::kEnded);
