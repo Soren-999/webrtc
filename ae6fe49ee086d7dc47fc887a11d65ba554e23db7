@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be11ea15_0e695c3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-20T11:26:46Z",
+      "side": 1,
+      "message": "I fear that this might mean we always use stricter pacing window. (In steady state on a 2MB link, we\u0027d presumably try to discover new capacity at least every 15 seconds.) Let\u0027s keep an eye on this",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 75
+      },
+      "revId": "ae6fe49ee086d7dc47fc887a11d65ba554e23db7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab377bba_ae93d6ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-20T11:26:46Z",
+      "side": 1,
+      "message": "This should only be an issue at very low bitrates, right?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 70
+      },
+      "revId": "ae6fe49ee086d7dc47fc887a11d65ba554e23db7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dbe5d2_e6932db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-20T11:26:46Z",
+      "side": 1,
+      "message": "Tests seem flaky on ios",
+      "revId": "ae6fe49ee086d7dc47fc887a11d65ba554e23db7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
