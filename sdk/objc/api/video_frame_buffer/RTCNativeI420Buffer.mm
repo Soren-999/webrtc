@@ -11,6 +11,7 @@
 #import "RTCNativeI420Buffer+Private.h"
 
 #include "api/video/i420_buffer.h"
+#include "rtc_base/checks.h"
 
 #if !defined(NDEBUG) && defined(WEBRTC_IOS)
 #import <UIKit/UIKit.h>

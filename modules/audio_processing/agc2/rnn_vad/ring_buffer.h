@@ -13,6 +13,7 @@
 
 #include <array>
 #include <cstring>
+#include <span>
 #include <type_traits>
 
 #include "api/array_view.h"
@@ -52,7 +53,7 @@ class RingBuffer {
     int offset = tail_ - 1 - delay;
     if (offset < 0)
       offset += N;
-    return {buffer_.data() + S * offset, S};
+    return std::span<const T, S>(buffer_.data() + S * offset, S);
   }
 
  private:
