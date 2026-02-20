@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a8246a_e7c2bd36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T12:32:09Z",
+      "side": 1,
+      "message": "I do not support this idea: it breaks one of the core features of the TaskQueue,\n\nI do not mind changing TaskQueue design, but that should come together with updating the TaskQueue interface documentation (and probably wider discussion)",
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd31a65d_d4feed9d",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T12:32:09Z",
+      "side": 1,
+      "message": "This breaks core TaskQueue assumption:\nTasks should run in posted order.\n\nWhen order between different tasks is not important, they should probably be posted to different task queues (that may be backed up by the same thread)",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 44
+      },
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f621cb3_41995660",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T12:32:09Z",
+      "side": 1,
+      "message": "this won\u0027t run if thread is quiting and task is discarded rather than run.\n\n(and looks unrelated to the main topic of the change)",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 799,
+        "endChar": 15
+      },
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d334c92_f6a00262",
+        "filename": "rtc_base/thread_cooperative_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T12:32:09Z",
+      "side": 1,
+      "message": "```suggestion\n  EXPECT_THAT(events, ElementsAre(\"Start\", \"Yielded\", \"Resume\"));\n```",
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81b43fb_3364b24f",
+        "filename": "rtc_base/thread_cooperative_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T12:32:09Z",
+      "side": 1,
+      "message": "I think there is a race here: order of \u0027Task1 Resume\u0027 and \u0027Task2\u0027 is flaky:\nPosted \u0027Task1\u0027 runs immidiately and may post \u0027Task1 resume\u0027 before \u0027Task2\u0027 is posted (or may post after)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
