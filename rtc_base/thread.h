@@ -14,6 +14,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <map>
 #include <memory>
 #include <queue>
@@ -316,6 +317,14 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   // ProcessMessages occasionally.
   virtual void Run();
 
+  // Returns true if a yield is requested.
+  // This is thread-safe.
+  bool IsYieldRequested() const;
+
+  // Requests a yield.
+  // This is thread-safe.
+  void RequestYield();
+
   // Convenience method to invoke a functor on another thread.
   // Blocks the current thread until execution is complete.
   // Ex: thread.BlockingCall([&] { result = MyFunctionReturningBool(); });
@@ -337,6 +346,11 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
     BlockingCall([&] { result = std::forward<Functor>(functor)(); }, location);
     return result;
   }
+
+  // Posts a task that will run with high priority.
+  // This is used for tasks that should be processed as soon as possible,
+  // potentially ahead of other pending tasks.
+  void PostHighPriorityTask(absl::AnyInvocable<void() &&> task);
 
   // Allows BlockingCall to specified `thread`. Thread never will be
   // dereferenced and will be used only for reference-based comparison, so
@@ -463,6 +477,8 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
  private:
   static const int kSlowDispatchLoggingThreshold = 50;  // 50 ms
 
+  void PostTaskInternal(absl::AnyInvocable<void() &&> task, bool high_priority);
+
   // Get() will process I/O until:
   //  1) A task is available (returns it)
   //  2) cmsWait seconds have elapsed (returns empty task)
@@ -497,7 +513,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   // Called by the ThreadManager when being unset as the current thread.
   void ClearCurrentTaskQueue();
 
-  std::queue<absl::AnyInvocable<void() &&>> messages_ RTC_GUARDED_BY(mutex_);
+  std::deque<absl::AnyInvocable<void() &&>> messages_ RTC_GUARDED_BY(mutex_);
   std::priority_queue<DelayedMessage> delayed_messages_ RTC_GUARDED_BY(mutex_);
   uint32_t delayed_next_num_ RTC_GUARDED_BY(mutex_);
 #if RTC_DCHECK_IS_ON
@@ -545,6 +561,12 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   friend class ThreadManager;
 
   int dispatch_warning_ms_ RTC_GUARDED_BY(this) = kSlowDispatchLoggingThreshold;
+
+  std::atomic<bool> yield_requested_{false};
+
+#if RTC_DCHECK_IS_ON
+  int running_synchronous_blocking_call_count_ RTC_GUARDED_BY(this) = 0;
+#endif
 };
 
 // AutoThread automatically installs itself at construction
