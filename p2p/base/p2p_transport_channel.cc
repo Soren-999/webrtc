@@ -2267,6 +2267,10 @@ void P2PTransportChannel::OnReadPacket(Connection* connection,
   last_data_received_ =
       std::max(last_data_received_, connection->LastDataReceived());
 
+  if (selected_connection_ == nullptr) {
+    ice_controller_->OnImmediateSwitchRequest(IceSwitchReason::DATA_RECEIVED,
+                                              connection);
+  }
   NotifyPacketReceived(packet);
 
   // May need to switch the sending connection based on the receiving media
