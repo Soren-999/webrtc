@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c76506a_1e67826e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-02-20T12:14:04Z",
+      "side": 1,
+      "message": "ack. Yes, if congestion is detected, we will pacer stricter that today.",
+      "parentUuid": "be11ea15_0e695c3d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 75
+      },
+      "revId": "ae6fe49ee086d7dc47fc887a11d65ba554e23db7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab377bba_ae93d6ad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2026-02-20T11:26:46Z",
       "side": 1,
       "message": "This should only be an issue at very low bitrates, right?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 70
+      },
+      "revId": "ae6fe49ee086d7dc47fc887a11d65ba554e23db7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171aa149_e249a191",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-02-20T12:14:04Z",
+      "side": 1,
+      "message": "Depends on the ref_window_ we happen to start on. Start bitrate is 300Kbit in these tests.",
+      "parentUuid": "ab377bba_ae93d6ad",
       "range": {
         "startLine": 13,
         "startChar": 0,
