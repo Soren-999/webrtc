@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e8d269_b6a2f53d",
+        "filename": "modules/rtp_rtcp/include/rtp_rtcp_defines.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f72f5aa_297ef620",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 58
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fd98d7c_3372a21d",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "35e98f16_ccc52db7",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T14:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd98d7c_3372a21d",
+      "range": {
+        "startLine": 157,
+        "startChar": 56,
+        "endLine": 157,
+        "endChar": 65
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e8ec185_559f39a3",
         "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
         "patchSetId": 27
@@ -60,6 +108,30 @@
       "writtenOn": "2026-02-20T13:58:35Z",
       "side": 1,
       "message": "not sure \u0027callback\u0027 is a good suffix for such functor:\nThe purpose it get the ssrc, not to call back the owner to notify that you need one.\nmay be something like `fetch_sender_ssrc`",
+      "range": {
+        "startLine": 60,
+        "startChar": 51,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7564bd9b_8e0841d1",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T14:39:35Z",
+      "side": 1,
+      "message": "we\u0027re using \"callback\" pretty generally to mean \"instruction sent down in order to get information from the instructer\", so I\u0027m not sure a different name is better.",
+      "parentUuid": "9e8ec185_559f39a3",
       "range": {
         "startLine": 60,
         "startChar": 51,
@@ -112,6 +184,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4f6093fa_4c69fd42",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T14:39:35Z",
+      "side": 1,
+      "message": "I think both have to be true before it sends anything. The comment is older than my CL.",
+      "parentUuid": "6186e62c_133b42e7",
+      "range": {
+        "startLine": 238,
+        "startChar": 36,
+        "endLine": 238,
+        "endChar": 44
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c131727_10c2970d",
         "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
         "patchSetId": 27
@@ -150,6 +246,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5a4887_b7a78d59",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T14:39:35Z",
+      "side": 1,
+      "message": "The comment isn\u0027t updated. Better now.\nThe sending_ variable is from before I started changing things.",
+      "parentUuid": "b08af974_81f963d2",
+      "range": {
+        "startLine": 240,
+        "startChar": 58,
+        "endLine": 241,
+        "endChar": 29
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31496338_2e167f8b",
@@ -163,6 +283,24 @@
       "writtenOn": "2026-02-20T13:58:35Z",
       "side": 1,
       "message": "capturing `this` is brittle:\nIf there is a race where RtcpSender decided to send a packet while ModuleRtpRtcp is destroyed,\nRtcpReceiver would be destroyed before RtcpSender, and thus when RtcpSender would fetch SSRC to use, it would trigger use-after-free bug.",
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41d8ada_d27bce76",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T14:39:35Z",
+      "side": 1,
+      "message": "I don\u0027t think \"while\" can happen here - concurrent destruction and operation doesn\u0027t seem to be a Thing.\nThe mutex in rtcp_sender.h makes me nervous, though.\nOffhand, I don\u0027t see an easy way out - this is the right place to monitor the values being produced by the callback, which means that the callback has to be stored here.",
+      "parentUuid": "31496338_2e167f8b",
       "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -197,6 +335,30 @@
       "writtenOn": "2026-02-20T13:58:35Z",
       "side": 1,
       "message": "There are too many SSRCs handled by this class (local media, local extra[rtx, flexfec], remote)\n\nbased on the comment I think this function should be named differently.\n```suggestion\n  uint32_t RtcpSenderSsrc();\n```",
+      "range": {
+        "startLine": 331,
+        "startChar": 11,
+        "endLine": 331,
+        "endChar": 23
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e68f09d_83fe3eb6",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-20T14:39:35Z",
+      "side": 1,
+      "message": "Renamed to RtcpSenderSourceSsrc.",
+      "parentUuid": "6547dafb_5eac161f",
       "range": {
         "startLine": 331,
         "startChar": 11,
