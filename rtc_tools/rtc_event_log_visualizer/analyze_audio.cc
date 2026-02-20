@@ -244,7 +244,7 @@ class ReplacementAudioDecoderFactory : public AudioDecoderFactory {
 std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
     const ParsedRtcEventLog& parsed_log,
     uint32_t ssrc,
-    absl::string_view replacement_file_name,
+    absl::string_view wav_data,
     int file_sample_rate_hz,
     absl::string_view field_trials) {
   std::unique_ptr<test::NetEqInput> input =
@@ -262,7 +262,7 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
   std::unique_ptr<test::VoidAudioSink> output(new test::VoidAudioSink());
 
   scoped_refptr<AudioDecoderFactory> decoder_factory =
-      make_ref_counted<ReplacementAudioDecoderFactory>(replacement_file_name,
+      make_ref_counted<ReplacementAudioDecoderFactory>(wav_data,
                                                        file_sample_rate_hz);
 
   test::NetEqTest::DecoderMap codecs = {
@@ -287,16 +287,16 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
 }
 }  // namespace
 
-NetEqStatsGetterMap SimulateNetEq(const ParsedRtcEventLog& parsed_log,
-                                  const AnalyzerConfig& config,
-                                  absl::string_view replacement_file_name,
-                                  int file_sample_rate_hz,
-                                  absl::string_view field_trials) {
+NetEqStatsGetterMap SimulateNetEq(
+    const ParsedRtcEventLog& parsed_log,
+    const AnalyzerConfig& config,
+    absl::string_view wav_data,  // Changed from wav_path
+    int file_sample_rate_hz,
+    absl::string_view field_trials) {
   NetEqStatsGetterMap neteq_stats;
   for (uint32_t ssrc : parsed_log.incoming_audio_ssrcs()) {
-    std::unique_ptr<test::NetEqStatsGetter> stats =
-        CreateNetEqTestAndRun(parsed_log, ssrc, replacement_file_name,
-                              file_sample_rate_hz, field_trials);
+    std::unique_ptr<test::NetEqStatsGetter> stats = CreateNetEqTestAndRun(
+        parsed_log, ssrc, wav_data, file_sample_rate_hz, field_trials);
     if (stats) {
       neteq_stats[ssrc] = std::move(stats);
     }
