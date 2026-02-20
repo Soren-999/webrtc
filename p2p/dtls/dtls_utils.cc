@@ -77,9 +77,9 @@ void PacketStash::Add(ArrayView<const uint8_t> packet) {
        .buffer = std::make_unique<Buffer>(packet.data(), packet.size())});
 }
 
-void PacketStash::Prune(const absl::flat_hash_set<uint32_t>& hashes) {
+size_t PacketStash::Prune(const absl::flat_hash_set<uint32_t>& hashes) {
   if (hashes.empty()) {
-    return;
+    return 0;
   }
   uint32_t before = packets_.size();
   std::erase_if(packets_,
@@ -92,6 +92,7 @@ void PacketStash::Prune(const absl::flat_hash_set<uint32_t>& hashes) {
   if (pos_ >= packets_.size()) {
     pos_ = packets_.empty() ? 0 : packets_.size() - 1;
   }
+  return removed;
 }
 
 void PacketStash::Prune(uint32_t max_size) {
