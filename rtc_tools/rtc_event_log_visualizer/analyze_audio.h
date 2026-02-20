@@ -62,7 +62,7 @@ using NetEqStatsGetterMap =
     std::map<uint32_t, std::unique_ptr<test::NetEqStatsGetter>>;
 NetEqStatsGetterMap SimulateNetEq(const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,
-                                  absl::string_view replacement_file_name,
+                                  absl::string_view wav_data,
                                   int file_sample_rate_hz,
                                   absl::string_view field_trials);
 
