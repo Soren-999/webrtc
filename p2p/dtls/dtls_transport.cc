@@ -1255,6 +1255,12 @@ bool DtlsTransportInternalImpl::WasDtlsCompletedByPiggybacking() {
                                DtlsStunPiggybackController::State::PENDING);
 }
 
+bool DtlsTransportInternalImpl::IsDtlsInStunHandshakeComplete() {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+  return dtls_in_stun_ && dtls_stun_piggyback_controller_.state() ==
+                              DtlsStunPiggybackController::State::COMPLETE;
+}
+
 void DtlsTransportInternalImpl::
     PeriodicRetransmitDtlsPacketUntilDtlsConnected() {
   RTC_DCHECK_RUN_ON(&thread_checker_);
@@ -1319,6 +1325,13 @@ int DtlsTransportInternalImpl::GetStunDataCount() const {
     return 0;
   }
   return dtls_stun_piggyback_controller_.GetCountOfReceivedData();
+}
+
+int DtlsTransportInternalImpl::GetStunAckCount() const {
+  if (!dtls_in_stun_) {
+    return 0;
+  }
+  return dtls_stun_piggyback_controller_.GetCountOfReceivedAcks();
 }
 
 }  // namespace webrtc

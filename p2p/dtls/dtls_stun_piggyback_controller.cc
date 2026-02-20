@@ -45,13 +45,10 @@ void DtlsStunPiggybackController::SetDtlsHandshakeComplete(bool is_dtls_client,
                                                            bool is_dtls13) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
 
-  // As DTLS 1.2 server we need to keep the last flight around until
-  // we receive the post-handshake acknowledgment.
-  // As DTLS 1.2 client we have nothing more to send at this point
-  // but will continue to send ACK attributes until receiving
-  // the last flight from the server.
-  // For DTLS 1.3 this is reversed since the handshake has one round trip less.
-  if ((is_dtls_client && !is_dtls13) || (!is_dtls_client && is_dtls13)) {
+  // As DTLS 1.2 client we have nothing more to send at this point as
+  // the handshake is complete after all packets have been received and
+  // processed.
+  if (is_dtls_client && !is_dtls13) {
     pending_packets_.clear();
   }
 
