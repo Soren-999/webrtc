@@ -39,6 +39,30 @@
       },
       "revId": "026f73cffd31695647153622f1060ea8dfc7092e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea61b23_d251eb73",
+        "filename": "p2p/dtls/dtls_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-20T17:33:59Z",
+      "side": 1,
+      "message": "Done. Counting how many packets were acked in the tests seems easier to me than counting outstanding packets.",
+      "parentUuid": "2c9b4a3e_38589dbe",
+      "range": {
+        "startLine": 40,
+        "startChar": 41,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "026f73cffd31695647153622f1060ea8dfc7092e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
