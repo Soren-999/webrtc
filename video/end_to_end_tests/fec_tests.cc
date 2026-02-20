@@ -26,13 +26,12 @@
 #include "api/video/video_sink_interface.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_encoder.h"
-#include "call/flexfec_receive_stream.h"
 #include "call/video_receive_stream.h"
 #include "call/video_send_stream.h"
 #include "media/engine/internal_decoder_factory.h"
 #include "modules/include/module_common_types_public.h"
+#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
-#include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
 #include "modules/rtp_rtcp/source/rtp_packet.h"
 #include "modules/video_coding/codecs/vp8/include/vp8.h"
 #include "rtc_base/random.h"
@@ -282,17 +281,14 @@ class FlexfecRenderObserver : public test::EndToEndTest,
     test::RtcpPacketParser parser;
 
     parser.Parse(data);
-    if (parser.sender_ssrc() == kFlexfecLocalSsrc) {
-      EXPECT_EQ(1, parser.receiver_report()->num_packets());
-      const std::vector<rtcp::ReportBlock>& report_blocks =
-          parser.receiver_report()->report_blocks();
-      if (!report_blocks.empty()) {
-        EXPECT_EQ(1U, report_blocks.size());
-        EXPECT_EQ(test::VideoTestConstants::kFlexfecSendSsrc,
-                  report_blocks[0].source_ssrc());
-        MutexLock lock(&mutex_);
-        received_flexfec_rtcp_ = true;
-      }
+    // In production, RTCP for both flexfec and video comes from the same SSRC,
+    // so analyze the report content to find reports that apply to flexfec.
+    if (parser.receiver_report()->num_packets() == 1 &&
+        parser.receiver_report()->report_blocks().size() == 1 &&
+        parser.receiver_report()->report_blocks()[0].source_ssrc() ==
+            test::VideoTestConstants::kFlexfecSendSsrc) {
+      MutexLock lock(&mutex_);
+      received_flexfec_rtcp_ = true;
     }
 
     return SEND_PACKET;
@@ -324,7 +320,6 @@ class FlexfecRenderObserver : public test::EndToEndTest,
       VideoSendStream::Config* send_config,
       std::vector<VideoReceiveStreamInterface::Config>* receive_configs,
       VideoEncoderConfig* encoder_config) override {
-    (*receive_configs)[0].rtp.local_ssrc = kVideoLocalSsrc;
     (*receive_configs)[0].renderer = this;
 
     if (enable_nack_) {
@@ -348,11 +343,6 @@ class FlexfecRenderObserver : public test::EndToEndTest,
   void OnFrameGeneratorCapturerCreated(
       test::FrameGeneratorCapturer* frame_generator_capturer) override {
     frame_generator_capturer->SetFakeRotation(kVideoRotation_90);
-  }
-
-  void ModifyFlexfecConfigs(
-      std::vector<FlexfecReceiveStream::Config>* receive_configs) override {
-    (*receive_configs)[0].local_ssrc = kFlexfecLocalSsrc;
   }
 
   void PerformTest() override {
