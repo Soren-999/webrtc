@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f72f5aa_297ef620",
+        "filename": "modules/rtp_rtcp/include/rtp_rtcp_defines.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "prefer to mark constants inline when declaring at namespace level in header file [outside of class declaration where they would be implicitly inline]\n\nhttps://abseil.io/tips/140\n\n\n```suggestion\ninline constexpr uint32_t kFallbackRtcpSsrcForVideo \u003d 1;\ninline constexpr uint32_t kFallbackRtcpSsrcForAudio \u003d 0xFA17FA17;\n```",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 58
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd98d7c_3372a21d",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "```suggestion\n  // We don\u0027t want to see local_media_ssrc if we\u0027re not an RTP sender.\n```",
+      "range": {
+        "startLine": 157,
+        "startChar": 56,
+        "endLine": 157,
+        "endChar": 65
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8ec185_559f39a3",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "not sure \u0027callback\u0027 is a good suffix for such functor:\nThe purpose it get the ssrc, not to call back the owner to notify that you need one.\nmay be something like `fetch_sender_ssrc`",
+      "range": {
+        "startLine": 60,
+        "startChar": 51,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7a3088_2ce5281d",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "may be remove comment regarding flexfec SSRC. I do not think any flexfec specific code in the RtcpSender",
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6186e62c_133b42e7",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "```suggestion\n  // The SSRC used for sending when is_rtp_sender_ is true.\n```",
+      "range": {
+        "startLine": 238,
+        "startChar": 36,
+        "endLine": 238,
+        "endChar": 44
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c131727_10c2970d",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "if you remove SetSsrc [I suspect it should become possible], then send_ssrc_ can become const, and ComputeSsrc doesn\u0027t need to require a lock.\n\nOr postpone such improvment to some next patch if that is complicated for some reason.",
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08af974_81f963d2",
+        "filename": "modules/rtp_rtcp/source/rtcp_sender.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "reading this comment I wonder what is the difference between \u0027sending_\u0027 and \u0027is_rtp_sender_\u0027\n\nDo I suspect right, that\n`is_rtp_sender_ \u003d\u003d true \u0026\u0026 sending_ \u003d\u003d false`\nrepresent state when an RTP sending module is created, but currently configured not to send out any media (e.g. simulcast is configured, but only one RTP stream is currently used due to bandwidth or application constraints)\n(I see check below that `is_rtp_sender_ \u003d\u003d false \u0026\u0026 sending_ \u003d\u003d true` is not a valid state)\n\nBut in such case it probably shouldn\u0027t emit RTCP packets either, and `recv_ssrc_callback_` shouldn\u0027t be called.\n\n[and reading code I see this function is used when `is_rtp_sender_ \u003d\u003d true` which looks much simpler than comment claims]",
+      "range": {
+        "startLine": 240,
+        "startChar": 58,
+        "endLine": 241,
+        "endChar": 29
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31496338_2e167f8b",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "capturing `this` is brittle:\nIf there is a race where RtcpSender decided to send a packet while ModuleRtpRtcp is destroyed,\nRtcpReceiver would be destroyed before RtcpSender, and thus when RtcpSender would fetch SSRC to use, it would trigger use-after-free bug.",
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6d3c5a_f6badf18",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "probably you can remove this function too as it should be unused now",
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6547dafb_5eac161f",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T13:58:35Z",
+      "side": 1,
+      "message": "There are too many SSRCs handled by this class (local media, local extra[rtx, flexfec], remote)\n\nbased on the comment I think this function should be named differently.\n```suggestion\n  uint32_t RtcpSenderSsrc();\n```",
+      "range": {
+        "startLine": 331,
+        "startChar": 11,
+        "endLine": 331,
+        "endChar": 23
+      },
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
