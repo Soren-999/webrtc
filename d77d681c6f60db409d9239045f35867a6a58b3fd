@@ -307,6 +307,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "07c74c41_9354af03",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-20T15:02:32Z",
+      "side": 1,
+      "message": "Yep, looking a bit more into it - periodic RTCP reports are scheduled by the ModuleRtpRtcpImpl2, and it post Task to the external TaskQueue. (\u0027ModuleRtpRtcpImpl2::ScheduleRtcpSendEvaluation\u0027)\nThouth that TaskQueue may outlive the module, those tasks are posted guarded by the task_safety_ flag, so all tasks would be cancelled before RtcpReceiver and RtcpSender would be destroyed. \nStill that may happen right after `~ModuleRtpRtcpImpl2` is called, \ntechincally that means that `RtcpSenderSourceSsrc` could be called on one thread[TQ] \"same time\" as `~ModuleRtpRtcpImpl2` is called on another thread which is technically an UB, but that shouldn\u0027t be an issue as that function is not virtual.",
+      "parentUuid": "b41d8ada_d27bce76",
+      "revId": "d77d681c6f60db409d9239045f35867a6a58b3fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8e6d3c5a_f6badf18",
         "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
         "patchSetId": 27
