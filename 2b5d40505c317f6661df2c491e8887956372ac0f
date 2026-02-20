@@ -50,6 +50,91 @@
       "message": "Tommi, PTAL?",
       "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d3c2fc_316e96e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T11:00:38Z",
+      "side": 1,
+      "message": "I like this direction - one question if an additional step should/could be taken?",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bfef1c_9ff9f83a",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T11:00:38Z",
+      "side": 1,
+      "message": "An alternative approach to this that could allow you to make properties such as `main_loop`, non-nullable and const `struct pw_thread_loop* const main_loop;`.\n\nThat would require making this method static, e.g. something like:\n`static std::optional\u003cPipeWireThreadLoop\u003e Initialize()`\n\nand then return either a `PipeWireThreadLoop` or `std::nullopt`.",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807c19dd_784005d7",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T11:00:38Z",
+      "side": 1,
+      "message": "here and elsewhere where false is returned, return `std::nullopt`",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd70138_b798d37f",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T11:00:38Z",
+      "side": 1,
+      "message": "here, return `PipeWireThreadLoop(main_loop, context);`",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f71c4d_1b7114ac",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-20T11:00:38Z",
+      "side": 1,
+      "message": "then this could just be the destructor. main_loop should never be `nullptr` etc.",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
