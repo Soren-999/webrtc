@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee6941d_254c3c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-21T21:57:30Z",
+      "side": 1,
+      "message": "marking that member const is right and helpful.\nthis way it doesn\u0027t need GUARDED_BY, though still might benefit from PT_GUARDED_BY\n\ndocumentation feels like expose a bit too much implementation details that might also be good idea to change,",
+      "parentUuid": "c9fa2637_0523d346",
+      "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04ce2ad4_8c4280af",
