@@ -13,6 +13,7 @@
 
 #include <array>
 #include <cstring>
+#include <span>
 #include <type_traits>
 
 #include "api/array_view.h"

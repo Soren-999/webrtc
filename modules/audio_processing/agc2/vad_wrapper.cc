@@ -12,6 +12,7 @@
 
 #include <array>
 #include <memory>
+#include <span>
 #include <utility>
 
 #include "api/audio/audio_view.h"
