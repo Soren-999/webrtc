@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -42,6 +43,7 @@
 #include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/testsupport/rtc_expect_death.h"
 #include "test/wait_until.h"
 
@@ -868,6 +870,140 @@ TEST(ThreadPostDelayedTaskTest, IsCurrentTaskQueue) {
   }
   EXPECT_EQ(TaskQueueBase::Current(), current_tq);
 }
+
+// Verifies that a task can manually "yield" by posting a continuation task
+// and that the continuation eventually runs. This is just to cover the
+// `continue` part of a cooperative task that upon yielding, posts a
+// continuation task from within the task itself and exits.
+TEST(ThreadCooperativeTest, TaskCanYieldAndResumes) {
+  test::RunLoop loop;
+  auto thread = Thread::Create();
+  thread->Start();
+
+  std::vector<std::string> events;
+
+  thread->PostTask([&events, &loop, thread = thread.get()] {
+    // `Start` represents partial work done by a cooperative task.
+    events.push_back("Start");
+    // "Yield" by posting a continuation.
+    thread->PostTask([&events, &loop] {
+      events.push_back("Resume");
+      loop.PostTask([&loop] { loop.Quit(); });
+    });
+    events.push_back("Yielded");
+  });
+
+  loop.Run();
+
+  EXPECT_EQ(events, (std::vector<std::string>{"Start", "Yielded", "Resume"}));
+}
+
+// Verifies that posting a high-priority task sets the "yield requested" flag
+// on the target thread, allowing a cooperative task to observe it.
+TEST(ThreadCooperativeTest, HighPriorityTaskTriggersYieldRequest) {
+  test::RunLoop loop;
+  auto thread = Thread::Create();
+  thread->Start();
+
+  bool yield_requested = false;
+  Event task_started;
+
+  // Post a long running task that checks for yield
+  thread->PostTask(
+      [&yield_requested, &loop, &task_started, thread = thread.get()] {
+        task_started.Set();
+        while (!thread->IsYieldRequested()) {
+          // Busy loop/simulated work
+        }
+        loop.PostTask([&yield_requested, &loop] {
+          yield_requested = true;
+          loop.Quit();
+        });
+      });
+
+  // Wait for the task to start to ensure that the high priority task doesn't
+  // run first.
+  task_started.Wait(Event::kForever);
+
+  // Post a high priority task that interrupts the busy loop.
+  thread->PostHighPriorityTask([] {});
+
+  loop.Run();
+  EXPECT_TRUE(yield_requested);
+}
+
+// Verifies that a high-priority task is executed before a regular priority task
+// that was posted earlier, if the thread was busy.
+TEST(ThreadCooperativeTest, HighPriorityTaskRunsFirst) {
+  test::RunLoop loop;
+  auto thread = Thread::Create();
+  thread->Start();
+
+  std::vector<std::string> execution_order;
+  Event task1_started;
+  Event continue_execution;
+
+  // Task 1: Blocks the thread until signaled.
+  thread->PostTask([&] {
+    task1_started.Set();
+    continue_execution.Wait(Event::kForever);
+    loop.PostTask([&] { execution_order.push_back("Task1"); });
+  });
+
+  task1_started.Wait(Event::kForever);
+
+  // Task 2: Regular priority.
+  thread->PostTask(
+      [&] { loop.PostTask([&] { execution_order.push_back("Task2"); }); });
+
+  // Task 3: High priority. High priority tasks should run before "Task2".
+  thread->PostHighPriorityTask(
+      [&] { loop.PostTask([&] { execution_order.push_back("Task3"); }); });
+
+  // Signal Task 1 to continue.
+  continue_execution.Set();
+
+  // Now post a task to quit the loop.
+  thread->PostTask([&] { loop.PostTask([&] { loop.Quit(); }); });
+
+  loop.Run();
+
+  // Expect Task1 (resuming), Task3 (High Prio), Task2 (Low Prio - pushed to
+  // back).
+  std::vector<std::string> expected_order = {"Task1", "Task3", "Task2"};
+  EXPECT_EQ(execution_order, expected_order);
+}
+
+TEST(ThreadCooperativeTest, YieldRequestedClearedAfterHighPriorityTask) {
+  std::unique_ptr<Thread> thread(Thread::Create());
+  thread->Start();
+
+  // Initially false.
+  thread->BlockingCall([&] { EXPECT_FALSE(thread->IsYieldRequested()); });
+
+  // Post high priority task.
+  thread->PostHighPriorityTask([&] {});
+
+  // Post normal task.
+  thread->BlockingCall([&] { EXPECT_FALSE(thread->IsYieldRequested()); });
+}
+
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID) && RTC_DCHECK_IS_ON
+TEST(ThreadCooperativeDeathTest, YieldInSynchronousBlockingCallTriggersDeath) {
+  std::unique_ptr<Thread> background_thread = Thread::Create();
+  background_thread->Start();
+  background_thread->BlockingCall([&] {
+    // Yielding from a top-level synchronous blocking call is allowed.
+    background_thread->IsYieldRequested();
+
+    // Call a nested BlockingCall.
+    background_thread->BlockingCall([&] {
+      // This violates the "no yielding in blocking call" rule.
+      EXPECT_DEATH(background_thread->IsYieldRequested(), "");
+    });
+  });
+}
+#endif
 
 class ThreadFactory : public TaskQueueFactory {
  public:
