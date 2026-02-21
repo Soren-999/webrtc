@@ -16,6 +16,46 @@
       "message": "Tell me if this looks right to you.\nIf this is OK, I\u0027ll see if I can make the guards tighter.",
       "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ce2ad4_8c4280af",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-21T21:52:09Z",
+      "side": 1,
+      "message": "this is not accurate:\nfor sending module it may handle at least two SSRCs: media SSRC + rtx SSRC.\n(I\u0027m unsure if flexfec is also handled by the same sending module)",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4040d14_9e6fbaa9",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-21T21:52:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure what does it mean \"on the rtcp_thread_checker_\"\nThis checker basically claims that incoming RTCP packets are processed on the same but unspecified task queue or thread.",
+      "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
