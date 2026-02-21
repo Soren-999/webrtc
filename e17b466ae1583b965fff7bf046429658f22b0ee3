@@ -36,6 +36,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52452291_c7934b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-21T21:58:57Z",
+      "side": 1,
+      "message": "Thanks! (also at screen on weekend, I see ... it\u0027s just for fun, right...?)",
+      "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04ce2ad4_8c4280af",
@@ -59,6 +76,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d90363_c7f61532",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-21T21:58:57Z",
+      "side": 1,
+      "message": "Hm. It seems that flexfec creates its own module for receiving, but not for sending. That\u0027s more complex than I want to describe .... claiming \"a single media stream\".",
+      "parentUuid": "04ce2ad4_8c4280af",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4040d14_9e6fbaa9",
@@ -72,6 +113,24 @@
       "writtenOn": "2026-02-21T21:52:09Z",
       "side": 1,
       "message": "I\u0027m not sure what does it mean \"on the rtcp_thread_checker_\"\nThis checker basically claims that incoming RTCP packets are processed on the same but unspecified task queue or thread.",
+      "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf122a3_1ea1ec95",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-21T21:58:57Z",
+      "side": 1,
+      "message": "Changed to \"the thread bound to rtcp_thread_checker_\". I\u0027d like to be able to change this (at least in doc) to the actual thread based on further research.",
+      "parentUuid": "d4040d14_9e6fbaa9",
       "revId": "e17b466ae1583b965fff7bf046429658f22b0ee3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
