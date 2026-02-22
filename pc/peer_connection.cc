@@ -1220,9 +1220,9 @@ PeerConnection::AddTransceiver(MediaType media_type,
                    << " transceiver in response to a call to AddTransceiver.";
   // Set the sender ID equal to the track ID if the track is specified unless
   // that sender ID is already in use.
-  std::string sender_id = (track && !rtp_manager()->FindSenderById(track->id())
-                               ? track->id()
-                               : CreateRandomUuid());
+  std::string sender_id =
+      (track && !rtp_manager()->SenderHasId(track->id()) ? track->id()
+                                                         : CreateRandomUuid());
   auto transceiver = rtp_manager()->CreateAndAddTransceiver(
       configuration_.media_config, sdp_handler_->audio_options(),
       sdp_handler_->video_options(), configuration_.crypto_options,
@@ -1383,6 +1383,7 @@ void PeerConnection::GetStats(
   if (selector) {
     for (const auto& proxy_transceiver :
          rtp_manager()->transceivers()->List()) {
+      RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
       for (const auto& proxy_sender :
            proxy_transceiver->internal()->senders()) {
         if (proxy_sender == selector) {
@@ -1390,6 +1391,7 @@ void PeerConnection::GetStats(
           break;
         }
       }
+      RTC_ALLOW_PLAN_B_DEPRECATION_END()
       if (internal_sender)
         break;
     }
@@ -1413,6 +1415,7 @@ void PeerConnection::GetStats(
   if (selector) {
     for (const auto& proxy_transceiver :
          rtp_manager()->transceivers()->List()) {
+      RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
       for (const auto& proxy_receiver :
            proxy_transceiver->internal()->receivers()) {
         if (proxy_receiver == selector) {
@@ -1420,6 +1423,7 @@ void PeerConnection::GetStats(
           break;
         }
       }
+      RTC_ALLOW_PLAN_B_DEPRECATION_END()
       if (internal_receiver)
         break;
     }
