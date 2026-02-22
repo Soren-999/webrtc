@@ -223,8 +223,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
   PLAN_B_ONLY bool RemoveSenderPlanB(RtpSenderInterface* sender);
 
   // Returns a vector of the senders owned by this transceiver.
-  std::vector<scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>>
-  senders() const {
+  PLAN_B_ONLY const
+      std::vector<scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>>&
+      senders() const {
     return senders_;
   }
 
@@ -239,7 +240,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
   PLAN_B_ONLY bool RemoveReceiverPlanB(RtpReceiverInterface* receiver);
 
   // Returns a vector of the receivers owned by this transceiver.
-  std::vector<scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>>
+  PLAN_B_ONLY const std::vector<
+      scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>>&
   receivers() const {
     return receivers_;
   }
@@ -329,6 +331,13 @@ class RtpTransceiver : public RtpTransceiverInterface {
   std::optional<std::string> mid() const override;
   scoped_refptr<RtpSenderInterface> sender() const override;
   scoped_refptr<RtpReceiverInterface> receiver() const override;
+
+  // Returns true if this transceiver has a sender with the given ID.
+  bool SenderHasId(absl::string_view sender_id) const;
+
+  // Returns true if this transceiver has a receiver with the given ID.
+  bool ReceiverHasId(absl::string_view receiver_id) const;
+
   bool stopped() const override;
   bool stopping() const override;
   RtpTransceiverDirection direction() const override;
@@ -417,6 +426,18 @@ class RtpTransceiver : public RtpTransceiverInterface {
                         MediaReceiveChannelInterface* receive)
       RTC_RUN_ON(context()->worker_thread());
   void ClearMediaChannelReferences() RTC_RUN_ON(context()->worker_thread());
+
+  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
+  internal_first_sender() const {
+    RTC_DCHECK(unified_plan_);
+    return senders_.empty() ? nullptr : senders_[0];
+  }
+
+  scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
+  internal_first_receiver() const {
+    RTC_DCHECK(unified_plan_);
+    return receivers_.empty() ? nullptr : receivers_[0];
+  }
 
   RTCError UpdateCodecPreferencesCaches(
       const std::vector<RtpCodecCapability>& codecs);
