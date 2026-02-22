@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd70610_dcf999d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-22T09:02:32Z",
+      "side": 1,
+      "message": "Didn\u0027t send the pointer to the new bug.",
+      "revId": "d7b28ebba1bb063e00d203fe831ec435af223813",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
