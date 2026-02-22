@@ -427,6 +427,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf1540f4_c2e7c638",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-22T10:01:24Z",
+      "side": 1,
+      "message": "Something like:\n```\nvoid RtpTransceiver::ApplySframeEnabled(bool sframe_enabled) {\n  RTC_DCHECK_RUN_ON(thread_);\n\n  sframe_enabled_ \u003d sframe_enabled;\n\n  if (sframe_enabled_ \u0026\u0026 channel_) {\n    context()-\u003eworker_thread()-\u003eBlockingCall([\u0026]() {\n      channel_-\u003emedia_send_channel()-\u003eEnableSframe();\n      channel_-\u003emedia_receive_channel()-\u003eEnableSframe();\n    });\n  }\n}\n```\n\nI was thinking about something like this. I will do the PR update on Monday. It would be called from the sdp_offer_answer, after parsing localDescription in setLocalDescription in place of current `set_sframe_enabled`.\nIt\u0027s role will be to lock the sframe configuration, and propagate it to the underlying channels.\nWould it be ok?",
+      "parentUuid": "8659fa03_f4442f3f",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "153b1e65_7fddd674",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 10
