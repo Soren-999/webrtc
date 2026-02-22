@@ -264,7 +264,8 @@ std::unique_ptr<ChannelInterface> CreateMediaChannel(
 }
 
 std::vector<absl::AnyInvocable<void() &&>> DetachAndGetStopTasksForSenders(
-    std::vector<scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>>&
+    ArrayView<
+        const scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>>
         senders) {
   std::vector<absl::AnyInvocable<void() &&>> tasks;
   for (const auto& sender : senders) {
@@ -603,15 +604,41 @@ absl::AnyInvocable<void() &&> RtpTransceiver::GetDeleteChannelWorkerTask(
 
   std::vector<absl::AnyInvocable<void() &&>> stop_sender_actions;
   if (stop_senders) {
-    stop_sender_actions = DetachAndGetStopTasksForSenders(senders_);
+    if (unified_plan_) {
+      std::vector<scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>>
+          temp_senders;
+      if (auto sender = internal_first_sender()) {
+        temp_senders.push_back(std::move(sender));
+      }
+      stop_sender_actions = DetachAndGetStopTasksForSenders(temp_senders);
+    } else {
+      RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+      stop_sender_actions = DetachAndGetStopTasksForSenders(senders());
+      RTC_ALLOW_PLAN_B_DEPRECATION_END()
+    }
   }
 
   transport_name_ = std::nullopt;
 
   // Ensure that channel_ is not reachable via the transceiver, but is deleted
   // only after clearing the references in senders_ and receivers_.
-  return [this, channel = std::move(channel_), senders = senders_,
-          receivers = receivers_,
+  std::vector<scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>>
+      captured_senders;
+  std::vector<scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>>
+      captured_receivers;
+  if (unified_plan_) {
+    captured_senders = {internal_first_sender()};
+    captured_receivers = {internal_first_receiver()};
+  } else {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+    captured_senders = senders();
+    captured_receivers = receivers();
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
+  }
+
+  return [this, channel = std::move(channel_),
+          senders = std::move(captured_senders),
+          receivers = std::move(captured_receivers),
           stop_sender_actions = std::move(stop_sender_actions)]() mutable {
     RTC_DCHECK_RUN_ON(context()->worker_thread());
     for (auto& task : stop_sender_actions) {
@@ -657,11 +684,22 @@ void RtpTransceiver::PushNewMediaChannel() {
 // RTC_RUN_ON(context()->worker_thread());
 void RtpTransceiver::SetMediaChannels(MediaSendChannelInterface* send,
                                       MediaReceiveChannelInterface* receive) {
-  for (const auto& sender : senders_) {
-    sender->internal()->SetMediaChannel(send);
-  }
-  for (const auto& receiver : receivers_) {
-    receiver->internal()->SetMediaChannel(receive);
+  if (unified_plan_) {
+    if (auto sender = internal_first_sender()) {
+      sender->internal()->SetMediaChannel(send);
+    }
+    if (auto receiver = internal_first_receiver()) {
+      receiver->internal()->SetMediaChannel(receive);
+    }
+  } else {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+    for (const auto& sender : senders()) {
+      sender->internal()->SetMediaChannel(send);
+    }
+    for (const auto& receiver : receivers()) {
+      receiver->internal()->SetMediaChannel(receive);
+    }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
   }
 }
 
@@ -752,13 +790,14 @@ PLAN_B_ONLY bool RtpTransceiver::RemoveReceiverPlanB(
 scoped_refptr<RtpSenderInternal> RtpTransceiver::sender_internal() const {
   RTC_DCHECK(unified_plan_);
   RTC_CHECK_EQ(1u, senders_.size());
-  return scoped_refptr<RtpSenderInternal>(senders_[0]->internal());
+  return scoped_refptr<RtpSenderInternal>(internal_first_sender()->internal());
 }
 
 scoped_refptr<RtpReceiverInternal> RtpTransceiver::receiver_internal() const {
   RTC_DCHECK(unified_plan_);
   RTC_CHECK_EQ(1u, receivers_.size());
-  return scoped_refptr<RtpReceiverInternal>(receivers_[0]->internal());
+  return scoped_refptr<RtpReceiverInternal>(
+      internal_first_receiver()->internal());
 }
 
 MediaType RtpTransceiver::media_type() const {
@@ -780,8 +819,16 @@ MediaEngineInterface* RtpTransceiver::media_engine() {
 }
 
 void RtpTransceiver::OnFirstPacketReceived() {
-  for (const auto& receiver : receivers_) {
-    receiver->internal()->NotifyFirstPacketReceived();
+  if (unified_plan_) {
+    if (auto receiver = internal_first_receiver()) {
+      receiver->internal()->NotifyFirstPacketReceived();
+    }
+  } else {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+    for (const auto& receiver : receivers()) {
+      receiver->internal()->NotifyFirstPacketReceived();
+    }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
   }
 }
 
@@ -800,28 +847,60 @@ void RtpTransceiver::OnPacketReceived(
     if (stopping() || stopped() || !receptive_) {
       return;
     }
-    for (const auto& receiver : receivers_) {
-      receiver->internal()->NotifyFirstPacketReceivedAfterReceptiveChange();
+    if (unified_plan_) {
+      if (auto receiver = internal_first_receiver()) {
+        receiver->internal()->NotifyFirstPacketReceivedAfterReceptiveChange();
+      }
+    } else {
+      RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+      for (const auto& receiver : receivers()) {
+        receiver->internal()->NotifyFirstPacketReceivedAfterReceptiveChange();
+      }
+      RTC_ALLOW_PLAN_B_DEPRECATION_END()
     }
   }));
 }
 
 void RtpTransceiver::OnFirstPacketSent() {
-  for (const auto& sender : senders_) {
-    sender->internal()->NotifyFirstPacketSent();
+  if (unified_plan_) {
+    if (auto sender = internal_first_sender()) {
+      sender->internal()->NotifyFirstPacketSent();
+    }
+  } else {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+    for (const auto& sender : senders()) {
+      sender->internal()->NotifyFirstPacketSent();
+    }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
   }
 }
 
 scoped_refptr<RtpSenderInterface> RtpTransceiver::sender() const {
   RTC_DCHECK(unified_plan_);
   RTC_CHECK_EQ(1u, senders_.size());
-  return senders_[0];
+  return internal_first_sender();
 }
 
 scoped_refptr<RtpReceiverInterface> RtpTransceiver::receiver() const {
   RTC_DCHECK(unified_plan_);
   RTC_CHECK_EQ(1u, receivers_.size());
-  return receivers_[0];
+  return internal_first_receiver();
+}
+
+bool RtpTransceiver::SenderHasId(absl::string_view sender_id) const {
+  RTC_DCHECK_LE(senders_.size(), 1u);
+  if (senders_.empty()) {
+    return false;
+  }
+  return senders_[0]->id() == sender_id;
+}
+
+bool RtpTransceiver::ReceiverHasId(absl::string_view receiver_id) const {
+  RTC_DCHECK_LE(receivers_.size(), 1u);
+  if (receivers_.empty()) {
+    return false;
+  }
+  return receivers_[0]->id() == receiver_id;
 }
 
 void RtpTransceiver::set_current_direction(RtpTransceiverDirection direction) {
@@ -922,8 +1001,16 @@ RtpTransceiver::GetStopSendingAndReceiving() {
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
 
   // Signal to receiver sources that we're stopping.
-  for (const auto& receiver : receivers_) {
-    receiver->internal()->Stop();
+  if (unified_plan_) {
+    if (auto receiver = internal_first_receiver()) {
+      receiver->internal()->Stop();
+    }
+  } else {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+    for (const auto& receiver : receivers()) {
+      receiver->internal()->Stop();
+    }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
   }
 
   // 4. Stop sending media with sender.
@@ -931,8 +1018,19 @@ RtpTransceiver::GetStopSendingAndReceiving() {
   // worker thread to avoid each sender doing that within `Stop()`.
   // Senders will have already cleared send when the media channel was set to
   // nullptr.
-  std::vector<absl::AnyInvocable<void() &&>> stop_sender_actions =
-      DetachAndGetStopTasksForSenders(senders_);
+  std::vector<absl::AnyInvocable<void() &&>> stop_sender_actions;
+  if (unified_plan_) {
+    std::vector<scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>>
+        temp_senders;
+    if (auto sender = internal_first_sender()) {
+      temp_senders.push_back(std::move(sender));
+    }
+    stop_sender_actions = DetachAndGetStopTasksForSenders(temp_senders);
+  } else {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+    stop_sender_actions = DetachAndGetStopTasksForSenders(senders());
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
+  }
 
   stopping_ = true;
   direction_ = RtpTransceiverDirection::kInactive;
@@ -1282,10 +1380,20 @@ bool RtpTransceiver::SetChannelContent(
   };
 
   std::vector<SenderParameters> sender_parameters;
-  sender_parameters.reserve(senders_.size());
-  for (const auto& sender : senders_) {
-    sender_parameters.push_back(
-        {.ssrc = sender->ssrc(), .sender = sender->internal()});
+  if (unified_plan_) {
+    sender_parameters.reserve(1);
+    if (auto sender = internal_first_sender()) {
+      sender_parameters.push_back(
+          {.ssrc = sender->ssrc(), .sender = sender->internal()});
+    }
+  } else {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+    sender_parameters.reserve(senders().size());
+    for (const auto& sender : senders()) {
+      sender_parameters.push_back(
+          {.ssrc = sender->ssrc(), .sender = sender->internal()});
+    }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
   }
 
   // Calls the callback on the worker thread, fetches and returns the

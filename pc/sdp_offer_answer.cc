@@ -39,6 +39,7 @@
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
+#include "api/payload_type.h"
 #include "api/peer_connection_interface.h"
 #include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
@@ -53,7 +54,6 @@
 #include "api/uma_metrics.h"
 #include "api/video/builtin_video_bitrate_allocator_factory.h"
 #include "api/video/video_codec_constants.h"
-#include "call/payload_type.h"
 #include "media/base/codec.h"
 #include "media/base/codec_comparators.h"
 #include "media/base/media_constants.h"
@@ -4531,10 +4531,12 @@ void SdpOfferAnswerHandler::GetOptionsForPlanBOffer(
   bool recv_video = false;
   if (ConfiguredForMedia()) {
     // Figure out transceiver directional preferences.
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     send_audio =
         !rtp_manager()->GetAudioTransceiver()->internal()->senders().empty();
     send_video =
         !rtp_manager()->GetVideoTransceiver()->internal()->senders().empty();
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
     // By default, generate sendrecv/recvonly m= sections.
     recv_audio = true;
@@ -4817,10 +4819,12 @@ void SdpOfferAnswerHandler::GetOptionsForPlanBAnswer(
 
   if (ConfiguredForMedia()) {
     // Figure out transceiver directional preferences.
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     send_audio =
         !rtp_manager()->GetAudioTransceiver()->internal()->senders().empty();
     send_video =
         !rtp_manager()->GetVideoTransceiver()->internal()->senders().empty();
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
     // By default, generate sendrecv/recvonly m= sections. The direction is also
     // restricted by the direction in the offer.
