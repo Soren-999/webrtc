@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d238373_48f89a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-22T15:25:43Z",
+      "side": 1,
+      "message": "Trying to make the multiple senders \"feature\" be obviously Plan B.",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
