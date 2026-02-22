@@ -16,6 +16,24 @@
       "message": "Just a quick note while I remember...",
       "revId": "f5fea2ee95d5a94638b1c9518708394933e520af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510b95c2_35c2fd95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-22T10:28:42Z",
+      "side": 1,
+      "message": "Sounds reasonable. Also sounds like it could be integrated with PushdownTransportDescription, which does the same thing for some other settings.\n\nsøn. 22. feb. 2026, 11:01 skrev Kacper Wasniowski (Gerrit) \u003cnoreply-gerritcodereview+uQZ7-Jgwzo0vXCfiP-Rk1A\u003d\u003d@\u003e: webrtc.org",
+      "tag": "mailMessageId\u003d\u003cCAOqqYVFMR2uUPbR_fo\u003dp2sF0RGCafqd02qmJQzO9vH__8aFNbA@mail.gmail.com\u003e",
+      "revId": "f5fea2ee95d5a94638b1c9518708394933e520af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
