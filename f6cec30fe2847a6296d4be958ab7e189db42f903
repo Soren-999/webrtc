@@ -409,6 +409,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8659fa03_f4442f3f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-22T09:04:41Z",
+      "side": 1,
+      "message": "A note about channel - I want Channel to be an implementation detail of RtpTransceiver - to that end, I took out all the accessors to Channel from the Transceiver interface recently. CreateChannel may be the next one to go - the transceiver should really do that one internally, not as an external function.",
+      "parentUuid": "e1d1164e_e062bf96",
+      "revId": "f6cec30fe2847a6296d4be958ab7e189db42f903",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "153b1e65_7fddd674",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 10
