@@ -13,7 +13,6 @@
 #include <cstdint>
 #include <string>
 
-#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "net/dcsctp/public/packet_observer.h"
 #include "net/dcsctp/public/types.h"

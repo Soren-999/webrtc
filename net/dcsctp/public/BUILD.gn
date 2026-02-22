@@ -76,7 +76,7 @@ rtc_library("utils") {
     "../../../api:array_view",
     "../../../rtc_base:logging",
     "../../../rtc_base:stringutils",
-    "//third_party/abseil-cpp/absl/strings:string_view",
+    "../../../rtc_base:text2pcap",
   ]
   sources = [
     "text_pcap_packet_observer.cc",
