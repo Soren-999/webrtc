@@ -16,6 +16,24 @@
       "message": "Turned out the reason I deleted that check was because it started triggering in tests:\n\n#\n# Fatal error in: ../../modules/rtp_rtcp/source/rtp_rtcp_impl2.cc, line 176\n# last system error: 22\n# Check failed: (\u0026rtcp_thread_checker_)-\u003eIsCurrent()\n# # Expected: TQ: 0x56129721bec0 Thread: 0x7fbe0e446140\n# Actual:   TQ: 0x561296ffb200 Thread: 0x7fbe0e446140\n\nSuspicious.",
       "revId": "061e81e9b0887cd0db8173a3cd3b71993faa232a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41962634_8d06b674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T12:51:36Z",
+      "side": 1,
+      "message": "but.... isn\u0027t a test failure a reason to investigate the check failure rather than removing it?\n\nIt seems like incoming rtcp packet may happen on different sequence than other RTCP-related calls, so de-factor rtcp_thread_checker_ now tracks a different sequence.\nTo keep old check it might be better to have two sequence checker: one for incoming rtcp packets, another one for everything else you\u0027ve added.\nLikely with a TODO to merge them.",
+      "parentUuid": "2f00589c_a1731de7",
+      "revId": "061e81e9b0887cd0db8173a3cd3b71993faa232a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
