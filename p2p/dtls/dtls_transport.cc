@@ -291,21 +291,19 @@ DtlsTransportInternalImpl::~DtlsTransportInternalImpl() {
   if (downward_) {
     downward_->SetDtlsStunPiggybackController(nullptr);
   }
-  auto ice_transport = this->ice_transport();
-  if (ice_transport) {
-    ice_transport->ResetDtlsStunPiggybackCallbacks();
-    ice_transport->DeregisterReceivedPacketCallback(this);
-  }
+  ice_transport()->ResetDtlsStunPiggybackCallbacks();
+  ice_transport()->DeregisterReceivedPacketCallback(this);
+
+  DeregisterReceivedPacketCallback(&dtls_stun_piggyback_controller_);
 }
 
 void DtlsTransportInternalImpl::CompleteDtlsInStun() {
   if (downward_) {
     downward_->SetDtlsStunPiggybackController(nullptr);
   }
-  auto ice_transport = this->ice_transport();
-  if (ice_transport) {
-    ice_transport->ResetDtlsStunPiggybackCallbacks();
-  }
+  ice_transport()->ResetDtlsStunPiggybackCallbacks();
+
+  DeregisterReceivedPacketCallback(&dtls_stun_piggyback_controller_);
 }
 
 DtlsTransportState DtlsTransportInternalImpl::dtls_state() const {
@@ -526,8 +524,13 @@ bool DtlsTransportInternalImpl::SetupDtls() {
     StreamInterfaceChannel* downward_ptr = downward.get();
 
     if (dtls_in_stun_) {
-      downward_ptr->SetDtlsStunPiggybackController(
-          &dtls_stun_piggyback_controller_);
+      auto* controller = &dtls_stun_piggyback_controller_;
+      downward_ptr->SetDtlsStunPiggybackController(controller);
+      RegisterReceivedPacketCallback(
+          controller, [controller](webrtc::PacketTransportInternal* transport,
+                                   const webrtc::ReceivedIpPacket& packet) {
+            controller->DecryptedPacketReceived(packet);
+          });
     }
     if (ssl_stream_factory_) {
       dtls_ = ssl_stream_factory_(
