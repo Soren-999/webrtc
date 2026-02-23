@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e72f366_955f15d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T15:36:03Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "a1513123a572c82e2e27291271fc939e57ba22c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7303b72_cc64f846",
@@ -31,6 +48,30 @@
       "writtenOn": "2026-02-23T15:33:23Z",
       "side": 1,
       "message": "this feels like it should be bigger than LS_INFO? At least a warning? How would we otherwise interepret this log as a problem?",
+      "range": {
+        "startLine": 1196,
+        "startChar": 27,
+        "endLine": 1196,
+        "endChar": 30
+      },
+      "revId": "a1513123a572c82e2e27291271fc939e57ba22c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f450a1a5_9d456558",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T15:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7303b72_cc64f846",
       "range": {
         "startLine": 1196,
         "startChar": 27,
