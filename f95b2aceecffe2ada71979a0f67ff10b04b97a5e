@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a171a07_8ef0912a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T15:27:38Z",
+      "side": 1,
+      "message": "This looks cleaner. Seems that the rtcp_thread_checker is used to guard calls going to the rtcp_sender and rtcp_receiver.",
+      "revId": "f95b2aceecffe2ada71979a0f67ff10b04b97a5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
