@@ -46,6 +46,30 @@
       },
       "revId": "ea4af53266de2a44f2bd68b76736b80ad56b50f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980dfd2b_bf9e5c23",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_audio.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-23T13:10:51Z",
+      "side": 1,
+      "message": "It compiled because SimulateNetEq is only used within analyze_audio.cc, so the mismatching header had no effect.",
+      "parentUuid": "dd3239c1_00560d21",
+      "range": {
+        "startLine": 87,
+        "startChar": 57,
+        "endLine": 88,
+        "endChar": 69
+      },
+      "revId": "ea4af53266de2a44f2bd68b76736b80ad56b50f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
