@@ -175,12 +175,15 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
   scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
   FindSenderForTrack(MediaStreamTrackInterface* track) const;
 
+  // Returns true if there is a sender with the given ID.
+  bool SenderHasId(absl::string_view sender_id) const;
+
   // Return the RtpSender with the given id, or null if none exists.
-  scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> FindSenderById(
-      absl::string_view sender_id) const;
+  PLAN_B_ONLY scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
+  FindSenderById(absl::string_view sender_id) const;
 
   // Return the RtpReceiver with the given id, or null if none exists.
-  scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
+  PLAN_B_ONLY scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
   FindReceiverById(absl::string_view receiver_id) const;
 
   TransceiverList* transceivers() { return &transceivers_; }

@@ -245,7 +245,7 @@ RtpTransmissionManager::AddTrackUnifiedPlan(
     // Avoid creating a sender with an existing ID by generating a random ID.
     // This can happen if this is the second time AddTrack has created a sender
     // for this track.
-    if (FindSenderById(sender_id)) {
+    if (SenderHasId(sender_id)) {
       sender_id = CreateRandomUuid();
     }
     transceiver = CreateAndAddTransceiver(
@@ -281,7 +281,7 @@ RtpTransmissionManager::CreateAndAddTransceiver(
   // another sender.
   // Allow receiver IDs to conflict since those come from remote SDP (which
   // could be invalid, but should not cause a crash).
-  RTC_DCHECK(!FindSenderById(sender_id));
+  RTC_DCHECK(!SenderHasId(sender_id));
   std::vector<RtpHeaderExtensionCapability> header_extensions =
       std::move(header_extensions_to_negotiate);
   if (env_.field_trials().IsEnabled("WebRTC-HeaderExtensionNegotiateMemory")) {
@@ -349,7 +349,9 @@ RtpTransmissionManager::GetSendersInternal() const {
     if (IsUnifiedPlan() && transceiver->internal()->stopped())
       continue;
 
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     auto senders = transceiver->internal()->senders();
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
     all_senders.insert(all_senders.end(), senders.begin(), senders.end());
   }
   return all_senders;
@@ -364,7 +366,9 @@ RtpTransmissionManager::GetReceiversInternal() const {
     if (IsUnifiedPlan() && transceiver->internal()->stopped())
       continue;
 
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     auto receivers = transceiver->internal()->receivers();
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
     all_receivers.insert(all_receivers.end(), receivers.begin(),
                          receivers.end());
   }
@@ -656,16 +660,29 @@ RtpTransmissionManager::FindSenderForTrack(
     MediaStreamTrackInterface* track) const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   for (const auto& transceiver : transceivers_.List()) {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     for (auto sender : transceiver->internal()->senders()) {
       if (sender->track() == track) {
         return sender;
       }
     }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
   }
   return nullptr;
 }
 
-scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
+bool RtpTransmissionManager::SenderHasId(absl::string_view sender_id) const {
+  RTC_DCHECK_RUN_ON(signaling_thread());
+  RTC_DCHECK(IsUnifiedPlan());
+  for (const auto& transceiver : transceivers_.List()) {
+    if (transceiver->internal()->SenderHasId(sender_id)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+PLAN_B_ONLY scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>>
 RtpTransmissionManager::FindSenderById(absl::string_view sender_id) const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   for (const auto& transceiver : transceivers_.List()) {
@@ -678,7 +695,7 @@ RtpTransmissionManager::FindSenderById(absl::string_view sender_id) const {
   return nullptr;
 }
 
-scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
+PLAN_B_ONLY scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
 RtpTransmissionManager::FindReceiverById(absl::string_view receiver_id) const {
   RTC_DCHECK_RUN_ON(signaling_thread());
   for (const auto& transceiver : transceivers_.List()) {

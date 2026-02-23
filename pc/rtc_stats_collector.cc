@@ -75,6 +75,7 @@
 #include "rtc_base/ssl_certificate.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/strings/string_builder.h"
+#include "rtc_base/system/plan_b_only.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
@@ -1733,6 +1734,7 @@ void RTCStatsCollector::ProduceMediaSourceStats_s(
     const TrackMediaInfoMap& track_media_info_map =
         *transceiver_stats_info.track_media_info_map;
 
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     for (const auto& sender : refs.transceiver->senders()) {
       const auto& sender_internal = sender->internal();
       const auto& track = sender_internal->track();
@@ -1819,6 +1821,7 @@ void RTCStatsCollector::ProduceMediaSourceStats_s(
       media_source_stats->kind = track->kind();
       report->AddStats(std::move(media_source_stats));
     }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
   }
 }
 
@@ -2293,6 +2296,7 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
     TransceiverReferences refs{.transceiver =
                                    scoped_refptr<RtpTransceiver>(transceiver)};
 
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     for (const auto& sender : transceiver->senders()) {
       stats.sender_infos.push_back(
           {.ssrc = sender->ssrc(),
@@ -2307,6 +2311,7 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
       refs.receivers.push_back(
           scoped_refptr<RtpReceiverInternal>(receiver->internal()));
     }
+    RTC_ALLOW_PLAN_B_DEPRECATION_END()
     stats.has_receivers = !refs.receivers.empty();
 
     if (stats.has_channel) {
