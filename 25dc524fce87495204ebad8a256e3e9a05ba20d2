@@ -16,6 +16,24 @@
       "message": "\\o/ but lets fix the bugs before they get hidden by this?",
       "revId": "25dc524fce87495204ebad8a256e3e9a05ba20d2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d7b58f_88d29894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T17:26:03Z",
+      "side": 1,
+      "message": "https://issues.chromium.org/issues/486665170 suggests this is quite hard to fix (in boringssl and conceptually) so lets not block on it.",
+      "parentUuid": "12c46f68_5d876bbd",
+      "revId": "25dc524fce87495204ebad8a256e3e9a05ba20d2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
