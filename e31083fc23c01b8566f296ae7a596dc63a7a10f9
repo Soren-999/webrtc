@@ -16,6 +16,29 @@
       "message": "Another step.",
       "revId": "e31083fc23c01b8566f296ae7a596dc63a7a10f9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f4885c_03ce3738",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T08:38:18Z",
+      "side": 1,
+      "message": "the pointer is const, so guarding (changing) it doesn\u0027t add much value.\nDo you mean RTC_PT_GUARDED_BY(worker_queue_)?\n```suggestion\n  RtcpRttStats* const rtt_stats_ RTC_PT_GUARDED_BY(worker_queue_);\n```",
+      "range": {
+        "startLine": 369,
+        "startChar": 33,
+        "endLine": 369,
+        "endChar": 47
+      },
+      "revId": "e31083fc23c01b8566f296ae7a596dc63a7a10f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
