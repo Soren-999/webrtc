@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd81b2b_d283f6c1",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "why change these lines?",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 60
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63ea143_28f976f6",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "thinking more about adding high priority tasks to the front I\u0027ve realized this might lead to surprising behavior:\n\ntake this code:\n```\nthread_.PostHighPriorityTask(TaskA());\n// do something.\nthread_.PostHighPriorityTask(TaskB());\n```\n\nin this scenario order of the \u0027TaskA\u0027 and \u0027TaskB\u0027 is not determenistic:\nif thread_ is idle, it would start executing \u0027TaskA\u0027 immidiately, and then \u0027TaskA\u0027 would run before \u0027TaskB\u0027\nbut if thread_ is busy, then TaskB would be pushed before TaskA and then \u0027TaskB\u0027 would run before \u0027TaskA\u0027\n\nI think that would lead to surprising and flaky behavior.\n\n\nMay be instead add a 2nd queue: high_priority_queue_ and push back to it.\nWhen checking for tasks to run, empty high priority queue first, before the generic \u0027message_\u0027.",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8305d9fb_1be517bd",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Preincrement_and_Predecrement\n\n“Use the prefix form (++i) of the increment and decrement operators unless you need postfix semantics.”\n\n\n```suggestion\n    ++running_synchronous_blocking_call_count_;\n```",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0c288e_c6cedfce",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "I\u0027m not too familiar with atomic memory order, but with the relaxed order I suspect there might be unintented behaviors:\nfor example as adding yield and adding to messages_ are not protected by the same MutexLock, situation below may happen.\nswapping incrementing yield and PostTask might not help as compiler allowed to reorder those atomic operations back due to relaxed memory order... I think.\n\n```\nT1:\nyield++;\nmessages_.Add(HighPriority());\n\nT2:(thread):\nfor(;;) {\n if (yield \u003e 0) {\n   message_.Add(Resume());\n }\n messages_.Pop();\n}\n```\nmight be executed in order\n```\nT1: yield++\nT2: yield\u003e0 \u003d\u003e Post(Resume());\nT2: resume_task \u003d messages_.Pop(Resume());\nT2: Run(resume_task);\nT1: messages_.Add(HighPriorityTask());\n```\n\n\nThat may cancel all the performance gains you try to get by avoiding protecting this variable with the `mutex_`",
+      "range": {
+        "startLine": 998,
+        "startChar": 41,
+        "endLine": 998,
+        "endChar": 61
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99eb10e4_a155a1ec",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "why use atomic here? can you instead guard this counter with the `mutex_`?\n\nhttps://abseil.io/docs/cpp/atomic_danger",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7c576f_be734ef4",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "This could be a generic TaskQueue test...\ndoesn\u0027t look like we have a test like this one.\n\n(in particular TaskQueue implementation that tries to run tasks inline can easily make a mistake that would be catched by this test)",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c4a980_287588c3",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "how do RunLoop and \u0027thread\u0027 interact?\n\nRunLoop expose and manages own task queue [to test classes that needs one], but it seems it can\u0027t intercept tasks from external task queue",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400f91f9_7d8b811d",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Type_deduction\n\n“Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.”\n\n\n```suggestion\n  std::unique_ptr\u003cThread\u003e thread \u003d Thread::Create();\n```",
+      "range": {
+        "startLine": 880,
+        "startChar": 2,
+        "endLine": 880,
+        "endChar": 6
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b0e89c_d5f2af5e",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "is blocking call a normal task?\ndoes it guarantee to run with lower priority than high priority task?",
+      "range": {
+        "startLine": 987,
+        "startChar": 10,
+        "endLine": 987,
+        "endChar": 22
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

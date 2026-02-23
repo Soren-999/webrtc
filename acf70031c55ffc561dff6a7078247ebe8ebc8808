@@ -83,6 +83,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74e25c5_6c5b8cb2",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-23T09:24:15Z",
+      "side": 1,
+      "message": "Thank you for the clarification. \nWith narrow scope (Thread-only) I do not oppose this change, though I still have a generic worry:\nWith Thread-specific feature it would be harder to move code towards using generic TaskQueue and thus give applications more control over threading.",
+      "parentUuid": "9e77365d_3d7081a7",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 44
+      },
+      "revId": "acf70031c55ffc561dff6a7078247ebe8ebc8808",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f621cb3_41995660",
