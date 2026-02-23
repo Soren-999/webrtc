@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7de35be_18c06883",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_audio.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-02-23T07:37:59Z",
+      "side": 1,
+      "message": "How did this even compile before the fix?",
+      "range": {
+        "startLine": 87,
+        "startChar": 57,
+        "endLine": 88,
+        "endChar": 69
+      },
+      "revId": "ea4af53266de2a44f2bd68b76736b80ad56b50f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
