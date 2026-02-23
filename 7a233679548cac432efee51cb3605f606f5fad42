@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff9a436_4cde8ae7",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T15:59:09Z",
+      "side": 1,
+      "message": "nit: still missing `:`",
+      "parentUuid": "f32060dd_a282cc9e",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5db9a76_7a3e2da3",
@@ -88,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbbea18_7dbf4c7d",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T15:59:09Z",
+      "side": 1,
+      "message": "Yup, that\u0027s the way it has always been in webrtc 😊. The same is typically true for chromium and many other open source projects that use the `dcheck_always_on`.\n\nSee documentation for this in Chromium (see `DCHECK_IS_ON`). Although it is never enabled in shipping builds, it is used in many build configurations for various reasons (which is why it\u0027s good to not mixe it up with use of `NDEBUG`):\nhttps://chromium.googlesource.com/chromium/src/+/490867260/styleguide/c++/c++.md#check_dcheck_and-notreached",
+      "parentUuid": "0eda73c8_37532bc9",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd176714_bee435d6",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "1) no, the code is not yet launched\n\n2) \"papering over\" has a negative ring, i prefer to phrase it\niff there is a scenario, which has snuck by our rather extensive tests,\nit is probably not worth to crash the application.",
       "parentUuid": "dd176714_bee435d6",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2502cb2e_add040bf",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T15:59:09Z",
+      "side": 1,
+      "message": "Thanks for changing the type,. The pattern you\u0027re implementing, call-only-once, is implemented throughout the code base by using the `absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e` type, so consistency is one of the benefits (immediately clear how it can be used). Besides that, the type forces the code to be written a certain way (you can\u0027t invoke unless you also `std::move`) which can be helpful.\n\nBtw, if you want to be extra careful and would rather want to hit a dcheck and otherwise fail silently, you could always do this :\n\n```\nif (!complete_callback_) {\n  RTC_DCHECK_NOTREACHED();\n  return;\n}\n```\n\nThen you also don\u0027t need the comment block. But since the code hasn\u0027t launched, my preference would be to not ignore it if the variable is null for shipping builds. That is both the spirit of the coding guidelines in webrtc/chromium as well as google3. The philosophy is basically that if the internal state is \"impossible\" or corrupt, continuing to run is more dangerous than crashing.",
+      "parentUuid": "9329292d_ed15516e",
       "revId": "7a233679548cac432efee51cb3605f606f5fad42",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
