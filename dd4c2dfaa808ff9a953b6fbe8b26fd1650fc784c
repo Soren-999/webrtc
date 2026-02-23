@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18ee0f6_aeb379de",
+        "filename": "g3doc/todo/plan_b_senders_receivers.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T11:16:04Z",
+      "side": 1,
+      "message": "I\u0027ve checked in one of these (it\u0027s obviously Gemini-written) because the implementation would require multiple CLs. I added this here because I thought it would help with review - since the task is likely complete in a single CL, I think the right thing is to delete it in the final commit.",
+      "parentUuid": "7bac9c4d_fff32c02",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0b543e6_69d82ca6",
@@ -69,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe3d9fc_1aae5e37",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T11:16:04Z",
+      "side": 1,
+      "message": "Yes. Reverting.",
+      "parentUuid": "d0b543e6_69d82ca6",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "025c8870_4afcb427",
@@ -82,6 +118,24 @@
       "writtenOn": "2026-02-23T08:54:03Z",
       "side": 1,
       "message": "this should always succeed and `senders_.size()` should also always be 1, so when will `temp_senders` not be the same as `senders_`?",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ef0f75_a22475e4",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T11:16:04Z",
+      "side": 1,
+      "message": "Gemini claims that the size has to be 1 always, so deleting and simplifying wherever possible. Good question! I was hoping to impose that restriction later, but it looks like we can do it in this CL.\n\nThe temp_senders disappeared as part of that. But I specifically wanted to avoid referring to the senders_ vector in the Unified Plan path anywhere except for the internal_first_sender() function. Should the function be marked \"inline\" to tell the compiler to minimize the overhead?",
+      "parentUuid": "025c8870_4afcb427",
       "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb0e58bb_1d3fb495",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T11:16:04Z",
+      "side": 1,
+      "message": "Same answer....",
+      "parentUuid": "88ac7e45_aa18ac9c",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba00d92c_96fafa35",
         "filename": "pc/rtp_transceiver.h",
         "patchSetId": 3
@@ -116,6 +188,24 @@
       "writtenOn": "2026-02-23T08:54:03Z",
       "side": 1,
       "message": "Just checking if the wording for the function is intentional.\nSenderHasId reads as `transceiver.sender.id \u003d\u003d foo` (i.e. there can only be one) whereas a name like `HasSenderId(foo)` would indicate a search through all senders.\n\nIf the former, should this be a `sender_id()` getter instead?",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1036458e_616bf0a6",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T11:16:04Z",
+      "side": 1,
+      "message": "Exactly, that is why I wanted to separate this clearly from FindSenderById, which does iterate. The function does a DCHECK against IsUnifiedPlan, so we know that the code path is UP for all usages of this function.\n\nReceiverHasId seems totally unused, so I can delete that one.",
+      "parentUuid": "ba00d92c_96fafa35",
       "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -133,6 +223,24 @@
       "writtenOn": "2026-02-23T08:54:03Z",
       "side": 1,
       "message": "is it legal for the UP implementation to have no senders?\nWonder if we should perhaps have a dcheck for !empty().",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55a2597_d6e3decb",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T11:16:04Z",
+      "side": 1,
+      "message": "In UP, both senders_ and receivers_ have exactly one element.\nAdded DCHECK for that and removed all the checks for whether they are empty or not.",
+      "parentUuid": "2934304c_1db7303a",
       "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

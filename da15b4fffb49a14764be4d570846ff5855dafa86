@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b288bd_5365dc82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T11:16:04Z",
+      "side": 1,
+      "message": "Thanks for the review!\n\nGemini insist that senders_ and receivers_ are always exactly 1 in Unified Plan, so I\u0027m hardcoding that into this CL. Good simplification!",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
