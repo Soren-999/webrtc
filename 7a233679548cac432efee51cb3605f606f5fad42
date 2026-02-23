@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039b1d41_4133c422",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T16:04:17Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "7ff9a436_4cde8ae7",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5db9a76_7a3e2da3",
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "Thanks for changing the type,. The pattern you\u0027re implementing, call-only-once, is implemented throughout the code base by using the `absl::AnyInvocable\u003cvoid() \u0026\u0026\u003e` type, so consistency is one of the benefits (immediately clear how it can be used). Besides that, the type forces the code to be written a certain way (you can\u0027t invoke unless you also `std::move`) which can be helpful.\n\nBtw, if you want to be extra careful and would rather want to hit a dcheck and otherwise fail silently, you could always do this :\n\n```\nif (!complete_callback_) {\n  RTC_DCHECK_NOTREACHED();\n  return;\n}\n```\n\nThen you also don\u0027t need the comment block. But since the code hasn\u0027t launched, my preference would be to not ignore it if the variable is null for shipping builds. That is both the spirit of the coding guidelines in webrtc/chromium as well as google3. The philosophy is basically that if the internal state is \"impossible\" or corrupt, continuing to run is more dangerous than crashing.",
       "parentUuid": "9329292d_ed15516e",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036cc793_fa93685a",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T16:04:17Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "2502cb2e_add040bf",
       "revId": "7a233679548cac432efee51cb3605f606f5fad42",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
