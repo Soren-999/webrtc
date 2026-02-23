@@ -114,6 +114,12 @@ void FakeVoiceMediaReceiveChannel::SetPlayout(bool playout) {
 bool FakeVoiceMediaReceiveChannel::HasSource(uint32_t ssrc) const {
   return local_sinks_.find(ssrc) != local_sinks_.end();
 }
+bool FakeVoiceMediaReceiveChannel::sframe_enabled() const {
+  return sframe_enabled_;
+}
+void FakeVoiceMediaReceiveChannel::EnableSframe() {
+  sframe_enabled_ = true;
+}
 bool FakeVoiceMediaReceiveChannel::AddRecvStream(const StreamParams& sp) {
   if (!RtpReceiveChannelHelper<
           VoiceMediaReceiveChannelInterface>::AddRecvStream(sp))
@@ -293,6 +299,12 @@ bool FakeVoiceMediaSendChannel::SetAudioSend(uint32_t ssrc,
 bool FakeVoiceMediaSendChannel::HasSource(uint32_t ssrc) const {
   return local_sinks_.find(ssrc) != local_sinks_.end();
 }
+bool FakeVoiceMediaSendChannel::sframe_enabled() const {
+  return sframe_enabled_;
+}
+void FakeVoiceMediaSendChannel::EnableSframe() {
+  sframe_enabled_ = true;
+}
 bool FakeVoiceMediaSendChannel::CanInsertDtmf() {
   for (std::vector<Codec>::const_iterator it = send_codecs_.begin();
        it != send_codecs_.end(); ++it) {
@@ -382,6 +394,12 @@ const VideoOptions& FakeVideoMediaSendChannel::options() const {
 int FakeVideoMediaSendChannel::max_bps() const {
   return max_bps_;
 }
+bool FakeVideoMediaSendChannel::sframe_enabled() const {
+  return sframe_enabled_;
+}
+void FakeVideoMediaSendChannel::EnableSframe() {
+  sframe_enabled_ = true;
+}
 bool FakeVideoMediaSendChannel::SetSenderParameters(
     const VideoSenderParameters& params) {
   set_send_rtcp_parameters(params.rtcp);
@@ -466,6 +484,12 @@ FakeVideoMediaReceiveChannel::sinks() const {
 }
 int FakeVideoMediaReceiveChannel::max_bps() const {
   return max_bps_;
+}
+bool FakeVideoMediaReceiveChannel::sframe_enabled() const {
+  return sframe_enabled_;
+}
+void FakeVideoMediaReceiveChannel::EnableSframe() {
+  sframe_enabled_ = true;
 }
 bool FakeVideoMediaReceiveChannel::SetReceiverParameters(
     const VideoReceiverParameters& params) {
