@@ -204,7 +204,8 @@ TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
     GTEST_SKIP() << "Needs boringssl.";
   }
 
-  if (client_.config.dtls_in_stun != server_.config.dtls_in_stun) {
+  if ((client_.config.dtls_in_stun != server_.config.dtls_in_stun) &&
+      (client_.config.ice_lite || (client_.config.pqc && server_.config.pqc))) {
     // TODO jonaso, webrtc:404763475 : re-enable once
     // boringssl has been merged and test cases updated.
     GTEST_SKIP() << "TODO jonaso.";
@@ -242,7 +243,8 @@ TEST_P(DtlsIceIntegrationTest, LongRunningTestWithPacketLoss) {
     GTEST_SKIP() << "Needs boringssl.";
   }
 
-  if (client_.config.dtls_in_stun != server_.config.dtls_in_stun) {
+  if ((client_.config.dtls_in_stun != server_.config.dtls_in_stun) &&
+      (client_.config.ice_lite || (client_.config.pqc && server_.config.pqc))) {
     // TODO jonaso, webrtc:404763475 : re-enable once
     // boringssl has been merged and test cases updated.
     GTEST_SKIP() << "TODO jonaso.";
