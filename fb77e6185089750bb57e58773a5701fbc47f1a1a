@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fda8c882_b2a800b6",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T10:15:17Z",
+      "side": 1,
+      "message": "I tried but this was blocked on something internal not liking *something* about the new variant... https://webrtc-review.googlesource.com/c/src/+/372321",
+      "parentUuid": "ea7ce8f1_06629c3a",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed22a67e_ac00f38a",
         "filename": "rtc_base/text2pcap.h",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2026-02-23T07:11:17Z",
       "side": 1,
       "message": "Add a description - saying that this writes packets in a text format that can be easily turned into the pcap parsed by tools such as wireshark. Is there a formal spec for the pcap format? (I found https://wiki.wireshark.org/Development/LibpcapFileFormat and draft-ietf-opsawg-pcap - they specify a binary format, so obviously there\u0027s a conversion step involved)",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a35a5b_7da806b7",
+        "filename": "rtc_base/text2pcap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T10:15:17Z",
+      "side": 1,
+      "message": "Done, linking the man page. Not an IETF standard.",
+      "parentUuid": "ed22a67e_ac00f38a",
       "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb8789d_3c27224a",
+        "filename": "rtc_base/text2pcap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T10:15:17Z",
+      "side": 1,
+      "message": "The input is a packet so adjusted the name (which now matches what SrtpSession uses).\n\nThe class generates the text2pcap format, it does not write a pcap directly.",
+      "parentUuid": "ee600ea0_ca50b556",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6935f2e3_d3abcbf8",
@@ -99,6 +153,24 @@
       "writtenOn": "2026-02-23T07:11:17Z",
       "side": 1,
       "message": "DumpPacketAsText?",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf20323_0fc4217f",
+        "filename": "rtc_base/text2pcap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T10:15:17Z",
+      "side": 1,
+      "message": "DumpPacket",
+      "parentUuid": "6935f2e3_d3abcbf8",
       "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
