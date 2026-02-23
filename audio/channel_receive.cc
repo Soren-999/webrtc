@@ -693,7 +693,7 @@ void ChannelReceive::OnRtpPacket(const RtpPacketReceived& packet) {
     std::vector<uint16_t> nack_list =
         nack_tracker_->GetNackList(round_trip_time.ms());
     if (!nack_list.empty()) {
-      rtp_rtcp_->SendNACK(nack_list.data(), nack_list.size());
+      rtp_rtcp_->SendNack(nack_list);
     }
   }
 
