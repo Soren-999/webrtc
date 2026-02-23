@@ -16,6 +16,125 @@
       "message": "Trying to make the multiple senders \"feature\" be obviously Plan B.",
       "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d262805_097f2182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T08:54:03Z",
+      "side": 1,
+      "message": "first pass - some basic questions about assumptions since I think there might be more code than we need",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bac9c4d_fff32c02",
+        "filename": "g3doc/todo/plan_b_senders_receivers.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T08:54:03Z",
+      "side": 1,
+      "message": "intended for check in?",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b543e6_69d82ca6",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T08:54:03Z",
+      "side": 1,
+      "message": "unrelated change?",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025c8870_4afcb427",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T08:54:03Z",
+      "side": 1,
+      "message": "this should always succeed and `senders_.size()` should also always be 1, so when will `temp_senders` not be the same as `senders_`?",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ac7e45_aa18ac9c",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T08:54:03Z",
+      "side": 1,
+      "message": "same question here - seems like we\u0027re making copies and extra references when we don\u0027t need to",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba00d92c_96fafa35",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T08:54:03Z",
+      "side": 1,
+      "message": "Just checking if the wording for the function is intentional.\nSenderHasId reads as `transceiver.sender.id \u003d\u003d foo` (i.e. there can only be one) whereas a name like `HasSenderId(foo)` would indicate a search through all senders.\n\nIf the former, should this be a `sender_id()` getter instead?",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2934304c_1db7303a",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T08:54:03Z",
+      "side": 1,
+      "message": "is it legal for the UP implementation to have no senders?\nWonder if we should perhaps have a dcheck for !empty().",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
