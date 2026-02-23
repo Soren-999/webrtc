@@ -16,6 +16,24 @@
       "message": "can you kep this guard?\n(even though RtcpReceiver currently uses mutex to make it thread-safe, I think idea was to add enough guards to ensure it is safe to remove mutex from it)",
       "revId": "a7a1467ad4fcaba4f6ae49ad01cc0acbb543ef28",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d19ae42_d72dfa69",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T10:31:28Z",
+      "side": 0,
+      "message": "Done. I added some, then deleted them again; this was caught up in the deletion.",
+      "parentUuid": "e1a2b940_132df547",
+      "revId": "a7a1467ad4fcaba4f6ae49ad01cc0acbb543ef28",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

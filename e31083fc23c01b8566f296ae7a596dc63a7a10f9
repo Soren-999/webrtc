@@ -39,6 +39,30 @@
       },
       "revId": "e31083fc23c01b8566f296ae7a596dc63a7a10f9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb0c79e_2b6aea06",
+        "filename": "modules/rtp_rtcp/source/rtp_rtcp_impl2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T10:31:28Z",
+      "side": 1,
+      "message": "Yes, noticed that after submitting. \n\nAn interesting thing with rtcp_thread_checker_ and worker_queue_ is that they apparently refer to the same thread, but different task queues - I\u0027m a bit confused by that.",
+      "parentUuid": "11f4885c_03ce3738",
+      "range": {
+        "startLine": 369,
+        "startChar": 33,
+        "endLine": 369,
+        "endChar": 47
+      },
+      "revId": "e31083fc23c01b8566f296ae7a596dc63a7a10f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
