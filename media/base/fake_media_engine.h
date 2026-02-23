@@ -495,6 +495,7 @@ class FakeVoiceMediaReceiveChannel
   const AudioOptions& options() const;
   int max_bps() const;
   bool HasSource(uint32_t ssrc) const;
+  bool sframe_enabled() const;
 
   // Overrides
   VideoMediaReceiveChannelInterface* AsVideoReceiveChannel() override {
@@ -505,6 +506,7 @@ class FakeVoiceMediaReceiveChannel
   }
   MediaType media_type() const override { return MediaType::AUDIO; }
 
+  void EnableSframe() override;
   bool SetReceiverParameters(const AudioReceiverParameters& params) override;
   void SetPlayout(bool playout) override;
 
@@ -565,6 +567,7 @@ class FakeVoiceMediaReceiveChannel
   std::unique_ptr<AudioSinkInterface> sink_;
   int max_bps_;
   webrtc::RtcpMode recv_rtcp_mode_ = RtcpMode::kCompound;
+  bool sframe_enabled_ = false;
 };
 
 class FakeVoiceMediaSendChannel
@@ -586,6 +589,7 @@ class FakeVoiceMediaSendChannel
   int max_bps() const;
   bool HasSource(uint32_t ssrc) const;
   bool GetOutputVolume(uint32_t ssrc, double* volume);
+  bool sframe_enabled() const;
 
   // Overrides
   VideoMediaSendChannelInterface* AsVideoSendChannel() override {
@@ -594,6 +598,7 @@ class FakeVoiceMediaSendChannel
   VoiceMediaSendChannelInterface* AsVoiceSendChannel() override { return this; }
   MediaType media_type() const override { return MediaType::AUDIO; }
 
+  void EnableSframe() override;
   bool SetSenderParameters(const AudioSenderParameter& params) override;
   void SetSend(bool send) override;
   bool SetAudioSend(uint32_t ssrc,
@@ -644,6 +649,7 @@ class FakeVoiceMediaSendChannel
   AudioOptions options_;
   std::map<uint32_t, std::unique_ptr<VoiceChannelAudioSink>> local_sinks_;
   int max_bps_;
+  bool sframe_enabled_ = false;
 };
 
 // A helper function to compare the FakeVoiceMediaChannel::DtmfInfo.
@@ -674,6 +680,9 @@ class FakeVideoMediaReceiveChannel
   const VideoOptions& options() const;
   const std::map<uint32_t, VideoSinkInterface<VideoFrame>*>& sinks() const;
   int max_bps() const;
+  bool sframe_enabled() const;
+
+  void EnableSframe() override;
   bool SetReceiverParameters(const VideoReceiverParameters& params) override;
 
   bool SetSink(uint32_t ssrc, VideoSinkInterface<VideoFrame>* sink) override;
@@ -715,6 +724,7 @@ class FakeVideoMediaReceiveChannel
   std::map<uint32_t, int> output_delays_;
   VideoOptions options_;
   int max_bps_;
+  bool sframe_enabled_ = false;
 };
 
 class FakeVideoMediaSendChannel
@@ -736,6 +746,9 @@ class FakeVideoMediaSendChannel
   const VideoOptions& options() const;
   const std::map<uint32_t, VideoSinkInterface<VideoFrame>*>& sinks() const;
   int max_bps() const;
+  bool sframe_enabled() const;
+
+  void EnableSframe() override;
   bool SetSenderParameters(const VideoSenderParameters& params) override;
 
   std::optional<Codec> GetSendCodec() const override;
@@ -770,6 +783,7 @@ class FakeVideoMediaSendChannel
   std::map<uint32_t, VideoSourceInterface<VideoFrame>*> sources_;
   VideoOptions options_;
   int max_bps_;
+  bool sframe_enabled_ = false;
 };
 
 class FakeVoiceEngine : public VoiceEngineInterface {

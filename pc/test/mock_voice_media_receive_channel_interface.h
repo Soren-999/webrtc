@@ -133,6 +133,7 @@ class MockVoiceMediaReceiveChannelInterface
               GetBaseMinimumPlayoutDelayMs,
               (uint32_t ssrc),
               (const, override));
+  MOCK_METHOD(void, EnableSframe, (), (override));
 };
 
 static_assert(!std::is_abstract_v<MockVoiceMediaReceiveChannelInterface>, "");

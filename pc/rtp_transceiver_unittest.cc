@@ -1041,6 +1041,127 @@ TEST_F(RtpTransceiverTestWithFakeCall,
   transceiver->StopStandard();
 }
 
+// Sframe tests
+
+TEST_F(RtpTransceiverUnifiedPlanTest, SframeEnabledIsNulloptByDefault) {
+  scoped_refptr<RtpTransceiver> transceiver = CreateTransceiver(
+      MockSender(MediaType::AUDIO), MockReceiver(MediaType::AUDIO));
+
+  EXPECT_EQ(transceiver->SframeEnabled(), std::nullopt);
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest, EnableSframeSetsValueToTrue) {
+  scoped_refptr<RtpTransceiver> transceiver = CreateTransceiver(
+      MockSender(MediaType::AUDIO), MockReceiver(MediaType::AUDIO));
+
+  EXPECT_TRUE(transceiver->EnableSframe().ok());
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(true));
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest, EnableSframeCanBeCalledMultipleTimes) {
+  scoped_refptr<RtpTransceiver> transceiver = CreateTransceiver(
+      MockSender(MediaType::AUDIO), MockReceiver(MediaType::AUDIO));
+
+  EXPECT_TRUE(transceiver->EnableSframe().ok());
+  EXPECT_TRUE(transceiver->EnableSframe().ok());
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(true));
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest,
+       EnableSframeFailsAfterExplicitlySetToFalse) {
+  scoped_refptr<RtpTransceiver> transceiver = CreateTransceiver(
+      MockSender(MediaType::AUDIO), MockReceiver(MediaType::AUDIO));
+
+  // Simulate the transceiver having been explicitly set to false (e.g. via
+  // ApplySframeEnabled during SDP application).
+  transceiver->ApplySframeEnabled(false);
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(false));
+
+  RTCError error = transceiver->EnableSframe();
+  EXPECT_FALSE(error.ok());
+  EXPECT_EQ(error.type(), RTCErrorType::INVALID_MODIFICATION);
+  // Value should remain false.
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(false));
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest,
+       ApplySframeEnabledTrueCallsEnableSframeOnChannels) {
+  const std::string content_name("my_mid");
+  scoped_refptr<RtpTransceiver> transceiver = CreateTransceiver(
+      MockSender(MediaType::AUDIO), MockReceiver(MediaType::AUDIO));
+  transceiver->set_mid(content_name);
+
+  // Create fake send/receive channels that track EnableSframe() calls.
+  AudioOptions options;
+  auto fake_send =
+      std::make_unique<FakeVoiceMediaSendChannel>(options, Thread::Current());
+  auto fake_recv = std::make_unique<FakeVoiceMediaReceiveChannel>(
+      options, Thread::Current());
+  auto* fake_send_ptr = fake_send.get();
+  auto* fake_recv_ptr = fake_recv.get();
+
+  // Set up mock channel to return the fake send/receive channels.
+  auto mock_channel = std::make_unique<NiceMock<MockChannelInterface>>();
+  EXPECT_CALL(*mock_channel, media_type())
+      .WillRepeatedly(Return(MediaType::AUDIO));
+  EXPECT_CALL(*mock_channel, mid()).WillRepeatedly(ReturnRef(content_name));
+  EXPECT_CALL(*mock_channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
+  EXPECT_CALL(*mock_channel, media_send_channel())
+      .WillRepeatedly(Return(fake_send_ptr));
+  EXPECT_CALL(*mock_channel, media_receive_channel())
+      .WillRepeatedly(Return(fake_recv_ptr));
+  transceiver->SetChannel(std::move(mock_channel),
+                          [](const std::string&) { return nullptr; });
+
+  ASSERT_FALSE(fake_send_ptr->sframe_enabled());
+  ASSERT_FALSE(fake_recv_ptr->sframe_enabled());
+
+  transceiver->ApplySframeEnabled(true);
+
+  EXPECT_TRUE(fake_send_ptr->sframe_enabled());
+  EXPECT_TRUE(fake_recv_ptr->sframe_enabled());
+
+  transceiver->ClearChannel();
+}
+
+TEST_F(RtpTransceiverUnifiedPlanTest,
+       ApplySframeEnabledFalseDoesNotCallEnableSframeOnChannels) {
+  const std::string content_name("my_mid");
+  scoped_refptr<RtpTransceiver> transceiver = CreateTransceiver(
+      MockSender(MediaType::AUDIO), MockReceiver(MediaType::AUDIO));
+  transceiver->set_mid(content_name);
+
+  AudioOptions options;
+  auto fake_send =
+      std::make_unique<FakeVoiceMediaSendChannel>(options, Thread::Current());
+  auto fake_recv = std::make_unique<FakeVoiceMediaReceiveChannel>(
+      options, Thread::Current());
+  auto* fake_send_ptr = fake_send.get();
+  auto* fake_recv_ptr = fake_recv.get();
+
+  auto mock_channel = std::make_unique<NiceMock<MockChannelInterface>>();
+  EXPECT_CALL(*mock_channel, media_type())
+      .WillRepeatedly(Return(MediaType::AUDIO));
+  EXPECT_CALL(*mock_channel, mid()).WillRepeatedly(ReturnRef(content_name));
+  EXPECT_CALL(*mock_channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
+  EXPECT_CALL(*mock_channel, media_send_channel())
+      .WillRepeatedly(Return(fake_send_ptr));
+  EXPECT_CALL(*mock_channel, media_receive_channel())
+      .WillRepeatedly(Return(fake_recv_ptr));
+  transceiver->SetChannel(std::move(mock_channel),
+                          [](const std::string&) { return nullptr; });
+
+  EXPECT_FALSE(fake_send_ptr->sframe_enabled());
+  EXPECT_FALSE(fake_recv_ptr->sframe_enabled());
+
+  transceiver->ApplySframeEnabled(false);
+
+  EXPECT_FALSE(fake_send_ptr->sframe_enabled());
+  EXPECT_FALSE(fake_recv_ptr->sframe_enabled());
+
+  transceiver->ClearChannel();
+}
+
 }  // namespace
 
 }  // namespace webrtc
