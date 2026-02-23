@@ -22,6 +22,30 @@
       },
       "revId": "ea4af53266de2a44f2bd68b76736b80ad56b50f5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3239c1_00560d21",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyze_audio.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-02-23T08:03:31Z",
+      "side": 1,
+      "message": "Maybe `event_log_visualizer` isn\u0027t compiled as part of presubmit?\n\n\"compile confirm no-op\"\n\nhttps://ci.chromium.org/ui/p/webrtc/builders/try/linux_rel/91479/overview",
+      "parentUuid": "e7de35be_18c06883",
+      "range": {
+        "startLine": 87,
+        "startChar": 57,
+        "endLine": 88,
+        "endChar": 69
+      },
+      "revId": "ea4af53266de2a44f2bd68b76736b80ad56b50f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
