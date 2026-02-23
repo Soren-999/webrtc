@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e6615d_44e13e00",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T20:21:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fda8c882_b2a800b6",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed22a67e_ac00f38a",
