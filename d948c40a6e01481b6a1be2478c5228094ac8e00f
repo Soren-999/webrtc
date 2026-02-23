@@ -16,6 +16,40 @@
       "message": "all comments addressed, is it possible to get a +1 ??",
       "revId": "d948c40a6e01481b6a1be2478c5228094ac8e00f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a045c7d5_e464a09d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T19:16:27Z",
+      "side": 1,
+      "message": "This CL mixes a multitude of changes:\n1/ bugfix in callback list (yay)\n2/ using decryption as additional signal for completeness. This is a design change, so far we used a \"closing handshake\" which sent no data but an ack. Do we still need this closing handshake then?\n3/ the 1.3 bugfix from the linked CL (chain)\n4/ removing the 1.2 client packet clear when the handshake completes which remains valid. What is the rationale here?",
+      "revId": "d948c40a6e01481b6a1be2478c5228094ac8e00f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8a1639_699fdc3a",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T19:16:27Z",
+      "side": 1,
+      "message": "How is this supposed to work? In 1.3:\nC: flight 1\nS: flight 2\nC: flight 3 (lost), handshake complete\nC: send encrypted packet\nS: receives encrypted packet... \n\nSetting the state to off should remove the callback which can be done as part of the other chain.",
+      "revId": "d948c40a6e01481b6a1be2478c5228094ac8e00f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
