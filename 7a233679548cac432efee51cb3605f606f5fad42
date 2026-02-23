@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818bd760_ead7bd4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T13:09:21Z",
+      "side": 1,
+      "message": "thanks and PTAL",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "226b5bc8_7fea9a8c",
@@ -14,6 +31,24 @@
       "writtenOn": "2026-02-23T09:08:37Z",
       "side": 1,
       "message": "`// TODO: bugs.webrtc.org/367395350 -`",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32060dd_a282cc9e",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T13:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "226b5bc8_7fea9a8c",
       "revId": "7a233679548cac432efee51cb3605f606f5fad42",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -35,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eda73c8_37532bc9",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T13:09:21Z",
+      "side": 1,
+      "message": "ehh...is RTC_DCHECK in in release ?\nseems counterintuitive...RTC_CHECK is ON in relaease...\nbut not DCHECK...\n\nregardless, I updated the comment.",
+      "parentUuid": "f5db9a76_7a3e2da3",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd176714_bee435d6",
@@ -48,6 +101,24 @@
       "writtenOn": "2026-02-23T09:08:37Z",
       "side": 1,
       "message": "this seems like it could be papering over a bug. Have you run into this?",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9329292d_ed15516e",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T13:09:21Z",
+      "side": 1,
+      "message": "1) no, the code is not yet launched\n\n2) \"papering over\" has a negative ring, i prefer to phrase it\niff there is a scenario, which has snuck by our rather extensive tests,\nit is probably not worth to crash the application.",
+      "parentUuid": "dd176714_bee435d6",
       "revId": "7a233679548cac432efee51cb3605f606f5fad42",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +157,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed450bd8_6de7febe",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T13:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16887e67_fcf443b1",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69b51060_a16f7ffd",
@@ -103,6 +192,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdd56fe_dc3d688b",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T13:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b51060_a16f7ffd",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83eabf2a_bb058a51",
@@ -116,6 +223,24 @@
       "writtenOn": "2026-02-23T09:08:37Z",
       "side": 1,
       "message": "I\u0027d rather use `[this]` like is being done for the other callbacks than a pointer to a member variable. Neither is strictly safe but the former follows the existing pattern and also would catch a bug if e.g. `this` has a different lifetime than the `dtls_stun_piggyback_controller_` object.",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153bbef1_c87c47f1",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-23T13:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83eabf2a_bb058a51",
       "revId": "7a233679548cac432efee51cb3605f606f5fad42",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
