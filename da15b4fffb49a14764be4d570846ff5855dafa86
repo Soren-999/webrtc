@@ -16,6 +16,74 @@
       "message": "Thanks for the review!\n\nGemini insist that senders_ and receivers_ are always exactly 1 in Unified Plan, so I\u0027m hardcoding that into this CL. Good simplification!",
       "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c21761d_7ff53416",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T17:58:46Z",
+      "side": 1,
+      "message": "could the scope be made smaller? (is it just the senders() getter?)",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a49ced1_1bba8a81",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T17:58:46Z",
+      "side": 1,
+      "message": "since-you\u0027re-here-nit: `sender_internal-\u003emedia_type() \u003d\u003d MediaType::AUDIO` is probably cheaper (`kind()` creates a std::string)",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa66525f_2282fc72",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T17:58:46Z",
+      "side": 1,
+      "message": "revert didn\u0027t make it into the patchset?",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d544593_1bfe6daa",
+        "filename": "pc/rtp_transmission_manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T17:58:46Z",
+      "side": 1,
+      "message": "what about:\n```\nreturn absl::c_any_of(transceivers_.List(), [\u0026](const auto\u0026 transceiver) {\n    return transceiver-\u003einternal()-\u003eSenderHasId(sender_id);\n  });\n```",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

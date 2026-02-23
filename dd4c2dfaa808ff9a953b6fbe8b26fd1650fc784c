@@ -177,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe0910ec_6e5b2078",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T17:58:46Z",
+      "side": 1,
+      "message": "but in both cases `captured_senders` is the same as `senders()`. It\u0027s only creating new vectors checking flags to end up with the exact same thing in ~16 lines of code as what the replaced code does in 2 (and with fewer allocs).\n\nLooking through the changes in this file, I don\u0027t really see added maintenance value with the added code. What about not changing the existing code but just add the RTC_ALLOW_PLAN_B_DEPRECATION macros where needed?\n\nI see the point in the other files but in this one I might be missing it.",
+      "parentUuid": "eb0e58bb_1d3fb495",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba00d92c_96fafa35",
         "filename": "pc/rtp_transceiver.h",
         "patchSetId": 3
