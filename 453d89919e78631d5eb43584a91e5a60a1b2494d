@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0459086e_06d52588",
+        "filename": "net/dcsctp/public/text_pcap_packet_observer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-23T06:23:06Z",
+      "side": 0,
+      "message": "https://www.wireshark.org/docs/man-pages/text2pcap.html says offsets can be between 3 and 8 digits, went for the dcsctp one. Doesn\u0027t matter, we dump single long line.",
+      "revId": "453d89919e78631d5eb43584a91e5a60a1b2494d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
