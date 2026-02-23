@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226b5bc8_7fea9a8c",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "`// TODO: bugs.webrtc.org/367395350 -`",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5db9a76_7a3e2da3",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "nit; RTC_DCHECK enabled builds, are usually release builds.\nSuggest instead `crashes in RTC_DCHECK_IS_ON builds`.",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd176714_bee435d6",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "this seems like it could be papering over a bug. Have you run into this?",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6080d58d_13cf873c",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "thanks 😊",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16887e67_fcf443b1",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "still wonder if this should be `\u003cvoid() \u0026\u0026\u003e`",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b51060_a16f7ffd",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "no need for `webrt::` since you\u0027re in that namespace.",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83eabf2a_bb058a51",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "I\u0027d rather use `[this]` like is being done for the other callbacks than a pointer to a member variable. Neither is strictly safe but the former follows the existing pattern and also would catch a bug if e.g. `this` has a different lifetime than the `dtls_stun_piggyback_controller_` object.",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330bf3ba_dee63123",
+        "filename": "rtc_base/callback_list.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-23T09:08:37Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "7a233679548cac432efee51cb3605f606f5fad42",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
