@@ -22,9 +22,9 @@ namespace rnn_vad {
 namespace {
 
 // Compare the elements of two given array views.
-template <typename T, std::ptrdiff_t S>
+template <typename T, size_t S>
 void ExpectEq(ArrayView<const T, S> a, ArrayView<const T, S> b) {
-  for (int i = 0; i < S; ++i) {
+  for (size_t i = 0; i < S; ++i) {
     SCOPED_TRACE(i);
     EXPECT_EQ(a[i], b[i]);
   }
