@@ -16,6 +16,91 @@
       "message": "we had two variants for far too long...",
       "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a605c4_1896b7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T07:11:17Z",
+      "side": 1,
+      "message": "Makes a lot of sense to not do this twice, but not happy with the naming chosen....",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7ce8f1_06629c3a",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T07:11:17Z",
+      "side": 1,
+      "message": "Can we get rid of this type-erasing variant?",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed22a67e_ac00f38a",
+        "filename": "rtc_base/text2pcap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T07:11:17Z",
+      "side": 1,
+      "message": "Add a description - saying that this writes packets in a text format that can be easily turned into the pcap parsed by tools such as wireshark. Is there a formal spec for the pcap format? (I found https://wiki.wireshark.org/Development/LibpcapFileFormat and draft-ietf-opsawg-pcap - they specify a binary format, so obviously there\u0027s a conversion step involved)",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee600ea0_ca50b556",
+        "filename": "rtc_base/text2pcap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T07:11:17Z",
+      "side": 1,
+      "message": "Objection to name ... the input is not text, so I think it should be Packet2Pcap.",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6935f2e3_d3abcbf8",
+        "filename": "rtc_base/text2pcap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-23T07:11:17Z",
+      "side": 1,
+      "message": "DumpPacketAsText?",
+      "revId": "fb77e6185089750bb57e58773a5701fbc47f1a1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
