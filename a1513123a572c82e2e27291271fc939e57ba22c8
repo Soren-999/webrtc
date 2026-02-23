@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c48bf62_3f8259f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14280
+      },
+      "writtenOn": "2026-02-23T15:33:23Z",
+      "side": 1,
+      "message": "\"You don\u0027t have permission to vote\". 😞",
+      "revId": "a1513123a572c82e2e27291271fc939e57ba22c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7303b72_cc64f846",
+        "filename": "p2p/base/connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 14280
+      },
+      "writtenOn": "2026-02-23T15:33:23Z",
+      "side": 1,
+      "message": "this feels like it should be bigger than LS_INFO? At least a warning? How would we otherwise interepret this log as a problem?",
+      "range": {
+        "startLine": 1196,
+        "startChar": 27,
+        "endLine": 1196,
+        "endChar": 30
+      },
+      "revId": "a1513123a572c82e2e27291271fc939e57ba22c8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
