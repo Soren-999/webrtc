@@ -34,6 +34,24 @@
       "tag": "mailMessageId\u003d\u003cCAOqqYVFMR2uUPbR_fo\u003dp2sF0RGCafqd02qmJQzO9vH__8aFNbA@mail.gmail.com\u003e",
       "revId": "f5fea2ee95d5a94638b1c9518708394933e520af",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a05308_665d7de6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-23T09:50:29Z",
+      "side": 1,
+      "message": "I\u0027ve updated the code to call update on the underlying channels. I\u0027ve took a look how to do it in the `PushdownTransportDescription`, but not sure how i could apply it from there. I also took a look at `PushdownMediaDescription`, however, to apply sframe from there i would need to do ugly checks for the scenario, as it introduced a lot of complexity when sframe should be applied (based on the sframe negotiation model rules). I would be very grateful for any hints 😊",
+      "parentUuid": "510b95c2_35c2fd95",
+      "revId": "f5fea2ee95d5a94638b1c9518708394933e520af",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
