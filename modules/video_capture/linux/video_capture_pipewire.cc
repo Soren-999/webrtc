@@ -259,6 +259,7 @@ int32_t VideoCaptureModulePipeWire::StopCapture() {
   // any callback at this point.
   RTC_CHECK_RUNS_SERIALIZED(&capture_checker_);
   if (stream_) {
+    pw_stream_disconnect(stream_);
     pw_stream_destroy(stream_);
     stream_ = nullptr;
   }
