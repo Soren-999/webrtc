@@ -1,0 +1,15 @@
+
+DTLS1.3
+
+Initial state:
+CLIENT: TENTATIVE
+SERVER: TENTATIVE
+
+Flight 1: CLIENT => SERVER
+SERVER when receiving Flight 1: TENTATIVE => CONFIRMED 
+
+Flight 2: SERVER => CLIENT
+CLIENT when receiving Flight 2: TENTATIVE => PENDING (dtls writable)
+
+Flight 3: CLIENT => SERVER
+SERVER when receiving Flight 3: CONFIRMED => COMPLETE (dtls writable)
