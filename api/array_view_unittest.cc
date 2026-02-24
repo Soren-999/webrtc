@@ -429,7 +429,8 @@ TEST(ArrayViewDeathTest, TestIndexing) {
   EXPECT_EQ('Y', y[2]);
   EXPECT_EQ('X', z[3]);
 #if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
-  EXPECT_DEATH(z[8], "");  // DCHECK error (index out of bounds).
+  EXPECT_DEATH(std::ignore = z[8],
+               "");  // DCHECK error (index out of bounds).
 #endif
 }
 
@@ -530,28 +531,8 @@ TEST(ArrayViewTest, TestEmpty) {
   const int a[] = {1, 2, 3};
   EXPECT_FALSE(ArrayView<const int>(a).empty());
 
-  static_assert(ArrayView<int, 0>::empty(), "");
-  static_assert(!ArrayView<int, 3>::empty(), "");
+  static_assert(ArrayView<int, 0>().empty());
 }
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-TEST(ArrayViewTest, TestSubViewVariable) {
-  int a[] = {1, 2, 3};
-  ArrayView<int> av(a);
-
-  EXPECT_THAT(av.subview(0), ElementsAre(1, 2, 3));
-  EXPECT_THAT(av.subview(1), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(2), ElementsAre(3));
-  EXPECT_THAT(av.subview(3), IsEmpty());
-  EXPECT_THAT(av.subview(4), IsEmpty());
-
-  EXPECT_THAT(av.subview(1, 0), IsEmpty());
-  EXPECT_THAT(av.subview(1, 1), ElementsAre(2));
-  EXPECT_THAT(av.subview(1, 2), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(1, 3), ElementsAre(2, 3));
-}
-#pragma clang diagnostic pop
 
 TEST(ArrayViewTest, TestSubSpanVariable) {
   int a[] = {1, 2, 3};
@@ -570,28 +551,9 @@ TEST(ArrayViewTest, TestSubSpanVariable) {
 TEST(ArrayViewTest, TestSubSpanWithInvalidInput) {
   int a[] = {1, 2, 3};
   ArrayView<int> av(a);
-  EXPECT_DEATH_IF_SUPPORTED(av.subspan(4), "");
-  EXPECT_DEATH_IF_SUPPORTED(av.subspan(1, 3), "");
+  EXPECT_DEATH_IF_SUPPORTED(std::ignore = av.subspan(4), "");
+  EXPECT_DEATH_IF_SUPPORTED(std::ignore = av.subspan(1, 3), "");
 }
-
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-TEST(ArrayViewTest, TestSubViewFixed) {
-  int a[] = {1, 2, 3};
-  ArrayView<int, 3> av(a);
-
-  EXPECT_THAT(av.subview(0), ElementsAre(1, 2, 3));
-  EXPECT_THAT(av.subview(1), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(2), ElementsAre(3));
-  EXPECT_THAT(av.subview(3), IsEmpty());
-  EXPECT_THAT(av.subview(4), IsEmpty());
-
-  EXPECT_THAT(av.subview(1, 0), IsEmpty());
-  EXPECT_THAT(av.subview(1, 1), ElementsAre(2));
-  EXPECT_THAT(av.subview(1, 2), ElementsAre(2, 3));
-  EXPECT_THAT(av.subview(1, 3), ElementsAre(2, 3));
-}
-#pragma clang diagnostic pop
 
 TEST(ArrayViewTest, SubspanFixed) {
   std::array<int, 3> a = {1, 2, 3};
