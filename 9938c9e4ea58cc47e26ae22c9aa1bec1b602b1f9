@@ -16,6 +16,24 @@
       "message": "The nack list contains all missing packets. The old API has logic to nack only new missing packets and send the full list once per RTT, which I think is good to have.\nIs there any other type of throttling in the old API?",
       "revId": "9938c9e4ea58cc47e26ae22c9aa1bec1b602b1f9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551c566e_4c682143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-24T11:45:32Z",
+      "side": 1,
+      "message": "the old API indeed has logic to re-nack the same packet only once every 1.5 RTT, \nNackTracker has various logic to decide if it should nack a packet, but doesn\u0027t track such condition.\n\nSo to remove the SendNACK function it seems such logic should migrate into NackTracker. Such change require more attention.",
+      "parentUuid": "80a304a4_16689d5d",
+      "revId": "9938c9e4ea58cc47e26ae22c9aa1bec1b602b1f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
