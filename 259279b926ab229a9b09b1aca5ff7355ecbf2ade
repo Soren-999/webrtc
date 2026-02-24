@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "66473e4e_608e9d8d",
+        "filename": "api/array_view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-24T09:23:12Z",
+      "side": 1,
+      "message": "Clearly I haven\u0027t read discussion since I do not remember it\u0027s outcome :)\nBut then \u003cranges\u003e fall into this generic rule:\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md\n“WebRTC follows the Chromium C++ style guide and the Google C++ style guide. In cases where they conflict, the Chromium style guide trumps the Google style guide, and the rules in this file trump them both.”",
+      "parentUuid": "a0d1fc55_0bfe1673",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "259279b926ab229a9b09b1aca5ff7355ecbf2ade",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d7d2056c_cc770382",
         "filename": "modules/audio_processing/agc2/rnn_vad/pitch_search_internal.cc",
         "patchSetId": 4
