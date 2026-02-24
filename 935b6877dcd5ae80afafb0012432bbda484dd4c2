@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89c8308_a6f2501e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:17:20Z",
+      "side": 1,
+      "message": "PTAL, I reverted the whole of changes to internals of rtp_transceiver.cc\nMost of the rest of changes is then just allowing iterating over senders and receivers while waiting for them to convert to singletons.",
+      "revId": "935b6877dcd5ae80afafb0012432bbda484dd4c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
