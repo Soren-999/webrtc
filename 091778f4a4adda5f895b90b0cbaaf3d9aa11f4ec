@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefbf27c_abe0a7c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-24T12:23:34Z",
+      "side": 1,
+      "message": "```suggestion\nBug: webrtc:42223979\n```",
+      "revId": "091778f4a4adda5f895b90b0cbaaf3d9aa11f4ec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
