@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
@@ -44,6 +45,8 @@ namespace webrtc {
 class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
                                               public RtpPacketSinkInterface {
  public:
+  class RtpRtcpController;
+
   DatagramConnectionInternal(const Environment& env,
                              std::unique_ptr<PortAllocator> port_allocator,
                              absl::string_view transport_name,
@@ -118,6 +121,8 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 
   const std::string ice_username_fragment_;
   const std::string ice_password_;
+
+  raw_ptr<RtpRtcpController> rtp_rtcp_controller_;
 };
 
 }  // namespace webrtc
