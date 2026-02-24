@@ -16,6 +16,142 @@
       "message": "ptal ?",
       "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294c5c22_74b4d509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "basic rule: if I can\u0027t parse the comments as English and make them make sense, I ask for clarification.",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4311120e_6b7bf76c",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "Why does that matter? Seems like the fake has to have the function, and it might as well return zero.\n\n```suggestion\n      // to test client behavior, so it doesn\u0027t implement retransmission count.\n```",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d1f01e_cdc6d60c",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "```suggestion\n    // If peers do not have same setting for DTLS in STUN\n```",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7901badb_7d1d2b52",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "```suggestion\n    // the current implementation sometimes introduces a DTLS\n```",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ffc8de7_991f409f",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "Add TODO: issue# - find the cause of the retransmit and eliminate it.",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "324b0b36_d6fd0e6e",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "See comment above.",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48da27ad_6a3d5dde",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "See comment above.",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b39e6d1_16107ae1",
+        "filename": "p2p/dtls/dtls_ice_integration_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T11:29:20Z",
+      "side": 1,
+      "message": "If repeating this block so many times, encapsulate it.",
+      "revId": "8ac35bbfea0fe1cc6aa6085bbef86b08c02803c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
