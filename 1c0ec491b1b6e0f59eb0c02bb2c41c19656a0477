@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9047d1cd_0ba8f2c7",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-24T14:26:40Z",
+      "side": 1,
+      "message": "As we are leaning toward the conclusion that we might need a separate way to inject frame-level transformer due to script transform. And packet transform sframe could probably be implemented entirely inside the libwebrtc, maybe we should change the general direction there. Instead of implementing `SetPacketTransformer` or `CreatePacketTransformer`, as it may have the same limitation in the future if there is a need for PacketScriptTransform.\nThere should be a dedicated API on the sender and receiver to create sframe transformers, like:\n\n```\n// api/sframe_transformer_interface.h\n\nenum class SframeMode {\n  kPerFrame,   // T\u003d0\n  kPerPacket,  // T\u003d1\n};\n\nenum class SframeCipherSuite {\n  kAesCtr128HmacSha256_80,\n  kAesCtr128HmacSha256_64,\n  kAesCtr128HmacSha256_32,\n  kAesGcm128,\n  kAesGcm256,\n};\n\nstruct SframeSenderOptions {\n  SframeMode mode \u003d SframeMode::kPerPacket;\n  SframeCipherSuite cipher_suite \u003d SframeCipherSuite::kAesGcm128;\n};\n\nstruct SframeReceiverOptions {\n  SframeCipherSuite cipher_suite \u003d SframeCipherSuite::kAesGcm128;\n};\n\nclass SframeEncrypter : public RefCountInterface {\n public:\n  virtual RTCError SetEncryptionKey(uint64_t key_id,\n                                    ArrayView\u003cconst uint8_t\u003e key_material) \u003d 0;\n\n protected:\n  ~SframeEncrypter() override \u003d default;\n};\n\nclass SframeDecrypter : public RefCountInterface {\n public:\n  virtual RTCError AddDecryptionKey(uint64_t key_id,\n                                    ArrayView\u003cconst uint8_t\u003e key_material) \u003d 0;\n  virtual RTCError RemoveDecryptionKey(uint64_t key_id) \u003d 0;\n\n protected:\n  ~SframeDecrypter() override \u003d default;\n};\n\n\n// api/rtp_sender_interface.h\n\nclass RTC_EXPORT RtpSenderInterface : public RefCountInterface,\n                                      public FrameTransformerHost {\n public:\n  // ... existing methods ...\n\n  virtual scoped_refptr\u003cSframeEncrypter\u003e\n  CreateSframeEncrypter(const SframeSenderOptions\u0026 options) {\n    return nullptr;\n  }\n\n protected:\n  ~RtpSenderInterface() override \u003d default;\n};\n\n\n// api/rtp_receiver_interface.h\n\nclass RTC_EXPORT RtpReceiverInterface : public RefCountInterface,\n                                        public FrameTransformerHost {\n public:\n  // ... existing methods ...\n\n  virtual scoped_refptr\u003cSframeDecrypter\u003e\n  CreateSframeDecrypter(const SframeReceiverOptions\u0026 options) {\n    return nullptr;\n  }\n\n protected:\n  ~RtpReceiverInterface() override \u003d default;\n};\n```\n\nThen it could be used in the blink in something like:\n```\n// JS-visible class: new SFrameSenderTransform({ mode: \"packet\", cipherSuite: \"aes-gcm-128\" })\nclass RTCSFrameSenderTransform : public ScriptWrappable {\n public:\n  RTCSFrameSenderTransform(const SFrameSenderTransformOptions\u0026 options)\n      : options_(options) {}\n\n  // Called when JS does: sender.transform \u003d sframeSenderTransform\n  void Attach(RtpSenderInterface* sender) {\n    // Asks WebRTC to internally wire up the SFrame packet/frame\n    // encryption pipeline and returns a key management handle.\n    encrypter_ \u003d sender-\u003eCreateSframeEncrypter(ToNativeOptions(options_));\n  }\n\n  void Detach() {\n    encrypter_ \u003d nullptr;\n  }\n\n  // JS API: sframeSenderTransform.setEncryptionKey(keyId, keyMaterial)\n  ScriptPromise setEncryptionKey(uint64_t key_id, ArrayBufferView key_material) {\n    auto error \u003d encrypter_-\u003eSetEncryptionKey(key_id, ToArrayView(key_material));\n    if (!error.ok()) {\n      return ScriptPromise::Reject(error);\n    }\n    return ScriptPromise::Resolve();\n  }\n\n private:\n  SFrameSenderTransformOptions options_;\n  scoped_refptr\u003cSframeEncrypter\u003e encrypter_;\n};\n```\n\nWhat do you think?",
+      "parentUuid": "1fe3c28c_0fc22edb",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9580d00_1dcab95f",
         "filename": "pc/audio_rtp_receiver.cc",
         "patchSetId": 8
