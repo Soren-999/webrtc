@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83900e7_9b65c0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-02-24T10:49:19Z",
+      "side": 1,
+      "message": "I\u0027m fine with this refactoring.",
+      "revId": "d301f9f4e56240004104eff69bbcb3e7a4588ad9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
