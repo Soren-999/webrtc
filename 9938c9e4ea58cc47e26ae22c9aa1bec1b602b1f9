@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a304a4_16689d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-02-24T11:31:03Z",
+      "side": 1,
+      "message": "The nack list contains all missing packets. The old API has logic to nack only new missing packets and send the full list once per RTT, which I think is good to have.\nIs there any other type of throttling in the old API?",
+      "revId": "9938c9e4ea58cc47e26ae22c9aa1bec1b602b1f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
