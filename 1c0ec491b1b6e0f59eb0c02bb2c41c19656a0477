@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fe3c28c_0fc22edb",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T12:25:25Z",
+      "side": 1,
+      "message": "I think we\u0027re edging towards the conclusion that the sframe frame-level transformer is a distinct element in the chain from the script transformer :-( - routing to a script transform needs to be preserved independent of the T bit of the incoming data.\n\nHaving internal creation of the transformer in fact mirrors the pre-Apple version of the encoded-transform API, I think - it\u0027s not a novelty.\n\nIf the JS interface insists on the user creating the transformer object, we can still create the transformer object internally and let the user \"connect\" to it when it tries to \"install\" the transformer. So JS doesn\u0027t prevent us from doing what\u0027s simpler internally.",
+      "parentUuid": "34be0e1a_6854037e",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9580d00_1dcab95f",
         "filename": "pc/audio_rtp_receiver.cc",
         "patchSetId": 8
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Good point. Right now the audio and video receiver implementations of `SetPacketTransformer` are identical (just storing the ref). `SetFrameTransformer` is also effectively the same between the two — both store the ref and call `SetDepacketizerToDecoderFrameTransformer` on the media channel.\n\nAs you noted, `RtpReceiverInternal` is currently pure virtual with no data members. Rather than adding state to the pure interface, I could introduce an `RtpReceiverBase` (analogous to `RtpSenderBase` on the sender side) to hold both `SetPacketTransformer` and `SetFrameTransformer`, along with their respective member fields. That would eliminate the duplication for both methods while keeping `RtpReceiverInternal` clean.",
       "parentUuid": "b9580d00_1dcab95f",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b92e86a_e55a5a01",
+        "filename": "pc/audio_rtp_receiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T12:25:25Z",
+      "side": 1,
+      "message": "That seems a sensible approach. Making class hierarchies deeper comes with a bit of cost, especially for comprehension, but declaring the stuff once that is common to audio and video is a sensible thing to do.\n\n(In other cases - media - we have even had a helper class \"xxBase\" that can be a mebmer of both the derived classes, which then just dispatches those functions to it - common functions then get a common implementation while keeping the interfaces virtual and not doing diamond inheritance.)\n\n(You can also do the same thing with templating, but I find that quite a bit less readable.)",
+      "parentUuid": "3a843ba9_4d7e10a2",
       "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
