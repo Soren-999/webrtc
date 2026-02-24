@@ -642,6 +642,45 @@ struct RTC_EXPORT RtpEncodingParameters {
   bool operator!=(const RtpEncodingParameters& o) const {
     return !(*this == o);
   }
+
+  template <typename Sink>
+  friend void AbslStringify(Sink& sink, const RtpEncodingParameters& p) {
+    absl::Format(&sink, "{");
+    if (p.ssrc)
+      absl::Format(&sink, "ssrc: %u, ", *p.ssrc);
+    absl::Format(&sink, "active: %s, ", p.active ? "true" : "false");
+    absl::Format(&sink, "rid: '%s', ", p.rid);
+    if (p.max_bitrate_bps) {
+      absl::Format(&sink, "max_bitrate_bps: %d, ", *p.max_bitrate_bps);
+    }
+    if (p.min_bitrate_bps) {
+      absl::Format(&sink, "min_bitrate_bps: %d, ", *p.min_bitrate_bps);
+    }
+    if (p.max_framerate) {
+      absl::Format(&sink, "max_framerate: %.2f, ", *p.max_framerate);
+    }
+    if (p.num_temporal_layers) {
+      absl::Format(&sink, "num_temporal_layers: %d, ", *p.num_temporal_layers);
+    }
+    if (p.scale_resolution_down_by) {
+      absl::Format(&sink, "scale_resolution_down_by: %.2f, ",
+                   *p.scale_resolution_down_by);
+    }
+    if (p.scale_resolution_down_to) {
+      absl::Format(&sink, "scale_resolution_down_to: %dx%d, ",
+                   p.scale_resolution_down_to->width,
+                   p.scale_resolution_down_to->height);
+    }
+    if (p.scalability_mode) {
+      absl::Format(&sink, "scalability_mode: '%s', ", *p.scalability_mode);
+    }
+    if (p.codec) {
+      absl::Format(&sink, "codec: %s/%s, ", MediaTypeToString(p.codec->kind),
+                   p.codec->name);
+    }
+    absl::Format(&sink, "adaptive_ptime: %s}",
+                 p.adaptive_ptime ? "true" : "false");
+  }
 };
 
 struct RTC_EXPORT RtpCodecParameters : public RtpCodec {
@@ -721,6 +760,17 @@ struct RtcpParameters final {
            reduced_size == o.reduced_size && mux == o.mux;
   }
   bool operator!=(const RtcpParameters& o) const { return !(*this == o); }
+
+  template <typename Sink>
+  friend void AbslStringify(Sink& sink, const RtcpParameters& p) {
+    absl::Format(&sink, "{");
+    if (p.ssrc)
+      absl::Format(&sink, "ssrc: %u, ", *p.ssrc);
+    absl::Format(&sink, "cname: '%s', ", p.cname);
+    absl::Format(&sink, "reduced_size: %s, ",
+                 p.reduced_size ? "true" : "false");
+    absl::Format(&sink, "mux: %s}", p.mux ? "true" : "false");
+  }
 };
 
 struct RTC_EXPORT RtpParameters {
@@ -767,6 +817,38 @@ struct RTC_EXPORT RtpParameters {
   // If at least two active encodings have different codec values
   // (including one being unset and another set), this is considered mixed.
   bool IsMixedCodec() const;
+
+  template <typename Sink>
+  friend void AbslStringify(Sink& sink, const RtpParameters& p) {
+    absl::Format(&sink, "{");
+    absl::Format(&sink, "transaction_id: '%s', ", p.transaction_id);
+    absl::Format(&sink, "mid: '%s', ", p.mid);
+    absl::Format(&sink, "codecs: [");
+    for (size_t i = 0; i < p.codecs.size(); ++i) {
+      absl::Format(&sink, "%v", p.codecs[i]);
+      if (i != p.codecs.size() - 1)
+        absl::Format(&sink, ", ");
+    }
+    absl::Format(&sink, "], header_extensions: [");
+    for (size_t i = 0; i < p.header_extensions.size(); ++i) {
+      absl::Format(&sink, "{uri: %s, id: %d}", p.header_extensions[i].uri,
+                   p.header_extensions[i].id);
+      if (i != p.header_extensions.size() - 1)
+        absl::Format(&sink, ", ");
+    }
+    absl::Format(&sink, "], encodings: [");
+    for (size_t i = 0; i < p.encodings.size(); ++i) {
+      absl::Format(&sink, "%v", p.encodings[i]);
+      if (i != p.encodings.size() - 1)
+        absl::Format(&sink, ", ");
+    }
+    absl::Format(&sink, "], rtcp: %v", p.rtcp);
+    if (p.degradation_preference) {
+      absl::Format(&sink, ", degradation_preference: %s",
+                   DegradationPreferenceToString(*p.degradation_preference));
+    }
+    absl::Format(&sink, "}");
+  }
 };
 
 }  // namespace webrtc

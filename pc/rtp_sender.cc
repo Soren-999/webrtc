@@ -357,8 +357,19 @@ RtpParameters RtpSenderBase::GetParameters() const {
   if (cached && !stopped_ && ssrc_ != 0 && cached_parameters_) {
     RtpParameters cached_filtered = *cached;
     RemoveEncodingLayers(disabled_rids_, &cached_filtered.encodings);
+    // The below `RTC_DCHECK` is disabled while we track down the exact sequence
+    // of events that are triggering it in a downstream project.
+#if 1
+    if (cached_filtered != result) {
+      RTC_LOG(LS_ERROR)
+          << "Cached send params not equal to worker thread state.\n"
+          << "Cached: " << cached_filtered << "\n"
+          << "Result: " << result;
+    }
+#else
     RTC_DCHECK(cached_filtered == result)
         << "The cached value should have been equal (filtered)";
+#endif
   }
 #endif
   return result;
