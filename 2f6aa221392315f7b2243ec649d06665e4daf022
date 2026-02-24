@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6ea96b_9f4002da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-24T16:18:24Z",
+      "side": 1,
+      "message": "thanks and PTAL\nas I said, I\u0027m also ok with just removing the file...please advise.",
+      "revId": "2f6aa221392315f7b2243ec649d06665e4daf022",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
