@@ -150,6 +150,8 @@ RTCError JsepTransport::SetLocalJsepTransportDescription(
   if (auto* dtls_srtp_transport = rtp_transport_->AsDtlsSrtpTransport()) {
     dtls_srtp_transport->UpdateRecvEncryptedHeaderExtensionIds(
         jsep_description.encrypted_header_extension_ids);
+    dtls_srtp_transport->SetEnableCryptex(
+        jsep_description.transport_desc.cryptex);
   }
   bool ice_restarting =
       local_description_ != nullptr &&
@@ -224,6 +226,8 @@ RTCError JsepTransport::SetRemoteJsepTransportDescription(
         jsep_description.encrypted_header_extension_ids);
     dtls_srtp_transport->CacheRtpAbsSendTimeHeaderExtension(
         jsep_description.rtp_abs_sendtime_extn_id);
+    dtls_srtp_transport->SetEnableCryptex(
+        jsep_description.transport_desc.cryptex);
   }
 
   remote_description_.reset(new JsepTransportDescription(jsep_description));
