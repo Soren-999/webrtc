@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcb8f28_1aa876cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-24T17:46:35Z",
+      "side": 1,
+      "message": "I tried to add a unittest for this scenario, but didn\u0027t manage to make it reasonably fast (without hacking into UniqueTimestampCounter internals).",
+      "revId": "53cc2777175a9ca484ab275be6dfffaa9d7ce989",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
