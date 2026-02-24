@@ -30,7 +30,9 @@
 #include "logging/rtc_event_log/rtc_event_log_parser.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/system/file_wrapper.h"
 #include "rtc_tools/rtc_event_log_visualizer/alerts.h"
+#include "rtc_tools/rtc_event_log_visualizer/analyze_audio.h"
 #include "rtc_tools/rtc_event_log_visualizer/analyzer.h"
 #include "rtc_tools/rtc_event_log_visualizer/analyzer_common.h"
 #include "rtc_tools/rtc_event_log_visualizer/conversational_speech_en.h"
@@ -199,26 +201,36 @@ int main(int argc, char* argv[]) {
     return -1;
   }
 
-  std::string wav_path;
-  bool has_generated_wav_file = false;
+  absl::string_view wav_data;
+  std::string wav_data_storage;
   if (!absl::GetFlag(FLAGS_wav_filename).empty()) {
-    wav_path = absl::GetFlag(FLAGS_wav_filename);
+    // If a user provides a file, read it into memory first
+    webrtc::FileWrapper f =
+        webrtc::FileWrapper::OpenReadOnly(absl::GetFlag(FLAGS_wav_filename));
+    if (!f.is_open()) {
+      std::cerr << "Failed to open wav file: "
+                << absl::GetFlag(FLAGS_wav_filename) << std::endl;
+      return -1;
+    }
+    std::optional<size_t> file_size = f.FileSize();
+    if (!file_size.has_value()) {
+      std::cerr << "Failed to get file size for wav file" << std::endl;
+      return -1;
+    }
+    wav_data_storage.resize(file_size.value());
+    f.Read(&wav_data_storage[0], file_size.value());
+    wav_data = wav_data_storage;
   } else {
-    // TODO(bugs.webrtc.org/14248): Remove the need to generate a file
-    // and read the file directly from memory.
-    wav_path = std::tmpnam(nullptr);
-    std::ofstream out_wav_file(wav_path);
-    out_wav_file.write(
-        reinterpret_cast<char*>(&webrtc::conversational_speech_en_wav[0]),
+    // Use the hardcoded bytes directly from memory as the default audio source
+    wav_data = absl::string_view(
+        reinterpret_cast<const char*>(webrtc::conversational_speech_en_wav),
         webrtc::conversational_speech_en_wav_len);
-    has_generated_wav_file = true;
   }
-
   webrtc::EventLogAnalyzer analyzer(parsed_log, config);
   analyzer.InitializeMapOfNamedGraphs(absl::GetFlag(FLAGS_show_detector_state),
                                       absl::GetFlag(FLAGS_show_alr_state),
                                       absl::GetFlag(FLAGS_show_link_capacity));
-  analyzer.SetNetEqReplacementFile(wav_path, 48000);
+  analyzer.SetNetEqReplacementFile(wav_data, 48000);
 
   // Flag replacements
   std::map<std::string, std::vector<std::string>> flag_aliases = {
@@ -314,6 +326,114 @@ int main(int argc, char* argv[]) {
   webrtc::PlotCollection collection;
   analyzer.CreateGraphsByName(plot_names, &collection);
 
+  // The simulated neteq charts are treated separately because they have a
+  // different behavior compared to all other plots. In particular, the neteq
+  // plots
+  //  * cache the simulation results between different plots
+  //  * open and read files
+  //  * dont have a 1-to-1 mapping between IDs and charts.
+  std::optional<webrtc::NetEqStatsGetterMap> neteq_stats;
+  if (absl::c_find(plot_names, "simulated_neteq_expand_rate") !=
+      plot_names.end()) {
+    if (!neteq_stats) {
+      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_data, 48000,
+                                          &env.field_trials());
+    }
+    webrtc::CreateNetEqNetworkStatsGraph(
+        parsed_log, config, *neteq_stats,
+        [](const webrtc::NetEqNetworkStatistics& stats) {
+          return stats.expand_rate / 16384.f;
+        },
+        "Expand rate", collection.AppendNewPlot("simulated_neteq_expand_rate"));
+  }
+  if (absl::c_find(plot_names, "simulated_neteq_speech_expand_rate") !=
+      plot_names.end()) {
+    if (!neteq_stats) {
+      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_data, 48000,
+                                          &env.field_trials());
+    }
+    webrtc::CreateNetEqNetworkStatsGraph(
+        parsed_log, config, *neteq_stats,
+        [](const webrtc::NetEqNetworkStatistics& stats) {
+          return stats.speech_expand_rate / 16384.f;
+        },
+        "Speech expand rate",
+        collection.AppendNewPlot("simulated_neteq_speech_expand_rate"));
+  }
+  if (absl::c_find(plot_names, "simulated_neteq_accelerate_rate") !=
+      plot_names.end()) {
+    if (!neteq_stats) {
+      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_data, 48000,
+                                          &env.field_trials());
+    }
+    webrtc::CreateNetEqNetworkStatsGraph(
+        parsed_log, config, *neteq_stats,
+        [](const webrtc::NetEqNetworkStatistics& stats) {
+          return stats.accelerate_rate / 16384.f;
+        },
+        "Accelerate rate",
+        collection.AppendNewPlot("simulated_neteq_accelerate_rate"));
+  }
+  if (absl::c_find(plot_names, "simulated_neteq_preemptive_rate") !=
+      plot_names.end()) {
+    if (!neteq_stats) {
+      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_data, 48000,
+                                          &env.field_trials());
+    }
+    webrtc::CreateNetEqNetworkStatsGraph(
+        parsed_log, config, *neteq_stats,
+        [](const webrtc::NetEqNetworkStatistics& stats) {
+          return stats.preemptive_rate / 16384.f;
+        },
+        "Preemptive rate",
+        collection.AppendNewPlot("simulated_neteq_preemptive_rate"));
+  }
+  if (absl::c_find(plot_names, "simulated_neteq_concealment_events") !=
+      plot_names.end()) {
+    if (!neteq_stats) {
+      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_data, 48000,
+                                          &env.field_trials());
+    }
+    webrtc::CreateNetEqLifetimeStatsGraph(
+        parsed_log, config, *neteq_stats,
+        [](const webrtc::NetEqLifetimeStatistics& stats) {
+          return static_cast<float>(stats.concealment_events);
+        },
+        "Concealment events",
+        collection.AppendNewPlot("simulated_neteq_concealment_events"));
+  }
+  if (absl::c_find(plot_names, "simulated_neteq_preferred_buffer_size") !=
+      plot_names.end()) {
+    if (!neteq_stats) {
+      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_data, 48000,
+                                          &env.field_trials());
+    }
+    webrtc::CreateNetEqNetworkStatsGraph(
+        parsed_log, config, *neteq_stats,
+        [](const webrtc::NetEqNetworkStatistics& stats) {
+          return stats.preferred_buffer_size_ms;
+        },
+        "Preferred buffer size (ms)",
+        collection.AppendNewPlot("simulated_neteq_preferred_buffer_size"));
+  }
+
+  // The model we use for registering plots assumes that the each plot label
+  // can be mapped to a lambda that will produce exactly one plot. The
+  // simulated_neteq_jitter_buffer_delay plot doesn't fit this model since it
+  // creates multiple plots, and would need some state kept between the lambda
+  // calls.
+  if (absl::c_find(plot_names, "simulated_neteq_jitter_buffer_delay") !=
+      plot_names.end()) {
+    if (!neteq_stats) {
+      neteq_stats = webrtc::SimulateNetEq(parsed_log, config, wav_data, 48000,
+                                          &env.field_trials());
+    }
+    for (auto it = neteq_stats->cbegin(); it != neteq_stats->cend(); ++it) {
+      webrtc::CreateAudioJitterBufferGraph(
+          parsed_log, config, it->first, it->second.get(),
+          collection.AppendNewPlot("simulated_neteq_jitter_buffer_delay"));
+    }
+  }
   collection.SetCallTimeToUtcOffsetMs(config.CallTimeToUtcOffsetMs());
 
   if (absl::GetFlag(FLAGS_protobuf_output)) {
@@ -332,11 +452,5 @@ int main(int argc, char* argv[]) {
     triage_alerts.Print(stderr);
   }
 
-  // TODO(bugs.webrtc.org/14248): Remove the need to generate a file
-  // and read the file directly from memory.
-  if (has_generated_wav_file) {
-    RTC_CHECK_EQ(std::remove(wav_path.c_str()), 0)
-        << "Failed to remove " << wav_path;
-  }
   return 0;
 }
