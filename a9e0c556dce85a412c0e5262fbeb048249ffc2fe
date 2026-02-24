@@ -16,6 +16,23 @@
       "message": "too easy to loose unit tests...",
       "revId": "a9e0c556dce85a412c0e5262fbeb048249ffc2fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe81826_b111aff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-24T12:20:35Z",
+      "side": 1,
+      "message": "Makes sense to me.",
+      "revId": "a9e0c556dce85a412c0e5262fbeb048249ffc2fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
