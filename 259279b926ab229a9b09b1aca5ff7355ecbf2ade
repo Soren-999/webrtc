@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d032bcf1_b05e95cf",
+        "filename": "api/array_view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-24T09:12:13Z",
+      "side": 1,
+      "message": "we have https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md\nthough it is not very detailed.\nStill it has some declared exception. For example, it allows std::function despite chromium ban on it.\nFor ranges header specifically currently I do not have an opinion if it should be generally allowed in WebRTC. Would be good to read through chromium discussion why they don\u0027t.\nHere it is \u0027temporary\u0027. I\u0027m very close to declare ArrayView to  be an alias of the std::span, then this header would naturally hide behind \u003cspan\u003e",
+      "parentUuid": "ede4bf0b_48973bd4",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "259279b926ab229a9b09b1aca5ff7355ecbf2ade",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d7d2056c_cc770382",
         "filename": "modules/audio_processing/agc2/rnn_vad/pitch_search_internal.cc",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2026-02-24T08:45:09Z",
       "side": 1,
       "message": "Could also use decltype to deduce, but not required.",
+      "range": {
+        "startLine": 133,
+        "startChar": 18,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "259279b926ab229a9b09b1aca5ff7355ecbf2ade",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0055dd81_8f04679a",
+        "filename": "modules/audio_processing/agc2/rnn_vad/pitch_search_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-24T09:12:13Z",
+      "side": 1,
+      "message": "I think I\u0027ve tried that, but then run into a declaration order issue:\nI want const_iterator be a public alias, so it should be at the top,\nbut member is private, so should be at the bottom of the class.",
+      "parentUuid": "d7d2056c_cc770382",
       "range": {
         "startLine": 133,
         "startChar": 18,
