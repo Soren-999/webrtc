@@ -171,6 +171,10 @@ SrtpSession::~SrtpSession() {
   }
 }
 
+void SrtpSession::UseCryptex(bool enable) {
+  use_cryptex_ = enable;
+}
+
 bool SrtpSession::SetSend(int crypto_suite,
                           const ZeroOnFreeBuffer<uint8_t>& key,
                           const std::vector<int>& extension_ids) {
@@ -579,6 +583,13 @@ bool SrtpSession::DoSetKey(int type,
     int err = srtp_update(session_, &policy);
     if (err != srtp_err_status_ok) {
       RTC_LOG(LS_ERROR) << "Failed to update SRTP session, err=" << err;
+      return false;
+    }
+  }
+  if (use_cryptex_) {
+    int err = srtp_set_stream_use_cryptex(session_, &policy.ssrc);
+    if (err != srtp_err_status_ok) {
+      RTC_LOG(LS_ERROR) << "Failed to update SRTP session cryptex, err=" << err;
       return false;
     }
   }
