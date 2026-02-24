@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede4bf0b_48973bd4",
+        "filename": "api/array_view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-24T08:45:09Z",
+      "side": 1,
+      "message": "We don\u0027t have any documentation about C++ allowed features but I think that ranges should definately be allowed. Perhaps I am missing a document somewhere but we should probably write something down - even if its \"take Chromium and change these few things\".",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "259279b926ab229a9b09b1aca5ff7355ecbf2ade",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d2056c_cc770382",
+        "filename": "modules/audio_processing/agc2/rnn_vad/pitch_search_internal.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-24T08:45:09Z",
+      "side": 1,
+      "message": "Could also use decltype to deduce, but not required.",
+      "range": {
+        "startLine": 133,
+        "startChar": 18,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "259279b926ab229a9b09b1aca5ff7355ecbf2ade",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
