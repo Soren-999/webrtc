@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee50151d_d3448e83",
+        "filename": "media/base/fake_media_engine.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-24T16:04:26Z",
+      "side": 1,
+      "message": "I was thinking here, what should be prefered approach.\nA. add EnableSframe to the FakeVoiceMediaReceiveChannel, and additional getter for the value.\nB. add EnableSframe here, but leave implementation empty. Create a Mocks for the VoiceMediaReceiveChannelInterface",
+      "revId": "00c9844ead329c645b13a7e2e887828e8c2990b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
