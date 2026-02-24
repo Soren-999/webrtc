@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a0d1fc55_0bfe1673",
+        "filename": "api/array_view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-24T09:20:07Z",
+      "side": 1,
+      "message": "Chromium allows \u003cranges\u003e for the most part.",
+      "parentUuid": "d032bcf1_b05e95cf",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "259279b926ab229a9b09b1aca5ff7355ecbf2ade",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d7d2056c_cc770382",
         "filename": "modules/audio_processing/agc2/rnn_vad/pitch_search_internal.cc",
         "patchSetId": 4
