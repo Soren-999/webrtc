@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008515cd_88b3651f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-25T15:25:45Z",
+      "side": 1,
+      "message": "advertising again: now made follow up to fix the scenario\nstored in https://webrtc-review.git.corp.google.com/c/src/+/452220,\ni\u0027ll merge and ask for review once this is submitted.",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
