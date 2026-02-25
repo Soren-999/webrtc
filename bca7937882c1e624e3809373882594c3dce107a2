@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3798ddfc_a84c0931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-25T00:41:04Z",
+      "side": 1,
+      "message": "advertising: I now found the spurious retransmit\nfor the case where dtls-in-stun setting doesn\u0027t match between\nclient server. Will fix in followup!",
+      "revId": "bca7937882c1e624e3809373882594c3dce107a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
