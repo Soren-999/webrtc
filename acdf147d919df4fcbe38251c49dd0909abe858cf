@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d07cf8_7fcf83a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-25T13:04:50Z",
+      "side": 1,
+      "message": "Apart from the really odd IVF deprecation-that-wouldn\u0027t-take, I think this is reasonably tight, and guards us from unintended usage of Plan B in tests.",
+      "revId": "acdf147d919df4fcbe38251c49dd0909abe858cf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
