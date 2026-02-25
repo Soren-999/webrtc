@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad323f1_01d7f13b",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-02-25T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f18d20c_c040a85b",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fd90b58_fabeccd4",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-02-03T14:17:14Z",
       "side": 1,
       "message": "Can we avoid using -1 as placeholder, and use uint32_t as type? Same with ssn, use uint16_t. It should be set when remaining_offset \u003e 0 (or fsn \u003e 0?) - that should be the indicator.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac45ecb_af429a49",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-02-25T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd90b58_fabeccd4",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -82,6 +130,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac26b53f_7b95f74d",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-02-25T00:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c61a643_cf4b5596",
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34a157b4_ee8f9f3e",
@@ -95,6 +161,30 @@
       "writtenOn": "2026-02-03T14:17:14Z",
       "side": 1,
       "message": "Hmm... why is this needed on the sender side?",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 36
+      },
+      "revId": "9737a8f7212cfdabc8bd07df27edfa454a5e4ea0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b358f4e_24daa65b",
+        "filename": "net/dcsctp/public/dcsctp_handover_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 4579656
+      },
+      "writtenOn": "2026-02-25T00:43:19Z",
+      "side": 1,
+      "message": "This is based on my limited knowledge but I thought the sending socket would need to keep track of last_cumulative_tsn_ack so that it knows how to interpret the TSNs from SACK chunks.",
+      "parentUuid": "34a157b4_ee8f9f3e",
       "range": {
         "startLine": 110,
         "startChar": 13,
