@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd1ab266_e5028619",
+        "filename": "api/frame_transformer_interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-25T16:33:24Z",
+      "side": 1,
+      "message": "Created a draft for an API with this approach: https://webrtc-review.googlesource.com/c/src/+/452260\nShould we continue exploring this approach?",
+      "parentUuid": "9047d1cd_0ba8f2c7",
+      "revId": "1c0ec491b1b6e0f59eb0c02bb2c41c19656a0477",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9580d00_1dcab95f",
         "filename": "pc/audio_rtp_receiver.cc",
         "patchSetId": 8
