@@ -16,6 +16,29 @@
       "message": "oops sorry - I decided to refine some of the formatters further. Mind looking again?",
       "revId": "ef69d4bd26598d8f7d044b3fee3450ad04be3529",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0c0579_adb2e561",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-02-25T09:18:50Z",
+      "side": 1,
+      "message": "https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#strings\n\nStrJoin appears to be NOT recommended.",
+      "range": {
+        "startLine": 854,
+        "startChar": 17,
+        "endLine": 854,
+        "endChar": 30
+      },
+      "revId": "ef69d4bd26598d8f7d044b3fee3450ad04be3529",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
