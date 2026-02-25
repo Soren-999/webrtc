@@ -86,6 +86,7 @@
 #include "rtc_base/rtc_certificate_generator.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/socket_server.h"
+#include "rtc_base/system/plan_b_only.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "rtc_base/weak_ptr.h"
@@ -826,7 +827,9 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
     scoped_refptr<MediaStreamInterface> stream(
         pc_factory_->CreateLocalMediaStream(label));
     stream->AddTrack(CreateVideoTrack(label + "v0"));
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     ASSERT_TRUE(pc_->AddStream(stream.get()));
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
   }
 
   scoped_refptr<AudioTrackInterface> CreateAudioTrack(
@@ -845,7 +848,9 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
     scoped_refptr<MediaStreamInterface> stream(
         pc_factory_->CreateLocalMediaStream(label));
     stream->AddTrack(CreateAudioTrack(label + "a0"));
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     ASSERT_TRUE(pc_->AddStream(stream.get()));
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
   }
 
   void AddAudioVideoStream(const std::string& stream_id,
@@ -856,7 +861,9 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
         pc_factory_->CreateLocalMediaStream(stream_id));
     stream->AddTrack(CreateAudioTrack(audio_track_label));
     stream->AddTrack(CreateVideoTrack(video_track_label));
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     ASSERT_TRUE(pc_->AddStream(stream.get()));
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
   }
 
   scoped_refptr<RtpReceiverInterface> GetFirstReceiverOfType(
@@ -929,8 +936,12 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
   // be required.
   bool DoGetStats(MediaStreamTrackInterface* track) {
     auto observer = make_ref_counted<MockStatsObserver>();
-    if (!pc_->GetStats(observer.get(), track,
-                       PeerConnectionInterface::kStatsOutputLevelStandard))
+    bool result;
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
+    result = pc_->GetStats(observer.get(), track,
+                           PeerConnectionInterface::kStatsOutputLevelStandard);
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
+    if (!result)
       return false;
     EXPECT_THAT(WaitUntil([&] { return observer->called(); }, IsTrue(),
                           {.timeout = TimeDelta::Millis(kTimeout)}),
@@ -1088,6 +1099,7 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
   // Waits until a remote stream with the given id is signaled. This helper
   // function will verify both OnAddTrack and OnAddStream (Plan B only) are
   // called with the given stream id and expected number of tracks.
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
   void WaitAndVerifyOnAddStream(const std::string& stream_id,
                                 int expected_num_tracks) {
     // Verify that both OnAddStream and OnAddTrack are called.
@@ -1101,6 +1113,7 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
             Eq(expected_num_tracks), {.timeout = TimeDelta::Millis(kTimeout)}),
         IsRtcOk());
   }
+  RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
   // Creates an offer and applies it as a local session description.
   // Creates an answer with the same SDP an the offer but removes all lines
@@ -1297,12 +1310,14 @@ class PeerConnectionInterfaceTest
   PeerConnectionInterfaceTest() : PeerConnectionInterfaceBaseTest(GetParam()) {}
 };
 
+RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
 class PeerConnectionInterfaceTestPlanB
     : public PeerConnectionInterfaceBaseTest {
  protected:
   PeerConnectionInterfaceTestPlanB()
       : PeerConnectionInterfaceBaseTest(SdpSemantics::kPlanB_DEPRECATED) {}
 };
+RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
 // Generate different CNAMEs when PeerConnections are created.
 // The CNAMEs are expected to be generated randomly. It is possible
@@ -1473,6 +1488,7 @@ TEST_P(PeerConnectionInterfaceTest, SetConfigurationFailsAfterClose) {
       pc_->SetConfiguration(PeerConnectionInterface::RTCConfiguration()).ok());
 }
 
+RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
 TEST_F(PeerConnectionInterfaceTestPlanB, AddStreams) {
   CreatePeerConnectionWithoutDtls();
   AddVideoStream(kStreamId1);
@@ -1500,6 +1516,7 @@ TEST_F(PeerConnectionInterfaceTestPlanB, AddStreams) {
   pc_->RemoveStream(pc_->local_streams()->at(0));
   EXPECT_EQ(0u, pc_->local_streams()->count());
 }
+RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
 // Test that the created offer includes streams we added.
 // Don't run under Unified Plan since the stream API is not available.
@@ -1535,9 +1552,11 @@ TEST_F(PeerConnectionInterfaceTestPlanB, AddedStreamsPresentInOffer) {
 TEST_F(PeerConnectionInterfaceTestPlanB, RemoveStream) {
   CreatePeerConnectionWithoutDtls();
   AddVideoStream(kStreamId1);
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, pc_->local_streams()->count());
   pc_->RemoveStream(pc_->local_streams()->at(0));
   EXPECT_EQ(0u, pc_->local_streams()->count());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 }
 
 // Test for AddTrack and RemoveTrack methods.
@@ -1712,6 +1731,7 @@ TEST_P(PeerConnectionInterfaceTest, AttachmentIdIsSetOnAddTrack) {
 }
 
 // Don't run under Unified Plan since the stream API is not available.
+RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
 TEST_F(PeerConnectionInterfaceTestPlanB, AttachmentIdIsSetOnAddStream) {
   CreatePeerConnection();
   AddVideoStream(kStreamId1);
@@ -1722,6 +1742,7 @@ TEST_F(PeerConnectionInterfaceTestPlanB, AttachmentIdIsSetOnAddStream) {
           senders[0].get());
   EXPECT_NE(0, sender_proxy->internal()->AttachmentId());
 }
+RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
 TEST_P(PeerConnectionInterfaceTest, CreateOfferReceiveAnswer) {
   InitiateCall();
@@ -1761,6 +1782,7 @@ TEST_P(PeerConnectionInterfaceTest, ReceiveOfferCreatePrAnswerAndAnswer) {
 }
 
 // Don't run under Unified Plan since the stream API is not available.
+RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
 TEST_F(PeerConnectionInterfaceTestPlanB, Renegotiate) {
   InitiateCall();
   ASSERT_EQ(1u, pc_->remote_streams()->count());
@@ -1784,6 +1806,7 @@ TEST_F(PeerConnectionInterfaceTestPlanB, RenegotiateAudioOnly) {
   CreateOfferReceiveAnswer();
   EXPECT_EQ(0u, pc_->remote_streams()->count());
 }
+RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
 // Test that candidates are generated and that we can parse our own candidates.
 TEST_P(PeerConnectionInterfaceTest, IceCandidates) {
@@ -1870,6 +1893,7 @@ TEST_P(PeerConnectionInterfaceTest, SsrcInOfferAnswer) {
 // the stream to a PeerConnection.
 // TODO(deadbeef): Remove this test once this behavior is no longer supported.
 // Don't run under Unified Plan since the stream API is not available.
+RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
 TEST_F(PeerConnectionInterfaceTestPlanB, AddTrackAfterAddStream) {
   CreatePeerConnectionWithoutDtls();
   // Create audio stream and add to PeerConnection.
@@ -1926,6 +1950,7 @@ TEST_F(PeerConnectionInterfaceTestPlanB, CreateSenderWithStream) {
   ASSERT_EQ(1u, video_desc->streams().size());
   EXPECT_EQ(kStreamId1, video_desc->streams()[0].first_stream_id());
 }
+RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
 // Test that we can specify a certain track that we want statistics about.
 TEST_P(PeerConnectionInterfaceTest, GetStatsForSpecificTrack) {
@@ -2588,8 +2613,10 @@ TEST_P(PeerConnectionInterfaceTest, CloseAndTestStreamsAndStates) {
   // With Plan B, verify the stream count. The analog with Unified Plan is the
   // RtpTransceiver count.
   if (sdp_semantics_ == SdpSemantics::kPlanB_DEPRECATED) {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     ASSERT_EQ(1u, pc_->local_streams()->count());
     ASSERT_EQ(1u, pc_->remote_streams()->count());
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
   } else {
     ASSERT_EQ(2u, pc_->GetTransceivers().size());
   }
@@ -2603,8 +2630,10 @@ TEST_P(PeerConnectionInterfaceTest, CloseAndTestStreamsAndStates) {
             pc_->ice_gathering_state());
 
   if (sdp_semantics_ == SdpSemantics::kPlanB_DEPRECATED) {
+    RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
     EXPECT_EQ(1u, pc_->local_streams()->count());
     EXPECT_EQ(1u, pc_->remote_streams()->count());
+    RTC_ALLOW_PLAN_B_DEPRECATION_END();
   } else {
     // Verify that the RtpTransceivers are still returned.
     EXPECT_EQ(2u, pc_->GetTransceivers().size());
@@ -2639,6 +2668,7 @@ TEST_F(PeerConnectionInterfaceTestPlanB, CloseAndTestMethods) {
   CreateOfferAsRemoteDescription();
   CreateAnswerAsLocalDescription();
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, pc_->local_streams()->count());
   scoped_refptr<MediaStreamInterface> local_stream(pc_->local_streams()->at(0));
 
@@ -2646,6 +2676,7 @@ TEST_F(PeerConnectionInterfaceTestPlanB, CloseAndTestMethods) {
 
   pc_->RemoveStream(local_stream.get());
   EXPECT_FALSE(pc_->AddStream(local_stream.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   EXPECT_FALSE(pc_->CreateDataChannelOrError("test", nullptr).ok());
 
@@ -2690,9 +2721,11 @@ TEST_P(PeerConnectionInterfaceTest, UpdateRemoteStreams) {
 
   scoped_refptr<StreamCollection> reference(
       CreateStreamCollection(1, 1, worker_thread_.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_TRUE(
       CompareStreamCollections(observer_.remote_streams(), reference.get()));
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   EXPECT_TRUE(remote_stream->GetVideoTracks()[0]->GetSource() != nullptr);
 
   // Create a session description based on another SDP with another
@@ -2701,8 +2734,10 @@ TEST_P(PeerConnectionInterfaceTest, UpdateRemoteStreams) {
 
   scoped_refptr<StreamCollection> reference2(
       CreateStreamCollection(2, 1, worker_thread_.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_TRUE(
       CompareStreamCollections(observer_.remote_streams(), reference2.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 }
 
 // This test verifies that when remote tracks are added/removed from SDP, the
@@ -2716,13 +2751,16 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   std::unique_ptr<SessionDescriptionInterface> desc_ms1 =
       CreateSessionDescriptionAndReference(1, 1);
   EXPECT_TRUE(DoSetRemoteDescription(std::move(desc_ms1)));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_TRUE(CompareStreamCollections(observer_.remote_streams(),
                                        reference_collection_.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   // Add extra audio and video tracks to the same MediaStream.
   std::unique_ptr<SessionDescriptionInterface> desc_ms1_two_tracks =
       CreateSessionDescriptionAndReference(2, 2);
   EXPECT_TRUE(DoSetRemoteDescription(std::move(desc_ms1_two_tracks)));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_TRUE(CompareStreamCollections(observer_.remote_streams(),
                                        reference_collection_.get()));
   scoped_refptr<AudioTrackInterface> audio_track2 =
@@ -2731,6 +2769,7 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   scoped_refptr<VideoTrackInterface> video_track2 =
       observer_.remote_streams()->at(0)->GetVideoTracks()[1];
   EXPECT_EQ(MediaStreamTrackInterface::kLive, video_track2->state());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   // Remove the extra audio and video tracks.
   std::unique_ptr<SessionDescriptionInterface> desc_ms2 =
@@ -2741,8 +2780,10 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   EXPECT_CALL(audio_track_observer, OnChanged()).Times(Exactly(1));
   EXPECT_CALL(video_track_observer, OnChanged()).Times(Exactly(1));
   EXPECT_TRUE(DoSetRemoteDescription(std::move(desc_ms2)));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_TRUE(CompareStreamCollections(observer_.remote_streams(),
                                        reference_collection_.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   // Track state may be updated asynchronously.
   EXPECT_THAT(WaitUntil([&] { return audio_track2->state(); },
                         Eq(MediaStreamTrackInterface::kEnded),
@@ -2812,9 +2853,11 @@ TEST_F(PeerConnectionInterfaceTestPlanB, RemoveTrackThenRejectMediaContent) {
   RTCConfiguration config;
   CreatePeerConnection(config);
   CreateAndSetRemoteOffer(GetSdpStringWithStream1());
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
   remote_stream->RemoveTrack(remote_stream->GetVideoTracks()[0]);
   remote_stream->RemoveTrack(remote_stream->GetAudioTracks()[0]);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   std::unique_ptr<SessionDescriptionInterface> local_answer(
       CreateSessionDescription(SdpType::kAnswer, GetSdpStringWithStream1(),
@@ -2841,7 +2884,9 @@ TEST_P(PeerConnectionInterfaceTest, RecvonlyDescriptionDoesntCreateStream) {
   absl::StrReplaceAll({{kSendrecv, kRecvonly}}, &recvonly_offer);
   CreateAndSetRemoteOffer(recvonly_offer);
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_EQ(0u, observer_.remote_streams()->count());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 }
 
 // This tests that a default MediaStream is created if a remote session
@@ -2854,15 +2899,19 @@ TEST_F(PeerConnectionInterfaceTestPlanB, SdpWithoutMsidCreatesDefaultStream) {
   CreatePeerConnection(config);
   CreateAndSetRemoteOffer(kSdpStringWithoutStreamsAudioOnly);
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, observer_.remote_streams()->count());
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   EXPECT_EQ(1u, remote_stream->GetAudioTracks().size());
   EXPECT_EQ(0u, remote_stream->GetVideoTracks().size());
   EXPECT_EQ("default", remote_stream->id());
 
   CreateAndSetRemoteOffer(kSdpStringWithoutStreams);
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, observer_.remote_streams()->count());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   ASSERT_EQ(1u, remote_stream->GetAudioTracks().size());
   EXPECT_EQ("defaulta0", remote_stream->GetAudioTracks()[0]->id());
   EXPECT_EQ(MediaStreamTrackInterface::kLive,
@@ -2882,8 +2931,10 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   CreatePeerConnection(config);
   CreateAndSetRemoteOffer(kSdpStringSendOnlyWithoutStreams);
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, observer_.remote_streams()->count());
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   EXPECT_EQ(1u, remote_stream->GetAudioTracks().size());
   EXPECT_EQ(1u, remote_stream->GetVideoTracks().size());
@@ -2897,9 +2948,11 @@ TEST_F(PeerConnectionInterfaceTestPlanB, RemoveAlreadyGoneRemoteStream) {
   RTCConfiguration config;
   CreatePeerConnection(config);
   CreateAndSetRemoteOffer(GetSdpStringWithStream1());
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
   remote_stream->RemoveTrack(remote_stream->GetAudioTracks()[0]);
   remote_stream->RemoveTrack(remote_stream->GetVideoTracks()[0]);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   CreateAndSetRemoteOffer(kSdpStringWithoutStreams);
 
@@ -2916,8 +2969,10 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   CreatePeerConnection(config);
   CreateAndSetRemoteOffer(kSdpStringWithoutStreams);
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, observer_.remote_streams()->count());
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   EXPECT_EQ(1u, remote_stream->GetAudioTracks().size());
   EXPECT_EQ(1u, remote_stream->GetVideoTracks().size());
 }
@@ -2929,7 +2984,9 @@ TEST_F(PeerConnectionInterfaceTestPlanB, SdpWithMsidDontCreatesDefaultStream) {
   RTCConfiguration config;
   CreatePeerConnection(config);
   CreateAndSetRemoteOffer(kSdpStringWithMsidWithoutStreams);
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_EQ(0u, observer_.remote_streams()->count());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 }
 
 // This tests that when setting a new description, the old default tracks are
@@ -2942,8 +2999,10 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   CreatePeerConnection(config);
   CreateAndSetRemoteOffer(kSdpStringWithoutStreamsAudioOnly);
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, observer_.remote_streams()->count());
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   ASSERT_EQ(1u, remote_stream->GetAudioTracks().size());
 
   // Set the track to "disabled", then set a new description and ensure the
@@ -2963,11 +3022,15 @@ TEST_F(PeerConnectionInterfaceTestPlanB, VerifyDefaultStreamIsNotRecreated) {
   CreateAndSetRemoteOffer(GetSdpStringWithStream1());
   scoped_refptr<StreamCollection> reference(
       CreateStreamCollection(1, 1, worker_thread_.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_TRUE(
       CompareStreamCollections(observer_.remote_streams(), reference.get()));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   CreateAndSetRemoteOffer(kSdpStringWithMsidWithoutStreams);
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   EXPECT_EQ(0u, observer_.remote_streams()->count());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 }
 
 // This tests that a default MediaStream is created if a remote SDP comes from
@@ -2983,8 +3046,10 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
 
   CreateAndSetRemoteOffer(sdp_string);
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, observer_.remote_streams()->count());
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   EXPECT_EQ("default", remote_stream->id());
   ASSERT_EQ(1u, remote_stream->GetAudioTracks().size());
 }
@@ -3005,11 +3070,15 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
 
   CreateAndSetRemoteOffer(sdp_string);
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   ASSERT_EQ(1u, observer_.remote_streams()->count());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   // Because SSRCs are signaled the track ID will be what was signaled in the
   // a=msid line.
   EXPECT_EQ("audiotrack0", observer_.last_added_track_label_);
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   MediaStreamInterface* remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   EXPECT_EQ("default", remote_stream->id());
   ASSERT_EQ(1u, remote_stream->GetAudioTracks().size());
 
@@ -3022,7 +3091,9 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   EXPECT_EQ(0u, observer_.remove_track_events_.size());
   EXPECT_EQ(1u, observer_.add_track_events_.size());
   EXPECT_EQ("audiotrack0", observer_.last_added_track_label_);
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   remote_stream = observer_.remote_streams()->at(0);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   EXPECT_EQ("default", remote_stream->id());
   ASSERT_EQ(1u, remote_stream->GetAudioTracks().size());
 }
@@ -3039,7 +3110,9 @@ TEST_F(PeerConnectionInterfaceTestPlanB, LocalDescriptionChanged) {
   // Create an offer with 1 stream with 2 tracks of each type.
   scoped_refptr<StreamCollection> stream_collection =
       CreateStreamCollection(1, 2, worker_thread_.get());
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->AddStream(stream_collection->at(0));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   std::unique_ptr<SessionDescriptionInterface> offer;
   ASSERT_TRUE(DoCreateOffer(&offer, nullptr));
   EXPECT_TRUE(DoSetLocalDescription(std::move(offer)));
@@ -3052,9 +3125,13 @@ TEST_F(PeerConnectionInterfaceTestPlanB, LocalDescriptionChanged) {
   EXPECT_TRUE(ContainsSender(senders, kVideoTracks[1]));
 
   // Remove an audio and video track.
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->RemoveStream(stream_collection->at(0));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   stream_collection = CreateStreamCollection(1, 1, worker_thread_.get());
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->AddStream(stream_collection->at(0));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   ASSERT_TRUE(DoCreateOffer(&offer, nullptr));
   EXPECT_TRUE(DoSetLocalDescription(std::move(offer)));
 
@@ -3077,16 +3154,22 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   scoped_refptr<StreamCollection> stream_collection =
       CreateStreamCollection(1, 2, worker_thread_.get());
   // Add a stream to create the offer, but remove it afterwards.
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->AddStream(stream_collection->at(0));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   std::unique_ptr<SessionDescriptionInterface> offer;
   ASSERT_TRUE(DoCreateOffer(&offer, nullptr));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->RemoveStream(stream_collection->at(0));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   EXPECT_TRUE(DoSetLocalDescription(std::move(offer)));
   auto senders = pc_->GetSenders();
   EXPECT_EQ(0u, senders.size());
 
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->AddStream(stream_collection->at(0));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   senders = pc_->GetSenders();
   EXPECT_EQ(4u, senders.size());
   EXPECT_TRUE(ContainsSender(senders, kAudioTracks[0]));
@@ -3155,7 +3238,9 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
 
   scoped_refptr<StreamCollection> stream_collection =
       CreateStreamCollection(2, 1, worker_thread_.get());
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->AddStream(stream_collection->at(0));
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   std::unique_ptr<SessionDescriptionInterface> offer;
   ASSERT_TRUE(DoCreateOffer(&offer, nullptr));
   EXPECT_TRUE(DoSetLocalDescription(std::move(offer)));
@@ -3170,7 +3255,9 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
       MediaStream::Create(kStreams[1]));
   stream_1->AddTrack(stream_collection->at(0)->GetVideoTracks()[0]);
   stream_1->AddTrack(stream_collection->at(0)->GetAudioTracks()[0]);
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->AddStream(stream_1.get());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
 
   ASSERT_TRUE(DoCreateOffer(&offer, nullptr));
   EXPECT_TRUE(DoSetLocalDescription(std::move(offer)));
@@ -3793,7 +3880,9 @@ TEST_F(PeerConnectionInterfaceTestPlanB,
   CreatePeerConnectionWithoutDtls();
   scoped_refptr<MediaStreamInterface> stream(
       pc_factory_->CreateLocalMediaStream(kStreamId1));
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
   pc_->AddStream(stream.get());
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
   scoped_refptr<AudioTrackInterface> audio_track(
       CreateAudioTrack("audio_track"));
   scoped_refptr<VideoTrackInterface> video_track(
