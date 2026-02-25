@@ -883,6 +883,12 @@ void RtpSenderBase::SetFrameTransformer(
   }
 }
 
+scoped_refptr<SframeEncrypterInterface> RtpSenderBase::CreateSframeEncrypter(
+    const SframeEncrypterInit& options) {
+  // TODO(bugs.webrtc.org/479862368): Implement Sframe encrypter creation.
+  return nullptr;
+}
+
 LocalAudioSinkAdapter::LocalAudioSinkAdapter() : sink_(nullptr) {}
 
 LocalAudioSinkAdapter::~LocalAudioSinkAdapter() {
