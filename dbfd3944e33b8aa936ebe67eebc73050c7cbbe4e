@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2cc826d_9bddff13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-25T14:12:24Z",
+      "side": 1,
+      "message": "Noticed abseil provides needed function too (though interface is a bit less nice),\nand dcsctp already depends on abseil.",
+      "revId": "dbfd3944e33b8aa936ebe67eebc73050c7cbbe4e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
