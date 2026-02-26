@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e871eb85_86e11e52",
+        "filename": "g3doc/todo/plan_b_markup_in_tests.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "Will delete. Mainly useful in CL as information to reviewer.",
+      "parentUuid": "6014d25d_24d5acfd",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846c0f77_ab9932e6",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-26T08:59:33Z",
       "side": 1,
       "message": "this seems like it might cause problems.",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c42e60_10d88ef5",
+        "filename": "g3doc/todo/plan_b_markup_in_tests.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "Yes, I really ought to file a bug on gemini-cli for that one. I ran the tests by hand instead.",
+      "parentUuid": "846c0f77_ab9932e6",
       "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fd5b80_dd363d2b",
+        "filename": "p2p/dtls/fake_dtls_transport.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "Actually not, it was a deprecation that had been missed because of the inappropriate style of suppressing Plan B warnings.",
+      "parentUuid": "d49d560b_84a012ff",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "133b27d1_689a7af7",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-02-26T08:59:33Z",
       "side": 1,
       "message": "make this one section?",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e411f720_928ba8f5",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133b27d1_689a7af7",
       "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +158,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f25616_8ecd27fc",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "Since RTC_ALLOW_ doesn\u0027t declare a scope, I could move the declaration inside the ALLOW block with no harm.",
+      "parentUuid": "7f1bd0cf_c0077ca6",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e268b232_7efcac9d",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-02-26T08:59:33Z",
       "side": 1,
       "message": "can this be made one section? (e.g. just create stream_collection first)",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de745ee_754ae146",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "For the tests named PlanB, I\u0027ll just move the deprecation brackets outside the test.",
+      "parentUuid": "e268b232_7efcac9d",
       "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -120,6 +228,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b998c51_044bc7b7",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61697ca4_cb7dfdc1",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2497d54_4975c31c",
@@ -133,6 +259,24 @@
       "writtenOn": "2026-02-26T08:59:33Z",
       "side": 1,
       "message": "is this change related to planb?",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4242816f_23fc604f",
+        "filename": "test/testsupport/ivf_video_frame_generator_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "It\u0027s another deprecation that got missed because the suppression of plan b warnings in tests was done wrong (it suppressed all deprecation warnings, not just the plan b deprecation warnings).\nFortunately easy to fix.",
+      "parentUuid": "b2497d54_4975c31c",
       "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

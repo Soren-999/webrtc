@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5f4282_edfc19c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T09:48:23Z",
+      "side": 1,
+      "message": "PTAL - I changed the bracketing strategy and think this looks better (more clear what to delete when Plan B goes away).",
+      "revId": "4ef1f5ed3c270db1904040ef627d18a3060708d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
