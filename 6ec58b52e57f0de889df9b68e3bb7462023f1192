@@ -33,6 +33,23 @@
       "message": "Thanks! It looks like alcooper@ is OOO. Adding tommi@ for review. PTAL thanks!",
       "revId": "6ec58b52e57f0de889df9b68e3bb7462023f1192",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71275ec6_bbc7d7fb",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T12:53:18Z",
+      "side": 1,
+      "message": "If this method is always called right after construction - and should only be called once, you could consider making it a constructor argument instead (and update factory methods accordingly).",
+      "revId": "6ec58b52e57f0de889df9b68e3bb7462023f1192",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
