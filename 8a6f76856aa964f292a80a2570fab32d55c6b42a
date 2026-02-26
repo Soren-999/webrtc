@@ -106,6 +106,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0087108_3b18c94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-26T22:27:02Z",
+      "side": 1,
+      "message": "i thought it would work automatically, and see that I missing a\n\"git cl upstream my-first-work-branch\"\nthanks!",
+      "parentUuid": "f8215200_b2682675",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "884d1f8f_fb0e52e4",
