@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "91a96c66_c061b27a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5798
+      },
+      "writtenOn": "2026-02-26T22:36:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "6ec58b52e57f0de889df9b68e3bb7462023f1192",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71275ec6_bbc7d7fb",
         "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.h",
         "patchSetId": 3
@@ -48,6 +65,24 @@
       "writtenOn": "2026-02-26T12:53:18Z",
       "side": 1,
       "message": "If this method is always called right after construction - and should only be called once, you could consider making it a constructor argument instead (and update factory methods accordingly).",
+      "revId": "6ec58b52e57f0de889df9b68e3bb7462023f1192",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e190ce2_9b104020",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 5798
+      },
+      "writtenOn": "2026-02-26T22:36:11Z",
+      "side": 1,
+      "message": "`shared_memory_factory` is optional so we will need another constructor for it, and I\u0027m not sure if it\u0027s a cleaner design. The `SetSharedMemoryFactory` method matches the one in the [DesktopCapturer](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/desktop_capturer.h;l\u003d129;drc\u003d948f6e7a4e6d8c65afd7d2888e3592c57a41cf67), so I\u0027d keep it as-is for now.",
+      "parentUuid": "71275ec6_bbc7d7fb",
       "revId": "6ec58b52e57f0de889df9b68e3bb7462023f1192",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
