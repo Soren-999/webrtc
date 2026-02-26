@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb3a0b3_9bf6ba25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-02-26T13:27:02Z",
+      "side": 1,
+      "message": "IIRC the last time PTs caused issues was when the \"RTX-PT \u003d Codec-PT + 1\" did not hold, is this expected to still hold?",
+      "parentUuid": "e97879de_ce87e3a9",
+      "revId": "821b9060e6b235c2dc9b06eaa97a2f398516297f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb427933_dc6df2e0",
