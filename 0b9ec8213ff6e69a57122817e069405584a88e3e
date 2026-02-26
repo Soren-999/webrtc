@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d1f819_5d9724da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-26T15:01:13Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "0b9ec8213ff6e69a57122817e069405584a88e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1843efb2_a54783dc",
@@ -31,6 +48,30 @@
       "writtenOn": "2026-02-26T12:01:03Z",
       "side": 1,
       "message": "Flight 3 here and Flight 4 later down on line 285?",
+      "range": {
+        "startLine": 276,
+        "startChar": 3,
+        "endLine": 276,
+        "endChar": 15
+      },
+      "revId": "0b9ec8213ff6e69a57122817e069405584a88e3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26eb77c6_48ba4485",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-26T15:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1843efb2_a54783dc",
       "range": {
         "startLine": 276,
         "startChar": 3,
