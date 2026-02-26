@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8215200_b2682675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-26T07:44:53Z",
+      "side": 1,
+      "message": "https://webrtc.googlesource.com/src/+/refs/heads/main/docs/native-code/development/contributing.md#stacked-diffs is a great workflow, in particular for collaboration with the other side of the pond!",
+      "parentUuid": "47ba4639_12466b7a",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "884d1f8f_fb0e52e4",
