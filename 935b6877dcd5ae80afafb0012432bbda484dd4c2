@@ -16,6 +16,40 @@
       "message": "PTAL, I reverted the whole of changes to internals of rtp_transceiver.cc\nMost of the rest of changes is then just allowing iterating over senders and receivers while waiting for them to convert to singletons.",
       "revId": "935b6877dcd5ae80afafb0012432bbda484dd4c2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b16bcc_95468576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T14:57:23Z",
+      "side": 1,
+      "message": "lgtm with the md file removed. The potentially smaller scope for the macros in the stats collector, I\u0027ll leave to you.",
+      "revId": "935b6877dcd5ae80afafb0012432bbda484dd4c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b00ef14_f00c13f8",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T14:57:23Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "935b6877dcd5ae80afafb0012432bbda484dd4c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

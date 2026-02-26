@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "785095ee_b6c249d6",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T14:57:23Z",
+      "side": 1,
+      "message": "are you sure the whole loop is planb specific? I think it\u0027s actually also used for UP. But it would be nice (not in this CL) to factor the contents of the loop out into a separate function.\n\nRight now, I still think that the `RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN` scope could be just the `for` statement (line 1738).",
+      "parentUuid": "75095469_24511a55",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a49ced1_1bba8a81",
