@@ -44,12 +44,14 @@
 #include "call/rtp_stream_receiver_controller.h"
 #include "call/video_receive_stream.h"
 #include "common_video/test/utilities.h"
+#include "media/base/codec.h"
 #include "media/engine/fake_webrtc_call.h"
 #include "modules/pacing/packet_router.h"
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/video_coding/nack_requester.h"
 #include "rtc_base/logging.h"
 #include "system_wrappers/include/clock.h"
+#include "test/create_test_field_trials.h"
 #include "test/fake_decoder.h"
 #include "test/fake_encoded_frame.h"
 #include "test/gmock.h"
@@ -1287,6 +1289,30 @@ TEST_P(VideoReceiveStream2Test, StreamShouldNotTimeoutWhileWaitingForFrame) {
               RenderedFrameWith(RtpTimestamp(late_decode_rtp)));
 
   video_receive_stream_->Stop();
+}
+
+TEST_P(VideoReceiveStream2Test,
+       ConstructorWithPayloadTypesInTransportFieldTrial) {
+  // Create a new environment with the field trial enabled.
+  Environment env = CreateEnvironment(
+      time_controller_.CreateTaskQueueFactory(), time_controller_.GetClock(),
+      CreateTestFieldTrialsPtr("WebRTC-PayloadTypesInTransport/Enabled/"));
+
+  // Update config to use Codec::kIdNotSet for payload types.
+  config_.decoders.clear();
+  VideoReceiveStreamInterface::Decoder h264_decoder;
+  h264_decoder.payload_type = Codec::kIdNotSet;
+  h264_decoder.video_format = SdpVideoFormat::H264();
+  config_.decoders.push_back(h264_decoder);
+
+  // Call the constructor directly to test it with the specific environment.
+  auto timing = std::make_unique<VCMTiming>(&env.clock(), env.field_trials());
+  auto video_receive_stream = std::make_unique<internal::VideoReceiveStream2>(
+      env, &fake_call_, kDefaultNumCpuCores, &packet_router_, config_.Copy(),
+      &call_stats_, std::move(timing), &nack_periodic_processor_,
+      UseMetronome() ? &decode_sync_ : nullptr);
+
+  EXPECT_NE(video_receive_stream, nullptr);
 }
 
 INSTANTIATE_TEST_SUITE_P(VideoReceiveStream2Test,

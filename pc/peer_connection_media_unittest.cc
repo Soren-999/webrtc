@@ -1223,7 +1223,8 @@ TEST_P(PeerConnectionMediaTest, RedFmtpPayloadTypeReassigned) {
   auto caller_fake_engine = std::make_unique<FakeMediaEngine>();
   caller_fake_engine->SetAudioCodecs(caller_fake_codecs);
   auto caller = CreatePeerConnectionWithAudio(std::move(caller_fake_engine));
-
+  // TODO: Lock the PT of the caller's "foo" codec to 100
+  // when late assignment is in use.
   std::vector<Codec> callee_fake_codecs;
   callee_fake_codecs.push_back(
       CreateAudioCodec(120, "foo", kDefaultAudioClockRateHz, 1));

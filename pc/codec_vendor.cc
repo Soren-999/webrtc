@@ -23,6 +23,7 @@
 #include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/media_types.h"
+#include "api/payload_type.h"
 #include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_transceiver_direction.h"
@@ -125,13 +126,12 @@ const RTCErrorOr<std::vector<const Codec*>> GetAssociatedCodecsForRed(
   std::string fmtp;
   std::vector<const Codec*> codecs;
   if (!red_codec.GetParam(kCodecParamNotInNameValueFormat, &fmtp)) {
-    // Don't log for video/RED where this is normal.
-    if (red_codec.type == Codec::Type::kAudio) {
-      RTC_LOG(LS_WARNING)
-          << "RED codec " << red_codec
-          << " is missing an associated payload type parameter.";
-      // There are also tests that assume this behavior for audio, so don't
-      // return an error here either.
+    // Don't log for video/RED where this is normal, or for ID kIdNotSet where
+    // it isn't allocated yet
+    if (red_codec.type == Codec::Type::kAudio &&
+        red_codec.id != Codec::kIdNotSet) {
+      RTC_LOG(LS_WARNING) << "RED codec " << red_codec.id
+                          << " is missing an associated payload type.";
     }
     return codecs;  // empty list
   }

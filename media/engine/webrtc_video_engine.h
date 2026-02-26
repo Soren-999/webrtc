@@ -49,6 +49,7 @@
 #include "api/video/video_source_interface.h"
 #include "api/video/video_stream_encoder_settings.h"
 #include "api/video_codecs/sdp_video_format.h"
+#include "api/video_codecs/video_decoder_factory.h"
 #include "api/video_codecs/video_encoder_factory.h"
 #include "call/call.h"
 #include "call/flexfec_receive_stream.h"
@@ -130,6 +131,12 @@ class WebRtcVideoEngine : public VideoEngineInterface {
       /* optional field trials from PeerConnection that override those from
          PeerConnectionFactory */
       const FieldTrialsView* field_trials) const override;
+  VideoEncoderFactory* encoder_factory() override {
+    return encoder_factory_.get();
+  }
+  VideoDecoderFactory* decoder_factory() override {
+    return decoder_factory_.get();
+  }
 
  private:
   const std::unique_ptr<VideoDecoderFactory> decoder_factory_;

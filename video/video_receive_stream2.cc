@@ -65,6 +65,7 @@
 #include "call/rtx_receive_stream.h"
 #include "call/syncable.h"
 #include "call/video_receive_stream.h"
+#include "media/base/codec.h"
 #include "modules/rtp_rtcp/include/receive_statistics.h"
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_rtcp_interface.h"
@@ -279,12 +280,19 @@ VideoReceiveStream2::VideoReceiveStream2(
   RTC_DCHECK(!config_.decoders.empty());
   RTC_CHECK(config_.decoder_factory);
   std::set<int> decoder_payload_types;
-  for (const Decoder& decoder : config_.decoders) {
-    RTC_CHECK(decoder_payload_types.find(decoder.payload_type) ==
-              decoder_payload_types.end())
-        << "Duplicate payload type (" << decoder.payload_type
-        << ") for different decoders.";
-    decoder_payload_types.insert(decoder.payload_type);
+  if (env_.field_trials().IsEnabled("WebRTC-PayloadTypesInTransport")) {
+    RTC_DCHECK(std::all_of(config_.decoders.begin(), config_.decoders.end(),
+                           [](Decoder decoder) {
+                             return decoder.payload_type == Codec::kIdNotSet;
+                           }));
+  } else {
+    for (const Decoder& decoder : config_.decoders) {
+      RTC_CHECK(decoder_payload_types.find(decoder.payload_type) ==
+                decoder_payload_types.end())
+          << "Duplicate payload type (" << decoder.payload_type
+          << ") for different decoders.";
+      decoder_payload_types.insert(decoder.payload_type);
+    }
   }
 
   timing_->set_render_delay(TimeDelta::Millis(config_.render_delay_ms));
