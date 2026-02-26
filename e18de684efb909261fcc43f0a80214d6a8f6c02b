@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6014d25d_24d5acfd",
+        "filename": "g3doc/todo/plan_b_markup_in_tests.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "intended for checkin? Given how specific it is to what you\u0027re working on, I\u0027m a little concerned that it could confuse other agents if encountered during unrelated work.",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846c0f77_ab9932e6",
+        "filename": "g3doc/todo/plan_b_markup_in_tests.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "this seems like it might cause problems.",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49d560b_84a012ff",
+        "filename": "p2p/dtls/fake_dtls_transport.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "irrelevant change?",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133b27d1_689a7af7",
+        "filename": "pc/legacy_stats_collector_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1931,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "make this one section?",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1bd0cf_c0077ca6",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "declare with initialization?",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e268b232_7efcac9d",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "can this be made one section? (e.g. just create stream_collection first)",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61697ca4_cb7dfdc1",
+        "filename": "pc/peer_connection_interface_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3157,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2497d54_4975c31c",
+        "filename": "test/testsupport/ivf_video_frame_generator_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-26T08:59:33Z",
+      "side": 1,
+      "message": "is this change related to planb?",
+      "revId": "e18de684efb909261fcc43f0a80214d6a8f6c02b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
