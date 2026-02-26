@@ -29,6 +29,7 @@
 #include "api/rtp_transceiver_direction.h"
 #include "api/sequence_checker.h"
 #include "call/payload_type.h"
+#include "call/payload_type_picker.h"
 #include "media/base/codec.h"
 #include "media/base/codec_comparators.h"
 #include "media/base/codec_list.h"
@@ -45,7 +46,6 @@
 #include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/thread.h"
-
 #ifdef RTC_ENABLE_H265
 #include "api/video_codecs/h265_profile_tier_level.h"
 #endif

@@ -405,7 +405,7 @@ std::vector<Codec> LegacyCollectCodecs(const std::vector<AudioCodecSpec>& specs,
 
     // TODO(hta):  Don't assign RED codecs until we know that the PT for Opus
     // is final
-    if (codec.name == kOpusCodecName) {
+    if (absl::EqualsIgnoreCase(codec.name, kOpusCodecName)) {
       if (allocate_pt) {
         std::string red_fmtp =
             absl::StrCat(codec.id) + "/" + absl::StrCat(codec.id);

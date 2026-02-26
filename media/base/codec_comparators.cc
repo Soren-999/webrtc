@@ -137,6 +137,9 @@ bool MatchesWithReferenceAttributesAndComparator(
     const Codec& codec_to_match,
     const Codec& potential_match,
     absl::AnyInvocable<bool(int, int)> reference_comparator) {
+  if (codec_to_match.type != potential_match.type) {
+    return false;
+  }
   if (!MatchesWithCodecRules(codec_to_match, potential_match)) {
     return false;
   }
@@ -163,15 +166,12 @@ bool MatchesWithReferenceAttributesAndComparator(
         potential_match.params.find(kCodecParamNotInNameValueFormat);
     bool has_parameters_1 = red_parameters_1 != codec_to_match.params.end();
     bool has_parameters_2 = red_parameters_2 != potential_match.params.end();
-    // If codec_to_match has unassigned PT and no parameter,
-    // we assume that it'll be assigned later and return a match.
-    // Note - this should be deleted. It's untidy.
-    if (potential_match.id == Codec::kIdNotSet && !has_parameters_2) {
+    // If one of the codecs has no parameters, we consider it a match
+    // for ANY RED codec of the same type (already checked).
+    if (!has_parameters_1 || !has_parameters_2) {
       return true;
     }
-    if (codec_to_match.id == Codec::kIdNotSet && !has_parameters_1) {
-      return true;
-    }
+
     if (has_parameters_1 && has_parameters_2) {
       // Different levels of redundancy between offer and answer are OK
       // since RED is considered to be declarative.
@@ -274,6 +274,10 @@ CodecParameterMap InsertDefaultParams(const std::string& name,
 bool MatchesWithCodecRules(const Codec& left_codec, const Codec& right_codec) {
   // Match the codec id/name based on the typical static/dynamic name rules.
   // Matching is case-insensitive.
+
+  if (left_codec.type != right_codec.type) {
+    return false;
+  }
 
   // We support the ranges [96, 127] and more recently [35, 65].
   // https://www.iana.org/assignments/rtp-parameters/rtp-parameters.xhtml#rtp-parameters-1

@@ -65,7 +65,7 @@ std::vector<Codec> CollectAudioCodecs(
 
     // TODO(hta):  Don't assign RED codecs until we know that the PT for Opus
     // is final
-    if (codec.name == kOpusCodecName) {
+    if (absl::EqualsIgnoreCase(codec.name, kOpusCodecName)) {
       // We don't know the PT to put into the RED fmtp parameter yet.
       // Leave it out.
       Codec red_codec = CreateAudioCodec({kRedCodecName, 48000, 2});

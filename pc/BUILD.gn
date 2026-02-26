@@ -432,6 +432,7 @@ rtc_library("codec_vendor") {
     "../api:sequence_checker",
     "../api/video_codecs:video_codecs_api",
     "../call:payload_type",
+    "../call:payload_type_picker",
     "../media:codec",
     "../media:codec_list",
     "../media:media_constants",
