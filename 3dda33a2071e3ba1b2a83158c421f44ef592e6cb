@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2833db0d_54337c74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-26T09:11:01Z",
+      "side": 1,
+      "message": "that stuff is the last which uses raw pointers and is related to EXTERNAL_AUTH (should maybe wrapped by it? I don\u0027t like or understand that feature ;-)",
+      "revId": "3dda33a2071e3ba1b2a83158c421f44ef592e6cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
