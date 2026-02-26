@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4ac770bd_44066570",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-26T15:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3887666_a6b55e68",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "008515cd_88b3651f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -101,6 +119,24 @@
       "writtenOn": "2026-02-26T07:41:20Z",
       "side": 1,
       "message": "The worry here is that nothing in the .h file or this file tells me what the DtlsStunPiggybackController does, which leaves one grasping for context.\n\nAccording to g3doc/how_to_write_documentation.md, the Right Way is to put in a couple of paragraphs on what it is and why it is, and move it to g3doc/dtls_stun_piggyback.md in this directory.\n\nSuggested text:\n```\nPiggybacking DTLS on Stun is a mechanism whereby we send the initial DTLS \nhandshake over the STUN exchange that opens up the data path, thereby saving round \ntrips.\n\nThe implementation is in dtls_stun_piggyback_controller.{h,cc} and is tested by \ndtls_ice_integration_test.cc.\n\nThe state machine is as follows:\n```\n\nOnce we have an I-D to refer to, that can be put into the .md file as a link.",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60b7fc2_355b5121",
+        "filename": "p2p/dtls/README_dtls_stun_piggyback.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-02-26T15:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "884d1f8f_fb0e52e4",
       "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
