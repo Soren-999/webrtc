@@ -46,6 +46,13 @@ void DtlsStunPiggybackController::SetDtlsHandshakeComplete(bool is_dtls_client,
                                                            bool is_dtls13) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
 
+  // As DTLS 1.2 client we have nothing more to send at this point as
+  // the handshake is complete after all packets have been received and
+  // processed.
+  if (is_dtls_client && !is_dtls13) {
+    pending_packets_.clear();
+  }
+
   // Peer does not support this so fallback to a normal DTLS handshake
   // happened.
   if (state_ == State::OFF) {
@@ -204,6 +211,8 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
                           << StrJoin(acked_packets, ",");
 
       // Remove all acked packets from pending_packets_.
+      size_t removed = pending_packets_.Prune(acked_packets);
+      ack_recv_count_ += removed;
       pending_packets_.Prune(acked_packets);
     }
   }
