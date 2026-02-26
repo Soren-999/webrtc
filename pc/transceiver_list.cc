@@ -22,6 +22,7 @@
 #include "api/sequence_checker.h"
 #include "pc/rtp_transceiver.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 
 namespace webrtc {
 
@@ -77,6 +78,11 @@ RtpTransceiverProxyRefPtr TransceiverList::FindByMid(
     absl::string_view mid) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   for (auto transceiver : transceivers_) {
+    if (transceiver->mid()) {
+      RTC_LOG(LS_ERROR) << "DEBUG: Transceiver mid is " << *transceiver->mid();
+    } else {
+      RTC_LOG(LS_ERROR) << "DEBUG: Transceiver without a mid";
+    }
     if (transceiver->mid() == mid) {
       return transceiver;
     }
