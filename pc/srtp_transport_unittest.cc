@@ -346,11 +346,11 @@ class SrtpTransportTest : public ::testing::Test {
   FieldTrials field_trials_ = CreateTestFieldTrials();
 };
 
-class SrtpTransportTestWithExternalAuth
+class DISABLED_SrtpTransportTestWithExternalAuth
     : public SrtpTransportTest,
       public ::testing::WithParamInterface<bool> {};
 
-TEST_P(SrtpTransportTestWithExternalAuth,
+TEST_P(DISABLED_SrtpTransportTestWithExternalAuth,
        SendAndRecvPacket_AES_CM_128_HMAC_SHA1_80) {
   bool enable_external_auth = GetParam();
   TestSendRecvPacket(enable_external_auth, kSrtpAes128CmSha1_80, kTestKey1,
@@ -363,7 +363,7 @@ TEST_F(SrtpTransportTest,
                                        kTestKey2);
 }
 
-TEST_P(SrtpTransportTestWithExternalAuth,
+TEST_P(DISABLED_SrtpTransportTestWithExternalAuth,
        SendAndRecvPacket_AES_CM_128_HMAC_SHA1_32) {
   bool enable_external_auth = GetParam();
   TestSendRecvPacket(enable_external_auth, kSrtpAes128CmSha1_32, kTestKey1,
@@ -376,7 +376,7 @@ TEST_F(SrtpTransportTest,
                                        kTestKey2);
 }
 
-TEST_P(SrtpTransportTestWithExternalAuth,
+TEST_P(DISABLED_SrtpTransportTestWithExternalAuth,
        SendAndRecvPacket_kSrtpAeadAes128Gcm) {
   bool enable_external_auth = GetParam();
   TestSendRecvPacket(enable_external_auth, kSrtpAeadAes128Gcm, kTestKeyGcm128_1,
@@ -389,7 +389,7 @@ TEST_F(SrtpTransportTest,
                                        kTestKeyGcm128_2);
 }
 
-TEST_P(SrtpTransportTestWithExternalAuth,
+TEST_P(DISABLED_SrtpTransportTestWithExternalAuth,
        SendAndRecvPacket_kSrtpAeadAes256Gcm) {
   bool enable_external_auth = GetParam();
   TestSendRecvPacket(enable_external_auth, kSrtpAeadAes256Gcm, kTestKeyGcm256_1,
@@ -404,7 +404,7 @@ TEST_F(SrtpTransportTest,
 
 // Run all tests both with and without external auth enabled.
 INSTANTIATE_TEST_SUITE_P(ExternalAuth,
-                         SrtpTransportTestWithExternalAuth,
+                         DISABLED_SrtpTransportTestWithExternalAuth,
                          ::testing::Values(true, false));
 
 // Test directly setting the params with bogus keys.

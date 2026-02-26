@@ -330,7 +330,8 @@ bool SrtpSession::GetRtpAuthParams(uint8_t** key, int* key_len, int* tag_len) {
   if (!IsExternalAuthActive()) {
     return false;
   }
-
+  // TEST - is anyone ever executing this part?
+  RTC_CHECK_NOTREACHED();
   ExternalHmacContext* external_hmac = nullptr;
   // stream_template will be the reference context for other streams.
   // Let's use it for getting the keys.
