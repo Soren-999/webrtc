@@ -342,6 +342,19 @@ class ArrayView final : public array_view_internal::ArrayViewBase<T, Size> {
     return ArrayView<T>(this->data() + offset, count);
   }
 
+  constexpr T& front() const { return *begin(); }
+  constexpr T& back() const { return *rbegin(); }
+
+  constexpr ArrayView<T> first(size_t count) const {
+    RTC_HARDENING_ASSERT(count <= this->size());
+    return ArrayView<T>(this->data(), count);
+  }
+
+  constexpr ArrayView<T> last(size_t count) const {
+    RTC_HARDENING_ASSERT(count <= this->size());
+    return ArrayView<T>(this->data() + this->size() - count, count);
+  }
+
   [[deprecated("Use subspan")]]
   ArrayView<T> subview(size_t offset, size_t size) const {
     return offset <= this->size()

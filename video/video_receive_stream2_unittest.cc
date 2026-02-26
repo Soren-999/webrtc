@@ -300,7 +300,7 @@ TEST_P(VideoReceiveStream2Test, CreateFrameFromH264FmtpSpropAndIdr) {
   video_receive_stream_->Start();
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   RtpPacketReceived parsed_packet;
-  ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
+  ASSERT_TRUE(parsed_packet.Parse(rtppacket.Buffer()));
   rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
   EXPECT_CALL(mock_decoder_, Release());
 
@@ -477,7 +477,7 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreation) {
   EXPECT_CALL(mock_decoder_, RegisterDecodeCompleteCallback);
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   RtpPacketReceived parsed_packet;
-  ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
+  ASSERT_TRUE(parsed_packet.Parse(rtppacket.Buffer()));
   rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
   EXPECT_CALL(mock_decoder_, Release);
 
@@ -510,7 +510,7 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreationCodecSwitch) {
   EXPECT_CALL(mock_decoder_, RegisterDecodeCompleteCallback);
   EXPECT_CALL(mock_decoder_, Decode(_, _));
   RtpPacketReceived parsed_packet;
-  ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
+  ASSERT_TRUE(parsed_packet.Parse(rtppacket.Buffer()));
   rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
   // H264 decoder is released after receiving the AV1 packet.
   EXPECT_CALL(mock_decoder_, Release).Times(0);
@@ -539,7 +539,7 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreationCodecSwitch) {
   EXPECT_CALL(mock_decoder_, Configure);
   EXPECT_CALL(mock_decoder_, RegisterDecodeCompleteCallback);
   EXPECT_CALL(mock_decoder_, Decode(_, _));
-  ASSERT_TRUE(parsed_packet.Parse(av1_rtppacket.data(), av1_rtppacket.size()));
+  ASSERT_TRUE(parsed_packet.Parse(av1_rtppacket.Buffer()));
   rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
 
   // Make sure the decoder thread had a chance to run.
@@ -561,7 +561,7 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreationCodecSwitch) {
   EXPECT_CALL(mock_decoder_, Configure);
   EXPECT_CALL(mock_decoder_, RegisterDecodeCompleteCallback);
   EXPECT_CALL(mock_decoder_, Decode(_, _));
-  ASSERT_TRUE(parsed_packet.Parse(rtppacket.data(), rtppacket.size()));
+  ASSERT_TRUE(parsed_packet.Parse(rtppacket.Buffer()));
   rtp_stream_receiver_controller_.OnRtpPacket(parsed_packet);
 
   // Make sure the decoder thread had a chance to run.
