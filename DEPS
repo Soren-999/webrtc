@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'da7872905751e7ad109b4aab6f564b650c2fae20',
+  'chromium_revision': 'ff4d5d093fe9781e29fd4735805286f271a5b171',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -84,7 +84,7 @@ deps = {
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@87d06a6fe4843026375a21de14bcd14e58859c01',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@842a66cb4d7746c780df4806331b519323097967',
+    'https://chromium.googlesource.com/chromium/src/third_party@c9622698b321b2376ede1e2bf422363cee0ce2ab',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -331,7 +331,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@c2725e0622e1a86d55f14514f2177a39efea4a0e',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@efa78c10673ca0ea0ab5c6c6165c4173117e6ed3',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@ecffa351c7a4c9e792a9a940c7c7bb3c4523eebe',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@7ab65651aed6802d2599dcb7a73b1f82d5179d05',
   'src/third_party/libc++abi/src':
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@beeadce9470442e10465305f56cfbc5d13ec78bc',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@b81f1b4c10d1adc728d81da0c0bbb1568e899304',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@7562f577389c3af5ef014c226897f46efd2b4062',
+    'https://chromium.googlesource.com/chromium/src/tools@f425d2c83472a26e9e4180d3ea7feb7d8480899c',
 
   'src/third_party/espresso': {
       'packages': [
@@ -864,7 +864,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/pytorch/cpuinfo.git' + '@' + '7364b490b5f78d58efe23ea76e74210fd6c3c76f',
 
   'src/third_party/eigen3/src':
-    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + 'a31de4778de4911ce4838a4cc042ae0276451499',
+    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '6b6d0d8c8e21fdad46d5fdcb05a23b867b76a9c3',
 
   'src/third_party/fp16/src':
     Var('chromium_git') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '3d2de1816307bac63c16a297e8c4dc501b4076df',
