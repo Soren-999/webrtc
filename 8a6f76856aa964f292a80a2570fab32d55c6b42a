@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3887666_a6b55e68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T07:41:20Z",
+      "side": 1,
+      "message": "```suggestion\nre-transmissions in unit tests. I know what the problem is and am working on a follow up.\n```",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "008515cd_88b3651f",
@@ -14,6 +31,58 @@
       "writtenOn": "2026-02-25T15:25:45Z",
       "side": 1,
       "message": "advertising again: now made follow up to fix the scenario\nstored in https://webrtc-review.git.corp.google.com/c/src/+/452220,\ni\u0027ll merge and ask for review once this is submitted.",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b36384_4b3a5ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T07:41:20Z",
+      "side": 1,
+      "message": "Just for clarity...",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ba4639_12466b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T07:41:20Z",
+      "side": 1,
+      "message": "are you asking for this to be merged first? I see that that other CL isn\u0027t chained to this one, so it seems to be independent.",
+      "parentUuid": "008515cd_88b3651f",
+      "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884d1f8f_fb0e52e4",
+        "filename": "p2p/dtls/README_dtls_stun_piggyback.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-26T07:41:20Z",
+      "side": 1,
+      "message": "The worry here is that nothing in the .h file or this file tells me what the DtlsStunPiggybackController does, which leaves one grasping for context.\n\nAccording to g3doc/how_to_write_documentation.md, the Right Way is to put in a couple of paragraphs on what it is and why it is, and move it to g3doc/dtls_stun_piggyback.md in this directory.\n\nSuggested text:\n```\nPiggybacking DTLS on Stun is a mechanism whereby we send the initial DTLS \nhandshake over the STUN exchange that opens up the data path, thereby saving round \ntrips.\n\nThe implementation is in dtls_stun_piggyback_controller.{h,cc} and is tested by \ndtls_ice_integration_test.cc.\n\nThe state machine is as follows:\n```\n\nOnce we have an I-D to refer to, that can be put into the .md file as a link.",
       "revId": "8a6f76856aa964f292a80a2570fab32d55c6b42a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
