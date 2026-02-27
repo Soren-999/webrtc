@@ -43,4 +43,14 @@ RtpReceiverInternal::CreateStreamsFromIds(std::vector<std::string> stream_ids) {
   return streams;
 }
 
+RtpReceiverBase::RtpReceiverBase(Thread* worker_thread)
+    : worker_thread_(worker_thread) {}
+
+scoped_refptr<SframeDecrypterInterface> RtpReceiverBase::CreateSframeDecrypter(
+    const SframeDecrypterInit& options) {
+  // TODO(bugs.webrtc.org/479862368): Create the internal Sframe decryption
+  // pipeline and return a key management handle.
+  return nullptr;
+}
+
 }  // namespace webrtc

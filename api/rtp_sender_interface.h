@@ -31,6 +31,7 @@
 #include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
+#include "api/sframe/sframe_encrypter_interface.h"
 #include "api/video_codecs/video_encoder_factory.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -134,6 +135,16 @@ class RTC_EXPORT RtpSenderInterface : public RefCountInterface,
   // TODO: bugs.webrtc.org/15929 - remove when all implementations are good
   void SetFrameTransformer(scoped_refptr<FrameTransformerInterface>
                            /* frame_transformer */) override {}
+
+  // Creates an internal Sframe encrypter and returns a handle for key
+  // management.
+  // Default implementation of CreateSframeEncrypter.
+  // TODO: bugs.webrtc.org/479862368 - remove when all implementations are
+  // updated
+  virtual scoped_refptr<SframeEncrypterInterface> CreateSframeEncrypter(
+      const SframeEncrypterInit& options) {
+    RTC_DCHECK_NOTREACHED();
+  }
 
   // TODO(crbug.com/1354101): make pure virtual again after Chrome roll.
   virtual RTCError GenerateKeyFrame(const std::vector<std::string>& rids) {
