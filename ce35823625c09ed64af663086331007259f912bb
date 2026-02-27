@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afc5176_b8cec64c",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-27T08:55:39Z",
+      "side": 1,
+      "message": "wasn\u0027t sure if one needs to DCHECK AnyInvocable ... I think one does not have to but this is needed for std::function?",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805dda40_72d3c07d",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-27T08:55:39Z",
+      "side": 1,
+      "message": "more of these passed if one did not unregister on success\u003dfalse (I think, it is getting hard to keep track)",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
