@@ -58,6 +58,9 @@ void DtlsStunPiggybackController::ApplicationPacketReceived(
   if (state_ == State::OFF) {
     return;
   }
+  RTC_LOG(LS_ERROR) << "ApplicationPacketReceived size="
+                    << packet.payload().size()
+                    << " info=" << static_cast<int>(packet.decryption_info());
 
   RTC_DCHECK(packet.decryption_info() == ReceivedIpPacket::kDtlsDecrypted ||
              packet.decryption_info() == ReceivedIpPacket::kSrtpEncrypted);

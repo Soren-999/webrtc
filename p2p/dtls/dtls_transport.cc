@@ -124,7 +124,7 @@ constexpr size_t kMaxPendingPackets = 2;
 constexpr int kMinDtlsHandshakeTimeoutMs = 50;
 constexpr int kMaxDtlsHandshakeTimeoutMs = 3000;
 // This effectively disables the handshake timeout.
-constexpr int kDisabledHandshakeTimeoutMs = 3600 * 1000 * 24;
+constexpr int kDisabledHandshakeTimeoutMs = 1000 * 24;
 
 constexpr uint32_t kMaxCachedClientHello = 4;
 
@@ -298,7 +298,9 @@ void DtlsTransportInternalImpl::CompleteDtlsInStun() {
   }
   ice_transport()->ResetDtlsStunPiggybackCallbacks();
 
-  DeregisterReceivedPacketCallback(&dtls_stun_piggyback_controller_);
+  RTC_LOG(LS_ERROR)
+      << "COMMENTED OUT DeregisterReceivedPacketCallback in CompleteDtlsInStun";
+  // DeregisterReceivedPacketCallback(&dtls_stun_piggyback_controller_);
 }
 
 DtlsTransportState DtlsTransportInternalImpl::dtls_state() const {
@@ -953,6 +955,8 @@ void DtlsTransportInternalImpl::OnReadPacket(PacketTransportInternal* transport,
         RTC_DCHECK(!srtp_ciphers_.empty());
 
         // Signal this upwards as a bypass packet.
+        RTC_LOG(LS_ERROR) << "NotifyPacketReceived kSrtpEncrypted "
+                          << packet.payload().size();
         NotifyPacketReceived(
             packet.CopyAndSet(ReceivedIpPacket::kSrtpEncrypted));
       }

@@ -278,7 +278,11 @@ bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
     return false;
   }
   int out_len = buffer.size();
-
+  RTC_LOG(LS_ERROR) << "UnprotectRtp " << out_len
+                    << " (returning false) failure_count="
+                    << decryption_failure_count_;
+  return false;
+#if 0
   int err = srtp_unprotect(session_, buffer.MutableData<char>(), &out_len);
   if (err != srtp_err_status_ok) {
     // Limit the error logging to avoid excessive logs when there are lots of
@@ -299,6 +303,7 @@ bool SrtpSession::UnprotectRtp(CopyOnWriteBuffer& buffer) {
     DumpPacket(buffer, /*outbound=*/false);
   }
   return true;
+#endif
 }
 
 bool SrtpSession::UnprotectRtcp(CopyOnWriteBuffer& buffer) {
