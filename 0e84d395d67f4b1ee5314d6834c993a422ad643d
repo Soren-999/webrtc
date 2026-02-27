@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1032728_cec4f94b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T13:48:13Z",
+      "side": 1,
+      "message": "so now you set this value once instead of 3 times.\nIsn\u0027t redundancy more reliable? :)",
+      "revId": "0e84d395d67f4b1ee5314d6834c993a422ad643d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
