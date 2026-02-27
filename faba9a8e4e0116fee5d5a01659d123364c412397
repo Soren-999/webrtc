@@ -16,6 +16,29 @@
       "message": "This is basically everything of https://webrtc-review.googlesource.com/c/src/+/451941\nexcept actually aliasing ArrayView to std::span [while working on downstream to remove all deprecated usage]",
       "revId": "faba9a8e4e0116fee5d5a01659d123364c412397",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61921fe2_aa73684a",
+        "filename": "api/array_view_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-02-27T10:01:10Z",
+      "side": 1,
+      "message": "I assume that you will mark these methods with [[nodiscard]] in a follow up?",
+      "range": {
+        "startLine": 554,
+        "startChar": 42,
+        "endLine": 554,
+        "endChar": 55
+      },
+      "revId": "faba9a8e4e0116fee5d5a01659d123364c412397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
