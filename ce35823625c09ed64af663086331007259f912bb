@@ -20,6 +20,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b45c872a_c1ebdf95",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-27T10:15:11Z",
+      "side": 1,
+      "message": "In the constructor it would be good to have `RTC_DCHECK(piggyback_complete_callback_)` if it should always initially be set.",
+      "parentUuid": "8afc5176_b8cec64c",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52e86fa_c4d5b85d",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-27T10:15:11Z",
+      "side": 1,
+      "message": "nit: `/*success\u003d*/true`",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "805dda40_72d3c07d",
         "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
         "patchSetId": 10
@@ -31,6 +66,24 @@
       "writtenOn": "2026-02-27T08:55:39Z",
       "side": 1,
       "message": "more of these passed if one did not unregister on success\u003dfalse (I think, it is getting hard to keep track)",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8751270c_2b0089c3",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-27T10:15:11Z",
+      "side": 1,
+      "message": "any chance the failures were a few CLs ago when the type wasn\u0027t move only?",
+      "parentUuid": "805dda40_72d3c07d",
       "revId": "ce35823625c09ed64af663086331007259f912bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
