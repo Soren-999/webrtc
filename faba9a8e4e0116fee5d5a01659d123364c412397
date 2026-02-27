@@ -39,6 +39,30 @@
       },
       "revId": "faba9a8e4e0116fee5d5a01659d123364c412397",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f0357e_95e487f0",
+        "filename": "api/array_view_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T10:06:52Z",
+      "side": 1,
+      "message": "Do not need to wait for follow up to do that...\n\nif a followup I plan to alias ArrayView to std::span where std::span marks that method to [[nodiscard]].",
+      "parentUuid": "61921fe2_aa73684a",
+      "range": {
+        "startLine": 554,
+        "startChar": 42,
+        "endLine": 554,
+        "endChar": 55
+      },
+      "revId": "faba9a8e4e0116fee5d5a01659d123364c412397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
