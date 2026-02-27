@@ -50,6 +50,46 @@
       "message": "Hi, is it possible to re run CI tests for this CL?",
       "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ddf4500_11454bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-02-27T15:42:01Z",
+      "side": 1,
+      "message": "Do you have a specific use case for this in mind?\nPerhaps we should set the default to 3000, to be consistent with other codecs: third_party/webrtc/api/video_codecs/video_encoder.cc",
+      "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfe746b_a868b838",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-02-27T15:42:01Z",
+      "side": 1,
+      "message": "Rather than handling this in the wrapper, I\u0027d suggest just configuring libaom using the `kf_max_dist` flag: https://source.chromium.org/chromium/chromium/src/+/main:third_party/libaom/source/libaom/aom/aom_encoder.h;l\u003d791;drc\u003d56c66e417c83e2096a4e4e8a5c4ab7bbd525c9f3",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 25
+      },
+      "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
