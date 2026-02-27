@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce4f2a0_4acb1b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T11:08:42Z",
+      "side": 1,
+      "message": "I think I like this approach. the additional API is minimal, and clearly limited to the SFrame functionality.",
+      "revId": "fa4d95aaac4a7756fe2f6afacf734b53207859e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6f2dba_5c684ba3",
+        "filename": "api/rtp_receiver_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T11:08:42Z",
+      "side": 1,
+      "message": "RTC_DCHECK_NOTREACHED();",
+      "revId": "fa4d95aaac4a7756fe2f6afacf734b53207859e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5c976f_ccc624da",
+        "filename": "api/rtp_sender_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T11:08:42Z",
+      "side": 1,
+      "message": "RTC_DCHECK_NOTREACHED();",
+      "revId": "fa4d95aaac4a7756fe2f6afacf734b53207859e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
