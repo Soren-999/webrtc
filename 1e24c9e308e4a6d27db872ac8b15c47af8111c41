@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982d178b_71b4a2dc",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T12:00:51Z",
+      "side": 0,
+      "message": "`config_.enabled_external_auth \u003d\u003d false`\nimply this function should now always return `-1`\n(and thus probably should be deleted too)\n\nfollow up?\n(looking through usage it seems this id is copied around but is never used in the transports)",
+      "range": {
+        "startLine": 1075,
+        "startChar": 0,
+        "endLine": 1077,
+        "endChar": 3
+      },
+      "revId": "1e24c9e308e4a6d27db872ac8b15c47af8111c41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e6779f_1079dd45",
+        "filename": "pc/srtp_transport.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T12:00:51Z",
+      "side": 0,
+      "message": "consider deleting `rtp_abs_sendtime_extn_id_` and related code too.",
+      "range": {
+        "startLine": 99,
+        "startChar": 55,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "1e24c9e308e4a6d27db872ac8b15c47af8111c41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
