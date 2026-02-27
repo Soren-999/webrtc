@@ -33,6 +33,24 @@
       "message": "Wrong description, this is abs-send-time?\n\nDoes this happen before or after pacing? That might actually create a little variance. Not much... but the extension description always recommended \"close to the metal\"",
       "revId": "e4d5f7b50ac01806ce6dcd41b67a1cec71b96fb7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c9b335_ee919de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T13:06:09Z",
+      "side": 1,
+      "message": "Yes, description should mention AbsSendTime\n\nWebRTC writes AbsSendTime after pacing.\n(external_hmac used to allow to write it even later, after encryption)",
+      "parentUuid": "7ca99edf_a8201b9b",
+      "revId": "e4d5f7b50ac01806ce6dcd41b67a1cec71b96fb7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
