@@ -63,6 +63,30 @@
       },
       "revId": "faba9a8e4e0116fee5d5a01659d123364c412397",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df12498b_19dcca6e",
+        "filename": "api/array_view_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T10:09:38Z",
+      "side": 1,
+      "message": "side note. [[nodiscard]] on std::span::subspan\nhelped to discover a bug in webrtc:\nhttps://webrtc-review.googlesource.com/c/src/+/447061/4/logging/rtc_event_log/events/rtc_event_field_encoding_parser.h",
+      "parentUuid": "a7f0357e_95e487f0",
+      "range": {
+        "startLine": 554,
+        "startChar": 42,
+        "endLine": 554,
+        "endChar": 55
+      },
+      "revId": "faba9a8e4e0116fee5d5a01659d123364c412397",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
