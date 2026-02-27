@@ -71,6 +71,42 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f625e41_1b1eb7ed",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:25:00Z",
+      "side": 1,
+      "message": "When switching to Unified Plan only,",
+      "parentUuid": "785095ee_b6c249d6",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a728128_4927bf44",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:25:00Z",
+      "side": 1,
+      "message": "When switching to Plan B only, this loop will go entirely away, and the  sender_internal variable will be just refs.transceiver-\u003esender().\n\nBut that loop is awfully long - better to leave the rest as \"must be UP-compatible\". That indentation looks odd, we can live with.\n\nThe other loop is short.",
+      "parentUuid": "785095ee_b6c249d6",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a49ced1_1bba8a81",
@@ -88,6 +124,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24fcb5f_8c00fccf",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:25:00Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3a49ced1_1bba8a81",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa66525f_2282fc72",
@@ -101,6 +155,24 @@
       "writtenOn": "2026-02-23T17:58:46Z",
       "side": 1,
       "message": "revert didn\u0027t make it into the patchset?",
+      "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c573f5_c85de78d",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:25:00Z",
+      "side": 1,
+      "message": "It is now.",
+      "parentUuid": "aa66525f_2282fc72",
       "revId": "da15b4fffb49a14764be4d570846ff5855dafa86",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },

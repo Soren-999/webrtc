@@ -193,6 +193,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a174aa90_22b40e48",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:25:00Z",
+      "side": 1,
+      "message": "Reverted the approach - transceiver internals are internals.",
+      "parentUuid": "fe0910ec_6e5b2078",
+      "revId": "dd4c2dfaa808ff9a953b6fbe8b26fd1650fc784c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba00d92c_96fafa35",
