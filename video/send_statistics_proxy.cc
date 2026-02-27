@@ -49,6 +49,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/numerics/mod_ops.h"
+#include "rtc_base/rate_tracker.rs.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "system_wrappers/include/clock.h"
@@ -213,7 +214,8 @@ SendStatisticsProxy::UmaSamplesContainer::UmaSamplesContainer(
     Clock* const clock)
     : uma_prefix_(prefix),
       clock_(clock),
-      input_frame_rate_tracker_(100, 10u),
+      input_frame_rate_tracker_(
+          rs::create_rate_tracker(webrtc::TimeDelta::Millis(100), 10u)),
       input_fps_counter_(clock, nullptr, true),
       sent_fps_counter_(clock, nullptr, true),
       total_byte_counter_(clock, nullptr, true),
@@ -877,8 +879,10 @@ VideoSendStream::Stats SendStatisticsProxy::GetStats() {
   MutexLock lock(&mutex_);
   Timestamp now = clock_->CurrentTime();
   PurgeOldStats(now);
-  stats_.input_frame_rate = uma_container_->input_frame_rate_tracker_.Rate(now);
-  stats_.frames = uma_container_->input_frame_rate_tracker_.TotalSampleCount();
+  stats_.input_frame_rate =
+      uma_container_->input_frame_rate_tracker_->rate(now);
+  stats_.frames =
+      uma_container_->input_frame_rate_tracker_->total_sample_count();
   stats_.content_type =
       content_type_ == VideoEncoderConfig::ContentType::kRealtimeVideo
           ? VideoContentType::UNSPECIFIED
@@ -1227,7 +1231,7 @@ void SendStatisticsProxy::OnEncoderImplementationChanged(
 int SendStatisticsProxy::GetInputFrameRate() const {
   MutexLock lock(&mutex_);
   return round(
-      uma_container_->input_frame_rate_tracker_.Rate(clock_->CurrentTime()));
+      uma_container_->input_frame_rate_tracker_->rate(clock_->CurrentTime()));
 }
 
 int SendStatisticsProxy::GetSendFrameRate() const {
@@ -1238,7 +1242,7 @@ int SendStatisticsProxy::GetSendFrameRate() const {
 void SendStatisticsProxy::OnIncomingFrame(int width, int height) {
   MutexLock lock(&mutex_);
   Timestamp now = clock_->CurrentTime();
-  uma_container_->input_frame_rate_tracker_.Update(1, now);
+  uma_container_->input_frame_rate_tracker_->update(1, now);
   uma_container_->input_fps_counter_.Add(1);
   uma_container_->input_width_counter_.Add(width);
   uma_container_->input_height_counter_.Add(height);

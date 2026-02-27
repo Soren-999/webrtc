@@ -39,6 +39,7 @@
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "rtc_base/numerics/exp_filter.h"
 #include "rtc_base/rate_tracker.h"
+#include "rtc_base/rate_tracker.rs.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 #include "system_wrappers/include/clock.h"
@@ -395,7 +396,7 @@ class SendStatisticsProxy : public VideoStreamEncoderObserver,
     SampleCounter bw_resolutions_disabled_counter_;
     SampleCounter delay_counter_;
     SampleCounter max_delay_counter_;
-    RateTracker input_frame_rate_tracker_;
+    ::rust::Box<rs::RateTracker> input_frame_rate_tracker_;
     RateCounter input_fps_counter_;
     RateCounter sent_fps_counter_;
     RateAccCounter total_byte_counter_;
