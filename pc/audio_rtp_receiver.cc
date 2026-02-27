@@ -81,7 +81,7 @@ AudioRtpReceiver::AudioRtpReceiver(
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
     VoiceMediaReceiveChannelInterface* voice_channel,
     RemoteAudioSource::OnAudioChannelGoneAction source_gone_action)
-    : worker_thread_(worker_thread),
+    : RtpReceiverBase(worker_thread),
       id_(receiver_id),
       source_(make_ref_counted<RemoteAudioSource>(worker_thread,
                                                   source_gone_action)),

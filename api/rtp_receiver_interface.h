@@ -27,6 +27,7 @@
 #include "api/ref_count.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
+#include "api/sframe/sframe_decrypter_interface.h"
 #include "api/transport/rtp/rtp_source.h"
 #include "rtc_base/system/rtc_export.h"
 
@@ -130,6 +131,17 @@ class RTC_EXPORT RtpReceiverInterface : public RefCountInterface,
   // TODO: bugs.webrtc.org/15929 - Make pure virtual.
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
+
+  // Creates an internal Sframe decrypter and returns a handle for key
+  // management.
+  // Default implementation of CreateSframeDecrypter.
+  // TODO: bugs.webrtc.org/479862368 - remove when all implementations are
+  // updated
+  virtual scoped_refptr<SframeDecrypterInterface> CreateSframeDecrypter(
+      const SframeDecrypterInit& options) {
+    RTC_DCHECK_NOTREACHED();
+    return nullptr;
+  }
 
  protected:
   ~RtpReceiverInterface() override = default;
