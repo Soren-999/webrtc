@@ -66,7 +66,7 @@ int main(int argc, char* argv[]) {
 #endif
 
   std::unique_ptr<webrtc::TestMain> main = webrtc::TestMain::Create();
-  int err_code = main->Init();
+  int err_code = main->Init(&argc, raw_new_argv.data());
   if (err_code != 0) {
     return err_code;
   }

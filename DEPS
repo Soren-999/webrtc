@@ -1366,6 +1366,7 @@ include_rules = [
 
   # Abseil flags are allowed in tests and tools.
   "+absl/flags",
+  "+fuzztest",
 
   # Perfetto should be used through rtc_base/trace_event.h
   '-third_party/perfetto',
