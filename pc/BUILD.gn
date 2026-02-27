@@ -1808,6 +1808,7 @@ rtc_library("rtp_receiver") {
     "../api:media_stream_interface",
     "../api:rtp_receiver_interface",
     "../api:scoped_refptr",
+    "../api:sframe_decrypter_interface",
     "../media:media_channel",
     "../rtc_base:threading",
     "//third_party/abseil-cpp/absl/functional:any_invocable",
