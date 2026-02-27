@@ -61,6 +61,8 @@
       'voip_unittests': {},
       'webrtc_nonparallel_tests': {},
       # keep-sorted end
+      # rust_tests don't work on android yet. See crbug.com/40809974.
+      # 'rust_tests': {},
     },
     'android_tests_tryserver_specific': {
       'video_codec_perf_tests': {
@@ -95,6 +97,7 @@
       'rtc_unittests': {
         'mixins': ['shards-6'],
       },
+      'rust_tests': {},
       'slow_peer_connection_unittests': {},
       'svc_tests': {
         'mixins': ['shards-4'],
@@ -135,6 +138,9 @@
       'rtc_media_unittests': {},
       'rtc_p2p_unittests': {},
       'rtc_pc_unittests': {},
+      'rust_tests': {
+        'remove_mixins': ['fuchsia-gtest-output', 'resultdb-gtest-json-format'],
+      },
       'svc_tests': {
         'mixins': ['shards-4'],
       },
@@ -181,6 +187,7 @@
       # 'rtc_unittests': {
       #   'mixins': ['shards-6'],
       # },
+      'rust_tests': {},
       'sdk_framework_unittests': {
         'mixins': ['xcodebuild_sim_runner']
       },
