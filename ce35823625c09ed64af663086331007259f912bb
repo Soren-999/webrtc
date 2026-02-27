@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae17bd3_18e26c9d",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-27T11:48:50Z",
+      "side": 1,
+      "message": "Brought them back, one can indeed pass nullptrs so this needs to be checked.",
+      "parentUuid": "b45c872a_c1ebdf95",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e52e86fa_c4d5b85d",
@@ -49,6 +67,24 @@
       "writtenOn": "2026-02-27T10:15:11Z",
       "side": 1,
       "message": "nit: `/*success\u003d*/true`",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599087f7_aa32b0c2",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-27T11:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e52e86fa_c4d5b85d",
       "revId": "ce35823625c09ed64af663086331007259f912bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -84,6 +120,24 @@
       "side": 1,
       "message": "any chance the failures were a few CLs ago when the type wasn\u0027t move only?",
       "parentUuid": "805dda40_72d3c07d",
+      "revId": "ce35823625c09ed64af663086331007259f912bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9737fc_42016520",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-27T11:48:50Z",
+      "side": 1,
+      "message": "no, this is a different weird bug.",
+      "parentUuid": "8751270c_2b0089c3",
       "revId": "ce35823625c09ed64af663086331007259f912bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
