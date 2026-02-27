@@ -86,7 +86,7 @@ if (!build_with_chromium) {
         deps += [ "test/fuzzers" ]
       }
 
-      # TODO(bugs.webrtc.org/430260876): Remove once rust links with libwebrtc.
+      # TODO(bugs.webrtc.org/11027): Remove once lld complains on some OS (e.g. when target_os = "mac") when is_asan=true are resolved.
       if (!is_asan && !rtc_rusty_base64) {
         # Do not build :webrtc_lib_link_test because lld complains on some OS
         # (e.g. when target_os = "mac") when is_asan=true. For more details,
@@ -549,6 +549,9 @@ if (!build_with_chromium) {
       "pc:rtc_pc",
       "video",
     ]
+    if (rtc_rust) {
+      deps += [ "rtc_base:rate_tracker_rust" ]
+    }
 
     if (rtc_include_builtin_audio_codecs) {
       deps += [
@@ -581,8 +584,6 @@ if (!build_with_chromium) {
     }
   }
 
-  # TODO(bugs.webrtc.org/430260876): Compile webrtc lib with rust once toolchain
-  # is working.
   if (rtc_include_tests && !is_asan && !rtc_rusty_base64) {
     rtc_executable("webrtc_lib_link_test") {
       testonly = true

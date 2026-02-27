@@ -30,6 +30,7 @@
 #include "api/test/metrics/metrics_exporter.h"
 #include "api/test/metrics/metrics_set_proto_file_exporter.h"
 #include "api/test/metrics/stdout_metrics_exporter.h"
+#include "fuzztest/init_fuzztest.h"
 #include "rtc_base/event_tracer.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/ssl_adapter.h"
@@ -130,7 +131,11 @@ constexpr char kPlotAllMetrics[] = "all";
 
 class TestMainImpl : public TestMain {
  public:
-  int Init(int* argc, char* argv[]) override { return Init(); }
+  int Init(int* argc, char* argv[]) override {
+    char** argv_ptr = argv;
+    fuzztest::InitFuzzTest(argc, &argv_ptr);
+    return Init();
+  }
 
   int Init() override {
     // Make sure we always pull in the --resources_dir flag, even if the test

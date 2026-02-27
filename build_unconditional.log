@@ -1,0 +1,69 @@
+ninja: Entering directory `out/Default'
+ninja: warning: premature end of file; recovering
+[1/59] CXX obj/rtc_base/rtc_base_approved_unittests/one_time_event_unittest.o
+[2/59] CXX obj/rtc_base/rtc_base_approved_unittests/zero_memory_unittest.o
+[3/59] CXX obj/rtc_base/rtc_base_approved_unittests/timestamp_aligner_unittest.o
+[4/59] CXX obj/rtc_base/rtc_base_approved_unittests/rate_limiter_unittest.o
+[5/59] CXX obj/rtc_base/rtc_base_approved_unittests/recursive_critical_section_unittest.o
+[6/59] CXX obj/rtc_base/rtc_base_approved_unittests/string_utils_unittest.o
+[7/59] CXX obj/rtc_base/rtc_base_approved_unittests/thread_annotations_unittest.o
+[8/59] CXX obj/rtc_base/rtc_base_approved_unittests/sanitizer_unittest.o
+[9/59] CXX obj/rtc_base/rtc_base_approved_unittests/event_tracer_unittest.o
+[10/59] CXX obj/rtc_base/rtc_base_approved_unittests/divide_round_unittest.o
+[11/59] CXX obj/rtc_base/rtc_base_approved_unittests/buffer_queue_unittest.o
+[12/59] CXX obj/rtc_base/rtc_base_approved_unittests/safe_compare_unittest.o
+[13/59] CXX obj/rtc_base/rtc_base_approved_unittests/string_format_unittest.o
+[14/59] CXX obj/rtc_base/rtc_base_approved_unittests/event_unittest.o
+[15/59] CXX obj/rtc_base/rtc_base_approved_unittests/ref_counted_object_unittest.o
+[16/59] CXX obj/rtc_base/rtc_base_approved_unittests/copy_on_write_buffer_unittest.o
+[17/59] CXX obj/rtc_base/rtc_base_approved_unittests/str_join_unittest.o
+[18/59] CXX obj/rtc_base/rtc_base_approved_unittests/string_encode_unittest.o
+[19/59] CXX obj/rtc_base/rtc_base_approved_unittests/platform_thread_unittest.o
+[20/59] CXX obj/third_party/fuzztest/fuzztest_internal/status.o
+[21/59] CXX obj/rtc_base/rtc_base_approved_unittests/histogram_percentile_counter_unittest.o
+[22/59] CXX obj/rtc_base/rtc_base_approved_unittests/rate_tracker_unittest.o
+[23/59] CXX obj/rtc_base/rtc_base_approved_unittests/byte_order_unittest.o
+[24/59] CXX obj/rtc_base/rtc_base_approved_unittests/mod_ops_unittest.o
+[25/59] CXX obj/rtc_base/rtc_base_approved_unittests/moving_max_counter_unittest.o
+[26/59] CXX obj/rtc_base/rtc_base_approved_unittests/rate_statistics_unittest.o
+[27/59] CXX obj/rtc_base/rtc_base_approved_unittests/random_unittest.o
+[28/59] CXX obj/third_party/fuzztest/fuzztest_internal/sanitizer_interface.o
+[29/59] CXX obj/rtc_base/rtc_base_approved_unittests/bounded_inline_vector_unittest.o
+[30/59] CXX obj/rtc_base/rtc_base_approved_unittests/checks_unittest.o
+[31/59] CXX obj/rtc_base/rtc_base_approved_unittests/bitstream_reader_unittest.o
+[32/59] CXX obj/rtc_base/rtc_base_approved_unittests/time_utils_unittest.o
+[33/59] CXX obj/rtc_base/rtc_base_approved_unittests/safe_minmax_unittest.o
+[34/59] CXX obj/third_party/fuzztest/fuzztest_internal/serialization.o
+[35/59] CXX obj/rtc_base/rtc_base_approved_unittests/swap_queue_unittest.o
+[36/59] CXX obj/rtc_base/rtc_base_approved_unittests/sample_counter_unittest.o
+[37/59] CXX obj/third_party/jsoncpp/jsoncpp/json_writer.o
+[38/59] CXX obj/third_party/fuzztest/fuzztest_internal/subprocess.o
+[39/59] CXX obj/rtc_base/rtc_base_approved_unittests/frequency_tracker_unittest.o
+[40/59] CXX obj/rtc_base/rtc_base_approved_unittests/string_builder_unittest.o
+[41/59] CXX obj/third_party/jsoncpp/jsoncpp/json_reader.o
+[42/59] CXX obj/third_party/jsoncpp/jsoncpp/json_value.o
+[43/59] CXX obj/rtc_base/rtc_base_approved_unittests/bit_buffer_unittest.o
+[44/59] CXX obj/rtc_base/rtc_base_approved_unittests/logging_unittest.o
+[45/59] CXX obj/rtc_base/rtc_base_approved_unittests/bitrate_tracker_unittest.o
+[46/59] CXX obj/rtc_base/rtc_base_approved_unittests/base64_unittest.o
+[47/59] CXX obj/third_party/fuzztest/fuzztest_internal/io.o
+[48/59] CXX obj/test/test_main_lib/test_main_lib.o
+[49/59] CXX obj/rtc_base/rtc_base_approved_unittests/string_to_number_unittest.o
+[50/59] CXX obj/rtc_base/rtc_base_approved_unittests/strong_alias_unittest.o
+[51/59] CXX obj/rtc_base/rtc_base_approved_unittests/byte_buffer_unittest.o
+[52/59] CXX obj/third_party/fuzztest/fuzztest_internal/register_fuzzing_mocks.o
+[53/59] CXX obj/rtc_base/rtc_base_approved_unittests/virtual_socket_unittest.o
+[54/59] CXX obj/rtc_base/rtc_base_approved_unittests/buffer_unittest.o
+[55/59] CXX obj/third_party/fuzztest/fuzztest_internal/registry.o
+[56/59] CXX obj/third_party/fuzztest/fuzztest_internal/googletest_adaptor.o
+[57/59] CXX obj/rtc_base/rtc_base_approved_unittests/rate_tracker_comparison_unittest.o
+[58/59] CXX obj/third_party/fuzztest/fuzztest_internal/runtime.o
+[59/59] LINK ./rtc_unittests
+FAILED: rtc_unittests 
+"python3" "../../build/toolchain/gcc_link_wrapper.py" --output="./rtc_unittests" -- ../../third_party/llvm-build/Release+Asserts/bin/clang++ -Werror -fPIC --target=x86_64-unknown-linux-gnu -no-canonical-prefixes -Wl,--gdb-index -Wl,-z,defs -Wl,--as-needed -nostdlib++ --sysroot=../../build/linux/debian_bullseye_amd64-sysroot -fuse-ld=lld -Wl,--fatal-warnings -Wl,--build-id=fast -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--color-diagnostics -Wl,--undefined-version -Wl,--no-call-graph-profile-sort -rdynamic -pie -Wl,--disable-new-dtags -o "./rtc_unittests" -Wl,--start-group @"./rtc_unittests.rsp" -Wl,--end-group   ../../third_party/llvm-build/Release+Asserts/lib/clang/23/lib/x86_64-unknown-linux-gnu/libclang_rt.builtins.a -ldl -lpthread -lrt -lX11 -lgio-2.0 -lglib-2.0 -lgobject-2.0 -Wl,--start-group obj/rtc_base/librate_tracker_rust_c0e5d6e6.rlib obj/api/units/libtime_delta.rlib obj/third_party/rust/cxx/v1/lib/libcxx_lib.rlib obj/third_party/rust/foldhash/v0_2/lib/libfoldhash_lib.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_std.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/liballoc_alloc.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins_compiler_builtins.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcore_core.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libprofiler_builtins_profiler_builtins.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcfg_if_cfg_if.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_core_rustc_std_workspace_core.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libhashbrown_hashbrown.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_alloc_rustc_std_workspace_alloc.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_abort_panic_abort.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_demangle_rustc_demangle.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_detect_std_detect.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/liblibc_libc.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunwind_unwind.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libaddr2line_addr2line.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgimli_gimli.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libminiz_oxide_miniz_oxide.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libadler2_adler2.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject_object.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libmemchr_memchr.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgetopts_getopts.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_std_rustc_std_workspace_std.rlib local_rustc_sysroot/lib/rustlib/x86_64-unknown-linux-gnu/lib/libtest_test.rlib obj/build/rust/allocator/liballocator_6ead5877.rlib obj/build/rust/allocator/liballoc_error_handler_impl_ffi.rlib obj/build/rust/chromium_prelude/libchromium.rlib obj/api/units/libtimestamp.rlib -Wl,--end-group 
+ld.lld: error: obj/test/test_main_lib/test_main_lib.o: DWARF unit at offset 0x00000000 has unsupported version 0, supported are 2-5
+ld.lld: error: undefined symbol: fuzztest::InitFuzzTest(int*, char***, std::__Cr::basic_string_view<char, std::__Cr::char_traits<char>>)
+>>> referenced by test_main_lib.cc
+>>>               obj/test/test_main_lib/test_main_lib.o:(webrtc::(anonymous namespace)::TestMainImpl::Init(int*, char**))
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
