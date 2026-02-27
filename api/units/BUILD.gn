@@ -116,3 +116,33 @@ if (rtc_include_tests) {
     ]
   }
 }
+
+if (rtc_rust) {
+  import("//build/rust/rust_static_library.gni")
+
+  rust_static_library("time_delta_rust") {
+    allow_unsafe = true
+    crate_name = "time_delta"
+    crate_root = "time_delta.rs"
+    sources = [ "time_delta.rs" ]
+    cxx_bindings = [ "time_delta.rs" ]
+    deps = [
+      ":time_delta",
+      "//build/rust:cxx_rustdeps",
+      "//third_party/abseil-cpp/absl/strings",
+    ]
+  }
+
+  rust_static_library("timestamp_rust") {
+    allow_unsafe = true
+    crate_name = "timestamp"
+    crate_root = "timestamp.rs"
+    sources = [ "timestamp.rs" ]
+    cxx_bindings = [ "timestamp.rs" ]
+    deps = [
+      ":timestamp",
+      "//build/rust:cxx_rustdeps",
+      "//third_party/abseil-cpp/absl/strings",
+    ]
+  }
+}

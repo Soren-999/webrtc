@@ -161,6 +161,7 @@ rtc_library("video") {
     "../rtc_base:race_checker",
     "../rtc_base:rate_statistics",
     "../rtc_base:rate_tracker",
+    "../rtc_base:rate_tracker_rust",
     "../rtc_base:rtc_event",
     "../rtc_base:rtc_numerics",
     "../rtc_base:rtp_to_ntp_estimator",

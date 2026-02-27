@@ -340,6 +340,45 @@ rtc_library("rate_statistics") {
   ]
 }
 
+if (rtc_rust) {
+  import("//build/config/rust.gni")
+  import("//build/rust/rust_static_library.gni")
+  import("//build/rust/rust_unit_test.gni")
+  import("//build/rust/rust_unit_tests_group.gni")
+
+  rust_static_library("rate_tracker_rust") {
+    allow_unsafe = true  # Unsafe needed for FFI.
+    crate_root = "rate_tracker.rs"
+    sources = [ "rate_tracker.rs" ]
+    deps = [
+      ":checks",
+      "../api/units:time_delta",
+      "../api/units:time_delta_rust",
+      "../api/units:timestamp",
+      "../api/units:timestamp_rust",
+      "//build/rust:cxx_rustdeps",
+    ]
+    cxx_bindings = [ "rate_tracker.rs" ]
+  }
+
+  rust_unit_test("rate_tracker_rust_tests") {
+    crate_root = "rate_tracker.rs"
+    sources = [ "rate_tracker.rs" ]
+    deps = [
+      ":checks",
+      "../api/units:time_delta",
+      "../api/units:time_delta_rust",
+      "../api/units:timestamp",
+      "../api/units:timestamp_rust",
+      "//build/rust:cxx_rustdeps",
+    ]
+  }
+
+  rust_unit_tests_group("rust_unit_tests") {
+    deps = [ ":rate_tracker_rust_tests" ]
+  }
+}
+
 rtc_library("rate_tracker") {
   visibility = [ "*" ]
   sources = [
