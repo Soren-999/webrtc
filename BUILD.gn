@@ -24,6 +24,11 @@
 import("//build/config/linux/pkg_config.gni")
 import("//build/config/sanitizers/sanitizers.gni")
 import("webrtc.gni")
+
+if (rtc_rust) {
+  import("//build/rust/rust_unit_tests_group.gni")
+}
+
 if (rtc_enable_protobuf) {
   import("//third_party/protobuf/proto_library.gni")
 }
@@ -50,6 +55,7 @@ if (!build_with_chromium) {
         ":audio_engine_tests",
         ":rtc_p2p_unittests",
         ":rtc_unittests",
+        ":rust_tests",
         ":test_suites",
         ":video_engine_tests",
         ":voip_unittests",
@@ -88,7 +94,7 @@ if (!build_with_chromium) {
         deps += [ "test/fuzzers" ]
       }
 
-      # TODO(bugs.webrtc.org/430260876): Remove once rust links with libwebrtc.
+      # TODO(bugs.webrtc.org/11027): Remove once lld complains on some OS (e.g. when target_os = "mac") when is_asan=true are resolved.
       if (!is_asan && !rtc_rusty_base64) {
         # Do not build :webrtc_lib_link_test because lld complains on some OS
         # (e.g. when target_os = "mac") when is_asan=true. For more details,
@@ -557,6 +563,9 @@ if (!build_with_chromium) {
       "pc:rtc_pc",
       "video",
     ]
+    if (rtc_rust) {
+      deps += [ "rtc_base:rate_tracker_rust" ]
+    }
 
     if (rtc_include_builtin_audio_codecs) {
       deps += [
@@ -589,9 +598,7 @@ if (!build_with_chromium) {
     }
   }
 
-  # TODO(bugs.webrtc.org/430260876): Compile webrtc lib with rust once toolchain
-  # is working.
-  if (rtc_include_tests && !is_asan && !rtc_rusty_base64) {
+  if (rtc_include_tests && !is_asan && !rtc_rust) {
     rtc_executable("webrtc_lib_link_test") {
       testonly = true
 
@@ -813,6 +820,25 @@ rtc_static_library("dcsctp") {
     "net/dcsctp/socket:dcsctp_socket",
     "net/dcsctp/timer:task_queue_timeout",
   ]
+}
+
+if (rtc_rust) {
+  rust_unit_tests_group("rust_tests") {
+    deps = [
+      "api/units:units_rust_unit_tests",
+      "rtc_base:rust_unit_tests",
+    ]
+  }
+} else {
+  rtc_library("empty_test") {
+    testonly = true
+    sources = [ "empty_test.cc" ]
+    deps = [ "test:test_support" ]
+  }
+  rtc_test("rust_tests") {
+    testonly = true
+    deps = [ ":empty_test" ]
+  }
 }
 
 # ---- Poisons ----
