@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692648e8_e2745c6c",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-27T08:07:48Z",
+      "side": 1,
+      "message": "Doing an RTC_DCHECK(false) here to crash if any SRTP packet gets here does not crash the full set of dtls_ice_integration_bench.\n\nThis isn\u0027t unexpected since before the DTLS handshake is complete SRTP packets are dropped by the DTLS transport here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/p2p/dtls/dtls_transport.cc;l\u003d938?q\u003ddtls_transport.cc\n\nThis is a design choice in dtls transport, it could pass SRTP packets to the SRTP layer and have it reject decryption - but the way this callback is wired we could not tell since it gets the encrypted packet.",
+      "revId": "e7ad41ca4a59807cb14a9e378eaa7e1d687e6dd9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
