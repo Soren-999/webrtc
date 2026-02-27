@@ -207,6 +207,34 @@ $ cd /path/to/webrtc/src
 $ git config user.email <YOUR_WEBRTC_COMMITTER_EMAIL>
 ```
 
+By default, `git-credential-luci`, the authentication helper used with Gerrit,
+only supports one login account, so if you use a webrtc.org email and a
+chromium.org email in separate repositories, you will have to keep switching
+logins with `git-credential-luci login`.
+
+To rememdy this, you can manually configure repositories to use separate
+profiles.  Choose one account as the "main" account (e.g., your chromium.org
+account) and login with it:
+
+```
+git-credential-luci login
+```
+
+Next, login to your other account (e.g., your webrtc.org account):
+
+```
+git-credential-luci -secrets-dir ~/.config/chrome_infra/auth-webrtc login
+```
+
+Finally, configure all of the repos where you use your other account (e.g., your
+webrtc.org account) to use the alternate profile:
+
+```
+# cd into git repo
+git config --replace-all credential.helper ''
+git config --append credential.helper 'luci -secrets-dir ~/.config/chrome_infra/auth-webrtc'
+```
+
 ## Example Applications
 
 WebRTC contains several example applications, which can be found under
