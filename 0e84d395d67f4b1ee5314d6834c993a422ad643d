@@ -16,6 +16,24 @@
       "message": "so now you set this value once instead of 3 times.\nIsn\u0027t redundancy more reliable? :)",
       "revId": "0e84d395d67f4b1ee5314d6834c993a422ad643d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1a64ea_cc44b444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-02-27T14:21:08Z",
+      "side": 1,
+      "message": "But the outgoing streams were disappointed and felt left out, and changing the code to set the outgoing streams 3 times resulted in too large increased code size, so unfortunately we have to make do with this very simple solution. Sorry about that.",
+      "parentUuid": "d1032728_cec4f94b",
+      "revId": "0e84d395d67f4b1ee5314d6834c993a422ad643d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
