@@ -204,9 +204,10 @@ TEST_P(DtlsIceIntegrationTest, TestWithPacketLoss) {
     GTEST_SKIP() << "Needs boringssl.";
   }
 
-  if (client_.config.dtls_in_stun != server_.config.dtls_in_stun) {
-    // TODO jonaso, webrtc:404763475 : re-enable once
-    // boringssl has been merged and test cases updated.
+  if ((client_.config.dtls_in_stun != server_.config.dtls_in_stun) &&
+      (client_.config.ice_lite || (client_.config.pqc && server_.config.pqc))) {
+    // TODO: webrtc/36739535 - re-enable once
+    // https://webrtc-review.git.corp.google.com/c/src/+/451001 has been merged.
     GTEST_SKIP() << "TODO jonaso.";
   }
 
@@ -242,9 +243,10 @@ TEST_P(DtlsIceIntegrationTest, LongRunningTestWithPacketLoss) {
     GTEST_SKIP() << "Needs boringssl.";
   }
 
-  if (client_.config.dtls_in_stun != server_.config.dtls_in_stun) {
-    // TODO jonaso, webrtc:404763475 : re-enable once
-    // boringssl has been merged and test cases updated.
+  if ((client_.config.dtls_in_stun != server_.config.dtls_in_stun) &&
+      (client_.config.ice_lite || (client_.config.pqc && server_.config.pqc))) {
+    // TODO: webrtc/36739535 - re-enable once
+    // https://webrtc-review.git.corp.google.com/c/src/+/451001 has been merged.
     GTEST_SKIP() << "TODO jonaso.";
   }
 
@@ -455,8 +457,9 @@ TEST_P(DtlsIceIntegrationPerformanceTest, ConnectTime) {
     TestConfig config = GetParam();
     if (config.client_config.pqc == 1 && config.server_config.pqc &&
         config.server_config.ice_lite) {
-      // TODO jonaso, webrtc:404763475 : re-enable once
-      // boringssl has been merged and test cases updated.
+      // TODO: webrtc/36739535 - re-enable once
+      // https://webrtc-review.git.corp.google.com/c/src/+/451001 has been
+      // merged.
       GTEST_SKIP() << "TODO jonaso.";
     }
   }
