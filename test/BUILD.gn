@@ -633,6 +633,11 @@ if (rtc_include_tests) {
         "//third_party/abseil-cpp/absl/strings:string_view",
       ]
 
+      deps += [
+        "//third_party/fuzztest",
+        "//third_party/fuzztest:init_fuzztest",
+      ]
+
       if (is_ios) {
         deps += [ ":test_support_objc" ]
       }

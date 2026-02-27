@@ -33,12 +33,7 @@ class RateTracker {
   double ComputeRateForInterval(Timestamp current_time,
                                 TimeDelta interval) const;
 
-  // Computes the average rate over the rate tracker's recording interval
-  // of bucket_milliseconds * bucket_count.
-  double Rate(Timestamp current_time) const {
-    return ComputeRateForInterval(
-        current_time, TimeDelta::Millis(bucket_milliseconds_) * bucket_count_);
-  }
+  double Rate(Timestamp current_time) const;
 
   // The total number of samples added.
   int64_t TotalSampleCount() const;
@@ -47,6 +42,9 @@ class RateTracker {
   void Update(int64_t sample_count, Timestamp now);
 
  private:
+#if defined(WEBRTC_USE_RUST)
+  void* rust_tracker_;
+#else
   void EnsureInitialized(int64_t current_time_ms);
   size_t NextBucketIndex(size_t bucket_index) const;
 
@@ -57,9 +55,9 @@ class RateTracker {
   size_t current_bucket_;
   int64_t bucket_start_time_milliseconds_;
   int64_t initialization_time_milliseconds_;
+#endif
 };
 
 }  //  namespace webrtc
-
 
 #endif  // RTC_BASE_RATE_TRACKER_H_
