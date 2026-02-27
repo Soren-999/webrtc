@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f197c807_7a4d5370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:42:00Z",
+      "side": 1,
+      "message": "Seems like we need to be careful not to mislead Googlers here.",
+      "revId": "c6ba4b7d3b7093fc667f364acee5001f99f77a6e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8457420_6c21d183",
+        "filename": "docs/native-code/development/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:42:00Z",
+      "side": 1,
+      "message": "For Googlers, the instructions are \"link your webrtc and chromium accounts to your Google account\", I think. The instructions on how to do so are internal, but we tell Googlers to do special things in other places.",
+      "revId": "c6ba4b7d3b7093fc667f364acee5001f99f77a6e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c02b71_ab61322a",
+        "filename": "docs/native-code/development/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:42:00Z",
+      "side": 1,
+      "message": "Funny - git-credential-luci doesn\u0027t list this parameter with -help. Should it?",
+      "revId": "c6ba4b7d3b7093fc667f364acee5001f99f77a6e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da81b4f_e006cea5",
+        "filename": "docs/native-code/development/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T10:42:00Z",
+      "side": 1,
+      "message": "Are you sure this goes to the right place? I note that my local config claims to have \"credential.https://webrtc.googlesource.com.helper\" defined, but nothing on \"credential.helper\".",
+      "revId": "c6ba4b7d3b7093fc667f364acee5001f99f77a6e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
