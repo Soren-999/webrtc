@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d8a77c5d_e6aa5167",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T12:17:06Z",
+      "side": 0,
+      "message": "AbsSendTime header extension is actively used, that is not going to change.\nbut these Transports do not need to treat it special and keep its id.\n(as I understand they keep id so that they could overwrite AbsSentTime on sending, something they do not do anymore)",
+      "parentUuid": "9588954b_09ef1c93",
+      "range": {
+        "startLine": 1075,
+        "startChar": 0,
+        "endLine": 1077,
+        "endChar": 3
+      },
+      "revId": "1e24c9e308e4a6d27db872ac8b15c47af8111c41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39e6779f_1079dd45",
         "filename": "pc/srtp_transport.h",
         "patchSetId": 3
