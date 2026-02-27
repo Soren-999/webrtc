@@ -43,4 +43,16 @@ RtpReceiverInternal::CreateStreamsFromIds(std::vector<std::string> stream_ids) {
   return streams;
 }
 
+RtpReceiverBase::RtpReceiverBase(Thread* worker_thread)
+    : worker_thread_(worker_thread) {}
+
+RTCErrorOr<scoped_refptr<SframeDecrypterInterface>>
+RtpReceiverBase::CreateSframeDecrypterOrError(
+    const SframeDecrypterInit& options) {
+  // TODO(bugs.webrtc.org/479862368): Create the internal Sframe decryption
+  // pipeline and return a key management handle.
+  return RTCError(RTCErrorType::UNSUPPORTED_OPERATION,
+                  "Sframe decrypter not yet implemented");
+}
+
 }  // namespace webrtc

@@ -27,6 +27,7 @@
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
 #include "media/base/media_channel.h"
+#include "rtc_base/thread.h"
 
 namespace webrtc {
 
@@ -95,6 +96,17 @@ class RtpReceiverInternal : public RtpReceiverInterface {
 
   static std::vector<scoped_refptr<MediaStreamInterface>> CreateStreamsFromIds(
       std::vector<std::string> stream_ids);
+};
+
+class RtpReceiverBase : public RtpReceiverInternal {
+ public:
+  RTCErrorOr<scoped_refptr<SframeDecrypterInterface>>
+  CreateSframeDecrypterOrError(const SframeDecrypterInit& options) override;
+
+ protected:
+  explicit RtpReceiverBase(Thread* worker_thread);
+
+  Thread* const worker_thread_;
 };
 
 }  // namespace webrtc

@@ -55,6 +55,9 @@ PROXY_SECONDARY_CONSTMETHOD0(scoped_refptr<FrameDecryptorInterface>,
 PROXY_SECONDARY_METHOD1(void,
                         SetFrameTransformer,
                         scoped_refptr<FrameTransformerInterface>)
+PROXY_SECONDARY_METHOD1(RTCErrorOr<scoped_refptr<SframeDecrypterInterface>>,
+                        CreateSframeDecrypterOrError,
+                        const SframeDecrypterInit&)
 END_PROXY_MAP(RtpReceiver)
 
 }  // namespace webrtc
