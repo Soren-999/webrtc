@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b7ec0b_f898cd5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-02-27T13:53:28Z",
+      "side": 1,
+      "message": "In case if we would like to go with this API, i assume that we won\u0027t need a special API on the transceiver level anymore. So this PR will need updating:\nhttps://webrtc-review.googlesource.com/c/src/+/448041\n\nProbably we would need then from sender/receiver trigger a \"EnableSframe\" on trasceiver directly or via some callback internally. As we have dedicated API for the sframe, i guess it could be missleading to keep both API\u0027s - on transceiver and sender/receiver level.\nWhat do you think Harald?",
+      "revId": "9bc3d5c5c618dd6b8ff8528617c1e31ce7345ed8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
