@@ -22,20 +22,25 @@
 namespace webrtc {
 
 RtpPacketInfo::RtpPacketInfo()
-    : ssrc_(0), rtp_timestamp_(0), receive_time_(Timestamp::MinusInfinity()) {}
+    : sequence_number_(0),
+      ssrc_(0),
+      rtp_timestamp_(0),
+      receive_time_(Timestamp::MinusInfinity()) {}
 
 RtpPacketInfo::RtpPacketInfo(uint32_t ssrc,
                              std::vector<uint32_t> csrcs,
                              uint32_t rtp_timestamp,
                              Timestamp receive_time)
-    : ssrc_(ssrc),
+    : sequence_number_(0),
+      ssrc_(ssrc),
       csrcs_(std::move(csrcs)),
       rtp_timestamp_(rtp_timestamp),
       receive_time_(receive_time) {}
 
 RtpPacketInfo::RtpPacketInfo(const RTPHeader& rtp_header,
                              Timestamp receive_time)
-    : ssrc_(rtp_header.ssrc),
+    : sequence_number_(rtp_header.sequenceNumber),
+      ssrc_(rtp_header.ssrc),
       rtp_timestamp_(rtp_header.timestamp),
       receive_time_(receive_time) {
   const auto& extension = rtp_header.extension;
@@ -51,7 +56,9 @@ RtpPacketInfo::RtpPacketInfo(const RTPHeader& rtp_header,
 }
 
 bool operator==(const RtpPacketInfo& lhs, const RtpPacketInfo& rhs) {
-  return (lhs.ssrc() == rhs.ssrc()) && (lhs.csrcs() == rhs.csrcs()) &&
+  return (lhs.sequence_number() == rhs.sequence_number()) &&
+         (lhs.ssrc() == rhs.ssrc()) &&
+         (lhs.csrcs() == rhs.csrcs()) &&
          (lhs.rtp_timestamp() == rhs.rtp_timestamp()) &&
          (lhs.receive_time() == rhs.receive_time()) &&
          (lhs.audio_level() == rhs.audio_level()) &&

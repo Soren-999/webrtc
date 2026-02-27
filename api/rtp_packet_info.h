@@ -47,6 +47,8 @@ class RTC_EXPORT RtpPacketInfo {
   uint32_t ssrc() const { return ssrc_; }
   void set_ssrc(uint32_t value) { ssrc_ = value; }
 
+  uint16_t sequence_number() const { return sequence_number_; }
+
   const std::vector<uint32_t>& csrcs() const { return csrcs_; }
   void set_csrcs(std::vector<uint32_t> value) { csrcs_ = std::move(value); }
 
@@ -83,6 +85,7 @@ class RTC_EXPORT RtpPacketInfo {
  private:
   // Fields from the RTP header:
   // https://tools.ietf.org/html/rfc3550#section-5.1
+  uint16_t sequence_number_;
   uint32_t ssrc_;
   std::vector<uint32_t> csrcs_;
   uint32_t rtp_timestamp_;
