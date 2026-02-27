@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9588954b_09ef1c93",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T12:13:32Z",
+      "side": 0,
+      "message": "Yes, Gemini thought that too :-)\n\nIt\u0027s the abs-capture-timestamp header extension, which I wrote an I-D for. It\u0027s actively used in production. Search for RtpExtension::kAbsSendTimeUri to find out where we use it.\n\nThe function is only used once, though, and internally; it seems to be pushed through another series of store operations in fields of configuration structs and then is never read again. Strange.",
+      "parentUuid": "982d178b_71b4a2dc",
+      "range": {
+        "startLine": 1075,
+        "startChar": 0,
+        "endLine": 1077,
+        "endChar": 3
+      },
+      "revId": "1e24c9e308e4a6d27db872ac8b15c47af8111c41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39e6779f_1079dd45",
         "filename": "pc/srtp_transport.h",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2026-02-27T12:00:51Z",
       "side": 0,
       "message": "consider deleting `rtp_abs_sendtime_extn_id_` and related code too.",
+      "range": {
+        "startLine": 99,
+        "startChar": 55,
+        "endLine": 100,
+        "endChar": 40
+      },
+      "revId": "1e24c9e308e4a6d27db872ac8b15c47af8111c41",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb02fbd_342eb3d0",
+        "filename": "pc/srtp_transport.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-27T12:13:32Z",
+      "side": 0,
+      "message": "I\u0027ll make a note of this in the bug, and leave it for a next CL.",
+      "parentUuid": "39e6779f_1079dd45",
       "range": {
         "startLine": 99,
         "startChar": 55,
