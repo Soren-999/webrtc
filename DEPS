@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'd5da27240ef4e2938af4795cb9fa9d351bdf1f5b',
+  'chromium_revision': 'd4958aa8d0024b38f07cddc9a23bfe4a2f30002c',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@06e0cff019f4c65b5aec03bf9dce1c9bc6002575',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@4b8d152890d2fa301829597a0207fc2168e84963',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@0a8ae42116bf528b9fd7e71529a01dfef04613ed',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@a93b072843ac210f36fdd17de27f441e026f0ce7',
+    'https://chromium.googlesource.com/chromium/src/third_party@f3b6ee5ee997f2ddbfa5cce2a1070118aae6027d',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@4b296e3278b656c8baf20041bc8f7e1f410f67b9',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@95f56ff92dd300ca2626451679c9a2ee7ea69007',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -864,7 +864,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/pytorch/cpuinfo.git' + '@' + '7364b490b5f78d58efe23ea76e74210fd6c3c76f',
 
   'src/third_party/eigen3/src':
-    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '25dba492e30e19dce3d4bd4cd38af2f5c88c387c',
+    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + 'eddb470a09e1b9afbbfb25c85d0d6c5e429b3dbf',
 
   'src/third_party/fp16/src':
     Var('chromium_git') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '3d2de1816307bac63c16a297e8c4dc501b4076df',
