@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1923452a_b98a3a8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-02-28T10:25:01Z",
+      "side": 1,
+      "message": "if the peer has not gotten all it needs in the PQC case why is it not including the ack attribute (which worst case is present and empty)?",
+      "revId": "8d0a4663fa35d79fc5a923d4f45d53856bdaa90b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
