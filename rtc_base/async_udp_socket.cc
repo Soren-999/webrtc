@@ -28,6 +28,7 @@
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/socket_factory.h"
+#include "rtc_base/text2pcap.h"
 
 namespace webrtc {
 
@@ -171,6 +172,10 @@ void AsyncUDPSocket::OnReadEvent(Socket* socket) {
     *receive_buffer.arrival_time += *socket_time_offset_;
     RTC_DCHECK_LE(*receive_buffer.arrival_time, current_time);
   }
+  RTC_LOG(LS_ERROR) << "\n"
+                    << Text2Pcap::DumpPacket(true, receive_buffer.payload,
+                                             env_.clock().CurrentTime().ms())
+                    << " # SOCKET_DUMP";
   NotifyPacketReceived(
       ReceivedIpPacket(receive_buffer.payload, receive_buffer.source_address,
                        receive_buffer.arrival_time, receive_buffer.ecn));

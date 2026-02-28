@@ -1390,6 +1390,7 @@ rtc_library("async_udp_socket") {
     ":socket",
     ":socket_address",
     ":socket_factory",
+    ":text2pcap",
     ":timeutils",
     "../api:sequence_checker",
     "../api/environment",
