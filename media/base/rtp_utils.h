@@ -55,22 +55,6 @@ bool IsValidRtpPacketSize(RtpPacketType packet_type, size_t size);
 // Returns "RTCP", "RTP" or "Unknown" according to `packet_type`.
 absl::string_view RtpPacketTypeToString(RtpPacketType packet_type);
 
-// Verifies that a packet has a valid RTP header.
-bool RTC_EXPORT ValidateRtpHeader(ArrayView<const uint8_t> rtp,
-                                  size_t* header_length);
-
-// Helper method which updates the absolute send time extension if present.
-bool UpdateRtpAbsSendTimeExtension(ArrayView<uint8_t> rtp,
-                                   int extension_id,
-                                   uint64_t time_us);
-
-// Applies specified `options` to the packet. It updates the absolute send time
-// extension header if it is present present then updates HMAC.
-bool RTC_EXPORT
-ApplyPacketOptions(ArrayView<uint8_t> data,
-                   const PacketTimeUpdateParams& packet_time_params,
-                   uint64_t time_us);
-
 }  //  namespace webrtc
 
 
