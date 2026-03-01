@@ -86,6 +86,7 @@ class MockRtpTransceiver : public RtpTransceiverInterface {
               SetHeaderExtensionsToNegotiate,
               (ArrayView<const RtpHeaderExtensionCapability> header_extensions),
               (override));
+  MOCK_METHOD(bool, rtpHeaderEncryptionNegotiated, (), (const, override));
 };
 
 }  // namespace webrtc
