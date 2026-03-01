@@ -55,6 +55,7 @@ class SrtpTransport : public RtpTransport {
 
   bool IsWritable(bool rtcp) const override;
 
+  void SetEnableCryptex(bool enable);
   // Create new send/recv sessions and set the negotiated crypto keys for RTP
   // packet encryption. The keys can either come from SDES negotiation or DTLS
   // handshake.
@@ -125,6 +126,8 @@ class SrtpTransport : public RtpTransport {
   bool writable_ = false;
 
   int decryption_failure_count_ = 0;
+
+  bool cryptex_ = false;
 
   const FieldTrialsView& field_trials_;
 };

@@ -149,6 +149,10 @@ void SrtpTransport::OnWritableState(PacketTransportInternal* packet_transport) {
   SendWritableState(IsWritable(/*rtcp=*/false) && IsWritable(/*rtcp=*/true));
 }
 
+void SrtpTransport::SetEnableCryptex(bool enabled) {
+  cryptex_ = enabled;
+}
+
 bool SrtpTransport::SetRtpParams(int send_crypto_suite,
                                  const ZeroOnFreeBuffer<uint8_t>& send_key,
                                  const std::vector<int>& send_extension_ids,
@@ -165,6 +169,7 @@ bool SrtpTransport::SetRtpParams(int send_crypto_suite,
     CreateSrtpSessions();
     new_sessions = true;
   }
+  send_session_->UseCryptex(cryptex_);
   bool ret = new_sessions
                  ? send_session_->SetSend(send_crypto_suite, send_key,
                                           send_extension_ids)
@@ -175,6 +180,7 @@ bool SrtpTransport::SetRtpParams(int send_crypto_suite,
     return false;
   }
 
+  recv_session_->UseCryptex(cryptex_);
   ret = new_sessions ? recv_session_->SetReceive(recv_crypto_suite, recv_key,
                                                  recv_extension_ids)
                      : recv_session_->UpdateReceive(recv_crypto_suite, recv_key,
@@ -187,7 +193,7 @@ bool SrtpTransport::SetRtpParams(int send_crypto_suite,
   RTC_LOG(LS_INFO) << "SRTP " << (new_sessions ? "activated" : "updated")
                    << " with negotiated parameters: send crypto_suite "
                    << send_crypto_suite << " recv crypto_suite "
-                   << recv_crypto_suite;
+                   << recv_crypto_suite << " cryptex " << cryptex_;
   MaybeUpdateWritableState();
   return true;
 }
@@ -206,12 +212,14 @@ bool SrtpTransport::SetRtcpParams(int send_crypto_suite,
   }
 
   send_rtcp_session_.reset(new SrtpSession(field_trials_));
+  send_rtcp_session_->UseCryptex(cryptex_);
   if (!send_rtcp_session_->SetSend(send_crypto_suite, send_key,
                                    send_extension_ids)) {
     return false;
   }
 
   recv_rtcp_session_.reset(new SrtpSession(field_trials_));
+  recv_rtcp_session_->UseCryptex(cryptex_);
   if (!recv_rtcp_session_->SetReceive(recv_crypto_suite, recv_key,
                                       recv_extension_ids)) {
     return false;
@@ -220,7 +228,7 @@ bool SrtpTransport::SetRtcpParams(int send_crypto_suite,
   RTC_LOG(LS_INFO) << "SRTCP activated with negotiated parameters:"
                       " send crypto_suite "
                    << send_crypto_suite << " recv crypto_suite "
-                   << recv_crypto_suite;
+                   << recv_crypto_suite << " cryptex " << cryptex_;
   MaybeUpdateWritableState();
   return true;
 }
