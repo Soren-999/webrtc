@@ -163,13 +163,8 @@ bool MatchesWithReferenceAttributesAndComparator(
         potential_match.params.find(kCodecParamNotInNameValueFormat);
     bool has_parameters_1 = red_parameters_1 != codec_to_match.params.end();
     bool has_parameters_2 = red_parameters_2 != potential_match.params.end();
-    // If codec_to_match has unassigned PT and no parameter,
-    // we assume that it'll be assigned later and return a match.
-    // Note - this should be deleted. It's untidy.
-    if (potential_match.id == Codec::kIdNotSet && !has_parameters_2) {
-      return true;
-    }
-    if (codec_to_match.id == Codec::kIdNotSet && !has_parameters_1) {
+
+    if (!has_parameters_1 || !has_parameters_2) {
       return true;
     }
     if (has_parameters_1 && has_parameters_2) {
@@ -295,6 +290,11 @@ bool MatchesWithCodecRules(const Codec& left_codec, const Codec& right_codec) {
        right_codec.id <= kLowerDynamicRangeMax) ||
       (right_codec.id >= kUpperDynamicRangeMin &&
        right_codec.id <= kUpperDynamicRangeMax);
+
+  if (left_codec.type != right_codec.type) {
+    return false;
+  }
+
   bool matches_id;
   if ((is_id_in_dynamic_range && is_codec_id_in_dynamic_range) ||
       left_codec.id == Codec::kIdNotSet || right_codec.id == Codec::kIdNotSet) {
