@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40949ed_a42faddd",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T09:02:02Z",
+      "side": 1,
+      "message": "remove what? the ApplicationPacketReceived function?\n\nAny reason to not remove it with this CL?",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8082d09_a2727e33",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T09:02:02Z",
+      "side": 1,
+      "message": "this seems to move the code back into the state it was a few days ago where there are two `if` statements that check for `State::TENTATIVE`. Can we preserve it so that there\u0027s exactly one check for `State::TENTATIVE` and set state_ to `State::CONFIRMED` when there\u0027s data/acks?",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa916e4_6f06ed18",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T09:02:02Z",
+      "side": 1,
+      "message": "check state_ first for consistency?",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
