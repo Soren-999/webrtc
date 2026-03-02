@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ef4b9b_a83151e6",
+        "filename": "sdk/android/api/org/webrtc/TimestampAligner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2026-03-02T15:26:29Z",
+      "side": 1,
+      "message": "Could you call `this(Environment.builder().build())` instead? That would make it clearer that it’s just a way to provide a default value.\n\nAnd shouldn’t this be marked as `@Deprecated` also, like the static method above?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c402883e_8f3fca35",
+        "filename": "sdk/android/api/org/webrtc/TimestampAligner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2026-03-02T15:26:29Z",
+      "side": 1,
+      "message": "Could these be non-static, and read the Java instance variables from native code instead?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 73
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138202fd_60e8d4d0",
+        "filename": "sdk/android/src/jni/timestamp_aligner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2026-03-02T15:26:29Z",
+      "side": 1,
+      "message": "Would it be possible to have a `TimestampAligner` that owns its own clock? That would allow to pass it to the constructor in `CreateTimestampAligner` (from the constructor of the Java `TimestampAligner`), instead of passing an `Environment` pointer at every method call.",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
