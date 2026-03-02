@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265af87d_6584d7f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T08:10:16Z",
+      "side": 1,
+      "message": "I think \"the full packet processing pipeline\" is a misleading designator. We want to move everything that\u0027s fast enough to not block the network task to stay on the network task, but jobs that may require significant processing (such as codec decoding) should remain off the network thread. (As far as I can tell).\n\nSuggest using \"the pre-decode packet processing pipeline\" instead.",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879bd20d_7ffca332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T08:10:16Z",
+      "side": 1,
+      "message": "Hm.\n\nThe code change seems simple enough - but I wonder if it\u0027s the right thing to do.\n\nThis CL seems to mainly be concerned with moving the task of mapping RTP header extensions from the small-integer identifier used on the wire to the C++-class identifier used for internal processing between threads (via the URI-based table set up at offer/answer time).\n\nWhen looking at this, it may be a good opportunity to move this mapping out of the media engines altogether - in the protocol design, this mapping is Transport-associated, not media channel associated.\n\n(I just completed a similar transition for the RTCP-source SSRC, which was also inappropriately associated with media channels).",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b1f86d_8641dca3",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T08:10:16Z",
+      "side": 1,
+      "message": "This seems like an erroneous/misleading comment.\nAs far as I can tell, extensions on incoming RTP packets are intended to represent the extensions that are in fact present on the incoming packet.\nThis comment may refer to the code that maps extension ID (on-packet representation) to C++ class object (internal representation). That mapping is per transport, not per channel.\n\nI see that this is a moved comment, so regard this as a drive-by metacomment.",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e80e58f_2c03712a",
+        "filename": "media/engine/webrtc_voice_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2618,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T08:10:16Z",
+      "side": 1,
+      "message": "Same comment about misleading comemnt as above.\nactually having this code in audio/video rather than in common code is a design mistake. This job should probably be moved to ModuleRtpRtcp, in a similar fashion as was recently done with the RTCP source SSRC.",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
