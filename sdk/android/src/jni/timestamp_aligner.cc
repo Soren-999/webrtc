@@ -12,19 +12,16 @@
 
 #include <jni.h>
 
+#include "api/environment/environment.h"
 #include "rtc_base/time_utils.h"
 #include "sdk/android/generated_video_jni/TimestampAligner_jni.h"
-#include "sdk/android/src/jni/jni_helpers.h"
+#include "sdk/android/native_api/jni/java_types.h"
 
 namespace webrtc {
 namespace jni {
 
-static jlong JNI_TimestampAligner_RtcTimeNanos(JNIEnv* env) {
-  return TimeNanos();
-}
-
 static jlong JNI_TimestampAligner_CreateTimestampAligner(JNIEnv* env) {
-  return jlongFromPointer(new TimestampAligner());
+  return NativeToJavaPointer(new TimestampAligner);
 }
 
 static void JNI_TimestampAligner_ReleaseTimestampAligner(
@@ -34,11 +31,13 @@ static void JNI_TimestampAligner_ReleaseTimestampAligner(
 }
 
 static jlong JNI_TimestampAligner_TranslateTimestamp(JNIEnv* env,
+                                                     jlong webrtcEnvRef,
                                                      jlong timestamp_aligner,
                                                      jlong camera_time_ns) {
+  const auto& webrtc_env = *reinterpret_cast<const Environment*>(webrtcEnvRef);
   return reinterpret_cast<TimestampAligner*>(timestamp_aligner)
              ->TranslateTimestamp(camera_time_ns / kNumNanosecsPerMicrosec,
-                                  TimeMicros()) *
+                                  webrtc_env.clock().TimeInMicroseconds()) *
          kNumNanosecsPerMicrosec;
 }
 
