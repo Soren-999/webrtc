@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9032c7_5f9149a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T11:02:59Z",
+      "side": 1,
+      "message": "Approving this code change, clarifying comment.\nHope you can rewrite the comments I pointed at a bit.",
+      "revId": "c2eb083e0ef35dc054deb6c78138db0231e57552",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

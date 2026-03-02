@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a92c01_76eaaed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T11:02:59Z",
+      "side": 1,
+      "message": "I\u0027m thinking that the ModuleRtpRtcp2 is a per-media-stream object that already holds a lot of state about the connection that is related to the RTP formats, and is initialized from the Channel object (which is associated with the transport).\n\nIf making that change, the RTP packets consumed by the media channels would have header extensions distinguished by C++ class, not by negotiated header extension ID.\n\nIt seems like a much more logical place for RTP header extension encoding manipulation than the media channels. And it\u0027s independent of whether the channel is an audio channel or a video channel.\n\nBut if you think that is something that belongs in another step, I\u0027m happy to take this improvement.",
+      "parentUuid": "8e9d0897_3ff839e1",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9b1f86d_8641dca3",
