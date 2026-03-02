@@ -69,6 +69,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86cfc68_a68809a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T10:00:50Z",
+      "side": 1,
+      "message": "Removing myself from the reviewers list as I don\u0027t know this part of the code sufficiently well to provide any input beyond what the other reviewers can.",
+      "revId": "393a06f0beae91cb637eac7944abfa87d8848f49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adfe746b_a868b838",
