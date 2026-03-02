@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "512a3459_50ab5d49",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-02T10:30:32Z",
+      "side": 1,
+      "message": "I want to keep this separate from the cleanup in the dtls transport for easier review. Removal and cleanup are bigger than the relevant change.",
+      "parentUuid": "e40949ed_a42faddd",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8082d09_a2727e33",
@@ -37,6 +55,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75e895ea_a24c2e7e",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-02T10:30:32Z",
+      "side": 1,
+      "message": "Depends on how you view the process. I prefer to see it as driven by the presence/absence of the attributes and then by the internal state.\n\nLets do this after we agree on the protocol?",
+      "parentUuid": "a8082d09_a2727e33",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eda7fdb_2abdf511",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-02T10:30:32Z",
+      "side": 1,
+      "message": "Note: we also need handling for the (hopefully rare) case where state_ is CONFIRMED and we then receive  packet without attributes.\n\nShould not happen IMO and happens neither in the tests nor the benchmarks. But those are cooperative peers...",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0aa916e4_6f06ed18",
         "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
         "patchSetId": 2
@@ -48,6 +101,24 @@
       "writtenOn": "2026-03-02T09:02:02Z",
       "side": 1,
       "message": "check state_ first for consistency?",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274bf89b_08c0e32b",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-02T10:30:32Z",
+      "side": 1,
+      "message": "re above IMO it should be the other way round but I am a fan of consistency.",
+      "parentUuid": "0aa916e4_6f06ed18",
       "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
