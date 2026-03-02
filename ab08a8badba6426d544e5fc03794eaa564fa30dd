@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a86b6df_fb2a407e",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T10:42:09Z",
+      "side": 1,
+      "message": "To avoid confusion, you could update the comment to say \"remove this function\".",
+      "parentUuid": "512a3459_50ab5d49",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8082d09_a2727e33",
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df478354_7fd4a8c7",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T10:42:09Z",
+      "side": 1,
+      "message": "While the code is being written and there are \u003e1 authors, I think that it would be good to avoid thrashing between different ways of structuring the code. Just thinking about saving on rebasing pain.\n\nAs far as dealing with states, it\u0027s typically the state that one would check first. Often using a `switch()` to direct the flow to specific functions for each state. Right now the `if` blocks have that functionality, which is fine for now, but having multiple if statements per state, will make the logic harder for all authors to keep track of.",
+      "parentUuid": "75e895ea_a24c2e7e",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1eda7fdb_2abdf511",
         "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
         "patchSetId": 2
@@ -84,6 +120,24 @@
       "writtenOn": "2026-03-02T10:30:32Z",
       "side": 1,
       "message": "Note: we also need handling for the (hopefully rare) case where state_ is CONFIRMED and we then receive  packet without attributes.\n\nShould not happen IMO and happens neither in the tests nor the benchmarks. But those are cooperative peers...",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357f0c2c_72487274",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T10:42:09Z",
+      "side": 1,
+      "message": "should/could there be DCHECKs for the expected states?",
+      "parentUuid": "1eda7fdb_2abdf511",
       "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
