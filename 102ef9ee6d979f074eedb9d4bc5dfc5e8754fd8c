@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa466668_9ef42eca",
+        "filename": "sdk/android/api/org/webrtc/TimestampAligner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-02T16:16:01Z",
+      "side": 1,
+      "message": "Done both.\n\nThough I\u0027m not too sure about declaring this constructor.\nvery long term - probably. This should be the same \u0027Environment\u0027 as is used for \u0027PeerConnectionFactory\u0027.\nHowever currently there is no way to create java Environment with a non-default clock, and also, PeerConnectionFactory currently hides construction of the Environment.\n\nBut same time... for now users themself can pass in \u0027Environment.builder().build()`\nDeprecated parametless constructor could encourage them to share the same \u0027Environment\u0027 that is used for some other WebRTC components, so I guess it won\u0027t hurt.",
+      "parentUuid": "d7ef4b9b_a83151e6",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c402883e_8f3fca35",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f8b9cd5_146f741b",
+        "filename": "sdk/android/api/org/webrtc/TimestampAligner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-02T16:16:01Z",
+      "side": 1,
+      "message": "It probably could, but I do not see how that would make code simpler.\n\nThe way I see it, that would require c++ code to callback into java to read instance variable of the java object, where currently that is already unwinded.\n\nDo you have an example where native functions are not static?",
+      "parentUuid": "c402883e_8f3fca35",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 73
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "138202fd_60e8d4d0",
         "filename": "sdk/android/src/jni/timestamp_aligner.cc",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2026-03-02T15:26:29Z",
       "side": 1,
       "message": "Would it be possible to have a `TimestampAligner` that owns its own clock? That would allow to pass it to the constructor in `CreateTimestampAligner` (from the constructor of the Java `TimestampAligner`), instead of passing an `Environment` pointer at every method call.",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7394ccd_fc86a9c7",
+        "filename": "sdk/android/src/jni/timestamp_aligner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-02T16:16:01Z",
+      "side": 1,
+      "message": "Yes, that works too. Done.\n\n(other users of the cpp TimestampAligner do not really need the clock, so I\u0027ve added TimestampAligner version specifically for jni)",
+      "parentUuid": "138202fd_60e8d4d0",
       "range": {
         "startLine": 40,
         "startChar": 34,
