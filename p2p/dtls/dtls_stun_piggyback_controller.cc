@@ -51,33 +51,20 @@ void DtlsStunPiggybackController::SetDtlsHandshakeComplete(bool is_dtls_client,
   if (state_ == State::OFF) {
     return;
   }
+
+  // As DTLS 1.2 client we have nothing more to send at this point
+  // but will continue to send ACK attributes until receiving
+  // the last flight from the server.
+  if (is_dtls_client && !is_dtls13) {
+    pending_packets_.clear();
+  }
   state_ = State::PENDING;
 }
 
 void DtlsStunPiggybackController::ApplicationPacketReceived(
     const ReceivedIpPacket& packet) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
-
-  if (state_ == State::OFF) {
-    return;
-  }
-
-  RTC_DCHECK(packet.decryption_info() == ReceivedIpPacket::kDtlsDecrypted ||
-             packet.decryption_info() == ReceivedIpPacket::kSrtpEncrypted);
-
-  if (packet.decryption_info() == ReceivedIpPacket::kDtlsDecrypted) {
-    // We should be writable before this to happen.
-    RTC_DCHECK(state_ == State::PENDING);
-  } else if (packet.decryption_info() == ReceivedIpPacket::kSrtpEncrypted) {
-    // Peer sending encrypted srtp mean that it must be writable,
-    // but we don't necessarily know that it's decodable. However, if
-    // we are also dtls-writable (PENDING) this means that we are complete.
-    if (state_ != State::PENDING) {
-      return;
-    }
-  }
-  state_ = State::COMPLETE;
-  CallCompleteCallback(/*success=*/true);
+  // TODO: bugs.webrtc.org/367395350 - remove this.
 }
 
 void DtlsStunPiggybackController::SetDtlsFailed() {
@@ -176,20 +163,29 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
     return;
   }
 
+  // We sent dtls piggybacked but got nothing in return or
+  // we received a stun request with neither attribute set
+  // => peer does not support.
+  if (state_ == State::TENTATIVE && !data.has_value() && !acks.has_value()) {
+    RTC_LOG(LS_INFO) << "DTLS-STUN piggybacking not supported by peer.";
+    state_ = State::OFF;
+    // TODO: bugs.webrtc.org/367395350 - we cached a client hello
+    // which needs to be sent by the DTLS transport now.
+    // CallCompleteCallback(/*success=*/false);
+    return;
+  }
+
+  // In PENDING state the peer may have stopped sending the ack
+  // when it moved to the COMPLETE state. Move to the same state.
+  if (state_ == State::PENDING && !data.has_value() && !acks.has_value()) {
+    RTC_LOG(LS_INFO) << "DTLS-STUN piggybacking complete.";
+    state_ = State::COMPLETE;
+    CallCompleteCallback(/*success=*/true);
+    return;
+  }
+
+  // We sent dtls piggybacked and got something in return => peer does support.
   if (state_ == State::TENTATIVE) {
-    if (!data.has_value() && !acks.has_value()) {
-      // We sent dtls piggybacked but got nothing in return or
-      // we received a stun request with neither attribute set
-      // => peer does not support.
-      RTC_LOG(LS_INFO) << "DTLS-STUN piggybacking not supported by peer.";
-      state_ = State::OFF;
-      // TODO: bugs.webrtc.org/367395350 - We should call CallCompleteCallback
-      // here but this causes a slew of failed tests. Investigate why!
-      // CallCompleteCallback(/*success=*/false);
-      return;
-    }
-    // We sent dtls piggybacked and got something in return => peer does
-    // support.
     state_ = State::CONFIRMED;
   }
 
@@ -208,29 +204,31 @@ void DtlsStunPiggybackController::ReportDataPiggybacked(
     }
   }
 
-  if (data.has_value() && !data->empty()) {
-    // Drop non-DTLS packets.
-    if (!IsDtlsPacket(*data)) {
-      RTC_LOG(LS_WARNING) << "Dropping non-DTLS data.";
-      return;
-    }
-    ++data_recv_count_;
-    ReportDtlsPacket(*data);
-
-    // Forwards the data to the DTLS layer. Note that this will call
-    // ProcessDtlsPacket() again which does not change the state.
-    dtls_data_callback_(*data);
-  }
-
-  if (state_ == State::PENDING && pending_packets_.empty()) {
-    // We are writeable(PENDING) and have no pending packets, i.e.
-    // peer has acked everything we sent, this means that we
-    // are complete.
+  // The response to the final flight of the handshake will not contain
+  // the DTLS data but will contain an ack.
+  // Must not happen on the initial server to client packet which
+  // has no DTLS data yet.
+  if (state_ == State::PENDING && !data.has_value() && acks.has_value()) {
     RTC_LOG(LS_INFO) << "DTLS-STUN piggybacking complete.";
     state_ = State::COMPLETE;
     CallCompleteCallback(/*success=*/true);
     return;
   }
+
+  if (!data.has_value() || data->empty()) {
+    return;
+  }
+  // Drop non-DTLS packets.
+  if (!IsDtlsPacket(*data)) {
+    RTC_LOG(LS_WARNING) << "Dropping non-DTLS data.";
+    return;
+  }
+  data_recv_count_++;
+  ReportDtlsPacket(*data);
+
+  // Forwards the data to the DTLS layer. Note that this will call
+  // ProcessDtlsPacket() again which does not change the state.
+  dtls_data_callback_(*data);
 }
 
 void DtlsStunPiggybackController::ReportDtlsPacket(
