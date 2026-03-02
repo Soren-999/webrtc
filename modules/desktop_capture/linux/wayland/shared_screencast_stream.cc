@@ -531,7 +531,11 @@ bool SharedScreenCastStreamPrivate::StartScreenCastStream(
 
     pw_properties* reuseProps =
         pw_properties_new_string("pipewire.client.reuse=1");
-    pw_stream_ = pw_stream_new(pw_core_, "webrtc-consume-stream", reuseProps);
+
+    {
+      MutexLock latest_frame_lock(&latest_frame_lock_);
+      pw_stream_ = pw_stream_new(pw_core_, "webrtc-consume-stream", reuseProps);
+    }
 
     if (!pw_stream_) {
       RTC_LOG(LS_ERROR) << "Failed to create PipeWire stream";
@@ -646,15 +650,14 @@ void SharedScreenCastStreamPrivate::StopAndCleanupStream() {
   if (pw_stream_) {
     pw_stream_disconnect(pw_stream_);
     pw_stream_destroy(pw_stream_);
-    pw_stream_ = nullptr;
-
+    {
+      webrtc::MutexLock latest_frame_lock(&latest_frame_lock_);
+      pw_stream_ = nullptr;
+      latest_available_frame_ = nullptr;
+    }
     {
       MutexLock lock(&queue_lock_);
       queue_.Reset();
-    }
-    {
-      MutexLock latest_frame_lock(&latest_frame_lock_);
-      latest_available_frame_ = nullptr;
     }
   }
 
