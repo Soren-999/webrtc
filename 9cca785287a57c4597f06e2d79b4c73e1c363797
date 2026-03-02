@@ -1,0 +1,458 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e548d6_ba8e69f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Thanks for this CL! Supergreat to have these tests replaced by tests explicitly testing the functionalities in APM.",
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fced3c3_ed06c47f",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2687,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Would be good to explicitly specify that this is using a uniform white noise distribution instead of the gaussian distribution.",
+      "range": {
+        "startLine": 2687,
+        "startChar": 6,
+        "endLine": 2687,
+        "endChar": 27
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68e3f60_bed59f06",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "It would be good with some documentation around this particular choice. E.g., why does this result in WGN of the specified variance?",
+      "range": {
+        "startLine": 2690,
+        "startChar": 19,
+        "endLine": 2690,
+        "endChar": 45
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a992218f_50b2f7e7",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": ":-)",
+      "range": {
+        "startLine": 2691,
+        "startChar": 13,
+        "endLine": 2691,
+        "endChar": 16
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce413f7c_ff90996f",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "These samples are basically unbounded as there are no requirements on variance.\n\nI think it would be good to clamp the samples to +-1 as that is the sample range that APM expects (it would be good to have a test to verify that APM works with values beyond that (APM should clamp internally) but my guess is that functional testing it is easier if the samples are within the specified range.",
+      "range": {
+        "startLine": 2697,
+        "startChar": 41,
+        "endLine": 2697,
+        "endChar": 53
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea484c7d_fabb62d3",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Does this need to be a member? it seems only to be used in the c-tor",
+      "range": {
+        "startLine": 2704,
+        "startChar": 3,
+        "endLine": 2704,
+        "endChar": 25
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc4741a_de910b77",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Have you considered using rtc_base/random.h for this?",
+      "range": {
+        "startLine": 2705,
+        "startChar": 2,
+        "endLine": 2706,
+        "endChar": 46
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d421dde_bdede636",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2713,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "It would be nice not to tie testing into relying on multi_channel_capture and multi_channel_render. While they are still present in the code, the near-term plan is to remove them as close as possible and instead configure whether APM does mono or stereo processing by using the StreamConfigs.",
+      "range": {
+        "startLine": 2712,
+        "startChar": 0,
+        "endLine": 2713,
+        "endChar": 47
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cdd9a9c_1621ceff",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2741,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "nit \nconstexpr\n?",
+      "range": {
+        "startLine": 2739,
+        "startChar": 2,
+        "endLine": 2741,
+        "endChar": 41
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8339cd4b_cf978c31",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2775,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Nit\nAs this relates to audio i think it should be fully ok to replace \"_sum_of_squares\" with \"energy\" (which is shorter and maybe a gives a more clear view of what is stored in the variable?",
+      "range": {
+        "startLine": 2775,
+        "startChar": 28,
+        "endLine": 2775,
+        "endChar": 42
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa3bdb5_b3c60d76",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2785,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Maybe somewhat picky but I would suggest not to inculde the \u003c sign and instead CHECK if it happens to be negative.\nReasons are that when reading the code it gives the impression that this can happen (which it can\u0027t), and that it could mask any errors in the code.",
+      "range": {
+        "startLine": 2785,
+        "startChar": 14,
+        "endLine": 2785,
+        "endChar": 15
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31f58b1_a90e4e50",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "I see that these are added in this CL, which is great!\nIt would be good to have the names of the .wav files indicate that they are related-echo wise, and maybe also how.\nE.g.,\napm_functional_test_echo_render.wav\napm_functional_test_echo_capture.wav\n\nor\n\napm_functional_test_echo_render.wav\napm_functional_test_echo_capture_100ms_delay_-10db_erl_no_nearend.wav",
+      "range": {
+        "startLine": 2798,
+        "startChar": 2,
+        "endLine": 2802,
+        "endChar": 0
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bebb068_0b69deb4",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Somewhat nit but the required amount of suppression is very low.\nThe drawback is that it is difficult to judge that the AEC is really properly active (e.g., if the signal has a DC or low-frequency humm), the HPF could achieve that attenuation so I think that for some signals the test could pass without the AEC being active.",
+      "range": {
+        "startLine": 2807,
+        "startChar": 2,
+        "endLine": 2807,
+        "endChar": 39
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c337a7_b53ecda5",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Should this be ASSERT_GT ?",
+      "range": {
+        "startLine": 2808,
+        "startChar": 2,
+        "endLine": 2808,
+        "endChar": 11
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297e38ca_4d8044c6",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "It would be good with a comment of a function mapping the variance to the dBFS value.\n\nAlso, maybe good to provide the input to the WhiteNoiseAudioSource in terms of dBFS instead of in terms of the variance? (i.e., have WhiteNoiseAudioSource translate the dBFS value into its variance).",
+      "range": {
+        "startLine": 2820,
+        "startChar": 6,
+        "endLine": 2820,
+        "endChar": 49
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f282657d_51a0a037",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2826,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Here the difference of 6 dB seems fairly high.\nI.e., if one excludes the aspect of the high-pass filter, I would have expected the difference to be tiny.\n\nCan we reduce this? E.g., by high-pass filtering the signals before the power estimation is done, or by only doing the measurements on the signals after they have reached the steady-state?",
+      "range": {
+        "startLine": 2826,
+        "startChar": 35,
+        "endLine": 2826,
+        "endChar": 44
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3991e804_3eef3dd9",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2827,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "This should probably be an ASSERT_GT (as the input was specifically designed to be -80 dBFS in the test code)\n\nHowever, the threshold should probably also be increased?\nE.g.,\nASSERT_GT(input_dbfs, -79.0f);",
+      "range": {
+        "startLine": 2827,
+        "startChar": 2,
+        "endLine": 2827,
+        "endChar": 32
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba887bf5_1383b15c",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2840,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Nice!\nShould this approach be used for the input in the other tests?\nAlso, maybe use ASSERT_NEAR?",
+      "range": {
+        "startLine": 2840,
+        "startChar": 2,
+        "endLine": 2840,
+        "endChar": 40
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf00ae3_8c6c1ecd",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "This is a very large range. For clean speech, the difference in the output should be minimal. Can this be reduced? E.g., by the high-pass filtering approach mentioned above?",
+      "range": {
+        "startLine": 2853,
+        "startChar": 34,
+        "endLine": 2853,
+        "endChar": 44
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519ce81a_89294b78",
+        "filename": "modules/audio_processing/audio_processing_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-02T08:16:13Z",
+      "side": 1,
+      "message": "Why the margin of +- 3dB? Is it because the speech becomes saturated?\n\n It would be nice to evaluate this for a signal where the gain does not saturate the speech. In that case, there should be no need for a margin.",
+      "range": {
+        "startLine": 2869,
+        "startChar": 37,
+        "endLine": 2869,
+        "endChar": 45
+      },
+      "revId": "9cca785287a57c4597f06e2d79b4c73e1c363797",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
