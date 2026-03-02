@@ -16,6 +16,23 @@
       "message": "lets not be vague ;-)",
       "revId": "1bfbc4bba735bc7eb7b6486f8920f77cbedc3992",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d87e4d9_27c80a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-03-02T08:58:22Z",
+      "side": 1,
+      "message": "Indeed, let\u0027s not be vague. Thanks!",
+      "revId": "1bfbc4bba735bc7eb7b6486f8920f77cbedc3992",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
