@@ -33,6 +33,40 @@
       "message": "Indeed, let\u0027s not be vague. Thanks!",
       "revId": "1bfbc4bba735bc7eb7b6486f8920f77cbedc3992",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb0361c_582f9410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T10:55:33Z",
+      "side": 1,
+      "message": "Suggest separating the ideal and the implementation in the doc....",
+      "revId": "1bfbc4bba735bc7eb7b6486f8920f77cbedc3992",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff95d290_b08f0626",
+        "filename": "docs/native-code/rtp-hdrext/abs-send-time/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-02T10:55:33Z",
+      "side": 1,
+      "message": "Suggest separating \"the ideal\" from \"the implementation\".\n```suggestion\nNotes: Packets are time stamped as close as possible to the time the packet is sent on the wire. The current implementation stamps them on the \u003c???\u003e thread, after pacing, but before passing them on for sending.\n```",
+      "revId": "1bfbc4bba735bc7eb7b6486f8920f77cbedc3992",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
