@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e312275c_4bd82237",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T08:49:04Z",
+      "side": 1,
+      "message": "hmm.. yes. this was meant to include things such as demuxing - basically as long as the construct being passed around is `RtpPacket*`. Once it becomes something else - is there another word to use? Media?",
+      "parentUuid": "265af87d_6584d7f4",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "879bd20d_7ffca332",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9d0897_3ff839e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T08:49:04Z",
+      "side": 1,
+      "message": "In practice, the CL changes the audio receive channel to do what the video channel already does. I think it\u0027s the right thing to do because the current always-PostTask behavior can unnecessarily delay delivery of audio packets to NetEq in apps such as chrome, where the worker thread and network thread are the same.\n\nI\u0027ve wanted to align the voice/video implementations more for a long time since they\u0027ve been accomplishing the same thing in slightly different ways for ages. The code looks more similar now than it used to, so follow up steps could move some of this logic elsewhere. Right now, what is most immediately common between the voice/video classes is the `MediaChannelUtil` class however. Are you thinking that SetReceiverParameters logic should be moved to `MaybeUpdateDemuxerAndRtpExtensions_w` and applied on the transport?",
+      "parentUuid": "879bd20d_7ffca332",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9b1f86d_8641dca3",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-03-02T08:10:16Z",
       "side": 1,
       "message": "This seems like an erroneous/misleading comment.\nAs far as I can tell, extensions on incoming RTP packets are intended to represent the extensions that are in fact present on the incoming packet.\nThis comment may refer to the code that maps extension ID (on-packet representation) to C++ class object (internal representation). That mapping is per transport, not per channel.\n\nI see that this is a moved comment, so regard this as a drive-by metacomment.",
+      "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2ef40f_71f10ae1",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T08:49:04Z",
+      "side": 1,
+      "message": "The comment was added here: https://webrtc-review.googlesource.com/c/src/+/290540/14/media/engine/webrtc_video_engine.cc\nThere are two places where extensions are inspected - so, both?",
+      "parentUuid": "b9b1f86d_8641dca3",
       "revId": "b651bc5f416d24b2dc8e14b6bb10c0570adb688a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
