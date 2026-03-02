@@ -47,6 +47,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea703c2_0706f36b",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "switched to `.clear()` because deque\u003c\u003e will complain:\n```\nobject of type \u0027absl::AnyInvocable\u003cvoid () \u0026\u0026\u003e\u0027 cannot be assigned because\nits copy assignment operator is implicitly deleted\n```\ndelayed_messages_ was just a by-the-way change that has been reverted. (I initially called .clear() there but there\u0027s no clear method, so this is what I put back).",
+      "parentUuid": "6cd81b2b_d283f6c1",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 60
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f63ea143_28f976f6",
@@ -60,6 +84,24 @@
       "writtenOn": "2026-02-23T09:24:15Z",
       "side": 1,
       "message": "thinking more about adding high priority tasks to the front I\u0027ve realized this might lead to surprising behavior:\n\ntake this code:\n```\nthread_.PostHighPriorityTask(TaskA());\n// do something.\nthread_.PostHighPriorityTask(TaskB());\n```\n\nin this scenario order of the \u0027TaskA\u0027 and \u0027TaskB\u0027 is not determenistic:\nif thread_ is idle, it would start executing \u0027TaskA\u0027 immidiately, and then \u0027TaskA\u0027 would run before \u0027TaskB\u0027\nbut if thread_ is busy, then TaskB would be pushed before TaskA and then \u0027TaskB\u0027 would run before \u0027TaskA\u0027\n\nI think that would lead to surprising and flaky behavior.\n\n\nMay be instead add a 2nd queue: high_priority_queue_ and push back to it.\nWhen checking for tasks to run, empty high priority queue first, before the generic \u0027message_\u0027.",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8058f4d5_b54a6978",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "yes, good point and for the case I\u0027m thinking of, audio packets, that would likely be an issue.\n\nThanks for the `high_priority_queue_` suggestion. I\u0027ve adopted that approach now, but before going further with this CL I\u0027m going to investigate this some more and see if there are other things we could first do to reduce the chances of glitches.",
+      "parentUuid": "f63ea143_28f976f6",
       "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -83,6 +125,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f10fd9b3_9231b29f",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8305d9fb_1be517bd",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "df0c288e_c6cedfce",
         "filename": "rtc_base/thread.cc",
         "patchSetId": 13
@@ -94,6 +154,30 @@
       "writtenOn": "2026-02-23T09:24:15Z",
       "side": 1,
       "message": "I\u0027m not too familiar with atomic memory order, but with the relaxed order I suspect there might be unintented behaviors:\nfor example as adding yield and adding to messages_ are not protected by the same MutexLock, situation below may happen.\nswapping incrementing yield and PostTask might not help as compiler allowed to reorder those atomic operations back due to relaxed memory order... I think.\n\n```\nT1:\nyield++;\nmessages_.Add(HighPriority());\n\nT2:(thread):\nfor(;;) {\n if (yield \u003e 0) {\n   message_.Add(Resume());\n }\n messages_.Pop();\n}\n```\nmight be executed in order\n```\nT1: yield++\nT2: yield\u003e0 \u003d\u003e Post(Resume());\nT2: resume_task \u003d messages_.Pop(Resume());\nT2: Run(resume_task);\nT1: messages_.Add(HighPriorityTask());\n```\n\n\nThat may cancel all the performance gains you try to get by avoiding protecting this variable with the `mutex_`",
+      "range": {
+        "startLine": 998,
+        "startChar": 41,
+        "endLine": 998,
+        "endChar": 61
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f9df0c_1c0a7a31",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "agreed - use of atomic removed.",
+      "parentUuid": "df0c288e_c6cedfce",
       "range": {
         "startLine": 998,
         "startChar": 41,
@@ -123,6 +207,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "044c460f_e1fb839b",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "atomic removed, just using the mutex_ now.",
+      "parentUuid": "99eb10e4_a155a1ec",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba7c576f_be734ef4",
         "filename": "rtc_base/thread_unittest.cc",
         "patchSetId": 13
@@ -134,6 +236,24 @@
       "writtenOn": "2026-02-23T09:24:15Z",
       "side": 1,
       "message": "This could be a generic TaskQueue test...\ndoesn\u0027t look like we have a test like this one.\n\n(in particular TaskQueue implementation that tries to run tasks inline can easily make a mistake that would be catched by this test)",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcbf277_205e45b5",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "Moved to the TaskQueueTest suite.",
+      "parentUuid": "ba7c576f_be734ef4",
       "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -151,6 +271,24 @@
       "writtenOn": "2026-02-23T09:24:15Z",
       "side": 1,
       "message": "how do RunLoop and \u0027thread\u0027 interact?\n\nRunLoop expose and manages own task queue [to test classes that needs one], but it seems it can\u0027t intercept tasks from external task queue",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157e801c_3d36c33b",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "RunLoop owns a thread object that wraps the current thread. It exposes the current thread object as a TaskQueue.\n\nI simplified this test to just use an Event instead of Run/Quit.",
+      "parentUuid": "17c4a980_287588c3",
       "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -180,6 +318,47 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae279248_95f9df7d",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "400f91f9_7d8b811d",
+      "range": {
+        "startLine": 880,
+        "startChar": 2,
+        "endLine": 880,
+        "endChar": 6
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4d4bd0_637ee8ac",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "this posts a task to the main thread that calls `loop.Quit()`, ending the wait. Basically the same as doing `event.Set()` if I was using an event object.",
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "49b0e89c_d5f2af5e",
         "filename": "rtc_base/thread_unittest.cc",
         "patchSetId": 13
@@ -191,6 +370,30 @@
       "writtenOn": "2026-02-23T09:24:15Z",
       "side": 1,
       "message": "is blocking call a normal task?\ndoes it guarantee to run with lower priority than high priority task?",
+      "range": {
+        "startLine": 987,
+        "startChar": 10,
+        "endLine": 987,
+        "endChar": 22
+      },
+      "revId": "5780fd6f566d49bfed26a8ae616455ae8a6af955",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9eadf22_979dc905",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-02T20:00:13Z",
+      "side": 1,
+      "message": "\"Yes\" - well, blocking calls are theoretically normal tasks 😊\n\nWhen the calling thread and callee are not the same, it\u0027s a normal task.\n\nWhen the caller and callee threads are the same, the task will run straight away without processing other tasks, so in that sense high(est) priority and does not respect posted task order.\n\nI\u0027ll fix the comment to not use \"Post\" but say \"Run\" instead.",
+      "parentUuid": "49b0e89c_d5f2af5e",
       "range": {
         "startLine": 987,
         "startChar": 10,
