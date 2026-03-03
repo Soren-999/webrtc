@@ -16,6 +16,24 @@
       "message": "late drive-by, I just noticed the \"StreamContext ctor parent is null\" logging showing up three times when doing a non-simulcast call on https://webrtc.github.io/samples/src/content/peerconnection/pc1/\nand once on https://fippo.github.io/simulcast-playground/rid-as-mid\n\nNot clear why the first would even use SEA as it does not do simulcast, TYMLTK",
       "revId": "54e6613e4005f449ea609eaa19491d0c36e73824",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10fa831_d2931873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-03T12:33:37Z",
+      "side": 1,
+      "message": "Thanks for notifying me about this. SEA is often used in \"bypass mode\" if single encoder or natively simulcast capable. I think we often (always?) create this adapter in chromium just to keep the code path the same everywhere.\n\nI think this log was left by accident and just used during debugging, I\u0027ll remove it.\n\nBut the way, what does \"TYMLTK\" mean? Gemini suggests \"Thank You, My Lord, The King\" but I somehow doubt that 😂",
+      "parentUuid": "1fd8957c_d45f09bf",
+      "revId": "54e6613e4005f449ea609eaa19491d0c36e73824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
