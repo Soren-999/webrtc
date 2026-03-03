@@ -53,10 +53,31 @@ class Dav1dDecoder : public VideoDecoder {
   const char* ImplementationName() const override;
 
  private:
+  // The Dav1d API allows existing bistream buffers to be wrapped
+  // (`dav1d_data_wrap`) to avoid copies. In the general case dav1d can retain
+  // a reference to the wrapped input buffer across decode calls
+  // (`dav1d_send_data`), but in the case of WebRTC and RTP we don't allow for
+  // those type of features to be used for AV1.
+  //
+  // When dav1d is done with an input buffer it will fire the callback provided
+  // to `dav1d_data_wrap`, which in our case we expect to happen as soon as
+  // decoding is done. In case that does not happen we "fail the decoder".
+  //
+  // When the decoder is torn down (`dav1d_close`) the input buffer will be
+  // freed and the callback called. To make sure there is a valid object to
+  // receive the callback we use the `Dav1dDecoder` instance itself instead of
+  // a stack allocated object in the `Decode` function.
+  static void OnDav1dDataReleased(const uint8_t* /* buffer */,
+                                  void* user_data) {
+    auto* decoder = static_cast<Dav1dDecoder*>(user_data);
+    decoder->image_held_by_dav1d_ = false;
+  }
+
   Dav1dContext* context_ = nullptr;
   DecodedImageCallback* decode_complete_callback_ = nullptr;
-
   const bool crop_to_render_resolution_ = false;
+  bool image_held_by_dav1d_ = false;
+  bool dav1d_has_outstanding_image_ = false;
 };
 
 class ScopedDav1dData {
@@ -81,9 +102,6 @@ class ScopedDav1dPicture : public RefCountedNonVirtual<ScopedDav1dPicture> {
 };
 
 constexpr char kDav1dName[] = "dav1d";
-
-// Calling `dav1d_data_wrap` requires a `free_callback` to be registered.
-void NullFreeCallback(const uint8_t* /* buffer */, void* /* opaque */) {}
 
 Dav1dDecoder::Dav1dDecoder() = default;
 
@@ -140,13 +158,25 @@ int32_t Dav1dDecoder::Decode(const EncodedImage& encoded_image,
     return WEBRTC_VIDEO_CODEC_UNINITIALIZED;
   }
 
+  if (dav1d_has_outstanding_image_) {
+    return WEBRTC_VIDEO_CODEC_ERROR;
+  }
+
   ScopedDav1dData scoped_dav1d_data;
   Dav1dData& dav1d_data = scoped_dav1d_data.Data();
   dav1d_data_wrap(&dav1d_data, encoded_image.data(), encoded_image.size(),
-                  /*free_callback=*/&NullFreeCallback,
-                  /*user_data=*/nullptr);
+                  /*free_callback=*/&Dav1dDecoder::OnDav1dDataReleased,
+                  /*user_data=*/this);
+  image_held_by_dav1d_ = true;
+  int decode_res = dav1d_send_data(context_, &dav1d_data);
+  if (image_held_by_dav1d_) {
+    RTC_LOG(LS_WARNING)
+        << "Dav1dDecoder::Decode bitstream buffer not released by dav1d.";
+    dav1d_has_outstanding_image_ = true;
+    return WEBRTC_VIDEO_CODEC_ERROR;
+  }
 
-  if (int decode_res = dav1d_send_data(context_, &dav1d_data)) {
+  if (decode_res != 0) {
     RTC_LOG(LS_WARNING)
         << "Dav1dDecoder::Decode decoding failed with error code "
         << decode_res;
