@@ -34,6 +34,24 @@
       "parentUuid": "d58dfe38_d764284e",
       "revId": "eb77ca050dcce0bd011b5999e1cd49fa9509f0fb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af43031_e8edfe5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-03T09:57:25Z",
+      "side": 1,
+      "message": "I have a better idea actually. I will update the change.",
+      "parentUuid": "b0fcebdd_0e1b6815",
+      "revId": "eb77ca050dcce0bd011b5999e1cd49fa9509f0fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
