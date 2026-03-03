@@ -36,6 +36,7 @@ rtc_library("fuzz_data_helper") {
   deps = [
     "../../modules/rtp_rtcp:rtp_rtcp_format",
     "../../rtc_base:checks",
+    "//third_party/abseil-cpp/absl/base:nullability",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
 
@@ -43,6 +44,15 @@ rtc_library("fuzz_data_helper") {
   visibility = [
     ":*",
     "utils:*",
+  ]
+}
+
+rtc_library("fuzz_data_helper_unittest") {
+  testonly = true
+  sources = [ "fuzz_data_helper_unittest.cc" ]
+  deps = [
+    ":fuzz_data_helper",
+    "..:test_support",
   ]
 }
 
