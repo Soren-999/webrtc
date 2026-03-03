@@ -16,6 +16,23 @@
       "message": "Hi, this is a suggestion for cleanup of the OWNERS files in some video-related directories. It\u0027s loosely based on if you are actively committing code in the repo.\nIf you would like to still be an owner that\u0027s absolutely fine, just let me know!",
       "revId": "01ed8875bac47accdce30c2893a57111f2fa5b5a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ddf264_1cb0b297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5609
+      },
+      "writtenOn": "2026-03-03T15:10:32Z",
+      "side": 1,
+      "message": "LGTM for removing me, i.e. media/,modules/media_capture/ and video/.",
+      "revId": "01ed8875bac47accdce30c2893a57111f2fa5b5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
