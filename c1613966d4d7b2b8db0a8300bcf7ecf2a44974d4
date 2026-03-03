@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90118499_4b38c126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T12:47:15Z",
+      "side": 1,
+      "message": "Thank you for this refactor, this makes the API quite a bit friendlier.\n\nI hope the Code Review Nudger is something recently introduced. If not, we should considering lowering the grace period before nudging from 160 days! :D",
+      "revId": "c1613966d4d7b2b8db0a8300bcf7ecf2a44974d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5692c424_b87918fc",
+        "filename": "test/fuzzers/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T12:47:15Z",
+      "side": 1,
+      "message": "This may be problematic:\nhttps://webrtc-review.googlesource.com/c/src/+/215040\n\n..and I\u0027d rather not see this CL reverted given its humongous size.\n\nCould you 1) do this change in a different file and 2) if not already done, check with Victor if it is better to delete the .cc file?",
+      "range": {
+        "startLine": 764,
+        "startChar": 1,
+        "endLine": 773,
+        "endChar": 1
+      },
+      "revId": "c1613966d4d7b2b8db0a8300bcf7ecf2a44974d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47e1407_255cf33b",
+        "filename": "test/fuzzers/flexfec_sender_fuzzer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T12:47:15Z",
+      "side": 1,
+      "message": "Much nicer to read :)",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "c1613966d4d7b2b8db0a8300bcf7ecf2a44974d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b65fb47_2ac64c91",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T12:47:15Z",
+      "side": 1,
+      "message": "This check seems redundant and can be removed, since absl::string happily allows non-nullptr empty strings:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/openscreen/src/third_party/abseil/src/absl/strings/string_view.h;l\u003d143-161;drc\u003d4f19baf125615e0a38f5504b92880b704c56e01f",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "c1613966d4d7b2b8db0a8300bcf7ecf2a44974d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
