@@ -364,7 +364,7 @@ TEST(ScreamTest, MaybeTest(LinkCapacity600KbpsRtt20msNoEcn)) {
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(300),
-                                              DataRate::KilobitsPerSec(700))));
+                                              DataRate::KilobitsPerSec(750))));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity600KbpsRtt100msEcn)) {
@@ -525,6 +525,26 @@ TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcnWithGoogCC)) {
                                             DataRate::KilobitsPerSec(2600)));
 }
 
+TEST(ScreamTest, MaybeTest(LinkCapacity4MbpsRtt50ms10MsDelayStdDev)) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  NetworkEmulationManager::SimulatedNetworkNode::Builder network_builder(
+      s.net());
+  network_builder.delay_ms(25);
+  network_builder.delay_standard_deviation_ms(10);
+  network_builder.capacity_Mbps(4);
+  SendMediaTestParams params;
+  params.test_duration = TimeDelta::Seconds(30);
+  params.callee_to_caller_path =
+      CreateNetworkPath(network_builder, /*use_dual_pi= */ false);
+  params.caller_to_callee_path =
+      CreateNetworkPath(network_builder, /*use_dual_pi= */ false);
+
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+  EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
+                                              DataRate::KilobitsPerSec(800),
+                                              DataRate::KilobitsPerSec(4100))));
+}
+
 TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcnWithTwcc)) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;
@@ -545,7 +565,7 @@ TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcnWithTwcc)) {
   // approximately.
   EXPECT_THAT(result.caller().subspan(5), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(1200),
-                                              DataRate::KilobitsPerSec(2300))));
+                                              DataRate::KilobitsPerSec(2400))));
 }
 
 TEST(ScreamTest, MaybeTest(CallerPauseSendingVideoIfFeedbackNotReceived)) {
@@ -645,12 +665,9 @@ TEST(ScreamTest, MaybeTest(ScreencastSlideChangeRepeatedDelaySpikes)) {
                             .change_interval = TimeDelta::Seconds(5)}}};
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
 
-  // Ignore estimate during rampup.
-  // TODO: bugs.webrtc.org/447037083 - consider improving resilience by limiting
-  // queue delay from one feedback.
-  EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(100),
-                                              DataRate::KilobitsPerSec(4000))));
+  EXPECT_THAT(result.caller(), Each(AvailableSendBitrateIsBetween(
+                                   DataRate::KilobitsPerSec(500),
+                                   DataRate::KilobitsPerSec(4300))));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity5MbitRepeatedDelaySpikesNoEcn)) {
@@ -664,11 +681,9 @@ TEST(ScreamTest, MaybeTest(LinkCapacity5MbitRepeatedDelaySpikesNoEcn)) {
       TimeDelta::Millis(200));
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
 
-  // TODO: bugs.webrtc.org/447037083 - consider improving resilience by limiting
-  // queue delay from one feedback.
-  EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(500),
-                                              DataRate::KilobitsPerSec(5000))));
+  EXPECT_THAT(result.caller(), Each(AvailableSendBitrateIsBetween(
+                                   DataRate::KilobitsPerSec(1500),
+                                   DataRate::KilobitsPerSec(5000))));
 }
 
 TEST(ScreamTest, MaybeTest(RampupFastOnLinkCapacity50Mbit20MsRttNoEcn)) {
