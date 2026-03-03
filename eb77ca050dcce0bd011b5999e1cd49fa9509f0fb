@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58dfe38_d764284e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-03T08:51:25Z",
+      "side": 1,
+      "message": "Use RTC_GUARDED_BY on the decl. And maybe consider changing name of the mutex now that its scope broadened?",
+      "revId": "eb77ca050dcce0bd011b5999e1cd49fa9509f0fb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
