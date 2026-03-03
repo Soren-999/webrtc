@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74bc17aa_591f659c",
+        "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-03T15:21:07Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/452280/comment/692648e8_e2745c6c/ explains why this does not work. The idea is neat but given how the DTLS/SRTP parts are implemented they do not give any signal.\n\nAs the logging in https://webrtc-review.googlesource.com/c/src/+/452560 shows this gets called with the *encrypted* SRTP packet but this lacks the information whether decryption was successful. So this signal is either not there or relies on the wrong signal of an encrypted packet that has failed decryption.",
+      "parentUuid": "a3834160_2faa2943",
+      "revId": "ab08a8badba6426d544e5fc03794eaa564fa30dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8082d09_a2727e33",
         "filename": "p2p/dtls/dtls_stun_piggyback_controller.cc",
         "patchSetId": 2
