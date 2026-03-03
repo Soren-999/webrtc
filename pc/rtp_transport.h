@@ -17,7 +17,10 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
+#include <vector>
 
+#include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/ecn_marking.h"
@@ -29,6 +32,7 @@
 #include "pc/rtp_transport_internal.h"
 #include "pc/session_description.h"
 #include "rtc_base/async_packet_socket.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/containers/flat_set.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/network/received_packet.h"
@@ -86,8 +90,10 @@ class RtpTransport : public RtpTransportInternal {
 
   bool IsSrtpActive() const override { return false; }
 
-  void UpdateRtpHeaderExtensionMap(
+  void RegisterRtpHeaderExtensionMap(
+      absl::string_view mid,
       const RtpHeaderExtensions& header_extensions) override;
+  void UnregisterRtpHeaderExtensionMap(absl::string_view mid) override;
 
   bool RegisterRtpDemuxerSink(const RtpDemuxerCriteria& criteria,
                               RtpPacketSinkInterface* sink) override;
@@ -147,6 +153,16 @@ class RtpTransport : public RtpTransportInternal {
 
   // Used for identifying the MID for RtpDemuxer.
   RtpHeaderExtensionMap header_extension_map_;
+  // Stores the registered RTP header extensions by MID.
+  // We use a std::vector to preserve the chronological registration order.
+  // In BUNDLE scenarios, RFC 8843 requires consistent extension IDs across
+  // all MIDs. If different MIDs request the same ID for different URIs,
+  // we resolve the conflict by giving precedence to the most recently
+  // registered MID. Preserving the insertion order allows
+  // UnregisterRtpHeaderExtensionMap to correctly fall back to the newest
+  // remaining registration when rebuilding the map.
+  std::vector<std::pair<std::string, RtpHeaderExtensions>>
+      header_extensions_by_mid_;
   // Guard against recursive "ready to send" signals
   bool processing_ready_to_send_ = false;
   ScopedTaskSafety safety_;
