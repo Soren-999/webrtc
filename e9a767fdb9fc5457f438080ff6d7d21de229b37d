@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "765e7ced_b042c447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T16:44:16Z",
+      "side": 1,
+      "message": "Lets remove it then. readability is more important than a bit of writer\u0027s convenience.",
+      "parentUuid": "8143797d_c481cfe7",
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17443e32_b5264245",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-03-03T15:09:16Z",
       "side": 1,
       "message": "Not 100% related to this CL, but is there an implicit lifetime requirement on this class to outlive the data it hands out via Read functions?\n\nIn particular `ReadByteArray` hands out a view into `data_`.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ff55e8_02bba609",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T16:44:16Z",
+      "side": 1,
+      "message": "In some sense yes - FuzzDataHelper wraps fuzz data which is no longer valid after fuzzed function completes.\n\nany view this helpers return allowed to outlive FuzzDataHelper object, but can\u0027t outlive data produced by fuzz framework. That would happen automatically as long as no fuzzed function keeps references to the data it get as input.",
+      "parentUuid": "17443e32_b5264245",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6f2b67_0df7688b",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T16:44:16Z",
+      "side": 1,
+      "message": "I\u0027ve removed this class as it adds more confusiin than help.",
+      "parentUuid": "fa922b2f_4a998b74",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0220c66f_55f56154",
@@ -94,6 +160,30 @@
       "writtenOn": "2026-03-03T15:09:16Z",
       "side": 1,
       "message": "needs a comment explaining what this does",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea4d4a2_63598ff0",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T16:44:16Z",
+      "side": 1,
+      "message": "obsolete now",
+      "parentUuid": "0220c66f_55f56154",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fb90c7_2e9d0391",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T16:44:16Z",
+      "side": 1,
+      "message": "`Read\u003cDelayedReaderDoNotUseDirectly\u003e()` provided a more concise syntax:\n`MyPodStruct s \u003d helper.Read();`\n\nbut `CopyTo` uses more easy to ready syntax.\n```\nMyPodStruct s;\nhelper.CopyTo(\u0026s);\n```\n\nand for concies syntax.... one can still write\n`auto s \u003d helper.Read\u003cMyPodStruct\u003e();`",
+      "parentUuid": "f70ce850_667c04fb",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "468f2d16_233625a3",
@@ -150,6 +264,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d917bb2e_64a82ff4",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T16:44:16Z",
+      "side": 1,
+      "message": "added special handling for boolean.\nNot sure about UB, but still better be safer.\nAlso changed chance of \u0027false\u0027 to be 50% rather than 1/256.\n\nAlso, realized reinterpret_cast of pointers is not needed here at all...\nswitched to safer static_cast.",
+      "parentUuid": "468f2d16_233625a3",
+      "range": {
+        "startLine": 122,
+        "startChar": 13,
+        "endLine": 122,
+        "endChar": 67
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e54f868a_b5fe3c90",
@@ -163,6 +301,30 @@
       "writtenOn": "2026-03-03T15:09:16Z",
       "side": 1,
       "message": "All of these cases are POD types. Should `Read()` be asserting something like `is_trivial` and `is_standard_layout`?\n\nCome to think of it, we may need some requirement like that on `CopyTo` as well",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d783d9a_6699212f",
+        "filename": "test/fuzzers/fuzz_data_helper_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T16:44:16Z",
+      "side": 1,
+      "message": "Reading through is_pod (deprecated in c++20), is_trivial (deprecated in c++26),\ntrying \u0027is_standard_layout\u0027 and see that doesn\u0027t prevent reading std::string....\nconcluded that \u0027is_trivial\u0027 seems to fit best here. in c++26 we\u0027ll need to rethink, but by that time we might migrate to a different fuzzer framework.",
+      "parentUuid": "e54f868a_b5fe3c90",
       "range": {
         "startLine": 23,
         "startChar": 0,
