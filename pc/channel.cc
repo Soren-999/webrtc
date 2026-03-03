@@ -580,7 +580,7 @@ bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
     // extension maps are not merged when BUNDLE is enabled. This is fine
     // because the ID for MID should be consistent among all the RTP transports.
     if (extensions)
-      rtp_transport_->UpdateRtpHeaderExtensionMap(*extensions);
+      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), *extensions);
 
     if (!update_demuxer)
       return true;
@@ -1089,7 +1089,20 @@ bool VoiceChannel::SetRemoteContent_w(const MediaContentDescription* content,
       media_send_channel()->SenderNonSenderRttEnabled());
   last_send_params_ = send_params;
 
-  return UpdateRemoteStreams_w(content, type, error_desc);
+  if (!UpdateRemoteStreams_w(content, type, error_desc)) {
+    return false;
+  }
+
+  if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
+    bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
+        /*update_demuxer=*/false,
+        std::optional<RtpHeaderExtensions>(send_params.extensions), error_desc);
+    if (!success) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 VideoChannel::VideoChannel(
@@ -1265,7 +1278,20 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
   }
   last_send_params_ = send_params;
 
-  return UpdateRemoteStreams_w(content, type, error_desc);
+  if (!UpdateRemoteStreams_w(content, type, error_desc)) {
+    return false;
+  }
+
+  if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
+    bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
+        /*update_demuxer=*/false,
+        std::optional<RtpHeaderExtensions>(send_params.extensions), error_desc);
+    if (!success) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 }  // namespace webrtc

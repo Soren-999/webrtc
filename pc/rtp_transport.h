@@ -29,6 +29,7 @@
 #include "pc/rtp_transport_internal.h"
 #include "pc/session_description.h"
 #include "rtc_base/async_packet_socket.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/containers/flat_set.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/network/received_packet.h"
@@ -86,8 +87,10 @@ class RtpTransport : public RtpTransportInternal {
 
   bool IsSrtpActive() const override { return false; }
 
-  void UpdateRtpHeaderExtensionMap(
+  void RegisterRtpHeaderExtensionMap(
+      absl::string_view mid,
       const RtpHeaderExtensions& header_extensions) override;
+  void UnregisterRtpHeaderExtensionMap(absl::string_view mid) override;
 
   bool RegisterRtpDemuxerSink(const RtpDemuxerCriteria& criteria,
                               RtpPacketSinkInterface* sink) override;
@@ -147,6 +150,7 @@ class RtpTransport : public RtpTransportInternal {
 
   // Used for identifying the MID for RtpDemuxer.
   RtpHeaderExtensionMap header_extension_map_;
+  flat_map<std::string, RtpHeaderExtensions> header_extensions_by_mid_;
   // Guard against recursive "ready to send" signals
   bool processing_ready_to_send_ = false;
   ScopedTaskSafety safety_;
