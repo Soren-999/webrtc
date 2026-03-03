@@ -39,24 +39,26 @@ void DelayBasedCongestionControl::OnTransportPacketsFeedback(
   if (received_packets.empty()) {
     return;
   }
-  TimeDelta one_way_delay_sum;
+
   TimeDelta min_one_way_delay = TimeDelta::PlusInfinity();
+  TimeDelta max_one_way_delay = TimeDelta::Zero();
 
   for (const PacketResult& packet : received_packets) {
     TimeDelta one_way_delay =
         packet.receive_time - packet.sent_packet.send_time;
     next_base_delay_ = std::min(next_base_delay_, one_way_delay);
-    one_way_delay_sum += one_way_delay;
     min_one_way_delay = std::min(min_one_way_delay, one_way_delay);
+    max_one_way_delay = std::max(max_one_way_delay, one_way_delay);
   }
   // `arrival_time_offset` is null if TWCC is used. We assume feedback was sent
   // when the last sent packet was received.
-  TimeDelta rtt_sample = std::max(
+  TimeDelta new_rtt_sample = std::max(
       msg.feedback_time - received_packets.back().sent_packet.send_time -
           received_packets.back().arrival_time_offset.value_or(
               TimeDelta::Zero()),
       TimeDelta::Zero());
-  UpdateSmoothedRtt(rtt_sample);
+  UpdateSmoothedRtt(std::min(new_rtt_sample, last_rtt_sample_));
+  last_rtt_sample_ = new_rtt_sample;
 
   TimeDelta min_queue_delay = min_one_way_delay - min_base_delay();
   if (min_queue_delay > params_.queue_delay_drain_threshold.Get()) {
@@ -66,8 +68,10 @@ void DelayBasedCongestionControl::OnTransportPacketsFeedback(
   } else {
     min_queue_delay_above_threshold_start_ = Timestamp::MinusInfinity();
   }
-  UpdateQueueDelayAverage(one_way_delay_sum /
-                          static_cast<int>(received_packets.size()));
+  UpdateQueueDelayAverage(std::min(min_queue_delay, last_queue_delay_sample_));
+  last_queue_delay_sample_ = min_queue_delay;
+  UpdateQueueDelayMinDevNorm(min_queue_delay);
+  UpdateQueueDelayMaxDevNorm(max_one_way_delay - min_base_delay());
 
   if (msg.feedback_time - last_base_delay_update_ >=
       params_.base_delay_history_update_interval.Get()) {
@@ -78,25 +82,37 @@ void DelayBasedCongestionControl::OnTransportPacketsFeedback(
 }
 
 void DelayBasedCongestionControl::UpdateQueueDelayAverage(
-    TimeDelta one_way_delay) {
-  TimeDelta current_qdelay = one_way_delay - min_base_delay();
-
+    TimeDelta min_qdelay_in_feedback) {
   // `queue_delay_avg_` is updated with a slow attack,fast decay EWMA
   // filter.
-  if (current_qdelay < queue_delay_avg_) {
-    queue_delay_avg_ = current_qdelay;
+  if (min_qdelay_in_feedback < queue_delay_avg_) {
+    queue_delay_avg_ = min_qdelay_in_feedback;
   } else {
     queue_delay_avg_ =
-        params_.queue_delay_avg_g.Get() * current_qdelay +
+        params_.queue_delay_avg_g.Get() * min_qdelay_in_feedback +
         (1.0 - params_.queue_delay_avg_g.Get()) * queue_delay_avg_;
   }
+}
 
-  queue_delay_dev_norm_ =
-      (1.0 - params_.queue_delay_dev_avg_g.Get()) * queue_delay_dev_norm_ +
+void DelayBasedCongestionControl::UpdateQueueDelayMinDevNorm(
+    TimeDelta packet_qdelay) {
+  queue_delay_min_dev_norm_ =
+      (1.0 - params_.queue_delay_dev_avg_g.Get()) * queue_delay_min_dev_norm_ +
       params_.queue_delay_dev_avg_g.Get() *
-          std::clamp((current_qdelay -
-                      params_.queue_delay_dev_normalization.Get() / 4) /
-                         params_.queue_delay_dev_normalization.Get(),
+          std::clamp((packet_qdelay -
+                      params_.queue_delay_min_dev_normalization.Get() / 4) /
+                         params_.queue_delay_min_dev_normalization.Get(),
+                     0.0, 0.2);
+}
+
+void DelayBasedCongestionControl::UpdateQueueDelayMaxDevNorm(
+    TimeDelta packet_qdelay) {
+  queue_delay_max_dev_norm_ =
+      (1.0 - params_.queue_delay_dev_avg_g.Get()) * queue_delay_max_dev_norm_ +
+      params_.queue_delay_dev_avg_g.Get() *
+          std::clamp((packet_qdelay -
+                      params_.queue_delay_max_dev_normalization.Get() / 4) /
+                         params_.queue_delay_max_dev_normalization.Get(),
                      0.0, 0.2);
 }
 
@@ -123,7 +139,8 @@ void DelayBasedCongestionControl::ResetQueueDelay() {
   min_queue_delay_above_threshold_start_ = Timestamp::MinusInfinity();
   last_update_qdelay_avg_time_ = Timestamp::MinusInfinity();
   queue_delay_avg_ = TimeDelta::PlusInfinity();
-  queue_delay_dev_norm_ = 0.0;
+  queue_delay_min_dev_norm_ = 0.0;
+  queue_delay_max_dev_norm_ = 0.0;
 }
 
 DataSize DelayBasedCongestionControl::UpdateReferenceWindow(
