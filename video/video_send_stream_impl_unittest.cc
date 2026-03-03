@@ -183,6 +183,8 @@ class VideoSendStreamImplTest : public ::testing::Test {
     encoder_config.simulcast_layers.push_back(VideoStream());
     encoder_config.simulcast_layers.back().active = true;
     encoder_config.simulcast_layers.back().bitrate_priority = 1.0;
+    encoder_config.simulcast_layers.back().width = 640;
+    encoder_config.simulcast_layers.back().height = 360;
     return encoder_config;
   }
 
@@ -307,10 +309,10 @@ TEST_F(VideoSendStreamImplTest,
   Sequence s;
   // Expect codec max bitrate as max needed bitrate before the encoder has
   // notifed about the actual send streams.
-  EXPECT_CALL(bitrate_allocator_,
-              AddObserver(vss_impl.get(),
-                          Field(&MediaStreamAllocationConfig::max_bitrate_bps,
-                                Eq(one_active_encoding.max_bitrate_bps))))
+  EXPECT_CALL(
+      bitrate_allocator_,
+      AddObserver(vss_impl.get(),
+                  Field(&MediaStreamAllocationConfig::max_bitrate_bps, Eq(0))))
       .InSequence(s);
 
   // Expect the sum of active encodings as max needed bitrate after

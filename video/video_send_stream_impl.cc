@@ -236,32 +236,11 @@ int GetEncoderPriorityBitrate(std::string codec_name,
   return priority_bitrate;
 }
 
-uint32_t GetInitialEncoderMaxBitrate(int initial_encoder_max_bitrate) {
-  if (initial_encoder_max_bitrate > 0)
-    return dchecked_cast<uint32_t>(initial_encoder_max_bitrate);
-
-  // TODO(srte): Make sure max bitrate is not set to negative values. We don't
-  // have any way to handle unset values in downstream code, such as the
-  // bitrate allocator. Previously -1 was implicitly casted to UINT32_MAX, a
-  // behaviour that is not safe. Converting to 10 Mbps should be safe for
-  // reasonable use cases as it allows adding the max of multiple streams
-  // without wrappping around.
-  const int kFallbackMaxBitrateBps = 10000000;
-  // Don't log an error for -1 since this is the default value that is used to
-  // signal that the max bitrate is unset.
-  if (initial_encoder_max_bitrate != -1) {
-    RTC_DLOG(LS_ERROR) << "ERROR: Initial encoder max bitrate = "
-                       << initial_encoder_max_bitrate << " which is <= 0!";
-  }
-  RTC_DLOG(LS_INFO) << "Using default encoder max bitrate = 10 Mbps";
-  return kFallbackMaxBitrateBps;
-}
-
-int GetDefaultMinVideoBitrateBps(VideoCodecType codec_type) {
+DataRate GetDefaultMinVideoBitrate(VideoCodecType codec_type) {
   if (codec_type == VideoCodecType::kVideoCodecAV1) {
-    return kMinDefaultAv1BitrateBps;
+    return DataRate::BitsPerSec(kMinDefaultAv1BitrateBps);
   }
-  return kDefaultMinVideoBitrateBps;
+  return DataRate::BitsPerSec(kDefaultMinVideoBitrateBps);
 }
 
 size_t CalculateMaxHeaderSize(const RtpConfig& config) {
@@ -452,10 +431,14 @@ VideoSendStreamImpl::VideoSendStreamImpl(
       has_active_encodings_(HasActiveEncodings(encoder_config)),
       disable_padding_(true),
       max_padding_bitrate_(0),
-      encoder_min_bitrate_bps_(0),
-      encoder_max_bitrate_bps_(
-          GetInitialEncoderMaxBitrate(encoder_config.max_bitrate_bps)),
-      encoder_target_rate_bps_(0),
+      encoder_min_bitrate_(DataRate::Zero()),
+      encoder_max_bitrate_(
+          encoder_config.max_bitrate_bps <= 0
+              ? std::nullopt
+              : std::make_optional<DataRate>(
+                    DataRate::BitsPerSec(encoder_config.max_bitrate_bps))),
+      configured_max_bitrate_(encoder_max_bitrate_),
+      encoder_target_rate_(DataRate::Zero()),
       encoder_bitrate_priority_(encoder_config.bitrate_priority),
       encoder_av1_priority_bitrate_override_bps_(
           GetEncoderPriorityBitrate(config_.rtp.payload_name,
@@ -469,7 +452,6 @@ VideoSendStreamImpl::VideoSendStreamImpl(
   RTC_DCHECK_LE(config_.rtp.payload_type, 127);
   RTC_DCHECK(!config_.rtp.ssrcs.empty());
   RTC_DCHECK(transport_);
-  RTC_DCHECK_NE(encoder_max_bitrate_bps_, 0);
   RTC_LOG(LS_INFO) << "VideoSendStreamImpl: " << config_.ToString();
 
   RTC_CHECK(
@@ -560,6 +542,12 @@ void VideoSendStreamImpl::ReconfigureVideoEncoder(
   RTC_DCHECK_EQ(content_type_, config.content_type);
   RTC_LOG(LS_INFO) << "Encoder config: " << config.ToString()
                    << " VideoSendStream config: " << config_.ToString();
+
+  configured_max_bitrate_ =
+      config.max_bitrate_bps <= 0
+          ? std::nullopt
+          : std::make_optional<DataRate>(
+                DataRate::BitsPerSec(config.max_bitrate_bps));
 
   has_active_encodings_ = HasActiveEncodings(config);
   if (has_active_encodings_ && rtp_video_sender_->IsActive() && !IsRunning()) {
@@ -716,7 +704,7 @@ void VideoSendStreamImpl::SignalEncoderTimedOut() {
   // If the encoder has not produced anything the last kEncoderTimeOut and it
   // is supposed to, deregister as BitrateAllocatorObserver. This can happen
   // if a camera stops producing frames.
-  if (encoder_target_rate_bps_ > 0) {
+  if (!encoder_target_rate_.IsZero()) {
     RTC_LOG(LS_INFO) << "SignalEncoderTimedOut, Encoder timed out.";
     bitrate_allocator_->RemoveObserver(this);
   }
@@ -728,7 +716,7 @@ void VideoSendStreamImpl::OnBitrateAllocationUpdated(
   // the worker_queue_.
   auto task = [this, allocation] {
     RTC_DCHECK_RUN_ON(&thread_checker_);
-    if (encoder_target_rate_bps_ == 0) {
+    if (encoder_target_rate_.IsZero()) {
       return;
     }
     int64_t now_ms = env_.clock().TimeInMilliseconds();
@@ -788,8 +776,9 @@ void VideoSendStreamImpl::SignalEncoderActive() {
 
 MediaStreamAllocationConfig VideoSendStreamImpl::GetAllocationConfig() const {
   return MediaStreamAllocationConfig{
-      .min_bitrate_bps = static_cast<uint32_t>(encoder_min_bitrate_bps_),
-      .max_bitrate_bps = encoder_max_bitrate_bps_,
+      .min_bitrate_bps = encoder_min_bitrate_.bps<uint32_t>(),
+      .max_bitrate_bps =
+          encoder_max_bitrate_.value_or(DataRate::Zero()).bps<uint32_t>(),
       .pad_up_bitrate_bps =
           static_cast<uint32_t>(disable_padding_ ? 0 : max_padding_bitrate_),
       .priority_bitrate_bps = encoder_av1_priority_bitrate_override_bps_,
@@ -819,17 +808,16 @@ void VideoSendStreamImpl::OnEncoderConfigurationChanged(
 
     const std::optional<DataRate> experimental_min_bitrate =
         GetExperimentalMinVideoBitrate(env_.field_trials(), codec_type);
-    encoder_min_bitrate_bps_ =
-        experimental_min_bitrate
-            ? experimental_min_bitrate->bps()
-            : std::max(streams[0].min_bitrate_bps,
-                       GetDefaultMinVideoBitrateBps(codec_type));
+    encoder_min_bitrate_ = experimental_min_bitrate.value_or(
+        std::max(DataRate::BitsPerSec(streams[0].min_bitrate_bps),
+                 GetDefaultMinVideoBitrate(codec_type)));
     double stream_bitrate_priority_sum = 0;
-    uint32_t encoder_max_bitrate_bps = 0;
+    std::optional<DataRate> max_bitrate_sum;
     for (const auto& stream : streams) {
       // We don't want to allocate more bitrate than needed to inactive streams.
       if (stream.active) {
-        encoder_max_bitrate_bps += stream.max_bitrate_bps;
+        max_bitrate_sum = max_bitrate_sum.value_or(DataRate::Zero()) +
+                          DataRate::BitsPerSec(stream.max_bitrate_bps);
       }
       if (stream.bitrate_priority) {
         RTC_DCHECK_GT(*stream.bitrate_priority, 0);
@@ -838,10 +826,8 @@ void VideoSendStreamImpl::OnEncoderConfigurationChanged(
     }
     RTC_DCHECK_GT(stream_bitrate_priority_sum, 0);
     encoder_bitrate_priority_ = stream_bitrate_priority_sum;
-    if (encoder_max_bitrate_bps > 0) {
-      encoder_max_bitrate_bps_ =
-          std::max(static_cast<uint32_t>(encoder_min_bitrate_bps_),
-                   encoder_max_bitrate_bps);
+    if (max_bitrate_sum.has_value()) {
+      encoder_max_bitrate_ = std::max(encoder_min_bitrate_, *max_bitrate_sum);
     }
 
     // TODO(bugs.webrtc.org/10266): Query the VideoBitrateAllocator instead.
@@ -928,24 +914,25 @@ uint32_t VideoSendStreamImpl::OnBitrateUpdated(BitrateAllocationUpdate update) {
       << "VideoSendStream::Start has not been called.";
 
   rtp_video_sender_->OnBitrateUpdated(update, stats_proxy_.GetSendFrameRate());
-  encoder_target_rate_bps_ = rtp_video_sender_->GetPayloadBitrateBps();
-  const uint32_t protection_bitrate_bps =
-      rtp_video_sender_->GetProtectionBitrateBps();
+  encoder_target_rate_ =
+      DataRate::BitsPerSec(rtp_video_sender_->GetPayloadBitrateBps());
+  const DataRate protection_bitrate =
+      DataRate::BitsPerSec(rtp_video_sender_->GetProtectionBitrateBps());
   DataRate link_allocation = DataRate::Zero();
-  if (encoder_target_rate_bps_ > protection_bitrate_bps) {
-    link_allocation =
-        DataRate::BitsPerSec(encoder_target_rate_bps_ - protection_bitrate_bps);
+  if (encoder_target_rate_ > protection_bitrate) {
+    link_allocation = encoder_target_rate_ - protection_bitrate;
   }
-  encoder_target_rate_bps_ =
-      std::min(encoder_max_bitrate_bps_, encoder_target_rate_bps_);
-  DataRate encoder_target_rate = DataRate::BitsPerSec(encoder_target_rate_bps_);
-  link_allocation = std::max(encoder_target_rate, link_allocation);
+  if (encoder_max_bitrate_.has_value()) {
+    encoder_target_rate_ =
+        std::min(*encoder_max_bitrate_, encoder_target_rate_);
+  }
+  link_allocation = std::max(encoder_target_rate_, link_allocation);
   video_stream_encoder_->OnBitrateUpdated(
-      encoder_target_rate, link_allocation,
+      encoder_target_rate_, link_allocation,
       dchecked_cast<uint8_t>(update.packet_loss_ratio * 256),
       update.round_trip_time.ms(), update.cwnd_reduce_ratio);
-  stats_proxy_.OnSetEncoderTargetRate(encoder_target_rate_bps_);
-  return protection_bitrate_bps;
+  stats_proxy_.OnSetEncoderTargetRate(encoder_target_rate_.bps());
+  return protection_bitrate.bps();
 }
 
 std::optional<DataRate> VideoSendStreamImpl::GetUsedRate() const {

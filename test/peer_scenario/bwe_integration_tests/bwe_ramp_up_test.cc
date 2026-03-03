@@ -16,6 +16,7 @@
 
 #include "api/jsep.h"
 #include "api/media_types.h"
+#include "api/rtp_parameters.h"
 #include "api/rtp_sender_interface.h"
 #include "api/rtp_transceiver_direction.h"
 #include "api/scoped_refptr.h"
@@ -239,12 +240,18 @@ TEST_P(BweRampupWithInitialProbeTest, BweRampUpBothDirectionsWithoutMedia) {
   PeerScenarioClient* caller = s.CreateClient(config);
   PeerScenarioClient* callee = s.CreateClient(config);
 
-  auto transceiver = caller->pc()->AddTransceiver(MediaType::VIDEO);
-  ASSERT_TRUE(transceiver.error().ok());
+  auto video =
+      caller->CreateVideo("video", PeerScenarioClient::VideoSendTrackConfig());
+  auto transceiver = caller->pc()->GetTransceivers()[0];
+  ASSERT_TRUE(transceiver->sender()->GetParameters().encodings.size() > 0);
 
   MockRtpSenderObserver observer;
   EXPECT_CALL(observer, OnFirstPacketSent).Times(0);
-  transceiver.value()->sender()->SetObserver(&observer);
+  transceiver->sender()->SetObserver(&observer);
+
+  video.capturer->Start();
+  s.ProcessMessages(TimeDelta::Millis(100));
+  video.capturer->Stop();
 
   caller->pc()->ReconfigureBandwidthEstimation(
       {.allow_probe_without_media = true});

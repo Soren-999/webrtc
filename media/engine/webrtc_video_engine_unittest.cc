@@ -9998,15 +9998,12 @@ TEST_F(WebRtcVideoChannelBaseTest, EncoderSelectorSwitchCodec) {
 
 TEST_F(WebRtcVideoChannelTest, ScaleResolutionDownToSinglecast) {
   VideoSenderParameters parameters;
-  parameters.codecs.push_back(GetEngineCodec("VP8"));
-  ASSERT_TRUE(send_channel_->SetSenderParameters(parameters));
-
   FakeVideoSendStream* stream = AddSendStream();
   FrameForwarder frame_forwarder;
   FakeFrameSource frame_source(1280, 720, TimeDelta::Seconds(1) / 30,
                                env_.clock().CurrentTime());
-  EXPECT_TRUE(
-      send_channel_->SetVideoSend(last_ssrc_, nullptr, &frame_forwarder));
+  EXPECT_TRUE(send_channel_->SetVideoSend(kSsrc, nullptr, &frame_forwarder));
+  frame_forwarder.IncomingCapturedFrame(frame_source.GetFrame());
 
   {  // TEST scale_resolution_down_to < frame size
     RtpParameters rtp_parameters =
