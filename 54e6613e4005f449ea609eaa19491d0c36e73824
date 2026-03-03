@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd8957c_d45f09bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-03T09:17:02Z",
+      "side": 1,
+      "message": "late drive-by, I just noticed the \"StreamContext ctor parent is null\" logging showing up three times when doing a non-simulcast call on https://webrtc.github.io/samples/src/content/peerconnection/pc1/\nand once on https://fippo.github.io/simulcast-playground/rid-as-mid\n\nNot clear why the first would even use SEA as it does not do simulcast, TYMLTK",
+      "revId": "54e6613e4005f449ea609eaa19491d0c36e73824",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
