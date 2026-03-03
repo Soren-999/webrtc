@@ -16,6 +16,7 @@
 #include <string>
 #include <utility>
 
+#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
@@ -24,6 +25,7 @@
 #include "call/rtp_demuxer.h"
 #include "media/base/rtp_utils.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
+#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "p2p/base/packet_transport_internal.h"
 #include "pc/session_description.h"
@@ -185,9 +187,79 @@ bool RtpTransport::SendPacket(bool rtcp,
   return true;
 }
 
-void RtpTransport::UpdateRtpHeaderExtensionMap(
+void RtpTransport::RegisterRtpHeaderExtensionMap(
+    absl::string_view mid,
     const RtpHeaderExtensions& header_extensions) {
-  header_extension_map_ = RtpHeaderExtensionMap(header_extensions);
+  bool found = false;
+  for (auto& [existing_mid, extensions] : header_extensions_by_mid_) {
+    if (existing_mid == mid) {
+      extensions = header_extensions;
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    header_extensions_by_mid_.emplace_back(std::string(mid), header_extensions);
+  }
+
+  RtpHeaderExtensionMap merged_map;
+
+  // RFC 8843 (BUNDLE) Section 7.1.3 requires that the same local identifier
+  // MUST be used for a given RTP header extension across all m-sections in a
+  // BUNDLE group.
+  // However, during negotiation, or due to buggy endpoints, we might
+  // encounter a transient state where different MIDs have conflicting IDs.
+  // To handle this gracefully, we merge the maps.
+  // Register the newly updated extension map first so it takes precedence
+  // if there are any conflicting IDs with stale maps from other MIDs during
+  // the BUNDLE negotiation phase.
+  for (const auto& extension : header_extensions) {
+    merged_map.RegisterByUri(extension.id, extension.uri);
+  }
+
+  for (const auto& [other_mid, extensions] : header_extensions_by_mid_) {
+    if (other_mid != mid) {
+      for (const auto& extension : extensions) {
+        // Only register if the ID is not already in use.
+        // The newly added extensions from 'header_extensions' have priority.
+        RTPExtensionType type = merged_map.GetType(extension.id);
+        if (type == kRtpExtensionNone) {
+          merged_map.RegisterByUri(extension.id, extension.uri);
+        }
+      }
+    }
+  }
+  header_extension_map_ = std::move(merged_map);
+}
+
+void RtpTransport::UnregisterRtpHeaderExtensionMap(absl::string_view mid) {
+  for (auto it = header_extensions_by_mid_.begin();
+       it != header_extensions_by_mid_.end(); ++it) {
+    if (it->first == mid) {
+      header_extensions_by_mid_.erase(it);
+      break;
+    }
+  }
+
+  RtpHeaderExtensionMap merged_map;
+
+  // Rebuild the merged map from remaining MIDs.
+  // Because `header_extensions_by_mid_` preserves the registration order,
+  // we iterate in reverse (newest first) so that precedence during tie-breaking
+  // is deterministic: more recently registered MIDs win over older ones for
+  // any conflicting IDs (though conflicts mean the SDP is non-compliant as per
+  // RFC 8843).
+  for (auto it = header_extensions_by_mid_.rbegin();
+       it != header_extensions_by_mid_.rend(); ++it) {
+    for (const auto& extension : it->second) {
+      // Only register if the ID is not already in use.
+      RTPExtensionType type = merged_map.GetType(extension.id);
+      if (type == kRtpExtensionNone) {
+        merged_map.RegisterByUri(extension.id, extension.uri);
+      }
+    }
+  }
+  header_extension_map_ = std::move(merged_map);
 }
 
 bool RtpTransport::RegisterRtpDemuxerSink(const RtpDemuxerCriteria& criteria,
