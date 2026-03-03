@@ -16,6 +16,7 @@
 #include <string>
 #include <utility>
 
+#include "absl/strings/string_view.h"
 #include "api/array_view.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
@@ -24,6 +25,7 @@
 #include "call/rtp_demuxer.h"
 #include "media/base/rtp_utils.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
+#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "p2p/base/packet_transport_internal.h"
 #include "pc/session_description.h"
@@ -185,9 +187,43 @@ bool RtpTransport::SendPacket(bool rtcp,
   return true;
 }
 
-void RtpTransport::UpdateRtpHeaderExtensionMap(
+void RtpTransport::RegisterRtpHeaderExtensionMap(
+    absl::string_view mid,
     const RtpHeaderExtensions& header_extensions) {
-  header_extension_map_ = RtpHeaderExtensionMap(header_extensions);
+  header_extensions_by_mid_[std::string(mid)] = header_extensions;
+  RtpHeaderExtensionMap merged_map;
+
+  // Register the newly updated extension map first so it takes precedence
+  // if there are any conflicting IDs with stale maps from other MIDs during
+  // the BUNDLE negotiation phase.
+  for (const auto& extension : header_extensions) {
+    merged_map.RegisterByUri(extension.id, extension.uri);
+  }
+
+  for (const auto& [other_mid, extensions] : header_extensions_by_mid_) {
+    if (other_mid != mid) {
+      for (const auto& extension : extensions) {
+        // Only register if the ID is not already in use.
+        // The newly added extensions from 'header_extensions' have priority.
+        RTPExtensionType type = merged_map.GetType(extension.id);
+        if (type == kRtpExtensionNone) {
+          merged_map.RegisterByUri(extension.id, extension.uri);
+        }
+      }
+    }
+  }
+  header_extension_map_ = std::move(merged_map);
+}
+
+void RtpTransport::UnregisterRtpHeaderExtensionMap(absl::string_view mid) {
+  header_extensions_by_mid_.erase(std::string(mid));
+  RtpHeaderExtensionMap merged_map;
+  for (const auto& [_, extensions] : header_extensions_by_mid_) {
+    for (const auto& extension : extensions) {
+      merged_map.RegisterByUri(extension.id, extension.uri);
+    }
+  }
+  header_extension_map_ = std::move(merged_map);
 }
 
 bool RtpTransport::RegisterRtpDemuxerSink(const RtpDemuxerCriteria& criteria,
