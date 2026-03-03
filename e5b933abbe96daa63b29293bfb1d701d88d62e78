@@ -16,6 +16,69 @@
       "message": "Just replying to comments so far. I\u0027ll still need to do some vetting on the value of this approach.",
       "revId": "e5b933abbe96daa63b29293bfb1d701d88d62e78",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b1dc07_f4683f27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T09:34:00Z",
+      "side": 1,
+      "message": "lg, I have no major concerns with this solution.\nBut I agree that there might be better solution.",
+      "revId": "e5b933abbe96daa63b29293bfb1d701d88d62e78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b136bad0_a0b4600b",
+        "filename": "api/task_queue/task_queue_test.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T09:34:00Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/119\n\n“Declare namespace aliases and using-declarations inside the innermost namespace, whether named or anonymous.”\n\n\n```suggestion\nnamespace webrtc {\nnamespace {\n\nusing ::testing::ElementsAre;\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "e5b933abbe96daa63b29293bfb1d701d88d62e78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c7df3c_5c4e0314",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T09:34:00Z",
+      "side": 1,
+      "message": "yield should be decremented when high priority task is finished, or when it it is taken out of the high_priority_messages_ queue?\n\nFills to me like the latter.\nIn such case `yield_request_count_` can be replaces with `high_priority_messages_.size()`\nor... since you only compare it with zero, with `high_priority_messages_.empty()`",
+      "range": {
+        "startLine": 518,
+        "startChar": 37,
+        "endLine": 518,
+        "endChar": 54
+      },
+      "revId": "e5b933abbe96daa63b29293bfb1d701d88d62e78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
