@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5404319b_6b1c0fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-03T16:58:58Z",
+      "side": 1,
+      "message": "thanks - looks like I have at least a theoretical need for this with batched tasks from SdpOfferAnswer. However, my plan is to isolate use of yielding to a special task batching class for signaling only. If it turns out that there\u0027s not practical value in this, I\u0027ll remove it again. Thanks for great contributions to this.",
+      "revId": "ad39d1ef9fceb1f337262e9ae79943c24e505b88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
