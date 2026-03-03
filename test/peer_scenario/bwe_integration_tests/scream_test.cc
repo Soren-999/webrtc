@@ -525,6 +525,26 @@ TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcnWithGoogCC)) {
                                             DataRate::KilobitsPerSec(2600)));
 }
 
+TEST(ScreamTest, MaybeTest(LinkCapacity4MbpsRtt50msHighDelayVariance)) {
+  PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
+  NetworkEmulationManager::SimulatedNetworkNode::Builder network_builder(
+      s.net());
+  network_builder.delay_ms(25);
+  network_builder.delay_standard_deviation_ms(10);
+  network_builder.capacity_Mbps(4);
+  SendMediaTestParams params;
+  params.test_duration = TimeDelta::Seconds(30);
+  params.callee_to_caller_path =
+      CreateNetworkPath(network_builder, /*use_dual_pi= */ false);
+  params.caller_to_callee_path =
+      CreateNetworkPath(network_builder, /*use_dual_pi= */ false);
+
+  SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
+  EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
+                                              DataRate::KilobitsPerSec(1000),
+                                              DataRate::KilobitsPerSec(4100))));
+}
+
 TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcnWithTwcc)) {
   PeerScenario s(*testing::UnitTest::GetInstance()->current_test_info());
   SendMediaTestParams params;
