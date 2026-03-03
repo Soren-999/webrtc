@@ -16,6 +16,24 @@
       "message": "protocol change so needs discussion",
       "revId": "bc3a8d494ee7a9229187b8378275aae31e4968ee",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1d5531_3c9493f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-03T09:48:27Z",
+      "side": 1,
+      "message": "open question whether this should be done on the initial packet from the server too (in tentative state)",
+      "parentUuid": "af9572d8_80d2122c",
+      "revId": "bc3a8d494ee7a9229187b8378275aae31e4968ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
