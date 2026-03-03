@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2522b3_1e9e773d",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-03T11:32:43Z",
+      "side": 1,
+      "message": "As far as I can tell, this variable just indicates that the decoder is in an error state and I don\u0027t see a way for it to recover from that?\n\nIf so, perhaps we can omit this variable and just call `Release()` if we hit that error condition instead.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 44
+      },
+      "revId": "79d6a78832af3c4caf582429aaf962f04e166910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b194f1_a60182f7",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-03T11:32:43Z",
+      "side": 1,
+      "message": "Validate the return code as well?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 45
+      },
+      "revId": "79d6a78832af3c4caf582429aaf962f04e166910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
