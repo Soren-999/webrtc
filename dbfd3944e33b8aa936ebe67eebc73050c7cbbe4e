@@ -33,6 +33,23 @@
       "message": "Thanks - I didn\u0027t know that existed. Just like the crc32c library that dcsctp used before, this one is also using hardware accelerated instructions where available, so this should be just as good. Thanks!",
       "revId": "dbfd3944e33b8aa936ebe67eebc73050c7cbbe4e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c178ed34_946eab3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-03T09:41:09Z",
+      "side": 1,
+      "message": "addressing chromium compilation failures with https://crrev.com/c/7626738",
+      "revId": "dbfd3944e33b8aa936ebe67eebc73050c7cbbe4e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
