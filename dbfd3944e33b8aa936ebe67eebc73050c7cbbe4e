@@ -16,6 +16,23 @@
       "message": "Noticed abseil provides needed function too (though interface is a bit less nice),\nand dcsctp already depends on abseil.",
       "revId": "dbfd3944e33b8aa936ebe67eebc73050c7cbbe4e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e074b3b_913410ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-03-03T08:49:14Z",
+      "side": 1,
+      "message": "Thanks - I didn\u0027t know that existed. Just like the crc32c library that dcsctp used before, this one is also using hardware accelerated instructions where available, so this should be just as good. Thanks!",
+      "revId": "dbfd3944e33b8aa936ebe67eebc73050c7cbbe4e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
