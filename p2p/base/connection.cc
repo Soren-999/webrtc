@@ -661,8 +661,9 @@ void Connection::MaybeHandleDtlsPiggybackingAttributes(
   if (dtls_piggyback_ack != nullptr) {
     piggyback_acks = dtls_piggyback_ack->GetUInt32Vector();
   }
-  // A response implicitly acknowledges the original embedded packet
-  // when the ack attribute is included.
+  // TODO: bugs.webrtc.org/367395350 - a binding response could
+  // implicitly acknowledge data sent in its associated binding
+  // request.
   if (dtls_piggyback_ack != nullptr && original_request != nullptr) {
     const StunByteStringAttribute* request_dtls_piggyback =
         original_request->msg()->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
@@ -672,6 +673,9 @@ void Connection::MaybeHandleDtlsPiggybackingAttributes(
       if (!piggyback_acks) {
         piggyback_acks = {};
       }
+      bool found =
+          absl::c_find(*piggyback_acks, sent_hash) != piggyback_acks->end();
+      RTC_DCHECK(found);
       piggyback_acks->push_back(sent_hash);
     }
   }
