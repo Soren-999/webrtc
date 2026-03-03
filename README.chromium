@@ -1,6 +1,7 @@
 Name: WebRTC
 URL: This is the canonical repository
 Version: DEPS
+Update Mechanism: Manual
 CPEPrefix: cpe:/a:webrtc_project:webrtc
 License: BSD-3-Clause
 License File: LICENSE
