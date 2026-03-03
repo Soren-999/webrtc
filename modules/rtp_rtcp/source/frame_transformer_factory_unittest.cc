@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <memory>
+#include <span>
 #include <vector>
 
 #include "api/array_view.h"
@@ -34,7 +35,7 @@ TEST(FrameTransformerFactory, CloneAudioFrame) {
   NiceMock<MockTransformableAudioFrame> original_frame;
   uint8_t data[10];
   std::fill_n(data, 10, 5);
-  ArrayView<uint8_t> data_view(data);
+  std::span<uint8_t> data_view(data);
   ON_CALL(original_frame, GetData()).WillByDefault(Return(data_view));
   auto cloned_frame = CloneAudioFrame(&original_frame);
 
@@ -45,7 +46,7 @@ TEST(FrameTransformerFactory, CloneVideoFrame) {
   NiceMock<MockTransformableVideoFrame> original_frame;
   uint8_t data[10];
   std::fill_n(data, 10, 5);
-  ArrayView<uint8_t> data_view(data);
+  std::span<uint8_t> data_view(data);
   EXPECT_CALL(original_frame, GetData()).WillRepeatedly(Return(data_view));
   VideoFrameMetadata metadata;
   std::vector<uint32_t> csrcs{123, 321};

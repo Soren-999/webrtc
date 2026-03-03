@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 #include <optional>
+#include <span>
 #include <utility>
 
 #include "api/array_view.h"
@@ -167,7 +168,7 @@ VideoRtpDepacketizerVp9::Parse(CopyOnWriteBuffer rtp_payload) {
 }
 
 int VideoRtpDepacketizerVp9::ParseRtpPayload(
-    ArrayView<const uint8_t> rtp_payload,
+    std::span<const uint8_t> rtp_payload,
     RTPVideoHeader* video_header) {
   RTC_DCHECK(video_header);
   // Parse mandatory first byte of payload descriptor.

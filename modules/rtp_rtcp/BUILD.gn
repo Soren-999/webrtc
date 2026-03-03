@@ -387,7 +387,6 @@ rtc_library("rtcp_transceiver") {
     ":ntp_time_util",
     ":rtp_rtcp",
     ":rtp_rtcp_format",
-    "../../api:array_view",
     "../../api:rtp_headers",
     "../../api/task_queue",
     "../../api/units:data_rate",
@@ -472,7 +471,6 @@ rtc_library("mock_rtp_rtcp") {
     ":rtp_rtcp",
     ":rtp_rtcp_format",
     "..:module_fec_api",
-    "../../api:array_view",
     "../../api:rtp_headers",
     "../../api/transport:network_control",
     "../../api/units:data_rate",
@@ -505,7 +503,6 @@ if (rtc_include_tests) {
       deps = [
         ":rtp_rtcp",
         "..:module_fec_api",
-        "../../api:array_view",
         "../../rtc_base:checks",
         "../../test:fileutils",
         "../../test:test_main",

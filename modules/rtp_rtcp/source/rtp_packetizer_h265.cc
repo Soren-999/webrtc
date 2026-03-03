@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <span>
 #include <vector>
 
 #include "api/array_view.h"
@@ -26,7 +27,7 @@
 
 namespace webrtc {
 
-RtpPacketizerH265::RtpPacketizerH265(ArrayView<const uint8_t> payload,
+RtpPacketizerH265::RtpPacketizerH265(std::span<const uint8_t> payload,
                                      PayloadSizeLimits limits)
     : limits_(limits), num_packets_left_(0) {
   for (const H264::NaluIndex& nalu : H264::FindNaluIndices(payload)) {
@@ -84,7 +85,7 @@ bool RtpPacketizerH265::GeneratePackets() {
 bool RtpPacketizerH265::PacketizeFu(size_t fragment_index) {
   // Fragment payload into packets (FU).
   // Strip out the original header and leave room for the FU header.
-  ArrayView<const uint8_t> fragment = input_fragments_[fragment_index];
+  std::span<const uint8_t> fragment = input_fragments_[fragment_index];
   PayloadSizeLimits limits = limits_;
   // Refer to section 4.4.3 in RFC7798, each FU fragment will have a 2-bytes
   // payload header and a one-byte FU header. DONL is not supported so ignore
@@ -144,7 +145,7 @@ int RtpPacketizerH265::PacketizeAp(size_t fragment_index) {
   size_t payload_size_left = limits_.max_payload_len;
   int aggregated_fragments = 0;
   size_t fragment_headers_length = 0;
-  ArrayView<const uint8_t> fragment = input_fragments_[fragment_index];
+  std::span<const uint8_t> fragment = input_fragments_[fragment_index];
   RTC_CHECK_GE(payload_size_left, fragment.size());
   ++num_packets_left_;
 
@@ -247,7 +248,7 @@ void RtpPacketizerH265::NextAggregatePacket(RtpPacketToSend* rtp_packet) {
   uint8_t temporal_id_min = kH265MaxTemporalId;
   while (packet->aggregated) {
     // Add NAL unit length field.
-    ArrayView<const uint8_t> fragment = packet->source_fragment;
+    std::span<const uint8_t> fragment = packet->source_fragment;
     uint8_t layer_id = ((fragment[0] & kH265LayerIDHMask) << 5) |
                        ((fragment[1] & kH265LayerIDLMask) >> 3);
     layer_id_min = std::min(layer_id_min, layer_id);
@@ -310,7 +311,7 @@ void RtpPacketizerH265::NextFragmentPacket(RtpPacketToSend* rtp_packet) {
   // Now update payload_hdr_h with FU type.
   payload_hdr_h = (payload_hdr_h & kH265TypeMaskN) |
                   (H265::NaluType::kFu << 1) | layer_id_h;
-  ArrayView<const uint8_t> fragment = packet->source_fragment;
+  std::span<const uint8_t> fragment = packet->source_fragment;
   uint8_t* buffer = rtp_packet->AllocatePayload(
       kH265FuHeaderSizeBytes + kH265PayloadHeaderSizeBytes + fragment.size());
   RTC_CHECK(buffer);
