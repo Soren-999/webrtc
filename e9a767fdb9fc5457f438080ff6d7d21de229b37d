@@ -16,6 +16,161 @@
       "message": "I have too many distracting ideas...\nHere is another idea to make FuzzDataHelper more helpful.\n\nOnce again, no rush, just think it can make fuzzers a bit cleaner if we want to migrate all of them to use FuzzDataHelper.",
       "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8143797d_c481cfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T15:09:16Z",
+      "side": 1,
+      "message": "Thank you for this change!\n\nI am excited about adding support for non-integer types.\n\nI hesitate about the `DelayedReaderDoNotUseDirectly`, because it makes the fuzzer helper class relatively complex for a non-expert reader and I am not confident whether it creates new dangerous use cases. Could you find ask from WebRTC Core to have a look at those parts?",
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17443e32_b5264245",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T15:09:16Z",
+      "side": 1,
+      "message": "Not 100% related to this CL, but is there an implicit lifetime requirement on this class to outlive the data it hands out via Read functions?\n\nIn particular `ReadByteArray` hands out a view into `data_`.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa922b2f_4a998b74",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T15:09:16Z",
+      "side": 1,
+      "message": "needs a comment explaining what this does",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0220c66f_55f56154",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T15:09:16Z",
+      "side": 1,
+      "message": "needs a comment explaining what this does",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70ce850_667c04fb",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T15:09:16Z",
+      "side": 1,
+      "message": "I\u0027m not the most expert expert at template stuff. Is this basically providing the same service as `Read\u003cDelayedReaderDoNotUseDirectly\u003e()`?\n\nIf yes, is it the case that either all the fuzzers should be migrated to the new option, or we don\u0027t need the new, less straightforward `DelayedReaderDoNotUseDirectly` variant?",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468f2d16_233625a3",
+        "filename": "test/fuzzers/fuzz_data_helper.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T15:09:16Z",
+      "side": 1,
+      "message": "Is this UB for `T \u003d\u003d bool` since it can assign some non-`{0, 1}` value to it?",
+      "range": {
+        "startLine": 122,
+        "startChar": 13,
+        "endLine": 122,
+        "endChar": 67
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54f868a_b5fe3c90",
+        "filename": "test/fuzzers/fuzz_data_helper_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-03T15:09:16Z",
+      "side": 1,
+      "message": "All of these cases are POD types. Should `Read()` be asserting something like `is_trivial` and `is_standard_layout`?\n\nCome to think of it, we may need some requirement like that on `CopyTo` as well",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "e9a767fdb9fc5457f438080ff6d7d21de229b37d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
