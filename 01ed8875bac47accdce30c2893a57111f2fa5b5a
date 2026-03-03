@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb20799_6c2dec51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-03T14:14:13Z",
+      "side": 1,
+      "message": "Hi, this is a suggestion for cleanup of the OWNERS files in some video-related directories. It\u0027s loosely based on if you are actively committing code in the repo.\nIf you would like to still be an owner that\u0027s absolutely fine, just let me know!",
+      "revId": "01ed8875bac47accdce30c2893a57111f2fa5b5a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
