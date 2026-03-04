@@ -464,9 +464,8 @@ class WebRtcVoiceReceiveChannel final
   class WebRtcAudioReceiveStream;
   std::map<uint32_t, WebRtcAudioReceiveStream*> recv_streams_
       RTC_GUARDED_BY(worker_thread_);
-  std::vector<RtpExtension> recv_rtp_extensions_ RTC_GUARDED_BY(worker_thread_);
-  RtpHeaderExtensionMap recv_rtp_extension_map_
-      RTC_GUARDED_BY(network_thread_checker_);
+
+  AudioReceiverParameters recv_params_ RTC_GUARDED_BY(worker_thread_);
 
   std::optional<AudioSendStream::Config::SendCodecSpec> send_codec_spec_
       RTC_GUARDED_BY(worker_thread_);
