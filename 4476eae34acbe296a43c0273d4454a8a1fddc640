@@ -140,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "759a8287_907406fd",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47c80df0_e53673b5",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746cad3c_490863ae",
@@ -193,6 +211,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feed2fc_18c5e072",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e0092bb_84ddb248",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e7b6280_3f19e7d7",
@@ -224,6 +260,24 @@
           ]
         }
       ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b6f000_db69b72a",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2436,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7b6280_3f19e7d7",
       "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -297,6 +351,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1890dd4a_87618a6f",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab7bb43e_c265d136",
+      "range": {
+        "startLine": 2459,
+        "startChar": 4,
+        "endLine": 2459,
+        "endChar": 24
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b665846b_25763068",
@@ -334,6 +412,30 @@
           ]
         }
       ],
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62da1569_76db21a4",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2469,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b665846b_25763068",
+      "range": {
+        "startLine": 2469,
+        "startChar": 4,
+        "endLine": 2469,
+        "endChar": 5
+      },
       "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -464,6 +566,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0af717f_e00d212e",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1503b09b_146b936b",
+      "range": {
+        "startLine": 2529,
+        "startChar": 0,
+        "endLine": 2530,
+        "endChar": 24
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114d01d8_6fc03f2c",
@@ -487,6 +613,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18f6fef_677fbb7e",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114d01d8_6fc03f2c",
+      "range": {
+        "startLine": 2539,
+        "startChar": 4,
+        "endLine": 2539,
+        "endChar": 55
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "206aba3a_6ba75af2",
@@ -500,6 +650,30 @@
       "writtenOn": "2026-01-15T14:26:24Z",
       "side": 1,
       "message": "Use std::clamp?",
+      "range": {
+        "startLine": 2542,
+        "startChar": 2,
+        "endLine": 2542,
+        "endChar": 65
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed144428_7bf2cd50",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206aba3a_6ba75af2",
       "range": {
         "startLine": 2542,
         "startChar": 2,
