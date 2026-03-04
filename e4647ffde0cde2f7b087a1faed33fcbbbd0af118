@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485f38a5_cde57b49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:39:12Z",
+      "side": 1,
+      "message": "I would like to reiterate that my goal with this CL wasn’t to take long-term ownership of this area, but rather to surface a concrete issue I encountered and help point the team to where the problem appears to be.\n\nI won’t be able to continue working on this. I’ll leave the code in its current state and defer to you to implement it if needed, or use it as a reference in case you decide to approach it differently in the future.",
+      "revId": "e4647ffde0cde2f7b087a1faed33fcbbbd0af118",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
