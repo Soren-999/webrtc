@@ -425,6 +425,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c46208_620497dc",
+        "filename": "modules/audio_device/mac/audio_device_mac.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:19:07Z",
+      "side": 1,
+      "message": "The suggested diff removes the bypass but doesn\u0027t add AudioConverterSetProperty calls to configure the channel layout, so it would regress multi-channel Float32 devices back to the original bug. I\u0027m happy to adopt the AudioConverterSetProperty approach instead if it works, but I\u0027d need to verify it actually fixes the issue on affected hardware before removing the bypass. Can you point me toward the specific property keys and layout values you\u0027d expect to work here (e.g. kAudioConverterInputChannelLayout with kAudioChannelLayoutTag_DiscreteInOrder)? Once that\u0027s confirmed to work, the bypass can be dropped entirely. I\u0027ll also adopt the mBuffers[0] style in any case since it\u0027s cleaner.",
+      "parentUuid": "e3921298_c1009f43",
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1503b09b_146b936b",
         "filename": "modules/audio_device/mac/audio_device_mac.cc",
         "patchSetId": 1
