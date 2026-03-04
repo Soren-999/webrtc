@@ -22,6 +22,30 @@
       },
       "revId": "058b96300e582a51a969e17954ce3efe46303a2f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1880f81e_563366b4",
+        "filename": "g3doc/style-guide.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-04T09:20:26Z",
+      "side": 1,
+      "message": "oops, thank you!",
+      "parentUuid": "80005c6d_bb7c85f9",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "058b96300e582a51a969e17954ce3efe46303a2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
