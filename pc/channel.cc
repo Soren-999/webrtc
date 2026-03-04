@@ -975,7 +975,6 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
-  bool update_header_extensions = true;
   // TODO: issues.webrtc.org/383078466 - remove if pushdown on answer is enough.
   media_send_channel()->SetExtmapAllowMixed(content->extmap_allow_mixed());
 
@@ -1031,10 +1030,7 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
       criteria_modified,
-      update_header_extensions
-          ? std::optional<RtpHeaderExtensions>(recv_params.extensions)
-          : std::nullopt,
-      error_desc);
+      std::optional<RtpHeaderExtensions>(recv_params.extensions), error_desc);
 
   // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
@@ -1153,7 +1149,6 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
-  bool update_header_extensions = true;
   // TODO: issues.webrtc.org/383078466 - remove if pushdown on answer is enough.
   media_send_channel()->SetExtmapAllowMixed(content->extmap_allow_mixed());
 
@@ -1220,10 +1215,7 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
       criteria_modified,
-      update_header_extensions
-          ? std::optional<RtpHeaderExtensions>(recv_params.extensions)
-          : std::nullopt,
-      error_desc);
+      std::optional<RtpHeaderExtensions>(recv_params.extensions), error_desc);
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
