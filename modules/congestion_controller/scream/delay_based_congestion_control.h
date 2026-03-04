@@ -63,28 +63,34 @@ class DelayBasedCongestionControl {
 
   TimeDelta queue_delay() const { return queue_delay_avg_; }
 
-  double queue_delay_dev_norm() const { return queue_delay_dev_norm_; }
+  double queue_delay_min_dev_norm() const { return queue_delay_min_dev_norm_; }
+  double queue_delay_max_dev_norm() const { return queue_delay_max_dev_norm_; }
 
-  // Scales the reference window increase/decrease due to increased delay if L4S
-  // does not appear to be used. See 4.2.2.1.
-  double ref_window_scale_factor_due_to_increased_delay() const {
-    return std::clamp(
-        1 - queue_delay_avg_ / (params_.queue_delay_target.Get() / 4), 0.1,
-        1.0);
-  }
-
-  // Scales the reference window increase/decrease due to delay variation.
-  // See 4.2.2.1 and 4.2.2.2. The scale factor is 0.0 if the delay variation
-  // is higher than the threshold, and decreases linearly to 1.0 if the delay
-  // variation is zero.
-  double ref_window_scale_factor_due_to_delay_variation(
+  // Scales the reference window increase/decrease due to the minimum queue
+  // delay per feedback variation. See 4.2.2.1 and 4.2.2.2. The scale factor is
+  // 0.0 if the delay variation is higher than the threshold, and decreases
+  // linearly to 1.0 if the delay variation is zero.
+  double ref_window_scale_factor_due_to_min_delay_variation(
       double ref_window_mss_ratio) const {
     // 4.2.1.4.
     double queue_delay_dev_norm_threshold =
         std::max(0.05, 0.1 * (1.0 - ref_window_mss_ratio / 0.1));
-    return std::clamp((queue_delay_dev_norm_threshold - queue_delay_dev_norm_) /
-                          queue_delay_dev_norm_threshold,
-                      0.0, 1.0);
+    return std::clamp(
+        (queue_delay_dev_norm_threshold - queue_delay_min_dev_norm_) /
+            queue_delay_dev_norm_threshold,
+        0.0, 1.0);
+  }
+  // Scales the reference window increase/decrease due to the maximum queue
+  // delay per feedback variation.
+  double ref_window_scale_factor_due_to_max_delay_variation(
+      double ref_window_mss_ratio) const {
+    // 4.2.1.4.
+    double queue_delay_dev_norm_threshold =
+        std::max(0.05, 0.1 * (1.0 - ref_window_mss_ratio / 0.1));
+    return std::clamp(
+        (queue_delay_dev_norm_threshold - queue_delay_max_dev_norm_) /
+            queue_delay_dev_norm_threshold,
+        0.0, 1.0);
   }
 
   TimeDelta rtt() const { return last_smoothed_rtt_; }
@@ -97,6 +103,8 @@ class DelayBasedCongestionControl {
   }
   void UpdateSmoothedRtt(TimeDelta rtt_sample);
   void UpdateQueueDelayAverage(TimeDelta one_way_delay);
+  void UpdateQueueDelayMinDevNorm(TimeDelta packet_qdelay);
+  void UpdateQueueDelayMaxDevNorm(TimeDelta packet_qdelay);
 
   const ScreamV2Parameters params_;
 
@@ -110,9 +118,12 @@ class DelayBasedCongestionControl {
 
   Timestamp min_queue_delay_above_threshold_start_ = Timestamp::MinusInfinity();
   TimeDelta last_smoothed_rtt_ = TimeDelta::Zero();
+  TimeDelta last_rtt_sample_ = TimeDelta::PlusInfinity();
   Timestamp last_update_qdelay_avg_time_ = Timestamp::MinusInfinity();
+  TimeDelta last_queue_delay_sample_ = TimeDelta::PlusInfinity();
   TimeDelta queue_delay_avg_ = TimeDelta::PlusInfinity();
-  double queue_delay_dev_norm_ = 0.0;
+  double queue_delay_min_dev_norm_ = 0.0;
+  double queue_delay_max_dev_norm_ = 0.0;
 };
 
 }  // namespace webrtc
