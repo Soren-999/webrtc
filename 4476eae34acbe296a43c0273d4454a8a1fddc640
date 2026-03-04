@@ -871,6 +871,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73112277_cb35d144",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:36:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c217d312_da28ff7d",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 314,
+        "endChar": 69
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30d8d3fa_0f2139da",
@@ -884,6 +908,30 @@
       "writtenOn": "2026-01-15T14:26:24Z",
       "side": 1,
       "message": "This comments are good for debugging, but not suitable for maintaining the code. \nE.g., after landing this, the notion of what the bug is will be unknown to future users. And there is no description of what the bug is.",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 433,
+        "endChar": 70
+      },
+      "revId": "4476eae34acbe296a43c0273d4454a8a1fddc640",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3722de5_d60ff59b",
+        "filename": "modules/audio_device/mac/audio_loopback_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 4578619
+      },
+      "writtenOn": "2026-03-04T02:36:23Z",
+      "side": 1,
+      "message": "Updated it. Hopefully, that makes more sense.",
+      "parentUuid": "30d8d3fa_0f2139da",
       "range": {
         "startLine": 431,
         "startChar": 2,
