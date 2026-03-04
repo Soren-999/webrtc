@@ -33,6 +33,24 @@
       "message": "I think we should allow creating SframeEncrypter only before first offer/answer. Which means we might need to do one update here, to change the definition to:\n```\n  virtual RTCErrorOr\u003cscoped_refptr\u003cSframeEncrypterInterface\u003e\u003e CreateSframeEncrypterOrError(\n      const SframeEncrypterInit\u0026 options) {\n    RTC_DCHECK_NOTREACHED();\n    return nullptr;\n  }\n```\n\nThe same would apply to the decrypter.",
       "revId": "9bc3d5c5c618dd6b8ff8528617c1e31ce7345ed8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d26b910_7c1f1d1c",
+        "filename": "api/rtp_sender_interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-04T16:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6178e362_8b82a812",
+      "revId": "9bc3d5c5c618dd6b8ff8528617c1e31ce7345ed8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
