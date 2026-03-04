@@ -68,7 +68,7 @@ class LazyNetEqSimulator {
   LazyNetEqSimulator(const ParsedRtcEventLog& parsed_log,
                      const AnalyzerConfig& config);
 
-  void SetReplacementAudioFile(absl::string_view replacement_file_name,
+  void SetReplacementAudioFile(absl::string_view wav_data,
                                int file_sample_rate_hz);
 
   const NetEqStatsGetterMap& GetStats() const;
@@ -76,14 +76,14 @@ class LazyNetEqSimulator {
  private:
   const ParsedRtcEventLog& parsed_log_;
   const AnalyzerConfig config_;
-  std::string replacement_file_name_;
+  std::string replacement_audio_data_;
   int file_sample_rate_hz_ = 48000;
   mutable std::optional<NetEqStatsGetterMap> neteq_stats_;
 };
 
 NetEqStatsGetterMap SimulateNetEq(const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,
-                                  absl::string_view replacement_file_name,
+                                  absl::string_view wav_data,
                                   int file_sample_rate_hz,
                                   const FieldTrialsView* field_trials);
 

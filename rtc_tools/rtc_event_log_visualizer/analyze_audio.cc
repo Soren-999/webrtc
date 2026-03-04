@@ -245,7 +245,7 @@ class ReplacementAudioDecoderFactory : public AudioDecoderFactory {
 std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
     const ParsedRtcEventLog& parsed_log,
     uint32_t ssrc,
-    absl::string_view replacement_file_name,
+    absl::string_view wav_data,
     int file_sample_rate_hz,
     const FieldTrialsView* field_trials) {
   std::unique_ptr<test::NetEqInput> input =
@@ -263,7 +263,7 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
   std::unique_ptr<test::VoidAudioSink> output(new test::VoidAudioSink());
 
   scoped_refptr<AudioDecoderFactory> decoder_factory =
-      make_ref_counted<ReplacementAudioDecoderFactory>(replacement_file_name,
+      make_ref_counted<ReplacementAudioDecoderFactory>(wav_data,
                                                        file_sample_rate_hz);
 
   test::NetEqTest::DecoderMap codecs = {
@@ -290,14 +290,13 @@ std::unique_ptr<test::NetEqStatsGetter> CreateNetEqTestAndRun(
 
 NetEqStatsGetterMap SimulateNetEq(const ParsedRtcEventLog& parsed_log,
                                   const AnalyzerConfig& config,
-                                  absl::string_view replacement_file_name,
+                                  absl::string_view wav_data,
                                   int file_sample_rate_hz,
                                   const FieldTrialsView* field_trials) {
   NetEqStatsGetterMap neteq_stats;
   for (uint32_t ssrc : parsed_log.incoming_audio_ssrcs()) {
-    std::unique_ptr<test::NetEqStatsGetter> stats =
-        CreateNetEqTestAndRun(parsed_log, ssrc, replacement_file_name,
-                              file_sample_rate_hz, field_trials);
+    std::unique_ptr<test::NetEqStatsGetter> stats = CreateNetEqTestAndRun(
+        parsed_log, ssrc, wav_data, file_sample_rate_hz, field_trials);
     if (stats) {
       neteq_stats[ssrc] = std::move(stats);
     }
@@ -517,17 +516,16 @@ LazyNetEqSimulator::LazyNetEqSimulator(const ParsedRtcEventLog& parsed_log,
                                        const AnalyzerConfig& config)
     : parsed_log_(parsed_log), config_(config) {}
 
-void LazyNetEqSimulator::SetReplacementAudioFile(
-    absl::string_view replacement_file_name,
-    int file_sample_rate_hz) {
-  replacement_file_name_ = std::string(replacement_file_name);
+void LazyNetEqSimulator::SetReplacementAudioFile(absl::string_view wav_data,
+                                                 int file_sample_rate_hz) {
+  replacement_audio_data_ = std::string(wav_data);
   file_sample_rate_hz_ = file_sample_rate_hz;
 }
 
 const NetEqStatsGetterMap& LazyNetEqSimulator::GetStats() const {
   if (!neteq_stats_) {
     neteq_stats_ =
-        SimulateNetEq(parsed_log_, config_, replacement_file_name_,
+        SimulateNetEq(parsed_log_, config_, replacement_audio_data_,
                       file_sample_rate_hz_, &config_.env_.field_trials());
   }
   return *neteq_stats_;
