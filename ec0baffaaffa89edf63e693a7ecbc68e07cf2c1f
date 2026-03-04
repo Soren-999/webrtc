@@ -33,6 +33,23 @@
       "message": "@ilnik@webrtc.org any chance you can submit to CQ? I don\u0027t have permissions to do that",
       "revId": "ec0baffaaffa89edf63e693a7ecbc68e07cf2c1f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd9a4f4_8a297355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4625563
+      },
+      "writtenOn": "2026-03-04T08:11:02Z",
+      "side": 1,
+      "message": "@tommi@webrtc.org Hi, tagging you since you\u0027re a CO and I don\u0027t have CQ perms\nany chance you can submit to CQ on my behalf?",
+      "revId": "ec0baffaaffa89edf63e693a7ecbc68e07cf2c1f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
