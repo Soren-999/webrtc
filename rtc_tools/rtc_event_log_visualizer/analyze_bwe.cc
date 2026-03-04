@@ -759,8 +759,10 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
   TimeSeries l4s_alpha_v_series("L4sAlphaV", LineStyle::kStep);
   TimeSeries ref_window_scale_factor_due_to_increased_delay(
       "RefWindowScaleFactorDueToIncreasedDelay", LineStyle::kStep);
-  TimeSeries ref_window_scale_factor_due_to_delay_variation(
-      "RefWindowScaleFactorDueToDelayVariation", LineStyle::kStep);
+  TimeSeries ref_window_scale_factor_due_to_min_delay_variation(
+      "RefWindowScaleFactorDueToMinDelayVariation", LineStyle::kStep);
+  TimeSeries ref_window_scale_factor_due_to_max_delay_variation(
+      "RefWindowScaleFactorDueToMaxDelayVariation", LineStyle::kStep);
   TimeSeries ref_window_scale_factor_close_to_ref_window_i(
       "RefWindowScaleFactorCloseToRefWindowI", LineStyle::kStep);
   TimeSeries ref_window_combined_increase_scale_factor(
@@ -777,12 +779,12 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
                                          state.l4s_alpha);
     l4s_alpha_v_series.points.emplace_back(config.GetCallTimeSec(state.time),
                                            state.l4s_alpha_v);
-    ref_window_scale_factor_due_to_increased_delay.points.emplace_back(
+    ref_window_scale_factor_due_to_min_delay_variation.points.emplace_back(
         config.GetCallTimeSec(state.time),
-        state.ref_window_scale_factor_due_to_increased_delay);
-    ref_window_scale_factor_due_to_delay_variation.points.emplace_back(
+        state.ref_window_scale_factor_due_to_min_delay_variation);
+    ref_window_scale_factor_due_to_max_delay_variation.points.emplace_back(
         config.GetCallTimeSec(state.time),
-        state.ref_window_scale_factor_due_to_delay_variation);
+        state.ref_window_scale_factor_due_to_max_delay_variation);
     ref_window_scale_factor_close_to_ref_window_i.points.emplace_back(
         config.GetCallTimeSec(state.time),
         state.ref_window_scale_factor_close_to_ref_window_i);
@@ -794,9 +796,9 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
   plot->AppendTimeSeries(std::move(l4s_alpha_series));
   plot->AppendTimeSeries(std::move(l4s_alpha_v_series));
   plot->AppendTimeSeries(
-      std::move(ref_window_scale_factor_due_to_increased_delay));
+      std::move(ref_window_scale_factor_due_to_min_delay_variation));
   plot->AppendTimeSeries(
-      std::move(ref_window_scale_factor_due_to_delay_variation));
+      std::move(ref_window_scale_factor_due_to_max_delay_variation));
   plot->AppendTimeSeries(
       std::move(ref_window_scale_factor_close_to_ref_window_i));
   plot->AppendTimeSeries(std::move(ref_window_combined_increase_scale_factor));

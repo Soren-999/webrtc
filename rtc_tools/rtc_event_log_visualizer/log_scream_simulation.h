@@ -56,8 +56,8 @@ class LogScreamSimulation {
     SendWindowUsage send_window_usage = kBelowRefWindow;
 
     double queue_delay_dev_norm = 0;
-    double ref_window_scale_factor_due_to_increased_delay = 0.0;
-    double ref_window_scale_factor_due_to_delay_variation = 0.0;
+    double ref_window_scale_factor_due_to_min_delay_variation = 0.0;
+    double ref_window_scale_factor_due_to_max_delay_variation = 0.0;
     double ref_window_scale_factor_close_to_ref_window_i = 0.0;
     double ref_window_combined_increase_scale_factor = 0.0;
     double l4s_alpha = 0.0;
