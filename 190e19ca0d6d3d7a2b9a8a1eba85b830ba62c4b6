@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3244fb95_6423eafd",
+        "filename": "modules/audio_processing/aec3/render_delay_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-04T14:56:31Z",
+      "side": 1,
+      "message": "Would it be possible to move these computations to be part of the DelayEstimate class?\nI.e., as it is manipulating properties of that class it would seem good to bundle that into the class itself.\n\nThat would also allow updating these fields in other places where the delay changes.",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 57
+      },
+      "revId": "190e19ca0d6d3d7a2b9a8a1eba85b830ba62c4b6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
