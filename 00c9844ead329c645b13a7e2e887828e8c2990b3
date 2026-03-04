@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "deea87ad_e751421e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-04T13:08:22Z",
+      "side": 1,
+      "message": "Do mark this one as a dependency on 452260 by using \"git cl upstream\" or \"git set-upstream-to\" (+ rebase). That will make Gerritt do the Right Thing when uploading the CL.",
+      "parentUuid": "a5295ecb_ed086007",
+      "revId": "00c9844ead329c645b13a7e2e887828e8c2990b3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28588ef2_6a339559",
         "filename": "pc/sdp_offer_answer.cc",
         "patchSetId": 15
