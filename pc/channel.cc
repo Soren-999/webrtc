@@ -576,11 +576,9 @@ bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
       return false;
     }
 
-    // NOTE: This doesn't take the BUNDLE case in account meaning the RTP header
-    // extension maps are not merged when BUNDLE is enabled. This is fine
-    // because the ID for MID should be consistent among all the RTP transports.
-    if (extensions)
-      rtp_transport_->UpdateRtpHeaderExtensionMap(*extensions);
+    if (extensions) {
+      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), *extensions);
+    }
 
     if (!update_demuxer)
       return true;
