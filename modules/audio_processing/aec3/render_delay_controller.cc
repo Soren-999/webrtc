@@ -149,9 +149,16 @@ std::optional<DelayEstimate> RenderDelayControllerImpl::GetDelay(
     const bool use_hysteresis =
         last_delay_estimate_quality_ == DelayEstimate::Quality::kRefined &&
         delay_samples_->quality == DelayEstimate::Quality::kRefined;
-    delay_ = ComputeBufferDelay(
+    DelayEstimate updated_delay = ComputeBufferDelay(
         delay_, use_hysteresis ? hysteresis_limit_blocks_ : 0, *delay_samples_);
-    last_delay_estimate_quality_ = delay_samples_->quality;
+    size_t blocks_since_last_change =
+        delay_ == std::nullopt ? 0 : delay_->blocks_since_last_change;
+    bool delay_changed =
+        delay_ == std::nullopt || delay_->delay != updated_delay.delay;
+    delay_ = updated_delay;
+    delay_->blocks_since_last_change =
+        delay_changed ? 0 : blocks_since_last_change + 1;
+    last_delay_estimate_quality_ = delay_->quality;
   }
 
   metrics_.Update(delay_samples_ ? std::optional<size_t>(delay_samples_->delay)
@@ -163,7 +170,6 @@ std::optional<DelayEstimate> RenderDelayControllerImpl::GetDelay(
                         delay_samples ? delay_samples->delay : 0);
   data_dumper_->DumpRaw("aec3_render_delay_controller_buffer_delay",
                         delay_ ? delay_->delay : 0);
-
   return delay_;
 }
 
