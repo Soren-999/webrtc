@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80005c6d_bb7c85f9",
+        "filename": "g3doc/style-guide.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-04T08:49:58Z",
+      "side": 1,
+      "message": "Use the webrtc.org format. You can use bug juggler in the bug for a reminder 😊",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "058b96300e582a51a969e17954ce3efe46303a2f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
