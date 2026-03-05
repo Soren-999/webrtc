@@ -46,6 +46,30 @@
       },
       "revId": "190e19ca0d6d3d7a2b9a8a1eba85b830ba62c4b6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af4f011_e364194f",
+        "filename": "modules/audio_processing/aec3/render_delay_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-05T12:00:43Z",
+      "side": 1,
+      "message": "Good find!\nHowever, with that change, I\u0027m a bit confused about how the CL actually accomplishes what it says in the CL description.\n\nI.e., it seems like a good cleanup CL, but does it really add anything new in terms of propagating the delay estimator fields into AecState?",
+      "parentUuid": "78f647b5_5bd3609b",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 57
+      },
+      "revId": "190e19ca0d6d3d7a2b9a8a1eba85b830ba62c4b6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
