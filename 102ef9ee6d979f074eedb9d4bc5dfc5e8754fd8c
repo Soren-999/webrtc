@@ -48,6 +48,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5ed903_ed05af58",
+        "filename": "sdk/android/api/org/webrtc/TimestampAligner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2026-03-05T15:22:07Z",
+      "side": 1,
+      "message": "\u003e Though I\u0027m not too sure about declaring this constructor.\n\nYou have to do it, for clients currently calling it (it implicitly exist before this change).",
+      "parentUuid": "fa466668_9ef42eca",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c402883e_8f3fca35",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It probably could, but I do not see how that would make code simpler.\n\nThe way I see it, that would require c++ code to callback into java to read instance variable of the java object, where currently that is already unwinded.\n\nDo you have an example where native functions are not static?",
       "parentUuid": "c402883e_8f3fca35",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 73
+      },
+      "revId": "102ef9ee6d979f074eedb9d4bc5dfc5e8754fd8c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179087d5_ac7da5c4",
+        "filename": "sdk/android/api/org/webrtc/TimestampAligner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2026-03-05T15:22:07Z",
+      "side": 1,
+      "message": "[DataChannel](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/api/org/webrtc/DataChannel.java) is doing it, but indeed it’s a bit convoluted..\n\n- the native functions gets a reference to the Java object via a `const jni_zero::JavaRef\u003cjobject\u003e\u0026` (e.g. [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/src/jni/pc/data_channel.cc;l\u003d125;drc\u003d353dedc23f412f90216c4bd45407fe52f8a3bfbb))\n- using that and the `JNIEnv*`, the native code can then call an Java non-static method (e.g. [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/src/jni/pc/data_channel.cc;l\u003d79;drc\u003d353dedc23f412f90216c4bd45407fe52f8a3bfbb))\n- the Java method (which [has to be annotated `@CalledByNative`](https://chromium.googlesource.com/chromium/src/third_party/jni_zero/#calling-native-java)), can then return an instance variable (e.g. [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/api/org/webrtc/DataChannel.java;l\u003d177-180;drc\u003de540648079363caa1a18a63157258f20e301d45b))",
+      "parentUuid": "4f8b9cd5_146f741b",
       "range": {
         "startLine": 67,
         "startChar": 0,
