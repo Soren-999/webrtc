@@ -36,6 +36,7 @@
 #include "pc/media_stream_track_proxy.h"
 #include "pc/remote_audio_source.h"
 #include "pc/rtp_receiver.h"
+#include "pc/sframe_enablement_delegate.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -55,6 +56,7 @@ class AudioRtpReceiver : public ObserverInterface,
   AudioRtpReceiver(Thread* worker_thread,
                    absl::string_view receiver_id,
                    std::vector<std::string> stream_ids,
+                   SframeEnablementDelegate* sframe_enablement_delegate,
                    VoiceMediaReceiveChannelInterface* voice_channel = nullptr);
   // Note: This is a PlanB-only constructor.
   // TODO(https://crbug.com/webrtc/9480): Remove this when streams() is removed.
@@ -65,6 +67,7 @@ class AudioRtpReceiver : public ObserverInterface,
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
       bool is_unified_plan,  // must always be set to false.
+      SframeEnablementDelegate* sframe_enablement_delegate,
       VoiceMediaReceiveChannelInterface* media_channel = nullptr);
   // TODO(https://crbug.com/webrtc/9480): Remove this when streams() is removed.
   // This should be PLAN_B_ONLY; but this marking is deferred due to templating
@@ -73,6 +76,7 @@ class AudioRtpReceiver : public ObserverInterface,
       Thread* worker_thread,
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+      SframeEnablementDelegate* sframe_enablement_delegate,
       VoiceMediaReceiveChannelInterface* media_channel = nullptr);
   ~AudioRtpReceiver() override;
 
@@ -134,6 +138,7 @@ class AudioRtpReceiver : public ObserverInterface,
       Thread* worker_thread,
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+      SframeEnablementDelegate* sframe_enablement_delegate,
       VoiceMediaReceiveChannelInterface* media_channel,
       RemoteAudioSource::OnAudioChannelGoneAction source_gone_action);
 

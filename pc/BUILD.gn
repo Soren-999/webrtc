@@ -1679,6 +1679,7 @@ rtc_library("rtp_transceiver") {
     ":rtp_sender_proxy",
     ":rtp_transport_internal",
     ":session_description",
+    ":sframe_enablement_delegate",
     ":video_rtp_receiver",
     "../api:array_view",
     "../api:audio_options_api",
@@ -1790,6 +1791,12 @@ rtc_library("transceiver_list") {
   ]
 }
 
+rtc_source_set("sframe_enablement_delegate") {
+  visibility = [ ":*" ]
+  sources = [ "sframe_enablement_delegate.h" ]
+  deps = [ "../api:rtc_error" ]
+}
+
 rtc_library("rtp_receiver") {
   visibility = [ ":*" ]
   sources = [
@@ -1799,6 +1806,7 @@ rtc_library("rtp_receiver") {
   deps = [
     ":media_stream",
     ":media_stream_proxy",
+    ":sframe_enablement_delegate",
     "../api:dtls_transport_interface",
     "../api:media_stream_interface",
     "../api:rtc_error",
@@ -1825,6 +1833,7 @@ rtc_library("audio_rtp_receiver") {
     ":media_stream_track_proxy",
     ":remote_audio_source",
     ":rtp_receiver",
+    ":sframe_enablement_delegate",
     "../api:dtls_transport_interface",
     "../api:frame_transformer_interface",
     "../api:make_ref_counted",
@@ -1855,6 +1864,7 @@ rtc_library("video_rtp_receiver") {
     ":jitter_buffer_delay",
     ":media_stream_track_proxy",
     ":rtp_receiver",
+    ":sframe_enablement_delegate",
     ":video_rtp_track_source",
     ":video_track",
     "../api:dtls_transport_interface",
@@ -1991,6 +2001,7 @@ rtc_library("rtp_sender") {
   deps = [
     ":dtmf_sender",
     ":legacy_stats_collector_interface",
+    ":sframe_enablement_delegate",
     "../api:audio_options_api",
     "../api:dtls_transport_interface",
     "../api:dtmf_sender_interface",
@@ -2233,6 +2244,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":rtp_transport_internal",
       ":sctp_transport",
       ":session_description",
+      ":sframe_enablement_delegate",
       ":simulcast_description",
       ":srtp_session",
       ":srtp_transport",
@@ -2263,6 +2275,8 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:scoped_refptr",
       "../api:sctp_transport_interface",
       "../api:sequence_checker",
+      "../api:sframe_decrypter_interface",
+      "../api:sframe_types",
       "../api/audio_codecs:audio_codecs_api",
       "../api/crypto:options",
       "../api/environment",
@@ -2575,6 +2589,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":sdp_payload_type_suggester",
       ":sdp_utils",
       ":session_description",
+      ":sframe_enablement_delegate",
       ":simulcast_description",
       ":simulcast_sdp_serializer",
       ":stream_collection",
@@ -2623,6 +2638,9 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:sequence_checker",
       "../api:set_local_description_observer_interface",
       "../api:set_remote_description_observer_interface",
+      "../api:sframe_decrypter_interface",
+      "../api:sframe_encrypter_interface",
+      "../api:sframe_types",
       "../api:uma_metrics",
       "../api/adaptation:resource_adaptation_api",
       "../api/audio:audio_device",
@@ -2936,6 +2954,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "test/mock_peer_connection_observers.h",
       "test/mock_rtp_receiver_internal.h",
       "test/mock_rtp_sender_internal.h",
+      "test/mock_sframe_enablement_delegate.h",
       "test/mock_voice_media_receive_channel_interface.h",
       "test/peer_connection_test_wrapper.cc",
       "test/peer_connection_test_wrapper.h",
@@ -2967,6 +2986,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":sctp_data_channel",
       ":sctp_utils",
       ":session_description",
+      ":sframe_enablement_delegate",
       ":simulcast_description",
       ":stream_collection",
       ":transport_stats",

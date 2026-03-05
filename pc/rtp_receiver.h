@@ -30,6 +30,7 @@
 #include "api/sequence_checker.h"
 #include "api/sframe/sframe_decrypter_interface.h"
 #include "media/base/media_channel.h"
+#include "pc/sframe_enablement_delegate.h"
 #include "rtc_base/system/no_unique_address.h"
 #include "rtc_base/thread.h"
 
@@ -108,10 +109,12 @@ class RtpReceiverBase : public RtpReceiverInternal {
   CreateSframeDecrypterOrError(const SframeDecrypterInit& options) override;
 
  protected:
-  explicit RtpReceiverBase(Thread* worker_thread);
+  RtpReceiverBase(Thread* worker_thread,
+                  SframeEnablementDelegate* sframe_enablement_delegate);
 
   RTC_NO_UNIQUE_ADDRESS SequenceChecker signaling_thread_checker_;
   Thread* const worker_thread_;
+  SframeEnablementDelegate* const sframe_enablement_delegate_ = nullptr;
 };
 
 }  // namespace webrtc
