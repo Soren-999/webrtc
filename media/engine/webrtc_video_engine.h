@@ -194,6 +194,7 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   // Common functions between sender and receiver
   void SetInterface(MediaChannelNetworkInterface* iface) override;
   // VideoMediaSendChannelInterface implementation
+  void EnableSframe() override;
   bool SetSenderParameters(const VideoSenderParameters& params) override;
   RTCError SetRtpSendParameters(uint32_t ssrc,
                                 const RtpParameters& parameters,
@@ -537,6 +538,7 @@ class WebRtcVideoReceiveChannel : public MediaChannelUtil,
   // Common functions between sender and receiver
   void SetInterface(MediaChannelNetworkInterface* iface) override;
   // VideoMediaReceiveChannelInterface implementation
+  void EnableSframe() override;
   bool SetReceiverParameters(const VideoReceiverParameters& params) override;
   RtpParameters GetRtpReceiverParameters(uint32_t ssrc) const override;
   RtpParameters GetDefaultRtpReceiveParameters() const override;
