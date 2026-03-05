@@ -284,20 +284,27 @@ void RtpSenderBase::SetMediaChannel(MediaSendChannelInterface* media_channel) {
   media_channel_ = media_channel;
   if (media_channel_) {
     media_channel_->SetParametersChangedCallback(
-        [this] { OnParametersChanged(); });
+        [this](absl::AnyInvocable<void() &&> apply_change) {
+          OnParametersChanged(std::move(apply_change));
+        });
   }
   media_channel_ ? worker_safety_->SetAlive() : worker_safety_->SetNotAlive();
 }
 
-void RtpSenderBase::OnParametersChanged() {
+void RtpSenderBase::OnParametersChanged(
+    absl::AnyInvocable<void() &&> apply_change) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   RTC_LOG(LS_INFO) << "RtpSender: OnParametersChanged signaled.";
-  signaling_thread_->PostTask(SafeTask(signaling_safety_.flag(), [this] {
-    RTC_DCHECK_RUN_ON(signaling_thread_);
-    cached_parameters_.reset();
-    last_transaction_id_.reset();
-    RTC_LOG(LS_INFO) << "RtpSender: OnParametersChanged cache cleared.";
-  }));
+  signaling_thread_->PostTask(SafeTask(
+      signaling_safety_.flag(),
+      [this, apply_change = std::move(apply_change)]() mutable {
+        RTC_DCHECK_RUN_ON(signaling_thread_);
+        cached_parameters_.reset();
+        last_transaction_id_.reset();
+        RTC_LOG(LS_INFO) << "RtpSender: OnParametersChanged cache cleared.";
+        worker_thread_->PostTask(
+            SafeTask(worker_safety_, std::move(apply_change)));
+      }));
 }
 
 RtpParameters RtpSenderBase::GetParametersInternal(bool may_use_cache,
@@ -385,8 +392,8 @@ RtpParameters RtpSenderBase::GetParameters() const {
     }
     // TODO(b/478050997): Re-enable this check once the downstream issue is
     // resolved.
-    // RTC_DCHECK(cached_filtered == result)
-    //    << "The cached value should have been equal (filtered)";
+    RTC_DCHECK(cached_filtered == result)
+        << "The cached value should have been equal (filtered)";
   }
 #endif
   return result;

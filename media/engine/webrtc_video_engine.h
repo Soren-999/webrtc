@@ -234,7 +234,8 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
   }
 
   void SetParametersChangedCallback(
-      absl::AnyInvocable<void()> callback) override {
+      absl::AnyInvocable<void(absl::AnyInvocable<void() &&>)> callback)
+      override {
     RTC_DCHECK_RUN_ON(&thread_checker_);
     parameters_changed_callback_ = std::move(callback);
   }
@@ -509,8 +510,8 @@ class WebRtcVideoSendChannel : public MediaChannelUtil,
       ssrc_list_changed_callback_;
 
   // Callback invoked whenever the sender parameters change.
-  absl::AnyInvocable<void()> parameters_changed_callback_
-      RTC_GUARDED_BY(&thread_checker_);
+  absl::AnyInvocable<void(absl::AnyInvocable<void() &&>)>
+      parameters_changed_callback_ RTC_GUARDED_BY(&thread_checker_);
 };
 
 class WebRtcVideoReceiveChannel : public MediaChannelUtil,

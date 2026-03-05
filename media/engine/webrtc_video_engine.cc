@@ -1258,8 +1258,17 @@ void WebRtcVideoSendChannel::RequestEncoderFallback() {
   params.negotiated_codecs = negotiated_codecs_;
   params.negotiated_codecs->erase(params.negotiated_codecs->begin());
   params.send_codec = params.negotiated_codecs->front();
-  if (ApplyChangedParams(params) && parameters_changed_callback_) {
-    parameters_changed_callback_();
+
+  auto apply_fallback = [this, params = std::move(params)]() mutable {
+    RTC_DCHECK_RUN_ON(&thread_checker_);
+    ApplyChangedParams(params);
+  };
+
+  if (parameters_changed_callback_) {
+    parameters_changed_callback_(
+        SafeTask(task_safety_.flag(), std::move(apply_fallback)));
+  } else {
+    apply_fallback();
   }
 }
 
@@ -1290,8 +1299,17 @@ void WebRtcVideoSendChannel::RequestEncoderSwitch(const SdpVideoFormat& format,
 
       ChangedSenderParameters params;
       params.send_codec = new_codec_setting;
-      if (ApplyChangedParams(params) && parameters_changed_callback_) {
-        parameters_changed_callback_();
+
+      auto apply_switch = [this, params = std::move(params)]() mutable {
+        RTC_DCHECK_RUN_ON(&thread_checker_);
+        ApplyChangedParams(params);
+      };
+
+      if (parameters_changed_callback_) {
+        parameters_changed_callback_(
+            SafeTask(task_safety_.flag(), std::move(apply_switch)));
+      } else {
+        apply_switch();
       }
       return;
     }
