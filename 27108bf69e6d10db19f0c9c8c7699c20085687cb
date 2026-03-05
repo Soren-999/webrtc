@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89131726_05e899a1",
+        "filename": "pc/srtp_transport.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-05T13:09:05Z",
+      "side": 1,
+      "message": "Actually I think it is separate key derivations (sections 4.3.1 and 4.3.2 of RFC 3711). The DTLS key handshake is the same.",
+      "revId": "27108bf69e6d10db19f0c9c8c7699c20085687cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
