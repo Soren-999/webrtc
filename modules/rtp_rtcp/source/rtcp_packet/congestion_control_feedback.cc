@@ -22,6 +22,7 @@
 #include "api/units/timestamp.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
+#include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -137,26 +138,18 @@ CongestionControlFeedback ::CongestionControlFeedback(
     : packets_(std::move(packets)),
       report_timestamp_compact_ntp_(compact_ntp_timestamp) {}
 
-bool CongestionControlFeedback::Create(uint8_t* buffer,
-                                       size_t* position,
-                                       size_t max_length,
-                                       PacketReadyCallback callback) const {
-  // Ensure there is enough room for this packet.
-  while (*position + BlockLength() > max_length) {
-    if (!OnBufferFull(buffer, position, callback))
-      return false;
-  }
-  const size_t position_end = *position + BlockLength();
+bool CongestionControlFeedback::WriteTo(std::span<uint8_t> buffer) const {
+  RTC_DCHECK_EQ(buffer.size(), BlockLength());
 
   //    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
   //    |V=2|P| FMT=11  |   PT = 205    |          length               |
   //    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
   //    |                 SSRC of RTCP packet sender                    |
   //    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-  CreateHeader(kFeedbackMessageType, kPacketType, HeaderLength(), buffer,
-               position);
-  ByteWriter<uint32_t>::WriteBigEndian(&buffer[*position], sender_ssrc());
-  *position += 4;
+  WriteHeader(buffer, kFeedbackMessageType, kPacketType);
+  size_t position = kHeaderLength;
+  SetBE32(buffer.subspan(position), sender_ssrc());
+  position += 4;
 
   //   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
   //   |                   SSRC of nth RTP Stream                      |
@@ -168,13 +161,13 @@ bool CongestionControlFeedback::Create(uint8_t* buffer,
   //   .                                                               .
   auto write_report_for_ssrc = [&](std::span<const PacketInfo> packets) {
     // SSRC of nth RTP stream.
-    ByteWriter<uint32_t>::WriteBigEndian(&buffer[*position], packets[0].ssrc);
-    *position += 4;
+    ByteWriter<uint32_t>::WriteBigEndian(&buffer[position], packets[0].ssrc);
+    position += 4;
 
     // begin_seq
-    ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position],
+    ByteWriter<uint16_t>::WriteBigEndian(&buffer[position],
                                          packets[0].sequence_number);
-    *position += 2;
+    position += 2;
     // num_reports
     uint16_t num_reports = packets.size();
     RTC_DCHECK_EQ(static_cast<uint16_t>(
@@ -191,8 +184,8 @@ bool CongestionControlFeedback::Create(uint8_t* buffer,
       RTC_DCHECK_NOTREACHED() << "Unexpected number of reports:" << num_reports;
       return;
     }
-    ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position], num_reports);
-    *position += 2;
+    ByteWriter<uint16_t>::WriteBigEndian(&buffer[position], num_reports);
+    position += 2;
 
     for (const PacketInfo& packet : packets) {
       bool received = packet.arrival_time_offset.IsFinite();
@@ -201,13 +194,13 @@ bool CongestionControlFeedback::Create(uint8_t* buffer,
         packet_info = 0x8000 | To2BitEcn(packet.ecn) |
                       To13bitAto(packet.arrival_time_offset);
       }
-      ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position], packet_info);
-      *position += 2;
+      ByteWriter<uint16_t>::WriteBigEndian(&buffer[position], packet_info);
+      position += 2;
     }
     // 32bit align per SSRC block.
     if (num_reports % 2 != 0) {
-      ByteWriter<uint16_t>::WriteBigEndian(&buffer[*position], 0);
-      *position += 2;
+      ByteWriter<uint16_t>::WriteBigEndian(&buffer[position], 0);
+      position += 2;
     }
   };
 
@@ -228,11 +221,11 @@ bool CongestionControlFeedback::Create(uint8_t* buffer,
   //   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
   //   |                 Report Timestamp (32 bits)                    |
   //   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-  ByteWriter<uint32_t>::WriteBigEndian(&buffer[*position],
+  ByteWriter<uint32_t>::WriteBigEndian(&buffer[position],
                                        report_timestamp_compact_ntp_);
-  *position += 4;
+  position += 4;
 
-  RTC_DCHECK_EQ(*position, position_end);
+  RTC_DCHECK_EQ(position, buffer.size());
   return true;
 }
 

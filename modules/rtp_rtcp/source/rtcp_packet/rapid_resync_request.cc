@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
 #include "rtc_base/checks.h"
@@ -51,19 +52,12 @@ size_t RapidResyncRequest::BlockLength() const {
   return kHeaderLength + kCommonFeedbackLength;
 }
 
-bool RapidResyncRequest::Create(uint8_t* packet,
-                                size_t* index,
-                                size_t max_length,
-                                PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
+bool RapidResyncRequest::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
 
-  CreateHeader(kFeedbackMessageType, kPacketType, HeaderLength(), packet,
-               index);
-  CreateCommonFeedback(packet + *index);
-  *index += kCommonFeedbackLength;
+  WriteHeader(packet, kFeedbackMessageType, kPacketType);
+  CreateCommonFeedback(packet.subspan<kHeaderLength, kCommonFeedbackLength>());
+
   return true;
 }
 }  // namespace rtcp

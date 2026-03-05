@@ -15,6 +15,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <span>
+
 #include "system_wrappers/include/ntp_time.h"
 
 namespace webrtc {
@@ -35,8 +37,7 @@ class Rrtr {
   void Parse(const uint8_t* buffer);
 
   // Fills buffer with the Rrtr.
-  // Consumes Rrtr::kLength bytes.
-  void Create(uint8_t* buffer) const;
+  void Create(std::span<uint8_t, kLength> buffer) const;
 
   void SetNtp(NtpTime ntp) { ntp_ = ntp; }
 

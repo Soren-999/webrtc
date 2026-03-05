@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
@@ -75,24 +76,18 @@ size_t App::BlockLength() const {
   return kHeaderLength + kAppBaseLength + data_.size();
 }
 
-bool App::Create(uint8_t* packet,
-                 size_t* index,
-                 size_t max_length,
-                 PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  const size_t index_end = *index + BlockLength();
-  CreateHeader(sub_type_, kPacketType, HeaderLength(), packet, index);
+bool App::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
 
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 0], sender_ssrc());
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 4], name_);
+  WriteHeader(packet, sub_type_, kPacketType);
+  size_t index = kHeaderLength;
+
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 0], sender_ssrc());
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 4], name_);
   if (!data_.empty()) {
-    memcpy(&packet[*index + 8], data_.data(), data_.size());
+    memcpy(&packet[index + 8], data_.data(), data_.size());
   }
-  *index += (8 + data_.size());
-  RTC_DCHECK_EQ(index_end, *index);
+
   return true;
 }
 

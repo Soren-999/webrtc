@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <span>
 #include <string>
 #include <utility>
 #include <vector>
@@ -81,39 +82,32 @@ bool Bye::Parse(const CommonHeader& packet) {
   return true;
 }
 
-bool Bye::Create(uint8_t* packet,
-                 size_t* index,
-                 size_t max_length,
-                 PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  const size_t index_end = *index + BlockLength();
+bool Bye::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
 
-  CreateHeader(1 + csrcs_.size(), kPacketType, HeaderLength(), packet, index);
+  WriteHeader(packet, static_cast<uint8_t>(1 + csrcs_.size()), kPacketType);
+  size_t index = kHeaderLength;
   // Store srcs of the leaving clients.
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index], sender_ssrc());
-  *index += sizeof(uint32_t);
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index], sender_ssrc());
+  index += sizeof(uint32_t);
   for (uint32_t csrc : csrcs_) {
-    ByteWriter<uint32_t>::WriteBigEndian(&packet[*index], csrc);
-    *index += sizeof(uint32_t);
+    ByteWriter<uint32_t>::WriteBigEndian(&packet[index], csrc);
+    index += sizeof(uint32_t);
   }
   // Store the reason to leave.
   if (!reason_.empty()) {
     uint8_t reason_length = static_cast<uint8_t>(reason_.size());
-    packet[(*index)++] = reason_length;
-    memcpy(&packet[*index], reason_.data(), reason_length);
-    *index += reason_length;
+    packet[index++] = reason_length;
+    memcpy(&packet[index], reason_.data(), reason_length);
+    index += reason_length;
     // Add padding bytes if needed.
-    size_t bytes_to_pad = index_end - *index;
+    size_t bytes_to_pad = packet.size() - index;
     RTC_DCHECK_LE(bytes_to_pad, 3);
     if (bytes_to_pad > 0) {
-      memset(&packet[*index], 0, bytes_to_pad);
-      *index += bytes_to_pad;
+      memset(&packet[index], 0, bytes_to_pad);
+      index += bytes_to_pad;
     }
   }
-  RTC_DCHECK_EQ(index_end, *index);
   return true;
 }
 

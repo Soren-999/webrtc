@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -603,65 +604,57 @@ size_t TransportFeedback::PaddingLength() const {
 }
 
 // Serialize packet.
-bool TransportFeedback::Create(uint8_t* packet,
-                               size_t* position,
-                               size_t max_length,
-                               PacketReadyCallback callback) const {
+bool TransportFeedback::WriteTo(std::span<uint8_t> packet) const {
   if (num_seq_no_ == 0)
     return false;
 
-  while (*position + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, position, callback))
-      return false;
-  }
-  const size_t position_end = *position + BlockLength();
+  RTC_CHECK_EQ(packet.size(), BlockLength());
+
   const size_t padding_length = PaddingLength();
-  bool has_padding = padding_length > 0;
-  CreateHeader(kFeedbackMessageType, kPacketType, HeaderLength(), has_padding,
-               packet, position);
-  CreateCommonFeedback(packet + *position);
-  *position += kCommonFeedbackLength;
+  WriteHeader(packet, kFeedbackMessageType, kPacketType, padding_length > 0);
+  CreateCommonFeedback(packet.subspan<kHeaderLength, kCommonFeedbackLength>());
+  size_t position = kHeaderLength + kCommonFeedbackLength;
 
-  ByteWriter<uint16_t>::WriteBigEndian(&packet[*position], base_seq_no_);
-  *position += 2;
+  ByteWriter<uint16_t>::WriteBigEndian(&packet[position], base_seq_no_);
+  position += 2;
 
-  ByteWriter<uint16_t>::WriteBigEndian(&packet[*position], num_seq_no_);
-  *position += 2;
+  ByteWriter<uint16_t>::WriteBigEndian(&packet[position], num_seq_no_);
+  position += 2;
 
-  ByteWriter<uint32_t, 3>::WriteBigEndian(&packet[*position], base_time_ticks_);
-  *position += 3;
+  ByteWriter<uint32_t, 3>::WriteBigEndian(&packet[position], base_time_ticks_);
+  position += 3;
 
-  packet[(*position)++] = feedback_seq_;
+  packet[position++] = feedback_seq_;
 
   for (uint16_t chunk : encoded_chunks_) {
-    ByteWriter<uint16_t>::WriteBigEndian(&packet[*position], chunk);
-    *position += 2;
+    ByteWriter<uint16_t>::WriteBigEndian(&packet[position], chunk);
+    position += 2;
   }
   if (!last_chunk_.Empty()) {
     uint16_t chunk = last_chunk_.EncodeLast();
-    ByteWriter<uint16_t>::WriteBigEndian(&packet[*position], chunk);
-    *position += 2;
+    ByteWriter<uint16_t>::WriteBigEndian(&packet[position], chunk);
+    position += 2;
   }
 
   if (include_timestamps_) {
     for (const auto& received_packet : received_packets_) {
       int16_t delta = received_packet.delta_ticks();
       if (delta >= 0 && delta <= 0xFF) {
-        packet[(*position)++] = delta;
+        packet[position++] = delta;
       } else {
-        ByteWriter<int16_t>::WriteBigEndian(&packet[*position], delta);
-        *position += 2;
+        ByteWriter<int16_t>::WriteBigEndian(&packet[position], delta);
+        position += 2;
       }
     }
   }
 
   if (padding_length > 0) {
     for (size_t i = 0; i < padding_length - 1; ++i) {
-      packet[(*position)++] = 0;
+      packet[position++] = 0;
     }
-    packet[(*position)++] = padding_length;
+    packet[position++] = padding_length;
   }
-  RTC_DCHECK_EQ(*position, position_end);
+  RTC_DCHECK_EQ(position, packet.size());
   return true;
 }
 

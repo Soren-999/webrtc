@@ -13,11 +13,13 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <utility>
 #include <vector>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
+#include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -83,41 +85,56 @@ size_t Nack::BlockLength() const {
          packed_.size() * kNackItemLength;
 }
 
-bool Nack::Create(uint8_t* packet,
-                  size_t* index,
-                  size_t max_length,
-                  PacketReadyCallback callback) const {
+void Nack::WriteOnePacket(std::span<const PackedNack> nacks,
+                          std::span<uint8_t> buffer) const {
+  RTC_DCHECK_EQ(buffer.size(), kHeaderLength + kCommonFeedbackLength +
+                                   nacks.size() * kNackItemLength);
+  WriteHeader(buffer, kFeedbackMessageType, kPacketType);
+  CreateCommonFeedback(buffer.subspan<kHeaderLength, kCommonFeedbackLength>());
+
+  std::span<uint8_t> remaining =
+      buffer.subspan(kHeaderLength + kCommonFeedbackLength);
+  for (const PackedNack& item : nacks) {
+    SetBE16(remaining, item.first_pid);
+    SetBE16(remaining.subspan(2), item.bitmask);
+    remaining = remaining.subspan(4);
+  }
+}
+
+bool Nack::WriteTo(std::span<uint8_t> packet) const {
+  WriteOnePacket(packed_, packet);
+  return true;
+}
+
+bool Nack::WriteFragmented(std::span<uint8_t> packet,
+                           size_t& index,
+                           PacketReadyCallback callback) const {
+  RTC_DCHECK(callback);
   RTC_DCHECK(!packed_.empty());
   // If nack list can't fit in packet, try to fragment.
   constexpr size_t kNackHeaderLength = kHeaderLength + kCommonFeedbackLength;
-  for (size_t nack_index = 0; nack_index < packed_.size();) {
-    size_t bytes_left_in_buffer = max_length - *index;
+  std::span<const PackedNack> remaining_nacks(packed_);
+  while (!remaining_nacks.empty()) {
+    size_t bytes_left_in_buffer = packet.size() - index;
     if (bytes_left_in_buffer < kNackHeaderLength + kNackItemLength) {
-      if (!OnBufferFull(packet, index, callback))
+      if (index == 0) {
         return false;
+      }
+      callback(packet.first(index));
+      index = 0;
       continue;
     }
     size_t num_nack_fields =
         std::min((bytes_left_in_buffer - kNackHeaderLength) / kNackItemLength,
-                 packed_.size() - nack_index);
+                 remaining_nacks.size());
 
-    size_t payload_size_bytes =
-        kCommonFeedbackLength + (num_nack_fields * kNackItemLength);
-    size_t payload_size_32bits = CheckedDivExact<size_t>(payload_size_bytes, 4);
-    CreateHeader(kFeedbackMessageType, kPacketType, payload_size_32bits, packet,
-                 index);
+    size_t payload_size_bytes = kHeaderLength + kCommonFeedbackLength +
+                                (num_nack_fields * kNackItemLength);
+    WriteOnePacket(remaining_nacks.first(num_nack_fields),
+                   packet.subspan(index, payload_size_bytes));
 
-    CreateCommonFeedback(packet + *index);
-    *index += kCommonFeedbackLength;
-
-    size_t nack_end_index = nack_index + num_nack_fields;
-    for (; nack_index < nack_end_index; ++nack_index) {
-      const PackedNack& item = packed_[nack_index];
-      ByteWriter<uint16_t>::WriteBigEndian(packet + *index + 0, item.first_pid);
-      ByteWriter<uint16_t>::WriteBigEndian(packet + *index + 2, item.bitmask);
-      *index += kNackItemLength;
-    }
-    RTC_DCHECK_LE(*index, max_length);
+    remaining_nacks = remaining_nacks.subspan(num_nack_fields);
+    index += payload_size_bytes;
   }
 
   return true;

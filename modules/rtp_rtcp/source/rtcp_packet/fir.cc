@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
@@ -86,30 +87,24 @@ size_t Fir::BlockLength() const {
   return kHeaderLength + kCommonFeedbackLength + kFciLength * items_.size();
 }
 
-bool Fir::Create(uint8_t* packet,
-                 size_t* index,
-                 size_t max_length,
-                 PacketReadyCallback callback) const {
+bool Fir::WriteTo(std::span<uint8_t> packet) const {
   RTC_DCHECK(!items_.empty());
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  size_t index_end = *index + BlockLength();
-  CreateHeader(kFeedbackMessageType, kPacketType, HeaderLength(), packet,
-               index);
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
+
+  WriteHeader(packet, kFeedbackMessageType, kPacketType);
   RTC_DCHECK_EQ(Psfb::media_ssrc(), 0);
-  CreateCommonFeedback(packet + *index);
-  *index += kCommonFeedbackLength;
+  CreateCommonFeedback(packet.subspan<kHeaderLength, kCommonFeedbackLength>());
 
   constexpr uint32_t kReserved = 0;
+  std::span<uint8_t> remaining =
+      packet.subspan(kHeaderLength + kCommonFeedbackLength);
   for (const Request& request : items_) {
-    ByteWriter<uint32_t>::WriteBigEndian(packet + *index, request.ssrc);
-    ByteWriter<uint8_t>::WriteBigEndian(packet + *index + 4, request.seq_nr);
-    ByteWriter<uint32_t, 3>::WriteBigEndian(packet + *index + 5, kReserved);
-    *index += kFciLength;
+    ByteWriter<uint32_t>::WriteBigEndian(remaining.data(), request.ssrc);
+    ByteWriter<uint8_t>::WriteBigEndian(remaining.data() + 4, request.seq_nr);
+    ByteWriter<uint32_t, 3>::WriteBigEndian(remaining.data() + 5, kReserved);
+    remaining = remaining.subspan(kFciLength);
   }
-  RTC_CHECK_EQ(*index, index_end);
+  RTC_DCHECK_EQ(remaining.size(), 0);
   return true;
 }
 }  // namespace rtcp

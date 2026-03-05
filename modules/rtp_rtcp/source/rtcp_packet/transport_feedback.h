@@ -15,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <span>
 #include <vector>
 
 #include "api/function_view.h"
@@ -100,10 +101,7 @@ class TransportFeedback : public Rtpfb {
   size_t BlockLength() const override;
   size_t PaddingLength() const;
 
-  bool Create(uint8_t* packet,
-              size_t* position,
-              size_t max_length,
-              PacketReadyCallback callback) const override;
+  bool WriteTo(std::span<uint8_t> buffer) const override;
 
  private:
   // Size in bytes of a delta time in rtcp packet.

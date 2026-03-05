@@ -57,10 +57,7 @@ class CongestionControlFeedback : public Rtpfb {
   }
 
   // Serialize the packet.
-  bool Create(uint8_t* packet,
-              size_t* position,
-              size_t max_length,
-              PacketReadyCallback callback) const override;
+  bool WriteTo(std::span<uint8_t> buffer) const override;
   size_t BlockLength() const override;
 
  private:

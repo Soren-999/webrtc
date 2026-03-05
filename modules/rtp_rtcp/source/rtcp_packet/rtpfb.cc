@@ -10,7 +10,9 @@
 
 #include "modules/rtp_rtcp/source/rtcp_packet/rtpfb.h"
 
+#include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 
@@ -37,9 +39,16 @@ void Rtpfb::ParseCommonFeedback(const uint8_t* payload) {
   SetMediaSsrc(ByteReader<uint32_t>::ReadBigEndian(&payload[4]));
 }
 
-void Rtpfb::CreateCommonFeedback(uint8_t* payload) const {
+void Rtpfb::CreateCommonFeedback(
+    std::span<uint8_t, kCommonFeedbackLength> payload) const {
   ByteWriter<uint32_t>::WriteBigEndian(&payload[0], sender_ssrc());
   ByteWriter<uint32_t>::WriteBigEndian(&payload[4], media_ssrc());
+}
+
+void Rtpfb::CreateCommonFeedback(std::span<uint8_t> payload,
+                                 size_t& offset) const {
+  CreateCommonFeedback(payload.subspan(offset).first<kCommonFeedbackLength>());
+  offset += kCommonFeedbackLength;
 }
 
 }  // namespace rtcp

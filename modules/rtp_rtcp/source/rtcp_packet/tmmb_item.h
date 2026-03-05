@@ -11,8 +11,9 @@
 #ifndef MODULES_RTP_RTCP_SOURCE_RTCP_PACKET_TMMB_ITEM_H_
 #define MODULES_RTP_RTCP_SOURCE_RTCP_PACKET_TMMB_ITEM_H_
 
-#include <stddef.h>
-#include <stdint.h>
+#include <cstddef>
+#include <cstdint>
+#include <span>
 
 namespace webrtc {
 namespace rtcp {
@@ -27,7 +28,7 @@ class TmmbItem {
   TmmbItem(uint32_t ssrc, uint64_t bitrate_bps, uint16_t overhead);
 
   bool Parse(const uint8_t* buffer);
-  void Create(uint8_t* buffer) const;
+  void Create(std::span<uint8_t, kLength> buffer) const;
 
   void set_ssrc(uint32_t ssrc) { ssrc_ = ssrc; }
   void set_bitrate_bps(uint64_t bitrate_bps) { bitrate_bps_ = bitrate_bps; }

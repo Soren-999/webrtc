@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/rtcp_packet/psfb.h"
 
@@ -31,10 +32,7 @@ class Pli : public Psfb {
 
   size_t BlockLength() const override;
 
-  bool Create(uint8_t* packet,
-              size_t* index,
-              size_t max_length,
-              PacketReadyCallback callback) const override;
+  bool WriteTo(std::span<uint8_t> buffer) const override;
 };
 
 }  // namespace rtcp

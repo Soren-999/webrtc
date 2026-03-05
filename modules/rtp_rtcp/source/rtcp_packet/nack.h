@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <vector>
 
 #include "modules/rtp_rtcp/source/rtcp_packet/rtpfb.h"
@@ -37,10 +38,10 @@ class Nack : public Rtpfb {
 
   size_t BlockLength() const override;
 
-  bool Create(uint8_t* packet,
-              size_t* index,
-              size_t max_length,
-              PacketReadyCallback callback) const override;
+  bool WriteTo(std::span<uint8_t> packet) const override;
+  bool WriteFragmented(std::span<uint8_t> packet,
+                       size_t& index,
+                       PacketReadyCallback callback) const override;
 
  private:
   static constexpr size_t kNackItemLength = 4;
@@ -48,6 +49,9 @@ class Nack : public Rtpfb {
     uint16_t first_pid;
     uint16_t bitmask;
   };
+
+  void WriteOnePacket(std::span<const PackedNack> nacks,
+                      std::span<uint8_t> buffer) const;
 
   void Pack();    // Fills packed_ using packed_ids_. (used in SetPacketIds).
   void Unpack();  // Fills packet_ids_ using packed_. (used in Parse).

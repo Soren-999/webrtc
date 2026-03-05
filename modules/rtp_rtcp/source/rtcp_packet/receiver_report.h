@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <span>
 #include <vector>
 
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
@@ -44,10 +45,7 @@ class ReceiverReport : public RtcpPacket {
 
   size_t BlockLength() const override;
 
-  bool Create(uint8_t* packet,
-              size_t* index,
-              size_t max_length,
-              PacketReadyCallback callback) const override;
+  bool WriteTo(std::span<uint8_t> buffer) const override;
 
  private:
   static constexpr size_t kRrBaseLength = 4;

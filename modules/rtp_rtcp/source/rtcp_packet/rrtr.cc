@@ -11,6 +11,7 @@
 #include "modules/rtp_rtcp/source/rtcp_packet/rrtr.h"
 
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
@@ -38,7 +39,7 @@ void Rrtr::Parse(const uint8_t* buffer) {
   ntp_.Set(seconds, fraction);
 }
 
-void Rrtr::Create(uint8_t* buffer) const {
+void Rrtr::Create(std::span<uint8_t, kLength> buffer) const {
   const uint8_t kReserved = 0;
   buffer[0] = kBlockType;
   buffer[1] = kReserved;

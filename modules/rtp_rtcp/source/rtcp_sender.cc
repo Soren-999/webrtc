@@ -81,7 +81,16 @@ class RTCPSender::PacketSender {
   // Appends a packet to pending compound packet.
   // Sends rtcp packet if buffer is full and resets the buffer.
   void AppendPacket(const rtcp::RtcpPacket& packet) {
-    packet.Create(buffer_, &index_, max_packet_size_, callback_);
+    size_t block_size = packet.BlockLength();
+    if (block_size <= max_packet_size_ - index_) {
+      packet.WriteTo(std::span(buffer_).subspan(index_, block_size));
+      // Simple common case - packet fully fit into remaining buffer.
+      index_ += block_size;
+    } else {
+      // Packet doesn't fit into remaining buffer, try to split it.
+      packet.WriteFragmented(std::span(buffer_).first(max_packet_size_), index_,
+                             callback_);
+    }
   }
 
   // Sends pending rtcp packet.

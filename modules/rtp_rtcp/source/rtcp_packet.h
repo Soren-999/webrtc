@@ -72,37 +72,26 @@ class RtcpPacket {
   // Size of this packet in bytes (including headers).
   virtual size_t BlockLength() const = 0;
 
-  // Creates packet in the given buffer at the given position.
-  // Calls PacketReadyCallback::OnPacketReady if remaining buffer is too small
-  // and assume buffer can be reused after OnPacketReady returns.
-  virtual bool Create(uint8_t* packet,
-                      size_t* index,
-                      size_t max_length,
-                      PacketReadyCallback callback) const = 0;
+  // Creates packet in the given `buffer` that must have size `BlockLength()`.
+  virtual bool WriteTo(std::span<uint8_t> buffer) const = 0;
+
+  // Creates packet in the given `buffer` at the given `position`.
+  // Calls `callback` if remaining buffer is too small and assume `buffer` can
+  // be reused at `position = 0`.
+  virtual bool WriteFragmented(std::span<uint8_t> buffer,
+                               size_t& position,
+                               PacketReadyCallback callback) const;
 
  protected:
   // Size of the rtcp common header.
   static constexpr size_t kHeaderLength = 4;
-  RtcpPacket() {}
+  RtcpPacket() = default;
 
-  static void CreateHeader(size_t count_or_format,
-                           uint8_t packet_type,
-                           size_t block_length,  // Payload size in 32bit words.
-                           uint8_t* buffer,
-                           size_t* pos);
-
-  static void CreateHeader(size_t count_or_format,
-                           uint8_t packet_type,
-                           size_t block_length,  // Payload size in 32bit words.
-                           bool padding,  // True if there are padding bytes.
-                           uint8_t* buffer,
-                           size_t* pos);
-
-  bool OnBufferFull(uint8_t* packet,
-                    size_t* index,
-                    PacketReadyCallback callback) const;
-  // Size of the rtcp packet as written in header.
-  size_t HeaderLength() const;
+  // Writes RTCP header into the `buffer`.
+  static void WriteHeader(std::span<uint8_t> buffer,
+                          uint8_t count_or_format,
+                          uint8_t packet_type,
+                          bool padding = false);
 
  private:
   uint32_t sender_ssrc_ = 0;

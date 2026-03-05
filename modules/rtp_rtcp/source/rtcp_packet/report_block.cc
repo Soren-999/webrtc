@@ -12,8 +12,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
+#include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -66,17 +68,18 @@ bool ReportBlock::Parse(const uint8_t* buffer, size_t length) {
   return true;
 }
 
-void ReportBlock::Create(uint8_t* buffer) const {
+void ReportBlock::Create(std::span<uint8_t, kLength> buffer) const {
   // Runtime check should be done while setting cumulative_lost.
   RTC_DCHECK_LT(cumulative_lost(), (1 << 23));  // Have only 3 bytes for it.
 
-  ByteWriter<uint32_t>::WriteBigEndian(&buffer[0], source_ssrc());
-  ByteWriter<uint8_t>::WriteBigEndian(&buffer[4], fraction_lost());
-  ByteWriter<int32_t, 3>::WriteBigEndian(&buffer[5], cumulative_lost());
-  ByteWriter<uint32_t>::WriteBigEndian(&buffer[8], extended_high_seq_num());
-  ByteWriter<uint32_t>::WriteBigEndian(&buffer[12], jitter());
-  ByteWriter<uint32_t>::WriteBigEndian(&buffer[16], last_sr());
-  ByteWriter<uint32_t>::WriteBigEndian(&buffer[20], delay_since_last_sr());
+  SetBE32(buffer, source_ssrc());
+  SetBE32(buffer.subspan<4>(),
+          (fraction_lost() << 24) |
+              (static_cast<uint32_t>(cumulative_lost()) & 0x00FF'FFFF));
+  SetBE32(buffer.subspan<8>(), extended_high_seq_num());
+  SetBE32(buffer.subspan<12>(), jitter());
+  SetBE32(buffer.subspan<16>(), last_sr());
+  SetBE32(buffer.subspan<20>(), delay_since_last_sr());
 }
 
 bool ReportBlock::SetCumulativeLost(int32_t cumulative_lost) {
