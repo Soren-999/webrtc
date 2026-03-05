@@ -838,6 +838,22 @@ webrtc_fuzzer_test("windowed_min_filter_fuzzer") {
   ]
 }
 
+rtc_source_set("video_decoder_fuzzer") {
+  sources = [ "video_decoder_fuzzer.h" ]
+}
+
+webrtc_fuzzer_test("dav1d_decoder_fuzzer") {
+  sources = [ "dav1d_decoder_fuzzer.cc" ]
+  deps = [
+    ":fuzz_data_helper",
+    ":video_decoder_fuzzer",
+    "../../api/environment",
+    "../../api/environment:environment_factory",
+    "../../api/video_codecs:video_codecs_api",
+    "../../modules/video_coding/codecs/av1:dav1d_decoder",
+  ]
+}
+
 group("fuzzers") {
   testonly = true
   deps = [
