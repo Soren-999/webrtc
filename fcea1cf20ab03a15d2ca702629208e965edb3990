@@ -22,6 +22,30 @@
       },
       "revId": "fcea1cf20ab03a15d2ca702629208e965edb3990",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d79aa7d_4e9aacc0",
+        "filename": "modules/video_coding/codecs/av1/dav1d_decoder_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-03-05T14:20:39Z",
+      "side": 1,
+      "message": "I created a fuzzer (https://webrtc-review.googlesource.com/c/src/+/453862), but it seems very ineffective.\n\nIt either just creates a bunch of buffers and hits the limit, or it spends a lot of time not being able to produce a valid bitstream effectively not discovering any new paths.",
+      "parentUuid": "65c7233f_59724848",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "fcea1cf20ab03a15d2ca702629208e965edb3990",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
