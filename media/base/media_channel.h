@@ -242,9 +242,12 @@ class MediaSendChannelInterface {
   virtual void SetSsrcListChangedCallback(
       absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) = 0;
   // Called whenever the parameters change autonomously on the worker thread.
-  // This is used for cache invalidation on the signaling thread.
+  // The provided `apply_change` task MUST be invoked to actually apply the
+  // parameters, either synchronously or asynchronously. This is used to allow
+  // the signaling thread to invalidate caches before the change is applied.
   virtual void SetParametersChangedCallback(
-      absl::AnyInvocable<void()> callback) {}
+      absl::AnyInvocable<void(absl::AnyInvocable<void() &&> apply_change)>
+          callback) {}
 };
 
 class MediaReceiveChannelInterface {

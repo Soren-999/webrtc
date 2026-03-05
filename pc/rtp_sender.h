@@ -245,8 +245,9 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   }
 
   // Called by the media channel when parameters change autonomously on the
-  // worker thread (e.g., encoder fallback).
-  void OnParametersChanged();
+  // worker thread (e.g., encoder fallback). The change must be applied by
+  // invoking `apply_change` along with cache invalidation logic.
+  void OnParametersChanged(absl::AnyInvocable<void() &&> apply_change);
   // If `set_streams_observer` is not null, it is invoked when SetStreams()
   // is called. `set_streams_observer` is not owned by this object. If not
   // null, it must be valid at least until this sender becomes stopped.
