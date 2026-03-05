@@ -241,10 +241,14 @@ class MediaSendChannelInterface {
   // Called whenever the list of sending SSRCs changes.
   virtual void SetSsrcListChangedCallback(
       absl::AnyInvocable<void(const std::set<uint32_t>&)> callback) = 0;
+
   // Called whenever the parameters change autonomously on the worker thread.
   // This is used for cache invalidation on the signaling thread.
   virtual void SetParametersChangedCallback(
       absl::AnyInvocable<void()> callback) {}
+
+  // Enables Sframe encryption. Once enabled, cannot be disabled.
+  virtual void EnableSframe() = 0;
 };
 
 class MediaReceiveChannelInterface {
@@ -306,6 +310,9 @@ class MediaReceiveChannelInterface {
   // Returns current value of base minimum delay in milliseconds.
   virtual std::optional<int> GetBaseMinimumPlayoutDelayMs(
       uint32_t ssrc) const = 0;
+
+  // Enables Sframe encryption. Once enabled, cannot be disabled.
+  virtual void EnableSframe() = 0;
 };
 
 // The stats information is structured as follows:

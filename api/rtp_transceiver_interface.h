@@ -115,6 +115,12 @@ class RTC_EXPORT RtpTransceiverInterface : public RefCountInterface {
   virtual void SetDirection(RtpTransceiverDirection new_direction);
   virtual RTCError SetDirectionWithError(RtpTransceiverDirection new_direction);
 
+  // Enables Sframe encryption for this transceiver. Once enabled, Sframe
+  // cannot be disabled. Returns an error if a completed negotiation has
+  // already locked Sframe to disabled.
+  virtual RTCError EnableSframe() = 0;
+  virtual std::optional<bool> SframeEnabled() const = 0;
+
   // The receptive attributes indicates whether the receiver is expecting to
   // receive RTP data. See [[Receptive]] in
   // https://w3c.github.io/webrtc-pc/#dfn-receptive

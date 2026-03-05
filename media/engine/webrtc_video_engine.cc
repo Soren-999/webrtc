@@ -1222,6 +1222,10 @@ bool WebRtcVideoSendChannel::GetChangedSenderParameters(
   return true;
 }
 
+void WebRtcVideoSendChannel::EnableSframe() {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
+}
+
 bool WebRtcVideoSendChannel::SetSenderParameters(
     const VideoSenderParameters& params) {
   RTC_DCHECK_RUN_ON(&thread_checker_);
@@ -2942,6 +2946,10 @@ bool WebRtcVideoReceiveChannel::GetChangedReceiverParameters(
   }
 
   return true;
+}
+
+void WebRtcVideoReceiveChannel::EnableSframe() {
+  RTC_DCHECK_RUN_ON(&thread_checker_);
 }
 
 bool WebRtcVideoReceiveChannel::SetReceiverParameters(
