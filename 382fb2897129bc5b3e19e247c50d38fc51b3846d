@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3718585_6df733ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-05T18:09:46Z",
+      "side": 1,
+      "message": "this one turn out a bit less trivial for two reason\na) too much platform specific code, so I didn\u0027t even try to run iwyu, did that manually\nb) auto deduction for converting from objc types failed.... so did a manual change there (still straight forward one)",
+      "revId": "382fb2897129bc5b3e19e247c50d38fc51b3846d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
