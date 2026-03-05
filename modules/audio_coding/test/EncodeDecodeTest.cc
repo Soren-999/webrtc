@@ -168,8 +168,8 @@ bool Receiver::IncomingPacket() {
   if (!_rtpStream->EndOfFile()) {
     if (_firstTime) {
       _firstTime = false;
-      _realPayloadSizeBytes = _rtpStream->Read(&_rtpHeader, _incomingPayload,
-                                               _payloadSizeBytes, &_nextTime);
+      _realPayloadSizeBytes = _rtpStream->Read(
+          &_rtpPacketInfo, _incomingPayload, _payloadSizeBytes, &_nextTime);
       if (_realPayloadSizeBytes == 0) {
         if (_rtpStream->EndOfFile()) {
           _firstTime = true;
@@ -181,11 +181,10 @@ bool Receiver::IncomingPacket() {
     }
 
     EXPECT_GE(
-        0, _neteq->InsertPacket(_rtpHeader,
-                                ArrayView<const uint8_t>(_incomingPayload,
-                                                         _realPayloadSizeBytes),
-                                /*receive_time=*/Timestamp::Millis(_nextTime)));
-    _realPayloadSizeBytes = _rtpStream->Read(&_rtpHeader, _incomingPayload,
+        0, _neteq->InsertPacket(_rtpPacketInfo,
+                                ArrayView<const uint8_t>(
+                                    _incomingPayload, _realPayloadSizeBytes)));
+    _realPayloadSizeBytes = _rtpStream->Read(&_rtpPacketInfo, _incomingPayload,
                                              _payloadSizeBytes, &_nextTime);
     if (_realPayloadSizeBytes == 0 && _rtpStream->EndOfFile()) {
       _firstTime = true;

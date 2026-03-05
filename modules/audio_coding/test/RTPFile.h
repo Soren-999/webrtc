@@ -18,6 +18,7 @@
 
 #include "absl/strings/string_view.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
 
@@ -40,6 +41,14 @@ class RTPStream {
                       uint8_t* payloadData,
                       size_t payloadSize,
                       uint32_t* offset) = 0;
+
+  // Returns the packet's payload size. Zero should be treated as an
+  // end-of-stream (in the case that EndOfFile() is true) or an error.
+  virtual size_t Read(RtpPacketInfo* rtp_packet_info,
+                      uint8_t* payload_data,
+                      size_t payload_size,
+                      uint32_t* offset) = 0;
+
   virtual bool EndOfFile() const = 0;
 
  protected:
@@ -48,6 +57,9 @@ class RTPStream {
                      int16_t seqNo,
                      uint32_t timeStamp,
                      uint32_t ssrc);
+
+  void ParseRtpPacketInfo(RtpPacketInfo* rtp_packet_info,
+                          const uint8_t* rtp_header);
 
   void ParseRTPHeader(RTPHeader* rtp_header, const uint8_t* rtpHeader);
 };
@@ -89,9 +101,16 @@ class RTPBuffer : public RTPStream {
               size_t payloadSize,
               uint32_t* offset) override;
 
+  size_t Read(RtpPacketInfo* rtp_packet_info,
+              uint8_t* payload_data,
+              size_t payload_size,
+              uint32_t* offset) override;
+
   bool EndOfFile() const override;
 
  private:
+  RTPPacket* PopPacket();
+
   mutable Mutex mutex_;
   std::queue<RTPPacket*> _rtpQueue RTC_GUARDED_BY(&mutex_);
 };
@@ -120,6 +139,11 @@ class RTPFile : public RTPStream {
   size_t Read(RTPHeader* rtp_header,
               uint8_t* payloadData,
               size_t payloadSize,
+              uint32_t* offset) override;
+
+  size_t Read(RtpPacketInfo* rtp_packet_info,
+              uint8_t* payload_data,
+              size_t payload_size,
               uint32_t* offset) override;
 
   bool EndOfFile() const override { return _rtpEOF; }

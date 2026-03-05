@@ -31,8 +31,8 @@
 #include "api/neteq/neteq.h"
 #include "api/neteq/neteq_controller.h"
 #include "api/neteq/tick_timer.h"
-#include "api/rtp_headers.h"
 #include "api/rtp_packet_info.h"
+#include "api/rtp_packet_infos.h"
 #include "api/scoped_refptr.h"
 #include "modules/audio_coding/codecs/g711/audio_decoder_pcm.h"
 #include "modules/audio_coding/neteq/decision_logic.h"
@@ -81,6 +81,18 @@ namespace webrtc {
 int DeletePacketsAndReturnOk(PacketList* packet_list) {
   packet_list->clear();
   return PacketBuffer::kOK;
+}
+
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
 }
 
 class NetEqImplTest : public ::testing::Test {
@@ -201,17 +213,17 @@ class NetEqImplTest : public ::testing::Test {
     CreateInstance();
     // Event: 2, E bit, Volume: 17, Length: 4336.
     uint8_t payload[kPayloadLength] = {0x02, 0x80 + 0x11, 0x10, 0xF0};
-    RTPHeader rtp_header;
-    rtp_header.payloadType = kPayloadType;
-    rtp_header.sequenceNumber = 0x1234;
-    rtp_header.timestamp = 0x12345678;
-    rtp_header.ssrc = 0x87654321;
+    RtpPacketInfo rtp_packet_info;
+    rtp_packet_info.set_payload_type(kPayloadType);
+    rtp_packet_info.set_sequence_number(0x1234);
+    rtp_packet_info.set_rtp_timestamp(0x12345678);
+    rtp_packet_info.set_ssrc(0x87654321);
 
     EXPECT_TRUE(neteq_->RegisterPayloadType(
         kPayloadType, SdpAudioFormat("telephone-event", sample_rate_hz, 1)));
 
     // Insert first packet.
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
     // Pull audio once.
     const size_t kMaxOutputSize =
@@ -319,11 +331,11 @@ TEST_F(NetEqImplTest, InsertPacket) {
   const uint32_t kFirstTimestamp = 0x12345678;
   const uint32_t kSsrc = 0x87654321;
   uint8_t payload[kPayloadLength] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = kFirstSequenceNumber;
-  rtp_header.timestamp = kFirstTimestamp;
-  rtp_header.ssrc = kSsrc;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(kFirstSequenceNumber);
+  rtp_packet_info.set_rtp_timestamp(kFirstTimestamp);
+  rtp_packet_info.set_ssrc(kSsrc);
   Packet fake_packet;
   fake_packet.payload_type = kPayloadType;
   fake_packet.sequence_number = kFirstSequenceNumber;
@@ -397,12 +409,12 @@ TEST_F(NetEqImplTest, InsertPacket) {
   }
 
   // Insert first packet.
-  neteq_->InsertPacket(rtp_header, payload);
+  neteq_->InsertPacket(rtp_packet_info, payload);
 
   // Insert second packet.
-  rtp_header.timestamp += 160;
-  rtp_header.sequenceNumber += 1;
-  neteq_->InsertPacket(rtp_header, payload);
+  rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() + 160);
+  rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
+  neteq_->InsertPacket(rtp_packet_info, payload);
 }
 
 TEST_F(NetEqImplTest, CountStatsAfterFirstDecodedPacket) {
@@ -414,11 +426,11 @@ TEST_F(NetEqImplTest, CountStatsAfterFirstDecodedPacket) {
   const size_t kPayloadLengthSamples = 80;
   const size_t kPayloadLengthBytes = 2 * kPayloadLengthSamples;  // PCM 16-bit.
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
   AudioFrame frame;
   // Get audio a couple of times to make sure that samples received remains
   // zero.
@@ -427,7 +439,7 @@ TEST_F(NetEqImplTest, CountStatsAfterFirstDecodedPacket) {
     EXPECT_EQ(neteq_->GetLifetimeStatistics().concealed_samples, 0u);
     EXPECT_EQ(neteq_->GetLifetimeStatistics().total_samples_received, 0u);
   }
-  neteq_->InsertPacket(rtp_header, payload);
+  neteq_->InsertPacket(rtp_packet_info, payload);
   neteq_->GetAudio(&frame);
   EXPECT_EQ(neteq_->GetLifetimeStatistics().concealed_samples, 0u);
   EXPECT_EQ(neteq_->GetLifetimeStatistics().total_samples_received,
@@ -442,30 +454,31 @@ TEST_F(NetEqImplTest, InsertPacketsUntilBufferIsFull) {
   const size_t kPayloadLengthBytes = 2 * kPayloadLengthSamples;  // PCM 16-bit.
   const uint8_t kPayloadType = 17;  // Just an arbitrary number.
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   EXPECT_TRUE(neteq_->RegisterPayloadType(kPayloadType,
                                           SdpAudioFormat("l16", 8000, 1)));
 
   // Insert packets. The buffer should not flush.
   for (size_t i = 1; i <= config_.max_packets_in_buffer; ++i) {
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
-    rtp_header.timestamp += kPayloadLengthSamples;
-    rtp_header.sequenceNumber += 1;
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
+    rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                      kPayloadLengthSamples);
+    rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
     EXPECT_EQ(i, packet_buffer_->NumPacketsInBuffer());
   }
 
   // Insert one more packet and make sure the buffer got flushed. That is, it
   // should only hold one single packet.
-  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
   EXPECT_EQ(1u, packet_buffer_->NumPacketsInBuffer());
   const Packet* test_packet = packet_buffer_->PeekNextPacket();
-  EXPECT_EQ(rtp_header.timestamp, test_packet->timestamp);
-  EXPECT_EQ(rtp_header.sequenceNumber, test_packet->sequence_number);
+  EXPECT_EQ(rtp_packet_info.rtp_timestamp(), test_packet->timestamp);
+  EXPECT_EQ(rtp_packet_info.sequence_number(), test_packet->sequence_number);
 }
 
 TEST_F(NetEqImplTest, TestDtmfPacketAVT) {
@@ -493,15 +506,12 @@ TEST_F(NetEqImplTest, VerifyTimestampPropagation) {
       static_cast<size_t>(10 * kSampleRateHz / 1000);  // 10 ms.
   const size_t kPayloadLengthBytes = kPayloadLengthSamples;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
-  rtp_header.numCSRCs = 3;
-  rtp_header.arrOfCSRCs[0] = 43;
-  rtp_header.arrOfCSRCs[1] = 65;
-  rtp_header.arrOfCSRCs[2] = 17;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
+  rtp_packet_info.set_csrcs({43, 65, 17});
 
   // This is a dummy decoder that produces as many output samples as the input
   // has bytes. The output is an increasing series, starting at 1 for the first
@@ -546,9 +556,8 @@ TEST_F(NetEqImplTest, VerifyTimestampPropagation) {
 
   // Insert one packet.
   clock_.AdvanceTimeMilliseconds(123456);
-  RtpPacketInfo expected_packet_info(rtp_header, clock_.CurrentTime());
-  EXPECT_EQ(NetEq::kOK,
-            neteq_->InsertPacket(rtp_header, payload, expected_packet_info));
+  rtp_packet_info.set_receive_time(clock_.CurrentTime());
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
   // Pull audio once.
   const size_t kMaxOutputSize = static_cast<size_t>(10 * kSampleRateHz / 1000);
@@ -562,7 +571,7 @@ TEST_F(NetEqImplTest, VerifyTimestampPropagation) {
 
   // Verify `output.packet_infos_`.
   ASSERT_THAT(output.packet_infos_, SizeIs(1));
-  EXPECT_EQ(output.packet_infos_[0], expected_packet_info);
+  EXPECT_EQ(output.packet_infos_[0], rtp_packet_info);
 
   // Start with a simple check that the fake decoder is behaving as expected.
   EXPECT_EQ(kPayloadLengthSamples,
@@ -573,7 +582,7 @@ TEST_F(NetEqImplTest, VerifyTimestampPropagation) {
   // timestamp should match the playout timestamp.
   // Wrap the expected value in an std::optional to compare them as such.
   EXPECT_EQ(
-      std::optional<uint32_t>(rtp_header.timestamp +
+      std::optional<uint32_t>(rtp_packet_info.rtp_timestamp() +
                               output.data()[output.samples_per_channel_ - 1]),
       neteq_->GetPlayoutTimestamp());
 
@@ -581,7 +590,7 @@ TEST_F(NetEqImplTest, VerifyTimestampPropagation) {
   // be one full frame length ahead of the RTP timestamp.
   const SyncBuffer* sync_buffer = neteq_->sync_buffer_for_test();
   ASSERT_TRUE(sync_buffer != nullptr);
-  EXPECT_EQ(rtp_header.timestamp + kPayloadLengthSamples,
+  EXPECT_EQ(rtp_packet_info.rtp_timestamp() + kPayloadLengthSamples,
             sync_buffer->end_timestamp());
 
   // Check that the number of samples still to play from the sync buffer add
@@ -606,13 +615,12 @@ TEST_F(NetEqImplTest, ReorderedPacket) {
       static_cast<size_t>(10 * kSampleRateHz / 1000);  // 10 ms.
   const size_t kPayloadLengthBytes = kPayloadLengthSamples;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
-  rtp_header.extension.set_audio_level(
-      AudioLevel(/*voice_activity=*/false, 42));
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
+  rtp_packet_info.set_audio_lvl(AudioLevel(/*voice_activity=*/false, 42));
 
   EXPECT_CALL(mock_decoder, Reset()).WillRepeatedly(Return());
   EXPECT_CALL(mock_decoder, SampleRateHz())
@@ -634,10 +642,8 @@ TEST_F(NetEqImplTest, ReorderedPacket) {
 
   // Insert one packet.
   clock_.AdvanceTimeMilliseconds(123456);
-  RtpPacketInfo expected_packet_info =
-      RtpPacketInfo(rtp_header, /*receive_time=*/clock_.CurrentTime());
-  EXPECT_EQ(NetEq::kOK,
-            neteq_->InsertPacket(rtp_header, payload, expected_packet_info));
+  rtp_packet_info.set_receive_time(clock_.CurrentTime());
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
   // Pull audio once.
   const size_t kMaxOutputSize = static_cast<size_t>(10 * kSampleRateHz / 1000);
@@ -650,25 +656,25 @@ TEST_F(NetEqImplTest, ReorderedPacket) {
 
   // Verify `output.packet_infos_`.
   ASSERT_THAT(output.packet_infos_, SizeIs(1));
-  EXPECT_EQ(output.packet_infos_[0], expected_packet_info);
+  EXPECT_EQ(output.packet_infos_[0], rtp_packet_info);
 
   // Insert two more packets. The first one is out of order, and is already too
   // old, the second one is the expected next packet.
-  rtp_header.sequenceNumber -= 1;
-  rtp_header.timestamp -= kPayloadLengthSamples;
-  rtp_header.extension.set_audio_level(AudioLevel(/*voice_activity=*/false, 1));
+  rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() - 1);
+  rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() -
+                                    kPayloadLengthSamples);
+  rtp_packet_info.set_audio_lvl(AudioLevel(/*voice_activity=*/false, 1));
   payload[0] = 1;
   clock_.AdvanceTimeMilliseconds(1000);
-  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
-  rtp_header.sequenceNumber += 2;
-  rtp_header.timestamp += 2 * kPayloadLengthSamples;
-  rtp_header.extension.set_audio_level(AudioLevel(/*voice_activity=*/false, 2));
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
+  rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 2);
+  rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                    2 * kPayloadLengthSamples);
+  rtp_packet_info.set_audio_lvl(AudioLevel(/*voice_activity=*/false, 2));
   payload[0] = 2;
   clock_.AdvanceTimeMilliseconds(2000);
-  expected_packet_info =
-      RtpPacketInfo(rtp_header, /*receive_time=*/clock_.CurrentTime());
-  EXPECT_EQ(NetEq::kOK,
-            neteq_->InsertPacket(rtp_header, payload, expected_packet_info));
+  rtp_packet_info.set_receive_time(clock_.CurrentTime());
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
   // Expect only the second packet to be decoded (the one with "2" as the first
   // payload byte).
@@ -694,7 +700,7 @@ TEST_F(NetEqImplTest, ReorderedPacket) {
 
   // Verify `output.packet_infos_`. Expect to only see the second packet.
   ASSERT_THAT(output.packet_infos_, SizeIs(1));
-  EXPECT_EQ(output.packet_infos_[0], expected_packet_info);
+  EXPECT_EQ(output.packet_infos_[0], rtp_packet_info);
 
   EXPECT_CALL(mock_decoder, Die());
 }
@@ -711,15 +717,15 @@ TEST_F(NetEqImplTest, FirstPacketUnknown) {
       static_cast<size_t>(10 * kSampleRateHz / 1000);  // 10 ms.
   const size_t kPayloadLengthBytes = kPayloadLengthSamples * 2;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   // Insert one packet. Note that we have not registered any payload type, so
   // this packet will be rejected.
-  EXPECT_EQ(NetEq::kFail, neteq_->InsertPacket(rtp_header, payload));
+  EXPECT_EQ(NetEq::kFail, neteq_->InsertPacket(rtp_packet_info, payload));
 
   // Pull audio once.
   const size_t kMaxOutputSize = static_cast<size_t>(10 * kSampleRateHz / 1000);
@@ -738,9 +744,10 @@ TEST_F(NetEqImplTest, FirstPacketUnknown) {
 
   // Insert 10 packets.
   for (size_t i = 0; i < 10; ++i) {
-    rtp_header.sequenceNumber++;
-    rtp_header.timestamp += kPayloadLengthSamples;
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+    rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
+    rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                      kPayloadLengthSamples);
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
     EXPECT_EQ(i + 1, packet_buffer_->NumPacketsInBuffer());
   }
 
@@ -800,18 +807,17 @@ TEST_F(NetEqImplTest, InsertRedPayload) {
   size_t payload_size = frame_size * 2;
   std::vector<uint8_t> payload =
       CreateRedPayload(3, kPayloadType, payload_size, frame_size);
-  RTPHeader header;
-  header.payloadType = kRedPayloadType;
-  header.sequenceNumber = 0x1234;
-  header.timestamp = 0x12345678;
-  header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kRedPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
   AbsoluteCaptureTime capture_time;
   capture_time.absolute_capture_timestamp = 1234;
-  header.extension.absolute_capture_time = capture_time;
-  header.extension.set_audio_level(AudioLevel(/*voice_activity=*/false, 12));
-  header.numCSRCs = 1;
-  header.arrOfCSRCs[0] = 123;
-  neteq_->InsertPacket(header, payload);
+  rtp_packet_info.set_absolute_capture_time(capture_time);
+  rtp_packet_info.set_audio_lvl(AudioLevel(/*voice_activity=*/false, 12));
+  rtp_packet_info.set_csrcs({123});
+  neteq_->InsertPacket(rtp_packet_info, payload);
   AudioFrame frame;
   bool muted;
   neteq_->GetAudio(&frame, &muted);
@@ -819,19 +825,21 @@ TEST_F(NetEqImplTest, InsertRedPayload) {
   // than using the timestamp. The fixed NetEq delay is an implementation
   // detail that should not be tested.
   constexpr int kNetEqFixedDelay = 5;
+  EXPECT_EQ(frame.timestamp_, rtp_packet_info.rtp_timestamp() - frame_size * 2 -
+                                  kNetEqFixedDelay);
+  EXPECT_TRUE(frame.packet_infos_.empty());
+  neteq_->GetAudio(&frame, &muted);
   EXPECT_EQ(frame.timestamp_,
-            header.timestamp - frame_size * 2 - kNetEqFixedDelay);
+            rtp_packet_info.rtp_timestamp() - frame_size - kNetEqFixedDelay);
   EXPECT_TRUE(frame.packet_infos_.empty());
   neteq_->GetAudio(&frame, &muted);
-  EXPECT_EQ(frame.timestamp_, header.timestamp - frame_size - kNetEqFixedDelay);
-  EXPECT_TRUE(frame.packet_infos_.empty());
-  neteq_->GetAudio(&frame, &muted);
-  EXPECT_EQ(frame.timestamp_, header.timestamp - kNetEqFixedDelay);
+  EXPECT_EQ(frame.timestamp_,
+            rtp_packet_info.rtp_timestamp() - kNetEqFixedDelay);
   EXPECT_EQ(frame.packet_infos_.size(), 1u);
   EXPECT_EQ(frame.packet_infos_.front().absolute_capture_time(), capture_time);
-  EXPECT_EQ(frame.packet_infos_.front().audio_level(),
-            header.extension.audio_level()->level());
-  EXPECT_EQ(frame.packet_infos_.front().csrcs()[0], header.arrOfCSRCs[0]);
+  EXPECT_EQ(frame.packet_infos_.front().audio_lvl(),
+            rtp_packet_info.audio_lvl());
+  EXPECT_EQ(frame.packet_infos_.front().csrcs()[0], rtp_packet_info.csrcs()[0]);
 }
 
 // This test verifies that audio interruption is not logged for the initial
@@ -873,11 +881,11 @@ TEST_P(NetEqImplTestSampleRateParameter,
       static_cast<size_t>(10 * kPayloadSampleRateHz / 1000);  // 10 ms.
   const size_t kPayloadLengthBytes = kPayloadLengthSamples * 2;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   // Register the payload type.
   EXPECT_TRUE(neteq_->RegisterPayloadType(
@@ -898,9 +906,10 @@ TEST_P(NetEqImplTestSampleRateParameter,
 
   // Lambda for inserting packets.
   auto insert_packet = [&]() {
-    rtp_header.sequenceNumber++;
-    rtp_header.timestamp += kPayloadLengthSamples;
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+    rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
+    rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                      kPayloadLengthSamples);
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
   };
   // Insert 10 packets.
   for (size_t i = 0; i < 10; ++i) {
@@ -970,11 +979,11 @@ TEST_P(NetEqImplTestSampleRateParameter, AudioInterruptionLogged) {
       static_cast<size_t>(10 * kPayloadSampleRateHz / 1000);  // 10 ms.
   const size_t kPayloadLengthBytes = kPayloadLengthSamples * 2;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   // Register the payload type.
   EXPECT_TRUE(neteq_->RegisterPayloadType(
@@ -982,9 +991,10 @@ TEST_P(NetEqImplTestSampleRateParameter, AudioInterruptionLogged) {
 
   // Lambda for inserting packets.
   auto insert_packet = [&]() {
-    rtp_header.sequenceNumber++;
-    rtp_header.timestamp += kPayloadLengthSamples;
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+    rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
+    rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                      kPayloadLengthSamples);
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
   };
   // Insert 10 packets.
   for (size_t i = 0; i < 10; ++i) {
@@ -1051,11 +1061,11 @@ TEST_F(NetEqImplTest, CodecInternalCng) {
   uint8_t payload[kPayloadLengthBytes] = {0};
   int16_t dummy_output[kPayloadLengthSamples] = {0};
 
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   EXPECT_CALL(mock_decoder, Reset()).WillRepeatedly(Return());
   EXPECT_CALL(mock_decoder, SampleRateHz())
@@ -1091,10 +1101,12 @@ TEST_F(NetEqImplTest, CodecInternalCng) {
        .decoder_output_type = AudioDecoder::kSpeech}};
 
   for (size_t i = 0; i < packets.size(); ++i) {
-    rtp_header.sequenceNumber += packets[i].sequence_number_delta;
-    rtp_header.timestamp += packets[i].timestamp_delta;
+    rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() +
+                                        packets[i].sequence_number_delta);
+    rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                      packets[i].timestamp_delta);
     payload[0] = i;
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
     // Pointee(x) verifies that first byte of the payload equals x, this makes
     // it possible to verify that the correct payload is fed to Decode().
@@ -1151,11 +1163,11 @@ TEST_F(NetEqImplTest, UnsupportedDecoder) {
   const size_t kPayloadLengthBytes = 1;
   uint8_t payload[kPayloadLengthBytes] = {0};
   int16_t dummy_output[kPayloadLengthSamples * kChannels] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   const uint8_t kFirstPayloadValue = 1;
   const uint8_t kSecondPayloadValue = 2;
@@ -1191,15 +1203,16 @@ TEST_F(NetEqImplTest, UnsupportedDecoder) {
 
   // Insert one packet.
   payload[0] = kFirstPayloadValue;  // This will make Decode() fail.
-  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
   // Insert another packet.
   payload[0] = kSecondPayloadValue;  // This will make Decode() successful.
-  rtp_header.sequenceNumber++;
+  rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
   // The second timestamp needs to be at least 30 ms after the first to make
   // the second packet get decoded.
-  rtp_header.timestamp += 3 * kPayloadLengthSamples;
-  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+  rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                    3 * kPayloadLengthSamples);
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
   AudioFrame output;
   bool muted;
@@ -1240,11 +1253,11 @@ TEST_F(NetEqImplTest, FloodBufferAndGetNetworkStats) {
   const size_t kPayloadLengthBytes = 2 * kPayloadLengthSamples;  // PCM 16-bit.
   const uint8_t kPayloadType = 17;  // Just an arbitrary number.
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   EXPECT_TRUE(neteq_->RegisterPayloadType(kPayloadType,
                                           SdpAudioFormat("l16", 8000, 1)));
@@ -1252,9 +1265,11 @@ TEST_F(NetEqImplTest, FloodBufferAndGetNetworkStats) {
   // Insert packets until the buffer flushes.
   for (size_t i = 0; i <= config_.max_packets_in_buffer; ++i) {
     EXPECT_EQ(i, packet_buffer_->NumPacketsInBuffer());
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
-    rtp_header.timestamp += checked_cast<uint32_t>(kPayloadLengthSamples);
-    ++rtp_header.sequenceNumber;
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
+    rtp_packet_info.set_rtp_timestamp(
+        rtp_packet_info.rtp_timestamp() +
+        checked_cast<uint32_t>(kPayloadLengthSamples));
+    rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
   }
   EXPECT_EQ(1u, packet_buffer_->NumPacketsInBuffer());
 
@@ -1277,11 +1292,11 @@ TEST_F(NetEqImplTest, DecodedPayloadTooShort) {
       static_cast<size_t>(10 * kSampleRateHz / 1000);  // 10 ms.
   const size_t kPayloadLengthBytes = 2 * kPayloadLengthSamples;
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   EXPECT_CALL(mock_decoder, Reset()).WillRepeatedly(Return());
   EXPECT_CALL(mock_decoder, SampleRateHz())
@@ -1304,7 +1319,7 @@ TEST_F(NetEqImplTest, DecodedPayloadTooShort) {
                                           SdpAudioFormat("L16", 8000, 1)));
 
   // Insert one packet.
-  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 
   EXPECT_EQ(5u, neteq_->sync_buffer_for_test()->FutureLength());
 
@@ -1342,11 +1357,11 @@ TEST_F(NetEqImplTest, DecodingError) {
 
   uint8_t payload[kPayloadLengthBytes] = {0};
 
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   EXPECT_CALL(mock_decoder, Reset()).WillRepeatedly(Return());
   EXPECT_CALL(mock_decoder, SampleRateHz())
@@ -1394,9 +1409,10 @@ TEST_F(NetEqImplTest, DecodingError) {
 
   // Insert packets.
   for (int i = 0; i < 20; ++i) {
-    rtp_header.sequenceNumber += 1;
-    rtp_header.timestamp += kFrameLengthSamples;
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+    rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() + 1);
+    rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() +
+                                      kFrameLengthSamples);
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
   }
 
   // Pull audio.
@@ -1498,22 +1514,23 @@ TEST_F(NetEqImplTest, NotifyControllerOfReorderedPacket) {
   const size_t kPayloadLengthBytes = 2 * kPayloadLengthSamples;  // PCM 16-bit.
   const uint8_t kPayloadType = 17;  // Just an arbitrary number.
   uint8_t payload[kPayloadLengthBytes] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = 0x1234;
-  rtp_header.timestamp = 0x12345678;
-  rtp_header.ssrc = 0x87654321;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(0x1234);
+  rtp_packet_info.set_rtp_timestamp(0x12345678);
+  rtp_packet_info.set_ssrc(0x87654321);
 
   EXPECT_TRUE(neteq_->RegisterPayloadType(kPayloadType,
                                           SdpAudioFormat("l16", 8000, 1)));
-  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
   AudioFrame output;
   bool muted;
   EXPECT_EQ(NetEq::kOK, neteq_->GetAudio(&output, &muted));
 
   // Insert second packet that was sent before the first packet.
-  rtp_header.sequenceNumber -= 1;
-  rtp_header.timestamp -= kPayloadLengthSamples;
+  rtp_packet_info.set_sequence_number(rtp_packet_info.sequence_number() - 1);
+  rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() -
+                                    kPayloadLengthSamples);
   EXPECT_CALL(
       *mock_neteq_controller_,
       PacketArrived(
@@ -1524,11 +1541,11 @@ TEST_F(NetEqImplTest, NotifyControllerOfReorderedPacket) {
               Field(&NetEqController::PacketArrivedInfo::packet_length_samples,
                     kPayloadLengthSamples),
               Field(&NetEqController::PacketArrivedInfo::main_sequence_number,
-                    rtp_header.sequenceNumber),
+                    rtp_packet_info.sequence_number()),
               Field(&NetEqController::PacketArrivedInfo::main_timestamp,
-                    rtp_header.timestamp))));
+                    rtp_packet_info.rtp_timestamp()))));
 
-  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+  EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
 }
 
 #if RTC_DCHECK_IS_ON
@@ -1554,11 +1571,11 @@ TEST_F(NetEqImplTest, NoCrashWithMaxChannels) {
   const uint32_t kFirstTimestamp = 0x12345678;
   const uint32_t kSsrc = 0x87654321;
   uint8_t payload[kPayloadLength] = {0};
-  RTPHeader rtp_header;
-  rtp_header.payloadType = kPayloadType;
-  rtp_header.sequenceNumber = kFirstSequenceNumber;
-  rtp_header.timestamp = kFirstTimestamp;
-  rtp_header.ssrc = kSsrc;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPayloadType);
+  rtp_packet_info.set_sequence_number(kFirstSequenceNumber);
+  rtp_packet_info.set_rtp_timestamp(kFirstTimestamp);
+  rtp_packet_info.set_ssrc(kSsrc);
   Packet fake_packet;
   fake_packet.payload_type = kPayloadType;
   fake_packet.sequence_number = kFirstSequenceNumber;
@@ -1592,7 +1609,7 @@ TEST_F(NetEqImplTest, NoCrashWithMaxChannels) {
       });
 
   // Insert first packet.
-  neteq_->InsertPacket(rtp_header, payload);
+  neteq_->InsertPacket(rtp_packet_info, payload);
 
   AudioFrame audio_frame;
   bool muted = false;
@@ -1622,16 +1639,16 @@ TEST_F(NetEqImplTest, CngFirstThenSpeechWithNewSampleRate) {
   neteq_->RegisterPayloadType(kSpeechPayloadType,
                               SdpAudioFormat("l16", 16000, 1));
 
-  RTPHeader header;
-  header.payloadType = kCnPayloadType;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kCnPayloadType);
   uint8_t payload[320] = {0};
 
-  EXPECT_EQ(neteq_->InsertPacket(header, payload), NetEq::kOK);
+  EXPECT_EQ(neteq_->InsertPacket(rtp_packet_info, payload), NetEq::kOK);
   EXPECT_EQ(neteq_->GetLifetimeStatistics().packets_discarded, 0u);
 
-  header.payloadType = kSpeechPayloadType;
-  header.timestamp += 160;
-  EXPECT_EQ(neteq_->InsertPacket(header, payload), NetEq::kOK);
+  rtp_packet_info.set_payload_type(kSpeechPayloadType);
+  rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() + 160);
+  EXPECT_EQ(neteq_->InsertPacket(rtp_packet_info, payload), NetEq::kOK);
   // CN packet should be discarded, since it does not match the
   // new speech sample rate.
   EXPECT_EQ(neteq_->GetLifetimeStatistics().packets_discarded, 1u);
@@ -1654,25 +1671,25 @@ TEST_F(NetEqImplTest, InsertPacketChangePayloadType) {
   neteq_->RegisterPayloadType(kPcmaPayloadType,
                               SdpAudioFormat("pcma", 8000, 1));
 
-  RTPHeader header;
-  header.payloadType = kPcmuPayloadType;
-  header.timestamp = 1234;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_payload_type(kPcmuPayloadType);
+  rtp_packet_info.set_rtp_timestamp(1234);
   uint8_t payload[160] = {0};
 
   std::optional<NetEq::DecoderFormat> decoder =
       neteq_->GetCurrentDecoderFormat();
   EXPECT_FALSE(decoder.has_value());
 
-  EXPECT_EQ(neteq_->InsertPacket(header, payload), NetEq::kOK);
+  EXPECT_EQ(neteq_->InsertPacket(rtp_packet_info, payload), NetEq::kOK);
   EXPECT_EQ(neteq_->GetLifetimeStatistics().packets_discarded, 0u);
   decoder = neteq_->GetCurrentDecoderFormat();
   ASSERT_TRUE(decoder.has_value());
   EXPECT_EQ(decoder->payload_type, kPcmuPayloadType);
   EXPECT_EQ(decoder->sdp_format.name, "pcmu");
 
-  header.payloadType = kPcmaPayloadType;
-  header.timestamp += 80;
-  EXPECT_EQ(neteq_->InsertPacket(header, payload), NetEq::kOK);
+  rtp_packet_info.set_payload_type(kPcmaPayloadType);
+  rtp_packet_info.set_rtp_timestamp(rtp_packet_info.rtp_timestamp() + 80);
+  EXPECT_EQ(neteq_->InsertPacket(rtp_packet_info, payload), NetEq::kOK);
   decoder = neteq_->GetCurrentDecoderFormat();
   ASSERT_TRUE(decoder.has_value());
   EXPECT_EQ(decoder->payload_type, kPcmaPayloadType);
@@ -1755,14 +1772,14 @@ class NetEqImplTest120ms : public NetEqImplTest {
   }
 
   void InsertPacket(uint32_t timestamp) {
-    RTPHeader rtp_header;
-    rtp_header.payloadType = kPayloadType;
-    rtp_header.sequenceNumber = sequence_number_;
-    rtp_header.timestamp = timestamp;
-    rtp_header.ssrc = 15;
+    RtpPacketInfo rtp_packet_info;
+    rtp_packet_info.set_payload_type(kPayloadType);
+    rtp_packet_info.set_sequence_number(sequence_number_);
+    rtp_packet_info.set_rtp_timestamp(timestamp);
+    rtp_packet_info.set_ssrc(15);
     const size_t kPayloadLengthBytes = 1;  // This can be arbitrary.
     uint8_t payload[kPayloadLengthBytes] = {0};
-    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_header, payload));
+    EXPECT_EQ(NetEq::kOK, neteq_->InsertPacket(rtp_packet_info, payload));
     sequence_number_++;
   }
 

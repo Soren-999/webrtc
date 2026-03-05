@@ -25,6 +25,7 @@
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/neteq/test/result_sink.h"
 #include "modules/audio_coding/neteq/tools/rtp_file_source.h"
@@ -99,10 +100,8 @@ void NetEqDecodingTest::Process() {
   // Check if time to receive.
   while (packet_ && clock_.CurrentTime() >= packet_->arrival_time()) {
     if (packet_->payload_size() > 0) {
-      RTPHeader rtp_header;
-      packet_->GetHeader(&rtp_header);
-      ASSERT_EQ(0, neteq_->InsertPacket(rtp_header, packet_->payload(),
-                                        clock_.CurrentTime()));
+      RtpPacketInfo rtp_packet_info(*packet_, clock_.CurrentTime());
+      ASSERT_EQ(0, neteq_->InsertPacket(rtp_packet_info, packet_->payload()));
     }
     // Get next packet.
     packet_ = rtp_source_->NextPacket();
@@ -181,24 +180,22 @@ void NetEqDecodingTest::DecodeAndCompare(
 
 void NetEqDecodingTest::PopulateRtpInfo(int frame_index,
                                         int timestamp,
-                                        RTPHeader* rtp_info) {
-  rtp_info->sequenceNumber = frame_index;
-  rtp_info->timestamp = timestamp;
-  rtp_info->ssrc = 0x1234;     // Just an arbitrary SSRC.
-  rtp_info->payloadType = 94;  // PCM16b WB codec.
-  rtp_info->markerBit = false;
+                                        RtpPacketInfo* rtp_info) {
+  rtp_info->set_sequence_number(frame_index);
+  rtp_info->set_rtp_timestamp(timestamp);
+  rtp_info->set_ssrc(0x1234);      // Just an arbitrary SSRC.
+  rtp_info->set_payload_type(94);  // PCM16b WB codec.
 }
 
 void NetEqDecodingTest::PopulateCng(int frame_index,
                                     int timestamp,
-                                    RTPHeader* rtp_info,
+                                    RtpPacketInfo* rtp_info,
                                     uint8_t* payload,
                                     size_t* payload_len) {
-  rtp_info->sequenceNumber = frame_index;
-  rtp_info->timestamp = timestamp;
-  rtp_info->ssrc = 0x1234;     // Just an arbitrary SSRC.
-  rtp_info->payloadType = 98;  // WB CNG.
-  rtp_info->markerBit = false;
+  rtp_info->set_sequence_number(frame_index);
+  rtp_info->set_rtp_timestamp(timestamp);
+  rtp_info->set_ssrc(0x1234);      // Just an arbitrary SSRC.
+  rtp_info->set_payload_type(98);  // WB CNG.
   payload[0] = 64;   // Noise level -64 dBov, quite arbitrarily chosen.
   *payload_len = 1;  // Only noise level, no spectral parameters.
 }
@@ -227,12 +224,12 @@ void NetEqDecodingTest::WrapTest(uint16_t start_seq_no,
     while (next_input_time_ms <= t_ms) {
       // Insert one 30 ms speech frame.
       uint8_t payload[kPayloadBytes] = {0};
-      RTPHeader rtp_info;
+      RtpPacketInfo rtp_info;
       PopulateRtpInfo(seq_no, timestamp, &rtp_info);
+      rtp_info.set_receive_time(Timestamp::Millis(t_ms));
       if (drop_seq_numbers.find(seq_no) == drop_seq_numbers.end()) {
         // This sequence number was not in the set to drop. Insert it.
-        ASSERT_EQ(0, neteq_->InsertPacket(rtp_info, payload,
-                                          Timestamp::Millis(t_ms)));
+        ASSERT_EQ(0, neteq_->InsertPacket(rtp_info, payload));
       }
       NetEqNetworkStatistics network_stats;
       ASSERT_EQ(0, neteq_->NetworkStatistics(&network_stats));
@@ -289,10 +286,10 @@ void NetEqDecodingTest::LongCngWithClockDrift(double drift_factor,
     while (next_input_time_ms <= t_ms) {
       // Insert one 30 ms speech frame.
       uint8_t payload[kPayloadBytes] = {0};
-      RTPHeader rtp_info;
+      RtpPacketInfo rtp_info;
       PopulateRtpInfo(seq_no, timestamp, &rtp_info);
-      ASSERT_EQ(
-          0, neteq_->InsertPacket(rtp_info, payload, Timestamp::Millis(t_ms)));
+      rtp_info.set_receive_time(Timestamp::Millis(t_ms));
+      ASSERT_EQ(0, neteq_->InsertPacket(rtp_info, payload));
       ++seq_no;
       timestamp += kSamples;
       next_input_time_ms += static_cast<double>(kFrameSizeMs) * drift_factor;
@@ -317,11 +314,11 @@ void NetEqDecodingTest::LongCngWithClockDrift(double drift_factor,
       // Insert one CNG frame each 100 ms.
       uint8_t payload[kPayloadBytes];
       size_t payload_len;
-      RTPHeader rtp_info;
+      RtpPacketInfo rtp_info;
       PopulateCng(seq_no, timestamp, &rtp_info, payload, &payload_len);
-      ASSERT_EQ(0, neteq_->InsertPacket(
-                       rtp_info, ArrayView<const uint8_t>(payload, payload_len),
-                       Timestamp::Millis(t_ms)));
+      rtp_info.set_receive_time(Timestamp::Millis(t_ms));
+      ASSERT_EQ(0, neteq_->InsertPacket(rtp_info, ArrayView<const uint8_t>(
+                                                      payload, payload_len)));
       ++seq_no;
       timestamp += kCngPeriodSamples;
       next_input_time_ms += static_cast<double>(kCngPeriodMs) * drift_factor;
@@ -360,11 +357,11 @@ void NetEqDecodingTest::LongCngWithClockDrift(double drift_factor,
       // Insert one CNG frame each 100 ms.
       uint8_t payload[kPayloadBytes];
       size_t payload_len;
-      RTPHeader rtp_info;
+      RtpPacketInfo rtp_info;
       PopulateCng(seq_no, timestamp, &rtp_info, payload, &payload_len);
-      ASSERT_EQ(0, neteq_->InsertPacket(
-                       rtp_info, ArrayView<const uint8_t>(payload, payload_len),
-                       Timestamp::Millis(t_ms)));
+      rtp_info.set_receive_time(Timestamp::Millis(t_ms));
+      ASSERT_EQ(0, neteq_->InsertPacket(rtp_info, ArrayView<const uint8_t>(
+                                                      payload, payload_len)));
       ++seq_no;
       timestamp += kCngPeriodSamples;
       next_input_time_ms += kCngPeriodMs * drift_factor;
@@ -378,10 +375,10 @@ void NetEqDecodingTest::LongCngWithClockDrift(double drift_factor,
     while (next_input_time_ms <= t_ms) {
       // Insert one 30 ms speech frame.
       uint8_t payload[kPayloadBytes] = {0};
-      RTPHeader rtp_info;
+      RtpPacketInfo rtp_info;
       PopulateRtpInfo(seq_no, timestamp, &rtp_info);
-      ASSERT_EQ(
-          0, neteq_->InsertPacket(rtp_info, payload, Timestamp::Millis(t_ms)));
+      rtp_info.set_receive_time(Timestamp::Millis(t_ms));
+      ASSERT_EQ(0, neteq_->InsertPacket(rtp_info, payload));
       ++seq_no;
       timestamp += kSamples;
       next_input_time_ms += kFrameSizeMs * drift_factor;

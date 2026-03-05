@@ -19,6 +19,7 @@
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
@@ -35,8 +36,7 @@ class ChannelReceiveFrameTransformerDelegate : public TransformedFrameCallback {
  public:
   using ReceiveFrameCallback =
       std::function<void(webrtc::ArrayView<const uint8_t> packet,
-                         const RTPHeader& header,
-                         Timestamp receive_time)>;
+                         const RtpPacketInfo& packet_info)>;
   ChannelReceiveFrameTransformerDelegate(
       ReceiveFrameCallback receive_frame_callback,
       scoped_refptr<FrameTransformerInterface> frame_transformer,
@@ -55,10 +55,9 @@ class ChannelReceiveFrameTransformerDelegate : public TransformedFrameCallback {
   // Delegates the call to FrameTransformerInterface::Transform, to transform
   // the frame asynchronously.
   void Transform(ArrayView<const uint8_t> packet,
-                 const RTPHeader& header,
+                 const RtpPacketInfo& packet_info,
                  uint32_t ssrc,
-                 const std::string& codec_mime_type,
-                 Timestamp receive_time);
+                 const std::string& codec_mime_type);
 
   // Implements TransformedFrameCallback. Can be called on any thread.
   void OnTransformedFrame(

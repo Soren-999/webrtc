@@ -39,6 +39,7 @@
 #include "api/make_ref_counted.h"
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "common_audio/vad/include/vad.h"
@@ -78,18 +79,19 @@ class RtpData {
 
   virtual ~RtpData() {}
 
-  void Populate(RTPHeader* rtp_header) {
-    rtp_header->sequenceNumber = 0xABCD;
-    rtp_header->timestamp = 0xABCDEF01;
-    rtp_header->payloadType = payload_type_;
-    rtp_header->markerBit = false;
-    rtp_header->ssrc = 0x1234;
-    rtp_header->numCSRCs = 0;
+  void Populate(RtpPacketInfo* rtp_packet_info) {
+    rtp_packet_info->set_sequence_number(0xABCD);
+    rtp_packet_info->set_rtp_timestamp(0xABCDEF01);
+    rtp_packet_info->set_payload_type(payload_type_);
+    rtp_packet_info->set_ssrc(0x1234);
+    rtp_packet_info->set_csrcs({});
   }
 
-  void Forward(RTPHeader* rtp_header) {
-    ++rtp_header->sequenceNumber;
-    rtp_header->timestamp += samples_per_packet_;
+  void Forward(RtpPacketInfo* rtp_packet_info) {
+    rtp_packet_info->set_sequence_number(rtp_packet_info->sequence_number() +
+                                         1);
+    rtp_packet_info->set_rtp_timestamp(rtp_packet_info->rtp_timestamp() +
+                                       samples_per_packet_);
   }
 
  private:
@@ -173,7 +175,7 @@ class AudioCodingModuleTestOldApi : public ::testing::Test {
     neteq_ = DefaultNetEqFactory().Create(env_, NetEq::Config(),
                                           CreateBuiltinAudioDecoderFactory());
 
-    rtp_utility_->Populate(&rtp_header_);
+    rtp_utility_->Populate(&rtp_packet_info_);
 
     input_frame_.sample_rate_hz_ = kSampleRateHz;
     input_frame_.num_channels_ = 1;
@@ -206,11 +208,11 @@ class AudioCodingModuleTestOldApi : public ::testing::Test {
 
   virtual void InsertPacket() {
     const uint8_t kPayload[kPayloadSizeBytes] = {0};
+    rtp_packet_info_.set_receive_time(Timestamp::MinusInfinity());
     ASSERT_EQ(0, neteq_->InsertPacket(
-                     rtp_header_,
-                     ArrayView<const uint8_t>(kPayload, kPayloadSizeBytes),
-                     /*receive_time=*/Timestamp::MinusInfinity()));
-    rtp_utility_->Forward(&rtp_header_);
+                     rtp_packet_info_,
+                     ArrayView<const uint8_t>(kPayload, kPayloadSizeBytes)));
+    rtp_utility_->Forward(&rtp_packet_info_);
   }
 
   virtual void PullAudio() {
@@ -241,7 +243,7 @@ class AudioCodingModuleTestOldApi : public ::testing::Test {
   std::unique_ptr<AudioCodingModule> acm_;
   std::unique_ptr<NetEq> neteq_;
   PacketizationCallbackStubOldApi packet_cb_;
-  RTPHeader rtp_header_;
+  RtpPacketInfo rtp_packet_info_;
   AudioFrame input_frame_;
 
   std::optional<SdpAudioFormat> audio_format_;

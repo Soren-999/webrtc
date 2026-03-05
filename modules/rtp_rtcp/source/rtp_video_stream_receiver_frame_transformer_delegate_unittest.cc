@@ -59,8 +59,11 @@ constexpr int kLastSeqNum = 2;
 std::unique_ptr<RtpFrameObject> CreateRtpFrameObject(
     const RTPVideoHeader& video_header,
     std::vector<uint32_t> csrcs) {
-  RtpPacketInfo packet_info(/*ssrc=*/123, csrcs, /*rtp_timestamp=*/0,
-                            /*receive_time=*/Timestamp::Seconds(123456));
+  RtpPacketInfo packet_info;
+  packet_info.set_ssrc(123);
+  packet_info.set_csrcs(csrcs);
+  packet_info.set_rtp_timestamp(0);
+  packet_info.set_receive_time(Timestamp::Seconds(123456));
   return std::make_unique<RtpFrameObject>(
       kFirstSeqNum, kLastSeqNum, /*markerBit=*/true,
       /*times_nacked=*/3, /*first_packet_received_time=*/4,

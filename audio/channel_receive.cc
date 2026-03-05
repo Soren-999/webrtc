@@ -213,16 +213,15 @@ class ChannelReceive : public ChannelReceiveInterface,
  private:
   void ReceivePacket(const uint8_t* packet,
                      size_t packet_length,
-                     const RTPHeader& header,
-                     Timestamp receive_time) RTC_RUN_ON(worker_thread_checker_);
+                     const RtpPacketReceived& packet_received)
+      RTC_RUN_ON(worker_thread_checker_);
   void UpdatePlayoutTimestamp(bool rtcp, Timestamp now)
       RTC_RUN_ON(worker_thread_checker_);
 
   int GetRtpTimestampRateHz() const;
 
   void OnReceivedPayloadData(ArrayView<const uint8_t> payload,
-                             const RTPHeader& header,
-                             Timestamp receive_time)
+                             const RtpPacketInfo& packet_info)
       RTC_RUN_ON(worker_thread_checker_);
 
   void InitFrameTransformerDelegate(
@@ -335,8 +334,7 @@ class ChannelReceive : public ChannelReceiveInterface,
 };
 
 void ChannelReceive::OnReceivedPayloadData(ArrayView<const uint8_t> payload,
-                                           const RTPHeader& header,
-                                           Timestamp receive_time) {
+                                           const RtpPacketInfo& packet_info) {
   if (!playing_) {
     // Avoid inserting into NetEQ when we are not playing. Count the
     // packet as discarded.
@@ -349,8 +347,7 @@ void ChannelReceive::OnReceivedPayloadData(ArrayView<const uint8_t> payload,
     // playing and (b) any audio/video synchronization. But the alternative is
     // that muting playout also stops the SourceTracker from updating RtpSource
     // information.
-    RtpPacketInfos::vector_type packet_vector = {
-        RtpPacketInfo(header, receive_time)};
+    RtpPacketInfos::vector_type packet_vector = {packet_info};
     source_tracker_.OnFrameDelivered(RtpPacketInfos(packet_vector),
                                      env_.clock().CurrentTime());
     return;
@@ -362,11 +359,10 @@ void ChannelReceive::OnReceivedPayloadData(ArrayView<const uint8_t> payload,
 
   // Push the incoming payload (parsed and ready for decoding) into NetEq.
   MutexLock lock(&neteq_mutex_);
-  if (neteq_->InsertPacket(header, payload,
-                           RtpPacketInfo(header, receive_time)) != NetEq::kOK) {
+  if (neteq_->InsertPacket(packet_info, payload) != NetEq::kOK) {
     RTC_DLOG(LS_ERROR) << "ChannelReceive::OnReceivedPayloadData() unable to "
                           "insert packet into NetEq; PT = "
-                       << static_cast<int>(header.payloadType);
+                       << static_cast<int>(packet_info.payload_type());
   }
 }
 
@@ -380,10 +376,9 @@ void ChannelReceive::InitFrameTransformerDelegate(
   // the delegate to receive transformed audio.
   ChannelReceiveFrameTransformerDelegate::ReceiveFrameCallback
       receive_audio_callback = [this](ArrayView<const uint8_t> packet,
-                                      const RTPHeader& header,
-                                      Timestamp receive_time) {
+                                      const RtpPacketInfo& packet_info) {
         RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-        OnReceivedPayloadData(packet, header, receive_time);
+        OnReceivedPayloadData(packet, packet_info);
       };
   frame_transformer_delegate_ =
       make_ref_counted<ChannelReceiveFrameTransformerDelegate>(
@@ -697,31 +692,33 @@ void ChannelReceive::OnRtpPacket(const RtpPacketReceived& packet) {
 
   rtp_receive_statistics_->OnRtpPacket(packet_copy);
 
-  RTPHeader header;
-  packet_copy.GetHeader(&header);
-
   // Interpolates absolute capture timestamp RTP header extension.
-  header.extension.absolute_capture_time =
+  std::optional<AbsoluteCaptureTime> interpolated_capture_time =
       absolute_capture_time_interpolator_.OnReceivePacket(
-          AbsoluteCaptureTimeInterpolator::GetSource(header.ssrc,
-                                                     header.arrOfCSRCs),
-          header.timestamp,
+          AbsoluteCaptureTimeInterpolator::GetSource(packet_copy.Ssrc(),
+                                                     packet_copy.Csrcs()),
+          packet_copy.Timestamp(),
           saturated_cast<uint32_t>(packet_copy.payload_type_frequency()),
-          header.extension.absolute_capture_time);
+          packet_copy.GetExtension<AbsoluteCaptureTimeExtension>());
+  if (interpolated_capture_time.has_value()) {
+    packet_copy.SetExtension<AbsoluteCaptureTimeExtension>(
+        *interpolated_capture_time);
+  } else {
+    packet_copy.RemoveExtension(
+        RTPExtensionType::kRtpExtensionAbsoluteCaptureTime);
+  }
 
-  ReceivePacket(packet_copy.data(), packet_copy.size(), header,
-                packet.arrival_time());
+  ReceivePacket(packet_copy.data(), packet_copy.size(), packet);
 }
 
 void ChannelReceive::ReceivePacket(const uint8_t* packet,
                                    size_t packet_length,
-                                   const RTPHeader& header,
-                                   Timestamp receive_time) {
-  const uint8_t* payload = packet + header.headerLength;
-  RTC_DCHECK_GE(packet_length, header.headerLength);
-  size_t payload_length = packet_length - header.headerLength;
+                                   const RtpPacketReceived& packet_received) {
+  const uint8_t* payload = packet + packet_received.headers_size();
+  RTC_DCHECK_GE(packet_length, packet_received.headers_size());
+  size_t payload_length = packet_length - packet_received.headers_size();
 
-  size_t payload_data_length = payload_length - header.paddingLength;
+  size_t payload_data_length = payload_length - packet_received.padding_size();
 
   // E2EE Custom Audio Frame Decryption (This is optional).
   // Keep this buffer around for the lifetime of the OnReceivedPayloadData call.
@@ -731,11 +728,9 @@ void ChannelReceive::ReceivePacket(const uint8_t* packet,
         MediaType::AUDIO, payload_length);
     decrypted_audio_payload.SetSize(max_plaintext_size);
 
-    const std::vector<uint32_t> csrcs(header.arrOfCSRCs,
-                                      header.arrOfCSRCs + header.numCSRCs);
     const FrameDecryptorInterface::Result decrypt_result =
         frame_decryptor_->Decrypt(
-            MediaType::AUDIO, csrcs,
+            MediaType::AUDIO, packet_received.Csrcs(),
             /*additional_data=*/{},
             ArrayView<const uint8_t>(payload, payload_data_length),
             decrypted_audio_payload);
@@ -761,14 +756,15 @@ void ChannelReceive::ReceivePacket(const uint8_t* packet,
     // transformed, the delegate will call OnReceivedPayloadData to handle it.
     char buf[1024];
     SimpleStringBuilder mime_type(buf);
-    auto it = payload_type_map_.find(header.payloadType);
+    auto it = payload_type_map_.find(packet_received.PayloadType());
     mime_type << MediaTypeToString(MediaType::AUDIO) << "/"
               << (it != payload_type_map_.end() ? it->second.name
                                                 : "x-unknown");
-    frame_transformer_delegate_->Transform(payload_data, header, remote_ssrc_,
-                                           mime_type.str(), receive_time);
+    frame_transformer_delegate_->Transform(payload_data,
+                                           RtpPacketInfo(packet_received),
+                                           remote_ssrc_, mime_type.str());
   } else {
-    OnReceivedPayloadData(payload_data, header, receive_time);
+    OnReceivedPayloadData(payload_data, RtpPacketInfo(packet_received));
   }
 }
 

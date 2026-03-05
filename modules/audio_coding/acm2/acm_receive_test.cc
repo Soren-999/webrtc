@@ -20,6 +20,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/neteq/tools/audio_sink.h"
@@ -115,10 +116,8 @@ void AcmReceiveTestOldApi::Run() {
       AfterGetAudio();
     }
 
-    RTPHeader rtp_header;
-    packet->GetHeader(&rtp_header);
-    EXPECT_EQ(0, neteq_->InsertPacket(rtp_header, packet->payload(),
-                                      clock_.CurrentTime()))
+    RtpPacketInfo packet_info(*packet, clock_.CurrentTime());
+    EXPECT_EQ(0, neteq_->InsertPacket(packet_info, packet->payload()))
         << "Failure when inserting packet:" << std::endl
         << "  PT = " << static_cast<int>(packet->PayloadType()) << std::endl
         << "  TS = " << packet->Timestamp() << std::endl

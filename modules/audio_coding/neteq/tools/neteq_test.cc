@@ -30,6 +30,7 @@
 #include "api/neteq/neteq.h"
 #include "api/neteq/neteq_factory.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "api/test/neteq_simulator.h"
 #include "api/units/timestamp.h"
@@ -138,11 +139,11 @@ NetEqTest::SimulationStepResult NetEqTest::RunToNextGetAudio() {
       std::unique_ptr<RtpPacketReceived> packet_data = input_->PopPacket();
       RTC_CHECK(packet_data);
       const size_t payload_data_length = packet_data->payload_size();
-      RTPHeader rtp_header;
-      packet_data->GetHeader(&rtp_header);
+      RtpPacketInfo rtp_packet_info(*packet_data,
+                                    Timestamp::Millis(time_now_ms));
       if (payload_data_length != 0) {
-        int error = neteq_->InsertPacket(rtp_header, packet_data->payload(),
-                                         Timestamp::Millis(time_now_ms));
+        int error =
+            neteq_->InsertPacket(rtp_packet_info, packet_data->payload());
         if (error != NetEq::kOK && callbacks_.error_callback) {
           callbacks_.error_callback->OnInsertPacketError(*packet_data);
         }

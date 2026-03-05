@@ -45,13 +45,12 @@ class MockChannelReceive {
   MOCK_METHOD(void,
               ReceiveFrame,
               (ArrayView<const uint8_t> packet,
-               const RTPHeader& header,
-               Timestamp receive_time));
+               const RtpPacketInfo& rtp_packet_info));
 
   ChannelReceiveFrameTransformerDelegate::ReceiveFrameCallback callback() {
-    return [this](ArrayView<const uint8_t> packet, const RTPHeader& header,
-                  Timestamp receive_time) {
-      ReceiveFrame(packet, header, receive_time);
+    return [this](ArrayView<const uint8_t> packet,
+                  const RtpPacketInfo& rtp_packet_info) {
+      ReceiveFrame(packet, rtp_packet_info);
     };
   }
 };
@@ -102,15 +101,16 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
 
   const uint8_t data[] = {1, 2, 3, 4};
   ArrayView<const uint8_t> packet(data, sizeof(data));
-  RTPHeader header;
+  RtpPacketInfo packet_info;
+  packet_info.set_receive_time(kFakeReceiveTimestamp);
   EXPECT_CALL(mock_channel, ReceiveFrame);
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&callback](std::unique_ptr<TransformableFrameInterface> frame) {
             callback->OnTransformedFrame(std::move(frame));
           });
-  delegate->Transform(packet, header, /*ssrc=*/1111, /*mimeType=*/"audio/opus",
-                      kFakeReceiveTimestamp);
+  delegate->Transform(packet, packet_info, /*ssrc=*/1111,
+                      /*mimeType=*/"audio/opus");
   ThreadManager::ProcessAllMessageQueuesForTesting();
 }
 
@@ -133,9 +133,9 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
 
   const uint8_t data[] = {1, 2, 3, 4};
   ArrayView<const uint8_t> packet(data, sizeof(data));
-  RTPHeader header;
-  EXPECT_CALL(mock_channel,
-              ReceiveFrame(ElementsAre(1, 2, 3, 4), _, kFakeReceiveTimestamp));
+  RtpPacketInfo packet_info;
+  packet_info.set_receive_time(kFakeReceiveTimestamp);
+  EXPECT_CALL(mock_channel, ReceiveFrame(ElementsAre(1, 2, 3, 4), _));
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&callback](std::unique_ptr<TransformableFrameInterface> frame) {
@@ -143,8 +143,8 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
                 static_cast<TransformableAudioFrameInterface*>(frame.get());
             callback->OnTransformedFrame(CloneAudioFrame(transformed_frame));
           });
-  delegate->Transform(packet, header, /*ssrc=*/1111, /*mimeType=*/"audio/opus",
-                      kFakeReceiveTimestamp);
+  delegate->Transform(packet, packet_info, /*ssrc=*/1111,
+                      /*mimeType=*/"audio/opus");
   ThreadManager::ProcessAllMessageQueuesForTesting();
 }
 
@@ -178,7 +178,8 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
           mock_channel.callback(), mock_frame_transformer, Thread::Current());
   const uint8_t data[] = {1, 2, 3, 4};
   ArrayView<const uint8_t> packet(data, sizeof(data));
-  RTPHeader header;
+  RtpPacketInfo packet_info;
+  packet_info.set_receive_time(kFakeReceiveTimestamp);
 
   delegate->StartShortCircuiting();
   ThreadManager::ProcessAllMessageQueuesForTesting();
@@ -187,8 +188,8 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
   EXPECT_CALL(*mock_frame_transformer, Transform).Times(0);
   // Will pass the frame straight to the channel.
   EXPECT_CALL(mock_channel, ReceiveFrame);
-  delegate->Transform(packet, header, /*ssrc=*/1111, /*mimeType=*/"audio/opus",
-                      kFakeReceiveTimestamp);
+  delegate->Transform(packet, packet_info,
+                      /*ssrc=*/1111, /*mimeType=*/"audio/opus");
 }
 
 TEST(ChannelReceiveFrameTransformerDelegateTest,
@@ -208,15 +209,16 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
 
   const uint8_t data[] = {1, 2, 3, 4};
   ArrayView<const uint8_t> packet(data, sizeof(data));
-  RTPHeader header;
+  RtpPacketInfo packet_info;
+  packet_info.set_receive_time(kFakeReceiveTimestamp);
   std::unique_ptr<TransformableFrameInterface> frame;
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&](std::unique_ptr<TransformableFrameInterface> transform_frame) {
             frame = std::move(transform_frame);
           });
-  delegate->Transform(packet, header, /*ssrc=*/1111, /*mimeType=*/"audio/opus",
-                      kFakeReceiveTimestamp);
+  delegate->Transform(packet, packet_info, /*ssrc=*/1111,
+                      /*mimeType=*/"audio/opus");
 
   EXPECT_TRUE(frame);
   auto* audio_frame =
@@ -245,18 +247,19 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
 
   const uint8_t data[] = {1, 2, 3, 4};
   ArrayView<const uint8_t> packet(data, sizeof(data));
-  RTPHeader header;
+  RtpPacketInfo packet_info;
+  packet_info.set_receive_time(kFakeReceiveTimestamp);
   uint8_t audio_level_dbov = 67;
-  AudioLevel audio_level(/*voice_activity=*/true, audio_level_dbov);
-  header.extension.set_audio_level(audio_level);
+  packet_info.set_audio_lvl(
+      AudioLevel(/*voice_activity=*/true, audio_level_dbov));
   std::unique_ptr<TransformableFrameInterface> frame;
   ON_CALL(*mock_frame_transformer, Transform)
       .WillByDefault(
           [&](std::unique_ptr<TransformableFrameInterface> transform_frame) {
             frame = std::move(transform_frame);
           });
-  delegate->Transform(packet, header, /*ssrc=*/1111, /*mimeType=*/"audio/opus",
-                      kFakeReceiveTimestamp);
+  delegate->Transform(packet, packet_info, /*ssrc=*/1111,
+                      /*mimeType=*/"audio/opus");
 
   EXPECT_TRUE(frame);
   auto* audio_frame =
@@ -290,8 +293,9 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
     AbsoluteCaptureTime absolute_capture_time = {
         .absolute_capture_timestamp = Int64MsToUQ32x32(capture_time.ms()),
         .estimated_capture_clock_offset = Int64MsToQ32x32(offset.ms())};
-    RTPHeader header;
-    header.extension.absolute_capture_time = absolute_capture_time;
+    RtpPacketInfo packet_info;
+    packet_info.set_receive_time(kFakeReceiveTimestamp);
+    packet_info.set_absolute_capture_time(absolute_capture_time);
 
     std::unique_ptr<TransformableFrameInterface> frame;
     ON_CALL(*mock_frame_transformer, Transform)
@@ -299,8 +303,8 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
             [&](std::unique_ptr<TransformableFrameInterface> transform_frame) {
               frame = std::move(transform_frame);
             });
-    delegate->Transform(packet, header, /*ssrc=*/1111,
-                        /*mimeType=*/"audio/opus", kFakeReceiveTimestamp);
+    delegate->Transform(packet, packet_info, /*ssrc=*/1111,
+                        /*mimeType=*/"audio/opus");
 
     EXPECT_TRUE(frame);
     auto* audio_frame =
@@ -327,8 +331,10 @@ TEST(ChannelReceiveFrameTransformerDelegateTest, SetAudioLevel) {
           [&](std::unique_ptr<TransformableFrameInterface> transform_frame) {
             frame = std::move(transform_frame);
           });
-  delegate->Transform(packet, RTPHeader(), /*ssrc=*/1111,
-                      /*mimeType=*/"audio/opus", kFakeReceiveTimestamp);
+  RtpPacketInfo packet_info;
+  packet_info.set_receive_time(kFakeReceiveTimestamp);
+  delegate->Transform(packet, packet_info, /*ssrc=*/1111,
+                      /*mimeType=*/"audio/opus");
 
   EXPECT_TRUE(frame);
   auto* audio_frame =
@@ -361,13 +367,14 @@ TEST(ChannelReceiveFrameTransformerDelegateTest,
       .WillByDefault(Return(TransformableFrameInterface::Direction::kSender));
   ON_CALL(*audio_frame, AudioLevel()).WillByDefault(Return(111u));
 
-  RTPHeader header;
-  EXPECT_CALL(mock_channel, ReceiveFrame).WillOnce(SaveArg<1>(&header));
+  RtpPacketInfo rtp_packet_info;
+  EXPECT_CALL(mock_channel, ReceiveFrame)
+      .WillOnce(SaveArg<1>(&rtp_packet_info));
   delegate->OnTransformedFrame(std::move(audio_frame));
   ThreadManager::ProcessAllMessageQueuesForTesting();
 
-  ASSERT_TRUE(header.extension.audio_level().has_value());
-  EXPECT_EQ(header.extension.audio_level()->level(), 111);
+  ASSERT_TRUE(rtp_packet_info.audio_lvl().has_value());
+  EXPECT_EQ(rtp_packet_info.audio_lvl()->level(), 111);
 }
 
 }  // namespace

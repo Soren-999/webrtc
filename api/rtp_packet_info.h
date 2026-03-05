@@ -23,6 +23,8 @@
 
 namespace webrtc {
 
+class RtpPacketReceived;
+
 //
 // Structure to hold information about a received `RtpPacket`. It is primarily
 // used to carry per-packet information from when a packet is received until
@@ -32,11 +34,17 @@ class RTC_EXPORT RtpPacketInfo {
  public:
   RtpPacketInfo();
 
+  explicit RtpPacketInfo(const RtpPacketReceived& rtp_packet);
+
+  RtpPacketInfo(const RtpPacketReceived& rtp_packet, Timestamp receive_time);
+
+  [[deprecated("Use RtpPacketInfo(const RtpPacketReceived& rtp_packet)")]]
   RtpPacketInfo(uint32_t ssrc,
                 std::vector<uint32_t> csrcs,
                 uint32_t rtp_timestamp,
                 Timestamp receive_time);
 
+  [[deprecated("Use RtpPacketInfo(const RtpPacketReceived& rtp_packet)")]]
   RtpPacketInfo(const RTPHeader& rtp_header, Timestamp receive_time);
 
   RtpPacketInfo(const RtpPacketInfo& other) = default;
@@ -47,18 +55,46 @@ class RTC_EXPORT RtpPacketInfo {
   uint32_t ssrc() const { return ssrc_; }
   void set_ssrc(uint32_t value) { ssrc_ = value; }
 
+  uint16_t sequence_number() const { return sequence_number_; }
+  void set_sequence_number(uint16_t value) { sequence_number_ = value; }
+
   const std::vector<uint32_t>& csrcs() const { return csrcs_; }
   void set_csrcs(std::vector<uint32_t> value) { csrcs_ = std::move(value); }
 
   uint32_t rtp_timestamp() const { return rtp_timestamp_; }
   void set_rtp_timestamp(uint32_t value) { rtp_timestamp_ = value; }
 
+  uint8_t payload_type() const { return payload_type_; }
+  void set_payload_type(uint8_t value) { payload_type_ = value; }
+
   Timestamp receive_time() const { return receive_time_; }
   void set_receive_time(Timestamp value) { receive_time_ = value; }
 
-  std::optional<uint8_t> audio_level() const { return audio_level_; }
+  [[deprecated]]
+  std::optional<uint8_t> audio_level() const {
+    return audio_level_level();
+  }
+
+  std::optional<uint8_t> audio_level_level() const {
+    if (!audio_level_) {
+      return std::nullopt;
+    }
+    return audio_level_->level();
+  }
+
+  [[deprecated]]
   RtpPacketInfo& set_audio_level(std::optional<uint8_t> value) {
-    audio_level_ = value;
+    bool voice_activity = audio_level_ ? audio_level_->voice_activity() : false;
+    if (value) {
+      audio_level_ = std::make_optional<AudioLevel>(*value, voice_activity);
+    }
+    audio_level_ = std::nullopt;
+    return *this;
+  }
+
+  std::optional<AudioLevel> audio_lvl() const { return audio_level_; }
+  RtpPacketInfo& set_audio_lvl(std::optional<AudioLevel> value) {
+    audio_level_ = std::move(value);
     return *this;
   }
 
@@ -83,16 +119,18 @@ class RTC_EXPORT RtpPacketInfo {
  private:
   // Fields from the RTP header:
   // https://tools.ietf.org/html/rfc3550#section-5.1
+  uint16_t sequence_number_;
   uint32_t ssrc_;
   std::vector<uint32_t> csrcs_;
   uint32_t rtp_timestamp_;
+  uint8_t payload_type_;
 
   // Local `Clock`-based timestamp of when the packet was received.
   Timestamp receive_time_;
 
   // Fields from the Audio Level header extension:
   // https://tools.ietf.org/html/rfc6464#section-3
-  std::optional<uint8_t> audio_level_;
+  std::optional<AudioLevel> audio_level_;
 
   // Fields from the Absolute Capture Time header extension:
   // http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time
@@ -104,6 +142,8 @@ class RTC_EXPORT RtpPacketInfo {
   // capturer. The following holds:
   //   Capture's NTP Clock = Local NTP Clock + Local-Capture Clock Offset
   std::optional<TimeDelta> local_capture_clock_offset_;
+
+  friend bool operator==(const RtpPacketInfo& lhs, const RtpPacketInfo& rhs);
 };
 
 bool operator==(const RtpPacketInfo& lhs, const RtpPacketInfo& rhs);

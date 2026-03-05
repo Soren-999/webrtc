@@ -20,6 +20,7 @@
 #include "api/array_view.h"
 #include "api/frame_transformer_interface.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/task_queue_base.h"
@@ -35,16 +36,14 @@ class TransformableIncomingAudioFrame
     : public TransformableAudioFrameInterface {
  public:
   TransformableIncomingAudioFrame(ArrayView<const uint8_t> payload,
-                                  const RTPHeader& header,
+                                  const RtpPacketInfo& packet_info,
                                   uint32_t ssrc,
-                                  const std::string& codec_mime_type,
-                                  Timestamp receive_time)
+                                  const std::string& codec_mime_type)
       : TransformableAudioFrameInterface(Passkey()),
         payload_(payload.data(), payload.size()),
-        header_(header),
+        packet_info_(packet_info),
         ssrc_(ssrc),
-        codec_mime_type_(codec_mime_type),
-        receive_time_(receive_time) {}
+        codec_mime_type_(codec_mime_type) {}
   ~TransformableIncomingAudioFrame() override = default;
   ArrayView<const uint8_t> GetData() const override { return payload_; }
 
@@ -53,20 +52,24 @@ class TransformableIncomingAudioFrame
   }
 
   void SetRTPTimestamp(uint32_t timestamp) override {
-    header_.timestamp = timestamp;
+    packet_info_.set_rtp_timestamp(timestamp);
   }
 
-  uint8_t GetPayloadType() const override { return header_.payloadType; }
+  uint8_t GetPayloadType() const override {
+    return packet_info_.payload_type();
+  }
   uint32_t GetSsrc() const override { return ssrc_; }
-  uint32_t GetTimestamp() const override { return header_.timestamp; }
+  uint32_t GetTimestamp() const override {
+    return packet_info_.rtp_timestamp();
+  }
   ArrayView<const uint32_t> GetContributingSources() const override {
-    return ArrayView<const uint32_t>(header_.arrOfCSRCs, header_.numCSRCs);
+    return ArrayView<const uint32_t>(packet_info_.csrcs());
   }
   Direction GetDirection() const override { return Direction::kReceiver; }
 
   std::string GetMimeType() const override { return codec_mime_type_; }
   const std::optional<uint16_t> SequenceNumber() const override {
-    return header_.sequenceNumber;
+    return packet_info_.sequence_number();
   }
 
   std::optional<uint64_t> AbsoluteCaptureTimestamp() const override {
@@ -74,30 +77,30 @@ class TransformableIncomingAudioFrame
     // if required in future, eg for being able to re-send received frames.
     return std::nullopt;
   }
-  const RTPHeader& Header() const { return header_; }
+  const RtpPacketInfo& PacketInfo() const { return packet_info_; }
 
   FrameType Type() const override {
-    if (!header_.extension.audio_level()) {
+    if (!packet_info_.audio_lvl()) {
       // Audio level extension not set.
       return FrameType::kAudioFrameCN;
     }
-    return header_.extension.audio_level()->voice_activity()
+    return packet_info_.audio_lvl()->voice_activity()
                ? FrameType::kAudioFrameSpeech
                : FrameType::kAudioFrameCN;
   }
 
   std::optional<uint8_t> AudioLevel() const override {
-    if (header_.extension.audio_level()) {
-      return header_.extension.audio_level()->level();
+    if (!packet_info_.audio_lvl()) {
+      return std::nullopt;
     }
-    return std::nullopt;
+    return packet_info_.audio_lvl()->level();
   }
 
   bool CanSetAudioLevel() const override { return true; }
 
   void SetAudioLevel(std::optional<uint8_t> audio_level_dbov) override {
-    header_.extension.set_audio_level(
-        audio_level_dbov.has_value()
+    packet_info_.set_audio_lvl(
+        audio_level_dbov
             ? std::make_optional(webrtc::AudioLevel(
                   /*voice_activity=*/true,
                   std::min(*audio_level_dbov, static_cast<uint8_t>(127u))))
@@ -105,25 +108,24 @@ class TransformableIncomingAudioFrame
   }
 
   std::optional<Timestamp> ReceiveTime() const override {
-    return receive_time_ == Timestamp::MinusInfinity()
+    return packet_info_.receive_time() == Timestamp::MinusInfinity()
                ? std::nullopt
-               : std::optional<Timestamp>(receive_time_);
+               : std::optional<Timestamp>(packet_info_.receive_time());
   }
 
   std::optional<Timestamp> CaptureTime() const override {
-    if (header_.extension.absolute_capture_time) {
+    if (packet_info_.absolute_capture_time()) {
       return Timestamp::Micros(UQ32x32ToInt64Us(
-          header_.extension.absolute_capture_time->absolute_capture_timestamp));
+          packet_info_.absolute_capture_time()->absolute_capture_timestamp));
     }
     return std::nullopt;
   }
 
   std::optional<TimeDelta> SenderCaptureTimeOffset() const override {
-    if (header_.extension.absolute_capture_time &&
-        header_.extension.absolute_capture_time
-            ->estimated_capture_clock_offset) {
+    if (packet_info_.absolute_capture_time() &&
+        packet_info_.absolute_capture_time()->estimated_capture_clock_offset) {
       return TimeDelta::Micros(
-          Q32x32ToInt64Us(*header_.extension.absolute_capture_time
+          Q32x32ToInt64Us(*packet_info_.absolute_capture_time()
                                ->estimated_capture_clock_offset));
     }
     return std::nullopt;
@@ -131,10 +133,9 @@ class TransformableIncomingAudioFrame
 
  private:
   Buffer payload_;
-  RTPHeader header_;
+  RtpPacketInfo packet_info_;
   uint32_t ssrc_;
   std::string codec_mime_type_;
-  Timestamp receive_time_;
 };
 
 ChannelReceiveFrameTransformerDelegate::ChannelReceiveFrameTransformerDelegate(
@@ -160,17 +161,16 @@ void ChannelReceiveFrameTransformerDelegate::Reset() {
 
 void ChannelReceiveFrameTransformerDelegate::Transform(
     ArrayView<const uint8_t> packet,
-    const RTPHeader& header,
+    const RtpPacketInfo& packet_info,
     uint32_t ssrc,
-    const std::string& codec_mime_type,
-    Timestamp receive_time) {
+    const std::string& codec_mime_type) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   if (short_circuit_) {
-    receive_frame_callback_(packet, header, receive_time);
+    receive_frame_callback_(packet, packet_info);
   } else {
     frame_transformer_->Transform(
         std::make_unique<TransformableIncomingAudioFrame>(
-            packet, header, ssrc, codec_mime_type, receive_time));
+            packet, packet_info, ssrc, codec_mime_type));
   }
 }
 
@@ -199,36 +199,37 @@ void ChannelReceiveFrameTransformerDelegate::ReceiveFrame(
 
   auto* transformed_frame =
       static_cast<TransformableAudioFrameInterface*>(frame.get());
-  Timestamp receive_time =
-      transformed_frame->ReceiveTime().value_or(Timestamp::MinusInfinity());
-  RTPHeader header;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_receive_time(
+      transformed_frame->ReceiveTime().value_or(Timestamp::MinusInfinity()));
   if (frame->GetDirection() ==
       TransformableFrameInterface::Direction::kSender) {
-    header.payloadType = transformed_frame->GetPayloadType();
-    header.timestamp = transformed_frame->GetTimestamp();
-    header.ssrc = transformed_frame->GetSsrc();
+    rtp_packet_info.set_payload_type(transformed_frame->GetPayloadType());
+    rtp_packet_info.set_rtp_timestamp(transformed_frame->GetTimestamp());
+    rtp_packet_info.set_ssrc(transformed_frame->GetSsrc());
     if (transformed_frame->AbsoluteCaptureTimestamp().has_value()) {
-      header.extension.absolute_capture_time = AbsoluteCaptureTime();
-      header.extension.absolute_capture_time->absolute_capture_timestamp =
+      AbsoluteCaptureTime capture_time;
+      capture_time.absolute_capture_timestamp =
           transformed_frame->AbsoluteCaptureTimestamp().value();
+      rtp_packet_info.set_absolute_capture_time(std::move(capture_time));
     }
     if (transformed_frame->AudioLevel().has_value()) {
       // TODO(crbug.com/webrtc/419746427): Add support for voice activity in
       // TransformableAudioFrameInterface.
-      header.extension.set_audio_level(AudioLevel(
+      rtp_packet_info.set_audio_lvl(AudioLevel(
           /*voice_activity=*/true, *transformed_frame->AudioLevel()));
     }
   } else {
     auto* transformed_incoming_frame =
         static_cast<TransformableIncomingAudioFrame*>(frame.get());
-    header = transformed_incoming_frame->Header();
+    rtp_packet_info = transformed_incoming_frame->PacketInfo();
   }
 
   // TODO(crbug.com/1464860): Take an explicit struct with the required
   // information rather than the RTPHeader to make it easier to
   // construct the required information when injecting transformed frames not
   // originally from this receiver.
-  receive_frame_callback_(frame->GetData(), header, receive_time);
+  receive_frame_callback_(frame->GetData(), rtp_packet_info);
 }
 
 scoped_refptr<FrameTransformerInterface>
@@ -245,8 +246,7 @@ std::unique_ptr<TransformableAudioFrameInterface> CloneReceiverAudioFrame(
   auto* original_incoming_frame =
       static_cast<TransformableIncomingAudioFrame*>(original);
   return std::make_unique<TransformableIncomingAudioFrame>(
-      original->GetData(), original_incoming_frame->Header(),
-      original->GetSsrc(), original->GetMimeType(),
-      original->ReceiveTime().value_or(Timestamp::MinusInfinity()));
+      original->GetData(), original_incoming_frame->PacketInfo(),
+      original->GetSsrc(), original->GetMimeType());
 }
 }  // namespace webrtc

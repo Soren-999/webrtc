@@ -28,6 +28,7 @@
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/codecs/pcm16b/pcm16b.h"
 #include "modules/audio_coding/neteq/tools/input_audio_file.h"
@@ -121,8 +122,8 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
     if (frame_size_samples_ * 2 != payload_size_bytes_) {
       return -1;
     }
-    int next_send_time_ms = rtp_generator_mono_.GetRtpHeader(
-        kPayloadTypeMono, frame_size_samples_, &rtp_header_mono_);
+    int next_send_time_ms = rtp_generator_mono_.GetRtpPacketInfo(
+        kPayloadTypeMono, frame_size_samples_, &rtp_info_mono_);
     MakeMultiChannelInput();
     multi_payload_size_bytes_ = WebRtcPcm16b_Encode(
         input_multi_channel_, frame_size_samples_ * num_channels_,
@@ -130,8 +131,8 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
     if (frame_size_samples_ * 2 * num_channels_ != multi_payload_size_bytes_) {
       return -1;
     }
-    rtp_generator_.GetRtpHeader(kPayloadTypeMulti, frame_size_samples_,
-                                &rtp_header_);
+    rtp_generator_.GetRtpPacketInfo(kPayloadTypeMulti, frame_size_samples_,
+                                    &rtp_info_);
     return next_send_time_ms;
   }
 
@@ -175,18 +176,17 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
     for (int k = 0; k < num_loops; ++k) {
       while (time_now_ms >= next_arrival_time_ms) {
         // Insert packet in mono instance.
+        rtp_info_mono_.set_receive_time(Timestamp::Millis(time_now_ms));
         ASSERT_EQ(NetEq::kOK,
                   neteq_mono_->InsertPacket(
-                      rtp_header_mono_,
-                      ArrayView<const uint8_t>(encoded_, payload_size_bytes_),
-                      Timestamp::Millis(time_now_ms)));
+                      rtp_info_mono_,
+                      ArrayView<const uint8_t>(encoded_, payload_size_bytes_)));
         // Insert packet in multi-channel instance.
-        ASSERT_EQ(NetEq::kOK,
-                  neteq_->InsertPacket(
-                      rtp_header_,
-                      ArrayView<const uint8_t>(encoded_multi_channel_,
-                                               multi_payload_size_bytes_),
-                      Timestamp::Millis(time_now_ms)));
+        rtp_info_.set_receive_time(Timestamp::Millis(time_now_ms));
+        ASSERT_EQ(NetEq::kOK, neteq_->InsertPacket(
+                                  rtp_info_, ArrayView<const uint8_t>(
+                                                 encoded_multi_channel_,
+                                                 multi_payload_size_bytes_)));
         // Get next input packets (mono and multi-channel).
         do {
           next_send_time_ms = GetNewPackets();
@@ -235,8 +235,8 @@ class NetEqStereoTest : public ::testing::TestWithParam<TestParameters> {
   uint8_t* encoded_multi_channel_;
   AudioFrame output_;
   AudioFrame output_multi_channel_;
-  RTPHeader rtp_header_mono_;
-  RTPHeader rtp_header_;
+  RtpPacketInfo rtp_info_mono_;
+  RtpPacketInfo rtp_info_;
   size_t payload_size_bytes_;
   size_t multi_payload_size_bytes_;
   int last_send_time_;

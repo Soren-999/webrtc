@@ -179,9 +179,8 @@ NetEqImpl::NetEqImpl(const NetEq::Config& config,
 
 NetEqImpl::~NetEqImpl() = default;
 
-int NetEqImpl::InsertPacket(const RTPHeader& rtp_header,
-                            ArrayView<const uint8_t> payload,
-                            const RtpPacketInfo& packet_info) {
+int NetEqImpl::InsertPacket(const RtpPacketInfo& packet_info,
+                            ArrayView<const uint8_t> payload) {
   MsanCheckInitialized(payload);
   TRACE_EVENT0("webrtc", "NetEqImpl::InsertPacket");
   if (payload.empty()) {
@@ -192,12 +191,12 @@ int NetEqImpl::InsertPacket(const RTPHeader& rtp_header,
 
   PacketList packet_list;
   // Insert packet in a packet list.
-  packet_list.push_back([&rtp_header, &payload] {
+  packet_list.push_back([&packet_info, &payload] {
     // Convert to Packet.
     Packet packet;
-    packet.payload_type = rtp_header.payloadType;
-    packet.sequence_number = rtp_header.sequenceNumber;
-    packet.timestamp = rtp_header.timestamp;
+    packet.payload_type = packet_info.payload_type();
+    packet.sequence_number = packet_info.sequence_number();
+    packet.timestamp = packet_info.rtp_timestamp();
     packet.payload.SetData(payload.data(), payload.size());
     // Waiting time will be set upon inserting the packet in the buffer.
     RTC_DCHECK(!packet.waiting_time);
@@ -211,7 +210,7 @@ int NetEqImpl::InsertPacket(const RTPHeader& rtp_header,
     timestamp_scaler_->Reset();
   }
 
-  if (!decoder_database_->IsRed(rtp_header.payloadType)) {
+  if (!decoder_database_->IsRed(packet_info.payload_type())) {
     // Scale timestamp to internal domain (only for some codecs).
     timestamp_scaler_->ToInternal(&packet_list);
   }
@@ -237,7 +236,7 @@ int NetEqImpl::InsertPacket(const RTPHeader& rtp_header,
   }
 
   // Check for RED payload type, and separate payloads into several packets.
-  if (decoder_database_->IsRed(rtp_header.payloadType)) {
+  if (decoder_database_->IsRed(packet_info.payload_type())) {
     if (!red_payload_splitter_->SplitRed(&packet_list)) {
       return kFail;
     }
@@ -259,7 +258,7 @@ int NetEqImpl::InsertPacket(const RTPHeader& rtp_header,
 
   // Update main_timestamp, if new packets appear in the list
   // after RED splitting.
-  if (decoder_database_->IsRed(rtp_header.payloadType)) {
+  if (decoder_database_->IsRed(packet_info.payload_type())) {
     timestamp_scaler_->ToInternal(&packet_list);
     main_timestamp = packet_list.front().timestamp;
   }

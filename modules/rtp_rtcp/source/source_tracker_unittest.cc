@@ -44,6 +44,26 @@ using ::testing::Values;
 
 constexpr size_t kPacketInfosCountMax = 5;
 
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
+
+std::optional<AudioLevel> MakeAudioLevel(std::optional<uint8_t> audio_level) {
+  if (audio_level.has_value()) {
+    return AudioLevel(/*voice_activity=*/false, *audio_level);
+  }
+
+  return std::nullopt;
+}
+
 // Simple "guaranteed to be correct" re-implementation of `SourceTracker` for
 // dual-implementation testing purposes.
 class ExpectedSourceTracker {
@@ -55,7 +75,7 @@ class ExpectedSourceTracker {
 
     for (const auto& packet_info : packet_infos) {
       RtpSource::Extensions extensions = {
-          .audio_level = packet_info.audio_level(),
+          .audio_level = packet_info.audio_level_level(),
           .absolute_capture_time = packet_info.absolute_capture_time(),
           .local_capture_clock_offset =
               packet_info.local_capture_clock_offset()};
@@ -119,9 +139,10 @@ class SourceTrackerRandomTest
     RtpPacketInfos::vector_type packet_infos;
     for (size_t i = 0; i < count; ++i) {
       packet_infos
-          .emplace_back(GenerateSsrc(), GenerateCsrcs(), GenerateRtpTimestamp(),
-                        GenerateReceiveTime())
-          .set_audio_level(GenerateAudioLevel())
+          .emplace_back(MakeRtpPacketInfo(GenerateSsrc(), GenerateCsrcs(),
+                                          GenerateRtpTimestamp(),
+                                          GenerateReceiveTime()))
+          .set_audio_lvl(GenerateAudioLevel())
           .set_absolute_capture_time(GenerateAbsoluteCaptureTime())
           .set_local_capture_clock_offset(GenerateLocalCaptureClockOffset());
     }
@@ -174,14 +195,16 @@ class SourceTrackerRandomTest
     return std::uniform_int_distribution<uint32_t>()(generator_);
   }
 
-  std::optional<uint8_t> GenerateAudioLevel() {
+  std::optional<AudioLevel> GenerateAudioLevel() {
     if (std::bernoulli_distribution(0.25)(generator_)) {
       return std::nullopt;
     }
 
     // Workaround for std::uniform_int_distribution<uint8_t> not being allowed.
-    return static_cast<uint8_t>(
-        std::uniform_int_distribution<uint16_t>()(generator_));
+    return AudioLevel(
+        /*voice_activity=*/false,
+        static_cast<uint8_t>(
+            std::uniform_int_distribution<uint16_t>()(generator_)));
   }
 
   std::optional<AbsoluteCaptureTime> GenerateAbsoluteCaptureTime() {
@@ -283,12 +306,13 @@ TEST(SourceTrackerTest, OnFrameDeliveredRecordsSourcesDistinctSsrcs) {
   SourceTracker tracker(time_controller.GetClock());
 
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc1, {kCsrcs0, kCsrcs1}, kRtpTimestamp0, kReceiveTime0)
-           .set_audio_level(kAudioLevel0)
+      {MakeRtpPacketInfo(kSsrc1, {kCsrcs0, kCsrcs1}, kRtpTimestamp0,
+                         kReceiveTime0)
+           .set_audio_lvl(MakeAudioLevel(kAudioLevel0))
            .set_absolute_capture_time(kAbsoluteCaptureTime)
            .set_local_capture_clock_offset(kLocalCaptureClockOffset),
-       RtpPacketInfo(kSsrc2, {kCsrcs2}, kRtpTimestamp1, kReceiveTime1)
-           .set_audio_level(kAudioLevel1)
+       MakeRtpPacketInfo(kSsrc2, {kCsrcs2}, kRtpTimestamp1, kReceiveTime1)
+           .set_audio_lvl(MakeAudioLevel(kAudioLevel1))
            .set_absolute_capture_time(kAbsoluteCaptureTime)
            .set_local_capture_clock_offset(kLocalCaptureClockOffset)}));
 
@@ -340,16 +364,17 @@ TEST(SourceTrackerTest, OnFrameDeliveredRecordsSourcesSameSsrc) {
   SourceTracker tracker(time_controller.GetClock());
 
   tracker.OnFrameDelivered(RtpPacketInfos({
-      RtpPacketInfo(kSsrc, {kCsrcs0, kCsrcs1}, kRtpTimestamp0, kReceiveTime0)
-          .set_audio_level(kAudioLevel0)
+      MakeRtpPacketInfo(kSsrc, {kCsrcs0, kCsrcs1}, kRtpTimestamp0,
+                        kReceiveTime0)
+          .set_audio_lvl(MakeAudioLevel(kAudioLevel0))
           .set_absolute_capture_time(kAbsoluteCaptureTime)
           .set_local_capture_clock_offset(kLocalCaptureClockOffset),
-      RtpPacketInfo(kSsrc, {kCsrcs2}, kRtpTimestamp1, kReceiveTime1)
-          .set_audio_level(kAudioLevel1)
+      MakeRtpPacketInfo(kSsrc, {kCsrcs2}, kRtpTimestamp1, kReceiveTime1)
+          .set_audio_lvl(MakeAudioLevel(kAudioLevel1))
           .set_absolute_capture_time(kAbsoluteCaptureTime)
           .set_local_capture_clock_offset(kLocalCaptureClockOffset),
-      RtpPacketInfo(kSsrc, {kCsrcs0}, kRtpTimestamp2, kReceiveTime2)
-          .set_audio_level(kAudioLevel2)
+      MakeRtpPacketInfo(kSsrc, {kCsrcs0}, kRtpTimestamp2, kReceiveTime2)
+          .set_audio_lvl(MakeAudioLevel(kAudioLevel2))
           .set_absolute_capture_time(kAbsoluteCaptureTime)
           .set_local_capture_clock_offset(kLocalCaptureClockOffset),
   }));
@@ -428,8 +453,9 @@ TEST(SourceTrackerTest, OnFrameDeliveredUpdatesSources) {
   SourceTracker tracker(time_controller.GetClock());
 
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc1, {kCsrcs0, kCsrcs1}, kRtpTimestamp0, kReceiveTime0)
-           .set_audio_level(kAudioLevel0)
+      {MakeRtpPacketInfo(kSsrc1, {kCsrcs0, kCsrcs1}, kRtpTimestamp0,
+                         kReceiveTime0)
+           .set_audio_lvl(MakeAudioLevel(kAudioLevel0))
            .set_absolute_capture_time(kAbsoluteCaptureTime0)
            .set_local_capture_clock_offset(kLocalCaptureClockOffset0)}));
 
@@ -447,8 +473,9 @@ TEST(SourceTrackerTest, OnFrameDeliveredUpdatesSources) {
 
   time_controller.AdvanceTime(TimeDelta::Millis(17));
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc1, {kCsrcs0, kCsrcs2}, kRtpTimestamp1, kReceiveTime1)
-           .set_audio_level(kAudioLevel1)
+      {MakeRtpPacketInfo(kSsrc1, {kCsrcs0, kCsrcs2}, kRtpTimestamp1,
+                         kReceiveTime1)
+           .set_audio_lvl(MakeAudioLevel(kAudioLevel1))
            .set_absolute_capture_time(kAbsoluteCaptureTime1)
            .set_local_capture_clock_offset(kLocalCaptureClockOffset1)}));
 
@@ -469,8 +496,8 @@ TEST(SourceTrackerTest, OnFrameDeliveredUpdatesSources) {
   time_controller.AdvanceTime(TimeDelta::Millis(17));
 
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc2, {kCsrcs0}, kRtpTimestamp2, kReceiveTime2)
-           .set_audio_level(kAudioLevel2)
+      {MakeRtpPacketInfo(kSsrc2, {kCsrcs0}, kRtpTimestamp2, kReceiveTime2)
+           .set_audio_lvl(MakeAudioLevel(kAudioLevel2))
            .set_absolute_capture_time(kAbsoluteCaptureTime2)
            .set_local_capture_clock_offset(kLocalCaptureClockOffset2)}));
 
@@ -525,8 +552,8 @@ TEST(SourceTrackerTest, OnSourceChangedCallbackFiresOnChange) {
   EXPECT_EQ(csrcs_changed_count, 0);
 
   // First packet always fires.
-  tracker.OnFrameDelivered(
-      RtpPacketInfos({RtpPacketInfo(kSsrc1, {}, kRtpTimestamp, kReceiveTime)}));
+  tracker.OnFrameDelivered(RtpPacketInfos(
+      {MakeRtpPacketInfo(kSsrc1, {}, kRtpTimestamp, kReceiveTime)}));
   time_controller.AdvanceTime(TimeDelta::Zero());
   EXPECT_EQ(fired_count, 1);
   EXPECT_EQ(ssrc_changed_count, 1);
@@ -534,23 +561,23 @@ TEST(SourceTrackerTest, OnSourceChangedCallbackFiresOnChange) {
 
   // Change SSRC and add CSRC in the same frame.
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc2, {kCsrc1}, kRtpTimestamp, kReceiveTime)}));
+      {MakeRtpPacketInfo(kSsrc2, {kCsrc1}, kRtpTimestamp, kReceiveTime)}));
   time_controller.AdvanceTime(TimeDelta::Zero());
   EXPECT_EQ(fired_count, 2);
   EXPECT_EQ(ssrc_changed_count, 2);
   EXPECT_EQ(csrcs_changed_count, 1);
 
   // Change CSRC list.
-  tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc2, {kCsrc1, kCsrc2}, kRtpTimestamp, kReceiveTime)}));
+  tracker.OnFrameDelivered(RtpPacketInfos({MakeRtpPacketInfo(
+      kSsrc2, {kCsrc1, kCsrc2}, kRtpTimestamp, kReceiveTime)}));
   time_controller.AdvanceTime(TimeDelta::Zero());
   EXPECT_EQ(fired_count, 3);
   EXPECT_EQ(ssrc_changed_count, 2);
   EXPECT_EQ(csrcs_changed_count, 2);
 
   // Receive same SSRC/CSRC information as before and the event does not fire.
-  tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc2, {kCsrc1, kCsrc2}, kRtpTimestamp, kReceiveTime)}));
+  tracker.OnFrameDelivered(RtpPacketInfos({MakeRtpPacketInfo(
+      kSsrc2, {kCsrc1, kCsrc2}, kRtpTimestamp, kReceiveTime)}));
   time_controller.AdvanceTime(TimeDelta::Zero());
   EXPECT_EQ(fired_count, 3);
 }
@@ -570,7 +597,7 @@ TEST(SourceTrackerTest, OnSourceChangedCallbackFiresIfSetAfterFrameDelivery) {
   // Receive frame but the callback has not been wired up yet so counters are
   // still zero.
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc, {kCsrc}, kRtpTimestamp, kReceiveTime)}));
+      {MakeRtpPacketInfo(kSsrc, {kCsrc}, kRtpTimestamp, kReceiveTime)}));
   time_controller.AdvanceTime(TimeDelta::Zero());
   EXPECT_EQ(fired_count, 0);
   EXPECT_EQ(ssrc_changed_count, 0);
@@ -620,16 +647,18 @@ TEST(SourceTrackerTest, TimedOutSourcesAreRemoved) {
   SourceTracker tracker(time_controller.GetClock());
 
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc, {kCsrcs0, kCsrcs1}, kRtpTimestamp0, kReceiveTime0)
-           .set_audio_level(kAudioLevel0)
+      {MakeRtpPacketInfo(kSsrc, {kCsrcs0, kCsrcs1}, kRtpTimestamp0,
+                         kReceiveTime0)
+           .set_audio_lvl(MakeAudioLevel(kAudioLevel0))
            .set_absolute_capture_time(kAbsoluteCaptureTime0)
            .set_local_capture_clock_offset(kLocalCaptureClockOffset0)}));
 
   time_controller.AdvanceTime(TimeDelta::Millis(17));
 
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(kSsrc, {kCsrcs0, kCsrcs2}, kRtpTimestamp1, kReceiveTime1)
-           .set_audio_level(kAudioLevel1)
+      {MakeRtpPacketInfo(kSsrc, {kCsrcs0, kCsrcs2}, kRtpTimestamp1,
+                         kReceiveTime1)
+           .set_audio_lvl(MakeAudioLevel(kAudioLevel1))
            .set_absolute_capture_time(kAbsoluteCaptureTime1)
            .set_local_capture_clock_offset(kLocalCaptureClockOffset1)}));
 
@@ -655,8 +684,8 @@ TEST(SourceTrackerTest, AvoidNegativeTimestamp) {
   SimulatedClock clock(Timestamp::Zero());
   SourceTracker tracker(&clock);
   tracker.OnFrameDelivered(RtpPacketInfos(
-      {RtpPacketInfo(/*ssrc=*/111, /*csrcs=*/{}, /*rtp_timestamp=*/0,
-                     /*receive_time=*/Timestamp::Zero())}));
+      {MakeRtpPacketInfo(/*ssrc=*/111, /*csrcs=*/{}, /*rtp_timestamp=*/0,
+                         /*receive_time=*/Timestamp::Zero())}));
 }
 
 }  // namespace webrtc

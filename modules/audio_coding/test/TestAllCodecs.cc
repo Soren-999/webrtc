@@ -26,6 +26,7 @@
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/acm2/acm_resampler.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
@@ -75,14 +76,12 @@ int32_t TestPack::SendData(AudioFrameType frame_type,
                            const uint8_t* payload_data,
                            size_t payload_size,
                            int64_t /* absolute_capture_timestamp_ms */) {
-  RTPHeader rtp_header;
-  int32_t status;
-
-  rtp_header.markerBit = false;
-  rtp_header.ssrc = 0;
-  rtp_header.sequenceNumber = sequence_number_++;
-  rtp_header.payloadType = payload_type;
-  rtp_header.timestamp = timestamp;
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(0);
+  rtp_packet_info.set_sequence_number(sequence_number_++);
+  rtp_packet_info.set_payload_type(payload_type);
+  rtp_packet_info.set_rtp_timestamp(timestamp);
+  rtp_packet_info.set_receive_time(Timestamp::MinusInfinity());
 
   if (frame_type == AudioFrameType::kEmptyFrame) {
     // Skip this frame.
@@ -92,9 +91,8 @@ int32_t TestPack::SendData(AudioFrameType frame_type,
   // Only run mono for all test cases.
   memcpy(payload_data_, payload_data, payload_size);
 
-  status = neteq_->InsertPacket(
-      rtp_header, ArrayView<const uint8_t>(payload_data_, payload_size),
-      /*receive_time=*/Timestamp::MinusInfinity());
+  int32_t status = neteq_->InsertPacket(
+      rtp_packet_info, ArrayView<const uint8_t>(payload_data_, payload_size));
 
   payload_size_ = payload_size;
   timestamp_diff_ = timestamp - last_in_timestamp_;

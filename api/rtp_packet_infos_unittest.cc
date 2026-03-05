@@ -29,24 +29,39 @@ RtpPacketInfos::vector_type ToVector(Iterator begin, Iterator end) {
   return RtpPacketInfos::vector_type(begin, end);
 }
 
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
+
 }  // namespace
 
 TEST(RtpPacketInfosTest, BasicFunctionality) {
-  RtpPacketInfo p0(/*ssrc=*/123, /*csrcs=*/{1, 2}, /*rtp_timestamp=*/89,
-                   /*receive_time=*/Timestamp::Millis(7));
-  p0.set_audio_level(5);
+  RtpPacketInfo p0 = MakeRtpPacketInfo(
+      /*ssrc=*/123, /*csrcs=*/{1, 2}, /*rtp_timestamp=*/89,
+      /*receive_time=*/Timestamp::Millis(7));
+  p0.set_audio_lvl(AudioLevel(/*voice_activity=*/true, /*level*/ 5));
   p0.set_absolute_capture_time(AbsoluteCaptureTime{
       .absolute_capture_timestamp = 45, .estimated_capture_clock_offset = 78});
 
-  RtpPacketInfo p1(/*ssrc=*/456, /*csrcs=*/{3, 4}, /*rtp_timestamp=*/89,
-                   /*receive_time=*/Timestamp::Millis(1));
-  p1.set_audio_level(4);
+  RtpPacketInfo p1 = MakeRtpPacketInfo(
+      /*ssrc=*/456, /*csrcs=*/{3, 4}, /*rtp_timestamp=*/89,
+      /*receive_time=*/Timestamp::Millis(1));
+  p1.set_audio_lvl(AudioLevel(/*voice_activity=*/false, /*level*/ 4));
   p1.set_absolute_capture_time(AbsoluteCaptureTime{
       .absolute_capture_timestamp = 13, .estimated_capture_clock_offset = 21});
 
-  RtpPacketInfo p2(/*ssrc=*/789, /*csrcs=*/{5, 6}, /*rtp_timestamp=*/88,
-                   /*receive_time=*/Timestamp::Millis(7));
-  p2.set_audio_level(1);
+  RtpPacketInfo p2 = MakeRtpPacketInfo(
+      /*ssrc=*/789, /*csrcs=*/{5, 6}, /*rtp_timestamp=*/88,
+      /*receive_time=*/Timestamp::Millis(7));
+  p1.set_audio_lvl(AudioLevel(/*voice_activity=*/false, /*level*/ 1));
   p2.set_absolute_capture_time(AbsoluteCaptureTime{
       .absolute_capture_timestamp = 99, .estimated_capture_clock_offset = 78});
 
@@ -71,21 +86,24 @@ TEST(RtpPacketInfosTest, BasicFunctionality) {
 }
 
 TEST(RtpPacketInfosTest, CopyShareData) {
-  RtpPacketInfo p0(/*ssrc=*/123, /*csrcs=*/{1, 2}, /*rtp_timestamp=*/89,
-                   /*receive_time=*/Timestamp::Millis(7));
-  p0.set_audio_level(5);
+  RtpPacketInfo p0 = MakeRtpPacketInfo(
+      /*ssrc=*/123, /*csrcs=*/{1, 2}, /*rtp_timestamp=*/89,
+      /*receive_time=*/Timestamp::Millis(7));
+  p0.set_audio_lvl(AudioLevel(/*voice_activity=*/false, /*level*/ 5));
   p0.set_absolute_capture_time(AbsoluteCaptureTime{
       .absolute_capture_timestamp = 45, .estimated_capture_clock_offset = 78});
 
-  RtpPacketInfo p1(/*ssrc=*/456, /*csrcs=*/{3, 4}, /*rtp_timestamp=*/89,
-                   /*receive_time=*/Timestamp::Millis(1));
-  p1.set_audio_level(4);
+  RtpPacketInfo p1 = MakeRtpPacketInfo(
+      /*ssrc=*/456, /*csrcs=*/{3, 4}, /*rtp_timestamp=*/89,
+      /*receive_time=*/Timestamp::Millis(1));
+  p1.set_audio_lvl(AudioLevel(/*voice_activity=*/false, /*level*/ 4));
   p1.set_absolute_capture_time(AbsoluteCaptureTime{
       .absolute_capture_timestamp = 13, .estimated_capture_clock_offset = 21});
 
-  RtpPacketInfo p2(/*ssrc=*/789, /*csrcs=*/{5, 6}, /*rtp_timestamp=*/88,
-                   /*receive_time=*/Timestamp::Millis(7));
-  p2.set_audio_level(1);
+  RtpPacketInfo p2 = MakeRtpPacketInfo(
+      /*ssrc=*/789, /*csrcs=*/{5, 6}, /*rtp_timestamp=*/88,
+      /*receive_time=*/Timestamp::Millis(7));
+  p2.set_audio_lvl(AudioLevel(/*voice_activity=*/true, /*level*/ 1));
   p2.set_absolute_capture_time(AbsoluteCaptureTime{
       .absolute_capture_timestamp = 99, .estimated_capture_clock_offset = 78});
 

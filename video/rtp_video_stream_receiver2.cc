@@ -564,8 +564,7 @@ bool RtpVideoStreamReceiver2::OnReceivedPayloadData(
   RtpPacketInfo& packet_info =
       packet_infos_
           .emplace(unwrapped_rtp_seq_num,
-                   RtpPacketInfo(rtp_packet.Ssrc(), rtp_packet.Csrcs(),
-                                 rtp_packet.Timestamp(),
+                   RtpPacketInfo(rtp_packet,
                                  /*receive_time=*/env_.clock().CurrentTime()))
           .first->second;
 
