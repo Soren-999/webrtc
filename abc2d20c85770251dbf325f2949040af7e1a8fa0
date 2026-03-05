@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c56372_b1127f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-05T12:53:03Z",
+      "side": 1,
+      "message": "shall we bring back WebRTC.PeerConnection.RtcpMuxPolicy UMA and try again? If the old data is still available, did it look feasible to get rid of?\n\nWe could use a fast/ chromium test for non-muxed anyway since this touches a couple of stats that aren\u0027t covered otherwise.",
+      "revId": "abc2d20c85770251dbf325f2949040af7e1a8fa0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
