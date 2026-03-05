@@ -3793,14 +3793,14 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
       caller()->pc()->AddTransceiver(MediaType::VIDEO);
     }
     current_size = caller()->pc()->GetTransceivers().size();
-    RTC_LOG(LS_INFO) << "Renegotiating with " << current_size << " tracks";
+    RTC_LOG(LS_ERROR) << "Renegotiating with " << current_size << " tracks";
     auto start_time_ms = env_.clock().TimeInMilliseconds();
     caller()->CreateAndSetAndSignalOffer();
     // We want to stop when the time exceeds one second.
     ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
                 IsRtcOk());
     auto elapsed_time_ms = env_.clock().TimeInMilliseconds() - start_time_ms;
-    RTC_LOG(LS_INFO) << "Renegotiating took " << elapsed_time_ms << " ms";
+    RTC_LOG(LS_ERROR) << "Renegotiating took " << elapsed_time_ms << " ms";
     // This is a guard against the test using excessive amounts of time.
     ASSERT_GT(5000, elapsed_time_ms)
         << "Video transceivers: Negotiation took too long after "

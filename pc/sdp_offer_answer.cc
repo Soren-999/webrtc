@@ -52,6 +52,7 @@
 #include "api/set_local_description_observer_interface.h"
 #include "api/set_remote_description_observer_interface.h"
 #include "api/uma_metrics.h"
+#include "api/units/time_delta.h"
 #include "api/video/builtin_video_bitrate_allocator_factory.h"
 #include "api/video/video_codec_constants.h"
 #include "media/base/codec.h"
@@ -147,21 +148,50 @@ class ScopedOperationsBatcher {
   void Run() {
     std::vector<absl::AnyInvocable<void() &&>> signaling_tasks;
     if (!tasks_.empty() || !tasks_returning_tasks_.empty()) {
-      signaling_tasks = worker_thread_->BlockingCall(
-          [tasks = std::move(tasks_), tasks_returning_tasks = std::move(
-                                          tasks_returning_tasks_)]() mutable {
-            std::vector<absl::AnyInvocable<void() &&>> return_tasks;
-            for (auto& task : tasks) {
-              std::move(task)();
-            }
-            for (auto& task : tasks_returning_tasks) {
-              auto ret = std::move(task)();
-              if (ret) {
-                return_tasks.push_back(std::move(ret));
+      auto tasks = std::move(tasks_);
+      auto tasks_returning_tasks = std::move(tasks_returning_tasks_);
+
+      size_t task_idx = 0;
+      size_t ret_task_idx = 0;
+
+      while (task_idx < tasks.size() ||
+             ret_task_idx < tasks_returning_tasks.size()) {
+        auto partial_signaling_tasks =
+            worker_thread_->BlockingCall([&tasks, &tasks_returning_tasks,
+                                          &task_idx, &ret_task_idx]() mutable {
+              constexpr TimeDelta kMaxRunTime = TimeDelta::Millis(5);
+              std::vector<absl::AnyInvocable<void() &&>> return_tasks;
+              Thread* current_thread = Thread::Current();
+              int64_t start_time_ms = TimeMillis();
+
+              while (task_idx < tasks.size()) {
+                if (current_thread->YieldRequested() ||
+                    (TimeMillis() - start_time_ms) >= kMaxRunTime.ms()) {
+                  return return_tasks;
+                }
+                std::move(tasks[task_idx])();
+                ++task_idx;
               }
-            }
-            return return_tasks;
-          });
+
+              while (ret_task_idx < tasks_returning_tasks.size()) {
+                if (current_thread->YieldRequested() ||
+                    (TimeMillis() - start_time_ms) >= kMaxRunTime.ms()) {
+                  return return_tasks;
+                }
+                auto ret = std::move(tasks_returning_tasks[ret_task_idx])();
+                ++ret_task_idx;
+                if (ret) {
+                  return_tasks.push_back(std::move(ret));
+                }
+              }
+              return return_tasks;
+            });
+
+        for (auto& task : partial_signaling_tasks) {
+          signaling_tasks.push_back(std::move(task));
+        }
+      }
+
       RTC_DCHECK(tasks_.empty());
       RTC_DCHECK(tasks_returning_tasks_.empty());
     }
@@ -5326,14 +5356,26 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     // - bugs.webrtc.org/12462
     // - crbug.com/1157227
     // - crbug.com/1187289
+    ScopedOperationsBatcher batcher(context_->worker_thread());
+    std::vector<std::shared_ptr<std::string>> worker_errors;
     for (const auto& [transceiver, content] : channels) {
-      std::string error;
-      bool success =
-          (source == CS_LOCAL)
-              ? transceiver->SetChannelLocalContent(content, type, error)
-              : transceiver->SetChannelRemoteContent(content, type, error);
-      if (!success) {
-        return LOG_ERROR(RTCError::InvalidParameter() << error);
+      std::string sync_error;
+      auto worker_error = std::make_shared<std::string>();
+      auto task = (source == CS_LOCAL) ? transceiver->SetChannelLocalContent(
+                                             content, type, worker_error.get())
+                                       : transceiver->SetChannelRemoteContent(
+                                             content, type, worker_error.get());
+      if (!task) {
+        return LOG_ERROR(RTCError::InvalidParameter() << *worker_error);
+      }
+      worker_errors.push_back(worker_error);
+      batcher.push_back(std::move(task));
+    }
+
+    batcher.Run();
+    for (const auto& error : worker_errors) {
+      if (!error->empty()) {
+        return LOG_ERROR(RTCError::InvalidParameter() << *error);
       }
     }
     // If local and remote are both set, we assume that it's safe to trigger

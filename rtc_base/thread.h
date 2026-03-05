@@ -286,6 +286,14 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
     return messages_.size() + delayed_messages_.size();
   }
 
+  // Used to signal the thread to yield from long-running operations.
+  void RequestYield() {
+    yield_requested_.store(true, std::memory_order_relaxed);
+  }
+  bool YieldRequested() {
+    return yield_requested_.exchange(false, std::memory_order_relaxed);
+  }
+
   bool IsCurrent() const;
 
   // Sleeps the calling thread for the specified number of milliseconds, during
@@ -528,6 +536,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   bool fDestroyed_;
 
   std::atomic<int> stop_;
+  std::atomic<bool> yield_requested_{false};
 
   // The SocketServer might not be owned by Thread.
   SocketServer* const ss_;

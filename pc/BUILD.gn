@@ -1156,6 +1156,7 @@ rtc_library("sdp_offer_answer") {
     "../api:uma_metrics",
     "../api/crypto:options",
     "../api/environment",
+    "../api/units:time_delta",
     "../api/video:builtin_video_bitrate_allocator_factory",
     "../api/video:video_bitrate_allocator_factory",
     "../api/video:video_codec_constants",

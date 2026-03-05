@@ -377,12 +377,14 @@ class RtpTransceiver : public RtpTransceiverInterface {
   }
 
   bool SetChannelRtpTransport(RtpTransportInternal* rtp_transport);
-  bool SetChannelLocalContent(const MediaContentDescription* content,
-                              SdpType type,
-                              std::string& error_desc);
-  bool SetChannelRemoteContent(const MediaContentDescription* content,
-                               SdpType type,
-                               std::string& error_desc);
+  [[nodiscard]] absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+  SetChannelLocalContent(const MediaContentDescription* content,
+                         SdpType type,
+                         std::string* error_desc);
+  [[nodiscard]] absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+  SetChannelRemoteContent(const MediaContentDescription* content,
+                          SdpType type,
+                          std::string* error_desc);
   bool SetChannelPayloadTypeDemuxingEnabled(bool enabled);
   void EnableChannel(bool enable);
   const std::vector<StreamParams>& channel_local_streams() const;
@@ -430,7 +432,9 @@ class RtpTransceiver : public RtpTransceiverInterface {
   GetOfferedAndImplementedHeaderExtensions(
       const MediaContentDescription* content) const;
 
-  bool SetChannelContent(absl::AnyInvocable<bool() &&> set_content);
+  absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&> SetChannelContent(
+      absl::AnyInvocable<bool() &&> set_content,
+      std::string* error_desc);
 
   const Environment env_;
   // Enforce that this object is created, used and destroyed on one thread.
