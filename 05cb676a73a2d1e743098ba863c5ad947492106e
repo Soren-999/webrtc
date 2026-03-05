@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aaa96e7_43e1bb8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-05T13:27:13Z",
+      "side": 1,
+      "message": "Thanks for this CL! Really great code cleanup!\n\nlgtm",
+      "revId": "05cb676a73a2d1e743098ba863c5ad947492106e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
