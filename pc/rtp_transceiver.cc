@@ -541,6 +541,8 @@ RTCError RtpTransceiver::SetChannel(
         channel->SetFirstPacketReceivedCallback_n(
             [thread = thread_, flag = flag,
              this](const RtpPacketReceived& packet) mutable {
+              RTC_LOG(LS_ERROR)
+                  << "***** FirstPacketReceive: ssrc=" << packet.Ssrc();
               thread->PostTask(
                   SafeTask(std::move(flag), [this, ssrc = packet.Ssrc()]() {
                     OnFirstPacketReceived(ssrc);
@@ -554,6 +556,8 @@ RTCError RtpTransceiver::SetChannel(
         channel->SetPacketReceivedCallback_n(
             [this, flag = flag](const RtpPacketReceived& packet) {
               RTC_DCHECK_RUN_ON(context()->network_thread());
+              RTC_LOG(LS_ERROR) << "***** SetPacketReceivedCallback_n: ssrc="
+                                << packet.Ssrc();
               OnPacketReceived(packet.Ssrc(), flag);
             });
         return RTCError::OK();
@@ -651,11 +655,13 @@ void RtpTransceiver::PushNewMediaChannel() {
   if (senders_.empty() && receivers_.empty()) {
     return;
   }
+  RTC_LOG(LS_ERROR) << "******* PushNewMediaChannel - before BlockingCall";
   context()->worker_thread()->BlockingCall([&, channel = channel_.get()]() {
     RTC_DCHECK_RUN_ON(context()->worker_thread());
     SetMediaChannels(channel->media_send_channel(),
                      channel->media_receive_channel());
   });
+  RTC_LOG(LS_ERROR) << "******* PushNewMediaChannel - after BlockingCall";
 }
 
 // RTC_RUN_ON(context()->worker_thread());
@@ -666,6 +672,8 @@ void RtpTransceiver::SetMediaChannels(MediaSendChannelInterface* send,
   }
   for (const auto& receiver : receivers_) {
     receiver->internal()->SetMediaChannel(receive);
+    RTC_LOG(LS_ERROR) << "******* SetMediaChannels - receiver has ssrc="
+                      << receiver->internal()->ssrc().value_or(0);
   }
 }
 
@@ -1267,9 +1275,32 @@ bool RtpTransceiver::SetChannelRemoteContent(
     SdpType type,
     std::string& error_desc) {
   RTC_DCHECK_RUN_ON(context()->signaling_thread());
+#if RTC_DCHECK_IS_ON
+  if (content) {
+    for (const auto& stream : content->streams()) {
+      if (stream.has_ssrcs()) {
+        for (uint32_t ssrc : stream.ssrcs) {
+          RTC_LOG(LS_INFO) << "RtpTransceiver::SetChannelRemoteContent"
+                           << " this: " << this
+                           << " mid: " << (mid() ? *mid() : "null")
+                           << " stream ssrc: " << ssrc;
+        }
+      } else {
+        RTC_LOG(LS_INFO) << "RtpTransceiver::SetChannelRemoteContent"
+                         << " this: " << this
+                         << " mid: " << (mid() ? *mid() : "null")
+                         << " stream ssrc: unsignaled";
+      }
+    }
+  }
+#endif
   return SetChannelContent([&]() {
     RTC_DCHECK_RUN_ON(context()->worker_thread());
-    return channel_->SetRemoteContent(content, type, error_desc);
+    bool ret = channel_->SetRemoteContent(content, type, error_desc);
+    RTC_LOG(LS_INFO)
+        << "RtpTransceiver::SetChannelRemoteContent(lambda - done): ret="
+        << ret;
+    return ret;
   });
 }
 
@@ -1293,8 +1324,19 @@ bool RtpTransceiver::SetChannelContent(
         {.ssrc = sender->ssrc(), .sender = sender->internal()});
   }
 
+  struct ReceiverParameters {
+    RtpReceiverInternal* const receiver;
+    std::optional<uint32_t> ssrc;
+    std::optional<RtpParameters> parameters;
+  };
+  std::vector<ReceiverParameters> receiver_parameters;
+  receiver_parameters.reserve(receivers_.size());
+  for (const auto& receiver : receivers_) {
+    receiver_parameters.push_back({.receiver = receiver->internal()});
+  }
+
   // Calls the callback on the worker thread, fetches and returns the
-  // RtpParameters for the senders.
+  // RtpParameters for the senders and receivers.
   bool result = context()->worker_thread()->BlockingCall([&]() {
     if (!std::move(set_content)()) {
       return false;
@@ -1305,6 +1347,14 @@ bool RtpTransceiver::SetChannelContent(
             channel_->media_send_channel()->GetRtpSendParameters(entry.ssrc);
       }
     }
+    for (auto& entry : receiver_parameters) {
+      entry.ssrc = entry.receiver->ssrc();
+      RTC_LOG(LS_ERROR) << "****** after setcontent on w. ssrc="
+                        << entry.ssrc.value_or(0);
+      if (entry.ssrc) {
+        entry.parameters = entry.receiver->GetParameters();
+      }
+    }
     return true;
   });
 
@@ -1312,6 +1362,14 @@ bool RtpTransceiver::SetChannelContent(
     if (entry.parameters) {
       entry.sender->SetCachedParameters(std::move(*entry.parameters));
     }
+  }
+
+  RTC_DCHECK_EQ(receiver_parameters.size(), receivers_.size());
+  for (auto& entry : receiver_parameters) {
+    RTC_LOG(LS_ERROR) << "****** calling SetCachedProperties: ssrc="
+                      << entry.ssrc.value_or(0);
+    entry.receiver->SetCachedProperties(std::move(entry.ssrc),
+                                        std::move(entry.parameters));
   }
 
   return result;

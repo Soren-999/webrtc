@@ -1145,8 +1145,7 @@ scoped_refptr<RTCStatsReport> RTCStatsCollector::CreateReportFilteredBySelector(
     // Filter mode: RTCStatsCollector::RequestInfo::kReceiverSelector
     if (receiver_selector) {
       // Find the inbound-rtp of the receiver using ssrc lookup.
-      std::optional<uint32_t> ssrc;
-      worker_thread_->BlockingCall([&] { ssrc = receiver_selector->ssrc(); });
+      std::optional<uint32_t> ssrc = receiver_selector->ssrc();
       if (ssrc.has_value()) {
         for (const auto* inbound_rtp :
              report->GetStatsOfType<RTCInboundRtpStreamStats>()) {
@@ -1912,7 +1911,6 @@ void RTCStatsCollector::ProduceAudioRTPStreamStats_s(
             *stats.track_media_info_map->voice_media_info(),
             voice_receiver_info, transport_id, mid, timestamp, report);
     AppendCallStats(call_stats, *inbound_audio);
-    // TODO(hta): This lookup should look for the sender, not the track.
     auto track_id = stats.track_media_info_map->GetReceiverTrackIdBySsrc(
         voice_receiver_info.ssrc(), MediaType::AUDIO);
     if (track_id.has_value()) {

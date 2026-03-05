@@ -99,7 +99,7 @@ RtpParameters VideoRtpReceiver::GetParameters() const {
   RTC_DCHECK_RUN_ON(worker_thread_);
   if (!media_channel_)
     return RtpParameters();
-  auto current_ssrc = ssrc();
+  std::optional<uint32_t> current_ssrc = worker_thread_ssrc();
   return current_ssrc.has_value()
              ? media_channel_->GetRtpReceiverParameters(current_ssrc.value())
              : media_channel_->GetDefaultRtpReceiveParameters();
@@ -210,14 +210,42 @@ absl::AnyInvocable<void() &&> VideoRtpReceiver::GetSetupForMediaChannel(
 absl::AnyInvocable<void() &&>
 VideoRtpReceiver::GetSetupForUnsignaledMediaChannel() {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  // TODO(tommi): Fix this. It's not known what
+  // GetRestartFunctionForMediaChannel will do.
+  cached_ssrc_ = std::nullopt;
   return GetRestartFunctionForMediaChannel(std::nullopt);
 }
 
 std::optional<uint32_t> VideoRtpReceiver::ssrc() const {
+  if (worker_thread_->IsCurrent()) {
+    return worker_thread_ssrc();
+  }
+
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+#if RTC_DCHECK_IS_ON
+  std::optional<uint32_t> wt_ssrc =
+      worker_thread_->BlockingCall([this]() { return worker_thread_ssrc(); });
+  if (wt_ssrc != cached_ssrc_) {
+    RTC_LOG(LS_ERROR) << "wt_ssrc="
+                      << (wt_ssrc ? std::to_string(*wt_ssrc) : "nullopt")
+                      << " cached_ssrc_="
+                      << (cached_ssrc_ ? std::to_string(*cached_ssrc_)
+                                       : "nullopt");
+  }
+  RTC_DCHECK(wt_ssrc == cached_ssrc_);
+#endif
+  return cached_ssrc_;
+}
+
+std::optional<uint32_t> VideoRtpReceiver::worker_thread_ssrc() const {
   RTC_DCHECK_RUN_ON(worker_thread_);
   if (!signaled_ssrc_.has_value() && media_channel_) {
+    RTC_LOG(LS_ERROR) << "**** worker_thread_ssrc - returning unsignaled ssrc="
+                      << media_channel_->GetUnsignaledSsrc().value_or(0);
     return media_channel_->GetUnsignaledSsrc();
   }
+  RTC_LOG(LS_ERROR) << "**** worker_thread_ssrc - returning assigned ssrc="
+                    << signaled_ssrc_.value_or(0);
   return signaled_ssrc_;
 }
 
@@ -336,6 +364,10 @@ void VideoRtpReceiver::SetMediaChannel_w(
 
 void VideoRtpReceiver::NotifyFirstPacketReceived(uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  // TODO(tommi): Fix this. Here we should get the ssrc together with the
+  // notification.
+  RTC_LOG(LS_ERROR) << "****** NotifyFirstPacketReceived ssrc=" << ssrc;
+  cached_ssrc_ = ssrc;
   if (observer_) {
     observer_->OnFirstPacketReceived(media_type());
   }
@@ -345,6 +377,10 @@ void VideoRtpReceiver::NotifyFirstPacketReceived(uint32_t ssrc) {
 void VideoRtpReceiver::NotifyFirstPacketReceivedAfterReceptiveChange(
     uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  // TODO(tommi): Fix this. Here we should get the ssrc together with the
+  // notification.
+  RTC_LOG(LS_ERROR)
+      << "****** NotifyFirstPacketReceivedAfterReceptiveChange ssrc=" << ssrc;
   if (observer_) {
     observer_->OnFirstPacketReceivedAfterReceptiveChange(media_type());
   }
@@ -352,11 +388,20 @@ void VideoRtpReceiver::NotifyFirstPacketReceivedAfterReceptiveChange(
 
 std::vector<RtpSource> VideoRtpReceiver::GetSources() const {
   RTC_DCHECK_RUN_ON(worker_thread_);
-  auto current_ssrc = ssrc();
+  std::optional<uint32_t> current_ssrc = worker_thread_ssrc();
   if (!media_channel_ || !current_ssrc.has_value()) {
     return {};
   }
   return media_channel_->GetSources(current_ssrc.value());
+}
+
+void VideoRtpReceiver::SetCachedProperties(
+    std::optional<uint32_t> ssrc,
+    std::optional<RtpParameters> parameters) {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  cached_ssrc_ = std::move(ssrc);
+  RTC_LOG(LS_ERROR) << "******* SetCachedProperties: ssrc="
+                    << cached_ssrc_.value_or(0);
 }
 
 absl::AnyInvocable<void() &&> VideoRtpReceiver::GetSetupForMediaChannel(
