@@ -16,6 +16,24 @@
       "message": "I would like to reiterate that my goal with this CL wasn’t to take long-term ownership of this area, but rather to surface a concrete issue I encountered and help point the team to where the problem appears to be.\n\nI won’t be able to continue working on this. I’ll leave the code in its current state and defer to you to implement it if needed, or use it as a reference in case you decide to approach it differently in the future.",
       "revId": "e4647ffde0cde2f7b087a1faed33fcbbbd0af118",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae65bae5_3a5f604d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-05T09:29:18Z",
+      "side": 1,
+      "message": "Thank you for highlighting the issue with the professional audio interfaces and the changes you provide are highly appreciated!\nAnd thanks for being clear about the your ability to continue driving this!\n\nI think the path best path forward is a bit complicated:\n-There are some important aspects being discussed on the CL code so I don\u0027t think it is yet ready to land. E.g.,\n--The potential feasibility of using the alternative option of configuring the  native converter in a more advanced way to avoid the issue.\n--The aspect of ensuring thread-safety in the introduced reading of the ring-buffer.\n\n-The CL introduces a workaround for the current WebRTC usage of the MacOS API AudioConverterFillComplexBuffer, which is a good approach if there is a bug in that API. However, as part of that an outreach to Apple has to be made, both to ensure that the issue is addressed and also to confirm that the issue is not related to how WebRTC uses the API (e.g., maybe a more advanced way of using the converter is needed).\n\n-More testing is needed. \n--As mentioned, there has not been success in getting assistance in evaluating the fix by members by the community, and the current testing is limited to a few setups. \n--The only way to test the CL is to run the test on a device which has the required hardware.\n--The new code introduces extended concurrent access to a shared ring-buffer, which is something that needs extensive testing/unit-tests.\n\n\nWith the above in mind, and given that you do don\u0027t have the cycles available to drive this work forward, I too think the best option is to keep the CL as a reference and baseline to use for when the work is continued.\nI saw that you added a link to this CL in the issue https://issues.webrtc.org/issues/42221475#comment24, which ensures that this solution is part of the material for future work targeting solving this issue.",
+      "parentUuid": "485f38a5_cde57b49",
+      "revId": "e4647ffde0cde2f7b087a1faed33fcbbbd0af118",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
