@@ -22,6 +22,30 @@
       },
       "revId": "190e19ca0d6d3d7a2b9a8a1eba85b830ba62c4b6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f647b5_5bd3609b",
+        "filename": "modules/audio_processing/aec3/render_delay_controller.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-05T11:49:56Z",
+      "side": 1,
+      "message": "Thanks, very good point. However, while doing that change I realized that none of those fields are actually used so I ended up removing all those unused fields.",
+      "parentUuid": "3244fb95_6423eafd",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 57
+      },
+      "revId": "190e19ca0d6d3d7a2b9a8a1eba85b830ba62c4b6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
