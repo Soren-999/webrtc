@@ -137,6 +137,12 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
   // Set the expectation first for the call, before changing the track state.
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kVolumeMuted)).Times(1);
 
+  // When the track is marked as disabled, an async notification is queued
+  // for the worker thread. This notification should trigger the volume
+  // of the media channel to be set to kVolumeMuted.
+  // Set the expectation first for the call, before changing the track state.
+  EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kVolumeMuted)).Times(1);
+
   // Mark the track as disabled.
   receiver->track()->set_enabled(false);
 
