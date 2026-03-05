@@ -21,6 +21,18 @@
 
 namespace webrtc {
 
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
+
 TEST(RtpPacketInfoTest, Ssrc) {
   constexpr uint32_t kValue = 4038189233;
 
@@ -44,8 +56,8 @@ TEST(RtpPacketInfoTest, Ssrc) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.ssrc(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/kValue, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/kValue, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   EXPECT_EQ(rhs.ssrc(), kValue);
 }
 
@@ -72,8 +84,8 @@ TEST(RtpPacketInfoTest, Csrcs) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.csrcs(), value);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/value, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/value, /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   EXPECT_EQ(rhs.csrcs(), value);
 }
 
@@ -100,8 +112,8 @@ TEST(RtpPacketInfoTest, RtpTimestamp) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.rtp_timestamp(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/kValue,
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/kValue,
+                          /*receive_time=*/Timestamp::Zero());
   EXPECT_EQ(rhs.rtp_timestamp(), kValue);
 }
 
@@ -128,13 +140,14 @@ TEST(RtpPacketInfoTest, ReceiveTimeMs) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.receive_time(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/kValue);
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                          /*receive_time=*/kValue);
   EXPECT_EQ(rhs.receive_time(), kValue);
 }
 
 TEST(RtpPacketInfoTest, AudioLevel) {
-  constexpr std::optional<uint8_t> kValue = 31;
+  const std::optional<AudioLevel> kValue =
+      AudioLevel(/*voice_activity=*/true, /*level=*/31);
 
   RtpPacketInfo lhs;
   RtpPacketInfo rhs;
@@ -142,8 +155,8 @@ TEST(RtpPacketInfoTest, AudioLevel) {
   EXPECT_TRUE(lhs == rhs);
   EXPECT_FALSE(lhs != rhs);
 
-  rhs.set_audio_level(kValue);
-  EXPECT_EQ(rhs.audio_level(), kValue);
+  rhs.set_audio_lvl(kValue);
+  EXPECT_EQ(rhs.audio_lvl(), kValue);
 
   EXPECT_FALSE(lhs == rhs);
   EXPECT_TRUE(lhs != rhs);
@@ -154,12 +167,12 @@ TEST(RtpPacketInfoTest, AudioLevel) {
   EXPECT_FALSE(lhs != rhs);
 
   rhs = RtpPacketInfo();
-  EXPECT_NE(rhs.audio_level(), kValue);
+  EXPECT_NE(rhs.audio_lvl(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
-  rhs.set_audio_level(kValue);
-  EXPECT_EQ(rhs.audio_level(), kValue);
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
+  rhs.set_audio_lvl(kValue);
+  EXPECT_EQ(rhs.audio_lvl(), kValue);
 }
 
 TEST(RtpPacketInfoTest, AbsoluteCaptureTime) {
@@ -186,8 +199,8 @@ TEST(RtpPacketInfoTest, AbsoluteCaptureTime) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.absolute_capture_time(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   rhs.set_absolute_capture_time(kValue);
   EXPECT_EQ(rhs.absolute_capture_time(), kValue);
 }
@@ -215,8 +228,8 @@ TEST(RtpPacketInfoTest, LocalCaptureClockOffset) {
   rhs = RtpPacketInfo();
   EXPECT_EQ(rhs.local_capture_clock_offset(), std::nullopt);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   rhs.set_local_capture_clock_offset(kValue);
   EXPECT_EQ(rhs.local_capture_clock_offset(), kValue);
 }

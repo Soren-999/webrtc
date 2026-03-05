@@ -147,6 +147,7 @@ rtc_library("rtp_packet_info") {
     ":refcountedbase",
     ":rtp_headers",
     ":scoped_refptr",
+    "../modules/rtp_rtcp:rtp_rtcp_format",
     "../rtc_base/system:rtc_export",
     "units:time_delta",
     "units:timestamp",

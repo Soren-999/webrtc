@@ -22,6 +22,7 @@
 #include "api/audio_codecs/builtin_audio_decoder_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "modules/audio_coding/neteq/tools/audio_sink.h"
 #include "modules/audio_coding/neteq/tools/input_audio_file.h"
@@ -171,7 +172,7 @@ class NetEqQualityTest : public ::testing::Test {
   std::unique_ptr<int16_t[]> in_data_;
   Buffer payload_;
   AudioFrame out_frame_;
-  RTPHeader rtp_header_;
+  RtpPacketInfo rtp_packet_info_;
 
   size_t total_payload_size_bytes_;
 };

@@ -18,45 +18,67 @@
 
 #include "api/rtp_headers.h"
 #include "api/units/timestamp.h"
+#include "modules/rtp_rtcp/source/rtp_header_extensions.h"
+#include "modules/rtp_rtcp/source/rtp_packet_received.h"
 
 namespace webrtc {
 
 RtpPacketInfo::RtpPacketInfo()
-    : ssrc_(0), rtp_timestamp_(0), receive_time_(Timestamp::MinusInfinity()) {}
+    : sequence_number_(0),
+      ssrc_(0),
+      rtp_timestamp_(0),
+      payload_type_(0),
+      receive_time_(Timestamp::MinusInfinity()) {}
+
+RtpPacketInfo::RtpPacketInfo(const RtpPacketReceived& rtp_packet)
+    : RtpPacketInfo(rtp_packet, rtp_packet.arrival_time()) {}
+
+RtpPacketInfo::RtpPacketInfo(const RtpPacketReceived& rtp_packet,
+                             Timestamp receive_time)
+    : sequence_number_(rtp_packet.SequenceNumber()),
+      ssrc_(rtp_packet.Ssrc()),
+      csrcs_(rtp_packet.Csrcs()),
+      rtp_timestamp_(rtp_packet.Timestamp()),
+      payload_type_(rtp_packet.PayloadType()),
+      receive_time_(receive_time) {
+  AudioLevel audio_level;
+  if (rtp_packet.GetExtension<AudioLevelExtension>(&audio_level)) {
+    audio_level_ = std::move(audio_level);
+  }
+
+  AbsoluteCaptureTime capture_time;
+  if (rtp_packet.GetExtension<AbsoluteCaptureTimeExtension>(&capture_time)) {
+    absolute_capture_time_ = std::move(capture_time);
+  }
+}
 
 RtpPacketInfo::RtpPacketInfo(uint32_t ssrc,
                              std::vector<uint32_t> csrcs,
                              uint32_t rtp_timestamp,
                              Timestamp receive_time)
-    : ssrc_(ssrc),
+    : sequence_number_(0),
+      ssrc_(ssrc),
       csrcs_(std::move(csrcs)),
       rtp_timestamp_(rtp_timestamp),
+      payload_type_(0),
       receive_time_(receive_time) {}
 
 RtpPacketInfo::RtpPacketInfo(const RTPHeader& rtp_header,
                              Timestamp receive_time)
-    : ssrc_(rtp_header.ssrc),
+    : sequence_number_(rtp_header.sequenceNumber),
+      ssrc_(rtp_header.ssrc),
       rtp_timestamp_(rtp_header.timestamp),
+      payload_type_(rtp_header.payloadType),
       receive_time_(receive_time) {
   const auto& extension = rtp_header.extension;
   const auto csrcs_count = std::min<size_t>(rtp_header.numCSRCs, kRtpCsrcSize);
 
   csrcs_.assign(&rtp_header.arrOfCSRCs[0], &rtp_header.arrOfCSRCs[csrcs_count]);
 
-  if (extension.audio_level()) {
-    audio_level_ = extension.audio_level()->level();
-  }
-
+  audio_level_ = extension.audio_level();
   absolute_capture_time_ = extension.absolute_capture_time;
 }
 
-bool operator==(const RtpPacketInfo& lhs, const RtpPacketInfo& rhs) {
-  return (lhs.ssrc() == rhs.ssrc()) && (lhs.csrcs() == rhs.csrcs()) &&
-         (lhs.rtp_timestamp() == rhs.rtp_timestamp()) &&
-         (lhs.receive_time() == rhs.receive_time()) &&
-         (lhs.audio_level() == rhs.audio_level()) &&
-         (lhs.absolute_capture_time() == rhs.absolute_capture_time()) &&
-         (lhs.local_capture_clock_offset() == rhs.local_capture_clock_offset());
-}
+bool operator==(const RtpPacketInfo& lhs, const RtpPacketInfo& rhs) = default;
 
 }  // namespace webrtc

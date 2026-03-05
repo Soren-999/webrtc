@@ -68,6 +68,7 @@ rtc_library("audio_ingress") {
   deps = [
     "..:audio",
     "../../api:array_view",
+    "../../api:rtp_packet_info",
     "../../api:scoped_refptr",
     "../../api/audio:audio_mixer_api",
     "../../api/audio_codecs:audio_codecs_api",

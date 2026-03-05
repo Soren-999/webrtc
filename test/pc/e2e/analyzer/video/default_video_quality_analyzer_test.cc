@@ -90,10 +90,22 @@ VideoFrame NextFrame(test::FrameGeneratorInterface* frame_generator,
       .build();
 }
 
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
+
 EncodedImage FakeEncode(const VideoFrame& frame) {
   EncodedImage image;
   std::vector<RtpPacketInfo> packet_infos;
-  packet_infos.push_back(RtpPacketInfo(
+  packet_infos.push_back(MakeRtpPacketInfo(
       /*ssrc=*/1,
       /*csrcs=*/{},
       /*rtp_timestamp=*/frame.rtp_timestamp(),

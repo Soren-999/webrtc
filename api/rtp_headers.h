@@ -96,6 +96,8 @@ class AudioLevel {
   // dBov. 127 represents digital silence.
   int level() const { return audio_level_; }
 
+  inline bool operator==(const AudioLevel& other) const = default;
+
  private:
   bool voice_activity_;
   int audio_level_;

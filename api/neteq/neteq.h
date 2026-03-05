@@ -184,6 +184,12 @@ class NetEq {
 
   virtual ~NetEq() {}
 
+  // Inserts a new packet into NetEq.
+  // Returns 0 on success, -1 on failure.
+  virtual int InsertPacket(const RtpPacketInfo& packet_info,
+                           ArrayView<const uint8_t> payload) = 0;
+
+  [[deprecated]]
   virtual int InsertPacket(const RTPHeader& rtp_header,
                            ArrayView<const uint8_t> payload) {
     return InsertPacket(rtp_header, payload,
@@ -191,16 +197,17 @@ class NetEq {
   }
 
   // TODO: webrtc:343501093 - removed unused method.
+  [[deprecated]]
   virtual int InsertPacket(const RTPHeader& rtp_header,
                            ArrayView<const uint8_t> payload,
                            Timestamp receive_time) {
-    return InsertPacket(rtp_header, payload,
-                        RtpPacketInfo(rtp_header, receive_time));
+    return InsertPacket(RtpPacketInfo(rtp_header, receive_time), payload);
   }
 
   // Inserts a new packet into NetEq.
   // Returns 0 on success, -1 on failure.
   // TODO: webrtc:343501093 - Make this method pure virtual.
+  [[deprecated]]
   virtual int InsertPacket(const RTPHeader& rtp_header,
                            ArrayView<const uint8_t> payload,
                            const RtpPacketInfo& /* rtp_packet_info */) {

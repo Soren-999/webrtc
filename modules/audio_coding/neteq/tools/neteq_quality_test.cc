@@ -426,16 +426,15 @@ bool NetEqQualityTest::PacketLost() {
 }
 
 int NetEqQualityTest::Transmit() {
-  int packet_input_time_ms = rtp_generator_->GetRtpHeader(
-      kPayloadType, in_size_samples_, &rtp_header_);
+  int packet_input_time_ms = rtp_generator_->GetRtpPacketInfo(
+      kPayloadType, in_size_samples_, &rtp_packet_info_);
   Log() << "Packet of size " << payload_size_bytes_ << " bytes, for frame at "
         << packet_input_time_ms << " ms ";
   if (payload_size_bytes_ > 0) {
     if (!PacketLost()) {
       int ret = neteq_->InsertPacket(
-          rtp_header_,
-          ArrayView<const uint8_t>(payload_.data(), payload_size_bytes_),
-          Timestamp::Millis(packet_input_time_ms));
+          rtp_packet_info_,
+          ArrayView<const uint8_t>(payload_.data(), payload_size_bytes_));
       if (ret != NetEq::kOK)
         return -1;
       Log() << "was sent.";

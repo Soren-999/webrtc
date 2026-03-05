@@ -16,6 +16,7 @@
 #include <cstdint>
 
 #include "api/neteq/neteq.h"
+#include "api/rtp_packet_info.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -84,7 +85,7 @@ class Channel : public AudioPacketizationCallback {
   }
 
  private:
-  void CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize);
+  void CalcStatistics(const RtpPacketInfo& rtp_packet_info, size_t payloadSize);
 
   NetEq* _neteq;
   uint16_t _seqNo;
@@ -97,7 +98,7 @@ class Channel : public AudioPacketizationCallback {
   int16_t _lastPayloadType;
   ACMTestPayloadStats _payloadStats[MAX_NUM_PAYLOADS];
   bool _isStereo;
-  RTPHeader _rtp_header;
+  RtpPacketInfo _rtp_packet_info;
   bool _leftChannel;
   uint32_t _lastInTimestamp;
   bool _useLastFrameSize;

@@ -58,7 +58,11 @@ void SourceTracker::OnFrameDelivered(const RtpPacketInfos& packet_infos,
       last_received_csrcs_.push_back(csrc);
 
       entry.timestamp = delivery_time;
-      entry.audio_level = packet_info.audio_level();
+      if (packet_info.audio_lvl().has_value()) {
+        entry.audio_level = packet_info.audio_lvl()->level();
+      } else {
+        entry.audio_level = std::nullopt;
+      }
       entry.absolute_capture_time = packet_info.absolute_capture_time();
       entry.local_capture_clock_offset =
           packet_info.local_capture_clock_offset();
@@ -70,7 +74,11 @@ void SourceTracker::OnFrameDelivered(const RtpPacketInfos& packet_infos,
     last_received_ssrc_ = packet_info.ssrc();
 
     entry.timestamp = delivery_time;
-    entry.audio_level = packet_info.audio_level();
+    if (packet_info.audio_lvl().has_value()) {
+      entry.audio_level = packet_info.audio_lvl()->level();
+    } else {
+      entry.audio_level = std::nullopt;
+    }
     entry.absolute_capture_time = packet_info.absolute_capture_time();
     entry.local_capture_clock_offset = packet_info.local_capture_clock_offset();
     entry.rtp_timestamp = packet_info.rtp_timestamp();

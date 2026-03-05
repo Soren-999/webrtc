@@ -26,6 +26,7 @@
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/neteq/tools/rtp_generator.h"
@@ -248,18 +249,18 @@ class NetEqNetworkStatsTest {
     uint32_t next_send_time;
 
     // Initiate `last_lost_time_`.
-    time_now = next_send_time = last_lost_time_ = rtp_generator_->GetRtpHeader(
-        kPayloadType, frame_size_samples_, &rtp_header_);
+    time_now = next_send_time = last_lost_time_ =
+        rtp_generator_->GetRtpPacketInfo(kPayloadType, frame_size_samples_,
+                                         &rtp_packet_info_);
     for (int k = 0; k < num_loops; ++k) {
       // Delay by one frame such that the FEC can come in.
       while (time_now + kFrameSizeMs >= next_send_time) {
-        next_send_time = rtp_generator_->GetRtpHeader(
-            kPayloadType, frame_size_samples_, &rtp_header_);
+        next_send_time = rtp_generator_->GetRtpPacketInfo(
+            kPayloadType, frame_size_samples_, &rtp_packet_info_);
         if (!Lost(next_send_time)) {
           static const uint8_t payload[kPayloadSizeByte] = {0};
           ASSERT_EQ(NetEq::kOK,
-                    neteq_->InsertPacket(rtp_header_, payload,
-                                         Timestamp::Millis(next_send_time)));
+                    neteq_->InsertPacket(rtp_packet_info_, payload));
         }
       }
       bool muted = true;
@@ -358,7 +359,7 @@ class NetEqNetworkStatsTest {
   const int samples_per_ms_;
   const size_t frame_size_samples_;
   std::unique_ptr<RtpGenerator> rtp_generator_;
-  RTPHeader rtp_header_;
+  RtpPacketInfo rtp_packet_info_;
   uint32_t last_lost_time_;
   uint32_t packet_loss_interval_;
   AudioFrame output_frame_;

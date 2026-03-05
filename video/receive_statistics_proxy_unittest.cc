@@ -54,6 +54,19 @@ constexpr uint32_t kRemoteSsrc = 456;
 constexpr int kMinRequiredSamples = 200;
 constexpr int kWidth = 1280;
 constexpr int kHeight = 720;
+
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
+
 }  // namespace
 
 // TODO(sakal): ReceiveStatisticsProxy is lacking unittesting.
@@ -208,7 +221,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesProcessingDelay) {
   // We set receive time fixed and increase the clock by 10ms
   // in the loop which will increase the processing delay by
   // 10/20/30ms respectively.
-  RtpPacketInfos::vector_type packet_infos = {RtpPacketInfo(
+  RtpPacketInfos::vector_type packet_infos = {MakeRtpPacketInfo(
       /*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{}, /*receive_time=*/Now())};
   frame.set_packet_infos(RtpPacketInfos(packet_infos));
   for (int i = 1; i <= 3; ++i) {
@@ -247,7 +260,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesAssemblyTime) {
 
   // A single-packet frame will not increase total assembly time
   // and frames assembled.
-  RtpPacketInfos::vector_type single_packet_frame = {RtpPacketInfo(
+  RtpPacketInfos::vector_type single_packet_frame = {MakeRtpPacketInfo(
       /*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{}, /*receive_time=*/Now())};
   frame.set_packet_infos(RtpPacketInfos(single_packet_frame));
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Millis(1),
@@ -263,12 +276,12 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesAssemblyTime) {
 
   // In an ordered frame the first and last packet matter.
   RtpPacketInfos::vector_type ordered_frame = {
-      RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                    /*receive_time=*/Now()),
-      RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                    /*receive_time=*/Now() + kAssemblyTime),
-      RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                    /*receive_time=*/Now() + 2 * kAssemblyTime),
+      MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                        /*receive_time=*/Now()),
+      MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                        /*receive_time=*/Now() + kAssemblyTime),
+      MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                        /*receive_time=*/Now() + 2 * kAssemblyTime),
   };
   frame.set_packet_infos(RtpPacketInfos(ordered_frame));
   statistics_proxy_->OnDecodedFrame(frame, 1u, TimeDelta::Millis(3),
@@ -288,12 +301,12 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesAssemblyTime) {
 
   // "First" and "last" are in receive time, not sequence number.
   RtpPacketInfos::vector_type unordered_frame = {
-      RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                    /*receive_time=*/Now() + 2 * kAssemblyTime),
-      RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                    /*receive_time=*/Now()),
-      RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                    /*receive_time=*/Now() + kAssemblyTime),
+      MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                        /*receive_time=*/Now() + 2 * kAssemblyTime),
+      MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                        /*receive_time=*/Now()),
+      MakeRtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
+                        /*receive_time=*/Now() + kAssemblyTime),
   };
   frame.set_packet_infos(RtpPacketInfos(unordered_frame));
   statistics_proxy_->OnDecodedFrame(frame, 1u, TimeDelta::Millis(3),

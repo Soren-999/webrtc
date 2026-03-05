@@ -23,6 +23,7 @@
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/codecs/pcm16b/pcm16b.h"
 #include "modules/audio_coding/neteq/tools/audio_loop.h"
@@ -69,13 +70,13 @@ int64_t NetEqPerformanceTest::Run(int runtime_ms,
   int32_t time_now_ms = 0;
 
   // Get first input packet.
-  RTPHeader rtp_header;
+  RtpPacketInfo rtp_packet_info;
   RtpGenerator rtp_gen(kSampRateHz / 1000);
   // Start with positive drift first half of simulation.
   rtp_gen.set_drift_factor(drift_factor);
   bool drift_flipped = false;
-  int32_t packet_input_time_ms =
-      rtp_gen.GetRtpHeader(kPayloadType, kInputBlockSizeSamples, &rtp_header);
+  int32_t packet_input_time_ms = rtp_gen.GetRtpPacketInfo(
+      kPayloadType, kInputBlockSizeSamples, &rtp_packet_info);
   auto input_samples = audio_loop.GetNextBlock();
   if (input_samples.empty())
     exit(1);
@@ -92,19 +93,19 @@ int64_t NetEqPerformanceTest::Run(int runtime_ms,
       // Drop every N packets, where N = FLAG_lossrate.
       bool lost = false;
       if (lossrate > 0) {
-        lost = ((rtp_header.sequenceNumber - 1) % lossrate) == 0;
+        lost = ((rtp_packet_info.sequence_number() - 1) % lossrate) == 0;
       }
       if (!lost) {
         // Insert packet.
-        int error = neteq->InsertPacket(rtp_header, input_payload,
-                                        Timestamp::Millis(time_now_ms));
+        rtp_packet_info.set_receive_time(Timestamp::Millis(time_now_ms));
+        int error = neteq->InsertPacket(rtp_packet_info, input_payload);
         if (error != NetEq::kOK)
           return -1;
       }
 
       // Get next packet.
-      packet_input_time_ms = rtp_gen.GetRtpHeader(
-          kPayloadType, kInputBlockSizeSamples, &rtp_header);
+      packet_input_time_ms = rtp_gen.GetRtpPacketInfo(
+          kPayloadType, kInputBlockSizeSamples, &rtp_packet_info);
       input_samples = audio_loop.GetNextBlock();
       if (input_samples.empty())
         return -1;

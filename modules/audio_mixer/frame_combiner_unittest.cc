@@ -66,19 +66,34 @@ std::string ProduceDebugText(const FrameCombinerConfig& config) {
   return ss.Release();
 }
 
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
+
 AudioFrame frame1;
 AudioFrame frame2;
 
 void SetUpFrames(int sample_rate_hz, int number_of_channels) {
-  RtpPacketInfo packet_info1(/*ssrc=*/1001, /*csrcs=*/{},
-                             /*rtp_timestamp=*/1000,
-                             /*receive_time=*/Timestamp::Millis(1));
-  RtpPacketInfo packet_info2(/*ssrc=*/4004, /*csrcs=*/{},
-                             /*rtp_timestamp=*/1234,
-                             /*receive_time=*/Timestamp::Millis(2));
-  RtpPacketInfo packet_info3(/*ssrc=*/7007, /*csrcs=*/{},
-                             /*rtp_timestamp=*/1333,
-                             /*receive_time=*/Timestamp::Millis(2));
+  RtpPacketInfo packet_info1 = MakeRtpPacketInfo(
+      /*ssrc=*/1001, /*csrcs=*/{},
+      /*rtp_timestamp=*/1000,
+      /*receive_time=*/Timestamp::Millis(1));
+  RtpPacketInfo packet_info2 = MakeRtpPacketInfo(
+      /*ssrc=*/4004, /*csrcs=*/{},
+      /*rtp_timestamp=*/1234,
+      /*receive_time=*/Timestamp::Millis(2));
+  RtpPacketInfo packet_info3 = MakeRtpPacketInfo(
+      /*ssrc=*/7007, /*csrcs=*/{},
+      /*rtp_timestamp=*/1333,
+      /*receive_time=*/Timestamp::Millis(2));
 
   frame1.packet_infos_ = RtpPacketInfos({packet_info1});
   frame2.packet_infos_ = RtpPacketInfos({packet_info2, packet_info3});

@@ -129,17 +129,9 @@ class NetEqImpl : public NetEq {
   NetEqImpl(const NetEqImpl&) = delete;
   NetEqImpl& operator=(const NetEqImpl&) = delete;
 
-  int InsertPacket(const RTPHeader& rtp_header,
-                   ArrayView<const uint8_t> payload) override {
-    return InsertPacket(
-        rtp_header, payload,
-        RtpPacketInfo(rtp_header, /*receive_time=*/Timestamp::MinusInfinity()));
-  }
-
   // Inserts a new packet into NetEq. Returns 0 on success, -1 on failure.
-  int InsertPacket(const RTPHeader& rtp_header,
-                   ArrayView<const uint8_t> payload,
-                   const RtpPacketInfo& packet_info) override;
+  int InsertPacket(const RtpPacketInfo& packet_info,
+                   ArrayView<const uint8_t> payload) override;
 
   int GetAudio(
       AudioFrame* audio_frame,

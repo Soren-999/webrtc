@@ -15,6 +15,7 @@
 #include <cstdint>
 
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 
 namespace webrtc {
 namespace test {
@@ -46,6 +47,13 @@ class RtpGenerator {
                                 size_t payload_length_samples,
                                 RTPHeader* rtp_header);
 
+  // Writes the next RTP header to `rtp_packet_info`, which will be of type
+  // `payload_type`. Returns the send time for this packet (in ms). The value of
+  // `payload_length_samples` determines the send time for the next packet.
+  virtual uint32_t GetRtpPacketInfo(uint8_t payload_type,
+                                    size_t payload_length_samples,
+                                    RtpPacketInfo* rtp_packet_info);
+
   void set_drift_factor(double factor);
 
  protected:
@@ -55,6 +63,9 @@ class RtpGenerator {
   const uint32_t ssrc_;
   const int samples_per_ms_;
   double drift_factor_;
+
+ private:
+  uint32_t GetAndMoveNextSendTime(size_t payload_length_samples);
 };
 
 class TimestampJumpRtpGenerator : public RtpGenerator {
@@ -76,7 +87,13 @@ class TimestampJumpRtpGenerator : public RtpGenerator {
                         size_t payload_length_samples,
                         RTPHeader* rtp_header) override;
 
+  uint32_t GetRtpPacketInfo(uint8_t payload_type,
+                            size_t payload_length_samples,
+                            RtpPacketInfo* rtp_packet_info) override;
+
  private:
+  void Jump(size_t payload_length_samples);
+
   uint32_t jump_from_timestamp_;
   uint32_t jump_to_timestamp_;
 };

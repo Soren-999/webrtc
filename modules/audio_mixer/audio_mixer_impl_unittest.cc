@@ -72,6 +72,26 @@ std::string ProduceDebugText(int sample_rate_hz,
 
 AudioFrame frame_for_mixing;
 
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
+
+std::optional<AudioLevel> MakeAudioLevel(std::optional<uint8_t> audio_level) {
+  if (audio_level.has_value()) {
+    return AudioLevel(/*voice_activity=*/false, *audio_level);
+  }
+
+  return std::nullopt;
+}
+
 }  // namespace
 
 class MockMixerAudioSource : public ::testing::NiceMock<AudioMixer::Source> {
@@ -455,12 +475,15 @@ TEST(AudioMixer, ShouldIncludeRtpPacketInfoFromAllMixedSources) {
   const Timestamp kReceiveTime0 = Timestamp::Millis(10);
   const Timestamp kReceiveTime1 = Timestamp::Millis(20);
 
-  RtpPacketInfo p0(kSsrc0, {kCsrc0, kCsrc1}, kRtpTimestamp0, kReceiveTime0);
-  p0.set_audio_level(kAudioLevel0);
-  RtpPacketInfo p1(kSsrc1, {kCsrc2}, kRtpTimestamp1, kReceiveTime1);
-  p1.set_audio_level(kAudioLevel1);
-  RtpPacketInfo p2(kSsrc2, {kCsrc3}, kRtpTimestamp1, kReceiveTime1);
-  p2.set_audio_level(kAudioLevel2);
+  RtpPacketInfo p0 = MakeRtpPacketInfo(kSsrc0, {kCsrc0, kCsrc1}, kRtpTimestamp0,
+                                       kReceiveTime0);
+  p0.set_audio_lvl(MakeAudioLevel(kAudioLevel0));
+  RtpPacketInfo p1 =
+      MakeRtpPacketInfo(kSsrc1, {kCsrc2}, kRtpTimestamp1, kReceiveTime1);
+  p1.set_audio_lvl(MakeAudioLevel(kAudioLevel1));
+  RtpPacketInfo p2 =
+      MakeRtpPacketInfo(kSsrc2, {kCsrc3}, kRtpTimestamp1, kReceiveTime1);
+  p2.set_audio_lvl(MakeAudioLevel(kAudioLevel2));
 
   const auto mixer = AudioMixerImpl::Create();
 

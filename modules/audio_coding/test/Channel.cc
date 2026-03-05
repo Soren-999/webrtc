@@ -18,6 +18,7 @@
 #include "api/array_view.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/include/audio_coding_module_typedefs.h"
 #include "rtc_base/checks.h"
@@ -32,20 +33,21 @@ int32_t Channel::SendData(AudioFrameType frameType,
                           const uint8_t* payloadData,
                           size_t payloadSize,
                           int64_t /* absolute_capture_timestamp_ms */) {
-  RTPHeader rtp_header;
+  RtpPacketInfo rtp_packet_info;
   int32_t status;
   size_t payloadDataSize = payloadSize;
 
-  rtp_header.markerBit = false;
-  rtp_header.ssrc = 0;
-  rtp_header.sequenceNumber =
+  rtp_packet_info.set_ssrc(0);
+  rtp_packet_info.set_sequence_number(
       (external_sequence_number_ < 0)
           ? _seqNo++
-          : static_cast<uint16_t>(external_sequence_number_);
-  rtp_header.payloadType = payloadType;
-  rtp_header.timestamp = (external_send_timestamp_ < 0)
-                             ? timeStamp
-                             : static_cast<uint32_t>(external_send_timestamp_);
+          : static_cast<uint16_t>(external_sequence_number_));
+  rtp_packet_info.set_payload_type(payloadType);
+  rtp_packet_info.set_rtp_timestamp(
+      external_send_timestamp_ < 0
+          ? timeStamp
+          : static_cast<uint32_t>(external_send_timestamp_));
+  rtp_packet_info.set_receive_time(Timestamp::MinusInfinity());
 
   if (frameType == AudioFrameType::kEmptyFrame) {
     // When frame is empty, we should not transmit it. The frame size of the
@@ -57,10 +59,10 @@ int32_t Channel::SendData(AudioFrameType frameType,
   memcpy(_payloadData, payloadData, payloadDataSize);
   if (_isStereo) {
     if (_leftChannel) {
-      _rtp_header = rtp_header;
+      _rtp_packet_info = rtp_packet_info;
       _leftChannel = false;
     } else {
-      rtp_header = _rtp_header;
+      rtp_packet_info = _rtp_packet_info;
       _leftChannel = true;
     }
   }
@@ -71,7 +73,7 @@ int32_t Channel::SendData(AudioFrameType frameType,
   }
 
   if (!_isStereo) {
-    CalcStatistics(rtp_header, payloadSize);
+    CalcStatistics(rtp_packet_info, payloadSize);
   }
   _useLastFrameSize = false;
   _lastInTimestamp = timeStamp;
@@ -92,16 +94,16 @@ int32_t Channel::SendData(AudioFrameType frameType,
   }
 
   status = _neteq->InsertPacket(
-      rtp_header, ArrayView<const uint8_t>(_payloadData, payloadDataSize),
-      /*receive_time=*/Timestamp::MinusInfinity());
+      rtp_packet_info, ArrayView<const uint8_t>(_payloadData, payloadDataSize));
 
   return status;
 }
 
 // TODO(turajs): rewite this method.
-void Channel::CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize) {
+void Channel::CalcStatistics(const RtpPacketInfo& rtp_packet_info,
+                             size_t payloadSize) {
   int n;
-  if ((rtp_header.payloadType != _lastPayloadType) &&
+  if ((rtp_packet_info.payload_type() != _lastPayloadType) &&
       (_lastPayloadType != -1)) {
     // payload-type is changed.
     // we have to terminate the calculations on the previous payload type
@@ -114,12 +116,12 @@ void Channel::CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize) {
       }
     }
   }
-  _lastPayloadType = rtp_header.payloadType;
+  _lastPayloadType = rtp_packet_info.payload_type();
 
   bool newPayload = true;
   ACMTestPayloadStats* currentPayloadStr = nullptr;
   for (n = 0; n < MAX_NUM_PAYLOADS; n++) {
-    if (rtp_header.payloadType == _payloadStats[n].payloadType) {
+    if (rtp_packet_info.payload_type() == _payloadStats[n].payloadType) {
       newPayload = false;
       currentPayloadStr = &_payloadStats[n];
       break;
@@ -130,7 +132,7 @@ void Channel::CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize) {
     if (!currentPayloadStr->newPacket) {
       if (!_useLastFrameSize) {
         _lastFrameSizeSample =
-            (uint32_t)((uint32_t)rtp_header.timestamp -
+            (uint32_t)((uint32_t)rtp_packet_info.rtp_timestamp() -
                        (uint32_t)currentPayloadStr->lastTimestamp);
       }
       RTC_DCHECK_GT(_lastFrameSizeSample, 0);
@@ -170,13 +172,13 @@ void Channel::CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize) {
             currentPayloadStr->lastPayloadLenByte;
       }
       // store the current values for the next time
-      currentPayloadStr->lastTimestamp = rtp_header.timestamp;
+      currentPayloadStr->lastTimestamp = rtp_packet_info.rtp_timestamp();
       currentPayloadStr->lastPayloadLenByte = payloadSize;
     } else {
       currentPayloadStr->newPacket = false;
       currentPayloadStr->lastPayloadLenByte = payloadSize;
-      currentPayloadStr->lastTimestamp = rtp_header.timestamp;
-      currentPayloadStr->payloadType = rtp_header.payloadType;
+      currentPayloadStr->lastTimestamp = rtp_packet_info.rtp_timestamp();
+      currentPayloadStr->payloadType = rtp_packet_info.payload_type();
       memset(currentPayloadStr->frameSizeStats, 0,
              MAX_NUM_FRAMESIZES * sizeof(ACMTestFrameSizeStats));
     }
@@ -188,8 +190,8 @@ void Channel::CalcStatistics(const RTPHeader& rtp_header, size_t payloadSize) {
     // first packet
     _payloadStats[n].newPacket = false;
     _payloadStats[n].lastPayloadLenByte = payloadSize;
-    _payloadStats[n].lastTimestamp = rtp_header.timestamp;
-    _payloadStats[n].payloadType = rtp_header.payloadType;
+    _payloadStats[n].lastTimestamp = rtp_packet_info.rtp_timestamp();
+    _payloadStats[n].payloadType = rtp_packet_info.payload_type();
     memset(_payloadStats[n].frameSizeStats, 0,
            MAX_NUM_FRAMESIZES * sizeof(ACMTestFrameSizeStats));
   }

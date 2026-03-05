@@ -14,6 +14,7 @@
 #include <cstdint>
 
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "rtc_base/checks.h"
 
 namespace webrtc {
@@ -33,7 +34,26 @@ uint32_t RtpGenerator::GetRtpHeader(uint8_t payload_type,
   rtp_header->markerBit = false;
   rtp_header->ssrc = ssrc_;
   rtp_header->numCSRCs = 0;
+  return GetAndMoveNextSendTime(payload_length_samples);
+}
 
+uint32_t RtpGenerator::GetRtpPacketInfo(uint8_t payload_type,
+                                        size_t payload_length_samples,
+                                        RtpPacketInfo* rtp_packet_info) {
+  RTC_DCHECK(rtp_packet_info);
+  if (!rtp_packet_info) {
+    return 0;
+  }
+  rtp_packet_info->set_sequence_number(seq_number_++);
+  rtp_packet_info->set_rtp_timestamp(timestamp_);
+  timestamp_ += static_cast<uint32_t>(payload_length_samples);
+  rtp_packet_info->set_payload_type(payload_type);
+  rtp_packet_info->set_ssrc(ssrc_);
+  rtp_packet_info->set_csrcs({});
+  return GetAndMoveNextSendTime(payload_length_samples);
+}
+
+uint32_t RtpGenerator::GetAndMoveNextSendTime(size_t payload_length_samples) {
   uint32_t this_send_time = next_send_time_ms_;
   RTC_DCHECK_GT(samples_per_ms_, 0);
   next_send_time_ms_ +=
@@ -52,13 +72,27 @@ uint32_t TimestampJumpRtpGenerator::GetRtpHeader(uint8_t payload_type,
                                                  RTPHeader* rtp_header) {
   uint32_t ret = RtpGenerator::GetRtpHeader(payload_type,
                                             payload_length_samples, rtp_header);
+  Jump(payload_length_samples);
+  return ret;
+}
+
+uint32_t TimestampJumpRtpGenerator::GetRtpPacketInfo(
+    uint8_t payload_type,
+    size_t payload_length_samples,
+    RtpPacketInfo* rtp_packet_info) {
+  uint32_t ret = RtpGenerator::GetRtpPacketInfo(
+      payload_type, payload_length_samples, rtp_packet_info);
+  Jump(payload_length_samples);
+  return ret;
+}
+
+void TimestampJumpRtpGenerator::Jump(size_t payload_length_samples) {
   if (timestamp_ - static_cast<uint32_t>(payload_length_samples) <=
           jump_from_timestamp_ &&
       timestamp_ > jump_from_timestamp_) {
     // We just moved across the `jump_from_timestamp_` timestamp. Do the jump.
     timestamp_ = jump_to_timestamp_;
   }
-  return ret;
 }
 
 }  // namespace test

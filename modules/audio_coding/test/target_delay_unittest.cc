@@ -22,6 +22,7 @@
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "api/units/timestamp.h"
 #include "modules/audio_coding/codecs/pcm16b/pcm16b.h"
 #include "modules/audio_coding/include/audio_coding_module.h"
@@ -45,11 +46,10 @@ class TargetDelayTest : public ::testing::Test {
         {pltype, {"L16", kSampleRateHz, 1}}};
     neteq_->SetCodecs(receive_codecs);
 
-    rtp_header_.payloadType = pltype;
-    rtp_header_.timestamp = 0;
-    rtp_header_.ssrc = 0x12345678;
-    rtp_header_.markerBit = false;
-    rtp_header_.sequenceNumber = 0;
+    rtp_packet_info_.set_payload_type(pltype);
+    rtp_packet_info_.set_rtp_timestamp(0);
+    rtp_packet_info_.set_ssrc(0x12345678);
+    rtp_packet_info_.set_sequence_number(0);
 
     int16_t audio[kFrameSizeSamples];
     const int kRange = 0x7FF;  // 2047, easy for masking.
@@ -91,12 +91,14 @@ class TargetDelayTest : public ::testing::Test {
   static const int kInterarrivalJitterPacket = 2;
 
   void Push() {
-    rtp_header_.timestamp += kFrameSizeSamples;
-    rtp_header_.sequenceNumber++;
-    ASSERT_EQ(0, neteq_->InsertPacket(
-                     rtp_header_,
-                     ArrayView<const uint8_t>(payload_, kFrameSizeSamples * 2),
-                     Timestamp::MinusInfinity()));
+    rtp_packet_info_.set_rtp_timestamp(rtp_packet_info_.rtp_timestamp() +
+                                       kFrameSizeSamples);
+    rtp_packet_info_.set_sequence_number(rtp_packet_info_.sequence_number() +
+                                         1);
+    rtp_packet_info_.set_receive_time(Timestamp::MinusInfinity());
+    ASSERT_EQ(0, neteq_->InsertPacket(rtp_packet_info_,
+                                      ArrayView<const uint8_t>(
+                                          payload_, kFrameSizeSamples * 2)));
   }
 
   // Pull audio equivalent to the amount of audio in one RTP packet.
@@ -145,7 +147,7 @@ class TargetDelayTest : public ::testing::Test {
   }
 
   std::unique_ptr<NetEq> neteq_;
-  RTPHeader rtp_header_;
+  RtpPacketInfo rtp_packet_info_;
   uint8_t payload_[kPayloadLenBytes];
 };
 

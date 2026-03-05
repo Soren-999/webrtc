@@ -24,6 +24,7 @@
 #include "api/environment/environment.h"
 #include "api/neteq/default_neteq_factory.h"
 #include "api/neteq/neteq.h"
+#include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
 #include "api/units/time_delta.h"
 #include "api/voip/voip_statistics.h"
@@ -189,28 +190,29 @@ void AudioIngress::ReceivedRTPPacket(ArrayView<const uint8_t> rtp_packet) {
 
   rtp_receive_statistics_->OnRtpPacket(rtp_packet_received);
 
-  RTPHeader header;
-  rtp_packet_received.GetHeader(&header);
-
   size_t packet_length = rtp_packet_received.size();
-  if (packet_length < header.headerLength ||
-      (packet_length - header.headerLength) < header.paddingLength) {
+  if (packet_length < rtp_packet_received.headers_size() ||
+      (packet_length - rtp_packet_received.headers_size()) <
+          rtp_packet_received.padding_size()) {
     RTC_DLOG(LS_ERROR) << "Packet length(" << packet_length << ") header("
-                       << header.headerLength << ") padding("
-                       << header.paddingLength << ")";
+                       << rtp_packet_received.headers_size() << ") padding("
+                       << rtp_packet_received.padding_size() << ")";
     return;
   }
 
-  const uint8_t* payload = rtp_packet_received.data() + header.headerLength;
-  size_t payload_length = packet_length - header.headerLength;
-  size_t payload_data_length = payload_length - header.paddingLength;
+  const uint8_t* payload =
+      rtp_packet_received.data() + rtp_packet_received.headers_size();
+  size_t payload_length = packet_length - rtp_packet_received.headers_size();
+  size_t payload_data_length =
+      payload_length - rtp_packet_received.padding_size();
   auto data_view = ArrayView<const uint8_t>(payload, payload_data_length);
 
   // Push the incoming payload (parsed and ready for decoding) into NetEq.
   if (!data_view.empty()) {
     MutexLock lock(&neteq_mutex_);
-    if (neteq_->InsertPacket(header, data_view, env_.clock().CurrentTime()) <
-        0) {
+    RtpPacketInfo rtp_packet_info(rtp_packet_received,
+                                  env_.clock().CurrentTime());
+    if (neteq_->InsertPacket(rtp_packet_info, data_view) < 0) {
       RTC_DLOG(LS_ERROR) << "ChannelReceive::OnReceivedPayloadData() unable to "
                             "insert packet into NetEq";
     }

@@ -21,6 +21,7 @@
 #include "api/environment/environment.h"
 #include "api/neteq/neteq.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
 #include "modules/audio_coding/neteq/tools/rtp_file_source.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "system_wrappers/include/clock.h"
@@ -52,10 +53,10 @@ class NetEqDecodingTest : public ::testing::Test {
 
   static void PopulateRtpInfo(int frame_index,
                               int timestamp,
-                              RTPHeader* rtp_info);
+                              RtpPacketInfo* rtp_info);
   static void PopulateCng(int frame_index,
                           int timestamp,
-                          RTPHeader* rtp_info,
+                          RtpPacketInfo* rtp_info,
                           uint8_t* payload,
                           size_t* payload_len);
 

@@ -58,8 +58,8 @@ void ReceiverWithPacketLoss::Setup(NetEq* neteq,
 bool ReceiverWithPacketLoss::IncomingPacket() {
   if (!_rtpStream->EndOfFile()) {
     if (packet_counter_ == 0) {
-      _realPayloadSizeBytes = _rtpStream->Read(&_rtpHeader, _incomingPayload,
-                                               _payloadSizeBytes, &_nextTime);
+      _realPayloadSizeBytes = _rtpStream->Read(
+          &_rtpPacketInfo, _incomingPayload, _payloadSizeBytes, &_nextTime);
       if (_realPayloadSizeBytes == 0) {
         if (_rtpStream->EndOfFile()) {
           packet_counter_ = 0;
@@ -72,12 +72,11 @@ bool ReceiverWithPacketLoss::IncomingPacket() {
 
     if (!PacketLost()) {
       _neteq->InsertPacket(
-          _rtpHeader,
-          ArrayView<const uint8_t>(_incomingPayload, _realPayloadSizeBytes),
-          Timestamp::Millis(_nextTime));
+          _rtpPacketInfo,
+          ArrayView<const uint8_t>(_incomingPayload, _realPayloadSizeBytes));
     }
     packet_counter_++;
-    _realPayloadSizeBytes = _rtpStream->Read(&_rtpHeader, _incomingPayload,
+    _realPayloadSizeBytes = _rtpStream->Read(&_rtpPacketInfo, _incomingPayload,
                                              _payloadSizeBytes, &_nextTime);
     if (_realPayloadSizeBytes == 0 && _rtpStream->EndOfFile()) {
       packet_counter_ = 0;

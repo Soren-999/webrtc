@@ -21,6 +21,8 @@
 
 #include "absl/strings/string_view.h"
 #include "api/rtp_headers.h"
+#include "api/rtp_packet_info.h"
+#include "api/units/timestamp.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/synchronization/mutex.h"
 
@@ -33,20 +35,42 @@
 #include "test/gtest.h"
 
 namespace webrtc {
+namespace {
+
+inline uint32_t GetTimeOffsetMs(const RTPPacket& packet) {
+  return packet.timeStamp / (packet.frequency / 1000);
+}
+
+inline void UpdateRtpHeader(const RtpPacketInfo& rtp_packet_info,
+                            RTPHeader* rtp_header) {
+  rtp_header->payloadType = rtp_packet_info.payload_type();
+  rtp_header->sequenceNumber = rtp_packet_info.sequence_number();
+  rtp_header->timestamp = rtp_packet_info.rtp_timestamp();
+  rtp_header->ssrc = rtp_packet_info.ssrc();
+}
+
+}  // namespace
 
 void RTPStream::ParseRTPHeader(RTPHeader* rtp_header,
                                const uint8_t* rtpHeader) {
-  rtp_header->payloadType = rtpHeader[1];
-  rtp_header->sequenceNumber =
-      (static_cast<uint16_t>(rtpHeader[2]) << 8) | rtpHeader[3];
-  rtp_header->timestamp = (static_cast<uint32_t>(rtpHeader[4]) << 24) |
-                          (static_cast<uint32_t>(rtpHeader[5]) << 16) |
-                          (static_cast<uint32_t>(rtpHeader[6]) << 8) |
-                          rtpHeader[7];
-  rtp_header->ssrc = (static_cast<uint32_t>(rtpHeader[8]) << 24) |
-                     (static_cast<uint32_t>(rtpHeader[9]) << 16) |
-                     (static_cast<uint32_t>(rtpHeader[10]) << 8) |
-                     rtpHeader[11];
+  RtpPacketInfo rtp_packet_info;
+  ParseRtpPacketInfo(&rtp_packet_info, rtpHeader);
+  UpdateRtpHeader(rtp_packet_info, rtp_header);
+}
+
+void RTPStream::ParseRtpPacketInfo(RtpPacketInfo* rtp_packet_info,
+                                   const uint8_t* rtpHeader) {
+  rtp_packet_info->set_payload_type(rtpHeader[1]);
+  rtp_packet_info->set_sequence_number(
+      (static_cast<uint16_t>(rtpHeader[2]) << 8) | rtpHeader[3]);
+  rtp_packet_info->set_rtp_timestamp(
+      (static_cast<uint32_t>(rtpHeader[4]) << 24) |
+      (static_cast<uint32_t>(rtpHeader[5]) << 16) |
+      (static_cast<uint32_t>(rtpHeader[6]) << 8) | rtpHeader[7]);
+  rtp_packet_info->set_ssrc((static_cast<uint32_t>(rtpHeader[8]) << 24) |
+                            (static_cast<uint32_t>(rtpHeader[9]) << 16) |
+                            (static_cast<uint32_t>(rtpHeader[10]) << 8) |
+                            rtpHeader[11]);
 }
 
 void RTPStream::MakeRTPheader(uint8_t* rtpHeader,
@@ -105,23 +129,36 @@ size_t RTPBuffer::Read(RTPHeader* rtp_header,
                        uint8_t* payloadData,
                        size_t payloadSize,
                        uint32_t* offset) {
-  RTPPacket* packet;
-  {
-    MutexLock lock(&mutex_);
-    packet = _rtpQueue.front();
-    _rtpQueue.pop();
-  }
+  RTPPacket* packet = PopPacket();
   rtp_header->markerBit = 1;
   rtp_header->payloadType = packet->payloadType;
   rtp_header->sequenceNumber = packet->seqNo;
   rtp_header->ssrc = 0;
   rtp_header->timestamp = packet->timeStamp;
-  if (packet->payloadSize > 0 && payloadSize >= packet->payloadSize) {
-    memcpy(payloadData, packet->payloadData, packet->payloadSize);
-  } else {
+  if (packet->payloadSize == 0 || payloadSize < packet->payloadSize) {
     return 0;
   }
-  *offset = (packet->timeStamp / (packet->frequency / 1000));
+  memcpy(payloadData, packet->payloadData, packet->payloadSize);
+  *offset = GetTimeOffsetMs(*packet);
+
+  return packet->payloadSize;
+}
+
+size_t RTPBuffer::Read(RtpPacketInfo* rtp_packet_info,
+                       uint8_t* payload_data,
+                       size_t payload_size,
+                       uint32_t* offset) {
+  RTPPacket* packet = PopPacket();
+  rtp_packet_info->set_payload_type(packet->payloadType);
+  rtp_packet_info->set_sequence_number(packet->seqNo);
+  rtp_packet_info->set_ssrc(0);
+  rtp_packet_info->set_rtp_timestamp(packet->timeStamp);
+  if (packet->payloadSize == 0 || payload_size < packet->payloadSize) {
+    return 0;
+  }
+  memcpy(payload_data, packet->payloadData, packet->payloadSize);
+  *offset = GetTimeOffsetMs(*packet);
+  rtp_packet_info->set_receive_time(Timestamp::Millis(*offset));
 
   return packet->payloadSize;
 }
@@ -129,6 +166,13 @@ size_t RTPBuffer::Read(RTPHeader* rtp_header,
 bool RTPBuffer::EndOfFile() const {
   MutexLock lock(&mutex_);
   return _rtpQueue.empty();
+}
+
+RTPPacket* RTPBuffer::PopPacket() {
+  MutexLock lock(&mutex_);
+  RTPPacket* packet = _rtpQueue.front();
+  _rtpQueue.pop();
+  return packet;
 }
 
 void RTPFile::Open(absl::string_view filename, absl::string_view mode) {
@@ -205,6 +249,18 @@ size_t RTPFile::Read(RTPHeader* rtp_header,
                      uint8_t* payloadData,
                      size_t payloadSize,
                      uint32_t* offset) {
+  RtpPacketInfo rtp_packet_info;
+  size_t result = Read(&rtp_packet_info, payloadData, payloadSize, offset);
+  if (result != 0 || !_rtpEOF) {
+    UpdateRtpHeader(rtp_packet_info, rtp_header);
+  }
+  return result;
+}
+
+size_t RTPFile::Read(RtpPacketInfo* rtp_packet_info,
+                     uint8_t* payloadData,
+                     size_t payloadSize,
+                     uint32_t* offset) {
   uint16_t lengthBytes;
   uint16_t plen;
   uint8_t rtpHeader[12];
@@ -222,7 +278,8 @@ size_t RTPFile::Read(RTPHeader* rtp_header,
   EXPECT_GT(plen, 11);
 
   EXPECT_EQ(1u, fread(rtpHeader, 12, 1, _rtpFile));
-  ParseRTPHeader(rtp_header, rtpHeader);
+  ParseRtpPacketInfo(rtp_packet_info, rtpHeader);
+  rtp_packet_info->set_receive_time(Timestamp::Millis(*offset));
   EXPECT_EQ(lengthBytes, plen + 8);
 
   if (plen == 0) {
