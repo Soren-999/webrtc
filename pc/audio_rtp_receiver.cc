@@ -173,7 +173,7 @@ RtpParameters AudioRtpReceiver::GetParameters() const {
   RTC_DCHECK_RUN_ON(worker_thread_);
   if (!media_channel_)
     return RtpParameters();
-  auto current_ssrc = ssrc();
+  std::optional<uint32_t> current_ssrc = worker_thread_ssrc();
   return current_ssrc.has_value()
              ? media_channel_->GetRtpReceiverParameters(current_ssrc.value())
              : media_channel_->GetDefaultRtpReceiveParameters();
@@ -246,16 +246,35 @@ void AudioRtpReceiver::GetRestartFunctionForMediaChannel_w(
 absl::AnyInvocable<void() &&> AudioRtpReceiver::GetSetupForMediaChannel(
     uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  // TODO(tommi): Fix this. We cannot know what
+  // GetRestartFunctionForMediaChannel will do.
+  cached_ssrc_ = ssrc;
   return GetRestartFunctionForMediaChannel(ssrc);
 }
 
 absl::AnyInvocable<void() &&>
 AudioRtpReceiver::GetSetupForUnsignaledMediaChannel() {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  // TODO(tommi): Fix this. We cannot know what
+  // GetRestartFunctionForMediaChannel will do.
+  cached_ssrc_ = std::nullopt;
   return GetRestartFunctionForMediaChannel(std::nullopt);
 }
 
 std::optional<uint32_t> AudioRtpReceiver::ssrc() const {
+  if (worker_thread_->IsCurrent()) {
+    return worker_thread_ssrc();
+  }
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+#if RTC_DCHECK_IS_ON
+  std::optional<uint32_t> wt_ssrc =
+      worker_thread_->BlockingCall([this]() { return worker_thread_ssrc(); });
+  RTC_DCHECK(wt_ssrc == cached_ssrc_);
+#endif
+  return cached_ssrc_;
+}
+
+std::optional<uint32_t> AudioRtpReceiver::worker_thread_ssrc() const {
   RTC_DCHECK_RUN_ON(worker_thread_);
   if (!signaled_ssrc_.has_value() && media_channel_) {
     return media_channel_->GetUnsignaledSsrc();
@@ -310,11 +329,18 @@ void AudioRtpReceiver::SetStreams(
 
 std::vector<RtpSource> AudioRtpReceiver::GetSources() const {
   RTC_DCHECK_RUN_ON(worker_thread_);
-  auto current_ssrc = ssrc();
+  std::optional<uint32_t> current_ssrc = worker_thread_ssrc();
   if (!media_channel_ || !current_ssrc.has_value()) {
     return {};
   }
   return media_channel_->GetSources(current_ssrc.value());
+}
+
+void AudioRtpReceiver::SetCachedProperties(
+    std::optional<uint32_t> ssrc,
+    std::optional<RtpParameters> parameters) {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  cached_ssrc_ = std::move(ssrc);
 }
 
 void AudioRtpReceiver::SetFrameTransformer(
@@ -378,6 +404,8 @@ void AudioRtpReceiver::SetMediaChannel(
 
 void AudioRtpReceiver::NotifyFirstPacketReceived(uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  RTC_LOG(LS_ERROR) << "****** NotifyFirstPacketReceived ssrc=" << ssrc;
+  cached_ssrc_ = ssrc;
   if (observer_) {
     observer_->OnFirstPacketReceived(media_type());
   }
@@ -387,6 +415,9 @@ void AudioRtpReceiver::NotifyFirstPacketReceived(uint32_t ssrc) {
 void AudioRtpReceiver::NotifyFirstPacketReceivedAfterReceptiveChange(
     uint32_t ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  // TODO(tommi): Fix this. We should get the ssrc with the notification.
+  cached_ssrc_ =
+      worker_thread_->BlockingCall([this]() { return worker_thread_ssrc(); });
   if (observer_) {
     observer_->OnFirstPacketReceivedAfterReceptiveChange(media_type());
   }

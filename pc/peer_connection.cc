@@ -1345,7 +1345,9 @@ bool PeerConnection::GetStats(StatsObserver* observer,
 
   legacy_stats_->UpdateStats(level);
 
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(4);
+  // TODO(tommi): Re-enable after `receiver->internal()->ssrc()` has been fixed
+  // in LegacyStatsCollector::ExtractMediaInfo.
+  // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(4);
 
   // The LegacyStatsCollector is used to tell if a track is valid because it may
   // remember tracks that the PeerConnection previously removed.

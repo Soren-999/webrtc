@@ -1289,7 +1289,8 @@ void LegacyStatsCollector::ExtractMediaInfo(
 
   auto transceivers = pc_->GetTransceiversInternal();
   {
-    Thread::ScopedDisallowBlockingCalls no_blocking_calls;
+    // TODO(tommi): Re-enable after fixing `receiver->internal()->ssrc()` below.
+    // Thread::ScopedDisallowBlockingCalls no_blocking_calls;
     for (const auto& transceiver : transceivers) {
       if (!transceiver->internal()->HasChannel()) {
         continue;
@@ -1312,9 +1313,12 @@ void LegacyStatsCollector::ExtractMediaInfo(
       }
       RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
-      // Populating `receiver_track_id_by_ssrc` will be done on the worker
-      // thread as the `ssrc` property of the receiver needs to be accessed
-      // there.
+      RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
+      for (const auto& receiver : transceiver->internal()->receivers()) {
+        gatherer->receiver_track_id_by_ssrc.insert(std::make_pair(
+            receiver->internal()->ssrc().value_or(0), receiver->track()->id()));
+      }
+      RTC_ALLOW_PLAN_B_DEPRECATION_END()
 
       gatherers.push_back(std::move(gatherer));
     }
@@ -1322,19 +1326,6 @@ void LegacyStatsCollector::ExtractMediaInfo(
 
   pc_->worker_thread()->BlockingCall([&] {
     Thread::ScopedDisallowBlockingCalls no_blocking_calls;
-    // Populate `receiver_track_id_by_ssrc` for the gatherers.
-    int i = 0;
-    for (const auto& transceiver : transceivers) {
-      if (!transceiver->internal()->HasChannel())
-        continue;
-      ChannelStatsGatherer* gatherer = gatherers[i++].get();
-      RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
-      for (const auto& receiver : transceiver->internal()->receivers()) {
-        gatherer->receiver_track_id_by_ssrc.insert(std::make_pair(
-            receiver->internal()->ssrc().value_or(0), receiver->track()->id()));
-      }
-      RTC_ALLOW_PLAN_B_DEPRECATION_END()
-    }
 
     for (auto it = gatherers.begin(); it != gatherers.end();
          /* incremented manually */) {

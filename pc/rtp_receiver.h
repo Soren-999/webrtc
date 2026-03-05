@@ -90,6 +90,9 @@ class RtpReceiverInternal : public RtpReceiverInterface {
   // The special value zero means that no track is attached.
   virtual int AttachmentId() const = 0;
 
+  virtual void SetCachedProperties(std::optional<uint32_t> ssrc,
+                                   std::optional<RtpParameters> parameters) = 0;
+
  protected:
   static int GenerateUniqueId();
 
