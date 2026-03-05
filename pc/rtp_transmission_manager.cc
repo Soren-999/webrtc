@@ -480,7 +480,15 @@ PLAN_B_ONLY void RtpTransmissionManager::CreateAudioReceiverPlanB(
                   ? audio_receiver->GetSetupForUnsignaledMediaChannel()
                   : audio_receiver->GetSetupForMediaChannel(
                         remote_sender_info.first_ssrc);
-  worker_thread()->BlockingCall([&]() mutable { std::move(task)(); });
+
+  std::optional<uint32_t> ssrc;
+  std::optional<RtpParameters> parameters;
+  worker_thread()->BlockingCall([&]() mutable {
+    std::move(task)();
+    ssrc = audio_receiver->ssrc();
+    parameters = audio_receiver->GetParameters();
+  });
+  audio_receiver->SetCachedProperties(std::move(ssrc), std::move(parameters));
 
   auto receiver = RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
       signaling_thread(), worker_thread(), std::move(audio_receiver));
@@ -507,7 +515,15 @@ PLAN_B_ONLY void RtpTransmissionManager::CreateVideoReceiverPlanB(
           ? std::nullopt
           : std::optional<uint32_t>(remote_sender_info.first_ssrc),
       video_media_receive_channel());
-  worker_thread()->BlockingCall([&]() mutable { std::move(task)(); });
+
+  std::optional<uint32_t> ssrc;
+  std::optional<RtpParameters> parameters;
+  worker_thread()->BlockingCall([&]() mutable {
+    std::move(task)();
+    ssrc = video_receiver->ssrc();
+    parameters = video_receiver->GetParameters();
+  });
+  video_receiver->SetCachedProperties(std::move(ssrc), std::move(parameters));
 
   auto receiver = RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
       signaling_thread(), worker_thread(), std::move(video_receiver));

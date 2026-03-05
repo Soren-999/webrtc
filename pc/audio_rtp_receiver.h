@@ -127,6 +127,10 @@ class AudioRtpReceiver : public ObserverInterface,
 
   std::vector<RtpSource> GetSources() const override;
   int AttachmentId() const override { return attachment_id_; }
+
+  void SetCachedProperties(std::optional<uint32_t> ssrc,
+                           std::optional<RtpParameters> parameters) override;
+
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
@@ -147,6 +151,8 @@ class AudioRtpReceiver : public ObserverInterface,
   void Reconfigure(bool track_enabled) RTC_RUN_ON(worker_thread_);
   void SetOutputVolume_w(double volume) RTC_RUN_ON(worker_thread_);
 
+  std::optional<uint32_t> worker_thread_ssrc() const;
+
   RTC_NO_UNIQUE_ADDRESS SequenceChecker signaling_thread_checker_;
   Thread* const worker_thread_;
   const std::string id_;
@@ -155,15 +161,17 @@ class AudioRtpReceiver : public ObserverInterface,
   VoiceMediaReceiveChannelInterface* media_channel_
       RTC_GUARDED_BY(worker_thread_) = nullptr;
   std::optional<uint32_t> signaled_ssrc_ RTC_GUARDED_BY(worker_thread_);
+  std::optional<uint32_t> cached_ssrc_
+      RTC_GUARDED_BY(&signaling_thread_checker_);
   std::vector<scoped_refptr<MediaStreamInterface>> streams_
       RTC_GUARDED_BY(&signaling_thread_checker_);
   bool cached_track_enabled_ RTC_GUARDED_BY(&signaling_thread_checker_);
-  double cached_volume_ RTC_GUARDED_BY(worker_thread_) = 1.0;
+  double cached_volume_ RTC_GUARDED_BY(worker_thread_) = 1;
   RtpReceiverObserverInterface* observer_
       RTC_GUARDED_BY(&signaling_thread_checker_) = nullptr;
   bool received_first_packet_ RTC_GUARDED_BY(&signaling_thread_checker_) =
       false;
-  const int attachment_id_;
+  const int attachment_id_ = 0;
   scoped_refptr<FrameDecryptorInterface> frame_decryptor_
       RTC_GUARDED_BY(worker_thread_);
   scoped_refptr<DtlsTransportInterface> dtls_transport_

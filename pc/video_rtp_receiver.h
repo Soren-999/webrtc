@@ -108,6 +108,9 @@ class VideoRtpReceiver : public RtpReceiverInternal {
 
   int AttachmentId() const override { return attachment_id_; }
 
+  void SetCachedProperties(std::optional<uint32_t> ssrc,
+                           std::optional<RtpParameters> parameters) override;
+
   std::vector<RtpSource> GetSources() const override;
 
   // Combines SetMediaChannel, GetSetupForMediaChannel and
@@ -149,10 +152,14 @@ class VideoRtpReceiver : public RtpReceiverInternal {
   RTC_NO_UNIQUE_ADDRESS SequenceChecker signaling_thread_checker_;
   Thread* const worker_thread_;
 
+  std::optional<uint32_t> worker_thread_ssrc() const;
+
   const std::string id_;
   VideoMediaReceiveChannelInterface* media_channel_
       RTC_GUARDED_BY(worker_thread_) = nullptr;
   std::optional<uint32_t> signaled_ssrc_ RTC_GUARDED_BY(worker_thread_);
+  std::optional<uint32_t> cached_ssrc_
+      RTC_GUARDED_BY(&signaling_thread_checker_);
   // `source_` is held here to be able to change the state of the source when
   // the VideoRtpReceiver is stopped.
   const scoped_refptr<VideoRtpTrackSource> source_;
