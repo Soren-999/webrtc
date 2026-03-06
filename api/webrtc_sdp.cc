@@ -1117,6 +1117,7 @@ void AddOrReplaceCodec(MediaContentDescription* content_desc,
 
 void BuildRtpmap(const MediaContentDescription* media_desc,
                  const MediaType media_type,
+                 bool use_wildcard,
                  std::string* message) {
   RTC_DCHECK(message != nullptr);
   RTC_DCHECK(media_desc != nullptr);
@@ -1134,6 +1135,15 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       }
       AddPacketizationLine(codec, message);
       AddRtcpFbLines(codec, message);
+      // Add per-codec ccfb, non-wildcard version.
+      if (!use_wildcard && media_desc->rtcp_fb_ack_ccfb() &&
+          !codec.feedback_params.Has({"ack", "ccfb"})) {
+        InitAttrLine(kAttributeRtcpFb, &os);
+        os << kSdpDelimiterColon;
+        os << codec.id;
+        os << " ack ccfb";
+        AddLine(os.str(), message);
+      }
       AddFmtpLine(codec, message);
     }
   } else if (media_type == MediaType::AUDIO) {
@@ -1153,6 +1163,16 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       }
       AddLine(os.str(), message);
       AddRtcpFbLines(codec, message);
+      // Add per-codec ccfb, non-wildcard version.
+      if (!use_wildcard && media_desc->rtcp_fb_ack_ccfb() &&
+          !codec.feedback_params.Has({"ack", "ccfb"})) {
+        InitAttrLine(kAttributeRtcpFb, &os);
+        os << kSdpDelimiterColon;
+        os << codec.id;
+        os << " ack ccfb";
+        AddLine(os.str(), message);
+      }
+
       AddFmtpLine(codec, message);
       int minptime = 0;
       if (GetParameter(kCodecParamMinPTime, codec.params, &minptime)) {
@@ -1183,7 +1203,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       AddAttributeLine(kCodecParamPTime, ptime, message);
     }
   }
-  if (media_desc->rtcp_fb_ack_ccfb()) {
+  if (use_wildcard && media_desc->rtcp_fb_ack_ccfb()) {
     // RFC 8888 section 6
     InitAttrLine(kAttributeRtcpFb, &os);
     os << kSdpDelimiterColon;
@@ -1195,6 +1215,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
 void BuildRtpContentAttributes(const MediaContentDescription* media_desc,
                                const MediaType media_type,
                                int msid_signaling,
+                               bool use_wildcard,
                                std::string* message) {
   SimulcastSdpSerializer serializer;
   StringBuilder os;
@@ -1289,7 +1310,7 @@ void BuildRtpContentAttributes(const MediaContentDescription* media_desc,
   // RFC 4566
   // a=rtpmap:<payload type> <encoding name>/<clock rate>
   // [/<encodingparameters>]
-  BuildRtpmap(media_desc, media_type, message);
+  BuildRtpmap(media_desc, media_type, use_wildcard, message);
 
   for (const StreamParams& track : media_desc->streams()) {
     // Build the ssrc-group lines.
@@ -1449,7 +1470,8 @@ void BuildMediaDescription(const ContentInfo* content_info,
   if (IsDtlsSctp(media_desc->protocol())) {
     BuildSctpContentAttributes(media_desc, message);
   } else if (IsRtpProtocol(media_desc->protocol())) {
-    BuildRtpContentAttributes(media_desc, media_type, msid_signaling, message);
+    BuildRtpContentAttributes(media_desc, media_type, msid_signaling,
+                              /*use_wildcard=*/false, message);
   }
 }
 
