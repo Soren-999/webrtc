@@ -130,7 +130,7 @@ class SuppressionGain {
   LowNoiseRenderDetector low_render_detector_;
   bool initial_state_ = true;
   int initial_state_change_counter_ = 0;
-  std::vector<aec3::MovingAverage> nearend_smoothers_;
+  std::vector<MovingAverage> nearend_smoothers_;
   const GainParameters nearend_params_;
   const GainParameters normal_params_;
   // Determines if the dominant nearend detector uses the unbounded residual

@@ -26,7 +26,6 @@
 #include "rtc_base/system/arch.h"
 
 namespace webrtc {
-namespace aec3 {
 // Computes and stores the frequency response of the filter.
 void ComputeFrequencyResponse(
     size_t num_partitions,
@@ -95,8 +94,6 @@ void ApplyFilter_Avx2(const RenderBuffer& render_buffer,
                       const std::vector<std::vector<FftData>>& H,
                       FftData* S);
 #endif
-
-}  // namespace aec3
 
 // Provides a frequency domain adaptive filter functionality.
 class AdaptiveFirFilter {

@@ -19,7 +19,6 @@
 #include "rtc_base/checks.h"
 
 namespace webrtc {
-namespace aec3 {
 
 MovingAverage::MovingAverage(size_t num_elem, size_t mem_len)
     : num_elem_(num_elem),
@@ -58,5 +57,4 @@ void MovingAverage::Average(ArrayView<const float> input,
   }
 }
 
-}  // namespace aec3
 }  // namespace webrtc

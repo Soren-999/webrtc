@@ -21,7 +21,7 @@ TEST(MovingAverage, Average) {
   constexpr size_t num_elem = 4;
   constexpr size_t mem_len = 3;
   constexpr float e = 1e-6f;
-  aec3::MovingAverage ma(num_elem, mem_len);
+  MovingAverage ma(num_elem, mem_len);
   std::array<float, num_elem> data1 = {1, 2, 3, 4};
   std::array<float, num_elem> data2 = {5, 1, 9, 7};
   std::array<float, num_elem> data3 = {3, 3, 5, 6};
@@ -57,7 +57,7 @@ TEST(MovingAverage, PassThrough) {
   constexpr size_t num_elem = 4;
   constexpr size_t mem_len = 1;
   constexpr float e = 1e-6f;
-  aec3::MovingAverage ma(num_elem, mem_len);
+  MovingAverage ma(num_elem, mem_len);
   std::array<float, num_elem> data1 = {1, 2, 3, 4};
   std::array<float, num_elem> data2 = {5, 1, 9, 7};
   std::array<float, num_elem> data3 = {3, 3, 5, 6};

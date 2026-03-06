@@ -52,7 +52,6 @@
 #endif
 
 namespace webrtc {
-namespace aec3 {
 namespace {
 
 std::string ProduceDebugText(size_t num_render_channels, size_t delay) {
@@ -620,5 +619,4 @@ TEST_P(AdaptiveFirFilterMultiChannel, FilterAndAdapt) {
   }
 }
 
-}  // namespace aec3
 }  // namespace webrtc

@@ -25,9 +25,9 @@ SubbandNearendDetector::SubbandNearendDetector(
     size_t num_capture_channels)
     : config_(config),
       num_capture_channels_(num_capture_channels),
-      nearend_smoothers_(num_capture_channels_,
-                         aec3::MovingAverage(kFftLengthBy2Plus1,
-                                             config_.nearend_average_blocks)),
+      nearend_smoothers_(
+          num_capture_channels_,
+          MovingAverage(kFftLengthBy2Plus1, config_.nearend_average_blocks)),
       one_over_subband_length1_(
           1.f / (config_.subband1.high - config_.subband1.low + 1)),
       one_over_subband_length2_(

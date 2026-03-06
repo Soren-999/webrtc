@@ -18,7 +18,6 @@
 #include "api/array_view.h"
 
 namespace webrtc {
-namespace aec3 {
 
 class MovingAverage {
  public:
@@ -39,7 +38,6 @@ class MovingAverage {
   size_t mem_index_;
 };
 
-}  // namespace aec3
 }  // namespace webrtc
 
 #endif  // MODULES_AUDIO_PROCESSING_AEC3_MOVING_AVERAGE_H_
