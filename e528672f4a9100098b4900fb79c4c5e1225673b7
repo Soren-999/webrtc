@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491b3e0c_d44e169b",
+        "filename": "test/peer_scenario/bwe_integration_tests/l4s_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T13:03:19Z",
+      "side": 1,
+      "message": "this one still fails despite being updated. From what I can see this is because we generate which works, then call setLocalDescription which fills the individual codecs from the wildcard and then we serialize again.\n\nThe initial approach might be more pragmatic",
+      "revId": "e528672f4a9100098b4900fb79c4c5e1225673b7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

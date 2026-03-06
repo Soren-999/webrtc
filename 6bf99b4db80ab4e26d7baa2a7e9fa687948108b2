@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58addfb0_5fc5e6e0",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T13:03:19Z",
+      "side": 1,
+      "message": "To get it into codec would mean modifying set_rtcp_fb_ack_ccfb to update all codecs which we would throw away later.But it is actually less work than plumbing field trials here I think...",
+      "parentUuid": "a3e3ba02_637becaa",
+      "revId": "6bf99b4db80ab4e26d7baa2a7e9fa687948108b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8ff5332_55ef5c1b",
         "filename": "api/webrtc_sdp.cc",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2026-03-06T07:59:02Z",
       "side": 1,
       "message": "Do this behind a new field trial WebRTC-WildcardRtcpFb\n(I want to take the opportunity to use the star for all RtcpFb features that are consistent across the media section - yours for smaller SDP...)",
+      "revId": "6bf99b4db80ab4e26d7baa2a7e9fa687948108b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffdfe409_fb9870f5",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T13:03:19Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/290702/comment/281e7edb_1d1b1170/ explains the problems with \"*\". Not stellar... lets do a wildcard param on the existing trial for now.",
+      "parentUuid": "f8ff5332_55ef5c1b",
       "revId": "6bf99b4db80ab4e26d7baa2a7e9fa687948108b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
