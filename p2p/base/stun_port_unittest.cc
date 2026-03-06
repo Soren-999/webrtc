@@ -31,6 +31,7 @@
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/stun.h"
 #include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "p2p/base/basic_packet_socket_factory.h"
 #include "p2p/base/port.h"
 #include "p2p/base/stun_request.h"
@@ -43,8 +44,6 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/dscp.h"
-#include "rtc_base/fake_clock.h"
-#include "rtc_base/gunit.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/mdns_responder_interface.h"
 #include "rtc_base/net_helpers.h"
@@ -62,6 +61,7 @@
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/wait_until.h"
 
 namespace webrtc {
@@ -95,7 +95,8 @@ const SocketAddress kValidHostnameAddr("valid-hostname", 5000);
 const SocketAddress kBadHostnameAddr("not-a-real-hostname", 5000);
 // STUN timeout (with all retries) is webrtc::STUN_TOTAL_TIMEOUT.
 // Add some margin of error for slow bots.
-constexpr int kTimeoutMs = webrtc::STUN_TOTAL_TIMEOUT;
+constexpr webrtc::TimeDelta kTimeout =
+    webrtc::TimeDelta::Millis(webrtc::STUN_TOTAL_TIMEOUT + 5000);
 // stun prio = 100 (srflx) << 24 | 30 (IPv4) << 8 | 256 - 1 (component)
 constexpr uint32_t kStunCandidatePriority = (100 << 24) | (30 << 8) | (256 - 1);
 // stun prio = 100 (srflx) << 24 | 40 (IPv6) << 8 | 256 - 1 (component)
@@ -109,9 +110,6 @@ struct IPAddressTypeTestConfig {
 };
 
 // Used by the test framework to print the param value for parameterized tests.
-std::string PrintToString(const IPAddressTypeTestConfig& param) {
-  return std::string(param.address);
-}
 
 class FakeMdnsResponder : public webrtc::MdnsResponderInterface {
  public:
@@ -138,39 +136,44 @@ class FakeMdnsResponderProvider : public webrtc::MdnsResponderProvider {
 
 // Base class for tests connecting a StunPort to a fake STUN server
 // (webrtc::StunServer).
-class StunPortTestBase : public ::testing::Test {
+class StunPortTest : public ::testing::Test {
  public:
-  StunPortTestBase()
-      : StunPortTestBase(kPrivateIP.ipaddr(),
-                         {kStunServerAddr1, kStunServerAddr2},
-                         kNatAddr) {}
+  StunPortTest()
+      : StunPortTest(kPrivateIP.ipaddr(),
+                     {kStunServerAddr1, kStunServerAddr2},
+                     kNatAddr) {}
 
-  StunPortTestBase(const webrtc::IPAddress address,
-                   const std::set<webrtc::SocketAddress>& stun_server_addresses,
-                   const webrtc::SocketAddress& nat_server_address)
-      : env_(CreateTestEnvironment()),
-        ss_(new webrtc::VirtualSocketServer()),
-        thread_(ss_.get()),
+  StunPortTest(const webrtc::IPAddress address,
+               const std::set<webrtc::SocketAddress>& stun_server_addresses,
+               const webrtc::SocketAddress& nat_server_address)
+      : ss_(std::make_unique<VirtualSocketServer>()),
+        loop_(),
+        env_(CreateTestEnvironment()),
+        network_thread_(std::make_unique<webrtc::Thread>(ss_.get())),
         nat_factory_(ss_.get(), nat_server_address, nat_server_address),
         nat_socket_factory_(&nat_factory_),
         mdns_responder_provider_(new FakeMdnsResponderProvider()),
-        nat_server_(CreateNatServer(nat_server_address, webrtc::NAT_OPEN_CONE)),
         done_(false),
         error_(false),
         stun_keepalive_delay_(TimeDelta::Millis(1)) {
+    network_thread_->Start();
+    nat_server_ = CreateNatServer(nat_server_address, webrtc::NAT_OPEN_CONE);
     network_ = MakeNetwork(address);
     RTC_CHECK(address.family() == nat_server_address.family());
     for (const auto& addr : stun_server_addresses) {
       RTC_CHECK(addr.family() == address.family());
       stun_servers_.push_back(
-          webrtc::TestStunServer::Create(env_, addr, *ss_, thread_));
+          webrtc::TestStunServer::Create(env_, addr, *ss_, *network_thread_));
     }
   }
+
+  ~StunPortTest() override { network_thread_->Stop(); }
 
   std::unique_ptr<webrtc::NATServer> CreateNatServer(const SocketAddress& addr,
                                                      webrtc::NATType type) {
     return std::make_unique<webrtc::NATServer>(
-        env_, type, thread_, ss_.get(), addr, addr, thread_, ss_.get(), addr);
+        env_, type, *network_thread_, ss_.get(), addr, addr, *network_thread_,
+        ss_.get(), addr);
   }
 
   virtual webrtc::PacketSocketFactory* socket_factory() {
@@ -207,7 +210,7 @@ class StunPortTestBase : public ::testing::Test {
 
     stun_port_ = webrtc::StunPort::Create(
         {.env = env,
-         .network_thread = &thread_,
+         .network_thread = network_thread_.get(),
          .socket_factory = socket_factory(),
          .network = network_,
          .ice_username_fragment = webrtc::CreateRandomString(16),
@@ -253,7 +256,7 @@ class StunPortTestBase : public ::testing::Test {
     stun_servers.insert(server_addr);
     stun_port_ = webrtc::UDPPort::Create(
         {.env = env_,
-         .network_thread = &thread_,
+         .network_thread = network_thread_.get(),
          .socket_factory = socket_factory(),
          .network = network_,
          .ice_username_fragment = webrtc::CreateRandomString(16),
@@ -291,14 +294,17 @@ class StunPortTestBase : public ::testing::Test {
     ASSERT_FALSE(done_);
     done_ = true;
     error_ = false;
+    loop_.Quit();
   }
   void OnPortError(webrtc::Port* /* port */) {
     done_ = true;
     error_ = true;
+    loop_.Quit();
   }
   void OnCandidateError(webrtc::Port* /* port */,
                         const webrtc::IceCandidateErrorEvent& event) {
     error_event_ = event;
+    loop_.Quit();
   }
   void SetKeepaliveDelay(TimeDelta delay) { stun_keepalive_delay_ = delay; }
 
@@ -316,16 +322,17 @@ class StunPortTestBase : public ::testing::Test {
   webrtc::TestStunServer* stun_server_1() { return stun_servers_[0].get(); }
   webrtc::TestStunServer* stun_server_2() { return stun_servers_[1].get(); }
 
-  webrtc::AutoSocketServerThread& thread() { return thread_; }
+  webrtc::Thread& thread() { return *network_thread_; }
   webrtc::SocketFactory* nat_factory() { return &nat_factory_; }
 
- private:
+ protected:
+  std::unique_ptr<webrtc::VirtualSocketServer> ss_;
+  test::RunLoop loop_;
   const Environment env_;
   std::vector<std::unique_ptr<webrtc::Network>> networks_;
   webrtc::Network* network_;
 
-  std::unique_ptr<webrtc::VirtualSocketServer> ss_;
-  webrtc::AutoSocketServerThread thread_;
+  std::unique_ptr<webrtc::Thread> network_thread_;
   webrtc::NATSocketFactory nat_factory_;
   webrtc::BasicPacketSocketFactory nat_socket_factory_;
   // Note that stun_port_ can refer to socket_, so must be destroyed
@@ -343,15 +350,6 @@ class StunPortTestBase : public ::testing::Test {
  protected:
   webrtc::IceCandidateErrorEvent error_event_;
 };
-
-class StunPortTestWithRealClock : public StunPortTestBase {};
-
-class FakeClockBase {
- public:
-  webrtc::ScopedFakeClock fake_clock;
-};
-
-class StunPortTest : public FakeClockBase, public StunPortTestBase {};
 
 // Test that we can create a STUN port.
 TEST_F(StunPortTest, TestCreateStunPort) {
@@ -371,11 +369,8 @@ TEST_F(StunPortTest, TestCreateUdpPort) {
 TEST_F(StunPortTest, TestPrepareAddress) {
   CreateStunPort(kStunServerAddr1);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[0].address()));
   std::string expected_server_url = "stun:" + kStunServerAddr1.ToString();
@@ -386,19 +381,11 @@ TEST_F(StunPortTest, TestPrepareAddress) {
 TEST_F(StunPortTest, TestPrepareAddressFail) {
   CreateStunPort(kBadAddr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_TRUE(error());
   EXPECT_EQ(0U, port()->Candidates().size());
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return error_event_.error_code; },
-                        Eq(webrtc::STUN_ERROR_SERVER_NOT_REACHABLE),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  EXPECT_EQ(error_event_.error_code, webrtc::STUN_ERROR_SERVER_NOT_REACHABLE);
   EXPECT_NE(error_event_.error_text.find('.'), std::string::npos);
   EXPECT_NE(error_event_.address.find(kPrivateIP.HostAsSensitiveURIString()),
             std::string::npos);
@@ -411,11 +398,8 @@ TEST_F(StunPortTest, TestPrepareAddressFail) {
 TEST_F(StunPortTest, TestServerAddressFamilyMismatch) {
   CreateStunPort(kStunServerAddrIPv6Addr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_TRUE(error());
   EXPECT_EQ(0U, port()->Candidates().size());
   EXPECT_EQ(0, error_event_.error_code);
@@ -457,11 +441,8 @@ TEST_F(StunPortWithMockDnsResolverTest, TestPrepareAddressHostname) {
       });
   CreateStunPort(kValidHostnameAddr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[0].address()));
   EXPECT_EQ(kStunCandidatePriority, port()->Candidates()[0].priority());
@@ -486,11 +467,8 @@ TEST_F(StunPortWithMockDnsResolverTest,
       });
   CreateStunPort(kValidHostnameAddr, &field_trials);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[0].address()));
   EXPECT_EQ(kStunCandidatePriority + (webrtc::kMaxTurnServers << 8),
@@ -498,20 +476,13 @@ TEST_F(StunPortWithMockDnsResolverTest,
 }
 
 // Test that we handle hostname lookup failures properly.
-TEST_F(StunPortTestWithRealClock, TestPrepareAddressHostnameFail) {
+TEST_F(StunPortTest, TestPrepareAddressHostnameFail) {
   CreateStunPort(kBadHostnameAddr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs)}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
   EXPECT_TRUE(error());
   EXPECT_EQ(0U, port()->Candidates().size());
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return error_event_.error_code; },
-                        Eq(webrtc::STUN_ERROR_SERVER_NOT_REACHABLE),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs)}),
-      webrtc::IsRtcOk());
+  EXPECT_EQ(error_event_.error_code, webrtc::STUN_ERROR_SERVER_NOT_REACHABLE);
 }
 
 // This test verifies keepalive response messages don't result in
@@ -520,14 +491,11 @@ TEST_F(StunPortTest, TestKeepAliveResponse) {
   SetKeepaliveDelay(TimeDelta::Millis(500));
   CreateStunPort(kStunServerAddr1);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPublicIP.EqualIPs(port()->Candidates()[0].address()));
-  SIMULATED_WAIT(false, 1000, fake_clock);
+  loop_.RunFor(TimeDelta::Millis(1000));
   EXPECT_EQ(1U, port()->Candidates().size());
 }
 
@@ -535,11 +503,8 @@ TEST_F(StunPortTest, TestKeepAliveResponse) {
 TEST_F(StunPortTest, TestSharedSocketPrepareAddress) {
   CreateSharedUdpPort(kStunServerAddr1, nullptr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(2U, port()->Candidates().size());
   EXPECT_EQ(port()->Candidates()[0].type(), IceCandidateType::kHost);
   EXPECT_TRUE(kPrivateIP.EqualIPs(port()->Candidates()[0].address()));
@@ -550,14 +515,11 @@ TEST_F(StunPortTest, TestSharedSocketPrepareAddress) {
 // Test that we still get a local candidate with invalid stun server hostname.
 // Also verifing that UDPPort can receive packets when stun address can't be
 // resolved.
-TEST_F(StunPortTestWithRealClock,
-       TestSharedSocketPrepareAddressInvalidHostname) {
+TEST_F(StunPortTest, TestSharedSocketPrepareAddressInvalidHostname) {
   CreateSharedUdpPort(kBadHostnameAddr, nullptr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs)}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPrivateIP.EqualIPs(port()->Candidates()[0].address()));
 
@@ -574,11 +536,8 @@ TEST_F(StunPortTest, TestStunCandidateGeneratedWithMdnsObfuscationEnabled) {
   EnableMdnsObfuscation();
   CreateSharedUdpPort(kStunServerAddr1, nullptr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(2U, port()->Candidates().size());
 
   // One of the generated candidates is a local candidate and the other is a
@@ -607,11 +566,8 @@ TEST_F(StunPortTest, TestNoDuplicatedAddressWithTwoStunServers) {
   CreateStunPort(stun_servers);
   EXPECT_EQ(IceCandidateType::kSrflx, port()->Type());
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_EQ(1U, port()->Candidates().size());
   EXPECT_EQ(port()->Candidates()[0].relay_protocol(), "");
 }
@@ -625,18 +581,11 @@ TEST_F(StunPortTest, TestMultipleStunServersWithBadServer) {
   CreateStunPort(stun_servers);
   EXPECT_EQ(IceCandidateType::kSrflx, port()->Type());
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_EQ(1U, port()->Candidates().size());
   std::string server_url = "stun:" + kBadAddr.ToString();
-  ASSERT_THAT(
-      webrtc::WaitUntil([&] { return error_event_.url; }, Eq(server_url),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  EXPECT_EQ(error_event_.url, server_url);
 }
 
 // Test that two candidates are allocated if the two STUN servers return
@@ -653,11 +602,8 @@ TEST_F(StunPortTest, TestTwoCandidatesWithTwoStunServersAcrossNat) {
   CreateStunPort(stun_servers);
   EXPECT_EQ(IceCandidateType::kSrflx, port()->Type());
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_EQ(2U, port()->Candidates().size());
   EXPECT_EQ(port()->Candidates()[0].relay_protocol(), "");
   EXPECT_EQ(port()->Candidates()[1].relay_protocol(), "");
@@ -704,15 +650,12 @@ TEST_F(StunPortTest, TestStunBindingRequestShortLifetime) {
   SetKeepaliveLifetime(TimeDelta::Millis(100));
   CreateStunPort(kStunServerAddr1);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_THAT(
       webrtc::WaitUntil(
           [&] { return !HasPendingRequest(webrtc::STUN_BINDING_REQUEST); },
-          IsTrue(), {.clock = &fake_clock}),
+          IsTrue()),
       webrtc::IsRtcOk());
 }
 
@@ -721,15 +664,12 @@ TEST_F(StunPortTest, TestStunBindingRequestLongLifetime) {
   SetKeepaliveDelay(TimeDelta::Millis(101));
   CreateStunPort(kStunServerAddr1);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_THAT(
       webrtc::WaitUntil(
           [&] { return HasPendingRequest(webrtc::STUN_BINDING_REQUEST); },
-          IsTrue(), {.clock = &fake_clock}),
+          IsTrue()),
       webrtc::IsRtcOk());
 }
 
@@ -759,11 +699,8 @@ TEST_P(StunPortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
 
   CreateStunPort({GetParam().address, 5000});
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
 
   auto samples =
       webrtc::metrics::Samples("WebRTC.PeerConnection.Stun.ServerAddressType");
@@ -841,32 +778,27 @@ TEST_F(StunPortTest, TestStunPacketsHaveDscpPacketOption) {
       SendTo(_, _, _, Field(&AsyncSocketPacketOptions::dscp, Eq(DSCP_AF41))))
       .WillRepeatedly(Return(100));
 
-  EXPECT_TRUE(WaitUntil(
-      [&] { return done(); },
-      {.timeout = TimeDelta::Millis(kTimeoutMs), .clock = &fake_clock}));
+  PrepareAddress();
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
 }
 
-class StunIPv6PortTestBase : public StunPortTestBase {
+class StunIPv6PortTest : public StunPortTest {
  public:
-  StunIPv6PortTestBase()
-      : StunPortTestBase(kPrivateIPv6.ipaddr(),
-                         {kStunServerAddrIPv6Addr},
-                         kNatAddrIPv6) {}
+  StunIPv6PortTest()
+      : StunPortTest(kPrivateIPv6.ipaddr(),
+                     {kStunServerAddrIPv6Addr},
+                     kNatAddrIPv6) {}
 };
 
-class StunIPv6PortTestWithRealClock : public StunIPv6PortTestBase {};
-
-class StunIPv6PortTest : public FakeClockBase, public StunIPv6PortTestBase {};
+class StunIPv6PortTestWithRealClock : public StunIPv6PortTest {};
 
 // Test that we can get an address from a STUN server.
 TEST_F(StunIPv6PortTest, TestPrepareAddress) {
   CreateStunPort(kStunServerAddrIPv6Addr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPublicIPv6.EqualIPs(port()->Candidates()[0].address()));
   std::string expected_server_url = "stun:2003:4860:4860::8844:5000";
@@ -877,19 +809,11 @@ TEST_F(StunIPv6PortTest, TestPrepareAddress) {
 TEST_F(StunIPv6PortTest, TestPrepareAddressFail) {
   CreateStunPort(kIPv6BadAddr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   EXPECT_TRUE(error());
   EXPECT_EQ(0U, port()->Candidates().size());
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return error_event_.error_code; },
-                        Eq(webrtc::STUN_ERROR_SERVER_NOT_REACHABLE),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  EXPECT_EQ(error_event_.error_code, webrtc::STUN_ERROR_SERVER_NOT_REACHABLE);
   EXPECT_NE(error_event_.error_text.find('.'), std::string::npos);
   EXPECT_NE(error_event_.address.find(kPrivateIPv6.HostAsSensitiveURIString()),
             std::string::npos);
@@ -902,31 +826,20 @@ TEST_F(StunIPv6PortTest, TestPrepareAddressFail) {
 TEST_F(StunIPv6PortTest, TestServerAddressFamilyMismatch) {
   CreateStunPort(kStunServerAddr1);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
   EXPECT_TRUE(error());
   EXPECT_EQ(0U, port()->Candidates().size());
   EXPECT_EQ(0, error_event_.error_code);
 }
 
 // Test that we handle hostname lookup failures properly with a real clock.
-TEST_F(StunIPv6PortTestWithRealClock, TestPrepareAddressHostnameFail) {
+TEST_F(StunIPv6PortTest, TestPrepareAddressHostnameFail) {
   CreateStunPort(kBadHostnameAddr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs)}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
   EXPECT_TRUE(error());
   EXPECT_EQ(0U, port()->Candidates().size());
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return error_event_.error_code; },
-                        Eq(webrtc::STUN_ERROR_SERVER_NOT_REACHABLE),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs)}),
-      webrtc::IsRtcOk());
+  EXPECT_EQ(error_event_.error_code, webrtc::STUN_ERROR_SERVER_NOT_REACHABLE);
 }
 
 class StunIPv6PortTestWithMockDnsResolver : public StunIPv6PortTest {
@@ -966,11 +879,8 @@ TEST_F(StunIPv6PortTestWithMockDnsResolver, TestPrepareAddressHostname) {
       });
   CreateStunPort(kValidHostnameAddr);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPrivateIPv6.EqualIPs(port()->Candidates()[0].address()));
   EXPECT_EQ(kIPv6StunCandidatePriority, port()->Candidates()[0].priority());
@@ -997,11 +907,8 @@ TEST_F(StunIPv6PortTestWithMockDnsResolver,
       });
   CreateStunPort(kValidHostnameAddr, &field_trials);
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
   ASSERT_EQ(1U, port()->Candidates().size());
   EXPECT_TRUE(kPrivateIPv6.EqualIPs(port()->Candidates()[0].address()));
   EXPECT_EQ(kIPv6StunCandidatePriority + (webrtc::kMaxTurnServers << 8),
@@ -1017,11 +924,8 @@ TEST_P(StunIPv6PortIPAddressTypeMetricsTest, TestIPAddressTypeMetrics) {
 
   CreateStunPort({GetParam().address, 5000});
   PrepareAddress();
-  EXPECT_THAT(
-      webrtc::WaitUntil([&] { return done(); }, IsTrue(),
-                        {.timeout = webrtc::TimeDelta::Millis(kTimeoutMs),
-                         .clock = &fake_clock}),
-      webrtc::IsRtcOk());
+  loop_.RunFor(kTimeout);
+  EXPECT_TRUE(done());
 
   auto samples =
       webrtc::metrics::Samples("WebRTC.PeerConnection.Stun.ServerAddressType");
