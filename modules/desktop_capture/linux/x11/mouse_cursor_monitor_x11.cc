@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <memory>
 
+#include "media/base/video_common.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_frame.h"
@@ -29,6 +30,8 @@
 #include "modules/desktop_capture/mouse_cursor_monitor.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+
+namespace webrtc {
 
 namespace {
 
@@ -63,8 +66,6 @@ Window GetTopLevelWindow(Display* display, Window window) {
 }
 
 }  // namespace
-
-namespace webrtc {
 
 MouseCursorMonitorX11::MouseCursorMonitorX11(
     const DesktopCaptureOptions& options,
