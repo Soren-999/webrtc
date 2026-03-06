@@ -34,6 +34,8 @@
 #include "api/video/video_sink_interface.h"
 #include "media/base/media_channel.h"
 #include "pc/media_stream_track_proxy.h"
+#include "pc/rtp_receiver.h"
+#include "pc/sframe_enablement_delegate.h"
 #include "pc/video_rtp_track_source.h"
 #include "pc/video_track.h"
 #include "rtc_base/checks.h"
@@ -46,18 +48,21 @@ VideoRtpReceiver::VideoRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     std::vector<std::string> stream_ids,
+    SframeEnablementDelegate* sframe_enablement_delegate,
     VideoMediaReceiveChannelInterface* media_channel)
     : VideoRtpReceiver(worker_thread,
                        receiver_id,
                        CreateStreamsFromIds(std::move(stream_ids)),
+                       sframe_enablement_delegate,
                        media_channel) {}
 
 VideoRtpReceiver::VideoRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+    SframeEnablementDelegate* sframe_enablement_delegate,
     VideoMediaReceiveChannelInterface* media_channel)
-    : RtpReceiverBase(worker_thread),
+    : RtpReceiverBase(worker_thread, sframe_enablement_delegate),
       id_(receiver_id),
       media_channel_(media_channel),
       source_(make_ref_counted<VideoRtpTrackSource>(&source_callback_)),
