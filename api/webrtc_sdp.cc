@@ -1153,6 +1153,14 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       }
       AddLine(os.str(), message);
       AddRtcpFbLines(codec, message);
+      // Add per-codec ccfb, non-wildcard version.
+      if (media_desc->rtcp_fb_ack_ccfb()) {
+        InitAttrLine(kAttributeRtcpFb, &os);
+        os << kSdpDelimiterColon;
+        os << " ack ccfb";
+        AddLine(os.str(), message);
+      }
+
       AddFmtpLine(codec, message);
       int minptime = 0;
       if (GetParameter(kCodecParamMinPTime, codec.params, &minptime)) {
@@ -1183,6 +1191,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       AddAttributeLine(kCodecParamPTime, ptime, message);
     }
   }
+  /*
   if (media_desc->rtcp_fb_ack_ccfb()) {
     // RFC 8888 section 6
     InitAttrLine(kAttributeRtcpFb, &os);
@@ -1190,6 +1199,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
     os << "* ack ccfb";
     AddLine(os.str(), message);
   }
+  */
 }
 
 void BuildRtpContentAttributes(const MediaContentDescription* media_desc,
