@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35856c8d_ff12146a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-06T08:16:29Z",
+      "side": 1,
+      "message": "Thanks for this CL!",
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f504db9a_c664fcf6",
+        "filename": "modules/audio_coding/acm2/acm_resampler_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-06T08:16:29Z",
+      "side": 1,
+      "message": "Nit: Should we also add a test for the opposite? I.e., to verify that it passes a valid condition and does not mute?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
