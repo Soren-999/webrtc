@@ -18,6 +18,8 @@
 #include "rtc_base/logging.h"
 #include "test/fuzzers/fuzz_data_helper.h"
 
+namespace webrtc {
+
 namespace {
 bool g_initialized = false;
 void InitializeWebRtcFuzzDefaults() {
@@ -27,19 +29,19 @@ void InitializeWebRtcFuzzDefaults() {
 // Remove default logging to prevent huge slowdowns.
 // TODO(pbos): Disable in Chromium: http://crbug.com/561667
 #if !defined(WEBRTC_CHROMIUM_BUILD)
-  webrtc::LogMessage::LogToDebug(webrtc::LS_NONE);
+  LogMessage::LogToDebug(LS_NONE);
 #endif  // !defined(WEBRTC_CHROMIUM_BUILD)
 
   g_initialized = true;
 }
 }  // namespace
 
-namespace webrtc {
 extern void FuzzOneInput(FuzzDataHelper fuzz_data);
+
 }  // namespace webrtc
 
 extern "C" int LLVMFuzzerTestOneInput(const unsigned char* data, size_t size) {
-  InitializeWebRtcFuzzDefaults();
+  webrtc::InitializeWebRtcFuzzDefaults();
   webrtc::FuzzDataHelper fuzz_data(webrtc::MakeArrayView(data, size));
   webrtc::FuzzOneInput(fuzz_data);
   return 0;

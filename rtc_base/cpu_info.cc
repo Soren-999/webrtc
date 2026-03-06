@@ -43,6 +43,8 @@
 
 // Parts of this file derived from Chromium's base/cpu.cc.
 
+namespace webrtc {
+
 namespace {
 
 uint32_t DetectNumberOfCores() {
@@ -121,8 +123,6 @@ inline void __cpuid(int cpu_info[4], int info_type) {
 
 }  // namespace
 
-namespace webrtc {
-
 namespace cpu_info {
 
 uint32_t DetectNumberOfCores() {
@@ -130,7 +130,7 @@ uint32_t DetectNumberOfCores() {
   // is running in a sandbox, we may only be able to read the value once (before
   // the sandbox is initialized) and not thereafter.
   // For more information see crbug.com/176522.
-  static const uint32_t logical_cpus = ::DetectNumberOfCores();
+  static const uint32_t logical_cpus = webrtc::DetectNumberOfCores();
   return logical_cpus;
 }
 
