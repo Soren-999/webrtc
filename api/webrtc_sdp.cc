@@ -1064,7 +1064,7 @@ void AddPacketizationLine(const Codec& codec, std::string* message) {
   AddLine(os.str(), message);
 }
 
-void AddRtcpFbLines(const Codec& codec, std::string* message) {
+void AddRtcpFbLine(const Codec& codec, std::string* message) {
   for (const FeedbackParam& param : codec.feedback_params.params()) {
     StringBuilder os;
     WriteRtcpFbHeader(codec.id, &os);
@@ -1121,6 +1121,8 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
   RTC_DCHECK(message != nullptr);
   RTC_DCHECK(media_desc != nullptr);
   StringBuilder os;
+  bool per_codec_ccfb = false;
+  FeedbackParam ccfb_param = {"ack", "ccfb"};
   if (media_type == MediaType::VIDEO) {
     for (const Codec& codec : media_desc->codecs()) {
       // RFC 4566
@@ -1133,7 +1135,8 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
         AddLine(os.str(), message);
       }
       AddPacketizationLine(codec, message);
-      AddRtcpFbLines(codec, message);
+      AddRtcpFbLine(codec, message);
+      per_codec_ccfb |= codec.feedback_params.Has(ccfb_param);
       AddFmtpLine(codec, message);
     }
   } else if (media_type == MediaType::AUDIO) {
@@ -1152,7 +1155,8 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
         os << "/" << codec.channels;
       }
       AddLine(os.str(), message);
-      AddRtcpFbLines(codec, message);
+      AddRtcpFbLine(codec, message);
+      per_codec_ccfb |= codec.feedback_params.Has(ccfb_param);
       AddFmtpLine(codec, message);
       int minptime = 0;
       if (GetParameter(kCodecParamMinPTime, codec.params, &minptime)) {
@@ -1183,7 +1187,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       AddAttributeLine(kCodecParamPTime, ptime, message);
     }
   }
-  if (media_desc->rtcp_fb_ack_ccfb()) {
+  if (media_desc->rtcp_fb_ack_ccfb() && !per_codec_ccfb) {
     // RFC 8888 section 6
     InitAttrLine(kAttributeRtcpFb, &os);
     os << kSdpDelimiterColon;
@@ -2452,6 +2456,7 @@ void UpdateFromMediaSectionWideSettings(MediaContentDescription* desc) {
   for (const auto& codec : desc->codecs()) {
     if (!codec.feedback_params.Has({"ack", "ccfb"})) {
       all_codecs_have_ack_ccfb = false;
+      break;
     }
   }
   if (all_codecs_have_ack_ccfb) {
