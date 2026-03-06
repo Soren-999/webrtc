@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90d7ed8b_4777b971",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T15:42:01Z",
+      "side": 1,
+      "message": "what we could try is to put \"rtcp_fb_wildcard()\" into MediaContentDescription and fill that in AddRtpContentForOffer/AddRtpContentForAnswer",
+      "parentUuid": "eef4a722_18b3ce0e",
+      "revId": "6bf99b4db80ab4e26d7baa2a7e9fa687948108b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8ff5332_55ef5c1b",
         "filename": "api/webrtc_sdp.cc",
         "patchSetId": 2
