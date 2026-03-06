@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3e3ba02_637becaa",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T08:06:35Z",
+      "side": 1,
+      "message": "ccfb is codec independent (we can probably go by the type in the rtcp?) so the current handling seems more correct and if we work on this we should go the other direction and make twcc use *",
+      "parentUuid": "40599021_d2e7def3",
+      "revId": "6bf99b4db80ab4e26d7baa2a7e9fa687948108b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8ff5332_55ef5c1b",
         "filename": "api/webrtc_sdp.cc",
         "patchSetId": 2
