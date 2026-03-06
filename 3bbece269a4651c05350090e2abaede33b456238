@@ -33,6 +33,23 @@
       "message": "This is the result of getting Gemini to hunt down webrtc:: prefixes that were strictly needed because an anonymous namespace was declared outside the webrtc namespace. Not all the changes are strictly necessary (some anon namespaces had no webrtc prefixes), but it\u0027s nice to be consistent.",
       "revId": "3bbece269a4651c05350090e2abaede33b456238",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2d7304_eb34bbb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T11:33:19Z",
+      "side": 1,
+      "message": "Adding Per Åhgren for awareness on the AEC3 change.",
+      "revId": "3bbece269a4651c05350090e2abaede33b456238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
