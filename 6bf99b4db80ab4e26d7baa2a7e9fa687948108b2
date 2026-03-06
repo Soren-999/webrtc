@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eef4a722_18b3ce0e",
+        "filename": "api/webrtc_sdp.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T14:01:38Z",
+      "side": 1,
+      "message": "We never had trials in sdp parsing/serialization, they were always at description level. We can adapt the three tests, land this and unblock L4S.",
+      "parentUuid": "7c32d742_0c752706",
+      "revId": "6bf99b4db80ab4e26d7baa2a7e9fa687948108b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8ff5332_55ef5c1b",
         "filename": "api/webrtc_sdp.cc",
         "patchSetId": 2

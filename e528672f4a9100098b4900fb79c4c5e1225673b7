@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dbda35_30a87b68",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T14:01:38Z",
+      "side": 1,
+      "message": "Aye!",
+      "parentUuid": "233adf24_d28ec7ac",
+      "revId": "e528672f4a9100098b4900fb79c4c5e1225673b7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52ff7c9_03ae4e08",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-06T13:18:55Z",
       "side": 1,
       "message": "Not the right place to do this. If caller sets rtcp_fb_ack_ccfb_ and then modifies the codec list, this will break.",
+      "revId": "e528672f4a9100098b4900fb79c4c5e1225673b7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972fac42_e7efc5ff",
+        "filename": "pc/session_description.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-06T14:01:38Z",
+      "side": 1,
+      "message": "*scream* why would anyone do this",
+      "parentUuid": "f52ff7c9_03ae4e08",
       "revId": "e528672f4a9100098b4900fb79c4c5e1225673b7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
