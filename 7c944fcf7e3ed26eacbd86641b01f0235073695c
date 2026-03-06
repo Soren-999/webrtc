@@ -18,6 +18,69 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d5b500_38c64acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-03-06T08:19:55Z",
+      "side": 1,
+      "message": "LG, but I have a couple of comments. Thanks!",
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1892f6_38c96939",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-03-06T08:19:55Z",
+      "side": 1,
+      "message": "Note: `AudioFrame::Mute()` does not zero all the samples. It simply sets a flag in the object that the frame is to be treated as muted. But it is ultimately up to the future readers of the frame to respect that. Also note the [function comment](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/audio/audio_frame.h;l\u003d140;drc\u003d927a23913aafcf6a55180a7e9b34ec5041dc53ce) for `Mute()` saying \"Prefer to mute frames using AudioFrameOperations::Mute.\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacea2af_1fa2658d",
+        "filename": "modules/audio_coding/acm2/acm_resampler_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-03-06T08:19:55Z",
+      "side": 1,
+      "message": "AI suggested improvement:\n\n\"This allocates ~15.3 KB of memory on the stack. While most modern environments have stack sizes large enough to handle this without issue, it\u0027s generally a safer practice in WebRTC tests to heap-allocate large buffers to avoid arbitrary stack overflows on constrained test runners (like embedded devices or specific ASAN/TSAN configurations).\n\nRecommendation: Change this to use `std::vector`.\n\"\n\nDo what you want... \n`¯\\_(ツ)_/¯`",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f504db9a_c664fcf6",
