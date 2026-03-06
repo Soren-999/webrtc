@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a59743_8bebef2a",
+        "filename": "rtc_base/cpu_info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T11:07:40Z",
+      "side": 1,
+      "message": "This looks like it will cause infinite recursion. `webrtc::DetectNumberOfCores()` will likely resolve to `webrtc::cpu_info::DetectNumberOfCores()`, which is the function currently being defined.\n\nTo call the helper function from the anonymous namespace, you should be able to just use `DetectNumberOfCores()`.\n\nActually, using the same name is unnecessary. Changed.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "daf20fc6f55070f940a481e06907dc979e14029c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
