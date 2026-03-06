@@ -35,6 +35,7 @@
 #include "pc/jitter_buffer_delay.h"
 #include "pc/media_stream_track_proxy.h"
 #include "pc/rtp_receiver.h"
+#include "pc/sframe_enablement_delegate.h"
 #include "pc/video_rtp_track_source.h"
 #include "pc/video_track.h"
 #include "rtc_base/thread.h"
@@ -49,6 +50,7 @@ class VideoRtpReceiver : public RtpReceiverBase {
   VideoRtpReceiver(Thread* worker_thread,
                    absl::string_view receiver_id,
                    std::vector<std::string> streams_ids,
+                   SframeEnablementDelegate* sframe_enablement_delegate,
                    VideoMediaReceiveChannelInterface* media_channel = nullptr);
   // TODO(hbos): Remove this when streams() is removed.
   // https://crbug.com/webrtc/9480
@@ -58,6 +60,7 @@ class VideoRtpReceiver : public RtpReceiverBase {
       Thread* worker_thread,
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+      SframeEnablementDelegate* sframe_enablement_delegate,
       VideoMediaReceiveChannelInterface* media_channel = nullptr);
 
   ~VideoRtpReceiver() override;

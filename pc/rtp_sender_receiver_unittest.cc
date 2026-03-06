@@ -32,6 +32,9 @@
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
+#include "api/sframe/sframe_decrypter_interface.h"
+#include "api/sframe/sframe_encrypter_interface.h"
+#include "api/sframe/sframe_types.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/test/fake_frame_decryptor.h"
 #include "api/test/fake_frame_encryptor.h"
@@ -59,6 +62,7 @@
 #include "pc/rtp_sender.h"
 #include "pc/rtp_transport_internal.h"
 #include "pc/test/fake_video_track_source.h"
+#include "pc/test/mock_sframe_enablement_delegate.h"
 #include "pc/video_rtp_receiver.h"
 #include "pc/video_track.h"
 #include "rtc_base/checks.h"  // IWYU pragma: keep
@@ -211,6 +215,7 @@ class RtpSenderReceiverTest
       audio_rtp_sender_ = AudioRtpSender::Create(
           CreateEnvironment(), signaling_thread_, worker_thread_.get(),
           audio_track_->id(), nullptr, set_streams_observer.get(),
+          /*sframe_enablement_delegate=*/nullptr,
           voice_media_send_channel_.get());
     });
     ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()));
@@ -224,7 +229,8 @@ class RtpSenderReceiverTest
     worker_thread_->BlockingCall([&]() {
       audio_rtp_sender_ = AudioRtpSender::Create(
           CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-          /*id=*/"", nullptr, nullptr, voice_media_send_channel_.get());
+          /*id=*/"", nullptr, nullptr, /*sframe_enablement_delegate=*/nullptr,
+          voice_media_send_channel_.get());
     });
   }
 
@@ -277,7 +283,7 @@ class RtpSenderReceiverTest
       video_rtp_sender_ = VideoRtpSender::Create(
           CreateEnvironment(), signaling_thread_, worker_thread_.get(),
           video_track_->id(), set_streams_observer.get(),
-          video_media_send_channel());
+          /*sframe_enablement_delegate=*/nullptr, video_media_send_channel());
     });
     ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
     EXPECT_CALL(*set_streams_observer, OnSetStreams());
@@ -289,7 +295,8 @@ class RtpSenderReceiverTest
     worker_thread_->BlockingCall([&]() {
       video_rtp_sender_ = VideoRtpSender::Create(
           CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-          /*id=*/"", nullptr, video_media_send_channel());
+          /*id=*/"", nullptr, /*sframe_enablement_delegate=*/nullptr,
+          video_media_send_channel());
     });
   }
 
@@ -312,7 +319,8 @@ class RtpSenderReceiverTest
   void CreateAudioRtpReceiver(
       std::vector<scoped_refptr<MediaStreamInterface>> streams = {}) {
     audio_rtp_receiver_ = make_ref_counted<AudioRtpReceiver>(
-        worker_thread_.get(), kAudioTrackId, streams);
+        worker_thread_.get(), kAudioTrackId, streams,
+        /*sframe_enablement_delegate=*/nullptr);
     worker_thread_->BlockingCall([this] {
       audio_rtp_receiver_->SetMediaChannel(voice_media_receive_channel());
     });
@@ -326,7 +334,8 @@ class RtpSenderReceiverTest
   void CreateVideoRtpReceiver(
       std::vector<scoped_refptr<MediaStreamInterface>> streams = {}) {
     video_rtp_receiver_ = make_ref_counted<VideoRtpReceiver>(
-        worker_thread_.get(), kVideoTrackId, streams);
+        worker_thread_.get(), kVideoTrackId, streams,
+        /*sframe_enablement_delegate=*/nullptr);
     worker_thread_->BlockingCall([this] {
       video_rtp_receiver_->SetMediaChannel(video_media_receive_channel());
     });
@@ -349,7 +358,8 @@ class RtpSenderReceiverTest
     uint32_t primary_ssrc = stream_params.first_ssrc();
 
     video_rtp_receiver_ = make_ref_counted<VideoRtpReceiver>(
-        worker_thread_.get(), kVideoTrackId, streams);
+        worker_thread_.get(), kVideoTrackId, streams,
+        /*sframe_enablement_delegate=*/nullptr);
     worker_thread_->BlockingCall([this] {
       video_rtp_receiver_->SetMediaChannel(video_media_receive_channel());
     });
@@ -499,7 +509,8 @@ class RtpSenderReceiverTest
       const std::vector<std::string>& disabled_layers) {
     auto sender =
         VideoRtpSender::Create(CreateEnvironment(), signaling_thread_,
-                               worker_thread_.get(), "1", nullptr, nullptr);
+                               worker_thread_.get(), "1", nullptr,
+                               /*sframe_enablement_delegate=*/nullptr, nullptr);
     RtpParameters parameters;
     parameters.encodings.resize(all_layers.size());
     for (size_t i = 0; i < all_layers.size(); ++i) {
@@ -954,7 +965,8 @@ TEST_F(RtpSenderReceiverTest, AudioSenderCanSetParametersAsync) {
 TEST_F(RtpSenderReceiverTest, AudioSenderCanSetParametersBeforeNegotiation) {
   audio_rtp_sender_ = AudioRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      /*id=*/"", nullptr, nullptr, nullptr);
+      /*id=*/"", nullptr, nullptr, /*sframe_enablement_delegate=*/nullptr,
+      nullptr);
 
   RtpParameters params = audio_rtp_sender_->GetParameters();
   ASSERT_EQ(1u, params.encodings.size());
@@ -972,7 +984,8 @@ TEST_F(RtpSenderReceiverTest,
        AudioSenderCanSetParametersAsyncBeforeNegotiation) {
   audio_rtp_sender_ = AudioRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      /*id=*/"", nullptr, nullptr, nullptr);
+      /*id=*/"", nullptr, nullptr, /*sframe_enablement_delegate=*/nullptr,
+      nullptr);
 
   std::optional<RTCError> result;
   RtpParameters params = audio_rtp_sender_->GetParameters();
@@ -1007,7 +1020,8 @@ TEST_F(RtpSenderReceiverTest, AudioSenderInitParametersMovedAfterNegotiation) {
       std::make_unique<MockSetStreamsObserver>();
   audio_rtp_sender_ = AudioRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      audio_track_->id(), nullptr, set_streams_observer.get(), nullptr);
+      audio_track_->id(), nullptr, set_streams_observer.get(),
+      /*sframe_enablement_delegate=*/nullptr, nullptr);
   ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   audio_rtp_sender_->SetStreams({local_stream_->id()});
@@ -1041,7 +1055,8 @@ TEST_F(RtpSenderReceiverTest,
        AudioSenderMustCallGetParametersBeforeSetParametersBeforeNegotiation) {
   audio_rtp_sender_ = AudioRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      /*id=*/"", nullptr, nullptr, nullptr);
+      /*id=*/"", nullptr, nullptr, /*sframe_enablement_delegate=*/nullptr,
+      nullptr);
 
   RtpParameters params;
   RTCError result = audio_rtp_sender_->SetParameters(params);
@@ -1220,7 +1235,8 @@ TEST_F(RtpSenderReceiverTest, VideoSenderCanSetParametersAsync) {
 TEST_F(RtpSenderReceiverTest, VideoSenderCanSetParametersBeforeNegotiation) {
   video_rtp_sender_ =
       VideoRtpSender::Create(CreateEnvironment(), signaling_thread_,
-                             worker_thread_.get(), /*id=*/"", nullptr, nullptr);
+                             worker_thread_.get(), /*id=*/"", nullptr,
+                             /*sframe_enablement_delegate=*/nullptr, nullptr);
 
   RtpParameters params = video_rtp_sender_->GetParameters();
   ASSERT_EQ(1u, params.encodings.size());
@@ -1238,7 +1254,8 @@ TEST_F(RtpSenderReceiverTest,
        VideoSenderCanSetParametersAsyncBeforeNegotiation) {
   video_rtp_sender_ =
       VideoRtpSender::Create(CreateEnvironment(), signaling_thread_,
-                             worker_thread_.get(), /*id=*/"", nullptr, nullptr);
+                             worker_thread_.get(), /*id=*/"", nullptr,
+                             /*sframe_enablement_delegate=*/nullptr, nullptr);
 
   std::optional<RTCError> result;
   RtpParameters params = video_rtp_sender_->GetParameters();
@@ -1270,7 +1287,8 @@ TEST_F(RtpSenderReceiverTest, VideoSenderInitParametersMovedAfterNegotiation) {
       std::make_unique<MockSetStreamsObserver>();
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      video_track_->id(), set_streams_observer.get(), nullptr);
+      video_track_->id(), set_streams_observer.get(),
+      /*sframe_enablement_delegate=*/nullptr, nullptr);
   ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -1314,7 +1332,8 @@ TEST_F(RtpSenderReceiverTest,
       std::make_unique<MockSetStreamsObserver>();
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      video_track_->id(), set_streams_observer.get(), nullptr);
+      video_track_->id(), set_streams_observer.get(),
+      /*sframe_enablement_delegate=*/nullptr, nullptr);
   ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -1375,9 +1394,9 @@ TEST(RtpSenderReceiverDeathTest,
 
   std::unique_ptr<MockSetStreamsObserver> set_streams_observer =
       std::make_unique<MockSetStreamsObserver>();
-  auto video_rtp_sender =
-      VideoRtpSender::Create(env, thread, thread, video_track->id(),
-                             set_streams_observer.get(), nullptr);
+  auto video_rtp_sender = VideoRtpSender::Create(
+      env, thread, thread, video_track->id(), set_streams_observer.get(),
+      /*sframe_enablement_delegate=*/nullptr, nullptr);
 
   ASSERT_TRUE(video_rtp_sender->SetTrack(video_track.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
@@ -1408,7 +1427,8 @@ TEST_F(RtpSenderReceiverTest,
        VideoSenderMustCallGetParametersBeforeSetParametersBeforeNegotiation) {
   video_rtp_sender_ =
       VideoRtpSender::Create(CreateEnvironment(), signaling_thread_,
-                             worker_thread_.get(), /*id=*/"", nullptr, nullptr);
+                             worker_thread_.get(), /*id=*/"", nullptr,
+                             /*sframe_enablement_delegate=*/nullptr, nullptr);
 
   RtpParameters params;
   RTCError result = video_rtp_sender_->SetParameters(params);
@@ -1821,7 +1841,8 @@ TEST_F(RtpSenderReceiverTest,
   video_track_->set_content_hint(VideoTrackInterface::ContentHint::kDetailed);
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      video_track_->id(), set_streams_observer.get(), nullptr);
+      video_track_->id(), set_streams_observer.get(),
+      /*sframe_enablement_delegate=*/nullptr, nullptr);
   ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
@@ -2027,9 +2048,10 @@ TEST_F(RtpSenderReceiverTest,
 // Checks that the senders SetStreams eliminates duplicate stream ids.
 TEST_F(RtpSenderReceiverTest, SenderSetStreamsEliminatesDuplicateIds) {
   AddVideoTrack();
-  video_rtp_sender_ = VideoRtpSender::Create(
-      CreateEnvironment(), signaling_thread_, worker_thread_.get(),
-      video_track_->id(), nullptr, nullptr);
+  video_rtp_sender_ =
+      VideoRtpSender::Create(CreateEnvironment(), signaling_thread_,
+                             worker_thread_.get(), video_track_->id(), nullptr,
+                             /*sframe_enablement_delegate=*/nullptr, nullptr);
   video_rtp_sender_->SetStreams({"1", "2", "1"});
   EXPECT_EQ(video_rtp_sender_->stream_ids().size(), 2u);
 }
@@ -2054,6 +2076,85 @@ TEST_F(RtpSenderReceiverTest, SetSsrcPropagatesFrameEncryptorWithNoEncodings) {
   // Expect propagation to media channel when SSRC is set.
   video_rtp_sender_->SetSsrc(kVideoSsrc);
   EXPECT_EQ(mock_channel_ptr->last_set_frame_encryptor_, frame_encryptor);
+}
+
+// SFrame encrypter/decrypter delegate tests.
+
+TEST_F(RtpSenderReceiverTest,
+       AudioSenderCreateSframeEncrypterCallsDelegateTryToEnableSframe) {
+  MockSframeEnablementDelegate delegate;
+  EXPECT_CALL(delegate, TryToEnableSframe())
+      .WillOnce(::testing::Return(RTCError::OK()));
+  worker_thread_->BlockingCall([&]() {
+    audio_rtp_sender_ = AudioRtpSender::Create(
+        CreateEnvironment(), signaling_thread_, worker_thread_.get(),
+        kAudioTrackId, nullptr, nullptr, &delegate,
+        voice_media_send_channel_.get());
+  });
+  SframeEncrypterInit init{SframeMode::kPerFrame,
+                           SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = audio_rtp_sender_->CreateSframeEncrypterOrError(init);
+  // Delegate succeeded, but encrypter is not yet implemented.
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::UNSUPPORTED_OPERATION));
+}
+
+TEST_F(RtpSenderReceiverTest,
+       AudioSenderCreateSframeEncrypterPropagatesDelegateError) {
+  MockSframeEnablementDelegate delegate;
+  EXPECT_CALL(delegate, TryToEnableSframe())
+      .WillOnce(::testing::Return(
+          RTCError(RTCErrorType::INVALID_MODIFICATION,
+                   "SFrame cannot be enabled after negotiation")));
+  worker_thread_->BlockingCall([&]() {
+    audio_rtp_sender_ = AudioRtpSender::Create(
+        CreateEnvironment(), signaling_thread_, worker_thread_.get(),
+        kAudioTrackId, nullptr, nullptr, &delegate,
+        voice_media_send_channel_.get());
+  });
+  SframeEncrypterInit init{SframeMode::kPerFrame,
+                           SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = audio_rtp_sender_->CreateSframeEncrypterOrError(init);
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::INVALID_MODIFICATION));
+}
+
+TEST_F(RtpSenderReceiverTest,
+       VideoSenderCreateSframeEncrypterCallsDelegateTryToEnableSframe) {
+  MockSframeEnablementDelegate delegate;
+  EXPECT_CALL(delegate, TryToEnableSframe())
+      .WillOnce(::testing::Return(RTCError::OK()));
+  AddVideoTrack();
+  worker_thread_->BlockingCall([&]() {
+    video_rtp_sender_ = VideoRtpSender::Create(
+        CreateEnvironment(), signaling_thread_, worker_thread_.get(),
+        video_track_->id(), nullptr, &delegate, video_media_send_channel());
+  });
+  SframeEncrypterInit init{SframeMode::kPerFrame,
+                           SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = video_rtp_sender_->CreateSframeEncrypterOrError(init);
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::UNSUPPORTED_OPERATION));
+}
+
+TEST_F(RtpSenderReceiverTest,
+       VideoSenderCreateSframeEncrypterPropagatesDelegateError) {
+  MockSframeEnablementDelegate delegate;
+  EXPECT_CALL(delegate, TryToEnableSframe())
+      .WillOnce(::testing::Return(
+          RTCError(RTCErrorType::INVALID_MODIFICATION,
+                   "SFrame cannot be enabled after negotiation")));
+  AddVideoTrack();
+  worker_thread_->BlockingCall([&]() {
+    video_rtp_sender_ = VideoRtpSender::Create(
+        CreateEnvironment(), signaling_thread_, worker_thread_.get(),
+        video_track_->id(), nullptr, &delegate, video_media_send_channel());
+  });
+  SframeEncrypterInit init{SframeMode::kPerFrame,
+                           SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = video_rtp_sender_->CreateSframeEncrypterOrError(init);
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::INVALID_MODIFICATION));
 }
 
 // Helper method for syntactic sugar for accepting a vector with '{}' notation.

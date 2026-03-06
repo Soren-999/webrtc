@@ -35,6 +35,7 @@
 #include "pc/media_stream_track_proxy.h"
 #include "pc/remote_audio_source.h"
 #include "pc/rtp_receiver.h"
+#include "pc/sframe_enablement_delegate.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/thread.h"
 
@@ -44,10 +45,12 @@ AudioRtpReceiver::AudioRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     std::vector<std::string> stream_ids,
+    SframeEnablementDelegate* sframe_enablement_delegate,
     VoiceMediaReceiveChannelInterface* voice_channel)
     : AudioRtpReceiver(worker_thread,
                        receiver_id,
                        CreateStreamsFromIds(std::move(stream_ids)),
+                       sframe_enablement_delegate,
                        voice_channel,
                        RemoteAudioSource::OnAudioChannelGoneAction::kSurvive) {}
 
@@ -56,10 +59,12 @@ AudioRtpReceiver::AudioRtpReceiver(
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
     bool is_unified_plan,
+    SframeEnablementDelegate* sframe_enablement_delegate,
     VoiceMediaReceiveChannelInterface* media_channel)
     : AudioRtpReceiver(worker_thread,
                        receiver_id,
                        streams,
+                       sframe_enablement_delegate,
                        media_channel,
                        RemoteAudioSource::OnAudioChannelGoneAction::kEnd) {
   RTC_DCHECK(!is_unified_plan);
@@ -69,10 +74,12 @@ AudioRtpReceiver::AudioRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+    SframeEnablementDelegate* sframe_enablement_delegate,
     VoiceMediaReceiveChannelInterface* media_channel)
     : AudioRtpReceiver(worker_thread,
                        receiver_id,
                        streams,
+                       sframe_enablement_delegate,
                        media_channel,
                        RemoteAudioSource::OnAudioChannelGoneAction::kSurvive) {}
 
@@ -80,9 +87,10 @@ AudioRtpReceiver::AudioRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+    SframeEnablementDelegate* sframe_enablement_delegate,
     VoiceMediaReceiveChannelInterface* voice_channel,
     RemoteAudioSource::OnAudioChannelGoneAction source_gone_action)
-    : RtpReceiverBase(worker_thread),
+    : RtpReceiverBase(worker_thread, sframe_enablement_delegate),
       id_(receiver_id),
       source_(make_ref_counted<RemoteAudioSource>(worker_thread,
                                                   source_gone_action)),

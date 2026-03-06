@@ -1321,6 +1321,10 @@ bool WebRtcVoiceSendChannel::SetOptions(const AudioOptions& options) {
   return true;
 }
 
+void WebRtcVoiceSendChannel::EnableSframe() {
+  RTC_DCHECK_RUN_ON(worker_thread_);
+}
+
 bool WebRtcVoiceSendChannel::SetSenderParameters(
     const AudioSenderParameter& params) {
   TRACE_EVENT0("webrtc", "WebRtcVoiceMediaChannel::SetSenderParameters");
@@ -2170,6 +2174,10 @@ WebRtcVoiceReceiveChannel::~WebRtcVoiceReceiveChannel() {
   while (!recv_streams_.empty()) {
     RemoveRecvStream(recv_streams_.begin()->first);
   }
+}
+
+void WebRtcVoiceReceiveChannel::EnableSframe() {
+  RTC_DCHECK_RUN_ON(worker_thread_);
 }
 
 bool WebRtcVoiceReceiveChannel::SetReceiverParameters(
