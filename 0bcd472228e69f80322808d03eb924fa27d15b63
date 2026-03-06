@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdd3243_1cde66a9",
+        "filename": "sdk/android/src/jni/jni_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T11:38:35Z",
+      "side": 0,
+      "message": "this alias allows to call it as\n`webrtc::jni::JavaToStdMapStrings`\n\nMight need to double check that clients indeed migrated from using this alias.",
+      "revId": "0bcd472228e69f80322808d03eb924fa27d15b63",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
