@@ -78,7 +78,7 @@ class RtpPacket {
   bool has_padding() const { return buffer_[0] & 0x20; }
   size_t padding_size() const { return padding_size_; }
   std::span<const uint8_t> payload() const {
-    return std::span(data() + payload_offset_, payload_size_);
+    return buffer().subspan(payload_offset_, payload_size_);
   }
   CopyOnWriteBuffer PayloadBuffer() const {
     return buffer_.Slice(payload_offset_, payload_size_);
@@ -90,7 +90,10 @@ class RtpPacket {
   size_t size() const {
     return payload_offset_ + payload_size_ + padding_size_;
   }
-  const uint8_t* data() const { return buffer_.cdata(); }
+  [[deprecated("Use buffer() accessor instead")]]
+  const uint8_t* data() const {
+    return buffer_.cdata();
+  }
   std::span<const uint8_t> buffer() const { return buffer_; }
   size_t FreeCapacity() const { return capacity() - size(); }
   size_t MaxPayloadSize() const { return capacity() - headers_size(); }

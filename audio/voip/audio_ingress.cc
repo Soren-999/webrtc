@@ -201,10 +201,7 @@ void AudioIngress::ReceivedRTPPacket(ArrayView<const uint8_t> rtp_packet) {
     return;
   }
 
-  const uint8_t* payload = rtp_packet_received.data() + header.headerLength;
-  size_t payload_length = packet_length - header.headerLength;
-  size_t payload_data_length = payload_length - header.paddingLength;
-  auto data_view = ArrayView<const uint8_t>(payload, payload_data_length);
+  ArrayView<const uint8_t> data_view = rtp_packet_received.payload();
 
   // Push the incoming payload (parsed and ready for decoding) into NetEq.
   if (!data_view.empty()) {

@@ -225,7 +225,7 @@ TEST_F(UlpfecGeneratorTest, MixedMediaRtpHeaderLengths) {
   uint16_t seq_num = packet_generator_.NextPacketSeqNum();
   for (const auto& fec_packet : fec_packets) {
     fec_packet->SetSequenceNumber(seq_num++);
-    EXPECT_EQ(kFecPayloadType, fec_packet->data()[kShortRtpHeaderLength]);
+    EXPECT_EQ(kFecPayloadType, fec_packet->buffer()[kShortRtpHeaderLength]);
   }
 }
 

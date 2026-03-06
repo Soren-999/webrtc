@@ -35,6 +35,7 @@
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/thread.h"
 #include "test/create_test_field_trials.h"
+#include "test/gmock.h"
 #include "test/gtest.h"
 
 using ::webrtc::kSrtpAeadAes128Gcm;
@@ -42,6 +43,10 @@ using ::webrtc::kTestKey1;
 using ::webrtc::kTestKey2;
 
 namespace webrtc {
+
+using ::testing::ElementsAreArray;
+using ::testing::Not;
+
 // 128 bits key + 96 bits salt.
 static const ZeroOnFreeBuffer<uint8_t> kTestKeyGcm128_1{
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ12", 28};
@@ -246,13 +251,12 @@ class SrtpTransportTest : public ::testing::Test {
     // Do the same thing in the opposite direction;
     ASSERT_TRUE(srtp_transport2_->SendRtpPacket(&rtp_packet2to1, options,
                                                 PF_SRTP_BYPASS));
-    ASSERT_TRUE(rtp_sink1_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(rtp_sink1_.last_recv_rtp_packet().data(),
-                        original_rtp_data, rtp_len));
+    EXPECT_THAT(rtp_sink1_.last_recv_rtp_packet().buffer(),
+                ElementsAreArray(original_rtp_data, rtp_len));
     fake_rtp_packet_transport = static_cast<FakePacketTransport*>(
         srtp_transport2_->rtp_packet_transport());
-    EXPECT_NE(0, memcmp(fake_rtp_packet_transport->last_sent_packet()->data(),
-                        original_rtp_data, rtp_len));
+    EXPECT_THAT(std::span(*fake_rtp_packet_transport->last_sent_packet()),
+                Not(ElementsAreArray(original_rtp_data, rtp_len)));
     CompareHeaderExtensions(
         reinterpret_cast<const char*>(
             fake_rtp_packet_transport->last_sent_packet()->data()),
