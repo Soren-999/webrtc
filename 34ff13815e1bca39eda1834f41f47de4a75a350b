@@ -70,6 +70,30 @@
       },
       "revId": "34ff13815e1bca39eda1834f41f47de4a75a350b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242ee183_9569d90a",
+        "filename": "modules/audio_processing/test/aec_dump_based_simulator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-06T16:30:44Z",
+      "side": 1,
+      "message": "`aec_dump_input_string` has now been removed from SimulationSettings. So, if() condition has been changed to only depend on settings.aec_dump_input_filename.",
+      "parentUuid": "8005c050_05267d06",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 80
+      },
+      "revId": "34ff13815e1bca39eda1834f41f47de4a75a350b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
