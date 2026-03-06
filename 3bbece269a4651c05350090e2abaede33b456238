@@ -86,6 +86,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb96d8a_d76eb9cb",
+        "filename": "common_audio/window_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T11:53:25Z",
+      "side": 1,
+      "message": "I can stop using that.....",
+      "parentUuid": "c0fb7622_d0877da6",
+      "revId": "3bbece269a4651c05350090e2abaede33b456238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "477af8f4_3769b793",
@@ -103,6 +121,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e248df_489fb60c",
+        "filename": "modules/audio_processing/aec3/matched_filter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T11:53:25Z",
+      "side": 1,
+      "message": "Gemini wanted to do something that didn\u0027t work, and did this patch instead of reverting \"to fit with the style of surrounding code\" :-( Reverting that change.",
+      "parentUuid": "477af8f4_3769b793",
+      "revId": "3bbece269a4651c05350090e2abaede33b456238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bc29c85_ee0a8304",
@@ -116,6 +152,30 @@
       "writtenOn": "2026-03-06T11:38:35Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "3bbece269a4651c05350090e2abaede33b456238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d580fd3d_4302e3eb",
+        "filename": "p2p/base/wrapping_active_ice_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T11:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bc29c85_ee0a8304",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -149,6 +209,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac43e488_0cd65533",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T11:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93d095b4_50839a20",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "3bbece269a4651c05350090e2abaede33b456238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19de3410_7485cb82",
@@ -162,6 +246,24 @@
       "writtenOn": "2026-03-06T11:38:35Z",
       "side": 1,
       "message": "is it related?",
+      "revId": "3bbece269a4651c05350090e2abaede33b456238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f299eb7c_53ec183d",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T11:53:25Z",
+      "side": 1,
+      "message": "Not worth putting back :-) 5000 Rights and 500 rights in the codebase...",
+      "parentUuid": "19de3410_7485cb82",
       "revId": "3bbece269a4651c05350090e2abaede33b456238",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
