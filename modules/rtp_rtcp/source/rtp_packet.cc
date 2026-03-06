@@ -21,6 +21,7 @@
 #include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtp_header_extensions.h"
+#include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/logging.h"
@@ -109,12 +110,11 @@ bool RtpPacket::Parse(CopyOnWriteBuffer buffer) {
 }
 
 std::vector<uint32_t> RtpPacket::Csrcs() const {
-  size_t num_csrc = data()[0] & 0x0F;
+  size_t num_csrc = buffer()[0] & 0x0F;
   RTC_DCHECK_GE(capacity(), kFixedHeaderSize + num_csrc * 4);
   std::vector<uint32_t> csrcs(num_csrc);
   for (size_t i = 0; i < num_csrc; ++i) {
-    csrcs[i] =
-        ByteReader<uint32_t>::ReadBigEndian(&data()[kFixedHeaderSize + i * 4]);
+    csrcs[i] = GetBE32(buffer().subspan(kFixedHeaderSize + i * 4));
   }
   return csrcs;
 }
@@ -138,16 +138,16 @@ void RtpPacket::CopyHeaderFrom(const RtpPacket& packet) {
 void RtpPacket::SetMarker(bool marker_bit) {
   marker_ = marker_bit;
   if (marker_) {
-    WriteAt(1, data()[1] | 0x80);
+    WriteAt(1, buffer()[1] | 0x80);
   } else {
-    WriteAt(1, data()[1] & 0x7F);
+    WriteAt(1, buffer()[1] & 0x7F);
   }
 }
 
 void RtpPacket::SetPayloadType(uint8_t payload_type) {
   RTC_DCHECK_LE(payload_type, 0x7Fu);
   payload_type_ = payload_type;
-  WriteAt(1, (data()[1] & 0x80) | payload_type);
+  WriteAt(1, (buffer()[1] & 0x80) | payload_type);
 }
 
 void RtpPacket::SetSequenceNumber(uint16_t seq_no) {
@@ -223,7 +223,7 @@ void RtpPacket::SetCsrcs(std::span<const uint32_t> csrcs) {
   RTC_DCHECK_LE(csrcs.size(), 0x0fu);
   RTC_DCHECK_LE(kFixedHeaderSize + 4 * csrcs.size(), capacity());
   payload_offset_ = kFixedHeaderSize + 4 * csrcs.size();
-  WriteAt(0, (data()[0] & 0xF0) | dchecked_cast<uint8_t>(csrcs.size()));
+  WriteAt(0, (buffer()[0] & 0xF0) | dchecked_cast<uint8_t>(csrcs.size()));
   size_t offset = kFixedHeaderSize;
   for (uint32_t csrc : csrcs) {
     ByteWriter<uint32_t>::WriteBigEndian(WriteAt(offset), csrc);
@@ -260,7 +260,7 @@ std::span<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
     return {};
   }
 
-  const size_t num_csrc = data()[0] & 0x0F;
+  const size_t num_csrc = buffer()[0] & 0x0F;
   const size_t extensions_offset = kFixedHeaderSize + (num_csrc * 4) + 4;
   // Determine if two-byte header is required for the extension based on id and
   // length. Please note that a length of 0 also requires two-byte header
@@ -272,8 +272,7 @@ std::span<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
 
   uint16_t profile_id;
   if (extensions_size_ > 0) {
-    profile_id =
-        ByteReader<uint16_t>::ReadBigEndian(data() + extensions_offset - 4);
+    profile_id = GetBE16(buffer().subspan(extensions_offset - 4));
     if (profile_id == kOneByteExtensionProfileId && two_byte_header_required) {
       // Is buffer size big enough to fit promotion and new data field?
       // The header extension will grow with one byte per already allocated
@@ -313,7 +312,7 @@ std::span<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
   // All checks passed, write down the extension headers.
   if (extensions_size_ == 0) {
     RTC_DCHECK_EQ(payload_offset_, kFixedHeaderSize + (num_csrc * 4));
-    WriteAt(0, data()[0] | 0x10);  // Set extension bit.
+    WriteAt(0, buffer()[0] | 0x10);  // Set extension bit.
     ByteWriter<uint16_t>::WriteBigEndian(WriteAt(extensions_offset - 4),
                                          profile_id);
   }
@@ -346,13 +345,13 @@ std::span<uint8_t> RtpPacket::AllocateRawExtension(int id, size_t length) {
 }
 
 void RtpPacket::PromoteToTwoByteHeaderExtension() {
-  size_t num_csrc = data()[0] & 0x0F;
+  size_t num_csrc = buffer()[0] & 0x0F;
   size_t extensions_offset = kFixedHeaderSize + (num_csrc * 4) + 4;
 
   RTC_CHECK_GT(extension_entries_.size(), 0);
   RTC_CHECK_EQ(payload_size_, 0);
-  RTC_CHECK_EQ(kOneByteExtensionProfileId, ByteReader<uint16_t>::ReadBigEndian(
-                                               data() + extensions_offset - 4));
+  RTC_CHECK_EQ(kOneByteExtensionProfileId,
+               GetBE16(buffer().subspan(extensions_offset - 4)));
   // Rewrite data.
   // Each extension adds one to the offset. The write-read delta for the last
   // extension is therefore the same as the number of extension entries.
@@ -363,8 +362,9 @@ void RtpPacket::PromoteToTwoByteHeaderExtension() {
     size_t write_index = read_index + write_read_delta;
     // Update offset.
     extension_entry->offset = dchecked_cast<uint16_t>(write_index);
-    // Copy data. Use memmove since read/write regions may overlap.
-    memmove(WriteAt(write_index), data() + read_index, extension_entry->length);
+    // Copy data. Use copy backwards since read/write regions may overlap.
+    absl::c_copy_backward(buffer().subspan(read_index, extension_entry->length),
+                          WriteAt(write_index + extension_entry->length));
     // Rewrite id and length.
     WriteAt(--write_index, extension_entry->length);
     WriteAt(--write_index, extension_entry->id);
@@ -432,9 +432,9 @@ bool RtpPacket::SetPadding(size_t padding_bytes) {
     size_t padding_end = padding_offset + padding_size_;
     memset(WriteAt(padding_offset), 0, padding_size_ - 1);
     WriteAt(padding_end - 1, padding_size_);
-    WriteAt(0, data()[0] | 0x20);  // Set padding bit.
+    WriteAt(0, buffer()[0] | 0x20);  // Set padding bit.
   } else {
-    WriteAt(0, data()[0] & ~0x20);  // Clear padding bit.
+    WriteAt(0, buffer()[0] & ~0x20);  // Clear padding bit.
   }
   return true;
 }
@@ -604,7 +604,7 @@ std::span<const uint8_t> RtpPacket::FindExtension(ExtensionType type) const {
   if (extension_info == nullptr) {
     return {};
   }
-  return std::span(data() + extension_info->offset, extension_info->length);
+  return buffer().subspan(extension_info->offset, extension_info->length);
 }
 
 std::span<uint8_t> RtpPacket::AllocateExtension(ExtensionType type,

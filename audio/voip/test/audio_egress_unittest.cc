@@ -40,6 +40,9 @@
 namespace webrtc {
 namespace {
 
+using ::testing::Each;
+using ::testing::Eq;
+using ::testing::Ne;
 using ::testing::NiceMock;
 using ::testing::Unused;
 
@@ -153,15 +156,7 @@ TEST_F(AudioEgressTest, ProcessAudioWithMute) {
   EXPECT_EQ(rtp_count, kExpected);
 
   // we expect on pcmu payload to result in 255 for silenced payload
-  RTPHeader header;
-  rtp.GetHeader(&header);
-  size_t packet_length = rtp.size();
-  size_t payload_length = packet_length - header.headerLength;
-  size_t payload_data_length = payload_length - header.paddingLength;
-  const uint8_t* payload = rtp.data() + header.headerLength;
-  for (size_t i = 0; i < payload_data_length; ++i) {
-    EXPECT_EQ(*payload++, 255);
-  }
+  EXPECT_THAT(rtp.payload(), Each(Eq(255)));
 }
 
 TEST_F(AudioEgressTest, ProcessAudioWithSineWave) {
@@ -189,15 +184,7 @@ TEST_F(AudioEgressTest, ProcessAudioWithSineWave) {
   EXPECT_EQ(rtp_count, kExpected);
 
   // we expect on pcmu to result in < 255 for payload with sine wave
-  RTPHeader header;
-  rtp.GetHeader(&header);
-  size_t packet_length = rtp.size();
-  size_t payload_length = packet_length - header.headerLength;
-  size_t payload_data_length = payload_length - header.paddingLength;
-  const uint8_t* payload = rtp.data() + header.headerLength;
-  for (size_t i = 0; i < payload_data_length; ++i) {
-    EXPECT_NE(*payload++, 255);
-  }
+  EXPECT_THAT(rtp.payload(), Each(Ne(255)));
 }
 
 TEST_F(AudioEgressTest, SkipAudioEncodingAfterStopSend) {

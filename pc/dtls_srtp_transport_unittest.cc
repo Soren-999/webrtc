@@ -40,10 +40,13 @@
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/thread.h"
 #include "test/create_test_field_trials.h"
+#include "test/gmock.h"
 #include "test/gtest.h"
 
 namespace webrtc {
 namespace {
+
+using ::testing::ElementsAreArray;
 
 constexpr int kRtpAuthTagLen = 10;
 // kRtcpReport also exists as an enum value. Disambiguate.
@@ -149,17 +152,15 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     int prev_received_packets = transport_observer2_.rtp_count();
     ASSERT_TRUE(dtls_srtp_transport1_->SendRtpPacket(&rtp_packet1to2, options,
                                                      PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer2_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer2_.last_recv_rtp_packet().data(),
-                        kPcmuFrame, rtp_len));
+    EXPECT_THAT(transport_observer2_.last_recv_rtp_packet().buffer(),
+                ElementsAreArray(kPcmuFrame, rtp_len));
     EXPECT_EQ(prev_received_packets + 1, transport_observer2_.rtp_count());
 
     prev_received_packets = transport_observer1_.rtp_count();
     ASSERT_TRUE(dtls_srtp_transport2_->SendRtpPacket(&rtp_packet2to1, options,
                                                      PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer1_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer1_.last_recv_rtp_packet().data(),
-                        kPcmuFrame, rtp_len));
+    EXPECT_THAT(transport_observer1_.last_recv_rtp_packet().buffer(),
+                ElementsAreArray(kPcmuFrame, rtp_len));
     EXPECT_EQ(prev_received_packets + 1, transport_observer1_.rtp_count());
   }
 
@@ -182,9 +183,8 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     int prev_received_packets = transport_observer2_.rtcp_count();
     ASSERT_TRUE(dtls_srtp_transport1_->SendRtcpPacket(&rtcp_packet1to2, options,
                                                       PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer2_.last_recv_rtcp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer2_.last_recv_rtcp_packet().data(),
-                        kRtcpReportForTest, rtcp_len));
+    EXPECT_THAT(std::span(ransport_observer2_.last_recv_rtcp_packet()),
+                ElementsAreArray(kRtcpReportForTest, rtcp_len));
     EXPECT_EQ(prev_received_packets + 1, transport_observer2_.rtcp_count());
 
     // Do the same thing in the opposite direction;
@@ -244,9 +244,8 @@ class DtlsSrtpTransportTest : public ::testing::Test {
     // Do the same thing in the opposite direction.
     ASSERT_TRUE(dtls_srtp_transport2_->SendRtpPacket(&rtp_packet2to1, options,
                                                      PF_SRTP_BYPASS));
-    ASSERT_TRUE(transport_observer1_.last_recv_rtp_packet().data());
-    EXPECT_EQ(0, memcmp(transport_observer1_.last_recv_rtp_packet().data(),
-                        original_rtp_data, rtp_len));
+    EXPECT_THAT(transport_observer1_.last_recv_rtp_packet().buffer(),
+                ElementsAreArray(original_rtp_data, rtp_len));
     // Get the encrypted packet from underneath packet transport and verify the
     // data and header extension are actually encrypted.
     fake_dtls_transport = static_cast<FakeDtlsTransport*>(

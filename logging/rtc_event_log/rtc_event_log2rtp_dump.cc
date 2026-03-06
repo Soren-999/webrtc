@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/algorithm/container.h"
 #include "absl/flags/flag.h"
 #include "absl/flags/parse.h"
 #include "absl/flags/usage.h"
@@ -138,8 +139,7 @@ void ConvertRtpPacket(
   RTC_DCHECK_EQ(reconstructed_packet.size(), incoming.rtp.header_length);
   RTC_DCHECK_EQ(reconstructed_packet.headers_size(),
                 incoming.rtp.header_length);
-  memcpy(packet->data, reconstructed_packet.data(),
-         reconstructed_packet.headers_size());
+  absl::c_copy(reconstructed_packet.buffer(), std::begin(packet->data));
   packet->length = reconstructed_packet.headers_size();
   packet->original_length = incoming.rtp.total_length;
   packet->time_ms = incoming.log_time_ms();

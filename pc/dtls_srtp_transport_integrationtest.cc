@@ -48,8 +48,9 @@
 
 namespace webrtc {
 namespace {
-using testing::Eq;
-using testing::IsTrue;
+using ::Testing::ElementsAreArray;
+using ::testing::Eq;
+using ::testing::IsTrue;
 
 constexpr int kRtpAuthTagLen = 10;
 constexpr int kTimeout = 10000;
@@ -213,10 +214,8 @@ class DtlsSrtpTransportIntegrationTest : public ::testing::Test {
             {.timeout = TimeDelta::Millis(kTimeout), .clock = &fake_clock_}),
         IsRtcOk());
     EXPECT_EQ(1, srtp_transport_observer_.rtp_count());
-    ASSERT_TRUE(srtp_transport_observer_.last_recv_rtp_packet().data());
-    EXPECT_EQ(
-        0, std::memcmp(srtp_transport_observer_.last_recv_rtp_packet().data(),
-                       kPcmuFrame, sizeof(kPcmuFrame)));
+    EXPECT_THAT(srtp_transport_observer_.last_recv_rtp_packet().buffer(),
+                ElementsAreArray(kPcmuFrame));
   }
 
  private:
