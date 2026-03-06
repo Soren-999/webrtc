@@ -11,8 +11,8 @@
 #include "net/dcsctp/packet/bounded_byte_reader.h"
 
 #include <cstdint>
+#include <span>
 
-#include "api/array_view.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
