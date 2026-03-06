@@ -82,6 +82,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e87d9c_28dc66b7",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-06T08:44:39Z",
+      "side": 1,
+      "message": "Zeroing-the samples is probably the right thing to do for users experiencing this during calls, but that will mask this error as it will appear to the user as a no-audio issue.\nNot zeroing the samples should be safe in this location as the AudioFrame is already populated (but with the wrong audio due to an incorrect resampling).\n\nAs I see it, either of these will result in unusable calls for the user, but one of them is more easily detectable than the other.",
+      "parentUuid": "4b874dd2_eea347a8",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aacea2af_1fa2658d",
