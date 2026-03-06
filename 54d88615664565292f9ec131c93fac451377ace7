@@ -39,6 +39,30 @@
       },
       "revId": "54d88615664565292f9ec131c93fac451377ace7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18416b6_2fc86c3b",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-06T13:06:11Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like there are side effects. However, this fixes a problem that shouldn\u0027t be happening, so side effects of something that previously wasn\u0027t known to happen, may also be something we\u0027ll find out.",
+      "parentUuid": "77fa9d62_9ed4cb8a",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "54d88615664565292f9ec131c93fac451377ace7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
