@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a213780f_6b925717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-06T13:20:29Z",
+      "side": 1,
+      "message": "Seems we have name collisions :-(\nAwaiting resolution.",
+      "revId": "f82c0e7edc3b33d291e07c42ec2b9d7d76896553",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
