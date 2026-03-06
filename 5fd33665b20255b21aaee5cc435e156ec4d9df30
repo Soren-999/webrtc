@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a924a2_8116b0f8",
+        "filename": "pc/sframe_enablement_delegate.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-06T10:44:39Z",
+      "side": 1,
+      "message": "I\u0027m not really a fan of this name, but couldnt think of a better name.",
+      "revId": "5fd33665b20255b21aaee5cc435e156ec4d9df30",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
