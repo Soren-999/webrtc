@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953d8e35_8bffd96c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T14:30:14Z",
+      "side": 1,
+      "message": "patchset#1 is the original change \npatchset#2 adds the missing build dependency.",
+      "revId": "6a9aae3c3e4ad59db612b2b5e7c089b6bb7d3283",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
