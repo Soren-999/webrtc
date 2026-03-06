@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b874dd2_eea347a8",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-06T08:38:22Z",
+      "side": 1,
+      "message": "Done. Good point - since this is an exceptional case, I think we should go with the `AudioFrameOperations::Mute` recommendation.",
+      "parentUuid": "7b1892f6_38c96939",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aacea2af_1fa2658d",
@@ -81,6 +105,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feb72f2_4367b592",
+        "filename": "modules/audio_coding/acm2/acm_resampler_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-06T08:38:22Z",
+      "side": 1,
+      "message": "Done! 😊",
+      "parentUuid": "aacea2af_1fa2658d",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f504db9a_c664fcf6",
@@ -94,6 +142,30 @@
       "writtenOn": "2026-03-06T08:16:29Z",
       "side": 1,
       "message": "Nit: Should we also add a test for the opposite? I.e., to verify that it passes a valid condition and does not mute?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "7c944fcf7e3ed26eacbd86641b01f0235073695c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c56684_1eb13e9d",
+        "filename": "modules/audio_coding/acm2/acm_resampler_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-06T08:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f504db9a_c664fcf6",
       "range": {
         "startLine": 44,
         "startChar": 2,
