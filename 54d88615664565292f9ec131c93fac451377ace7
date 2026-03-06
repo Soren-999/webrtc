@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77fa9d62_9ed4cb8a",
+        "filename": "modules/audio_coding/acm2/acm_resampler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-06T08:48:59Z",
+      "side": 1,
+      "message": "Are there any side-effects of this in the code that follows later in the audio pipeline?\n\nFrom what I understand, this sets the sample rate to be a rate that the AudioFrame don\u0027t have sufficient space for (given the channel count at hand).",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "54d88615664565292f9ec131c93fac451377ace7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
