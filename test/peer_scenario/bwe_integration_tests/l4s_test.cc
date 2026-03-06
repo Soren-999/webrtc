@@ -123,7 +123,7 @@ TEST(L4STest, NegotiateAndUseCcfbIfEnabled) {
 
   PeerScenarioClient::Config config;
   config.field_trials.Set("WebRTC-RFC8888CongestionControlFeedback",
-                          "Enabled,offer:true");
+                          "Enabled,offer:true,wildcard:true");
   config.disable_encryption = true;
   PeerScenarioClient* caller = s.CreateClient(config);
   PeerScenarioClient* callee = s.CreateClient(config);
@@ -201,7 +201,7 @@ TEST(L4STest, NoCcfbSentAfterRenegotiationAndCallerCachesLocalDescription) {
   PeerScenarioClient::Config caller_config;
   caller_config.disable_encryption = true;
   caller_config.field_trials.Set("WebRTC-RFC8888CongestionControlFeedback",
-                                 "Enabled,offer:true");
+                                 "Enabled,offer:true,wildcard:true");
   PeerScenarioClient* caller = s.CreateClient(caller_config);
 
   PeerScenarioClient::Config callee_config;

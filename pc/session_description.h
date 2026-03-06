@@ -119,7 +119,20 @@ class MediaContentDescription {
   // In an answer, only one of rtcp_fb_ack_transport_cc() and rtcp_fb_ack_ccfb()
   // can be true.
   bool rtcp_fb_ack_ccfb() const { return rtcp_fb_ack_ccfb_; }
-  void set_rtcp_fb_ack_ccfb(bool enable) { rtcp_fb_ack_ccfb_ = enable; }
+  void set_rtcp_fb_ack_ccfb(bool enable) {
+    rtcp_fb_ack_ccfb_ = enable;
+    // TODO: crbug.com/489794442 - currently uses per-codec feedback instead of
+    // wildcard.
+    FeedbackParam ccfb = {"ack", "ccfb"};
+    for (auto& codec : codecs_) {
+      if (enable && !codec.feedback_params.Has(ccfb)) {
+        codec.feedback_params.Add(ccfb);
+      }
+      if (!enable) {
+        codec.feedback_params.Remove(ccfb);
+      }
+    }
+  }
 
   // Support of Transport-wide congestion control feedback.
   // https://datatracker.ietf.org/doc/html/draft-holmer-rmcat-transport-wide-cc-extensions-01

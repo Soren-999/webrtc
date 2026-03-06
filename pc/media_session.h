@@ -178,9 +178,11 @@ class MediaSessionDescriptionFactory {
     return ssrc_generator_.get();
   }
 
-  // Feedback format according to RFC-8888 will be offered if true.
+  // Feedback format according to RFC 8888 will be offered if true.
   const bool offer_rfc_8888_;
-  // Feedback format according to RFC-8888 will be accepted if offered.
+  // Feedback format according to RFC 8888 will use a=rtcp-fb:* if true.
+  const bool use_rfc_8888_wildcard_;
+  // Feedback format according to RFC 8888 will be accepted if offered.
   const bool accept_offer_with_rfc_8888_;
   bool is_unified_plan_ = false;
   // This object may or may not be owned by this class.

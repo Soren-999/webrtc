@@ -63,6 +63,20 @@ TEST_F(PeerConnectionCongestionControlTest, OfferContainsCcfbIfFieldTrial) {
   std::unique_ptr<SessionDescriptionInterface> offer =
       caller()->CreateOfferAndWait();
   std::string offer_str = absl::StrCat(*offer);
+  EXPECT_THAT(offer_str, HasSubstr(" ack ccfb\r\n"));
+  EXPECT_THAT(offer_str, Not(HasSubstr("a=rtcp-fb:* ack ccfb\r\n")));
+}
+
+TEST_F(PeerConnectionCongestionControlTest,
+       OfferContainsCcfbIfFieldTrialWildcard) {
+  SetFieldTrials(
+      "WebRTC-RFC8888CongestionControlFeedback/"
+      "Enabled,offer:true,wildcard:true/");
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  caller()->AddAudioVideoTracks();
+  std::unique_ptr<SessionDescriptionInterface> offer =
+      caller()->CreateOfferAndWait();
+  std::string offer_str = absl::StrCat(*offer);
   EXPECT_THAT(offer_str, HasSubstr("a=rtcp-fb:* ack ccfb\r\n"));
 }
 

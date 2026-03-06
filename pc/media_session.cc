@@ -675,6 +675,17 @@ bool OfferRfc8888(const FieldTrialsView& field_trials) {
   return false;
 }
 
+bool UseRfc8888Wildcard(const FieldTrialsView& field_trials) {
+  if (field_trials.IsEnabled("WebRTC-RFC8888CongestionControlFeedback")) {
+    FieldTrialParameter<bool> offer_rfc_8888_wildcard("wildcard", false);
+    ParseFieldTrial(
+        {&offer_rfc_8888_wildcard},
+        field_trials.Lookup("WebRTC-RFC8888CongestionControlFeedback"));
+    return offer_rfc_8888_wildcard;
+  }
+  return false;
+}
+
 bool AcceptOfferWithRfc8888(const FieldTrialsView& field_trials) {
   return field_trials.IsEnabled("WebRTC-RFC8888CongestionControlFeedback");
 }
@@ -690,6 +701,8 @@ MediaSessionDescriptionFactory::MediaSessionDescriptionFactory(
     SctpTransportFactoryInterface* sctp_factory,
     CodecLookupHelper* codec_lookup_helper)
     : offer_rfc_8888_(OfferRfc8888(transport_desc_factory->trials())),
+      use_rfc_8888_wildcard_(
+          UseRfc8888Wildcard(transport_desc_factory->trials())),
       accept_offer_with_rfc_8888_(
           AcceptOfferWithRfc8888(transport_desc_factory->trials())),
       ssrc_generator_(ssrc_generator),
@@ -1202,6 +1215,16 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
   }
   // RFC 8888 support.
   content_description->set_rtcp_fb_ack_ccfb(offer_rfc_8888_);
+  FeedbackParam ccfb_param = {"ack", "ccfb"};
+  for (auto& codec : codecs_to_include) {
+    if (use_rfc_8888_wildcard_ && codec.feedback_params.Has(ccfb_param)) {
+      codec.feedback_params.Remove(ccfb_param);
+    }
+    if (offer_rfc_8888_ && !use_rfc_8888_wildcard_ &&
+        !codec.feedback_params.Has(ccfb_param)) {
+      codec.feedback_params.Add(ccfb_param);
+    }
+  }
   auto error = CreateMediaContentOffer(
       media_description_options, session_options, codecs_to_include,
       header_extensions, ssrc_generator(), current_streams,
@@ -1387,8 +1410,10 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForAnswer(
   if (offer_content_description->rtcp_fb_ack_ccfb()) {
     if (accept_offer_with_rfc_8888_ && include_ccfb_in_answer) {
       answer_content->set_rtcp_fb_ack_ccfb(true);
-      for (auto& codec : codecs_to_include) {
-        codec.feedback_params.Remove(FeedbackParam(kRtcpFbParamTransportCc));
+      if (use_rfc_8888_wildcard_) {
+        for (auto& codec : codecs_to_include) {
+          codec.feedback_params.Remove(FeedbackParam(kRtcpFbParamTransportCc));
+        }
       }
     }
   }
