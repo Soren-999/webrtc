@@ -171,8 +171,8 @@ class VideoSendStream {
 
     ~Config();
 
-    // Mostly used by tests.  Avoid creating copies if you can.
-    Config Copy() const { return Config(*this); }
+    // Config is move-only, but provides a custom copy for tests.
+    Config Copy() const;
 
     std::string ToString() const;
 
@@ -217,11 +217,6 @@ class VideoSendStream {
     CryptoOptions crypto_options;
 
     scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer;
-
-   private:
-    // Access to the copy constructor is private to force use of the Copy()
-    // method for those exceptional cases where we do use it.
-    Config(const Config&);
   };
 
   // Starts stream activity.

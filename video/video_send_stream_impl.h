@@ -213,7 +213,7 @@ class VideoSendStreamImpl : public webrtc::VideoSendStream,
 
   SendStatisticsProxy stats_proxy_;
   OnSendPacketObserver send_packet_observer_;
-  const VideoSendStream::Config config_;
+  VideoSendStream::Config config_;
   const VideoEncoderConfig::ContentType content_type_;
   std::unique_ptr<VideoStreamEncoderInterface> video_stream_encoder_;
   EncoderRtcpFeedback encoder_feedback_;

@@ -100,7 +100,6 @@ std::string VideoSendStream::Stats::ToString(int64_t time_ms) const {
   return ss.str();
 }
 
-VideoSendStream::Config::Config(const Config&) = default;
 VideoSendStream::Config::Config(Config&&) = default;
 VideoSendStream::Config::Config(Transport* send_transport)
     : rtp(),
@@ -109,6 +108,28 @@ VideoSendStream::Config::Config(Transport* send_transport)
 
 VideoSendStream::Config& VideoSendStream::Config::operator=(Config&&) = default;
 VideoSendStream::Config::Config::~Config() = default;
+
+VideoSendStream::Config VideoSendStream::Config::Copy() const {
+  Config new_config(send_transport);
+  new_config.rtp = rtp;
+  new_config.rtcp_report_interval_ms = rtcp_report_interval_ms;
+  new_config.render_delay_ms = render_delay_ms;
+  new_config.target_delay_ms = target_delay_ms;
+  new_config.suspend_below_min_bitrate = suspend_below_min_bitrate;
+  new_config.periodic_alr_bandwidth_probing = periodic_alr_bandwidth_probing;
+  new_config.frame_encryptor = frame_encryptor;
+  new_config.encoder_selector = encoder_selector;
+  new_config.crypto_options = crypto_options;
+  new_config.frame_transformer = frame_transformer;
+  new_config.encoder_settings.experiment_cpu_load_estimator =
+      encoder_settings.experiment_cpu_load_estimator;
+  new_config.encoder_settings.encoder_factory =
+      encoder_settings.encoder_factory;
+  new_config.encoder_settings.bitrate_allocator_factory =
+      encoder_settings.bitrate_allocator_factory;
+  new_config.encoder_settings.capabilities = encoder_settings.capabilities;
+  return new_config;
+}
 
 std::string VideoSendStream::Config::ToString() const {
   StringBuilder ss;
