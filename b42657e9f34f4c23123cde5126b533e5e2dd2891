@@ -16,6 +16,24 @@
       "message": "(Commenting early because Gerritt told me you were working on this)\n\nUpleveling - should we do a general cleanup of replacing custom callback types with AnyInvocable?\n\nI have noticed the issue with callbacks as members of init structs in other places; what should the general guidance be?\n\nAnother architectural: Is the WebRtcVideoSendStream class really worth having? It seems like an implementation detail of VideoSendChannel.",
       "revId": "b42657e9f34f4c23123cde5126b533e5e2dd2891",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab2b240_98eee8bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-07T17:17:25Z",
+      "side": 1,
+      "message": "Since this tends to be a tricky exercise to do with subtle side effects, I don\u0027t think we should do a general cleanup. Based on what I\u0027m seeing, it would likely cause surprising behavioral changes that get lost during a large scope change.\n\nHaving said that, there are certain things that are possible with AnyInvocable type callback objects, that are harder to do with interfaces - especially when those interfaces are implemented by a class such as the channel class, that does not have the narrower \"stream\" context in the callback implementation. It can be very simplify things quite a bit to be able to bundle that state with the callback. So, as far as new code goes and guidance, I\u0027d go with callback objects.\n\nThe `WebRtcVideoSendStream` was created at some point to, supposedly simplify things, but I\u0027m not sure it does. Things were split between receive and send sides, but it was done in a copy/paste way such that both classes actually continued to have member variables for both :-| That was the state of the code for many years. I removed some of this fairly recently.  It may not be that useful, and perhaps there are even more layers that could be removed, but it\u0027s a lot of code to grok.",
+      "parentUuid": "b7a5257d_40e51ca0",
+      "revId": "b42657e9f34f4c23123cde5126b533e5e2dd2891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
