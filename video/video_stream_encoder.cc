@@ -706,7 +706,7 @@ VideoStreamEncoder::VideoStreamEncoder(
     const Environment& env,
     uint32_t number_of_cores,
     VideoStreamEncoderObserver* encoder_stats_observer,
-    const VideoStreamEncoderSettings& settings,
+    VideoStreamEncoderSettings settings,
     std::unique_ptr<OveruseFrameDetector> overuse_detector,
     std::unique_ptr<FrameCadenceAdapterInterface> frame_cadence_adapter,
     std::unique_ptr<TaskQueueBase, TaskQueueDeleter> encoder_queue,
@@ -715,14 +715,14 @@ VideoStreamEncoder::VideoStreamEncoder(
     : env_(env),
       worker_queue_(TaskQueueBase::Current()),
       number_of_cores_(number_of_cores),
-      settings_(settings),
+      settings_(std::move(settings)),
       allocation_cb_type_(allocation_cb_type),
       rate_control_settings_(env_.field_trials()),
       encoder_selector_from_constructor_(encoder_selector),
       encoder_selector_from_factory_(
           encoder_selector_from_constructor_
               ? nullptr
-              : settings.encoder_factory->GetEncoderSelector()),
+              : settings_.encoder_factory->GetEncoderSelector()),
       encoder_selector_(encoder_selector_from_constructor_
                             ? encoder_selector_from_constructor_
                             : encoder_selector_from_factory_.get()),
@@ -1591,7 +1591,8 @@ void VideoStreamEncoder::RequestEncoderSwitch() {
     if (!env_.field_trials().IsDisabled(
             kSwitchEncoderFollowCodecPreferenceOrderFieldTrial)) {
       encoder_fallback_requested_ = true;
-      settings_.encoder_switch_request_callback->RequestEncoderFallback();
+      settings_.encoder_switch_request_callback(
+          std::nullopt, /*allow_default_fallback=*/false);
       return;
     } else {
       preferred_fallback_encoder =
@@ -1599,8 +1600,8 @@ void VideoStreamEncoder::RequestEncoderSwitch() {
     }
   }
 
-  settings_.encoder_switch_request_callback->RequestEncoderSwitch(
-      *preferred_fallback_encoder, /*allow_default_fallback=*/true);
+  settings_.encoder_switch_request_callback(*preferred_fallback_encoder,
+                                            /*allow_default_fallback=*/true);
 }
 
 void VideoStreamEncoder::OnEncoderSettingsChanged() {
@@ -1939,7 +1940,7 @@ void VideoStreamEncoder::MaybeEncodeVideoFrame(const VideoFrame& video_frame,
         settings_.encoder_switch_request_callback && encoder_selector_) {
       if (auto encoder = encoder_selector_->OnResolutionChange(
               {video_frame.width(), video_frame.height()})) {
-        settings_.encoder_switch_request_callback->RequestEncoderSwitch(
+        settings_.encoder_switch_request_callback(
             *encoder, /*allow_default_fallback=*/false);
       }
     }
@@ -2529,7 +2530,7 @@ void VideoStreamEncoder::OnBitrateUpdated(DataRate target_bitrate,
   if (!video_is_suspended && settings_.encoder_switch_request_callback &&
       encoder_selector_) {
     if (auto encoder = encoder_selector_->OnAvailableBitrate(link_allocation)) {
-      settings_.encoder_switch_request_callback->RequestEncoderSwitch(
+      settings_.encoder_switch_request_callback(
           *encoder, /*allow_default_fallback=*/false);
     }
   }

@@ -93,7 +93,7 @@ class VideoStreamEncoder : public VideoStreamEncoderInterface,
       const Environment& env,
       uint32_t number_of_cores,
       VideoStreamEncoderObserver* encoder_stats_observer,
-      const VideoStreamEncoderSettings& settings,
+      VideoStreamEncoderSettings settings,
       std::unique_ptr<OveruseFrameDetector> overuse_detector,
       std::unique_ptr<FrameCadenceAdapterInterface> frame_cadence_adapter,
       std::unique_ptr<TaskQueueBase, TaskQueueDeleter> encoder_queue,
@@ -306,7 +306,7 @@ class VideoStreamEncoder : public VideoStreamEncoderInterface,
   const int number_of_cores_;
 
   EncoderSink* sink_ = nullptr;
-  const VideoStreamEncoderSettings settings_;
+  VideoStreamEncoderSettings settings_;
   const BitrateAllocationCallbackType allocation_cb_type_;
   const RateControlSettings rate_control_settings_;
 
