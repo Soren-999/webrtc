@@ -219,6 +219,9 @@ class SctpDataChannel : public DataChannelInterface {
   // Called when the amount of data buffered to be sent falls to or below the
   // threshold set when calling `SetBufferedAmountLowThreshold`.
   void OnBufferedAmountLow();
+  // Called when the data channel's max-message-size has changed as a result
+  // of SDP negotiation.
+  void OnMaxMessageSize(int max_message_size);
 
   DataChannelStats GetStats() const;
 

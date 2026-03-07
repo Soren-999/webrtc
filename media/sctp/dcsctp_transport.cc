@@ -251,6 +251,9 @@ bool DcSctpTransport::Start(const SctpOptions& options) {
   for (const auto& [sid, stream_state] : stream_states_) {
     socket_->SetStreamPriority(sid, stream_state.priority);
   }
+  if (data_channel_sink_) {
+    data_channel_sink_->OnMaxMessageSize(options.max_message_size);
+  }
 
   return true;
 }
