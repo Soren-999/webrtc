@@ -440,21 +440,24 @@ class VideoStreamEncoderUnderTest : public VideoStreamEncoder {
       std::unique_ptr<FrameCadenceAdapterInterface> cadence_adapter,
       std::unique_ptr<TaskQueueBase, TaskQueueDeleter> encoder_queue,
       SendStatisticsProxy* stats_proxy,
-      const VideoStreamEncoderSettings& settings,
+      VideoStreamEncoderSettings settings,
       VideoStreamEncoder::BitrateAllocationCallbackType
           allocation_callback_type,
-      int num_cores)
+      int num_cores,
+      EncoderSwitchRequestCallback encoder_switch_request_callback = nullptr)
       : VideoStreamEncoder(
             env,
             num_cores,
             stats_proxy,
-            settings,
+            std::move(settings),
             std::unique_ptr<OveruseFrameDetector>(
                 overuse_detector_proxy_ =
                     new CpuOveruseDetectorProxy(env, stats_proxy)),
             std::move(cadence_adapter),
             std::move(encoder_queue),
-            allocation_callback_type),
+            allocation_callback_type,
+            nullptr,  // encoder_selector
+            std::move(encoder_switch_request_callback)),
         time_controller_(time_controller),
         fake_cpu_resource_(FakeResource::Create("FakeResource[CPU]")),
         fake_quality_resource_(FakeResource::Create("FakeResource[QP]")),
@@ -760,7 +763,7 @@ class SimpleVideoStreamEncoderFactory {
     auto result = std::make_unique<AdaptedVideoStreamEncoder>(
         env_,
         /*number_of_cores=*/1,
-        /*stats_proxy=*/stats_proxy_.get(), encoder_settings_,
+        /*stats_proxy=*/stats_proxy_.get(), std::move(encoder_settings_),
         std::make_unique<CpuOveruseDetectorProxy>(env_,
                                                   /*stats_proxy=*/nullptr),
         std::move(zero_hertz_adapter), std::move(encoder_queue),
@@ -902,7 +905,8 @@ class VideoStreamEncoderTest : public ::testing::Test {
             video_send_config_,
             VideoEncoderConfig::ContentType::kRealtimeVideo,
             field_trials_)),
-        sink_(&time_controller_, &fake_encoder_) {}
+        sink_(&time_controller_, &fake_encoder_),
+        encoder_switch_request_callback_(nullptr) {}
 
   void SetUp() override {
     metrics::Reset();
@@ -953,11 +957,12 @@ class VideoStreamEncoderTest : public ::testing::Test {
       env_ = factory.Create();
     }
 
+    VideoStreamEncoderSettings settings = video_send_config_.encoder_settings;
     video_stream_encoder_ = std::make_unique<VideoStreamEncoderUnderTest>(
         env_, &time_controller_, std::move(cadence_adapter),
-        std::move(encoder_queue), stats_proxy_.get(),
-        video_send_config_.encoder_settings, allocation_callback_type,
-        num_cores);
+        std::move(encoder_queue), stats_proxy_.get(), std::move(settings),
+        allocation_callback_type, num_cores,
+        std::move(encoder_switch_request_callback_));
     video_stream_encoder_->SetSink(&sink_, /*rotation_applied=*/false);
     video_stream_encoder_->SetSource(&video_source_,
                                      DegradationPreference::MAINTAIN_FRAMERATE);
@@ -1770,6 +1775,7 @@ class VideoStreamEncoderTest : public ::testing::Test {
   TestSink sink_;
   AdaptingFrameForwarder video_source_{&time_controller_};
   std::unique_ptr<VideoStreamEncoderUnderTest> video_stream_encoder_;
+  EncoderSwitchRequestCallback encoder_switch_request_callback_;
 };
 
 TEST_F(VideoStreamEncoderTest, EncodeOneFrame) {
@@ -8429,12 +8435,22 @@ TEST_F(VideoStreamEncoderTest, EncoderRatesPropagatedOnReconfigure) {
   video_stream_encoder_->Stop();
 }
 
-struct MockEncoderSwitchRequestCallback : public EncoderSwitchRequestCallback {
-  MOCK_METHOD(void, RequestEncoderFallback, (), (override));
+struct MockEncoderSwitchRequestCallback {
+  MOCK_METHOD(void, RequestEncoderFallback, ());
   MOCK_METHOD(void,
               RequestEncoderSwitch,
-              (const SdpVideoFormat& format, bool allow_default_fallback),
-              (override));
+              (const SdpVideoFormat& format, bool allow_default_fallback));
+
+  EncoderSwitchRequestCallback GetCallback() {
+    return [this](std::optional<SdpVideoFormat> format,
+                  bool allow_default_fallback) {
+      if (format) {
+        RequestEncoderSwitch(*format, allow_default_fallback);
+      } else {
+        RequestEncoderFallback();
+      }
+    };
+  }
 };
 
 TEST_F(VideoStreamEncoderTest, EncoderSelectorCurrentEncoderIsSignaled) {
@@ -8466,8 +8482,7 @@ TEST_F(VideoStreamEncoderTest, EncoderSelectorBitrateSwitch) {
 
   NiceMock<MockEncoderSelector> encoder_selector;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &fake_encoder_, &encoder_selector);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -8496,8 +8511,7 @@ TEST_F(VideoStreamEncoderTest, EncoderSelectorBitrateSwitch) {
 TEST_F(VideoStreamEncoderTest, EncoderSelectorResolutionSwitch) {
   NiceMock<MockEncoderSelector> encoder_selector;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &fake_encoder_, &encoder_selector);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -8537,8 +8551,7 @@ TEST_F(VideoStreamEncoderTest, EncoderSelectorBrokenEncoderSwitch) {
   NiceMock<MockVideoEncoder> video_encoder;
   NiceMock<MockEncoderSelector> encoder_selector;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &video_encoder, &encoder_selector);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -8586,8 +8599,7 @@ TEST_F(VideoStreamEncoderTest, SwitchEncoderOnInitFailureWithEncoderSelector) {
   NiceMock<MockVideoEncoder> video_encoder;
   NiceMock<MockEncoderSelector> encoder_selector;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &video_encoder, &encoder_selector);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -8633,8 +8645,7 @@ TEST_F(VideoStreamEncoderTest,
 
   NiceMock<MockVideoEncoder> video_encoder;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &video_encoder, /*encoder_selector=*/nullptr);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -8683,8 +8694,7 @@ TEST_F(VideoStreamEncoderTest, NullEncoderReturnSwitch) {
 
   NiceMock<MockEncoderSelector> encoder_selector;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory =
       std::make_unique<test::VideoEncoderNullableProxyFactory>(
           /*encoder=*/nullptr, &encoder_selector);
@@ -8731,8 +8741,7 @@ TEST_F(VideoStreamEncoderTest, NoPreferenceDefaultFallbackToVP8Disabled) {
 
   NiceMock<MockVideoEncoder> video_encoder;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &video_encoder, /*encoder_selector=*/nullptr);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -8792,8 +8801,7 @@ TEST_F(VideoStreamEncoderTest,
 
   NiceMock<MockVideoEncoder> video_encoder;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &video_encoder, /*encoder_selector=*/nullptr);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -8867,8 +8875,7 @@ TEST_F(VideoStreamEncoderTest, NoPreferenceDefaultFallbackToVP8Enabled) {
 
   NiceMock<MockVideoEncoder> video_encoder;
   StrictMock<MockEncoderSwitchRequestCallback> switch_callback;
-  video_send_config_.encoder_settings.encoder_switch_request_callback =
-      &switch_callback;
+  encoder_switch_request_callback_ = switch_callback.GetCallback();
   auto encoder_factory = std::make_unique<test::VideoEncoderProxyFactory>(
       &video_encoder, /*encoder_selector=*/nullptr);
   video_send_config_.encoder_settings.encoder_factory = encoder_factory.get();
@@ -10433,7 +10440,7 @@ TEST(VideoStreamEncoderSimpleTest, CreateDestroy) {
   // doing anything else. This should be fine since the posted init task will
   // simply be deleted.
   VideoStreamEncoder encoder(
-      env, 1, &stats_proxy, encoder_settings,
+      env, 1, &stats_proxy, std::move(encoder_settings),
       std::make_unique<CpuOveruseDetectorProxy>(env, &stats_proxy),
       std::move(adapter), std::move(encoder_queue),
       VideoStreamEncoder::BitrateAllocationCallbackType::

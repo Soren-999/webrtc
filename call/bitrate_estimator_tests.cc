@@ -179,8 +179,7 @@ class BitrateEstimatorTest : public test::CallTest {
               []() { return std::make_unique<test::FakeDecoder>(); }) {
       test_->GetVideoSendConfig()->rtp.ssrcs[0]++;
       send_stream_ = test_->sender_call_->CreateVideoSendStream(
-          test_->GetVideoSendConfig()->Copy(),
-          test_->GetVideoEncoderConfig()->Copy());
+          *test_->GetVideoSendConfig(), test_->GetVideoEncoderConfig()->Copy());
       RTC_DCHECK_EQ(1, test_->GetVideoEncoderConfig()->number_of_streams);
       frame_generator_capturer_ =
           std::make_unique<test::FrameGeneratorCapturer>(

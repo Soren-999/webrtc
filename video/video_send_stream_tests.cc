@@ -1980,7 +1980,7 @@ class MaxPaddingSetTest : public test::SendTest {
       encoder_config->min_transmit_bitrate_bps = kMinTransmitBitrateBps;
       encoder_config->content_type = VideoEncoderConfig::ContentType::kScreen;
     }
-    send_stream_config_ = send_config->Copy();
+    send_stream_config_ = *send_config;
     encoder_config_ = encoder_config->Copy();
   }
 
@@ -3964,7 +3964,7 @@ class ContentSwitchTest : public test::SendTest {
     encoder_config->min_transmit_bitrate_bps = 0;
     encoder_config->content_type =
         VideoEncoderConfig::ContentType::kRealtimeVideo;
-    send_stream_config_ = send_config->Copy();
+    send_stream_config_ = *send_config;
     encoder_config_ = encoder_config->Copy();
   }
 

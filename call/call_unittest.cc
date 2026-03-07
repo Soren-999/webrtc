@@ -357,11 +357,11 @@ TEST(CallTest, AddAdaptationResourceAfterCreatingVideoSendStream) {
   VideoEncoderConfig encoder_config;
   encoder_config.max_bitrate_bps = 1337;
   VideoSendStream* stream1 =
-      call->CreateVideoSendStream(config.Copy(), encoder_config.Copy());
+      call->CreateVideoSendStream(config, encoder_config.Copy());
   EXPECT_NE(stream1, nullptr);
   config.rtp.ssrcs = {43};
   VideoSendStream* stream2 =
-      call->CreateVideoSendStream(config.Copy(), encoder_config.Copy());
+      call->CreateVideoSendStream(config, encoder_config.Copy());
   EXPECT_NE(stream2, nullptr);
   // Add a fake resource.
   auto fake_resource = FakeResource::Create("FakeResource");
@@ -423,11 +423,11 @@ TEST(CallTest, AddAdaptationResourceBeforeCreatingVideoSendStream) {
   VideoEncoderConfig encoder_config;
   encoder_config.max_bitrate_bps = 1337;
   VideoSendStream* stream1 =
-      call->CreateVideoSendStream(config.Copy(), encoder_config.Copy());
+      call->CreateVideoSendStream(config, encoder_config.Copy());
   EXPECT_NE(stream1, nullptr);
   config.rtp.ssrcs = {43};
   VideoSendStream* stream2 =
-      call->CreateVideoSendStream(config.Copy(), encoder_config.Copy());
+      call->CreateVideoSendStream(config, encoder_config.Copy());
   EXPECT_NE(stream2, nullptr);
   // An adapter resource mirroring the `fake_resource` should be present on both
   // streams.

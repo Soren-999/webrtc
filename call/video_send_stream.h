@@ -163,16 +163,14 @@ class VideoSendStream {
   struct Config {
    public:
     Config() = delete;
+    Config(const Config&);
     Config(Config&&);
     explicit Config(Transport* send_transport);
 
     Config& operator=(Config&&);
-    Config& operator=(const Config&) = delete;
+    Config& operator=(const Config&);
 
     ~Config();
-
-    // Mostly used by tests.  Avoid creating copies if you can.
-    Config Copy() const { return Config(*this); }
 
     std::string ToString() const;
 
@@ -217,11 +215,6 @@ class VideoSendStream {
     CryptoOptions crypto_options;
 
     scoped_refptr<webrtc::FrameTransformerInterface> frame_transformer;
-
-   private:
-    // Access to the copy constructor is private to force use of the Copy()
-    // method for those exceptional cases where we do use it.
-    Config(const Config&);
   };
 
   // Starts stream activity.

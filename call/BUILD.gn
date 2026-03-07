@@ -68,6 +68,7 @@ rtc_library("call_interfaces") {
     "../api/transport:network_control",
     "../api/units:time_delta",
     "../api/units:timestamp",
+    "../api/video:video_stream_encoder",
     "../modules/async_audio_processing",
     "../modules/congestion_controller/rtp:congestion_controller_feedback_stats",
     "../modules/rtp_rtcp",

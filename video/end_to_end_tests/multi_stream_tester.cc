@@ -108,7 +108,7 @@ void MultiStreamTester::RunTest() {
       UpdateSendConfig(i, &send_config, &encoder_config, &frame_generators[i]);
 
       send_streams[i] = sender_call->CreateVideoSendStream(
-          send_config.Copy(), encoder_config.Copy());
+          send_config, encoder_config.Copy());
       send_streams[i]->Start();
 
       VideoReceiveStreamInterface::Config receive_config(

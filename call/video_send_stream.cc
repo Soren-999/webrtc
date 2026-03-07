@@ -108,7 +108,9 @@ VideoSendStream::Config::Config(Transport* send_transport)
       send_transport(send_transport) {}
 
 VideoSendStream::Config& VideoSendStream::Config::operator=(Config&&) = default;
-VideoSendStream::Config::Config::~Config() = default;
+VideoSendStream::Config& VideoSendStream::Config::operator=(const Config&) =
+    default;
+VideoSendStream::Config::~Config() = default;
 
 std::string VideoSendStream::Config::ToString() const {
   StringBuilder ss;

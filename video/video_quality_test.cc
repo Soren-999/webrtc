@@ -1009,7 +1009,7 @@ void VideoQualityTest::SetupThumbnails(Transport* send_transport,
     thumbnail_encoder_config.spatial_layers = params_.ss[0].spatial_layers;
 
     thumbnail_encoder_configs_.push_back(thumbnail_encoder_config.Copy());
-    thumbnail_send_configs_.push_back(thumbnail_send_config.Copy());
+    thumbnail_send_configs_.push_back(thumbnail_send_config);
 
     AddMatchingVideoReceiveConfigs(&thumbnail_receive_configs_,
                                    thumbnail_send_config, send_transport,
@@ -1018,8 +1018,7 @@ void VideoQualityTest::SetupThumbnails(Transport* send_transport,
   }
   for (size_t i = 0; i < thumbnail_send_configs_.size(); ++i) {
     thumbnail_send_streams_.push_back(receiver_call_->CreateVideoSendStream(
-        thumbnail_send_configs_[i].Copy(),
-        thumbnail_encoder_configs_[i].Copy()));
+        thumbnail_send_configs_[i], thumbnail_encoder_configs_[i].Copy()));
   }
   for (size_t i = 0; i < thumbnail_receive_configs_.size(); ++i) {
     thumbnail_receive_streams_.push_back(sender_call_->CreateVideoReceiveStream(
