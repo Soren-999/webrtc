@@ -1241,30 +1241,9 @@ bool WebRtcVideoSendChannel::SetSenderParameters(
   return ApplyChangedParams(changed_params);
 }
 
-void WebRtcVideoSendChannel::RequestEncoderFallback() {
-  if (!worker_thread_->IsCurrent()) {
-    worker_thread_->PostTask(
-        SafeTask(task_safety_.flag(), [this] { RequestEncoderFallback(); }));
-    return;
-  }
-
-  RTC_DCHECK_RUN_ON(&thread_checker_);
-  if (negotiated_codecs_.size() <= 1) {
-    RTC_LOG(LS_WARNING) << "Encoder failed but no fallback codec is available";
-    return;
-  }
-
-  ChangedSenderParameters params;
-  params.negotiated_codecs = negotiated_codecs_;
-  params.negotiated_codecs->erase(params.negotiated_codecs->begin());
-  params.send_codec = params.negotiated_codecs->front();
-  if (ApplyChangedParams(params) && parameters_changed_callback_) {
-    parameters_changed_callback_();
-  }
-}
-
-void WebRtcVideoSendChannel::RequestEncoderSwitch(const SdpVideoFormat& format,
-                                                  bool allow_default_fallback) {
+void WebRtcVideoSendChannel::RequestEncoderSwitch(
+    std::optional<SdpVideoFormat> format,
+    bool allow_default_fallback) {
   if (!worker_thread_->IsCurrent()) {
     worker_thread_->PostTask(
         SafeTask(task_safety_.flag(), [this, format, allow_default_fallback] {
@@ -1275,11 +1254,28 @@ void WebRtcVideoSendChannel::RequestEncoderSwitch(const SdpVideoFormat& format,
 
   RTC_DCHECK_RUN_ON(&thread_checker_);
 
+  if (!format) {
+    if (negotiated_codecs_.size() <= 1) {
+      RTC_LOG(LS_WARNING)
+          << "Encoder failed but no fallback codec is available";
+      return;
+    }
+
+    ChangedSenderParameters params;
+    params.negotiated_codecs = negotiated_codecs_;
+    params.negotiated_codecs->erase(params.negotiated_codecs->begin());
+    params.send_codec = params.negotiated_codecs->front();
+    if (ApplyChangedParams(params) && parameters_changed_callback_) {
+      parameters_changed_callback_();
+    }
+    return;
+  }
+
   for (const VideoCodecSettings& codec_setting : negotiated_codecs_) {
-    if (format.IsSameCodec(
+    if (format->IsSameCodec(
             {codec_setting.codec.name, codec_setting.codec.params})) {
       VideoCodecSettings new_codec_setting = codec_setting;
-      for (const auto& kv : format.parameters) {
+      for (const auto& kv : format->parameters) {
         new_codec_setting.codec.params[kv.first] = kv.second;
       }
 
@@ -1297,12 +1293,12 @@ void WebRtcVideoSendChannel::RequestEncoderSwitch(const SdpVideoFormat& format,
     }
   }
 
-  RTC_LOG(LS_WARNING) << "Failed to switch encoder to: " << format.ToString()
+  RTC_LOG(LS_WARNING) << "Failed to switch encoder to: " << format->ToString()
                       << ". Is default fallback allowed: "
                       << allow_default_fallback;
 
   if (allow_default_fallback) {
-    RequestEncoderFallback();
+    RequestEncoderSwitch(std::nullopt, false);
   }
 }
 
@@ -1583,7 +1579,6 @@ bool WebRtcVideoSendChannel::AddSendStream(const StreamParams& sp) {
   config.encoder_settings.encoder_factory = encoder_factory_;
   config.encoder_settings.bitrate_allocator_factory =
       bitrate_allocator_factory_;
-  config.encoder_settings.encoder_switch_request_callback = this;
 
   config.crypto_options = crypto_options_;
   config.rtp.extmap_allow_mixed = ExtmapAllowMixed();
@@ -1592,7 +1587,7 @@ bool WebRtcVideoSendChannel::AddSendStream(const StreamParams& sp) {
       video_config_.enable_send_packet_batching;
 
   WebRtcVideoSendStream* stream = new WebRtcVideoSendStream(
-      env_, call_, sp, std::move(config), default_send_options_,
+      this, env_, call_, sp, std::move(config), default_send_options_,
       video_config_.enable_cpu_adaptation, bitrate_config_.max_bitrate_bps,
       send_codec(), send_codecs_, send_rtp_extensions_, send_params_);
 
@@ -1816,6 +1811,7 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::VideoSendStreamParameters::
       codec_settings_list(codec_settings_list) {}
 
 WebRtcVideoSendChannel::WebRtcVideoSendStream::WebRtcVideoSendStream(
+    WebRtcVideoSendChannel* send_channel,
     const Environment& env,
     Call* call,
     const StreamParams& sp,
@@ -1829,7 +1825,8 @@ WebRtcVideoSendChannel::WebRtcVideoSendStream::WebRtcVideoSendStream(
     // TODO(deadbeef): Don't duplicate information between send_params,
     // rtp_extensions, options, etc.
     const VideoSenderParameters& send_params)
-    : env_(env),
+    : send_channel_(send_channel),
+      env_(env),
       worker_thread_(call->worker_thread()),
       ssrcs_(sp.ssrcs),
       ssrc_groups_(sp.ssrc_groups),
@@ -2704,6 +2701,12 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::RecreateWebRtcStream() {
       ConfigureVideoEncoderSettings(parameters_.codec_settings->codec);
 
   VideoSendStream::Config config = parameters_.config.Copy();
+
+  auto encoder_switch_request_callback =
+      [send_channel = send_channel_](std::optional<SdpVideoFormat> format,
+                                     bool allow_default_fallback) {
+        send_channel->RequestEncoderSwitch(format, allow_default_fallback);
+      };
   if (!config.rtp.rtx.ssrcs.empty() && config.rtp.rtx.payload_type == -1) {
     RTC_LOG(LS_WARNING) << "RTX SSRCs configured but there's no configured RTX "
                            "payload type the set codec. Ignoring RTX.";
@@ -2730,8 +2733,9 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::RecreateWebRtcStream() {
     // GetStats and DestroyVideoSendStream.
     VideoSendStream::Stats stats = stream_->GetStats();
     call_->DestroyVideoSendStream(stream_);
-    stream_ = call_->CreateVideoSendStream(std::move(config),
-                                           parameters_.encoder_config.Copy());
+    stream_ = call_->CreateVideoSendStream(
+        std::move(config), parameters_.encoder_config.Copy(),
+        std::move(encoder_switch_request_callback));
 
     // A new stream is created without any scaling or limitations, so these
     // flags don't apply until the new stream experiences an adaptation event.
@@ -2743,8 +2747,9 @@ void WebRtcVideoSendChannel::WebRtcVideoSendStream::RecreateWebRtcStream() {
 
     stream_->SetStats(stats);
   } else {
-    stream_ = call_->CreateVideoSendStream(std::move(config),
-                                           parameters_.encoder_config.Copy());
+    stream_ = call_->CreateVideoSendStream(
+        std::move(config), parameters_.encoder_config.Copy(),
+        std::move(encoder_switch_request_callback));
   }
   if (!rtp_parameters_.encodings.empty() &&
       rtp_parameters_.encodings[0].csrcs.has_value()) {
