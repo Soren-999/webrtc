@@ -153,7 +153,9 @@ class VideoEngineInterface : public RtpHeaderExtensionQueryInterface {
       const MediaConfig& config,
       const VideoOptions& options,
       const CryptoOptions& crypto_options,
-      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory) = 0;
+      VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
+      webrtc::VideoMediaSendChannelInterface::EncoderSwitchRequestCallback
+          video_encoder_switch_request_callback = nullptr) = 0;
 
   virtual std::unique_ptr<VideoMediaReceiveChannelInterface>
   CreateReceiveChannel(const Environment& env,
