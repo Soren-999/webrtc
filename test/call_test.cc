@@ -607,10 +607,11 @@ void CallTest::CreateVideoSendStreams() {
     if (fec_controller_factory_) {
       video_send_streams_[i] = sender_call_->CreateVideoSendStream(
           video_send_configs_[i].Copy(), video_encoder_configs_[i].Copy(),
-          fec_controller_factory_->CreateFecController(send_env_));
+          nullptr, fec_controller_factory_->CreateFecController(send_env_));
     } else {
       video_send_streams_[i] = sender_call_->CreateVideoSendStream(
-          video_send_configs_[i].Copy(), video_encoder_configs_[i].Copy());
+          video_send_configs_[i].Copy(), video_encoder_configs_[i].Copy(),
+          /*encoder_switch_request_callback=*/nullptr);
     }
   }
 }
@@ -618,7 +619,8 @@ void CallTest::CreateVideoSendStreams() {
 void CallTest::CreateVideoSendStream(const VideoEncoderConfig& encoder_config) {
   RTC_DCHECK(video_send_streams_.empty());
   video_send_streams_.push_back(sender_call_->CreateVideoSendStream(
-      GetVideoSendConfig()->Copy(), encoder_config.Copy()));
+      GetVideoSendConfig()->Copy(), encoder_config.Copy(),
+      /*encoder_switch_request_callback=*/nullptr));
 }
 
 void CallTest::CreateAudioStreams() {
