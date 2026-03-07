@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a5257d_40e51ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-07T09:09:09Z",
+      "side": 1,
+      "message": "(Commenting early because Gerritt told me you were working on this)\n\nUpleveling - should we do a general cleanup of replacing custom callback types with AnyInvocable?\n\nI have noticed the issue with callbacks as members of init structs in other places; what should the general guidance be?\n\nAnother architectural: Is the WebRtcVideoSendStream class really worth having? It seems like an implementation detail of VideoSendChannel.",
+      "revId": "b42657e9f34f4c23123cde5126b533e5e2dd2891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
