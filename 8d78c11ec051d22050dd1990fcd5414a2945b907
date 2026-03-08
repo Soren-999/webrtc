@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bf36ed_e82c130e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-08T21:45:05Z",
+      "side": 1,
+      "message": "I like the removals!\n\nSomewhat worried about the treatment of extension list updates, since I don\u0027t see where the IDs are assigned (it\u0027s not touched in this CL) - I\u0027d like to be sure that even when we remove header extensions from the offer/answer, we keep remembering what ID belongs to what URI.",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43948048_6e005872",
+        "filename": "audio/audio_send_stream.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-08T21:45:05Z",
+      "side": 1,
+      "message": "Will anything break if you remove this line?\nRTP header extensions are supposed to be constant across the session (once assigned they can never change), so registering the URI twice should have no effect - it should always get the same number.\n\n(RFC 8285 section 7, paragraph 7)",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4085631f_47f07fa7",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-08T21:45:05Z",
+      "side": 1,
+      "message": "Same comment about removing here.",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c410ff_74b1cdac",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-08T21:45:05Z",
+      "side": 1,
+      "message": "Would be happier if this was two functions. Seems strange to let one function do two fairly long-winded things.",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934e3f61_532a937d",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-08T21:45:05Z",
+      "side": 1,
+      "message": "this loop just checks for bad IDs and IDs that are duplicated within the new ID list, right?",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616a1b8c_c32d4abc",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-08T21:45:05Z",
+      "side": 1,
+      "message": "this function\u0027s error sections don\u0027t seem to be covered by tests?",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4312849_8c5968d6",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-08T21:45:05Z",
+      "side": 1,
+      "message": "This will forget all extensions that were previously mapped, so if they get re-registered at a later time, they might be assigned a different ID, which could be an error according to the RFC quoted above.",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
