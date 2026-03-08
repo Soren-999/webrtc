@@ -994,8 +994,10 @@ bool Thread::IsYieldRequested() const {
   RTC_DCHECK_RUN_ON(this);
 #if RTC_DCHECK_IS_ON
   // If you've hit this, then there's a cooperative task running from inside a
-  // blocking call.
-  RTC_DCHECK_EQ(running_synchronous_blocking_call_count_, 0);
+  // blocking call that itself is being called from a blocking call. This dcheck
+  // is here to catch situations where a cooperative task (the innermost task)
+  // may be yielding but the outer task doesn't expect it, or yield also.
+  RTC_DCHECK_LE(running_synchronous_blocking_call_count_, 1);
 #endif
   MutexLock lock(&mutex_);
   return !high_priority_messages_.empty();
