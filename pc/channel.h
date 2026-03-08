@@ -290,17 +290,20 @@ class BaseChannel : public ChannelInterface,
   // clearing.
   bool ClearHandledPayloadTypes() RTC_RUN_ON(worker_thread());
 
-  // Hops to the network thread to update the transport if an update is
-  // requested. If `update_demuxer` is false and `extensions` is not set, the
-  // function simply returns. If either of these is set, the function updates
-  // the transport with either or both of the demuxer criteria and the supplied
-  // rtp header extensions.
+  // Checks that the provided RTP header extensions are valid.
+  // This verifies that all extension IDs are within the valid range,
+  // that there are no duplicate IDs, and that no existing extension ID
+  // has been reassigned to a different URI.
+  bool CheckRtpExtensionValidity(const RtpHeaderExtensions& extensions,
+                                 std::string& error_desc)
+      RTC_RUN_ON(worker_thread());
+
   // Returns `true` if either an update wasn't needed or one was successfully
   // applied. If the return value is `false`, then updating the demuxer criteria
   // failed, which needs to be treated as an error.
   bool MaybeUpdateDemuxerAndRtpExtensions_w(
       bool update_demuxer,
-      std::optional<RtpHeaderExtensions> extensions,
+      const RtpHeaderExtensions& extensions,
       std::string& error_desc) RTC_RUN_ON(worker_thread());
 
   bool RegisterRtpDemuxerSink_w() RTC_RUN_ON(worker_thread());

@@ -312,11 +312,14 @@ void AudioSendStream::ConfigureStream(
     channel_send_->RegisterSenderCongestionControlObjects(rtp_transport_);
   }
   // MID RTP header extension.
-  if ((first_time || new_ids.mid != old_ids.mid ||
-       new_config.rtp.mid != old_config.rtp.mid) &&
-      new_ids.mid != 0 && !new_config.rtp.mid.empty()) {
-    rtp_rtcp_module_->RegisterRtpHeaderExtension(RtpMid::Uri(), new_ids.mid);
-    rtp_rtcp_module_->SetMid(new_config.rtp.mid);
+  if (first_time || new_ids.mid != old_ids.mid ||
+      new_config.rtp.mid != old_config.rtp.mid) {
+    absl::string_view uri = RtpMid::Uri();
+    rtp_rtcp_module_->DeregisterSendRtpHeaderExtension(uri);
+    if (new_ids.mid != 0 && !new_config.rtp.mid.empty()) {
+      rtp_rtcp_module_->RegisterRtpHeaderExtension(uri, new_ids.mid);
+      rtp_rtcp_module_->SetMid(new_config.rtp.mid);
+    }
   }
 
   if (first_time || new_ids.abs_capture_time != old_ids.abs_capture_time) {
