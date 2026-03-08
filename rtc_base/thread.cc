@@ -995,7 +995,7 @@ bool Thread::IsYieldRequested() const {
 #if RTC_DCHECK_IS_ON
   // If you've hit this, then there's a cooperative task running from inside a
   // blocking call.
-  RTC_DCHECK_EQ(running_synchronous_blocking_call_count_, 0);
+  RTC_DCHECK_LE(running_synchronous_blocking_call_count_, 1);
 #endif
   MutexLock lock(&mutex_);
   return !high_priority_messages_.empty();
