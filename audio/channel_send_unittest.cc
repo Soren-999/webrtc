@@ -520,6 +520,13 @@ TEST_F(ChannelSendTest, FrameTransformerTakesPrecedenceOverSetCsrcs) {
          "packet.";
 }
 
+TEST_F(ChannelSendTest, ReconfigureAudioLevelDeregistersExtension) {
+  channel_->SetSendAudioLevelIndicationStatus(true, /*id=*/1);
+  // This should not crash if deregistration is done properly before
+  // re-registering.
+  channel_->SetSendAudioLevelIndicationStatus(true, /*id=*/2);
+}
+
 }  // namespace
 }  // namespace voe
 }  // namespace webrtc
