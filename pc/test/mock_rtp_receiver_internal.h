@@ -51,6 +51,10 @@ class MockRtpReceiverInternal : public RtpReceiverInternal {
   MOCK_METHOD(webrtc::MediaType, media_type, (), (const, override));
   MOCK_METHOD(std::string, id, (), (const, override));
   MOCK_METHOD(RtpParameters, GetParameters, (), (const, override));
+  MOCK_METHOD(std::vector<RtpEncodingParameters>,
+              GetReadOnlyEncodings,
+              (),
+              (const, override));
   MOCK_METHOD(void, SetObserver, (RtpReceiverObserverInterface*), (override));
   MOCK_METHOD(void,
               SetJitterBufferMinimumDelay,
