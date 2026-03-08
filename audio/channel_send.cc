@@ -769,10 +769,9 @@ void ChannelSend::SetSendTelephoneEventPayloadType(int payload_type,
 void ChannelSend::SetSendAudioLevelIndicationStatus(bool enable, int id) {
   RTC_DCHECK_RUN_ON(worker_thread_);
   include_audio_level_indication_.store(enable);
+  rtp_rtcp_->DeregisterSendRtpHeaderExtension(AudioLevelExtension::Uri());
   if (enable) {
     rtp_rtcp_->RegisterRtpHeaderExtension(AudioLevelExtension::Uri(), id);
-  } else {
-    rtp_rtcp_->DeregisterSendRtpHeaderExtension(AudioLevelExtension::Uri());
   }
 }
 
