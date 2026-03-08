@@ -549,17 +549,54 @@ void BaseChannel::OnRtpPacket(const RtpPacketReceived& parsed_packet) {
 
 bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
     bool update_demuxer,
-    std::optional<RtpHeaderExtensions> extensions,
+    const RtpHeaderExtensions& extensions,
     std::string& error_desc) {
-  if (extensions) {
-    if (rtp_header_extensions_ == extensions) {
-      extensions.reset();  // No need to update header extensions.
-    } else {
-      rtp_header_extensions_ = *extensions;
+  bool update_extensions = true;
+  if (rtp_header_extensions_ == extensions) {
+    update_extensions = false;  // No need to update header extensions.
+  } else {
+    std::vector<bool> id_used(1 + RtpExtension::kMaxId, false);
+    for (const auto& extension : extensions) {
+      if (extension.id == 0)
+        continue;
+      if (extension.id < RtpExtension::kMinId ||
+          extension.id > RtpExtension::kMaxId) {
+        RTC_LOG(LS_ERROR) << "Bad RTP extension ID: " << extension.ToString();
+        error_desc = StringFormat("Bad RTP extension ID: %s",
+                                  extension.ToString().c_str());
+        return false;
+      }
+      if (id_used[extension.id]) {
+        RTC_LOG(LS_ERROR) << "Duplicate RTP extension ID: "
+                          << extension.ToString();
+        error_desc = StringFormat("Duplicate RTP extension ID: %s",
+                                  extension.ToString().c_str());
+        return false;
+      }
+      id_used[extension.id] = true;
     }
+    for (const auto& extension : rtp_header_extensions_) {
+      if (extension.id == 0)
+        continue;
+      for (const auto& new_extension : extensions) {
+        if (new_extension.id == extension.id &&
+            new_extension.uri != extension.uri) {
+          RTC_LOG(LS_ERROR)
+              << "RTP extension ID reassignment: " << extension.id;
+          error_desc = StringFormat(
+              "Failed to update RTP header extensions for m-section with "
+              "mid='%s'. RTP extension ID reassignment from %s to %s for ID "
+              "%d.",
+              mid().c_str(), extension.uri.c_str(), new_extension.uri.c_str(),
+              extension.id);
+          return false;
+        }
+      }
+    }
+    rtp_header_extensions_ = extensions;
   }
 
-  if (!update_demuxer && !extensions)
+  if (!update_demuxer && !update_extensions)
     return true;  // No update needed.
 
   // TODO(bugs.webrtc.org/13536): See if we can do this asynchronously.
@@ -576,8 +613,8 @@ bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
       return false;
     }
 
-    if (extensions) {
-      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), *extensions);
+    if (update_extensions) {
+      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions);
     }
 
     if (!update_demuxer)
@@ -975,7 +1012,6 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
-  bool update_header_extensions = true;
   // TODO: issues.webrtc.org/383078466 - remove if pushdown on answer is enough.
   media_send_channel()->SetExtmapAllowMixed(content->extmap_allow_mixed());
 
@@ -1030,11 +1066,7 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
   // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
   bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-      criteria_modified,
-      update_header_extensions
-          ? std::optional<RtpHeaderExtensions>(recv_params.extensions)
-          : std::nullopt,
-      error_desc);
+      criteria_modified, recv_params.extensions, error_desc);
 
   // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
@@ -1091,17 +1123,13 @@ bool VoiceChannel::SetRemoteContent_w(const MediaContentDescription* content,
     return false;
   }
 
+  bool success = true;
   if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
-    bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-        /*update_demuxer=*/false,
-        std::optional<RtpHeaderExtensions>(last_recv_params_.extensions),
-        error_desc);
-    if (!success) {
-      return false;
-    }
+    success = MaybeUpdateDemuxerAndRtpExtensions_w(
+        /*update_demuxer=*/false, last_recv_params_.extensions, error_desc);
   }
 
-  return true;
+  return success;
 }
 
 VideoChannel::VideoChannel(
@@ -1153,7 +1181,6 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
-  bool update_header_extensions = true;
   // TODO: issues.webrtc.org/383078466 - remove if pushdown on answer is enough.
   media_send_channel()->SetExtmapAllowMixed(content->extmap_allow_mixed());
 
@@ -1219,11 +1246,7 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
   bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-      criteria_modified,
-      update_header_extensions
-          ? std::optional<RtpHeaderExtensions>(recv_params.extensions)
-          : std::nullopt,
-      error_desc);
+      criteria_modified, recv_params.extensions, error_desc);
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
@@ -1283,9 +1306,7 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
 
   if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
     bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-        /*update_demuxer=*/false,
-        std::optional<RtpHeaderExtensions>(last_recv_params_.extensions),
-        error_desc);
+        /*update_demuxer=*/false, last_recv_params_.extensions, error_desc);
     if (!success) {
       return false;
     }
