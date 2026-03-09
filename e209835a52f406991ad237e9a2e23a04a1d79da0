@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d277044_647734b2",
+        "filename": "pc/session_description.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-09T14:49:53Z",
+      "side": 1,
+      "message": "api question here is \"RtcpFeedbackType or string_view\"...\n\nsetter would be called from AddRtpContentFor(Offer|Answer) and implementation could be a list of wildcardable types parsed from field trial.",
+      "revId": "e209835a52f406991ad237e9a2e23a04a1d79da0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
