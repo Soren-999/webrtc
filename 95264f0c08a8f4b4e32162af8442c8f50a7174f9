@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33f5d6c_d5f2efad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-03-09T14:34:45Z",
+      "side": 1,
+      "message": "In one way, this is less duplication. But it also introduces more to the api surface in pc/.",
+      "revId": "95264f0c08a8f4b4e32162af8442c8f50a7174f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
