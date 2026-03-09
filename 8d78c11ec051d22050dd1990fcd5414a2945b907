@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6088e472_c700c965",
+        "filename": "audio/audio_send_stream.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T09:31:58Z",
+      "side": 1,
+      "message": "Reverted these changes. They\u0027re not needed now that we check the extensions earlier.",
+      "parentUuid": "43948048_6e005872",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4085631f_47f07fa7",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-08T21:45:05Z",
       "side": 1,
       "message": "Same comment about removing here.",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c7198d_46c62dfe",
+        "filename": "audio/channel_send.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T09:31:58Z",
+      "side": 1,
+      "message": "yes, correct. this was when I hit a problem with tests, but there\u0027s not a need to change this.",
+      "parentUuid": "4085631f_47f07fa7",
       "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ede112e_3c9c3aa0",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T09:31:58Z",
+      "side": 1,
+      "message": "Moved the extension checking steps to CheckRtpExtensionValidity.",
+      "parentUuid": "75c410ff_74b1cdac",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "934e3f61_532a937d",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-03-08T21:45:05Z",
       "side": 1,
       "message": "this loop just checks for bad IDs and IDs that are duplicated within the new ID list, right?",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40199872_7fb0e9e8",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T09:31:58Z",
+      "side": 1,
+      "message": "yup",
+      "parentUuid": "934e3f61_532a937d",
       "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -103,6 +175,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecce61dd_f4bcb2dc",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T09:31:58Z",
+      "side": 1,
+      "message": "good point - this was ultimately caught by a test in chromium, but better to have this also covered in webrtc. tests added.",
+      "parentUuid": "616a1b8c_c32d4abc",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4312849_8c5968d6",
@@ -116,6 +206,24 @@
       "writtenOn": "2026-03-08T21:45:05Z",
       "side": 1,
       "message": "This will forget all extensions that were previously mapped, so if they get re-registered at a later time, they might be assigned a different ID, which could be an error according to the RFC quoted above.",
+      "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12089126_4ff09fec",
+        "filename": "pc/channel.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T09:31:58Z",
+      "side": 1,
+      "message": "thanks for catching this. I was thinking that this was remembered elsewhere, but yes I need to preserve the historical mapping. I added `historical_rtp_header_extensions_` to BaseChannel now that should address this.",
+      "parentUuid": "c4312849_8c5968d6",
       "revId": "8d78c11ec051d22050dd1990fcd5414a2945b907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
