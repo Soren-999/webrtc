@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4e95a62_c8bf485d",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-03-09T23:53:27Z",
+      "side": 1,
+      "message": "+1; let\u0027s also guarantee that only one instance can exist at a time.",
+      "parentUuid": "00bfef1c_9ff9f83a",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "807c19dd_784005d7",
         "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
         "patchSetId": 4
@@ -133,6 +151,24 @@
       "writtenOn": "2026-02-20T11:00:38Z",
       "side": 1,
       "message": "then this could just be the destructor. main_loop should never be `nullptr` etc.",
+      "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c806d4a4_90784db7",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-03-09T23:53:27Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "98f71c4d_1b7114ac",
       "revId": "2b5d40505c317f6661df2c491e8887956372ac0f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
