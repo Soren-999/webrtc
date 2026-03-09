@@ -31,6 +31,18 @@ class FakeVideoTrackSource : public VideoTrackSource {
   static scoped_refptr<FakeVideoTrackSource> Create() { return Create(false); }
 
   bool is_screencast() const override { return is_screencast_; }
+  bool GetStats(VideoTrackSourceInterface::Stats* stats) override {
+    if (!stats)
+      return false;
+    stats->input_width = width_;
+    stats->input_height = height_;
+    return true;
+  }
+
+  void SetSize(int width, int height) {
+    width_ = width;
+    height_ = height;
+  }
 
   void InjectFrame(const VideoFrame& frame) {
     video_broadcaster_.OnFrame(frame);
@@ -47,6 +59,8 @@ class FakeVideoTrackSource : public VideoTrackSource {
 
  private:
   const bool is_screencast_;
+  int width_ = 0;
+  int height_ = 0;
   VideoBroadcaster video_broadcaster_;
 };
 
