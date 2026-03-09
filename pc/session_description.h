@@ -134,6 +134,11 @@ class MediaContentDescription {
     return false;
   }
 
+  bool rtcp_fb_use_wildcard(RtcpFeedbackType type) const {
+    // TODO: issues.webrtc.org/489794442 - use for rollout of rtcp-fb:*
+    return false;
+  }
+
   // Returns the preferred RTCP ack type used for congestion control for this
   // media content or `std::nullopt` if no supported type exists.
   std::optional<RtcpFeedbackType> preferred_rtcp_cc_ack_type() const {
