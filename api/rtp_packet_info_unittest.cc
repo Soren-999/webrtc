@@ -17,9 +17,25 @@
 #include "api/rtp_headers.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "modules/rtp_rtcp/source/rtp_header_extensions.h"
+#include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "test/gtest.h"
 
 namespace webrtc {
+
+RtpPacketInfo MakeRtpPacketInfo(uint32_t ssrc,
+                                uint16_t sequence_number,
+                                std::vector<uint32_t> csrcs,
+                                uint32_t rtp_timestamp,
+                                Timestamp receive_time) {
+  RtpPacketInfo rtp_packet_info;
+  rtp_packet_info.set_ssrc(ssrc);
+  rtp_packet_info.set_sequence_number(sequence_number);
+  rtp_packet_info.set_csrcs(csrcs);
+  rtp_packet_info.set_rtp_timestamp(rtp_timestamp);
+  rtp_packet_info.set_receive_time(receive_time);
+  return rtp_packet_info;
+}
 
 TEST(RtpPacketInfoTest, Ssrc) {
   constexpr uint32_t kValue = 4038189233;
@@ -44,9 +60,39 @@ TEST(RtpPacketInfoTest, Ssrc) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.ssrc(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/kValue, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/kValue, /*sequence_number=*/0, /*csrcs=*/{},
+                          /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   EXPECT_EQ(rhs.ssrc(), kValue);
+}
+
+TEST(RtpPacketInfoTest, SequenceNumber) {
+  constexpr uint16_t kValue = 34653;
+
+  RtpPacketInfo lhs;
+  RtpPacketInfo rhs;
+
+  EXPECT_TRUE(lhs == rhs);
+  EXPECT_FALSE(lhs != rhs);
+
+  rhs.set_sequence_number(kValue);
+  EXPECT_EQ(rhs.sequence_number(), kValue);
+
+  EXPECT_FALSE(lhs == rhs);
+  EXPECT_TRUE(lhs != rhs);
+
+  lhs = rhs;
+
+  EXPECT_TRUE(lhs == rhs);
+  EXPECT_FALSE(lhs != rhs);
+
+  rhs = RtpPacketInfo();
+  EXPECT_NE(rhs.sequence_number(), kValue);
+
+  rhs = MakeRtpPacketInfo(/*ssrc=*/0, /*sequence_number=*/kValue, /*csrcs=*/{},
+                          /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
+  EXPECT_EQ(rhs.sequence_number(), kValue);
 }
 
 TEST(RtpPacketInfoTest, Csrcs) {
@@ -72,8 +118,9 @@ TEST(RtpPacketInfoTest, Csrcs) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.csrcs(), value);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/value, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*sequence_number=*/0, /*csrcs=*/value,
+                          /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   EXPECT_EQ(rhs.csrcs(), value);
 }
 
@@ -100,8 +147,9 @@ TEST(RtpPacketInfoTest, RtpTimestamp) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.rtp_timestamp(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/kValue,
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*sequence_number=*/0, /*csrcs=*/{},
+                          /*rtp_timestamp=*/kValue,
+                          /*receive_time=*/Timestamp::Zero());
   EXPECT_EQ(rhs.rtp_timestamp(), kValue);
 }
 
@@ -128,8 +176,9 @@ TEST(RtpPacketInfoTest, ReceiveTimeMs) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.receive_time(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/kValue);
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*sequence_number=*/0, /*csrcs=*/{},
+                          /*rtp_timestamp=*/{},
+                          /*receive_time=*/kValue);
   EXPECT_EQ(rhs.receive_time(), kValue);
 }
 
@@ -156,8 +205,9 @@ TEST(RtpPacketInfoTest, AudioLevel) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.audio_level(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*sequence_number=*/0, /*csrcs=*/{},
+                          /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   rhs.set_audio_level(kValue);
   EXPECT_EQ(rhs.audio_level(), kValue);
 }
@@ -186,8 +236,9 @@ TEST(RtpPacketInfoTest, AbsoluteCaptureTime) {
   rhs = RtpPacketInfo();
   EXPECT_NE(rhs.absolute_capture_time(), kValue);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*sequence_number=*/0, /*csrcs=*/{},
+                          /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   rhs.set_absolute_capture_time(kValue);
   EXPECT_EQ(rhs.absolute_capture_time(), kValue);
 }
@@ -215,10 +266,52 @@ TEST(RtpPacketInfoTest, LocalCaptureClockOffset) {
   rhs = RtpPacketInfo();
   EXPECT_EQ(rhs.local_capture_clock_offset(), std::nullopt);
 
-  rhs = RtpPacketInfo(/*ssrc=*/{}, /*csrcs=*/{}, /*rtp_timestamp=*/{},
-                      /*receive_time=*/Timestamp::Zero());
+  rhs = MakeRtpPacketInfo(/*ssrc=*/{}, /*sequence_number=*/0, /*csrcs=*/{},
+                          /*rtp_timestamp=*/{},
+                          /*receive_time=*/Timestamp::Zero());
   rhs.set_local_capture_clock_offset(kValue);
   EXPECT_EQ(rhs.local_capture_clock_offset(), kValue);
+}
+
+TEST(RtpPacketInfoTest, RtpPacketReceivedNoExtensions) {
+  constexpr Timestamp kArrivalTime = Timestamp::Micros(8868963877546349045LL);
+  constexpr uint32_t kSsrc = 4038189233;
+  constexpr uint16_t kSequenceNumber = 1234;
+  constexpr uint32_t kRtpTimestamp = 5684353;
+  const std::vector<uint32_t> kCsrcs = {15, 60};
+  RtpPacketReceived packet;
+  packet.set_arrival_time(kArrivalTime);
+  packet.SetSsrc(kSsrc);
+  packet.SetCsrcs(kCsrcs);
+  packet.SetSequenceNumber(kSequenceNumber);
+  packet.SetTimestamp(kRtpTimestamp);
+
+  EXPECT_EQ(RtpPacketInfo(packet),
+            MakeRtpPacketInfo(kSsrc, kSequenceNumber, kCsrcs, kSequenceNumber,
+                              kArrivalTime));
+}
+
+TEST(RtpPacketInfoTest, RtpPacketReceivedAudioLevel) {
+  constexpr uint8_t kValue = 14;
+  RtpPacketReceived packet;
+  packet.SetExtension<AudioLevelExtension>(
+      AudioLevel(/*voice_activity=*/true, /*level=*/kValue));
+  RtpPacketInfo expected_packet_info;
+  expected_packet_info.set_audio_level(kValue);
+
+  EXPECT_EQ(RtpPacketInfo(packet), expected_packet_info);
+}
+
+TEST(RtpPacketInfoTest, RtpPacketReceivedAbsoluteCaptureTime) {
+  AbsoluteCaptureTime absolute_capture_time = {
+      .absolute_capture_timestamp = 1493489345934859334,
+      .estimated_capture_clock_offset = 3453534534};
+  RtpPacketReceived packet;
+  packet.SetExtension<AbsoluteCaptureTimeExtension>(absolute_capture_time);
+  RtpPacketInfo expected_packet_info;
+  expected_packet_info.set_absolute_capture_time(absolute_capture_time);
+
+  EXPECT_EQ(RtpPacketInfo(packet), expected_packet_info);
 }
 
 }  // namespace webrtc
