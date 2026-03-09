@@ -1152,8 +1152,7 @@ TEST_F(RTCStatsIntegrationTest, GetStatsWithInvalidReceiverSelector) {
 // TODO(bugs.webrtc.org/10041) For now this is equivalent to the following
 // test GetsStatsWhileClosingPeerConnection, because pc() is closed by
 // PeerConnectionTestWrapper. See: bugs.webrtc.org/9847
-TEST_F(RTCStatsIntegrationTest,
-       DISABLED_GetStatsWhileDestroyingPeerConnection) {
+TEST_F(RTCStatsIntegrationTest, GetStatsWhileDestroyingPeerConnection) {
   StartCall();
 
   scoped_refptr<RTCStatsObtainer> stats_obtainer = RTCStatsObtainer::Create();
