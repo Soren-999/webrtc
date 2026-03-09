@@ -16,6 +16,23 @@
       "message": "Since you mentioned some missing cleanups in the send/receive split ... here\u0027s what Gemini found to be removable.",
       "revId": "c5fc87ebc51fd42140ebf512c9ba5571cb8047b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd83ee1_86192506",
+        "filename": "media/engine/webrtc_video_engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T12:38:12Z",
+      "side": 1,
+      "message": "maybe this TODO can be removed as well",
+      "revId": "c5fc87ebc51fd42140ebf512c9ba5571cb8047b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
