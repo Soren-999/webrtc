@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7171acfc_736f1bed",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T22:55:50Z",
+      "side": 1,
+      "message": "We can revert it if we want to be absolutely safe. I did check this before but now asking gemini to double check and be 100% sure that there is no regression. Here\u0027s the response:\n\nRan command: `git log --oneline -n 3`\nRan command: `git show a8cac2b58c pc/sdp_offer_answer.cc`\nViewed sdp_offer_answer.cc:2155-2190\nViewed sdp_offer_answer.cc:1425-1465\nRan command: `grep -A 20 -n \"void SdpOfferAnswerHandler::CreateOffer\" pc/sdp_offer_answer.cc`\n\nAnalyzing the forwarded SetRemoteDescription to ensure no subtle behavioral changes were caused by adapter creation timing or weak pointer evaluation.\n\nViewed sdp_offer_answer.cc:1950-2100\nSearched for \"class RemoteDescriptionOperation\"\n\nAnalyzing the forwarded SetRemoteDescription to ensure no subtle behavioral changes were caused by adapter creation timing or weak pointer evaluation.\n\nEdited task.md\nSearched for \"struct RemoteDescriptionOperation\"\nSearched for \"RemoteDescriptionOperation\"\nViewed sdp_offer_answer.cc:1049-1080\n\nVerified. The [SetRemoteDescription](cci:1://file:///usr/local/google/home/tommi/src/webrtc2/src/pc/sdp_offer_answer.cc:2144:0-2154:1) forwarding simplification introduces no subtle behavioral changes. \n\nHere is the breakdown of why it is 100% equivalent:\n\n1.  **Memory Ownership \u0026 Thread Affinity**: In both the old and new implementations, the `std::unique_ptr\u003cSessionDescriptionInterface\u003e` and the observer are ultimately captured by value into the asynchronous operation lambda queued onto `operations_chain_`. They both execute strictly on the [signaling_thread()](cci:1://file:///usr/local/google/home/tommi/src/webrtc2/src/pc/test/fake_peer_connection_base.h:306:2-306:63).\n2.  **Adapter Creation Timing**: In the old code, the [SetSessionDescriptionObserverAdapter](cci:2://file:///usr/local/google/home/tommi/src/webrtc2/src/pc/sdp_offer_answer.cc:1434:0-1468:1) was created *inside* the queued lambda. In the new code, it is created *before* the lambda and passed into it. Since the adapter\u0027s constructor does absolutely nothing except perform two simple moves (a weak pointer and a `scoped_refptr`), creating it earlier has zero side effects.\n3.  **The `!this_weak_ptr` Early Abort Logic**: This is the most crucial part. In the old code, if the [SdpOfferAnswerHandler](cci:2://file:///usr/local/google/home/tommi/src/webrtc2/src/pc/sdp_offer_answer.h:81:0-732:1) was destroyed while the operation was queued (`if (!this_weak_ptr)`), it deliberately bypassed notifying the observer, stating in a comment: `// we do not inform \u0027observer_refptr\u0027 that the operation failed`.\n    In the new forwarded method, it *appears* to call `observer-\u003eOnSetRemoteDescriptionComplete(RTCError(...))` on failure. BUT, `observer` here is our [SetSessionDescriptionObserverAdapter](cci:2://file:///usr/local/google/home/tommi/src/webrtc2/src/pc/sdp_offer_answer.cc:1434:0-1468:1). If we look at the adapter\u0027s implementation:\n    ```cpp\n      void OnSetDescriptionComplete(RTCError error) {\n        if (!handler_)\n          return;\n        // ...\n    ```\n    Because the [SdpOfferAnswerHandler](cci:2://file:///usr/local/google/home/tommi/src/webrtc2/src/pc/sdp_offer_answer.h:81:0-732:1) is dead, `handler_` (which was created from the exact same `weak_ptr_factory_`) evaluates to false, causing the adapter to immediately `return` without notifying the inner observer. This results in the *exact same \"do not inform\"* behavior.\n\nThe forwarding pattern perfectly aligns and preserves all memory lifecycle and asynchronous edge-case behaviors of the prior code.",
+      "parentUuid": "d0ae3659_90216202",
+      "revId": "0cc2b18053070e754278971a53ab73d9d5248b04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c00ab95_e5e5d01e",
