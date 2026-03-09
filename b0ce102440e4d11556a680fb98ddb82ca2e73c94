@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4690043f_19ed2aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-09T13:39:34Z",
+      "side": 1,
+      "message": "In general I don\u0027t like APIs that capture raw pointers, but in the interest of keeping stable external APIs, I think this is OK.",
+      "revId": "b0ce102440e4d11556a680fb98ddb82ca2e73c94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45620d93_b816ab3b",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-09T13:39:34Z",
+      "side": 1,
+      "message": "\"desc\" is released from a std::unique_ptr here and then immediately captured in another std::unique_ptr inside SdpOfferAnswerHandler::SetRemoteDescription. Can we skip the intermediate release? (SdpOfferAnswerHandler is a pure internal API, so no worries about external linkage).",
+      "revId": "b0ce102440e4d11556a680fb98ddb82ca2e73c94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
