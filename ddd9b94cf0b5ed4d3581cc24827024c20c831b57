@@ -16,6 +16,40 @@
       "message": "@apehrson@mozilla.com can you re-review please? Thank you 😊",
       "revId": "ddd9b94cf0b5ed4d3581cc24827024c20c831b57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3151cf_7497d44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-09T13:02:49Z",
+      "side": 1,
+      "message": "Sorry, I missed the update. I see one lingering issue, however.",
+      "revId": "ddd9b94cf0b5ed4d3581cc24827024c20c831b57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2beb01ea_bdb11466",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-09T13:02:49Z",
+      "side": 1,
+      "message": "This will break `Mutex latest_frame_lock_ RTC_ACQUIRED_AFTER(queue_lock_);` and may therefore lead to a deadlock.",
+      "revId": "ddd9b94cf0b5ed4d3581cc24827024c20c831b57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
