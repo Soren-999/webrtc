@@ -1073,5 +1073,38 @@ TEST(AudioSendStreamTest, UseEncoderBitrateRange) {
   send_stream->Stop();
 }
 
+TEST(AudioSendStreamTest, ReconfigureMidDeregistersExtension) {
+  for (bool use_null_audio_processing : {false, true}) {
+    ConfigHelper helper(false, true, use_null_audio_processing);
+    constexpr int kMidId = 7;
+    helper.config().rtp.extensions.push_back(
+        RtpExtension(RtpExtension::kMidUri, kMidId));
+    helper.config().rtp.mid = "foo";
+
+    EXPECT_CALL(*helper.rtp_rtcp(),
+                RegisterRtpHeaderExtension(RtpMid::Uri(), kMidId))
+        .Times(1);
+    auto send_stream = helper.CreateAudioSendStream();
+
+    constexpr int kNewMidId = kMidId + 1;
+    auto new_config = helper.config();
+    for (auto& ext : new_config.rtp.extensions) {
+      if (ext.uri == RtpExtension::kMidUri) {
+        ext.id = kNewMidId;
+      }
+    }
+
+    ::testing::InSequence seq;
+    EXPECT_CALL(*helper.rtp_rtcp(),
+                DeregisterSendRtpHeaderExtension(RtpMid::Uri()))
+        .Times(1);
+    EXPECT_CALL(*helper.rtp_rtcp(),
+                RegisterRtpHeaderExtension(RtpMid::Uri(), kNewMidId))
+        .Times(1);
+
+    send_stream->Reconfigure(new_config, nullptr);
+  }
+}
+
 }  // namespace test
 }  // namespace webrtc
