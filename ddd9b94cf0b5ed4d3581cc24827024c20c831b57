@@ -68,6 +68,24 @@
       "parentUuid": "2beb01ea_bdb11466",
       "revId": "ddd9b94cf0b5ed4d3581cc24827024c20c831b57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223377c6_46be849a",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-09T13:56:09Z",
+      "side": 1,
+      "message": "Ah yes, you\u0027re right.",
+      "parentUuid": "62465439_81bb2607",
+      "revId": "ddd9b94cf0b5ed4d3581cc24827024c20c831b57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
