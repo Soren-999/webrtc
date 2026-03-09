@@ -50,6 +50,24 @@
       "message": "This will break `Mutex latest_frame_lock_ RTC_ACQUIRED_AFTER(queue_lock_);` and may therefore lead to a deadlock.",
       "revId": "ddd9b94cf0b5ed4d3581cc24827024c20c831b57",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62465439_81bb2607",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-09T13:12:13Z",
+      "side": 1,
+      "message": "They are each in different scope and won\u0027t be both held at the same time. At the time the `queue_lock` is taken, the `latest_frame_lock` is already released.",
+      "parentUuid": "2beb01ea_bdb11466",
+      "revId": "ddd9b94cf0b5ed4d3581cc24827024c20c831b57",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
