@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10071a96_e6458958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-09T09:59:35Z",
+      "side": 1,
+      "message": "Since you mentioned some missing cleanups in the send/receive split ... here\u0027s what Gemini found to be removable.",
+      "revId": "c5fc87ebc51fd42140ebf512c9ba5571cb8047b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
