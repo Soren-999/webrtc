@@ -33,6 +33,24 @@
       "message": "\"desc\" is released from a std::unique_ptr here and then immediately captured in another std::unique_ptr inside SdpOfferAnswerHandler::SetRemoteDescription. Can we skip the intermediate release? (SdpOfferAnswerHandler is a pure internal API, so no worries about external linkage).",
       "revId": "b0ce102440e4d11556a680fb98ddb82ca2e73c94",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca19e76_0754e36d",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-09T20:49:01Z",
+      "side": 1,
+      "message": "Yes - good idea. While I couldn\u0027t fully remove the method from SdpOfferAnswerHandler, I changed it to use smart pointers and could remove duplicated code from it.",
+      "parentUuid": "45620d93_b816ab3b",
+      "revId": "b0ce102440e4d11556a680fb98ddb82ca2e73c94",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
