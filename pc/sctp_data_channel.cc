@@ -408,6 +408,9 @@ void SctpDataChannel::RegisterObserver(DataChannelObserver* observer) {
   auto register_observer = [me = std::move(me), observer = observer] {
     RTC_DCHECK_RUN_ON(me->network_thread_);
     me->observer_ = observer;
+    if (me->max_message_size_) {
+      observer->OnMaxMessageSize(*me->max_message_size_);
+    }
     me->DeliverQueuedReceivedData();
   };
 
@@ -678,6 +681,15 @@ void SctpDataChannel::OnBufferedAmountLow() {
       id_n_.has_value() && buffered_amount() == 0) {
     started_closing_procedure_ = true;
     controller_->RemoveSctpDataStream(*id_n_);
+  }
+}
+
+void SctpDataChannel::OnMaxMessageSize(int max_message_size) {
+  RTC_DCHECK_RUN_ON(network_thread_);
+
+  max_message_size_ = max_message_size;
+  if (observer_) {
+    observer_->OnMaxMessageSize(max_message_size);
   }
 }
 
