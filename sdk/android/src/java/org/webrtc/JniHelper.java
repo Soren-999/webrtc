@@ -11,6 +11,7 @@
 package org.webrtc;
 
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /**
@@ -22,7 +23,7 @@ class JniHelper {
   @CalledByNative
   static byte[] getStringBytes(String s) {
     try {
-      return s.getBytes("ISO-8859-1");
+      return s.getBytes(StandardCharsets.ISO_8859_1);
     } catch (UnsupportedEncodingException e) {
       throw new RuntimeException("ISO-8859-1 is unsupported");
     }
