@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41ce054_fc78bf55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-09T22:21:00Z",
+      "side": 1,
+      "message": "Somewhat skeptical of the change to SRD to define one variant in terms of the other - can you take another look at that one?",
+      "revId": "0cc2b18053070e754278971a53ab73d9d5248b04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ae3659_90216202",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-09T22:21:00Z",
+      "side": 1,
+      "message": "Hm. I wonder if this simplification does the right thing - the comments in api/peer_connection_interface.h indicate that the two variants should have slightly different timing characteristics.\n\nPerhaps consult hbos@ if you think the timing difference has disappeared?",
+      "revId": "0cc2b18053070e754278971a53ab73d9d5248b04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c00ab95_e5e5d01e",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-09T22:21:00Z",
+      "side": 1,
+      "message": "I like the distinction between the different forms of ownership-passing here!",
+      "revId": "0cc2b18053070e754278971a53ab73d9d5248b04",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
