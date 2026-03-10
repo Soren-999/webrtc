@@ -33,22 +33,24 @@ class RTC_EXPORT SharedScreenCastStream
  public:
   class Observer {
    public:
-    virtual void OnCursorPositionChanged() = 0;
-    virtual void OnCursorShapeChanged() = 0;
-    virtual void OnDesktopFrameChanged() = 0;
-    virtual void OnFailedToProcessBuffer() = 0;
-    virtual void OnBufferCorruptedMetadata() = 0;
-    virtual void OnBufferCorruptedData() = 0;
-    virtual void OnEmptyBuffer() = 0;
-    virtual void OnStreamConfigured() = 0;
     // TODO: https://crbug.com/474141343 - Adapt Chrome Remote Desktop to
     // SharedScreencastStream::Observer API changes
+    virtual void OnCursorPositionChanged() {}
+    virtual void OnCursorShapeChanged() {}
+    virtual void OnDesktopFrameChanged() {}
+    virtual void OnFailedToProcessBuffer() {}
+    virtual void OnBufferCorruptedMetadata() {}
+    virtual void OnBufferCorruptedData() {}
+    virtual void OnEmptyBuffer() {}
+    virtual void OnStreamConfigured() {}
     virtual void OnFrameRateChanged(uint32_t frame_rate) {}
     virtual void OnFormatChanged(uint32_t format,
                                  uint32_t width,
                                  uint32_t height,
                                  uint32_t frame_rate,
                                  uint64_t modifier) {}
+    virtual void OnDeviceNegotiationSupported() {}
+    virtual void OnDeviceNegotiated(dev_t device_id) {}
 
    protected:
     Observer() = default;
