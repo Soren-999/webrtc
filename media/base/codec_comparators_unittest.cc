@@ -105,6 +105,57 @@ TEST(CodecComparatorsTest, MatchesWithReferenceAttributesRed) {
   EXPECT_FALSE(MatchesWithReferenceAttributes(codec_1, codec_5));
 }
 
+TEST(CodecComparatorsTest, RedParametersMismatch) {
+  Codec with_params = CreateAudioCodec(101, kRedCodecName, 48000, 2);
+  with_params.SetParam(kCodecParamNotInNameValueFormat, "100/100");
+
+  Codec no_params = CreateAudioCodec(102, kRedCodecName, 48000, 2);
+
+  // Case 1: Exactly one lacks parameters, both have IDs -> should not match
+  // This is the case without late assignment.
+  EXPECT_FALSE(MatchesWithReferenceAttributes(with_params, no_params));
+  EXPECT_FALSE(MatchesWithReferenceAttributes(no_params, with_params));
+
+  // Case 2: Exactly one lacks parameters, the one WITHOUT parameters is
+  // unassigned -> SHOULD match.
+  // This is the case with late assignment.
+  Codec no_params_unassigned = no_params;
+  no_params_unassigned.id = Codec::kIdNotSet;
+  EXPECT_TRUE(
+      MatchesWithReferenceAttributes(with_params, no_params_unassigned));
+  EXPECT_TRUE(
+      MatchesWithReferenceAttributes(no_params_unassigned, with_params));
+
+  // Case 3: Exactly one lacks parameters, the one WITH parameters is
+  // unassigned -> this should not happen. Reject match.
+  Codec with_params_unassigned = with_params;
+  with_params_unassigned.id = Codec::kIdNotSet;
+  EXPECT_FALSE(
+      MatchesWithReferenceAttributes(with_params_unassigned, no_params));
+  EXPECT_FALSE(
+      MatchesWithReferenceAttributes(no_params, with_params_unassigned));
+
+  // Case 4: Exactly one lacks parameters, both are unassigned -> SHOULD match.
+  EXPECT_TRUE(MatchesWithReferenceAttributes(with_params_unassigned,
+                                             no_params_unassigned));
+  EXPECT_TRUE(MatchesWithReferenceAttributes(no_params_unassigned,
+                                             with_params_unassigned));
+
+  // Case 5: Both lack parameters -> SHOULD match.
+  Codec no_params_2 = CreateAudioCodec(103, kRedCodecName, 48000, 2);
+  EXPECT_TRUE(MatchesWithReferenceAttributes(no_params, no_params_2));
+
+  // A video RED codec should not match any audio RED codec,
+  // independent of parameters.
+  Codec video_red_codec = CreateVideoCodec(107, kRedCodecName);
+  EXPECT_FALSE(MatchesWithReferenceAttributes(no_params, video_red_codec));
+  EXPECT_FALSE(MatchesWithReferenceAttributes(with_params, video_red_codec));
+  EXPECT_FALSE(
+      MatchesWithReferenceAttributes(no_params_unassigned, video_red_codec));
+  EXPECT_FALSE(
+      MatchesWithReferenceAttributes(with_params_unassigned, video_red_codec));
+}
+
 struct TestParams {
   std::string name;
   SdpVideoFormat codec1;
