@@ -735,6 +735,8 @@ RTCError JsepTransportController::ApplyDescription_n(
 
     JsepTransportDescription jsep_description = CreateJsepTransportDescription(
         content_info, transport_info, extension_ids);
+    jsep_description.transport_desc.cryptex =
+        content_info.media_description()->cryptex();
     if (local) {
       error =
           transport->SetLocalJsepTransportDescription(jsep_description, type);

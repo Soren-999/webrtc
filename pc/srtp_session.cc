@@ -142,7 +142,7 @@ void LibSrtpInitializer::DecrementLibsrtpUsageCountAndMaybeDeinit() {
 // One more than the maximum libsrtp error code. Required by
 // RTC_HISTOGRAM_ENUMERATION. Keep this in sync with srtp_error_status_t defined
 // in srtp.h.
-constexpr int kSrtpErrorCodeBoundary = 28;
+constexpr int kSrtpErrorCodeBoundary = 29;
 
 SrtpSession::SrtpSession() {}
 
@@ -158,6 +158,19 @@ SrtpSession::~SrtpSession() {
   if (inited_) {
     LibSrtpInitializer::Get().DecrementLibsrtpUsageCountAndMaybeDeinit();
   }
+}
+
+bool SrtpSession::UseCryptex(bool enable, bool sending) {
+  use_cryptex_ = enable;
+  if (session_) {
+    srtp_ssrc_t ssrc;
+    ssrc.type = sending ? ssrc_any_outbound : ssrc_any_inbound;
+    int err = srtp_set_stream_use_cryptex(session_, &ssrc);
+    if (err != srtp_err_status_ok) {
+      return false;
+    }
+  }
+  return true;
 }
 
 bool SrtpSession::SetSend(int crypto_suite,
@@ -390,6 +403,13 @@ bool SrtpSession::DoSetKey(int type,
     int err = srtp_update(session_, &policy);
     if (err != srtp_err_status_ok) {
       RTC_LOG(LS_ERROR) << "Failed to update SRTP session, err=" << err;
+      return false;
+    }
+  }
+  if (use_cryptex_) {
+    int err = srtp_set_stream_use_cryptex(session_, &policy.ssrc);
+    if (err != srtp_err_status_ok) {
+      RTC_LOG(LS_ERROR) << "Failed to update SRTP session cryptex, err=" << err;
       return false;
     }
   }
