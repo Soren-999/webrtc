@@ -76,8 +76,9 @@ struct ScreamV2Parameters {
   FieldTrialParameter<double> queue_delay_avg_g;
   FieldTrialParameter<double> queue_delay_dev_avg_g;
 
-  // Normalization factor for queue delay variation.
-  FieldTrialParameter<TimeDelta> queue_delay_dev_normalization;
+  // Thresholds for average ueue delay. Used for limiting ref_window increase.
+  FieldTrialParameter<TimeDelta> queue_delay_min_threshold;
+  FieldTrialParameter<TimeDelta> queue_delay_max_threshold;
 
   // Determines the length of the base delay history when estimating one way
   // delay (owd)

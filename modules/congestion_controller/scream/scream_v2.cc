@@ -178,10 +178,9 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
         // Counterbalance the limitation in reference window increase when the
         // queue delay varies. This helps to avoid starvation in the presence
         // of competing TCP Prague flows.
-        backoff *=
-            std::max(0.1, delay_based_congestion_control_
-                              .ref_window_scale_factor_due_to_delay_variation(
-                                  ref_window_mss_ratio()));
+        backoff *= std::max(
+            0.1, delay_based_congestion_control_
+                     .ref_window_scale_factor_due_to_min_delay_variation());
       }
 
       if (msg.feedback_time - last_reaction_to_congestion_time_ >
@@ -233,23 +232,20 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
         increase_scale_factor *
         std::max(0.25, ref_window_scale_factor_close_to_ref_window_i());
 
-    // Limit increase if L4S not enabled and queue delay is increased.
-    if (l4s_alpha_ < 0.0001) {
-      increase_scale_factor =
-          increase_scale_factor *
-          delay_based_congestion_control_
-              .ref_window_scale_factor_due_to_increased_delay();
-    }
-
     // Put a additional restriction on reference window growth if rtt varies a
     // lot.
     // Better to enforce a slow increase in reference window and get
     // a more stable bitrate.
     increase_scale_factor =
         increase_scale_factor *
-        std::max(0.1, delay_based_congestion_control_
-                          .ref_window_scale_factor_due_to_delay_variation(
-                              ref_window_mss_ratio()));
+        std::max(0.1,
+                 delay_based_congestion_control_
+                     .ref_window_scale_factor_due_to_min_delay_variation());
+    increase_scale_factor =
+        increase_scale_factor *
+        std::max(0.1,
+                 delay_based_congestion_control_
+                     .ref_window_scale_factor_due_to_max_delay_variation());
 
     // Use lower multiplicative scale factor if congestion was detected
     // recently.
@@ -299,8 +295,16 @@ void ScreamV2::UpdateRefWindow(const TransportPacketsFeedback& msg) {
       << " is_virtual_ce=" << is_virtual_ce << " is_loss=" << is_loss
       << " smoothed_rtt=" << delay_based_congestion_control_.rtt().ms()
       << ", queue_delay=" << delay_based_congestion_control_.queue_delay().ms()
-      << ", queue_delay_dev_norm="
-      << delay_based_congestion_control_.queue_delay_dev_norm()
+      << ", queue_delay_min_avg="
+      << delay_based_congestion_control_.queue_delay_min_avg().ms()
+      << ", queue_delay_max_avg="
+      << delay_based_congestion_control_.queue_delay_max_avg().ms()
+      << " ref_window_scale_factor_due_to_min_delay_variation="
+      << delay_based_congestion_control_
+             .ref_window_scale_factor_due_to_min_delay_variation()
+      << " ref_window_scale_factor_due_to_max_delay_variation="
+      << delay_based_congestion_control_
+             .ref_window_scale_factor_due_to_max_delay_variation()
       << " feedback_hold" << feedback_hold_time_.ms()
       << ", target_rate =" << target_rate_.kbps();
 }
@@ -312,8 +316,7 @@ DataSize ScreamV2::max_data_in_flight() const {
       (params_.ref_window_overhead_max.Get() -
        params_.ref_window_overhead_min.Get()) *
           delay_based_congestion_control_
-              .ref_window_scale_factor_due_to_delay_variation(
-                  ref_window_mss_ratio());
+              .ref_window_scale_factor_due_to_min_delay_variation();
 
   return ref_window_ * ref_window_overhead;
 }

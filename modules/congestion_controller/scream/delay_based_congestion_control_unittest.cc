@@ -232,5 +232,57 @@ TEST(DelayBasedCongestionControlTest,
 // TODO: bugs.webrtc.org/447037083 - add tests for clock drift in feedback NTP
 // time.
 
+TEST(DelayBasedCongestionControlTest,
+     RefWindowScaleFactorDueToMinDelayVariation) {
+  SimulatedClock clock(Timestamp::Seconds(1234));
+  Environment env = CreateTestEnvironment({.time = &clock});
+  ScreamV2Parameters params(env.field_trials());
+  DelayBasedCongestionControl delay_controller(params);
+
+  TimeDelta norm = params.queue_delay_min_dev_normalization.Get();
+
+  // Helper to establish queue delay.
+  // Assumes base delay is 100ms.
+  auto feed_packets = [&](TimeDelta qdelay, int count) {
+    for (int i = 0; i < count; ++i) {
+      clock.AdvanceTime(TimeDelta::Millis(10));
+      TransportPacketsFeedback msg;
+      msg.feedback_time = clock.CurrentTime();
+      PacketResult packet;
+      packet.receive_time = clock.CurrentTime();
+      packet.sent_packet.send_time =
+          clock.CurrentTime() - TimeDelta::Millis(100) - qdelay;
+      msg.packet_feedbacks.push_back(packet);
+      delay_controller.OnTransportPacketsFeedback(msg);
+    }
+  };
+
+  // Establish base delay (100ms) with qdelay=0.
+  feed_packets(TimeDelta::Zero(), 100);
+  EXPECT_DOUBLE_EQ(
+      delay_controller.ref_window_scale_factor_due_to_min_delay_variation(),
+      1.0);
+
+  // Drive to `norm`.
+  feed_packets(norm + TimeDelta::Millis(10), 1000);
+  EXPECT_NEAR(
+      delay_controller.ref_window_scale_factor_due_to_min_delay_variation(),
+      0.0, 0.01);
+
+  // Drive to `0.5 * norm`.
+  // Expected: (1 - 0.5) / 0.75 = 0.666...
+  feed_packets(norm / 2, 1000);
+  EXPECT_NEAR(
+      delay_controller.ref_window_scale_factor_due_to_min_delay_variation(),
+      2.0 / 3.0, 0.01);
+
+  // Drive to `0.25 * norm`.
+  // Expected: (1 - 0.25) / 0.75 = 1.0.
+  feed_packets(norm / 4, 1000);
+  EXPECT_NEAR(
+      delay_controller.ref_window_scale_factor_due_to_min_delay_variation(),
+      1.0, 0.01);
+}
+
 }  // namespace
 }  // namespace webrtc
