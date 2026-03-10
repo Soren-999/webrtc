@@ -17,6 +17,7 @@
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
+#include "api/rtc_error.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/transport/ecn_marking.h"
 #include "api/units/timestamp.h"
@@ -134,7 +135,7 @@ class RtpTransportInternal {
   //   UpdateSendEncryptedHeaderExtensionIds,
   //   UpdateRecvEncryptedHeaderExtensionIds,
   //   CacheRtpAbsSendTimeHeaderExtension,
-  virtual void RegisterRtpHeaderExtensionMap(
+  virtual RTCError RegisterRtpHeaderExtensionMap(
       absl::string_view mid,
       const RtpHeaderExtensions& header_extensions) = 0;
 
