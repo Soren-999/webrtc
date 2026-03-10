@@ -1209,7 +1209,6 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
-
   if (!CheckRtpExtensionValidity(header_extensions, error_desc)) {
     return false;
   }
