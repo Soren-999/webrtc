@@ -130,6 +130,7 @@ class DatagramConnectionTest : public ::testing::Test {
 
 CopyOnWriteBuffer MakeRtpPacketBuffer(int sequence_number = 1) {
   RtpPacket rtp_packet;
+  rtp_packet.SetPayloadType(1);
   rtp_packet.SetSequenceNumber(sequence_number);
   rtp_packet.SetTimestamp(2);
   rtp_packet.SetSsrc(12345);
@@ -388,9 +389,9 @@ TEST_F(DatagramConnectionTest, NonRtpPacketsInSRTPModeAreDTLSProtected) {
       PacketSendParameters{.id = 1, .payload = non_rtp_data}};
   conn1_->SendPackets(packets);
 
-  // Payload isn't an RTP packet, so it should be sent as a DTLS packet.
+  // Payload isn't an RTP packet, so is framed to RTP by RtcTransport.
   CopyOnWriteBuffer sent_buffer = ice1_->last_sent_packet();
-  EXPECT_FALSE(IsRtpOrRtcpPacket(sent_buffer[0]));
+  EXPECT_TRUE(IsRtpOrRtcpPacket(sent_buffer[0]));
 
   bool callback_called = false;
   EXPECT_CALL(*observer2_ptr_, OnPacketReceived(_, _))

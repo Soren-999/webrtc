@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
@@ -30,6 +31,7 @@
 #include "p2p/base/port_allocator.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/dtls/dtls_transport_internal.h"
+#include "pc/datagram_circuit_breaker.h"
 #include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
 #include "rtc_base/checks.h"
@@ -44,6 +46,8 @@ namespace webrtc {
 class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
                                               public RtpPacketSinkInterface {
  public:
+  class RtpRtcpController;
+
   DatagramConnectionInternal(const Environment& env,
                              std::unique_ptr<PortAllocator> port_allocator,
                              absl::string_view transport_name,
@@ -101,6 +105,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   enum class State { kActive, kTerminated };
   State current_state_ = State::kActive;
 
+  const Environment env_;
   const WireProtocol wire_protocol_;
 
   // Must be before Transport types, to ensure it outlives them.
@@ -118,6 +123,9 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 
   const std::string ice_username_fragment_;
   const std::string ice_password_;
+
+  std::unique_ptr<DatagramCircuitBreaker> circuit_breaker_;
+  RtpRtcpController* rtp_rtcp_controller_;
 };
 
 }  // namespace webrtc
