@@ -16,6 +16,23 @@
       "message": "Per and Jesús, could either of you take a look? I think you are more familiar with this code than I these days.",
       "revId": "8c3acff9c1ae6168ab8b1877c409b8cabedfed22",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b3afa4_06467583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-10T10:39:46Z",
+      "side": 1,
+      "message": "Nice! Thanks for doing this! (I had missed that the support for reading from a string was removed in https://webrtc-review.googlesource.com/c/src/+/356481. I thought it was still used but given that that support has been removed for so long I guess it is not needed :-) )",
+      "revId": "8c3acff9c1ae6168ab8b1877c409b8cabedfed22",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
