@@ -40,6 +40,7 @@
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
 #include "rtc_base/socket.h"
+#include "rtc_base/strings/string_format.h"
 #include "rtc_base/trace_event.h"
 
 namespace webrtc {
@@ -202,14 +203,37 @@ bool RtpTransport::SendPacket(bool rtcp,
   return true;
 }
 
-void RtpTransport::RegisterRtpHeaderExtensionMap(
+RTCError RtpTransport::RegisterRtpHeaderExtensionMap(
     absl::string_view mid,
     const RtpHeaderExtensions& header_extensions) {
   RTC_DCHECK_RUN_ON(&network_thread_checker_);
+
+  for (const RtpExtension& extension : header_extensions) {
+    if (extension.id == 0) {
+      continue;
+    }
+    auto it = absl::c_find_if(historical_rtp_header_extensions_,
+                              [&extension](const RtpExtension& ext) {
+                                return ext.id == extension.id;
+                              });
+    if (it != historical_rtp_header_extensions_.end() &&
+        it->uri != extension.uri) {
+      return RTCError(
+          RTCErrorType::UNSUPPORTED_PARAMETER,
+          StringFormat("RTP extension ID reassignment not supported (id=%d, "
+                       "old_uri=\"%s\", new_uri=\"%s\").",
+                       extension.id, it->uri.c_str(), extension.uri.c_str()));
+    }
+    if (it == historical_rtp_header_extensions_.end()) {
+      historical_rtp_header_extensions_.push_back(extension);
+    }
+  }
+
   RemoveExtensionMapForMid(mid, header_extensions_by_mid_);
   header_extensions_by_mid_.emplace_back(std::string(mid), header_extensions);
 
   RebuildMergedMap();
+  return RTCError::OK();
 }
 
 void RtpTransport::UnregisterRtpHeaderExtensionMap(absl::string_view mid) {
