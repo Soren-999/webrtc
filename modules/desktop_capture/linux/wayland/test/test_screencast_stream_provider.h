@@ -45,7 +45,8 @@ class TestScreenCastStreamProvider {
 
   explicit TestScreenCastStreamProvider(Observer* observer,
                                         uint32_t width,
-                                        uint32_t height);
+                                        uint32_t height,
+                                        bool use_device_negotiation = false);
   ~TestScreenCastStreamProvider();
 
   uint32_t PipeWireNodeId();
@@ -85,6 +86,11 @@ class TestScreenCastStreamProvider {
   // Test EGL DMA-BUF for testing
   std::unique_ptr<EglDmaBuf> egl_dmabuf_;
 
+  // Device negotiation support
+  bool use_device_negotiation_ = false;
+  bool needs_format_negotiation_ = true;
+  bool device_negotiation_supported_ = false;
+
   // PipeWire callbacks
   static void OnCoreError(void* data,
                           uint32_t id,
@@ -100,6 +106,10 @@ class TestScreenCastStreamProvider {
                                    pw_stream_state old_state,
                                    pw_stream_state state,
                                    const char* error_message);
+
+  void OnStreamFormatChanged(const struct spa_pod* format);
+  void OnStreamPeerCapabilityChanged(const struct spa_pod* param);
+  void OnNegotiateFormatWithDevice();
 };
 
 }  // namespace webrtc
