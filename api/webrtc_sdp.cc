@@ -1134,6 +1134,16 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       }
       AddPacketizationLine(codec, message);
       AddRtcpFbLines(codec, message);
+      // Add per-codec ccfb, non-wildcard version.
+      if (media_desc->rtcp_fb_ack_ccfb() &&
+          !media_desc->rtcp_fb_use_wildcard() &&
+          !codec.feedback_params.Has({"ack", "ccfb"})) {
+        InitAttrLine(kAttributeRtcpFb, &os);
+        os << kSdpDelimiterColon;
+        os << codec.id;
+        os << " ack ccfb";
+        AddLine(os.str(), message);
+      }
       AddFmtpLine(codec, message);
     }
   } else if (media_type == MediaType::AUDIO) {
@@ -1153,6 +1163,17 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       }
       AddLine(os.str(), message);
       AddRtcpFbLines(codec, message);
+      // Add per-codec ccfb, non-wildcard version.
+      if (media_desc->rtcp_fb_ack_ccfb() &&
+          !media_desc->rtcp_fb_use_wildcard() &&
+          !codec.feedback_params.Has({"ack", "ccfb"})) {
+        InitAttrLine(kAttributeRtcpFb, &os);
+        os << kSdpDelimiterColon;
+        os << codec.id;
+        os << " ack ccfb";
+        AddLine(os.str(), message);
+      }
+
       AddFmtpLine(codec, message);
       int minptime = 0;
       if (GetParameter(kCodecParamMinPTime, codec.params, &minptime)) {
@@ -1183,7 +1204,7 @@ void BuildRtpmap(const MediaContentDescription* media_desc,
       AddAttributeLine(kCodecParamPTime, ptime, message);
     }
   }
-  if (media_desc->rtcp_fb_ack_ccfb()) {
+  if (media_desc->rtcp_fb_ack_ccfb() && media_desc->rtcp_fb_use_wildcard()) {
     // RFC 8888 section 6
     InitAttrLine(kAttributeRtcpFb, &os);
     os << kSdpDelimiterColon;
