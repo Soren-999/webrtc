@@ -134,7 +134,7 @@ class RtpTransportInternal {
   //   UpdateSendEncryptedHeaderExtensionIds,
   //   UpdateRecvEncryptedHeaderExtensionIds,
   //   CacheRtpAbsSendTimeHeaderExtension,
-  virtual void RegisterRtpHeaderExtensionMap(
+  virtual RTCError RegisterRtpHeaderExtensionMap(
       absl::string_view mid,
       const RtpHeaderExtensions& header_extensions) = 0;
 
