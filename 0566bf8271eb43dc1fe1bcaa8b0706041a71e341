@@ -51,6 +51,24 @@
       "message": "You currently have 3 CLs in review - 452260, 448041, and 445041.\nI think you want to land 2 of them. Which ones?\n\nOne of them is in merge conflict. I\u0027ve started a test run on the two others.",
       "revId": "0566bf8271eb43dc1fe1bcaa8b0706041a71e341",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688f1354_80379924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-11T10:52:26Z",
+      "side": 1,
+      "message": "I have marked CL https://webrtc-review.googlesource.com/c/src/+/445041 as abandoned as it\u0027s not needed if we will go with this CL as it introduces different approach to initization of the sframe encrypter/decrypter which is not associated with existing script transform.\n\nI will update the second PR later today, I\u0027ve already resolved conflicts on it twice, but it touches a lot of files, which are frequently changed, so decided for now not too update it up to the point when this CL will be reviewed.",
+      "parentUuid": "0ff65e6c_edde9e26",
+      "revId": "0566bf8271eb43dc1fe1bcaa8b0706041a71e341",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
