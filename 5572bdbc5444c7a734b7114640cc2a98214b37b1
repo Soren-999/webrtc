@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b39d7a_256e39d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T10:47:14Z",
+      "side": 1,
+      "message": "Seems like a reasonable thing to do (bounce through the signaling thread on a signaling related matter).",
+      "revId": "5572bdbc5444c7a734b7114640cc2a98214b37b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b1e320_bee92434",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T10:47:14Z",
+      "side": 1,
+      "message": "Can we get here, given that the safety is created in the RtpTransceiver constructor?",
+      "revId": "5572bdbc5444c7a734b7114640cc2a98214b37b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd30d48_4669dde1",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T10:47:14Z",
+      "side": 1,
+      "message": "Given that this is constructed in the constructor, can it be made const? (unguarded \u0026 nonconst makes me nervous)",
+      "revId": "5572bdbc5444c7a734b7114640cc2a98214b37b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
