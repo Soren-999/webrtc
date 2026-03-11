@@ -47,8 +47,12 @@ constexpr int32_t kHeight = 640;
 #if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
     defined(THREAD_SANITIZER) || defined(UNDEFINED_SANITIZER)
 #define MAYBE_PipeWireStreamTest DISABLED_PipeWireStreamTest
+#define MAYBE_PipeWireStreamDeviceNegotiationTest \
+  DISABLED_PipeWireStreamDeviceNegotiationTest
 #else
 #define MAYBE_PipeWireStreamTest PipeWireStreamTest
+#define MAYBE_PipeWireStreamDeviceNegotiationTest \
+  PipeWireStreamDeviceNegotiationTest
 #endif
 
 class MAYBE_PipeWireStreamTest : public ::testing::Test,
@@ -78,6 +82,8 @@ class MAYBE_PipeWireStreamTest : public ::testing::Test,
               OnFormatChanged,
               (uint32_t, uint32_t, uint32_t, uint32_t, uint64_t),
               (override));
+  MOCK_METHOD(void, OnDeviceNegotiationSupported, (), (override));
+  MOCK_METHOD(void, OnDeviceNegotiated, (dev_t), (override));
 
   void SetUp() override {
     auto shared_screencast_egl_dmabuf = TestEglDmaBuf::CreateDefault();
@@ -105,6 +111,21 @@ class MAYBE_PipeWireStreamTest : public ::testing::Test,
   std::unique_ptr<TestScreenCastStreamProvider>
       test_screencast_stream_provider_;
   scoped_refptr<SharedScreenCastStream> shared_screencast_stream_;
+};
+
+class MAYBE_PipeWireStreamDeviceNegotiationTest
+    : public MAYBE_PipeWireStreamTest {
+ public:
+  void SetUp() override {
+    auto shared_screencast_egl_dmabuf = TestEglDmaBuf::CreateDefault();
+    shared_screencast_egl_dmabuf_ = shared_screencast_egl_dmabuf.get();
+    shared_screencast_stream_ = SharedScreenCastStream::CreateWithEglDmaBuf(
+        std::move(shared_screencast_egl_dmabuf));
+    shared_screencast_stream_->SetObserver(this);
+    test_screencast_stream_provider_ =
+        std::make_unique<TestScreenCastStreamProvider>(
+            this, kWidth, kHeight, /*use_device_negotiation=*/true);
+  }
 };
 
 TEST_F(MAYBE_PipeWireStreamTest, TestPipeWire) {
@@ -396,6 +417,45 @@ TEST_F(MAYBE_PipeWireStreamTest, TestModifierFallback) {
   emptyFrameEvent.Wait(kShortWait);
 
   // Test disconnection from stream
+  EXPECT_CALL(*this, OnStopStreaming);
+  shared_screencast_stream_->StopScreenCastStream();
+}
+
+TEST_F(MAYBE_PipeWireStreamDeviceNegotiationTest, TestDeviceNegotiation) {
+  Event waitConnectEvent;
+  Event waitDeviceNegotiationEvent;
+  Event waitDeviceNegotiatedEvent;
+  Event waitStartStreamingEvent;
+
+  EXPECT_CALL(*this, OnStreamReady(_))
+      .WillOnce(Invoke(
+          this,
+          &MAYBE_PipeWireStreamDeviceNegotiationTest::StartScreenCastStream));
+  EXPECT_CALL(*this, OnStreamConfigured).WillOnce([&waitConnectEvent] {
+    waitConnectEvent.Set();
+  });
+  EXPECT_CALL(*this, OnBufferAdded).Times(AtLeast(1));
+  EXPECT_CALL(*this, OnStartStreaming).WillOnce([&waitStartStreamingEvent] {
+    waitStartStreamingEvent.Set();
+  });
+  EXPECT_CALL(*this, OnFormatChanged).Times(AtLeast(1));
+
+  EXPECT_CALL(*this, OnDeviceNegotiationSupported)
+      .WillOnce(
+          [&waitDeviceNegotiationEvent] { waitDeviceNegotiationEvent.Set(); });
+  EXPECT_CALL(*this, OnDeviceNegotiated(_))
+      .Times(AtLeast(1))
+      .WillRepeatedly([&waitDeviceNegotiatedEvent](dev_t) {
+        waitDeviceNegotiatedEvent.Set();
+      });
+
+  waitConnectEvent.Wait(kLongWait);
+
+  waitDeviceNegotiationEvent.Wait(kShortWait);
+  waitDeviceNegotiatedEvent.Wait(kShortWait);
+
+  waitStartStreamingEvent.Wait(kShortWait);
+
   EXPECT_CALL(*this, OnStopStreaming);
   shared_screencast_stream_->StopScreenCastStream();
 }

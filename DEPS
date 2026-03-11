@@ -826,7 +826,7 @@ deps = {
     'packages': [
       {
         'package': 'chromium/third_party/pipewire/linux-amd64',
-        'version': 'WccKnxvPRn8TBwQ4FUxoHaZRKvHXh0qJjODccy3gPTAC',
+        'version': 'rJdCfMCLK_taOWwNDI0QR2G2J0zfElaKZUlwBR3O-5sC',
       },
       {
         'package': 'chromium/third_party/wireplumber/linux-amd64',
