@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438a5638_cd97c3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-11T15:09:23Z",
+      "side": 1,
+      "message": "Could you trigger the internal bot please?\n\nThe tool also removed some targets ending with _unittest which had to be reverted... we have both variants with 87:55 in favor of _unittests... will update the tool to ignore both.",
+      "revId": "d62fcec74dfc67d5c6da54a1e6f2584e3780714a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
