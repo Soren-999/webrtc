@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10ace90_767413b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-11T14:58:15Z",
+      "side": 1,
+      "message": "For the record, I have tested this code inside Firefox with GNOME 50 and a Mutter MR (https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/4758) adding the same feature on the server side. While this has not landed in Mutter yet, the specs come from PipeWire and that has been already released in PipeWire 1.6.0, which we updated to recently and can therefore test this functionality in our CI.",
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
