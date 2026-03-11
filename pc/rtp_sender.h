@@ -46,6 +46,7 @@
 #include "media/base/media_channel.h"
 #include "pc/dtmf_sender.h"
 #include "pc/legacy_stats_collector_interface.h"
+#include "pc/sframe_enablement_delegate.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
@@ -260,6 +261,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
                 absl::string_view id,
                 MediaType media_type,
                 SetStreamsObserver* set_streams_observer,
+                SframeEnablementDelegate* sframe_enablement_delegate,
                 MediaSendChannelInterface* media_channel);
 
   // TODO(bugs.webrtc.org/8694): Since SSRC == 0 is technically valid, figure
@@ -329,6 +331,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   std::vector<std::string> disabled_rids_;
 
   SetStreamsObserver* const set_streams_observer_ = nullptr;
+  SframeEnablementDelegate* const sframe_enablement_delegate_ = nullptr;
   RtpSenderObserverInterface* observer_ RTC_GUARDED_BY(signaling_thread_) =
       nullptr;
   bool sent_first_packet_ = false;
@@ -398,6 +401,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
       absl::string_view id,
       LegacyStatsCollectorInterface* stats,
       SetStreamsObserver* set_streams_observer,
+      SframeEnablementDelegate* sframe_enablement_delegate,
       MediaSendChannelInterface* media_channel);
   ~AudioRtpSender() override;
 
@@ -422,6 +426,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
                  absl::string_view id,
                  LegacyStatsCollectorInterface* legacy_stats,
                  SetStreamsObserver* set_streams_observer,
+                 SframeEnablementDelegate* sframe_enablement_delegate,
                  MediaSendChannelInterface* media_channel);
 
   void SetSend() override;
@@ -468,6 +473,7 @@ class VideoRtpSender : public RtpSenderBase {
       Thread* worker_thread,
       absl::string_view id,
       SetStreamsObserver* set_streams_observer,
+      SframeEnablementDelegate* sframe_enablement_delegate,
       MediaSendChannelInterface* media_channel);
   ~VideoRtpSender() override;
 
@@ -487,6 +493,7 @@ class VideoRtpSender : public RtpSenderBase {
                  Thread* worker_thread,
                  absl::string_view id,
                  SetStreamsObserver* set_streams_observer,
+                 SframeEnablementDelegate* sframe_enablement_delegate,
                  MediaSendChannelInterface* media_channel);
 
   void SetSend() override;

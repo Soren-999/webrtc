@@ -215,6 +215,7 @@ class WebRtcVoiceSendChannel final : public MediaChannelUtil,
 
   const AudioOptions& options() const { return options_; }
 
+  void EnableSframe() override;
   bool SetSenderParameters(const AudioSenderParameter& params) override;
   RtpParameters GetRtpSendParameters(uint32_t ssrc) const override;
   RTCError SetRtpSendParameters(uint32_t ssrc,
@@ -345,6 +346,7 @@ class WebRtcVoiceReceiveChannel final
           : network_thread_safety_->SetNotAlive();
     MediaChannelUtil::SetInterface(iface);
   }
+  void EnableSframe() override;
   bool SetReceiverParameters(const AudioReceiverParameters& params) override;
   RtpParameters GetRtpReceiverParameters(uint32_t ssrc) const override;
   RtpParameters GetDefaultRtpReceiveParameters() const override;

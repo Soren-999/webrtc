@@ -23,6 +23,7 @@
 #include "api/sframe/sframe_decrypter_interface.h"
 #include "pc/media_stream.h"
 #include "pc/media_stream_proxy.h"
+#include "pc/sframe_enablement_delegate.h"
 #include "rtc_base/thread.h"
 
 namespace webrtc {
@@ -46,13 +47,25 @@ RtpReceiverInternal::CreateStreamsFromIds(std::vector<std::string> stream_ids) {
   return streams;
 }
 
-RtpReceiverBase::RtpReceiverBase(Thread* worker_thread)
-    : worker_thread_(worker_thread) {}
+RtpReceiverBase::RtpReceiverBase(
+    Thread* worker_thread,
+    SframeEnablementDelegate* sframe_enablement_delegate)
+    : worker_thread_(worker_thread),
+      sframe_enablement_delegate_(sframe_enablement_delegate) {}
 
 RTCErrorOr<scoped_refptr<SframeDecrypterInterface>>
 RtpReceiverBase::CreateSframeDecrypterOrError(
     const SframeDecrypterInit& options) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+
+  // Notify the transceiver via the delegate that SFrame is being enabled.
+  if (sframe_enablement_delegate_) {
+    RTCError error = sframe_enablement_delegate_->TryToEnableSframe();
+    if (!error.ok()) {
+      return std::move(error);
+    }
+  }
+
   // TODO(bugs.webrtc.org/479862368): Create the internal Sframe decryption
   // pipeline and return a key management handle.
   return RTCError(RTCErrorType::UNSUPPORTED_OPERATION,
