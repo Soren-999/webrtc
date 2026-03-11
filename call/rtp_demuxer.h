@@ -28,10 +28,9 @@ class RtpPacketSinkInterface;
 
 // This struct describes the criteria that will be used to match packets to a
 // specific sink.
-class RtpDemuxerCriteria {
+class RtpDemuxerCriteria final {
  public:
-  explicit RtpDemuxerCriteria(absl::string_view mid,
-                              absl::string_view rsid = absl::string_view());
+  explicit RtpDemuxerCriteria(absl::string_view mid);
   RtpDemuxerCriteria();
   ~RtpDemuxerCriteria();
 
@@ -47,13 +46,6 @@ class RtpDemuxerCriteria {
 
   // Return string representation of demux criteria to facilitate logging
   std::string ToString() const;
-
-  // If not the empty string, will match packets with this as their RTP stream
-  // ID or repaired RTP stream ID.
-  // Note that if both MID and RSID are specified, this will only match packets
-  // that have both specified (either through RTP header extensions, SSRC
-  // latching or RTCP).
-  const std::string& rsid() const { return rsid_; }
 
   // The criteria will match packets with any of these SSRCs.
   const flat_set<uint32_t>& ssrcs() const { return ssrcs_; }
@@ -79,7 +71,7 @@ class RtpDemuxerCriteria {
   // constructor and consider them to be const as much as possible.
   const bool match_any_ = false;
   const std::string mid_;
-  const std::string rsid_;
+
   flat_set<uint32_t> ssrcs_;
   flat_set<uint8_t> payload_types_;
 };
@@ -95,31 +87,23 @@ class RtpDemuxerCriteria {
 // following rules:
 // 1. If the packet contains the MID header extension, and no sink has been
 //    added with that MID as a criteria, the packet is not routed.
-// 2. If the packet has the MID header extension, but no RSID or RRID extension,
-//    and the MID is bound to a sink, then bind its SSRC to the same sink and
-//    forward the packet to that sink. Note that rebinding to the same sink is
-//    not an error. (Later packets with that SSRC would therefore be forwarded
-//    to the same sink, whether they have the MID header extension or not.)
-// 3. If the packet has the MID header extension and either the RSID or RRID
-//    extension, and the MID, RSID (or RRID) pair is bound to a sink, then bind
-//    its SSRC to the same sink and forward the packet to that sink. Later
-//    packets with that SSRC will be forwarded to the same sink.
-// 4. If the packet has the RSID or RRID header extension, but no MID extension,
-//    and the RSID or RRID is bound to an RSID sink, then bind its SSRC to the
-//    same sink and forward the packet to that sink. Later packets with that
-//    SSRC will be forwarded to the same sink.
-// 5. If the packet's SSRC is bound to an SSRC through a previous call to
+// 2. If the packet has the MID header extension, and the MID is bound to a
+//    sink, then bind its SSRC to the same sink and forward the packet to that
+//    sink. Note that rebinding to the same sink is not an error. (Later packets
+//    with that SSRC would therefore be forwarded to the same sink, whether
+//    they have the MID header extension or not.)
+// 3. If the packet's SSRC is bound to an SSRC through a previous call to
 //    AddSink, then forward the packet to that sink. Note that the RtpDemuxer
 //    will not verify the payload type even if included in the sink's criteria.
 //    The sink is expected to do the check in its handler.
-// 6. If the packet's payload type is bound to exactly one payload type sink
+// 4. If the packet's payload type is bound to exactly one payload type sink
 //    through an earlier call to AddSink, then forward the packet to that sink.
-// 7. Otherwise, the packet is not routed.
+// 5. Otherwise, the packet is not routed.
 //
-// In summary, the routing algorithm will always try to first match MID and RSID
+// In summary, the routing algorithm will always try to first match MID
 // (including through SSRC binding), match SSRC directly as needed, and use
 // payload types only if all else fails.
-class RtpDemuxer {
+class RtpDemuxer final {
  public:
   // Maximum number of unique SSRC bindings allowed. This limit is to prevent
   // memory overuse attacks due to a malicious peer sending many packets with
@@ -140,10 +124,7 @@ class RtpDemuxer {
   // criteria according to the algorithm described in the class description.
   // Returns true if the sink was successfully added.
   // Returns false in the following situations:
-  // - Only MID is specified and the MID is already registered.
-  // - Only RSID is specified and the RSID is already registered.
-  // - Both MID and RSID is specified and the (MID, RSID) pair is already
-  //   registered.
+  // - MID is specified and the MID is already registered.
   // - Any of the criteria SSRCs are already registered.
   // If false is returned, no changes are made to the demuxer state.
   bool AddSink(const RtpDemuxerCriteria& criteria,
@@ -155,10 +136,6 @@ class RtpDemuxer {
   // if the SSRC has already been associated with a sink. The previously added
   // sink is *not* forgotten.
   bool AddSink(uint32_t ssrc, RtpPacketSinkInterface* sink);
-
-  // Registers a sink's association to an RSID. Only one sink may be associated
-  // with a given RSID. Null pointer is not allowed.
-  void AddSink(absl::string_view rsid, RtpPacketSinkInterface* sink);
 
   // Removes a sink. Return value reports if anything was actually removed.
   // Null pointer is not allowed.
@@ -185,16 +162,11 @@ class RtpDemuxer {
   // Used by the ResolveSink algorithm.
   RtpPacketSinkInterface* ResolveSinkByMid(absl::string_view mid,
                                            uint32_t ssrc);
-  RtpPacketSinkInterface* ResolveSinkByMidRsid(absl::string_view mid,
-                                               absl::string_view rsid,
-                                               uint32_t ssrc);
-  RtpPacketSinkInterface* ResolveSinkByRsid(absl::string_view rsid,
-                                            uint32_t ssrc);
+
   RtpPacketSinkInterface* ResolveSinkByPayloadType(uint8_t payload_type,
                                                    uint32_t ssrc);
 
-  // Regenerate the known_mids_ set from information in the sink_by_mid_ and
-  // sink_by_mid_and_rsid_ maps.
+  // Regenerate the known_mids_ set from information in the sink_by_mid_ map.
   void RefreshKnownMids();
 
   // Sink which matches all received packets.
@@ -210,21 +182,17 @@ class RtpDemuxer {
   flat_map<std::string, RtpPacketSinkInterface*> sink_by_mid_;
   flat_map<uint32_t, RtpPacketSinkInterface*> sink_by_ssrc_;
   std::multimap<uint8_t, RtpPacketSinkInterface*> sinks_by_pt_;
-  flat_map<std::pair<std::string, std::string>, RtpPacketSinkInterface*>
-      sink_by_mid_and_rsid_;
-  flat_map<std::string, RtpPacketSinkInterface*> sink_by_rsid_;
 
   // Tracks all the MIDs that have been identified in added criteria. Used to
   // determine if a packet should be dropped right away because the MID is
   // unknown.
   flat_set<std::string> known_mids_;
 
-  // Records learned mappings of MID --> SSRC and RSID --> SSRC as packets are
+  // Records learned mappings of MID --> SSRC as packets are
   // received.
   // This is stored separately from the sink mappings because if a sink is
   // removed we want to still remember these associations.
   flat_map<uint32_t, std::string> mid_by_ssrc_;
-  flat_map<uint32_t, std::string> rsid_by_ssrc_;
 
   // Adds a binding from the SSRC to the given sink.
   void AddSsrcSinkBinding(uint32_t ssrc, RtpPacketSinkInterface* sink);

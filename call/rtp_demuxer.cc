@@ -50,10 +50,7 @@ size_t RemoveFromMapByValue(Map* map, const Value& value) {
 
 }  // namespace
 
-RtpDemuxerCriteria::RtpDemuxerCriteria(
-    absl::string_view mid,
-    absl::string_view rsid /*= absl::string_view()*/)
-    : mid_(mid), rsid_(rsid) {
+RtpDemuxerCriteria::RtpDemuxerCriteria(absl::string_view mid) : mid_(mid) {
   RTC_DCHECK(mid.length() <= BaseRtpStringExtension::kMaxValueSizeBytes);
 }
 
@@ -66,8 +63,7 @@ RtpDemuxerCriteria::~RtpDemuxerCriteria() = default;
 
 bool RtpDemuxerCriteria::operator==(const RtpDemuxerCriteria& other) const {
   return match_any_ == other.match_any_ && mid_ == other.mid_ &&
-         rsid_ == other.rsid_ && ssrcs_ == other.ssrcs_ &&
-         payload_types_ == other.payload_types_;
+         ssrcs_ == other.ssrcs_ && payload_types_ == other.payload_types_;
 }
 
 bool RtpDemuxerCriteria::operator!=(const RtpDemuxerCriteria& other) const {
@@ -79,8 +75,7 @@ std::string RtpDemuxerCriteria::ToString() const {
     return "{any}";
   }
   StringBuilder sb;
-  sb << "{mid: " << (mid_.empty() ? "<empty>" : mid_)
-     << ", rsid: " << (rsid_.empty() ? "<empty>" : rsid_) << ", ssrcs: [";
+  sb << "{mid: " << (mid_.empty() ? "<empty>" : mid_) << ", ssrcs: [";
 
   for (auto ssrc : ssrcs_) {
     sb << ssrc << ", ";
@@ -104,14 +99,7 @@ std::string RtpDemuxer::DescribePacket(const RtpPacketReceived& packet) {
   if (packet.GetExtension<RtpMid>(&mid)) {
     sb << " MID=" << mid;
   }
-  std::string rsid;
-  if (packet.GetExtension<RtpStreamId>(&rsid)) {
-    sb << " RSID=" << rsid;
-  }
-  std::string rrsid;
-  if (packet.GetExtension<RepairedRtpStreamId>(&rrsid)) {
-    sb << " RRSID=" << rrsid;
-  }
+
   return sb.Release();
 }
 
@@ -121,17 +109,13 @@ RtpDemuxer::~RtpDemuxer() {
   RTC_DCHECK(sink_by_mid_.empty());
   RTC_DCHECK(sink_by_ssrc_.empty());
   RTC_DCHECK(sinks_by_pt_.empty());
-  RTC_DCHECK(sink_by_mid_and_rsid_.empty());
-  RTC_DCHECK(sink_by_rsid_.empty());
 }
 
 bool RtpDemuxer::AddSink(const RtpDemuxerCriteria& criteria,
                          RtpPacketSinkInterface* sink) {
   RTC_DCHECK(criteria.match_any() || !criteria.payload_types().empty() ||
-             !criteria.ssrcs().empty() || !criteria.mid().empty() ||
-             !criteria.rsid().empty());
+             !criteria.ssrcs().empty() || !criteria.mid().empty());
   RTC_DCHECK(criteria.mid().empty() || IsLegalMidName(criteria.mid()));
-  RTC_DCHECK(criteria.rsid().empty() || IsLegalRsidName(criteria.rsid()));
   RTC_DCHECK(sink);
 
   // We return false instead of DCHECKing for logical conflicts with the new
@@ -148,16 +132,7 @@ bool RtpDemuxer::AddSink(const RtpDemuxerCriteria& criteria,
   }
 
   if (!criteria.mid().empty()) {
-    if (criteria.rsid().empty()) {
-      sink_by_mid_.emplace(criteria.mid(), sink);
-    } else {
-      sink_by_mid_and_rsid_.emplace(
-          std::make_pair(criteria.mid(), criteria.rsid()), sink);
-    }
-  } else {
-    if (!criteria.rsid().empty()) {
-      sink_by_rsid_.emplace(criteria.rsid(), sink);
-    }
+    sink_by_mid_.emplace(criteria.mid(), sink);
   }
 
   for (uint32_t ssrc : criteria.ssrcs()) {
@@ -188,43 +163,19 @@ bool RtpDemuxer::CriteriaWouldConflict(
     // A match_all criteria conflicts if and only if we have another sink
     // already registered.
     return (!sink_by_mid_.empty() || !sink_by_ssrc_.empty() ||
-            !sinks_by_pt_.empty() || !sink_by_mid_and_rsid_.empty() ||
-            !sink_by_rsid_.empty());
+            !sinks_by_pt_.empty());
   }
 
   if (!criteria.mid().empty()) {
-    if (criteria.rsid().empty()) {
-      // If the MID is in the known_mids_ set, then there is already a sink
-      // added for this MID directly, or there is a sink already added with a
-      // MID, RSID pair for our MID and some RSID.
-      // Adding this criteria would cause one of these rules to be shadowed, so
-      // reject this new criteria.
-      if (known_mids_.find(criteria.mid()) != known_mids_.end()) {
-        RTC_LOG(LS_INFO) << criteria.ToString()
-                         << " would conflict with known mid";
-        return true;
-      }
-    } else {
-      // If the exact rule already exists, then reject this duplicate.
-      const auto sink_by_mid_and_rsid = sink_by_mid_and_rsid_.find(
-          std::make_pair(criteria.mid(), criteria.rsid()));
-      if (sink_by_mid_and_rsid != sink_by_mid_and_rsid_.end()) {
-        RTC_LOG(LS_INFO) << criteria.ToString()
-                         << " would conflict with existing sink = "
-                         << sink_by_mid_and_rsid->second
-                         << " by mid+rsid binding";
-        return true;
-      }
-      // If there is already a sink registered for the bare MID, then this
-      // criteria will never receive any packets because they will just be
-      // directed to that MID sink, so reject this new criteria.
-      const auto sink_by_mid = sink_by_mid_.find(criteria.mid());
-      if (sink_by_mid != sink_by_mid_.end()) {
-        RTC_LOG(LS_INFO) << criteria.ToString()
-                         << " would conflict with existing sink = "
-                         << sink_by_mid->second << " by mid binding";
-        return true;
-      }
+    // If there is already a sink registered for the bare MID, then this
+    // criteria will never receive any packets because they will just be
+    // directed to that MID sink, so reject this new criteria.
+    const auto sink_by_mid = sink_by_mid_.find(criteria.mid());
+    if (sink_by_mid != sink_by_mid_.end()) {
+      RTC_LOG(LS_INFO) << criteria.ToString()
+                       << " would conflict with existing sink = "
+                       << sink_by_mid->second << " by mid binding";
+      return true;
     }
   }
 
@@ -250,11 +201,6 @@ void RtpDemuxer::RefreshKnownMids() {
     const std::string& mid = item.first;
     known_mids_.insert(mid);
   }
-
-  for (auto const& item : sink_by_mid_and_rsid_) {
-    const std::string& mid = item.first.first;
-    known_mids_.insert(mid);
-  }
 }
 
 bool RtpDemuxer::AddSink(uint32_t ssrc, RtpPacketSinkInterface* sink) {
@@ -263,18 +209,12 @@ bool RtpDemuxer::AddSink(uint32_t ssrc, RtpPacketSinkInterface* sink) {
   return AddSink(criteria, sink);
 }
 
-void RtpDemuxer::AddSink(absl::string_view rsid, RtpPacketSinkInterface* sink) {
-  RtpDemuxerCriteria criteria(absl::string_view() /* mid */, rsid);
-  AddSink(criteria, sink);
-}
 
 bool RtpDemuxer::RemoveSink(const RtpPacketSinkInterface* sink) {
   RTC_DCHECK(sink);
   size_t num_removed = RemoveFromMapByValue(&sink_by_mid_, sink) +
                        RemoveFromMapByValue(&sink_by_ssrc_, sink) +
-                       RemoveFromMultimapByValue(&sinks_by_pt_, sink) +
-                       RemoveFromMapByValue(&sink_by_mid_and_rsid_, sink) +
-                       RemoveFromMapByValue(&sink_by_rsid_, sink);
+                       RemoveFromMultimapByValue(&sinks_by_pt_, sink);
   RefreshKnownMids();
   return num_removed > 0;
 }
@@ -310,14 +250,8 @@ RtpPacketSinkInterface* RtpDemuxer::ResolveSink(
   // See the BUNDLE spec for high level reference to this algorithm:
   // https://www.rfc-editor.org/rfc/rfc8843.html#name-associating-rtp-rtcp-stream
 
-  // RSID and RRID are routed to the same sinks. If an RSID is specified on a
-  // repair packet, it should be ignored and the RRID should be used.
-  std::string packet_mid, packet_rsid;
+  std::string packet_mid;
   bool has_mid = use_mid_ && packet.GetExtension<RtpMid>(&packet_mid);
-  bool has_rsid = packet.GetExtension<RepairedRtpStreamId>(&packet_rsid);
-  if (!has_rsid) {
-    has_rsid = packet.GetExtension<RtpStreamId>(&packet_rsid);
-  }
   uint32_t ssrc = packet.Ssrc();
 
   // The BUNDLE spec says to drop any packets with unknown MIDs, even if the
@@ -326,9 +260,9 @@ RtpPacketSinkInterface* RtpDemuxer::ResolveSink(
     return nullptr;
   }
 
-  // Cache information we learn about SSRCs and IDs. We need to do this even if
-  // there isn't a rule/sink yet because we might add an MID/RSID rule after
-  // learning an MID/RSID<->SSRC association.
+  // Cache information we learn about SSRCs. We need to do this even if
+  // there isn't a rule/sink yet because we might add an MID rule after
+  // learning an MID<->SSRC association.
 
   std::string* mid = nullptr;
   if (has_mid) {
@@ -343,20 +277,7 @@ RtpPacketSinkInterface* RtpDemuxer::ResolveSink(
     }
   }
 
-  std::string* rsid = nullptr;
-  if (has_rsid) {
-    rsid_by_ssrc_[ssrc] = packet_rsid;
-    rsid = &packet_rsid;
-  } else {
-    // If the packet does not include an RRID/RSID header extension, check if
-    // there is a latched RSID for the SSRC.
-    const auto it = rsid_by_ssrc_.find(ssrc);
-    if (it != rsid_by_ssrc_.end()) {
-      rsid = &it->second;
-    }
-  }
-
-  // If MID and/or RSID is specified, prioritize that for demuxing the packet.
+  // If MID is specified, prioritize that for demuxing the packet.
   // The motivation behind the BUNDLE algorithm is that we trust these are used
   // deliberately by senders and are more likely to be correct than SSRC/payload
   // type which are included with every packet.
@@ -370,27 +291,10 @@ RtpPacketSinkInterface* RtpDemuxer::ResolveSink(
       return sink_by_mid;
     }
 
-    // RSID is scoped to a given MID if both are included.
-    if (rsid != nullptr) {
-      RtpPacketSinkInterface* sink_by_mid_rsid =
-          ResolveSinkByMidRsid(*mid, *rsid, ssrc);
-      if (sink_by_mid_rsid != nullptr) {
-        return sink_by_mid_rsid;
-      }
-    }
-
-    // At this point, there is at least one sink added for this MID and an RSID
-    // but either the packet does not have an RSID or it is for a different
-    // RSID. This falls outside the BUNDLE spec so drop the packet.
+    // At this point, there is at least one sink added for this MID
+    // but the packet does not match. This falls outside the BUNDLE spec so drop
+    // the packet.
     return nullptr;
-  }
-
-  // RSID can be used without MID as long as they are unique.
-  if (rsid != nullptr) {
-    RtpPacketSinkInterface* sink_by_rsid = ResolveSinkByRsid(*rsid, ssrc);
-    if (sink_by_rsid != nullptr) {
-      return sink_by_rsid;
-    }
   }
 
   // We trust signaled SSRC more than payload type which is likely to conflict
@@ -415,29 +319,6 @@ RtpPacketSinkInterface* RtpDemuxer::ResolveSinkByMid(absl::string_view mid,
   return nullptr;
 }
 
-RtpPacketSinkInterface* RtpDemuxer::ResolveSinkByMidRsid(absl::string_view mid,
-                                                         absl::string_view rsid,
-                                                         uint32_t ssrc) {
-  const auto it = sink_by_mid_and_rsid_.find(
-      std::make_pair(std::string(mid), std::string(rsid)));
-  if (it != sink_by_mid_and_rsid_.end()) {
-    RtpPacketSinkInterface* sink = it->second;
-    AddSsrcSinkBinding(ssrc, sink);
-    return sink;
-  }
-  return nullptr;
-}
-
-RtpPacketSinkInterface* RtpDemuxer::ResolveSinkByRsid(absl::string_view rsid,
-                                                      uint32_t ssrc) {
-  const auto it = sink_by_rsid_.find(rsid);
-  if (it != sink_by_rsid_.end()) {
-    RtpPacketSinkInterface* sink = it->second;
-    AddSsrcSinkBinding(ssrc, sink);
-    return sink;
-  }
-  return nullptr;
-}
 
 RtpPacketSinkInterface* RtpDemuxer::ResolveSinkByPayloadType(
     uint8_t payload_type,

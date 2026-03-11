@@ -61,20 +61,8 @@ class RtpDemuxerTest : public ::testing::Test {
     return AddSink(criteria, sink);
   }
 
-  bool AddSinkOnlyRsid(absl::string_view rsid, RtpPacketSinkInterface* sink) {
-    RtpDemuxerCriteria criteria(absl::string_view(), rsid);
-    return AddSink(criteria, sink);
-  }
-
   bool AddSinkOnlyMid(absl::string_view mid, RtpPacketSinkInterface* sink) {
     RtpDemuxerCriteria criteria(mid);
-    return AddSink(criteria, sink);
-  }
-
-  bool AddSinkBothMidRsid(absl::string_view mid,
-                          absl::string_view rsid,
-                          RtpPacketSinkInterface* sink) {
-    RtpDemuxerCriteria criteria(mid, rsid);
     return AddSink(criteria, sink);
   }
 
@@ -120,55 +108,7 @@ class RtpDemuxerTest : public ::testing::Test {
     return packet;
   }
 
-  std::unique_ptr<RtpPacketReceived> CreatePacketWithSsrcRsid(
-      uint32_t ssrc,
-      absl::string_view rsid) {
-    RtpPacketReceived::ExtensionManager extension_manager;
-    extension_manager.Register<RtpStreamId>(6);
 
-    auto packet = CreatePacket(ssrc, &extension_manager);
-    packet->SetExtension<RtpStreamId>(rsid);
-    return packet;
-  }
-
-  std::unique_ptr<RtpPacketReceived> CreatePacketWithSsrcRrid(
-      uint32_t ssrc,
-      absl::string_view rrid) {
-    RtpPacketReceived::ExtensionManager extension_manager;
-    extension_manager.Register<RepairedRtpStreamId>(7);
-
-    auto packet = CreatePacket(ssrc, &extension_manager);
-    packet->SetExtension<RepairedRtpStreamId>(rrid);
-    return packet;
-  }
-
-  std::unique_ptr<RtpPacketReceived> CreatePacketWithSsrcMidRsid(
-      uint32_t ssrc,
-      absl::string_view mid,
-      absl::string_view rsid) {
-    RtpPacketReceived::ExtensionManager extension_manager;
-    extension_manager.Register<RtpMid>(11);
-    extension_manager.Register<RtpStreamId>(6);
-
-    auto packet = CreatePacket(ssrc, &extension_manager);
-    packet->SetExtension<RtpMid>(mid);
-    packet->SetExtension<RtpStreamId>(rsid);
-    return packet;
-  }
-
-  std::unique_ptr<RtpPacketReceived> CreatePacketWithSsrcRsidRrid(
-      uint32_t ssrc,
-      absl::string_view rsid,
-      absl::string_view rrid) {
-    RtpPacketReceived::ExtensionManager extension_manager;
-    extension_manager.Register<RtpStreamId>(6);
-    extension_manager.Register<RepairedRtpStreamId>(7);
-
-    auto packet = CreatePacket(ssrc, &extension_manager);
-    packet->SetExtension<RtpStreamId>(rsid);
-    packet->SetExtension<RepairedRtpStreamId>(rrid);
-    return packet;
-  }
 
   RtpDemuxer demuxer_;
   std::set<RtpPacketSinkInterface*> sinks_to_tear_down_;
@@ -215,41 +155,7 @@ TEST_F(RtpDemuxerTest, RejectAddSinkForSameMidOnly) {
   EXPECT_FALSE(AddSinkOnlyMid(mid, &sink));
 }
 
-TEST_F(RtpDemuxerTest, RejectAddSinkForSameMidRsid) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
 
-  MockRtpPacketSink sink1;
-  AddSinkBothMidRsid(mid, rsid, &sink1);
-
-  MockRtpPacketSink sink2;
-  EXPECT_FALSE(AddSinkBothMidRsid(mid, rsid, &sink2));
-}
-
-TEST_F(RtpDemuxerTest, RejectAddSinkForConflictingMidAndMidRsid) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-
-  MockRtpPacketSink mid_sink;
-  AddSinkOnlyMid(mid, &mid_sink);
-
-  // This sink would never get any packets routed to it because the above sink
-  // would receive them all.
-  MockRtpPacketSink mid_rsid_sink;
-  EXPECT_FALSE(AddSinkBothMidRsid(mid, rsid, &mid_rsid_sink));
-}
-
-TEST_F(RtpDemuxerTest, RejectAddSinkForConflictingMidRsidAndMid) {
-  const std::string mid = "v";
-  const std::string rsid = "";
-
-  MockRtpPacketSink mid_rsid_sink;
-  AddSinkBothMidRsid(mid, rsid, &mid_rsid_sink);
-
-  // This sink would shadow the above sink.
-  MockRtpPacketSink mid_sink;
-  EXPECT_FALSE(AddSinkOnlyMid(mid, &mid_sink));
-}
 
 TEST_F(RtpDemuxerTest, AddSinkFailsIfCalledForTwoSinksWithSameSsrc) {
   MockRtpPacketSink sink_a;
@@ -301,19 +207,7 @@ TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkBySsrc) {
   }
 }
 
-TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByRsid) {
-  const std::string rsids[] = {"a", "b", "c"};
-  MockRtpPacketSink sinks[std::size(rsids)];
-  for (size_t i = 0; i < std::size(rsids); i++) {
-    AddSinkOnlyRsid(rsids[i], &sinks[i]);
-  }
 
-  for (size_t i = 0; i < std::size(rsids); i++) {
-    auto packet = CreatePacketWithSsrcRsid(checked_cast<uint32_t>(i), rsids[i]);
-    EXPECT_CALL(sinks[i], OnRtpPacket(SamePacketAs(*packet))).Times(1);
-    EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-  }
-}
 
 TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByMid) {
   const std::string mids[] = {"a", "v", "s"};
@@ -329,30 +223,7 @@ TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByMid) {
   }
 }
 
-TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByMidAndRsid) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
 
-  MockRtpPacketSink sink;
-  AddSinkBothMidRsid(mid, rsid, &sink);
-
-  auto packet = CreatePacketWithSsrcMidRsid(ssrc, mid, rsid);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-}
-
-TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByRepairedRsid) {
-  const std::string rrid = "1";
-  constexpr uint32_t ssrc = 10;
-
-  MockRtpPacketSink sink;
-  AddSinkOnlyRsid(rrid, &sink);
-
-  auto packet_with_rrid = CreatePacketWithSsrcRrid(ssrc, rrid);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet_with_rrid))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_rrid));
-}
 
 TEST_F(RtpDemuxerTest, OnRtpPacketCalledOnCorrectSinkByPayloadType) {
   constexpr uint32_t ssrc = 10;
@@ -480,84 +351,7 @@ TEST_F(RtpDemuxerTest, RemoveSinkReturnsTrueForPreviouslyAddedSsrcSink) {
   EXPECT_TRUE(RemoveSink(&sink));
 }
 
-TEST_F(RtpDemuxerTest,
-       RemoveSinkReturnsTrueForUnresolvedPreviouslyAddedRsidSink) {
-  const std::string rsid = "a";
-  MockRtpPacketSink sink;
-  AddSinkOnlyRsid(rsid, &sink);
 
-  EXPECT_TRUE(RemoveSink(&sink));
-}
-
-TEST_F(RtpDemuxerTest,
-       RemoveSinkReturnsTrueForResolvedPreviouslyAddedRsidSink) {
-  const std::string rsid = "a";
-  constexpr uint32_t ssrc = 101;
-  NiceMock<MockRtpPacketSink> sink;
-  AddSinkOnlyRsid(rsid, &sink);
-  ASSERT_TRUE(demuxer_.OnRtpPacket(*CreatePacketWithSsrcRsid(ssrc, rsid)));
-
-  EXPECT_TRUE(RemoveSink(&sink));
-}
-
-TEST_F(RtpDemuxerTest, RsidLearnedAndLaterPacketsDeliveredWithOnlySsrc) {
-  MockRtpPacketSink sink;
-  const std::string rsid = "a";
-  AddSinkOnlyRsid(rsid, &sink);
-
-  // Create a sequence of RTP packets, where only the first one actually
-  // mentions the RSID.
-  std::unique_ptr<RtpPacketReceived> packets[5];
-  constexpr uint32_t rsid_ssrc = 111;
-  packets[0] = CreatePacketWithSsrcRsid(rsid_ssrc, rsid);
-  for (size_t i = 1; i < std::size(packets); i++) {
-    packets[i] = CreatePacketWithSsrc(rsid_ssrc);
-  }
-
-  // The first packet associates the RSID with the SSRC, thereby allowing the
-  // demuxer to correctly demux all of the packets.
-  InSequence sequence;
-  for (const auto& packet : packets) {
-    EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet))).Times(1);
-  }
-  for (const auto& packet : packets) {
-    EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-  }
-}
-
-TEST_F(RtpDemuxerTest, NoCallbackOnRsidSinkRemovedBeforeFirstPacket) {
-  MockRtpPacketSink sink;
-  const std::string rsid = "a";
-  AddSinkOnlyRsid(rsid, &sink);
-
-  // Sink removed - it won't get triggers even if packets with its RSID arrive.
-  ASSERT_TRUE(RemoveSink(&sink));
-
-  constexpr uint32_t ssrc = 111;
-  auto packet = CreatePacketWithSsrcRsid(ssrc, rsid);
-  EXPECT_CALL(sink, OnRtpPacket(_)).Times(0);  // Not called.
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*packet));
-}
-
-TEST_F(RtpDemuxerTest, NoCallbackOnRsidSinkRemovedAfterFirstPacket) {
-  NiceMock<MockRtpPacketSink> sink;
-  const std::string rsid = "a";
-  AddSinkOnlyRsid(rsid, &sink);
-
-  InSequence sequence;
-  constexpr uint32_t ssrc = 111;
-  for (size_t i = 0; i < 10; i++) {
-    auto packet = CreatePacketWithSsrcRsid(ssrc, rsid);
-    ASSERT_TRUE(demuxer_.OnRtpPacket(*packet));
-  }
-
-  // Sink removed - it won't get triggers even if packets with its RSID arrive.
-  ASSERT_TRUE(RemoveSink(&sink));
-
-  auto packet = CreatePacketWithSsrcRsid(ssrc, rsid);
-  EXPECT_CALL(sink, OnRtpPacket(_)).Times(0);  // Not called.
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*packet));
-}
 
 TEST_F(RtpDemuxerTest, NoCallbackOnMidSinkRemovedBeforeFirstPacket) {
   const std::string mid = "v";
@@ -589,171 +383,7 @@ TEST_F(RtpDemuxerTest, NoCallbackOnMidSinkRemovedAfterFirstPacket) {
   EXPECT_FALSE(demuxer_.OnRtpPacket(*p2));
 }
 
-TEST_F(RtpDemuxerTest, NoCallbackOnMidRsidSinkRemovedAfterFirstPacket) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
 
-  NiceMock<MockRtpPacketSink> sink;
-  AddSinkBothMidRsid(mid, rsid, &sink);
-
-  auto p1 = CreatePacketWithSsrcMidRsid(ssrc, mid, rsid);
-  demuxer_.OnRtpPacket(*p1);
-
-  RemoveSink(&sink);
-
-  auto p2 = CreatePacketWithSsrcMidRsid(ssrc, mid, rsid);
-  EXPECT_CALL(sink, OnRtpPacket(_)).Times(0);
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*p2));
-}
-
-// The RSID to SSRC mapping should be one-to-one. If we end up receiving
-// two (or more) packets with the same SSRC, but different RSIDs, we guarantee
-// delivery to one of them but not both.
-TEST_F(RtpDemuxerTest, FirstSsrcAssociatedWithAnRsidIsNotForgotten) {
-  // Each sink has a distinct RSID.
-  MockRtpPacketSink sink_a;
-  const std::string rsid_a = "a";
-  AddSinkOnlyRsid(rsid_a, &sink_a);
-
-  MockRtpPacketSink sink_b;
-  const std::string rsid_b = "b";
-  AddSinkOnlyRsid(rsid_b, &sink_b);
-
-  InSequence sequence;  // Verify that the order of delivery is unchanged.
-
-  constexpr uint32_t shared_ssrc = 100;
-
-  // First a packet with `rsid_a` is received, and `sink_a` is associated with
-  // its SSRC.
-  auto packet_a = CreatePacketWithSsrcRsid(shared_ssrc, rsid_a);
-  EXPECT_CALL(sink_a, OnRtpPacket(SamePacketAs(*packet_a))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_a));
-
-  // Second, a packet with `rsid_b` is received. We guarantee that `sink_b`
-  // receives it.
-  auto packet_b = CreatePacketWithSsrcRsid(shared_ssrc, rsid_b);
-  EXPECT_CALL(sink_a, OnRtpPacket(_)).Times(0);
-  EXPECT_CALL(sink_b, OnRtpPacket(SamePacketAs(*packet_b))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_b));
-
-  // Known edge-case; adding a new RSID association makes us re-examine all
-  // SSRCs. `sink_b` may or may not be associated with the SSRC now; we make
-  // no promises on that. However, since the RSID is specified and it cannot be
-  // found the packet should be dropped.
-  MockRtpPacketSink sink_c;
-  const std::string rsid_c = "c";
-  constexpr uint32_t some_other_ssrc = shared_ssrc + 1;
-  AddSinkOnlySsrc(some_other_ssrc, &sink_c);
-
-  auto packet_c = CreatePacketWithSsrcMid(shared_ssrc, rsid_c);
-  EXPECT_CALL(sink_a, OnRtpPacket(_)).Times(0);
-  EXPECT_CALL(sink_b, OnRtpPacket(_)).Times(0);
-  EXPECT_CALL(sink_c, OnRtpPacket(_)).Times(0);
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*packet_c));
-}
-
-TEST_F(RtpDemuxerTest, MultipleRsidsOnSameSink) {
-  MockRtpPacketSink sink;
-  const std::string rsids[] = {"a", "b", "c"};
-
-  for (const std::string& rsid : rsids) {
-    AddSinkOnlyRsid(rsid, &sink);
-  }
-
-  InSequence sequence;
-  for (size_t i = 0; i < std::size(rsids); i++) {
-    // Assign different SSRCs and sequence numbers to all packets.
-    const uint32_t ssrc = 1000 + static_cast<uint32_t>(i);
-    const uint16_t sequence_number = 50 + static_cast<uint16_t>(i);
-    auto packet = CreatePacketWithSsrcRsid(ssrc, rsids[i]);
-    packet->SetSequenceNumber(sequence_number);
-    EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet))).Times(1);
-    EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-  }
-}
-
-// RSIDs are given higher priority than SSRC because we believe senders are less
-// likely to mislabel packets with RSID than mislabel them with SSRCs.
-TEST_F(RtpDemuxerTest, SinkWithBothRsidAndSsrcAssociations) {
-  MockRtpPacketSink sink;
-  constexpr uint32_t standalone_ssrc = 10101;
-  constexpr uint32_t rsid_ssrc = 20202;
-  const std::string rsid = "1";
-
-  AddSinkOnlySsrc(standalone_ssrc, &sink);
-  AddSinkOnlyRsid(rsid, &sink);
-
-  InSequence sequence;
-
-  auto ssrc_packet = CreatePacketWithSsrc(standalone_ssrc);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*ssrc_packet))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*ssrc_packet));
-
-  auto rsid_packet = CreatePacketWithSsrcRsid(rsid_ssrc, rsid);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*rsid_packet))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*rsid_packet));
-}
-
-// Packets are always guaranteed to be routed to only one sink.
-TEST_F(RtpDemuxerTest, AssociatingByRsidAndBySsrcCannotTriggerDoubleCall) {
-  constexpr uint32_t ssrc = 10101;
-  const std::string rsid = "a";
-
-  MockRtpPacketSink sink;
-  AddSinkOnlySsrc(ssrc, &sink);
-  AddSinkOnlyRsid(rsid, &sink);
-
-  auto packet = CreatePacketWithSsrcRsid(ssrc, rsid);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-}
-
-// If one sink is associated with SSRC x, and another sink with RSID y, then if
-// we receive a packet with both SSRC x and RSID y, route that to only the sink
-// for RSID y since we believe RSID tags to be more trustworthy than signaled
-// SSRCs.
-TEST_F(RtpDemuxerTest,
-       PacketFittingBothRsidSinkAndSsrcSinkGivenOnlyToRsidSink) {
-  constexpr uint32_t ssrc = 111;
-  MockRtpPacketSink ssrc_sink;
-  AddSinkOnlySsrc(ssrc, &ssrc_sink);
-
-  const std::string rsid = "a";
-  MockRtpPacketSink rsid_sink;
-  AddSinkOnlyRsid(rsid, &rsid_sink);
-
-  auto packet = CreatePacketWithSsrcRsid(ssrc, rsid);
-
-  EXPECT_CALL(ssrc_sink, OnRtpPacket(_)).Times(0);
-  EXPECT_CALL(rsid_sink, OnRtpPacket(SamePacketAs(*packet))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-}
-
-// We're not expecting RSIDs to be resolved to SSRCs which were previously
-// mapped to sinks, and make no guarantees except for graceful handling.
-TEST_F(RtpDemuxerTest,
-       GracefullyHandleRsidBeingMappedToPrevouslyAssociatedSsrc) {
-  constexpr uint32_t ssrc = 111;
-  NiceMock<MockRtpPacketSink> ssrc_sink;
-  AddSinkOnlySsrc(ssrc, &ssrc_sink);
-
-  const std::string rsid = "a";
-  NiceMock<MockRtpPacketSink> rsid_sink;
-  AddSinkOnlyRsid(rsid, &rsid_sink);
-
-  // The SSRC was mapped to an SSRC sink, but was even active (packets flowed
-  // over it).
-  auto packet = CreatePacketWithSsrcRsid(ssrc, rsid);
-  demuxer_.OnRtpPacket(*packet);
-
-  // If the SSRC sink is ever removed, the RSID sink *might* receive indications
-  // of packets, and observers *might* be informed. Only graceful handling
-  // is guaranteed.
-  RemoveSink(&ssrc_sink);
-  EXPECT_CALL(rsid_sink, OnRtpPacket(SamePacketAs(*packet))).Times(AtLeast(0));
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-}
 
 // Tests that when one MID sink is configured, packets that include the MID
 // extension will get routed to that sink and any packets that use the same
@@ -816,126 +446,7 @@ TEST_F(RtpDemuxerTest, DontForgetMidSsrcBindingWhenSinkRemoved) {
   EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_ssrc));
 }
 
-// If a sink is added with only a MID, then any packet with that MID no matter
-// the RSID should be routed to that sink.
-TEST_F(RtpDemuxerTest, RoutedByMidWithAnyRsid) {
-  const std::string mid = "v";
-  const std::string rsid1 = "1";
-  const std::string rsid2 = "2";
-  constexpr uint32_t ssrc1 = 10;
-  constexpr uint32_t ssrc2 = 11;
 
-  MockRtpPacketSink sink;
-  AddSinkOnlyMid(mid, &sink);
-
-  InSequence sequence;
-
-  auto packet_ssrc1_rsid1 = CreatePacketWithSsrcMidRsid(ssrc1, mid, rsid1);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet_ssrc1_rsid1))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_ssrc1_rsid1));
-
-  auto packet_ssrc2_rsid2 = CreatePacketWithSsrcMidRsid(ssrc2, mid, rsid2);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet_ssrc2_rsid2))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_ssrc2_rsid2));
-}
-
-// These two tests verify that for a sink added with a MID, RSID pair, if the
-// MID and RSID are learned in separate packets (e.g., because the header
-// extensions are sent separately), then a later packet with just SSRC will get
-// routed to that sink.
-// The first test checks that the functionality works when MID is learned first.
-// The second test checks that the functionality works when RSID is learned
-// first.
-TEST_F(RtpDemuxerTest, LearnMidThenRsidSeparatelyAndRouteBySsrc) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
-
-  NiceMock<MockRtpPacketSink> sink;
-  AddSinkBothMidRsid(mid, rsid, &sink);
-
-  auto packet_with_mid = CreatePacketWithSsrcMid(ssrc, mid);
-  ASSERT_FALSE(demuxer_.OnRtpPacket(*packet_with_mid));
-
-  auto packet_with_rsid = CreatePacketWithSsrcRsid(ssrc, rsid);
-  ASSERT_TRUE(demuxer_.OnRtpPacket(*packet_with_rsid));
-
-  auto packet_with_ssrc = CreatePacketWithSsrc(ssrc);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet_with_ssrc))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_ssrc));
-}
-
-TEST_F(RtpDemuxerTest, LearnRsidThenMidSeparatelyAndRouteBySsrc) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
-
-  NiceMock<MockRtpPacketSink> sink;
-  AddSinkBothMidRsid(mid, rsid, &sink);
-
-  auto packet_with_rsid = CreatePacketWithSsrcRsid(ssrc, rsid);
-  ASSERT_FALSE(demuxer_.OnRtpPacket(*packet_with_rsid));
-
-  auto packet_with_mid = CreatePacketWithSsrcMid(ssrc, mid);
-  ASSERT_TRUE(demuxer_.OnRtpPacket(*packet_with_mid));
-
-  auto packet_with_ssrc = CreatePacketWithSsrc(ssrc);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet_with_ssrc))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_ssrc));
-}
-
-TEST_F(RtpDemuxerTest, DontLearnMidRsidBindingBeforeSinkAdded) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
-
-  auto packet_with_both = CreatePacketWithSsrcMidRsid(ssrc, mid, rsid);
-  ASSERT_FALSE(demuxer_.OnRtpPacket(*packet_with_both));
-
-  MockRtpPacketSink sink;
-  AddSinkBothMidRsid(mid, rsid, &sink);
-
-  auto packet_with_ssrc = CreatePacketWithSsrc(ssrc);
-  EXPECT_CALL(sink, OnRtpPacket(_)).Times(0);
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*packet_with_ssrc));
-}
-
-TEST_F(RtpDemuxerTest, DontForgetMidRsidBindingWhenSinkRemoved) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
-
-  NiceMock<MockRtpPacketSink> sink1;
-  AddSinkBothMidRsid(mid, rsid, &sink1);
-
-  auto packet_with_both = CreatePacketWithSsrcMidRsid(ssrc, mid, rsid);
-  demuxer_.OnRtpPacket(*packet_with_both);
-
-  RemoveSink(&sink1);
-
-  MockRtpPacketSink sink2;
-  AddSinkBothMidRsid(mid, rsid, &sink2);
-
-  auto packet_with_ssrc = CreatePacketWithSsrc(ssrc);
-  EXPECT_CALL(sink2, OnRtpPacket(SamePacketAs(*packet_with_ssrc)));
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_ssrc));
-}
-
-TEST_F(RtpDemuxerTest, LearnMidRsidBindingAfterSinkAdded) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
-
-  NiceMock<MockRtpPacketSink> sink;
-  AddSinkBothMidRsid(mid, rsid, &sink);
-
-  auto packet_with_both = CreatePacketWithSsrcMidRsid(ssrc, mid, rsid);
-  demuxer_.OnRtpPacket(*packet_with_both);
-
-  auto packet_with_ssrc = CreatePacketWithSsrc(ssrc);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet_with_ssrc)));
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_ssrc));
-}
 
 TEST_F(RtpDemuxerTest, DropByPayloadTypeIfNoSink) {
   constexpr uint8_t payload_type = 30;
@@ -1051,29 +562,7 @@ TEST_F(RtpDemuxerTest, RoutedByPayloadTypeLatchesSsrc) {
   EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_ssrc));
 }
 
-// RSIDs are scoped within MID, so if two sinks are registered with the same
-// RSIDs but different MIDs, then packets containing both extensions should be
-// routed to the correct one.
-TEST_F(RtpDemuxerTest, PacketWithSameRsidDifferentMidRoutedToProperSink) {
-  const std::string mid1 = "mid1";
-  const std::string mid2 = "mid2";
-  const std::string rsid = "rsid";
-  constexpr uint32_t ssrc1 = 10;
-  constexpr uint32_t ssrc2 = 11;
 
-  NiceMock<MockRtpPacketSink> mid1_sink;
-  AddSinkBothMidRsid(mid1, rsid, &mid1_sink);
-
-  MockRtpPacketSink mid2_sink;
-  AddSinkBothMidRsid(mid2, rsid, &mid2_sink);
-
-  auto packet_mid1 = CreatePacketWithSsrcMidRsid(ssrc1, mid1, rsid);
-  ASSERT_TRUE(demuxer_.OnRtpPacket(*packet_mid1));
-
-  auto packet_mid2 = CreatePacketWithSsrcMidRsid(ssrc2, mid2, rsid);
-  EXPECT_CALL(mid2_sink, OnRtpPacket(SamePacketAs(*packet_mid2))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_mid2));
-}
 
 // If a sink is first bound to a given SSRC by signaling but later a new sink is
 // bound to a given MID by a later signaling, then when a packet arrives with
@@ -1139,34 +628,7 @@ TEST_F(RtpDemuxerTest, RouteByPayloadTypeMultipleMatch) {
   EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_with_pt2));
 }
 
-TEST_F(RtpDemuxerTest, DontDemuxOnMidAloneIfAddedWithRsid) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
 
-  MockRtpPacketSink sink;
-  AddSinkBothMidRsid(mid, rsid, &sink);
-
-  EXPECT_CALL(sink, OnRtpPacket(_)).Times(0);
-
-  auto packet = CreatePacketWithSsrcMid(ssrc, mid);
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*packet));
-}
-
-TEST_F(RtpDemuxerTest, DemuxBySsrcEvenWithMidAndRsid) {
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  constexpr uint32_t ssrc = 10;
-
-  RtpDemuxerCriteria criteria(mid, rsid);
-  criteria.ssrcs().insert(ssrc);
-  MockRtpPacketSink sink;
-  AddSink(criteria, &sink);
-
-  auto packet = CreatePacketWithSsrc(ssrc);
-  EXPECT_CALL(sink, OnRtpPacket(SamePacketAs(*packet))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-}
 
 // In slight deviation from the BUNDLE spec, if we match a sink according to
 // SSRC, then we do not verify payload type against the criteria and defer to
@@ -1188,83 +650,7 @@ TEST_F(RtpDemuxerTest, DoNotCheckPayloadTypeIfMatchedByOtherCriteria) {
   EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
 }
 
-// If a repair packet includes an RSID it should be ignored and the packet
-// should be routed by its RRID.
-TEST_F(RtpDemuxerTest, PacketWithRsidAndRridRoutedByRrid) {
-  const std::string rsid = "1";
-  const std::string rrid = "1r";
-  constexpr uint32_t ssrc = 10;
 
-  MockRtpPacketSink sink_rsid;
-  AddSinkOnlyRsid(rsid, &sink_rsid);
-
-  MockRtpPacketSink sink_rrid;
-  AddSinkOnlyRsid(rrid, &sink_rrid);
-
-  auto packet = CreatePacketWithSsrcRsidRrid(ssrc, rsid, rrid);
-  EXPECT_CALL(sink_rsid, OnRtpPacket(_)).Times(0);
-  EXPECT_CALL(sink_rrid, OnRtpPacket(SamePacketAs(*packet))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet));
-}
-
-// Same test as above but checks that the latched SSRC routes to the RRID sink.
-TEST_F(RtpDemuxerTest, PacketWithRsidAndRridLatchesSsrcToRrid) {
-  const std::string rsid = "1";
-  const std::string rrid = "1r";
-  constexpr uint32_t ssrc = 10;
-
-  MockRtpPacketSink sink_rsid;
-  AddSinkOnlyRsid(rsid, &sink_rsid);
-
-  NiceMock<MockRtpPacketSink> sink_rrid;
-  AddSinkOnlyRsid(rrid, &sink_rrid);
-
-  auto packet_rsid_rrid = CreatePacketWithSsrcRsidRrid(ssrc, rsid, rrid);
-  demuxer_.OnRtpPacket(*packet_rsid_rrid);
-
-  auto packet_ssrc_only = CreatePacketWithSsrc(ssrc);
-  EXPECT_CALL(sink_rsid, OnRtpPacket(_)).Times(0);
-  EXPECT_CALL(sink_rrid, OnRtpPacket(SamePacketAs(*packet_ssrc_only))).Times(1);
-  EXPECT_TRUE(demuxer_.OnRtpPacket(*packet_ssrc_only));
-}
-
-// Tests that a packet which includes MID and RSID is dropped and not routed by
-// SSRC if the MID and RSID do not match an added sink.
-TEST_F(RtpDemuxerTest, PacketWithMidAndUnknownRsidIsNotRoutedBySsrc) {
-  constexpr uint32_t ssrc = 10;
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  const std::string wrong_rsid = "2";
-
-  RtpDemuxerCriteria criteria(mid, rsid);
-  criteria.ssrcs().insert(ssrc);
-  MockRtpPacketSink sink;
-  AddSink(criteria, &sink);
-
-  auto packet = CreatePacketWithSsrcMidRsid(ssrc, mid, wrong_rsid);
-  EXPECT_CALL(sink, OnRtpPacket(_)).Times(0);
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*packet));
-}
-
-// Tests that a packet which includes MID and RSID is dropped and not routed by
-// payload type if the MID and RSID do not match an added sink.
-TEST_F(RtpDemuxerTest, PacketWithMidAndUnknownRsidIsNotRoutedByPayloadType) {
-  constexpr uint32_t ssrc = 10;
-  const std::string mid = "v";
-  const std::string rsid = "1";
-  const std::string wrong_rsid = "2";
-  constexpr uint8_t payload_type = 30;
-
-  RtpDemuxerCriteria criteria(mid, rsid);
-  criteria.payload_types().insert(payload_type);
-  MockRtpPacketSink sink;
-  AddSink(criteria, &sink);
-
-  auto packet = CreatePacketWithSsrcMidRsid(ssrc, mid, wrong_rsid);
-  packet->SetPayloadType(payload_type);
-  EXPECT_CALL(sink, OnRtpPacket(_)).Times(0);
-  EXPECT_FALSE(demuxer_.OnRtpPacket(*packet));
-}
 
 #if RTC_DCHECK_IS_ON && GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
 
@@ -1280,20 +666,9 @@ TEST_F(RtpDemuxerDeathTest, CriteriaMustBeNonEmpty) {
   EXPECT_DEATH(AddSink(criteria, &sink), "");
 }
 
-TEST_F(RtpDemuxerDeathTest, RsidMustBeAlphaNumeric) {
-  MockRtpPacketSink sink;
-  EXPECT_DEATH(AddSinkOnlyRsid("a_3", &sink), "");
-}
-
 TEST_F(RtpDemuxerDeathTest, MidMustBeToken) {
   MockRtpPacketSink sink;
   EXPECT_DEATH(AddSinkOnlyMid("a(3)", &sink), "");
-}
-
-TEST_F(RtpDemuxerDeathTest, RsidMustNotExceedMaximumLength) {
-  MockRtpPacketSink sink;
-  std::string rsid(BaseRtpStringExtension::kMaxValueSizeBytes + 1, 'a');
-  EXPECT_DEATH(AddSinkOnlyRsid(rsid, &sink), "");
 }
 
 #endif
