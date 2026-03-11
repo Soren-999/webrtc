@@ -18,10 +18,14 @@
 #include <vector>
 
 #include "api/make_ref_counted.h"
+#include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
+#include "api/sframe/sframe_decrypter_interface.h"
+#include "api/sframe/sframe_types.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
 #include "media/base/media_channel.h"
+#include "pc/test/mock_sframe_enablement_delegate.h"
 #include "pc/test/mock_voice_media_receive_channel_interface.h"
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
@@ -40,14 +44,16 @@ static const double kVolumeMuted = 0.0;
 static const uint32_t kSsrc = 3;
 
 namespace webrtc {
+
 class AudioRtpReceiverTest : public ::testing::Test {
  protected:
   AudioRtpReceiverTest()
       : worker_thread_(Thread::Create()),
-        receiver_(
-            make_ref_counted<AudioRtpReceiver>(worker_thread_.get(),
-                                               std::string(),
-                                               std::vector<std::string>())) {
+        receiver_(make_ref_counted<AudioRtpReceiver>(
+            worker_thread_.get(),
+            std::string(),
+            std::vector<std::string>(),
+            /*sframe_enablement_delegate=*/nullptr)) {
     worker_thread_->Start();
     EXPECT_CALL(receive_channel_, SetRawAudioSink(kSsrc, _));
     EXPECT_CALL(receive_channel_, SetBaseMinimumPlayoutDelayMs(kSsrc, _));
@@ -124,7 +130,7 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
   MockVoiceMediaReceiveChannelInterface receive_channel;
   auto receiver = make_ref_counted<AudioRtpReceiver>(
       worker_thread.get(), std::string(), std::vector<std::string>(),
-      &receive_channel);
+      /*sframe_enablement_delegate=*/nullptr, &receive_channel);
 
   EXPECT_CALL(receive_channel, SetDefaultRawAudioSink(_)).Times(1);
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kDefaultVolume)).Times(1);
@@ -144,6 +150,49 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
   worker_thread->BlockingCall([] {});
 
   EXPECT_CALL(receive_channel, SetDefaultOutputVolume(kVolumeMuted)).Times(1);
+  worker_thread->BlockingCall([&]() { receiver->SetMediaChannel(nullptr); });
+}
+
+TEST(AudioRtpReceiver, CreateSframeDecrypterCallsDelegateTryToEnableSframe) {
+  test::RunLoop loop;
+  std::unique_ptr<Thread> worker_thread = Thread::Create();
+  worker_thread->Start();
+  MockSframeEnablementDelegate delegate;
+  auto receiver =
+      make_ref_counted<AudioRtpReceiver>(worker_thread.get(), std::string(),
+                                         std::vector<std::string>(), &delegate);
+
+  EXPECT_CALL(delegate, TryToEnableSframe())
+      .WillOnce(::testing::Return(RTCError::OK()));
+
+  SframeDecrypterInit init{SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = receiver->CreateSframeDecrypterOrError(init);
+  // Delegate succeeded, but decrypter is not yet implemented.
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::UNSUPPORTED_OPERATION));
+
+  worker_thread->BlockingCall([&]() { receiver->SetMediaChannel(nullptr); });
+}
+
+TEST(AudioRtpReceiver, CreateSframeDecrypterPropagatesDelegateError) {
+  test::RunLoop loop;
+  std::unique_ptr<Thread> worker_thread = Thread::Create();
+  worker_thread->Start();
+  MockSframeEnablementDelegate delegate;
+  auto receiver =
+      make_ref_counted<AudioRtpReceiver>(worker_thread.get(), std::string(),
+                                         std::vector<std::string>(), &delegate);
+
+  EXPECT_CALL(delegate, TryToEnableSframe())
+      .WillOnce(::testing::Return(
+          RTCError(RTCErrorType::INVALID_MODIFICATION,
+                   "SFrame cannot be enabled after negotiation")));
+
+  SframeDecrypterInit init{SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = receiver->CreateSframeDecrypterOrError(init);
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::INVALID_MODIFICATION));
+
   worker_thread->BlockingCall([&]() { receiver->SetMediaChannel(nullptr); });
 }
 
