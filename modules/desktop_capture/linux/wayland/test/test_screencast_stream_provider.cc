@@ -29,24 +29,47 @@
 #include <unistd.h>
 
 #include <cstdint>
+#include <cstring>
 #include <vector>
 
+#include "modules/desktop_capture/linux/wayland/pipewire_compat.h"
 #include "modules/desktop_capture/linux/wayland/screencast_stream_utils.h"
 #include "modules/desktop_capture/linux/wayland/test/test_egl_dmabuf.h"
 #include "modules/desktop_capture/rgba_color.h"
 #include "modules/portal/pipewire_utils.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
+#include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
 
 namespace webrtc {
 
 constexpr int kBytesPerPixel = 4;
 
-TestScreenCastStreamProvider::TestScreenCastStreamProvider(Observer* observer,
-                                                           uint32_t width,
-                                                           uint32_t height)
-    : observer_(observer), width_(width), height_(height) {
+static void BuildCapabilityParamWithDeviceId(
+    spa_pod_builder* builder,
+    const std::string& device_ids_value,
+    std::vector<const spa_pod*>& params) {
+  std::vector<struct spa_dict_item> items;
+
+  items.push_back({PW_CAPABILITY_DEVICE_ID_NEGOTIATION, "1"});
+  items.push_back({PW_CAPABILITY_DEVICE_IDS, device_ids_value.c_str()});
+
+  struct spa_dict dict =
+      SPA_DICT_INIT(items.data(), static_cast<uint32_t>(items.size()));
+  params.push_back(
+      spa_param_dict_build_dict(builder, SPA_PARAM_Capability, &dict));
+}
+
+TestScreenCastStreamProvider::TestScreenCastStreamProvider(
+    Observer* observer,
+    uint32_t width,
+    uint32_t height,
+    bool use_device_negotiation)
+    : observer_(observer),
+      width_(width),
+      height_(height),
+      use_device_negotiation_(use_device_negotiation) {
   if (!InitializePipeWire()) {
     RTC_LOG(LS_ERROR) << "Unable to open PipeWire library";
     return;
@@ -108,11 +131,36 @@ TestScreenCastStreamProvider::TestScreenCastStreamProvider(Observer* observer,
     spa_rectangle resolution =
         SPA_RECTANGLE(uint32_t(width_), uint32_t(height_));
     struct spa_fraction default_frame_rate = SPA_FRACTION(60, 1);
-    BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(), &resolution,
-                    &default_frame_rate, params);
 
-    auto flags =
-        pw_stream_flags(PW_STREAM_FLAG_DRIVER | PW_STREAM_FLAG_ALLOC_BUFFERS);
+    RTC_LOG(LS_INFO) << "Device negotiation "
+                     << (use_device_negotiation_ ? "enabled" : "disabled");
+
+    std::string device_ids_value;
+    if (!use_device_negotiation_) {
+      RTC_LOG(LS_INFO) << "Initiating PipeWire stream with full format";
+      BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(), &resolution,
+                      &default_frame_rate, false, params);
+      needs_format_negotiation_ = false;
+    } else {
+      RTC_LOG(LS_INFO)
+          << "Initiating PipeWire stream with base format and capability";
+
+      BuildBaseFormat(&builder, &resolution, &default_frame_rate, params);
+
+      auto render_device = egl_dmabuf_->GetRenderDevice();
+      if (render_device && render_device->GetDeviceId() != DEVICE_ID_INVALID) {
+        dev_t device_id = render_device->GetDeviceId();
+        std::string device_id_encoded = hex_encode(std::string_view(
+            reinterpret_cast<const char*>(&device_id), sizeof(device_id)));
+        device_ids_value =
+            "{\"available-devices\":[\"" + device_id_encoded + "\"]}";
+        BuildCapabilityParamWithDeviceId(&builder, device_ids_value, params);
+      }
+    }
+
+    enum pw_stream_flags flags = static_cast<pw_stream_flags>(
+        PW_STREAM_FLAG_DRIVER | PW_STREAM_FLAG_ALLOC_BUFFERS);
+
     if (pw_stream_connect(pw_stream_, PW_DIRECTION_OUTPUT, SPA_ID_INVALID,
                           flags, params.data(), params.size()) != 0) {
       RTC_LOG(LS_ERROR) << "Could not connect sending stream.";
@@ -163,7 +211,7 @@ void TestScreenCastStreamProvider::MarkModifierFailed(uint64_t modifier) {
   spa_rectangle resolution = SPA_RECTANGLE(uint32_t(width_), uint32_t(height_));
   struct spa_fraction default_frame_rate = SPA_FRACTION(60, 1);
   BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(), &resolution,
-                  &default_frame_rate, params);
+                  &default_frame_rate, false, params);
 
   PipeWireThreadLoopLock thread_loop_lock(pw_main_loop_);
   pw_stream_update_params(pw_stream_, params.data(), params.size());
@@ -316,27 +364,88 @@ void TestScreenCastStreamProvider::OnStreamStateChanged(
   }
 }
 
-// static
-void TestScreenCastStreamProvider::OnStreamParamChanged(
-    void* data,
-    uint32_t id,
-    const struct spa_pod* format) {
-  TestScreenCastStreamProvider* that =
-      static_cast<TestScreenCastStreamProvider*>(data);
-  RTC_DCHECK(that);
-
-  if (!format || id != SPA_PARAM_Format) {
+void TestScreenCastStreamProvider::OnStreamPeerCapabilityChanged(
+    const struct spa_pod* param) {
+  // Since we are just checking device negotiation we can ignore peer
+  // capability if device negotiation is not enabled
+  if (!use_device_negotiation_) {
     return;
   }
 
-  that->spa_video_format_ = {};
-  spa_format_video_raw_parse(format, &that->spa_video_format_);
+  struct spa_peer_param_info peer_info;
+  void* state = nullptr;
+
+  while (spa_peer_param_parse(param, &peer_info, sizeof(peer_info), &state) ==
+         1) {
+    struct spa_param_dict_info dict_info;
+    struct spa_dict dict = {};
+
+    if (spa_param_dict_parse(peer_info.param, &dict_info, sizeof(dict_info)) <=
+        0) {
+      continue;
+    }
+
+    if (spa_param_dict_info_parse(&dict_info, sizeof(dict_info), &dict,
+                                  nullptr) < 0) {
+      continue;
+    }
+
+    std::vector<struct spa_dict_item> items(dict.n_items);
+    if (spa_param_dict_info_parse(&dict_info, sizeof(dict_info), &dict,
+                                  items.data()) < 0) {
+      continue;
+    }
+
+    for (uint32_t i = 0; i < dict.n_items; i++) {
+      if (std::string_view(items[i].key) ==
+              PW_CAPABILITY_DEVICE_ID_NEGOTIATION &&
+          std::string_view(items[i].value) == "1") {
+        RTC_LOG(LS_INFO) << "Stream peer supports device ID negotiation";
+        device_negotiation_supported_ = true;
+      }
+    }
+  }
+
+  if (needs_format_negotiation_) {
+    needs_format_negotiation_ = false;
+    OnNegotiateFormatWithDevice();
+  }
+}
+
+void TestScreenCastStreamProvider::OnNegotiateFormatWithDevice() {
+  struct spa_fraction default_frame_rate = SPA_FRACTION(60, 1);
+  uint8_t buffer[4096] = {};
+  spa_pod_builder builder = spa_pod_builder{buffer, sizeof(buffer)};
+  std::vector<const spa_pod*> params;
+  spa_rectangle resolution = SPA_RECTANGLE(width_, height_);
+
+  auto render_device = egl_dmabuf_->GetRenderDevice();
+  BuildFullFormat(&builder, render_device, &resolution, &default_frame_rate,
+                  device_negotiation_supported_, params);
+
+  std::string device_ids_value;
+  if (render_device && render_device->GetDeviceId() != DEVICE_ID_INVALID) {
+    dev_t device_id = render_device->GetDeviceId();
+    std::string device_id_encoded = hex_encode(std::string_view(
+        reinterpret_cast<const char*>(&device_id), sizeof(device_id)));
+    device_ids_value =
+        "{\"available-devices\":[\"" + device_id_encoded + "\"]}";
+    BuildCapabilityParamWithDeviceId(&builder, device_ids_value, params);
+  }
+
+  pw_stream_update_params(pw_stream_, params.data(), params.size());
+}
+
+void TestScreenCastStreamProvider::OnStreamFormatChanged(
+    const struct spa_pod* format) {
+  spa_video_format_ = {};
+  spa_format_video_raw_parse(format, &spa_video_format_);
 
   const struct spa_pod_prop* prop_modifier =
       spa_pod_find_prop(format, nullptr, SPA_FORMAT_VIDEO_modifier);
   const bool has_modifier = prop_modifier != nullptr;
-  that->modifier_ =
-      has_modifier ? that->spa_video_format_.modifier : DRM_FORMAT_MOD_INVALID;
+  modifier_ =
+      has_modifier ? spa_video_format_.modifier : DRM_FORMAT_MOD_INVALID;
 
   if (prop_modifier && (prop_modifier->flags & SPA_POD_PROP_FLAG_DONT_FIXATE)) {
     const struct spa_pod* pod_modifier = &prop_modifier->value;
@@ -360,9 +469,20 @@ void TestScreenCastStreamProvider::OnStreamParamChanged(
       spa_pod_builder_add(
           &builder, SPA_FORMAT_mediaType, SPA_POD_Id(SPA_MEDIA_TYPE_video),
           SPA_FORMAT_mediaSubtype, SPA_POD_Id(SPA_MEDIA_SUBTYPE_raw),
-          SPA_FORMAT_VIDEO_format, SPA_POD_Id(that->spa_video_format_.format),
-          SPA_FORMAT_VIDEO_size,
-          SPA_POD_Rectangle(&that->spa_video_format_.size), 0);
+          SPA_FORMAT_VIDEO_format, SPA_POD_Id(spa_video_format_.format),
+          SPA_FORMAT_VIDEO_size, SPA_POD_Rectangle(&spa_video_format_.size), 0);
+
+      if (device_negotiation_supported_) {
+        auto render_device = egl_dmabuf_->GetRenderDevice();
+        if (render_device &&
+            render_device->GetDeviceId() != DEVICE_ID_INVALID) {
+          dev_t device_id = render_device->GetDeviceId();
+          spa_pod_builder_prop(&builder, SPA_FORMAT_VIDEO_deviceId,
+                               SPA_POD_PROP_FLAG_MANDATORY);
+          spa_pod_builder_bytes(&builder, &device_id, sizeof(device_id));
+        }
+      }
+
       spa_pod_builder_prop(&builder, SPA_FORMAT_VIDEO_modifier,
                            SPA_POD_PROP_FLAG_MANDATORY);
       spa_pod_builder_long(&builder, chosen_modifier);
@@ -370,12 +490,13 @@ void TestScreenCastStreamProvider::OnStreamParamChanged(
       params.push_back(
           reinterpret_cast<spa_pod*>(spa_pod_builder_pop(&builder, &frame)));
 
-      spa_rectangle resolution = SPA_RECTANGLE(that->width_, that->height_);
+      spa_rectangle resolution = SPA_RECTANGLE(width_, height_);
       struct spa_fraction default_frame_rate = SPA_FRACTION(60, 1);
-      BuildFullFormat(&builder, that->egl_dmabuf_->GetRenderDevice(),
-                      &resolution, &default_frame_rate, params);
 
-      pw_stream_update_params(that->pw_stream_, params.data(), params.size());
+      BuildFullFormat(&builder, egl_dmabuf_->GetRenderDevice(), &resolution,
+                      &default_frame_rate, device_negotiation_supported_,
+                      params);
+      pw_stream_update_params(pw_stream_, params.data(), params.size());
       return;
     }
   }
@@ -386,17 +507,17 @@ void TestScreenCastStreamProvider::OnStreamParamChanged(
   if (RTC_LOG_CHECK_LEVEL(LS_INFO)) {
     StringBuilder sb;
     sb << "PipeWire stream format changed:\n";
-    sb << "    Format: " << that->spa_video_format_.format << " ("
+    sb << "    Format: " << spa_video_format_.format << " ("
        << spa_debug_type_find_name(spa_type_video_format,
-                                   that->spa_video_format_.format)
+                                   spa_video_format_.format)
        << ")\n";
     if (has_modifier) {
-      sb << "    Modifier: " << that->modifier_ << "\n";
+      sb << "    Modifier: " << modifier_ << "\n";
     }
-    sb << "    Size: " << that->spa_video_format_.size.width << " x "
-       << that->spa_video_format_.size.height << "\n";
-    sb << "    Framerate: " << that->spa_video_format_.framerate.num << "/"
-       << that->spa_video_format_.framerate.denom << "\n";
+    sb << "    Size: " << spa_video_format_.size.width << " x "
+       << spa_video_format_.size.height << "\n";
+    sb << "    Framerate: " << spa_video_format_.framerate.num << "/"
+       << spa_video_format_.framerate.denom << "\n";
     sb << "    Buffer Type:";
     if (buffer_types & (1 << SPA_DATA_DmaBuf)) {
       sb << " DmaBuf\n";
@@ -420,7 +541,30 @@ void TestScreenCastStreamProvider::OnStreamParamChanged(
       SPA_POD_Id(SPA_META_Header), SPA_PARAM_META_size,
       SPA_POD_Int(sizeof(struct spa_meta_header)))));
 
-  pw_stream_update_params(that->pw_stream_, params.data(), params.size());
+  pw_stream_update_params(pw_stream_, params.data(), params.size());
+}
+
+// static
+void TestScreenCastStreamProvider::OnStreamParamChanged(
+    void* data,
+    uint32_t id,
+    const struct spa_pod* param) {
+  TestScreenCastStreamProvider* that =
+      static_cast<TestScreenCastStreamProvider*>(data);
+  RTC_DCHECK(that);
+
+  if (!param) {
+    return;
+  }
+
+  switch (id) {
+    case SPA_PARAM_PeerCapability:
+      that->OnStreamPeerCapabilityChanged(param);
+      break;
+    case SPA_PARAM_Format:
+      that->OnStreamFormatChanged(param);
+      break;
+  }
 }
 
 static bool CreateMemFDBuffer(struct spa_data* spa_data, size_t size) {
