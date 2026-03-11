@@ -19,13 +19,18 @@
 
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
+#include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
+#include "api/sframe/sframe_decrypter_interface.h"
+#include "api/sframe/sframe_types.h"
 #include "api/task_queue/task_queue_base.h"
+#include "api/test/rtc_error_matchers.h"
 #include "api/video/recordable_encoded_frame.h"
 #include "api/video/test/mock_recordable_encoded_frame.h"
 #include "api/video/video_sink_interface.h"
 #include "media/base/fake_media_engine.h"
 #include "media/base/media_channel.h"
+#include "pc/test/mock_sframe_enablement_delegate.h"
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -83,7 +88,8 @@ class VideoRtpReceiverTest : public testing::Test {
         receiver_(make_ref_counted<VideoRtpReceiver>(
             worker_thread_.get(),
             "receiver",
-            std::vector<std::string>({"stream"}))) {
+            std::vector<std::string>({"stream"}),
+            &delegate_)) {
     worker_thread_->Start();
     SetMediaChannel(&channel_);
   }
@@ -106,6 +112,7 @@ class VideoRtpReceiverTest : public testing::Test {
   }
 
   test::RunLoop loop_;
+  MockSframeEnablementDelegate delegate_;
   std::unique_ptr<Thread> worker_thread_;
   NiceMock<MockVideoMediaReceiveChannel> channel_;
   scoped_refptr<VideoRtpReceiver> receiver_;
@@ -212,6 +219,30 @@ TEST_F(VideoRtpReceiverTest, EnablesEncodedOutputOnChannelRestart) {
   EXPECT_CALL(channel_, SetRecordableEncodedFrameCallback(0, _));
   auto setup_task = receiver_->GetSetupForUnsignaledMediaChannel();
   worker_thread_->BlockingCall([&]() { std::move(setup_task)(); });
+}
+
+TEST_F(VideoRtpReceiverTest,
+       CreateSframeDecrypterCallsDelegateTryToEnableSframe) {
+  EXPECT_CALL(delegate_, TryToEnableSframe())
+      .WillOnce(::testing::Return(RTCError::OK()));
+
+  SframeDecrypterInit init{SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = receiver_->CreateSframeDecrypterOrError(init);
+  // Delegate succeeded, but decrypter is not yet implemented.
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::UNSUPPORTED_OPERATION));
+}
+
+TEST_F(VideoRtpReceiverTest, CreateSframeDecrypterPropagatesDelegateError) {
+  EXPECT_CALL(delegate_, TryToEnableSframe())
+      .WillOnce(::testing::Return(
+          RTCError(RTCErrorType::INVALID_MODIFICATION,
+                   "SFrame cannot be enabled after negotiation")));
+
+  SframeDecrypterInit init{SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = receiver_->CreateSframeDecrypterOrError(init);
+  EXPECT_THAT(result.error(),
+              IsRtcErrorWithType(RTCErrorType::INVALID_MODIFICATION));
 }
 
 }  // namespace

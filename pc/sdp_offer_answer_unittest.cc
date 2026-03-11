@@ -33,6 +33,8 @@
 #include "api/rtp_transceiver_direction.h"
 #include "api/rtp_transceiver_interface.h"
 #include "api/scoped_refptr.h"
+#include "api/sframe/sframe_encrypter_interface.h"
+#include "api/sframe/sframe_types.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_decoder_factory_template.h"
 #include "api/video_codecs/video_decoder_factory_template_dav1d_adapter.h"
@@ -70,6 +72,7 @@ using ::testing::ElementsAre;
 using ::testing::Eq;
 using ::testing::IsTrue;
 using ::testing::NotNull;
+using ::testing::Optional;
 using ::testing::Pair;
 using ::testing::SizeIs;
 
@@ -2514,6 +2517,407 @@ TEST_F(SdpOfferAnswerTest, NegotiatesTransportCcWhenCcfbMissingInBothSections) {
     }
   }
   EXPECT_TRUE(found_transport_cc);
+}
+
+TEST_F(SdpOfferAnswerTest, StopsTransceiverWhenAnswerLacksSframe) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(offer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+
+  // The answer should naturally have sframe since the offer had it.
+  ASSERT_THAT(answer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(answer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  // Simulate a remote peer that strips sframe from the answer.
+  answer->description()->contents()[0].media_description()->set_sframe_enabled(
+      false);
+
+  // SetRemoteDescription should succeed, but the transceiver should be stopped.
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+  EXPECT_TRUE(transceiver->stopped());
+}
+
+TEST_F(SdpOfferAnswerTest, AcceptsAnswerWithSframeWhenOfferedWithSframe) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(offer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+
+  // Answer should naturally have sframe since the offer had it.
+  ASSERT_THAT(answer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(answer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+  // Transceiver should not be stopped since sframe matches.
+  EXPECT_FALSE(transceiver->stopped());
+}
+
+TEST_F(SdpOfferAnswerTest, AcceptsAnswerWithoutSframeWhenOfferedWithoutSframe) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  caller->AddTransceiver(MediaType::AUDIO);
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_FALSE(offer->description()
+                   ->contents()[0]
+                   .media_description()
+                   ->sframe_enabled());
+
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+
+  ASSERT_THAT(answer->description()->contents(), SizeIs(1));
+  EXPECT_FALSE(answer->description()
+                   ->contents()[0]
+                   .media_description()
+                   ->sframe_enabled());
+
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+}
+
+TEST_F(SdpOfferAnswerTest,
+       SetLocalOfferSyncsTransceiverSframeFromNulloptToFalse) {
+  auto caller = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  // Before any offer, SframeEnabled is nullopt (undefined).
+  EXPECT_EQ(transceiver->SframeEnabled(), std::nullopt);
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_FALSE(offer->description()
+                   ->contents()[0]
+                   .media_description()
+                   ->sframe_enabled());
+
+  // After setting local offer, transceiver should be synced from nullopt to
+  // false (matching the SDP's false).
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(false));
+}
+
+TEST_F(SdpOfferAnswerTest, SetLocalOfferPreservesSframeTrueOnTransceiver) {
+  auto caller = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(true));
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(offer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  // After setting local offer, transceiver should remain true.
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(true));
+}
+
+TEST_F(SdpOfferAnswerTest,
+       RemoteOfferWithoutSframeCreatesTransceiverWithSframeFalse) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  caller->AddTransceiver(MediaType::AUDIO);
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_FALSE(offer->description()
+                   ->contents()[0]
+                   .media_description()
+                   ->sframe_enabled());
+
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+
+  // Callee's transceiver was created by the remote offer. Since the offer
+  // did not contain the sframe attribute, SframeEnabled should be false.
+  auto callee_transceivers = callee->pc()->GetTransceivers();
+  ASSERT_THAT(callee_transceivers, SizeIs(1));
+  EXPECT_THAT(callee_transceivers[0]->SframeEnabled(), Optional(false));
+}
+
+TEST_F(SdpOfferAnswerTest,
+       RemoteOfferWithSframeCreatesTransceiverWithSframeTrue) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(offer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+
+  // Callee's transceiver was created by the remote offer. Since the offer
+  // contained the sframe attribute, SframeEnabled should be true.
+  auto callee_transceivers = callee->pc()->GetTransceivers();
+  ASSERT_THAT(callee_transceivers, SizeIs(1));
+  EXPECT_THAT(callee_transceivers[0]->SframeEnabled(), Optional(true));
+}
+
+// Verify that calling CreateSframeEncrypterOrError() before the first
+// negotiation (when SframeEnabled() is nullopt) triggers negotiation needed,
+// and that completing the negotiation clears it. This is the only valid
+// transition: nullopt -> true, before SetLocalDescription.
+TEST_F(SdpOfferAnswerTest,
+       EnableSframeBeforeNegotiationTriggersNegotiationNeeded) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  EXPECT_EQ(transceiver->SframeEnabled(), std::nullopt);
+
+  transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(true));
+
+  // Negotiation should be needed (transceiver not yet associated with an
+  // m= section in a local description).
+  EXPECT_TRUE(caller->pc()->ShouldFireNegotiationNeededEvent(
+      caller->observer()->latest_negotiation_needed_event()));
+
+  // Complete negotiation.
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(offer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+}
+
+// Verify that negotiation is NOT needed when the transceiver's Sframe state
+// already matches the negotiated local description (both true).
+TEST_F(SdpOfferAnswerTest,
+       NegotiationNotNeededWhenSframeTrueMatchesLocalDescription) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+
+  // Complete negotiation with Sframe enabled.
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+  ASSERT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(true));
+  EXPECT_FALSE(caller->pc()->ShouldFireNegotiationNeededEvent(
+      caller->observer()->latest_negotiation_needed_event()));
+}
+
+TEST_F(SdpOfferAnswerTest,
+       RejectsAnswerWithSframeWhenOfferDidNotIncludeSframe) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  // Caller does NOT enable Sframe.
+  caller->AddTransceiver(MediaType::AUDIO);
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_FALSE(offer->description()
+                   ->contents()[0]
+                   .media_description()
+                   ->sframe_enabled());
+
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+  ASSERT_THAT(answer->description()->contents(), SizeIs(1));
+  EXPECT_FALSE(answer->description()
+                   ->contents()[0]
+                   .media_description()
+                   ->sframe_enabled());
+
+  // Simulate a malicious/buggy answerer adding a=sframe to the answer.
+  answer->description()->contents()[0].media_description()->set_sframe_enabled(
+      true);
+
+  RTCError error;
+  EXPECT_FALSE(caller->SetRemoteDescription(std::move(answer), &error));
+  EXPECT_EQ(error.type(), RTCErrorType::INVALID_PARAMETER);
+  EXPECT_THAT(error.message(),
+              ::testing::HasSubstr("offer did not include a=sframe"));
+}
+
+// Verify that a rejected m-section with spurious a=sframe in
+// the answer is tolerated (rejected sections are skipped).
+TEST_F(SdpOfferAnswerTest, ToleratesRejectedAnswerSectionWithSpuriousSframe) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  caller->AddTransceiver(MediaType::AUDIO);
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+
+  // Mark the section as rejected (port 0) AND add spurious a=sframe.
+  answer->description()->contents()[0].rejected = true;
+  answer->description()->contents()[0].media_description()->set_sframe_enabled(
+      true);
+
+  // Should succeed because the section is rejected.
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+}
+
+// Sframe cannot be re-enabled after negotiation locks it to false.
+TEST_F(SdpOfferAnswerTest, EnableSframeFailsAfterNegotiationLockedToFalse) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  EXPECT_EQ(transceiver->SframeEnabled(), std::nullopt);
+
+  // Complete negotiation without Sframe.
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+
+  // Transceiver should now be locked to false.
+  EXPECT_THAT(transceiver->SframeEnabled(), Optional(false));
+
+  // Attempting to enable Sframe should fail.
+  SframeEncrypterInit init{SframeMode::kPerFrame,
+                           SframeCipherSuite::kAes128GcmSha256_128};
+  auto result = transceiver->sender()->CreateSframeEncrypterOrError(init);
+  EXPECT_FALSE(result.ok());
+  EXPECT_EQ(result.error().type(), RTCErrorType::INVALID_MODIFICATION);
+}
+
+// Full end-to-end: Both sides enable Sframe, complete negotiation, verify
+// Sframe is active on both transceivers.
+TEST_F(SdpOfferAnswerTest, BothSidesEnableSframeFullNegotiation) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto caller_transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  caller_transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+
+  // Callee adds a track via addTrack (so it's matched per JSEP §5.10)
+  // and also explicitly enables Sframe.
+  callee->AddAudioTrack("audio", {});
+  auto callee_transceivers = callee->pc()->GetTransceivers();
+  ASSERT_THAT(callee_transceivers, SizeIs(1));
+  callee_transceivers[0]->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(offer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+  ASSERT_THAT(answer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(answer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+
+  // Both transceivers should have Sframe enabled and not be stopped.
+  EXPECT_THAT(caller_transceiver->SframeEnabled(), Optional(true));
+  EXPECT_FALSE(caller_transceiver->stopped());
+
+  callee_transceivers = callee->pc()->GetTransceivers();
+  ASSERT_THAT(callee_transceivers, SizeIs(1));
+  EXPECT_THAT(callee_transceivers[0]->SframeEnabled(), Optional(true));
+  EXPECT_FALSE(callee_transceivers[0]->stopped());
+}
+
+// Callee has a transceiver created via addTrack (without Sframe).
+// Caller offers with a=sframe. The offer should be accepted (standard O/A
+// model), the answer should lack a=sframe, and the caller should stop the
+// transceiver via downgrade protection.
+TEST_F(SdpOfferAnswerTest,
+       AddTrackTransceiverWithoutSframeAcceptsOfferWithSframe) {
+  auto caller = CreatePeerConnection();
+  auto callee = CreatePeerConnection();
+
+  auto caller_transceiver = caller->AddTransceiver(MediaType::AUDIO);
+  caller_transceiver->sender()->CreateSframeEncrypterOrError(
+      {SframeMode::kPerFrame, SframeCipherSuite::kAes128GcmSha256_128});
+
+  // Callee uses addTrack (creates a transceiver via FindAvailableToReceive
+  // path) but does NOT enable Sframe.
+  callee->AddAudioTrack("audio", {});
+  auto callee_transceivers = callee->pc()->GetTransceivers();
+  ASSERT_THAT(callee_transceivers, SizeIs(1));
+  EXPECT_EQ(callee_transceivers[0]->SframeEnabled(), std::nullopt);
+
+  auto offer = caller->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer->description()->contents(), SizeIs(1));
+  EXPECT_TRUE(offer->description()
+                  ->contents()[0]
+                  .media_description()
+                  ->sframe_enabled());
+
+  // Offer should be accepted — not rejected.
+  EXPECT_TRUE(callee->SetRemoteDescription(std::move(offer)));
+
+  // Callee's transceiver should still not have Sframe (not auto-enabled).
+  callee_transceivers = callee->pc()->GetTransceivers();
+  ASSERT_THAT(callee_transceivers, SizeIs(1));
+
+  auto answer = callee->CreateAnswerAndSetAsLocal();
+  ASSERT_THAT(answer->description()->contents(), SizeIs(1));
+  // Answer should NOT have a=sframe since callee didn't enable it.
+  EXPECT_FALSE(answer->description()
+                   ->contents()[0]
+                   .media_description()
+                   ->sframe_enabled());
+
+  // Caller receives answer without a=sframe → downgrade protection kicks in.
+  EXPECT_TRUE(caller->SetRemoteDescription(std::move(answer)));
+  EXPECT_TRUE(caller_transceiver->stopped());
 }
 
 }  // namespace webrtc
