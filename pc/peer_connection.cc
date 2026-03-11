@@ -3174,8 +3174,8 @@ PeerConnection::InitializeRtcpCallback() {
 absl::AnyInvocable<void(const RtpPacketReceived& parsed_packet) const>
 PeerConnection::InitializeUnDemuxablePacketHandler() {
   return [this](const RtpPacketReceived& parsed_packet) {
-    worker_thread()->PostTask(
-        SafeTask(worker_thread_safety_, [this, parsed_packet]() {
+    network_thread()->PostTask(
+        SafeTask(network_thread_safety_, [this, parsed_packet]() {
           // Deliver the packet anyway to Call to allow Call to do BWE.
           // Even if there is no media receiver, the packet has still
           // been received on the network and has been correcly parsed.
