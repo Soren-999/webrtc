@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf0a8ef_4bdb632d",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T09:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef32ffea_c0d5d85d",
+      "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3acf990f_6d8eb82f",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b18266_a5b76676",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T09:29:30Z",
+      "side": 1,
+      "message": "Since this is mostly instructions to Gemini, adding it!",
+      "parentUuid": "3acf990f_6d8eb82f",
+      "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c0b3c77_a32925b0",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-03-11T08:47:32Z",
       "side": 1,
       "message": "nit: here and below you stopped respecting the character line limit",
+      "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da94fac_6ea0a7b2",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T09:29:30Z",
+      "side": 1,
+      "message": "Seems like \"npx prettier\" may be your friend here :-)",
+      "parentUuid": "6c0b3c77_a32925b0",
       "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
