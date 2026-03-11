@@ -33,6 +33,23 @@
       "message": "marking as -1 since this is just for discussion",
       "revId": "c3aa6581224ec9d2260d6b442b6a94e4fc23e85f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537664af_222c6b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T22:49:12Z",
+      "side": 1,
+      "message": "As far as I understand it .... the RSID and RRID acronyms refer to RFC 8852 \"RtpStreamId and RepairRtpStreamId, which in turn link to the RFC 8851 \"a\u003drid\" attribute, which we use for setting up simulcast.\n\nMID is not sufficient to distinguish between the streams in a simulcast bundle.\nDoes this demultiplexing do the Right Thing wrt simulcast layers?",
+      "revId": "c3aa6581224ec9d2260d6b442b6a94e4fc23e85f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
