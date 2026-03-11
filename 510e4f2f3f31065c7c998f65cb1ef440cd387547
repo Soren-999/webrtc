@@ -22,6 +22,30 @@
       },
       "revId": "510e4f2f3f31065c7c998f65cb1ef440cd387547",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527c84d0_77b25c55",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-11T16:19:33Z",
+      "side": 0,
+      "message": "Thanks for catching that! Tagged as \"keep\" so the tool can ignore it next time",
+      "parentUuid": "b0548496_4bcc0f2b",
+      "range": {
+        "startLine": 2058,
+        "startChar": 4,
+        "endLine": 2058,
+        "endChar": 45
+      },
+      "revId": "510e4f2f3f31065c7c998f65cb1ef440cd387547",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
