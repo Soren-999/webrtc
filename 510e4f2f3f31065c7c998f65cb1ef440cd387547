@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0548496_4bcc0f2b",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-03-11T15:22:21Z",
+      "side": 0,
+      "message": "might want to keep this one, it is actually generating a header file",
+      "range": {
+        "startLine": 2058,
+        "startChar": 4,
+        "endLine": 2058,
+        "endChar": 45
+      },
+      "revId": "510e4f2f3f31065c7c998f65cb1ef440cd387547",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
