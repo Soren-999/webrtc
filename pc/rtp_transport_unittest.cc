@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/transport/ecn_marking.h"
