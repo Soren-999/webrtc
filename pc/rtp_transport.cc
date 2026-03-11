@@ -18,7 +18,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/algorithm/container.h"
 #include "absl/strings/string_view.h"
+#include "api/rtc_error.h"
+#include "api/rtp_parameters.h"
 #include "api/sequence_checker.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
@@ -40,6 +43,7 @@
 #include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_route.h"
 #include "rtc_base/socket.h"
+#include "rtc_base/strings/string_format.h"
 #include "rtc_base/trace_event.h"
 
 namespace webrtc {
@@ -202,14 +206,80 @@ bool RtpTransport::SendPacket(bool rtcp,
   return true;
 }
 
-void RtpTransport::RegisterRtpHeaderExtensionMap(
+RTCError RtpTransport::VerifyRtpHeaderExtensionMap(
+    const RtpHeaderExtensions& header_extensions) const {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
+
+  for (size_t i = 0; i < header_extensions.size(); ++i) {
+    const RtpExtension& extension = header_extensions[i];
+    if (extension.id == 0) {
+      continue;
+    }
+    if (extension.id < RtpExtension::kMinId ||
+        extension.id > RtpExtension::kMaxId) {
+      return RTCError(RTCErrorType::UNSUPPORTED_PARAMETER,
+                      StringFormat("Bad RTP extension ID: %d", extension.id));
+    }
+
+    auto local_it =
+        std::find_if(header_extensions.begin(), header_extensions.begin() + i,
+                     [&extension](const RtpExtension& ext) {
+                       return ext.id == extension.id;
+                     });
+    if (local_it != header_extensions.begin() + i &&
+        local_it->uri != extension.uri) {
+      return RTCError(
+          RTCErrorType::UNSUPPORTED_PARAMETER,
+          StringFormat("RTP extension ID reassignment not supported (id=%d, "
+                       "old_uri=\"%s\", new_uri=\"%s\").",
+                       extension.id, local_it->uri.c_str(),
+                       extension.uri.c_str()));
+    }
+
+    auto it = absl::c_find_if(historical_rtp_header_extensions_,
+                              [&extension](const RtpExtension& ext) {
+                                return ext.id == extension.id;
+                              });
+    if (it != historical_rtp_header_extensions_.end() &&
+        it->uri != extension.uri) {
+      return RTCError(
+          RTCErrorType::UNSUPPORTED_PARAMETER,
+          StringFormat("RTP extension ID reassignment not supported (id=%d, "
+                       "old_uri=\"%s\", new_uri=\"%s\").",
+                       extension.id, it->uri.c_str(), extension.uri.c_str()));
+    }
+  }
+  return RTCError::OK();
+}
+
+RTCError RtpTransport::RegisterRtpHeaderExtensionMap(
     absl::string_view mid,
     const RtpHeaderExtensions& header_extensions) {
   RTC_DCHECK_RUN_ON(&network_thread_checker_);
+
+  RTCError error = VerifyRtpHeaderExtensionMap(header_extensions);
+  if (!error.ok()) {
+    return error;
+  }
+
+  for (const RtpExtension& extension : header_extensions) {
+    if (extension.id == 0) {
+      continue;
+    }
+    auto it = absl::c_find_if(historical_rtp_header_extensions_,
+                              [&extension](const RtpExtension& ext) {
+                                return ext.id == extension.id;
+                              });
+    if (it == historical_rtp_header_extensions_.end()) {
+      historical_rtp_header_extensions_.push_back(extension);
+    }
+  }
+
   RemoveExtensionMapForMid(mid, header_extensions_by_mid_);
   header_extensions_by_mid_.emplace_back(std::string(mid), header_extensions);
 
   RebuildMergedMap();
+  return RTCError::OK();
 }
 
 void RtpTransport::UnregisterRtpHeaderExtensionMap(absl::string_view mid) {

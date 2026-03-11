@@ -715,7 +715,7 @@ class ChannelTest : public ::testing::Test {
     CreateChannels(0, 0);
     std::string err;
     EXPECT_FALSE(channel1_->SetLocalContent(&local, SdpType::kOffer, err));
-    EXPECT_THAT(err, ::testing::HasSubstr("Duplicate RTP extension ID"));
+    EXPECT_THAT(err, ::testing::HasSubstr("RTP extension ID reassignment"));
   }
 
   void TestInvalidRtpHeaderExtensionIds() {
