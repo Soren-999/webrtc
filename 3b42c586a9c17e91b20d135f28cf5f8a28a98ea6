@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a83535_071c8554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T08:01:47Z",
+      "side": 1,
+      "message": "Nice documentation!\n\nI hope we can tell Gemini to update the doc as we change the implementation....\n\na few questions, but let\u0027s do this.",
+      "revId": "3b42c586a9c17e91b20d135f28cf5f8a28a98ea6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f6d2e4_ce0b4504",
+        "filename": "g3doc/rtp_receive_flow.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T08:01:47Z",
+      "side": 1,
+      "message": "Should you mention that decoders (especially for video) tend to run on their own threads?\n```suggestion\n*   **Worker Thread**: Packet processing, assembling frames via jitter buffers, and dispatching to decoders later transition to target the worker thread for CPU-heavy tasks.\n```",
+      "revId": "3b42c586a9c17e91b20d135f28cf5f8a28a98ea6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1058587_b9a75c29",
+        "filename": "g3doc/rtp_receive_flow.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T08:01:47Z",
+      "side": 1,
+      "message": "```suggestion\n    *   Decrypts SRTP packets into cleartext bytes if necessary.\n```",
+      "revId": "3b42c586a9c17e91b20d135f28cf5f8a28a98ea6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c13218a_cc64b9e9",
+        "filename": "g3doc/rtp_receive_flow.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T08:01:47Z",
+      "side": 1,
+      "message": "I think \"internal\" just confuses - it\u0027s Call::DeliverRtpPacket, which happens to be implemented in a private namespace. (applies to all occurences below)\n```suggestion\n*   **`Call::DeliverRtpPacket`**\n```",
+      "revId": "3b42c586a9c17e91b20d135f28cf5f8a28a98ea6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11abeb9_655ce6a3",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3178,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-11T08:01:47Z",
+      "side": 1,
+      "message": "According to the diagram above, this should be invoked on the network thread, so shouldn\u0027t need a PostTask. (I assume the demuxed stuff has already been changed to go on the network thread as per doc).",
+      "revId": "3b42c586a9c17e91b20d135f28cf5f8a28a98ea6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
