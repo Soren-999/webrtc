@@ -16,6 +16,57 @@
       "message": "You might have the best context for codec comparisons.....",
       "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef32ffea_c0d5d85d",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-11T08:47:32Z",
+      "side": 1,
+      "message": "send and/or receive",
+      "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acf990f_6d8eb82f",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-11T08:47:32Z",
+      "side": 1,
+      "message": "Optional: Do we have anything to say about payload type preferences for backwards-compatibility (e.g. \"RTX \u003d PT+1\" headache) or is that too much detail and/or too complicated of a spider\u0027s web that we want to even attempt to say anything there?\n\nPerhaps saying something without committing to any strategy would be something along the lines of \"While the spec allows us to be flexible with our payload type assignments, care must be taken when changing assignment algorithms due to the risk of backwards compat issues\"?\n\nIDK you decide, as the man who dares touch code that nobody else dares touch",
+      "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0b3c77_a32925b0",
+        "filename": "g3doc/todo/payload_type_redesign.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-11T08:47:32Z",
+      "side": 1,
+      "message": "nit: here and below you stopped respecting the character line limit",
+      "revId": "b2f63d4c9def7f8d93d51896a1b5864cca1553cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
