@@ -1330,7 +1330,7 @@ TEST_F(PeerConnectionJsepTest,
 
   auto caller = CreatePeerConnection();
   auto transceiver = caller->AddTransceiver(MediaType::AUDIO);
-  transceiver->sender()->SetTrack(caller->CreateAudioTrack(kTrackId).get());
+  transceiver->sender()->SetTrack(caller->CreateAudioTrack(kTrackId).get()).ok();
 
   std::unique_ptr<SessionDescriptionInterface> offer = caller->CreateOffer();
   auto contents = offer->description()->contents();
@@ -1938,7 +1938,7 @@ TEST_F(PeerConnectionJsepTest,
   auto callee = CreatePeerConnection();
   EXPECT_TRUE(callee->SetRemoteDescription(caller->CreateOffer()));
   callee->AddAudioTrack("a");
-  callee->pc()->GetTransceivers()[0]->sender()->SetTrack(nullptr);
+  callee->pc()->GetTransceivers()[0]->sender()->SetTrack(nullptr).ok();
   EXPECT_EQ(callee->pc()->GetTransceivers()[0]->sender()->track(), nullptr);
   EXPECT_EQ(callee->pc()->GetTransceivers().size(), 1u);
   EXPECT_TRUE(callee->SetRemoteDescription(caller->CreateRollback()));

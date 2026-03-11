@@ -1462,7 +1462,7 @@ TEST_F(RTCStatsRtpLifetimeTest, InboundRtpForEarlyMedia) {
   scoped_refptr<VideoTrackInterface> track = stream->GetVideoTracks()[0];
   auto transceivers = callee_->pc()->GetTransceivers();
   ASSERT_EQ(transceivers.size(), 2u);
-  transceivers[1]->sender()->SetTrack(track.get());
+  transceivers[1]->sender()->SetTrack(track.get()).ok();
   EXPECT_THAT(transceivers[1]->SetDirectionWithError(
                   RtpTransceiverDirection::kSendOnly),
               IsRtcOk());

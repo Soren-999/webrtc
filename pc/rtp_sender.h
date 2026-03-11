@@ -134,7 +134,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   // Must call SetMediaChannel(nullptr) before the media channel is destroyed.
   void SetMediaChannel(MediaSendChannelInterface* media_channel) override;
 
-  bool SetTrack(MediaStreamTrackInterface* track) override;
+  RTCError SetTrack(MediaStreamTrackInterface* track) override;
   scoped_refptr<MediaStreamTrackInterface> track() const override {
     RTC_DCHECK_RUN_ON(signaling_thread_);
     return track_;

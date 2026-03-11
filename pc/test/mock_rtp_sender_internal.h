@@ -39,7 +39,7 @@ namespace webrtc {
 class MockRtpSenderInternal : public RtpSenderInternal {
  public:
   // RtpSenderInterface methods.
-  MOCK_METHOD(bool, SetTrack, (MediaStreamTrackInterface*), (override));
+  MOCK_METHOD(RTCError, SetTrack, (MediaStreamTrackInterface*), (override));
   MOCK_METHOD(scoped_refptr<MediaStreamTrackInterface>,
               track,
               (),

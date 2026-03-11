@@ -696,7 +696,7 @@ TEST_P(PeerConnectionIntegrationTest, AudioToVideoUpgrade) {
       ASSERT_EQ(2U, transceivers.size());
       ASSERT_EQ(MediaType::VIDEO, transceivers[1]->receiver()->media_type());
       transceivers[1]->sender()->SetTrack(
-          caller()->CreateLocalVideoTrack().get());
+          caller()->CreateLocalVideoTrack().get()).ok();
       transceivers[1]->SetDirectionWithError(
           RtpTransceiverDirection::kSendRecv);
     });
@@ -2479,13 +2479,13 @@ TEST_F(PeerConnectionIntegrationTestPlanB,
               IsRtcOk());
   // Now set the tracks, and expect frames to immediately start flowing.
   EXPECT_TRUE(
-      caller_audio_sender->SetTrack(caller()->CreateLocalAudioTrack().get()));
+      caller_audio_sender->SetTrack(caller()->CreateLocalAudioTrack().get()).ok());
   EXPECT_TRUE(
-      caller_video_sender->SetTrack(caller()->CreateLocalVideoTrack().get()));
+      caller_video_sender->SetTrack(caller()->CreateLocalVideoTrack().get()).ok());
   EXPECT_TRUE(
-      callee_audio_sender->SetTrack(callee()->CreateLocalAudioTrack().get()));
+      callee_audio_sender->SetTrack(callee()->CreateLocalAudioTrack().get()).ok());
   EXPECT_TRUE(
-      callee_video_sender->SetTrack(callee()->CreateLocalVideoTrack().get()));
+      callee_video_sender->SetTrack(callee()->CreateLocalVideoTrack().get()).ok());
   MediaExpectations media_expectations;
   media_expectations.ExpectBidirectionalAudioAndVideo();
   ASSERT_TRUE(ExpectNewFrames(media_expectations));
@@ -2528,13 +2528,13 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   auto callee_audio_sender = callee()->pc()->GetSenders()[0];
   auto callee_video_sender = callee()->pc()->GetSenders()[1];
   ASSERT_TRUE(
-      caller_audio_sender->SetTrack(caller()->CreateLocalAudioTrack().get()));
+      caller_audio_sender->SetTrack(caller()->CreateLocalAudioTrack().get()).ok());
   ASSERT_TRUE(
-      caller_video_sender->SetTrack(caller()->CreateLocalVideoTrack().get()));
+      caller_video_sender->SetTrack(caller()->CreateLocalVideoTrack().get()).ok());
   ASSERT_TRUE(
-      callee_audio_sender->SetTrack(callee()->CreateLocalAudioTrack().get()));
+      callee_audio_sender->SetTrack(callee()->CreateLocalAudioTrack().get()).ok());
   ASSERT_TRUE(
-      callee_video_sender->SetTrack(callee()->CreateLocalVideoTrack().get()));
+      callee_video_sender->SetTrack(callee()->CreateLocalVideoTrack().get()).ok());
   MediaExpectations media_expectations;
   media_expectations.ExpectBidirectionalAudioAndVideo();
   ASSERT_TRUE(ExpectNewFrames(media_expectations));

@@ -53,7 +53,7 @@ class RTC_EXPORT RtpSenderInterface : public RefCountInterface,
  public:
   // Returns true if successful in setting the track.
   // Fails if an audio track is set on a video RtpSender, or vice-versa.
-  virtual bool SetTrack(MediaStreamTrackInterface* track) = 0;
+  virtual RTCError SetTrack(MediaStreamTrackInterface* track) = 0;
   virtual scoped_refptr<MediaStreamTrackInterface> track() const = 0;
 
   // The dtlsTransport attribute exposes the DTLS transport on which the

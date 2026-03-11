@@ -213,7 +213,7 @@ class RtpSenderReceiverTest
           audio_track_->id(), nullptr, set_streams_observer.get(),
           voice_media_send_channel_.get());
     });
-    ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()));
+    ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()).ok());
     EXPECT_CALL(*set_streams_observer, OnSetStreams());
     audio_rtp_sender_->SetStreams({local_stream_->id()});
     audio_rtp_sender_->SetSsrc(kAudioSsrc);
@@ -279,7 +279,7 @@ class RtpSenderReceiverTest
           video_track_->id(), set_streams_observer.get(),
           video_media_send_channel());
     });
-    ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
+    ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()).ok());
     EXPECT_CALL(*set_streams_observer, OnSetStreams());
     video_rtp_sender_->SetStreams({local_stream_->id()});
     video_rtp_sender_->SetSsrc(ssrc);
@@ -789,11 +789,11 @@ TEST_F(RtpSenderReceiverTest, AudioSenderWithoutTrackAndSsrc) {
       AudioTrack::Create(kAudioTrackId, nullptr);
 
   // Track but no SSRC.
-  EXPECT_TRUE(audio_rtp_sender_->SetTrack(track.get()));
+  EXPECT_TRUE(audio_rtp_sender_->SetTrack(track.get()).ok());
   VerifyVoiceChannelNoInput();
 
   // SSRC but no track.
-  EXPECT_TRUE(audio_rtp_sender_->SetTrack(nullptr));
+  EXPECT_TRUE(audio_rtp_sender_->SetTrack(nullptr).ok());
   audio_rtp_sender_->SetSsrc(kAudioSsrc);
   VerifyVoiceChannelNoInput();
 }
@@ -804,11 +804,11 @@ TEST_F(RtpSenderReceiverTest, VideoSenderWithoutTrackAndSsrc) {
   CreateVideoRtpSenderWithNoTrack();
 
   // Track but no SSRC.
-  EXPECT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
+  EXPECT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()).ok());
   VerifyVideoChannelNoInput();
 
   // SSRC but no track.
-  EXPECT_TRUE(video_rtp_sender_->SetTrack(nullptr));
+  EXPECT_TRUE(video_rtp_sender_->SetTrack(nullptr).ok());
   video_rtp_sender_->SetSsrc(kVideoSsrc);
   VerifyVideoChannelNoInput();
 }
@@ -820,7 +820,7 @@ TEST_F(RtpSenderReceiverTest, AudioSenderEarlyWarmupSsrcThenTrack) {
   scoped_refptr<AudioTrackInterface> track =
       AudioTrack::Create(kAudioTrackId, nullptr);
   audio_rtp_sender_->SetSsrc(kAudioSsrc);
-  audio_rtp_sender_->SetTrack(track.get());
+  audio_rtp_sender_->SetTrack(track.get()).ok();
   VerifyVoiceChannelInput();
 
   DestroyAudioRtpSender();
@@ -832,7 +832,7 @@ TEST_F(RtpSenderReceiverTest, AudioSenderEarlyWarmupTrackThenSsrc) {
   CreateAudioRtpSenderWithNoTrack();
   scoped_refptr<AudioTrackInterface> track =
       AudioTrack::Create(kAudioTrackId, nullptr);
-  audio_rtp_sender_->SetTrack(track.get());
+  audio_rtp_sender_->SetTrack(track.get()).ok();
   audio_rtp_sender_->SetSsrc(kAudioSsrc);
   VerifyVoiceChannelInput();
 
@@ -845,7 +845,7 @@ TEST_F(RtpSenderReceiverTest, VideoSenderEarlyWarmupSsrcThenTrack) {
   AddVideoTrack();
   CreateVideoRtpSenderWithNoTrack();
   video_rtp_sender_->SetSsrc(kVideoSsrc);
-  video_rtp_sender_->SetTrack(video_track_.get());
+  video_rtp_sender_->SetTrack(video_track_.get()).ok();
   VerifyVideoChannelInput();
 
   DestroyVideoRtpSender();
@@ -856,7 +856,7 @@ TEST_F(RtpSenderReceiverTest, VideoSenderEarlyWarmupSsrcThenTrack) {
 TEST_F(RtpSenderReceiverTest, VideoSenderEarlyWarmupTrackThenSsrc) {
   AddVideoTrack();
   CreateVideoRtpSenderWithNoTrack();
-  video_rtp_sender_->SetTrack(video_track_.get());
+  video_rtp_sender_->SetTrack(video_track_.get()).ok();
   video_rtp_sender_->SetSsrc(kVideoSsrc);
   VerifyVideoChannelInput();
 
@@ -886,7 +886,7 @@ TEST_F(RtpSenderReceiverTest, VideoSenderSsrcSetToZero) {
 TEST_F(RtpSenderReceiverTest, AudioSenderTrackSetToNull) {
   CreateAudioRtpSender();
 
-  EXPECT_TRUE(audio_rtp_sender_->SetTrack(nullptr));
+  EXPECT_TRUE(audio_rtp_sender_->SetTrack(nullptr).ok());
   VerifyVoiceChannelNoInput();
 }
 
@@ -1008,7 +1008,7 @@ TEST_F(RtpSenderReceiverTest, AudioSenderInitParametersMovedAfterNegotiation) {
   audio_rtp_sender_ = AudioRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
       audio_track_->id(), nullptr, set_streams_observer.get(), nullptr);
-  ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()));
+  ASSERT_TRUE(audio_rtp_sender_->SetTrack(audio_track_.get()).ok());
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   audio_rtp_sender_->SetStreams({local_stream_->id()});
 
@@ -1271,7 +1271,7 @@ TEST_F(RtpSenderReceiverTest, VideoSenderInitParametersMovedAfterNegotiation) {
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
       video_track_->id(), set_streams_observer.get(), nullptr);
-  ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
+  ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()).ok());
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
 
@@ -1315,7 +1315,7 @@ TEST_F(RtpSenderReceiverTest,
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
       video_track_->id(), set_streams_observer.get(), nullptr);
-  ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
+  ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()).ok());
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
 
@@ -1379,7 +1379,7 @@ TEST(RtpSenderReceiverDeathTest,
       VideoRtpSender::Create(env, thread, thread, video_track->id(),
                              set_streams_observer.get(), nullptr);
 
-  ASSERT_TRUE(video_rtp_sender->SetTrack(video_track.get()));
+  ASSERT_TRUE(video_rtp_sender->SetTrack(video_track.get()).ok());
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender->SetStreams({local_stream->id()});
 
@@ -1822,7 +1822,7 @@ TEST_F(RtpSenderReceiverTest,
   video_rtp_sender_ = VideoRtpSender::Create(
       CreateEnvironment(), signaling_thread_, worker_thread_.get(),
       video_track_->id(), set_streams_observer.get(), nullptr);
-  ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()));
+  ASSERT_TRUE(video_rtp_sender_->SetTrack(video_track_.get()).ok());
   EXPECT_CALL(*set_streams_observer, OnSetStreams());
   video_rtp_sender_->SetStreams({local_stream_->id()});
   worker_thread_->BlockingCall([&] {

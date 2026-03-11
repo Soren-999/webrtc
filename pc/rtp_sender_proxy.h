@@ -36,7 +36,7 @@ namespace webrtc {
 // an implementation detail.
 BEGIN_PRIMARY_PROXY_MAP(RtpSender)
 PROXY_PRIMARY_THREAD_DESTRUCTOR()
-PROXY_METHOD1(bool, SetTrack, MediaStreamTrackInterface*)
+PROXY_METHOD1(RTCError, SetTrack, MediaStreamTrackInterface*)
 PROXY_CONSTMETHOD0(scoped_refptr<MediaStreamTrackInterface>, track)
 PROXY_CONSTMETHOD0(scoped_refptr<DtlsTransportInterface>, dtls_transport)
 PROXY_CONSTMETHOD0(uint32_t, ssrc)

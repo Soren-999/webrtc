@@ -182,7 +182,7 @@ void ConfigureSender(
     const std::vector<std::string>& stream_ids,
     const std::vector<RtpEncodingParameters>& send_encodings,
     CodecVendor& codec_vendor) {
-  bool set_track_succeeded = sender->SetTrack(track);
+  bool set_track_succeeded = sender->SetTrack(track).ok();
   RTC_DCHECK(set_track_succeeded);
   auto* internal = sender->internal();
   internal->set_stream_ids(stream_ids);

@@ -1413,7 +1413,7 @@ TEST_F(PeerConnectionRtpTestUnifiedPlan, RemoveTrackWithNullSenderTrackIsNoOp) {
 
   auto sender = caller->AddAudioTrack("a");
   auto transceiver = caller->pc()->GetTransceivers()[0];
-  ASSERT_TRUE(sender->SetTrack(nullptr));
+  ASSERT_TRUE(sender->SetTrack(nullptr).ok());
 
   caller->observer()->clear_legacy_renegotiation_needed();
   caller->observer()->clear_latest_negotiation_needed_event();
@@ -1958,10 +1958,10 @@ TEST_P(PeerConnectionRtpTest, CreateTwoSendersWithSameTrack) {
   ASSERT_TRUE(sender1);
   // We need to temporarily reset the track for the subsequent AddTrack() to
   // succeed.
-  EXPECT_TRUE(sender1->SetTrack(nullptr));
+  EXPECT_TRUE(sender1->SetTrack(nullptr).ok());
   auto sender2 = caller->AddTrack(track);
   EXPECT_TRUE(sender2);
-  EXPECT_TRUE(sender1->SetTrack(track.get()));
+  EXPECT_TRUE(sender1->SetTrack(track.get()).ok());
 
   if (sdp_semantics_ == SdpSemantics::kPlanB_DEPRECATED) {
     // TODO(hbos): When https://crbug.com/webrtc/8734 is resolved, this should

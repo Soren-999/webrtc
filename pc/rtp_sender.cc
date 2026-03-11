@@ -663,19 +663,20 @@ void RtpSenderBase::SetStreams(const std::vector<std::string>& stream_ids) {
     set_streams_observer_->OnSetStreams();
 }
 
-bool RtpSenderBase::SetTrack(MediaStreamTrackInterface* track) {
+RTCError RtpSenderBase::SetTrack(MediaStreamTrackInterface* track) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
   TRACE_EVENT0("webrtc", "RtpSenderBase::SetTrack");
 
   if (stopped_) {
     RTC_LOG(LS_ERROR) << "SetTrack can't be called on a stopped RtpSender.";
-    return false;
+    return RTCError(RTCErrorType::INVALID_STATE,
+                    "SetTrack can't be called on a stopped RtpSender.");
   }
   if (track && track->kind() != track_kind()) {
     RTC_LOG(LS_ERROR) << "SetTrack with " << track->kind()
                       << " called on RtpSender with " << track_kind()
                       << " track.";
-    return false;
+    return RTCError(RTCErrorType::INVALID_PARAMETER, "Invalid track kind");
   }
 
   // Detach from old track.
@@ -703,7 +704,7 @@ bool RtpSenderBase::SetTrack(MediaStreamTrackInterface* track) {
     ClearSend();
   }
   attachment_id_ = (track_ ? GenerateUniqueId() : 0);
-  return true;
+  return RTCError::OK();
 }
 
 void RtpSenderBase::SetSsrc(uint32_t ssrc) {

@@ -40,7 +40,7 @@ class MockRtpSender : public RtpSenderInterface {
     return make_ref_counted<MockRtpSender>();
   }
 
-  MOCK_METHOD(bool, SetTrack, (MediaStreamTrackInterface*), (override));
+  MOCK_METHOD(RTCError, SetTrack, (MediaStreamTrackInterface*), (override));
   MOCK_METHOD(scoped_refptr<MediaStreamTrackInterface>,
               track,
               (),

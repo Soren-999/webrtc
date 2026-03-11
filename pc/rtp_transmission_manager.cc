@@ -234,7 +234,10 @@ RtpTransmissionManager::AddTrackUnifiedPlan(
       transceiver->internal()->set_direction(
           RtpTransceiverDirection::kSendOnly);
     }
-    transceiver->sender()->SetTrack(track.get());
+    RTCError err = transceiver->sender()->SetTrack(track.get());
+    if (!err.ok()) {
+      return LOG_ERROR(err);
+    }
     transceiver->internal()->sender_internal()->set_stream_ids(stream_ids);
     transceiver->internal()->set_reused_for_addtrack(true);
   } else {
