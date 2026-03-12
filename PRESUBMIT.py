@@ -950,16 +950,14 @@ def CommonChecks(input_api, output_api):
                     r'^tools[\\\/].*\.py$',
                     r'^xcodebuild.*[\\\/].*\.py$',
                 ),
-                pylintrc='pylintrc',
-                version='2.7'))
+                pylintrc='pylintrc'))
 
     if pylint_old_style:
         results.extend(
             input_api.canned_checks.RunPylint(input_api,
                                               output_api,
                                               files_to_check=pylint_old_style,
-                                              pylintrc='pylintrc_old_style',
-                                              version='2.7'))
+                                              pylintrc='pylintrc_old_style'))
     # TODO(bugs.webrtc.org/13606): talk/ is no more, so make below checks
     # simpler. WebRTC can't use the presubmit_canned_checks.PanProjectChecks
     # function since we need to have different license checks in talk/ and
