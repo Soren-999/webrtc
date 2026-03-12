@@ -16,6 +16,69 @@
       "message": "For the record, I have tested this code inside Firefox with GNOME 50 and a Mutter MR (https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/4758) adding the same feature on the server side. While this has not landed in Mutter yet, the specs come from PipeWire and that has been already released in PipeWire 1.6.0, which we updated to recently and can therefore test this functionality in our CI.",
       "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0c9335_f5626cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-12T21:27:49Z",
+      "side": 1,
+      "message": "+mbonadei@ I think there may be restrictions on what you\u0027ve done, but I\u0027ll let Mirko discuss. I\u0027ll review the remaining files.",
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf22d30d_3eeb385e",
+        "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-12T21:27:49Z",
+      "side": 1,
+      "message": "@mbonadei@webrtc.org, not sure of the process here?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510d7c31_fb0af73d",
+        "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-12T21:27:49Z",
+      "side": 1,
+      "message": "If it\u0027s just derived from, it should be updated to avoid it if possible. If it\u0027s a requirement of how the interface is structured, that should be commented; though I believe it\u0027s preferred now in Chromium at least to only annotate the spots that need it, it seems that for WebRTC that may be this file: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/unsafe_buffers_paths.txt instead of this #pragma",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
