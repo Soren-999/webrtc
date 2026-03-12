@@ -57,6 +57,11 @@ class NeuralResidualEchoEstimator {
   // Returns a recommended AEC3 configuration for this estimator.
   virtual EchoCanceller3Config GetConfiguration(bool multi_channel) const = 0;
 
+  // Adjusts the provided AEC3 configuration based on the estimator's
+  // requirements.
+  virtual EchoCanceller3Config AdjustConfig(
+      const EchoCanceller3Config& config) const = 0;
+
   // Resets the internal state of the estimator.
   virtual void Reset() = 0;
 };

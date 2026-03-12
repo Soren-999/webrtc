@@ -568,7 +568,12 @@ void NeuralResidualEchoEstimatorImpl::Estimate(
 
 EchoCanceller3Config NeuralResidualEchoEstimatorImpl::GetConfiguration(
     bool multi_channel) const {
-  EchoCanceller3Config config;
+  return AdjustConfig(EchoCanceller3Config());
+}
+
+EchoCanceller3Config NeuralResidualEchoEstimatorImpl::AdjustConfig(
+    const EchoCanceller3Config& config) const {
+  EchoCanceller3Config adjusted_config = config;
   EchoCanceller3Config::Suppressor::MaskingThresholds tuning_masking_thresholds(
       /*enr_transparent=*/0.0f, /*enr_suppress=*/1.0f,
       /*emr_transparent=*/0.3f);
@@ -576,15 +581,16 @@ EchoCanceller3Config NeuralResidualEchoEstimatorImpl::GetConfiguration(
       /*mask_lf=*/tuning_masking_thresholds,
       /*mask_hf=*/tuning_masking_thresholds, /*max_inc_factor=*/100.0f,
       /*max_dec_factor_lf=*/0.0f);
-  config.filter.enable_coarse_filter_output_usage = false;
-  config.suppressor.nearend_average_blocks = 1;
-  config.suppressor.normal_tuning = tuning;
-  config.suppressor.nearend_tuning = tuning;
-  config.suppressor.dominant_nearend_detection.enr_threshold = 0.5f;
-  config.suppressor.dominant_nearend_detection.trigger_threshold = 2;
-  config.suppressor.high_frequency_suppression.limiting_gain_band = 24;
-  config.suppressor.high_frequency_suppression.bands_in_limiting_gain = 3;
-  return config;
+  adjusted_config.filter.enable_coarse_filter_output_usage = false;
+  adjusted_config.suppressor.nearend_average_blocks = 1;
+  adjusted_config.suppressor.normal_tuning = tuning;
+  adjusted_config.suppressor.nearend_tuning = tuning;
+  adjusted_config.suppressor.dominant_nearend_detection.enr_threshold = 0.5f;
+  adjusted_config.suppressor.dominant_nearend_detection.trigger_threshold = 2;
+  adjusted_config.suppressor.high_frequency_suppression.limiting_gain_band = 24;
+  adjusted_config.suppressor.high_frequency_suppression.bands_in_limiting_gain =
+      3;
+  return adjusted_config;
 }
 
 void NeuralResidualEchoEstimatorImpl::DumpInputs(
