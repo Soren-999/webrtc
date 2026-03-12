@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ebff26_2020ea72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-12T08:21:44Z",
+      "side": 1,
+      "message": "This is installing a detector to debug why my previous CL had to be rolled back.",
+      "revId": "95f972f2af25e3caf8503f61910db40582e9eb90",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
