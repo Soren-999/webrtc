@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '42535d5df198ffb06207d77688ee4e1b98fe1372',
+  'chromium_revision': 'd5b6f9fe26b71aa3142c7c70bd94ef032dacab8f',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@93aa68ef77a3e3ab9c018e69a20fa1874364f4fd',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@6dd3141ae3b60cdf463f28efb999dbd908e3b336',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@2c01d5acaa65b2cc65a60d6b6b21cfbc247aba32',
+    'https://chromium.googlesource.com/chromium/src/testing@815d617cca27280526c82f9cb25dee44c2220db3',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@3aceea1e90f83044f80492efc7a1376a6c4850fa',
+    'https://chromium.googlesource.com/chromium/src/third_party@f52df45e11cb3c920c999333a78e28ca0a006b3b',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -492,7 +492,7 @@ deps = {
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@8be0e3114685fcc1589561067282edf75ea1259a',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@a2f6285fa55a02491af892e15ac308fd8315d754',
+    'https://chromium.googlesource.com/catapult.git@f09a1e32d2fc9e97261ee1409a0749053bf3af67',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@4d052614c1fdd60815db6ce6dc7d63ec391c0988',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@c9ced9d44d133e05823f7b954a5571152f01d9fd',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -521,7 +521,7 @@ deps = {
   'src/third_party/freetype/src':
     'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@99b479dc34728936b006679a31e12b8cf432fc55',
   'src/third_party/harfbuzz-ng/src':
-    'https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git@fa2908bf16d2ccd6623f4d575455fea72a1a722b',
+    'https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git@5d4e96ad8d00fc871ffa17707b2ca08fa850e7d6',
   'src/third_party/google_benchmark/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/benchmark.git@188e8278990a9069ffc84441cb5a024fd0bede37',
   },
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '3a764e6f6339ae06c19540682dad4a1a9021f072',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'd0941bd18f222eecafb3ede589fd88d7f67438fa',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@a06f75e8e5504a8535903a2a941b2cc361cd54ea',
+    'https://chromium.googlesource.com/chromium/src/tools@c30bc26f7f0af6bd1ac043558e40a948c61552b9',
 
   'src/third_party/espresso': {
       'packages': [
