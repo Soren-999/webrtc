@@ -68,6 +68,24 @@
       "message": "Given that this is constructed in the constructor, can it be made const? (unguarded \u0026 nonconst makes me nervous)",
       "revId": "5572bdbc5444c7a734b7114640cc2a98214b37b1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed652811_851f3f1d",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-12T11:35:51Z",
+      "side": 1,
+      "message": "unfortunately it can\u0027t because of the rollback situation. The lifetime is related to whether channel objects exist or not, but yeah it\u0027s something that could regress. I\u0027ve tried to sprinkle checks liberally to catch things. Perhaps channel creation can be further simplified down the line. As is, there are few different constructors that we have for RtpTransceiver, tests use some, PlanB uses another, but UP consistently uses the main one. That does contribute to complicating the logic in the class though.",
+      "parentUuid": "ffd30d48_4669dde1",
+      "revId": "5572bdbc5444c7a734b7114640cc2a98214b37b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
