@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85cb1330_6d9cd923",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-03-12T12:39:38Z",
+      "side": 1,
+      "message": "nit: line.empty()",
+      "range": {
+        "startLine": 177,
+        "startChar": 11,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "04d2b713c1992aa770d5ab7b767d039c6e79c385",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a3d2a4_3e22f26a",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-03-12T12:39:38Z",
+      "side": 1,
+      "message": "personally would add a \"continue\" after this line",
+      "range": {
+        "startLine": 178,
+        "startChar": 12,
+        "endLine": 178,
+        "endChar": 38
+      },
+      "revId": "04d2b713c1992aa770d5ab7b767d039c6e79c385",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
