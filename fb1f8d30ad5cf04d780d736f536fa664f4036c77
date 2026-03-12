@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "259769a4_d2af6d2d",
+        "filename": "api/sframe/sframe_decrypter_interface.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-12T13:18:14Z",
+      "side": 1,
+      "message": "I had it in my mind that we will probably want some mechanism to get events from the encrypter/decrypter as for:\nhttps://www.w3.org/TR/webrtc-encoded-transform/#enumdef-sframetransformerroreventtype\n\nWhich we could also injected through the DecrypterInit.\nOtherwise we would need some Register/Unregister methods on the SframeEncrypterInterface/SframeDecrypterInterface.",
+      "parentUuid": "b00b6a69_f5279605",
+      "revId": "fb1f8d30ad5cf04d780d736f536fa664f4036c77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d8b8a1e_d181e801",
         "filename": "api/sframe/sframe_decrypter_interface.h",
         "patchSetId": 20
