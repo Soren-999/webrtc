@@ -41,12 +41,14 @@ class SubbandNearendDetector : public NearendDetector {
           comfort_noise_spectrum,
       bool initial_state) override;
 
+  void UpdateConfig(const EchoCanceller3Config::Suppressor& config) override;
+
  private:
-  const EchoCanceller3Config::Suppressor::SubbandNearendDetection config_;
+  EchoCanceller3Config::Suppressor::SubbandNearendDetection config_;
   const size_t num_capture_channels_;
   std::vector<aec3::MovingAverage> nearend_smoothers_;
-  const float one_over_subband_length1_;
-  const float one_over_subband_length2_;
+  float one_over_subband_length1_;
+  float one_over_subband_length2_;
   bool nearend_state_ = false;
 };
 

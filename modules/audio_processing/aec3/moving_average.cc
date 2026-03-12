@@ -58,5 +58,14 @@ void MovingAverage::Average(std::span<const float> input,
   }
 }
 
+void MovingAverage::ResetSize(size_t mem_len) {
+  RTC_DCHECK(mem_len > 0);
+  mem_len_ = mem_len - 1;
+  scaling_ = 1.0f / static_cast<float>(mem_len);
+  memory_.resize(num_elem_ * mem_len_);
+  std::fill(memory_.begin(), memory_.end(), 0.0f);
+  mem_index_ = 0;
+}
+
 }  // namespace aec3
 }  // namespace webrtc
