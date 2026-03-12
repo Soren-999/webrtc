@@ -318,6 +318,8 @@ class Call final : public webrtc::Call,
         RTC_GUARDED_BY(sequence_checker_);
   };
 
+  // TEST
+
   // Thread-compatible class that collects sent packet stats and exposes
   // them as UMA histograms on destruction, provided SetFirstPacketTime was
   // called with a non-empty packet timestamp before the destructor.
