@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b562c90_c25b16d6",
+        "filename": "api/sframe/sframe_decrypter_interface.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-12T13:27:33Z",
+      "side": 1,
+      "message": "We tend to use absl::AnyInvocable for callbacks these days. Those are movable but not copyable, which is an awkward fit for an init-parameters struct. We\u0027d rather have those be extra arguments to the constructor.",
+      "parentUuid": "259769a4_d2af6d2d",
+      "revId": "fb1f8d30ad5cf04d780d736f536fa664f4036c77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d8b8a1e_d181e801",
         "filename": "api/sframe/sframe_decrypter_interface.h",
         "patchSetId": 20
