@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a3b11c_18860f27",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-12T11:01:38Z",
+      "side": 1,
+      "message": "Yes, this happens during rollback. Added a comment to clarify.",
+      "parentUuid": "66b1e320_bee92434",
+      "revId": "5572bdbc5444c7a734b7114640cc2a98214b37b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffd30d48_4669dde1",
