@@ -95,7 +95,7 @@ class BaseChannel : public ChannelInterface,
 
   TaskQueueBase* worker_thread() const { return worker_thread_; }
   Thread* network_thread() const { return network_thread_; }
-  const std::string& mid() const override { return demuxer_criteria_.mid(); }
+  const std::string& mid() const override { return mid_; }
   // TODO(deadbeef): This is redundant; remove this.
   absl::string_view transport_name() const override {
     RTC_DCHECK_RUN_ON(network_thread());
@@ -311,11 +311,14 @@ class BaseChannel : public ChannelInterface,
   // Return description of media channel to facilitate logging
   std::string ToString() const;
 
+  RtpDemuxerCriteria demuxer_criteria() const RTC_NO_THREAD_SAFETY_ANALYSIS;
+
   const std::unique_ptr<MediaSendChannelInterface> media_send_channel_;
   const std::unique_ptr<MediaReceiveChannelInterface> media_receive_channel_;
 
  private:
-  bool ConnectToRtpTransport_n(RtpTransportInternal* rtp_transport)
+  bool ConnectToRtpTransport_n(RtpTransportInternal* rtp_transport,
+                               const RtpDemuxerCriteria& criteria)
       RTC_RUN_ON(network_thread());
   void DisconnectFromRtpTransport_n() RTC_RUN_ON(network_thread());
   void SignalSentPacket_n(const SentPacketInfo& sent_packet);
@@ -374,9 +377,8 @@ class BaseChannel : public ChannelInterface,
   RtpHeaderExtensions historical_rtp_header_extensions_
       RTC_GUARDED_BY(worker_thread());
 
-  // TODO(bugs.webrtc.org/12239): Modified on worker thread, accessed
-  // on network thread in RegisterRtpDemuxerSink_n (called from Init_w)
-  RtpDemuxerCriteria demuxer_criteria_;
+  const std::string mid_;
+  flat_set<uint32_t> ssrcs_ RTC_GUARDED_BY(worker_thread());
   // This generator is used to generate SSRCs for local streams.
   // This is needed in cases where SSRCs are not negotiated or set explicitly
   // like in Simulcast.
