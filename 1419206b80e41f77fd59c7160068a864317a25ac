@@ -33,6 +33,24 @@
       "message": "There are some integration tests and just plain \"test\" in the data...\n\n```suggestion\n        deps_to_keep.extend(re.findall(r\u0027\"([^\"]*_(unit)?tests?)\"\u0027, dep_line))\n```",
       "revId": "1419206b80e41f77fd59c7160068a864317a25ac",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9659e788_7a44372d",
+        "filename": "tools_webrtc/gn_check_autofix.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-12T13:46:40Z",
+      "side": 1,
+      "message": "almost, needed ?: to not be included in the results. Also extended so it catches dirname:unittests",
+      "parentUuid": "a1ca3809_9dcebabb",
+      "revId": "1419206b80e41f77fd59c7160068a864317a25ac",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
