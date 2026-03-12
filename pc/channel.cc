@@ -11,7 +11,6 @@
 #include "pc/channel.h"
 
 #include <algorithm>
-#include <bitset>
 #include <cstdint>
 #include <memory>
 #include <optional>
@@ -265,23 +264,6 @@ bool BaseChannel::SetRtpTransport(RtpTransportInternal* rtp_transport) {
 
   if (rtp_transport_) {
     DisconnectFromRtpTransport_n();
-    // Clear the cached header extensions on the worker.
-    // If the network and worker thread pointers are configured to map to the
-    // same thread object, we'll do this synchronously. To start with, we're on
-    // the correct thread anyway, but an important second reason is that other
-    // parts of the code (SetLocalContent_w, SetRemoteContent_w) may execute a
-    // BlockingCall that touches `rtp_header_extensions` which, for the case
-    // where the threads are the same, will be executed before the lambda in the
-    // PostTask and not after, which may lead to unexpected behavior.
-    if (worker_thread_ == network_thread_) {
-      RTC_DCHECK_RUN_ON(worker_thread());
-      rtp_header_extensions_.clear();
-    } else {
-      worker_thread_->PostTask(SafeTask(alive_, [this] {
-        RTC_DCHECK_RUN_ON(worker_thread());
-        rtp_header_extensions_.clear();
-      }));
-    }
   }
 
   RTC_DCHECK(!rtp_transport_);
@@ -552,28 +534,7 @@ bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
     bool update_demuxer,
     const RtpHeaderExtensions& extensions,
     std::string& error_desc) {
-  bool update_extensions = true;
-  if (rtp_header_extensions_ == extensions) {
-    update_extensions = false;  // No need to update header extensions.
-  } else {
-    if (!CheckRtpExtensionValidity(extensions, error_desc)) {
-      return false;
-    }
-    rtp_header_extensions_ = extensions;
-
-    for (const auto& extension : extensions) {
-      if (extension.id == 0)
-        continue;
-      if (absl::c_find_if(historical_rtp_header_extensions_,
-                          [&](const RtpExtension& ext) {
-                            return ext.id == extension.id;
-                          }) == historical_rtp_header_extensions_.end()) {
-        historical_rtp_header_extensions_.push_back(extension);
-      }
-    }
-  }
-
-  if (!update_demuxer && !update_extensions)
+  if (!update_demuxer && extensions.empty())
     return true;  // No update needed.
 
   // TODO(bugs.webrtc.org/13536): See if we can do this asynchronously.
@@ -590,8 +551,11 @@ bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
       return false;
     }
 
-    if (update_extensions) {
-      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions);
+    RTCError error =
+        rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions);
+    if (!error.ok()) {
+      error_desc = std::string(error.message());
+      return false;
     }
 
     if (!update_demuxer)
@@ -616,20 +580,19 @@ bool BaseChannel::RegisterRtpDemuxerSink_w() {
   media_receive_channel()->OnDemuxerCriteriaUpdatePending();
   // Copy demuxer criteria, since they're a worker-thread variable
   // and we want to pass them to the network thread
-  bool ret = network_thread_->BlockingCall(
-      [this, demuxer_criteria = demuxer_criteria_] {
-        RTC_DCHECK_RUN_ON(network_thread());
-        if (!rtp_transport_) {
-          // Transport was disconnected before attempting to update the
-          // criteria. This can happen while setting the remote description.
-          // See chromium:1295469 for an example.
-          return false;
-        }
-        // Note that RegisterRtpDemuxerSink first unregisters the sink if
-        // already registered. So this will change the state of the class
-        // whether the call succeeds or not.
-        return rtp_transport_->RegisterRtpDemuxerSink(demuxer_criteria, this);
-      });
+  bool ret = network_thread_->BlockingCall([&] {
+    RTC_DCHECK_RUN_ON(network_thread());
+    if (!rtp_transport_) {
+      // Transport was disconnected before attempting to update the
+      // criteria. This can happen while setting the remote description.
+      // See chromium:1295469 for an example.
+      return false;
+    }
+    // Note that RegisterRtpDemuxerSink first unregisters the sink if
+    // already registered. So this will change the state of the class
+    // whether the call succeeds or not.
+    return rtp_transport_->RegisterRtpDemuxerSink(demuxer_criteria_, this);
+  });
 
   media_receive_channel()->OnDemuxerCriteriaUpdateComplete();
 
@@ -886,7 +849,7 @@ bool BaseChannel::UpdateRemoteStreams_w(const MediaContentDescription* content,
     needs_re_registration = true;
   }
 
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
   // Re-register the sink to update after changing the demuxer criteria.
   if (needs_re_registration && !RegisterRtpDemuxerSink_w()) {
@@ -900,7 +863,7 @@ bool BaseChannel::UpdateRemoteStreams_w(const MediaContentDescription* content,
   set_remote_content_direction(content->direction());
   UpdateMediaSendRecvState_w();
 
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
 
   return true;
 }
@@ -934,43 +897,20 @@ bool BaseChannel::ClearHandledPayloadTypes() {
 bool BaseChannel::CheckRtpExtensionValidity(
     const RtpHeaderExtensions& extensions,
     std::string& error_desc) const {
-  std::bitset<1 + RtpExtension::kMaxId> id_used;
-  for (const auto& extension : extensions) {
-    if (extension.id == 0)
-      continue;
-    if (extension.id < RtpExtension::kMinId ||
-        extension.id > RtpExtension::kMaxId) {
-      error_desc = StringFormat("Bad RTP extension ID: %s",
-                                extension.ToString().c_str());
+  return network_thread()->BlockingCall([&]() {
+    RTC_DCHECK_RUN_ON(network_thread());
+    if (!rtp_transport_) {
+      error_desc =
+          StringFormat("No transport assigned for mid='%s'", mid().c_str());
       return false;
     }
-    if (id_used[extension.id]) {
-      error_desc = StringFormat("Duplicate RTP extension ID: %s",
-                                extension.ToString().c_str());
+    RTCError error = rtp_transport_->VerifyRtpHeaderExtensionMap(extensions);
+    if (!error.ok()) {
+      error_desc = std::string(error.message());
       return false;
     }
-    id_used[extension.id] = true;
-  }
-
-  for (const auto& new_extension : extensions) {
-    if (new_extension.id == 0)
-      continue;
-    auto it = absl::c_find_if(
-        historical_rtp_header_extensions_,
-        [&](const RtpExtension& ext) { return ext.id == new_extension.id; });
-    if (it != historical_rtp_header_extensions_.end() &&
-        it->uri != new_extension.uri) {
-      error_desc = StringFormat(
-          "Failed to update RTP header extensions for m-section with "
-          "mid='%s'. RTP extension ID reassignment from %s to %s for ID "
-          "%d.",
-          mid().c_str(), it->uri.c_str(), new_extension.uri.c_str(),
-          new_extension.id);
-      return false;
-    }
-  }
-
-  return true;
+    return true;
+  });
 }
 
 void BaseChannel::SignalSentPacket_n(const SentPacketInfo& sent_packet) {
@@ -1275,12 +1215,12 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
   set_local_content_direction(content->direction());
   UpdateMediaSendRecvState_w();
 
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
   bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
       criteria_modified, recv_params.extensions, error_desc);
 
-  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(2);
 
   return success;
 }
