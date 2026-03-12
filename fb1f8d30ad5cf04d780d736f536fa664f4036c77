@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97480d96_b8b634c9",
+        "filename": "api/sframe/sframe_decrypter_interface.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-12T13:32:19Z",
+      "side": 1,
+      "message": "Understood. Will update the implementation. Thanks!",
+      "parentUuid": "6b562c90_c25b16d6",
+      "revId": "fb1f8d30ad5cf04d780d736f536fa664f4036c77",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d8b8a1e_d181e801",
         "filename": "api/sframe/sframe_decrypter_interface.h",
         "patchSetId": 20
