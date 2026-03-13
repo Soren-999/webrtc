@@ -15,7 +15,9 @@
 #include <cstdlib>
 
 #include "common_audio/real_fourier_ooura.h"
+#include "rtc_base/checks.h"  // RTC_DCHECK_IS_ON
 #include "test/gtest.h"
+#include "test/testsupport/rtc_expect_death.h"
 
 namespace webrtc {
 
@@ -100,5 +102,11 @@ TYPED_TEST(RealFourierTest, SimpleBackwardTransform) {
   EXPECT_NEAR(this->real_buffer_[2], 3.0f, 1e-8f);
   EXPECT_NEAR(this->real_buffer_[3], 4.0f, 1e-8f);
 }
+
+#if GTEST_HAS_DEATH_TEST && !defined(WEBRTC_ANDROID)
+TYPED_TEST(RealFourierTest, InvalidOrder) {
+  RTC_EXPECT_DEATH(TypeParam(RealFourier::kMaxFftOrder + 1), "");
+}
+#endif
 
 }  // namespace webrtc
