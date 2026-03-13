@@ -45,6 +45,7 @@ RealFourierOoura::RealFourierOoura(int fft_order)
       work_ip_(new size_t[ComputeWorkIpSize(length_)]()),
       work_w_(new float[complex_length_]()) {
   RTC_CHECK_GE(fft_order, 1);
+  RTC_CHECK_LE(fft_order, RealFourier::kMaxFftOrder);
 }
 
 RealFourierOoura::~RealFourierOoura() = default;
