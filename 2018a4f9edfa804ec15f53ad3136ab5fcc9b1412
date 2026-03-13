@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit nervous about removing this. Did you do an \"official\" build to confirm it\u0027s okay?",
       "revId": "2018a4f9edfa804ec15f53ad3136ab5fcc9b1412",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c9b63f_cd2c716f",
+        "filename": "modules/desktop_capture/linux/wayland/egl_dmabuf.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-13T06:55:50Z",
+      "side": 0,
+      "message": "I did not, but I did split the ctor in one of the past changes and this should have been removed before as the only thing we do here now is a display assignment.",
+      "parentUuid": "75621236_0137a70f",
+      "revId": "2018a4f9edfa804ec15f53ad3136ab5fcc9b1412",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

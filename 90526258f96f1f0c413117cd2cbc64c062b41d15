@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7f217ee_32f2d5ef",
+        "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-13T06:55:50Z",
+      "side": 1,
+      "message": "Yeah, I was not also sure this is fine, however, given we have quite old version of PipeWire in the sysroot I had to bring some of the PipeWire code here to be able to add support for new features. Alternatively we will have to introduce PipeWire into third_party repository. Currently we have it as a CIPD package only.",
+      "parentUuid": "bf22d30d_3eeb385e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "510d7c31_fb0af73d",
         "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
         "patchSetId": 18
