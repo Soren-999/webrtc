@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bc7c36d_c4b8a914",
+        "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-13T18:53:19Z",
+      "side": 1,
+      "message": "I think that would be preferred to copying large bits of it, as that ensures the license compliance as well.",
+      "parentUuid": "1cfbc649_e5b10109",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "510d7c31_fb0af73d",
         "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
         "patchSetId": 18
