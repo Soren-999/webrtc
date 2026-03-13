@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0964f78c_f1a1419f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-13T15:18:49Z",
+      "side": 1,
+      "message": "Thanks for this CL!\n\nCould you add some more context to why the CL is needed.\n\nIt is good to prevent excessive memory allocation but enforcing that via a CHECK seems a bit drastic. I.e., is it preferable to crash rather than provide the functionality that the user has asked for?\n\nCould the excessive memory allocation instead be prevented by making the user aware of the parameterization applied? E.g., by providing a getter returning what memory a certain order would require, adding LOG-warnings or via extended documentation?\n\nRegarding the aspect about integer overflow I don\u0027t follow that. Is there a certain part of the code that does integer computations? From what I can see the algorithm seems to apply the FFT in floating point format.",
+      "revId": "f7b8cdc6148101e53a0b93c9d02882032a94afb7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
