@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c954d4c4_af27681b",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-13T14:20:45Z",
+      "side": 1,
+      "message": "here, if MMS is set (i.e. datachannel was created after Start()) this will trigger OnMMS. If not calling Start will trigger OnMMS.\n\nThis must be optional since the observer can be registered before or after Start() but you are guaranteed to get the MMS.",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
