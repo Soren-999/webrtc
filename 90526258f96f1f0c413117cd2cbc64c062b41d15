@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cfbc649_e5b10109",
+        "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-13T07:59:23Z",
+      "side": 1,
+      "message": "Thinking about it more, it doesn\u0027t seem to be a bad idea to bring PipeWire to third_party, or is it? We would need just header files and it will be definitely better solution long-term. What do you think?",
+      "parentUuid": "a7f217ee_32f2d5ef",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "510d7c31_fb0af73d",
         "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
         "patchSetId": 18
