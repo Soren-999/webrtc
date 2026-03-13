@@ -33,6 +33,22 @@ SubbandNearendDetector::SubbandNearendDetector(
       one_over_subband_length2_(
           1.f / (config_.subband2.high - config_.subband2.low + 1)) {}
 
+void SubbandNearendDetector::UpdateConfig(
+    const EchoCanceller3Config::Suppressor& config) {
+  if (config_.nearend_average_blocks !=
+      config.subband_nearend_detection.nearend_average_blocks) {
+    for (auto& smoother : nearend_smoothers_) {
+      smoother.ResetSize(
+          config.subband_nearend_detection.nearend_average_blocks);
+    }
+  }
+  config_ = config.subband_nearend_detection;
+  one_over_subband_length1_ =
+      1.f / (config_.subband1.high - config_.subband1.low + 1);
+  one_over_subband_length2_ =
+      1.f / (config_.subband2.high - config_.subband2.low + 1);
+}
+
 void SubbandNearendDetector::Update(
     std::span<const std::array<float, kFftLengthBy2Plus1>> nearend_spectrum,
     std::span<const std::array<float, kFftLengthBy2Plus1>>

@@ -56,6 +56,13 @@ class AecState {
            config_.filter.use_linear_filter;
   }
 
+  // Returns the active configuration for the suppressor.
+  const EchoCanceller3Config& GetSuppressorConfig(
+      const EchoCanceller3Config& base_config,
+      const EchoCanceller3Config& ml_ree_config) const {
+    return UsableLinearEstimate() ? ml_ree_config : base_config;
+  }
+
   // Returns whether the echo subtractor output should be used as output.
   bool UseLinearFilterOutput() const {
     return filter_quality_state_.LinearFilterUsable() &&

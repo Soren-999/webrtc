@@ -122,6 +122,7 @@ void WeightEchoForAudibility(const EchoCanceller3Config& config,
 std::atomic<int> SuppressionGain::instance_count_(0);
 
 float SuppressionGain::UpperBandsGain(
+    const EchoCanceller3Config& config,
     std::span<const std::array<float, kFftLengthBy2Plus1>> echo_spectrum,
     std::span<const std::array<float, kFftLengthBy2Plus1>>
         comfort_noise_spectrum,
@@ -172,7 +173,7 @@ float SuppressionGain::UpperBandsGain(
   // upper bands.
   float anti_howling_gain;
   const float activation_threshold =
-      kBlockSize * config_.suppressor.high_bands_suppression
+      kBlockSize * config.suppressor.high_bands_suppression
                        .anti_howling_activation_threshold;
   if (high_band_energy < std::max(low_band_energy, activation_threshold)) {
     anti_howling_gain = 1.f;
@@ -181,14 +182,14 @@ float SuppressionGain::UpperBandsGain(
     RTC_DCHECK_LE(low_band_energy, high_band_energy);
     RTC_DCHECK_NE(0.f, high_band_energy);
     anti_howling_gain =
-        config_.suppressor.high_bands_suppression.anti_howling_gain *
+        config.suppressor.high_bands_suppression.anti_howling_gain *
         sqrtf(low_band_energy / high_band_energy);
   }
 
   float gain_bound = 1.f;
   if (!dominant_nearend_detector_->IsNearendState()) {
     // Bound the upper gain during significant echo activity.
-    const auto& cfg = config_.suppressor.high_bands_suppression;
+    const auto& cfg = config.suppressor.high_bands_suppression;
     auto low_frequency_energy = [](std::span<const float> spectrum) {
       RTC_DCHECK_LE(16, spectrum.size());
       return std::accumulate(spectrum.begin() + 1, spectrum.begin() + 16, 0.f);
@@ -219,10 +220,10 @@ void SuppressionGain::GainToNoAudibleEcho(
     float enr = echo[k] / (nearend[k] + 1.f);  // Echo-to-nearend ratio.
     float emr = echo[k] / (masker[k] + 1.f);   // Echo-to-masker (noise) ratio.
     float g = 1.0f;
-    if (enr > p.enr_transparent_[k] && emr > p.emr_transparent_[k]) {
-      g = (p.enr_suppress_[k] - enr) /
-          (p.enr_suppress_[k] - p.enr_transparent_[k]);
-      g = std::max(g, p.emr_transparent_[k] / emr);
+    if (enr > p->enr_transparent_[k] && emr > p->emr_transparent_[k]) {
+      g = (p->enr_suppress_[k] - enr) /
+          (p->enr_suppress_[k] - p->enr_transparent_[k]);
+      g = std::max(g, p->emr_transparent_[k] / emr);
     }
     (*gain)[k] = g;
   }
@@ -230,7 +231,8 @@ void SuppressionGain::GainToNoAudibleEcho(
 
 // Compute the minimum gain as the attenuating gain to put the signal just
 // above the zero sample values.
-void SuppressionGain::GetMinGain(std::span<const float> weighted_residual_echo,
+void SuppressionGain::GetMinGain(const EchoCanceller3Config& config,
+                                 std::span<const float> weighted_residual_echo,
                                  std::span<const float> last_nearend,
                                  std::span<const float> last_echo,
                                  bool low_noise_render,
@@ -238,8 +240,8 @@ void SuppressionGain::GetMinGain(std::span<const float> weighted_residual_echo,
                                  std::span<float> min_gain) const {
   if (!saturated_echo) {
     const float min_echo_power =
-        low_noise_render ? config_.echo_audibility.low_render_limit
-                         : config_.echo_audibility.normal_render_limit;
+        low_noise_render ? config.echo_audibility.low_render_limit
+                         : config.echo_audibility.normal_render_limit;
 
     for (size_t k = 0; k < min_gain.size(); ++k) {
       min_gain[k] = weighted_residual_echo[k] > 0.f
@@ -249,16 +251,16 @@ void SuppressionGain::GetMinGain(std::span<const float> weighted_residual_echo,
     }
 
     if (!initial_state_ ||
-        config_.suppressor.lf_smoothing_during_initial_phase) {
+        config.suppressor.lf_smoothing_during_initial_phase) {
       const float& dec = dominant_nearend_detector_->IsNearendState()
-                             ? nearend_params_.max_dec_factor_lf
-                             : normal_params_.max_dec_factor_lf;
+                             ? nearend_params_->max_dec_factor_lf
+                             : normal_params_->max_dec_factor_lf;
 
-      for (int k = 0; k <= config_.suppressor.last_lf_smoothing_band; ++k) {
+      for (int k = 0; k <= config.suppressor.last_lf_smoothing_band; ++k) {
         // Make sure the gains of the low frequencies do not decrease too
         // quickly after strong nearend.
         if (last_nearend[k] > last_echo[k] ||
-            k <= config_.suppressor.last_permanent_lf_smoothing_band) {
+            k <= config.suppressor.last_permanent_lf_smoothing_band) {
           min_gain[k] = std::max(min_gain[k], last_gain_[k] * dec);
           min_gain[k] = std::min(min_gain[k], 1.f);
         }
@@ -271,17 +273,19 @@ void SuppressionGain::GetMinGain(std::span<const float> weighted_residual_echo,
 
 // Compute the maximum gain by limiting the gain increase from the previous
 // gain.
-void SuppressionGain::GetMaxGain(std::span<float> max_gain) const {
+void SuppressionGain::GetMaxGain(float floor_first_increase,
+                                 std::span<float> max_gain) const {
   const auto& inc = dominant_nearend_detector_->IsNearendState()
-                        ? nearend_params_.max_inc_factor
-                        : normal_params_.max_inc_factor;
-  const auto& floor = config_.suppressor.floor_first_increase;
+                        ? nearend_params_->max_inc_factor
+                        : normal_params_->max_inc_factor;
   for (size_t k = 0; k < max_gain.size(); ++k) {
-    max_gain[k] = std::min(std::max(last_gain_[k] * inc, floor), 1.f);
+    max_gain[k] =
+        std::min(std::max(last_gain_[k] * inc, floor_first_increase), 1.f);
   }
 }
 
 void SuppressionGain::LowerBandGain(
+    const EchoCanceller3Config& config,
     bool low_noise_render,
     const AecState& aec_state,
     std::span<const std::array<float, kFftLengthBy2Plus1>> suppressor_input,
@@ -292,7 +296,9 @@ void SuppressionGain::LowerBandGain(
   gain->fill(1.f);
   const bool saturated_echo = aec_state.SaturatedEcho();
   std::array<float, kFftLengthBy2Plus1> max_gain;
-  GetMaxGain(max_gain);
+  RTC_DCHECK(nearend_params_);
+  RTC_DCHECK(normal_params_);
+  GetMaxGain(config.suppressor.floor_first_increase, max_gain);
 
   for (size_t ch = 0; ch < num_capture_channels_; ++ch) {
     std::array<float, kFftLengthBy2Plus1> G;
@@ -301,11 +307,11 @@ void SuppressionGain::LowerBandGain(
 
     // Weight echo power in terms of audibility.
     std::array<float, kFftLengthBy2Plus1> weighted_residual_echo;
-    WeightEchoForAudibility(config_, residual_echo[ch], weighted_residual_echo);
+    WeightEchoForAudibility(config, residual_echo[ch], weighted_residual_echo);
 
     std::array<float, kFftLengthBy2Plus1> min_gain;
-    GetMinGain(weighted_residual_echo, last_nearend_[ch], last_echo_[ch],
-               low_noise_render, saturated_echo, min_gain);
+    GetMinGain(config, weighted_residual_echo, last_nearend_[ch],
+               last_echo_[ch], low_noise_render, saturated_echo, min_gain);
 
     GainToNoAudibleEcho(nearend, weighted_residual_echo, comfort_noise[0], &G);
 
@@ -325,8 +331,8 @@ void SuppressionGain::LowerBandGain(
   // Use conservative high-frequency gains during clock-drift or when not in
   // dominant nearend.
   if (!dominant_nearend_detector_->IsNearendState() || clock_drift ||
-      config_.suppressor.conservative_hf_suppression) {
-    LimitHighFrequencyGains(config_.suppressor, gain);
+      config.suppressor.conservative_hf_suppression) {
+    LimitHighFrequencyGains(config.suppressor, gain);
   }
 
   // Store computed gains.
@@ -342,32 +348,34 @@ SuppressionGain::SuppressionGain(const EchoCanceller3Config& config,
                                  size_t num_capture_channels)
     : data_dumper_(new ApmDataDumper(instance_count_.fetch_add(1) + 1)),
       optimization_(optimization),
-      config_(config),
       num_capture_channels_(num_capture_channels),
-      state_change_duration_blocks_(
-          static_cast<int>(config_.filter.config_change_duration_blocks)),
       last_nearend_(num_capture_channels_, {0}),
       last_echo_(num_capture_channels_, {0}),
       nearend_smoothers_(
           num_capture_channels_,
           MovingAverageSpectrum(kFftLengthBy2Plus1,
                                 config.suppressor.nearend_average_blocks)),
-      nearend_params_(config_.suppressor.last_lf_band,
-                      config_.suppressor.first_hf_band,
-                      config_.suppressor.nearend_tuning),
-      normal_params_(config_.suppressor.last_lf_band,
-                     config_.suppressor.first_hf_band,
-                     config_.suppressor.normal_tuning),
-      use_unbounded_echo_spectrum_(config.suppressor.dominant_nearend_detection
-                                       .use_unbounded_echo_spectrum) {
-  RTC_DCHECK_LT(0, state_change_duration_blocks_);
+      nearend_params_(
+          std::make_optional<GainParameters>(config.suppressor.last_lf_band,
+                                             config.suppressor.first_hf_band,
+                                             config.suppressor.nearend_tuning)),
+      normal_params_(
+          std::make_optional<GainParameters>(config.suppressor.last_lf_band,
+                                             config.suppressor.first_hf_band,
+                                             config.suppressor.normal_tuning)),
+      config_track_{.nearend_tuning = config.suppressor.nearend_tuning,
+                    .normal_tuning = config.suppressor.normal_tuning,
+                    .last_lf_band = config.suppressor.last_lf_band,
+                    .first_hf_band = config.suppressor.first_hf_band,
+                    .use_subband_nearend_detection =
+                        config.suppressor.use_subband_nearend_detection} {
   last_gain_.fill(1.f);
-  if (config_.suppressor.use_subband_nearend_detection) {
+  if (config.suppressor.use_subband_nearend_detection) {
     dominant_nearend_detector_ = std::make_unique<SubbandNearendDetector>(
-        config_.suppressor.subband_nearend_detection, num_capture_channels_);
+        config.suppressor.subband_nearend_detection, num_capture_channels_);
   } else {
     dominant_nearend_detector_ = std::make_unique<DominantNearendDetector>(
-        config_.suppressor.dominant_nearend_detection, num_capture_channels_);
+        config.suppressor.dominant_nearend_detection, num_capture_channels_);
   }
   RTC_DCHECK(dominant_nearend_detector_);
 }
@@ -375,6 +383,7 @@ SuppressionGain::SuppressionGain(const EchoCanceller3Config& config,
 SuppressionGain::~SuppressionGain() = default;
 
 void SuppressionGain::GetGain(
+    const EchoCanceller3Config& config,
     std::span<const std::array<float, kFftLengthBy2Plus1>> nearend_spectrum,
     std::span<const std::array<float, kFftLengthBy2Plus1>> echo_spectrum,
     std::span<const std::array<float, kFftLengthBy2Plus1>>
@@ -392,10 +401,13 @@ void SuppressionGain::GetGain(
   RTC_DCHECK(high_bands_gain);
   RTC_DCHECK(low_band_gain);
 
+  UpdateStateDependingOnConfig(config);
+
   // Choose residual echo spectrum for dominant nearend detection.
-  const auto echo = use_unbounded_echo_spectrum_
-                        ? residual_echo_spectrum_unbounded
-                        : residual_echo_spectrum;
+  const auto echo =
+      config.suppressor.dominant_nearend_detection.use_unbounded_echo_spectrum
+          ? residual_echo_spectrum_unbounded
+          : residual_echo_spectrum;
 
   // Update the nearend state selection.
   dominant_nearend_detector_->Update(nearend_spectrum, echo,
@@ -403,7 +415,7 @@ void SuppressionGain::GetGain(
 
   // Compute gain for the lower band.
   bool low_noise_render = low_render_detector_.Detect(render);
-  LowerBandGain(low_noise_render, aec_state, nearend_spectrum,
+  LowerBandGain(config, low_noise_render, aec_state, nearend_spectrum,
                 residual_echo_spectrum, comfort_noise_spectrum, clock_drift,
                 low_band_gain);
 
@@ -411,9 +423,9 @@ void SuppressionGain::GetGain(
   const std::optional<int> narrow_peak_band =
       render_signal_analyzer.NarrowPeakBand();
 
-  *high_bands_gain =
-      UpperBandsGain(echo_spectrum, comfort_noise_spectrum, narrow_peak_band,
-                     aec_state.SaturatedEcho(), render, *low_band_gain);
+  *high_bands_gain = UpperBandsGain(
+      config, echo_spectrum, comfort_noise_spectrum, narrow_peak_band,
+      aec_state.SaturatedEcho(), render, *low_band_gain);
 
   data_dumper_->DumpRaw("aec3_dominant_nearend",
                         dominant_nearend_detector_->IsNearendState());
@@ -421,10 +433,76 @@ void SuppressionGain::GetGain(
 
 void SuppressionGain::SetInitialState(bool state) {
   initial_state_ = state;
-  if (state) {
-    initial_state_change_counter_ = state_change_duration_blocks_;
+}
+
+void SuppressionGain::UpdateStateDependingOnConfig(
+    const EchoCanceller3Config& config) {
+  if (config_track_.use_subband_nearend_detection !=
+      config.suppressor.use_subband_nearend_detection) {
+    config_track_.use_subband_nearend_detection =
+        config.suppressor.use_subband_nearend_detection;
+    if (config_track_.use_subband_nearend_detection) {
+      dominant_nearend_detector_ = std::make_unique<SubbandNearendDetector>(
+          config.suppressor.subband_nearend_detection, num_capture_channels_);
+    } else {
+      dominant_nearend_detector_ = std::make_unique<DominantNearendDetector>(
+          config.suppressor.dominant_nearend_detection, num_capture_channels_);
+    }
   } else {
-    initial_state_change_counter_ = 0;
+    dominant_nearend_detector_->UpdateConfig(config.suppressor);
+  }
+
+  if (nearend_smoothers_[0].Size() !=
+      config.suppressor.nearend_average_blocks) {
+    for (auto& smoother : nearend_smoothers_) {
+      smoother.ResetSize(config.suppressor.nearend_average_blocks);
+    }
+  }
+
+  auto tuning_changed =
+      [](const std::optional<EchoCanceller3Config::Suppressor::Tuning>& t1,
+         const EchoCanceller3Config::Suppressor::Tuning& t2) {
+        if (!t1)
+          return true;
+        return t1->mask_lf.enr_transparent != t2.mask_lf.enr_transparent ||
+               t1->mask_lf.enr_suppress != t2.mask_lf.enr_suppress ||
+               t1->mask_lf.emr_transparent != t2.mask_lf.emr_transparent ||
+               t1->mask_hf.enr_transparent != t2.mask_hf.enr_transparent ||
+               t1->mask_hf.enr_suppress != t2.mask_hf.enr_suppress ||
+               t1->mask_hf.emr_transparent != t2.mask_hf.emr_transparent ||
+               t1->max_inc_factor != t2.max_inc_factor ||
+               t1->max_dec_factor_lf != t2.max_dec_factor_lf;
+      };
+
+  bool nearend_changed =
+      config_track_.last_lf_band != config.suppressor.last_lf_band ||
+      config_track_.first_hf_band != config.suppressor.first_hf_band ||
+      tuning_changed(config_track_.nearend_tuning,
+                     config.suppressor.nearend_tuning);
+
+  bool normal_changed =
+      config_track_.last_lf_band != config.suppressor.last_lf_band ||
+      config_track_.first_hf_band != config.suppressor.first_hf_band ||
+      tuning_changed(config_track_.normal_tuning,
+                     config.suppressor.normal_tuning);
+
+  if (nearend_changed) {
+    nearend_params_.emplace(config.suppressor.last_lf_band,
+                            config.suppressor.first_hf_band,
+                            config.suppressor.nearend_tuning);
+    config_track_.nearend_tuning = config.suppressor.nearend_tuning;
+  }
+
+  if (normal_changed) {
+    normal_params_.emplace(config.suppressor.last_lf_band,
+                           config.suppressor.first_hf_band,
+                           config.suppressor.normal_tuning);
+    config_track_.normal_tuning = config.suppressor.normal_tuning;
+  }
+
+  if (nearend_changed || normal_changed) {
+    config_track_.last_lf_band = config.suppressor.last_lf_band;
+    config_track_.first_hf_band = config.suppressor.first_hf_band;
   }
 }
 
