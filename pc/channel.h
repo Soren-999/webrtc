@@ -294,6 +294,10 @@ class BaseChannel : public ChannelInterface,
   // This verifies that all extension IDs are within the valid range,
   // that there are no duplicate IDs, and that no existing extension ID
   // has been reassigned to a different URI.
+  // TODO: webrtc:42222117 - While header extension logic in the channel classes
+  // still hasn't fully been moved to the worker thread, this function, at the
+  // moment, does a BlockingCall to the network thread in order to delegate the
+  // check to the transport.
   bool CheckRtpExtensionValidity(const RtpHeaderExtensions& extensions,
                                  std::string& error_desc) const
       RTC_RUN_ON(worker_thread());
