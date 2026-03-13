@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a778ac7a_2b812426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-13T15:25:40Z",
+      "side": 1,
+      "message": "Thanks for this CL!",
+      "revId": "c645c3fdc24491ae93c8eb5cf1992285e13f8ec2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b032619c_5a7c2774",
+        "filename": "common_audio/ring_buffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-13T15:25:40Z",
+      "side": 1,
+      "message": "I don\u0027t understand this line.\nSIZE_MAX is specified in \u003ccstdint\u003e to bemaximum value of std::size_t, right?\n\n\nIf that is the case, this if-statement should always return false, right?\nI.e., There is no way that element_count (which is a size_t) can be larger than SIZE_MAX divided bu element_size as element_size is \u003e\u003d1\n\nOr am I missing something here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "c645c3fdc24491ae93c8eb5cf1992285e13f8ec2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
