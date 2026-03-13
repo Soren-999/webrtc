@@ -34,6 +34,9 @@ class RealFourier {
   // The alignment required for all input and output buffers, in bytes.
   static const size_t kFftBufferAlignment;
 
+  // The maximum FFT order supported by this implementation.
+  static constexpr int kMaxFftOrder = 20;
+
   // Construct a wrapper instance for the given input order, which must be
   // between 1 and kMaxFftOrder, inclusively.
   static std::unique_ptr<RealFourier> Create(int fft_order);
