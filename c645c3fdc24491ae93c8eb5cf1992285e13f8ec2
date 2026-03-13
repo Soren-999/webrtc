@@ -39,6 +39,30 @@
       },
       "revId": "c645c3fdc24491ae93c8eb5cf1992285e13f8ec2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95e44dc_42860315",
+        "filename": "common_audio/ring_buffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-03-13T15:47:17Z",
+      "side": 1,
+      "message": "This is flipping the relation around - instead of element_count * element_size \u003e SIZE_MAX, we avoid overflow with the division (trading some accuracy). See tests.",
+      "parentUuid": "b032619c_5a7c2774",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "c645c3fdc24491ae93c8eb5cf1992285e13f8ec2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
