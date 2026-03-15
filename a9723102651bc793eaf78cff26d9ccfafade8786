@@ -16,6 +16,24 @@
       "message": "This CL became quit big, should i split it into separate change for triggering a negotiation needed on the transceiver as first CL, and doing actual negotiation in the second CL?",
       "revId": "a9723102651bc793eaf78cff26d9ccfafade8786",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34523e4_b92c96f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-15T20:21:02Z",
+      "side": 1,
+      "message": "Smaller changes are better, as long as each change can be tested independently.\nAs for sequencing, I\u0027d actually do it the other way around - negotiation is supposed to work without the client connecting anything to ONN.",
+      "parentUuid": "61f48a69_0d3df893",
+      "revId": "a9723102651bc793eaf78cff26d9ccfafade8786",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
