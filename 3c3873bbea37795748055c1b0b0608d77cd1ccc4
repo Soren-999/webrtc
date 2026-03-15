@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192298fe_9eb4b67a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-15T00:30:42Z",
+      "side": 1,
+      "message": "Is this repairing an ongoing failure, or is it to prepare the ground for introducing new \"unsafe\" code?\n\nIn both cases, please add a pointer to the CL that needs this to the description, or merge the unsafe_buffers_path change with the other CL (I assume that the CL\u0027s description will describe the need), so that we can \"follow the trail\" if someone starts serious work on this (I\u0027ve been treating its reduction as a hobby project).",
+      "revId": "3c3873bbea37795748055c1b0b0608d77cd1ccc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
