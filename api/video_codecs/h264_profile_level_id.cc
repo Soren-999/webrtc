@@ -320,4 +320,46 @@ bool H264IsSameProfileAndLevel(const CodecParameterMap& params1,
          profile_level_id->level == other_profile_level_id->level;
 }
 
+bool H264IsProfileSubsetOf(const CodecParameterMap& params1,
+                           const CodecParameterMap& params2) {
+  const std::optional<H264ProfileLevelId> profile1 =
+      ParseSdpForH264ProfileLevelId(params1);
+  const std::optional<H264ProfileLevelId> profile2 =
+      ParseSdpForH264ProfileLevelId(params2);
+
+  if (!profile1 || !profile2) {
+    return false;
+  }
+
+  const H264Profile subset = profile1->profile;
+  const H264Profile superset = profile2->profile;
+
+  if (subset == superset) {
+    return true;
+  }
+
+  // Evaluates whether the `subset` profile is a valid subset of the `superset`
+  // profile according to ITU-T H.264 Annex A.2.
+  switch (superset) {
+    case H264Profile::kProfileConstrainedBaseline:
+      return false;
+    case H264Profile::kProfileBaseline:
+    case H264Profile::kProfileMain:
+      return subset == H264Profile::kProfileConstrainedBaseline;
+    case H264Profile::kProfileConstrainedHigh:
+      return subset == H264Profile::kProfileConstrainedBaseline;
+    case H264Profile::kProfileHigh:
+      return subset == H264Profile::kProfileConstrainedBaseline ||
+             subset == H264Profile::kProfileMain ||
+             subset == H264Profile::kProfileConstrainedHigh;
+    case H264Profile::kProfilePredictiveHigh444:
+      return subset == H264Profile::kProfileConstrainedBaseline ||
+             subset == H264Profile::kProfileMain ||
+             subset == H264Profile::kProfileConstrainedHigh ||
+             subset == H264Profile::kProfileHigh;
+    default:
+      return false;
+  }
+}
+
 }  // namespace webrtc
