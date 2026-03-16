@@ -19,6 +19,7 @@
 
 namespace webrtc {
 
+// Profiles in low to high order.
 enum class H264Profile {
   kProfileConstrainedBaseline,
   kProfileBaseline,
@@ -90,6 +91,11 @@ RTC_EXPORT bool H264IsSameProfile(const CodecParameterMap& params1,
 // etc) and same level.
 RTC_EXPORT bool H264IsSameProfileAndLevel(const CodecParameterMap& params1,
                                           const CodecParameterMap& params2);
+
+// Returns true if the profile defined in `params1` is a valid subset of the
+// profile defined in `params2` according to ITU-T H.264 Annex A.2.
+RTC_EXPORT bool H264IsProfileSubsetOf(const CodecParameterMap& params1,
+                                      const CodecParameterMap& params2);
 
 }  // namespace webrtc
 
