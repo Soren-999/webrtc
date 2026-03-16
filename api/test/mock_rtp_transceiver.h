@@ -15,6 +15,7 @@
 #include <string>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/array_view.h"
 #include "api/make_ref_counted.h"
 #include "api/media_types.h"
@@ -64,7 +65,7 @@ class MockRtpTransceiver : public RtpTransceiverInterface {
               (),
               (const, override));
   MOCK_METHOD(RTCError, StopStandard, (), (override));
-  MOCK_METHOD(void, StopInternal, (), (override));
+  MOCK_METHOD(absl::AnyInvocable<void() &&>, StopInternal, (), (override));
   MOCK_METHOD(void, Stop, (), (override));
   MOCK_METHOD(RTCError,
               SetCodecPreferences,

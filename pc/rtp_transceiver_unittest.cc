@@ -136,7 +136,9 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   EXPECT_TRUE(transceiver->HasChannel());
 
   // Stop the transceiver.
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
   EXPECT_TRUE(transceiver->HasChannel());
 
   auto channel2 = std::make_unique<NiceMock<MockChannelInterface>>();
@@ -172,7 +174,9 @@ TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
   EXPECT_TRUE(transceiver->HasChannel());
 
   // Stop the transceiver.
-  transceiver->StopInternal();
+  auto stop_task = transceiver->StopInternal();
+  if (stop_task)
+    std::move(stop_task)();
   EXPECT_TRUE(transceiver->HasChannel());
 
   // Set the channel to `nullptr`.
