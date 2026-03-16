@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '54dac6b1cc5193c4e3bf18c3ddd72ae240915616',
+  'chromium_revision': '09f1fe19a3e875ed2ebab62c97534561698bce43',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@8c2c2529805c9898c19a00deec2220fda3cff216',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@e5d4a0ee6971009a1374f3afa6de0bd479e1d736',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@6bfb3976eaef2083da2bbf6999b57a48750604b2',
+    'https://chromium.googlesource.com/chromium/src/testing@93c3f9205a28e0191af7b4f091855d7d2b162faa',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@a6d109b540a22bb212b1a476abda9b9926d45700',
+    'https://chromium.googlesource.com/chromium/src/third_party@ef06dba8f8bbe9c710c387d4eb94238341f1b8b2',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -337,7 +337,7 @@ deps = {
   'src/third_party/libc++abi/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi.git@8f11bb1d4438d0239d0dfc1bd9456a9f31629dda',
   'src/third_party/llvm-libc/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@fd9bad0830907c4729426180b276e67e6a05b4e0',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc.git@851188a1329844b28215a7eb9f503b8e0f4c1ea0',
   'src/third_party/libunwind/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind.git@db838d918570d4e381ecf9f5cc70a0098c9c2cd6',
 
@@ -573,7 +573,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/kotlin_stdlib',
-              'version': 'mLhm2Qx7LKeQaTHlt5dOXbInxRZJzfhO2BhmUPklxBUC',
+              'version': 'uq9bdsIxS9Is_mAZr9OWBymcLtxheKkgzeUSLuZKhJUC',
           },
       ],
       'condition': 'checkout_android',
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@9613832c59fd7f88115281a3c9e7be9e91043cac',
+    'https://chromium.googlesource.com/chromium/src/tools@a5511afee6f70029cdffe5eabdf5bb0e33748680',
 
   'src/third_party/espresso': {
       'packages': [
