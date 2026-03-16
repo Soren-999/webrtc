@@ -263,7 +263,7 @@ int GainControlImpl::ProcessCaptureAudio(AudioBuffer* audio,
 
 // TODO(ajm): ensure this is called under kAdaptiveAnalog.
 int GainControlImpl::set_stream_analog_level(int level) {
-  data_dumper_->DumpRaw("gain_control_set_stream_analog_level", 1, &level);
+  data_dumper_->DumpRaw("gain_control_set_stream_analog_level", level);
 
   was_analog_level_set_ = true;
   if (level < minimum_capture_level_ || level > maximum_capture_level_) {
@@ -275,8 +275,8 @@ int GainControlImpl::set_stream_analog_level(int level) {
 }
 
 int GainControlImpl::stream_analog_level() const {
-  data_dumper_->DumpRaw("gain_control_stream_analog_level", 1,
-                        &analog_capture_level_);
+  data_dumper_->DumpRaw("gain_control_stream_analog_level",
+                        analog_capture_level_);
   return analog_capture_level_;
 }
 
