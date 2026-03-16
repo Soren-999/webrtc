@@ -184,6 +184,7 @@ class EchoRemoverImpl final : public EchoRemover {
  private:
   static std::atomic<int> instance_count_;
   const EchoCanceller3Config config_;
+  const std::optional<EchoCanceller3Config> ml_ree_config_;
   const Aec3Fft fft_;
   std::unique_ptr<ApmDataDumper> data_dumper_;
   const Aec3Optimization optimization_;
@@ -230,6 +231,11 @@ EchoRemoverImpl::EchoRemoverImpl(
     size_t num_capture_channels,
     NeuralResidualEchoEstimator* neural_residual_echo_estimator)
     : config_(config),
+      ml_ree_config_(
+          neural_residual_echo_estimator
+              ? std::make_optional(
+                    neural_residual_echo_estimator->AdjustConfig(config))
+              : std::nullopt),
       fft_(),
       data_dumper_(new ApmDataDumper(instance_count_.fetch_add(1) + 1)),
       optimization_(DetectOptimization()),
@@ -500,8 +506,11 @@ void EchoRemoverImpl::ProcessCapture(
                              echo_path_variability.clock_drift;
 
     // Compute preferred gains.
+    const auto& suppressor_config =
+        aec_state_.GetSuppressorConfig(config_, ml_ree_config_);
     float high_bands_gain;
-    suppression_gain_.GetGain(nearend_spectrum, echo_spectrum, R2, R2_unbounded,
+    suppression_gain_.GetGain(suppressor_config, nearend_spectrum,
+                              echo_spectrum, R2, R2_unbounded,
                               cng_.NoiseSpectrum(), render_signal_analyzer_,
                               aec_state_, x, clock_drift, &high_bands_gain, &G);
 

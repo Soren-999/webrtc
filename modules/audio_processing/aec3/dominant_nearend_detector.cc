@@ -34,6 +34,17 @@ DominantNearendDetector::DominantNearendDetector(
       trigger_counters_(num_capture_channels_),
       hold_counters_(num_capture_channels_) {}
 
+void DominantNearendDetector::UpdateConfig(
+    const EchoCanceller3Config::Suppressor& config) {
+  enr_threshold_ = config.dominant_nearend_detection.enr_threshold;
+  enr_exit_threshold_ = config.dominant_nearend_detection.enr_exit_threshold;
+  snr_threshold_ = config.dominant_nearend_detection.snr_threshold;
+  hold_duration_ = config.dominant_nearend_detection.hold_duration;
+  trigger_threshold_ = config.dominant_nearend_detection.trigger_threshold;
+  use_during_initial_phase_ =
+      config.dominant_nearend_detection.use_during_initial_phase;
+}
+
 void DominantNearendDetector::Update(
     std::span<const std::array<float, kFftLengthBy2Plus1>> nearend_spectrum,
     std::span<const std::array<float, kFftLengthBy2Plus1>>
