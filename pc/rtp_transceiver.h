@@ -359,6 +359,10 @@ class RtpTransceiver : public RtpTransceiverInterface {
   RTCError SetHeaderExtensionsToNegotiate(
       std::span<const RtpHeaderExtensionCapability> header_extensions) override;
 
+  bool rtpHeaderEncryptionNegotiated() const override;
+  // Update the [[RtpHeaderEncryptionNegotiated]] slot.
+  void SetRtpHeaderEncryptionNegotiated(bool negotiated);
+
   // Called on the signaling thread when the local or remote content description
   // is updated. Used to update the negotiated header extensions.
   // TODO(tommi): The implementation of this method is currently very simple and
@@ -462,6 +466,7 @@ class RtpTransceiver : public RtpTransceiverInterface {
   bool receptive_n_ RTC_GUARDED_BY(context()->network_thread()) = false;
   bool packet_notified_after_receptive_
       RTC_GUARDED_BY(context()->network_thread()) = false;
+  bool cryptex_ = false;
 
   // Accessed on both thread_ and the network thread. Considered safe
   // because all access on the network thread is within an invoke()
@@ -517,6 +522,7 @@ PROXY_CONSTMETHOD0(std::vector<RtpHeaderExtensionCapability>,
 PROXY_METHOD1(RTCError,
               SetHeaderExtensionsToNegotiate,
               std::span<const RtpHeaderExtensionCapability>)
+PROXY_CONSTMETHOD0(bool, rtpHeaderEncryptionNegotiated)
 END_PROXY_MAP(RtpTransceiver)
 
 }  // namespace webrtc

@@ -174,6 +174,8 @@ class RTC_EXPORT RtpTransceiverInterface : public RefCountInterface {
   virtual RTCError SetHeaderExtensionsToNegotiate(
       ArrayView<const RtpHeaderExtensionCapability> header_extensions) = 0;
 
+  virtual bool rtpHeaderEncryptionNegotiated() const = 0;
+
  protected:
   ~RtpTransceiverInterface() override = default;
 };
