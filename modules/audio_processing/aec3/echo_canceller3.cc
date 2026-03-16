@@ -727,8 +727,10 @@ void EchoCanceller3::RenderWriter::Insert(const AudioBuffer& input) {
   RTC_DCHECK_EQ(num_bands_, input.num_bands());
   RTC_DCHECK_EQ(num_channels_, input.num_channels());
 
-  data_dumper_->DumpWav("aec3_render_input", AudioBuffer::kSplitBandSize,
-                        &input.split_bands_const(0)[0][0], 16000, 1);
+  data_dumper_->DumpWav(
+      "aec3_render_input",
+      std::span(&input.split_bands_const(0)[0][0], AudioBuffer::kSplitBandSize),
+      16000, 1);
 
   CopyBufferIntoFrame(input, num_bands_, num_channels_,
                       &render_queue_input_frame_);
@@ -861,8 +863,10 @@ void EchoCanceller3::AnalyzeRender(const AudioBuffer& render) {
 
 void EchoCanceller3::AnalyzeCapture(const AudioBuffer& capture) {
   RTC_DCHECK_RUNS_SERIALIZED(&capture_race_checker_);
-  data_dumper_->DumpWav("aec3_capture_analyze_input", capture.num_frames(),
-                        capture.channels_const()[0], sample_rate_hz_, 1);
+  data_dumper_->DumpWav(
+      "aec3_capture_analyze_input",
+      std::span<const float>(capture.channels_const()[0], capture.num_frames()),
+      sample_rate_hz_, 1);
   saturated_microphone_signal_ = false;
   for (size_t channel = 0; channel < capture.num_channels(); ++channel) {
     saturated_microphone_signal_ |= DetectSaturation(std::span<const float>(
@@ -934,8 +938,10 @@ void EchoCanceller3::ProcessCapture(AudioBuffer* capture,
       linear_output_framer_.get(), &output_framer_, block_processor_.get(),
       linear_output_block_.get(), &capture_block_);
 
-  data_dumper_->DumpWav("aec3_capture_output", AudioBuffer::kSplitBandSize,
-                        &capture->split_bands(0)[0][0], 16000, 1);
+  data_dumper_->DumpWav(
+      "aec3_capture_output",
+      std::span(&capture->split_bands(0)[0][0], AudioBuffer::kSplitBandSize),
+      16000, 1);
 }
 
 EchoControl::Metrics EchoCanceller3::GetMetrics() const {
