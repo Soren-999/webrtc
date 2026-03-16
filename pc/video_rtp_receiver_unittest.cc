@@ -13,11 +13,13 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
+#include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video/recordable_encoded_frame.h"
@@ -29,6 +31,7 @@
 #include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 
 using ::testing::_;
 using ::testing::AnyNumber;
@@ -69,6 +72,10 @@ class VideoRtpReceiverTest : public testing::Test {
                 (uint32_t),
                 (override));
     MOCK_METHOD(void, RequestRecvKeyFrame, (uint32_t), (override));
+    MOCK_METHOD(RtpParameters,
+                GetRtpReceiverParameters,
+                (uint32_t),
+                (const, override));
   };
 
   class MockVideoSink : public VideoSinkInterface<RecordableEncodedFrame> {
@@ -104,7 +111,7 @@ class VideoRtpReceiverTest : public testing::Test {
     return receiver_->streams()[0]->FindVideoTrack("receiver")->GetSource();
   }
 
-  AutoThread main_thread_;
+  test::RunLoop loop_;
   std::unique_ptr<Thread> worker_thread_;
   NiceMock<MockVideoMediaReceiveChannel> channel_;
   scoped_refptr<VideoRtpReceiver> receiver_;
@@ -112,6 +119,50 @@ class VideoRtpReceiverTest : public testing::Test {
 
 TEST_F(VideoRtpReceiverTest, SupportsEncodedOutput) {
   EXPECT_TRUE(Source()->SupportsEncodedOutput());
+}
+
+TEST_F(VideoRtpReceiverTest, SsrcSCaching) {
+  static constexpr uint32_t kSsrc = 4711;
+  receiver_->SetupMediaChannel(kSsrc);
+  EXPECT_EQ(receiver_->ssrc_s(), kSsrc);
+}
+
+TEST_F(VideoRtpReceiverTest, SsrcSCachingWhenMediaChannelNull) {
+  static constexpr uint32_t kSsrc = 4711;
+  // Clear the media channel set by constructor.
+  SetMediaChannel(nullptr);
+
+  // Call SetupMediaChannel (which calls RestartMediaChannel).
+  receiver_->SetupMediaChannel(kSsrc);
+
+  // The worker thread will see null media_channel and verify it didn't set
+  // signaled_ssrc_. We verify ssrc_s() returns nullopt (fix verification).
+  EXPECT_EQ(receiver_->ssrc_s(), std::nullopt);
+
+  // Validate that calling it again with a media channel works.
+  SetMediaChannel(&channel_);
+  receiver_->SetupMediaChannel(kSsrc);
+  EXPECT_EQ(receiver_->ssrc_s(), kSsrc);
+}
+
+TEST_F(VideoRtpReceiverTest, GetParametersInternalCaching) {
+  receiver_->SetupMediaChannel(4711);
+
+  RtpParameters params;
+  params.encodings.emplace_back();
+  params.encodings[0].ssrc = 4711;
+
+  EXPECT_CALL(channel_, GetRtpReceiverParameters(4711))
+      .WillOnce(testing::Return(params));
+
+  RtpParameters p1 = receiver_->GetParametersInternal();
+  EXPECT_EQ(p1.encodings.size(), 1u);
+  EXPECT_EQ(p1.encodings[0].ssrc, 4711u);
+
+  // Call again, should be cached.
+  RtpParameters p2 = receiver_->GetParametersInternal();
+  EXPECT_EQ(p2.encodings.size(), 1u);
+  EXPECT_EQ(p2.encodings[0].ssrc, 4711u);
 }
 
 TEST_F(VideoRtpReceiverTest, GeneratesKeyFrame) {

@@ -74,6 +74,9 @@ class MockRtpReceiverInternal : public RtpReceiverInternal {
   MOCK_METHOD(void, SetupMediaChannel, (uint32_t), (override));
   MOCK_METHOD(void, SetupUnsignaledMediaChannel, (), (override));
   MOCK_METHOD(std::optional<uint32_t>, ssrc, (), (const, override));
+  MOCK_METHOD(std::optional<uint32_t>, ssrc_s, (), (const, override));
+  MOCK_METHOD(RtpParameters, GetParametersInternal, (), (const, override));
+
   MOCK_METHOD(void, NotifyFirstPacketReceived, (), (override));
   MOCK_METHOD(void,
               NotifyFirstPacketReceivedAfterReceptiveChange,

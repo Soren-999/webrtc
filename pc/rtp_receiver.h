@@ -23,6 +23,7 @@
 
 #include "api/dtls_transport_interface.h"
 #include "api/media_stream_interface.h"
+#include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
 #include "media/base/media_channel.h"
@@ -59,6 +60,16 @@ class RtpReceiverInternal : public RtpReceiverInterface {
   // This SSRC is used as an identifier for the receiver between the API layer
   // and the WebRtcVideoEngine, WebRtcVoiceEngine layer.
   virtual std::optional<uint32_t> ssrc() const = 0;
+
+  // Non-blocking variant of ssrc().
+  // Returns the SSRC independently of the worker thread.
+  // The value is updated on the signaling thread.
+  virtual std::optional<uint32_t> ssrc_s() const = 0;
+
+  // Non-blocking variant of GetParameters().
+  // Returns the parameters independently of the worker thread.
+  // The value is updated on the signaling thread.
+  virtual RtpParameters GetParametersInternal() const = 0;
 
   // Call this to notify the RtpReceiver when the first packet has been received
   // on the corresponding channel.
