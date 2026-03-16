@@ -29,10 +29,15 @@ class MovingAverageSpectrum {
   // result in output.
   void Average(std::span<const float> input, std::span<float> output);
 
+  size_t MemoryLength() const { return mem_len_; }
+
+  // Resets the average memory to be of the new size mem_len.
+  void ResetMemoryLength(size_t mem_len);
+
  private:
   const size_t num_elem_;
-  const size_t mem_len_;
-  const float scaling_;
+  size_t mem_len_;
+  float scaling_;
   std::vector<float> memory_;
   size_t mem_index_;
 };
