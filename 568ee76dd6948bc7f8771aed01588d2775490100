@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22117b06_17114f43",
+        "filename": "api/video_codecs/h264_profile_level_id.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-03-16T09:37:20Z",
+      "side": 1,
+      "message": "Just looking at profile_idc is not enough. You also need to check constraint_set{x}_flag flags to understand if profile is a subset of the negotiated one. For example, profile_idc\u003d100 for constrained high and \u003d66 for baseline (not constrained). But baseline is not a subset of constrained high. A.2 section of the spec. Check A.2 section of the H264 spec.",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 54
+      },
+      "revId": "568ee76dd6948bc7f8771aed01588d2775490100",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

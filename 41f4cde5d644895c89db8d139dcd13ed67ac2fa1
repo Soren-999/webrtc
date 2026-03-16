@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c5f4369_506884a6",
+        "filename": "api/video_codecs/h264_profile_level_id.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-03-16T09:37:20Z",
+      "side": 1,
+      "message": "Just looking at profile_idc is not enough. You also need to check constraint_set{x}_flag flags to understand if profile is a subset of the negotiated one.",
+      "parentUuid": "092b837e_e435f26e",
+      "revId": "41f4cde5d644895c89db8d139dcd13ed67ac2fa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f359317_eae01ddf",
         "filename": "media/engine/internal_decoder_factory.cc",
         "patchSetId": 5
