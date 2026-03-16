@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa16f13e_d82abb2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2026-03-16T09:49:20Z",
+      "side": 1,
+      "message": "Hi Danil, PTAL! Cleanup CL.",
+      "revId": "f5707f7d248e246d6dd64de940049e661b11da4f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
