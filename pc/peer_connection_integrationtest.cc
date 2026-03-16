@@ -114,6 +114,16 @@ using ::testing::NotNull;
 using ::testing::Return;
 using ::testing::WithParamInterface;
 
+// Stop a transceiver by using the StopInternal() method.
+template <typename PeerConnectionWrapperType, typename TransceiverType>
+void StopTransceiver(PeerConnectionWrapperType* wrapper,
+                     TransceiverType transceiver) {
+  if (auto task = transceiver->StopInternal()) {
+    wrapper->pc_internal()->worker_thread()->BlockingCall(
+        [&]() mutable { std::move(task)(); });
+  }
+}
+
 class PeerConnectionIntegrationTest : public PeerConnectionIntegrationBaseTest,
                                       public WithParamInterface<SdpSemantics> {
  protected:
@@ -660,7 +670,8 @@ TEST_P(PeerConnectionIntegrationTest, AudioToVideoUpgrade) {
     callee()->SetOfferAnswerOptions(options);
   } else {
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      StopTransceiver(callee(),
+                      callee()->GetFirstTransceiverOfType(MediaType::VIDEO));
     });
   }
   // Do offer/answer and make sure audio is still received end-to-end.
@@ -870,7 +881,8 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsAudioSection) {
     // Stopping the audio RtpTransceiver will cause the media section to be
     // rejected in the answer.
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::AUDIO)->StopInternal();
+      StopTransceiver(callee(),
+                      callee()->GetFirstTransceiverOfType(MediaType::AUDIO));
     });
   }
   callee()->AddTrack(callee()->CreateLocalVideoTrack());
@@ -912,7 +924,8 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsVideoSection) {
     // Stopping the video RtpTransceiver will cause the media section to be
     // rejected in the answer.
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      StopTransceiver(callee(),
+                      callee()->GetFirstTransceiverOfType(MediaType::VIDEO));
     });
   }
   callee()->AddTrack(callee()->CreateLocalAudioTrack());
@@ -958,7 +971,7 @@ TEST_P(PeerConnectionIntegrationTest, AnswererRejectsAudioAndVideoSections) {
     callee()->SetRemoteOfferHandler([this] {
       // Stopping all transceivers will cause all media sections to be rejected.
       for (const auto& transceiver : callee()->pc()->GetTransceivers()) {
-        transceiver->StopInternal();
+        StopTransceiver(callee(), transceiver);
       }
     });
   }
@@ -1007,7 +1020,8 @@ TEST_P(PeerConnectionIntegrationTest, VideoRejectedInSubsequentOffer) {
           }
         });
   } else {
-    caller()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+    StopTransceiver(caller(),
+                    caller()->GetFirstTransceiverOfType(MediaType::VIDEO));
   }
   caller()->CreateAndSetAndSignalOffer();
   ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue(),
@@ -2408,7 +2422,8 @@ TEST_P(PeerConnectionIntegrationTest,
     callee()->SetOfferAnswerOptions(options);
   } else {
     callee()->SetRemoteOfferHandler([this] {
-      callee()->GetFirstTransceiverOfType(MediaType::VIDEO)->StopInternal();
+      StopTransceiver(callee(),
+                      callee()->GetFirstTransceiverOfType(MediaType::VIDEO));
     });
   }
   caller()->CreateAndSetAndSignalOffer();
@@ -4042,7 +4057,7 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
     ASSERT_TRUE(ExpectNewFrames(media_expectations));
   }
 
-  audio_transceiver->StopInternal();
+  StopTransceiver(caller(), audio_transceiver);
   caller()->pc()->AddTransceiver(caller()->CreateLocalVideoTrack());
 
   caller()->CreateAndSetAndSignalOffer();
