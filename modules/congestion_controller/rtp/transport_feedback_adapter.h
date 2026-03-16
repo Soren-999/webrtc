@@ -131,6 +131,10 @@ class TransportFeedbackAdapter {
   // Used by RFC 8888 congestion control feedback to track base time.
   std::optional<uint32_t> last_feedback_compact_ntp_time_;
 
+  // Packets within the MinMax range of a previous feedback report that were
+  // neither explicitly reported nor previously reported lost.
+  std::vector<int64_t> pending_unreported_seq_nums_;
+
   // Map SSRC and RTP sequence number to transport sequence number.
   std::map<SsrcAndRtpSequencenumber, int64_t /*transport_sequence_number*/>
       rtp_to_transport_sequence_number_;
