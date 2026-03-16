@@ -80,7 +80,6 @@ class MockChannelInterface : public ChannelInterface {
               SetRemoteContent,
               (const webrtc::MediaContentDescription*, SdpType, std::string&),
               (override));
-  MOCK_METHOD(bool, SetPayloadTypeDemuxingEnabled, (bool), (override));
   MOCK_METHOD(const std::vector<StreamParams>&,
               local_streams,
               (),
