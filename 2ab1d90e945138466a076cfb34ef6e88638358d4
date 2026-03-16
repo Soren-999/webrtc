@@ -16,6 +16,24 @@
       "message": "Thanks for the link!\nDoes the fact that this change passed the bots mean that there\u0027s no bot config in our current setup that has apm_data_dump set to true?\n\nWe might want to fix that.",
       "revId": "2ab1d90e945138466a076cfb34ef6e88638358d4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2214f7_c339557d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-16T09:27:00Z",
+      "side": 1,
+      "message": "That is the case. Even that apm_data_dump is a very specific developer tool, we should flag when it gets broken.",
+      "parentUuid": "e9cf1056_c0e72744",
+      "revId": "2ab1d90e945138466a076cfb34ef6e88638358d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
