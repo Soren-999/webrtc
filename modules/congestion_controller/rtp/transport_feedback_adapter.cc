@@ -306,7 +306,9 @@ TransportFeedbackAdapter::ProcessCongestionControlFeedback(
   int failed_lookups = 0;
   bool supports_ecn = true;
   std::vector<PacketResult> packet_result_vector;
+
   std::optional<MinMax> sequence_number_in_report;
+
   for (const rtcp::CongestionControlFeedback::PacketInfo& packet_info :
        feedback.packets()) {
     std::optional<PacketFeedback> packet_feedback = RetrievePacketFeedback(
@@ -321,11 +323,13 @@ TransportFeedbackAdapter::ProcessCongestionControlFeedback(
       ++ignored_packets;
       continue;
     }
+
     if (!sequence_number_in_report.has_value()) {
       sequence_number_in_report.emplace(packet_feedback->sent.sequence_number);
     } else {
       sequence_number_in_report->Update(packet_feedback->sent.sequence_number);
     }
+
     PacketResult result;
     result.sent_packet = packet_feedback->sent;
     if (packet_info.arrival_time_offset.IsFinite()) {
@@ -347,28 +351,38 @@ TransportFeedbackAdapter::ProcessCongestionControlFeedback(
     packet_result_vector.push_back(result);
   }
 
-  // Report packets as lost that are in the same transport sequence number range
+  // Report any pending unreported packets from the previous cycle as lost.
+  // We do this after the explicit feedback loop so that any packet explicitly
+  // reported inside the current feedback (e.g., delayed packets) are properly
+  // tracked as received or lost first.
+  for (int64_t seq_num : pending_unreported_seq_nums_) {
+    auto it = history_.find(seq_num);
+    if (it != history_.end() && !it->second.previously_reported_lost) {
+      it->second.previously_reported_lost = true;
+      PacketResult result;
+      result.sent_packet = it->second.sent;
+      result.sent_with_ect1 = it->second.sent_with_ect1;
+      result.reported_lost_for_the_first_time = true;
+      result.rtp_packet_info = {
+          .ssrc = it->second.ssrc,
+          .rtp_sequence_number = it->second.rtp_sequence_number,
+          .is_retransmission = it->second.is_retransmission};
+      packet_result_vector.push_back(result);
+    }
+  }
+  pending_unreported_seq_nums_.clear();
+
+  // Cache packets that are in the same transport sequence number range
   // as reported packets, but that are not mentioned in the report.
   // Code below relies on the fact that received packets are already erased from
-  // the `history_`.
+  // the `history_`. They will be inferred as lost in the next feedback cycle.
   if (sequence_number_in_report.has_value()) {
     auto begin = history_.lower_bound(sequence_number_in_report->minimum());
     auto end = history_.upper_bound(sequence_number_in_report->maximum());
     for (auto it = begin; it != end; ++it) {
-      PacketFeedback& packet_feedback = it->second;
-      if (it->second.previously_reported_lost) {
-        continue;
+      if (!it->second.previously_reported_lost) {
+        pending_unreported_seq_nums_.push_back(it->first);
       }
-      it->second.previously_reported_lost = true;
-      PacketResult result;
-      result.sent_packet = packet_feedback.sent;
-      result.sent_with_ect1 = packet_feedback.sent_with_ect1;
-      result.reported_lost_for_the_first_time = true;
-      result.rtp_packet_info = {
-          .ssrc = packet_feedback.ssrc,
-          .rtp_sequence_number = packet_feedback.rtp_sequence_number,
-          .is_retransmission = packet_feedback.is_retransmission};
-      packet_result_vector.push_back(result);
     }
   }
 
