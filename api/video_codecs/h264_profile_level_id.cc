@@ -320,4 +320,16 @@ bool H264IsSameProfileAndLevel(const CodecParameterMap& params1,
          profile_level_id->level == other_profile_level_id->level;
 }
 
+bool H264IsSameOrHigherProfile(const CodecParameterMap& params1,
+                               const CodecParameterMap& params2) {
+  const std::optional<H264ProfileLevelId> profile_level_id1 =
+      ParseSdpForH264ProfileLevelId(params1);
+  const std::optional<H264ProfileLevelId> profile_level_id2 =
+      ParseSdpForH264ProfileLevelId(params2);
+  if (!profile_level_id1 || !profile_level_id2)
+    return false;
+  return static_cast<int>(profile_level_id1->profile) >=
+         static_cast<int>(profile_level_id2->profile);
+}
+
 }  // namespace webrtc

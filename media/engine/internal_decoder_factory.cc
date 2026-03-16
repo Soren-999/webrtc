@@ -16,6 +16,7 @@
 #include "absl/strings/match.h"
 #include "api/environment/environment.h"
 #include "api/video/video_codec_type.h"
+#include "api/video_codecs/h264_profile_level_id.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_codec.h"
 #include "api/video_codecs/video_decoder.h"
@@ -41,6 +42,23 @@ std::unique_ptr<VideoDecoder> CreateDav1dDecoder(const Environment& env) {
   return nullptr;
 }
 #endif
+
+// For H.264, use "higher profile supports lower" per spec; for other codecs
+// use exact match.
+bool IsFormatSupportedForDecoding(
+    const std::vector<SdpVideoFormat>& supported_list,
+    const SdpVideoFormat& format) {
+  if (absl::EqualsIgnoreCase(format.name, kH264CodecName)) {
+    for (const SdpVideoFormat& supported : supported_list) {
+      if (absl::EqualsIgnoreCase(supported.name, kH264CodecName) &&
+          H264IsSameOrHigherProfile(supported.parameters, format.parameters)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return format.IsCodecInList(supported_list);
+}
 
 }  // namespace
 
@@ -75,14 +93,15 @@ VideoDecoderFactory::CodecSupport InternalDecoderFactory::QueryCodecSupport(
   }
 
   CodecSupport codec_support;
-  codec_support.is_supported = format.IsCodecInList(GetSupportedFormats());
+  codec_support.is_supported =
+      IsFormatSupportedForDecoding(GetSupportedFormats(), format);
   return codec_support;
 }
 
 std::unique_ptr<VideoDecoder> InternalDecoderFactory::Create(
     const Environment& env,
     const SdpVideoFormat& format) {
-  if (!format.IsCodecInList(GetSupportedFormats())) {
+  if (!IsFormatSupportedForDecoding(GetSupportedFormats(), format)) {
     RTC_LOG(LS_WARNING) << "Trying to create decoder for unsupported format. "
                         << format.ToString();
     return nullptr;
