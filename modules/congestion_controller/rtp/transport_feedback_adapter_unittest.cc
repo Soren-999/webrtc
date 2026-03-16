@@ -329,7 +329,8 @@ TEST_P(TransportFeedbackAdapterTest, HandlesDroppedPackets) {
 // way to report and track dropped packets.
 // However for CongestionControl RTCP message that is not natural - when no
 // packets are received on certain SSRC, such SSRC is not included into the
-// report, yet TransportFeedbackAdapter still can treat such packets as lost.
+// report. TransportFeedbackAdapter still treats such packets as lost, but only
+// after a grace period of one feedback cycle to account for packet reordering.
 TEST_P(TransportFeedbackAdapterTest, HandlesDroppedPacketsFromAnSsrc) {
   constexpr uint32_t kSsrc1 = 123;
   constexpr uint32_t kSsrc2 = 456;
@@ -366,7 +367,47 @@ TEST_P(TransportFeedbackAdapterTest, HandlesDroppedPacketsFromAnSsrc) {
   std::optional<TransportPacketsFeedback> adapted_feedback =
       CreateAndProcessFeedback(received_packets, adapter);
 
-  ComparePacketFeedbackVectors(packets, adapted_feedback->packet_feedbacks);
+  if (UseRfc8888CongestionControlFeedback()) {
+    // For CongestionControlFeedback, completely missing an SSRC does not
+    // immediately cause its packets to be reported lost due to a grace period.
+    std::vector<PacketTemplate> expected_feedback_1 = {packets[0], packets[3]};
+    ComparePacketFeedbackVectors(expected_feedback_1,
+                                 adapted_feedback->packet_feedbacks);
+
+    // Send a 5th packet to trigger a new feedback cycle and end the grace
+    // period.
+    PacketTemplate packet5 = {.ssrc = kSsrc1,
+                              .transport_sequence_number = 5,
+                              .rtp_sequence_number = 103,
+                              .send_timestamp = Timestamp::Millis(1'240),
+                              .receive_timestamp = Timestamp::Millis(140)};
+    adapter.AddPacket(CreatePacketToSend(packet5), packet5.pacing_info,
+                      /*overhead=*/0u, TimeNow());
+    adapter.ProcessSentPacket(SentPacketInfo(packet5.transport_sequence_number,
+                                             packet5.send_timestamp.ms()));
+
+    std::array<PacketTemplate, 1> received_packets_2 = {packet5};
+    std::optional<TransportPacketsFeedback> adapted_feedback_2 =
+        CreateAndProcessFeedback(received_packets_2, adapter);
+
+    // Now CCFB should report packets 2 and 3 as lost, plus packet 5 as
+    // received.
+    std::optional<PacketResult> p2 = FindFeedback(adapted_feedback_2, 2);
+    ASSERT_TRUE(p2.has_value());
+    EXPECT_FALSE(p2->IsReceived());
+
+    std::optional<PacketResult> p3 = FindFeedback(adapted_feedback_2, 3);
+    ASSERT_TRUE(p3.has_value());
+    EXPECT_FALSE(p3->IsReceived());
+
+    std::optional<PacketResult> p5 = FindFeedback(adapted_feedback_2, 5);
+    ASSERT_TRUE(p5.has_value());
+    EXPECT_TRUE(p5->IsReceived());
+  } else {
+    // TransportFeedback reports the missing packets immediately based on
+    // sequence number gaps.
+    ComparePacketFeedbackVectors(packets, adapted_feedback->packet_feedbacks);
+  }
 }
 
 TEST_P(TransportFeedbackAdapterTest, FeedbackReportsIfPacketIsAudio) {
@@ -533,6 +574,60 @@ TEST_P(TransportFeedbackAdapterTest,
             (adapted_feedback_2->packet_feedbacks[0].receive_time -
              adapted_feedback_2->packet_feedbacks[0].sent_packet.send_time)
                 .RoundTo(TimeDelta::Millis(1)));
+}
+
+TEST_P(TransportFeedbackAdapterTest, HandlesLostFeedbackPacket) {
+  TransportFeedbackAdapter adapter;
+
+  std::vector<PacketTemplate> packets = {
+      {.transport_sequence_number = 1,
+       .rtp_sequence_number = 101,
+       .send_timestamp = Timestamp::Millis(100),
+       .receive_timestamp = Timestamp::Millis(120)},
+      {.transport_sequence_number = 2,
+       .rtp_sequence_number = 102,
+       .send_timestamp = Timestamp::Millis(110),
+       .receive_timestamp = Timestamp::Millis(130)},
+      {.transport_sequence_number = 3,
+       .rtp_sequence_number = 103,
+       .send_timestamp = Timestamp::Millis(120),
+       .receive_timestamp = Timestamp::Millis(140)},
+      {.transport_sequence_number = 4,
+       .rtp_sequence_number = 104,
+       .send_timestamp = Timestamp::Millis(130),
+       .receive_timestamp = Timestamp::Millis(150)}};
+
+  for (const PacketTemplate& packet : packets) {
+    adapter.AddPacket(CreatePacketToSend(packet), packet.pacing_info,
+                      /*overhead=*/0u, TimeNow());
+    adapter.ProcessSentPacket(SentPacketInfo(packet.transport_sequence_number,
+                                             packet.send_timestamp.ms()));
+  }
+
+  // Feedback 1: Covers packet 1
+  std::vector<PacketTemplate> feedback1_packets = {packets[0]};
+  CreateAndProcessFeedback(feedback1_packets, adapter);
+
+  // Feedback 2 (Lost network packet, never processed): would cover packet 2.
+
+  // Feedback 3: Covers packet 3
+  std::vector<PacketTemplate> feedback3_packets = {packets[2]};
+  std::optional<TransportPacketsFeedback> adapted_feedback3 =
+      CreateAndProcessFeedback(feedback3_packets, adapter);
+
+  // Packet 2 is not reported as lost yet in either CCFB or TWCC (grace period
+  // for CCFB, ignored in TWCC).
+  EXPECT_FALSE(FindFeedback(adapted_feedback3, 2).has_value());
+
+  // Feedback 4: Covers packet 4
+  std::vector<PacketTemplate> feedback4_packets = {packets[3]};
+  std::optional<TransportPacketsFeedback> adapted_feedback4 =
+      CreateAndProcessFeedback(feedback4_packets, adapter);
+
+  std::optional<PacketResult> packet2 = FindFeedback(adapted_feedback4, 2);
+  // Both CCFB and TWCC never infer it as lost unless explicitly skipped
+  // within the sequence number range of a SINGLE received feedback packet.
+  EXPECT_FALSE(packet2.has_value());
 }
 
 TEST_P(TransportFeedbackAdapterTest, ProcessSentPacketIncreaseOutstandingData) {
@@ -865,6 +960,131 @@ TEST(TransportFeedbackAdapterCongestionFeedbackTest,
     EXPECT_TRUE(packet_feedback->IsReceived());
     EXPECT_FALSE(packet_feedback->reported_recovered_for_the_first_time);
   }
+}
+
+TEST(TransportFeedbackAdapterCongestionFeedbackTest,
+     CongestionControlFeedbackResultReportsLostPacketOnceWhenLostInBurst) {
+  TransportFeedbackAdapter adapter;
+
+  PacketTemplate packets[] = {{.ssrc = 1,
+                               .transport_sequence_number = 1,
+                               .rtp_sequence_number = 101,
+                               .send_timestamp = Timestamp::Millis(100)},
+                              {.ssrc = 2,
+                               .transport_sequence_number = 2,
+                               .rtp_sequence_number = 201,
+                               .send_timestamp = Timestamp::Millis(110)},
+                              {.ssrc = 1,
+                               .transport_sequence_number = 3,
+                               .rtp_sequence_number = 102,
+                               .send_timestamp = Timestamp::Millis(120)},
+                              {.ssrc = 2,
+                               .transport_sequence_number = 4,
+                               .rtp_sequence_number = 202,
+                               .send_timestamp = Timestamp::Millis(130)}};
+
+  for (const PacketTemplate& packet : packets) {
+    adapter.AddPacket(CreatePacketToSend(packet), packet.pacing_info,
+                      /*overhead=*/0u, TimeNow());
+
+    adapter.ProcessSentPacket(SentPacketInfo(packet.transport_sequence_number,
+                                             packet.send_timestamp.ms()));
+  }
+
+  // Produce first feedback missing SSRC 2 completely because they are lost.
+  // This can happen if for example a token bucket filter drops too packets, or
+  // at the time the packet is sent, a queue is full.
+  // Packets on SSRC 1 are received.
+  std::vector<PacketTemplate> feedback1_packets = {packets[0], packets[2]};
+  feedback1_packets[0].receive_timestamp = Timestamp::Millis(200);
+  feedback1_packets[1].receive_timestamp = Timestamp::Millis(220);
+
+  rtcp::CongestionControlFeedback rtcp_feedback1 =
+      BuildRtcpCongestionControlFeedbackPacket(feedback1_packets);
+
+  std::optional<TransportPacketsFeedback> result1 =
+      adapter.ProcessCongestionControlFeedback(rtcp_feedback1, TimeNow());
+
+  // SSRC 2 packet (transport_sequence_number 2) is no longer inferred lost
+  // immediately, because we give a grace period.
+  std::optional<PacketResult> packet_feedback1 =
+      FindFeedback(result1, /*transport_sequence_number=*/2);
+  EXPECT_FALSE(packet_feedback1.has_value());
+
+  // Produce second feedback reporting SSRC 2.
+  // The first packet on SSRC 2 is explicitly lost.
+  std::vector<PacketTemplate> feedback2_packets = {packets[1], packets[3]};
+  feedback2_packets[0].receive_timestamp = Timestamp::MinusInfinity();
+  feedback2_packets[1].receive_timestamp = Timestamp::Millis(240);
+
+  rtcp::CongestionControlFeedback rtcp_feedback2 =
+      BuildRtcpCongestionControlFeedbackPacket(feedback2_packets);
+
+  std::optional<TransportPacketsFeedback> result2 =
+      adapter.ProcessCongestionControlFeedback(rtcp_feedback2, TimeNow());
+
+  std::optional<PacketResult> packet_feedback2 =
+      FindFeedback(result2, /*transport_sequence_number=*/2);
+
+  // We want the packet to be reported as lost now.
+  ASSERT_TRUE(packet_feedback2.has_value());
+  EXPECT_FALSE(packet_feedback2->IsReceived());
+}
+
+TEST(TransportFeedbackAdapterCongestionFeedbackTest,
+     CongestionControlFeedbackResultDelayedPacketReportedReceived) {
+  TransportFeedbackAdapter adapter;
+
+  PacketTemplate packets[] = {{.ssrc = 1,
+                               .transport_sequence_number = 1,
+                               .rtp_sequence_number = 101,
+                               .send_timestamp = Timestamp::Millis(100)},
+                              {.ssrc = 1,
+                               .transport_sequence_number = 2,
+                               .rtp_sequence_number = 102,
+                               .send_timestamp = Timestamp::Millis(110)},
+                              {.ssrc = 1,
+                               .transport_sequence_number = 3,
+                               .rtp_sequence_number = 103,
+                               .send_timestamp = Timestamp::Millis(120)}};
+
+  for (const PacketTemplate& packet : packets) {
+    adapter.AddPacket(CreatePacketToSend(packet), packet.pacing_info,
+                      /*overhead=*/0u, TimeNow());
+
+    adapter.ProcessSentPacket(SentPacketInfo(packet.transport_sequence_number,
+                                             packet.send_timestamp.ms()));
+  }
+
+  // Feedback 1: Acks 1 and 3, skips 2 (implicitly missing/delayed).
+  std::vector<PacketTemplate> feedback1_packets = {packets[0], packets[2]};
+  feedback1_packets[0].receive_timestamp = Timestamp::Millis(200);
+  feedback1_packets[1].receive_timestamp = Timestamp::Millis(220);
+
+  rtcp::CongestionControlFeedback rtcp_feedback1 =
+      BuildRtcpCongestionControlFeedbackPacket(feedback1_packets);
+
+  std::optional<TransportPacketsFeedback> result1 =
+      adapter.ProcessCongestionControlFeedback(rtcp_feedback1, TimeNow());
+
+  // Packet 2 is not yet inferred lost.
+  EXPECT_FALSE(FindFeedback(result1, 2).has_value());
+
+  // Feedback 2: Finally acks 2 (delayed).
+  std::vector<PacketTemplate> feedback2_packets = {packets[1]};
+  feedback2_packets[0].receive_timestamp = Timestamp::Millis(230);
+
+  rtcp::CongestionControlFeedback rtcp_feedback2 =
+      BuildRtcpCongestionControlFeedbackPacket(feedback2_packets);
+
+  std::optional<TransportPacketsFeedback> result2 =
+      adapter.ProcessCongestionControlFeedback(rtcp_feedback2, TimeNow());
+
+  std::optional<PacketResult> packet_feedback2 = FindFeedback(result2, 2);
+
+  // Packet 2 should be successfully reported as received, not lost.
+  ASSERT_TRUE(packet_feedback2.has_value());
+  EXPECT_TRUE(packet_feedback2->IsReceived());
 }
 
 }  // namespace webrtc
