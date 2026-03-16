@@ -104,9 +104,10 @@ std::array<float, kSubFramesInFrame> FixedDigitalLevelEstimator::ComputeLevel(
     // Dump data for debug.
     RTC_DCHECK(apm_data_dumper_);
     const auto channel = float_frame[0];
-    apm_data_dumper_->DumpRaw("agc2_level_estimator_samples",
-                              samples_in_sub_frame_,
-                              &channel[sub_frame * samples_in_sub_frame_]);
+    apm_data_dumper_->DumpRaw(
+        "agc2_level_estimator_samples",
+        std::span(&channel[sub_frame * samples_in_sub_frame_],
+                  samples_in_sub_frame_));
     apm_data_dumper_->DumpRaw("agc2_level_estimator_level",
                               envelope[sub_frame]);
   }

@@ -73,8 +73,7 @@ std::optional<DelayEstimate> EchoPathDelayEstimator::EstimateDelay(
   std::array<float, kBlockSize> downmixed_capture;
   capture_mixer_.ProduceOutput(capture, downmixed_capture);
   capture_decimator_.Decimate(downmixed_capture, downsampled_capture);
-  data_dumper_->DumpWav("aec3_capture_decimator_output",
-                        downsampled_capture.size(), downsampled_capture.data(),
+  data_dumper_->DumpWav("aec3_capture_decimator_output", downsampled_capture,
                         16000 / down_sampling_factor_, 1);
   matched_filter_.Update(render_buffer, downsampled_capture,
                          matched_filter_lag_aggregator_.ReliableDelayFound());

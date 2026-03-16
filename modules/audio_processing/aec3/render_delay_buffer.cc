@@ -416,7 +416,7 @@ void RenderDelayBufferImpl::InsertBlock(const Block& block,
   std::array<float, kBlockSize> downmixed_render;
   render_mixer_.ProduceOutput(b.buffer[b.write], downmixed_render);
   render_decimator_.Decimate(downmixed_render, ds);
-  data_dumper_->DumpWav("aec3_render_decimator_output", ds.size(), ds.data(),
+  data_dumper_->DumpWav("aec3_render_decimator_output", ds,
                         16000 / down_sampling_factor_, 1);
   std::copy(ds.rbegin(), ds.rend(), lr.buffer.begin() + lr.write);
   for (int channel = 0; channel < b.buffer[b.write].NumChannels(); ++channel) {
