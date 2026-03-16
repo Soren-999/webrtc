@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac1073b0_fcd5c501",
+        "filename": "api/video_codecs/h264_profile_level_id.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2026-03-16T04:06:06Z",
+      "side": 1,
+      "message": "Just checked the H.264 spec (Annex A). Regardless of the level, it says that a High Profile decoder must be capable of decoding bitstreams where profile_idc is 77 (Main Profile). You mean Baseline and Main?",
+      "parentUuid": "176973a5_625b22cd",
+      "revId": "41f4cde5d644895c89db8d139dcd13ed67ac2fa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f359317_eae01ddf",
         "filename": "media/engine/internal_decoder_factory.cc",
         "patchSetId": 5
