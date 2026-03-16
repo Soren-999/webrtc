@@ -16,6 +16,24 @@
       "message": "Is this repairing an ongoing failure, or is it to prepare the ground for introducing new \"unsafe\" code?\n\nIn both cases, please add a pointer to the CL that needs this to the description, or merge the unsafe_buffers_path change with the other CL (I assume that the CL\u0027s description will describe the need), so that we can \"follow the trail\" if someone starts serious work on this (I\u0027ve been treating its reduction as a hobby project).",
       "revId": "3c3873bbea37795748055c1b0b0608d77cd1ccc4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee6b7bc_dda7e6f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-16T09:01:17Z",
+      "side": 1,
+      "message": "This is breaking some test binaries used in our audio testing workflow. Most of apm_data_dumper.h is compiled out when the define WEBRTC_APM_DEBUG_DUMP is not used. This is used together with the [audioproc_f](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_tools/BUILD.gn;drc\u003d63cadb1c4ff5a5b10836ffa694e9269548072321;l\u003d591) for evaluating audio signal processing algorithms.\n\nYou suggested to add a unittest in https://webrtc-review.googlesource.com/c/src/+/444380/comments/46fdd58f_f1c9ee96 but we have not done that yet.",
+      "parentUuid": "192298fe_9eb4b67a",
+      "revId": "3c3873bbea37795748055c1b0b0608d77cd1ccc4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
