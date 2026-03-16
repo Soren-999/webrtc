@@ -168,4 +168,37 @@ TEST(H264ProfileLevelId, TestParseSdpProfileLevelIdInvalid) {
   EXPECT_FALSE(ParseSdpForH264ProfileLevelId(params));
 }
 
+TEST(H264ProfileLevelId, TestIsSameOrHigherProfile) {
+  // Same profile.
+  CodecParameterMap params_cb;
+  params_cb["profile-level-id"] = "42e01f";
+  CodecParameterMap params_cb2;
+  params_cb2["profile-level-id"] = "42e01f";
+  EXPECT_TRUE(H264IsSameOrHigherProfile(params_cb, params_cb2));
+
+  // Higher profile supports lower.
+  CodecParameterMap params_baseline;
+  params_baseline["profile-level-id"] = "42001f";
+  CodecParameterMap params_main;
+  params_main["profile-level-id"] = "4d001f";
+  CodecParameterMap params_constrained_high;
+  params_constrained_high["profile-level-id"] = "640c1f";
+  CodecParameterMap params_high;
+  params_high["profile-level-id"] = "64001f";
+  CodecParameterMap params_high444;
+  params_high444["profile-level-id"] = "f4001f";
+  EXPECT_TRUE(H264IsSameOrHigherProfile(params_baseline, params_cb));
+  EXPECT_TRUE(H264IsSameOrHigherProfile(params_main, params_baseline));
+  EXPECT_TRUE(H264IsSameOrHigherProfile(params_high, params_main));
+  EXPECT_TRUE(H264IsSameOrHigherProfile(params_high, params_constrained_high));
+  EXPECT_TRUE(H264IsSameOrHigherProfile(params_high444, params_high));
+
+  // Lower profile does not support higher.
+  EXPECT_FALSE(H264IsSameOrHigherProfile(params_cb, params_baseline));
+  EXPECT_FALSE(H264IsSameOrHigherProfile(params_baseline, params_main));
+  EXPECT_FALSE(H264IsSameOrHigherProfile(params_main, params_high));
+  EXPECT_FALSE(H264IsSameOrHigherProfile(params_constrained_high, params_high));
+  EXPECT_FALSE(H264IsSameOrHigherProfile(params_high, params_high444));
+}
+
 }  // namespace webrtc
