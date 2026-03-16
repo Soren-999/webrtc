@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "807bc0d3_480bccb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-16T03:00:48Z",
+      "side": 1,
+      "message": "Sideline comments.\n\nComparing codecs is a really irritating area, and we have (too) much code trying to do it \"right\" already - let\u0027s try to keep it in one place.",
+      "revId": "41f4cde5d644895c89db8d139dcd13ed67ac2fa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176973a5_625b22cd",
+        "filename": "api/video_codecs/h264_profile_level_id.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-16T03:00:48Z",
+      "side": 1,
+      "message": "Main and High don\u0027t form a hierarchy. They are incompatible.",
+      "revId": "41f4cde5d644895c89db8d139dcd13ed67ac2fa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f359317_eae01ddf",
+        "filename": "media/engine/internal_decoder_factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-16T03:00:48Z",
+      "side": 1,
+      "message": "If this function makes sense at all, it should be in media/base/codec_comparators.h, not in internal_decoder_factory.cc.",
+      "revId": "41f4cde5d644895c89db8d139dcd13ed67ac2fa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
