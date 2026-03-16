@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "092b837e_e435f26e",
+        "filename": "api/video_codecs/h264_profile_level_id.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-16T04:10:51Z",
+      "side": 1,
+      "message": "I was told when I worked on this (~5 years ago) that Main permits tools that are not permitted in High, and vice versa. It\u0027s possible that they fixed this bug since then - or I may have mixed it up with the Extended profiles (which we ignore).",
+      "parentUuid": "ac1073b0_fcd5c501",
+      "revId": "41f4cde5d644895c89db8d139dcd13ed67ac2fa1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f359317_eae01ddf",
         "filename": "media/engine/internal_decoder_factory.cc",
         "patchSetId": 5
