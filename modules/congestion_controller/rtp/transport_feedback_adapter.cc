@@ -306,7 +306,7 @@ TransportFeedbackAdapter::ProcessCongestionControlFeedback(
   int failed_lookups = 0;
   bool supports_ecn = true;
   std::vector<PacketResult> packet_result_vector;
-  std::optional<MinMax> sequence_number_in_report;
+  int64_t prev_last_ack_seq_num = last_ack_seq_num_;
   for (const rtcp::CongestionControlFeedback::PacketInfo& packet_info :
        feedback.packets()) {
     std::optional<PacketFeedback> packet_feedback = RetrievePacketFeedback(
@@ -320,11 +320,6 @@ TransportFeedbackAdapter::ProcessCongestionControlFeedback(
     if (packet_feedback->network_route != network_route_) {
       ++ignored_packets;
       continue;
-    }
-    if (!sequence_number_in_report.has_value()) {
-      sequence_number_in_report.emplace(packet_feedback->sent.sequence_number);
-    } else {
-      sequence_number_in_report->Update(packet_feedback->sent.sequence_number);
     }
     PacketResult result;
     result.sent_packet = packet_feedback->sent;
@@ -347,13 +342,15 @@ TransportFeedbackAdapter::ProcessCongestionControlFeedback(
     packet_result_vector.push_back(result);
   }
 
-  // Report packets as lost that are in the same transport sequence number range
-  // as reported packets, but that are not mentioned in the report.
+  // Report packets as lost that are strictly older than the highest transport
+  // sequence number acknowledged in a previous CCFB feedback cycle.
+  // This gives reordered or split feedback packets a "grace period" of one
+  // feedback cycle to arrive.
   // Code below relies on the fact that received packets are already erased from
   // the `history_`.
-  if (sequence_number_in_report.has_value()) {
-    auto begin = history_.lower_bound(sequence_number_in_report->minimum());
-    auto end = history_.upper_bound(sequence_number_in_report->maximum());
+  if (prev_last_ack_seq_num >= 0) {
+    auto begin = history_.begin();
+    auto end = history_.upper_bound(prev_last_ack_seq_num);
     for (auto it = begin; it != end; ++it) {
       PacketFeedback& packet_feedback = it->second;
       if (it->second.previously_reported_lost) {
