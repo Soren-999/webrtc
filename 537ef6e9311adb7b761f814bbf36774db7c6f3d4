@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718b18bf_6867370c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-03-17T12:52:26Z",
+      "side": 1,
+      "message": ".cc change lgtm. I don\u0027t fully understand the `memory_order_relaxed` stuff in the test, but should be good :)",
+      "revId": "537ef6e9311adb7b761f814bbf36774db7c6f3d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590ee6d5_256b11c1",
+        "filename": "media/engine/simulcast_encoder_adapter_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-03-17T12:52:26Z",
+      "side": 1,
+      "message": "Probably doesn\u0027t matter, but `g3doc/style-guide.md` recommends `FunctionView` or `AnyInvocable` instead.",
+      "range": {
+        "startLine": 346,
+        "startChar": 16,
+        "endLine": 346,
+        "endChar": 42
+      },
+      "revId": "537ef6e9311adb7b761f814bbf36774db7c6f3d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
