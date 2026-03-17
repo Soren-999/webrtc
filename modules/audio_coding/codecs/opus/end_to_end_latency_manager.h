@@ -1,0 +1,70 @@
+/*
+ *  Copyright (c) 2025 The WebRTC project authors. All Rights Reserved.
+ *
+ *  Use of this source code is governed by a BSD-style license
+ *  that can be found in the LICENSE file in the root of the source
+ *  tree. An additional intellectual property rights grant can be found
+ *  in the file PATENTS.  All contributing project authors may
+ *  be found in the AUTHORS file in the root of the source tree.
+ */
+
+#ifndef MODULES_AUDIO_CODING_CODECS_OPUS_END_TO_END_LATENCY_MANAGER_H_
+#define MODULES_AUDIO_CODING_CODECS_OPUS_END_TO_END_LATENCY_MANAGER_H_
+
+#include <cstdint>
+#include <optional>
+#include <vector>
+
+#include "api/array_view.h"
+#include "api/audio_codecs/opus/audio_decoder_opus_config.h"
+#include "api/audio_codecs/opus/audio_encoder_opus_config.h"
+#include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/thread_annotations.h"
+#include "system_wrappers/include/clock.h"
+
+namespace webrtc {
+
+class EndToEndLatencyManager {
+ public:
+  explicit EndToEndLatencyManager(Clock* clock);
+  ~EndToEndLatencyManager();
+
+  static constexpr int kPingIntervalMs = 1000;
+
+  // Updates the encoder config to include the latency metadata callback.
+  void UpdateEncoderConfig(AudioEncoderOpusConfig& config);
+
+  // Updates the decoder config to include the latency metadata callback.
+  void UpdateDecoderConfig(AudioDecoderOpusConfig& config);
+
+  void OnGetMetadata(uint32_t rtp_timestamp, std::vector<uint8_t>& metadata);
+  void OnDecoderMetadata(ArrayView<const uint8_t> payload);
+
+ private:
+  Clock* const clock_;
+
+  Mutex mutex_;
+  // Protocol:
+  // Receiver echoes Ping timestamp + Receiver Delay.
+  // Sender records Ping sent time.
+  // RTT = T4 - T1 - Delay.
+
+  // State for PONG.
+  // If Decoder receives Ping, it sets `pending_pong_` with timestamp and
+  // arrival time.
+  struct PendingPong {
+    int64_t capture_timestamp_ms;
+    int64_t arrival_timestamp_ms;
+  };
+  std::optional<PendingPong> pending_pong_ RTC_GUARDED_BY(mutex_);
+
+  // Last time we sent a Ping.
+  int64_t last_ping_sent_ms_ RTC_GUARDED_BY(mutex_) = 0;
+
+  // Last RTT measurement.
+  std::optional<int64_t> last_rtt_ms_ RTC_GUARDED_BY(mutex_);
+};
+
+}  // namespace webrtc
+
+#endif  // MODULES_AUDIO_CODING_CODECS_OPUS_END_TO_END_LATENCY_MANAGER_H_
