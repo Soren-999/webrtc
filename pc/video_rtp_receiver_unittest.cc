@@ -83,7 +83,8 @@ class VideoRtpReceiverTest : public testing::Test {
         receiver_(make_ref_counted<VideoRtpReceiver>(
             worker_thread_.get(),
             "receiver",
-            std::vector<std::string>({"stream"}))) {
+            std::vector<std::string>({"stream"}),
+            /*on_sframe_enable_requested=*/nullptr)) {
     worker_thread_->Start();
     SetMediaChannel(&channel_);
   }

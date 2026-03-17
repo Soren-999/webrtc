@@ -24,6 +24,7 @@
 #include "api/frame_transformer_interface.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
+#include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
@@ -34,6 +35,7 @@
 #include "api/video/video_sink_interface.h"
 #include "media/base/media_channel.h"
 #include "pc/media_stream_track_proxy.h"
+#include "pc/rtp_receiver.h"
 #include "pc/video_rtp_track_source.h"
 #include "pc/video_track.h"
 #include "rtc_base/checks.h"
@@ -46,10 +48,12 @@ VideoRtpReceiver::VideoRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     std::vector<std::string> stream_ids,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
     VideoMediaReceiveChannelInterface* media_channel)
     : VideoRtpReceiver(worker_thread,
                        receiver_id,
                        CreateStreamsFromIds(std::move(stream_ids)),
+                       std::move(on_sframe_enable_requested),
                        media_channel) {}
 
 VideoRtpReceiver::VideoRtpReceiver(
@@ -57,7 +61,19 @@ VideoRtpReceiver::VideoRtpReceiver(
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
     VideoMediaReceiveChannelInterface* media_channel)
-    : worker_thread_(worker_thread),
+    : VideoRtpReceiver(worker_thread,
+                       receiver_id,
+                       streams,
+                       nullptr,
+                       media_channel) {}
+
+VideoRtpReceiver::VideoRtpReceiver(
+    Thread* worker_thread,
+    absl::string_view receiver_id,
+    const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
+    VideoMediaReceiveChannelInterface* media_channel)
+    : RtpReceiverBase(worker_thread, std::move(on_sframe_enable_requested)),
       id_(receiver_id),
       media_channel_(media_channel),
       source_(make_ref_counted<VideoRtpTrackSource>(&source_callback_)),

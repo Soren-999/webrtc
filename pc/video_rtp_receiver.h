@@ -24,6 +24,7 @@
 #include "api/frame_transformer_interface.h"
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
+#include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
@@ -37,19 +38,19 @@
 #include "pc/rtp_receiver.h"
 #include "pc/video_rtp_track_source.h"
 #include "pc/video_track.h"
-#include "rtc_base/system/no_unique_address.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
 
 namespace webrtc {
 
-class VideoRtpReceiver : public RtpReceiverInternal {
+class VideoRtpReceiver : public RtpReceiverBase {
  public:
   // An SSRC of 0 will create a receiver that will match the first SSRC it
   // sees. Must be called on signaling thread.
   VideoRtpReceiver(Thread* worker_thread,
                    absl::string_view receiver_id,
                    std::vector<std::string> streams_ids,
+                   absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
                    VideoMediaReceiveChannelInterface* media_channel = nullptr);
   // TODO(hbos): Remove this when streams() is removed.
   // https://crbug.com/webrtc/9480
@@ -60,6 +61,14 @@ class VideoRtpReceiver : public RtpReceiverInternal {
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
       VideoMediaReceiveChannelInterface* media_channel = nullptr);
+
+  // Private constructor with callback for internal use.
+  VideoRtpReceiver(
+      Thread* worker_thread,
+      absl::string_view receiver_id,
+      const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
+      VideoMediaReceiveChannelInterface* media_channel);
 
   ~VideoRtpReceiver() override;
 
@@ -145,9 +154,6 @@ class VideoRtpReceiver : public RtpReceiverInternal {
 
     VideoRtpReceiver* const receiver_;
   } source_callback_{this};
-
-  RTC_NO_UNIQUE_ADDRESS SequenceChecker signaling_thread_checker_;
-  Thread* const worker_thread_;
 
   const std::string id_;
   VideoMediaReceiveChannelInterface* media_channel_

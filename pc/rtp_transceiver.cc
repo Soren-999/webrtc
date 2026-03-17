@@ -23,6 +23,7 @@
 #include "absl/algorithm/container.h"
 #include "absl/base/nullability.h"
 #include "absl/functional/any_invocable.h"
+#include "absl/functional/bind_front.h"
 #include "absl/strings/string_view.h"
 #include "api/audio_options.h"
 #include "api/crypto/crypto_options.h"
@@ -157,6 +158,7 @@ scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
     ConnectionContext* context,
     LegacyStatsCollectorInterface* legacy_stats,
     RtpSenderBase::SetStreamsObserver* set_streams_observer,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
     absl::string_view sender_id,
     MediaSendChannelInterface* media_send_channel) {
   if (media_type == MediaType::AUDIO) {
@@ -165,6 +167,7 @@ scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
         AudioRtpSender::Create(
             env, context->signaling_thread(), context->worker_thread(),
             sender_id, legacy_stats, set_streams_observer,
+            std::move(on_sframe_enable_requested),
             static_cast<VoiceMediaSendChannelInterface*>(media_send_channel)));
   }
   RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
@@ -172,7 +175,7 @@ scoped_refptr<RtpSenderProxyWithInternal<RtpSenderInternal>> CreateSender(
       context->signaling_thread(),
       VideoRtpSender::Create(
           env, context->signaling_thread(), context->worker_thread(), sender_id,
-          set_streams_observer,
+          set_streams_observer, std::move(on_sframe_enable_requested),
           static_cast<VideoMediaSendChannelInterface*>(media_send_channel)));
 }
 
@@ -195,11 +198,13 @@ scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>>
 CreateReceiverOfType(Thread* signaling_thread,
                      Thread* worker_thread,
                      absl::string_view receiver_id,
+                     absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
                      MediaReceiveChannelInterface* receive_channel) {
   return RtpReceiverProxyWithInternal<RtpReceiverInternal>::Create(
       signaling_thread, worker_thread,
       make_ref_counted<RtpReceiverT>(
           worker_thread, receiver_id, std::vector<std::string>(),
+          std::move(on_sframe_enable_requested),
           static_cast<ReceiveInterface*>(receive_channel)));
 }
 
@@ -208,16 +213,19 @@ scoped_refptr<RtpReceiverProxyWithInternal<RtpReceiverInternal>> CreateReceiver(
     Thread* signaling_thread,
     Thread* worker_thread,
     absl::string_view receiver_id,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
     MediaReceiveChannelInterface* receive_channel) {
   if (media_type == MediaType::AUDIO) {
     return CreateReceiverOfType<AudioRtpReceiver,
                                 VoiceMediaReceiveChannelInterface>(
-        signaling_thread, worker_thread, receiver_id, receive_channel);
+        signaling_thread, worker_thread, receiver_id,
+        std::move(on_sframe_enable_requested), receive_channel);
   }
   RTC_DCHECK_EQ(media_type, MediaType::VIDEO);
   return CreateReceiverOfType<VideoRtpReceiver,
                               VideoMediaReceiveChannelInterface>(
-      signaling_thread, worker_thread, receiver_id, receive_channel);
+      signaling_thread, worker_thread, receiver_id,
+      std::move(on_sframe_enable_requested), receive_channel);
 }
 
 std::pair<std::unique_ptr<MediaSendChannelInterface>,
@@ -396,9 +404,10 @@ RtpTransceiver::RtpTransceiver(
         video_options, crypto_options, video_bitrate_allocator_factory);
     owned_send_channel_ = std::move(channels.first);
     owned_receive_channel_ = std::move(channels.second);
-    senders_.push_back(CreateSender(media_type_, env_, context_, legacy_stats_,
-                                    set_streams_observer_, sender_id,
-                                    owned_send_channel_.get()));
+    senders_.push_back(CreateSender(
+        media_type_, env_, context_, legacy_stats_, set_streams_observer_,
+        absl::bind_front(&RtpTransceiver::TryToEnableSframe, this), sender_id,
+        owned_send_channel_.get()));
   });
 
   ConfigureSender(senders_.back(), track.get(), stream_ids, init_send_encodings,
@@ -407,6 +416,7 @@ RtpTransceiver::RtpTransceiver(
   receivers_.push_back(CreateReceiver(
       media_type_, context_->signaling_thread(), context_->worker_thread(),
       receiver_id.empty() ? CreateRandomUuid() : receiver_id,
+      absl::bind_front(&RtpTransceiver::TryToEnableSframe, this),
       owned_receive_channel_.get()));
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 }
@@ -704,7 +714,8 @@ RtpTransceiver::AddSenderPlanB(
     RTC_DCHECK_RUN_ON(context()->worker_thread());
     senders_.push_back(CreateSender(
         media_type_, env_, context_, legacy_stats_, set_streams_observer_,
-        sender_id, channel_ ? channel_->media_send_channel() : nullptr));
+        absl::bind_front(&RtpTransceiver::TryToEnableSframe, this), sender_id,
+        channel_ ? channel_->media_send_channel() : nullptr));
   });
   ConfigureSender(senders_.back(), track.get(), stream_ids, send_encodings,
                   codec_vendor());
@@ -896,6 +907,38 @@ std::optional<RtpTransceiverDirection> RtpTransceiver::current_direction()
 
 std::optional<RtpTransceiverDirection> RtpTransceiver::fired_direction() const {
   return fired_direction_;
+}
+
+RTCError RtpTransceiver::TryToEnableSframe() {
+  RTC_DCHECK_RUN_ON(thread_);
+
+  if (sframe_enabled_.has_value() && sframe_enabled_.value() == false) {
+    return LOG_ERROR(RTCError::InvalidModification()
+                     << "Cannot enable Sframe after it has been "
+                        "disabled by a completed negotiation.");
+  }
+
+  sframe_enabled_ = true;
+
+  on_negotiation_needed_();
+
+  return RTCError::OK();
+}
+
+void RtpTransceiver::ApplySframeEnabled(bool sframe_enabled) {
+  RTC_DCHECK_RUN_ON(thread_);
+
+  sframe_enabled_ = sframe_enabled;
+
+  if (sframe_enabled && channel_) {
+    // TODO(bugs.webrtc.org/479862368): Enable SFrame on the media send and
+    // receive channels when the encryption pipeline is implemented.
+  }
+}
+
+std::optional<bool> RtpTransceiver::SframeEnabled() const {
+  RTC_DCHECK_RUN_ON(thread_);
+  return sframe_enabled_;
 }
 
 bool RtpTransceiver::receptive() const {

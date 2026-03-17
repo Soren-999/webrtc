@@ -37,6 +37,7 @@
 #include "api/rtp_sender_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/sframe/sframe_encrypter_interface.h"
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video_codecs/video_encoder_factory.h"
@@ -224,6 +225,9 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   void SetFrameTransformer(
       scoped_refptr<FrameTransformerInterface> frame_transformer) override;
 
+  RTCErrorOr<scoped_refptr<SframeEncrypterInterface>>
+  CreateSframeEncrypterOrError(const SframeEncrypterInit& options) override;
+
   void SetEncoderSelector(
       std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>
           encoder_selector) override;
@@ -256,6 +260,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
                 absl::string_view id,
                 MediaType media_type,
                 SetStreamsObserver* set_streams_observer,
+                absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
                 MediaSendChannelInterface* media_channel);
 
   // TODO(bugs.webrtc.org/8694): Since SSRC == 0 is technically valid, figure
@@ -325,6 +330,7 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
   std::vector<std::string> disabled_rids_;
 
   SetStreamsObserver* const set_streams_observer_ = nullptr;
+  absl::AnyInvocable<RTCError()> on_sframe_enable_requested_;
   RtpSenderObserverInterface* observer_ RTC_GUARDED_BY(signaling_thread_) =
       nullptr;
   bool sent_first_packet_ = false;
@@ -394,6 +400,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
       absl::string_view id,
       LegacyStatsCollectorInterface* stats,
       SetStreamsObserver* set_streams_observer,
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
       MediaSendChannelInterface* media_channel);
   ~AudioRtpSender() override;
 
@@ -418,6 +425,7 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
                  absl::string_view id,
                  LegacyStatsCollectorInterface* legacy_stats,
                  SetStreamsObserver* set_streams_observer,
+                 absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
                  MediaSendChannelInterface* media_channel);
 
   void SetSend() override;
@@ -464,6 +472,7 @@ class VideoRtpSender : public RtpSenderBase {
       Thread* worker_thread,
       absl::string_view id,
       SetStreamsObserver* set_streams_observer,
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
       MediaSendChannelInterface* media_channel);
   ~VideoRtpSender() override;
 
@@ -483,6 +492,7 @@ class VideoRtpSender : public RtpSenderBase {
                  Thread* worker_thread,
                  absl::string_view id,
                  SetStreamsObserver* set_streams_observer,
+                 absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
                  MediaSendChannelInterface* media_channel);
 
   void SetSend() override;
