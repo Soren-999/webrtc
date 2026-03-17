@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f519f3_f9b06ccb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2026-03-17T10:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02bffb46_a8e95202",
+      "revId": "3be5dc2ac4e2dd87dca51190e05b7df3eaa5d5d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f672451_4ca40700",
@@ -41,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f582db22_02dad691",
+        "filename": "api/video_codecs/h264_profile_level_id.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2026-03-17T10:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f672451_4ca40700",
+      "range": {
+        "startLine": 323,
+        "startChar": 27,
+        "endLine": 324,
+        "endChar": 59
+      },
+      "revId": "3be5dc2ac4e2dd87dca51190e05b7df3eaa5d5d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bbae10_b80f9041",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-03-17T08:47:56Z",
       "side": 1,
       "message": "The subset of CHP is larger. From A.2.4.2:\n\n```\nDecoders conforming to the Constrained High profile at a specific level shall be capable of decoding all bitstreams in\nwhich one or more of the following conditions are true:\n...\n– profile_idc is equal to 77, constraint_set0_flag is equal to 1, and the combination of level_idc and constraint_set3_flag\nrepresents a level less than or equal to the specified level.\n– profile_idc is equal to 77, constraint_set4_flag is equal to 1, constraint_set5_flag is equal to 1, and level_idc represents\na level less than or equal to the specified level.\n– profile_idc is equal to 88, constraint_set1_flag is equal to 1, constraint_set4_flag is equal to 1, constraint_set5_flag is\nequal to 1, and the combination of level_idc and constraint_set3_flag represents a level less than or equal to the\nspecified level.\n...\n```\n\nBut, if the current solution works for your case, I won\u0027t insist on adding the full subset. Up to you.",
+      "range": {
+        "startLine": 350,
+        "startChar": 13,
+        "endLine": 350,
+        "endChar": 63
+      },
+      "revId": "3be5dc2ac4e2dd87dca51190e05b7df3eaa5d5d3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57a8dff_71c89fce",
+        "filename": "api/video_codecs/h264_profile_level_id.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2026-03-17T10:10:59Z",
+      "side": 1,
+      "message": "I\u0027ll leave it as-is for now.",
+      "parentUuid": "54bbae10_b80f9041",
       "range": {
         "startLine": 350,
         "startChar": 13,
