@@ -89,8 +89,10 @@ void ScreamV2::OnPacketSent(DataSize data_in_flight) {
 void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
   max_data_in_flight_this_rtt_ =
       std::max(max_data_in_flight_this_rtt_, msg.data_in_flight);
+  acked_not_marked_this_rtt_ += DataUnitsAckedAndNotMarked(msg);
 
-  delay_based_congestion_control_.OnTransportPacketsFeedback(msg);
+  delay_based_congestion_control_.OnTransportPacketsFeedback(
+      msg, ref_window_acked_not_marked_ratio());
 
   if (!first_feedback_processed_) {
     RTC_LOG(LS_INFO) << "Initial RTT: "
@@ -117,6 +119,8 @@ void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
     last_data_in_flight_update_ = msg.feedback_time;
     max_data_in_flight_prev_rtt_ = max_data_in_flight_this_rtt_;
     max_data_in_flight_this_rtt_ = DataSize::Zero();
+    acked_not_marked_prev_rtt_ = acked_not_marked_this_rtt_;
+    acked_not_marked_this_rtt_ = DataSize::Zero();
   }
 }
 

@@ -31,7 +31,8 @@ DelayBasedCongestionControl::DelayBasedCongestionControl(
 }
 
 void DelayBasedCongestionControl::OnTransportPacketsFeedback(
-    const TransportPacketsFeedback& msg) {
+    const TransportPacketsFeedback& msg,
+    double ref_window_acked_not_marked_ratio) {
   if (msg.PacketsWithFeedback().empty()) {
     return;
   }
@@ -57,7 +58,7 @@ void DelayBasedCongestionControl::OnTransportPacketsFeedback(
           received_packets.back().arrival_time_offset.value_or(
               TimeDelta::Zero()),
       TimeDelta::Zero());
-  UpdateSmoothedRtt(rtt_sample);
+  UpdateSmoothedRtt(rtt_sample, ref_window_acked_not_marked_ratio);
 
   TimeDelta min_queue_delay = min_one_way_delay - min_base_delay();
   if (min_queue_delay > params_.queue_delay_drain_threshold.Get()) {
@@ -116,14 +117,29 @@ void DelayBasedCongestionControl::UpdateLatencyDifferenceAverage(
                    2 * params_.latency_diff_threshold.Get());
 }
 
-void DelayBasedCongestionControl::UpdateSmoothedRtt(TimeDelta rtt_sample) {
+void DelayBasedCongestionControl::UpdateSmoothedRtt(
+    TimeDelta rtt_sample,
+    double ref_window_acked_not_marked_ratio) {
   RTC_DCHECK(rtt_sample >= TimeDelta::Zero());
   if (last_smoothed_rtt_.IsZero()) {
     last_smoothed_rtt_ = rtt_sample;
   } else {
-    double g = params_.smoothed_rtt_avg_g_up.Get();
-    if (rtt_sample < last_smoothed_rtt_) {
-      g = params_.smoothed_rtt_avg_g_down.Get();
+    double g = params_.smoothed_rtt_avg_g.Get();
+    if (rtt_sample > last_smoothed_rtt_) {
+      if (ref_window_acked_not_marked_ratio < 0.5) {
+        // If RTT is increasing, but we have low utilization, it is likely a
+        // delay spike. Update the RTT slowly to not drastically decrease the
+        // target rate.
+        g = params_.smoothed_rtt_avg_g_when_underused.Get();
+      }
+    } else {
+      // If RTT is decreasing, but we are not fully utilizing the reference
+      // window, decrease the RTT slowly to not increase the target rate too
+      // fast. This help stabelizing the target rate if the encoder is
+      // producing at a lower rate than the target rate for a period of time.
+      if (ref_window_acked_not_marked_ratio < 0.9) {
+        g = params_.smoothed_rtt_avg_g_when_underused.Get();
+      }
     }
     last_smoothed_rtt_ = rtt_sample * g + last_smoothed_rtt_ * (1.0 - g);
   }

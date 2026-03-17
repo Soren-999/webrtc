@@ -483,8 +483,8 @@ TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcn)) {
 
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(1300),
-                                              DataRate::KilobitsPerSec(2400))));
+                                              DataRate::KilobitsPerSec(1500),
+                                              DataRate::KilobitsPerSec(2300))));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msEcn)) {
@@ -541,7 +541,7 @@ TEST(ScreamTest, MaybeTest(LinkCapacity4MbpsRtt50ms10MsDelayStdDev)) {
 
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(700),
+                                              DataRate::KilobitsPerSec(1000),
                                               DataRate::KilobitsPerSec(4100))));
 }
 
@@ -647,7 +647,7 @@ TEST(ScreamTest, MaybeTest(ScreencastSlideChange2Mbit50msRttNoEcn)) {
   // Ignore estimate during rampup.
   EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(1200),
-                                              DataRate::KilobitsPerSec(2800))));
+                                              DataRate::KilobitsPerSec(2400))));
 }
 
 TEST(ScreamTest, MaybeTest(ScreencastSlideChangeRepeatedDelaySpikes)) {
@@ -681,8 +681,9 @@ TEST(ScreamTest, MaybeTest(LinkCapacity5MbitRepeatedDelaySpikesNoEcn)) {
       TimeDelta::Millis(200));
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
 
-  EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
-                                              DataRate::KilobitsPerSec(1200),
+  // Ignore estimate during rampup.
+  EXPECT_THAT(result.caller().subspan(2), Each(AvailableSendBitrateIsBetween(
+                                              DataRate::KilobitsPerSec(2000),
                                               DataRate::KilobitsPerSec(5000))));
 }
 

@@ -51,6 +51,11 @@ class ScreamV2 {
 
   TimeDelta rtt() const { return delay_based_congestion_control_.rtt(); }
 
+  double ref_window_acked_not_marked_ratio() const {
+    return std::max(acked_not_marked_this_rtt_, acked_not_marked_prev_rtt_) /
+           ref_window_;
+  }
+
   // Max data in flight before the send window is full.
   DataSize max_data_in_flight() const;
 
@@ -150,6 +155,8 @@ class ScreamV2 {
   Timestamp last_data_in_flight_update_ = Timestamp::MinusInfinity();
   DataSize max_data_in_flight_this_rtt_ = DataSize::Zero();
   DataSize max_data_in_flight_prev_rtt_ = DataSize::Zero();
+  DataSize acked_not_marked_this_rtt_ = DataSize::Zero();
+  DataSize acked_not_marked_prev_rtt_ = DataSize::Zero();
 
   // `last_reaction_to_congestion_time` is called
   // `last_congestion_detected_time` in 4.2.2. Reference Window Update.

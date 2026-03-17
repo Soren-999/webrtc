@@ -173,6 +173,7 @@ void LogScreamSimulation::LogState(const TransportPacketsFeedback& msg) {
       .data_in_flight = data_in_flight_,
       .send_window_usage = send_window_usage_,
       .smoothed_rtt = scream_->delay_based_congestion_control().rtt(),
+      .feedback_hold_time = scream_->feedback_hold_time(),
       .queue_delay = scream_->delay_based_congestion_control().queue_delay(),
       .queue_delay_min_avg =
           scream_->delay_based_congestion_control().queue_delay_min_avg(),
@@ -190,6 +191,8 @@ void LogScreamSimulation::LogState(const TransportPacketsFeedback& msg) {
           scream_->last_ref_window_increase_scale_factor(),
       .l4s_alpha = scream_->l4s_alpha(),
       .l4s_alpha_v = scream_->delay_based_congestion_control().l4s_alpha_v(),
+      .ref_window_acked_not_marked_ratio =
+          scream_->ref_window_acked_not_marked_ratio(),
   });
 }
 

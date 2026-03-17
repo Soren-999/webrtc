@@ -648,6 +648,7 @@ void CreateScreamSimulationDelayGraph(const ParsedRtcEventLog& parsed_log,
                                       const AnalyzerConfig& config,
                                       Plot* plot) {
   TimeSeries smoothed_rtt_series("Smoothed RTT", LineStyle::kStep);
+  TimeSeries feedback_hold_time_series("Feedback hold time", LineStyle::kStep);
   TimeSeries queue_delay_series("Queue delay", LineStyle::kStep);
   TimeSeries queue_delay_min_avg_series("Queue delay min avg",
                                         LineStyle::kStep);
@@ -661,6 +662,8 @@ void CreateScreamSimulationDelayGraph(const ParsedRtcEventLog& parsed_log,
   for (const LogScreamSimulation::State& state : simulation.updates()) {
     smoothed_rtt_series.points.emplace_back(config.GetCallTimeSec(state.time),
                                             state.smoothed_rtt.ms());
+    feedback_hold_time_series.points.emplace_back(
+        config.GetCallTimeSec(state.time), state.feedback_hold_time.ms());
     queue_delay_series.points.emplace_back(config.GetCallTimeSec(state.time),
                                            state.queue_delay.ms());
     queue_delay_min_avg_series.points.emplace_back(
@@ -669,6 +672,7 @@ void CreateScreamSimulationDelayGraph(const ParsedRtcEventLog& parsed_log,
         config.GetCallTimeSec(state.time), state.latency_difference_avg.ms());
   }
   plot->AppendTimeSeries(std::move(smoothed_rtt_series));
+  plot->AppendTimeSeries(std::move(feedback_hold_time_series));
   plot->AppendTimeSeries(std::move(queue_delay_series));
   plot->AppendTimeSeries(std::move(queue_delay_min_avg_series));
   plot->AppendTimeSeries(std::move(latency_difference_avg_series));
@@ -800,6 +804,8 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
       "RefWindowScaleFactorCloseToRefWindowI", LineStyle::kStep);
   TimeSeries ref_window_combined_increase_scale_factor(
       "RefWindowCombinedIncreaseScaleFactor", LineStyle::kStep);
+  TimeSeries ref_window_acked_not_marked_ratio("RefWindowAckedNotMarkedRatio",
+                                               LineStyle::kStep);
 
   LogScreamSimulation simulation({.rate_window = config.window_duration_},
                                  config.env_);
@@ -824,6 +830,9 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
     ref_window_combined_increase_scale_factor.points.emplace_back(
         config.GetCallTimeSec(state.time),
         state.ref_window_combined_increase_scale_factor);
+    ref_window_acked_not_marked_ratio.points.emplace_back(
+        config.GetCallTimeSec(state.time),
+        state.ref_window_acked_not_marked_ratio);
   }
   plot->AppendTimeSeries(std::move(queue_delay_dev_norm_series));
   plot->AppendTimeSeries(std::move(l4s_alpha_series));
@@ -835,7 +844,7 @@ void CreateScreamSimulationRatiosGraph(const ParsedRtcEventLog& parsed_log,
   plot->AppendTimeSeries(
       std::move(ref_window_scale_factor_close_to_ref_window_i));
   plot->AppendTimeSeries(std::move(ref_window_combined_increase_scale_factor));
-
+  plot->AppendTimeSeries(std::move(ref_window_acked_not_marked_ratio));
   plot->SetXAxis(config.CallBeginTimeSec(), config.CallEndTimeSec(), "Time (s)",
                  kLeftMargin, kRightMargin);
   plot->SetSuggestedYAxis(0, 1, "Ratios", kBottomMargin, kTopMargin);

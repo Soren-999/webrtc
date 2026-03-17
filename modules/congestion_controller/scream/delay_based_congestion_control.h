@@ -25,13 +25,12 @@ namespace webrtc {
 // Implements logic necessary for backing off if queue delay increase as
 // proposed in
 // https://datatracker.ietf.org/doc/draft-johansson-ccwg-rfc8298bis-screamv2/.
-// The functionality is split out into a separate class since it may be possible
-// to replace this logic with the trend line filter from Goog CC or a ML model.
 class DelayBasedCongestionControl {
  public:
   explicit DelayBasedCongestionControl(ScreamV2Parameters params);
 
-  void OnTransportPacketsFeedback(const TransportPacketsFeedback& msg);
+  void OnTransportPacketsFeedback(const TransportPacketsFeedback& msg,
+                                  double ref_window_acked_not_marked_ratio);
 
   // Set a limit on how much the reference window can be reduced due to
   // increased delay.
@@ -87,7 +86,8 @@ class DelayBasedCongestionControl {
   TimeDelta min_base_delay() const {
     return std::min(next_base_delay_, base_delay_history_.GetMin());
   }
-  void UpdateSmoothedRtt(TimeDelta rtt_sample);
+  void UpdateSmoothedRtt(TimeDelta rtt_sample,
+                         double ref_window_acked_not_marked_ratio);
   void UpdateQueueDelayAverage(TimeDelta one_way_delay);
   void UpdateQueueDelayMinAverage(TimeDelta packet_qdelay);
   void UpdateLatencyDifferenceAverage(TimeDelta packet_latency_diff);

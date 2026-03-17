@@ -56,6 +56,7 @@ class LogScreamSimulation {
     SendWindowUsage send_window_usage = kBelowRefWindow;
 
     TimeDelta smoothed_rtt = TimeDelta::Zero();
+    TimeDelta feedback_hold_time = TimeDelta::Zero();
     TimeDelta queue_delay = TimeDelta::Zero();
     TimeDelta queue_delay_min_avg = TimeDelta::Zero();
     TimeDelta latency_difference_avg = TimeDelta::Zero();
@@ -67,6 +68,7 @@ class LogScreamSimulation {
     double ref_window_combined_increase_scale_factor = 0.0;
     double l4s_alpha = 0.0;
     double l4s_alpha_v = 0.0;
+    double ref_window_acked_not_marked_ratio = 0.0;
   };
 
   struct Config {
