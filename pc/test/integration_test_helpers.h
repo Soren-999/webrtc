@@ -1,4 +1,3 @@
-#include "test/run_loop.h"
 /*
  *  Copyright 2012 The WebRTC project authors. All Rights Reserved.
  *
@@ -30,6 +29,8 @@
 #include "absl/functional/any_invocable.h"
 #include "absl/memory/memory.h"
 #include "absl/strings/string_view.h"
+#include "api/audio_codecs/audio_decoder_factory.h"
+#include "api/audio_codecs/audio_encoder_factory.h"
 #include "api/audio_options.h"
 #include "api/candidate.h"
 #include "api/crypto/crypto_options.h"
@@ -101,6 +102,7 @@
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/run_loop.h"
 #include "test/wait_until.h"
 
 namespace webrtc {
@@ -863,7 +865,9 @@ class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
             std::unique_ptr<FakeRtcEventLogFactory> event_log_factory,
             bool reset_encoder_factory,
             bool reset_decoder_factory,
-            bool create_media_engine);
+            bool create_media_engine,
+            scoped_refptr<AudioEncoderFactory> audio_encoder_factory,
+            scoped_refptr<AudioDecoderFactory> audio_decoder_factory);
 
   scoped_refptr<PeerConnectionInterface> CreatePeerConnection(
       const PeerConnectionInterface::RTCConfiguration* config,
@@ -1480,9 +1484,13 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
       const RTCConfiguration* config,
       PeerConnectionDependencies dependencies,
       std::unique_ptr<FakeRtcEventLogFactory> event_log_factory,
-      bool reset_encoder_factory,
-      bool reset_decoder_factory,
-      bool create_media_engine = true) {
+      bool reset_encoder_factory = false,
+      bool reset_decoder_factory = false,
+      bool create_media_engine = true,
+      scoped_refptr<AudioEncoderFactory> audio_encoder_factory =
+          scoped_refptr<AudioEncoderFactory>(),
+      scoped_refptr<AudioDecoderFactory> audio_decoder_factory =
+          scoped_refptr<AudioDecoderFactory>()) {
     RTCConfiguration modified_config;
     if (config) {
       modified_config = *config;
@@ -1509,7 +1517,9 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
     if (!client->Init(options, &modified_config, std::move(dependencies),
                       fss_.get(), network_thread_.get(), worker_thread_.get(),
                       std::move(event_log_factory), reset_encoder_factory,
-                      reset_decoder_factory, create_media_engine)) {
+                      reset_decoder_factory, create_media_engine,
+                      std::move(audio_encoder_factory),
+                      std::move(audio_decoder_factory))) {
       return nullptr;
     }
     return client;
