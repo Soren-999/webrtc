@@ -329,17 +329,40 @@ void RtpTransport::RebuildMergedMap() {
   header_extension_map_ = std::move(merged_map);
 }
 
+void RtpTransport::SetActivePayloadTypeDemuxing(bool enabled) {
+  if (payload_type_demuxing_enabled_ != enabled) {
+    payload_type_demuxing_enabled_ = enabled;
+    for (const auto& kv : sinks_) {
+      RtpDemuxerCriteria modified_criteria = kv.second;
+      if (!payload_type_demuxing_enabled_) {
+        modified_criteria.payload_types().clear();
+      }
+      rtp_demuxer_.RemoveSink(kv.first);
+      rtp_demuxer_.AddSink(modified_criteria, kv.first);
+    }
+  }
+}
+
 bool RtpTransport::RegisterRtpDemuxerSink(const RtpDemuxerCriteria& criteria,
                                           RtpPacketSinkInterface* sink) {
   rtp_demuxer_.RemoveSink(sink);
-  if (!rtp_demuxer_.AddSink(criteria, sink)) {
+
+  RtpDemuxerCriteria modified_criteria = criteria;
+  if (!payload_type_demuxing_enabled_) {
+    modified_criteria.payload_types().clear();
+  }
+
+  if (!rtp_demuxer_.AddSink(modified_criteria, sink)) {
     RTC_LOG(LS_ERROR) << "Failed to register the sink for RTP demuxer.";
     return false;
   }
+  sinks_.erase(sink);
+  sinks_.insert(std::make_pair(sink, criteria));
   return true;
 }
 
 bool RtpTransport::UnregisterRtpDemuxerSink(RtpPacketSinkInterface* sink) {
+  sinks_.erase(sink);
   if (!rtp_demuxer_.RemoveSink(sink)) {
     RTC_LOG(LS_ERROR) << "Failed to unregister the sink for RTP demuxer.";
     return false;
