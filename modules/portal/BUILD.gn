@@ -18,10 +18,13 @@ if ((is_linux || is_chromeos) && rtc_use_pipewire) {
     ]
   }
 
-  pkg_config("pipewire") {
-    packages = [ "libpipewire-0.3" ]
-    if (!rtc_link_pipewire) {
-      ignore_libs = true
+  if (rtc_link_pipewire) {
+    pkg_config("pipewire") {
+      packages = [ "libpipewire-0.3" ]
+    }
+  } else {
+    config("pipewire") {
+      configs = [ "//third_party/pipewire:pipewire_include_config" ]
     }
   }
 
