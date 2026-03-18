@@ -112,10 +112,9 @@ bool SortNetworks(const Network* a, const Network* b) {
 uint16_t ComputeNetworkCostByType(int type,
                                   bool is_vpn,
                                   bool use_differentiated_cellular_costs,
-                                  bool add_network_cost_to_vpn,
                                   NetworkSlice network_slice,
                                   bool add_network_cost_for_slice) {
-  int vpnCost = (is_vpn && add_network_cost_to_vpn) ? kNetworkCostVpn : 0;
+  int vpnCost = is_vpn ? kNetworkCostVpn : 0;
   uint16_t slice_cost =
       (add_network_cost_for_slice && network_slice != NetworkSlice::NO_SLICE)
           ? kNetworkCostSlice
@@ -1248,13 +1247,11 @@ uint16_t Network::GetCost(const FieldTrialsView& field_trials) const {
   AdapterType type = IsVpn() ? underlying_type_for_vpn_ : type_;
   const bool use_differentiated_cellular_costs =
       field_trials.IsEnabled("WebRTC-UseDifferentiatedCellularCosts");
-  const bool add_network_cost_to_vpn =
-      field_trials.IsEnabled("WebRTC-AddNetworkCostToVpn");
   const bool add_network_cost_for_slice =
       field_trials.IsEnabled("WebRTC-UnifiedCommunications");
-  return ComputeNetworkCostByType(
-      type, IsVpn(), use_differentiated_cellular_costs, add_network_cost_to_vpn,
-      network_slice(), add_network_cost_for_slice);
+  return ComputeNetworkCostByType(type, IsVpn(),
+                                  use_differentiated_cellular_costs,
+                                  network_slice(), add_network_cost_for_slice);
 }
 
 // This is the inverse of ComputeNetworkCostByType().
