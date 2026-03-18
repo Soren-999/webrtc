@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ecec2bd_51ae7c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T07:48:05Z",
+      "side": 1,
+      "message": "Sergey, does ignoring level when deciding \"is subset of\" make sense to you?",
+      "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bf253f_53f47ec4",
+        "filename": "api/video_codecs/h264_profile_level_id.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T07:48:05Z",
+      "side": 1,
+      "message": "In the case where both profiles are identical, but not parsed into a specific ProfileLevelId by ParseSdpForH264ProfileLevelId, this will return false. Is that intended behavior?",
+      "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca28553a_b9b90bc0",
+        "filename": "media/engine/internal_decoder_factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T07:48:05Z",
+      "side": 1,
+      "message": "This comparison ignores level (ie constrained level 5 is treated as a subset of High level 2). Is that appropriate?",
+      "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
