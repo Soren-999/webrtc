@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c72da0f_c7434c1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T21:17:10Z",
+      "side": 1,
+      "message": "Some worries about the class now that it\u0027s a standalone fixture. I think it may easily become a popular one, so let\u0027s make sure it\u0027s right.",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4dbf597_be1f28fa",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T21:17:10Z",
+      "side": 1,
+      "message": "Should it also RTC_DCHECK(!worker_thread_-\u003eIsCurrent())?",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3140b26a_55755780",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T21:17:10Z",
+      "side": 1,
+      "message": "I\u0027m a bit skeptical on this one. This means that going out of scope (which is syntactically invisible in the calling logic) will trigger not only a blocking call with an unknowable effects tree, but it will trigger a callback to the same thread, meaning that arbitrary code may be executed in a place where you can\u0027t see from the code that it\u0027s going to happen.\n\nI suspect that it may make calling code easier to read if Run() is explicit-only, and that the destructor CHECKs on tasks_.empty().",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a00b99_b4b2d4f7",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T21:17:10Z",
+      "side": 1,
+      "message": "This may be a distraction, but I wonder whether there should be task safeties here.\nIn particular, if the worker thread object is stopped or deleted before BlockingCall, will BlockingCall CHECK or crash?",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c31f176_56ad2b64",
+        "filename": "pc/scoped_operations_batcher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T21:17:10Z",
+      "side": 1,
+      "message": "Given that the batcher takes the thread to execute on as an argument (good!), should the documentation refer to it as \"a worker thread\"?",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9fedd2_0db880c4",
+        "filename": "pc/scoped_operations_batcher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T21:17:10Z",
+      "side": 1,
+      "message": "waiting with the std::alternative until a later CL?",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
