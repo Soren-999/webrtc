@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e6d448_3455d5b9",
+        "filename": "api/video_codecs/h264_profile_level_id.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-03-18T08:08:29Z",
+      "side": 1,
+      "message": "`superset` is a negotiated format and is expected to be parsable. If we could not parse it, can we decode it? Returning false seems the right thing to do in this case.\n\nIs is not different from what we had before: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/h264_profile_level_id.cc;l\u003d307;drc\u003d921ba4cd77eea38c941a62da3e1d9166dea462f1",
+      "parentUuid": "38bf253f_53f47ec4",
+      "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca28553a_b9b90bc0",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-18T07:48:05Z",
       "side": 1,
       "message": "This comparison ignores level (ie constrained level 5 is treated as a subset of High level 2). Is that appropriate?",
+      "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7f338a_97e3b69b",
+        "filename": "media/engine/internal_decoder_factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-03-18T08:08:29Z",
+      "side": 1,
+      "message": "Ideally we should check level as well. We didn\u0027t check it before: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/sdp_video_format.cc;l\u003d89;drc\u003d251e7d8d82fc3d5e9593d989f8aa1d92f43d7adf. I.e., no regression.\n\nBut I realized that packetization type comparison has gone: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/sdp_video_format.cc;l\u003d90;drc\u003d251e7d8d82fc3d5e9593d989f8aa1d92f43d7adf\n\nShaofan, could you add it?",
+      "parentUuid": "ca28553a_b9b90bc0",
       "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
