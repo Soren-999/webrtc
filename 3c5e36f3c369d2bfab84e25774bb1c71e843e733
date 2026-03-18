@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf20acc7_d416e703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T07:55:47Z",
+      "side": 1,
+      "message": "No changes from 22 to 27, so reapplying stamp.",
+      "revId": "3c5e36f3c369d2bfab84e25774bb1c71e843e733",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
