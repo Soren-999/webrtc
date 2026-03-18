@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d30fb4_718edec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-18T08:58:53Z",
+      "side": 1,
+      "message": "Depends on https://chromium-review.googlesource.com/c/chromium/src/+/7678490.",
+      "revId": "3cf5534db6a7b6cf0cec7df91356d6179bdc7c69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
