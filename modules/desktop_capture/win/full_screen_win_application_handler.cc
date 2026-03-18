@@ -246,15 +246,22 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindEditorWindow(
   }
 
   if (editor_ids.size() != 1) {
-    RecordFullScreenFindEditorResult(
-        FullScreenFindEditorResult::kFailureDueToSameTitleWindows);
+    auto result = FullScreenFindEditorResult::kFailureDueToSameTitleWindows;
+    if (previous_find_editor_result_ != result) {
+      RecordFullScreenFindEditorResult(result);
+      previous_find_editor_result_ = result;
+    }
     // If `editor_ids` has more than one id, then there are multiple open
     // editors with the same title as the full screen slide show and then
     // there's no way of knowing which editor has opened the slide show.
     return 0;
   }
 
-  RecordFullScreenFindEditorResult(FullScreenFindEditorResult::kSuccess);
+  auto result = FullScreenFindEditorResult::kSuccess;
+  if (previous_find_editor_result_ != result) {
+    RecordFullScreenFindEditorResult(result);
+    previous_find_editor_result_ = result;
+  }
   return *editor_ids.begin();
 }
 
