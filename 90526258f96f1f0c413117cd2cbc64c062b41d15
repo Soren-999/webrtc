@@ -130,6 +130,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2741b8c_0e9618d5",
+        "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-18T09:34:16Z",
+      "side": 1,
+      "message": "Removed now in favor of https://webrtc-review.googlesource.com/c/src/+/457920.",
+      "parentUuid": "2bc7c36d_c4b8a914",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "510d7c31_fb0af73d",
@@ -143,6 +167,30 @@
       "writtenOn": "2026-03-12T21:27:49Z",
       "side": 1,
       "message": "If it\u0027s just derived from, it should be updated to avoid it if possible. If it\u0027s a requirement of how the interface is structured, that should be commented; though I believe it\u0027s preferred now in Chromium at least to only annotate the spots that need it, it seems that for WebRTC that may be this file: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/unsafe_buffers_paths.txt instead of this #pragma",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "90526258f96f1f0c413117cd2cbc64c062b41d15",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7ba87a_c3b33017",
+        "filename": "modules/desktop_capture/linux/wayland/pipewire_compat.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-18T09:34:16Z",
+      "side": 1,
+      "message": "Removed now in favor of https://webrtc-review.googlesource.com/c/src/+/457920.",
+      "parentUuid": "510d7c31_fb0af73d",
       "range": {
         "startLine": 20,
         "startChar": 0,
