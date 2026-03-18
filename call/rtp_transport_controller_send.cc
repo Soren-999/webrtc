@@ -117,8 +117,6 @@ RtpTransportControllerSend::RtpTransportControllerSend(
       initial_config_(env_),
       reset_feedback_on_route_change_(
           !env_.field_trials().IsEnabled("WebRTC-Bwe-NoFeedbackReset")),
-      add_pacing_to_cwin_(env_.field_trials().IsEnabled(
-          "WebRTC-AddPacingToCongestionWindowPushback")),
       reset_bwe_on_adapter_id_change_(
           env_.field_trials().IsEnabled("WebRTC-Bwe-ResetOnAdapterIdChange")),
       relay_bandwidth_cap_("relay_cap", DataRate::PlusInfinity()),
@@ -868,8 +866,7 @@ void RtpTransportControllerSend::UpdateControllerWithTimeInterval() {
   RTC_DCHECK(controller_);
   ProcessInterval msg;
   msg.at_time = env_.clock().CurrentTime();
-  if (add_pacing_to_cwin_)
-    msg.pacer_queue = pacer_.QueueSizeData();
+  msg.pacer_queue = pacer_.QueueSizeData();
   PostUpdates(controller_->OnProcessInterval(msg));
 }
 

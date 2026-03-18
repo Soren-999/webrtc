@@ -266,9 +266,6 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-AddNetworkCostToVpn',
                42223280,
                date(2024, 4, 1)),
-    FieldTrial('WebRTC-AddPacingToCongestionWindowPushback',
-               42220204,
-               date(2024, 4, 1)),
     FieldTrial('WebRTC-AdjustOpusBandwidth',
                42233664,
                date(2024, 4, 1)),
@@ -932,7 +929,7 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
 ])  # yapf: disable
 
 POLICY_EXEMPT_FIELD_TRIALS_DIGEST: str = \
-    '71d9f133598bcdbc40f515029be48e9ce8619d36'
+    '16278a798ab84be1484b9ae082178446f782cfcf'
 
 REGISTERED_FIELD_TRIALS: FrozenSet[FieldTrial] = ACTIVE_FIELD_TRIALS.union(
     POLICY_EXEMPT_FIELD_TRIALS)

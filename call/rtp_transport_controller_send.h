@@ -235,7 +235,6 @@ class RtpTransportControllerSend final
   StreamsConfig streams_config_ RTC_GUARDED_BY(sequence_checker_);
 
   const bool reset_feedback_on_route_change_;
-  const bool add_pacing_to_cwin_;
   const bool reset_bwe_on_adapter_id_change_;
 
   FieldTrialParameter<DataRate> relay_bandwidth_cap_;
