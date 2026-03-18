@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0501cf03_0b6620c2",
+        "filename": "api/video_codecs/h264_profile_level_id.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T08:36:20Z",
+      "side": 1,
+      "message": "My worry is if this function sneaks its way into comparisons with remote SDP and implementations with custom codec factories. We could end up with a situation where profile-level-id\u003dabcdef doesn\u0027t match profile-level-id\u003dabcdef despite both being valid (but non-default) profile-level-id values.",
+      "parentUuid": "45e6d448_3455d5b9",
+      "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca28553a_b9b90bc0",
