@@ -213,13 +213,28 @@ class RTC_EXPORT Network {
                 description,
                 prefix,
                 prefix_length,
-                ADAPTER_TYPE_UNKNOWN) {}
+                ADAPTER_TYPE_UNKNOWN,
+                NetworkSlice::NO_SLICE) {}
 
   Network(absl::string_view name,
           absl::string_view description,
           const IPAddress& prefix,
           int prefix_length,
-          AdapterType type);
+          AdapterType type)
+      : Network(name,
+                description,
+                prefix,
+                prefix_length,
+                type,
+                NetworkSlice::NO_SLICE) {}
+
+  Network(absl::string_view name,
+          absl::string_view description,
+          const IPAddress& prefix,
+          int prefix_length,
+          AdapterType type,
+          NetworkSlice slice);
+
   // A Network is immovable.
   Network(const Network&) = delete;
   Network& operator=(const Network&) = delete;
@@ -503,7 +518,8 @@ class RTC_EXPORT NetworkManagerBase : public NetworkManager {
                                          absl::string_view description,
                                          const IPAddress& prefix,
                                          int prefix_length,
-                                         AdapterType type) const;
+                                         AdapterType type,
+                                         NetworkSlice slice) const;
 
  private:
   friend class NetworkTest;

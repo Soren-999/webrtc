@@ -364,9 +364,10 @@ std::unique_ptr<Network> NetworkManagerBase::CreateNetwork(
     absl::string_view description,
     const IPAddress& prefix,
     int prefix_length,
-    AdapterType type) const {
+    AdapterType type,
+    NetworkSlice slice) const {
   return std::make_unique<Network>(name, description, prefix, prefix_length,
-                                   type);
+                                   type, slice);
 }
 
 std::vector<const Network*> NetworkManagerBase::GetAnyAddressNetworks() {
@@ -374,7 +375,8 @@ std::vector<const Network*> NetworkManagerBase::GetAnyAddressNetworks() {
   if (!ipv4_any_address_network_) {
     const IPAddress ipv4_any_address(INADDR_ANY);
     ipv4_any_address_network_ =
-        CreateNetwork("any", "any", ipv4_any_address, 0, ADAPTER_TYPE_ANY);
+        CreateNetwork("any", "any", ipv4_any_address, 0, ADAPTER_TYPE_ANY,
+                      NetworkSlice::NO_SLICE);
     ipv4_any_address_network_->set_default_local_address_provider(this);
     ipv4_any_address_network_->set_mdns_responder_provider(this);
     ipv4_any_address_network_->AddIP(ipv4_any_address);
@@ -384,7 +386,8 @@ std::vector<const Network*> NetworkManagerBase::GetAnyAddressNetworks() {
   if (!ipv6_any_address_network_) {
     const IPAddress ipv6_any_address(in6addr_any);
     ipv6_any_address_network_ =
-        CreateNetwork("any", "any", ipv6_any_address, 0, ADAPTER_TYPE_ANY);
+        CreateNetwork("any", "any", ipv6_any_address, 0, ADAPTER_TYPE_ANY,
+                      NetworkSlice::NO_SLICE);
     ipv6_any_address_network_->set_default_local_address_provider(this);
     ipv6_any_address_network_->set_mdns_responder_provider(this);
     ipv6_any_address_network_->AddIP(ipv6_any_address);
@@ -712,8 +715,9 @@ void BasicNetworkManager::ConvertIfAddrs(
       if_info.adapter_type = ADAPTER_TYPE_VPN;
     }
 
-    auto network = CreateNetwork(cursor->ifa_name, cursor->ifa_name, prefix,
-                                 prefix_length, if_info.adapter_type);
+    auto network =
+        CreateNetwork(cursor->ifa_name, cursor->ifa_name, prefix, prefix_length,
+                      if_info.adapter_type, if_info.slice);
     network->set_default_local_address_provider(this);
     network->set_scope_id(scope_id);
     network->AddIP(ip);
@@ -724,7 +728,6 @@ void BasicNetworkManager::ConvertIfAddrs(
     }
     network->set_underlying_type_for_vpn(if_info.underlying_type_for_vpn);
     network->set_network_preference(if_info.network_preference);
-    network->set_network_slice(if_info.slice);
     if (include_ignored || !network->ignored()) {
       current_networks[key] = network.get();
       networks->push_back(std::move(network));
@@ -920,8 +923,9 @@ bool BasicNetworkManager::CreateNetworks(
             adapter_type = ADAPTER_TYPE_VPN;
           }
 
-          auto new_network = CreateNetwork(name, description, prefix,
-                                           prefix_length, adapter_type);
+          auto new_network =
+              CreateNetwork(name, description, prefix, prefix_length,
+                            adapter_type, NetworkSlice::NO_SLICE);
           new_network->set_underlying_type_for_vpn(underlying_type_for_vpn);
           new_network->set_default_local_address_provider(this);
           new_network->set_mdns_responder_provider(this);
@@ -1142,7 +1146,8 @@ Network::Network(absl::string_view name,
                  absl::string_view desc,
                  const IPAddress& prefix,
                  int prefix_length,
-                 AdapterType type)
+                 AdapterType type,
+                 NetworkSlice slice)
     : name_(name),
       description_(desc),
       prefix_(prefix),
@@ -1151,7 +1156,8 @@ Network::Network(absl::string_view name,
       scope_id_(0),
       ignored_(false),
       type_(type),
-      preference_(0) {}
+      preference_(0),
+      network_slice_(slice) {}
 
 Network::~Network() = default;
 
@@ -1167,6 +1173,7 @@ std::unique_ptr<Network> Network::Clone() const {
   clone->active_ = active_;
   clone->id_ = id_;
   clone->network_preference_ = network_preference_;
+  clone->network_slice_ = network_slice_;
   return clone;
 }
 

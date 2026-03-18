@@ -1532,8 +1532,7 @@ TEST_P(NetworkTestWithDifferentiatedCellular, NetworkCostSlice_Default) {
   EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
 
   Network net1("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64,
-               ADAPTER_TYPE_CELLULAR_5G);
-  net1.set_network_slice(NetworkSlice::UNIFIED_COMMUNICATIONS);
+               ADAPTER_TYPE_CELLULAR_5G, NetworkSlice::UNIFIED_COMMUNICATIONS);
 
   Network net2("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64,
                ADAPTER_TYPE_CELLULAR_5G);
@@ -1549,8 +1548,7 @@ TEST_P(NetworkTestWithDifferentiatedCellular, NetworkCostSlice_Disabled) {
   EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
 
   Network net1("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64,
-               ADAPTER_TYPE_CELLULAR_5G);
-  net1.set_network_slice(NetworkSlice::UNIFIED_COMMUNICATIONS);
+               ADAPTER_TYPE_CELLULAR_5G, NetworkSlice::UNIFIED_COMMUNICATIONS);
 
   Network net2("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64,
                ADAPTER_TYPE_CELLULAR_5G);
@@ -1567,8 +1565,7 @@ TEST_P(NetworkTestWithDifferentiatedCellular,
   EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
 
   Network net1("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64,
-               ADAPTER_TYPE_CELLULAR_5G);
-  net1.set_network_slice(NetworkSlice::UNIFIED_COMMUNICATIONS);
+               ADAPTER_TYPE_CELLULAR_5G, NetworkSlice::UNIFIED_COMMUNICATIONS);
 
   Network net2("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64,
                ADAPTER_TYPE_CELLULAR_5G);
@@ -1583,8 +1580,8 @@ TEST_F(NetworkTest, NetworkCostSlice_IgnoredWhenInapplicable) {
   IPAddress ip1;
   EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
 
-  Network net1("wlan", "wlan", TruncateIP(ip1, 64), 64, ADAPTER_TYPE_WIFI);
-  net1.set_network_slice(NetworkSlice::UNIFIED_COMMUNICATIONS);
+  Network net1("wlan", "wlan", TruncateIP(ip1, 64), 64, ADAPTER_TYPE_WIFI,
+               NetworkSlice::UNIFIED_COMMUNICATIONS);
 
   Network net2("wlan", "wlan", TruncateIP(ip1, 64), 64, ADAPTER_TYPE_WIFI);
 
@@ -1664,9 +1661,8 @@ TEST_P(NetworkTestWithDifferentiatedCellular,
         differentiated_cellular_enabled ? actual_type : ADAPTER_TYPE_CELLULAR;
 
     {
-      Network net1("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64);
-      net1.set_type(actual_type);
-      net1.set_network_slice(NetworkSlice::UNIFIED_COMMUNICATIONS);
+      Network net1("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64, actual_type,
+                   NetworkSlice::UNIFIED_COMMUNICATIONS);
 
       auto [guess, vpn, network_slice] =
           Network::GuessAdapterFromNetworkCost(net1.GetCost(field_trials));
@@ -1677,10 +1673,9 @@ TEST_P(NetworkTestWithDifferentiatedCellular,
     }
 
     {
-      Network net2("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64);
-      net2.set_type(ADAPTER_TYPE_VPN);
+      Network net2("rmnet1", "rmnet1", TruncateIP(ip1, 64), 64,
+                   ADAPTER_TYPE_VPN, NetworkSlice::UNIFIED_COMMUNICATIONS);
       net2.set_underlying_type_for_vpn(actual_type);
-      net2.set_network_slice(NetworkSlice::UNIFIED_COMMUNICATIONS);
 
       auto [guess, vpn, network_slice] =
           Network::GuessAdapterFromNetworkCost(net2.GetCost(field_trials));
