@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a67e00e_11a5e1ad",
+        "filename": "modules/desktop_capture/win/full_screen_win_application_handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-03-18T14:51:32Z",
+      "side": 1,
+      "message": "nit: to reduce code duplication I suggest you put the logic into `RecordFullScreenFindEditorResult`, rename it `MaybeRecordFullScreenFindEditorResult` or `RecordFullScreenFindEditorResultNoRepeats`. Simplest thing would be to pass it a reference of a `previous_find_editor_result_` too.",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 46
+      },
+      "revId": "051ee5def268ed222de3f3c5c71f077cc08510cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
