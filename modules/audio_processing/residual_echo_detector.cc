@@ -61,8 +61,7 @@ void ResidualEchoDetector::AnalyzeRenderAudio(
     ArrayView<const float> render_audio) {
   // Dump debug data assuming 48 kHz sample rate (if this assumption is not
   // valid the dumped audio will need to be converted offline accordingly).
-  data_dumper_->DumpWav("ed_render", render_audio.size(), render_audio.data(),
-                        48000, 1);
+  data_dumper_->DumpWav("ed_render", render_audio, 48000, 1);
 
   if (render_buffer_.Size() == 0) {
     frames_since_zero_buffer_size_ = 0;
@@ -82,8 +81,7 @@ void ResidualEchoDetector::AnalyzeCaptureAudio(
     ArrayView<const float> capture_audio) {
   // Dump debug data assuming 48 kHz sample rate (if this assumption is not
   // valid the dumped audio will need to be converted offline accordingly).
-  data_dumper_->DumpWav("ed_capture", capture_audio.size(),
-                        capture_audio.data(), 48000, 1);
+  data_dumper_->DumpWav("ed_capture", capture_audio, 48000, 1);
 
   if (first_process_call_) {
     // On the first process call (so the start of a call), we must flush the

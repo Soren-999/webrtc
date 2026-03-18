@@ -466,7 +466,7 @@ void EchoRemoverImpl::ProcessCapture(
 
   data_dumper_->DumpWav("aec3_output_linear",
                         y->View(/*band=*/0, /*channel=*/0), 16000, 1);
-  data_dumper_->DumpWav("aec3_output_linear2", kBlockSize, &e[0][0], 16000, 1);
+  data_dumper_->DumpWav("aec3_output_linear2", e[0], 16000, 1);
 
   // Estimate the comfort noise.
   cng_.Compute(aec_state_.SaturatedCapture(), nearend_spectrum, comfort_noise,
@@ -516,8 +516,8 @@ void EchoRemoverImpl::ProcessCapture(
   metrics_.Update(aec_state_, cng_.NoiseSpectrum()[0], G);
 
   // Debug outputs for the purpose of development and analysis.
-  data_dumper_->DumpWav("aec3_echo_estimate", kBlockSize,
-                        &subtractor_output[0].s_refined[0], 16000, 1);
+  data_dumper_->DumpWav("aec3_echo_estimate", subtractor_output[0].s_refined, 16000,
+                        1);
   data_dumper_->DumpRaw("aec3_output", y->View(/*band=*/0, /*channel=*/0));
   data_dumper_->DumpRaw("aec3_narrow_render",
                         render_signal_analyzer_.NarrowPeakBand() ? 1 : 0);

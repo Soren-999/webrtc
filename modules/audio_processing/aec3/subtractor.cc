@@ -334,10 +334,8 @@ void Subtractor::Process(const RenderBuffer& render_buffer,
                   [](float& a) { a = SafeClamp(a, -32768.f, 32767.f); });
 
     if (ch == 0) {
-      data_dumper_->DumpWav("aec3_refined_filters_output", kBlockSize,
-                            &e_refined[0], 16000, 1);
-      data_dumper_->DumpWav("aec3_coarse_filter_output", kBlockSize,
-                            &e_coarse[0], 16000, 1);
+      data_dumper_->DumpWav("aec3_refined_filters_output", e_refined, 16000, 1);
+      data_dumper_->DumpWav("aec3_coarse_filter_output", e_coarse, 16000, 1);
     }
   }
 }

@@ -119,21 +119,6 @@ class ApmDataDumper {
   }
 
   void DumpRaw([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] size_t v_length,
-               [[maybe_unused]] const double* v,
-               [[maybe_unused]] int dump_set = kDefaultDumpSet) {
-#if WEBRTC_APM_DEBUG_DUMP == 1
-    if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
-      return;
-
-    if (recording_activated_) {
-      FILE* file = GetRawFile(name);
-      fwrite(v, sizeof(v[0]), v_length, file);
-    }
-#endif
-  }
-
-  void DumpRaw([[maybe_unused]] absl::string_view name,
                [[maybe_unused]] ArrayView<const double> v,
                [[maybe_unused]] int dump_set = kDefaultDumpSet) {
 #if WEBRTC_APM_DEBUG_DUMP == 1
@@ -141,7 +126,8 @@ class ApmDataDumper {
       return;
 
     if (recording_activated_) {
-      DumpRaw(name, v.size(), v.data());
+      FILE* file = GetRawFile(name);
+      fwrite(v.data(), sizeof(v[0]), v.size(), file);
     }
 #endif
   }
@@ -161,21 +147,6 @@ class ApmDataDumper {
   }
 
   void DumpRaw([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] size_t v_length,
-               [[maybe_unused]] const float* v,
-               [[maybe_unused]] int dump_set = kDefaultDumpSet) {
-#if WEBRTC_APM_DEBUG_DUMP == 1
-    if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
-      return;
-
-    if (recording_activated_) {
-      FILE* file = GetRawFile(name);
-      fwrite(v, sizeof(v[0]), v_length, file);
-    }
-#endif
-  }
-
-  void DumpRaw([[maybe_unused]] absl::string_view name,
                [[maybe_unused]] ArrayView<const float> v,
                [[maybe_unused]] int dump_set = kDefaultDumpSet) {
 #if WEBRTC_APM_DEBUG_DUMP == 1
@@ -183,7 +154,8 @@ class ApmDataDumper {
       return;
 
     if (recording_activated_) {
-      DumpRaw(name, v.size(), v.data());
+      FILE* file = GetRawFile(name);
+      fwrite(v.data(), sizeof(v[0]), v.size(), file);
     }
 #endif
   }
@@ -202,24 +174,6 @@ class ApmDataDumper {
   }
 
   void DumpRaw([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] size_t v_length,
-               [[maybe_unused]] const bool* v,
-               [[maybe_unused]] int dump_set = kDefaultDumpSet) {
-#if WEBRTC_APM_DEBUG_DUMP == 1
-    if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
-      return;
-
-    if (recording_activated_) {
-      FILE* file = GetRawFile(name);
-      for (size_t k = 0; k < v_length; ++k) {
-        int16_t value = static_cast<int16_t>(v[k]);
-        fwrite(&value, sizeof(value), 1, file);
-      }
-    }
-#endif
-  }
-
-  void DumpRaw([[maybe_unused]] absl::string_view name,
                [[maybe_unused]] ArrayView<const bool> v,
                [[maybe_unused]] int dump_set = kDefaultDumpSet) {
 #if WEBRTC_APM_DEBUG_DUMP == 1
@@ -227,7 +181,11 @@ class ApmDataDumper {
       return;
 
     if (recording_activated_) {
-      DumpRaw(name, v.size(), v.data());
+      FILE* file = GetRawFile(name);
+      for (bool bool_val : v) {
+        int16_t value = static_cast<int16_t>(bool_val);
+        fwrite(&value, sizeof(value), 1, file);
+      }
     }
 #endif
   }
@@ -247,21 +205,6 @@ class ApmDataDumper {
   }
 
   void DumpRaw([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] size_t v_length,
-               [[maybe_unused]] const int16_t* v,
-               [[maybe_unused]] int dump_set = kDefaultDumpSet) {
-#if WEBRTC_APM_DEBUG_DUMP == 1
-    if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
-      return;
-
-    if (recording_activated_) {
-      FILE* file = GetRawFile(name);
-      fwrite(v, sizeof(v[0]), v_length, file);
-    }
-#endif
-  }
-
-  void DumpRaw([[maybe_unused]] absl::string_view name,
                [[maybe_unused]] ArrayView<const int16_t> v,
                [[maybe_unused]] int dump_set = kDefaultDumpSet) {
 #if WEBRTC_APM_DEBUG_DUMP == 1
@@ -269,7 +212,8 @@ class ApmDataDumper {
       return;
 
     if (recording_activated_) {
-      DumpRaw(name, v.size(), v.data());
+      FILE* file = GetRawFile(name);
+      fwrite(v.data(), sizeof(v[0]), v.size(), file);
     }
 #endif
   }
@@ -289,8 +233,7 @@ class ApmDataDumper {
   }
 
   void DumpRaw([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] size_t v_length,
-               [[maybe_unused]] const int32_t* v,
+               [[maybe_unused]] ArrayView<const int32_t> v,
                [[maybe_unused]] int dump_set = kDefaultDumpSet) {
 #if WEBRTC_APM_DEBUG_DUMP == 1
     if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
@@ -298,7 +241,7 @@ class ApmDataDumper {
 
     if (recording_activated_) {
       FILE* file = GetRawFile(name);
-      fwrite(v, sizeof(v[0]), v_length, file);
+      fwrite(v.data(), sizeof(v[0]), v.size(), file);
     }
 #endif
   }
@@ -318,8 +261,7 @@ class ApmDataDumper {
   }
 
   void DumpRaw([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] size_t v_length,
-               [[maybe_unused]] const size_t* v,
+               [[maybe_unused]] ArrayView<const size_t> v,
                [[maybe_unused]] int dump_set = kDefaultDumpSet) {
 #if WEBRTC_APM_DEBUG_DUMP == 1
     if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
@@ -327,49 +269,7 @@ class ApmDataDumper {
 
     if (recording_activated_) {
       FILE* file = GetRawFile(name);
-      fwrite(v, sizeof(v[0]), v_length, file);
-    }
-#endif
-  }
-
-  void DumpRaw([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] ArrayView<const int32_t> v,
-               [[maybe_unused]] int dump_set = kDefaultDumpSet) {
-#if WEBRTC_APM_DEBUG_DUMP == 1
-    if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
-      return;
-
-    if (recording_activated_) {
-      DumpRaw(name, v.size(), v.data());
-    }
-#endif
-  }
-
-  void DumpRaw(absl::string_view name,
-               ArrayView<const size_t> v,
-               int dump_set = kDefaultDumpSet) {
-#if WEBRTC_APM_DEBUG_DUMP == 1
-    if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
-      return;
-
-    DumpRaw(name, v.size(), v.data());
-#endif
-  }
-
-  void DumpWav([[maybe_unused]] absl::string_view name,
-               [[maybe_unused]] size_t v_length,
-               [[maybe_unused]] const float* v,
-               [[maybe_unused]] int sample_rate_hz,
-               [[maybe_unused]] int num_channels,
-               [[maybe_unused]] int dump_set = kDefaultDumpSet) {
-#if WEBRTC_APM_DEBUG_DUMP == 1
-    if (dump_set_to_use_ && *dump_set_to_use_ != dump_set)
-      return;
-
-    if (recording_activated_) {
-      WavWriter* file = GetWavFile(name, sample_rate_hz, num_channels,
-                                   WavFile::SampleFormat::kFloat);
-      file->WriteSamples(v, v_length);
+      fwrite(v.data(), sizeof(v[0]), v.size(), file);
     }
 #endif
   }
@@ -384,7 +284,9 @@ class ApmDataDumper {
       return;
 
     if (recording_activated_) {
-      DumpWav(name, v.size(), v.data(), sample_rate_hz, num_channels);
+      WavWriter* file = GetWavFile(name, sample_rate_hz, num_channels,
+                                   WavFile::SampleFormat::kFloat);
+      file->WriteSamples(v.data(), v.size());
     }
 #endif
   }
