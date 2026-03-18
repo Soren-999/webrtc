@@ -263,9 +263,6 @@ INDEFINITE = date(datetime.MAXYEAR, 1, 1)
 # POLICY_EXEMPT_FIELD_TRIALS_DIGEST.
 POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     # keep-sorted start
-    FieldTrial('WebRTC-AddNetworkCostToVpn',
-               42223280,
-               date(2024, 4, 1)),
     FieldTrial('WebRTC-AddPacingToCongestionWindowPushback',
                42220204,
                date(2024, 4, 1)),
@@ -932,7 +929,7 @@ POLICY_EXEMPT_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
 ])  # yapf: disable
 
 POLICY_EXEMPT_FIELD_TRIALS_DIGEST: str = \
-    '71d9f133598bcdbc40f515029be48e9ce8619d36'
+    '49ab2dbfb2174968f232fee60320b88c029df572'
 
 REGISTERED_FIELD_TRIALS: FrozenSet[FieldTrial] = ACTIVE_FIELD_TRIALS.union(
     POLICY_EXEMPT_FIELD_TRIALS)

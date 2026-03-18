@@ -1475,26 +1475,9 @@ TEST_F(NetworkTest, WebRTC_BindUsingInterfaceName) {
 }
 #endif
 
-TEST_F(NetworkTest, NetworkCostVpn_Default) {
-  IPAddress ip1;
-  EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
+
+TEST_F(NetworkTest, NetworkCostVpn) {
   FieldTrials field_trials = CreateTestFieldTrials();
-
-  Network* net1 = new Network("em1", "em1", TruncateIP(ip1, 64), 64);
-  net1->set_type(ADAPTER_TYPE_VPN);
-  net1->set_underlying_type_for_vpn(ADAPTER_TYPE_ETHERNET);
-
-  Network* net2 = new Network("em1", "em1", TruncateIP(ip1, 64), 64);
-  net2->set_type(ADAPTER_TYPE_ETHERNET);
-
-  EXPECT_EQ(net1->GetCost(field_trials), net2->GetCost(field_trials));
-  delete net1;
-  delete net2;
-}
-
-TEST_F(NetworkTest, NetworkCostVpn_VpnMoreExpensive) {
-  FieldTrials field_trials =
-      CreateTestFieldTrials("WebRTC-AddNetworkCostToVpn/Enabled/");
 
   IPAddress ip1;
   EXPECT_TRUE(IPFromString("2400:4030:1:2c00:be30:0:0:1", &ip1));
@@ -1619,7 +1602,6 @@ TEST_F(NetworkTest, GuessAdapterFromNetworkCost_Default) {
 
 TEST_F(NetworkTest, GuessAdapterFromNetworkCost_Vpn) {
   FieldTrials field_trials = CreateTestFieldTrials(
-      "WebRTC-AddNetworkCostToVpn/Enabled/"
       "WebRTC-UseDifferentiatedCellularCosts/Enabled/");
 
   IPAddress ip1;
@@ -1648,7 +1630,6 @@ TEST_F(NetworkTest, GuessAdapterFromNetworkCost_Vpn) {
 TEST_P(NetworkTestWithDifferentiatedCellular,
        GuessAdapterFromNetworkCost_Slice) {
   FieldTrials field_trials = CreateFieldTrials(
-      "WebRTC-AddNetworkCostToVpn/Enabled/"
       "WebRTC-UnifiedCommunications/Enabled/");
 
   bool differentiated_cellular_enabled = GetParam() == "Enabled";
