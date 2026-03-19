@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d798b0aa_ac25adf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-19T09:42:24Z",
+      "side": 1,
+      "message": "Should be sound. Asking questions to check that I understood it correctly.",
+      "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c5b555_06609437",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-19T09:42:24Z",
+      "side": 1,
+      "message": "Is this intended to catch the case where the calling thread and the target thread are the same thread?\nMight want to call it work_thread_is_calling_thread instead.",
+      "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95cd1a8_ceaa35ce",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-19T09:42:24Z",
+      "side": 1,
+      "message": "Not executed by tests? That seems odd - it should have been called in ExecutesReturnedTasksOnCallingThread.",
+      "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0919ee_2a37c0ea",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-19T09:42:24Z",
+      "side": 1,
+      "message": "So asking for a yield in a merged-thread situation does nothing?",
+      "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
