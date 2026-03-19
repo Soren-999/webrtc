@@ -1299,33 +1299,38 @@ bool RtpTransceiver::SetChannelRtpTransport(
   return channel_->SetRtpTransport(rtp_transport);
 }
 
-bool RtpTransceiver::SetChannelLocalContent(
-    const MediaContentDescription* content,
-    SdpType type,
-    std::string& error_desc) {
+absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+RtpTransceiver::SetChannelLocalContent(const MediaContentDescription* content,
+                                       SdpType type,
+                                       std::string& error_desc,
+                                       bool& success) {
   RTC_DCHECK_RUN_ON(context()->signaling_thread());
-  return SetChannelContent([&]() {
-    RTC_DCHECK_RUN_ON(context()->worker_thread());
-    return channel_->SetLocalContent(content, type, error_desc);
-  });
+  return SetChannelContent(
+      [&error_desc, content, type, channel = channel_.get()]() {
+        return channel->SetLocalContent(content, type, error_desc);
+      },
+      success);
 }
 
-bool RtpTransceiver::SetChannelRemoteContent(
-    const MediaContentDescription* content,
-    SdpType type,
-    std::string& error_desc) {
+absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+RtpTransceiver::SetChannelRemoteContent(const MediaContentDescription* content,
+                                        SdpType type,
+                                        std::string& error_desc,
+                                        bool& success) {
   RTC_DCHECK_RUN_ON(context()->signaling_thread());
-  return SetChannelContent([&]() {
-    RTC_DCHECK_RUN_ON(context()->worker_thread());
-    return channel_->SetRemoteContent(content, type, error_desc);
-  });
+  return SetChannelContent(
+      [&error_desc, content, type, channel = channel_.get()]() {
+        return channel->SetRemoteContent(content, type, error_desc);
+      },
+      success);
 }
 
-bool RtpTransceiver::SetChannelContent(
-    absl::AnyInvocable<bool() &&> set_content) {
+absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+RtpTransceiver::SetChannelContent(absl::AnyInvocable<bool() &&> set_content,
+                                  bool& success) {
   RTC_DCHECK_RUN_ON(context()->signaling_thread());
   if (!channel_) {
-    return false;
+    return nullptr;
   }
 
   struct SenderParameters {
@@ -1341,11 +1346,13 @@ bool RtpTransceiver::SetChannelContent(
         {.ssrc = sender->ssrc(), .sender = sender->internal()});
   }
 
-  // Calls the callback on the worker thread, fetches and returns the
-  // RtpParameters for the senders.
-  bool result = context()->worker_thread()->BlockingCall([&]() {
+  return [this, set_content = std::move(set_content),
+          sender_parameters = std::move(sender_parameters),
+          &success]() mutable -> absl::AnyInvocable<void() &&> {
+    RTC_DCHECK_RUN_ON(context()->worker_thread());
     if (!std::move(set_content)()) {
-      return false;
+      success = false;
+      return nullptr;
     }
     for (auto& entry : sender_parameters) {
       if (entry.ssrc != 0) {
@@ -1353,16 +1360,16 @@ bool RtpTransceiver::SetChannelContent(
             channel_->media_send_channel()->GetRtpSendParameters(entry.ssrc);
       }
     }
-    return true;
-  });
+    success = true;
 
-  for (auto& entry : sender_parameters) {
-    if (entry.parameters) {
-      entry.sender->SetCachedParameters(std::move(*entry.parameters));
-    }
-  }
-
-  return result;
+    return [sender_parameters = std::move(sender_parameters)]() mutable {
+      for (auto& entry : sender_parameters) {
+        if (entry.parameters) {
+          entry.sender->SetCachedParameters(std::move(*entry.parameters));
+        }
+      }
+    };
+  };
 }
 
 bool RtpTransceiver::SetChannelPayloadTypeDemuxingEnabled(bool enabled) {
