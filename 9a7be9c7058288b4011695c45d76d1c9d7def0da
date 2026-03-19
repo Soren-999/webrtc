@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e927966f_e1226c72",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-19T19:42:27Z",
+      "side": 1,
+      "message": "This will be MinusInfinity for the first probe? Is that intentional?",
+      "range": {
+        "startLine": 229,
+        "startChar": 32,
+        "endLine": 229,
+        "endChar": 60
+      },
+      "revId": "9a7be9c7058288b4011695c45d76d1c9d7def0da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7267d97a_9075bc12",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-19T19:42:27Z",
+      "side": 1,
+      "message": "Would it be cleaner to set padding_interval_end_time_ here and stop when that time has passed?",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 43
+      },
+      "revId": "9a7be9c7058288b4011695c45d76d1c9d7def0da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ae3927_e1ab8e25",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-19T19:42:27Z",
+      "side": 1,
+      "message": "If target_rate is higher than the max_padding_rate, shouldnt the padding rate be set to max_padding_rate?",
+      "range": {
+        "startLine": 259,
+        "startChar": 55,
+        "endLine": 259,
+        "endChar": 71
+      },
+      "revId": "9a7be9c7058288b4011695c45d76d1c9d7def0da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7b3249_193facb5",
+        "filename": "modules/congestion_controller/scream/scream_network_controller.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-19T19:42:27Z",
+      "side": 1,
+      "message": "Iiuc, this is the end time of ongoing initial probing. Maybe rename to make it more clear that this is the target end time. E.g. `intial_bwe_probe_end_time_`",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "9a7be9c7058288b4011695c45d76d1c9d7def0da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
