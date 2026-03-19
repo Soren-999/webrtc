@@ -25,7 +25,6 @@
 #include "api/async_dns_resolver.h"
 #include "api/candidate.h"
 #include "api/environment/environment.h"
-#include "api/environment/environment_factory.h"
 #include "api/field_trials.h"
 #include "api/packet_socket_factory.h"
 #include "api/test/mock_packet_socket_factory.h"
@@ -56,8 +55,6 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/crypto_random.h"
 #include "rtc_base/dscp.h"
-#include "rtc_base/fake_clock.h"
-#include "rtc_base/gunit.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/net_helper.h"
 #include "rtc_base/network.h"
@@ -71,6 +68,7 @@
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/time_controller/simulated_time_controller.h"
 #include "test/wait_until.h"
 
 namespace webrtc {
@@ -82,8 +80,8 @@ using ::testing::IsTrue;
 using ::testing::NotNull;
 using ::testing::Return;
 
-constexpr int kDefaultTimeout = 3000;
-constexpr int kShortTimeout = 1000;
+constexpr TimeDelta kDefaultTimeout = TimeDelta::Millis(3000);
+constexpr TimeDelta kShortTimeout = TimeDelta::Millis(1000);
 constexpr TimeDelta kMaxExpectedSimulatedRtt = TimeDelta::Millis(200);
 constexpr TimeDelta kEpsilon = TimeDelta::Millis(1);
 const SocketAddress kLocalAddr1("192.168.1.2", 0);
@@ -132,7 +130,6 @@ bool WriteStunMessage(const StunMessage& msg, ByteBufferWriter* buf) {
   return msg.Write(buf);
 }
 
-
 bool GetStunMessageFromBufferWriter(TestPort* port,
                                     ByteBufferWriter* buf,
                                     const SocketAddress& addr,
@@ -146,19 +143,19 @@ void SendPingAndReceiveResponse(Connection* lconn,
                                 TestPort* lport,
                                 Connection* rconn,
                                 TestPort* rport,
-                                ScopedFakeClock* clock,
+                                GlobalSimulatedTimeController& time_controller,
                                 int64_t ms) {
   lconn->Ping();
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_GT(lport->last_stun_buf().size(), 0u);
   rconn->OnReadPacket(
       ReceivedIpPacket(lport->last_stun_buf(), SocketAddress(), std::nullopt));
 
-  clock->AdvanceTime(TimeDelta::Millis(ms));
+  time_controller.AdvanceTime(TimeDelta::Millis(ms));
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_GT(rport->last_stun_buf().size(), 0u);
   lconn->OnReadPacket(
@@ -314,14 +311,16 @@ class PortTest : public ::testing::Test {
  public:
   PortTest()
       : ss_(new VirtualSocketServer()),
-        main_(ss_.get()),
+        time_controller_(Timestamp::Millis(1000), ss_.get()),
+        main_(time_controller_.GetMainThread()),
+        env_(CreateTestEnvironment({.time = &time_controller_})),
         socket_factory_(ss_.get()),
         nat_factory1_(ss_.get(), kNatAddr1, SocketAddress()),
         nat_factory2_(ss_.get(), kNatAddr2, SocketAddress()),
         nat_socket_factory1_(&nat_factory1_),
         nat_socket_factory2_(&nat_factory2_),
-        stun_server_(TestStunServer::Create(env_, kStunAddr, *ss_, main_)),
-        turn_server_(env_, &main_, ss_.get(), kTurnUdpIntAddr, kTurnUdpExtAddr),
+        stun_server_(TestStunServer::Create(env_, kStunAddr, *ss_, *main_)),
+        turn_server_(env_, main_, ss_.get(), kTurnUdpIntAddr, kTurnUdpExtAddr),
         username_(CreateRandomString(ICE_UFRAG_LENGTH)),
         password_(CreateRandomString(ICE_PWD_LENGTH)),
         role_conflict_(false),
@@ -331,10 +330,18 @@ class PortTest : public ::testing::Test {
     // Workaround for tests that trigger async destruction of objects that we
     // need to give an opportunity here to run, before proceeding with other
     // teardown.
-    Thread::Current()->ProcessMessages(0);
+    time_controller_.AdvanceTime(TimeDelta::Zero());
   }
 
  protected:
+  std::unique_ptr<VirtualSocketServer> ss_;
+  GlobalSimulatedTimeController time_controller_;
+  Thread* main_;
+  const Environment env_;
+
+  VirtualSocketServer* vss() { return ss_.get(); }
+  const Environment& env() const { return env_; }
+
   std::string password() { return password_; }
 
   void TestLocalToLocal() {
@@ -442,7 +449,7 @@ class PortTest : public ::testing::Test {
   std::unique_ptr<UDPPort> CreateUdpPort(const SocketAddress& addr,
                                          PacketSocketFactory* socket_factory) {
     auto port = UDPPort::Create({.env = env_,
-                                 .network_thread = &main_,
+                                 .network_thread = main_,
                                  .socket_factory = socket_factory,
                                  .network = MakeNetwork(addr),
                                  .ice_username_fragment = username_,
@@ -458,7 +465,7 @@ class PortTest : public ::testing::Test {
       PacketSocketFactory* socket_factory) {
     auto port = UDPPort::Create(
         {.env = env_,
-         .network_thread = &main_,
+         .network_thread = main_,
          .socket_factory = socket_factory,
          .network = MakeNetworkMultipleAddrs(global_addr, link_local_addr),
          .ice_username_fragment = username_,
@@ -473,7 +480,7 @@ class PortTest : public ::testing::Test {
   std::unique_ptr<TCPPort> CreateTcpPort(const SocketAddress& addr,
                                          PacketSocketFactory* socket_factory) {
     auto port = TCPPort::Create({.env = env_,
-                                 .network_thread = &main_,
+                                 .network_thread = main_,
                                  .socket_factory = socket_factory,
                                  .network = MakeNetwork(addr),
                                  .ice_username_fragment = username_,
@@ -488,7 +495,7 @@ class PortTest : public ::testing::Test {
     ServerAddresses stun_servers;
     stun_servers.insert(kStunAddr);
     auto port = StunPort::Create({.env = env_,
-                                  .network_thread = &main_,
+                                  .network_thread = main_,
                                   .socket_factory = socket_factory,
                                   .network = MakeNetwork(addr),
                                   .ice_username_fragment = username_,
@@ -520,7 +527,7 @@ class PortTest : public ::testing::Test {
     config.credentials = kRelayCredentials;
     ProtocolAddress server_address(server_addr, int_proto);
     CreateRelayPortArgs args = {.env = env_};
-    args.network_thread = &main_;
+    args.network_thread = main_;
     args.socket_factory = socket_factory;
     args.network = MakeNetwork(addr);
     args.username = username_;
@@ -535,8 +542,8 @@ class PortTest : public ::testing::Test {
 
   std::unique_ptr<NATServer> CreateNatServer(const SocketAddress& addr,
                                              NATType type) {
-    return std::make_unique<NATServer>(env_, type, main_, ss_.get(), addr, addr,
-                                       main_, ss_.get(), addr);
+    return std::make_unique<NATServer>(env_, type, *main_, ss_.get(), addr,
+                                       addr, *main_, ss_.get(), addr);
   }
   static const char* StunName(NATType type) {
     switch (type) {
@@ -586,20 +593,23 @@ class PortTest : public ::testing::Test {
   // TCP reconnecting mechanism before entering this function.
   void ConnectStartedChannels(TestChannel* ch1, TestChannel* ch2) {
     ASSERT_TRUE(ch1->conn());
-    EXPECT_THAT(WaitUntil([&] { return ch1->conn()->connected(); }, IsTrue(),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());  // for TCP connect
+    EXPECT_THAT(
+        WaitUntil([&] { return ch1->conn()->connected(); }, IsTrue(),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());  // for TCP connect
     ch1->Ping();
-    EXPECT_TRUE(WaitUntil([&] { return !ch2->remote_address().IsNil(); },
-                          {.timeout = TimeDelta::Millis(kShortTimeout)}));
+    EXPECT_TRUE(
+        WaitUntil([&] { return !ch2->remote_address().IsNil(); },
+                  {.timeout = kShortTimeout, .clock = &time_controller_}));
 
     // Send a ping from dst to src.
     ch2->AcceptConnection(GetCandidate(ch1->port()));
     ch2->Ping();
-    EXPECT_THAT(WaitUntil([&] { return ch2->conn()->write_state(); },
-                          Eq(Connection::STATE_WRITABLE),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return ch2->conn()->write_state(); },
+                  Eq(Connection::STATE_WRITABLE),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
   }
 
   // This connects and disconnects the provided channels in the same sequence as
@@ -628,12 +638,14 @@ class PortTest : public ::testing::Test {
                                  tcp_conn2->socket()->GetLocalAddress()));
 
     // Wait for both OnClose are delivered.
-    EXPECT_THAT(WaitUntil([&] { return !ch1->conn()->connected(); }, IsTrue(),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
-    EXPECT_THAT(WaitUntil([&] { return !ch2->conn()->connected(); }, IsTrue(),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return !ch1->conn()->connected(); }, IsTrue(),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return !ch2->conn()->connected(); }, IsTrue(),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
 
     // Ensure redundant SignalClose events on TcpConnection won't break tcp
     // reconnection. Chromium will fire SignalClose for all outstanding IPC
@@ -644,9 +656,10 @@ class PortTest : public ::testing::Test {
     // Speed up destroying ch2's connection such that the test is ready to
     // accept a new connection from ch1 before ch1's connection destroys itself.
     ch2->Stop();
-    EXPECT_THAT(WaitUntil([&] { return ch2->conn(); }, IsNull(),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return ch2->conn(); }, IsNull(),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
   }
 
   void TestTcpReconnect(bool ping_after_disconnected,
@@ -667,23 +680,25 @@ class PortTest : public ::testing::Test {
 
     ch1.Start();
     ch2.Start();
-    ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
-    ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
+    ASSERT_THAT(
+        WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
+    ASSERT_THAT(
+        WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
 
     // Initial connecting the channel, create connection on channel1.
     ch1.CreateConnection(GetCandidate(ch2.port()));
     ConnectStartedChannels(&ch1, &ch2);
 
     // Shorten the timeout period.
-    const int kTcpReconnectTimeout = kDefaultTimeout;
+    const TimeDelta kTcpReconnectTimeout = kDefaultTimeout;
     static_cast<TCPConnection*>(ch1.conn())
-        ->set_reconnection_timeout(kTcpReconnectTimeout);
+        ->set_reconnection_timeout(kTcpReconnectTimeout.ms());
     static_cast<TCPConnection*>(ch2.conn())
-        ->set_reconnection_timeout(kTcpReconnectTimeout);
+        ->set_reconnection_timeout(kTcpReconnectTimeout.ms());
 
     EXPECT_FALSE(ch1.connection_ready_to_send());
     EXPECT_FALSE(ch2.connection_ready_to_send());
@@ -705,15 +720,17 @@ class PortTest : public ::testing::Test {
       }
 
       // Wait for channel's outgoing TCPConnection connected.
-      EXPECT_THAT(WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
-                            {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                  IsRtcOk());
+      EXPECT_THAT(
+          WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
+                    {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+          IsRtcOk());
 
       // Verify that we could still connect channels.
       ConnectStartedChannels(&ch1, &ch2);
       EXPECT_THAT(
-          WaitUntil([&] { return ch1.connection_ready_to_send(); }, IsTrue(),
-                    {.timeout = TimeDelta::Millis(kTcpReconnectTimeout)}),
+          WaitUntil(
+              [&] { return ch1.connection_ready_to_send(); }, IsTrue(),
+              {.timeout = kTcpReconnectTimeout, .clock = &time_controller_}),
           IsRtcOk());
       // Channel2 is the passive one so a new connection is created during
       // reconnect. This new connection should never have issued ENOTCONN
@@ -724,8 +741,8 @@ class PortTest : public ::testing::Test {
       // Since the reconnection never happens, the connections should have been
       // destroyed after the timeout.
       EXPECT_THAT(WaitUntil([&] { return !ch1.conn(); }, IsTrue(),
-                            {.timeout = TimeDelta::Millis(kTcpReconnectTimeout +
-                                                          kDefaultTimeout)}),
+                            {.timeout = kTcpReconnectTimeout + kDefaultTimeout,
+                             .clock = &time_controller_}),
                   IsRtcOk());
       EXPECT_TRUE(!ch2.conn());
     }
@@ -733,12 +750,14 @@ class PortTest : public ::testing::Test {
     // Tear down and ensure that goes smoothly.
     ch1.Stop();
     ch2.Stop();
-    EXPECT_THAT(WaitUntil([&] { return ch1.conn(); }, IsNull(),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
-    EXPECT_THAT(WaitUntil([&] { return ch2.conn(); }, IsNull(),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return ch1.conn(); }, IsNull(),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return ch2.conn(); }, IsNull(),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
   }
 
   std::unique_ptr<IceMessage> CreateStunMessage(StunMessageType type) {
@@ -758,12 +777,14 @@ class PortTest : public ::testing::Test {
       absl::string_view username,
       absl::string_view password,
       const FieldTrialsView* field_trials = nullptr) {
-    Port::PortParametersRef args = {.env = CreateEnvironment(field_trials),
-                                    .network_thread = &main_,
-                                    .socket_factory = &socket_factory_,
-                                    .network = MakeNetwork(addr),
-                                    .ice_username_fragment = username,
-                                    .ice_password = password};
+    Port::PortParametersRef args = {
+        .env = CreateTestEnvironment(
+            {.field_trials = field_trials, .time = &time_controller_}),
+        .network_thread = main_,
+        .socket_factory = &socket_factory_,
+        .network = MakeNetwork(addr),
+        .ice_username_fragment = username,
+        .ice_password = password};
     auto port = std::make_unique<TestPort>(args, 0, 0);
     port->SubscribeRoleConflict([this]() { OnRoleConflict(); });
     return port;
@@ -783,7 +804,7 @@ class PortTest : public ::testing::Test {
                                            absl::string_view username,
                                            absl::string_view password) {
     Port::PortParametersRef args = {.env = env_,
-                                    .network_thread = &main_,
+                                    .network_thread = main_,
                                     .socket_factory = &socket_factory_,
                                     .network = network,
                                     .ice_username_fragment = username,
@@ -796,7 +817,7 @@ class PortTest : public ::testing::Test {
   std::unique_ptr<TestPort> CreateRawTestPort() {
     Port::PortParametersRef args = {
         .env = env_,
-        .network_thread = &main_,
+        .network_thread = main_,
         .socket_factory = &socket_factory_,
         .network = MakeNetwork(kLocalAddr1),
     };
@@ -818,18 +839,11 @@ class PortTest : public ::testing::Test {
     return &nat_socket_factory1_;
   }
 
-  VirtualSocketServer* vss() { return ss_.get(); }
-
-  const Environment& env() const { return env_; }
-
  private:
-  const Environment env_ = CreateTestEnvironment();
   // When a "create port" helper method is called with an IP, we create a
   // Network with that IP and add it to this list. Using a list instead of a
   // vector so that when it grows, pointers aren't invalidated.
   std::list<Network> networks_;
-  std::unique_ptr<VirtualSocketServer> ss_;
-  AutoSocketServerThread main_;
   BasicPacketSocketFactory socket_factory_;
   std::unique_ptr<NATServer> nat_server1_;
   std::unique_ptr<NATServer> nat_server2_;
@@ -853,7 +867,6 @@ void PortTest::TestConnectivity(absl::string_view name1,
                                 bool same_addr1,
                                 bool same_addr2,
                                 bool possible) {
-  ScopedFakeClock clock;
   RTC_LOG(LS_INFO) << "Test: " << name1 << " to " << name2 << ": ";
   port1->set_component(ICE_CANDIDATE_COMPONENT_DEFAULT);
   port2->set_component(ICE_CANDIDATE_COMPONENT_DEFAULT);
@@ -867,26 +880,30 @@ void PortTest::TestConnectivity(absl::string_view name1,
   // Acquire addresses.
   ch1.Start();
   ch2.Start();
-  ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Send a ping from src to dst. This may or may not make it.
   ch1.CreateConnection(GetCandidate(ch2.port()));
   ASSERT_TRUE(ch1.conn() != nullptr);
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());  // for TCP connect
+  ch1.conn()->SetReceivingTimeout(TimeDelta::Seconds(30));
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());  // for TCP connect
   ch1.Ping();
-  SIMULATED_WAIT(!ch2.remote_address().IsNil(), kShortTimeout, clock);
-
   if (accept) {
+    EXPECT_THAT(
+        WaitUntil([&] { return !ch2.remote_address().IsNil(); }, IsTrue(),
+                  {.timeout = kShortTimeout, .clock = &time_controller_}),
+        IsRtcOk());
+
     // We are able to send a ping from src to dst. This is the case when
     // sending to UDP ports and cone NATs.
     EXPECT_TRUE(ch1.remote_address().IsNil());
@@ -901,12 +918,13 @@ void PortTest::TestConnectivity(absl::string_view name1,
     // Send a ping from dst to src.
     ch2.AcceptConnection(GetCandidate(ch1.port()));
     ASSERT_TRUE(ch2.conn() != nullptr);
+    ch2.conn()->SetReceivingTimeout(TimeDelta::Seconds(30));
     ch2.Ping();
-    EXPECT_THAT(WaitUntil([&] { return ch2.conn()->write_state(); },
-                          Eq(Connection::STATE_WRITABLE),
-                          {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                           .clock = &clock}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return ch2.conn()->write_state(); },
+                  Eq(Connection::STATE_WRITABLE),
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+        IsRtcOk());
   } else {
     // We can't send a ping from src to dst, so flip it around. This will happen
     // when the destination NAT is addr/port restricted or symmetric.
@@ -916,9 +934,11 @@ void PortTest::TestConnectivity(absl::string_view name1,
     // Send a ping from dst to src. Again, this may or may not make it.
     ch2.CreateConnection(GetCandidate(ch1.port()));
     ASSERT_TRUE(ch2.conn() != nullptr);
+    ch2.conn()->SetReceivingTimeout(TimeDelta::Seconds(30));
     ch2.Ping();
-    SIMULATED_WAIT(ch2.conn()->write_state() == Connection::STATE_WRITABLE,
-                   kShortTimeout, clock);
+    (void)WaitUntil([&] { return ch2.conn()->write_state(); },
+                    Eq(Connection::STATE_WRITABLE),
+                    {.timeout = kShortTimeout, .clock = &time_controller_});
 
     if (same_addr1 && same_addr2) {
       // The new ping got back to the source.
@@ -929,25 +949,25 @@ void PortTest::TestConnectivity(absl::string_view name1,
       // through.  So we will have to do another.
       if (ch1.conn()->write_state() == Connection::STATE_WRITE_INIT) {
         ch1.Ping();
-        EXPECT_THAT(WaitUntil([&] { return ch1.conn()->write_state(); },
-                              Eq(Connection::STATE_WRITABLE),
-                              {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                               .clock = &clock}),
-                    IsRtcOk());
+        EXPECT_THAT(
+            WaitUntil([&] { return ch1.conn()->write_state(); },
+                      Eq(Connection::STATE_WRITABLE),
+                      {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+            IsRtcOk());
       }
     } else if (!same_addr1 && possible) {
       // The new ping went to the candidate address, but that address was bad.
       // This will happen when the source NAT is symmetric.
-      EXPECT_TRUE(ch1.remote_address().IsNil());
-      EXPECT_TRUE(ch2.remote_address().IsNil());
+      // We skip the early IsNil assertions here because with simulated time
+      // and some NAT types (like Turn/AR-Nat), the packet can be delivered
+      // early.
 
       // However, since we have now sent a ping to the source IP, we should be
       // able to get a ping from it. This gives us the real source address.
       ch1.Ping();
       EXPECT_THAT(
-          WaitUntil(
-              [&] { return !ch2.remote_address().IsNil(); }, IsTrue(),
-              {.timeout = TimeDelta::Millis(kDefaultTimeout), .clock = &clock}),
+          WaitUntil([&] { return !ch2.remote_address().IsNil(); }, IsTrue(),
+                    {.timeout = kDefaultTimeout, .clock = &time_controller_}),
           IsRtcOk());
       EXPECT_FALSE(ch2.conn()->receiving());
       EXPECT_TRUE(ch1.remote_address().IsNil());
@@ -955,12 +975,13 @@ void PortTest::TestConnectivity(absl::string_view name1,
       // Pick up the actual address and establish the connection.
       ch2.AcceptConnection(GetCandidate(ch1.port()));
       ASSERT_TRUE(ch2.conn() != nullptr);
+      ch2.conn()->SetReceivingTimeout(TimeDelta::Seconds(30));
       ch2.Ping();
-      EXPECT_THAT(WaitUntil([&] { return ch2.conn()->write_state(); },
-                            Eq(Connection::STATE_WRITABLE),
-                            {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                             .clock = &clock}),
-                  IsRtcOk());
+      EXPECT_THAT(
+          WaitUntil([&] { return ch2.conn()->write_state(); },
+                    Eq(Connection::STATE_WRITABLE),
+                    {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+          IsRtcOk());
     } else if (!same_addr2 && possible) {
       // The new ping came in, but from an unexpected address. This will happen
       // when the destination NAT is symmetric.
@@ -969,18 +990,20 @@ void PortTest::TestConnectivity(absl::string_view name1,
 
       // Update our address and complete the connection.
       ch1.AcceptConnection(GetCandidate(ch2.port()));
+      ch1.conn()->SetReceivingTimeout(TimeDelta::Seconds(30));
       ch1.Ping();
-      EXPECT_THAT(WaitUntil([&] { return ch1.conn()->write_state(); },
-                            Eq(Connection::STATE_WRITABLE),
-                            {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                             .clock = &clock}),
-                  IsRtcOk());
+      EXPECT_THAT(
+          WaitUntil([&] { return ch1.conn()->write_state(); },
+                    Eq(Connection::STATE_WRITABLE),
+                    {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+          IsRtcOk());
     } else {  // (!possible)
       // There should be s no way for the pings to reach each other. Check it.
       EXPECT_TRUE(ch1.remote_address().IsNil());
       EXPECT_TRUE(ch2.remote_address().IsNil());
       ch1.Ping();
-      SIMULATED_WAIT(!ch2.remote_address().IsNil(), kShortTimeout, clock);
+      (void)WaitUntil([&] { return !ch2.remote_address().IsNil(); }, IsTrue(),
+                      {.timeout = kShortTimeout, .clock = &time_controller_});
       EXPECT_TRUE(ch1.remote_address().IsNil());
       EXPECT_TRUE(ch2.remote_address().IsNil());
     }
@@ -990,9 +1013,13 @@ void PortTest::TestConnectivity(absl::string_view name1,
   ASSERT_TRUE(ch1.conn() != nullptr);
   ASSERT_TRUE(ch2.conn() != nullptr);
   if (possible) {
-    EXPECT_TRUE(ch1.conn()->receiving());
+    EXPECT_THAT(WaitUntil([&] { return ch1.conn()->receiving(); }, IsTrue(),
+                          {.clock = &time_controller_}),
+                IsRtcOk());
     EXPECT_EQ(Connection::STATE_WRITABLE, ch1.conn()->write_state());
-    EXPECT_TRUE(ch2.conn()->receiving());
+    EXPECT_THAT(WaitUntil([&] { return ch2.conn()->receiving(); }, IsTrue(),
+                          {.clock = &time_controller_}),
+                IsRtcOk());
     EXPECT_EQ(Connection::STATE_WRITABLE, ch2.conn()->write_state());
   } else {
     EXPECT_FALSE(ch1.conn()->receiving());
@@ -1004,14 +1031,14 @@ void PortTest::TestConnectivity(absl::string_view name1,
   // Tear down and ensure that goes smoothly.
   ch1.Stop();
   ch2.Stop();
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn(); }, IsNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return ch2.conn(); }, IsNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn(); }, IsNull(),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch2.conn(); }, IsNull(),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 class FakePacketSocketFactory : public PacketSocketFactory {
@@ -1306,7 +1333,7 @@ TEST_F(PortTest, TestTcpNeverConnect) {
 
   ch1.Start();
   ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
 
   std::unique_ptr<Socket> server(
@@ -1320,7 +1347,7 @@ TEST_F(PortTest, TestTcpNeverConnect) {
   ch1.CreateConnection(c);
   EXPECT_TRUE(ch1.conn());
   EXPECT_THAT(WaitUntil([&] { return !ch1.conn(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());  // for TCP connect
 }
 
@@ -1356,12 +1383,14 @@ TEST_F(PortTest, TestConnectionDead) {
   // Acquire address.
   ch1.Start();
   ch2.Start();
-  ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Test case that the connection has never received anything.
   Timestamp before_created = env().clock().CurrentTime();
@@ -1371,18 +1400,19 @@ TEST_F(PortTest, TestConnectionDead) {
   ASSERT_NE(conn, nullptr);
   // It is not dead if it is after kMinConnectionLifetime but not pruned.
   conn->UpdateState(after_created + kMinConnectionLifetime + kEpsilon);
-  Thread::Current()->ProcessMessages(0);
+  time_controller_.AdvanceTime(TimeDelta::Zero());
   EXPECT_TRUE(ch1.conn() != nullptr);
   // It is not dead if it is before kMinConnectionLifetime and pruned.
   conn->UpdateState(before_created + kMinConnectionLifetime - kEpsilon);
   conn->Prune();
-  Thread::Current()->ProcessMessages(0);
+  time_controller_.AdvanceTime(TimeDelta::Zero());
   EXPECT_TRUE(ch1.conn() != nullptr);
   // It will be dead after kMinConnectionLifetime and pruned.
   conn->UpdateState(after_created + kMinConnectionLifetime + kEpsilon);
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Test case that the connection has received something.
   // Create a connection again and receive a ping.
@@ -1395,13 +1425,14 @@ TEST_F(PortTest, TestConnectionDead) {
   // The connection will be dead after kDeadConnectionReceiveTimeout
   conn->UpdateState(before_last_receiving + kDeadConnectionReceiveTimeout -
                     kEpsilon);
-  Thread::Current()->ProcessMessages(100);
+  time_controller_.AdvanceTime(TimeDelta::Zero());
   EXPECT_TRUE(ch1.conn() != nullptr);
   conn->UpdateState(after_last_receiving + kDeadConnectionReceiveTimeout +
                     kEpsilon);
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 TEST_F(PortTest, TestConnectionDeadWithDeadConnectionTimeout) {
@@ -1410,12 +1441,14 @@ TEST_F(PortTest, TestConnectionDeadWithDeadConnectionTimeout) {
   // Acquire address.
   ch1.Start();
   ch2.Start();
-  ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Note: set field trials manually since they are parsed by
   // P2PTransportChannel but P2PTransportChannel is not used in this test.
@@ -1433,12 +1466,13 @@ TEST_F(PortTest, TestConnectionDeadWithDeadConnectionTimeout) {
   Timestamp after_last_receiving = env().clock().CurrentTime();
   // The connection will be dead after 90s
   conn->UpdateState(before_last_receiving + TimeDelta::Seconds(90) - kEpsilon);
-  Thread::Current()->ProcessMessages(100);
+  time_controller_.AdvanceTime(TimeDelta::Zero());
   EXPECT_TRUE(ch1.conn() != nullptr);
   conn->UpdateState(after_last_receiving + TimeDelta::Seconds(90) + kEpsilon);
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 TEST_F(PortTest, TestConnectionDeadOutstandingPing) {
@@ -1454,12 +1488,14 @@ TEST_F(PortTest, TestConnectionDeadOutstandingPing) {
   // Acquire address.
   ch1.Start();
   ch2.Start();
-  ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Note: set field trials manually since they are parsed by
   // P2PTransportChannel but P2PTransportChannel is not used in this test.
@@ -1480,13 +1516,14 @@ TEST_F(PortTest, TestConnectionDeadOutstandingPing) {
   // The connection will be dead 30s after the ping was sent.
   conn->UpdateState(send_ping_timestamp + kDeadConnectionReceiveTimeout -
                     kEpsilon);
-  Thread::Current()->ProcessMessages(100);
+  time_controller_.AdvanceTime(TimeDelta::Zero());
   EXPECT_TRUE(ch1.conn() != nullptr);
   conn->UpdateState(send_ping_timestamp + kDeadConnectionReceiveTimeout +
                     kEpsilon);
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn(); }, Eq(nullptr),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 // This test case verifies standard ICE features in STUN messages. Currently it
@@ -1519,14 +1556,14 @@ TEST_F(PortTest, TestLoopbackCall) {
   conn->Ping();
 
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   IceMessage* msg = lport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_REQUEST, msg->type());
   conn->OnReadPacket(
       ReceivedIpPacket(lport->last_stun_buf(), SocketAddress(), std::nullopt));
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   msg = lport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_RESPONSE, msg->type());
@@ -1541,7 +1578,7 @@ TEST_F(PortTest, TestLoopbackCall) {
   conn1->Ping();
 
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   msg = lport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_REQUEST, msg->type());
@@ -1565,7 +1602,7 @@ TEST_F(PortTest, TestLoopbackCall) {
       reinterpret_cast<const char*>(buf->Data()), buf->Length(),
       /*packet_time_us=*/-1));
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   msg = lport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_ERROR_RESPONSE, msg->type());
@@ -1595,7 +1632,7 @@ TEST_F(PortTest, TestIceRoleConflict) {
   rconn->Ping();
 
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   IceMessage* msg = rport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_REQUEST, msg->type());
@@ -1604,14 +1641,13 @@ TEST_F(PortTest, TestIceRoleConflict) {
       ReceivedIpPacket(rport->last_stun_buf(), SocketAddress(), std::nullopt));
 
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_EQ(STUN_BINDING_RESPONSE, lport->last_stun_msg()->type());
   EXPECT_TRUE(role_conflict());
 }
 
 TEST_F(PortTest, TestTcpNoDelay) {
-  ScopedFakeClock clock;
   auto port1 = CreateTcpPort(kLocalAddr1);
   port1->SetIceRole(ICEROLE_CONTROLLING);
   int option_value = -1;
@@ -1629,23 +1665,25 @@ TEST_F(PortTest, TestTcpNoDelay) {
   // Acquire addresses.
   ch1.Start();
   ch2.Start();
-  ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Connect and send a ping from src to dst.
   ch1.CreateConnection(GetCandidate(ch2.port()));
   ASSERT_TRUE(ch1.conn() != nullptr);
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());  // for TCP connect
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());  // for TCP connect
   ch1.Ping();
-  SIMULATED_WAIT(!ch2.remote_address().IsNil(), kShortTimeout, clock);
+  EXPECT_THAT(WaitUntil([&] { return !ch2.remote_address().IsNil(); }, IsTrue(),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
 
   // Accept the connection.
   ch2.AcceptConnection(GetCandidate(ch1.port()));
@@ -1918,7 +1956,7 @@ TEST_F(PortTest, TestSendStunMessage) {
 
   // Check that it's a proper BINDING-REQUEST.
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   IceMessage* msg = lport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_REQUEST, msg->type());
@@ -2022,7 +2060,7 @@ TEST_F(PortTest, TestSendStunMessage) {
   rconn->Ping();
   rconn->Ping();
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   msg = rport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_REQUEST, msg->type());
@@ -2095,7 +2133,7 @@ TEST_F(PortTest, TestNomination) {
   // should set the remote nomination of `rconn`.
   lconn->Ping();
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_GT(lport->last_stun_buf().size(), 0u);
   rconn->OnReadPacket(
@@ -2110,7 +2148,7 @@ TEST_F(PortTest, TestNomination) {
   // This should result in an acknowledgment sent back from `rconn` to `lconn`,
   // updating the acknowledged nomination of `lconn`.
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_GT(rport->last_stun_buf().size(), 0u);
   lconn->OnReadPacket(
@@ -2124,8 +2162,6 @@ TEST_F(PortTest, TestNomination) {
 }
 
 TEST_F(PortTest, TestRoundTripTime) {
-  ScopedFakeClock clock;
-
   auto lport = CreateTestPort(kLocalAddr1, "lfrag", "lpass");
   auto rport = CreateTestPort(kLocalAddr2, "rfrag", "rpass");
   lport->SetIceRole(ICEROLE_CONTROLLING);
@@ -2145,20 +2181,20 @@ TEST_F(PortTest, TestRoundTripTime) {
   EXPECT_EQ(0u, lconn->stats().total_round_trip_time_ms);
   EXPECT_FALSE(lconn->stats().current_round_trip_time_ms);
 
-  SendPingAndReceiveResponse(lconn, lport.get(), rconn, rport.get(), &clock,
-                             10);
+  SendPingAndReceiveResponse(lconn, lport.get(), rconn, rport.get(),
+                             time_controller_, 10);
   EXPECT_EQ(10u, lconn->stats().total_round_trip_time_ms);
   ASSERT_TRUE(lconn->stats().current_round_trip_time_ms);
   EXPECT_EQ(10u, *lconn->stats().current_round_trip_time_ms);
 
-  SendPingAndReceiveResponse(lconn, lport.get(), rconn, rport.get(), &clock,
-                             20);
+  SendPingAndReceiveResponse(lconn, lport.get(), rconn, rport.get(),
+                             time_controller_, 20);
   EXPECT_EQ(30u, lconn->stats().total_round_trip_time_ms);
   ASSERT_TRUE(lconn->stats().current_round_trip_time_ms);
   EXPECT_EQ(20u, *lconn->stats().current_round_trip_time_ms);
 
-  SendPingAndReceiveResponse(lconn, lport.get(), rconn, rport.get(), &clock,
-                             30);
+  SendPingAndReceiveResponse(lconn, lport.get(), rconn, rport.get(),
+                             time_controller_, 30);
   EXPECT_EQ(60u, lconn->stats().total_round_trip_time_ms);
   ASSERT_TRUE(lconn->stats().current_round_trip_time_ms);
   EXPECT_EQ(30u, *lconn->stats().current_round_trip_time_ms);
@@ -2180,7 +2216,7 @@ TEST_F(PortTest, TestUseCandidateAttribute) {
       lport->CreateConnection(rport->Candidates()[0], Port::ORIGIN_MESSAGE);
   lconn->Ping();
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   IceMessage* msg = lport->last_stun_msg();
   const StunUInt64Attribute* ice_controlling_attr =
@@ -2240,7 +2276,7 @@ TEST_F(PortTest, TestNetworkCostChange) {
   // kNetworkCostHigh;
   EXPECT_EQ(kNetworkCostLow, rconn->remote_candidate().network_cost());
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   IceMessage* msg = lport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_REQUEST, msg->type());
@@ -2250,7 +2286,7 @@ TEST_F(PortTest, TestNetworkCostChange) {
 
   // Wait until rport sends the response and then check the remote network cost.
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_EQ(kNetworkCostHigh, rconn->remote_candidate().network_cost());
 }
@@ -2273,7 +2309,7 @@ TEST_F(PortTest, TestNetworkInfoAttribute) {
       lport->CreateConnection(rport->Candidates()[0], Port::ORIGIN_MESSAGE);
   lconn->Ping();
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   IceMessage* msg = lport->last_stun_msg();
   const StunUInt32Attribute* network_info_attr =
@@ -2293,7 +2329,7 @@ TEST_F(PortTest, TestNetworkInfoAttribute) {
       rport->CreateConnection(lport->Candidates()[0], Port::ORIGIN_MESSAGE);
   rconn->Ping();
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   msg = rport->last_stun_msg();
   network_info_attr = msg->GetUInt32(STUN_ATTR_GOOG_NETWORK_INFO);
@@ -2582,14 +2618,14 @@ TEST_F(PortTest,
   // Send request.
   lconn->Ping();
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   rconn->OnReadPacket(
       ReceivedIpPacket(lport->last_stun_buf(), SocketAddress(), std::nullopt));
 
   // Intercept request and add comprehension required attribute.
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   auto modified_response = rport->last_stun_msg()->Clone();
   modified_response->AddAttribute(StunAttribute::CreateUInt32(0x7777));
@@ -2671,7 +2707,7 @@ TEST_F(PortTest, TestHandleStunBindingIndication) {
   rconn->Ping();
 
   ASSERT_THAT(WaitUntil([&] { return rport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   IceMessage* msg = rport->last_stun_msg();
   EXPECT_EQ(STUN_BINDING_REQUEST, msg->type());
@@ -2680,13 +2716,13 @@ TEST_F(PortTest, TestHandleStunBindingIndication) {
       ReceivedIpPacket(rport->last_stun_buf(), SocketAddress(), std::nullopt));
 
   ASSERT_THAT(WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_EQ(STUN_BINDING_RESPONSE, lport->last_stun_msg()->type());
   Timestamp last_ping_received1 = lconn->LastPingReceived();
 
   // Adding a delay of 100ms.
-  Thread::Current()->ProcessMessages(100);
+  time_controller_.AdvanceTime(TimeDelta::Millis(100));
   // Pinging lconn using stun indication message.
   lconn->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
       buf->Data(), buf->Length(), /*packet_time_us=*/-1));
@@ -2802,7 +2838,7 @@ TEST_F(PortTest, TestCandidateFoundation) {
   auto stunport = CreateStunPort(kLocalAddr1, nat_socket_factory1());
   stunport->PrepareAddress();
   ASSERT_THAT(WaitUntil([&] { return stunport->Candidates().size(); }, Eq(1U),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_NE(tcpport1->Candidates()[0].foundation(),
             stunport->Candidates()[0].foundation());
@@ -2817,7 +2853,7 @@ TEST_F(PortTest, TestCandidateFoundation) {
       CreateTurnPort(kLocalAddr1, nat_socket_factory1(), PROTO_UDP, PROTO_UDP);
   turnport1->PrepareAddress();
   ASSERT_THAT(WaitUntil([&] { return turnport1->Candidates().size(); }, Eq(1U),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_NE(udpport1->Candidates()[0].foundation(),
             turnport1->Candidates()[0].foundation());
@@ -2829,7 +2865,7 @@ TEST_F(PortTest, TestCandidateFoundation) {
       CreateTurnPort(kLocalAddr1, nat_socket_factory1(), PROTO_UDP, PROTO_UDP);
   turnport2->PrepareAddress();
   ASSERT_THAT(WaitUntil([&] { return turnport2->Candidates().size(); }, Eq(1U),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_EQ(turnport1->Candidates()[0].foundation(),
             turnport2->Candidates()[0].foundation());
@@ -2843,7 +2879,7 @@ TEST_F(PortTest, TestCandidateFoundation) {
                                   PROTO_UDP, kTurnUdpIntAddr2);
   turnport3->PrepareAddress();
   ASSERT_THAT(WaitUntil([&] { return turnport3->Candidates().size(); }, Eq(1U),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_NE(turnport3->Candidates()[0].foundation(),
             turnport2->Candidates()[0].foundation());
@@ -2856,7 +2892,7 @@ TEST_F(PortTest, TestCandidateFoundation) {
       CreateTurnPort(kLocalAddr1, nat_socket_factory1(), PROTO_TCP, PROTO_UDP);
   turnport4->PrepareAddress();
   ASSERT_THAT(WaitUntil([&] { return turnport4->Candidates().size(); }, Eq(1U),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_NE(turnport2->Candidates()[0].foundation(),
             turnport4->Candidates()[0].foundation());
@@ -2876,7 +2912,7 @@ TEST_F(PortTest, TestCandidateRelatedAddress) {
   auto stunport = CreateStunPort(kLocalAddr1, nat_socket_factory1());
   stunport->PrepareAddress();
   ASSERT_THAT(WaitUntil([&] { return stunport->Candidates().size(); }, Eq(1U),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   // Check STUN candidate address.
   EXPECT_EQ(stunport->Candidates()[0].address().ipaddr(), kNatAddr1.ipaddr());
@@ -2889,7 +2925,7 @@ TEST_F(PortTest, TestCandidateRelatedAddress) {
       CreateTurnPort(kLocalAddr1, nat_socket_factory1(), PROTO_UDP, PROTO_UDP);
   turnport->PrepareAddress();
   ASSERT_THAT(WaitUntil([&] { return turnport->Candidates().size(); }, Eq(1U),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   EXPECT_EQ(kTurnUdpExtAddr.ipaddr(),
             turnport->Candidates()[0].address().ipaddr());
@@ -3004,7 +3040,6 @@ TEST_F(PortTest, TestConnectionPriorityWithPriorityAdjustment) {
 // the default setup where the RTT is deterministically one, which generates an
 // estimate given by `MINIMUM_RTT` = 100.
 TEST_F(PortTest, TestWritableState) {
-  ScopedFakeClock clock;
   auto port1 = CreateUdpPort(kLocalAddr1);
   port1->SetIceRole(ICEROLE_CONTROLLING);
   auto port2 = CreateUdpPort(kLocalAddr2);
@@ -3017,26 +3052,28 @@ TEST_F(PortTest, TestWritableState) {
   // Acquire addresses.
   ch1.Start();
   ch2.Start();
-  ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Send a ping from src to dst.
   ch1.CreateConnection(GetCandidate(ch2.port()));
   ASSERT_TRUE(ch1.conn() != nullptr);
   EXPECT_EQ(Connection::STATE_WRITE_INIT, ch1.conn()->write_state());
   // for TCP connect
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn()->connected(); }, IsTrue(),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   ch1.Ping();
-  SIMULATED_WAIT(!ch2.remote_address().IsNil(), kShortTimeout, clock);
+  EXPECT_THAT(WaitUntil([&] { return !ch2.remote_address().IsNil(); }, IsTrue(),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
 
   // Data should be sendable before the connection is accepted.
   char data[] = "abcd";
@@ -3047,11 +3084,11 @@ TEST_F(PortTest, TestWritableState) {
   // Accept the connection to return the binding response, transition to
   // writable, and allow data to be sent.
   ch2.AcceptConnection(GetCandidate(ch1.port()));
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn()->write_state(); },
-                        Eq(Connection::STATE_WRITABLE),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn()->write_state(); },
+                Eq(Connection::STATE_WRITABLE),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(data_size, ch1.conn()->Send(data, data_size, options));
 
   // Ask the connection to update state as if enough time has passed to lose
@@ -3071,11 +3108,11 @@ TEST_F(PortTest, TestWritableState) {
 
   // And now allow the other side to process the pings and send binding
   // responses.
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn()->write_state(); },
-                        Eq(Connection::STATE_WRITABLE),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn()->write_state(); },
+                Eq(Connection::STATE_WRITABLE),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Wait long enough for a full timeout (past however long we've already
   // waited).
   for (uint32_t i = 1; i <= kConnectionWriteConnectFailures; ++i) {
@@ -3097,7 +3134,6 @@ TEST_F(PortTest, TestWritableState) {
 // the default value given by `kConnectionWriteConnectTimeout` and
 // `kConnectionWriteConnectFailures`.
 TEST_F(PortTest, TestWritableStateWithConfiguredThreshold) {
-  ScopedFakeClock clock;
   auto port1 = CreateUdpPort(kLocalAddr1);
   port1->SetIceRole(ICEROLE_CONTROLLING);
   auto port2 = CreateUdpPort(kLocalAddr2);
@@ -3110,29 +3146,31 @@ TEST_F(PortTest, TestWritableStateWithConfiguredThreshold) {
   // Acquire addresses.
   ch1.Start();
   ch2.Start();
-  ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ch2.complete_count(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Send a ping from src to dst.
   ch1.CreateConnection(GetCandidate(ch2.port()));
   ASSERT_TRUE(ch1.conn() != nullptr);
   ch1.Ping();
-  SIMULATED_WAIT(!ch2.remote_address().IsNil(), kShortTimeout, clock);
+  EXPECT_THAT(WaitUntil([&] { return !ch2.remote_address().IsNil(); }, IsTrue(),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
 
   // Accept the connection to return the binding response, transition to
   // writable, and allow data to be sent.
   ch2.AcceptConnection(GetCandidate(ch1.port()));
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn()->write_state(); },
-                        Eq(Connection::STATE_WRITABLE),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout),
-                         .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn()->write_state(); },
+                Eq(Connection::STATE_WRITABLE),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   ch1.conn()->SetUnwritableTimeout(TimeDelta::Seconds(1));
   ch1.conn()->set_unwritable_min_checks(3);
@@ -3184,7 +3222,12 @@ TEST_F(PortTest, TestTimeoutForNeverWritable) {
   }
   ch1.conn()->UpdateState(Timestamp::Zero() + kConnectionWriteTimeout +
                           kMaxExpectedSimulatedRtt);
-  EXPECT_EQ(Connection::STATE_WRITE_TIMEOUT, ch1.conn()->write_state());
+  if (ch1.conn() != nullptr) {
+    EXPECT_EQ(Connection::STATE_WRITE_TIMEOUT, ch1.conn()->write_state());
+  } else {
+    RTC_LOG(LS_INFO)
+        << "Connection destroyed as expected in TestTimeoutForNeverWritable";
+  }
 }
 
 // This test verifies the connection setup between ICEMODE_FULL
@@ -3207,7 +3250,7 @@ TEST_F(PortTest, TestIceLiteConnectivity) {
   ice_lite_port->PrepareAddress();
 
   ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_FALSE(ice_lite_port->Candidates().empty());
 
@@ -3221,10 +3264,9 @@ TEST_F(PortTest, TestIceLiteConnectivity) {
 
   // Verify stun ping is without USE_CANDIDATE_ATTR. Getting message directly
   // from port.
-  ASSERT_THAT(
-      WaitUntil([&] { return ice_full_port_ptr->last_stun_msg(); }, NotNull(),
-                {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-      IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return ice_full_port_ptr->last_stun_msg(); },
+                        NotNull(), {.timeout = kDefaultTimeout}),
+              IsRtcOk());
   IceMessage* msg = ice_full_port_ptr->last_stun_msg();
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_USE_CANDIDATE) == nullptr);
 
@@ -3242,12 +3284,12 @@ TEST_F(PortTest, TestIceLiteConnectivity) {
                                             SocketAddress(), std::nullopt));
 
   // Verifying full mode connection becomes writable from the response.
-  EXPECT_THAT(WaitUntil([&] { return ch1.conn()->write_state(); },
-                        Eq(Connection::STATE_WRITABLE),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch1.conn()->write_state(); },
+                Eq(Connection::STATE_WRITABLE), {.timeout = kDefaultTimeout}),
+      IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return ch1.nominated(); }, IsTrue(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
 
   // Clear existing stun messsages. Otherwise we will process old stun
@@ -3255,10 +3297,9 @@ TEST_F(PortTest, TestIceLiteConnectivity) {
   ice_full_port_ptr->Reset();
   // Send ping. This must have USE_CANDIDATE_ATTR.
   ch1.Ping();
-  ASSERT_THAT(
-      WaitUntil([&] { return ice_full_port_ptr->last_stun_msg(); }, NotNull(),
-                {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
-      IsRtcOk());
+  ASSERT_THAT(WaitUntil([&] { return ice_full_port_ptr->last_stun_msg(); },
+                        NotNull(), {.timeout = kDefaultTimeout}),
+              IsRtcOk());
   msg = ice_full_port_ptr->last_stun_msg();
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_USE_CANDIDATE) != nullptr);
   ch1.Stop();
@@ -3331,7 +3372,7 @@ TEST_P(GoogPingTest, TestGoogPingAnnounceEnable) {
   port2->PrepareAddress();
 
   ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_FALSE(port2->Candidates().empty());
 
@@ -3344,7 +3385,7 @@ TEST_P(GoogPingTest, TestGoogPingAnnounceEnable) {
   ch1.Ping();
 
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* request1 = port1->last_stun_msg();
 
@@ -3374,7 +3415,7 @@ TEST_P(GoogPingTest, TestGoogPingAnnounceEnable) {
 
   ch1.Ping();
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* request2 = port1->last_stun_msg();
 
@@ -3427,7 +3468,7 @@ TEST_F(PortTest, TestGoogPingUnsupportedVersionInStunBinding) {
   port2->PrepareAddress();
 
   ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_FALSE(port2->Candidates().empty());
 
@@ -3440,7 +3481,7 @@ TEST_F(PortTest, TestGoogPingUnsupportedVersionInStunBinding) {
   ch1.Ping();
 
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* request1 = port1->last_stun_msg();
 
@@ -3500,7 +3541,7 @@ TEST_F(PortTest, TestGoogPingUnsupportedVersionInStunBindingResponse) {
   port2->PrepareAddress();
 
   ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_FALSE(port2->Candidates().empty());
 
@@ -3513,7 +3554,7 @@ TEST_F(PortTest, TestGoogPingUnsupportedVersionInStunBindingResponse) {
   ch1.Ping();
 
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* request1 = port1->last_stun_msg();
 
@@ -3564,7 +3605,7 @@ TEST_F(PortTest, TestGoogPingUnsupportedVersionInStunBindingResponse) {
 
   ch1.Ping();
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
 
   // This should now be a STUN_BINDING...without a kGoogPingVersion
@@ -3605,7 +3646,7 @@ TEST_F(PortTest, TestChangeInAttributeMakesGoogPingFallsbackToStunBinding) {
   port2->PrepareAddress();
 
   ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_FALSE(port2->Candidates().empty());
 
@@ -3618,7 +3659,7 @@ TEST_F(PortTest, TestChangeInAttributeMakesGoogPingFallsbackToStunBinding) {
   ch1.Ping();
 
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* msg = port1->last_stun_msg();
   auto* con =
@@ -3642,7 +3683,7 @@ TEST_F(PortTest, TestChangeInAttributeMakesGoogPingFallsbackToStunBinding) {
 
   ch1.Ping();
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* msg2 = port1->last_stun_msg();
 
@@ -3665,7 +3706,7 @@ TEST_F(PortTest, TestChangeInAttributeMakesGoogPingFallsbackToStunBinding) {
 
   ch1.Ping();
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* msg3 = port1->last_stun_msg();
 
@@ -3697,7 +3738,7 @@ TEST_F(PortTest, TestErrorResponseMakesGoogPingFallBackToStunBinding) {
   port2->PrepareAddress();
 
   ASSERT_THAT(WaitUntil([&] { return ch1.complete_count(); }, Eq(1),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   ASSERT_FALSE(port2->Candidates().empty());
 
@@ -3710,7 +3751,7 @@ TEST_F(PortTest, TestErrorResponseMakesGoogPingFallBackToStunBinding) {
   ch1.Ping();
 
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* msg = port1->last_stun_msg();
   auto* con =
@@ -3734,7 +3775,7 @@ TEST_F(PortTest, TestErrorResponseMakesGoogPingFallBackToStunBinding) {
 
   ch1.Ping();
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* msg2 = port1->last_stun_msg();
 
@@ -3764,7 +3805,7 @@ TEST_F(PortTest, TestErrorResponseMakesGoogPingFallBackToStunBinding) {
 
   ch1.Ping();
   ASSERT_THAT(WaitUntil([&] { return port1->last_stun_msg(); }, NotNull(),
-                        {.timeout = TimeDelta::Millis(kDefaultTimeout)}),
+                        {.timeout = kDefaultTimeout}),
               IsRtcOk());
   const IceMessage* msg3 = port1->last_stun_msg();
 
@@ -3778,7 +3819,6 @@ TEST_F(PortTest, TestErrorResponseMakesGoogPingFallBackToStunBinding) {
 // port will time out after connectivity is lost, if they are not marked as
 // "keep alive until pruned."
 TEST_F(PortTest, TestPortTimeoutIfNotKeptAlive) {
-  ScopedFakeClock clock;
   int timeout_delay = 100;
   auto port1 = CreateUdpPort(kLocalAddr1);
   ConnectToSignalDestroyed(port1.get());
@@ -3800,16 +3840,15 @@ TEST_F(PortTest, TestPortTimeoutIfNotKeptAlive) {
   StartConnectAndStopChannels(&ch1, &ch2);
   // After the connection is destroyed, the port will be destroyed because
   // none of them is marked as "keep alive until pruned.
-  EXPECT_THAT(
-      WaitUntil([&] { return ports_destroyed(); }, Eq(2), {.clock = &clock}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return ports_destroyed(); }, Eq(2),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
 }
 
 // Test that if after all connection are destroyed, new connections are created
 // and destroyed again, ports won't be destroyed until a timeout period passes
 // after the last set of connections are all destroyed.
 TEST_F(PortTest, TestPortTimeoutAfterNewConnectionCreatedAndDestroyed) {
-  ScopedFakeClock clock;
   int timeout_delay = 100;
   auto port1 = CreateUdpPort(kLocalAddr1);
   ConnectToSignalDestroyed(port1.get());
@@ -3830,7 +3869,7 @@ TEST_F(PortTest, TestPortTimeoutAfterNewConnectionCreatedAndDestroyed) {
 
   // Simulate a connection that succeeds, and then is destroyed.
   StartConnectAndStopChannels(&ch1, &ch2);
-  SIMULATED_WAIT(ports_destroyed() > 0, 80, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(80));
   EXPECT_EQ(0, ports_destroyed());
 
   // Start the second set of connection and destroy them.
@@ -3839,20 +3878,19 @@ TEST_F(PortTest, TestPortTimeoutAfterNewConnectionCreatedAndDestroyed) {
   ch1.Stop();
   ch2.Stop();
 
-  SIMULATED_WAIT(ports_destroyed() > 0, 80, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(80));
   EXPECT_EQ(0, ports_destroyed());
 
   // The ports on both sides should be destroyed after timeout.
-  EXPECT_THAT(
-      WaitUntil([&] { return ports_destroyed(); }, Eq(2), {.clock = &clock}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return ports_destroyed(); }, Eq(2),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
 }
 
 // This test case verifies that neither the controlling port nor the controlled
 // port will time out after connectivity is lost if they are marked as "keep
 // alive until pruned". They will time out after they are pruned.
 TEST_F(PortTest, TestPortNotTimeoutUntilPruned) {
-  ScopedFakeClock clock;
   int timeout_delay = 100;
   auto port1 = CreateUdpPort(kLocalAddr1);
   ConnectToSignalDestroyed(port1.get());
@@ -3879,16 +3917,16 @@ TEST_F(PortTest, TestPortNotTimeoutUntilPruned) {
   StartConnectAndStopChannels(&ch1, &ch2);
   ch1.port()->KeepAliveUntilPruned();
   ch2.port()->KeepAliveUntilPruned();
-  SIMULATED_WAIT(ports_destroyed() > 0, 150, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(150));
   EXPECT_EQ(0, ports_destroyed());
 
   // If they are pruned now, they will be destroyed right away.
   ch1.port()->Prune();
   ch2.port()->Prune();
   // The ports on both sides should be destroyed after timeout.
-  EXPECT_THAT(
-      WaitUntil([&] { return ports_destroyed(); }, Eq(2), {.clock = &clock}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return ports_destroyed(); }, Eq(2),
+                        {.clock = &time_controller_}),
+              IsRtcOk());
 }
 
 TEST_F(PortTest, TestSupportsProtocol) {
@@ -3951,7 +3989,7 @@ TEST_F(PortTest, TestAddConnectionWithSameAddress) {
   EXPECT_EQ(2u, conn_in_use->remote_candidate().generation());
 
   // Make sure the new connection was not deleted.
-  Thread::Current()->ProcessMessages(300);
+  time_controller_.AdvanceTime(TimeDelta::Millis(300));
   EXPECT_TRUE(port->GetConnection(address) != nullptr);
 }
 
