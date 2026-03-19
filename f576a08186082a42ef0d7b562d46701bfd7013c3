@@ -89,6 +89,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6ca32e_a58052fd",
+        "filename": "api/video_codecs/h264_profile_level_id.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2026-03-19T16:36:43Z",
+      "side": 1,
+      "message": "Because ParseSdpForH264ProfileLevelId returns std::nullopt for unrecognized strings like \"abcdef\", H264IsSameProfile already returns false when comparing \"abcdef\" to \"abcdef\". So this limitation where unparsed profiles don\u0027t match themselves exists today. (https://webrtc.googlesource.com/src/+/refs/heads/main/api/video_codecs/h264_profile_level_id.cc#307)\n\nOne way to fix this for custom factories could be to add a string equality fallback when parsing fails. For example, in H264IsProfileSubsetOf (we could do the same for H264IsSameProfile), if parsing returns nullopt, we can fall back to checking if the raw profile-level-id strings are exactly identical.",
+      "parentUuid": "7aed64b9_f7d28d71",
+      "revId": "f576a08186082a42ef0d7b562d46701bfd7013c3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca28553a_b9b90bc0",
