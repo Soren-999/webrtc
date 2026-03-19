@@ -345,12 +345,6 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
     return result;
   }
 
-  // Posts a task that jumps the queue (gets added as the next task to execute,
-  // ahead of other pending tasks). An internal yielding request flag is also
-  // raised that cooperative aware tasks can check by calling
-  // `IsYieldRequested()` and immediately exit.
-  void PostHighPriorityTask(absl::AnyInvocable<void() &&> task);
-
   // Allows BlockingCall to specified `thread`. Thread never will be
   // dereferenced and will be used only for reference-based comparison, so
   // instance can be safely deleted. If NDEBUG is defined and RTC_DCHECK_IS_ON
@@ -476,8 +470,6 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
  private:
   static const int kSlowDispatchLoggingThreshold = 50;  // 50 ms
 
-  void PostTaskInternal(absl::AnyInvocable<void() &&> task, bool high_priority);
-
   // Get() will process I/O until:
   //  1) A task is available (returns it)
   //  2) cmsWait seconds have elapsed (returns empty task)
@@ -513,8 +505,6 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   void ClearCurrentTaskQueue();
 
   std::deque<absl::AnyInvocable<void() &&>> messages_ RTC_GUARDED_BY(mutex_);
-  std::deque<absl::AnyInvocable<void() &&>> high_priority_messages_
-      RTC_GUARDED_BY(mutex_);
   std::priority_queue<DelayedMessage> delayed_messages_ RTC_GUARDED_BY(mutex_);
   uint32_t delayed_next_num_ RTC_GUARDED_BY(mutex_);
 #if RTC_DCHECK_IS_ON
