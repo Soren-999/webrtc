@@ -88,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6906c1aa_455710e0",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-19T09:25:03Z",
+      "side": 1,
+      "message": "Seems like a reasonable argument.\nI did note that we don\u0027t have an Abort() or DoNotRun() method here, once we\u0027ve pushed a method onto the list, it\u0027s going to be executed whether you want to or not. I guess this can also be said to emulate the behavior of previous code (multiple BlockingCalls).\n\nMight want to be explored further later, but let\u0027s go with this model for now.",
+      "parentUuid": "0e7c9e3a_1d7c3bc8",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a00b99_b4b2d4f7",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "We don\u0027t have explicit checks in place that ensure that the signaling thread outlives the worker and network threads, or that thread pointers passed to methods/objects are valid (including when they\u0027re not nullptr). It would be nice if we had that and potentially we could have weak pointers to the network/worker threads accessible/checkable from the signaling thread. At the moment though, this responsibility lies outside of webrtc itself.\n\nThat isn\u0027t unique to this class of course, but what the nature of the expected use of the class does suggested that it should be less prone to such errors. Also, in a future update, we could lock things down further.\n\nSome design principles that could help there:\n\n* The class is intented to be used from the signaling thread only. There is some implicit checking that happens already via the invoke policies in the `Thread` class that would catch some incorrect usages, but a further enhancement of those policies in Thread could include to simply have support for a [d]check for something like IsSignalingThread().\n\n* The nature of the class is intentionally to be tied to a scope. Within that scope, collect tasks to execute when going out of scope. The assumption is that for that scope, the thread pointer that is passed to the constructor, stored as `const`, remains valid throughout that scope.",
       "parentUuid": "38a00b99_b4b2d4f7",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b72df83_51de1a87",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-19T09:25:03Z",
+      "side": 1,
+      "message": "Yes, this is mostly about what happens if we start thinking of this class as a generic tool rather than being strictly a signaling-to-worker mechanism.\n\nLet\u0027s leave it as-is for now.",
+      "parentUuid": "b2ab040b_c65cf95e",
       "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
