@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0382db92_a3a93020",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2876,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2026-03-19T18:23:07Z",
+      "side": 1,
+      "message": "Please use the actual type here: https://google.github.io/styleguide/cppguide.html#Type_deduction",
+      "range": {
+        "startLine": 2876,
+        "startChar": 13,
+        "endLine": 2876,
+        "endChar": 17
+      },
+      "revId": "6c8d33337962204980d78596ef327373e8d54715",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1661c4e1_e31c794d",
+        "filename": "pc/track_media_info_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 6337
+      },
+      "writtenOn": "2026-03-19T18:23:07Z",
+      "side": 1,
+      "message": "Please use the actual type here: https://google.github.io/styleguide/cppguide.html#Type_deduction",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "6c8d33337962204980d78596ef327373e8d54715",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
