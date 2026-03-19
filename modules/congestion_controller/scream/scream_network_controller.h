@@ -50,7 +50,7 @@ class ScreamNetworkController : public NetworkControllerInterface {
   void UpdateScreamTargetBitrateConstraints();
   NetworkControlUpdate CreateFirstUpdate(Timestamp now);
   NetworkControlUpdate CreateUpdate(Timestamp now);
-  std::optional<PacerConfig> MaybeCreatePacerConfig();
+  std::optional<PacerConfig> MaybeCreatePacerConfig(Timestamp now);
 
   Environment env_;
   const ScreamV2Parameters params_;
@@ -66,8 +66,9 @@ class ScreamNetworkController : public NetworkControllerInterface {
   std::optional<DataRate> remote_bitrate_report_;
   StreamsConfig streams_config_;
   DataRate max_seen_total_allocated_bitrate_ = DataRate::Zero();
-
-  Timestamp last_padding_interval_started_;
+  Timestamp last_initial_bwe_probe_time_ = Timestamp::MinusInfinity();
+  Timestamp last_padding_interval_started_ = Timestamp::MinusInfinity();
+  Timestamp last_padding_interval_ended_ = Timestamp::MinusInfinity();
 
   // Values last reported in a NetworkControlUpdate. Used for finding out if an
   // update needs to be reported.
