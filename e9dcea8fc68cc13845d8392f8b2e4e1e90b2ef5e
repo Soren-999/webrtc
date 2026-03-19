@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f9a658_352b0691",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T10:55:02Z",
+      "side": 1,
+      "message": "Yes. Renamed to `target_thread_is_current`.",
+      "parentUuid": "58c5b555_06609437",
+      "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b95cd1a8_ceaa35ce",
@@ -52,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56678ac_1f8a7c97",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T10:55:02Z",
+      "side": 1,
+      "message": "This is executed by that test. The code coverage bot is somehow misrepresenting coverage. Possibly due to using an optimized non-dcheck-enabled build. The RTC_DCHECK below doesn\u0027t show as covered, but the `auto ret \u003d std::move(*returning_task)();` line immediately below, does show up as covered.",
+      "parentUuid": "b95cd1a8_ceaa35ce",
+      "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b0919ee_2a37c0ea",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-03-19T09:42:24Z",
       "side": 1,
       "message": "So asking for a yield in a merged-thread situation does nothing?",
+      "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a033b42a_42877c6b",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T10:55:02Z",
+      "side": 1,
+      "message": "Yes - well, this class ignores yield requests in that situation and carries on 😊\n\nWhen the target thread is the same as the signaling thread, we would need to unwind the current stack and delete the scope in order to allow the Thread class to process tasks requesting yield.\n\nIn practice this doesn\u0027t happen because the target thread is already busy doing signaling thread things (this scoped object).\n\nIn theory the risk that this check avoids running into, is if a batched task were to post a task to the current thread that would request processing to be yielded. So, because of this, yielding is ignored by this class in that specific single threaded situation.",
+      "parentUuid": "9b0919ee_2a37c0ea",
       "revId": "e9dcea8fc68cc13845d8392f8b2e4e1e90b2ef5e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
