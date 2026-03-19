@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1567b5b3_e17c0a38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-19T17:55:11Z",
+      "side": 1,
+      "message": "LGTM with a couple of tweaks. I know when interfacing with some of these lower level APIs the higher level span constructs aren\u0027t always viable, but I think there\u0027s a few places where it\u0027d help improve safety.",
+      "revId": "e074612fe69a2012ea0d85be4f4694765d8ce779",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e0dbfd_eb5f33c3",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-19T17:55:11Z",
+      "side": 1,
+      "message": "I think more proper chromium style would be to make an absl::span and use .data()/.size() rather than just size(key).",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "e074612fe69a2012ea0d85be4f4694765d8ce779",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdec0e7_cad63182",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-19T17:55:11Z",
+      "side": 1,
+      "message": "Chromium is preferring span copies over raw memcpy\u0027s nowadays.",
+      "range": {
+        "startLine": 217,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 12
+      },
+      "revId": "e074612fe69a2012ea0d85be4f4694765d8ce779",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620c20b9_1772068e",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_stream_utils.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-19T17:55:11Z",
+      "side": 1,
+      "message": "Ditto here",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 8
+      },
+      "revId": "e074612fe69a2012ea0d85be4f4694765d8ce779",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
