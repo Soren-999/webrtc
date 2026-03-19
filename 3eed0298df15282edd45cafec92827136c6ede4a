@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c102d888_13169528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-19T13:25:58Z",
+      "side": 1,
+      "message": "+Victor as SCTP transport owner and a second pair of eyes in case I miss anything",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc9a1e6_d8b96dcf",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-19T13:25:58Z",
+      "side": 1,
+      "message": "If the sink changes or is set late, don\u0027t you need to let it know of the max message size or else it might stay nullopt forever?",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ff272d_8ac41923",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-19T13:25:58Z",
+      "side": 1,
+      "message": "What does it mean for the sink (data channel controller) to be null here? Same comment as the one above I guess, if this information is missed we need to give it to it later.",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c954d4c4_af27681b",
@@ -14,6 +65,41 @@
       "writtenOn": "2026-03-13T14:20:45Z",
       "side": 1,
       "message": "here, if MMS is set (i.e. datachannel was created after Start()) this will trigger OnMMS. If not calling Start will trigger OnMMS.\n\nThis must be optional since the observer can be registered before or after Start() but you are guaranteed to get the MMS.",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d9af1e_dc024716",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-19T13:25:58Z",
+      "side": 1,
+      "message": "Acknowledged. I think we are good on this layer, but I want to explain the _potential problem_ that exists here. But AFAIK this is only a problem if [IsOkToCallOnTheNetworkThread is false](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/data_channel_interface.h;l\u003d116;drc\u003d2fff3fdd8ba33169c02b49c8ceb92b424f8e9a56).\n\nBut here\u0027s the potential problem:\n1. The data channel is created on the signaling thread.\n2. The max message size is set and state changes to kOpen on the network thread.\n3. RegisterObserver is called.\n\nWhile this call to `OnMaxMessageSize` lets the user know what the message size is, we are on the network thread, the observer must PostTask out of there before handing over control to the app (e.g. signaling thread in C++ or main thread in Chrome).\n\nBecause `RegisterObserver` is inherently prone to miss state changes that happened prior to registration, it is common to [query the current state with a block-invoke](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/rtc_data_channel.cc;l\u003d326;drc\u003d4dd3a1df638b21f6185361337190feb6cd52066d) right after registration. The issue with that is that this exposes that the state is `kOpen` \"immediately\" while the `OnMaxMessageSize` still has an in-flight task yet to be executed, which artifically makes it look like kOpen happens before MMS on the app thread, even though the reverse order happened on the network thread.\n\nBut long story short there is two pieces of good news for Chrome:\n1. It\u0027s observer is run in-line on the network thread due to [this line](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/rtc_data_channel.cc;l\u003d254;drc\u003d2fff3fdd8ba33169c02b49c8ceb92b424f8e9a56).\n2. All observer callbacks, which will include both [OnStateChange](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/peerconnection/rtc_data_channel.cc;l\u003d230;drc\u003d2fff3fdd8ba33169c02b49c8ceb92b424f8e9a56) and the new `OnMaxMessageSize`, do internally trigger a delay of a `PostTask`\n\nSo what will happen in practice here is:\n1. RegisterObserver calling OnMaxMessageSize which triggers PostTask with MMS.\n2. Block-invoke obtaining state with state() triggering OnStateChange but also PostTask.\n3. The tasks get executed in order MMS first, kOpen second.\n4. And JS code that executes in response to `onopen` will be safe to call `send()` because MMS will be known at that point in time.\n\nNotice how the timing would break `IsOkToCallOnTheNetworkThread` was `false`, as then the MMS would jump to signaling thread before jumping to main thread, which could reverse the order to kOpen first and MMS second but that is indeterministic.",
+      "parentUuid": "c954d4c4_af27681b",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a10c232_227ebccf",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-19T13:25:58Z",
+      "side": 1,
+      "message": "Here, after confirming that we have reached `kOpen` meaning SCTP is established already, it should be impossible for `max_message_size_` to not have a value, right?\n\nI would `CHECK` that `max_message_size_.has_value()` and to make this method return an `RTCError` if the buffer size is greater than the MMS. I am OK with doing it as a separate CL if we want to make potential revert CLs small, but I am not OK with not checking something that has potential to be this brittle. (Not your fault, the brittleness is an existing design flaw with the threading!)",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
