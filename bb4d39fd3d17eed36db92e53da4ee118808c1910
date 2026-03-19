@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c87dd37_b6230e0f",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T09:17:50Z",
+      "side": 1,
+      "message": "We can\u0027t do that unfortunately since some downstream implementations run in single threaded mode (where the worker and signaling threads are the same).",
+      "parentUuid": "e4dbf597_be1f28fa",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3140b26a_55755780",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-18T21:17:10Z",
       "side": 1,
       "message": "I\u0027m a bit skeptical on this one. This means that going out of scope (which is syntactically invisible in the calling logic) will trigger not only a blocking call with an unknowable effects tree, but it will trigger a callback to the same thread, meaning that arbitrary code may be executed in a place where you can\u0027t see from the code that it\u0027s going to happen.\n\nI suspect that it may make calling code easier to read if Run() is explicit-only, and that the destructor CHECKs on tasks_.empty().",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7c9e3a_1d7c3bc8",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T09:17:50Z",
+      "side": 1,
+      "message": "The `Scoped` part of the class name is intended to communicate this behavior.\n\nSome arguments in favor of keeping the call to Run():\n\nThe sdp_offer_answer code has several places where there are multiple return statements, loops and branches. So the intent of this mechanism, while convenient, is more about safety, ensure that the batched operations always run, consistent with the behavior it replaces. I\u0027d rather default on the side of consistency since that is how things currently work (where there are calls to BlockingCall()), i.e. cause a crash if somehow `Run()` was *not* supposed to be called. Right now there are no methods to do that (cancel batched invokes),or a need.\n\nThe side effects of risking only doing half of a set of operations that must be done in pairs on two threads, would risk the state getting out of sync. That could leave us open to unnecessary regressions if some early return gets added and makes it to production.\n\nLastly, if that were to happen, it would likely (and this is what we recommend) end up getting fixed via a smart-pointer like mechanism such as using `absl::Cleanup` to ensure that Run() gets called, which is what the current Scoped class does today.",
+      "parentUuid": "3140b26a_55755780",
       "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2ab040b_c65cf95e",
+        "filename": "pc/scoped_operations_batcher.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T09:17:50Z",
+      "side": 1,
+      "message": "We don\u0027t have explicit checks in place that ensure that the signaling thread outlives the worker and network threads, or that thread pointers passed to methods/objects are valid (including when they\u0027re not nullptr). It would be nice if we had that and potentially we could have weak pointers to the network/worker threads accessible/checkable from the signaling thread. At the moment though, this responsibility lies outside of webrtc itself.\n\nThat isn\u0027t unique to this class of course, but what the nature of the expected use of the class does suggested that it should be less prone to such errors. Also, in a future update, we could lock things down further.\n\nSome design principles that could help there:\n\n* The class is intented to be used from the signaling thread only. There is some implicit checking that happens already via the invoke policies in the `Thread` class that would catch some incorrect usages, but a further enhancement of those policies in Thread could include to simply have support for a [d]check for something like IsSignalingThread().\n\n* The nature of the class is intentionally to be tied to a scope. Within that scope, collect tasks to execute when going out of scope. The assumption is that for that scope, the thread pointer that is passed to the constructor, stored as `const`, remains valid throughout that scope.",
+      "parentUuid": "38a00b99_b4b2d4f7",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c31f176_56ad2b64",
         "filename": "pc/scoped_operations_batcher.h",
         "patchSetId": 10
@@ -82,6 +136,24 @@
       "writtenOn": "2026-03-18T21:17:10Z",
       "side": 1,
       "message": "Given that the batcher takes the thread to execute on as an argument (good!), should the documentation refer to it as \"a worker thread\"?",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26a2725_d933212f",
+        "filename": "pc/scoped_operations_batcher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T09:17:50Z",
+      "side": 1,
+      "message": "indeed 😊 In the next CL*, I have changed this as well as the member variable name to refer to a target thread since it can be either worker or network.\n\n* https://webrtc-review.googlesource.com/c/src/+/454940/",
+      "parentUuid": "5c31f176_56ad2b64",
       "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -99,6 +171,24 @@
       "writtenOn": "2026-03-18T21:17:10Z",
       "side": 1,
       "message": "waiting with the std::alternative until a later CL?",
+      "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723a32e2_3714d244",
+        "filename": "pc/scoped_operations_batcher.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-19T09:17:50Z",
+      "side": 1,
+      "message": "Yes, I figured I\u0027d keep this CL just focused on moving the implementation and incorporated the other change in the next CL:\nhttps://webrtc-review.googlesource.com/c/src/+/454940",
+      "parentUuid": "eb9fedd2_0db880c4",
       "revId": "bb4d39fd3d17eed36db92e53da4ee118808c1910",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
