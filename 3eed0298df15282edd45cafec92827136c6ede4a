@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a289cf1a_f8c152ed",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-19T14:34:10Z",
+      "side": 1,
+      "message": "But we don\u0027t know MMS at this point.\n\nWe apparently reset the sink when *somehow* rejecting and then renegotiating the data channel transport. I bet there are no unit tests... for that case I would expect another Start()",
+      "parentUuid": "0dc9a1e6_d8b96dcf",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6ff272d_8ac41923",
         "filename": "media/sctp/dcsctp_transport.cc",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-19T13:25:58Z",
       "side": 1,
       "message": "What does it mean for the sink (data channel controller) to be null here? Same comment as the one above I guess, if this information is missed we need to give it to it later.",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd54eb3b_e8c7072e",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-19T14:34:10Z",
+      "side": 1,
+      "message": "I do not think it can be (see callers of SetDataChannelSink) but do not want to call something that is nullable without a check (not a CHECK).",
+      "parentUuid": "a6ff272d_8ac41923",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -87,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da89dffb_2d03f1c2",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-19T14:34:10Z",
+      "side": 1,
+      "message": "ack, thanks for explaining!",
+      "parentUuid": "54d9af1e_dc024716",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a10c232_227ebccf",
@@ -100,6 +154,24 @@
       "writtenOn": "2026-03-19T13:25:58Z",
       "side": 1,
       "message": "Here, after confirming that we have reached `kOpen` meaning SCTP is established already, it should be impossible for `max_message_size_` to not have a value, right?\n\nI would `CHECK` that `max_message_size_.has_value()` and to make this method return an `RTCError` if the buffer size is greater than the MMS. I am OK with doing it as a separate CL if we want to make potential revert CLs small, but I am not OK with not checking something that has potential to be this brittle. (Not your fault, the brittleness is an existing design flaw with the threading!)",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f252aa_7f238f0f",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-19T14:34:10Z",
+      "side": 1,
+      "message": "in production: I hope so.\nin tests: no, SctpDataChannelTest.SendUnorderedAfterReceivesOpenAck blows up already.",
+      "parentUuid": "1a10c232_227ebccf",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
