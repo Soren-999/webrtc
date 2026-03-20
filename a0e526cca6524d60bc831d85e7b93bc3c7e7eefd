@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4e73ef_f974b944",
+        "filename": "modules/video_coding/timing/timing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-03-20T10:09:48Z",
+      "side": 0,
+      "message": "Unrelated to this CL, but what do you think about `render_delay`? IIRC, it is hard coded to 10ms at the `VideoReceiveStream` level and then the 10ms value is just kind of piped around. Should we just hard-code it locally, and remove the piping? Or would there be a situation where we want to change it? (I\u0027m not sure myself.)\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/call/video_receive_stream.h;l\u003d275;drc\u003d97b46e12582606a238d4f0c8524365cf5bdcb411",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "a0e526cca6524d60bc831d85e7b93bc3c7e7eefd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
