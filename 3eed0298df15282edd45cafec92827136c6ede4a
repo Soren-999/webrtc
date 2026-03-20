@@ -174,6 +174,24 @@
       "parentUuid": "1a10c232_227ebccf",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c60643_1a7d5df1",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-20T13:58:51Z",
+      "side": 1,
+      "message": "You could update the test function `SetChannelReady` or whatever appropriate method in `SctpDataChannelTest` to set some dummy value if this is a fake testing problem that doesn\u0027t show up real setups.\n\nIIUC that is the only test failure and integration tests should pass with the CHECK? That should give us confidence beyond \"I hope so\"",
+      "parentUuid": "42f252aa_7f238f0f",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
