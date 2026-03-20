@@ -59,12 +59,6 @@ std::string H264GetPacketizationModeOrDefault(const CodecParameterMap& params) {
   return GetFmtpParameterOrDefault(params, kH264FmtpPacketizationMode, "0");
 }
 
-bool H264IsSamePacketizationMode(const CodecParameterMap& left,
-                                 const CodecParameterMap& right) {
-  return H264GetPacketizationModeOrDefault(left) ==
-         H264GetPacketizationModeOrDefault(right);
-}
-
 std::string AV1GetTierOrDefault(const CodecParameterMap& params) {
   // If the parameter is not present, the tier MUST be inferred to be 0.
   // https://aomediacodec.github.io/av1-rtp-spec/#72-sdp-parameters
@@ -270,6 +264,12 @@ CodecParameterMap InsertDefaultParams(const std::string& name,
 }
 
 }  // namespace
+
+bool H264IsSamePacketizationMode(const CodecParameterMap& left,
+                                 const CodecParameterMap& right) {
+  return H264GetPacketizationModeOrDefault(left) ==
+         H264GetPacketizationModeOrDefault(right);
+}
 
 bool MatchesWithCodecRules(const Codec& left_codec, const Codec& right_codec) {
   // Match the codec id/name based on the typical static/dynamic name rules.

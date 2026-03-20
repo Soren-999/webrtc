@@ -19,6 +19,10 @@
 
 namespace webrtc {
 
+// Returns true if the two codecs have the same H.264 packetization-mode.
+bool H264IsSamePacketizationMode(const CodecParameterMap& left,
+                                 const CodecParameterMap& right);
+
 // Comparison used for the Codec::Matches function
 bool MatchesWithCodecRules(const Codec& left_codec, const Codec& codec);
 
@@ -44,6 +48,7 @@ bool IsSameRtpCodec(const Codec& codec, const RtpCodec& rtp_codec);
 
 // Similar to `IsSameRtpCodec` but ignoring the level related parameter.
 bool IsSameRtpCodecIgnoringLevel(const Codec& codec, const RtpCodec& rtp_codec);
+
 }  // namespace webrtc
 
 #endif  // MEDIA_BASE_CODEC_COMPARATORS_H_
