@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb5c62b_bff8fe5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-20T09:37:36Z",
+      "side": 1,
+      "message": "I\u0027ve removed the test file from the CL since the M138 branch doesn\u0027t have the required dependencies for the test.",
+      "revId": "b762f5eed26040c6f07b0c28c8717bf9b50f3f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
