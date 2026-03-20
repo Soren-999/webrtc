@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f03c29_e98cf101",
+        "filename": "test/peer_scenario/bwe_integration_tests/bwe_ramp_up_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-03-20T15:40:35Z",
+      "side": 1,
+      "message": "Keep as befor but set max encoding rate?",
+      "range": {
+        "startLine": 244,
+        "startChar": 14,
+        "endLine": 244,
+        "endChar": 25
+      },
+      "revId": "d8bf25c972a7ac3633f4eefe5de738bad7855e3c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
