@@ -59,11 +59,15 @@ std::string H264GetPacketizationModeOrDefault(const CodecParameterMap& params) {
   return GetFmtpParameterOrDefault(params, kH264FmtpPacketizationMode, "0");
 }
 
+}  // namespace
+
 bool H264IsSamePacketizationMode(const CodecParameterMap& left,
                                  const CodecParameterMap& right) {
   return H264GetPacketizationModeOrDefault(left) ==
          H264GetPacketizationModeOrDefault(right);
 }
+
+namespace {
 
 std::string AV1GetTierOrDefault(const CodecParameterMap& params) {
   // If the parameter is not present, the tier MUST be inferred to be 0.
