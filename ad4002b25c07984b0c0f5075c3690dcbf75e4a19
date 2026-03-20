@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffc7b1c_6a5beded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-20T09:31:52Z",
+      "side": 1,
+      "message": "This error limit seems to be a recent change to gn which broke the remove-then-readd workflow.",
+      "revId": "ad4002b25c07984b0c0f5075c3690dcbf75e4a19",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
