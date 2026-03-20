@@ -33,6 +33,23 @@
       "message": "Per - can you take another look?",
       "revId": "b762f5eed26040c6f07b0c28c8717bf9b50f3f27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b577f46_836c4e99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-20T13:27:46Z",
+      "side": 1,
+      "message": "lgtm but with a headsup about the failing tests.",
+      "revId": "b762f5eed26040c6f07b0c28c8717bf9b50f3f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
