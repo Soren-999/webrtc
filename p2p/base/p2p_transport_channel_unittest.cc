@@ -76,7 +76,6 @@
 #include "rtc_base/fake_mdns_responder.h"
 #include "rtc_base/fake_network.h"
 #include "rtc_base/firewall_socket_server.h"
-#include "rtc_base/gunit.h"
 #include "rtc_base/internal/default_socket_server.h"
 #include "rtc_base/ip_address.h"
 #include "rtc_base/logging.h"
@@ -95,9 +94,11 @@
 #include "rtc_base/time_utils.h"
 #include "rtc_base/virtual_socket_server.h"
 #include "system_wrappers/include/metrics.h"
+#include "test/create_test_environment.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/time_controller/simulated_time_controller.h"
 #include "test/wait_until.h"
 
 namespace webrtc {
@@ -202,7 +203,7 @@ Candidate CreateUdpCandidate(IceCandidateType type,
 }
 
 std::unique_ptr<BasicPortAllocator> CreateBasicPortAllocator(
-    const Environment& env,
+    const Environment& env_,
     NetworkManager* network_manager,
     PacketSocketFactory* socket_factory,
     const ServerAddresses& stun_servers,
@@ -218,7 +219,7 @@ std::unique_ptr<BasicPortAllocator> CreateBasicPortAllocator(
   }
   std::vector<RelayServerConfig> turn_servers(1, turn_server);
 
-  auto allocator = std::make_unique<BasicPortAllocator>(env, network_manager,
+  auto allocator = std::make_unique<BasicPortAllocator>(env_, network_manager,
                                                         socket_factory);
   allocator->Initialize();
   allocator->SetConfiguration(stun_servers, turn_servers, 0, NO_PRUNE);
@@ -306,8 +307,12 @@ class P2PTransportChannelTestBase : public ::testing::Test {
       : vss_(new VirtualSocketServer()),
         nss_(new NATSocketServer(vss_.get())),
         ss_(new FirewallSocketServer(nss_.get())),
+        time_controller_(Timestamp::Millis(1000), ss_.get()),
+        env_(CreateTestEnvironment({.time = &time_controller_})),
         socket_factory_(new BasicPacketSocketFactory(ss_.get())),
-        main_(ss_.get()),
+        main_(time_controller_.GetMainThread()),
+        ep1_(main_),
+        ep2_(main_),
         force_relay_(false) {
     ep1_.role_ = ICEROLE_CONTROLLING;
     ep2_.role_ = ICEROLE_CONTROLLED;
@@ -315,16 +320,16 @@ class P2PTransportChannelTestBase : public ::testing::Test {
     metrics::Reset();
   }
 
-  void CreatePortAllocators(const Environment& env) {
-    stun_server_ = TestStunServer::Create(env, kStunAddr, *ss_, main_);
-    turn_server_.emplace(env, &main_, ss_.get(), kTurnUdpIntAddr,
+  void CreatePortAllocators() {
+    stun_server_ = TestStunServer::Create(env_, kStunAddr, *ss_, *main_);
+    turn_server_.emplace(env_, main_, ss_.get(), kTurnUdpIntAddr,
                          kTurnUdpExtAddr);
     ServerAddresses stun_servers = {kStunAddr};
     ep1_.allocator_ = CreateBasicPortAllocator(
-        env, &ep1_.network_manager_, socket_factory_.get(), stun_servers,
+        env_, &ep1_.network_manager_, socket_factory_.get(), stun_servers,
         kTurnUdpIntAddr, SocketAddress());
     ep2_.allocator_ = CreateBasicPortAllocator(
-        env, &ep2_.network_manager_, socket_factory_.get(), stun_servers,
+        env_, &ep2_.network_manager_, socket_factory_.get(), stun_servers,
         kTurnUdpIntAddr, SocketAddress());
   }
 
@@ -387,8 +392,9 @@ class P2PTransportChannelTestBase : public ::testing::Test {
   };
 
   struct Endpoint {
-    Endpoint()
-        : role_(ICEROLE_UNKNOWN),
+    Endpoint(Thread* thread)
+        : network_manager_(thread),
+          role_(ICEROLE_UNKNOWN),
           role_conflict_(false),
           save_candidates_(false) {}
     bool HasTransport(const PacketTransportInternal* transport) {
@@ -422,7 +428,7 @@ class P2PTransportChannelTestBase : public ::testing::Test {
       return ice_regathering_counter_[reason];
     }
 
-    FakeNetworkManager network_manager_{Thread::Current()};
+    FakeNetworkManager network_manager_;
     std::unique_ptr<BasicPortAllocator> allocator_;
     AsyncDnsResolverFactoryInterface* async_dns_resolver_factory_ = nullptr;
     ChannelData cd1_;
@@ -449,17 +455,16 @@ class P2PTransportChannelTestBase : public ::testing::Test {
     return new_ice;
   }
 
-  void CreateChannels(const Environment& env,
-                      const IceConfig& ep1_config,
+  void CreateChannels(const IceConfig& ep1_config,
                       const IceConfig& ep2_config,
                       bool renomination = false) {
     IceParameters ice_ep1_cd1_ch =
         IceParamsWithRenomination(kIceParams[0], renomination);
     IceParameters ice_ep2_cd1_ch =
         IceParamsWithRenomination(kIceParams[1], renomination);
-    ep1_.cd1_.ch_ = CreateChannel(env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+    ep1_.cd1_.ch_ = CreateChannel(0, ICE_CANDIDATE_COMPONENT_DEFAULT,
                                   ice_ep1_cd1_ch, ice_ep2_cd1_ch);
-    ep2_.cd1_.ch_ = CreateChannel(env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT,
+    ep2_.cd1_.ch_ = CreateChannel(1, ICE_CANDIDATE_COMPONENT_DEFAULT,
                                   ice_ep2_cd1_ch, ice_ep1_cd1_ch);
     ep1_.cd1_.ch_->SetIceConfig(ep1_config);
     ep2_.cd1_.ch_->SetIceConfig(ep2_config);
@@ -477,18 +482,18 @@ class P2PTransportChannelTestBase : public ::testing::Test {
         });
   }
 
-  void CreateChannels(const Environment& env) {
+  void CreateChannels() {
     IceConfig default_config;
-    CreateChannels(env, default_config, default_config, false);
+    CreateChannels(default_config, default_config, false);
   }
 
   std::unique_ptr<P2PTransportChannel> CreateChannel(
-      const Environment& env,
+
       int endpoint,
       int component,
       const IceParameters& local_ice,
       const IceParameters& remote_ice) {
-    IceTransportInit init(env);
+    IceTransportInit init(env_);
     init.set_port_allocator(GetAllocator(endpoint));
     init.set_async_dns_resolver_factory(
         GetEndpoint(endpoint)->async_dns_resolver_factory_);
@@ -713,17 +718,16 @@ class P2PTransportChannelTestBase : public ::testing::Test {
     return CheckConnected(ch1, ch2) && CheckCandidatePair(ch1, ch2, from, to);
   }
 
-  void Test(const Environment& env, const Result& expected) {
-    ScopedFakeClock clock;
-    int64_t connect_start = env.clock().TimeInMilliseconds();
+  void Test(const Result& expected) {
+    webrtc::Timestamp connect_start = env_.clock().CurrentTime();
     int64_t connect_time;
 
     // Create the channels and wait for them to connect.
-    CreateChannels(env);
-    EXPECT_TRUE(WaitUntil(
-        [&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-        {.timeout = expected.connect_wait + kShortTimeout, .clock = &clock}));
-    connect_time = env.clock().TimeInMilliseconds() - connect_start;
+    CreateChannels();
+    EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                          {.timeout = expected.connect_wait + kShortTimeout,
+                           .clock = &time_controller_}));
+    connect_time = (env_.clock().CurrentTime() - connect_start).ms();
     if (connect_time < expected.connect_wait.ms()) {
       RTC_LOG(LS_INFO) << "Connect time: " << connect_time << " ms";
     } else {
@@ -734,7 +738,7 @@ class P2PTransportChannelTestBase : public ::testing::Test {
     // Allow a few turns of the crank for the selected connections to emerge.
     // This may take up to 2 seconds.
     if (ep1_ch1()->selected_connection() && ep2_ch1()->selected_connection()) {
-      int64_t converge_start = env.clock().TimeInMilliseconds();
+      webrtc::Timestamp converge_start = env_.clock().CurrentTime();
       int64_t converge_time;
       // Verifying local and remote channel selected connection information.
       // This is done only for the RFC 5245 as controlled agent will use
@@ -744,12 +748,12 @@ class P2PTransportChannelTestBase : public ::testing::Test {
           [&] {
             return CheckCandidate1(expected) && CheckCandidate2(expected);
           },
-          {.timeout = kDefaultTimeout, .clock = &clock}));
+          {.timeout = kDefaultTimeout, .clock = &time_controller_}));
       // Also do EXPECT_EQ on each part so that failures are more verbose.
       ExpectCandidate1(expected);
       ExpectCandidate2(expected);
 
-      converge_time = env.clock().TimeInMilliseconds() - converge_start;
+      converge_time = (env_.clock().CurrentTime() - converge_start).ms();
       int64_t converge_wait = 2000;
       if (converge_time < converge_wait) {
         RTC_LOG(LS_INFO) << "Converge time: " << converge_time << " ms";
@@ -759,31 +763,31 @@ class P2PTransportChannelTestBase : public ::testing::Test {
       }
     }
     // Try sending some data to other end.
-    TestSendRecv(&clock);
+    TestSendRecv();
 
     // Destroy the channels, and wait for them to be fully cleaned up.
     DestroyChannels();
   }
 
-  void TestSendRecv(ThreadProcessingFakeClock* clock) {
+  void TestSendRecv() {
     for (int i = 0; i < 10; ++i) {
       const char* data = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
       int len = static_cast<int>(strlen(data));
       // local_channel1 <==> remote_channel1
       EXPECT_THAT(
           WaitUntil([&] { return SendData(ep1_ch1(), data, len); }, Eq(len),
-                    {.timeout = kMediumTimeout, .clock = clock}),
+                    {.timeout = kMediumTimeout, .clock = &time_controller_}),
           IsRtcOk());
       EXPECT_TRUE(
           WaitUntil([&] { return CheckDataOnChannel(ep2_ch1(), data, len); },
-                    {.timeout = kMediumTimeout, .clock = clock}));
+                    {.timeout = kMediumTimeout, .clock = &time_controller_}));
       EXPECT_THAT(
           WaitUntil([&] { return SendData(ep2_ch1(), data, len); }, Eq(len),
-                    {.timeout = kMediumTimeout, .clock = clock}),
+                    {.timeout = kMediumTimeout, .clock = &time_controller_}),
           IsRtcOk());
       EXPECT_TRUE(
           WaitUntil([&] { return CheckDataOnChannel(ep1_ch1(), data, len); },
-                    {.timeout = kMediumTimeout, .clock = clock}));
+                    {.timeout = kMediumTimeout, .clock = &time_controller_}));
     }
   }
 
@@ -793,11 +797,11 @@ class P2PTransportChannelTestBase : public ::testing::Test {
   // new connection using the newly generated ice candidates.
   // Before calling this function the end points must be configured.
   void TestHandleIceUfragPasswordChanged() {
-    ScopedFakeClock clock;
     ep1_ch1()->SetRemoteIceParameters(kIceParams[1]);
     ep2_ch1()->SetRemoteIceParameters(kIceParams[0]);
-    EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                          {.timeout = kMediumTimeout, .clock = &clock}));
+    EXPECT_TRUE(
+        WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                  {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
     const Candidate* old_local_candidate1 = LocalCandidate(ep1_ch1());
     const Candidate* old_local_candidate2 = LocalCandidate(ep2_ch1());
@@ -815,22 +819,22 @@ class P2PTransportChannelTestBase : public ::testing::Test {
     EXPECT_THAT(
         WaitUntil([&] { return LocalCandidate(ep1_ch1())->generation(); },
                   Ne(old_local_candidate1->generation()),
-                  {.timeout = kMediumTimeout, .clock = &clock}),
+                  {.timeout = kMediumTimeout, .clock = &time_controller_}),
         IsRtcOk());
     EXPECT_THAT(
         WaitUntil([&] { return LocalCandidate(ep2_ch1())->generation(); },
                   Ne(old_local_candidate2->generation()),
-                  {.timeout = kMediumTimeout, .clock = &clock}),
+                  {.timeout = kMediumTimeout, .clock = &time_controller_}),
         IsRtcOk());
     EXPECT_THAT(
         WaitUntil([&] { return RemoteCandidate(ep1_ch1())->generation(); },
                   Ne(old_remote_candidate1->generation()),
-                  {.timeout = kMediumTimeout, .clock = &clock}),
+                  {.timeout = kMediumTimeout, .clock = &time_controller_}),
         IsRtcOk());
     EXPECT_THAT(
         WaitUntil([&] { return RemoteCandidate(ep2_ch1())->generation(); },
                   Ne(old_remote_candidate2->generation()),
-                  {.timeout = kMediumTimeout, .clock = &clock}),
+                  {.timeout = kMediumTimeout, .clock = &time_controller_}),
         IsRtcOk());
     EXPECT_EQ(1u, RemoteCandidate(ep2_ch1())->generation());
     EXPECT_EQ(1u, RemoteCandidate(ep1_ch1())->generation());
@@ -855,7 +859,7 @@ class P2PTransportChannelTestBase : public ::testing::Test {
       GetEndpoint(ch)->saved_candidates_.push_back(
           {.channel = ch, .candidate = c});
     } else {
-      main_.PostTask(SafeTask(
+      main_->PostTask(SafeTask(
           safety_, [this, ch, c = c]() mutable { AddCandidate(ch, c); }));
     }
   }
@@ -882,7 +886,7 @@ class P2PTransportChannelTestBase : public ::testing::Test {
   void OnCandidatesRemoved(IceTransportInternal* ch,
                            const std::vector<Candidate>& candidates) {
     // Candidate removals are not paused.
-    main_.PostTask(SafeTask(safety_, [this, ch, candidates]() mutable {
+    main_->PostTask(SafeTask(safety_, [this, ch, candidates]() mutable {
       P2PTransportChannel* rch = GetRemoteChannel(ch);
       if (rch == nullptr) {
         return;
@@ -913,7 +917,7 @@ class P2PTransportChannelTestBase : public ::testing::Test {
     Endpoint* ed = GetEndpoint(endpoint);
     std::vector<CandidateData> candidates = std::move(ed->saved_candidates_);
     if (!candidates.empty()) {
-      main_.PostTask(SafeTask(
+      main_->PostTask(SafeTask(
           safety_, [this, candidates = std::move(candidates)]() mutable {
             for (CandidateData& data : candidates) {
               AddCandidate(data.channel, data.candidate);
@@ -1022,13 +1026,15 @@ class P2PTransportChannelTestBase : public ::testing::Test {
   void OnNominated(Connection* conn) { nominated_ = true; }
   bool nominated() { return nominated_; }
 
- private:
+ protected:
   std::unique_ptr<VirtualSocketServer> vss_;
   std::unique_ptr<NATSocketServer> nss_;
   std::unique_ptr<FirewallSocketServer> ss_;
+  GlobalSimulatedTimeController time_controller_;
+  Environment env_;
   std::unique_ptr<BasicPacketSocketFactory> socket_factory_;
 
-  AutoSocketServerThread main_;
+  Thread* main_;
   scoped_refptr<PendingTaskSafetyFlag> safety_ =
       PendingTaskSafetyFlag::Create();
   TestStunServer::StunServerPtr stun_server_;
@@ -1132,22 +1138,21 @@ const P2PTransportChannelTestBase::Result
 // Just test every combination of the configs in the Config enum.
 class P2PTransportChannelTest : public P2PTransportChannelTestBase {
  protected:
-  void ConfigureEndpoints(const Environment& env,
-                          Config config1,
+  void ConfigureEndpoints(Config config1,
                           Config config2,
                           int allocator_flags1,
                           int allocator_flags2) {
-    CreatePortAllocators(env);
-    ConfigureEndpoint(env, 0, config1);
+    CreatePortAllocators();
+    ConfigureEndpoint(0, config1);
     SetAllocatorFlags(0, allocator_flags1);
     SetAllocationStepDelay(0, kMinimumStepDelay);
-    ConfigureEndpoint(env, 1, config2);
+    ConfigureEndpoint(1, config2);
     SetAllocatorFlags(1, allocator_flags2);
     SetAllocationStepDelay(1, kMinimumStepDelay);
 
     set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
   }
-  void ConfigureEndpoint(const Environment& env, int endpoint, Config config) {
+  void ConfigureEndpoint(int endpoint, Config config) {
     switch (config) {
       case OPEN:
         AddAddress(endpoint, kPublicAddrs[endpoint]);
@@ -1159,7 +1164,7 @@ class P2PTransportChannelTest : public P2PTransportChannelTestBase {
         AddAddress(endpoint, kPrivateAddrs[endpoint]);
         // Add a single NAT of the desired type
         nat()
-            ->AddTranslator(env, kPublicAddrs[endpoint], kNatAddrs[endpoint],
+            ->AddTranslator(env_, kPublicAddrs[endpoint], kNatAddrs[endpoint],
                             static_cast<NATType>(config - NAT_FULL_CONE))
             ->AddClient(kPrivateAddrs[endpoint]);
         break;
@@ -1168,11 +1173,11 @@ class P2PTransportChannelTest : public P2PTransportChannelTestBase {
         AddAddress(endpoint, kCascadedPrivateAddrs[endpoint]);
         // Add a two cascaded NATs of the desired types
         nat()
-            ->AddTranslator(env, kPublicAddrs[endpoint], kNatAddrs[endpoint],
+            ->AddTranslator(env_, kPublicAddrs[endpoint], kNatAddrs[endpoint],
                             (config == Config::NAT_DOUBLE_CONE)
                                 ? NATType::NAT_OPEN_CONE
                                 : NATType::NAT_SYMMETRIC)
-            ->AddTranslator(env, kPrivateAddrs[endpoint],
+            ->AddTranslator(env_, kPrivateAddrs[endpoint],
                             kCascadedNatAddrs[endpoint], NAT_OPEN_CONE)
             ->AddClient(kCascadedPrivateAddrs[endpoint]);
         break;
@@ -1259,16 +1264,14 @@ const P2PTransportChannelMatrixTest::Result*
 
 // The actual tests that exercise all the various configurations.
 // Test names are of the form P2PTransportChannelTest_TestOPENToNAT_FULL_CONE
-#define P2P_TEST_DECLARATION(x, y, z)                                 \
-  TEST_P(P2PTransportChannelMatrixTest, z##Test##x##To##y) {          \
-    const Environment env =                                           \
-        CreateEnvironment(CreateTestFieldTrialsPtr(GetParam()));      \
-    ConfigureEndpoints(env, x, y, PORTALLOCATOR_ENABLE_SHARED_SOCKET, \
-                       PORTALLOCATOR_ENABLE_SHARED_SOCKET);           \
-    if (kMatrix[x][y] != NULL)                                        \
-      Test(env, *kMatrix[x][y]);                                      \
-    else                                                              \
-      RTC_LOG(LS_WARNING) << "Not yet implemented";                   \
+#define P2P_TEST_DECLARATION(x, y, z)                            \
+  TEST_P(P2PTransportChannelMatrixTest, z##Test##x##To##y) {     \
+    ConfigureEndpoints(x, y, PORTALLOCATOR_ENABLE_SHARED_SOCKET, \
+                       PORTALLOCATOR_ENABLE_SHARED_SOCKET);      \
+    if (kMatrix[x][y] != NULL)                                   \
+      Test(*kMatrix[x][y]);                                      \
+    else                                                         \
+      RTC_LOG(LS_WARNING) << "Not yet implemented";              \
   }
 
 #define P2P_TEST(x, y) P2P_TEST_DECLARATION(x, y, /* empty argument */)
@@ -1305,10 +1308,9 @@ INSTANTIATE_TEST_SUITE_P(
 // Test that we restart candidate allocation when local ufrag&pwd changed.
 // Standard Ice protocol is used.
 TEST_F(P2PTransportChannelTest, HandleUfragPwdChange) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
-  CreateChannels(env);
+  CreateChannels();
   TestHandleIceUfragPasswordChanged();
   DestroyChannels();
 }
@@ -1316,29 +1318,26 @@ TEST_F(P2PTransportChannelTest, HandleUfragPwdChange) {
 // Same as above test, but with a symmetric NAT.
 // We should end up with relay<->prflx candidate pairs, with generation "1".
 TEST_F(P2PTransportChannelTest, HandleUfragPwdChangeSymmetricNat) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, NAT_SYMMETRIC, NAT_SYMMETRIC,
-                     kDefaultPortAllocatorFlags, kDefaultPortAllocatorFlags);
-  CreateChannels(env);
+  ConfigureEndpoints(NAT_SYMMETRIC, NAT_SYMMETRIC, kDefaultPortAllocatorFlags,
+                     kDefaultPortAllocatorFlags);
+  CreateChannels();
   TestHandleIceUfragPasswordChanged();
   DestroyChannels();
 }
 
 // Test the operation of GetStats.
 TEST_F(P2PTransportChannelTest, GetStats) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
-  CreateChannels(env);
+  CreateChannels();
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep1_ch1()->receiving() && ep1_ch1()->writable() &&
                ep2_ch1()->receiving() && ep2_ch1()->writable();
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   // Sends and receives 10 packets.
-  TestSendRecv(&clock);
+  TestSendRecv();
 
   // Try sending a packet which is discarded due to the socket being blocked.
   virtual_socket_server()->SetSendingBlocked(true);
@@ -1378,25 +1377,23 @@ TEST_F(P2PTransportChannelTest, GetStats) {
 }
 
 TEST_F(P2PTransportChannelTest, GetStatsSwitchConnection) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
   IceConfig continual_gathering_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
 
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
 
   AddAddress(0, kAlternateAddrs[1], "rmnet0", ADAPTER_TYPE_CELLULAR);
 
-  CreateChannels(env, continual_gathering_config, continual_gathering_config);
+  CreateChannels(continual_gathering_config, continual_gathering_config);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep1_ch1()->receiving() && ep1_ch1()->writable() &&
                ep2_ch1()->receiving() && ep2_ch1()->writable();
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   // Sends and receives 10 packets.
-  TestSendRecv(&clock);
+  TestSendRecv();
 
   IceTransportStats ice_transport_stats;
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -1427,11 +1424,11 @@ TEST_F(P2PTransportChannelTest, GetStatsSwitchConnection) {
 
   EXPECT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kMediumTimeout, .clock = &clock}),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   // Sends and receives 10 packets.
-  TestSendRecv(&clock);
+  TestSendRecv();
 
   IceTransportStats ice_transport_stats2;
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats2));
@@ -1456,18 +1453,17 @@ TEST_F(P2PTransportChannelTest, GetStatsSwitchConnection) {
 // change if and only if continual gathering is enabled.
 TEST_F(P2PTransportChannelTest,
        TestIceRegatheringReasonContinualGatheringByNetworkChange) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
 
   // ep1 gathers continually but ep2 does not.
   IceConfig continual_gathering_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
   IceConfig default_config;
-  CreateChannels(env, continual_gathering_config, default_config);
+  CreateChannels(continual_gathering_config, default_config);
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Adding address in ep1 will trigger continual gathering.
   AddAddress(0, kAlternateAddrs[0]);
@@ -1477,7 +1473,7 @@ TEST_F(P2PTransportChannelTest,
             return GetEndpoint(0)->GetIceRegatheringCountForReason(
                 IceRegatheringReason::NETWORK_CHANGE);
           },
-          Eq(1), {.timeout = kDefaultTimeout, .clock = &clock}),
+          Eq(1), {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   ep2_ch1()->SetIceParameters(kIceParams[3]);
@@ -1485,7 +1481,7 @@ TEST_F(P2PTransportChannelTest,
   ep2_ch1()->MaybeStartGathering();
 
   AddAddress(1, kAlternateAddrs[1]);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  time_controller_.AdvanceTime(kDefaultTimeout);
   // ep2 has not enabled continual gathering.
   EXPECT_EQ(0, GetEndpoint(1)->GetIceRegatheringCountForReason(
                    IceRegatheringReason::NETWORK_CHANGE));
@@ -1497,9 +1493,7 @@ TEST_F(P2PTransportChannelTest,
 // failure if and only if continual gathering is enabled.
 TEST_F(P2PTransportChannelTest,
        TestIceRegatheringReasonContinualGatheringByNetworkFailure) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
 
   // ep1 gathers continually but ep2 does not.
   IceConfig config1 =
@@ -1507,15 +1501,16 @@ TEST_F(P2PTransportChannelTest,
   config1.regather_on_failed_networks_interval = TimeDelta::Seconds(2);
   IceConfig config2;
   config2.regather_on_failed_networks_interval = TimeDelta::Seconds(2);
-  CreateChannels(env, config1, config2);
+  CreateChannels(config1, config2);
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   fw()->AddRule(false, FP_ANY, FD_ANY, kPublicAddrs[0]);
   // Timeout value such that all connections are deleted.
   const int kNetworkFailureTimeout = 35000;
-  SIMULATED_WAIT(false, kNetworkFailureTimeout, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(kNetworkFailureTimeout));
   EXPECT_LE(1, GetEndpoint(0)->GetIceRegatheringCountForReason(
                    IceRegatheringReason::NETWORK_FAILURE));
   EXPECT_EQ(0, GetEndpoint(1)->GetIceRegatheringCountForReason(
@@ -1527,12 +1522,11 @@ TEST_F(P2PTransportChannelTest,
 // Test that we properly create a connection on a STUN ping from unknown address
 // when the signaling is slow.
 TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignaling) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // Emulate no remote parameters coming in.
   set_remote_ice_parameter_source(FROM_CANDIDATE);
-  CreateChannels(env);
+  CreateChannels();
   // Only have remote parameters come in for ep2, not ep1.
   ep2_ch1()->SetRemoteIceParameters(kIceParams[0]);
 
@@ -1542,9 +1536,10 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignaling) {
 
   // Wait until the callee becomes writable to make sure that a ping request is
   // received by the caller before their remote ICE credentials are set.
-  ASSERT_THAT(WaitUntil([&] { return ep2_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Add two sets of remote ICE credentials, so that the ones used by the
   // candidate will be generation 1 instead of 0.
   ep1_ch1()->SetRemoteIceParameters(kIceParams[3]);
@@ -1552,13 +1547,13 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignaling) {
   // The caller should have the selected connection connected to the peer
   // reflexive candidate.
   const Connection* selected_connection = nullptr;
-  ASSERT_THAT(WaitUntil(
-                  [&] {
-                    return selected_connection =
-                               ep1_ch1()->selected_connection();
-                  },
-                  Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil(
+          [&] {
+            return selected_connection = ep1_ch1()->selected_connection();
+          },
+          Ne(nullptr), {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(selected_connection->remote_candidate().is_prflx());
   EXPECT_EQ(kIceUfrag[1], selected_connection->remote_candidate().username());
   EXPECT_EQ(kIcePwd[1], selected_connection->remote_candidate().password());
@@ -1570,7 +1565,7 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignaling) {
       [&] {
         return ep1_ch1()->selected_connection()->remote_candidate().is_local();
       },
-      {.timeout = kMediumTimeout}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_EQ(selected_connection, ep1_ch1()->selected_connection());
   DestroyChannels();
 }
@@ -1580,11 +1575,10 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignaling) {
 // 2. the candidate pair stats
 // until we learn the same address from signaling.
 TEST_F(P2PTransportChannelTest, PeerReflexiveRemoteCandidateIsSanitized) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // Emulate no remote parameters coming in.
   set_remote_ice_parameter_source(FROM_CANDIDATE);
-  CreateChannels(env);
+  CreateChannels();
   // Only have remote parameters come in for ep2, not ep1.
   ep2_ch1()->SetRemoteIceParameters(kIceParams[0]);
 
@@ -1592,13 +1586,15 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveRemoteCandidateIsSanitized) {
   // candidate.
   PauseCandidates(1);
 
-  ASSERT_THAT(WaitUntil([&] { return ep2_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   ep1_ch1()->SetRemoteIceParameters(kIceParams[1]);
-  ASSERT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Check the selected candidate pair.
   auto pair_ep1 = ep1_ch1()->GetSelectedCandidatePair();
@@ -1624,7 +1620,7 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveRemoteCandidateIsSanitized) {
         return ep1_ch1()->selected_connection() != nullptr &&
                ep1_ch1()->selected_connection()->remote_candidate().is_local();
       },
-      {.timeout = kMediumTimeout}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // We should be able to reveal the address after it is learnt via
   // AddIceCandidate.
@@ -1650,12 +1646,11 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveRemoteCandidateIsSanitized) {
 // Test that we properly create a connection on a STUN ping from unknown address
 // when the signaling is slow and the end points are behind NAT.
 TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignalingWithNAT) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, NAT_SYMMETRIC, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, NAT_SYMMETRIC, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // Emulate no remote parameters coming in.
   set_remote_ice_parameter_source(FROM_CANDIDATE);
-  CreateChannels(env);
+  CreateChannels();
   // Only have remote parameters come in for ep2, not ep1.
   ep2_ch1()->SetRemoteIceParameters(kIceParams[0]);
   // Pause sending ep2's candidates to ep1 until ep1 receives the peer reflexive
@@ -1664,9 +1659,10 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignalingWithNAT) {
 
   // Wait until the callee becomes writable to make sure that a ping request is
   // received by the caller before their remote ICE credentials are set.
-  ASSERT_THAT(WaitUntil([&] { return ep2_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Add two sets of remote ICE credentials, so that the ones used by the
   // candidate will be generation 1 instead of 0.
   ep1_ch1()->SetRemoteIceParameters(kIceParams[3]);
@@ -1675,13 +1671,13 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignalingWithNAT) {
   // The caller's selected connection should be connected to the peer reflexive
   // candidate.
   const Connection* selected_connection = nullptr;
-  ASSERT_THAT(WaitUntil(
-                  [&] {
-                    return selected_connection =
-                               ep1_ch1()->selected_connection();
-                  },
-                  Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil(
+          [&] {
+            return selected_connection = ep1_ch1()->selected_connection();
+          },
+          Ne(nullptr), {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(selected_connection->remote_candidate().is_prflx());
   EXPECT_EQ(kIceUfrag[1], selected_connection->remote_candidate().username());
   EXPECT_EQ(kIcePwd[1], selected_connection->remote_candidate().password());
@@ -1693,7 +1689,7 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignalingWithNAT) {
       [&] {
         return ep1_ch1()->selected_connection()->remote_candidate().is_prflx();
       },
-      {.timeout = kMediumTimeout}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_EQ(selected_connection, ep1_ch1()->selected_connection());
   DestroyChannels();
 }
@@ -1709,8 +1705,7 @@ TEST_F(P2PTransportChannelTest, PeerReflexiveCandidateBeforeSignalingWithNAT) {
 // prioritized above new-generation candidate pairs.
 TEST_F(P2PTransportChannelTest,
        PeerReflexiveCandidateBeforeSignalingWithIceRestart) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // Only gather relay candidates, so that when the prflx candidate arrives
   // it's prioritized above the current candidate pair.
@@ -1718,12 +1713,13 @@ TEST_F(P2PTransportChannelTest,
   GetEndpoint(1)->allocator_->SetCandidateFilter(CF_RELAY);
   // Setting this allows us to control when SetRemoteIceParameters is called.
   set_remote_ice_parameter_source(FROM_CANDIDATE);
-  CreateChannels(env);
+  CreateChannels();
   // Wait for the initial connection to be made.
   ep1_ch1()->SetRemoteIceParameters(kIceParams[1]);
   ep2_ch1()->SetRemoteIceParameters(kIceParams[0]);
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Simulate an ICE restart on ep2, but don't signal the candidate or new
   // ICE parameters until after a prflx connection has been made.
@@ -1739,7 +1735,7 @@ TEST_F(P2PTransportChannelTest,
       [&] {
         return ep1_ch1()->selected_connection()->remote_candidate().is_prflx();
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   const Connection* prflx_selected_connection =
       ep1_ch1()->selected_connection();
 
@@ -1757,31 +1753,30 @@ TEST_F(P2PTransportChannelTest,
       [&] {
         return ep1_ch1()->selected_connection()->remote_candidate().is_relay();
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_EQ(prflx_selected_connection, ep1_ch1()->selected_connection());
   DestroyChannels();
 }
 
 // Test that if remote candidates don't have ufrag and pwd, we still work.
 TEST_F(P2PTransportChannelTest, RemoteCandidatesWithoutUfragPwd) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
-  CreateChannels(env);
+  CreateChannels();
   const Connection* selected_connection = nullptr;
   // Wait until the callee's connections are created.
-  EXPECT_THAT(WaitUntil(
-                  [&] {
-                    return selected_connection =
-                               ep2_ch1()->selected_connection();
-                  },
-                  NotNull(), {.timeout = kMediumTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil(
+          [&] {
+            return selected_connection = ep2_ch1()->selected_connection();
+          },
+          NotNull(), {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Wait to make sure the selected connection is not changed.
-  SIMULATED_WAIT(ep2_ch1()->selected_connection() != selected_connection,
-                 kShortTimeout.ms(), clock);
+  (void)WaitUntil(
+      [&] { return ep2_ch1()->selected_connection() != selected_connection; },
+      {.timeout = kShortTimeout, .clock = &time_controller_});
   EXPECT_TRUE(ep2_ch1()->selected_connection() == selected_connection);
   DestroyChannels();
 }
@@ -1789,17 +1784,15 @@ TEST_F(P2PTransportChannelTest, RemoteCandidatesWithoutUfragPwd) {
 // Test that a host behind NAT cannot be reached when incoming_only
 // is set to true.
 TEST_F(P2PTransportChannelTest, IncomingOnlyBlocked) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, NAT_FULL_CONE, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(NAT_FULL_CONE, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
 
   SetAllocatorFlags(0, kOnlyLocalPorts);
-  CreateChannels(env);
+  CreateChannels();
   ep1_ch1()->set_incoming_only(true);
 
   // Pump for 1 second and verify that the channels are not connected.
-  SIMULATED_WAIT(false, kShortTimeout.ms(), clock);
+  time_controller_.AdvanceTime(kShortTimeout);
 
   EXPECT_FALSE(ep1_ch1()->receiving());
   EXPECT_FALSE(ep1_ch1()->writable());
@@ -1812,17 +1805,16 @@ TEST_F(P2PTransportChannelTest, IncomingOnlyBlocked) {
 // Test that a peer behind NAT can connect to a peer that has
 // incoming_only flag set.
 TEST_F(P2PTransportChannelTest, IncomingOnlyOpen) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, NAT_FULL_CONE, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, NAT_FULL_CONE, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
 
   SetAllocatorFlags(0, kOnlyLocalPorts);
-  CreateChannels(env);
+  CreateChannels();
   ep1_ch1()->set_incoming_only(true);
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   DestroyChannels();
 }
@@ -1831,7 +1823,6 @@ TEST_F(P2PTransportChannelTest, IncomingOnlyOpen) {
 // connections. This has been observed in some scenarios involving
 // VPNs/firewalls.
 TEST_F(P2PTransportChannelTest, CanOnlyMakeOutgoingTcpConnections) {
-  const Environment env = CreateEnvironment();
   // The PORTALLOCATOR_ENABLE_ANY_ADDRESS_PORTS flag is required if the
   // application needs this use case to work, since the application must accept
   // the tradeoff that more candidates need to be allocated.
@@ -1839,7 +1830,7 @@ TEST_F(P2PTransportChannelTest, CanOnlyMakeOutgoingTcpConnections) {
   // TODO(deadbeef): Later, make this flag the default, and do more elegant
   // things to ensure extra candidates don't waste resources?
   ConfigureEndpoints(
-      env, OPEN, OPEN,
+      OPEN, OPEN,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_ANY_ADDRESS_PORTS,
       kDefaultPortAllocatorFlags);
   // In order to simulate nothing working but outgoing TCP connections, prevent
@@ -1847,17 +1838,15 @@ TEST_F(P2PTransportChannelTest, CanOnlyMakeOutgoingTcpConnections) {
   // "any" addresses. It can then only make a connection by using "Connect()".
   fw()->SetUnbindableIps(
       {GetAnyIP(AF_INET), GetAnyIP(AF_INET6), kPublicAddrs[0].ipaddr()});
-  CreateChannels(env);
+  CreateChannels();
   // Expect a IceCandidateType::kPrflx candidate on the side that can only make
   // outgoing connections, endpoint 0.
-  Test(env, kPrflxTcpToLocalTcp);
+  Test(kPrflxTcpToLocalTcp);
   DestroyChannels();
 }
 
 TEST_F(P2PTransportChannelTest, TestTcpConnectionsFromActiveToPassive) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
 
@@ -1882,7 +1871,7 @@ TEST_F(P2PTransportChannelTest, TestTcpConnectionsFromActiveToPassive) {
   // Pause candidate so we could verify the candidate properties.
   PauseCandidates(0);
   PauseCandidates(1);
-  CreateChannels(env);
+  CreateChannels();
 
   // Verify tcp candidates.
   VerifySavedTcpCandidates(0, TCPTYPE_PASSIVE_STR);
@@ -1897,27 +1886,26 @@ TEST_F(P2PTransportChannelTest, TestTcpConnectionsFromActiveToPassive) {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               kPublicAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kShortTimeout, .clock = &clock}));
+      {.timeout = kShortTimeout, .clock = &time_controller_}));
 
-  TestSendRecv(&clock);
+  TestSendRecv();
   DestroyChannels();
 }
 
 // Test that tcptype is set on all candidates for a connection running over TCP.
 TEST_F(P2PTransportChannelTest, TestTcpConnectionTcptypeSet) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, BLOCK_UDP_AND_INCOMING_TCP, OPEN,
+  ConfigureEndpoints(BLOCK_UDP_AND_INCOMING_TCP, OPEN,
                      PORTALLOCATOR_ENABLE_SHARED_SOCKET,
                      PORTALLOCATOR_ENABLE_SHARED_SOCKET);
 
   SetAllowTcpListen(0, false);  // active.
   SetAllowTcpListen(1, true);   // actpass.
-  CreateChannels(env);
+  CreateChannels();
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  time_controller_.AdvanceTime(kDefaultTimeout);
 
   EXPECT_EQ(RemoteCandidate(ep1_ch1())->tcptype(), "passive");
   EXPECT_EQ(LocalCandidate(ep1_ch1())->tcptype(), "active");
@@ -1928,9 +1916,7 @@ TEST_F(P2PTransportChannelTest, TestTcpConnectionTcptypeSet) {
 }
 
 TEST_F(P2PTransportChannelTest, TestIceRoleConflict) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
 
@@ -1938,7 +1924,7 @@ TEST_F(P2PTransportChannelTest, TestIceRoleConflict) {
   SetIceRole(0, ICEROLE_CONTROLLING);
   SetIceRole(1, ICEROLE_CONTROLLING);
 
-  CreateChannels(env);
+  CreateChannels();
   bool first_endpoint_has_lower_tiebreaker =
       GetEndpoint(0)->allocator_->ice_tiebreaker() <
       GetEndpoint(1)->allocator_->ice_tiebreaker();
@@ -1948,31 +1934,30 @@ TEST_F(P2PTransportChannelTest, TestIceRoleConflict) {
       [&] {
         return GetRoleConflict(first_endpoint_has_lower_tiebreaker ? 0 : 1);
       },
-      {.timeout = kShortTimeout, .clock = &clock}));
+      {.timeout = kShortTimeout, .clock = &time_controller_}));
   EXPECT_FALSE(GetRoleConflict(first_endpoint_has_lower_tiebreaker ? 1 : 0));
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kShortTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
 
   EXPECT_TRUE(ep1_ch1()->selected_connection() &&
               ep2_ch1()->selected_connection());
 
-  TestSendRecv(&clock);
+  TestSendRecv();
   DestroyChannels();
 }
 
 // Tests that the ice configs (protocol and role) can be passed down to ports.
 TEST_F(P2PTransportChannelTest, TestIceConfigWillPassDownToPort) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
 
   SetIceRole(0, ICEROLE_CONTROLLING);
   SetIceRole(1, ICEROLE_CONTROLLING);
 
-  CreateChannels(env);
+  CreateChannels();
 
   // Pick channel with the higher tiebreaker so its role won't change unless we
   // tell it to.
@@ -1983,7 +1968,7 @@ TEST_F(P2PTransportChannelTest, TestIceConfigWillPassDownToPort) {
           : ep2_ch1();
 
   EXPECT_THAT(WaitUntil([&] { return channel->ports(); }, SizeIs(2),
-                        {.timeout = kShortTimeout, .clock = &clock}),
+                        {.timeout = kShortTimeout, .clock = &time_controller_}),
               IsRtcOk());
 
   EXPECT_THAT(channel->ports(), Each(Property(&PortInterface::GetIceRole,
@@ -1994,24 +1979,24 @@ TEST_F(P2PTransportChannelTest, TestIceConfigWillPassDownToPort) {
   EXPECT_THAT(channel->ports(), Each(Property(&PortInterface::GetIceRole,
                                               Eq(ICEROLE_CONTROLLED))));
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kShortTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
 
   EXPECT_TRUE(ep1_ch1()->selected_connection() &&
               ep2_ch1()->selected_connection());
 
-  TestSendRecv(&clock);
+  TestSendRecv();
   DestroyChannels();
 }
 
 // Verify that we can set DSCP value and retrieve properly from P2PTC.
 TEST_F(P2PTransportChannelTest, TestDefaultDscpValue) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
 
-  CreateChannels(env);
+  CreateChannels();
   EXPECT_EQ(DSCP_NO_CHANGE, GetEndpoint(0)->cd1_.ch_->DefaultDscpValue());
   EXPECT_EQ(DSCP_NO_CHANGE, GetEndpoint(1)->cd1_.ch_->DefaultDscpValue());
   GetEndpoint(0)->cd1_.ch_->SetOption(Socket::OPT_DSCP, DSCP_CS6);
@@ -2027,9 +2012,7 @@ TEST_F(P2PTransportChannelTest, TestDefaultDscpValue) {
 
 // Verify IPv6 connection is preferred over IPv4.
 TEST_F(P2PTransportChannelTest, TestIPv6Connections) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kIPv6PublicAddrs[0]);
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kIPv6PublicAddrs[1]);
@@ -2044,25 +2027,23 @@ TEST_F(P2PTransportChannelTest, TestIPv6Connections) {
   SetAllocatorFlags(
       1, PORTALLOCATOR_ENABLE_IPV6 | PORTALLOCATOR_ENABLE_IPV6_ON_WIFI);
 
-  CreateChannels(env);
+  CreateChannels();
 
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(
             ep1_ch1(), ep2_ch1(), kIPv6PublicAddrs[0], kIPv6PublicAddrs[1]);
       },
-      {.timeout = kShortTimeout, .clock = &clock}));
+      {.timeout = kShortTimeout, .clock = &time_controller_}));
 
-  TestSendRecv(&clock);
+  TestSendRecv();
   DestroyChannels();
 }
 
 // Testing forceful TURN connections.
 TEST_F(P2PTransportChannelTest, TestForceTurn) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
   ConfigureEndpoints(
-      env, NAT_PORT_RESTRICTED, NAT_SYMMETRIC,
+      NAT_PORT_RESTRICTED, NAT_SYMMETRIC,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   set_force_relay(true);
@@ -2070,10 +2051,11 @@ TEST_F(P2PTransportChannelTest, TestForceTurn) {
   SetAllocationStepDelay(0, kMinimumStepDelay);
   SetAllocationStepDelay(1, kMinimumStepDelay);
 
-  CreateChannels(env);
+  CreateChannels();
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   EXPECT_TRUE(ep1_ch1()->selected_connection() &&
               ep2_ch1()->selected_connection());
@@ -2083,16 +2065,14 @@ TEST_F(P2PTransportChannelTest, TestForceTurn) {
   EXPECT_TRUE(RemoteCandidate(ep2_ch1())->is_relay());
   EXPECT_TRUE(LocalCandidate(ep2_ch1())->is_relay());
 
-  TestSendRecv(&clock);
+  TestSendRecv();
   DestroyChannels();
 }
 
 // Test that if continual gathering is set to true, ICE gathering state will
 // not change to "Complete", and vice versa.
 TEST_F(P2PTransportChannelTest, TestContinualGathering) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   SetAllocationStepDelay(0, kDefaultStepDelay);
   SetAllocationStepDelay(1, kDefaultStepDelay);
@@ -2100,13 +2080,17 @@ TEST_F(P2PTransportChannelTest, TestContinualGathering) {
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
   // By default, ep2 does not gather continually.
   IceConfig default_config;
-  CreateChannels(env, continual_gathering_config, default_config);
+  CreateChannels(continual_gathering_config, default_config);
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
-  SIMULATED_WAIT(
-      IceGatheringState::kIceGatheringComplete == ep1_ch1()->gathering_state(),
-      kShortTimeout.ms(), clock);
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  (void)WaitUntil(
+      [&] {
+        return IceGatheringState::kIceGatheringComplete ==
+               ep1_ch1()->gathering_state();
+      },
+      {.timeout = kShortTimeout, .clock = &time_controller_});
   EXPECT_EQ(IceGatheringState::kIceGatheringGathering,
             ep1_ch1()->gathering_state());
   // By now, ep2 should have completed gathering.
@@ -2119,9 +2103,7 @@ TEST_F(P2PTransportChannelTest, TestContinualGathering) {
 // Test that a connection succeeds when the P2PTransportChannel uses a pooled
 // PortAllocatorSession that has not yet finished gathering candidates.
 TEST_F(P2PTransportChannelTest, TestUsingPooledSessionBeforeDoneGathering) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // First create a pooled session for each endpoint.
   auto& allocator_1 = GetEndpoint(0)->allocator_;
@@ -2145,10 +2127,11 @@ TEST_F(P2PTransportChannelTest, TestUsingPooledSessionBeforeDoneGathering) {
   EXPECT_TRUE(pooled_session_2->ReadyPorts().empty());
   EXPECT_TRUE(pooled_session_2->ReadyCandidates().empty());
   // Now let the endpoints connect and try exchanging some data.
-  CreateChannels(env);
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
-  TestSendRecv(&clock);
+  CreateChannels();
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  TestSendRecv();
   // Make sure the P2PTransportChannels are actually using ports from the
   // pooled sessions.
   auto pooled_ports_1 = pooled_session_1->ReadyPorts();
@@ -2163,9 +2146,7 @@ TEST_F(P2PTransportChannelTest, TestUsingPooledSessionBeforeDoneGathering) {
 // Test that a connection succeeds when the P2PTransportChannel uses a pooled
 // PortAllocatorSession that already finished gathering candidates.
 TEST_F(P2PTransportChannelTest, TestUsingPooledSessionAfterDoneGathering) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // First create a pooled session for each endpoint.
   auto& allocator_1 = GetEndpoint(0)->allocator_;
@@ -2190,12 +2171,13 @@ TEST_F(P2PTransportChannelTest, TestUsingPooledSessionAfterDoneGathering) {
         return pooled_session_1->CandidatesAllocationDone() &&
                pooled_session_2->CandidatesAllocationDone();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   // Now let the endpoints connect and try exchanging some data.
-  CreateChannels(env);
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
-  TestSendRecv(&clock);
+  CreateChannels();
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  TestSendRecv();
   // Make sure the P2PTransportChannels are actually using ports from the
   // pooled sessions.
   auto pooled_ports_1 = pooled_session_1->ReadyPorts();
@@ -2214,21 +2196,21 @@ TEST_F(P2PTransportChannelTest, TestUsingPooledSessionAfterDoneGathering) {
 // class that operates on a single P2PTransportChannel, once an appropriate one
 // (which supports TURN servers and TURN candidate gathering) is available.
 TEST_F(P2PTransportChannelTest, TurnToTurnPresumedWritable) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // Only configure one channel so we can control when the remote candidate
   // is added.
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
-      env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
+  GetEndpoint(0)->cd1_.ch_ = CreateChannel(0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[0], kIceParams[1]);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
   ep1_ch1()->SetIceConfig(config);
   ep1_ch1()->MaybeStartGathering();
-  EXPECT_THAT(WaitUntil([&] { return ep1_ch1()->gathering_state(); },
-                        Eq(IceGatheringState::kIceGatheringComplete),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1_ch1()->gathering_state(); },
+                Eq(IceGatheringState::kIceGatheringComplete),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Add two remote candidates; a host candidate (with higher priority)
   // and TURN candidate.
   ep1_ch1()->AddRemoteCandidate(
@@ -2237,9 +2219,10 @@ TEST_F(P2PTransportChannelTest, TurnToTurnPresumedWritable) {
       CreateUdpCandidate(IceCandidateType::kRelay, "2.2.2.2", 2, 0));
   // Expect that the TURN-TURN candidate pair will be prioritized since it's
   // "probably writable".
-  EXPECT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kShortTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kShortTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(LocalCandidate(ep1_ch1())->is_relay());
   EXPECT_TRUE(RemoteCandidate(ep1_ch1())->is_relay());
   // Also expect that the channel instantly indicates that it's writable since
@@ -2256,27 +2239,24 @@ TEST_F(P2PTransportChannelTest, TurnToTurnPresumedWritable) {
 
 // Test that a TURN/peer reflexive candidate pair is also presumed writable.
 TEST_F(P2PTransportChannelTest, TurnToPrflxPresumedWritable) {
-  ScopedFakeClock fake_clock;
-  const Environment env = CreateEnvironment();
-
   // We need to add artificial network delay to verify that the connection
   // is presumed writable before it's actually writable. Without this delay
   // it would become writable instantly.
   virtual_socket_server()->set_delay_mean(50);
   virtual_socket_server()->UpdateDelayDistribution();
 
-  ConfigureEndpoints(env, NAT_SYMMETRIC, NAT_SYMMETRIC,
-                     kDefaultPortAllocatorFlags, kDefaultPortAllocatorFlags);
+  ConfigureEndpoints(NAT_SYMMETRIC, NAT_SYMMETRIC, kDefaultPortAllocatorFlags,
+                     kDefaultPortAllocatorFlags);
   // We want the remote TURN candidate to show up as prflx. To do this we need
   // to configure the server to accept packets from an address we haven't
   // explicitly installed permission for.
   test_turn_server()->set_enable_permission_checks(false);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
-      env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
-  GetEndpoint(1)->cd1_.ch_ = CreateChannel(
-      env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[1], kIceParams[0]);
+  GetEndpoint(0)->cd1_.ch_ = CreateChannel(0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[0], kIceParams[1]);
+  GetEndpoint(1)->cd1_.ch_ = CreateChannel(1, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[1], kIceParams[0]);
   ep1_ch1()->SetIceConfig(config);
   ep2_ch1()->SetIceConfig(config);
   // Don't signal candidates from channel 2, so that channel 1 sees the TURN
@@ -2288,7 +2268,7 @@ TEST_F(P2PTransportChannelTest, TurnToPrflxPresumedWritable) {
   // Wait for the TURN<->prflx connection.
   EXPECT_TRUE(
       WaitUntil([&] { return ep1_ch1()->receiving() && ep1_ch1()->writable(); },
-                {.timeout = kShortTimeout, .clock = &fake_clock}));
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
   ASSERT_NE(nullptr, ep1_ch1()->selected_connection());
   EXPECT_TRUE(LocalCandidate(ep1_ch1())->is_relay());
   EXPECT_TRUE(RemoteCandidate(ep1_ch1())->is_prflx());
@@ -2299,7 +2279,7 @@ TEST_F(P2PTransportChannelTest, TurnToPrflxPresumedWritable) {
   // Now wait for it to actually become writable.
   EXPECT_TRUE(
       WaitUntil([&] { return ep1_ch1()->selected_connection()->writable(); },
-                {.timeout = kShortTimeout, .clock = &fake_clock}));
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
 
   // Explitly destroy channels, before fake clock is destroyed.
   DestroyChannels();
@@ -2308,30 +2288,29 @@ TEST_F(P2PTransportChannelTest, TurnToPrflxPresumedWritable) {
 // Test that a presumed-writable TURN<->TURN connection is preferred above an
 // unreliable connection (one that has failed to be pinged for some time).
 TEST_F(P2PTransportChannelTest, PresumedWritablePreferredOverUnreliable) {
-  ScopedFakeClock fake_clock;
-  const Environment env = CreateEnvironment();
-
-  ConfigureEndpoints(env, NAT_SYMMETRIC, NAT_SYMMETRIC,
-                     kDefaultPortAllocatorFlags, kDefaultPortAllocatorFlags);
+  ConfigureEndpoints(NAT_SYMMETRIC, NAT_SYMMETRIC, kDefaultPortAllocatorFlags,
+                     kDefaultPortAllocatorFlags);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
-      env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
-  GetEndpoint(1)->cd1_.ch_ = CreateChannel(
-      env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[1], kIceParams[0]);
+  GetEndpoint(0)->cd1_.ch_ = CreateChannel(0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[0], kIceParams[1]);
+  GetEndpoint(1)->cd1_.ch_ = CreateChannel(1, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[1], kIceParams[0]);
   ep1_ch1()->SetIceConfig(config);
   ep2_ch1()->SetIceConfig(config);
   ep1_ch1()->MaybeStartGathering();
   ep2_ch1()->MaybeStartGathering();
   // Wait for initial connection as usual.
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kShortTimeout, .clock = &fake_clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
   const Connection* old_selected_connection = ep1_ch1()->selected_connection();
   // Destroy the second channel and wait for the current connection on the
   // first channel to become "unreliable", making it no longer writable.
   GetEndpoint(1)->cd1_.ch_.reset();
-  EXPECT_TRUE(WaitUntil([&] { return !ep1_ch1()->writable(); },
-                        {.timeout = kDefaultTimeout, .clock = &fake_clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !ep1_ch1()->writable(); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_NE(nullptr, ep1_ch1()->selected_connection());
   // Add a remote TURN candidate. The first channel should still have a TURN
   // port available to make a TURN<->TURN pair that's presumed writable.
@@ -2349,27 +2328,28 @@ TEST_F(P2PTransportChannelTest, PresumedWritablePreferredOverUnreliable) {
 // Ensure that "SignalReadyToSend" is fired as expected with a "presumed
 // writable" connection. Previously this did not work.
 TEST_F(P2PTransportChannelTest, SignalReadyToSendWithPresumedWritable) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   // Only test one endpoint, so we can ensure the connection doesn't receive a
   // binding response and advance beyond being "presumed" writable.
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
-      env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
+  GetEndpoint(0)->cd1_.ch_ = CreateChannel(0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[0], kIceParams[1]);
   IceConfig config;
   config.presume_writable_when_fully_relayed = true;
   ep1_ch1()->SetIceConfig(config);
   ep1_ch1()->MaybeStartGathering();
-  EXPECT_THAT(WaitUntil([&] { return ep1_ch1()->gathering_state(); },
-                        Eq(IceGatheringState::kIceGatheringComplete),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1_ch1()->gathering_state(); },
+                Eq(IceGatheringState::kIceGatheringComplete),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   ep1_ch1()->AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kRelay, "1.1.1.1", 1, 0));
   // Sanity checking the type of the connection.
-  EXPECT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kShortTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kShortTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(LocalCandidate(ep1_ch1())->is_relay());
   EXPECT_TRUE(RemoteCandidate(ep1_ch1())->is_relay());
 
@@ -2393,10 +2373,8 @@ TEST_F(P2PTransportChannelTest, SignalReadyToSendWithPresumedWritable) {
 // crbug.com/webrtc/9034.
 TEST_F(P2PTransportChannelTest,
        TurnToPrflxSelectedAfterResolvingIceControllingRoleConflict) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
   // Gather only relay candidates.
-  ConfigureEndpoints(env, NAT_SYMMETRIC, NAT_SYMMETRIC,
+  ConfigureEndpoints(NAT_SYMMETRIC, NAT_SYMMETRIC,
                      kDefaultPortAllocatorFlags | PORTALLOCATOR_DISABLE_UDP |
                          PORTALLOCATOR_DISABLE_STUN | PORTALLOCATOR_DISABLE_TCP,
                      kDefaultPortAllocatorFlags | PORTALLOCATOR_DISABLE_UDP |
@@ -2409,10 +2387,10 @@ TEST_F(P2PTransportChannelTest,
   // to configure the server to accept packets from an address we haven't
   // explicitly installed permission for.
   test_turn_server()->set_enable_permission_checks(false);
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
-      env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
-  GetEndpoint(1)->cd1_.ch_ = CreateChannel(
-      env, 1, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[1], kIceParams[0]);
+  GetEndpoint(0)->cd1_.ch_ = CreateChannel(0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[0], kIceParams[1]);
+  GetEndpoint(1)->cd1_.ch_ = CreateChannel(1, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[1], kIceParams[0]);
   // Don't signal candidates from channel 2, so that channel 1 sees the TURN
   // candidate as peer reflexive.
   PauseCandidates(1);
@@ -2421,7 +2399,7 @@ TEST_F(P2PTransportChannelTest,
 
   EXPECT_TRUE(
       WaitUntil([&] { return ep1_ch1()->receiving() && ep1_ch1()->writable(); },
-                {.timeout = kMediumTimeout, .clock = &clock}));
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   ASSERT_NE(nullptr, ep1_ch1()->selected_connection());
 
@@ -2435,10 +2413,11 @@ TEST_F(P2PTransportChannelTest,
 // acknowledgement in the connectivity check from the remote peer.
 TEST_F(P2PTransportChannelTest,
        CanConnectWithPiggybackCheckAcknowledgementWhenCheckResponseBlocked) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-PiggybackIceCheckAcknowledgement/Enabled/"));
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-PiggybackIceCheckAcknowledgement/Enabled/"),
+       .time = &time_controller_});
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   IceConfig ep1_config;
   IceConfig ep2_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
@@ -2450,11 +2429,12 @@ TEST_F(P2PTransportChannelTest,
   ep2_config.ice_unwritable_min_checks = 30;
   ep2_config.ice_inactive_timeout = TimeDelta::Seconds(60);
 
-  CreateChannels(env, ep1_config, ep2_config);
+  CreateChannels(ep1_config, ep2_config);
 
   // Wait until both sides become writable for the first time.
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   // Block the ingress traffic to ep1 so that there is no check response from
   // ep2.
   ASSERT_NE(nullptr, LocalCandidate(ep1_ch1()));
@@ -2463,7 +2443,7 @@ TEST_F(P2PTransportChannelTest,
   // fine so that it will keep sending pings.
   EXPECT_TRUE(
       WaitUntil([&] { return ep1_ch1() != nullptr && !ep1_ch1()->writable(); },
-                {.timeout = kDefaultTimeout, .clock = &clock}));
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(ep2_ch1() != nullptr && ep2_ch1()->writable());
   // Now let the pings from ep2 to flow but block any pings from ep1, so that
   // ep1 can only become writable again after receiving an incoming ping from
@@ -2474,7 +2454,7 @@ TEST_F(P2PTransportChannelTest,
   fw()->AddRule(false, FP_ANY, FD_OUT, LocalCandidate(ep1_ch1())->address());
   EXPECT_TRUE(
       WaitUntil([&] { return ep1_ch1() != nullptr && ep1_ch1()->writable(); },
-                {.timeout = kDefaultTimeout, .clock = &clock}));
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   DestroyChannels();
 }
 
@@ -2483,22 +2463,18 @@ TEST_F(P2PTransportChannelTest,
 // address of the outermost NAT.
 class P2PTransportChannelSameNatTest : public P2PTransportChannelTestBase {
  protected:
-  void ConfigureEndpoints(const Environment& env,
-                          Config nat_type,
-                          Config config1,
-                          Config config2) {
+  void ConfigureEndpoints(Config nat_type, Config config1, Config config2) {
     RTC_CHECK_GE(nat_type, NAT_FULL_CONE);
     RTC_CHECK_LE(nat_type, NAT_SYMMETRIC);
-    CreatePortAllocators(env);
+    CreatePortAllocators();
     NATSocketServer::Translator* outer_nat =
-        nat()->AddTranslator(env, kPublicAddrs[0], kNatAddrs[0],
+        nat()->AddTranslator(env_, kPublicAddrs[0], kNatAddrs[0],
                              static_cast<NATType>(nat_type - NAT_FULL_CONE));
-    ConfigureEndpoint(env, outer_nat, 0, config1);
-    ConfigureEndpoint(env, outer_nat, 1, config2);
+    ConfigureEndpoint(outer_nat, 0, config1);
+    ConfigureEndpoint(outer_nat, 1, config2);
     set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
   }
-  void ConfigureEndpoint(const Environment& env,
-                         NATSocketServer::Translator* nat,
+  void ConfigureEndpoint(NATSocketServer::Translator* nat,
                          int endpoint,
                          Config config) {
     RTC_CHECK(config <= NAT_SYMMETRIC);
@@ -2507,7 +2483,7 @@ class P2PTransportChannelSameNatTest : public P2PTransportChannelTestBase {
       nat->AddClient(kPrivateAddrs[endpoint]);
     } else {
       AddAddress(endpoint, kCascadedPrivateAddrs[endpoint]);
-      nat->AddTranslator(env, kPrivateAddrs[endpoint],
+      nat->AddTranslator(env_, kPrivateAddrs[endpoint],
                          kCascadedNatAddrs[endpoint],
                          static_cast<NATType>(config - NAT_FULL_CONE))
           ->AddClient(kCascadedPrivateAddrs[endpoint]);
@@ -2516,11 +2492,10 @@ class P2PTransportChannelSameNatTest : public P2PTransportChannelTestBase {
 };
 
 TEST_F(P2PTransportChannelSameNatTest, TestConesBehindSameCone) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, NAT_FULL_CONE, NAT_FULL_CONE, NAT_FULL_CONE);
-  Test(env, P2PTransportChannelTestBase::Result(IceCandidateType::kPrflx, "udp",
-                                                IceCandidateType::kSrflx, "udp",
-                                                TimeDelta::Seconds(1)));
+  ConfigureEndpoints(NAT_FULL_CONE, NAT_FULL_CONE, NAT_FULL_CONE);
+  Test(P2PTransportChannelTestBase::Result(IceCandidateType::kPrflx, "udp",
+                                           IceCandidateType::kSrflx, "udp",
+                                           TimeDelta::Seconds(1)));
 }
 
 // Test what happens when we have multiple available pathways.
@@ -2594,21 +2569,18 @@ class P2PTransportChannelMultihomedTest : public P2PTransportChannelTest {
 
 // Test that we can establish connectivity when both peers are multihomed.
 TEST_F(P2PTransportChannelMultihomedTest, TestBasic) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(0, kAlternateAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
   AddAddress(1, kAlternateAddrs[1]);
-  Test(env, kLocalUdpToLocalUdp);
+  Test(kLocalUdpToLocalUdp);
 }
 
 // Test that we can quickly switch links if an interface goes down.
 // The controlled side has two interfaces and one will die.
 TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControlledSide) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   // Simulate failing over from Wi-Fi to cell interface.
   AddAddress(1, kPublicAddrs[1], "eth0", ADAPTER_TYPE_WIFI);
@@ -2621,14 +2593,14 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControlledSide) {
   // Make the receiving timeout shorter for testing.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE);
   // Create channels and let them go writable, as usual.
-  CreateChannels(env, config, config);
+  CreateChannels(config, config);
 
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               kPublicAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Blackhole any traffic to or from the public addrs.
   RTC_LOG(LS_INFO) << "Failing over...";
@@ -2636,8 +2608,9 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControlledSide) {
   // The selected connections may switch, so keep references to them.
   const Connection* selected_connection1 = ep1_ch1()->selected_connection();
   // We should detect loss of receiving within 1 second or so.
-  EXPECT_TRUE(WaitUntil([&] { return !selected_connection1->receiving(); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !selected_connection1->receiving(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // We should switch over to use the alternate addr on both sides
   // when we are not receiving.
@@ -2646,7 +2619,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControlledSide) {
         return ep1_ch1()->selected_connection()->receiving() &&
                ep2_ch1()->selected_connection()->receiving();
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(LocalCandidate(ep1_ch1())->address().EqualIPs(kPublicAddrs[0]));
   EXPECT_TRUE(
       RemoteCandidate(ep1_ch1())->address().EqualIPs(kAlternateAddrs[1]));
@@ -2659,9 +2632,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControlledSide) {
 // Test that we can quickly switch links if an interface goes down.
 // The controlling side has two interfaces and one will die.
 TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControllingSide) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   // Simulate failing over from Wi-Fi to cell interface.
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_WIFI);
   AddAddress(0, kAlternateAddrs[0], "wlan0", ADAPTER_TYPE_CELLULAR);
@@ -2674,13 +2645,13 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControllingSide) {
   // Make the receiving timeout shorter for testing.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE);
   // Create channels and let them go writable, as usual.
-  CreateChannels(env, config, config);
+  CreateChannels(config, config);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               kPublicAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Blackhole any traffic to or from the public addrs.
   RTC_LOG(LS_INFO) << "Failing over...";
@@ -2694,7 +2665,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControllingSide) {
         return CheckCandidatePairAndConnected(
             ep1_ch1(), ep2_ch1(), kAlternateAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   DestroyChannels();
 }
@@ -2702,9 +2673,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverControllingSide) {
 // Tests that we can quickly switch links if an interface goes down when
 // there are many connections.
 TEST_F(P2PTransportChannelMultihomedTest, TestFailoverWithManyConnections) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   test_turn_server()->AddInternalSocket(kTurnTcpIntAddr, PROTO_TCP);
   RelayServerConfig turn_server;
   turn_server.credentials = kRelayCredentials;
@@ -2742,13 +2711,13 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverWithManyConnections) {
   // Make the receiving timeout shorter for testing.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
   // Create channels and let them go writable, as usual.
-  CreateChannels(env, config, config, true /* ice_renomination */);
+  CreateChannels(config, config, true /* ice_renomination */);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(), wifiIpv6[0],
                                               wifiIpv6[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Blackhole any traffic to or from the wifi on endpoint 1.
   RTC_LOG(LS_INFO) << "Failing over...";
@@ -2763,7 +2732,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverWithManyConnections) {
         return !selected_connection1->receiving() &&
                !selected_connection2->receiving();
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Per-network best connections will be pinged at relatively higher rate when
   // the selected connection becomes not receiving.
@@ -2775,7 +2744,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverWithManyConnections) {
   EXPECT_THAT(
       WaitUntil([&] { return per_network_best_connection1->num_pings_sent(); },
                 Gt(num_pings_sent1),
-                {.timeout = kMediumTimeout, .clock = &clock}),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
   ASSERT_GT(per_network_best_connection1->num_pings_sent() - num_pings_sent1,
             0);
@@ -2793,7 +2762,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverWithManyConnections) {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               cellularIpv6[0], wifiIpv6[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   DestroyChannels();
 }
@@ -2802,9 +2771,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestFailoverWithManyConnections) {
 // the nomination of the selected connection on the controlled side will
 // increase.
 TEST_F(P2PTransportChannelMultihomedTest, TestIceRenomination) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   // Simulate failing over from Wi-Fi to cell interface.
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_WIFI);
   AddAddress(0, kAlternateAddrs[0], "wlan0", ADAPTER_TYPE_CELLULAR);
@@ -2819,15 +2786,16 @@ TEST_F(P2PTransportChannelMultihomedTest, TestIceRenomination) {
   // Make the receiving timeout shorter for testing.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE);
   // Create channels with ICE renomination and let them go writable as usual.
-  CreateChannels(env, config, config, true);
-  ASSERT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  CreateChannels(config, config, true);
+  ASSERT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep2_ch1()->selected_connection()->remote_nomination() > 0 &&
                ep1_ch1()->selected_connection()->acked_nomination() > 0;
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   const Connection* selected_connection1 = ep1_ch1()->selected_connection();
   Connection* selected_connection2 =
       const_cast<Connection*>(ep2_ch1()->selected_connection());
@@ -2835,7 +2803,9 @@ TEST_F(P2PTransportChannelMultihomedTest, TestIceRenomination) {
   // `selected_connection2` should not be nominated any more since the previous
   // nomination has been acknowledged.
   ConnectSignalNominated(selected_connection2);
-  SIMULATED_WAIT(nominated(), kMediumTimeout.ms(), clock);
+  EXPECT_FALSE(
+      WaitUntil([&] { return nominated(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_FALSE(nominated());
 
   // Blackhole any traffic to or from the public addrs.
@@ -2843,17 +2813,18 @@ TEST_F(P2PTransportChannelMultihomedTest, TestIceRenomination) {
   fw()->AddRule(false, FP_ANY, FD_ANY, kPublicAddrs[0]);
 
   // The selected connection on the controlling side should switch.
-  EXPECT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(selected_connection1),
-                        {.timeout = kMediumTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); },
+                Ne(selected_connection1),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // The connection on the controlled side should be nominated again
   // and have an increased nomination.
   EXPECT_THAT(
       WaitUntil(
           [&] { return ep2_ch1()->selected_connection()->remote_nomination(); },
           Gt(remote_nomination2),
-          {.timeout = kDefaultTimeout, .clock = &clock}),
+          {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   DestroyChannels();
@@ -2866,9 +2837,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestIceRenomination) {
 // TestFailoverControlledSide and TestFailoverControllingSide.
 TEST_F(P2PTransportChannelMultihomedTest,
        TestConnectionSwitchDampeningControlledSide) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   // Simulate failing over from Wi-Fi to cell interface.
   AddAddress(1, kPublicAddrs[1], "eth0", ADAPTER_TYPE_WIFI);
@@ -2879,14 +2848,14 @@ TEST_F(P2PTransportChannelMultihomedTest,
   SetAllocatorFlags(1, kOnlyLocalPorts);
 
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
+  CreateChannels();
 
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               kPublicAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Make the receiving timeout shorter for testing.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE);
@@ -2901,10 +2870,11 @@ TEST_F(P2PTransportChannelMultihomedTest,
   // The selected connections may switch, so keep references to them.
   const Connection* selected_connection1 = ep1_ch1()->selected_connection();
   // We should detect loss of receiving within 1 second or so.
-  EXPECT_TRUE(WaitUntil([&] { return !selected_connection1->receiving(); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !selected_connection1->receiving(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
   // After a short while, the link recovers itself.
-  SIMULATED_WAIT(false, 10, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(10));
   fw()->ClearRules();
 
   // We should remain on the public address on both sides and no connection
@@ -2914,7 +2884,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
         return ep1_ch1()->selected_connection()->receiving() &&
                ep2_ch1()->selected_connection()->receiving();
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(RemoteCandidate(ep1_ch1())->address().EqualIPs(kPublicAddrs[1]));
   EXPECT_TRUE(LocalCandidate(ep2_ch1())->address().EqualIPs(kPublicAddrs[1]));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
@@ -2926,9 +2896,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
 // the selected connection will not switch.
 TEST_F(P2PTransportChannelMultihomedTest,
        TestConnectionSwitchDampeningControllingSide) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   // Simulate failing over from Wi-Fi to cell interface.
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_WIFI);
   AddAddress(0, kAlternateAddrs[0], "wlan0", ADAPTER_TYPE_CELLULAR);
@@ -2939,13 +2907,13 @@ TEST_F(P2PTransportChannelMultihomedTest,
   SetAllocatorFlags(1, kOnlyLocalPorts);
 
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
+  CreateChannels();
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               kPublicAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Make the receiving timeout shorter for testing.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE);
@@ -2959,10 +2927,11 @@ TEST_F(P2PTransportChannelMultihomedTest,
   // The selected connections may switch, so keep references to them.
   const Connection* selected_connection1 = ep1_ch1()->selected_connection();
   // We should detect loss of receiving within 1 second or so.
-  EXPECT_TRUE(WaitUntil([&] { return !selected_connection1->receiving(); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !selected_connection1->receiving(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
   // The link recovers after a short while.
-  SIMULATED_WAIT(false, 10, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(10));
   fw()->ClearRules();
 
   // We should not switch to the alternate addr on both sides because of the
@@ -2972,7 +2941,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               kPublicAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
   DestroyChannels();
 }
@@ -2980,9 +2949,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
 // Tests that if the remote side's network failed, it won't cause the local
 // side to switch connections and networks.
 TEST_F(P2PTransportChannelMultihomedTest, TestRemoteFailover) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   // The interface names are chosen so that `cellular` would have higher
   // candidate priority and higher cost.
   auto& wifi = kPublicAddrs;
@@ -2995,7 +2962,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestRemoteFailover) {
   SetAllocatorFlags(0, kOnlyLocalPorts);
   SetAllocatorFlags(1, kOnlyLocalPorts);
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
+  CreateChannels();
   // Make the receiving timeout shorter for testing.
   // Set the backup connection ping interval to 25s.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE,
@@ -3010,7 +2977,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestRemoteFailover) {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(), wifi[0],
                                               wifi[1]);
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   Connection* backup_conn =
       GetConnectionWithLocalAddress(ep1_ch1(), cellular[0]);
   ASSERT_NE(nullptr, backup_conn);
@@ -3018,23 +2985,25 @@ TEST_F(P2PTransportChannelMultihomedTest, TestRemoteFailover) {
   // receiving because backup connection is pinged at a slower rate.
   EXPECT_TRUE(WaitUntil(
       [&] { return backup_conn->writable() && !backup_conn->receiving(); },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   reset_selected_candidate_pair_switches();
   // Blackhole any traffic to or from the remote WiFi networks.
   RTC_LOG(LS_INFO) << "Failing over...";
   fw()->AddRule(false, FP_ANY, FD_ANY, wifi[1]);
 
   int num_switches = 0;
-  SIMULATED_WAIT((num_switches = reset_selected_candidate_pair_switches()) > 0,
-                 20000, clock);
+  (void)WaitUntil(
+      [&] {
+        return (num_switches = reset_selected_candidate_pair_switches()) > 0;
+      },
+      {.timeout = TimeDelta::Seconds(20), .clock = &time_controller_});
   EXPECT_EQ(0, num_switches);
   DestroyChannels();
 }
 
 // Tests that a Wifi-Wifi connection has the highest precedence.
 TEST_F(P2PTransportChannelMultihomedTest, TestPreferWifiToWifiConnection) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   // The interface names are chosen so that `cellular` would have higher
   // candidate priority if it is not for the network type.
   auto& wifi = kAlternateAddrs;
@@ -3049,23 +3018,25 @@ TEST_F(P2PTransportChannelMultihomedTest, TestPreferWifiToWifiConnection) {
   SetAllocatorFlags(1, kOnlyLocalPorts);
 
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
+  CreateChannels();
 
   EXPECT_TRUE(
-      WaitUntil([&]() { return CheckConnected(ep1_ch1(), ep2_ch1()); }));
+      WaitUntil([&]() { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   // Need to wait to make sure the connections on both networks are writable.
-  EXPECT_TRUE(WaitUntil([&] {
-    return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(), wifi[0],
-                                          wifi[1]);
-  }));
+  EXPECT_TRUE(WaitUntil(
+      [&] {
+        return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(), wifi[0],
+                                              wifi[1]);
+      },
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   DestroyChannels();
 }
 
 // Tests that a Wifi-Cellular connection has higher precedence than
 // a Cellular-Cellular connection.
 TEST_F(P2PTransportChannelMultihomedTest, TestPreferWifiOverCellularNetwork) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   // The interface names are chosen so that `cellular` would have higher
   // candidate priority if it is not for the network type.
   auto& wifi = kAlternateAddrs;
@@ -3079,7 +3050,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestPreferWifiOverCellularNetwork) {
   SetAllocatorFlags(1, kOnlyLocalPorts);
 
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
+  CreateChannels();
 
   EXPECT_TRUE(WaitUntil([&]() {
     return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(), cellular[0],
@@ -3091,8 +3062,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestPreferWifiOverCellularNetwork) {
 // Test that the backup connection is pinged at a rate no faster than
 // what was configured.
 TEST_F(P2PTransportChannelMultihomedTest, TestPingBackupConnectionRate) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   // Adding alternate address will make sure `kPublicAddrs` has the higher
   // priority than others. This is due to FakeNetwork::AddInterface method.
@@ -3104,25 +3074,32 @@ TEST_F(P2PTransportChannelMultihomedTest, TestPingBackupConnectionRate) {
   SetAllocatorFlags(1, kOnlyLocalPorts);
 
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); }));
+  CreateChannels();
+  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                        {.clock = &time_controller_}));
   TimeDelta backup_ping_interval = TimeDelta::Seconds(2);
   ep2_ch1()->SetIceConfig(CreateIceConfig(TimeDelta::Seconds(2), GATHER_ONCE,
                                           backup_ping_interval));
   // After the state becomes COMPLETED, the backup connection will be pinged
   // once every `backup_ping_interval` milliseconds.
-  ASSERT_THAT(WaitUntil([&] { return ep2_ch1()->GetState(); },
-                        Eq(IceTransportStateInternal::STATE_COMPLETED)),
-              IsRtcOk());
+  ASSERT_TRUE(WaitUntil(
+      [&] {
+        return ep2_ch1()->GetState() ==
+               IceTransportStateInternal::STATE_COMPLETED;
+      },
+      {.clock = &time_controller_}));
   auto connections = ep2_ch1()->connections();
   ASSERT_EQ(2U, connections.size());
   Connection* backup_conn = GetBackupConnection(ep2_ch1());
-  EXPECT_TRUE(WaitUntil([&] { return backup_conn->writable(); },
-                        {.timeout = kMediumTimeout}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return backup_conn->writable(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
   Timestamp last_ping_response = backup_conn->LastPingResponseReceived();
-  EXPECT_THAT(WaitUntil([&] { return backup_conn->LastPingResponseReceived(); },
-                        Gt(last_ping_response), {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] {
+        return backup_conn->LastPingResponseReceived() > last_ping_response;
+      },
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   TimeDelta time_elapsed =
       backup_conn->LastPingResponseReceived() - last_ping_response;
   RTC_LOG(LS_INFO) << "Time elapsed: " << time_elapsed;
@@ -3134,8 +3111,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestPingBackupConnectionRate) {
 // Test that the connection is pinged at a rate no faster than
 // what was configured when stable and writable.
 TEST_F(P2PTransportChannelMultihomedTest, TestStableWritableRate) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   // Adding alternate address will make sure `kPublicAddrs` has the higher
   // priority than others. This is due to FakeNetwork::AddInterface method.
@@ -3147,8 +3123,9 @@ TEST_F(P2PTransportChannelMultihomedTest, TestStableWritableRate) {
   SetAllocatorFlags(1, kOnlyLocalPorts);
 
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); }));
+  CreateChannels();
+  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                        {.clock = &time_controller_}));
   // Set a value larger than the default value of 2500 ms
   TimeDelta ping_interval = TimeDelta::Millis(3'456);
   IceConfig config = CreateIceConfig(2 * ping_interval, GATHER_ONCE);
@@ -3156,22 +3133,26 @@ TEST_F(P2PTransportChannelMultihomedTest, TestStableWritableRate) {
   ep2_ch1()->SetIceConfig(config);
   // After the state becomes COMPLETED and is stable and writable, the
   // connection will be pinged once every `ping_interval`.
-  ASSERT_THAT(WaitUntil([&] { return ep2_ch1()->GetState(); },
-                        Eq(IceTransportStateInternal::STATE_COMPLETED)),
-              IsRtcOk());
+  ASSERT_TRUE(WaitUntil(
+      [&] {
+        return ep2_ch1()->GetState() ==
+               IceTransportStateInternal::STATE_COMPLETED;
+      },
+      {.clock = &time_controller_}));
   auto connections = ep2_ch1()->connections();
   ASSERT_EQ(2U, connections.size());
   Connection* conn = GetBestConnection(ep2_ch1());
   EXPECT_TRUE(
-      WaitUntil([&] { return conn->writable(); }, {.timeout = kMediumTimeout}));
+      WaitUntil([&] { return conn->writable(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   Timestamp last_ping_response = Timestamp::Zero();
   // Burn through some pings so the connection is stable.
   for (int i = 0; i < 5; i++) {
     last_ping_response = conn->LastPingResponseReceived();
-    EXPECT_THAT(WaitUntil([&] { return conn->LastPingResponseReceived(); },
-                          Gt(last_ping_response), {.timeout = kDefaultTimeout}),
-                IsRtcOk());
+    EXPECT_TRUE(WaitUntil(
+        [&] { return conn->LastPingResponseReceived() > last_ping_response; },
+        {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   }
   EXPECT_TRUE(conn->stable(last_ping_response)) << "Connection not stable";
   TimeDelta time_elapsed =
@@ -3183,23 +3164,21 @@ TEST_F(P2PTransportChannelMultihomedTest, TestStableWritableRate) {
 }
 
 TEST_F(P2PTransportChannelMultihomedTest, TestGetState) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kAlternateAddrs[0]);
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
+  CreateChannels();
 
   // Both transport channels will reach STATE_COMPLETED quickly.
   EXPECT_THAT(WaitUntil([&] { return ep1_ch1()->GetState(); },
                         Eq(IceTransportStateInternal::STATE_COMPLETED),
-                        {.timeout = kShortTimeout, .clock = &clock}),
+                        {.timeout = kShortTimeout, .clock = &time_controller_}),
               IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return ep2_ch1()->GetState(); },
                         Eq(IceTransportStateInternal::STATE_COMPLETED),
-                        {.timeout = kShortTimeout, .clock = &clock}),
+                        {.timeout = kShortTimeout, .clock = &time_controller_}),
               IsRtcOk());
   DestroyChannels();
 }
@@ -3209,21 +3188,20 @@ TEST_F(P2PTransportChannelMultihomedTest, TestGetState) {
 // will be removed from the port list of the channel, and the respective
 // remote candidates on the other participant will be removed eventually.
 TEST_F(P2PTransportChannelMultihomedTest, TestNetworkBecomesInactive) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
   // Create channels and let them go writable, as usual.
   IceConfig ep1_config =
       CreateIceConfig(TimeDelta::Seconds(2), GATHER_CONTINUALLY);
   IceConfig ep2_config = CreateIceConfig(TimeDelta::Seconds(2), GATHER_ONCE);
-  CreateChannels(env, ep1_config, ep2_config);
+  CreateChannels(ep1_config, ep2_config);
 
   SetAllocatorFlags(0, kOnlyLocalPorts);
   SetAllocatorFlags(1, kOnlyLocalPorts);
-  ASSERT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  ASSERT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   // More than one port has been created.
   EXPECT_LE(1U, ep1_ch1()->ports().size());
   // Endpoint 1 enabled continual gathering; the port will be removed
@@ -3232,7 +3210,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestNetworkBecomesInactive) {
   EXPECT_TRUE(ep1_ch1()->ports().empty());
   // The remote candidates will be removed eventually.
   EXPECT_TRUE(WaitUntil([&] { return ep2_ch1()->remote_candidates().empty(); },
-                        {.clock = &clock}));
+                        {.clock = &time_controller_}));
 
   size_t num_ports = ep2_ch1()->ports().size();
   EXPECT_LE(1U, num_ports);
@@ -3242,10 +3220,13 @@ TEST_F(P2PTransportChannelMultihomedTest, TestNetworkBecomesInactive) {
   // other participant will not be removed.
   RemoveAddress(1, kPublicAddrs[1]);
 
-  EXPECT_THAT(WaitUntil([&] { return ep2_ch1()->ports().size(); }, Eq(0U),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
-  SIMULATED_WAIT(ep1_ch1()->remote_candidates().empty(), 500, clock);
+  EXPECT_THAT(
+      WaitUntil([&] { return ep2_ch1()->ports().size(); }, Eq(0U),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  (void)WaitUntil(
+      [&] { return ep1_ch1()->remote_candidates().empty(); },
+      {.timeout = TimeDelta::Millis(500), .clock = &time_controller_});
   EXPECT_EQ(num_remote_candidates, ep1_ch1()->remote_candidates().size());
 
   DestroyChannels();
@@ -3255,8 +3236,7 @@ TEST_F(P2PTransportChannelMultihomedTest, TestNetworkBecomesInactive) {
 // interface is added.
 TEST_F(P2PTransportChannelMultihomedTest,
        TestContinualGatheringOnNewInterface) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   auto& wifi = kAlternateAddrs;
   auto& cellular = kPublicAddrs;
   AddAddress(0, wifi[0], "test_wifi0", ADAPTER_TYPE_WIFI);
@@ -3264,11 +3244,12 @@ TEST_F(P2PTransportChannelMultihomedTest,
   // Set continual gathering policy.
   IceConfig continual_gathering_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
-  CreateChannels(env, continual_gathering_config, continual_gathering_config);
+  CreateChannels(continual_gathering_config, continual_gathering_config);
   SetAllocatorFlags(0, kOnlyLocalPorts);
   SetAllocatorFlags(1, kOnlyLocalPorts);
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Add a new wifi interface on end point 2. We should expect a new connection
   // to be created and the new one will be the best connection.
@@ -3279,13 +3260,13 @@ TEST_F(P2PTransportChannelMultihomedTest,
         return (conn = ep1_ch1()->selected_connection()) != nullptr &&
                HasRemoteAddress(conn, wifi[1]);
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(WaitUntil(
       [&] {
         return (conn = ep2_ch1()->selected_connection()) != nullptr &&
                HasLocalAddress(conn, wifi[1]);
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Add a new cellular interface on end point 1, we should expect a new
   // backup connection created using this new interface.
@@ -3302,7 +3283,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
                                        conn->writable();
                               });
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(WaitUntil(
       [&] {
         return ep2_ch1()->GetState() ==
@@ -3315,7 +3296,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
                                        conn->receiving();
                               });
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   DestroyChannels();
 }
@@ -3323,9 +3304,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
 // Tests that we can switch links via continual gathering.
 TEST_F(P2PTransportChannelMultihomedTest,
        TestSwitchLinksViaContinualGathering) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0]);
   AddAddress(1, kPublicAddrs[1]);
   // Use only local ports for simplicity.
@@ -3336,13 +3315,13 @@ TEST_F(P2PTransportChannelMultihomedTest,
   IceConfig continual_gathering_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
   // Create channels and let them go writable, as usual.
-  CreateChannels(env, continual_gathering_config, continual_gathering_config);
+  CreateChannels(continual_gathering_config, continual_gathering_config);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(),
                                               kPublicAddrs[0], kPublicAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Add the new address first and then remove the other one.
   RTC_LOG(LS_INFO) << "Draining...";
@@ -3354,7 +3333,7 @@ TEST_F(P2PTransportChannelMultihomedTest,
         return CheckCandidatePairAndConnected(
             ep1_ch1(), ep2_ch1(), kPublicAddrs[0], kAlternateAddrs[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Remove one address first and then add another address.
   RTC_LOG(LS_INFO) << "Draining again...";
@@ -3365,16 +3344,14 @@ TEST_F(P2PTransportChannelMultihomedTest,
         return CheckCandidatePairAndConnected(
             ep1_ch1(), ep2_ch1(), kPublicAddrs[0], kAlternateAddrs[0]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   DestroyChannels();
 }
 
 // Tests that the backup connection will be restored after it is destroyed.
 TEST_F(P2PTransportChannelMultihomedTest, TestRestoreBackupConnection) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   auto& wifi = kAlternateAddrs;
   auto& cellular = kPublicAddrs;
   AddAddress(0, wifi[0], "test_wifi0", ADAPTER_TYPE_WIFI);
@@ -3388,13 +3365,13 @@ TEST_F(P2PTransportChannelMultihomedTest, TestRestoreBackupConnection) {
   // Create channels and let them go writable, as usual.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
   config.regather_on_failed_networks_interval = TimeDelta::Seconds(2);
-  CreateChannels(env, config, config);
+  CreateChannels(config, config);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckCandidatePairAndConnected(ep1_ch1(), ep2_ch1(), wifi[0],
                                               wifi[1]);
       },
-      {.timeout = kMediumTimeout, .clock = &clock}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   // Destroy all backup connections.
   DestroyAllButBestConnection(ep1_ch1());
@@ -3402,43 +3379,39 @@ TEST_F(P2PTransportChannelMultihomedTest, TestRestoreBackupConnection) {
   EXPECT_THAT(
       WaitUntil(
           [&] { return GetConnectionWithLocalAddress(ep1_ch1(), cellular[0]); },
-          Eq(nullptr), {.timeout = kDefaultTimeout, .clock = &clock}),
+          Eq(nullptr),
+          {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   const Connection* conn;
-  EXPECT_TRUE(
-      WaitUntil(
-          [&] {
-            return (conn = GetConnectionWithLocalAddress(
-                        ep1_ch1(), cellular[0])) != nullptr &&
-                   conn != ep1_ch1()->selected_connection() && conn->writable();
-          },
-          {.timeout = kDefaultTimeout, .clock = &clock}));
+  EXPECT_TRUE(WaitUntil(
+      [&] {
+        return (conn = GetConnectionWithLocalAddress(ep1_ch1(), cellular[0])) !=
+                   nullptr &&
+               conn != ep1_ch1()->selected_connection() && conn->writable();
+      },
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   DestroyChannels();
 }
 
 TEST_F(P2PTransportChannelMultihomedTest, TestVpnDefault) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_ETHERNET);
   AddAddress(0, kAlternateAddrs[0], "vpn0", ADAPTER_TYPE_VPN);
   AddAddress(1, kPublicAddrs[1]);
 
   IceConfig config;
-  CreateChannels(env, config, config, false);
+  CreateChannels(config, config, false);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckConnected(ep1_ch1(), ep2_ch1()) &&
                !ep1_ch1()->selected_connection()->network()->IsVpn();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelMultihomedTest, TestVpnPreferVpn) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_ETHERNET);
   AddAddress(0, kAlternateAddrs[0], "vpn0", ADAPTER_TYPE_VPN,
              ADAPTER_TYPE_CELLULAR);
@@ -3447,13 +3420,13 @@ TEST_F(P2PTransportChannelMultihomedTest, TestVpnPreferVpn) {
   IceConfig config;
   config.vpn_preference = VpnPreference::kPreferVpn;
   RTC_LOG(LS_INFO) << "KESO: config.vpn_preference: " << config.vpn_preference;
-  CreateChannels(env, config, config, false);
+  CreateChannels(config, config, false);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckConnected(ep1_ch1(), ep2_ch1()) &&
                ep1_ch1()->selected_connection()->network()->IsVpn();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Block VPN.
   fw()->AddRule(false, FP_ANY, FD_ANY, kAlternateAddrs[0]);
@@ -3464,13 +3437,11 @@ TEST_F(P2PTransportChannelMultihomedTest, TestVpnPreferVpn) {
         return CheckConnected(ep1_ch1(), ep2_ch1()) &&
                !ep1_ch1()->selected_connection()->network()->IsVpn();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelMultihomedTest, TestVpnAvoidVpn) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_CELLULAR);
   AddAddress(0, kAlternateAddrs[0], "vpn0", ADAPTER_TYPE_VPN,
              ADAPTER_TYPE_ETHERNET);
@@ -3478,13 +3449,13 @@ TEST_F(P2PTransportChannelMultihomedTest, TestVpnAvoidVpn) {
 
   IceConfig config;
   config.vpn_preference = VpnPreference::kAvoidVpn;
-  CreateChannels(env, config, config, false);
+  CreateChannels(config, config, false);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckConnected(ep1_ch1(), ep2_ch1()) &&
                !ep1_ch1()->selected_connection()->network()->IsVpn();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Block non-VPN.
   fw()->AddRule(false, FP_ANY, FD_ANY, kPublicAddrs[0]);
@@ -3495,13 +3466,11 @@ TEST_F(P2PTransportChannelMultihomedTest, TestVpnAvoidVpn) {
         return CheckConnected(ep1_ch1(), ep2_ch1()) &&
                ep1_ch1()->selected_connection()->network()->IsVpn();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelMultihomedTest, TestVpnNeverVpn) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_CELLULAR);
   AddAddress(0, kAlternateAddrs[0], "vpn0", ADAPTER_TYPE_VPN,
              ADAPTER_TYPE_ETHERNET);
@@ -3509,27 +3478,26 @@ TEST_F(P2PTransportChannelMultihomedTest, TestVpnNeverVpn) {
 
   IceConfig config;
   config.vpn_preference = VpnPreference::kNeverUseVpn;
-  CreateChannels(env, config, config, false);
+  CreateChannels(config, config, false);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckConnected(ep1_ch1(), ep2_ch1()) &&
                !ep1_ch1()->selected_connection()->network()->IsVpn();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Block non-VPN.
   fw()->AddRule(false, FP_ANY, FD_ANY, kPublicAddrs[0]);
 
   // Check that it does not switches to VPN
-  clock.AdvanceTime(kDefaultTimeout);
-  EXPECT_TRUE(WaitUntil([&] { return !CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  time_controller_.AdvanceTime(kDefaultTimeout);
+  EXPECT_TRUE(
+      WaitUntil([&] { return !CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelMultihomedTest, TestVpnOnlyVpn) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_CELLULAR);
   AddAddress(0, kAlternateAddrs[0], "vpn0", ADAPTER_TYPE_VPN,
              ADAPTER_TYPE_ETHERNET);
@@ -3537,34 +3505,33 @@ TEST_F(P2PTransportChannelMultihomedTest, TestVpnOnlyVpn) {
 
   IceConfig config;
   config.vpn_preference = VpnPreference::kOnlyUseVpn;
-  CreateChannels(env, config, config, false);
+  CreateChannels(config, config, false);
   EXPECT_TRUE(WaitUntil(
       [&] {
         return CheckConnected(ep1_ch1(), ep2_ch1()) &&
                ep1_ch1()->selected_connection()->network()->IsVpn();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Block VPN.
   fw()->AddRule(false, FP_ANY, FD_ANY, kAlternateAddrs[0]);
 
   // Check that it does not switch to non-VPN
-  clock.AdvanceTime(kDefaultTimeout);
-  EXPECT_TRUE(WaitUntil([&] { return !CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  time_controller_.AdvanceTime(kDefaultTimeout);
+  EXPECT_TRUE(
+      WaitUntil([&] { return !CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelMultihomedTest, StunDictionaryPerformsSync) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  CreatePortAllocators(env);
+  CreatePortAllocators();
   AddAddress(0, kPublicAddrs[0], "eth0", ADAPTER_TYPE_CELLULAR);
   AddAddress(0, kAlternateAddrs[0], "vpn0", ADAPTER_TYPE_VPN,
              ADAPTER_TYPE_ETHERNET);
   AddAddress(1, kPublicAddrs[1]);
 
   // Create channels and let them go writable, as usual.
-  CreateChannels(env);
+  CreateChannels();
 
   MockFunction<void(IceTransportInternal*, const StunDictionaryView&,
                     std::span<uint16_t>)>
@@ -3584,8 +3551,9 @@ TEST_F(P2PTransportChannelMultihomedTest, StunDictionaryPerformsSync) {
         EXPECT_EQ(view.GetByteString(12)->string_view(), "keso");
       });
   EXPECT_CALL(writer_synced_func, Call).Times(1);
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 }
 
 // A collection of tests which tests a single P2PTransportChannel by sending
@@ -3594,9 +3562,11 @@ class P2PTransportChannelPingTest : public ::testing::Test {
  public:
   P2PTransportChannelPingTest()
       : vss_(std::make_unique<VirtualSocketServer>()),
+        time_controller_(Timestamp::Millis(1000), vss_.get()),
+        env_(CreateTestEnvironment({.time = &time_controller_})),
         packet_socket_factory_(
             std::make_unique<BasicPacketSocketFactory>(vss_.get())),
-        thread_(vss_.get()) {}
+        thread_(time_controller_.GetMainThread()) {}
 
  protected:
   void PrepareChannel(P2PTransportChannel* ch) {
@@ -3622,18 +3592,12 @@ class P2PTransportChannelPingTest : public ::testing::Test {
 
   Connection* WaitForConnectionTo(P2PTransportChannel* ch,
                                   absl::string_view ip,
-                                  int port_num,
-                                  ThreadProcessingFakeClock* clock = nullptr) {
-    if (clock == nullptr) {
-      EXPECT_THAT(WaitUntil([&] { return GetConnectionTo(ch, ip, port_num); },
-                            Ne(nullptr), {.timeout = kMediumTimeout}),
-                  IsRtcOk());
-    } else {
-      EXPECT_THAT(
-          WaitUntil([&] { return GetConnectionTo(ch, ip, port_num); },
-                    Ne(nullptr), {.timeout = kMediumTimeout, .clock = clock}),
-          IsRtcOk());
-    }
+                                  int port_num) {
+    EXPECT_THAT(
+        WaitUntil([&] { return GetConnectionTo(ch, ip, port_num); },
+                  Ne(nullptr),
+                  {.timeout = kMediumTimeout, .clock = &time_controller_}),
+        IsRtcOk());
     return GetConnectionTo(ch, ip, port_num);
   }
 
@@ -3679,7 +3643,6 @@ class P2PTransportChannelPingTest : public ::testing::Test {
   }
 
   Connection* CreateConnectionWithCandidate(P2PTransportChannel* channel,
-                                            ScopedFakeClock* clock,
                                             absl::string_view ip_addr,
                                             int port,
                                             int priority,
@@ -3688,7 +3651,8 @@ class P2PTransportChannelPingTest : public ::testing::Test {
         CreateUdpCandidate(IceCandidateType::kHost, ip_addr, port, priority));
     EXPECT_THAT(
         WaitUntil([&] { return GetConnectionTo(channel, ip_addr, port); },
-                  Ne(nullptr), {.timeout = kMediumTimeout, .clock = clock}),
+                  Ne(nullptr),
+                  {.timeout = kMediumTimeout, .clock = &time_controller_}),
         IsRtcOk());
     Connection* conn = GetConnectionTo(channel, ip_addr, port);
 
@@ -3811,10 +3775,12 @@ class P2PTransportChannelPingTest : public ::testing::Test {
     return packet_socket_factory_.get();
   }
 
- private:
+ protected:
   std::unique_ptr<VirtualSocketServer> vss_;
+  GlobalSimulatedTimeController time_controller_;
+  Environment env_;
   std::unique_ptr<PacketSocketFactory> packet_socket_factory_;
-  AutoSocketServerThread thread_;
+  Thread* thread_;
   int selected_candidate_pair_switches_ = 0;
   int last_sent_packet_id_ = -1;
   bool channel_ready_to_send_ = false;
@@ -3825,9 +3791,8 @@ class P2PTransportChannelPingTest : public ::testing::Test {
 };
 
 TEST_F(P2PTransportChannelPingTest, TestTriggeredChecks) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "trigger checks", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "trigger checks", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
@@ -3852,9 +3817,8 @@ TEST_F(P2PTransportChannelPingTest, TestTriggeredChecks) {
 }
 
 TEST_F(P2PTransportChannelPingTest, TestAllConnectionsPingedSufficiently) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "ping sufficiently", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "ping sufficiently", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
@@ -3875,19 +3839,17 @@ TEST_F(P2PTransportChannelPingTest, TestAllConnectionsPingedSufficiently) {
         return conn1->num_pings_sent() >= kMinPingsAtWeakPingInterval &&
                conn2->num_pings_sent() >= kMinPingsAtWeakPingInterval;
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 }
 
 // Verify that the connections are pinged at the right time.
 TEST_F(P2PTransportChannelPingTest, TestStunPingIntervals) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
   int RTT_RATIO = 4;
   constexpr TimeDelta kSchedulingRange = TimeDelta::Millis(200);
   constexpr TimeDelta kRttRange = TimeDelta::Millis(10);
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "TestChannel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "TestChannel", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
@@ -3895,27 +3857,31 @@ TEST_F(P2PTransportChannelPingTest, TestStunPingIntervals) {
   Connection* conn = WaitForConnectionTo(&ch, "1.1.1.1", 1);
 
   ASSERT_TRUE(conn != nullptr);
-  SIMULATED_WAIT(conn->num_pings_sent() == 1, kDefaultTimeout.ms(), clock);
+  EXPECT_TRUE(
+      WaitUntil([&] { return conn->num_pings_sent() == 1; },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Initializing.
 
-  Timestamp start = env.clock().CurrentTime();
-  SIMULATED_WAIT(conn->num_pings_sent() >= kMinPingsAtWeakPingInterval,
-                 kDefaultTimeout.ms(), clock);
+  Timestamp start = env_.clock().CurrentTime();
+  EXPECT_TRUE(WaitUntil(
+      [&] { return conn->num_pings_sent() >= kMinPingsAtWeakPingInterval; },
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   TimeDelta ping_interval =
-      (env.clock().CurrentTime() - start) / (kMinPingsAtWeakPingInterval - 1);
+      (env_.clock().CurrentTime() - start) / (kMinPingsAtWeakPingInterval - 1);
   EXPECT_EQ(ping_interval, kWeakPingInterval);
 
   // Stabilizing.
 
   conn->ReceivedPingResponse(kLowRtt, "id");
   int ping_sent_before = conn->num_pings_sent();
-  start = env.clock().CurrentTime();
+  start = env_.clock().CurrentTime();
   // The connection becomes strong but not stable because we haven't been able
   // to converge the RTT.
-  SIMULATED_WAIT(conn->num_pings_sent() == ping_sent_before + 1,
-                 kMediumTimeout.ms(), clock);
-  ping_interval = env.clock().CurrentTime() - start;
+  EXPECT_TRUE(
+      WaitUntil([&] { return conn->num_pings_sent() == ping_sent_before + 1; },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  ping_interval = env_.clock().CurrentTime() - start;
   EXPECT_GE(ping_interval, kWeakOrStabilizingWritableConnectionPingInterval);
   EXPECT_LE(ping_interval, kWeakOrStabilizingWritableConnectionPingInterval +
                                kSchedulingRange);
@@ -3928,10 +3894,11 @@ TEST_F(P2PTransportChannelPingTest, TestStunPingIntervals) {
     conn->ReceivedPingResponse(kLowRtt, "id");
   }
   ping_sent_before = conn->num_pings_sent();
-  start = env.clock().CurrentTime();
-  SIMULATED_WAIT(conn->num_pings_sent() == ping_sent_before + 1,
-                 kMediumTimeout.ms(), clock);
-  ping_interval = env.clock().CurrentTime() - start;
+  start = env_.clock().CurrentTime();
+  EXPECT_TRUE(
+      WaitUntil([&] { return conn->num_pings_sent() == ping_sent_before + 1; },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  ping_interval = env_.clock().CurrentTime() - start;
   EXPECT_GE(ping_interval, kStrongAndStableWritableConnectionPingInterval);
   EXPECT_LE(ping_interval,
             kStrongAndStableWritableConnectionPingInterval + kSchedulingRange);
@@ -3941,24 +3908,27 @@ TEST_F(P2PTransportChannelPingTest, TestStunPingIntervals) {
   conn->ReceivedPingResponse(kLowRtt, "id");
   // Create a in-flight ping.
   conn->Ping();
-  start = env.clock().CurrentTime();
+  start = env_.clock().CurrentTime();
   // In-flight ping timeout and the connection will be unstable.
-  SIMULATED_WAIT(!conn->stable(env.clock().CurrentTime()), kMediumTimeout.ms(),
-                 clock);
-  TimeDelta duration = env.clock().CurrentTime() - start;
+  EXPECT_TRUE(
+      WaitUntil([&] { return !conn->stable(env_.clock().CurrentTime()); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  TimeDelta duration = env_.clock().CurrentTime() - start;
   EXPECT_GE(duration, 2 * conn->Rtt() - kRttRange);
   EXPECT_LE(duration, 2 * conn->Rtt() + kRttRange);
   // The connection become unstable due to not receiving ping responses.
   ping_sent_before = conn->num_pings_sent();
-  SIMULATED_WAIT(conn->num_pings_sent() == ping_sent_before + 1,
-                 kMediumTimeout.ms(), clock);
+  EXPECT_TRUE(
+      WaitUntil([&] { return conn->num_pings_sent() == ping_sent_before + 1; },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
   // The interval is expected to be
   // kWeakOrStabilizingWritableConnectionPingInterval.
-  start = env.clock().CurrentTime();
+  start = env_.clock().CurrentTime();
   ping_sent_before = conn->num_pings_sent();
-  SIMULATED_WAIT(conn->num_pings_sent() == ping_sent_before + 1,
-                 kMediumTimeout.ms(), clock);
-  ping_interval = env.clock().CurrentTime() - start;
+  EXPECT_TRUE(
+      WaitUntil([&] { return conn->num_pings_sent() == ping_sent_before + 1; },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
+  ping_interval = env_.clock().CurrentTime() - start;
   EXPECT_GE(ping_interval, kWeakOrStabilizingWritableConnectionPingInterval);
   EXPECT_LE(ping_interval, kWeakOrStabilizingWritableConnectionPingInterval +
                                kSchedulingRange);
@@ -3967,18 +3937,16 @@ TEST_F(P2PTransportChannelPingTest, TestStunPingIntervals) {
 // Test that we start pinging as soon as we have a connection and remote ICE
 // parameters.
 TEST_F(P2PTransportChannelPingTest, PingingStartedAsSoonAsPossible) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "TestChannel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "TestChannel", 1, &pa);
   ch.SetIceRole(ICEROLE_CONTROLLING);
   ch.SetIceParameters(kIceParams[0]);
   ch.MaybeStartGathering();
-  EXPECT_THAT(WaitUntil([&] { return ch.gathering_state(); },
-                        Eq(IceGatheringState::kIceGatheringComplete),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] {
+        return ch.gathering_state() == IceGatheringState::kIceGatheringComplete;
+      },
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Simulate a binding request being received, creating a peer reflexive
   // candidate pair while we still don't have remote ICE parameters.
@@ -3997,22 +3965,20 @@ TEST_F(P2PTransportChannelPingTest, PingingStartedAsSoonAsPossible) {
 
   // Simulate waiting for a second (and change) and verify that no pings were
   // sent, since we don't yet have remote ICE parameters.
-  SIMULATED_WAIT(conn->num_pings_sent() > 0, 1025, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(1025));
   EXPECT_EQ(0, conn->num_pings_sent());
 
   // Set remote ICE parameters. Now we should be able to ping. Ensure that
   // the first ping is sent as soon as possible, within one simulated clock
   // tick.
   ch.SetRemoteIceParameters(kIceParams[1]);
-  EXPECT_THAT(WaitUntil([&] { return conn->num_pings_sent(); }, Gt(0),
-                        {.clock = &clock}),
-              IsRtcOk());
+  EXPECT_TRUE(WaitUntil([&] { return conn->num_pings_sent() > 0; },
+                        {.clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelPingTest, TestNoTriggeredChecksWhenWritable) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "trigger checks", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "trigger checks", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
@@ -4038,9 +4004,8 @@ TEST_F(P2PTransportChannelPingTest, TestNoTriggeredChecksWhenWritable) {
 }
 
 TEST_F(P2PTransportChannelPingTest, TestFailedConnectionNotPingable) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "Do not ping failed connections", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "Do not ping failed connections", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
@@ -4057,9 +4022,8 @@ TEST_F(P2PTransportChannelPingTest, TestFailedConnectionNotPingable) {
 }
 
 TEST_F(P2PTransportChannelPingTest, TestSignalStateChanged) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "state change", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "state change", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
@@ -4069,10 +4033,11 @@ TEST_F(P2PTransportChannelPingTest, TestSignalStateChanged) {
   // Pruning the connection reduces the set of active connections and changes
   // the channel state.
   conn1->Prune();
-  EXPECT_THAT(WaitUntil([&] { return channel_state(); },
-                        Eq(IceTransportStateInternal::STATE_FAILED),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return channel_state(); },
+                Eq(IceTransportStateInternal::STATE_FAILED),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 // Test adding remote candidates with different ufrags. If a remote candidate
@@ -4082,9 +4047,8 @@ TEST_F(P2PTransportChannelPingTest, TestSignalStateChanged) {
 // parameters arrive. If a remote candidate is added with the current ICE
 // ufrag, its pwd and generation will be set properly.
 TEST_F(P2PTransportChannelPingTest, TestAddRemoteCandidateWithVariousUfrags) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "add candidate", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "add candidate", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   // Add a candidate with a future ufrag.
@@ -4108,7 +4072,7 @@ TEST_F(P2PTransportChannelPingTest, TestAddRemoteCandidateWithVariousUfrags) {
   // Add a candidate with an old ufrag. No connection will be created.
   ch.AddRemoteCandidate(CreateUdpCandidate(IceCandidateType::kHost, "2.2.2.2",
                                            2, 2, kIceUfrag[1]));
-  Thread::Current()->ProcessMessages(500);
+  time_controller_.AdvanceTime(TimeDelta::Millis(500));
   EXPECT_TRUE(GetConnectionTo(&ch, "2.2.2.2", 2) == nullptr);
 
   // Add a candidate with the current ufrag, its pwd and generation will be
@@ -4116,10 +4080,9 @@ TEST_F(P2PTransportChannelPingTest, TestAddRemoteCandidateWithVariousUfrags) {
   ch.AddRemoteCandidate(CreateUdpCandidate(IceCandidateType::kHost, "3.3.3.3",
                                            3, 0, kIceUfrag[2]));
   Connection* conn3 = nullptr;
-  ASSERT_THAT(
-      WaitUntil([&] { return conn3 = GetConnectionTo(&ch, "3.3.3.3", 3); },
-                Ne(nullptr), {.timeout = kMediumTimeout}),
-      IsRtcOk());
+  EXPECT_TRUE(WaitUntil(
+      [&] { return (conn3 = GetConnectionTo(&ch, "3.3.3.3", 3)) != nullptr; },
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   const Candidate& new_candidate = conn3->remote_candidate();
   EXPECT_EQ(kIcePwd[2], new_candidate.password());
   EXPECT_EQ(1U, new_candidate.generation());
@@ -4137,9 +4100,8 @@ TEST_F(P2PTransportChannelPingTest, TestAddRemoteCandidateWithVariousUfrags) {
 }
 
 TEST_F(P2PTransportChannelPingTest, ConnectionResurrection) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "connection resurrection", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "connection resurrection", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
 
@@ -4160,14 +4122,16 @@ TEST_F(P2PTransportChannelPingTest, ConnectionResurrection) {
   conn2->ReceivedPingResponse(kLowRtt, "id");
 
   // Wait for conn2 to be selected.
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
-                        {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Destroy the connection to test SignalUnknownAddress.
   ch.RemoveConnectionForTest(conn1);
-  EXPECT_THAT(WaitUntil([&] { return GetConnectionTo(&ch, "1.1.1.1", 1); },
-                        Eq(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return GetConnectionTo(&ch, "1.1.1.1", 1); }, Eq(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Create a minimal STUN message with prflx priority.
   IceMessage request(STUN_BINDING_REQUEST);
@@ -4195,10 +4159,8 @@ TEST_F(P2PTransportChannelPingTest, ConnectionResurrection) {
 }
 
 TEST_F(P2PTransportChannelPingTest, TestReceivingStateChange) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "receiving state change", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "receiving state change", 1, &pa);
   PrepareChannel(&ch);
   // Default receiving timeout and checking receiving interval should not be too
   // small.
@@ -4210,18 +4172,20 @@ TEST_F(P2PTransportChannelPingTest, TestReceivingStateChange) {
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 1));
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
 
-  clock.AdvanceTime(TimeDelta::Seconds(1));
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
   conn1->ReceivedPing();
   conn1->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "ABC", 3, env.clock().TimeInMicroseconds()));
+      "ABC", 3, env_.clock().TimeInMicroseconds()));
 
-  EXPECT_TRUE(WaitUntil([&] { return ch.receiving(); },
-                        {.timeout = kShortTimeout, .clock = &clock}));
-  EXPECT_TRUE(WaitUntil([&] { return !ch.receiving(); },
-                        {.timeout = kShortTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return ch.receiving(); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !ch.receiving(); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
 }
 
 // The controlled side will select a connection as the "selected connection"
@@ -4231,9 +4195,8 @@ TEST_F(P2PTransportChannelPingTest, TestReceivingStateChange) {
 // selected connection changes and SignalReadyToSend will be fired if the new
 // selected connection is writable.
 TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBeforeNomination) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "receiving state change", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "receiving state change", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
@@ -4251,9 +4214,10 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBeforeNomination) {
 
   // A connection needs to be writable before it is selected for transmission.
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
   EXPECT_TRUE(ConnectionMatchesChangeEvent(
       conn1, "remote candidate generation maybe changed"));
@@ -4266,9 +4230,10 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBeforeNomination) {
   Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2);
   ASSERT_TRUE(conn2 != nullptr);
   conn2->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
   EXPECT_TRUE(
       ConnectionMatchesChangeEvent(conn2, "candidate pair state changed"));
@@ -4314,9 +4279,10 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBeforeNomination) {
   reset_channel_ready_to_send();
   // The selected connection switches after conn4 becomes writable.
   conn4->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn4),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn4),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn4));
   EXPECT_TRUE(
       ConnectionMatchesChangeEvent(conn4, "candidate pair state changed"));
@@ -4329,10 +4295,13 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBeforeNomination) {
 // that sends a ping directly when a connection has been nominated
 // i.e on the ICE_CONTROLLED-side.
 TEST_F(P2PTransportChannelPingTest, TestPingOnNomination) {
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/send_ping_on_nomination_ice_controlled:true/"));
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "receiving state change", 1, &pa);
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/"
+           "send_ping_on_nomination_ice_controlled:true/"),
+       .time = &time_controller_});
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "receiving state change", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(ch.config());
   ch.SetIceRole(ICEROLE_CONTROLLED);
@@ -4344,9 +4313,10 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnNomination) {
 
   // A connection needs to be writable before it is selected for transmission.
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
 
   // When a higher priority candidate comes in, the new connection is chosen
@@ -4356,9 +4326,10 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnNomination) {
   Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2);
   ASSERT_TRUE(conn2 != nullptr);
   conn2->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // Now nominate conn1 (low prio), it shall be choosen.
@@ -4375,10 +4346,12 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnNomination) {
 // that sends a ping directly when switching to a new connection
 // on the ICE_CONTROLLING-side.
 TEST_F(P2PTransportChannelPingTest, TestPingOnSwitch) {
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/send_ping_on_switch_ice_controlling:true/"));
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "receiving state change", 1, &pa);
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/send_ping_on_switch_ice_controlling:true/"),
+       .time = &time_controller_});
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "receiving state change", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(ch.config());
   ch.SetIceRole(ICEROLE_CONTROLLING);
@@ -4390,9 +4363,10 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnSwitch) {
 
   // A connection needs to be writable before it is selected for transmission.
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
 
   // When a higher priority candidate comes in, the new connection is chosen
@@ -4405,9 +4379,10 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnSwitch) {
   const int before = conn2->num_pings_sent();
 
   conn2->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // And the additional ping should have been sent directly.
@@ -4418,10 +4393,12 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnSwitch) {
 // that sends a ping directly when selecteing a new connection
 // on the ICE_CONTROLLING-side (i.e also initial selection).
 TEST_F(P2PTransportChannelPingTest, TestPingOnSelected) {
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/send_ping_on_selected_ice_controlling:true/"));
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "receiving state change", 1, &pa);
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/send_ping_on_selected_ice_controlling:true/"),
+       .time = &time_controller_});
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "receiving state change", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(ch.config());
   ch.SetIceRole(ICEROLE_CONTROLLING);
@@ -4435,9 +4412,10 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnSelected) {
 
   // A connection needs to be writable before it is selected for transmission.
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
 
   // And the additional ping should have been sent directly.
@@ -4451,9 +4429,8 @@ TEST_F(P2PTransportChannelPingTest, TestPingOnSelected) {
 // also sends back a ping response and set the ICE pwd in the remote candidate
 // appropriately.
 TEST_F(P2PTransportChannelPingTest, TestSelectConnectionFromUnknownAddress) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "receiving state change", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "receiving state change", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
@@ -4472,9 +4449,10 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionFromUnknownAddress) {
   EXPECT_EQ(conn1->stats().sent_ping_responses, 1u);
   EXPECT_NE(conn1, ch.selected_connection());
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Another connection is nominated via use_candidate.
   ch.AddRemoteCandidate(
@@ -4512,9 +4490,10 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionFromUnknownAddress) {
   // conn4 is not the selected connection yet because it is not writable.
   EXPECT_EQ(conn2, ch.selected_connection());
   conn4->ReceivedPingResponse(kLowRtt, "id");  // Become writable.
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn4),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn4),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Test that the request from an unknown address contains a ufrag from an old
   // generation.
@@ -4534,9 +4513,8 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionFromUnknownAddress) {
 // at which point the controlled side will select that connection as
 // the "selected connection".
 TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBasedOnMediaReceived) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "receiving state change", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "receiving state change", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
@@ -4545,9 +4523,10 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBasedOnMediaReceived) {
   Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // If a data packet is received on conn2, the selected connection should
   // switch to conn2 because the controlled side must mirror the media path
@@ -4558,7 +4537,7 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBasedOnMediaReceived) {
   ASSERT_TRUE(conn2 != nullptr);
   conn2->ReceivedPingResponse(kLowRtt, "id");  // Become writable and receiving.
   conn2->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "ABC", 3, env.clock().TimeInMicroseconds()));
+      "ABC", 3, env_.clock().TimeInMicroseconds()));
   EXPECT_EQ(conn2, ch.selected_connection());
   conn2->ReceivedPingResponse(kLowRtt, "id");  // Become writable.
 
@@ -4579,37 +4558,36 @@ TEST_F(P2PTransportChannelPingTest, TestSelectConnectionBasedOnMediaReceived) {
   ASSERT_TRUE(conn3 != nullptr);
   EXPECT_NE(conn3, ch.selected_connection());  // Not writable yet.
   conn3->ReceivedPingResponse(kLowRtt, "id");  // Become writable.
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn3),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn3),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Now another data packet will not switch the selected connection because the
   // selected connection was nominated by the controlling side.
   conn2->ReceivedPing();
   conn2->ReceivedPingResponse(kLowRtt, "id");
   conn2->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "XYZ", 3, env.clock().TimeInMicroseconds()));
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn3),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+      "XYZ", 3, env_.clock().TimeInMicroseconds()));
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn3),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 TEST_F(P2PTransportChannelPingTest,
        TestControlledAgentDataReceivingTakesHigherPrecedenceThanPriority) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "SwitchSelectedConnection", 1, &pa);
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "SwitchSelectedConnection", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
   // The connections have decreasing priority.
   Connection* conn1 =
-      CreateConnectionWithCandidate(&ch, &clock, "1.1.1.1", 1, 10, true);
+      CreateConnectionWithCandidate(&ch, "1.1.1.1", 1, 10, true);
   ASSERT_TRUE(conn1 != nullptr);
-  Connection* conn2 =
-      CreateConnectionWithCandidate(&ch, &clock, "2.2.2.2", 2, 9, true);
+  Connection* conn2 = CreateConnectionWithCandidate(&ch, "2.2.2.2", 2, 9, true);
   ASSERT_TRUE(conn2 != nullptr);
 
   // Initially, connections are selected based on priority.
@@ -4619,59 +4597,56 @@ TEST_F(P2PTransportChannelPingTest,
   // conn2 receives data; it becomes selected.
   // Advance the clock by 1ms so that the last data receiving timestamp of
   // conn2 is larger.
-  SIMULATED_WAIT(false, 1, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(1));
 
   conn2->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "XYZ", 3, env.clock().TimeInMicroseconds()));
+      "XYZ", 3, env_.clock().TimeInMicroseconds()));
   EXPECT_EQ(1, reset_selected_candidate_pair_switches());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // conn1 also receives data; it becomes selected due to priority again.
   conn1->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "ABC", 3, env.clock().TimeInMicroseconds()));
+      "ABC", 3, env_.clock().TimeInMicroseconds()));
   EXPECT_EQ(1, reset_selected_candidate_pair_switches());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // conn2 received data more recently; it is selected now because it
   // received data more recently.
-  SIMULATED_WAIT(false, 1, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(1));
   // Need to become writable again because it was pruned.
   conn2->ReceivedPingResponse(kLowRtt, "id");
   conn2->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "ABC", 3, env.clock().TimeInMicroseconds()));
+      "ABC", 3, env_.clock().TimeInMicroseconds()));
   EXPECT_EQ(1, reset_selected_candidate_pair_switches());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 10, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(10));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
 TEST_F(P2PTransportChannelPingTest,
        TestControlledAgentNominationTakesHigherPrecedenceThanDataReceiving) {
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment();
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "SwitchSelectedConnection", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "SwitchSelectedConnection", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
   // The connections have decreasing priority.
   Connection* conn1 =
-      CreateConnectionWithCandidate(&ch, &clock, "1.1.1.1", 1, 10, true);
+      CreateConnectionWithCandidate(&ch, "1.1.1.1", 1, 10, true);
   ASSERT_TRUE(conn1 != nullptr);
-  Connection* conn2 =
-      CreateConnectionWithCandidate(&ch, &clock, "2.2.2.2", 2, 9, true);
+  Connection* conn2 = CreateConnectionWithCandidate(&ch, "2.2.2.2", 2, 9, true);
   ASSERT_TRUE(conn2 != nullptr);
 
   // conn1 received data; it is the selected connection.
   // Advance the clock to have a non-zero last-data-receiving time.
-  SIMULATED_WAIT(false, 1, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(1));
 
   conn1->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "XYZ", 3, env.clock().TimeInMicroseconds()));
+      "XYZ", 3, env_.clock().TimeInMicroseconds()));
   EXPECT_EQ(1, reset_selected_candidate_pair_switches());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
 
@@ -4686,33 +4661,31 @@ TEST_F(P2PTransportChannelPingTest,
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 10, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(10));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
 TEST_F(P2PTransportChannelPingTest,
        TestControlledAgentSelectsConnectionWithHigherNomination) {
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment();
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
   // The connections have decreasing priority.
   Connection* conn1 =
-      CreateConnectionWithCandidate(&ch, &clock, "1.1.1.1", 1, 10, true);
+      CreateConnectionWithCandidate(&ch, "1.1.1.1", 1, 10, true);
   ASSERT_TRUE(conn1 != nullptr);
-  Connection* conn2 =
-      CreateConnectionWithCandidate(&ch, &clock, "2.2.2.2", 2, 9, true);
+  Connection* conn2 = CreateConnectionWithCandidate(&ch, "2.2.2.2", 2, 9, true);
   ASSERT_TRUE(conn2 != nullptr);
 
   // conn1 is the selected connection because it has a higher priority,
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
   reset_selected_candidate_pair_switches();
 
@@ -4735,34 +4708,33 @@ TEST_F(P2PTransportChannelPingTest,
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 100, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(100));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
 TEST_F(P2PTransportChannelPingTest, TestEstimatedDisconnectedTime) {
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment();
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
   // The connections have decreasing priority.
   Connection* conn1 =
-      CreateConnectionWithCandidate(&ch, &clock, "1.1.1.1", /* port= */ 1,
+      CreateConnectionWithCandidate(&ch, "1.1.1.1", /* port= */ 1,
                                     /* priority= */ 10, /* writable= */ true);
   ASSERT_TRUE(conn1 != nullptr);
   Connection* conn2 =
-      CreateConnectionWithCandidate(&ch, &clock, "2.2.2.2", /* port= */ 2,
+      CreateConnectionWithCandidate(&ch, "2.2.2.2", /* port= */ 2,
                                     /* priority= */ 9, /* writable= */ true);
   ASSERT_TRUE(conn2 != nullptr);
 
   // conn1 is the selected connection because it has a higher priority,
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
   // No estimateded disconnect time at first connect <=> value is 0.
   EXPECT_EQ(LastEstimatedDisconnectedTimeMs(), 0);
@@ -4771,11 +4743,16 @@ TEST_F(P2PTransportChannelPingTest, TestEstimatedDisconnectedTime) {
   int nomination = 1;
 
   {
-    clock.AdvanceTime(TimeDelta::Seconds(1));
+    time_controller_.AdvanceTime(TimeDelta::Seconds(1));
     // This will not parse as STUN, and is considered data
     conn1->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-        "XYZ", 3, env.clock().TimeInMicroseconds()));
-    clock.AdvanceTime(TimeDelta::Seconds(2));
+        "XYZ", 3, env_.clock().TimeInMicroseconds()));
+    time_controller_.AdvanceTime(TimeDelta::Seconds(2));
+
+    // To be eligible for selection upon nomination, conn2 must be receiving.
+    // The real time controller fires timers that cause conn2 to lose receiving
+    // status during the 2s wait.
+    conn2->ReceivedPingResponse(kLowRtt, "id");
 
     // conn2 is nominated; it becomes selected.
     NominateConnection(conn2, nomination++);
@@ -4785,13 +4762,16 @@ TEST_F(P2PTransportChannelPingTest, TestEstimatedDisconnectedTime) {
   }
 
   {
-    clock.AdvanceTime(TimeDelta::Seconds(1));
+    time_controller_.AdvanceTime(TimeDelta::Seconds(1));
     conn2->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-        "XYZ", 3, env.clock().TimeInMicroseconds()));
-    clock.AdvanceTime(TimeDelta::Seconds(2));
+        "XYZ", 3, env_.clock().TimeInMicroseconds()));
+    time_controller_.AdvanceTime(TimeDelta::Seconds(2));
     ReceivePingOnConnection(conn2, kIceUfrag[1], 1, nomination++);
 
-    clock.AdvanceTime(TimeDelta::Millis(500));
+    // To be eligible for selection upon nomination, conn1 must be receiving.
+    conn1->ReceivedPingResponse(kLowRtt, "id");
+
+    time_controller_.AdvanceTime(TimeDelta::Millis(500));
 
     ReceivePingOnConnection(conn1, kIceUfrag[1], 1, nomination++);
     EXPECT_EQ(conn1, ch.selected_connection());
@@ -4802,17 +4782,15 @@ TEST_F(P2PTransportChannelPingTest, TestEstimatedDisconnectedTime) {
 
 TEST_F(P2PTransportChannelPingTest,
        TestControlledAgentIgnoresSmallerNomination) {
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment();
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
   Connection* conn =
-      CreateConnectionWithCandidate(&ch, &clock, "1.1.1.1", 1, 10, false);
+      CreateConnectionWithCandidate(&ch, "1.1.1.1", 1, 10, false);
   ReceivePingOnConnection(conn, kIceUfrag[1], 1, 2U);
   EXPECT_EQ(2U, conn->remote_nomination());
   // Smaller nomination is ignored.
@@ -4822,20 +4800,17 @@ TEST_F(P2PTransportChannelPingTest,
 
 TEST_F(P2PTransportChannelPingTest,
        TestControlledAgentWriteStateTakesHigherPrecedenceThanNomination) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "SwitchSelectedConnection", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "SwitchSelectedConnection", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
   // The connections have decreasing priority.
   Connection* conn1 =
-      CreateConnectionWithCandidate(&ch, &clock, "1.1.1.1", 1, 10, false);
+      CreateConnectionWithCandidate(&ch, "1.1.1.1", 1, 10, false);
   ASSERT_TRUE(conn1 != nullptr);
   Connection* conn2 =
-      CreateConnectionWithCandidate(&ch, &clock, "2.2.2.2", 2, 9, false);
+      CreateConnectionWithCandidate(&ch, "2.2.2.2", 2, 9, false);
   ASSERT_TRUE(conn2 != nullptr);
 
   NominateConnection(conn1);
@@ -4846,35 +4821,36 @@ TEST_F(P2PTransportChannelPingTest,
   conn2->ReceivedPingResponse(kLowRtt, "id");
   EXPECT_THAT(
       WaitUntil([&] { return reset_selected_candidate_pair_switches(); }, Eq(1),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn2));
 
   // If conn1 is also writable, it will become selected.
   conn1->ReceivedPingResponse(kLowRtt, "id");
   EXPECT_THAT(
       WaitUntil([&] { return reset_selected_candidate_pair_switches(); }, Eq(1),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(CandidatePairMatchesNetworkRoute(conn1));
 
   // Make sure sorting won't reselect candidate pair.
-  SIMULATED_WAIT(false, 10, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(10));
   EXPECT_EQ(0, reset_selected_candidate_pair_switches());
 }
 
 // Test that if a new remote candidate has the same address and port with
 // an old one, it will be used to create a new connection.
 TEST_F(P2PTransportChannelPingTest, TestAddRemoteCandidateWithAddressReuse) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "candidate reuse", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "candidate reuse", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   const std::string host_address = "1.1.1.1";
@@ -4911,11 +4887,9 @@ TEST_F(P2PTransportChannelPingTest, TestAddRemoteCandidateWithAddressReuse) {
 // When the current selected connection is strong, lower-priority connections
 // will be pruned. Otherwise, lower-priority connections are kept.
 TEST_F(P2PTransportChannelPingTest, TestDontPruneWhenWeak) {
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
@@ -4930,60 +4904,62 @@ TEST_F(P2PTransportChannelPingTest, TestDontPruneWhenWeak) {
   // lower-priority are pruned.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "2.2.2.2", 2, 10));
-  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2, &clock);
+  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2);
   ASSERT_TRUE(conn2 != nullptr);
   conn2->ReceivedPingResponse(kLowRtt, "id");  // Becomes writable and receiving
   NominateConnection(conn2);
-  EXPECT_TRUE(WaitUntil([&] { return conn1->pruned(); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return conn1->pruned(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   ch.SetIceConfig(CreateIceConfig(TimeDelta::Millis(500), GATHER_ONCE));
   // Wait until conn2 becomes not receiving.
-  EXPECT_TRUE(WaitUntil([&] { return !conn2->receiving(); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !conn2->receiving(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "3.3.3.3", 3, 1));
-  Connection* conn3 = WaitForConnectionTo(&ch, "3.3.3.3", 3, &clock);
+  Connection* conn3 = WaitForConnectionTo(&ch, "3.3.3.3", 3);
   ASSERT_TRUE(conn3 != nullptr);
   // The selected connection should still be conn2. Even through conn3 has lower
   // priority and is not receiving/writable, it is not pruned because the
   // selected connection is not receiving.
-  SIMULATED_WAIT(conn3->pruned(), kShortTimeout.ms(), clock);
+  EXPECT_FALSE(
+      WaitUntil([&] { return conn3->pruned(); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
   EXPECT_FALSE(conn3->pruned());
 }
 
 TEST_F(P2PTransportChannelPingTest, TestDontPruneHighPriorityConnections) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
   ch.MaybeStartGathering();
   Connection* conn1 =
-      CreateConnectionWithCandidate(&ch, &clock, "1.1.1.1", 1, 100, true);
+      CreateConnectionWithCandidate(&ch, "1.1.1.1", 1, 100, true);
   ASSERT_TRUE(conn1 != nullptr);
   Connection* conn2 =
-      CreateConnectionWithCandidate(&ch, &clock, "2.2.2.2", 2, 200, false);
+      CreateConnectionWithCandidate(&ch, "2.2.2.2", 2, 200, false);
   ASSERT_TRUE(conn2 != nullptr);
   // Even if conn1 is writable, nominated, receiving data, it should not prune
   // conn2.
   NominateConnection(conn1);
-  SIMULATED_WAIT(false, 1, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(1));
   conn1->OnReadPacket(ReceivedIpPacket::CreateFromLegacy(
-      "XYZ", 3, env.clock().TimeInMicroseconds()));
-  SIMULATED_WAIT(conn2->pruned(), 100, clock);
+      "XYZ", 3, env_.clock().TimeInMicroseconds()));
+  (void)WaitUntil(
+      [&] { return conn2->pruned(); },
+      {.timeout = TimeDelta::Millis(100), .clock = &time_controller_});
   EXPECT_FALSE(conn2->pruned());
 }
 
 // Test that GetState returns the state correctly.
 TEST_F(P2PTransportChannelPingTest, TestGetState) {
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   EXPECT_EQ(IceTransportState::kNew, ch.GetIceTransportState());
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
@@ -4998,8 +4974,8 @@ TEST_F(P2PTransportChannelPingTest, TestGetState) {
   // Checking candidates that have been added with gathered candidates.
   ASSERT_GT(ch.connections().size(), 0u);
   EXPECT_EQ(IceTransportState::kChecking, ch.GetIceTransportState());
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
-  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
+  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2);
   ASSERT_TRUE(conn1 != nullptr);
   ASSERT_TRUE(conn2 != nullptr);
   // Now there are two connections, so the transport channel is connecting.
@@ -5009,15 +4985,16 @@ TEST_F(P2PTransportChannelPingTest, TestGetState) {
   EXPECT_EQ(IceTransportState::kChecking, ch.GetIceTransportState());
   // `conn1` becomes writable and receiving; it then should prune `conn2`.
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_TRUE(WaitUntil([&] { return conn2->pruned(); },
-                        {.timeout = kShortTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return conn2->pruned(); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
   EXPECT_EQ(IceTransportStateInternal::STATE_COMPLETED, ch.GetState());
   EXPECT_EQ(IceTransportState::kConnected, ch.GetIceTransportState());
   conn1->Prune();  // All connections are pruned.
   // Need to wait until the channel state is updated.
   EXPECT_THAT(WaitUntil([&] { return ch.GetState(); },
                         Eq(IceTransportStateInternal::STATE_FAILED),
-                        {.timeout = kShortTimeout, .clock = &clock}),
+                        {.timeout = kShortTimeout, .clock = &time_controller_}),
               IsRtcOk());
   EXPECT_EQ(IceTransportState::kFailed, ch.GetIceTransportState());
 }
@@ -5025,12 +5002,10 @@ TEST_F(P2PTransportChannelPingTest, TestGetState) {
 // Test that when a low-priority connection is pruned, it is not deleted
 // right away, and it can become active and be pruned again.
 TEST_F(P2PTransportChannelPingTest, TestConnectionPrunedAgain) {
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment();
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE);
   config.receiving_switching_delay = TimeDelta::Millis(800);
@@ -5038,13 +5013,14 @@ TEST_F(P2PTransportChannelPingTest, TestConnectionPrunedAgain) {
   ch.MaybeStartGathering();
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 100));
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
   EXPECT_EQ(nullptr, ch.selected_connection());
   conn1->ReceivedPingResponse(kLowRtt, "id");  // Becomes writable and receiving
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Add a low-priority connection `conn2`, which will be pruned, but it will
   // not be deleted right away. Once the current selected connection becomes not
@@ -5052,74 +5028,80 @@ TEST_F(P2PTransportChannelPingTest, TestConnectionPrunedAgain) {
   // it will become the selected connection.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "2.2.2.2", 2, 1));
-  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2, &clock);
+  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2);
   ASSERT_TRUE(conn2 != nullptr);
-  EXPECT_TRUE(WaitUntil([&] { return !conn2->active(); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !conn2->active(); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   // `conn2` should not send a ping yet.
   EXPECT_EQ(IceCandidatePairState::WAITING, conn2->state());
   EXPECT_EQ(IceTransportStateInternal::STATE_COMPLETED, ch.GetState());
   // Wait for `conn1` becoming not receiving.
-  EXPECT_TRUE(WaitUntil([&] { return !conn1->receiving(); },
-                        {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !conn1->receiving(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
   // Make sure conn2 is not deleted.
-  conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2, &clock);
+  conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2);
   ASSERT_TRUE(conn2 != nullptr);
-  EXPECT_THAT(WaitUntil([&] { return conn2->state(); },
-                        Eq(IceCandidatePairState::IN_PROGRESS),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return conn2->state(); },
+                Eq(IceCandidatePairState::IN_PROGRESS),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   conn2->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(IceTransportStateInternal::STATE_CONNECTING, ch.GetState());
 
   // When `conn1` comes back again, `conn2` will be pruned again.
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
-  EXPECT_TRUE(WaitUntil([&] { return !conn2->active(); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  EXPECT_TRUE(
+      WaitUntil([&] { return !conn2->active(); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_EQ(IceTransportStateInternal::STATE_COMPLETED, ch.GetState());
 }
 
 // Test that if all connections in a channel has timed out on writing, they
 // will all be deleted. We use Prune to simulate write_time_out.
 TEST_F(P2PTransportChannelPingTest, TestDeleteConnectionsIfAllWriteTimedout) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
   // Have one connection only but later becomes write-time-out.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 100));
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
   conn1->ReceivedPing();  // Becomes receiving
   conn1->Prune();
-  EXPECT_TRUE(WaitUntil([&] { return ch.connections().empty(); },
-                        {.timeout = kShortTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return ch.connections().empty(); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
 
   // Have two connections but both become write-time-out later.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "2.2.2.2", 2, 1));
-  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2, &clock);
+  Connection* conn2 = WaitForConnectionTo(&ch, "2.2.2.2", 2);
   ASSERT_TRUE(conn2 != nullptr);
   conn2->ReceivedPing();  // Becomes receiving
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "3.3.3.3", 3, 2));
-  Connection* conn3 = WaitForConnectionTo(&ch, "3.3.3.3", 3, &clock);
+  Connection* conn3 = WaitForConnectionTo(&ch, "3.3.3.3", 3);
   ASSERT_TRUE(conn3 != nullptr);
   conn3->ReceivedPing();  // Becomes receiving
   // Now prune both conn2 and conn3; they will be deleted soon.
   conn2->Prune();
   conn3->Prune();
-  EXPECT_TRUE(WaitUntil([&] { return ch.connections().empty(); },
-                        {.timeout = kShortTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return ch.connections().empty(); },
+                {.timeout = kShortTimeout, .clock = &time_controller_}));
 }
 
 // Tests that after a port allocator session is started, it will be stopped
@@ -5127,9 +5109,8 @@ TEST_F(P2PTransportChannelPingTest, TestDeleteConnectionsIfAllWriteTimedout) {
 // connection belonging to an old session becomes writable, it won't stop
 // the current port allocator session.
 TEST_F(P2PTransportChannelPingTest, TestStopPortAllocatorSessions) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(CreateIceConfig(TimeDelta::Seconds(2), GATHER_ONCE));
   ch.MaybeStartGathering();
@@ -5163,9 +5144,8 @@ TEST_F(P2PTransportChannelPingTest, TestStopPortAllocatorSessions) {
 // These ports may still have connections that need a correct role, in case that
 // the connections on it may still receive stun pings.
 TEST_F(P2PTransportChannelPingTest, TestIceRoleUpdatedOnRemovedPort) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", ICE_CANDIDATE_COMPONENT_DEFAULT,
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", ICE_CANDIDATE_COMPONENT_DEFAULT,
                          &pa);
   // Starts with ICEROLE_CONTROLLING.
   PrepareChannel(&ch);
@@ -5191,9 +5171,8 @@ TEST_F(P2PTransportChannelPingTest, TestIceRoleUpdatedOnRemovedPort) {
 // pings sent by those connections until they're replaced by newer-generation
 // connections.
 TEST_F(P2PTransportChannelPingTest, TestIceRoleUpdatedOnPortAfterIceRestart) {
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", ICE_CANDIDATE_COMPONENT_DEFAULT,
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", ICE_CANDIDATE_COMPONENT_DEFAULT,
                          &pa);
   // Starts with ICEROLE_CONTROLLING.
   PrepareChannel(&ch);
@@ -5216,11 +5195,8 @@ TEST_F(P2PTransportChannelPingTest, TestIceRoleUpdatedOnPortAfterIceRestart) {
 // will be destroyed. The port will only be destroyed after it is marked as
 // "pruned."
 TEST_F(P2PTransportChannelPingTest, TestPortDestroyedAfterTimeoutAndPruned) {
-  ScopedFakeClock fake_clock;
-  const Environment env = CreateEnvironment();
-
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", ICE_CANDIDATE_COMPONENT_DEFAULT,
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", ICE_CANDIDATE_COMPONENT_DEFAULT,
                          &pa);
   PrepareChannel(&ch);
   ch.SetIceRole(ICEROLE_CONTROLLED);
@@ -5234,7 +5210,7 @@ TEST_F(P2PTransportChannelPingTest, TestPortDestroyedAfterTimeoutAndPruned) {
   // Simulate 2 minutes going by. This should be enough time for the port to
   // time out.
   for (int second = 0; second < 120; ++second) {
-    fake_clock.AdvanceTime(TimeDelta::Seconds(1));
+    time_controller_.AdvanceTime(TimeDelta::Seconds(1));
   }
   EXPECT_EQ(nullptr, GetConnectionTo(&ch, "1.1.1.1", 1));
   // Port will not be removed because it is not pruned yet.
@@ -5244,18 +5220,20 @@ TEST_F(P2PTransportChannelPingTest, TestPortDestroyedAfterTimeoutAndPruned) {
   // If the session prunes all ports, the port will be destroyed.
   ch.allocator_session()->PruneAllPorts();
   EXPECT_THAT(WaitUntil([&] { return GetPort(&ch); }, Eq(nullptr),
-                        {.clock = &fake_clock}),
+                        {.clock = &time_controller_}),
               IsRtcOk());
   EXPECT_THAT(WaitUntil([&] { return GetPrunedPort(&ch); }, Eq(nullptr),
-                        {.clock = &fake_clock}),
+                        {.clock = &time_controller_}),
               IsRtcOk());
 }
 
 TEST_F(P2PTransportChannelPingTest, TestMaxOutstandingPingsFieldTrial) {
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/max_outstanding_pings:3/"));
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "max", 1, &pa);
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/max_outstanding_pings:3/"),
+       .time = &time_controller_});
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "max", 1, &pa);
   ch.SetIceConfig(ch.config());
   PrepareChannel(&ch);
   ch.MaybeStartGathering();
@@ -5273,7 +5251,7 @@ TEST_F(P2PTransportChannelPingTest, TestMaxOutstandingPingsFieldTrial) {
       [&] {
         return conn1->num_pings_sent() == 3 && conn2->num_pings_sent() == 3;
       },
-      {.timeout = kDefaultTimeout}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   // Check that these connections don't send any more pings.
   EXPECT_EQ(nullptr, ch.FindNextPingableConnection());
@@ -5286,11 +5264,11 @@ class P2PTransportChannelMostLikelyToWorkFirstTest
     network_manager_.AddInterface(kPublicAddrs[0]);
   }
 
-  BasicPortAllocator& CreatePortAllocator(const Environment& env) {
-    turn_server_.emplace(env, Thread::Current(), ss(), kTurnUdpIntAddr,
+  BasicPortAllocator& CreatePortAllocator(const Environment& env_) {
+    turn_server_.emplace(env_, Thread::Current(), ss(), kTurnUdpIntAddr,
                          kTurnUdpExtAddr);
     port_allocator_ = CreateBasicPortAllocator(
-        env, &network_manager_, packet_socket_factory(), ServerAddresses(),
+        env_, &network_manager_, packet_socket_factory(), ServerAddresses(),
         kTurnUdpIntAddr, SocketAddress());
     port_allocator_->set_flags(port_allocator_->flags() |
                                PORTALLOCATOR_DISABLE_STUN |
@@ -5300,10 +5278,10 @@ class P2PTransportChannelMostLikelyToWorkFirstTest
   }
 
   P2PTransportChannel& StartTransportChannel(
-      const Environment& env,
+      const Environment& env_,
       bool prioritize_most_likely_to_work,
       TimeDelta stable_writable_connection_ping_interval) {
-    channel_ = std::make_unique<P2PTransportChannel>(env, "checks", 1,
+    channel_ = std::make_unique<P2PTransportChannel>(env_, "checks", 1,
                                                      port_allocator_.get());
     IceConfig config = channel_->config();
     config.prioritize_most_likely_candidate_pairs =
@@ -5349,14 +5327,14 @@ class P2PTransportChannelMostLikelyToWorkFirstTest
 // we have a selected connection.
 TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
        TestRelayRelayFirstWhenNothingPingedYet) {
-  const Environment env = CreateEnvironment();
   const TimeDelta max_strong_interval = TimeDelta::Millis(500);
-  CreatePortAllocator(env);
+  CreatePortAllocator(env_);
   P2PTransportChannel& ch =
-      StartTransportChannel(env, true, max_strong_interval);
-  EXPECT_THAT(WaitUntil([&] { return ch.ports().size(); }, Eq(2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+      StartTransportChannel(env_, true, max_strong_interval);
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.ports().size(); }, Eq(2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(ch.ports()[0]->Type(), IceCandidateType::kHost);
   EXPECT_EQ(ch.ports()[1]->Type(), IceCandidateType::kRelay);
 
@@ -5365,9 +5343,10 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "2.2.2.2", 2, 2));
 
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(4),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(4),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Relay/Relay should be the first pingable connection.
   Connection* conn = FindNextPingableConnectionAndPingIt(&ch);
@@ -5418,21 +5397,22 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
 // in the first round.
 TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
        TestRelayRelayFirstWhenEverythingPinged) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocator(env);
+  CreatePortAllocator(env_);
   P2PTransportChannel& ch =
-      StartTransportChannel(env, true, TimeDelta::Millis(500));
-  EXPECT_THAT(WaitUntil([&] { return ch.ports().size(); }, Eq(2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+      StartTransportChannel(env_, true, TimeDelta::Millis(500));
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.ports().size(); }, Eq(2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(ch.ports()[0]->Type(), IceCandidateType::kHost);
   EXPECT_EQ(ch.ports()[1]->Type(), IceCandidateType::kRelay);
 
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 1));
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Initially, only have Local/Local and Local/Relay.
   VerifyNextPingableConnection(IceCandidateType::kHost,
@@ -5443,9 +5423,10 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
   // Remote Relay candidate arrives.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kRelay, "2.2.2.2", 2, 2));
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(4),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(4),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Relay/Relay should be the first since it hasn't been pinged before.
   VerifyNextPingableConnection(IceCandidateType::kRelay,
@@ -5465,21 +5446,22 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
 // before we re-ping Relay/Relay connections again.
 TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
        TestNoStarvationOnNonRelayConnection) {
-  const Environment env = CreateEnvironment();
-  CreatePortAllocator(env);
+  CreatePortAllocator(env_);
   P2PTransportChannel& ch =
-      StartTransportChannel(env, true, TimeDelta::Millis(500));
-  EXPECT_THAT(WaitUntil([&] { return ch.ports().size(); }, Eq(2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+      StartTransportChannel(env_, true, TimeDelta::Millis(500));
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.ports().size(); }, Eq(2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(ch.ports()[0]->Type(), IceCandidateType::kHost);
   EXPECT_EQ(ch.ports()[1]->Type(), IceCandidateType::kRelay);
 
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kRelay, "1.1.1.1", 1, 1));
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Initially, only have Relay/Relay and Local/Relay. Ping Relay/Relay first.
   VerifyNextPingableConnection(IceCandidateType::kRelay,
@@ -5492,9 +5474,10 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
   // Remote Local candidate arrives.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "2.2.2.2", 2, 2));
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(4),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(4),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Local/Local should be the first since it hasn't been pinged before.
   VerifyNextPingableConnection(IceCandidateType::kHost,
@@ -5514,48 +5497,53 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
 // I.e that we never create connection between relay and non-relay.
 TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest,
        TestSkipRelayToNonRelayConnectionsFieldTrial) {
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/skip_relay_to_non_relay_connections:true/"));
-  CreatePortAllocator(env);
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/skip_relay_to_non_relay_connections:true/"),
+       .time = &time_controller_});
+  CreatePortAllocator(env_);
   P2PTransportChannel& ch =
-      StartTransportChannel(env, true, TimeDelta::Millis(500));
-  EXPECT_THAT(WaitUntil([&] { return ch.ports().size(); }, Eq(2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+      StartTransportChannel(env_, true, TimeDelta::Millis(500));
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.ports().size(); }, Eq(2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(ch.ports()[0]->Type(), IceCandidateType::kHost);
   EXPECT_EQ(ch.ports()[1]->Type(), IceCandidateType::kRelay);
 
   // Remote Relay candidate arrives.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kRelay, "1.1.1.1", 1, 1));
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(1),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(1),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // Remote Local candidate arrives.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "2.2.2.2", 2, 2));
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(2),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(2),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 // Test the ping sequence is UDP Relay/Relay followed by TCP Relay/Relay,
 // followed by the rest.
 TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest, TestTcpTurn) {
-  const Environment env = CreateEnvironment();
   RelayServerConfig config;
   config.credentials = kRelayCredentials;
   config.ports.push_back(ProtocolAddress(kTurnTcpIntAddr, PROTO_TCP));
-  CreatePortAllocator(env).AddTurnServerForTesting(config);
+  CreatePortAllocator(env_).AddTurnServerForTesting(config);
   // Add a Tcp Turn server.
   turn_server().AddInternalSocket(kTurnTcpIntAddr, PROTO_TCP);
 
   P2PTransportChannel& ch =
-      StartTransportChannel(env, true, TimeDelta::Millis(500));
-  EXPECT_THAT(WaitUntil([&] { return ch.ports().size(); }, Eq(3),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+      StartTransportChannel(env_, true, TimeDelta::Millis(500));
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.ports().size(); }, Eq(3),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(ch.ports()[0]->Type(), IceCandidateType::kHost);
   EXPECT_EQ(ch.ports()[1]->Type(), IceCandidateType::kRelay);
   EXPECT_EQ(ch.ports()[2]->Type(), IceCandidateType::kRelay);
@@ -5563,9 +5551,10 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest, TestTcpTurn) {
   // Remote Relay candidate arrives.
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kRelay, "1.1.1.1", 1, 1));
-  EXPECT_THAT(WaitUntil([&] { return ch.connections().size(); }, Eq(3),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch.connections().size(); }, Eq(3),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   // UDP Relay/Relay should be pinged first.
   VerifyNextPingableConnection(IceCandidateType::kRelay,
@@ -5584,7 +5573,7 @@ TEST_F(P2PTransportChannelMostLikelyToWorkFirstTest, TestTcpTurn) {
 // when the address is a hostname. The destruction should happen even
 // if the channel is not destroyed.
 TEST(P2PTransportChannelResolverTest, HostnameCandidateIsResolved) {
-  const Environment env = CreateEnvironment();
+  const Environment env = CreateTestEnvironment();
   ResolverFactoryFixture resolver_fixture;
   std::unique_ptr<SocketServer> socket_server = CreateDefaultSocketServer();
   AutoSocketServerThread main_thread(socket_server.get());
@@ -5598,9 +5587,9 @@ TEST(P2PTransportChannelResolverTest, HostnameCandidateIsResolved) {
   hostname_candidate.set_address(hostname_address);
   channel->AddRemoteCandidate(hostname_candidate);
 
-  ASSERT_THAT(WaitUntil([&] { return channel->remote_candidates().size(); },
-                        Eq(1u), {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  ASSERT_TRUE(
+      WaitUntil([&] { return channel->remote_candidates().size() == 1; },
+                {.timeout = kDefaultTimeout}));
   const RemoteCandidate& candidate = channel->remote_candidates()[0];
   EXPECT_FALSE(candidate.address().IsUnresolvedIP());
 }
@@ -5611,10 +5600,9 @@ TEST(P2PTransportChannelResolverTest, HostnameCandidateIsResolved) {
 // done.
 TEST_F(P2PTransportChannelTest,
        PeerReflexiveCandidateBeforeSignalingWithMdnsName) {
-  const Environment env = CreateEnvironment();
   // ep1 and ep2 will only gather host candidates with addresses
   // kPublicAddrs[0] and kPublicAddrs[1], respectively.
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
   GetEndpoint(0)->network_manager_.set_mdns_responder(
@@ -5622,14 +5610,15 @@ TEST_F(P2PTransportChannelTest,
 
   ResolverFactoryFixture resolver_fixture;
   GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
-  CreateChannels(env);
+  CreateChannels();
   // Pause sending candidates from both endpoints until we find out what port
   // number is assgined to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
   ASSERT_THAT(
       WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
+                Eq(1u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
   const auto& local_candidate = GetEndpoint(0)->saved_candidates_[0].candidate;
   // The IP address of ep1's host candidate should be obfuscated.
@@ -5642,19 +5631,20 @@ TEST_F(P2PTransportChannelTest,
   // pair and start to ping. After receiving the ping, ep2 discovers a prflx
   // remote candidate and form a candidate pair as well.
   ResumeCandidates(1);
-  ASSERT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // ep2 should have the selected connection connected to the prflx remote
   // candidate.
   const Connection* selected_connection = nullptr;
-  ASSERT_THAT(WaitUntil(
-                  [&] {
-                    return selected_connection =
-                               ep2_ch1()->selected_connection();
-                  },
-                  Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil(
+          [&] {
+            return selected_connection = ep2_ch1()->selected_connection();
+          },
+          Ne(nullptr), {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(selected_connection->remote_candidate().is_prflx());
   EXPECT_EQ(kIceUfrag[0], selected_connection->remote_candidate().username());
   EXPECT_EQ(kIcePwd[0], selected_connection->remote_candidate().password());
@@ -5666,7 +5656,7 @@ TEST_F(P2PTransportChannelTest,
       [&] {
         return ep2_ch1()->selected_connection()->remote_candidate().is_local();
       },
-      {.timeout = kMediumTimeout}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_EQ(selected_connection, ep2_ch1()->selected_connection());
 
   DestroyChannels();
@@ -5678,20 +5668,19 @@ TEST_F(P2PTransportChannelTest,
 // address after the resolution completes.
 TEST_F(P2PTransportChannelTest,
        PeerReflexiveCandidateDuringResolvingHostCandidateWithMdnsName) {
-  const Environment env = CreateEnvironment();
   ResolverFactoryFixture resolver_fixture;
   // Prevent resolution until triggered by FireDelayedResolution.
   resolver_fixture.DelayResolution();
 
   // ep1 and ep2 will only gather host candidates with addresses
   // kPublicAddrs[0] and kPublicAddrs[1], respectively.
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
   GetEndpoint(0)->network_manager_.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
   GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
-  CreateChannels(env);
+  CreateChannels();
   // Pause sending candidates from both endpoints until we find out what port
   // number is assgined to ep1's host candidate.
   PauseCandidates(0);
@@ -5699,7 +5688,8 @@ TEST_F(P2PTransportChannelTest,
 
   ASSERT_THAT(
       WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
+                Eq(1u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
   const auto& local_candidate = GetEndpoint(0)->saved_candidates_[0].candidate;
   // The IP address of ep1's host candidate should be obfuscated.
@@ -5713,9 +5703,10 @@ TEST_F(P2PTransportChannelTest,
   // by ep1. Let ep2 signal its host candidate with an IP address to ep1, so
   // that ep1 can form a candidate pair, select it and start to ping ep2.
   ResumeCandidates(1);
-  ASSERT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // Let the mock resolver of ep2 receives the correct resolution.
   resolver_fixture.SetAddressToReturn(local_address);
 
@@ -5724,9 +5715,10 @@ TEST_F(P2PTransportChannelTest,
   //
   // There is a caveat in our implementation associated with this expectation.
   // See the big comment in P2PTransportChannel::OnUnknownAddress.
-  ASSERT_THAT(WaitUntil([&] { return ep2_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(ep2_ch1()->selected_connection()->remote_candidate().is_prflx());
   // ep2 should also be able resolve the hostname candidate. The resolved remote
   // host candidate should be merged with the prflx remote candidate.
@@ -5737,7 +5729,7 @@ TEST_F(P2PTransportChannelTest,
       [&] {
         return ep2_ch1()->selected_connection()->remote_candidate().is_local();
       },
-      {.timeout = kMediumTimeout}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
   EXPECT_EQ(1u, ep2_ch1()->remote_candidates().size());
 
   DestroyChannels();
@@ -5747,25 +5739,25 @@ TEST_F(P2PTransportChannelTest,
 // which is obfuscated by an mDNS name, and if the peer can complete the name
 // resolution with the correct IP address, we can have a p2p connection.
 TEST_F(P2PTransportChannelTest, CanConnectWithHostCandidateWithMdnsName) {
-  const Environment env = CreateEnvironment();
   ResolverFactoryFixture resolver_fixture;
 
   // ep1 and ep2 will only gather host candidates with addresses
   // kPublicAddrs[0] and kPublicAddrs[1], respectively.
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
   GetEndpoint(0)->network_manager_.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
   GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
-  CreateChannels(env);
+  CreateChannels();
   // Pause sending candidates from both endpoints until we find out what port
   // number is assgined to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
   ASSERT_THAT(
       WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
+                Eq(1u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
   const auto& local_candidate_ep1 =
       GetEndpoint(0)->saved_candidates_[0].candidate;
@@ -5782,9 +5774,10 @@ TEST_F(P2PTransportChannelTest, CanConnectWithHostCandidateWithMdnsName) {
 
   // We should be able to receive a ping from ep2 and establish a connection
   // with a peer reflexive candidate from ep2.
-  ASSERT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(ep1_ch1()->selected_connection()->local_candidate().is_local());
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_prflx());
 
@@ -5799,13 +5792,12 @@ TEST_F(P2PTransportChannelTest, CanConnectWithHostCandidateWithMdnsName) {
 // this remote host candidate in stats.
 TEST_F(P2PTransportChannelTest,
        CandidatesSanitizedInStatsWhenMdnsObfuscationEnabled) {
-  const Environment env = CreateEnvironment();
   ResolverFactoryFixture resolver_fixture;
 
   // ep1 and ep2 will gather host candidates with addresses
   // kPublicAddrs[0] and kPublicAddrs[1], respectively. ep1 also gathers a srflx
   // and a relay candidates.
-  ConfigureEndpoints(env, OPEN, OPEN,
+  ConfigureEndpoints(OPEN, OPEN,
                      kDefaultPortAllocatorFlags | PORTALLOCATOR_DISABLE_TCP,
                      kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
@@ -5813,7 +5805,7 @@ TEST_F(P2PTransportChannelTest,
   GetEndpoint(0)->network_manager_.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
   GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
-  CreateChannels(env);
+  CreateChannels();
   // Pause sending candidates from both endpoints until we find out what port
   // number is assigned to ep1's host candidate.
   PauseCandidates(0);
@@ -5821,11 +5813,13 @@ TEST_F(P2PTransportChannelTest,
   // Ep1 has a UDP host, a srflx and a relay candidates.
   ASSERT_THAT(
       WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(3u), {.timeout = kMediumTimeout}),
+                Eq(3u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
   ASSERT_THAT(
       WaitUntil([&] { return GetEndpoint(1)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
+                Eq(1u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   for (const auto& candidates_data : GetEndpoint(0)->saved_candidates_) {
@@ -5842,17 +5836,21 @@ TEST_F(P2PTransportChannelTest,
   ResumeCandidates(0);
   ResumeCandidates(1);
 
-  ASSERT_THAT(WaitUntil([&] { return ep1_ch1()->gathering_state(); },
-                        Eq(kIceGatheringComplete), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep1_ch1()->gathering_state(); },
+                Eq(kIceGatheringComplete),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   // We should have the following candidate pairs on both endpoints:
   // ep1_host <-> ep2_host, ep1_srflx <-> ep2_host, ep1_relay <-> ep2_host
-  ASSERT_THAT(WaitUntil([&] { return ep1_ch1()->connections().size(); }, Eq(3u),
-                        {.timeout = kMediumTimeout}),
-              IsRtcOk());
-  ASSERT_THAT(WaitUntil([&] { return ep2_ch1()->connections().size(); }, Eq(3u),
-                        {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep1_ch1()->connections().size(); }, Eq(3u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep2_ch1()->connections().size(); }, Eq(3u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   IceTransportStats ice_transport_stats1;
   IceTransportStats ice_transport_stats2;
@@ -5897,11 +5895,9 @@ TEST_F(P2PTransportChannelTest,
 
 TEST_F(P2PTransportChannelTest,
        ConnectingIncreasesSelectedCandidatePairChanges) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
-  CreateChannels(env);
+  CreateChannels();
 
   IceTransportStats ice_transport_stats;
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -5910,7 +5906,7 @@ TEST_F(P2PTransportChannelTest,
   // Let the channels connect.
   EXPECT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kMediumTimeout, .clock = &clock}),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -5921,11 +5917,9 @@ TEST_F(P2PTransportChannelTest,
 
 TEST_F(P2PTransportChannelTest,
        DisconnectedIncreasesSelectedCandidatePairChanges) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
-  CreateChannels(env);
+  CreateChannels();
 
   IceTransportStats ice_transport_stats;
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -5934,7 +5928,7 @@ TEST_F(P2PTransportChannelTest,
   // Let the channels connect.
   EXPECT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kMediumTimeout, .clock = &clock}),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -5946,7 +5940,7 @@ TEST_F(P2PTransportChannelTest,
   }
   EXPECT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Eq(nullptr),
-                {.timeout = kMediumTimeout, .clock = &clock}),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -5957,11 +5951,9 @@ TEST_F(P2PTransportChannelTest,
 
 TEST_F(P2PTransportChannelTest,
        NewSelectionIncreasesSelectedCandidatePairChanges) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
-  CreateChannels(env);
+  CreateChannels();
 
   IceTransportStats ice_transport_stats;
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -5970,7 +5962,7 @@ TEST_F(P2PTransportChannelTest,
   // Let the channels connect.
   EXPECT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kMediumTimeout, .clock = &clock}),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
@@ -5984,14 +5976,13 @@ TEST_F(P2PTransportChannelTest,
       con->Prune();
     }
   }
-  EXPECT_TRUE(
-      WaitUntil(
-          [&] {
-            return ep1_ch1()->selected_connection() != nullptr &&
-                   (ep1_ch1()->GetStats(&ice_transport_stats),
-                    ice_transport_stats.selected_candidate_pair_changes >= 2u);
-          },
-          {.timeout = kMediumTimeout, .clock = &clock}));
+  EXPECT_TRUE(WaitUntil(
+      [&] {
+        return ep1_ch1()->selected_connection() != nullptr &&
+               (ep1_ch1()->GetStats(&ice_transport_stats),
+                ice_transport_stats.selected_candidate_pair_changes >= 2u);
+      },
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   ASSERT_TRUE(ep1_ch1()->GetStats(&ice_transport_stats));
   EXPECT_GE(ice_transport_stats.selected_candidate_pair_changes, 2u);
@@ -6003,25 +5994,25 @@ TEST_F(P2PTransportChannelTest,
 // when it is queried via GetSelectedCandidatePair.
 TEST_F(P2PTransportChannelTest,
        SelectedCandidatePairSanitizedWhenMdnsObfuscationEnabled) {
-  const Environment env = CreateEnvironment();
   ResolverFactoryFixture resolver_fixture;
 
   // ep1 and ep2 will gather host candidates with addresses
   // kPublicAddrs[0] and kPublicAddrs[1], respectively.
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyLocalPorts, kOnlyLocalPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
   GetEndpoint(0)->network_manager_.set_mdns_responder(
       std::make_unique<FakeMdnsResponder>(Thread::Current()));
   GetEndpoint(1)->async_dns_resolver_factory_ = &resolver_fixture;
-  CreateChannels(env);
+  CreateChannels();
   // Pause sending candidates from both endpoints until we find out what port
   // number is assigned to ep1's host candidate.
   PauseCandidates(0);
   PauseCandidates(1);
   ASSERT_THAT(
       WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); },
-                Eq(1u), {.timeout = kMediumTimeout}),
+                Eq(1u),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
       IsRtcOk());
   const auto& candidates_data = GetEndpoint(0)->saved_candidates_[0];
   const auto& local_candidate_ep1 = candidates_data.candidate;
@@ -6040,7 +6031,7 @@ TEST_F(P2PTransportChannelTest,
         return ep1_ch1()->selected_connection() != nullptr &&
                ep2_ch1()->selected_connection() != nullptr;
       },
-      {.timeout = kMediumTimeout}));
+      {.timeout = kMediumTimeout, .clock = &time_controller_}));
 
   const auto pair_ep1 = ep1_ch1()->GetSelectedCandidatePair();
   ASSERT_TRUE(pair_ep1.has_value());
@@ -6057,24 +6048,23 @@ TEST_F(P2PTransportChannelTest,
 
 TEST_F(P2PTransportChannelTest,
        NoPairOfLocalRelayCandidateWithRemoteMdnsCandidate) {
-  const Environment env = CreateEnvironment();
   const int kOnlyRelayPorts = PORTALLOCATOR_DISABLE_UDP |
                               PORTALLOCATOR_DISABLE_STUN |
                               PORTALLOCATOR_DISABLE_TCP;
   // We use one endpoint to test the behavior of adding remote candidates, and
   // this endpoint only gathers relay candidates.
-  ConfigureEndpoints(env, OPEN, OPEN, kOnlyRelayPorts,
-                     kDefaultPortAllocatorFlags);
-  GetEndpoint(0)->cd1_.ch_ = CreateChannel(
-      env, 0, ICE_CANDIDATE_COMPONENT_DEFAULT, kIceParams[0], kIceParams[1]);
+  ConfigureEndpoints(OPEN, OPEN, kOnlyRelayPorts, kDefaultPortAllocatorFlags);
+  GetEndpoint(0)->cd1_.ch_ = CreateChannel(0, ICE_CANDIDATE_COMPONENT_DEFAULT,
+                                           kIceParams[0], kIceParams[1]);
   IceConfig config;
   // Start gathering and we should have only a single relay port.
   ep1_ch1()->SetIceConfig(config);
   ep1_ch1()->MaybeStartGathering();
-  EXPECT_THAT(WaitUntil([&] { return ep1_ch1()->gathering_state(); },
-                        Eq(IceGatheringState::kIceGatheringComplete),
-                        {.timeout = kDefaultTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1_ch1()->gathering_state(); },
+                Eq(IceGatheringState::kIceGatheringComplete),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_EQ(1u, ep1_ch1()->ports().size());
   // Add a plain remote host candidate and three remote mDNS candidates with the
   // host, srflx and relay types. Note that the candidates differ in their
@@ -6130,7 +6120,6 @@ class MockMdnsResponder : public MdnsResponderInterface {
 
 TEST_F(P2PTransportChannelTest,
        SrflxCandidateCanBeGatheredBeforeMdnsCandidateToCreateConnection) {
-  const Environment env = CreateEnvironment();
   // ep1 and ep2 will only gather host and srflx candidates with base addresses
   // kPublicAddrs[0] and kPublicAddrs[1], respectively, and we use a shared
   // socket in gathering.
@@ -6138,7 +6127,7 @@ TEST_F(P2PTransportChannelTest,
                                       PORTALLOCATOR_DISABLE_TCP |
                                       PORTALLOCATOR_ENABLE_SHARED_SOCKET;
   // ep1 is configured with a NAT so that we do gather a srflx candidate.
-  ConfigureEndpoints(env, NAT_FULL_CONE, OPEN, kOnlyLocalAndStunPorts,
+  ConfigureEndpoints(NAT_FULL_CONE, OPEN, kOnlyLocalAndStunPorts,
                      kOnlyLocalAndStunPorts);
   // ICE parameter will be set up when creating the channels.
   set_remote_ice_parameter_source(FROM_SETICEPARAMETERS);
@@ -6151,12 +6140,13 @@ TEST_F(P2PTransportChannelTest,
   GetEndpoint(0)->network_manager_.set_mdns_responder(
       std::move(mock_mdns_responder));
 
-  CreateChannels(env);
+  CreateChannels();
 
   // We should be able to form a srflx-host connection to ep2.
-  ASSERT_THAT(WaitUntil([&] { return ep1_ch1()->selected_connection(); },
-                        Ne(nullptr), {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  ASSERT_THAT(
+      WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   EXPECT_TRUE(ep1_ch1()->selected_connection()->local_candidate().is_stun());
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_local());
 
@@ -6170,11 +6160,8 @@ TEST_F(P2PTransportChannelTest,
 // removed and are still usable for necessary route switching.
 TEST_F(P2PTransportChannelTest,
        SurfaceHostCandidateOnCandidateFilterChangeFromRelayToAll) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-
   ConfigureEndpoints(
-      env, OPEN, OPEN,
+      OPEN, OPEN,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
@@ -6186,14 +6173,14 @@ TEST_F(P2PTransportChannelTest,
   IceConfig ice_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
   ice_config.surface_ice_candidates_on_ice_transport_type_changed = true;
-  CreateChannels(env, ice_config, ice_config);
+  CreateChannels(ice_config, ice_config);
   ASSERT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   ASSERT_THAT(
       WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   EXPECT_TRUE(ep1_ch1()->selected_connection()->local_candidate().is_relay());
   EXPECT_TRUE(ep2_ch1()->selected_connection()->local_candidate().is_relay());
@@ -6205,7 +6192,7 @@ TEST_F(P2PTransportChannelTest,
         return ep1_ch1()->selected_connection() != nullptr &&
                ep1_ch1()->selected_connection()->local_candidate().is_local();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_relay());
 
   // Loosen the candidate filter at ep2.
@@ -6215,7 +6202,7 @@ TEST_F(P2PTransportChannelTest,
         return ep2_ch1()->selected_connection() != nullptr &&
                ep2_ch1()->selected_connection()->local_candidate().is_local();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   // We have migrated to a host-host candidate pair.
   EXPECT_TRUE(ep2_ch1()->selected_connection()->remote_candidate().is_local());
 
@@ -6230,7 +6217,7 @@ TEST_F(P2PTransportChannelTest,
       [&] {
         return ep1_ch1()->selected_connection()->local_candidate().is_relay();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_relay());
   DestroyChannels();
 }
@@ -6240,8 +6227,6 @@ TEST_F(P2PTransportChannelTest,
 // changing the candidate filter.
 TEST_F(P2PTransportChannelTest,
        SurfaceSrflxCandidateOnCandidateFilterChangeFromRelayToNoHost) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
   // We need an actual NAT so that the host candidate is not equivalent to the
   // srflx candidate; otherwise, the host candidate would still surface even
   // though we disable it via the candidate filter below. This is a result of
@@ -6250,7 +6235,7 @@ TEST_F(P2PTransportChannelTest,
   //  2. We keep the host candidate in this case in CheckCandidateFilter even
   //     though we intend to filter them.
   ConfigureEndpoints(
-      env, NAT_FULL_CONE, NAT_FULL_CONE,
+      NAT_FULL_CONE, NAT_FULL_CONE,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
@@ -6262,14 +6247,14 @@ TEST_F(P2PTransportChannelTest,
   IceConfig ice_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
   ice_config.surface_ice_candidates_on_ice_transport_type_changed = true;
-  CreateChannels(env, ice_config, ice_config);
+  CreateChannels(ice_config, ice_config);
   ASSERT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   ASSERT_THAT(
       WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   const uint32_t kCandidateFilterNoHost = CF_ALL & ~CF_HOST;
   // Loosen the candidate filter at ep1.
@@ -6279,7 +6264,7 @@ TEST_F(P2PTransportChannelTest,
         return ep1_ch1()->selected_connection() != nullptr &&
                ep1_ch1()->selected_connection()->local_candidate().is_stun();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_relay());
 
   // Loosen the candidate filter at ep2.
@@ -6289,7 +6274,7 @@ TEST_F(P2PTransportChannelTest,
         return ep2_ch1()->selected_connection() != nullptr &&
                ep2_ch1()->selected_connection()->local_candidate().is_stun();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   // We have migrated to a srflx-srflx candidate pair.
   EXPECT_TRUE(ep2_ch1()->selected_connection()->remote_candidate().is_stun());
 
@@ -6303,7 +6288,7 @@ TEST_F(P2PTransportChannelTest,
       [&] {
         return ep1_ch1()->selected_connection()->local_candidate().is_relay();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   EXPECT_TRUE(ep1_ch1()->selected_connection()->remote_candidate().is_relay());
   DestroyChannels();
 }
@@ -6315,11 +6300,8 @@ TEST_F(P2PTransportChannelTest,
 // gathering stopped.
 TEST_F(P2PTransportChannelTest,
        CannotSurfaceTheNewlyAllowedOnFilterChangeIfNotGatheringContinually) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-
   ConfigureEndpoints(
-      env, OPEN, OPEN,
+      OPEN, OPEN,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
@@ -6329,19 +6311,19 @@ TEST_F(P2PTransportChannelTest,
   // Only gather once.
   IceConfig ice_config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_ONCE);
   ice_config.surface_ice_candidates_on_ice_transport_type_changed = true;
-  CreateChannels(env, ice_config, ice_config);
+  CreateChannels(ice_config, ice_config);
   ASSERT_THAT(
       WaitUntil([&] { return ep1_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   ASSERT_THAT(
       WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   // Loosen the candidate filter at ep1.
   ep1->allocator_->SetCandidateFilter(CF_ALL);
   // Wait for a period for any potential surfacing of new candidates.
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  time_controller_.AdvanceTime(kDefaultTimeout);
   EXPECT_TRUE(ep1_ch1()->selected_connection()->local_candidate().is_relay());
 
   // Loosen the candidate filter at ep2.
@@ -6355,11 +6337,8 @@ TEST_F(P2PTransportChannelTest,
 // match the filter, are not removed.
 TEST_F(P2PTransportChannelTest,
        RestrictingCandidateFilterDoesNotRemoveRegatheredCandidates) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
-
   ConfigureEndpoints(
-      env, OPEN, OPEN,
+      OPEN, OPEN,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
@@ -6376,32 +6355,26 @@ TEST_F(P2PTransportChannelTest,
   // gathering when we have a strongly connected candidate pair.
   PauseCandidates(0);
   PauseCandidates(1);
-  CreateChannels(env, ice_config, ice_config);
+  CreateChannels(ice_config, ice_config);
 
   // We have gathered host, srflx and relay candidates.
-  EXPECT_THAT(WaitUntil([&] { return ep1->saved_candidates_.size(); }, Eq(3u),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1->saved_candidates_.size(); }, Eq(3u),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
   ResumeCandidates(0);
   ResumeCandidates(1);
-  ASSERT_TRUE(
-      WaitUntil(
-          [&] {
-            return ep1_ch1()->selected_connection() != nullptr &&
-                   ep1_ch1()
-                       ->selected_connection()
-                       ->local_candidate()
-                       .is_local() &&
-                   ep2_ch1()->selected_connection() != nullptr &&
-                   ep1_ch1()
-                       ->selected_connection()
-                       ->remote_candidate()
-                       .is_local();
-          },
-          {.timeout = kDefaultTimeout, .clock = &clock}));
+  ASSERT_TRUE(WaitUntil(
+      [&] {
+        return ep1_ch1()->selected_connection() != nullptr &&
+               ep1_ch1()->selected_connection()->local_candidate().is_local() &&
+               ep2_ch1()->selected_connection() != nullptr &&
+               ep1_ch1()->selected_connection()->remote_candidate().is_local();
+      },
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   ASSERT_THAT(
       WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
   // Test that we have a host-host candidate pair selected and the number of
   // candidates signaled to the remote peer stays the same.
@@ -6416,15 +6389,15 @@ TEST_F(P2PTransportChannelTest,
 
   // Set a more restrictive candidate filter at ep1.
   ep1->allocator_->SetCandidateFilter(CF_HOST | CF_REFLEXIVE);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  time_controller_.AdvanceTime(kDefaultTimeout);
   test_invariants();
 
   ep1->allocator_->SetCandidateFilter(CF_HOST);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  time_controller_.AdvanceTime(kDefaultTimeout);
   test_invariants();
 
   ep1->allocator_->SetCandidateFilter(CF_NONE);
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  time_controller_.AdvanceTime(kDefaultTimeout);
   test_invariants();
   DestroyChannels();
 }
@@ -6436,12 +6409,13 @@ TEST_F(P2PTransportChannelTest,
 // i.e surface_ice_candidates_on_ice_transport_type_changed requires
 // coordination outside of webrtc to function properly.
 TEST_F(P2PTransportChannelTest, SurfaceRequiresCoordination) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/skip_relay_to_non_relay_connections:true/"));
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/skip_relay_to_non_relay_connections:true/"),
+       .time = &time_controller_});
 
   ConfigureEndpoints(
-      env, OPEN, OPEN,
+      OPEN, OPEN,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET,
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET);
   auto* ep1 = GetEndpoint(0);
@@ -6458,47 +6432,42 @@ TEST_F(P2PTransportChannelTest, SurfaceRequiresCoordination) {
   // gathering when we have a strongly connected candidate pair.
   PauseCandidates(0);
   PauseCandidates(1);
-  CreateChannels(env, ice_config, ice_config);
+  CreateChannels(ice_config, ice_config);
 
   // On the caller we only have relay,
   // on the callee we have host, srflx and relay.
-  EXPECT_THAT(WaitUntil([&] { return ep1->saved_candidates_.size(); }, Eq(1u),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
-  EXPECT_THAT(WaitUntil([&] { return ep2->saved_candidates_.size(); }, Eq(3u),
-                        {.timeout = kDefaultTimeout, .clock = &clock}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep1->saved_candidates_.size(); }, Eq(1u),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ep2->saved_candidates_.size(); }, Eq(3u),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   ResumeCandidates(0);
   ResumeCandidates(1);
-  ASSERT_TRUE(
-      WaitUntil(
-          [&] {
-            return ep1_ch1()->selected_connection() != nullptr &&
-                   ep1_ch1()
-                       ->selected_connection()
-                       ->local_candidate()
-                       .is_relay() &&
-                   ep2_ch1()->selected_connection() != nullptr &&
-                   ep1_ch1()
-                       ->selected_connection()
-                       ->remote_candidate()
-                       .is_relay();
-          },
-          {.timeout = kDefaultTimeout, .clock = &clock}));
+  ASSERT_TRUE(WaitUntil(
+      [&] {
+        return ep1_ch1()->selected_connection() != nullptr &&
+               ep1_ch1()->selected_connection()->local_candidate().is_relay() &&
+               ep2_ch1()->selected_connection() != nullptr &&
+               ep1_ch1()->selected_connection()->remote_candidate().is_relay();
+      },
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
   ASSERT_THAT(
       WaitUntil([&] { return ep2_ch1()->selected_connection(); }, Ne(nullptr),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   // Wait until the callee discards it's candidates
   // since they don't manage to connect.
-  SIMULATED_WAIT(false, 300000, clock);
+  time_controller_.AdvanceTime(TimeDelta::Millis(300000));
 
   // And then loosen caller candidate filter.
   ep1->allocator_->SetCandidateFilter(CF_ALL);
 
-  SIMULATED_WAIT(false, kDefaultTimeout.ms(), clock);
+  time_controller_.AdvanceTime(kDefaultTimeout);
 
   // No p2p connection will be made, it will remain on relay.
   EXPECT_TRUE(ep1_ch1()->selected_connection() != nullptr &&
@@ -6511,119 +6480,129 @@ TEST_F(P2PTransportChannelTest, SurfaceRequiresCoordination) {
 
 TEST_F(P2PTransportChannelPingTest, TestInitialSelectDampening0) {
   constexpr int kMargin = 10;
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/initial_select_dampening:0/"));
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/initial_select_dampening:0/"),
+       .time = &time_controller_});
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(ch.config());
   ch.MaybeStartGathering();
 
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 100));
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
   EXPECT_EQ(nullptr, ch.selected_connection());
   conn1->ReceivedPingResponse(kLowRtt, "id");  // Becomes writable and receiving
   // It shall not be selected until 0ms has passed....i.e it should be connected
   // directly.
-  EXPECT_THAT(
-      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                {.timeout = TimeDelta::Millis(kMargin), .clock = &clock}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                        {.timeout = TimeDelta::Millis(kMargin),
+                         .clock = &time_controller_}),
+              IsRtcOk());
 }
 
 TEST_F(P2PTransportChannelPingTest, TestInitialSelectDampening) {
   constexpr int kMargin = 10;
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/initial_select_dampening:100/"));
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/initial_select_dampening:100/"),
+       .time = &time_controller_});
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(ch.config());
   ch.MaybeStartGathering();
 
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 100));
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
   EXPECT_EQ(nullptr, ch.selected_connection());
   conn1->ReceivedPingResponse(kLowRtt, "id");  // Becomes writable and receiving
   // It shall not be selected until 100ms has passed.
-  SIMULATED_WAIT(conn1 == ch.selected_connection(), 100 - kMargin, clock);
-  EXPECT_THAT(
-      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                {.timeout = TimeDelta::Millis(2 * kMargin), .clock = &clock}),
-      IsRtcOk());
+  (void)WaitUntil([&] { return conn1 == ch.selected_connection(); },
+                  {.timeout = TimeDelta::Millis(100 - kMargin),
+                   .clock = &time_controller_});
+  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                        {.timeout = TimeDelta::Millis(2 * kMargin),
+                         .clock = &time_controller_}),
+              IsRtcOk());
 }
 
 TEST_F(P2PTransportChannelPingTest, TestInitialSelectDampeningPingReceived) {
   constexpr int kMargin = 10;
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/initial_select_dampening_ping_received:100/"));
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(
+           "WebRTC-IceFieldTrials/initial_select_dampening_ping_received:100/"),
+       .time = &time_controller_});
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(ch.config());
   ch.MaybeStartGathering();
 
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 100));
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
   EXPECT_EQ(nullptr, ch.selected_connection());
   conn1->ReceivedPingResponse(kLowRtt, "id");  // Becomes writable and receiving
   conn1->ReceivedPing("id1");                  //
   // It shall not be selected until 100ms has passed.
-  SIMULATED_WAIT(conn1 == ch.selected_connection(), 100 - kMargin, clock);
-  EXPECT_THAT(
-      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                {.timeout = TimeDelta::Millis(2 * kMargin), .clock = &clock}),
-      IsRtcOk());
+  (void)WaitUntil([&] { return conn1 == ch.selected_connection(); },
+                  {.timeout = TimeDelta::Millis(100 - kMargin),
+                   .clock = &time_controller_});
+  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                        {.timeout = TimeDelta::Millis(2 * kMargin),
+                         .clock = &time_controller_}),
+              IsRtcOk());
 }
 
 TEST_F(P2PTransportChannelPingTest, TestInitialSelectDampeningBoth) {
   constexpr int kMargin = 10;
-  ScopedFakeClock clock;
-  clock.AdvanceTime(TimeDelta::Seconds(1));
-  const Environment env = CreateEnvironment(CreateTestFieldTrialsPtr(
-      "WebRTC-IceFieldTrials/"
-      "initial_select_dampening:100,initial_select_dampening_ping_received:"
-      "50/"));
+  time_controller_.AdvanceTime(TimeDelta::Seconds(1));
+  env_ = CreateTestEnvironment({.field_trials = CreateTestFieldTrialsPtr(
+                                    "WebRTC-IceFieldTrials/"
+                                    "initial_select_dampening:100,initial_"
+                                    "select_dampening_ping_received:"
+                                    "50/"),
+                                .time = &time_controller_});
 
-  FakePortAllocator pa(env, ss());
-  P2PTransportChannel ch(env, "test channel", 1, &pa);
+  FakePortAllocator pa(env_, ss());
+  P2PTransportChannel ch(env_, "test channel", 1, &pa);
   PrepareChannel(&ch);
   ch.SetIceConfig(ch.config());
   ch.MaybeStartGathering();
 
   ch.AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "1.1.1.1", 1, 100));
-  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1, &clock);
+  Connection* conn1 = WaitForConnectionTo(&ch, "1.1.1.1", 1);
   ASSERT_TRUE(conn1 != nullptr);
   EXPECT_EQ(nullptr, ch.selected_connection());
   conn1->ReceivedPingResponse(kLowRtt, "id");  // Becomes writable and receiving
   // It shall not be selected until 100ms has passed....but only wait ~50 now.
-  SIMULATED_WAIT(conn1 == ch.selected_connection(), 50 - kMargin, clock);
+  (void)WaitUntil(
+      [&] { return conn1 == ch.selected_connection(); },
+      {.timeout = TimeDelta::Millis(50 - kMargin), .clock = &time_controller_});
   // Now receiving ping and new timeout should kick in.
   conn1->ReceivedPing("id1");  //
-  EXPECT_THAT(
-      WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
-                {.timeout = TimeDelta::Millis(2 * kMargin), .clock = &clock}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return ch.selected_connection(); }, Eq(conn1),
+                        {.timeout = TimeDelta::Millis(2 * kMargin),
+                         .clock = &time_controller_}),
+              IsRtcOk());
 }
 
 TEST(P2PTransportChannelIceControllerTest, InjectIceController) {
-  const Environment env = CreateEnvironment();
+  const Environment env = CreateTestEnvironment();
   std::unique_ptr<SocketServer> socket_server = CreateDefaultSocketServer();
   AutoSocketServerThread main_thread(socket_server.get());
   MockIceControllerFactory factory;
@@ -6638,7 +6617,7 @@ TEST(P2PTransportChannelIceControllerTest, InjectIceController) {
 }
 
 TEST(P2PTransportChannel, InjectActiveIceController) {
-  const Environment env = CreateEnvironment();
+  const Environment env = CreateTestEnvironment();
   std::unique_ptr<SocketServer> socket_server = CreateDefaultSocketServer();
   AutoSocketServerThread main_thread(socket_server.get());
   MockActiveIceControllerFactory factory;
@@ -6693,10 +6672,9 @@ class ForgetLearnedStateControllerFactory
 };
 
 TEST_F(P2PTransportChannelPingTest, TestForgetLearnedState) {
-  const Environment env = CreateEnvironment();
   ForgetLearnedStateControllerFactory factory;
-  FakePortAllocator pa(env, ss());
-  IceTransportInit init(env);
+  FakePortAllocator pa(env_, ss());
+  IceTransportInit init(env_);
   init.set_port_allocator(&pa);
   init.set_ice_controller_factory(&factory);
   auto ch =
@@ -6716,9 +6694,10 @@ TEST_F(P2PTransportChannelPingTest, TestForgetLearnedState) {
 
   // Wait for conn1 to be selected.
   conn1->ReceivedPingResponse(kLowRtt, "id");
-  EXPECT_THAT(WaitUntil([&] { return ch->selected_connection(); }, Eq(conn1),
-                        {.timeout = kMediumTimeout}),
-              IsRtcOk());
+  EXPECT_THAT(
+      WaitUntil([&] { return ch->selected_connection(); }, Eq(conn1),
+                {.timeout = kMediumTimeout, .clock = &time_controller_}),
+      IsRtcOk());
 
   conn2->ReceivedPingResponse(kLowRtt, "id");
   EXPECT_TRUE(conn2->writable());
@@ -6730,13 +6709,13 @@ TEST_F(P2PTransportChannelPingTest, TestForgetLearnedState) {
 
   // We don't have a mock Connection, so verify this by checking that it
   // is no longer writable.
-  EXPECT_TRUE(WaitUntil([&] { return !conn2->writable(); },
-                        {.timeout = kMediumTimeout}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return !conn2->writable(); },
+                {.timeout = kMediumTimeout, .clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyRelay) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   auto* ep1 = GetEndpoint(0);
   ep1->allocator_->SetCandidateFilter(CF_RELAY);
@@ -6753,7 +6732,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyRelay) {
 
   ep1->async_dns_resolver_factory_ = &mock_async_resolver_factory;
 
-  CreateChannels(env);
+  CreateChannels();
 
   ep1_ch1()->AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "hostname.test", 1, 100));
@@ -6762,8 +6741,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyRelay) {
 }
 
 TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyNone) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   auto* ep1 = GetEndpoint(0);
   ep1->allocator_->SetCandidateFilter(CF_NONE);
@@ -6780,7 +6758,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyNone) {
 
   ep1->async_dns_resolver_factory_ = &mock_async_resolver_factory;
 
-  CreateChannels(env);
+  CreateChannels();
 
   ep1_ch1()->AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "hostname.test", 1, 100));
@@ -6789,8 +6767,7 @@ TEST_F(P2PTransportChannelTest, DisableDnsLookupsWithTransportPolicyNone) {
 }
 
 TEST_F(P2PTransportChannelTest, EnableDnsLookupsWithTransportPolicyNoHost) {
-  const Environment env = CreateEnvironment();
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
   auto* ep1 = GetEndpoint(0);
   ep1->allocator_->SetCandidateFilter(CF_ALL & ~CF_HOST);
@@ -6808,7 +6785,7 @@ TEST_F(P2PTransportChannelTest, EnableDnsLookupsWithTransportPolicyNoHost) {
 
   ep1->async_dns_resolver_factory_ = &mock_async_resolver_factory;
 
-  CreateChannels(env);
+  CreateChannels();
 
   ep1_ch1()->AddRemoteCandidate(
       CreateUdpCandidate(IceCandidateType::kHost, "hostname.test", 1, 100));
@@ -6834,13 +6811,11 @@ class LocalNetworkAccessPermissionTest
 
 TEST_P(LocalNetworkAccessPermissionTest, LiteralAddresses) {
   const auto [address, lna_fake_result] = GetParam();
-
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
+  FakePortAllocator pa(env_, ss());
   FakeLocalNetworkAccessPermissionFactory lna_permission_factory(
       lna_fake_result);
 
-  IceTransportInit init(env);
+  IceTransportInit init(env_);
   init.set_port_allocator(&pa);
   init.set_lna_permission_factory(&lna_permission_factory);
 
@@ -6865,16 +6840,14 @@ TEST_P(LocalNetworkAccessPermissionTest, LiteralAddresses) {
 
 TEST_P(LocalNetworkAccessPermissionTest, UnresolvedAddresses) {
   const auto [address, lna_fake_result] = GetParam();
-
-  const Environment env = CreateEnvironment();
-  FakePortAllocator pa(env, ss());
+  FakePortAllocator pa(env_, ss());
   FakeLocalNetworkAccessPermissionFactory lna_permission_factory(
       lna_fake_result);
 
   ResolverFactoryFixture resolver_fixture;
   resolver_fixture.SetAddressToReturn({address, 5000});
 
-  IceTransportInit init(env);
+  IceTransportInit init(env_);
   init.set_port_allocator(&pa);
   init.set_lna_permission_factory(&lna_permission_factory);
   init.set_async_dns_resolver_factory(&resolver_fixture);
@@ -6917,14 +6890,14 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnected) {
       std::string("WebRTC-IceFieldTrials/stop_gather_on_strongly_connected:") +
       (stop_gather_on_strongly_connected ? "true/" : "false/");
 
-  ScopedFakeClock clock;
-  const Environment env =
-      CreateEnvironment(CreateTestFieldTrialsPtr(field_trial));
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(field_trial),
+       .time = &time_controller_});
   // Use local + relay
   constexpr uint32_t flags =
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET |
       PORTALLOCATOR_DISABLE_STUN | PORTALLOCATOR_DISABLE_TCP;
-  ConfigureEndpoints(env, OPEN, OPEN, flags, flags);
+  ConfigureEndpoints(OPEN, OPEN, flags, flags);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
   ep1->allocator_->SetCandidateFilter(CF_ALL);
@@ -6937,7 +6910,7 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnected) {
   SetAllocationStepDelay(1, delay);
   IceConfig ice_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
-  CreateChannels(env, ice_config, ice_config);
+  CreateChannels(ice_config, ice_config);
 
   PauseCandidates(0);
   PauseCandidates(1);
@@ -6948,7 +6921,7 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnected) {
         return ep1->saved_candidates_.size() == 1u &&
                ep2->saved_candidates_.size() == 1u;
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   ResumeCandidates(0);
   ResumeCandidates(1);
@@ -6961,16 +6934,16 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnected) {
         return ep1_ch1()->remote_candidates().size() == 1 &&
                ep2_ch1()->remote_candidates().size() == 1;
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   ASSERT_TRUE(WaitUntil(
       [&] {
         return ep1_ch1()->selected_connection() &&
                ep2_ch1()->selected_connection();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
-  clock.AdvanceTime(TimeDelta::Millis(10 * delay));
+  time_controller_.AdvanceTime(TimeDelta::Millis(10 * delay));
 
   if (stop_gather_on_strongly_connected) {
     // The relay candidates gathered has not been propagated to channel.
@@ -6989,16 +6962,16 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
       std::string("WebRTC-IceFieldTrials/stop_gather_on_strongly_connected:") +
       (stop_gather_on_strongly_connected ? "true/" : "false/");
 
-  ScopedFakeClock clock;
-  const Environment env =
-      CreateEnvironment(CreateTestFieldTrialsPtr(field_trial));
+  env_ = CreateTestEnvironment(
+      {.field_trials = CreateTestFieldTrialsPtr(field_trial),
+       .time = &time_controller_});
 
   // Use local + relay
   constexpr uint32_t flags =
       kDefaultPortAllocatorFlags | PORTALLOCATOR_ENABLE_SHARED_SOCKET |
       PORTALLOCATOR_DISABLE_STUN | PORTALLOCATOR_DISABLE_TCP;
   AddAddress(0, kAlternateAddrs[0]);
-  ConfigureEndpoints(env, OPEN, OPEN, flags, flags);
+  ConfigureEndpoints(OPEN, OPEN, flags, flags);
   auto* ep1 = GetEndpoint(0);
   auto* ep2 = GetEndpoint(1);
   ep1->allocator_->SetCandidateFilter(CF_ALL);
@@ -7011,7 +6984,7 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
   SetAllocationStepDelay(1, delay);
   IceConfig ice_config =
       CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
-  CreateChannels(env, ice_config, ice_config);
+  CreateChannels(ice_config, ice_config);
 
   PauseCandidates(0);
   PauseCandidates(1);
@@ -7022,7 +6995,7 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
         return ep1->saved_candidates_.size() == 2u &&
                ep2->saved_candidates_.size() == 1u;
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   ResumeCandidates(0);
   ResumeCandidates(1);
@@ -7035,16 +7008,16 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
         return ep1_ch1()->remote_candidates().size() == 1 &&
                ep2_ch1()->remote_candidates().size() == 2;
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   ASSERT_TRUE(WaitUntil(
       [&] {
         return ep1_ch1()->selected_connection() &&
                ep2_ch1()->selected_connection();
       },
-      {.timeout = kDefaultTimeout, .clock = &clock}));
+      {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
-  clock.AdvanceTime(TimeDelta::Millis(10 * delay));
+  time_controller_.AdvanceTime(TimeDelta::Millis(10 * delay));
 
   if (stop_gather_on_strongly_connected) {
     // The relay candidates gathered has not been propagated to channel.
@@ -7060,18 +7033,17 @@ TEST_P(GatherAfterConnectedTest, GatherAfterConnectedMultiHomed) {
 // Tests no candidates are generated with old ice ufrag/passwd after an ice
 // restart even if continual gathering is enabled.
 TEST_F(P2PTransportChannelTest, TestIceNoOldCandidatesAfterIceRestart) {
-  ScopedFakeClock clock;
-  const Environment env = CreateEnvironment();
   AddAddress(0, kAlternateAddrs[0]);
-  ConfigureEndpoints(env, OPEN, OPEN, kDefaultPortAllocatorFlags,
+  ConfigureEndpoints(OPEN, OPEN, kDefaultPortAllocatorFlags,
                      kDefaultPortAllocatorFlags);
 
   // gathers continually.
   IceConfig config = CreateIceConfig(TimeDelta::Seconds(1), GATHER_CONTINUALLY);
-  CreateChannels(env, config, config);
+  CreateChannels(config, config);
 
-  EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                        {.timeout = kDefaultTimeout, .clock = &clock}));
+  EXPECT_TRUE(
+      WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}));
 
   PauseCandidates(0);
 
@@ -7080,7 +7052,7 @@ TEST_F(P2PTransportChannelTest, TestIceNoOldCandidatesAfterIceRestart) {
 
   EXPECT_THAT(
       WaitUntil([&] { return GetEndpoint(0)->saved_candidates_.size(); }, Gt(0),
-                {.timeout = kDefaultTimeout, .clock = &clock}),
+                {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
 
   for (const auto& cd : GetEndpoint(0)->saved_candidates_) {
@@ -7104,13 +7076,12 @@ class P2PTransportChannelTestDtlsInStun : public P2PTransportChannelTestBase {
 
  protected:
   void Run(bool ep1_support, bool ep2_support) {
-    const Environment env = CreateEnvironment();
-    CreatePortAllocators(env);
+    CreatePortAllocators();
     IceConfig ep1_config;
     ep1_config.dtls_handshake_in_stun = ep1_support;
     IceConfig ep2_config;
     ep2_config.dtls_handshake_in_stun = ep2_support;
-    CreateChannels(env, ep1_config, ep2_config);
+    CreateChannels(ep1_config, ep2_config);
     if (ep1_support) {
       ep1_ch1()->SetDtlsStunPiggybackCallbacks(DtlsStunPiggybackCallbacks(
           [&](auto type) { return data_to_piggyback_func(type); },
@@ -7121,8 +7092,9 @@ class P2PTransportChannelTestDtlsInStun : public P2PTransportChannelTestBase {
           [&](auto type) { return data_to_piggyback_func(type); },
           [&](auto data, auto ack) { piggyback_data_received(data, ack); }));
     }
-    EXPECT_TRUE(WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
-                          {.timeout = kDefaultTimeout, .clock = &clock_}));
+    EXPECT_TRUE(
+        WaitUntil([&] { return CheckConnected(ep1_ch1(), ep2_ch1()); },
+                  {.timeout = kDefaultTimeout, .clock = &time_controller_}));
     DestroyChannels();
   }
 
@@ -7135,7 +7107,6 @@ class P2PTransportChannelTestDtlsInStun : public P2PTransportChannelTestBase {
   void piggyback_data_received(std::optional<std::span<uint8_t>> data,
                                std::optional<std::vector<uint32_t>> ack) {}
 
-  ScopedFakeClock clock_;
   Buffer pending_packet_;
 };
 
@@ -7159,7 +7130,8 @@ class P2PTransportChannelRegatheringTest : public P2PTransportChannelPingTest {
  public:
   void SetupChannel(IceConfig config) {
     // Use a fixed environment for the allocator and channel.
-    env_ = std::make_unique<Environment>(CreateEnvironment());
+    env_ = std::make_unique<Environment>(
+        CreateTestEnvironment({.time = time_controller_.GetClock()}));
     allocator_ = std::make_unique<FakePortAllocator>(*env_, ss());
     channel_ = std::make_unique<P2PTransportChannel>(*env_, "regather", 1,
                                                      allocator_.get());
@@ -7196,7 +7168,6 @@ class P2PTransportChannelRegatheringTest : public P2PTransportChannelPingTest {
 
 TEST_F(P2PTransportChannelRegatheringTest,
        IceRegatheringDoesNotOccurIfSessionNotCleared) {
-  ScopedFakeClock clock;
   IceConfig config;
   config.regather_on_failed_networks_interval = TimeDelta::Millis(2000);
   SetupChannel(config);
@@ -7205,13 +7176,12 @@ TEST_F(P2PTransportChannelRegatheringTest,
   // Expect no regathering in the last 10s.
   // We use WaitUntil with a condition that is always false to wait for timeout,
   // but we expect it to fail (return false).
-  EXPECT_FALSE(WaitUntil([&] { return false; },
-                         {.timeout = TimeDelta::Seconds(10), .clock = &clock}));
+  (void)WaitUntil([&] { return false; }, {.timeout = TimeDelta::Seconds(10),
+                                          .clock = &time_controller_});
   EXPECT_EQ(0, GetRegatheringCount(IceRegatheringReason::NETWORK_FAILURE));
 }
 
 TEST_F(P2PTransportChannelRegatheringTest, IceRegatheringRepeatsAsScheduled) {
-  ScopedFakeClock clock;
   IceConfig config;
   config.regather_on_failed_networks_interval = TimeDelta::Millis(2000);
   SetupChannel(config);
@@ -7219,9 +7189,8 @@ TEST_F(P2PTransportChannelRegatheringTest, IceRegatheringRepeatsAsScheduled) {
   channel_->allocator_session()->ClearGettingPorts();
 
   // Expect no regathering immediately (wait < 2000ms).
-  EXPECT_FALSE(
-      WaitUntil([&] { return false; },
-                {.timeout = TimeDelta::Millis(1900), .clock = &clock}));
+  (void)WaitUntil([&] { return false; }, {.timeout = TimeDelta::Millis(1900),
+                                          .clock = &time_controller_});
   EXPECT_EQ(0, GetRegatheringCount(IceRegatheringReason::NETWORK_FAILURE));
 
   // Expect regathering to happen once after 2s.
@@ -7229,7 +7198,7 @@ TEST_F(P2PTransportChannelRegatheringTest, IceRegatheringRepeatsAsScheduled) {
       [&] {
         return GetRegatheringCount(IceRegatheringReason::NETWORK_FAILURE) == 1;
       },
-      {.timeout = TimeDelta::Millis(500), .clock = &clock}));
+      {.timeout = TimeDelta::Millis(500), .clock = &time_controller_}));
 
   // Expect regathering to happen for another 5 times in 11s with 2s interval.
   // Total 6.
@@ -7237,12 +7206,11 @@ TEST_F(P2PTransportChannelRegatheringTest, IceRegatheringRepeatsAsScheduled) {
       [&] {
         return GetRegatheringCount(IceRegatheringReason::NETWORK_FAILURE) == 6;
       },
-      {.timeout = TimeDelta::Seconds(11), .clock = &clock}));
+      {.timeout = TimeDelta::Seconds(11), .clock = &time_controller_}));
 }
 
 TEST_F(P2PTransportChannelRegatheringTest,
        ScheduleOfIceRegatheringOnFailedNetworksCanBeReplaced) {
-  ScopedFakeClock clock;
   IceConfig config;
   config.regather_on_failed_networks_interval = TimeDelta::Millis(2000);
   SetupChannel(config);
@@ -7254,8 +7222,8 @@ TEST_F(P2PTransportChannelRegatheringTest,
 
   // Expect no regathering from the previous schedule (Wait 3s, previous was
   // 2s). Since we reset the schedule, it should restart counting 5s from now.
-  EXPECT_FALSE(WaitUntil([&] { return false; },
-                         {.timeout = TimeDelta::Seconds(3), .clock = &clock}));
+  (void)WaitUntil([&] { return false; }, {.timeout = TimeDelta::Seconds(3),
+                                          .clock = &time_controller_});
   EXPECT_EQ(0, GetRegatheringCount(IceRegatheringReason::NETWORK_FAILURE));
 
   // Expect regathering to happen twice in the last 11s (total 14s) with 5s
@@ -7264,7 +7232,7 @@ TEST_F(P2PTransportChannelRegatheringTest,
       [&] {
         return GetRegatheringCount(IceRegatheringReason::NETWORK_FAILURE) == 2;
       },
-      {.timeout = TimeDelta::Seconds(8), .clock = &clock}));
+      {.timeout = TimeDelta::Seconds(8), .clock = &time_controller_}));
 }
 
 }  // namespace
