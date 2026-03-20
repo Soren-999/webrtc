@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcdda950_dfe15aed",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-20T15:56:50Z",
+      "side": 1,
+      "message": "Simple \u003d\u003d will work the same, no need to check presence of an optional first.",
+      "range": {
+        "startLine": 1866,
+        "startChar": 15,
+        "endLine": 1866,
+        "endChar": 32
+      },
+      "revId": "ad4116bf51a52a504493e4fe39cf882beacd0b23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732b9cc8_81a97533",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-20T15:56:50Z",
+      "side": 1,
+      "message": "Nit: ASSERT_THAT(transcievers, IsEmpty())",
+      "range": {
+        "startLine": 917,
+        "startChar": 2,
+        "endLine": 917,
+        "endChar": 14
+      },
+      "revId": "ad4116bf51a52a504493e4fe39cf882beacd0b23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9607f19_f791ba24",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-20T15:56:50Z",
+      "side": 1,
+      "message": "nit: Avoid auto",
+      "range": {
+        "startLine": 918,
+        "startChar": 2,
+        "endLine": 918,
+        "endChar": 6
+      },
+      "revId": "ad4116bf51a52a504493e4fe39cf882beacd0b23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52732b95_207112c0",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-20T15:56:50Z",
+      "side": 1,
+      "message": "nit: EXPECT_THAT(report, NonNull());",
+      "range": {
+        "startLine": 926,
+        "startChar": 2,
+        "endLine": 926,
+        "endChar": 13
+      },
+      "revId": "ad4116bf51a52a504493e4fe39cf882beacd0b23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
