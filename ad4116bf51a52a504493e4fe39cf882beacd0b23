@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3e43970f_41e43f95",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-20T17:05:15Z",
+      "side": 1,
+      "message": "Thanks - that\u0027s also more consistent with the rest of the implementation.",
+      "parentUuid": "fcdda950_dfe15aed",
+      "range": {
+        "startLine": 1866,
+        "startChar": 15,
+        "endLine": 1866,
+        "endChar": 32
+      },
+      "revId": "ad4116bf51a52a504493e4fe39cf882beacd0b23",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "732b9cc8_81a97533",
         "filename": "pc/rtc_stats_collector_unittest.cc",
         "patchSetId": 2
