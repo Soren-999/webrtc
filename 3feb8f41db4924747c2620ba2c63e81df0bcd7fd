@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e53589e_1e5637e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-20T13:39:29Z",
+      "side": 1,
+      "message": "small one, video_coding/BUILD.gn itself turned out to be a bigger mess",
+      "revId": "3feb8f41db4924747c2620ba2c63e81df0bcd7fd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
