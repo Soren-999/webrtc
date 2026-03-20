@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af5297a_0a3b08c5",
+        "filename": "media/base/codec_comparators.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2026-03-20T13:37:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4299c145_17588424",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "f98caccb68c19365867c3e257b82e6ec4f50f9d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b7885c_c3c9b465",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-20T09:48:59Z",
       "side": 1,
       "message": "IsSameH264...",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "f98caccb68c19365867c3e257b82e6ec4f50f9d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4748d51c_b925cbd5",
+        "filename": "media/base/codec_comparators.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 19789
+      },
+      "writtenOn": "2026-03-20T13:37:35Z",
+      "side": 1,
+      "message": "Ah...",
+      "parentUuid": "b6b7885c_c3c9b465",
       "range": {
         "startLine": 49,
         "startChar": 5,
