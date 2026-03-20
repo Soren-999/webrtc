@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81598db0_17bbce5e",
+        "filename": "media/base/codec_comparators.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-03-20T14:29:39Z",
+      "side": 1,
+      "message": "Could you rename it to IsSameH264PacketizationMode to align with other IsSame... functions in this file? Move it to the bottom.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "fdb7156ca6f53f215eb76610be799ccafb310894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
