@@ -377,12 +377,20 @@ class RtpTransceiver : public RtpTransceiverInterface {
   }
 
   bool SetChannelRtpTransport(RtpTransportInternal* rtp_transport);
-  bool SetChannelLocalContent(const MediaContentDescription* content,
-                              SdpType type,
-                              std::string& error_desc);
-  bool SetChannelRemoteContent(const MediaContentDescription* content,
-                               SdpType type,
-                               std::string& error_desc);
+  // Configures the channel with local content description.
+  // Returns a multi-stage execution task designed for ScopedOperationsBatcher.
+  // See `SetChannelContent` for details on the execution model.
+  [[nodiscard]] absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+  SetChannelLocalContent(const MediaContentDescription* content,
+                         SdpType type,
+                         RTCError& error);
+  // Configures the channel with remote content description.
+  // Returns a multi-stage execution task designed for ScopedOperationsBatcher.
+  // See `SetChannelContent` for details on the execution model.
+  [[nodiscard]] absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+  SetChannelRemoteContent(const MediaContentDescription* content,
+                          SdpType type,
+                          RTCError& error);
   bool SetChannelPayloadTypeDemuxingEnabled(bool enabled);
   void EnableChannel(bool enable);
   const std::vector<StreamParams>& channel_local_streams() const;
@@ -433,7 +441,33 @@ class RtpTransceiver : public RtpTransceiverInterface {
   GetOfferedAndImplementedHeaderExtensions(
       const MediaContentDescription* content) const;
 
-  bool SetChannelContent(absl::AnyInvocable<bool() &&> set_content);
+  // Configures the channel with the provided content description.
+  // Returns a multi-stage execution task designed for ScopedOperationsBatcher.
+  //
+  //  Signaling Thread                   Worker Thread
+  //  +-------------------+              +-------------------+
+  //  | SetChannelContent |              |                   |
+  //  | - Capture SSRC    |              |                   |
+  //  | - Return Outer ---|------------->| [Outer Lambda]    |
+  //  |                   |              | - Run set_content |
+  //  |                   |              | - GetRtpSendParams|
+  //  | [Inner Lambda] <--|--------------| - Return Inner    |
+  //  | - SetCachedParams |              |                   |
+  //  +-------------------+              +-------------------+
+  //
+  // Execution Stages:
+  // 1. **Preparation (Signaling Thread)**: Called when this method is invoked.
+  //    Captures current sender SSRC and cached parameters.
+  //
+  // 2. **Execution (Worker Thread)**: The returned outer lambda is executed.
+  //    Runs `set_content()`. If successful, fetches updated `RtpSendParameters`
+  //    from the media channel and returns an inner completion lambda.
+  //
+  // 3. **Completion (Signaling Thread)**: The returned inner lambda is invoked.
+  //    Updates the cached parameters on the senders.
+  [[nodiscard]] absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&>
+  SetChannelContent(absl::AnyInvocable<RTCError() &&> set_content,
+                    RTCError& error);
 
   const Environment env_;
   // Enforce that this object is created, used and destroyed on one thread.
