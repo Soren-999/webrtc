@@ -5161,15 +5161,9 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
   RTC_DCHECK(sdesc);
 
   if (ConfiguredForMedia()) {
-    // Note: This will perform a BlockingCall over to the worker thread, which
+    // Note: This may perform a BlockingCall over to the network thread, which
     // we'll also do in a loop below.
-    if (!UpdatePayloadTypeDemuxingState(source, bundle_groups_by_mid)) {
-      // Note that this is never expected to fail, since RtpDemuxer doesn't
-      // return an error when changing payload type demux criteria, which is all
-      // this does.
-      LOG_AND_RETURN_ERROR(RTCErrorType::INTERNAL_ERROR,
-                           "Failed to update payload type demuxing state.");
-    }
+    UpdatePayloadTypeDemuxingState(source, bundle_groups_by_mid);
 
     // Push down the new SDP media section for each audio/video transceiver.
     auto rtp_transceivers = transceivers()->ListInternal();
@@ -5779,7 +5773,7 @@ SdpOfferAnswerHandler::GetMediaDescriptionOptionsForRejectedData(
   return options;
 }
 
-bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
+void SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
     ContentSource source,
     const flat_map<std::string, const ContentGroup*>& bundle_groups_by_mid) {
   TRACE_EVENT0("webrtc",
@@ -5880,13 +5874,13 @@ bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
                                         mid_header_extension_missing_video ||
                                         pt_demuxing_has_been_used_video_;
 
-  // Gather all updates ahead of time so that all channels can be updated in a
+  // Gather all updates ahead of time so that all transports can be updated in a
   // single BlockingCall; necessary due to thread guards.
-  std::vector<std::pair<bool, RtpTransceiver*>> channels_to_update;
+  std::vector<std::pair<bool, std::string>> transports_to_update;
   for (const auto& transceiver : transceivers()->ListInternal()) {
     const ContentInfo* content =
         FindMediaSectionForTransceiver(transceiver, sdesc);
-    if (!transceiver->HasChannel() || !content) {
+    if (!content) {
       continue;
     }
 
@@ -5924,26 +5918,23 @@ bool SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
       }
     }
 
-    channels_to_update.emplace_back(pt_demux_enabled, transceiver);
+    transports_to_update.emplace_back(pt_demux_enabled, content->mid());
   }
 
-  if (channels_to_update.empty()) {
-    return true;
+  if (transports_to_update.empty()) {
+    return;
   }
 
-  // TODO(bugs.webrtc.org/11993): The demuxer state is now fully managed on
-  // the network thread. So we do a single blocking call here to the network
-  // thread. Ideally we could also do this without blocking.
-  return context_->network_thread()->BlockingCall([&channels_to_update]() {
-    for (const auto& it : channels_to_update) {
-      if (!it.second->SetChannelPayloadTypeDemuxingEnabled(it.first)) {
-        // Note that the state has already been irrevocably changed at this
-        // point. Is it useful to stop the loop?
-        return false;
-      }
-    }
-    return true;
-  });
+  context_->network_thread()->BlockingCall(
+      [this, transports_to_update = std::move(transports_to_update)]() {
+        auto* transport_controller = pc_->transport_controller_n();
+        for (const auto& it : transports_to_update) {
+          auto rtp_transport = transport_controller->GetRtpTransport(it.second);
+          if (rtp_transport) {
+            rtp_transport->SetActivePayloadTypeDemuxing(it.first);
+          }
+        }
+      });
 }
 
 bool SdpOfferAnswerHandler::ConfiguredForMedia() const {
