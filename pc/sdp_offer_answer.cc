@@ -5226,14 +5226,25 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     // - bugs.webrtc.org/12462
     // - crbug.com/1157227
     // - crbug.com/1187289
+    ScopedOperationsBatcher batcher(context_->worker_thread());
+    std::vector<RTCError> results(channels.size());
+
+    size_t i = 0;
     for (const auto& [transceiver, content] : channels) {
-      std::string error;
-      bool success =
-          (source == CS_LOCAL)
-              ? transceiver->SetChannelLocalContent(content, type, error)
-              : transceiver->SetChannelRemoteContent(content, type, error);
-      if (!success) {
-        return LOG_ERROR(RTCError::InvalidParameter() << error);
+      if (source == CS_LOCAL) {
+        transceiver->SetChannelLocalContent(content, type, batcher, results[i]);
+      } else {
+        transceiver->SetChannelRemoteContent(content, type, batcher,
+                                             results[i]);
+      }
+      ++i;
+    }
+
+    batcher.Run();
+
+    for (const auto& error : results) {
+      if (!error.ok()) {
+        return LOG_ERROR(error);
       }
     }
     // If local and remote are both set, we assume that it's safe to trigger
