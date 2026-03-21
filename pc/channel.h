@@ -24,6 +24,7 @@
 #include "api/crypto/crypto_options.h"
 #include "api/jsep.h"
 #include "api/media_types.h"
+#include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_transceiver_direction.h"
 #include "api/scoped_refptr.h"
@@ -255,21 +256,15 @@ class BaseChannel : public ChannelInterface,
   // Updates the send/recv state of the media channel.
   virtual void UpdateMediaSendRecvState_w() RTC_RUN_ON(worker_thread()) = 0;
 
-  bool UpdateLocalStreams_w(const std::vector<StreamParams>& streams,
-                            SdpType type,
-                            std::string& error_desc)
-      RTC_RUN_ON(worker_thread());
-  bool UpdateRemoteStreams_w(const MediaContentDescription* content,
-                             SdpType type,
-                             std::string& error_desc)
-      RTC_RUN_ON(worker_thread());
-  virtual bool SetLocalContent_w(const MediaContentDescription* content,
-                                 SdpType type,
-                                 std::string& error_desc)
+  RTCError UpdateLocalStreams_w(const std::vector<StreamParams>& streams,
+                                SdpType type) RTC_RUN_ON(worker_thread());
+  RTCError UpdateRemoteStreams_w(const MediaContentDescription* content,
+                                 SdpType type) RTC_RUN_ON(worker_thread());
+  virtual RTCError SetLocalContent_w(const MediaContentDescription* content,
+                                     SdpType type)
       RTC_RUN_ON(worker_thread()) = 0;
-  virtual bool SetRemoteContent_w(const MediaContentDescription* content,
-                                  SdpType type,
-                                  std::string& error_desc)
+  virtual RTCError SetRemoteContent_w(const MediaContentDescription* content,
+                                      SdpType type)
       RTC_RUN_ON(worker_thread()) = 0;
 
   // Returns a list of RTP header extensions where any extension URI is unique.
@@ -282,19 +277,21 @@ class BaseChannel : public ChannelInterface,
   // This verifies that all extension IDs are within the valid range,
   // that there are no duplicate IDs, and that no existing extension ID
   // has been reassigned to a different URI.
-  bool CheckRtpExtensionValidity(const RtpHeaderExtensions& extensions,
-                                 std::string& error_desc) const
-      RTC_RUN_ON(worker_thread());
+  // TODO: webrtc:42222117 - While header extension logic in the channel classes
+  // still hasn't fully been moved to the worker thread, this function, at the
+  // moment, does a BlockingCall to the network thread in order to delegate the
+  // check to the transport.
+  RTCError CheckRtpExtensionValidity(
+      const RtpHeaderExtensions& extensions) const RTC_RUN_ON(worker_thread());
 
   // Returns `true` if either an update wasn't needed or one was successfully
   // applied. If the return value is `false`, then updating the demuxer criteria
   // failed, which needs to be treated as an error.
-  bool MaybeUpdateDemuxerAndRtpExtensions_w(
+  RTCError MaybeUpdateDemuxerAndRtpExtensions_w(
       bool update_demuxer,
       std::optional<flat_set<uint8_t>> payload_types,
       const RtpHeaderExtensions& extensions,
-      std::optional<flat_set<uint32_t>> ssrcs,
-      std::string& error_desc) RTC_RUN_ON(worker_thread());
+      std::optional<flat_set<uint32_t>> ssrcs) RTC_RUN_ON(worker_thread());
 
   // Registers a demuxer criteria with the transport, on the network thread.
   // This function will fail if there's no transport of if a sink is already
@@ -363,13 +360,6 @@ class BaseChannel : public ChannelInterface,
 
   // Cached list of payload types, used if payload type demuxing is re-enabled.
   flat_set<uint8_t> payload_types_ RTC_GUARDED_BY(network_thread());
-  // A stored copy of the rtp header extensions as applied to the transport.
-  RtpHeaderExtensions rtp_header_extensions_ RTC_GUARDED_BY(worker_thread());
-
-  // Set of all historic RTP header extensions mapped, keyed by URI,
-  // to ensure no ID-URI reassignment occurs per RFC 8285.
-  RtpHeaderExtensions historical_rtp_header_extensions_
-      RTC_GUARDED_BY(worker_thread());
 
   const std::string mid_;
   flat_set<uint32_t> ssrcs_ RTC_GUARDED_BY(network_thread());
@@ -432,13 +422,10 @@ class VoiceChannel : public BaseChannel {
  private:
   // overrides from BaseChannel
   void UpdateMediaSendRecvState_w() RTC_RUN_ON(worker_thread()) override;
-  bool SetLocalContent_w(const MediaContentDescription* content,
-                         SdpType type,
-                         std::string& error_desc)
-      RTC_RUN_ON(worker_thread()) override;
-  bool SetRemoteContent_w(const MediaContentDescription* content,
-                          SdpType type,
-                          std::string& error_desc)
+  RTCError SetLocalContent_w(const MediaContentDescription* content,
+                             SdpType type) RTC_RUN_ON(worker_thread()) override;
+  RTCError SetRemoteContent_w(const MediaContentDescription* content,
+                              SdpType type)
       RTC_RUN_ON(worker_thread()) override;
 
   // Last AudioSenderParameter sent down to the media_channel() via
@@ -499,13 +486,10 @@ class VideoChannel : public BaseChannel {
  private:
   // overrides from BaseChannel
   void UpdateMediaSendRecvState_w() RTC_RUN_ON(worker_thread()) override;
-  bool SetLocalContent_w(const MediaContentDescription* content,
-                         SdpType type,
-                         std::string& error_desc)
-      RTC_RUN_ON(worker_thread()) override;
-  bool SetRemoteContent_w(const MediaContentDescription* content,
-                          SdpType type,
-                          std::string& error_desc)
+  RTCError SetLocalContent_w(const MediaContentDescription* content,
+                             SdpType type) RTC_RUN_ON(worker_thread()) override;
+  RTCError SetRemoteContent_w(const MediaContentDescription* content,
+                              SdpType type)
       RTC_RUN_ON(worker_thread()) override;
 
   // Last VideoSenderParameters sent down to the media_channel() via
