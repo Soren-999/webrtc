@@ -16,6 +16,24 @@
       "message": "I\u0027m skeptical, because this means basically that any task that checks for yield requests will put itself at the back of the priority queue.\n\nSo if current processing is:\n\nworker.PostTask(1) which does worker.PostTask(3)\nworker.PostTask(2)\n\nthe execution order is 1, 2, 3 (if caller and worker are distinct)\n\nUnder the new model, ScopedBatcher.add(1); ScopedBatcher.add(2) will result in execution order 1, 3, 2.\n\nI don\u0027t see why this is a desirable outcome in all cases.",
       "revId": "637023741a9adfcbb50a6d2c0b68726d728d4297",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93893908_1e1ee614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-22T11:24:32Z",
+      "side": 1,
+      "message": "Yes let\u0027s discuss.\n\nMy thinking is basically that this is a mechanism that replaces multiple blocking calls. They are from the outset interleaved because they\u0027re done one by one. In at least one place, we had to revert batching them because that ended up starving the network thread.\n\nThis approach is intended to be a step into the direction of batching as much as possible, back away to avoid starvation while still preserving operation order.\n\nOn Sun, 22 Mar 2026, 08:47 Harald Alvestrand (Gerrit), \u003cnoreply-gerritcodereview+uECa9L6LueBSmlVl6qX2dA\u003d\u003d@\u003e wrote: webrtc.org",
+      "tag": "mailMessageId\u003d\u003cCANDN_yX5Oa\u003dvfQUstE\u003dV3CBOarPxUjVNwNq+iQkwie9KKCS-kA@mail.gmail.com\u003e",
+      "revId": "637023741a9adfcbb50a6d2c0b68726d728d4297",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
