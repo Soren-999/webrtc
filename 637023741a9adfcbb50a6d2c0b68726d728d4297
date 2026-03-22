@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd90fad6_42c06627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-22T07:47:46Z",
+      "side": 1,
+      "message": "I\u0027m skeptical, because this means basically that any task that checks for yield requests will put itself at the back of the priority queue.\n\nSo if current processing is:\n\nworker.PostTask(1) which does worker.PostTask(3)\nworker.PostTask(2)\n\nthe execution order is 1, 2, 3 (if caller and worker are distinct)\n\nUnder the new model, ScopedBatcher.add(1); ScopedBatcher.add(2) will result in execution order 1, 3, 2.\n\nI don\u0027t see why this is a desirable outcome in all cases.",
+      "revId": "637023741a9adfcbb50a6d2c0b68726d728d4297",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
