@@ -33,6 +33,24 @@
       "message": "Can you use the combined construct-error-and-log-it function here?\n(which I can\u0027t find in api/rtc_error.h at the moment, and I\u0027ve forgotten its name)",
       "revId": "de30304ab8da93bd817d53867fb73c6d31b75401",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702ca987_08a4006e",
+        "filename": "pc/channel.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-23T13:35:43Z",
+      "side": 1,
+      "message": "yes indeed. Done.",
+      "parentUuid": "e059d4aa_db3ec034",
+      "revId": "de30304ab8da93bd817d53867fb73c6d31b75401",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
