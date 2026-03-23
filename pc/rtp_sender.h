@@ -260,7 +260,8 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
                 absl::string_view id,
                 MediaType media_type,
                 SetStreamsObserver* set_streams_observer,
-                MediaSendChannelInterface* media_channel);
+                MediaSendChannelInterface* media_channel,
+                absl::AnyInvocable<RTCError()> on_sframe_enable_requested);
 
   // TODO(bugs.webrtc.org/8694): Since SSRC == 0 is technically valid, figure
   // out some other way to test if we have a valid SSRC.
@@ -340,6 +341,9 @@ class RtpSenderBase : public RtpSenderInternal, public ObserverInterface {
 
   scoped_refptr<PendingTaskSafetyFlag> worker_safety_;
   ScopedTaskSafety signaling_safety_;
+
+  absl::AnyInvocable<RTCError()> on_sframe_enable_requested_
+      RTC_GUARDED_BY(signaling_thread_);
 };
 
 // LocalAudioSinkAdapter receives data callback as a sink to the local
@@ -398,7 +402,8 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
       absl::string_view id,
       LegacyStatsCollectorInterface* stats,
       SetStreamsObserver* set_streams_observer,
-      MediaSendChannelInterface* media_channel);
+      MediaSendChannelInterface* media_channel,
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested);
   ~AudioRtpSender() override;
 
   // DtmfSenderProvider implementation.
@@ -422,7 +427,8 @@ class AudioRtpSender : public DtmfProviderInterface, public RtpSenderBase {
                  absl::string_view id,
                  LegacyStatsCollectorInterface* legacy_stats,
                  SetStreamsObserver* set_streams_observer,
-                 MediaSendChannelInterface* media_channel);
+                 MediaSendChannelInterface* media_channel,
+                 absl::AnyInvocable<RTCError()> on_sframe_enable_requested);
 
   void SetSend() override;
   void ClearSend() override;
@@ -468,7 +474,8 @@ class VideoRtpSender : public RtpSenderBase {
       Thread* worker_thread,
       absl::string_view id,
       SetStreamsObserver* set_streams_observer,
-      MediaSendChannelInterface* media_channel);
+      MediaSendChannelInterface* media_channel,
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested);
   ~VideoRtpSender() override;
 
   // ObserverInterface implementation
@@ -487,7 +494,8 @@ class VideoRtpSender : public RtpSenderBase {
                  Thread* worker_thread,
                  absl::string_view id,
                  SetStreamsObserver* set_streams_observer,
-                 MediaSendChannelInterface* media_channel);
+                 MediaSendChannelInterface* media_channel,
+                 absl::AnyInvocable<RTCError()> on_sframe_enable_requested);
 
   void SetSend() override;
   void ClearSend() override;

@@ -188,13 +188,15 @@ bool UnimplementedRtpParameterHasValue(const RtpParameters& parameters) {
   return false;
 }
 
-RtpSenderBase::RtpSenderBase(const Environment& env,
-                             Thread* signaling_thread,
-                             Thread* worker_thread,
-                             absl::string_view id,
-                             MediaType media_type,
-                             SetStreamsObserver* set_streams_observer,
-                             MediaSendChannelInterface* media_channel)
+RtpSenderBase::RtpSenderBase(
+    const Environment& env,
+    Thread* signaling_thread,
+    Thread* worker_thread,
+    absl::string_view id,
+    MediaType media_type,
+    SetStreamsObserver* set_streams_observer,
+    MediaSendChannelInterface* media_channel,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested)
     : env_(env),
       signaling_thread_(signaling_thread),
       worker_thread_(worker_thread),
@@ -207,7 +209,8 @@ RtpSenderBase::RtpSenderBase(const Environment& env,
           worker_thread_)),
       signaling_safety_(
           PendingTaskSafetyFlag::CreateAttachedToTaskQueue(/*alive=*/true,
-                                                           signaling_thread_)) {
+                                                           signaling_thread_)),
+      on_sframe_enable_requested_(std::move(on_sframe_enable_requested)) {
   RTC_DCHECK(worker_thread_);
   init_parameters_.encodings.emplace_back();
   if (media_channel) {
@@ -921,6 +924,19 @@ RTCErrorOr<scoped_refptr<SframeEncrypterInterface>>
 RtpSenderBase::CreateSframeEncrypterOrError(
     const SframeEncrypterInit& options) {
   RTC_DCHECK_RUN_ON(signaling_thread_);
+  if (!on_sframe_enable_requested_) {
+    RTC_LOG(LS_ERROR) << "CreateSframeEncrypterOrError called but no "
+                         "on_sframe_enable_requested callback is set";
+
+    return RTCError(RTCErrorType::INTERNAL_ERROR,
+                    "Sender is not associated with a transceiver");
+  }
+
+  RTCError error = on_sframe_enable_requested_();
+  if (!error.ok()) {
+    return error;
+  }
+
   // TODO(bugs.webrtc.org/479862368): Implement Sframe encrypter creation.
   return RTCError(RTCErrorType::UNSUPPORTED_OPERATION,
                   "Sframe encrypter not yet implemented");
@@ -964,26 +980,30 @@ scoped_refptr<AudioRtpSender> AudioRtpSender::Create(
     absl::string_view id,
     LegacyStatsCollectorInterface* stats,
     SetStreamsObserver* set_streams_observer,
-    MediaSendChannelInterface* media_channel) {
-  return make_ref_counted<AudioRtpSender>(env, signaling_thread, worker_thread,
-                                          id, stats, set_streams_observer,
-                                          media_channel);
+    MediaSendChannelInterface* media_channel,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested) {
+  return make_ref_counted<AudioRtpSender>(
+      env, signaling_thread, worker_thread, id, stats, set_streams_observer,
+      media_channel, std::move(on_sframe_enable_requested));
 }
 
-AudioRtpSender::AudioRtpSender(const Environment& env,
-                               Thread* signaling_thread,
-                               Thread* worker_thread,
-                               absl::string_view id,
-                               LegacyStatsCollectorInterface* stats,
-                               SetStreamsObserver* set_streams_observer,
-                               MediaSendChannelInterface* media_channel)
+AudioRtpSender::AudioRtpSender(
+    const Environment& env,
+    Thread* signaling_thread,
+    Thread* worker_thread,
+    absl::string_view id,
+    LegacyStatsCollectorInterface* stats,
+    SetStreamsObserver* set_streams_observer,
+    MediaSendChannelInterface* media_channel,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested)
     : RtpSenderBase(env,
                     signaling_thread,
                     worker_thread,
                     id,
                     MediaType::AUDIO,
                     set_streams_observer,
-                    media_channel),
+                    media_channel,
+                    std::move(on_sframe_enable_requested)),
       legacy_stats_(stats),
       dtmf_sender_(DtmfSender::Create(signaling_thread, this)),
       dtmf_sender_proxy_(
@@ -1136,25 +1156,29 @@ scoped_refptr<VideoRtpSender> VideoRtpSender::Create(
     Thread* worker_thread,
     absl::string_view id,
     SetStreamsObserver* set_streams_observer,
-    MediaSendChannelInterface* media_channel) {
-  return make_ref_counted<VideoRtpSender>(env, signaling_thread, worker_thread,
-                                          id, set_streams_observer,
-                                          media_channel);
+    MediaSendChannelInterface* media_channel,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested) {
+  return make_ref_counted<VideoRtpSender>(
+      env, signaling_thread, worker_thread, id, set_streams_observer,
+      media_channel, std::move(on_sframe_enable_requested));
 }
 
-VideoRtpSender::VideoRtpSender(const Environment& env,
-                               Thread* signaling_thread,
-                               Thread* worker_thread,
-                               absl::string_view id,
-                               SetStreamsObserver* set_streams_observer,
-                               MediaSendChannelInterface* media_channel)
+VideoRtpSender::VideoRtpSender(
+    const Environment& env,
+    Thread* signaling_thread,
+    Thread* worker_thread,
+    absl::string_view id,
+    SetStreamsObserver* set_streams_observer,
+    MediaSendChannelInterface* media_channel,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested)
     : RtpSenderBase(env,
                     signaling_thread,
                     worker_thread,
                     id,
                     MediaType::VIDEO,
                     set_streams_observer,
-                    media_channel) {}
+                    media_channel,
+                    std::move(on_sframe_enable_requested)) {}
 
 VideoRtpSender::~VideoRtpSender() {
   Stop();
