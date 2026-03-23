@@ -34,6 +34,91 @@
       "parentUuid": "7cb5d49f_9fd65de5",
       "revId": "f6172239b38176113014c506567af81fe36a2907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898ace3e_c70cc8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:48:45Z",
+      "side": 1,
+      "message": "Looks straightforward, some nits.",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51350940_7318df3f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:48:45Z",
+      "side": 1,
+      "message": "Should this use ApplySframeEnabled and catch the TODO there?",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12a51ac_1a2b33e0",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:48:45Z",
+      "side": 1,
+      "message": "RTC_DCHECK that this is a legal transition.",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461fdc4a_6cee600c",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:48:45Z",
+      "side": 1,
+      "message": "This is an internal interface (it is in pc/ not in api/), so this should not be \"called from SDP application\", but from a specific internal component.\n\nAt the moment this is only called from unittests; move it there?",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b3500d_eb62d1b7",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:48:45Z",
+      "side": 1,
+      "message": "You might want to delete comments that say exactly the same thing as the EXPECT_THAT - in this case, it\u0027s the SframeEnabled() that remains true, not the transceiver - comments can be a maintenance problem that way.",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
