@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'edf3774d66e0faa0c2b633c91b828c3f5d08c5e5',
+  'chromium_revision': 'aaefea88747f786d82068ff4c7c1a64066e17ee7',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@4f65f5693caf885db847197e4e7668c83c01c0ed',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@58fd493aeb99385b57fb7c5108837bc372b4d4b4',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@67f72857b9ed52fc0fa5b5141475bf1d117f4813',
+    'https://chromium.googlesource.com/chromium/src/testing@4baf362be5c8cc881fb1ff3aa1cc09c5d18a9634',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@47f8a64d10b73ed3dd6b9e3e5682ae4e463a1e20',
+    'https://chromium.googlesource.com/chromium/src/third_party@1c6b4c4703a6f325e32d1ac7bb63ef489e702167',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'ac6282fcb29d43dfdaeeb808f2c7746ed15a8b9b',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'a7ef8f55866d0bd056acb317bad386f7e18fa1c1',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@c87604d604f347955ad7c07f7f21315a5c64f49e',
+    'https://chromium.googlesource.com/chromium/src/tools@92fa78b4bd58f83e8ea7a77f7ec32e6bdcf161d6',
 
   'src/third_party/espresso': {
       'packages': [
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'ShH1Nbh7Gg9-IGjDdLKIPxd1x9hLFemKhXA03nWzTQYC',
+          'version': 'auHen2c3yuyBQK158jQrEvU0JD_AtKDaBUqflOWWZcAC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
