@@ -28,6 +28,7 @@
 #include "modules/video_coding/codecs/vp8/libvpx_vp8_encoder.h"
 #include "modules/video_coding/include/video_codec_interface.h"
 #include "modules/video_coding/utility/simulcast_rate_allocator.h"
+#include "rtc_base/numerics/safe_conversions.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "third_party/libvpx/source/libvpx/vpx/vp8cx.h"
@@ -439,9 +440,10 @@ class TemporalLayersReferenceTest : public TemporalLayersTest,
   BufferState altref_state;
 };
 
-INSTANTIATE_TEST_SUITE_P(DefaultTemporalLayersTest,
-                         TemporalLayersReferenceTest,
-                         ::testing::Range(1, kMaxTemporalStreams + 1));
+INSTANTIATE_TEST_SUITE_P(
+    DefaultTemporalLayersTest,
+    TemporalLayersReferenceTest,
+    ::testing::Range(1, static_cast<int>(kMaxTemporalStreams) + 1));
 
 TEST_P(TemporalLayersReferenceTest, ValidFrameConfigs) {
   const int num_layers = GetParam();
