@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ef413d4_cdb6f309",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-23T16:11:36Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep the direct assignment here. TryToEnableSframe() is a pre-negotiation call — it records the user\u0027s intent to use SFrame and fires on_negotiation_needed_(). It is triggered by the sender/receiver (via the on_sframe_enable_requested callback) when CreateSframeEncrypterOrError/CreateSframeDecrypterOrError is called. No SDP description has been created yet at this point.\n\nApplySframeEnabled() is called later during SetLocalDescription (for answers) and SetRemoteDescription (for new transceivers from offers), after the SDP has been parsed and the sframe_enabled attribute is known from the media description. Its TODO is specifically about enabling SFrame on the media send/receive channels once the encryption pipeline is implemented.\n\nIf we route through ApplySframeEnabled(true) here, then when that TODO is filled in, calling CreateSframeEncrypterOrError() would activate encryption on the channels before any SDP exchange has happened — the offer hasn\u0027t even been created yet at TryToEnableSframe() time.\n\nKeeping them separate makes the intent clear:\n- TryToEnableSframe: set flag + trigger negotiation (pre-SDP, user intent from sender/receiver)\n- ApplySframeEnabled: apply SDP-derived state + future channel wiring (post-SDP parsing)",
+      "parentUuid": "51350940_7318df3f",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12a51ac_1a2b33e0",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 27
@@ -83,6 +101,24 @@
       "writtenOn": "2026-03-23T13:48:45Z",
       "side": 1,
       "message": "RTC_DCHECK that this is a legal transition.",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7241176_4e57e639",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-23T16:11:36Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "e12a51ac_1a2b33e0",
       "revId": "f6172239b38176113014c506567af81fe36a2907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -106,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52053669_769a660e",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-23T16:11:36Z",
+      "side": 1,
+      "message": "ApplySframeEnabled is called from SdpOfferAnswerHandler in two places:\n\n1. ApplyLocalDescription (line 1983)\n   - Triggered by: SetLocalDescription (both offer and answer)\n   - Path: DoSetLocalDescription -\u003e ApplyLocalDescription\n   - Applies to: Every non-stopped Unified Plan transceiver that has\n     an associated m\u003d section in the local description.\n   - Effect: Syncs the transceiver\u0027s sframe_enabled_ state to match\n     the SDP\u0027s a\u003dsframe attribute. This is what transitions a\n     transceiver from nullopt -\u003e false (if the offer/answer did not\n     include a\u003dsframe) or confirms true (if it did).\n\n2. AssociateTransceiver (line 4266)\n   - Triggered by: SetRemoteDescription with an offer\n   - Path: DoSetRemoteDescription -\u003e ApplyRemoteDescription\n          -\u003e UpdateTransceiversAndDataChannels -\u003e AssociateTransceiver\n   - Applies to: Only newly created transceivers on the answerer side,\n     created in response to a remote offer when no existing transceiver\n     could be matched\n   - Effect: Sets the new transceiver\u0027s sframe state directly from\n     the remote offer\u0027s a\u003dsframe attribute. Pre-existing transceivers\n     matched via FindAvailableTransceiverToReceive (the addTrack path)\n     do NOT get ApplySframeEnabled here.",
+      "parentUuid": "461fdc4a_6cee600c",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57b3500d_eb62d1b7",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 27
@@ -117,6 +171,24 @@
       "writtenOn": "2026-03-23T13:48:45Z",
       "side": 1,
       "message": "You might want to delete comments that say exactly the same thing as the EXPECT_THAT - in this case, it\u0027s the SframeEnabled() that remains true, not the transceiver - comments can be a maintenance problem that way.",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f27811_7d80084a",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-23T16:11:36Z",
+      "side": 1,
+      "message": "Removed some comments which seemed redundant to me",
+      "parentUuid": "57b3500d_eb62d1b7",
       "revId": "f6172239b38176113014c506567af81fe36a2907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
