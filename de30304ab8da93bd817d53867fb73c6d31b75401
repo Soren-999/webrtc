@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1160887a_a97dc3b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:20:42Z",
+      "side": 1,
+      "message": "Seems like a beautiful simplification. I believe the bool-and-string pattern predates RTCError, and it has irritated me for years, but never enough to start attacking it.",
+      "revId": "de30304ab8da93bd817d53867fb73c6d31b75401",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e059d4aa_db3ec034",
+        "filename": "pc/channel.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:20:42Z",
+      "side": 1,
+      "message": "Can you use the combined construct-error-and-log-it function here?\n(which I can\u0027t find in api/rtc_error.h at the moment, and I\u0027ve forgotten its name)",
+      "revId": "de30304ab8da93bd817d53867fb73c6d31b75401",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
