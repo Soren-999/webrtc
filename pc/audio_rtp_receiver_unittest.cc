@@ -17,7 +17,9 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/make_ref_counted.h"
+#include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
@@ -44,10 +46,11 @@ class AudioRtpReceiverTest : public ::testing::Test {
  protected:
   AudioRtpReceiverTest()
       : worker_thread_(Thread::Create()),
-        receiver_(
-            make_ref_counted<AudioRtpReceiver>(worker_thread_.get(),
-                                               std::string(),
-                                               std::vector<std::string>())) {
+        receiver_(make_ref_counted<AudioRtpReceiver>(
+            worker_thread_.get(),
+            std::string(),
+            std::vector<std::string>(),
+            /*on_sframe_enable_requested=*/absl::AnyInvocable<RTCError()>())) {
     worker_thread_->Start();
     EXPECT_CALL(receive_channel_, SetRawAudioSink(kSsrc, _));
     EXPECT_CALL(receive_channel_, SetBaseMinimumPlayoutDelayMs(kSsrc, _));
@@ -124,6 +127,7 @@ TEST(AudioRtpReceiver, OnChangedNotificationsAfterConstruction) {
   MockVoiceMediaReceiveChannelInterface receive_channel;
   auto receiver = make_ref_counted<AudioRtpReceiver>(
       worker_thread.get(), std::string(), std::vector<std::string>(),
+      /*on_sframe_enable_requested=*/absl::AnyInvocable<RTCError()>(),
       &receive_channel);
 
   EXPECT_CALL(receive_channel, SetDefaultRawAudioSink(_)).Times(1);

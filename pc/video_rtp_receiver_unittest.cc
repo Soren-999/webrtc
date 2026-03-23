@@ -17,8 +17,10 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
+#include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/video/recordable_encoded_frame.h"
@@ -83,7 +85,8 @@ class VideoRtpReceiverTest : public testing::Test {
         receiver_(make_ref_counted<VideoRtpReceiver>(
             worker_thread_.get(),
             "receiver",
-            std::vector<std::string>({"stream"}))) {
+            std::vector<std::string>({"stream"}),
+            /*on_sframe_enable_requested=*/absl::AnyInvocable<RTCError()>())) {
     worker_thread_->Start();
     SetMediaChannel(&channel_);
   }

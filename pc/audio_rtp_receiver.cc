@@ -24,6 +24,7 @@
 #include "api/frame_transformer_interface.h"
 #include "api/make_ref_counted.h"
 #include "api/media_stream_interface.h"
+#include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
@@ -44,10 +45,12 @@ AudioRtpReceiver::AudioRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     std::vector<std::string> stream_ids,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
     VoiceMediaReceiveChannelInterface* voice_channel)
     : AudioRtpReceiver(worker_thread,
                        receiver_id,
                        CreateStreamsFromIds(std::move(stream_ids)),
+                       std::move(on_sframe_enable_requested),
                        voice_channel,
                        RemoteAudioSource::OnAudioChannelGoneAction::kSurvive) {}
 
@@ -56,10 +59,12 @@ AudioRtpReceiver::AudioRtpReceiver(
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
     bool is_unified_plan,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
     VoiceMediaReceiveChannelInterface* media_channel)
     : AudioRtpReceiver(worker_thread,
                        receiver_id,
                        streams,
+                       std::move(on_sframe_enable_requested),
                        media_channel,
                        RemoteAudioSource::OnAudioChannelGoneAction::kEnd) {
   RTC_DCHECK(!is_unified_plan);
@@ -69,10 +74,12 @@ AudioRtpReceiver::AudioRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
     VoiceMediaReceiveChannelInterface* media_channel)
     : AudioRtpReceiver(worker_thread,
                        receiver_id,
                        streams,
+                       std::move(on_sframe_enable_requested),
                        media_channel,
                        RemoteAudioSource::OnAudioChannelGoneAction::kSurvive) {}
 
@@ -80,9 +87,10 @@ AudioRtpReceiver::AudioRtpReceiver(
     Thread* worker_thread,
     absl::string_view receiver_id,
     const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
     VoiceMediaReceiveChannelInterface* voice_channel,
     RemoteAudioSource::OnAudioChannelGoneAction source_gone_action)
-    : RtpReceiverBase(worker_thread),
+    : RtpReceiverBase(worker_thread, std::move(on_sframe_enable_requested)),
       id_(receiver_id),
       source_(make_ref_counted<RemoteAudioSource>(worker_thread,
                                                   source_gone_action)),
