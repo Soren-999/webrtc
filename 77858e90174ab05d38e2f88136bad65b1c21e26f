@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25489d8_4f2b873b",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-23T16:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed95f8d_82af8b3c",
+      "range": {
+        "startLine": 802,
+        "startChar": 34,
+        "endLine": 802,
+        "endChar": 45
+      },
+      "revId": "77858e90174ab05d38e2f88136bad65b1c21e26f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27d7c7dc_cba35d57",
@@ -47,6 +71,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c027c8_bd43423c",
+        "filename": "pc/legacy_stats_collector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-23T16:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d7c7dc_cba35d57",
+      "range": {
+        "startLine": 810,
+        "startChar": 8,
+        "endLine": 810,
+        "endChar": 23
+      },
+      "revId": "77858e90174ab05d38e2f88136bad65b1c21e26f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6b07bd_8923e10b",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-03-23T13:36:03Z",
       "side": 1,
       "message": "Is there a utility to expose this as a FRIENDS_ALL_PREFIXES or similar? This avoids making it public.",
+      "range": {
+        "startLine": 117,
+        "startChar": 15,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "77858e90174ab05d38e2f88136bad65b1c21e26f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c090a0_c78327f6",
+        "filename": "pc/legacy_stats_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-23T16:24:07Z",
+      "side": 1,
+      "message": "I was actually avoiding use of friend on purpose. The `ForTest` is used elsewhere and I figured it locks down access to only this method for now.",
+      "parentUuid": "fe6b07bd_8923e10b",
       "range": {
         "startLine": 117,
         "startChar": 15,
