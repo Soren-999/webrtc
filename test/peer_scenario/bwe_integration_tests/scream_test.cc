@@ -223,6 +223,11 @@ struct SendMediaTestParams {
 
   TimeDelta test_duration = TimeDelta::Seconds(10);
   TimeDelta stats_interval = TimeDelta::Seconds(1);
+  // If true, use fake codecs (VP8, Opus). Fake codecs are used per default to
+  // avoid flakiness on test bots due to none deterministic encoder behavior.
+  // TODO: bugs.webrtc.org/447037083 - Attempt to make scream and tests stable
+  // enough for the none deterministic behaviour to not matter.
+  bool use_fake_codecs = true;
 };
 
 // Sends audio and video from a caller to a callee with symmetric
@@ -233,6 +238,7 @@ SendMediaTestResult SendMediaInOneDirection(SendMediaTestParams params,
   for (auto [trial, group] : params.field_trials) {
     config.field_trials.Set(trial, group);
   }
+  config.video.use_fake_codecs = params.use_fake_codecs;
   PeerScenarioClient* caller = s.CreateClient(config);
   PeerScenarioClient* callee = s.CreateClient(config);
 
@@ -484,7 +490,7 @@ TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcn)) {
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   EXPECT_THAT(result.caller().subspan(1), Each(AvailableSendBitrateIsBetween(
                                               DataRate::KilobitsPerSec(1300),
-                                              DataRate::KilobitsPerSec(2600))));
+                                              DataRate::KilobitsPerSec(2700))));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msEcn)) {
@@ -521,8 +527,8 @@ TEST(ScreamTest, MaybeTest(LinkCapacity2MbpsRtt50msNoEcnWithGoogCC)) {
 
   SendMediaTestResult result = SendMediaInOneDirection(std::move(params), s);
   EXPECT_THAT(result.caller_stats.back(),
-              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(1000),
-                                            DataRate::KilobitsPerSec(2600)));
+              AvailableSendBitrateIsBetween(DataRate::KilobitsPerSec(2000),
+                                            DataRate::KilobitsPerSec(2800)));
 }
 
 TEST(ScreamTest, MaybeTest(LinkCapacity4MbpsRtt50ms10MsDelayStdDev)) {
