@@ -792,12 +792,29 @@ StatsReport* LegacyStatsCollector::AddCertificateReports(
 
   StatsReport* first_report = nullptr;
   StatsReport* prev_report = nullptr;
+  std::vector<StatsReport::Id> visited_ids;
   for (SSLCertificateStats* stats = cert_stats.get(); stats;
        stats = stats->issuer.get()) {
     StatsReport::Id id(StatsReport::NewTypedId(
         StatsReport::kStatsReportTypeCertificate, stats->fingerprint));
 
-    StatsReport* report = reports_.ReplaceOrAddNew(id);
+    bool already_visited = false;
+    for (const auto& visited_id : visited_ids) {
+      if (visited_id->Equals(id)) {
+        already_visited = true;
+        break;
+      }
+    }
+
+    StatsReport* report = nullptr;
+    if (already_visited) {
+      report = reports_.Find(id);
+    } else {
+      report = reports_.ReplaceOrAddNew(id);
+      visited_ids.push_back(id);
+    }
+    RTC_DCHECK(report);
+
     report->set_timestamp(stats_gathering_started_);
     report->AddString(StatsReport::kStatsValueNameFingerprint,
                       stats->fingerprint);
