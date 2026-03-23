@@ -873,9 +873,9 @@ TEST(ThreadPostDelayedTaskTest, IsCurrentTaskQueue) {
   EXPECT_EQ(TaskQueueBase::Current(), current_tq);
 }
 
-// Verifies that posting a high-priority task sets the "yield requested" flag
+// Verifies that posting a task sets the "yield requested" flag
 // on the target thread, allowing a cooperative task to observe it.
-TEST(ThreadCooperativeTest, HighPriorityTaskTriggersYieldRequest) {
+TEST(ThreadCooperativeTest, TaskTriggersYieldRequest) {
   test::RunLoop loop;
   auto thread = Thread::Create();
   thread->Start();
@@ -896,112 +896,33 @@ TEST(ThreadCooperativeTest, HighPriorityTaskTriggersYieldRequest) {
         });
       });
 
-  // Wait for the task to start to ensure that the high priority task doesn't
+  // Wait for the task to start to ensure that the task doesn't
   // run first.
   task_started.Wait(Event::kForever);
 
-  // Post a high priority task that interrupts the busy loop.
-  thread->PostHighPriorityTask([] {});
+  // Post a task that interrupts the busy loop.
+  thread->PostTask([] {});
 
   loop.Run();
   EXPECT_TRUE(yield_requested);
 }
 
-// Verifies that a high-priority task is executed before a regular priority task
-// that was posted earlier, if the thread was busy.
-TEST(ThreadCooperativeTest, HighPriorityTaskRunsFirst) {
-  test::RunLoop loop;
-  auto thread = Thread::Create();
-  thread->Start();
+// Deleted tests that no longer make sense:
+// - HighPriorityTaskRunsFirst
+// - HighPriorityTasksExecuteInSequence
 
-  std::vector<std::string> execution_order;
-  Event task1_started;
-  Event continue_execution;
-
-  // Task 1: Blocks the thread until signaled.
-  thread->PostTask([&] {
-    task1_started.Set();
-    continue_execution.Wait(Event::kForever);
-    loop.PostTask([&] { execution_order.push_back("Task1"); });
-  });
-
-  task1_started.Wait(Event::kForever);
-
-  // Task 2: Regular priority.
-  thread->PostTask(
-      [&] { loop.PostTask([&] { execution_order.push_back("Task2"); }); });
-
-  // Task 3: High priority. High priority tasks should run before "Task2".
-  thread->PostHighPriorityTask(
-      [&] { loop.PostTask([&] { execution_order.push_back("Task3"); }); });
-
-  // Signal Task 1 to continue.
-  continue_execution.Set();
-
-  // Now post a task to quit the loop.
-  thread->PostTask([&] { loop.PostTask([&] { loop.Quit(); }); });
-
-  loop.Run();
-
-  // Expect Task1 (resuming), Task3 (High Prio), Task2 (Low Prio - pushed to
-  // back).
-  EXPECT_THAT(execution_order, ElementsAre("Task1", "Task3", "Task2"));
-}
-
-// Verifies that multiple high-priority tasks execute in the sequence they were
-// posted (FIFO order).
-TEST(ThreadCooperativeTest, HighPriorityTasksExecuteInSequence) {
-  test::RunLoop loop;
-  auto thread = Thread::Create();
-  thread->Start();
-
-  std::vector<std::string> execution_order;
-  Event task1_started;
-  Event continue_execution;
-
-  // Block the thread.
-  thread->PostTask([&] {
-    task1_started.Set();
-    continue_execution.Wait(Event::kForever);
-  });
-
-  task1_started.Wait(Event::kForever);
-
-  // Post a normal priority task first to ensure high priority tasks run before
-  // it.
-  thread->PostTask(
-      [&] { loop.PostTask([&] { execution_order.push_back("Normal1"); }); });
-
-  // Post multiple high priority tasks while the thread is blocked.
-  thread->PostHighPriorityTask(
-      [&] { loop.PostTask([&] { execution_order.push_back("HP1"); }); });
-  thread->PostHighPriorityTask(
-      [&] { loop.PostTask([&] { execution_order.push_back("HP2"); }); });
-  thread->PostHighPriorityTask(
-      [&] { loop.PostTask([&] { execution_order.push_back("HP3"); }); });
-
-  // Unblock the thread.
-  continue_execution.Set();
-
-  // Quit after all tasks.
-  thread->PostTask([&] { loop.PostTask([&] { loop.Quit(); }); });
-
-  loop.Run();
-
-  EXPECT_THAT(execution_order, ElementsAre("HP1", "HP2", "HP3", "Normal1"));
-}
-
-TEST(ThreadCooperativeTest, YieldRequestedClearedAfterHighPriorityTask) {
+TEST(ThreadCooperativeTest, YieldRequestedClearedAfterTask) {
   std::unique_ptr<Thread> thread(Thread::Create());
   thread->Start();
 
   // Initially false.
   thread->BlockingCall([&] { EXPECT_FALSE(thread->IsYieldRequested()); });
 
-  // Post high priority task.
-  thread->PostHighPriorityTask([&] {});
+  // Post task.
+  thread->PostTask([&] {});
 
-  // Post normal task.
+  // Post normal task which implicitly blocks and waits for its functor to run,
+  // at which point the queue will be empty again.
   thread->BlockingCall([&] { EXPECT_FALSE(thread->IsYieldRequested()); });
 }
 
