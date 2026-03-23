@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9357eebf_ae2f545c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T11:01:29Z",
+      "side": 1,
+      "message": "I think this is OK, but have some style comments.\nEspecially around EXPECT_THAT vs EXPECT_TRUE might need a global discussion.",
+      "revId": "34e8fa10e5ec4183ee1f189cbc0be532ad2c91d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184d194b_ab05bbc0",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T11:01:29Z",
+      "side": 1,
+      "message": "This struct quacks like a class, even to the point of naming all its members with trailing underscores. Can we make it a class and add a TODO to make its members private?",
+      "revId": "34e8fa10e5ec4183ee1f189cbc0be532ad2c91d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b4affa_75e083ed",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T11:01:29Z",
+      "side": 1,
+      "message": "Given the number of times this argument is constructed, is it worth it to think of a helper function (TheUsualWaiter) to return it?",
+      "revId": "34e8fa10e5ec4183ee1f189cbc0be532ad2c91d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa50c4d9_a791bf55",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T11:01:29Z",
+      "side": 1,
+      "message": "Why is this one left as EXPECT_THAT when so many others are changed to EXPECT_TRUE?\n(in other places, I\u0027ve seen otherwise gratuitous changes from EXPECT_TRUE to EXPECT_THAT, so I\u0027m not sure which way we\u0027re currently pushing it)",
+      "revId": "34e8fa10e5ec4183ee1f189cbc0be532ad2c91d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
