@@ -77,7 +77,7 @@ void ScopedOperationsBatcher::push_back(absl::AnyInvocable<void() &&> task) {
   }
 }
 
-void ScopedOperationsBatcher::push_back(
+void ScopedOperationsBatcher::push_back_with_finalizer(
     absl::AnyInvocable<absl::AnyInvocable<void() &&>() &&> task) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   if (task) {

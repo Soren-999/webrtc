@@ -888,6 +888,7 @@ class ChannelTest : public ::testing::Test {
     EXPECT_TRUE(channel1_->SetLocalContent(&content1, SdpType::kOffer).ok());
     channel1_->Enable(true);
     EXPECT_EQ(1u, media_send_channel1_impl()->send_streams().size());
+
     EXPECT_TRUE(channel2_->SetRemoteContent(&content1, SdpType::kOffer).ok());
     EXPECT_EQ(1u, media_receive_channel2_impl()->recv_streams().size());
     ConnectFakeTransports();
@@ -2452,8 +2453,9 @@ TEST_F(VideoChannelSingleThreadTest,
   CreateChannels(0, 0);
 
   EXPECT_TRUE(channel1_->SetLocalContent(&local_video, SdpType::kOffer).ok());
-  EXPECT_FALSE(
-      channel1_->SetRemoteContent(&remote_video, SdpType::kAnswer).ok());
+  RTCError error = channel1_->SetRemoteContent(&remote_video, SdpType::kAnswer);
+  EXPECT_FALSE(error.ok());
+  EXPECT_NE(error.message()[0], '\0');
   ASSERT_THAT(media_receive_channel1_impl()->recv_codecs(), testing::SizeIs(1));
   EXPECT_EQ(media_receive_channel1_impl()->recv_codecs()[0].packetization,
             webrtc::kPacketizationParamRaw);
@@ -2473,7 +2475,9 @@ TEST_F(VideoChannelSingleThreadTest,
   CreateChannels(0, 0);
 
   EXPECT_TRUE(channel1_->SetRemoteContent(&remote_video, SdpType::kOffer).ok());
-  EXPECT_FALSE(channel1_->SetLocalContent(&local_video, SdpType::kAnswer).ok());
+  RTCError error = channel1_->SetLocalContent(&local_video, SdpType::kAnswer);
+  EXPECT_FALSE(error.ok());
+  EXPECT_NE(error.message()[0], '\0');
   EXPECT_THAT(media_receive_channel1_impl()->recv_codecs(), testing::IsEmpty());
   ASSERT_THAT(media_send_channel1_impl()->send_codecs(), testing::SizeIs(1));
   EXPECT_EQ(media_send_channel1_impl()->send_codecs()[0].packetization,

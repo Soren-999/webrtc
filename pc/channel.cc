@@ -781,6 +781,7 @@ RTCError BaseChannel::UpdateLocalStreams_w(
   // in which niether SSRCs or RIDs are negotiated.
 
   // Check for streams that have been removed.
+
   for (const StreamParams& old_stream : local_streams_) {
     if (!old_stream.has_ssrcs() ||
         GetStream(streams, StreamFinder(&old_stream))) {
@@ -827,7 +828,7 @@ RTCError BaseChannel::UpdateLocalStreams_w(
     }
 
     if (media_send_channel()->AddSendStream(new_stream)) {
-      RTC_LOG(LS_INFO) << "Add send stream ssrc: " << new_stream.ssrcs[0]
+      RTC_LOG(LS_INFO) << "Add send stream ssrc: " << new_stream.first_ssrc()
                        << " into " << ToString();
     } else {
       return RTCError::InvalidParameter()
