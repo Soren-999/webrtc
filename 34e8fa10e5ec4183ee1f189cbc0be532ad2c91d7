@@ -67,6 +67,24 @@
       "message": "Why is this one left as EXPECT_THAT when so many others are changed to EXPECT_TRUE?\n(in other places, I\u0027ve seen otherwise gratuitous changes from EXPECT_TRUE to EXPECT_THAT, so I\u0027m not sure which way we\u0027re currently pushing it)",
       "revId": "34e8fa10e5ec4183ee1f189cbc0be532ad2c91d7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db03f2b_0994e3f3",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-23T12:31:08Z",
+      "side": 1,
+      "message": "EXPECT_TRUE(WaitUntil(...)) is essentially a shorthand for EXPECT_THAT(WaitUntil(..., Eq(True)), IsRtcOk()); which is why I updated these.\n\nI think it would be nicer to move away from polling in general (use callbacks, runloop etc) but thats a bigger discussion.",
+      "parentUuid": "aa50c4d9_a791bf55",
+      "revId": "34e8fa10e5ec4183ee1f189cbc0be532ad2c91d7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

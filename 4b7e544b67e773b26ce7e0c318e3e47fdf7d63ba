@@ -16,6 +16,24 @@
       "message": "Is it time to add \"TODO: deprecate and remove\" to SIMULATED_WAIT? This CL takes out 38 of the 56 total usages, I think.",
       "revId": "4b7e544b67e773b26ce7e0c318e3e47fdf7d63ba",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d114f9df_37179b62",
+        "filename": "p2p/base/p2p_transport_channel_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3903,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-23T12:31:08Z",
+      "side": 0,
+      "message": "I have CLs out to remove the rest of the usages so it will be gone soon.",
+      "parentUuid": "b23f7553_3e34f6e1",
+      "revId": "4b7e544b67e773b26ce7e0c318e3e47fdf7d63ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
