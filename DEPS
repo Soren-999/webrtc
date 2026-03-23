@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c5265f5aea98860f032daae3336f857818358611',
+  'chromium_revision': '4ab32cee4c292f2408aba1aeb61935ae9662c0a2',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,11 +78,11 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@6ad000d2a105276d29e79d92480c0ba9f13a6cea',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@184fefa6e6e1e2525ac9d42bf62698d087d80373',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@4baf362be5c8cc881fb1ff3aa1cc09c5d18a9634',
+    'https://chromium.googlesource.com/chromium/src/testing@12b52dd656c3ce7d86b827896ef5b28370dcb64a',
   'src/third_party':
     'https://chromium.googlesource.com/chromium/src/third_party@9b87b60a47de2b4a53b858a1a5332a6b6033da5b',
 
@@ -511,7 +511,7 @@ deps = {
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@a86afae9399bbe631d1ea0783f8816e780e236cc',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@90309e4a3a8250eaf505ba3194bbdbf6be5ea12c',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@2fb50818a9b4742fda5ae1b894dca8683dd3f422',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@01e46c13a01b9336d5b64ea5ff75b658d8da2d81',
+    'https://chromium.googlesource.com/chromium/src/tools@f32970cd4af2498714f6e038b1c9ba6118af20f3',
 
   'src/third_party/espresso': {
       'packages': [
