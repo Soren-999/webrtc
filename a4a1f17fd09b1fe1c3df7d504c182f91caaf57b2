@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2511e595_3ec145f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T15:23:36Z",
+      "side": 1,
+      "message": "Decided to figure out how big the change would be to use size_t.\nThere\u0027s at least one usage in Chromium, so this can\u0027t land as-is.\nAlso, the style guide recommendation to use int when in doubt seems discordant\nwith this change.\n\nThe question is whether it makes sense to do this or not.",
+      "revId": "a4a1f17fd09b1fe1c3df7d504c182f91caaf57b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
