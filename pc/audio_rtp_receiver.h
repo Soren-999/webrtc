@@ -24,6 +24,7 @@
 #include "api/frame_transformer_interface.h"
 #include "api/media_stream_interface.h"
 #include "api/media_types.h"
+#include "api/rtc_error.h"
 #include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
@@ -55,6 +56,7 @@ class AudioRtpReceiver : public ObserverInterface,
   AudioRtpReceiver(Thread* worker_thread,
                    absl::string_view receiver_id,
                    std::vector<std::string> stream_ids,
+                   absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
                    VoiceMediaReceiveChannelInterface* voice_channel = nullptr);
   // Note: This is a PlanB-only constructor.
   // TODO(https://crbug.com/webrtc/9480): Remove this when streams() is removed.
@@ -65,6 +67,7 @@ class AudioRtpReceiver : public ObserverInterface,
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
       bool is_unified_plan,  // must always be set to false.
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
       VoiceMediaReceiveChannelInterface* media_channel = nullptr);
   // TODO(https://crbug.com/webrtc/9480): Remove this when streams() is removed.
   // This should be PLAN_B_ONLY; but this marking is deferred due to templating
@@ -73,6 +76,7 @@ class AudioRtpReceiver : public ObserverInterface,
       Thread* worker_thread,
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
       VoiceMediaReceiveChannelInterface* media_channel = nullptr);
   ~AudioRtpReceiver() override;
 
@@ -134,6 +138,7 @@ class AudioRtpReceiver : public ObserverInterface,
       Thread* worker_thread,
       absl::string_view receiver_id,
       const std::vector<scoped_refptr<MediaStreamInterface>>& streams,
+      absl::AnyInvocable<RTCError()> on_sframe_enable_requested,
       VoiceMediaReceiveChannelInterface* media_channel,
       RemoteAudioSource::OnAudioChannelGoneAction source_gone_action);
 

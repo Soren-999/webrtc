@@ -16,6 +16,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/media_stream_interface.h"
 #include "api/rtc_error.h"
 #include "api/scoped_refptr.h"
@@ -24,6 +25,7 @@
 #include "api/sframe/sframe_types.h"
 #include "pc/media_stream.h"
 #include "pc/media_stream_proxy.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/thread.h"
 
 namespace webrtc {
@@ -47,12 +49,28 @@ RtpReceiverInternal::CreateStreamsFromIds(std::vector<std::string> stream_ids) {
   return streams;
 }
 
-RtpReceiverBase::RtpReceiverBase(Thread* worker_thread)
-    : worker_thread_(worker_thread) {}
+RtpReceiverBase::RtpReceiverBase(
+    Thread* worker_thread,
+    absl::AnyInvocable<RTCError()> on_sframe_enable_requested)
+    : worker_thread_(worker_thread),
+      on_sframe_enable_requested_(std::move(on_sframe_enable_requested)) {}
 
 RTCErrorOr<scoped_refptr<SframeDecrypterInterface>>
 RtpReceiverBase::CreateSframeDecrypterOrError(SframeCipherSuite cipher_suite) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  if (!on_sframe_enable_requested_) {
+    RTC_LOG(LS_ERROR) << "CreateSframeDecrypterOrError called but no "
+                         "on_sframe_enable_requested callback is set";
+
+    return RTCError(RTCErrorType::INTERNAL_ERROR,
+                    "Receiver is not associated with a transceiver");
+  }
+
+  RTCError error = on_sframe_enable_requested_();
+  if (!error.ok()) {
+    return error;
+  }
+
   // TODO(bugs.webrtc.org/479862368): Create the internal Sframe decryption
   // pipeline and return a key management handle.
   return RTCError(RTCErrorType::UNSUPPORTED_OPERATION,
