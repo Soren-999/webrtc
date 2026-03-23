@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1f1487_6b1377a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-23T23:18:40Z",
+      "side": 1,
+      "message": "could some of this code benefit from the Waiter class too?",
+      "revId": "a5537d7e3c18109b857571678c2bda99bdd7bd86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7e8669_92cea34e",
+        "filename": "p2p/base/stun_port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-23T23:18:40Z",
+      "side": 1,
+      "message": "nit: already in `webrtc`",
+      "revId": "a5537d7e3c18109b857571678c2bda99bdd7bd86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7595d3e1_5bc76092",
+        "filename": "p2p/base/stun_port_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-23T23:18:40Z",
+      "side": 1,
+      "message": "might as well fix these redundant `webrtc::` prefixes too, at least for the modified code.",
+      "revId": "a5537d7e3c18109b857571678c2bda99bdd7bd86",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
