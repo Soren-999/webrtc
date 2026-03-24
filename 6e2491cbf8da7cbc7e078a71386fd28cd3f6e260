@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1ece38_5f13d747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "Thanks for this CL!\nSome initial comments.",
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42005db1_1bec99bb",
+        "filename": "modules/audio_processing/aec3/aec_state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "This name is a bit ambiguous\nIn EchoCanceller3Config there is a substruct called Suppressor (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/audio/echo_canceller3_config.h;drc\u003d97b46e12582606a238d4f0c8524365cf5bdcb411;l\u003d183) which holds the suppressor config.\n\nNaming this function GetSuppressorConfig kind of indicates that it returns the config for the suppressor, rather than do what it currently does (which is to return the full EchoCanceller3 struct",
+      "range": {
+        "startLine": 60,
+        "startChar": 30,
+        "endLine": 60,
+        "endChar": 49
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada857be_aee2b913",
+        "filename": "modules/audio_processing/aec3/dominant_nearend_detector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "Would there be an option to instead store a copy of the choCanceller3Config::Suppressor::DominantNearend sub-struct? There is now a lot of item-by-item of the struct-members.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "174ad326_7e22f6bb",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "If this is done for the full EchoCanceller3Config struct, I think it would be good to instead do it in echo_canceller.cc. As it is now, there is an uncertainty whether the delay estimator and echo_remover are relying on different configs.\n\nAn alternative could be to have neural_residual_echo_estimator-\u003eAdjustConfig(config) only operate on a substruct of EchoCanceller3Config which is only used by code beneath echo_remover.cc. E.g., it seems below like the changed config is only applied for the suppressor config substruct so maybe it could be sufficient to have AdjustConfig return only that?",
+      "range": {
+        "startLine": 234,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 30
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b84cd8a_753bac78",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "I think it is important to spell out the type here instead of using auto.\n\nE.g., the variable is called suppressor_config but it is actually the full EchoCanceller3Config struct. I.e., not only the config in the Suppressor substruct https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/audio/echo_canceller3_config.h;drc\u003d97b46e12582606a238d4f0c8524365cf5bdcb411;l\u003d183",
+      "range": {
+        "startLine": 509,
+        "startChar": 10,
+        "endLine": 509,
+        "endChar": 14
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed13a4e_f5b181c5",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "Somewhat nit but having the logic for this in AecState kind of breaks the pattern.\nI.e., \n-What this function does is to encapsulate a ternary if-statement using UsableLinearEstimate()\n-there is no prior examples of logic in AecState where UsableLinearEstimate is used in this way\n-There are several examples of how UsableLinearEstimate() is used in EchoRemover to select the logic.\n\nBasically, what I think is that by putting this into AecState, the usage of UsableLinearEstimate becomes more distributed (\u003d\u003dmore difficult to follow) while the value of moving it into AecState is limited.\n\nBut this is only a Nit comment.",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 39
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5fb9f2_a8dba4f8",
+        "filename": "modules/audio_processing/aec3/moving_average_spectrum.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "Is this complete reset really needed? \nWhat about:\n-if there is a size increase from N to M, do a gradual increase from N to M, where the Average is computed using a gradually increasing number of blocks.\n\n-If there is a size increase from M to N, immediately change to compute the average of the most resent N blocks.\n\n\nI realize this requires a bit more logic, and also requires extending the unittests, but I think it will be worth it given that the current resetting will result in underestimation of the average values for mem_len -1 frames, which is something that could become problematic for the switching.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc53ca4_575675dd",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "Hmm.\nI don\u0027t understand the need for AdjustConfig.\n\nAs it is now, GetConfiguration() is applied in https://source.chromium.org/chromium/chromium/src/+/main:media/webrtc/helpers.cc to set the AEC3 configs, which are then used to create APM when NeuralResidualEchoEstimator is used.\n\nAnd here GetConfiguration() simply calls AdjustConfig().\n\nBut won\u0027t that then mean that the configs that APM are created with if NeuralResidualEchoEstimator is used will always be the same as AdjustConfig produces? \n\nI.e., will there be any need for AdjustConfig to change anything? Won\u0027t it always be the case that the config used for NeuralResidualEchoEstimator is what APM was created with?",
+      "range": {
+        "startLine": 569,
+        "startChar": 1,
+        "endLine": 595,
+        "endChar": 0
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0297c94f_d7b61b3c",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "This is not really a seamless switch as it will zero the memory of the smoother, which will have side-effects. E.g., if the config would change back and forth several times.\n\nAn alternative could be to maintain two parallell sets of smoothers (one for each nearend_average_blocks) let the config change be done by switching between using the output of either of those, instead of resetting one of them?",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 3
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebea7143_7ee789b9",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "This comparison seems like something that should be done by EchoCanceller3Config instead. That would also simplify unittesting\nI.e., it is a bit fragile to do it here as there is a risk that not all fields are evaluated, if a new field is added in the Tuning struct.",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 4
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615f7953_942cdf00",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-24T11:25:50Z",
+      "side": 1,
+      "message": "These do not seem to check the \nbool lf_smoothing_during_initial_phase \u003d true;\n    int last_permanent_lf_smoothing_band \u003d 0;\n    int last_lf_smoothing_band \u003d 5; \nparameters, which are both part of the nearend and normal tuning sets.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 1
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
