@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcf202b_4c9c8f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-24T05:27:46Z",
+      "side": 1,
+      "message": "This was an appropriate-for-Gemini task. It was simpler than I thought it would be.",
+      "revId": "9bba8dd64e9810be53ad1de1e302994097c1ef29",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
