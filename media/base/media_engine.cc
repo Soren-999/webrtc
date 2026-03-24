@@ -33,6 +33,7 @@
 #include "media/base/rid_description.h"
 #include "media/base/stream_params.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/numerics/safe_conversions.h"
 
 namespace webrtc {
 namespace {
@@ -195,7 +196,8 @@ RTCError CheckRtpParametersValues(const RtpParameters& rtp_parameters,
     }
     if (rtp_parameters.encodings[i].num_temporal_layers) {
       if (*rtp_parameters.encodings[i].num_temporal_layers < 1 ||
-          *rtp_parameters.encodings[i].num_temporal_layers >
+          checked_cast<size_t>(
+              *rtp_parameters.encodings[i].num_temporal_layers) >
               kMaxTemporalStreams) {
         LOG_AND_RETURN_ERROR(RTCErrorType::INVALID_RANGE,
                              "Attempted to set RtpParameters "
