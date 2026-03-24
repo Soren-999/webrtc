@@ -140,6 +140,30 @@
       },
       "revId": "77858e90174ab05d38e2f88136bad65b1c21e26f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80101743_69f36464",
+        "filename": "pc/legacy_stats_collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-24T15:03:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27c090a0_c78327f6",
+      "range": {
+        "startLine": 117,
+        "startChar": 15,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "77858e90174ab05d38e2f88136bad65b1c21e26f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
