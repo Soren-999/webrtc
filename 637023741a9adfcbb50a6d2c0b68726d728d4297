@@ -34,6 +34,24 @@
       "tag": "mailMessageId\u003d\u003cCANDN_yX5Oa\u003dvfQUstE\u003dV3CBOarPxUjVNwNq+iQkwie9KKCS-kA@mail.gmail.com\u003e",
       "revId": "637023741a9adfcbb50a6d2c0b68726d728d4297",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69fda181_8eeebc69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-24T10:09:22Z",
+      "side": 1,
+      "message": "unresolving this comment for the discussion - fyi @hta@webrtc.org",
+      "parentUuid": "93893908_1e1ee614",
+      "revId": "637023741a9adfcbb50a6d2c0b68726d728d4297",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
