@@ -11,7 +11,6 @@
 #include "pc/channel.h"
 
 #include <algorithm>
-#include <bitset>
 #include <cstdint>
 #include <memory>
 #include <optional>
@@ -267,23 +266,6 @@ bool BaseChannel::SetRtpTransport(RtpTransportInternal* rtp_transport) {
 
   if (rtp_transport_) {
     DisconnectFromRtpTransport_n();
-    // Clear the cached header extensions on the worker.
-    // If the network and worker thread pointers are configured to map to the
-    // same thread object, we'll do this synchronously. To start with, we're on
-    // the correct thread anyway, but an important second reason is that other
-    // parts of the code (SetLocalContent_w, SetRemoteContent_w) may execute a
-    // BlockingCall that touches `rtp_header_extensions` which, for the case
-    // where the threads are the same, will be executed before the lambda in the
-    // PostTask and not after, which may lead to unexpected behavior.
-    if (worker_thread_ == network_thread_) {
-      RTC_DCHECK_RUN_ON(worker_thread());
-      rtp_header_extensions_.clear();
-    } else {
-      worker_thread_->PostTask(SafeTask(alive_, [this] {
-        RTC_DCHECK_RUN_ON(worker_thread());
-        rtp_header_extensions_.clear();
-      }));
-    }
   }
 
   RTC_DCHECK(!rtp_transport_);
@@ -578,33 +560,7 @@ RTCError BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
     std::optional<flat_set<uint8_t>> payload_types,
     const RtpHeaderExtensions& extensions,
     std::optional<flat_set<uint32_t>> ssrcs) {
-  bool update_extensions = true;
-  if (rtp_header_extensions_ == extensions) {
-    update_extensions = false;  // No need to update header extensions.
-  } else {
-    RTCError error = CheckRtpExtensionValidity(extensions);
-    if (!error.ok()) {
-      return error;
-    }
-    rtp_header_extensions_ = extensions;
-
-    for (const auto& extension : extensions) {
-      if (extension.id == 0)
-        continue;
-      if (absl::c_find_if(historical_rtp_header_extensions_,
-                          [&](const RtpExtension& ext) {
-                            return ext.id == extension.id;
-                          }) == historical_rtp_header_extensions_.end()) {
-        historical_rtp_header_extensions_.push_back(extension);
-      }
-    }
-  }
-
-  if (!update_demuxer && !update_extensions && !payload_types.has_value() &&
-      !ssrcs.has_value()) {
-    return RTCError::OK();  // No update needed.
-  }
-
+  // TODO(bugs.webrtc.org/13536): See if we can do this asynchronously.
   // TODO(bugs.webrtc.org/13536): See if we can do this asynchronously.
 
   if (update_demuxer || payload_types.has_value() || ssrcs.has_value()) {
@@ -620,8 +576,11 @@ RTCError BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
                        << "No transport assigned for mid=" << mid());
     }
 
-    if (update_extensions) {
-      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions);
+    RTCError error =
+        rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions);
+    if (!error.ok()) {
+      error.string_builder() << " (mid=" << mid() << ")";
+      return error;
     }
 
     if (payload_types) {
@@ -930,39 +889,20 @@ RtpHeaderExtensions BaseChannel::GetDeduplicatedRtpHeaderExtensions(
 
 RTCError BaseChannel::CheckRtpExtensionValidity(
     const RtpHeaderExtensions& extensions) const {
-  std::bitset<1 + RtpExtension::kMaxId> id_used;
-  for (const auto& extension : extensions) {
-    if (extension.id == 0)
-      continue;
-    if (extension.id < RtpExtension::kMinId ||
-        extension.id > RtpExtension::kMaxId) {
-      return RTCError::InvalidParameter()
-             << "Bad RTP extension ID: " << extension.ToString();
+  return network_thread()->BlockingCall([&]() -> RTCError {
+    RTC_DCHECK_RUN_ON(network_thread());
+    if (!rtp_transport_) {
+      RTC_LOG(LS_ERROR) << "No transport assigned for mid=" << mid();
+      return RTCError::InvalidState()
+             << "No transport assigned for mid=" << mid();
     }
-    if (id_used[extension.id]) {
-      return RTCError::InvalidParameter()
-             << "Duplicate RTP extension ID: " << extension.ToString();
+    RTCError error = rtp_transport_->VerifyRtpHeaderExtensionMap(extensions);
+    if (!error.ok()) {
+      error.string_builder() << " for mid='" << mid() << "'";
+      return error;
     }
-    id_used[extension.id] = true;
-  }
-
-  for (const auto& new_extension : extensions) {
-    if (new_extension.id == 0)
-      continue;
-    auto it = absl::c_find_if(
-        historical_rtp_header_extensions_,
-        [&](const RtpExtension& ext) { return ext.id == new_extension.id; });
-    if (it != historical_rtp_header_extensions_.end() &&
-        it->uri != new_extension.uri) {
-      return RTCError::InvalidParameter()
-             << "Failed to update RTP header extensions for m-section with "
-             << "mid='" << mid() << "'. RTP extension ID reassignment from "
-             << it->uri << " to " << new_extension.uri << " for ID "
-             << new_extension.id << ".";
-    }
-  }
-
-  return RTCError::OK();
+    return RTCError::OK();
+  });
 }
 
 void BaseChannel::SignalSentPacket_n(const SentPacketInfo& sent_packet) {
@@ -1186,8 +1126,6 @@ RTCError VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
                                          SdpType type) {
   TRACE_EVENT0("webrtc", "VideoChannel::SetLocalContent_w");
 
-  RTC_LOG_THREAD_BLOCK_COUNT();
-
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
 
@@ -1195,6 +1133,8 @@ RTCError VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
   if (!error.ok()) {
     return error;
   }
+
+  RTC_LOG_THREAD_BLOCK_COUNT();
 
   // TODO: issues.webrtc.org/383078466 - remove if pushdown on answer is enough.
   media_send_channel()->SetExtmapAllowMixed(content->extmap_allow_mixed());
@@ -1256,9 +1196,13 @@ RTCError VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
-  return MaybeUpdateDemuxerAndRtpExtensions_w(
+  error = MaybeUpdateDemuxerAndRtpExtensions_w(
       /*update_demuxer=*/false, std::move(payload_types),
       recv_params.extensions, /*ssrcs=*/std::nullopt);
+
+  RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
+
+  return error;
 }
 
 RTCError VideoChannel::SetRemoteContent_w(
