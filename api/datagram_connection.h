@@ -38,6 +38,8 @@ class RTC_EXPORT DatagramConnection : public RefCountInterface {
     kDtlsSrtp,
   };
 
+  enum class CircuitBreakerState { kClosed, kOpen, kHalfOpen };
+
   using PacketId = uint32_t;
 
   class Observer {
@@ -75,6 +77,14 @@ class RTC_EXPORT DatagramConnection : public RefCountInterface {
     virtual void OnConnectionError() = 0;
 
     virtual void OnWritableChange() = 0;
+
+    // Fired when the circuit breaker state changes. Default no-op.
+    // Only called in DTLS-SRTP mode.
+    virtual void OnCircuitBreakerStateChanged(CircuitBreakerState state) {}
+
+    // Fired when send rate exceeds BWE for 2s while in Closed state.
+    // Default no-op. Only called in DTLS-SRTP mode.
+    virtual void OnCircuitBreakerOveruseWarning() {}
   };
 
   ~DatagramConnection() override = default;

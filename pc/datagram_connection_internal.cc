@@ -16,6 +16,7 @@
 #include <optional>
 #include <span>
 #include <utility>
+#include <vector>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
@@ -28,10 +29,15 @@
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/task_queue_base.h"
 #include "api/transport/ecn_marking.h"
 #include "api/transport/enums.h"
+#include "api/units/data_rate.h"
+#include "api/units/data_size.h"
 #include "api/units/timestamp.h"
 #include "call/rtp_demuxer.h"
+#include "modules/rtp_rtcp/source/rtcp_packet.h"
+#include "modules/rtp_rtcp/source/rtp_packet.h"
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "p2p/base/p2p_constants.h"
 #include "p2p/base/p2p_transport_channel.h"
@@ -42,7 +48,10 @@
 #include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
 #include "pc/ice_transport.h"
+#include "pc/loss_based_circuit_breaker.h"
+#include "pc/srtp_feedback_provider.h"
 #include "rtc_base/async_packet_socket.h"
+#include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/crypto_random.h"
@@ -55,6 +64,7 @@
 namespace webrtc {
 namespace {
 using PacketMetadata = DatagramConnection::Observer::PacketMetadata;
+using SendOutcome = DatagramConnection::Observer::SendOutcome;
 
 const size_t kMaxRtpPacketLen = 2048;
 const size_t kIceUfragLength = 16;
@@ -98,10 +108,11 @@ DatagramConnectionInternal::DatagramConnectionInternal(
     absl::string_view transport_name,
     bool ice_controlling,
     scoped_refptr<RTCCertificate> certificate,
-    std::unique_ptr<Observer> observer,
+    std::unique_ptr<DatagramConnection::Observer> observer,
     WireProtocol wire_protocol,
     std::unique_ptr<IceTransportInternal> custom_ice_transport_internal)
-    : wire_protocol_(wire_protocol),
+    : env_(env),
+      wire_protocol_(wire_protocol),
       observer_(std::move(observer)),
       port_allocator_(std::move(port_allocator)),
       transport_channel_(
@@ -123,6 +134,10 @@ DatagramConnectionInternal::DatagramConnectionInternal(
       ice_username_fragment_(CreateRandomString(kIceUfragLength)),
       ice_password_(CreateRandomString(ICE_PWD_LENGTH)) {
   RTC_CHECK(observer_);
+
+  RTC_LOG(LS_INFO) << "Creating DatagramConnectionInternal with wire_protocol: "
+                   << (wire_protocol_ == WireProtocol::kDtlsSrtp ? "DTLS-SRTP"
+                                                                 : "DTLS");
 
   internal_transport_->RegisterReceivedPacketCallback(
       this, [this](PacketTransportInternal* transport,
@@ -189,10 +204,38 @@ DatagramConnectionInternal::DatagramConnectionInternal(
     dtls_srtp_transport_->SubscribeRtcpPacketReceived(
         this, [this](CopyOnWriteBuffer buffer,
                      std::optional<Timestamp> packet_time_ms, EcnMarking) {
-          PacketMetadata metadata{.receive_time = packet_time_ms.value_or(
-                                      Timestamp::MinusInfinity())};
+          if (current_state_ != State::kActive) {
+            return;
+          }
+          Timestamp now = packet_time_ms.value_or(env_.clock().CurrentTime());
+
+          if (feedback_provider_) {
+            auto results = feedback_provider_->OnFeedbackReceived(
+                ArrayView<const uint8_t>(buffer.cdata(), buffer.size()), now);
+            if (!results.empty()) {
+              circuit_breaker_->OnFeedback(results, now);
+              return;  // Consumed; do not forward to app.
+            }
+          }
+          PacketMetadata metadata{.receive_time = now};
           observer_->OnPacketReceived(buffer, metadata);
         });
+
+    auto rtcp_send_cb =
+        [this](std::vector<std::unique_ptr<rtcp::RtcpPacket>> packets) {
+          for (auto& pkt : packets) {
+            Buffer buf = pkt->Build();
+            if (buf.size() > 0) {
+              CopyOnWriteBuffer cow(buf.data(), buf.size(), kMaxRtpPacketLen);
+              AsyncSocketPacketOptions opts;
+              dtls_srtp_transport_->SendRtcpPacket(&cow, opts, PF_SRTP_BYPASS);
+            }
+          }
+        };
+    feedback_provider_ =
+        std::make_unique<SrtpFeedbackProvider>(env, std::move(rtcp_send_cb));
+    circuit_breaker_ = std::make_unique<LossBasedCircuitBreaker>(
+        &env.field_trials(), this, TaskQueueBase::Current(), &env.clock());
   } else {
     internal_transport_->ice_transport()->SubscribeSentPacket(
         this, [this](PacketTransportInternal*, const SentPacketInfo& packet) {
@@ -257,9 +300,16 @@ void DatagramConnectionInternal::SetRemoteDtlsParameters(
 void DatagramConnectionInternal::SendPackets(
     std::span<PacketSendParameters> packets) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
+  Timestamp now = env_.clock().CurrentTime();
   for (size_t i = 0; i < packets.size(); ++i) {
-    SendSinglePacket(packets[i],
-                     /*last_packet_in_batch=*/i == packets.size() - 1);
+    const auto& packet = packets[i];
+    // Circuit breaker check.
+    if (circuit_breaker_ && circuit_breaker_->ShouldDropPacket(
+                                DataSize::Bytes(packet.payload.size()), now)) {
+      DispatchSendOutcome(packet.id, SendOutcome::Status::kNotSent);
+      continue;
+    }
+    SendSinglePacket(packet, /*last_packet_in_batch=*/i == packets.size() - 1);
   }
 }
 
@@ -269,7 +319,7 @@ void DatagramConnectionInternal::SendSinglePacket(
   RTC_DCHECK_RUN_ON(&sequence_checker_);
 
   if (current_state_ != State::kActive) {
-    DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+    DispatchSendOutcome(packet.id, SendOutcome::Status::kNotSent);
     return;
   }
 
@@ -288,7 +338,7 @@ void DatagramConnectionInternal::SendSinglePacket(
 
   if (!dtls_srtp_transport_->IsSrtpActive()) {
     RTC_LOG(LS_ERROR) << "Dropping packet on non-active SRTP connection";
-    DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+    DispatchSendOutcome(packet.id, SendOutcome::Status::kNotSent);
     return;
   }
 
@@ -307,19 +357,24 @@ void DatagramConnectionInternal::SendSinglePacket(
       send_successful =
           dtls_srtp_transport_->SendRtcpPacket(&buffer, options, send_flags);
     } else {
+      // Record sent RTP packet for feedback correlation.
+      if (feedback_provider_) {
+        feedback_provider_->OnPacketSent(packet.payload,
+                                         env_.clock().CurrentTime());
+      }
       send_successful =
           dtls_srtp_transport_->SendRtpPacket(&buffer, options, send_flags);
     }
 
     if (!send_successful) {
-      DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+      DispatchSendOutcome(packet.id, SendOutcome::Status::kNotSent);
     }
   } else {
     // Running DTLS-SRTP but not given an RTP/RTCP packet, so just DTLS encrypt.
     if (internal_transport_->SendPacket(
             reinterpret_cast<const char*>(packet.payload.data()),
             packet.payload.size(), options) < 0) {
-      DispatchSendOutcome(packet.id, Observer::SendOutcome::Status::kNotSent);
+      DispatchSendOutcome(packet.id, SendOutcome::Status::kNotSent);
     }
   }
 }
@@ -376,6 +431,12 @@ void DatagramConnectionInternal::OnRtpPacket(const RtpPacketReceived& packet) {
   if (current_state_ != State::kActive) {
     return;
   }
+  if (feedback_provider_) {
+    feedback_provider_->OnPacketReceived(
+        ArrayView<const uint8_t>(packet.Buffer().data(),
+                                 packet.Buffer().size()),
+        packet.arrival_time());
+  }
   PacketMetadata metadata{.receive_time = packet.arrival_time()};
   observer_->OnPacketReceived(packet.Buffer(), metadata);
 }
@@ -390,9 +451,9 @@ void DatagramConnectionInternal::OnDtlsPacket(CopyOnWriteBuffer packet,
 }
 
 void DatagramConnectionInternal::OnSentPacket(const SentPacketInfo& sent_info) {
-  Observer::SendOutcome outcome{};
+  SendOutcome outcome{};
   outcome.id = sent_info.packet_id;
-  outcome.status = Observer::SendOutcome::Status::kSuccess;
+  outcome.status = SendOutcome::Status::kSuccess;
   outcome.send_time = Timestamp::Millis(sent_info.send_time_ms);
   outcome.bytes_sent = sent_info.info.packet_size_bytes;
   observer_->OnSendOutcome(outcome);
@@ -400,11 +461,34 @@ void DatagramConnectionInternal::OnSentPacket(const SentPacketInfo& sent_info) {
 
 void DatagramConnectionInternal::DispatchSendOutcome(
     PacketId id,
-    Observer::SendOutcome::Status status) {
-  Observer::SendOutcome outcome{};
+    SendOutcome::Status status) {
+  SendOutcome outcome{};
   outcome.id = id;
   outcome.status = status;
   observer_->OnSendOutcome(outcome);
+}
+
+void DatagramConnectionInternal::OnCircuitBreakerStateChanged(
+    CircuitBreaker::State new_state) {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  DatagramConnection::CircuitBreakerState api_state;
+  switch (new_state) {
+    case CircuitBreaker::State::kClosed:
+      api_state = DatagramConnection::CircuitBreakerState::kClosed;
+      break;
+    case CircuitBreaker::State::kOpen:
+      api_state = DatagramConnection::CircuitBreakerState::kOpen;
+      break;
+    case CircuitBreaker::State::kHalfOpen:
+      api_state = DatagramConnection::CircuitBreakerState::kHalfOpen;
+      break;
+  }
+  observer_->OnCircuitBreakerStateChanged(api_state);
+}
+
+void DatagramConnectionInternal::OnCircuitBreakerOveruseWarning() {
+  RTC_DCHECK_RUN_ON(&sequence_checker_);
+  observer_->OnCircuitBreakerOveruseWarning();
 }
 
 }  // namespace webrtc

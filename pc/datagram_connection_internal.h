@@ -30,8 +30,10 @@
 #include "p2p/base/port_allocator.h"
 #include "p2p/base/transport_description.h"
 #include "p2p/dtls/dtls_transport_internal.h"
+#include "pc/circuit_breaker.h"
 #include "pc/dtls_srtp_transport.h"
 #include "pc/dtls_transport.h"
+#include "pc/feedback_provider.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/network/sent_packet.h"
@@ -42,17 +44,19 @@
 namespace webrtc {
 
 class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
-                                              public RtpPacketSinkInterface {
+                                              public RtpPacketSinkInterface,
+                                              public CircuitBreaker::Observer {
  public:
-  DatagramConnectionInternal(const Environment& env,
-                             std::unique_ptr<PortAllocator> port_allocator,
-                             absl::string_view transport_name,
-                             bool ice_controlling,
-                             scoped_refptr<RTCCertificate> certificate,
-                             std::unique_ptr<Observer> observer,
-                             WireProtocol wire_protocol,
-                             std::unique_ptr<IceTransportInternal>
-                                 custom_ice_transport_internal = nullptr);
+  DatagramConnectionInternal(
+      const Environment& env,
+      std::unique_ptr<PortAllocator> port_allocator,
+      absl::string_view transport_name,
+      bool ice_controlling,
+      scoped_refptr<RTCCertificate> certificate,
+      std::unique_ptr<DatagramConnection::Observer> observer,
+      WireProtocol wire_protocol,
+      std::unique_ptr<IceTransportInternal> custom_ice_transport_internal =
+          nullptr);
   ~DatagramConnectionInternal() override;
 
   void SetRemoteIceParameters(const IceParameters& ice_parameters) override;
@@ -81,6 +85,10 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 
   void OnSentPacket(const SentPacketInfo& packet);
 
+  // CircuitBreaker::Observer
+  void OnCircuitBreakerStateChanged(CircuitBreaker::State new_state) override;
+  void OnCircuitBreakerOveruseWarning() override;
+
   absl::string_view IceUsernameFragment() override {
     return ice_username_fragment_;
   }
@@ -94,9 +102,13 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 #endif
 
  private:
-  void DispatchSendOutcome(PacketId id, Observer::SendOutcome::Status status);
+  void DispatchSendOutcome(
+      PacketId id,
+      DatagramConnection::Observer::SendOutcome::Status status);
   void SendSinglePacket(const PacketSendParameters& packet,
                         bool last_packet_in_batch);
+
+  const Environment env_;
 
   enum class State { kActive, kTerminated };
   State current_state_ = State::kActive;
@@ -104,7 +116,7 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
   const WireProtocol wire_protocol_;
 
   // Must be before Transport types, to ensure it outlives them.
-  const std::unique_ptr<Observer> observer_;
+  const std::unique_ptr<DatagramConnection::Observer> observer_;
 
   // Note the destruction order of these transport objects must be preserved.
   const std::unique_ptr<PortAllocator> port_allocator_;
@@ -118,6 +130,9 @@ class RTC_EXPORT DatagramConnectionInternal : public DatagramConnection,
 
   const std::string ice_username_fragment_;
   const std::string ice_password_;
+
+  std::unique_ptr<FeedbackProvider> feedback_provider_;  // null for kDtls
+  std::unique_ptr<CircuitBreaker> circuit_breaker_;      // null for kDtls
 };
 
 }  // namespace webrtc
