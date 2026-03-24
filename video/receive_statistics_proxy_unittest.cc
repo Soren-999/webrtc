@@ -69,7 +69,7 @@ class ReceiveStatisticsProxyTest : public ::testing::Test {
   ~ReceiveStatisticsProxyTest() override { statistics_proxy_.reset(); }
 
  protected:
-  // Convenience method to avoid too many explict flushes.
+  // Convenience method to avoid too many explicit flushes.
   VideoReceiveStreamInterface::Stats FlushAndGetStats() {
     time_controller_.AdvanceTime(TimeDelta::Zero());
     return statistics_proxy_->GetStats();
@@ -120,6 +120,7 @@ class ReceiveStatisticsProxyTest : public ::testing::Test {
     return VideoFrameMetaData(frame, Now());
   }
 
+  TimingFrameInfo info_;
   GlobalSimulatedTimeController time_controller_;
   std::unique_ptr<ReceiveStatisticsProxy> statistics_proxy_;
 };
@@ -131,7 +132,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesFramesDecoded) {
   for (uint32_t i = 1; i <= 3; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     EXPECT_EQ(i, FlushAndGetStats().frames_decoded);
     EXPECT_EQ(0, FlushAndGetStats().frame_counts.key_frames);
   }
@@ -144,7 +145,7 @@ TEST_F(ReceiveStatisticsProxyTest, DecodedFpsIsReported) {
   for (int i = 0; i < kRequiredSamples; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     time_controller_.AdvanceTime(1 / kFps);
   }
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
@@ -161,7 +162,7 @@ TEST_F(ReceiveStatisticsProxyTest, DecodedFpsIsNotReportedForTooFewSamples) {
   for (int i = 0; i < kRequiredSamples - 1; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     time_controller_.AdvanceTime(1 / kFps);
   }
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
@@ -178,7 +179,7 @@ TEST_F(ReceiveStatisticsProxyTest,
   for (uint32_t i = 1; i <= 3; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Millis(1),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     expected_total_decode_time += TimeDelta::Millis(1);
     ++expected_frames_decoded;
     time_controller_.AdvanceTime(TimeDelta::Zero());
@@ -189,7 +190,7 @@ TEST_F(ReceiveStatisticsProxyTest,
   }
   statistics_proxy_->OnDecodedFrame(frame, 1u, TimeDelta::Millis(3),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   ++expected_frames_decoded;
   expected_total_decode_time += TimeDelta::Millis(3);
   time_controller_.AdvanceTime(TimeDelta::Zero());
@@ -215,7 +216,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesProcessingDelay) {
     time_controller_.AdvanceTime(kProcessingDelay);
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Millis(1),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     expected_total_processing_delay += i * kProcessingDelay;
     ++expected_frames_decoded;
     time_controller_.AdvanceTime(TimeDelta::Zero());
@@ -227,7 +228,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesProcessingDelay) {
   time_controller_.AdvanceTime(kProcessingDelay);
   statistics_proxy_->OnDecodedFrame(frame, 1u, TimeDelta::Millis(3),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   ++expected_frames_decoded;
   expected_total_processing_delay += 4 * kProcessingDelay;
   time_controller_.AdvanceTime(TimeDelta::Zero());
@@ -252,7 +253,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesAssemblyTime) {
   frame.set_packet_infos(RtpPacketInfos(single_packet_frame));
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Millis(1),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   ++expected_frames_decoded;
   time_controller_.AdvanceTime(TimeDelta::Zero());
   EXPECT_EQ(expected_total_assembly_time,
@@ -273,7 +274,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesAssemblyTime) {
   frame.set_packet_infos(RtpPacketInfos(ordered_frame));
   statistics_proxy_->OnDecodedFrame(frame, 1u, TimeDelta::Millis(3),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   ++expected_frames_decoded;
   ++expected_frames_assembled_from_multiple_packets;
   expected_total_assembly_time += 2 * kAssemblyTime;
@@ -298,7 +299,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesAssemblyTime) {
   frame.set_packet_infos(RtpPacketInfos(unordered_frame));
   statistics_proxy_->OnDecodedFrame(frame, 1u, TimeDelta::Millis(3),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   ++expected_frames_decoded;
   ++expected_frames_assembled_from_multiple_packets;
   expected_total_assembly_time += 2 * kAssemblyTime;
@@ -317,11 +318,11 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesQpSum) {
   VideoFrame frame = CreateFrame(kWidth, kHeight);
   statistics_proxy_->OnDecodedFrame(frame, 3u, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   EXPECT_EQ(3u, FlushAndGetStats().qp_sum);
   statistics_proxy_->OnDecodedFrame(frame, 127u, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   EXPECT_EQ(130u, FlushAndGetStats().qp_sum);
 }
 
@@ -330,11 +331,11 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameIncreasesTotalDecodeTime) {
   VideoFrame frame = CreateFrame(kWidth, kHeight);
   statistics_proxy_->OnDecodedFrame(frame, 3u, TimeDelta::Millis(4),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   EXPECT_EQ(4u, FlushAndGetStats().total_decode_time.ms());
   statistics_proxy_->OnDecodedFrame(frame, 127u, TimeDelta::Millis(7),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   EXPECT_EQ(11u, FlushAndGetStats().total_decode_time.ms());
 }
 
@@ -346,12 +347,12 @@ TEST_F(ReceiveStatisticsProxyTest, ReportsContentType) {
                                  statistics_proxy_->GetStats().content_type));
   statistics_proxy_->OnDecodedFrame(frame, 3u, TimeDelta::Zero(),
                                     VideoContentType::SCREENSHARE,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   EXPECT_EQ(kScreenshareString,
             videocontenttypehelpers::ToString(FlushAndGetStats().content_type));
   statistics_proxy_->OnDecodedFrame(frame, 3u, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   EXPECT_EQ(kRealtimeString,
             videocontenttypehelpers::ToString(FlushAndGetStats().content_type));
 }
@@ -364,25 +365,25 @@ TEST_F(ReceiveStatisticsProxyTest, ReportsMaxInterframeDelay) {
   EXPECT_EQ(-1, statistics_proxy_->GetStats().interframe_delay_max_ms);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   EXPECT_EQ(-1, FlushAndGetStats().interframe_delay_max_ms);
 
   time_controller_.AdvanceTime(kInterframeDelay1);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   EXPECT_EQ(kInterframeDelay1.ms(), FlushAndGetStats().interframe_delay_max_ms);
 
   time_controller_.AdvanceTime(kInterframeDelay2);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   EXPECT_EQ(kInterframeDelay2.ms(), FlushAndGetStats().interframe_delay_max_ms);
 
   time_controller_.AdvanceTime(kInterframeDelay3);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   // kInterframeDelay3 is smaller than kInterframeDelay2.
   EXPECT_EQ(kInterframeDelay2.ms(), FlushAndGetStats().interframe_delay_max_ms);
 }
@@ -395,26 +396,26 @@ TEST_F(ReceiveStatisticsProxyTest, ReportInterframeDelayInWindow) {
   EXPECT_EQ(-1, statistics_proxy_->GetStats().interframe_delay_max_ms);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   EXPECT_EQ(-1, FlushAndGetStats().interframe_delay_max_ms);
 
   time_controller_.AdvanceTime(kInterframeDelay1);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   EXPECT_EQ(kInterframeDelay1.ms(), FlushAndGetStats().interframe_delay_max_ms);
 
   time_controller_.AdvanceTime(kInterframeDelay2);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   // Still first delay is the maximum
   EXPECT_EQ(kInterframeDelay1.ms(), FlushAndGetStats().interframe_delay_max_ms);
 
   time_controller_.AdvanceTime(kInterframeDelay3);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   // Now the first sample is out of the window, so the second is the maximum.
   EXPECT_EQ(kInterframeDelay2.ms(), FlushAndGetStats().interframe_delay_max_ms);
 }
@@ -524,7 +525,7 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameWithoutQpQpSumWontExist) {
   EXPECT_EQ(std::nullopt, statistics_proxy_->GetStats().qp_sum);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   EXPECT_EQ(std::nullopt, FlushAndGetStats().qp_sum);
 }
 
@@ -533,11 +534,11 @@ TEST_F(ReceiveStatisticsProxyTest, OnDecodedFrameWithoutQpResetsQpSum) {
   EXPECT_EQ(std::nullopt, statistics_proxy_->GetStats().qp_sum);
   statistics_proxy_->OnDecodedFrame(frame, 3u, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   EXPECT_EQ(3u, FlushAndGetStats().qp_sum);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   EXPECT_EQ(std::nullopt, FlushAndGetStats().qp_sum);
 }
 
@@ -697,12 +698,12 @@ TEST_F(ReceiveStatisticsProxyTest, GetStatsReportsFrameCounts) {
   for (int i = 0; i < kKeyFrames; i++) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
   }
   for (int i = 0; i < kDeltaFrames; i++) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameDelta);
+                                      VideoFrameType::kVideoFrameDelta, info_);
   }
 
   VideoReceiveStreamInterface::Stats stats = statistics_proxy_->GetStats();
@@ -720,6 +721,20 @@ TEST_F(ReceiveStatisticsProxyTest, GetStatsReportsNoCNameForUnknownSsrc) {
   const char* kName = "cName";
   statistics_proxy_->OnCname(kRemoteSsrc + 1, kName);
   EXPECT_STREQ("", statistics_proxy_->GetStats().c_name.c_str());
+}
+
+TEST_F(ReceiveStatisticsProxyTest, ReportsTimingFrameInfo) {
+  const uint32_t kExpectedRtpTimestamp = 123;
+  VideoFrame frame = CreateFrame(kWidth, kHeight);
+  TimingFrameInfo info;
+  std::optional<TimingFrameInfo> result;
+  info.rtp_timestamp = kExpectedRtpTimestamp;
+  statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
+                                    VideoContentType::UNSPECIFIED,
+                                    VideoFrameType::kVideoFrameDelta, info);
+  result = FlushAndGetStats().timing_frame_info;
+  EXPECT_TRUE(result);
+  EXPECT_EQ(result->rtp_timestamp, kExpectedRtpTimestamp);
 }
 
 TEST_F(ReceiveStatisticsProxyTest, ReportsLongestTimingFrameInfo) {
@@ -776,7 +791,7 @@ TEST_F(ReceiveStatisticsProxyTest, LifetimeHistogramIsUpdated) {
   statistics_proxy_->OnCompleteFrame(true, 1000, VideoContentType::UNSPECIFIED);
   statistics_proxy_->OnDecodedFrame(
       frame, std::nullopt, TimeDelta::Millis(1000),
-      VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameKey);
+      VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameKey, info_);
   FlushAndGetStats();
 
   statistics_proxy_->UpdateHistograms(std::nullopt, StreamDataCounters(),
@@ -924,7 +939,7 @@ TEST_F(ReceiveStatisticsProxyTest,
                                        VideoContentType::UNSPECIFIED);
     statistics_proxy_->OnDecodedFrame(
         frame, std::nullopt, TimeDelta::Millis(1000),
-        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameDelta);
+        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameDelta, info_);
   }
   FlushAndGetStats();
 
@@ -949,7 +964,7 @@ TEST_F(ReceiveStatisticsProxyTest,
                                        VideoContentType::UNSPECIFIED);
     statistics_proxy_->OnDecodedFrame(
         frame, std::nullopt, TimeDelta::Millis(1000),
-        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameDelta);
+        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameDelta, info_);
   }
   FlushAndGetStats();
 
@@ -974,14 +989,14 @@ TEST_F(ReceiveStatisticsProxyTest, KeyFrameHistogramIsUpdated) {
                                        VideoContentType::UNSPECIFIED);
     statistics_proxy_->OnDecodedFrame(
         frame, std::nullopt, TimeDelta::Millis(1000),
-        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameKey);
+        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameKey, info_);
   }
   for (int i = 0; i < kMinRequiredSamples; ++i) {
     statistics_proxy_->OnCompleteFrame(false, kFrameSizeBytes,
                                        VideoContentType::UNSPECIFIED);
     statistics_proxy_->OnDecodedFrame(
         frame, std::nullopt, TimeDelta::Millis(1000),
-        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameDelta);
+        VideoContentType::UNSPECIFIED, VideoFrameType::kVideoFrameDelta, info_);
   }
   FlushAndGetStats();
 
@@ -1064,7 +1079,7 @@ TEST_F(ReceiveStatisticsProxyTest, DoesNotReportStaleFramerates) {
         time_controller_.GetClock()->CurrentNtpInMilliseconds());
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       VideoContentType::UNSPECIFIED,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     statistics_proxy_->OnRenderedFrame(MetaData(frame));
     time_controller_.AdvanceTime(1 / kDefaultFps);
   }
@@ -1138,7 +1153,7 @@ TEST_F(ReceiveStatisticsProxyTest, ZeroDelayReportedIfFrameNotDelayed) {
   VideoFrame frame = CreateFrame(kWidth, kHeight);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
 
   // Frame not delayed, delayed frames to render: 0%.
   statistics_proxy_->OnRenderedFrame(
@@ -1160,7 +1175,7 @@ TEST_F(ReceiveStatisticsProxyTest,
   VideoFrame frame = CreateFrame(kWidth, kHeight);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
 
   // Frame not delayed, delayed frames to render: 0%.
   statistics_proxy_->OnRenderedFrame(
@@ -1181,7 +1196,7 @@ TEST_F(ReceiveStatisticsProxyTest,
   VideoFrame frame = CreateFrame(kWidth, kHeight);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
 
   // Min run time has passed. No rendered frames.
   time_controller_.AdvanceTime(metrics::kMinRunTime);
@@ -1197,7 +1212,7 @@ TEST_F(ReceiveStatisticsProxyTest, DelayReportedIfFrameIsDelayed) {
   VideoFrame frame = CreateFrame(kWidth, kHeight);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
 
   // Frame delayed 1 ms, delayed frames to render: 100%.
   statistics_proxy_->OnRenderedFrame(
@@ -1221,7 +1236,7 @@ TEST_F(ReceiveStatisticsProxyTest, AverageDelayOfDelayedFramesIsReported) {
   VideoFrame frame = CreateFrame(kWidth, kHeight);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     VideoContentType::UNSPECIFIED,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
 
   // Two frames delayed (6 ms, 10 ms), delayed frames to render: 50%.
   const int64_t kNowMs = Now().ms();
@@ -1372,14 +1387,14 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, InterFrameDelaysAreReported) {
   for (int i = 0; i < kMinRequiredSamples; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     time_controller_.AdvanceTime(kInterFrameDelay);
   }
   // One extra with double the interval.
   time_controller_.AdvanceTime(kInterFrameDelay);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
 
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
   const TimeDelta kExpectedInterFrame =
@@ -1410,20 +1425,20 @@ TEST_P(ReceiveStatisticsProxyTestWithContent,
     time_controller_.AdvanceTime(kInterFrameDelay);
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
   }
   // Last 5% of intervals are double in size.
   for (int i = 0; i < kLastFivePercentsSamples; ++i) {
     time_controller_.AdvanceTime(2 * kInterFrameDelay);
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
   }
   // Final sample is outlier and 10 times as big.
   time_controller_.AdvanceTime(10 * kInterFrameDelay);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
 
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
   const TimeDelta kExpectedInterFrame = kInterFrameDelay * 2;
@@ -1447,7 +1462,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent,
   for (int i = 0; i < kMinRequiredSamples; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     time_controller_.AdvanceTime(kInterFrameDelay);
   }
 
@@ -1471,7 +1486,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, MaxInterFrameDelayOnlyWithPause) {
   for (int i = 0; i <= kMinRequiredSamples; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     time_controller_.AdvanceTime(kInterFrameDelay);
   }
 
@@ -1483,11 +1498,11 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, MaxInterFrameDelayOnlyWithPause) {
   // disregarded in the stats.
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   time_controller_.AdvanceTime(kInterFrameDelay);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
 
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
   if (videocontenttypehelpers::IsScreenshare(content_type_)) {
@@ -1609,7 +1624,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, HarmonicFrameRateIsReported) {
     time_controller_.AdvanceTime(kFrameDuration);
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     statistics_proxy_->OnRenderedFrame(MetaData(frame));
   }
 
@@ -1618,7 +1633,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, HarmonicFrameRateIsReported) {
   time_controller_.AdvanceTime(kFreezeDuration);
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   statistics_proxy_->OnRenderedFrame(MetaData(frame));
 
   // Add pause.
@@ -1626,7 +1641,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, HarmonicFrameRateIsReported) {
   statistics_proxy_->OnStreamInactive();
   statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameDelta);
+                                    VideoFrameType::kVideoFrameDelta, info_);
   statistics_proxy_->OnRenderedFrame(MetaData(frame));
 
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
@@ -1702,13 +1717,13 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, ManyPausesAtTheBeginning) {
   for (int i = 0; i <= kMinRequiredSamples; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     time_controller_.AdvanceTime(kInterFrameDelay);
     statistics_proxy_->OnStreamInactive();
     time_controller_.AdvanceTime(kPauseDuration);
     statistics_proxy_->OnDecodedFrame(frame, std::nullopt, TimeDelta::Zero(),
                                       content_type_,
-                                      VideoFrameType::kVideoFrameDelta);
+                                      VideoFrameType::kVideoFrameDelta, info_);
     time_controller_.AdvanceTime(kInterFrameDelay);
   }
 
@@ -1791,7 +1806,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, TimeInBlockyVideoReported) {
   // Extra last frame.
   statistics_proxy_->OnDecodedFrame(frame, kHighQp, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
   statistics_proxy_->OnRenderedFrame(MetaData(frame));
 
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
@@ -1819,7 +1834,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, DownscalesReported) {
   // Call once to pass content type.
   statistics_proxy_->OnDecodedFrame(frame_hd, std::nullopt, TimeDelta::Zero(),
                                     content_type_,
-                                    VideoFrameType::kVideoFrameKey);
+                                    VideoFrameType::kVideoFrameKey, info_);
 
   time_controller_.AdvanceTime(TimeDelta::Zero());
   statistics_proxy_->OnRenderedFrame(MetaData(frame_hd));
@@ -1849,7 +1864,7 @@ TEST_P(ReceiveStatisticsProxyTestWithContent, DecodeTimeReported) {
 
   for (int i = 0; i < kMinRequiredSamples; ++i) {
     statistics_proxy_->OnDecodedFrame(frame, kLowQp, kDecodeTime, content_type_,
-                                      VideoFrameType::kVideoFrameKey);
+                                      VideoFrameType::kVideoFrameKey, info_);
     time_controller_.AdvanceTime(kInterFrameDelay);
   }
   FlushAndUpdateHistograms(std::nullopt, StreamDataCounters(), nullptr);
