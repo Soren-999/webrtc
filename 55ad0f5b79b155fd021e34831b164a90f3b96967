@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8657f39d_86bba70c",
+        "filename": "test/peer_scenario/bwe_integration_tests/bwe_ramp_up_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-03-24T14:34:50Z",
+      "side": 1,
+      "message": "thanks but Scream may overestimate if RTT decrease. So you may need a bit of slack",
+      "range": {
+        "startLine": 210,
+        "startChar": 49,
+        "endLine": 210,
+        "endChar": 53
+      },
+      "revId": "55ad0f5b79b155fd021e34831b164a90f3b96967",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b677ba6_6db41694",
+        "filename": "video/video_send_stream_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-03-24T14:34:50Z",
+      "side": 1,
+      "message": "nit remove",
+      "range": {
+        "startLine": 279,
+        "startChar": 26,
+        "endLine": 279,
+        "endChar": 32
+      },
+      "revId": "55ad0f5b79b155fd021e34831b164a90f3b96967",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d96101_79a398d9",
+        "filename": "video/video_send_stream_impl_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-03-24T14:34:50Z",
+      "side": 1,
+      "message": "Suggest to also add test that no bitrate is allocated if  global max is not set and no stream has set a max.",
+      "range": {
+        "startLine": 440,
+        "startChar": 7,
+        "endLine": 440,
+        "endChar": 72
+      },
+      "revId": "55ad0f5b79b155fd021e34831b164a90f3b96967",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
