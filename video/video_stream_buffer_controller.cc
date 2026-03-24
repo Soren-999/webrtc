@@ -265,7 +265,6 @@ void VideoStreamBufferController::OnFrameReady(
   // Update stats.
   UpdateDroppedFrames();
   UpdateFrameBufferTimings(min_receive_time, now);
-  UpdateTimingFrameInfo();
 
   std::unique_ptr<EncodedFrame> frame =
       CombineAndDeleteFrames(std::move(frames));
@@ -354,12 +353,6 @@ void VideoStreamBufferController::UpdateFrameBufferTimings(
       std::max(TimeDelta::Zero(), now - min_receive_time);
   stats_proxy_->OnDecodableFrame(jitter_buffer_delay, timings.target_delay,
                                  timings.minimum_delay);
-}
-
-void VideoStreamBufferController::UpdateTimingFrameInfo() {
-  std::optional<TimingFrameInfo> info = timing_->GetTimingFrameInfo();
-  if (info)
-    stats_proxy_->OnTimingFrameInfoUpdated(*info);
 }
 
 bool VideoStreamBufferController::IsTooManyFramesQueued() const
