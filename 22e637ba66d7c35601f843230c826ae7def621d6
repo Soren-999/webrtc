@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4feac152_73f9e14b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-24T12:29:01Z",
+      "side": 1,
+      "message": "```suggestion\nchecking for high-priority tasks.\n\nThis means that the sequence of batched operations is always executed when the thread is idle, rather than blocking the thread,\nensuring that media-related calls to the same thread get processed\nas fast as possible.\n```\n\nThis last paragraph should also be inserted into scoped_operations_batcher.h to document its behavior - change from \"If the target thread requests a yield\" to \"If other tasks are scheduled on the target thread\".",
+      "revId": "22e637ba66d7c35601f843230c826ae7def621d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c57369_7e6d8f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-24T12:29:01Z",
+      "side": 1,
+      "message": "Suggesting some changes to documentation, as discussed off-CL.",
+      "revId": "22e637ba66d7c35601f843230c826ae7def621d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc28964b_c26e0266",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-24T12:29:01Z",
+      "side": 1,
+      "message": "Suggest renaming this to OtherTasksAreWaiting, given the new semantics.",
+      "revId": "22e637ba66d7c35601f843230c826ae7def621d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdff1b9_1bef6154",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-24T12:29:01Z",
+      "side": 1,
+      "message": "Delete before submitting.",
+      "revId": "22e637ba66d7c35601f843230c826ae7def621d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
