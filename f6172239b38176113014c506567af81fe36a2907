@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3be471_718d56d9",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-25T14:35:31Z",
+      "side": 1,
+      "message": "I\u0027ve added expanded comments for TryToEnableSframe and ApplySframeEnabled. Does that cover what you had in mind, or would you like more detail on specific aspects?",
+      "parentUuid": "bfd250d0_944ed494",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12a51ac_1a2b33e0",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 27

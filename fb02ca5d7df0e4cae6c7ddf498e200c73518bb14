@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bca5eaa6_ad56c22f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-25T14:35:31Z",
+      "side": 1,
+      "message": "Addressed",
+      "parentUuid": "ecebfc6d_5123a52c",
+      "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e93233a_752be690",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 28
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-25T06:59:11Z",
       "side": 1,
       "message": "The usual assumption on tests is that the test thread \u003d\u003d the signaling thread. This BlockingCall is not harmful, since BlockingCall to yourself just executes the lambda directly, but it seems a bit redundant if the usual thread assigment holds.",
+      "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d065cb6d_bab857d3",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-03-25T14:35:31Z",
+      "side": 1,
+      "message": "The BlockingCall is actually needed here — SdpOfferAnswerTest creates a separate signaling thread via CreateAndStartThread(), so the test body runs on a different thread than the signaling thread. Without BlockingCall, TryToEnableSframe() hits RTC_DCHECK_RUN_ON(thread_) and crashes.",
+      "parentUuid": "4e93233a_752be690",
       "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
