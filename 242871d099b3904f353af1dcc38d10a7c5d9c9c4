@@ -33,6 +33,24 @@
       "message": "This change is unnecessary, it\u0027s handled by the loop condition.",
       "revId": "242871d099b3904f353af1dcc38d10a7c5d9c9c4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374b54bb_5786112c",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-25T14:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e196957_bc8bd1ad",
+      "revId": "242871d099b3904f353af1dcc38d10a7c5d9c9c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
