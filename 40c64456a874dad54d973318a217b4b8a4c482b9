@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e85beb_f0bf837b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-25T10:39:25Z",
+      "side": 1,
+      "message": "The fix from https://webrtc-review.googlesource.com/c/src/+/443382 was not enough. I have pushed this fix a week ago into our Fedora Firefox package and there are no reports since then from users using the build with this fix so I consider it confirmed.",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
