@@ -16,6 +16,23 @@
       "message": "Trying to use the type system for what it\u0027s good for.",
       "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ea379d_765c6760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-25T12:19:53Z",
+      "side": 1,
+      "message": "You have test failures",
+      "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
