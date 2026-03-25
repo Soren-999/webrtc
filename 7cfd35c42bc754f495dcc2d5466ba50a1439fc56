@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55dd514_207c9253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T12:49:59Z",
+      "side": 1,
+      "message": "Thanks, sent too early!",
+      "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7538a7b5_bd28d74d",
@@ -48,6 +65,24 @@
       "writtenOn": "2026-03-25T12:21:58Z",
       "side": 1,
       "message": "Isn\u0027t -1 already allowed by the public one? I see no checks",
+      "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1360f1_a24f54a8",
+        "filename": "api/payload_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T12:49:59Z",
+      "side": 1,
+      "message": "The public one takes an uint8_t, so -1 is impossible (or rather: causes 255, which leads to bugs).\nTurned out that this caused a cascade of errors, given that -1 was heavily used for misc purposes - Gemini is working on the issue now. Will return.",
+      "parentUuid": "7538a7b5_bd28d74d",
       "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
