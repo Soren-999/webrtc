@@ -18,12 +18,13 @@
 
 namespace webrtc {
 
-class PayloadType : public StrongAlias<class PayloadTypeTag, uint8_t> {
+class PayloadType : public StrongAlias<class PayloadTypeTag, int> {
  public:
   // Non-explicit conversions from and to ints are to be deprecated and
   // removed once calling code is upgraded.
-  PayloadType(uint8_t pt) { value_ = pt; }                // NOLINT: explicit
-  constexpr operator uint8_t() const& { return value_; }  // NOLINT: Explicit
+  constexpr PayloadType(uint8_t pt) { value_ = pt; }      // NOLINT: explicit
+  constexpr operator uint8_t() const& { return value_; }  // NOLINT: explicit
+
   static bool IsValid(PayloadType id, bool rtcp_mux) {
     // A payload type is a 7-bit value in the RTP header, so max = 127.
     // If RTCP multiplexing is used, the numbers from 64 to 95 are reserved
@@ -33,6 +34,12 @@ class PayloadType : public StrongAlias<class PayloadTypeTag, uint8_t> {
     }
     return id >= 0 && id <= 127;
   }
+  static constexpr PayloadType NotSet() { return PayloadType(Internal{}, -1); }
+
+ private:
+  class Internal {};
+  // Allow -1 for "NotSet"
+  explicit constexpr PayloadType(Internal tag, int pt) { value_ = pt; }
   template <typename Sink>
   friend void AbslStringify(Sink& sink, const PayloadType pt) {
     absl::Format(&sink, "%d", pt.value_);

@@ -372,6 +372,7 @@ rtc_library("codec") {
   ]
   deps = [
     ":media_constants",
+    "../api:payload_type",
     "../api:rtp_parameters",
     "../api/audio_codecs:audio_codecs_api",
     "../api/video_codecs:scalability_mode",

@@ -192,7 +192,7 @@ const char kDefaultSctpmapProtocol[] = "webrtc-datachannel";
 
 // RTP payload type is in the 0-127 range. Use -1 to indicate "all" payload
 // types.
-const int kWildcardPayloadType = -1;
+constexpr PayloadType kWildcardPayloadType = PayloadType::NotSet();
 
 // Check if passed character is a "token-char" from RFC 4566.
 // https://datatracker.ietf.org/doc/html/rfc4566#section-9

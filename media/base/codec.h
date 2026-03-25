@@ -20,6 +20,7 @@
 #include "absl/strings/str_format.h"
 #include "absl/strings/string_view.h"
 #include "api/audio_codecs/audio_format.h"
+#include "api/payload_type.h"
 #include "api/rtp_parameters.h"
 #include "api/video_codecs/scalability_mode.h"
 #include "api/video_codecs/sdp_video_format.h"
@@ -84,10 +85,10 @@ struct RTC_EXPORT Codec {
     kRtx,
   };
   // Value of "id" if it's not explicitly set. Exposed for tests.
-  static const int kIdNotSet = -1;
+  static constexpr PayloadType kIdNotSet = PayloadType::NotSet();
 
   Type type;
-  int id;
+  PayloadType id;
   std::string name;
   int clockrate;
 
@@ -183,7 +184,7 @@ struct RTC_EXPORT Codec {
 
   template <typename Sink>
   friend void AbslStringify(Sink& sink, const Codec& c) {
-    absl::Format(&sink, "[%d:", c.id);
+    absl::Format(&sink, "[%v:", c.id);
     switch (c.type) {
       case Codec::Type::kAudio:
         sink.Append("audio/");

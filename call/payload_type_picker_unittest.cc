@@ -96,7 +96,6 @@ TEST(PayloadTypePicker, RollbackAndCommit) {
   PayloadTypeRecorder recorder(picker);
   const PayloadType a_payload_type(123);
   const PayloadType b_payload_type(124);
-  const PayloadType not_a_payload_type(44);
 
   Codec a_codec = CreateVideoCodec(0, "vp8");
 
