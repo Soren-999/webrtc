@@ -16,6 +16,91 @@
       "message": "The fix from https://webrtc-review.googlesource.com/c/src/+/443382 was not enough. I have pushed this fix a week ago into our Fedora Firefox package and there are no reports since then from users using the build with this fix so I consider it confirmed.",
       "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046df8b1_b943f708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-25T11:37:16Z",
+      "side": 1,
+      "message": "There seems to be some more things we can/should do.",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3bf769_74439e76",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-25T11:37:16Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f2597c_c6262cf7",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-25T11:37:16Z",
+      "side": 1,
+      "message": "Per [pw sources](https://github.com/PipeWire/pipewire/blob/master/src/pipewire/introspect.c#L196-L202) `info-\u003en_params` can be `\u003e0` while `that-\u003einfo_-\u003en_params` is 0 (and `that-\u003einfo_-\u003eparams` is null). Then we\u0027ll crash in this loop.",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12e5be17_8517b0b4",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-25T11:37:16Z",
+      "side": 1,
+      "message": "How can this happen? It seems when we get here, [every `param.user` will be `1`](https://github.com/PipeWire/pipewire/blob/master/src/pipewire/introspect.c#L218), since we always do `pw_node_info_update(info, update)` ([causing `pw_node_info_merge(info, update, /*reset\u003d*/true)`](https://github.com/PipeWire/pipewire/blob/master/src/pipewire/introspect.c#L228)) above.",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab40b4a_bff6a4a5",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-25T11:37:16Z",
+      "side": 1,
+      "message": "So could this be before the `break` inside the loop, instead of `bool changed`?",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
