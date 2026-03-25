@@ -16,6 +16,24 @@
       "message": "(commenting here since it\u0027s an example of a line that exceeds the 80 char limit)\n\nPerhaps we should add a skill for markdown formatting and/or integration of mdformat with `git cl format`?\n\nhttps://chromium.googlesource.com/chromium/tools/depot_tools/+/HEAD/README.git-cl.md",
       "revId": "73b95723da24ccdf818e032474d4120e0f92cb6a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c66bb3_b48988d5",
+        "filename": ".agents/skills/gtest-parallel/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-25T10:59:46Z",
+      "side": 1,
+      "message": "Added a .style.mdformat file now so git cl format picks it up.",
+      "parentUuid": "ace748d1_ba1b4029",
+      "revId": "73b95723da24ccdf818e032474d4120e0f92cb6a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
