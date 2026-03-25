@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30651c41_0b900ba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T06:59:11Z",
+      "side": 1,
+      "message": "Apart from the logic of the DCHECK, I think this looks reasonable now.",
+      "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecebfc6d_5123a52c",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T06:59:11Z",
+      "side": 1,
+      "message": "Gemini thinks that this logic is flawed. It suggests\n\n// Cannot re-enable Sframe after it has been negotiated to disabled.\n// Logic: If current is false, the new value must not be true.\nRTC_DCHECK(!(sframe_enabled_ \u003d\u003d false \u0026\u0026 sframe_enabled \u003d\u003d true));\nWhy this works better:\nDirect Comparison: optional \u003d\u003d false is a built-in operator that correctly handles both the \"has value\" check and the value comparison in one go. It only returns true if the optional has a value and that value is false.\n\nMatches the Comment: It literally says \"It is an error if the old is false AND the new is true.\"\n\nAvoids Pointer Logic: Using *sframe_enabled (dereferencing) without a has_value() check is risky; the \u003d\u003d operator is much safer.",
+      "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e93233a_752be690",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T06:59:11Z",
+      "side": 1,
+      "message": "The usual assumption on tests is that the test thread \u003d\u003d the signaling thread. This BlockingCall is not harmful, since BlockingCall to yourself just executes the lambda directly, but it seems a bit redundant if the usual thread assigment holds.",
+      "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

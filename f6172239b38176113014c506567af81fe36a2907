@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfd250d0_944ed494",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T06:59:11Z",
+      "side": 1,
+      "message": "Can you add this explanation to the .h file?",
+      "parentUuid": "0ef413d4_cdb6f309",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e12a51ac_1a2b33e0",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 27
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Added",
       "parentUuid": "e12a51ac_1a2b33e0",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f531e12d_24fd1829",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T06:59:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f7241176_4e57e639",
       "revId": "f6172239b38176113014c506567af81fe36a2907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -158,6 +194,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cc1d53_24a5a845",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T06:59:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52053669_769a660e",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b3500d_eb62d1b7",
@@ -189,6 +243,24 @@
       "side": 1,
       "message": "Removed some comments which seemed redundant to me",
       "parentUuid": "57b3500d_eb62d1b7",
+      "revId": "f6172239b38176113014c506567af81fe36a2907",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7409f6b9_779d94ae",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-25T06:59:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36f27811_7d80084a",
       "revId": "f6172239b38176113014c506567af81fe36a2907",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
