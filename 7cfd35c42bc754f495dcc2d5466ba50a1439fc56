@@ -33,6 +33,23 @@
       "message": "You have test failures",
       "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7538a7b5_bd28d74d",
+        "filename": "api/payload_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-25T12:21:58Z",
+      "side": 1,
+      "message": "Isn\u0027t -1 already allowed by the public one? I see no checks",
+      "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
