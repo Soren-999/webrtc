@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1ad06c_3164c7e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-25T14:46:40Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "242871d099b3904f353af1dcc38d10a7c5d9c9c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e196957_bc8bd1ad",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-25T14:46:40Z",
+      "side": 1,
+      "message": "This change is unnecessary, it\u0027s handled by the loop condition.",
+      "revId": "242871d099b3904f353af1dcc38d10a7c5d9c9c4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
