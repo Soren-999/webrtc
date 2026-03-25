@@ -22,6 +22,30 @@
       },
       "revId": "228f04dcf40b739cdab909c2afcd7ad2d40719e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198beddd_24feca76",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-25T15:42:57Z",
+      "side": 0,
+      "message": "restored! *sigh ISAC*",
+      "parentUuid": "6da67f24_75795709",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 25
+      },
+      "revId": "228f04dcf40b739cdab909c2afcd7ad2d40719e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
