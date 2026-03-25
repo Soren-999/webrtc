@@ -16,6 +16,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "rtc_base/system/file_wrapper.h"
@@ -63,6 +64,22 @@ struct Y4mMetadata {
 Y4mMetadata ReadMetadataFromY4mHeader(absl::string_view clip_path);
 
 SdpVideoFormat GetSdpVideoFormat(VideoCodecType type);
+
+// Returns the name of the file, after removing the directory and extension.
+// E.g. `path/to/dir/filename.extension` returns `filename`.
+//    1- `path/to/dir/filename` can include "."
+//    2- `extension` cannot include path deliminator.
+std::string GetFileNameFromPath(absl::string_view path);
+
+// Returns the H264 data with one and two frames, respectively. The data is for
+// a video of size 16x16. The QP for both frames is 38.
+ArrayView<const uint8_t> OneFrameH264Data();
+ArrayView<const uint8_t> TwoFramesH264Data();
+
+// Returns the H265 data with one and two frames, respectively. The data is for
+// a video of size 16x16. The QP for both frames is 38.
+ArrayView<const uint8_t> OneFrameH265Data();
+ArrayView<const uint8_t> TwoFramesH265Data();
 
 }  // namespace webrtc
 
