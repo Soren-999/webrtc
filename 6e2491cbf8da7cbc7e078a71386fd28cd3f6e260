@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ade8b3_8891ecd1",
+        "filename": "modules/audio_processing/aec3/aec_state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "this method has been removed now.",
+      "parentUuid": "42005db1_1bec99bb",
+      "range": {
+        "startLine": 60,
+        "startChar": 30,
+        "endLine": 60,
+        "endChar": 49
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada857be_aee2b913",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-24T11:25:50Z",
       "side": 1,
       "message": "Would there be an option to instead store a copy of the choCanceller3Config::Suppressor::DominantNearend sub-struct? There is now a lot of item-by-item of the struct-members.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b06867_3b8df0c7",
+        "filename": "modules/audio_processing/aec3/dominant_nearend_detector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada857be_aee2b913",
       "range": {
         "startLine": 46,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f726d9de_c5c6a58b",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "It is now changed to just keep a suppressor config substruct. Just the parameter filter.enable_coarse_filter_output_usage was outside that substruct. For handling that parameter, we disable the funcionality of switching to the coarse filter when ml-ree is running.",
+      "parentUuid": "174ad326_7e22f6bb",
+      "range": {
+        "startLine": 234,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 30
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b84cd8a_753bac78",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-03-24T11:25:50Z",
       "side": 1,
       "message": "I think it is important to spell out the type here instead of using auto.\n\nE.g., the variable is called suppressor_config but it is actually the full EchoCanceller3Config struct. I.e., not only the config in the Suppressor substruct https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/audio/echo_canceller3_config.h;drc\u003d97b46e12582606a238d4f0c8524365cf5bdcb411;l\u003d183",
+      "range": {
+        "startLine": 509,
+        "startChar": 10,
+        "endLine": 509,
+        "endChar": 14
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f17971_47765800",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b84cd8a_753bac78",
       "range": {
         "startLine": 509,
         "startChar": 10,
@@ -133,6 +229,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4b0808_b18ae37b",
+        "filename": "modules/audio_processing/aec3/echo_remover.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ed13a4e_f5b181c5",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 39
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef5fb9f2_a8dba4f8",
@@ -146,6 +266,30 @@
       "writtenOn": "2026-03-24T11:25:50Z",
       "side": 1,
       "message": "Is this complete reset really needed? \nWhat about:\n-if there is a size increase from N to M, do a gradual increase from N to M, where the Average is computed using a gradually increasing number of blocks.\n\n-If there is a size increase from M to N, immediately change to compute the average of the most resent N blocks.\n\n\nI realize this requires a bit more logic, and also requires extending the unittests, but I think it will be worth it given that the current resetting will result in underestimation of the average values for mem_len -1 frames, which is something that could become problematic for the switching.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922bdef6_bf8b6083",
+        "filename": "modules/audio_processing/aec3/moving_average_spectrum.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "discussed offline, we now gradually increase the number of points that take part in the average.",
+      "parentUuid": "ef5fb9f2_a8dba4f8",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72b20d2_320b9fea",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "sync offline. The idea is to deprecate GetConfiguration()",
+      "parentUuid": "3dc53ca4_575675dd",
+      "range": {
+        "startLine": 569,
+        "startChar": 1,
+        "endLine": 595,
+        "endChar": 0
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0297c94f_d7b61b3c",
@@ -192,6 +360,30 @@
       "writtenOn": "2026-03-24T11:25:50Z",
       "side": 1,
       "message": "This is not really a seamless switch as it will zero the memory of the smoother, which will have side-effects. E.g., if the config would change back and forth several times.\n\nAn alternative could be to maintain two parallell sets of smoothers (one for each nearend_average_blocks) let the config change be done by switching between using the output of either of those, instead of resetting one of them?",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 3
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0e9ac9_d4f10bbd",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "sync offline and modify the smoother for gradually increasing the number of points used in the averaging.",
+      "parentUuid": "0297c94f_d7b61b3c",
       "range": {
         "startLine": 451,
         "startChar": 2,
@@ -225,6 +417,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90c334b_ccc8c06e",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "thanks, I changed the approach to flag from outside whether the config has changed. I agree that it was unnecessary complicated.",
+      "parentUuid": "ebea7143_7ee789b9",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 4
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "615f7953_942cdf00",
@@ -238,6 +454,30 @@
       "writtenOn": "2026-03-24T11:25:50Z",
       "side": 1,
       "message": "These do not seem to check the \nbool lf_smoothing_during_initial_phase \u003d true;\n    int last_permanent_lf_smoothing_band \u003d 0;\n    int last_lf_smoothing_band \u003d 5; \nparameters, which are both part of the nearend and normal tuning sets.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 1
+      },
+      "revId": "6e2491cbf8da7cbc7e078a71386fd28cd3f6e260",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29196e9a_96ab05c1",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-25T15:57:21Z",
+      "side": 1,
+      "message": "The reason why the checks are not needed is because the suppressor can handle those changes without modifying its internal state. \n\nIn the new patch, we have changed the approach and flag from outside when there is an update of the config so I will mark this comment as resolved.",
+      "parentUuid": "615f7953_942cdf00",
       "range": {
         "startLine": 469,
         "startChar": 0,
