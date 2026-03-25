@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9d89e0_6e308dfb",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-25T12:29:19Z",
+      "side": 1,
+      "message": "From what I think it\u0027s unused, but it\u0027s being reported by IWYU and that makes the CI not to pass here.\n\nReported here: https://logs.chromium.org/logs/webrtc/buildbucket/cr-buildbucket/8686999023699010177/+/u/apply_include_cleaner.py_modules_video_capture_linux_pipewire_session.cc/stdout",
+      "parentUuid": "9a3bf769_74439e76",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f2597c_c6262cf7",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-03-25T11:37:16Z",
       "side": 1,
       "message": "Per [pw sources](https://github.com/PipeWire/pipewire/blob/master/src/pipewire/introspect.c#L196-L202) `info-\u003en_params` can be `\u003e0` while `that-\u003einfo_-\u003en_params` is 0 (and `that-\u003einfo_-\u003eparams` is null). Then we\u0027ll crash in this loop.",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eaa6a42_aba3925c",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-25T12:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f2597c_c6262cf7",
       "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +122,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef72bc9_6d907106",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-25T12:29:19Z",
+      "side": 1,
+      "message": "That would be correct, but that\u0027s what it does only for new params. For existing params it follows https://github.com/PipeWire/pipewire/blob/master/src/pipewire/introspect.c#L207 and set\u0027s it to 0.",
+      "parentUuid": "12e5be17_8517b0b4",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab40b4a_bff6a4a5",
@@ -99,6 +153,24 @@
       "writtenOn": "2026-03-25T11:37:16Z",
       "side": 1,
       "message": "So could this be before the `break` inside the loop, instead of `bool changed`?",
+      "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17903d60_3037889c",
+        "filename": "modules/video_capture/linux/pipewire_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-25T12:29:19Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "3ab40b4a_bff6a4a5",
       "revId": "40c64456a874dad54d973318a217b4b8a4c482b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
