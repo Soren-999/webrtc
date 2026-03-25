@@ -22,6 +22,26 @@ rtc_library("av1_qp_parser") {
   public_configs = [ "//third_party/libgav1:libgav1_public_config" ]
 }
 
+rtc_library("create_ivf_file_from_frames") {
+  testonly = true
+  sources = [
+    "create_ivf_file_from_frames.cc",
+    "create_ivf_file_from_frames.h",
+  ]
+  deps = [
+    ":test_clip",
+    "../../../api:array_view",
+    "../../../api/video:encoded_image",
+    "../../../api/video:video_frame",
+    "../../../modules/video_coding:video_coding_utility",
+    "../../../rtc_base:checks",
+    "../../../rtc_base:logging",
+    "../../../rtc_base:stringutils",
+    "../../../test:fileutils",
+    "//third_party/abseil-cpp/absl/strings:string_view",
+  ]
+}
+
 rtc_library("file_based_decoder") {
   testonly = true
   sources = [ "file_based_decoder.h" ]
@@ -136,6 +156,7 @@ rtc_library("utils") {
     "utils.h",
   ]
   deps = [
+    "../../../api:array_view",
     "../../../api/video:video_frame",
     "../../../api/video_codecs:video_codecs_api",
     "../../../rtc_base:checks",
@@ -188,6 +209,27 @@ if (rtc_include_tests) {
       ":av1_qp_parser",
       "../../../api/video:video_frame",
       "../../../test:test_support",
+    ]
+  }
+
+  rtc_library("create_ivf_file_from_frames_unittest") {
+    testonly = true
+    sources = [ "create_ivf_file_from_frames_unittest.cc" ]
+    deps = [
+      ":create_ivf_file_from_frames",
+      ":test_clip",
+      ":utils",
+      "../../../api:array_view",
+      "../../../api/video:encoded_image",
+      "../../../api/video:video_frame",
+      "../../../api/video_codecs:video_codecs_api",
+      "../../../modules/video_coding:video_coding_utility",
+      "../../../rtc_base:checks",
+      "../../../rtc_base:stringutils",
+      "../../../rtc_base/system:file_wrapper",
+      "../../../test:fileutils",
+      "../../../test:test_support",
+      "//third_party/abseil-cpp/absl/strings:string_view",
     ]
   }
 
@@ -272,6 +314,7 @@ if (rtc_include_tests) {
     sources = []
     deps = [
       ":av1_qp_parser_unittest",
+      ":create_ivf_file_from_frames_unittest",
       ":qp_parser_unittest",
       ":test_clip_unittest",
       ":utils_unittest",
