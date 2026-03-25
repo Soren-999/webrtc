@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da67f24_75795709",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-03-25T14:52:46Z",
+      "side": 0,
+      "message": "this is needed for structs.h",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 25
+      },
+      "revId": "228f04dcf40b739cdab909c2afcd7ad2d40719e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
