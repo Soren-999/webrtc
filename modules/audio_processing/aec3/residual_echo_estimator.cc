@@ -206,6 +206,8 @@ void ResidualEchoEstimator::Estimate(
 
   const size_t num_capture_channels = R2.size();
 
+  is_ml_ree_active_ = neural_residual_echo_estimator_ != nullptr &&
+                      aec_state.UsableLinearEstimate();
   // Estimate the power of the stationary noise in the render signal.
   UpdateRenderNoisePower(render_buffer);
 
