@@ -51,6 +51,28 @@ rtc_library("file_based_encoder_with_ivf_transform") {
   ]
 }
 
+rtc_library("h26x_ffmpeg_decoder") {
+  testonly = true
+  sources = [
+    "h26x_ffmpeg_decoder.cc",
+    "h26x_ffmpeg_decoder.h",
+  ]
+  deps = [
+    ":file_based_decoder",
+    ":utils",
+    "../../../api:rtc_error",
+    "../../../api:sequence_checker",
+    "../../../rtc_base:checks",
+    "../../../rtc_base:macromagic",
+    "../../../rtc_base:stringutils",
+    "../../../rtc_base/system:no_unique_address",
+    "../../../test:fileutils",
+    "../../../test:test_support",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
+    "//third_party/abseil-cpp/absl/strings:string_view",
+  ]
+}
+
 rtc_library("mock_file_based_decoder") {
   testonly = true
   sources = [ "mock_file_based_decoder.h" ]
@@ -136,6 +158,7 @@ rtc_library("utils") {
     "utils.h",
   ]
   deps = [
+    "../../../api:array_view",
     "../../../api/video:video_frame",
     "../../../api/video_codecs:video_codecs_api",
     "../../../rtc_base:checks",
@@ -188,6 +211,23 @@ if (rtc_include_tests) {
       ":av1_qp_parser",
       "../../../api/video:video_frame",
       "../../../test:test_support",
+    ]
+  }
+
+  rtc_library("h26x_ffmpeg_decoder_unittest") {
+    testonly = true
+    sources = [ "h26x_ffmpeg_decoder_unittest.cc" ]
+    deps = [
+      ":av1_qp_parser",
+      ":h26x_ffmpeg_decoder",
+      ":utils",
+      "../../../api:array_view",
+      "../../../api:rtc_error",
+      "../../../api/video:video_frame",
+      "../../../rtc_base:stringutils",
+      "../../../test:fileutils",
+      "../../../test:test_support",
+      "//third_party/abseil-cpp/absl/strings:string_view",
     ]
   }
 
@@ -272,6 +312,7 @@ if (rtc_include_tests) {
     sources = []
     deps = [
       ":av1_qp_parser_unittest",
+      ":h26x_ffmpeg_decoder_unittest",
       ":qp_parser_unittest",
       ":test_clip_unittest",
       ":utils_unittest",
