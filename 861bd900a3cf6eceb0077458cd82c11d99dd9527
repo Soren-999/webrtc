@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d090762_0edea664",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-25T10:36:41Z",
+      "side": 1,
+      "message": "I was mostly making sure this wasn\u0027t AI slop 😊 but also to make sure you\u0027re actually hitting a problem. We do have RTC_UNUSED which does this (and does slightly different things for C++ vs C).\n\nMarking as unresolved just in case you want to switch to RTC_UNUSED but this is also OK with me as is if you prefer. (in which case feel free to resolve and submit)",
+      "parentUuid": "ff24dff1_5301755b",
+      "revId": "861bd900a3cf6eceb0077458cd82c11d99dd9527",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbc28dba_b9ae1220",
         "filename": "p2p/base/port_unittest.cc",
         "patchSetId": 3
