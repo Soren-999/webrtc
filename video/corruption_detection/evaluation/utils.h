@@ -16,6 +16,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "rtc_base/system/file_wrapper.h"
@@ -63,6 +64,10 @@ struct Y4mMetadata {
 Y4mMetadata ReadMetadataFromY4mHeader(absl::string_view clip_path);
 
 SdpVideoFormat GetSdpVideoFormat(VideoCodecType type);
+
+// Returns true if the file is created and populated successfully.
+bool CreateAndWriteDataToFile(absl::string_view file_path,
+                              ArrayView<const uint8_t> data);
 
 }  // namespace webrtc
 

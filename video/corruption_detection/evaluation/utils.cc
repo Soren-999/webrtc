@@ -16,10 +16,12 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "api/array_view.h"
 #include "api/video/video_codec_type.h"
 #include "api/video_codecs/sdp_video_format.h"
 #include "api/video_codecs/video_codec.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/logging.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/system/file_wrapper.h"
 #include "test/testsupport/file_utils.h"
@@ -114,6 +116,24 @@ SdpVideoFormat GetSdpVideoFormat(VideoCodecType type) {
       RTC_FATAL() << "Codec type " << CodecTypeToPayloadString(type)
                   << " is not supported.";
   }
+}
+
+bool CreateAndWriteDataToFile(absl::string_view file_path,
+                              ArrayView<const uint8_t> data) {
+  if (test::FileExists(file_path)) {
+    RTC_LOG(LS_INFO) << "File " << file_path << " already exists.";
+    return false;
+  }
+
+  FileWrapper file = FileWrapper::OpenWriteOnly(file_path);
+  if (!file.is_open()) {
+    return false;
+  }
+  if (!file.Write(data.data(), data.size())) {
+    return false;
+  }
+  file.Flush();
+  return true;
 }
 
 }  // namespace webrtc
