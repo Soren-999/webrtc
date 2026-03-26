@@ -116,6 +116,7 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
     CodecLookupHelper* codec_lookup_helper,
     const Environment& env)
     : signaling_thread_(context->signaling_thread()),
+      network_thread_(context->network_thread()),
       transport_desc_factory_(env.field_trials()),
       session_desc_factory_(env,
                             context->media_engine(),
@@ -268,6 +269,23 @@ void WebRtcSessionDescriptionFactory::CreateAnswer(
   }
 }
 
+namespace {
+class SnapshotCodecLookupHelper : public CodecLookupHelper {
+ public:
+  SnapshotCodecLookupHelper(std::unique_ptr<CodecVendor> vendor,
+                            webrtc::PayloadTypeSuggester* suggester)
+      : vendor_(std::move(vendor)), suggester_(suggester) {}
+  webrtc::PayloadTypeSuggester* PayloadTypeSuggester() override {
+    return suggester_;
+  }
+  CodecVendor* GetCodecVendor() override { return vendor_.get(); }
+
+ private:
+  std::unique_ptr<CodecVendor> vendor_;
+  webrtc::PayloadTypeSuggester* suggester_;
+};
+}  // namespace
+
 void WebRtcSessionDescriptionFactory::InternalCreateOffer(
     CreateSessionDescriptionRequest request) {
   if (sdp_info_->local_description()) {
@@ -281,11 +299,42 @@ void WebRtcSessionDescriptionFactory::InternalCreateOffer(
     }
   }
 
-  auto context = session_desc_factory_.GatherOfferCreationContext(
-      request.options, sdp_info_->local_description()
-                           ? sdp_info_->local_description()->description()
-                           : nullptr);
+  std::unique_ptr<SessionDescription> local_desc;
+  if (sdp_info_->local_description()) {
+    local_desc = sdp_info_->local_description()->description()->Clone();
+  }
 
+  auto* original_helper = session_desc_factory_.codec_lookup_helper();
+  // Create a snapshot of the CodecVendor to be used on the network thread.
+  // The snapshot is created on the signaling thread (current thread), so it
+  // captures the current state of codecs. The copy constructor of CodecVendor
+  // ensures the sequence checker is detached, so the copy can be used on the
+  // network thread.
+  auto snapshot_helper = std::make_unique<SnapshotCodecLookupHelper>(
+      std::make_unique<CodecVendor>(*original_helper->GetCodecVendor()),
+      original_helper->PayloadTypeSuggester());
+
+  network_thread_->PostTask(
+      [signaling_thread = signaling_thread_,
+       weak_ptr = weak_factory_.GetWeakPtr(), request = std::move(request),
+       local_desc = std::move(local_desc),
+       snapshot_helper = std::move(snapshot_helper)]() mutable {
+        auto context =
+            MediaSessionDescriptionFactory::GatherOfferCreationContext(
+                request.options, local_desc.get(), snapshot_helper.get());
+
+        signaling_thread->PostTask([weak_ptr, request = std::move(request),
+                                    context = std::move(context)]() mutable {
+          if (weak_ptr) {
+            weak_ptr->EstablishOffer(std::move(request), std::move(context));
+          }
+        });
+      });
+}
+
+void WebRtcSessionDescriptionFactory::EstablishOffer(
+    CreateSessionDescriptionRequest request,
+    MediaSessionDescriptionFactory::OfferCreationContext context) {
   auto result = session_desc_factory_.CreateOfferOrError(
       request.options,
       sdp_info_->local_description()

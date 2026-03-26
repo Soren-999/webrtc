@@ -882,6 +882,14 @@ CodecVendor::CodecVendor(const MediaEngineInterface* media_engine,
                                               rtx_enabled,
                                               trials)) {}
 
+CodecVendor::CodecVendor(const CodecVendor& other)
+    : audio_send_codecs_(other.audio_send_codecs_),
+      audio_recv_codecs_(other.audio_recv_codecs_),
+      video_send_codecs_(other.video_send_codecs_),
+      video_recv_codecs_(other.video_recv_codecs_) {
+  sequence_checker_.Detach();
+}
+
 const CodecList& CodecVendor::audio_send_codecs() const {
   return audio_send_codecs_.codecs();
 }

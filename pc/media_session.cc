@@ -710,7 +710,8 @@ MediaSessionDescriptionFactory::filtered_rtp_header_extensions(
 MediaSessionDescriptionFactory::OfferCreationContext
 MediaSessionDescriptionFactory::GatherOfferCreationContext(
     const MediaSessionOptions& session_options,
-    const SessionDescription* current_description) const {
+    const SessionDescription* current_description,
+    CodecLookupHelper* codec_lookup_helper) {
   OfferCreationContext context;
   size_t msection_index = 0;
   for (const MediaDescriptionOptions& media_description_options :
@@ -722,16 +723,24 @@ MediaSessionDescriptionFactory::GatherOfferCreationContext(
     }
     if (media_description_options.type == MediaType::AUDIO ||
         media_description_options.type == MediaType::VIDEO) {
-      CodecVendor* codec_vendor = codec_lookup_helper_->GetCodecVendor();
+      CodecVendor* codec_vendor = codec_lookup_helper->GetCodecVendor();
       context.media_codecs.push_back(codec_vendor->GetNegotiatedCodecsForOffer(
           media_description_options, session_options, current_content,
-          *codec_lookup_helper_->PayloadTypeSuggester()));
+          *codec_lookup_helper->PayloadTypeSuggester()));
     } else {
       context.media_codecs.push_back(std::vector<Codec>());
     }
     ++msection_index;
   }
   return context;
+}
+
+MediaSessionDescriptionFactory::OfferCreationContext
+MediaSessionDescriptionFactory::GatherOfferCreationContext(
+    const MediaSessionOptions& session_options,
+    const SessionDescription* current_description) const {
+  return GatherOfferCreationContext(session_options, current_description,
+                                    codec_lookup_helper_);
 }
 
 RTCErrorOr<std::unique_ptr<SessionDescription>>
