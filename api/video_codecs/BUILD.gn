@@ -392,6 +392,7 @@ rtc_library("libaom_av1_encoder_factory") {
     "..:array_view",
     "..:scoped_refptr",
     "../../api/units:time_delta",
+    "../../modules/video_coding/codecs/av1:libaom_av1_encoder_v2",
     "../../rtc_base:checks",
     "../../rtc_base:logging",
     "../../rtc_base:rtc_numerics",
