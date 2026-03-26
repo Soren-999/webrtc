@@ -871,11 +871,74 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
   return offer;
 }
 
+// static
+MediaSessionDescriptionFactory::AnswerCreationContext
+MediaSessionDescriptionFactory::GatherAnswerCreationContext(
+    const MediaSessionOptions& options,
+    const SessionDescription* local_description,
+    const SessionDescription* offer_description,
+    CodecLookupHelper* codec_lookup_helper) {
+  AnswerCreationContext context;
+  if (!offer_description) {
+    return context;
+  }
+
+  context.media_codecs.resize(options.media_description_options.size());
+
+  size_t msection_index = 0;
+  for (const MediaDescriptionOptions& media_description_options :
+       options.media_description_options) {
+    if (media_description_options.type == MediaType::AUDIO ||
+        media_description_options.type == MediaType::VIDEO) {
+      const ContentInfo* offer_content =
+          &offer_description->contents()[msection_index];
+      const ContentInfo* current_content = nullptr;
+      if (local_description &&
+          msection_index < local_description->contents().size()) {
+        current_content = &local_description->contents()[msection_index];
+      }
+
+      const RtpMediaContentDescription* offer_content_description;
+      if (media_description_options.type == MediaType::AUDIO) {
+        offer_content_description =
+            offer_content->media_description()->as_audio();
+      } else {
+        offer_content_description =
+            offer_content->media_description()->as_video();
+      }
+
+      auto wants_rtd = media_description_options.direction;
+      auto offer_rtd = offer_content_description->direction();
+      auto answer_rtd = NegotiateRtpTransceiverDirection(offer_rtd, wants_rtd);
+
+      context.media_codecs[msection_index] =
+          codec_lookup_helper->GetCodecVendor()->GetNegotiatedCodecsForAnswer(
+              media_description_options, options, offer_rtd, answer_rtd,
+              current_content, offer_content_description->codecs(),
+              *codec_lookup_helper->PayloadTypeSuggester());
+    }
+    msection_index++;
+  }
+  return context;
+}
+
 RTCErrorOr<std::unique_ptr<SessionDescription>>
 MediaSessionDescriptionFactory::CreateAnswerOrError(
     const SessionDescription* offer,
     const MediaSessionOptions& session_options,
     const SessionDescription* current_description) const {
+  auto context = GatherAnswerCreationContext(
+      session_options, current_description, offer, codec_lookup_helper_);
+  return CreateAnswerOrError(offer, session_options, current_description,
+                             context);
+}
+
+RTCErrorOr<std::unique_ptr<SessionDescription>>
+MediaSessionDescriptionFactory::CreateAnswerOrError(
+    const SessionDescription* offer,
+    const MediaSessionOptions& session_options,
+    const SessionDescription* current_description,
+    const AnswerCreationContext& context) const {
   if (!offer) {
     return LOG_ERROR(RTCError(RTCErrorType::INTERNAL_ERROR)
                      << "Called without offer.");
@@ -988,8 +1051,8 @@ MediaSessionDescriptionFactory::CreateAnswerOrError(
         error = AddRtpContentForAnswer(
             media_description_options, session_options, offer_content, offer,
             current_content, current_description, bundle_transport,
-            header_extensions, &current_streams, answer.get(), has_ack_ccfb,
-            &ice_credentials);
+            header_extensions, context.media_codecs[msection_index],
+            &current_streams, answer.get(), has_ack_ccfb, &ice_credentials);
         break;
       case MediaType::DATA:
         error = AddDataContentForAnswer(
@@ -1353,6 +1416,7 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForAnswer(
     const SessionDescription* current_description,
     const TransportInfo* bundle_transport,
     const RtpHeaderExtensions& header_extensions,
+    const RTCErrorOr<std::vector<Codec>>& codecs,
     StreamParamsVec* current_streams,
     SessionDescription* answer,
     bool include_ccfb_in_answer,
@@ -1381,26 +1445,14 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForAnswer(
         << "Failed to create transport answer, transport is missing");
   }
 
-  // Pick codecs based on the requested communications direction in the offer
-  // and the selected direction in the answer.
-  // Note these will be filtered one final time in CreateMediaContentAnswer.
-  auto wants_rtd = media_description_options.direction;
-  auto offer_rtd = offer_content_description->direction();
-  auto answer_rtd = NegotiateRtpTransceiverDirection(offer_rtd, wants_rtd);
-
   std::vector<Codec> codecs_to_include;
-  RTCErrorOr<std::vector<Codec>> error_or_filtered_codecs =
-      codec_lookup_helper_->GetCodecVendor()->GetNegotiatedCodecsForAnswer(
-          media_description_options, session_options, offer_rtd, answer_rtd,
-          current_content, offer_content_description->codecs(),
-          *codec_lookup_helper_->PayloadTypeSuggester());
-  if (!error_or_filtered_codecs.ok()) {
-    return error_or_filtered_codecs.MoveError();
+  if (!codecs.ok()) {
+    return codecs.error();
   }
 
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
 
-  codecs_to_include = error_or_filtered_codecs.MoveValue();
+  codecs_to_include = codecs.value();
   // Determine if we have media codecs in common.
   bool has_usable_media_codecs =
       std::find_if(codecs_to_include.begin(), codecs_to_include.end(),

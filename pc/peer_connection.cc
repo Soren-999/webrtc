@@ -132,8 +132,13 @@ const int REPORT_USAGE_PATTERN_DELAY_MS = 60000;
 
 class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
  public:
-  explicit CodecLookupHelperForPeerConnection(PeerConnection* self)
+  CodecLookupHelperForPeerConnection(
+      PeerConnection* self,
+      JsepTransportController* transport_controller,
+      Thread* network_thread)
       : self_(self),
+        transport_controller_(transport_controller),
+        network_thread_(network_thread),
         codec_vendor_(self_->context()->media_engine(),
                       self_->context()->use_rtx(),
                       self_->trials()) {}
@@ -146,6 +151,8 @@ class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
 
  private:
   PeerConnection* self_;
+  JsepTransportController* transport_controller_;
+  Thread* network_thread_;
   CodecVendor codec_vendor_;
 };
 
@@ -617,14 +624,15 @@ PeerConnection::PeerConnection(
       session_id_(absl::StrCat(CreateRandomId64() & LLONG_MAX)),
       data_channel_controller_(this),
       message_handler_(signaling_thread()),
-      codec_lookup_helper_(
-          std::make_unique<CodecLookupHelperForPeerConnection>(this)),
       weak_factory_(this) {
   // Field trials specific to the peerconnection should be owned by the `env`,
   RTC_DCHECK(dependencies.trials == nullptr);
 
   transport_controller_copy_ =
       InitializeNetworkThread(stun_servers, turn_servers);
+
+  codec_lookup_helper_ = std::make_unique<CodecLookupHelperForPeerConnection>(
+      this, transport_controller_copy_, network_thread());
 
   if (call_ptr_) {
     worker_thread()->BlockingCall([this] {
