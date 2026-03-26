@@ -275,6 +275,12 @@ class BaseChannel : public ChannelInterface,
   // This verifies that all extension IDs are within the valid range,
   // that there are no duplicate IDs, and that no existing extension ID
   // has been reassigned to a different URI.
+  // TODO: webrtc:42222117 - While header extension logic in the channel classes
+  // still hasn't fully been moved to the worker thread, this function, at the
+  // moment, does a BlockingCall to the network thread in order to delegate the
+  // check to the transport. The worker and network threads are commonly
+  // configured to map to the same actual thread, so a blocking call in those
+  // cases isn't expensive, although not ideal.
   RTCError CheckRtpExtensionValidity(
       const RtpHeaderExtensions& extensions) const RTC_RUN_ON(worker_thread());
 
@@ -354,13 +360,6 @@ class BaseChannel : public ChannelInterface,
 
   // Cached list of payload types, used if payload type demuxing is re-enabled.
   flat_set<uint8_t> payload_types_ RTC_GUARDED_BY(network_thread());
-  // A stored copy of the rtp header extensions as applied to the transport.
-  RtpHeaderExtensions rtp_header_extensions_ RTC_GUARDED_BY(worker_thread());
-
-  // Set of all historic RTP header extensions mapped, keyed by URI,
-  // to ensure no ID-URI reassignment occurs per RFC 8285.
-  RtpHeaderExtensions historical_rtp_header_extensions_
-      RTC_GUARDED_BY(worker_thread());
 
   const std::string mid_;
   flat_set<uint32_t> ssrcs_ RTC_GUARDED_BY(network_thread());
