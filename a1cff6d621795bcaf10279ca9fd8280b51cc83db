@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5032960f_870bebdc",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2026-03-26T16:29:13Z",
+      "side": 1,
+      "message": "Correct",
+      "parentUuid": "6f3d7118_145de996",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f0fbb87b_f918913e",
         "filename": "pc/rtp_transceiver.cc",
         "patchSetId": 29
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-26T15:43:29Z",
       "side": 1,
       "message": "Nit:\nIs this part of some public interface? If not, would it make sense to change it to `void EnableIfNotPreviouslyDisabled`?\n\nFeel free to ignore this nit.",
+      "range": {
+        "startLine": 949,
+        "startChar": 25,
+        "endLine": 949,
+        "endChar": 42
+      },
+      "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be19dc99_bd268ae3",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2026-03-26T16:29:13Z",
+      "side": 1,
+      "message": "Not sure, naming is always hard. `TryTo*` sounds to me like something that can fail and return an error like we do now, with `void EnableIfNotPreviouslyDisabled` we don\u0027t really have an option to return anything.\nRegarding the API, this function won\u0027t be a public on the RtpTransceiverInterface, but will remain an internal one in the webrtc. Currently it\u0027s not used yet, but you can see it\u0027s ussge in the chained CL: https://webrtc-review.googlesource.com/c/src/+/459460/1\n\nThe idea behind sframe is that it will be enabled if one of the sender/receiver tries to create an encrypter/decrypter.",
+      "parentUuid": "f0fbb87b_f918913e",
       "range": {
         "startLine": 949,
         "startChar": 25,
@@ -77,6 +125,30 @@
       "writtenOn": "2026-03-26T15:43:29Z",
       "side": 1,
       "message": "Is there a risk that we will ship something that looks like it supports SFrame but it\u0027s just an API surface doing nothing? Is there a flag?",
+      "range": {
+        "startLine": 965,
+        "startChar": 21,
+        "endLine": 965,
+        "endChar": 39
+      },
+      "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d781b8_8f314b17",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 3739317
+      },
+      "writtenOn": "2026-03-26T16:29:13Z",
+      "side": 1,
+      "message": "This is public on the `RtpTransceiver` level, but not on `RtpTransceiverInterface`. So the user of the webrtc API won\u0027t really be able to call it.",
+      "parentUuid": "bf22cdbe_27113cac",
       "range": {
         "startLine": 965,
         "startChar": 21,
