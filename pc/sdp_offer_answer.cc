@@ -5230,15 +5230,27 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     // - bugs.webrtc.org/12462
     // - crbug.com/1157227
     // - crbug.com/1187289
+    ScopedOperationsBatcher batcher(context_->worker_thread());
+    std::vector<RTCError> errors(channels.size());
+
+    size_t i = 0;
     for (const auto& [transceiver, content] : channels) {
-      RTCError error =
-          (source == CS_LOCAL)
-              ? transceiver->SetChannelLocalContent(content, type)
-              : transceiver->SetChannelRemoteContent(content, type);
+      if (source == CS_LOCAL) {
+        transceiver->SetChannelLocalContent(content, type, batcher, errors[i]);
+      } else {
+        transceiver->SetChannelRemoteContent(content, type, batcher, errors[i]);
+      }
+      ++i;
+    }
+
+    batcher.Run();
+
+    for (const auto& error : errors) {
       if (!error.ok()) {
         return error;
       }
     }
+
     // If local and remote are both set, we assume that it's safe to trigger
     // CCFB.
     if (pc_->trials().IsEnabled("WebRTC-RFC8888CongestionControlFeedback")) {
