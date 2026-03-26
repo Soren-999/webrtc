@@ -16,6 +16,63 @@
       "message": "The necessary change to Chromium is in review.",
       "revId": "56933189722bcaf97666e9075d05dea7a908c030",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d464b1c_594b5129",
+        "filename": "api/video/video_codec_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-26T14:05:28Z",
+      "side": 1,
+      "message": "do not for get to #include \u003ccstddef\u003e for size_t.\n\n(int doesn\u0027t need any headers, size_t - does)",
+      "revId": "56933189722bcaf97666e9075d05dea7a908c030",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c856cf7f_bebc13e1",
+        "filename": "api/video/video_codec_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-26T14:05:28Z",
+      "side": 1,
+      "message": "might as well migrate to more modern syntax (c++17) of declaring constants in header file (https://abseil.io/tips/168):\n\n\n```suggestion\ninline constexpr size_t kMaxEncoderBuffers \u003d 8;\ninline constexpr size_t kMaxSimulcastStreams \u003d 3;\ninline constexpr size_t kMaxSpatialLayers \u003d 5;\ninline constexpr size_t kMaxTemporalStreams \u003d 4;\ninline constexpr size_t kMaxPreferredPixelFormats \u003d 5;\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "56933189722bcaf97666e9075d05dea7a908c030",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e380ce2_7551ce88",
+        "filename": "media/base/media_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-26T14:05:28Z",
+      "side": 1,
+      "message": "alternatively to checked_cast you may use \nSafeGt\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/rtc_base/numerics/safe_compare.h",
+      "revId": "56933189722bcaf97666e9075d05dea7a908c030",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
