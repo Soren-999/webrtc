@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d7af7a_2a2cbc52",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-26T14:51:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bca5eaa6_ad56c22f",
+      "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e93233a_752be690",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "The BlockingCall is actually needed here — SdpOfferAnswerTest creates a separate signaling thread via CreateAndStartThread(), so the test body runs on a different thread than the signaling thread. Without BlockingCall, TryToEnableSframe() hits RTC_DCHECK_RUN_ON(thread_) and crashes.",
       "parentUuid": "4e93233a_752be690",
+      "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881c88b7_cf2ba76d",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-26T14:51:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d065cb6d_bab857d3",
       "revId": "fb02ca5d7df0e4cae6c7ddf498e200c73518bb14",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
