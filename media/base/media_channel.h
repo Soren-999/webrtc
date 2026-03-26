@@ -705,7 +705,7 @@ struct BandwidthEstimationInfo {
 };
 
 // Maps from payload type to `RtpCodecParameters`.
-typedef std::map<int, RtpCodecParameters> RtpCodecParametersMap;
+typedef std::map<decltype(Codec::id), RtpCodecParameters> RtpCodecParametersMap;
 
 // Stats returned from VoiceMediaSendChannel.GetStats()
 struct VoiceMediaSendInfo {
