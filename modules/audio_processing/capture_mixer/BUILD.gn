@@ -30,10 +30,7 @@ rtc_library("capture_mixer") {
 
   defines = []
 
-  deps = [
-    "../../../api:array_view",
-    "../../../rtc_base:checks",
-  ]
+  deps = [ "../../../rtc_base:checks" ]
 }
 
 rtc_library("capture_mixer_unittests") {
@@ -50,7 +47,6 @@ rtc_library("capture_mixer_unittests") {
   ]
   deps = [
     ":capture_mixer",
-    "../../../api:array_view",
     "../../../test:test_support",
   ]
 }

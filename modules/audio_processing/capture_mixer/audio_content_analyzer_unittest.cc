@@ -10,10 +10,10 @@
 #include "modules/audio_processing/capture_mixer/audio_content_analyzer.h"
 
 #include <cstddef>
+#include <span>
 #include <tuple>
 #include <vector>
 
-#include "api/array_view.h"
 #include "test/gtest.h"
 
 namespace webrtc {
