@@ -1,0 +1,54 @@
+# WebRTC incoming RTP packet flow
+
+This document details the flow of incoming (receive) RTP packets across the WebRTC codebase, tracing the path from the network socket to the video receive stream.
+
+## Threading Model
+*   **Network Thread**: The majority of the initial receive and demuxing flow occurs synchronously on the network thread to minimize delays. 
+*   **Worker Thread**: Packet processing, assembling frames via jitter buffers, and decoding later transition to target the worker thread for CPU-heavy tasks.
+
+---
+
+## Call Stack and Component Flow
+
+### 1. Network / Socket Layer 🌐 *(Network Thread)*
+Packets arrive from the network via UDP or TCP sockets. Platform-specific socket implementations trigger an event when bytes are ready to be read.
+*   **`AsyncUDPSocket` / `PhysicalSocket`**
+    *   `OnReadEvent` 
+
+### 2. Transport Routing 🛤️ *(Network Thread)*
+The bytes move up through the ICE/STUN/TURN connection channels and DTLS layer. 
+*   **`P2PTransportChannel`** -> `OnReadPacket`
+    *   Routes via **`Connection::OnReadPacket`**
+*   **`DtlsTransport`** -> `OnReadPacket`
+    *   Decrypts SRTP packets into standard bytes if necessary.
+
+### 3. RTP Transport & Parsing 📦 *(Network Thread)*
+The raw bytes reach the RTP core structures where they are parsed into proper C++ WebRTC objects.
+*   **`RtpTransport::OnRtpPacketReceived(const ReceivedIpPacket&)`**
+    *   Converts the byte buffer string into a `RtpPacketReceived`.
+    *   Extracts header extensions based on the active `RtpHeaderExtensionMap`.
+*   **`RtpTransport::DemuxPacket`**
+    *   Passes the parsed object down to the demuxer tree.
+
+### 4. RTP Demuxer (Level 1) 🔀 *(Network Thread)*
+*   **`RtpDemuxer::OnRtpPacket(const RtpPacketReceived&)`**
+    *   **Demuxing Happens Here**: This demuxer maps the packet using rules like **MID**, **RSID**, or **SSRC**.
+    *   Routes the packet to the matched `RtpPacketSinkInterface` (usually a `BaseChannel`).
+
+### 5. BaseChannel & Media Layer 📺 *(Network Thread)*
+*   **`BaseChannel::OnRtpPacket(const RtpPacketReceived&)`**
+    *   Implements `RtpPacketSinkInterface`. Serves as the base conduit for specific Media Channels (audio or video).
+*   **`WebRtcVideoReceiveChannel::OnPacketReceived(RtpPacketReceived)`**
+    *   Delegates the received packet directly up to the `Call` interface: `call_->Receiver()->DeliverRtpPacket(...)`
+
+### 6. Call Interface & Demuxer (Level 2) 📞 *(Network Thread)*
+*   **`internal::Call::DeliverRtpPacket`**
+    *   Employs a secondary, internal demuxer logic to find the specific receive stream that matches the SSRC.
+    *   Calls the appropriate video or audio receive stream.
+
+### 7. Stream Receiver 📥 *(Network Thread -> Worker Thread)*
+*   **`RtpVideoStreamReceiver2::OnRtpPacket(const RtpPacketReceived&)`**
+    *   Executes initially on the generic receive thread context (Network Thread).
+    *   Extracts metadata, processes NACKs/RTCP feedback based on the incoming sequence numbers.
+    *   Inserts the payload into the `PacketBuffer` (Jitter Buffer) to wait for frame completion.
+    *   **Thread Hop**: Once a complete video frame is assembled (or for deeper stream operations), a task is dispatched to the **Worker Thread** for `VCMGenericDecoder` to decode the `VideoFrame`.

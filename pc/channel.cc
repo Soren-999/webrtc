@@ -549,17 +549,16 @@ void BaseChannel::OnRtpPacket(const RtpPacketReceived& parsed_packet) {
 
 bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
     bool update_demuxer,
-    std::optional<RtpHeaderExtensions> extensions,
+    const RtpHeaderExtensions& extensions,
     std::string& error_desc) {
-  if (extensions) {
-    if (rtp_header_extensions_ == extensions) {
-      extensions.reset();  // No need to update header extensions.
-    } else {
-      rtp_header_extensions_ = *extensions;
-    }
+  bool update_extensions = true;
+  if (rtp_header_extensions_ == extensions) {
+    update_extensions = false;  // No need to update header extensions.
+  } else {
+    rtp_header_extensions_ = extensions;
   }
 
-  if (!update_demuxer && !extensions)
+  if (!update_demuxer && !update_extensions)
     return true;  // No update needed.
 
   // TODO(bugs.webrtc.org/13536): See if we can do this asynchronously.
@@ -576,8 +575,8 @@ bool BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
       return false;
     }
 
-    if (extensions) {
-      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), *extensions);
+    if (update_extensions) {
+      rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions);
     }
 
     if (!update_demuxer)
@@ -975,7 +974,6 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
-  bool update_header_extensions = true;
   // TODO: issues.webrtc.org/383078466 - remove if pushdown on answer is enough.
   media_send_channel()->SetExtmapAllowMixed(content->extmap_allow_mixed());
 
@@ -1030,11 +1028,7 @@ bool VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
   // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
   bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-      criteria_modified,
-      update_header_extensions
-          ? std::optional<RtpHeaderExtensions>(recv_params.extensions)
-          : std::nullopt,
-      error_desc);
+      criteria_modified, recv_params.extensions, error_desc);
 
   // RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
@@ -1091,17 +1085,13 @@ bool VoiceChannel::SetRemoteContent_w(const MediaContentDescription* content,
     return false;
   }
 
+  bool success = true;
   if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
-    bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-        /*update_demuxer=*/false,
-        std::optional<RtpHeaderExtensions>(last_recv_params_.extensions),
-        error_desc);
-    if (!success) {
-      return false;
-    }
+    success = MaybeUpdateDemuxerAndRtpExtensions_w(
+        /*update_demuxer=*/false, last_recv_params_.extensions, error_desc);
   }
 
-  return true;
+  return success;
 }
 
 VideoChannel::VideoChannel(
@@ -1153,7 +1143,6 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RtpHeaderExtensions header_extensions =
       GetDeduplicatedRtpHeaderExtensions(content->rtp_header_extensions());
-  bool update_header_extensions = true;
   // TODO: issues.webrtc.org/383078466 - remove if pushdown on answer is enough.
   media_send_channel()->SetExtmapAllowMixed(content->extmap_allow_mixed());
 
@@ -1219,11 +1208,7 @@ bool VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(0);
 
   bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-      criteria_modified,
-      update_header_extensions
-          ? std::optional<RtpHeaderExtensions>(recv_params.extensions)
-          : std::nullopt,
-      error_desc);
+      criteria_modified, recv_params.extensions, error_desc);
 
   RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(1);
 
@@ -1283,9 +1268,7 @@ bool VideoChannel::SetRemoteContent_w(const MediaContentDescription* content,
 
   if (type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
     bool success = MaybeUpdateDemuxerAndRtpExtensions_w(
-        /*update_demuxer=*/false,
-        std::optional<RtpHeaderExtensions>(last_recv_params_.extensions),
-        error_desc);
+        /*update_demuxer=*/false, last_recv_params_.extensions, error_desc);
     if (!success) {
       return false;
     }
