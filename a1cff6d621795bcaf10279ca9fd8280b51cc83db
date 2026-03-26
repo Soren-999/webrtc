@@ -16,6 +16,75 @@
       "message": "Looks good now. Pinging Phillip for the second review.",
       "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3d7118_145de996",
+        "filename": "api/rtp_transceiver_interface.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-03-26T15:43:29Z",
+      "side": 1,
+      "message": "Is it also locked if negotiated with SFrame?",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fbb87b_f918913e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-03-26T15:43:29Z",
+      "side": 1,
+      "message": "Nit:\nIs this part of some public interface? If not, would it make sense to change it to `void EnableIfNotPreviouslyDisabled`?\n\nFeel free to ignore this nit.",
+      "range": {
+        "startLine": 949,
+        "startChar": 25,
+        "endLine": 949,
+        "endChar": 42
+      },
+      "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf22cdbe_27113cac",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-03-26T15:43:29Z",
+      "side": 1,
+      "message": "Is there a risk that we will ship something that looks like it supports SFrame but it\u0027s just an API surface doing nothing? Is there a flag?",
+      "range": {
+        "startLine": 965,
+        "startChar": 21,
+        "endLine": 965,
+        "endChar": 39
+      },
+      "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
