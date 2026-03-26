@@ -66,7 +66,7 @@ TEST(ScopedOperationsBatcherTest, ExecutesReturnedTasksOnCallingThread) {
         return_task_thread = Thread::Current();
       };
     };
-    batcher.push_back(std::move(task));
+    batcher.push_back_with_finalizer(std::move(task));
   }
 
   EXPECT_TRUE(task_executed);
