@@ -16,6 +16,29 @@
       "message": "The chromium CL (https://crrev.com/c/7693614) has landed. Time to approve \u0026 land?",
       "revId": "5bf82ab8354fdca7da4c0ec3a9ff1f830722d52d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29f7ab9_1525dad8",
+        "filename": "modules/video_coding/codecs/vp8/default_temporal_layers_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-26T14:07:32Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Casting\n\n“Use brace initialization to convert arithmetic types (e.g., int64_t{x}). This is the safest approach because code will not compile if conversion can result in information loss. The syntax is also concise.”\n\n\n\n```suggestion\n    ::testing::Range(1, int{kMaxTemporalStreams} + 1));\n```",
+      "range": {
+        "startLine": 445,
+        "startChar": 24,
+        "endLine": 445,
+        "endChar": 61
+      },
+      "revId": "5bf82ab8354fdca7da4c0ec3a9ff1f830722d52d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
