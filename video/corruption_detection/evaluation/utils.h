@@ -23,6 +23,12 @@
 
 namespace webrtc {
 
+enum class GpuType {
+  kIntel,
+  kNvidia,
+  // TODO: bugs.webrtc.org/358039777 - Add AMD support.
+};
+
 // Creates a temporary Y4M file with the given `width`, `height` and
 // `framerate`. The temporary file is removed when the class is destroyed.
 class TempY4mFileCreator {
@@ -64,6 +70,12 @@ struct Y4mMetadata {
 Y4mMetadata ReadMetadataFromY4mHeader(absl::string_view clip_path);
 
 SdpVideoFormat GetSdpVideoFormat(VideoCodecType type);
+
+// Returns the name of the file, after removing the directory and extension.
+// E.g. `path/to/dir/filename.extension` returns `filename`.
+//    1- `path/to/dir/filename` can include "."
+//    2- `extension` cannot include path deliminator.
+std::string GetFileNameFromPath(absl::string_view path);
 
 // Returns true if the file is created and populated successfully.
 bool CreateAndWriteDataToFile(absl::string_view file_path,

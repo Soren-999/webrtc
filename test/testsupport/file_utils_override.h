@@ -19,6 +19,10 @@ namespace webrtc {
 namespace test {
 namespace internal {
 
+// Finds the WebRTC src dir.
+// The returned path always ends with a path separator.
+std::optional<std::string> ProjectRootPath();
+
 // Returns the absolute path to the output directory where log files and other
 // test artifacts should be put. The output directory is generally a directory
 // named "out" at the project root. This root is assumed to be two levels above

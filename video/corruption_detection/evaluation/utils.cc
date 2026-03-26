@@ -118,6 +118,19 @@ SdpVideoFormat GetSdpVideoFormat(VideoCodecType type) {
   }
 }
 
+std::string GetFileNameFromPath(absl::string_view path) {
+  RTC_CHECK(!path.empty());
+  std::string filename = std::string(test::FileName(path));
+
+  // Strip everything after the dot as well.
+  size_t last_dot_pos = filename.rfind('.');
+  if (last_dot_pos == std::string::npos) {
+    return filename;
+  } else {
+    return filename.substr(0, last_dot_pos);
+  }
+}
+
 bool CreateAndWriteDataToFile(absl::string_view file_path,
                               ArrayView<const uint8_t> data) {
   if (test::FileExists(file_path)) {

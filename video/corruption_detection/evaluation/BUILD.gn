@@ -71,6 +71,33 @@ rtc_library("file_based_encoder_with_ivf_transform") {
   ]
 }
 
+rtc_library("h26x_ffmpeg_encoder") {
+  testonly = true
+  sources = [
+    "h26x_ffmpeg_encoder.cc",
+    "h26x_ffmpeg_encoder.h",
+  ]
+  deps = [
+    ":create_ivf_file_from_frames",
+    ":file_based_encoder_with_ivf_transform",
+    ":test_clip",
+    ":utils",
+    "../../../api:rtc_error",
+    "../../../api:sequence_checker",
+    "../../../api/units:data_rate",
+    "../../../api/video:video_frame",
+    "../../../api/video_codecs:video_codecs_api",
+    "../../../rtc_base:checks",
+    "../../../rtc_base:macromagic",
+    "../../../rtc_base:stringutils",
+    "../../../rtc_base/system:no_unique_address",
+    "../../../test:fileutils",
+    "../../../test:test_support",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
+    "//third_party/abseil-cpp/absl/strings:string_view",
+  ]
+}
+
 rtc_library("mock_file_based_decoder") {
   testonly = true
   sources = [ "mock_file_based_decoder.h" ]
@@ -235,6 +262,30 @@ if (rtc_include_tests) {
     ]
   }
 
+  rtc_library("h26x_ffmpeg_encoder_unittest") {
+    testonly = true
+    sources = [ "h26x_ffmpeg_encoder_unittest.cc" ]
+    data = [
+      "../../../resources/ConferenceMotion_1280_720_50.yuv",
+      "resources/test_video.y4m",
+    ]
+    deps = [
+      ":h26x_ffmpeg_encoder",
+      ":test_clip",
+      "../../../api:rtc_error",
+      "../../../api/units:data_rate",
+      "../../../api/video:video_frame",
+      "../../../api/video_codecs:video_codecs_api",
+      "../../../modules/video_coding:video_coding_utility",
+      "../../../rtc_base:stringutils",
+      "../../../rtc_base/system:file_wrapper",
+      "../../../test:fileutils",
+      "../../../test:fileutils_override_api",
+      "../../../test:test_support",
+      "//third_party/abseil-cpp/absl/strings:string_view",
+    ]
+  }
+
   rtc_library("qp_parser_unittest") {
     testonly = true
     sources = [ "qp_parser_unittest.cc" ]
@@ -317,6 +368,7 @@ if (rtc_include_tests) {
     deps = [
       ":av1_qp_parser_unittest",
       ":create_ivf_file_from_frames_unittest",
+      ":h26x_ffmpeg_encoder_unittest",
       ":qp_parser_unittest",
       ":test_clip_unittest",
       ":utils_unittest",

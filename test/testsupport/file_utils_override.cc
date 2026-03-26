@@ -84,8 +84,6 @@ const absl::string_view kResourcesDirName = "resources";
 
 }  // namespace
 
-// Finds the WebRTC src dir.
-// The returned path always ends with a path separator.
 std::optional<std::string> ProjectRootPath() {
 #if defined(WEBRTC_ANDROID)
   return std::string(kAndroidChromiumTestsRoot);

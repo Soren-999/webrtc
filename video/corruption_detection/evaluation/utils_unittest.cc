@@ -137,5 +137,21 @@ TEST(ReadMetadataFromY4mHeaderTest, ReadMetadataFromY4mHeader) {
   EXPECT_EQ(y4m_metadata.framerate, kFrameRate);
 }
 
+TEST(GetFilenameTest, LongPathWithSuffix) {
+  EXPECT_EQ(GetFileNameFromPath("emil/vardar/happy.mp4"), "happy");
+}
+
+TEST(GetFilenameTest, ShortPathWithSuffix) {
+  EXPECT_EQ(GetFileNameFromPath("happy.mp4"), "happy");
+}
+
+TEST(GetFilenameTest, LongPathWithoutSuffix) {
+  EXPECT_EQ(GetFileNameFromPath("emil/vardar/happy"), "happy");
+}
+
+TEST(GetFilenameTest, ShortPathWithoutSuffix) {
+  EXPECT_EQ(GetFileNameFromPath("happy"), "happy");
+}
+
 }  // namespace
 }  // namespace webrtc
