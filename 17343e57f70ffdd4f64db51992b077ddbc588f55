@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1b181e_400d93c7",
+        "filename": "pc/channel.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-26T20:07:50Z",
+      "side": 1,
+      "message": "Had to read this multiple times to parse it right. Suggested text:\n\nTODO: Move header extension logic in the channel classes to the network thread.\nAt the moment, this function does a BlockingCall....\n\n(q: since this is a comment on implementation, not on interface, should it be in the .cc file?)",
+      "fixSuggestions": [
+        {
+          "fixId": "26cfa2aa_d15b4936",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/channel.h",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(webrtc:42222117): Move header extension logic in the channel classes\n  // to the network thread. At the moment, this function does a BlockingCall\n  // to the network thread in order to delegate the check to the transport.\n  // The worker and network threads are commonly configured to map to the same\n"
+            }
+          ]
+        }
+      ],
+      "revId": "17343e57f70ffdd4f64db51992b077ddbc588f55",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
