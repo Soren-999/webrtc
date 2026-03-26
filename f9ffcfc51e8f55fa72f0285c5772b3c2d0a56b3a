@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92057e8_18d10b57",
+        "filename": ".agents/skills/include-cleaner/SKILL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-26T20:11:21Z",
+      "side": 1,
+      "message": "Mention that the tool takes about the same time as a local compile (can be seconds per file), so should not be used in a loop?",
+      "revId": "f9ffcfc51e8f55fa72f0285c5772b3c2d0a56b3a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
