@@ -36,6 +36,7 @@
 #include "api/field_trials.h"
 #include "api/make_ref_counted.h"
 #include "api/media_types.h"
+#include "api/payload_type.h"
 #include "api/priority.h"
 #include "api/rtc_error.h"
 #include "api/rtp_headers.h"
@@ -5200,18 +5201,6 @@ TEST_F(WebRtcVideoChannelTest, SetSendCodecsWithMaxQuantization) {
   EXPECT_EQ(kMaxQuantization, codec->params[kCodecParamMaxQuantization]);
 }
 
-TEST_F(WebRtcVideoChannelTest, SetSendCodecsRejectBadPayloadTypes) {
-  // TODO(pbos): Should we only allow the dynamic range?
-  static const int kIncorrectPayloads[] = {-2, -1, 128, 129};
-  VideoSenderParameters parameters;
-  parameters.codecs.push_back(GetEngineCodec("VP8"));
-  for (int incorrect_id : kIncorrectPayloads) {
-    parameters.codecs[0].id = incorrect_id;
-    EXPECT_FALSE(send_channel_->SetSenderParameters(parameters))
-        << "Bad payload type '" << incorrect_id << "' accepted.";
-  }
-}
-
 TEST_F(WebRtcVideoChannelTest, SetSendCodecsAcceptAllValidPayloadTypes) {
   VideoSenderParameters parameters;
   parameters.codecs.push_back(GetEngineCodec("VP8"));
@@ -5626,7 +5615,7 @@ TEST_F(WebRtcVideoChannelTest,
   VideoReceiverParameters parameters;
   parameters.codecs.push_back(GetEngineCodec("VP8"));
   parameters.codecs.push_back(GetEngineCodec("VP8"));
-  parameters.codecs[1].id += 1;
+  parameters.codecs[1].id = PayloadType(parameters.codecs[1].id + 1);
   EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
 }
 
