@@ -1507,7 +1507,10 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
                                              run_loop()));
 
     if (!client->Init(options, &modified_config, std::move(dependencies),
-                      fss_.get(), network_thread_.get(), worker_thread_.get(),
+                      fss_.get(), network_thread_.get(),
+                      use_same_worker_and_network_thread_
+                          ? network_thread_.get()
+                          : worker_thread_.get(),
                       std::move(event_log_factory), reset_encoder_factory,
                       reset_decoder_factory, create_media_engine)) {
       return nullptr;
@@ -1952,6 +1955,16 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
 
   test::RunLoop& run_loop() { return run_loop_; }
 
+  void set_use_same_worker_and_network_thread(bool value) {
+    use_same_worker_and_network_thread_ = value;
+    if (value) {
+      worker_thread_.reset();
+    } else {
+      RTC_DCHECK(worker_thread_.get())
+          << "This method should only be called once.";
+    }
+  }
+
   SdpSemantics sdp_semantics_;
   const Environment env_;
 
@@ -1972,6 +1985,7 @@ class PeerConnectionIntegrationBaseTest : public ::testing::Test {
   // later.
   std::unique_ptr<Thread> network_thread_;
   std::unique_ptr<Thread> worker_thread_;
+  bool use_same_worker_and_network_thread_ = false;
   // The turn servers and turn customizers should be accessed & deleted on the
   // network thread to avoid a race with the socket read/write that occurs
   // on the network thread.
