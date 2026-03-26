@@ -284,6 +284,12 @@ TEST_P(AudioBufferChannelCountAndOneRateTest, DeinterleavedView) {
       ASSERT_EQ(channel[s], channels[c][s]);
     }
   }
+
+  DeinterleavedView<const float> const_view =
+      static_cast<const AudioBuffer&>(ab).view();
+  EXPECT_EQ(const_view.num_channels(), view.num_channels());
+  EXPECT_EQ(const_view.samples_per_channel(), view.samples_per_channel());
+  EXPECT_EQ(&const_view[0][0], &view[0][0]);
 }
 
 TEST_P(AudioBufferMonoInputDownmixingTest, MonoCaptureStacked) {

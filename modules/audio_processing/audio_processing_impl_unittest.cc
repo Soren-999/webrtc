@@ -124,10 +124,11 @@ class TestRenderPreProcessor : public CustomProcessing {
   ~TestRenderPreProcessor() override = default;
   void Initialize(int /* sample_rate_hz */, int /* num_channels */) override {}
   void Process(AudioBuffer* audio) override {
-    for (size_t k = 0; k < audio->num_channels(); ++k) {
-      std::span<float> channel_view(audio->channels()[k], audio->num_frames());
-      std::transform(channel_view.begin(), channel_view.end(),
-                     channel_view.begin(), ProcessSample);
+    DeinterleavedView<float> view = audio->view();
+    for (size_t k = 0; k < view.num_channels(); ++k) {
+      MonoView<float> channel = view[k];
+      std::transform(channel.begin(), channel.end(), channel.begin(),
+                     ProcessSample);
     }
   }
   std::string ToString() const override { return "TestRenderPreProcessor"; }
