@@ -208,6 +208,22 @@ class DeinterleavedView {
     return (*this)[0];
   }
 
+  // Returns a subview starting at `offset` with `size` channels.
+  DeinterleavedView<T> subview(size_t offset, size_t size) const {
+    RTC_DCHECK_LE(offset + size, num_channels_);
+    if (is_ptr_array()) {
+      return DeinterleavedView<T>(std::get<T* const*>(data_) + offset,
+                                  samples_per_channel_, size);
+    } else {
+      return DeinterleavedView<T>(
+          std::get<T*>(data_) + offset * samples_per_channel_,
+          samples_per_channel_, size);
+    }
+  }
+
+  // Returns a subview of the first `size` channels.
+  DeinterleavedView<T> subview(size_t size) const { return subview(0, size); }
+
   // Zeros out all samples in channels represented by the view.
   void Clear() {
     for (size_t i = 0u; i < num_channels_; ++i) {
@@ -215,6 +231,10 @@ class DeinterleavedView {
       absl::c_fill(view, 0);
     }
   }
+
+  // Returns the pointer array to the channels.
+  // Note: This assumes that the view is backed by an array of pointers.
+  T* const* data() const { return std::get<T* const*>(data_); }
 
  private:
   bool is_ptr_array() const { return std::holds_alternative<T* const*>(data_); }

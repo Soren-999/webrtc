@@ -22,6 +22,8 @@ rtc_library("capture_levels_adjuster") {
 
   deps = [
     "..:audio_buffer",
+    "../../../api:array_view",
+    "../../../api/audio:audio_frame_api",
     "../../../rtc_base:checks",
     "../../../rtc_base:safe_minmax",
   ]

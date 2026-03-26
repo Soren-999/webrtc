@@ -145,6 +145,7 @@ rtc_library("aec3") {
     "..:high_pass_filter",
     "../../../api:field_trials_view",
     "../../../api/audio:aec3_config",
+    "../../../api/audio:audio_frame_api",
     "../../../api/audio:echo_control",
     "../../../api/audio:neural_residual_echo_estimator_api",
     "../../../api/environment",

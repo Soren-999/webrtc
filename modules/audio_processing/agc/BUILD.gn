@@ -25,6 +25,7 @@ rtc_library("agc") {
     "..:audio_buffer",
     "..:audio_frame_view",
     "../../../api:field_trials_view",
+    "../../../api/audio:audio_frame_api",
     "../../../api/audio:audio_processing",
     "../../../api/environment",
     "../../../common_audio",
