@@ -50,7 +50,6 @@ rtc_static_library("ns") {
 
   deps = [
     "..:audio_buffer",
-    "../../../api:array_view",
     "../../../common_audio/third_party/ooura:fft_size_256",
     "../../../rtc_base:checks",
   ]
