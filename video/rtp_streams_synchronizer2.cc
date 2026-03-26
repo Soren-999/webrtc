@@ -34,6 +34,9 @@ namespace {
 constexpr int64_t kStatsLogIntervalMs = 10000;
 constexpr TimeDelta kSyncInterval = TimeDelta::Millis(1000);
 
+// Threshold before a stream is considered starved/paused.
+constexpr int64_t kStreamStarvationTimeoutMs = 5000;
+
 bool UpdateMeasurements(StreamSynchronization::Measurements* stream,
                         const Syncable::Info& info) {
   stream->latest_timestamp = info.latest_received_capture_rtp_timestamp;
@@ -102,26 +105,48 @@ void RtpStreamsSynchronizer::UpdateDelay() {
     log_stats = true;
   }
 
+  // Snapshot previous packet receive times.
   int64_t last_audio_receive_time_ms =
       audio_measurement_.latest_receive_time_ms;
-  std::optional<Syncable::Info> audio_info = syncable_audio_->GetInfo();
-  if (!audio_info || !UpdateMeasurements(&audio_measurement_, *audio_info)) {
-    return;
-  }
-
-  if (last_audio_receive_time_ms == audio_measurement_.latest_receive_time_ms) {
-    // No new audio packet has been received since last update.
-    return;
-  }
-
   int64_t last_video_receive_ms = video_measurement_.latest_receive_time_ms;
+
+  // Safely attempt to update measurements for both streams.
+  std::optional<Syncable::Info> audio_info = syncable_audio_->GetInfo();
+  bool audio_updated =
+      audio_info && UpdateMeasurements(&audio_measurement_, *audio_info);
+
   std::optional<Syncable::Info> video_info = syncable_video_->GetInfo();
-  if (!video_info || !UpdateMeasurements(&video_measurement_, *video_info)) {
-    return;
+  bool video_updated =
+      video_info && UpdateMeasurements(&video_measurement_, *video_info);
+
+  // Determine if brand new packets arrived during this tick.
+  bool new_audio = audio_updated && (last_audio_receive_time_ms !=
+                                     audio_measurement_.latest_receive_time_ms);
+  bool new_video = video_updated && (last_video_receive_ms !=
+                                     video_measurement_.latest_receive_time_ms);
+
+  // Evaluate Starvation State (ignoring uninitialized streams where time == 0)
+  bool audio_starved = (audio_measurement_.latest_receive_time_ms > 0) &&
+                       (now_ms - audio_measurement_.latest_receive_time_ms >
+                        kStreamStarvationTimeoutMs);
+  bool video_starved = (video_measurement_.latest_receive_time_ms > 0) &&
+                       (now_ms - video_measurement_.latest_receive_time_ms >
+                        kStreamStarvationTimeoutMs);
+
+  // If either stream is starved, clear artificial sync delays.
+  if (audio_starved || video_starved) {
+    if (audio_starved && video_info) {
+      syncable_video_->SetMinimumPlayoutDelay(TimeDelta::Zero());
+    }
+    if (video_starved && audio_info) {
+      syncable_audio_->SetMinimumPlayoutDelay(TimeDelta::Zero());
+    }
+    return;  // Exit early, no sync possible while a stream is starved.
   }
 
-  if (last_video_receive_ms == video_measurement_.latest_receive_time_ms) {
-    // No new video packet has been received since last update.
+  // If we aren't starved, we still wait for BOTH streams to have new packets
+  // before recalculating the relative offset.
+  if (!new_audio || !new_video) {
     return;
   }
 
