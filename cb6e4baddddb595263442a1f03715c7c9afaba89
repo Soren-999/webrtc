@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d43a19_a608b8a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-27T15:57:31Z",
+      "side": 1,
+      "message": "Postponing api due to higher risk of downstream projects depending on transitive include of the api/array_view.h\nAt least chromium should be updated (https://crrev.com/c/7705840) no to do so.",
+      "revId": "cb6e4baddddb595263442a1f03715c7c9afaba89",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
