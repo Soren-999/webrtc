@@ -85,6 +85,24 @@
       "parentUuid": "7538a7b5_bd28d74d",
       "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32010f13_59c54d2d",
+        "filename": "api/payload_type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-03-27T12:47:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e1360f1_a24f54a8",
+      "revId": "7cfd35c42bc754f495dcc2d5466ba50a1439fc56",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
