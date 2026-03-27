@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81af9bf2_a433cd94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-27T09:32:18Z",
+      "side": 1,
+      "message": "reverting was a bit of a mess due to https://webrtc-review.googlesource.com/c/src/+/460320 so I couldn\u0027t split up into vanilla reland and the readdition but that one is easy to spot",
+      "revId": "c9711fbd735ecac81eb65fe2976a0464b8fe83ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
