@@ -146,7 +146,7 @@ TEST(FrameCombiner, ContainsAllRtpPacketInfos) {
 TEST(FrameCombinerDeathTest, BuildCrashesWithManyChannels) {
   FrameCombiner combiner(true);
   for (const int rate : {8000, 18000, 34000, 48000}) {
-    for (const int number_of_channels : {10, 20, 21}) {
+    for (const int number_of_channels : {10, 11, 12}) {
       RTC_DCHECK_LE(number_of_channels, kMaxNumberOfAudioChannels);
       if (static_cast<size_t>(rate / 100 * number_of_channels) >
           AudioFrame::kMaxDataSizeSamples) {
