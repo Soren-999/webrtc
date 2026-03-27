@@ -70,6 +70,30 @@
       },
       "revId": "a32d5d87ac77978794dbe0fbcca076c72b1617a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54215ddb_429f7b45",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-03-27T08:29:29Z",
+      "side": 0,
+      "message": "Sounds good to me. Maybe add a comment as well. Sooner or later that violation of .h/c pair should be fixed.",
+      "parentUuid": "0bbb5cef_a3bebb20",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 25
+      },
+      "revId": "a32d5d87ac77978794dbe0fbcca076c72b1617a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
