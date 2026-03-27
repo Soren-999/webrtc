@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fcaf8eb_233c670a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-27T17:51:28Z",
+      "side": 1,
+      "message": "I refactored some more (moved constants into class, renamed class to not conflict with the other libaom av1 encoder, minor cleanups). Feel free to have another pass.",
+      "revId": "1df67a584c2f70f14a50e348f70ce654dc5e7dd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
