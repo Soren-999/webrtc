@@ -2474,6 +2474,7 @@ void SdpOfferAnswerHandler::ApplyRemoteDescriptionUpdateTransceiverState(
                        << " since the media section was rejected.";
       worker_tasks.push_back(transceiver->GetStopTransceiverProcedure());
     }
+    transceiver->SetRtpHeaderEncryptionNegotiated(media_desc->cryptex());
     if (!content->rejected && RtpTransceiverDirectionHasRecv(local_direction)) {
       if (!media_desc->streams().empty() &&
           media_desc->streams()[0].has_ssrcs()) {
