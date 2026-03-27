@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53771d17_44ef9492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "You\u0027re spending too much time modifying Plan B only code. Don\u0027t do that.\n\nAlso, I think you need to think about what a null callback means.\nIs threading a callback through all these interfaces the only way to do this? When is it supposed to be called? Should you document that in the relevant .h file?",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9543a3a_d486dd6c",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "Don\u0027t bother to change PlanB-only constructors.\n\nYou can handle the non-presence of the callback at the place where you call it.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d3ca5f_82a830e1",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "The comment says this too is Plan B.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668e8896_b1bf52e6",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "CreateSender is marked PLAN_B_ONLY - check the .h file.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9704df00_44e7d8fb",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "This should be unnecessary if you don\u0027t modify the Plan B constructors.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206396a5_b2b9681d",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "if you want a null object, nullptr is a more explicit way of writing it.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becc25d1_845db5ac",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "Why the two different patterns of passing \"nothing\"?\n\nBTW, both are likely to cause a crash if you try to call them.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5afcc7_8400fec9",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "Don\u0027t mention Plan B here. It is only confusing. A string like \"Rejected for testing\" is better.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80038a97_51b07b00",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "Add \"using ::testing::HasSubstr\" at the top of the file instead of prefixing each occurence.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e9d8d6_cfcc281f",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c096ab94_07206d5f",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T14:58:29Z",
+      "side": 1,
+      "message": "This seems like a strange expectation if the problem is that the callback is null.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
