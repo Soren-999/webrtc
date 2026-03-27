@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9329b1_1b03fac3",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-03-27T08:22:01Z",
+      "side": 0,
+      "message": "Removing this one, while correct from a .h inclusion point of view, opens the door to linker errors.\n\nFor example `WebRtcSpl_MaxAbsValueW16Neon`. This target uses `WebRtcSpl_MaxAbsValueW16` which is defined in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/common_audio/signal_processing/spl_init.c;l\u003d21;drc\u003d225842ced8b6141f63b725c97084fcb2654e011c and is part of `common_audio_c` (so far all OK).\n\nThe issue comes from the violation of https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide/h-cc-pairs.md by `WebRtcSpl_MaxAbsValueW16Neon` (which is the value assigned to `WebRtcSpl_MaxAbsValueW16` in the previous link).\n\n`WebRtcSpl_MaxAbsValueW16Neon` is declared in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/common_audio/signal_processing/include/signal_processing_library.h;l\u003d139;drc\u003d1270f5ce74e0ca083faf0505dc4e27b79b6ab86b (all OK here, that is also in `common_audio_c`) but it is defined in https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/common_audio/signal_processing/min_max_operations_neon.c;l\u003d18;drc\u003d7300bab325dd4f0d4daa36ae3ddd5ab3f89668d2 and this is an issue because that is part of `common_audio_neon_c` and that is only depended on by the chain `common_audio -\u003e common_audio_neon -\u003e common_audio_neon_c` (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/common_audio/BUILD.gn;l\u003d66-68;drc\u003d3b85fe40c2bd57125efed70df59793bdec6957d2).\n\nThere are 2 options here:\n\n1. Add back common_audio and make sure iwyu doesn\u0027t remove it (maybe with a comment and a bug to fix and comply with https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide/h-cc-pairs.md).\n\n2. Do a deeper refactoring and make code comply with https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide/h-cc-pairs.md.",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 25
+      },
+      "revId": "a32d5d87ac77978794dbe0fbcca076c72b1617a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
