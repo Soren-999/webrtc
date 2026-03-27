@@ -995,4 +995,36 @@ TEST(AudioProcessingImplTest, DoesNotFailProcessReverseStreamAfterApplyConfig) {
                                       stream_config, frame.data()));
 }
 
+TEST(AudioProcessingImplTest, GetLinearAecOutputChecksBufferSizes) {
+  auto echo_control_factory = std::make_unique<MockEchoControlFactory>();
+  scoped_refptr<AudioProcessing> apm =
+      BuiltinAudioProcessingBuilder()
+          .SetEchoControlFactory(std::move(echo_control_factory))
+          .Build(CreateEnvironment());
+
+  AudioProcessing::Config config;
+  config.echo_canceller.enabled = true;
+  config.echo_canceller.export_linear_aec_output = true;
+  apm->ApplyConfig(config);
+
+  // Set up 2 capture channels
+  constexpr int kSampleRateHz = 16000;
+  constexpr size_t kNumChannels = 2;
+  StreamConfig capture_config(kSampleRateHz, kNumChannels);
+  std::array<int16_t, kNumChannels * kSampleRateHz / 100> frame;
+  frame.fill(0);
+
+  // Initialize and process first frame to get linear output activated
+  apm->ProcessStream(frame.data(), capture_config, capture_config,
+                     frame.data());
+
+  // Intentionally small buffer (1 channel instead of 2)
+  std::vector<std::array<float, 160>> small_output(1);
+  EXPECT_FALSE(apm->GetLinearAecOutput(small_output));
+
+  // Correct buffer size
+  std::vector<std::array<float, 160>> correct_output(2);
+  EXPECT_TRUE(apm->GetLinearAecOutput(correct_output));
+}
+
 }  // namespace webrtc
