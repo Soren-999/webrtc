@@ -22,6 +22,30 @@
       },
       "revId": "a32d5d87ac77978794dbe0fbcca076c72b1617a1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbb5cef_a3bebb20",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-27T08:26:37Z",
+      "side": 0,
+      "message": "probably easier to bring it back - linker errors are somewhat common and I gave up the hope that this can be fully automated already. We do have a \" # keep\" tag.",
+      "parentUuid": "ce9329b1_1b03fac3",
+      "range": {
+        "startLine": 537,
+        "startChar": 4,
+        "endLine": 537,
+        "endChar": 25
+      },
+      "revId": "a32d5d87ac77978794dbe0fbcca076c72b1617a1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
