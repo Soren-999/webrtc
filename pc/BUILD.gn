@@ -209,6 +209,7 @@ rtc_library("jsep_transport") {
     "../api:rtc_error",
     "../api:scoped_refptr",
     "../api:sequence_checker",
+    "../api/crypto:options",
     "../api/transport:datagram_transport_interface",
     "../media:rtc_data_sctp_transport_internal",
     "../p2p:dtls_transport_internal",
@@ -697,6 +698,7 @@ rtc_library("srtp_session") {
   deps = [
     "../api:field_trials_view",
     "../api:sequence_checker",
+    "../media:rtp_utils",
     "../modules/rtp_rtcp:rtp_rtcp_format",
     "../rtc_base:buffer",
     "../rtc_base:byte_order",
