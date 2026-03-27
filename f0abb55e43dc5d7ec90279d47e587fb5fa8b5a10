@@ -34,6 +34,24 @@
       ],
       "revId": "f0abb55e43dc5d7ec90279d47e587fb5fa8b5a10",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a69da6_8ffda21d",
+        "filename": "pc/scoped_operations_batcher.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-27T09:26:41Z",
+      "side": 1,
+      "message": "Done. I renamed both methods so that we wouldn\u0027t have push_back and PushBackWithFinalizer. Now it\u0027s just Add and AddWithFinalizer.",
+      "parentUuid": "ae89e969_03d70d07",
+      "revId": "f0abb55e43dc5d7ec90279d47e587fb5fa8b5a10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
