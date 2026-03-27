@@ -70,6 +70,30 @@
       },
       "revId": "c22d25a6b618f407292fbcf2f23e447a9576ab11",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8703ec7e_c56bbb23",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-03-27T12:39:26Z",
+      "side": 1,
+      "message": "I think you can open a new one (the situation with the common_audio SIMD symbols is a non trivial refactoring).",
+      "parentUuid": "b59bec98_38865557",
+      "range": {
+        "startLine": 522,
+        "startChar": 28,
+        "endLine": 522,
+        "endChar": 37
+      },
+      "revId": "c22d25a6b618f407292fbcf2f23e447a9576ab11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
