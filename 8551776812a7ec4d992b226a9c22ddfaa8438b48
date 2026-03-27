@@ -16,6 +16,24 @@
       "message": "Why was this test removed?",
       "revId": "8551776812a7ec4d992b226a9c22ddfaa8438b48",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6fe173_9cc8aa4f",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5213,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-27T13:01:11Z",
+      "side": 0,
+      "message": "ah - that should have been restored.\nIt generates an invalid PT, which I did a DCHECK on at one point (and will again). So SetSenderParameters won\u0027t be able to get an incorrect ID, because incorrect IDs can\u0027t be created once that fix is in - it will error out when we attempt to create the ID. But the -1 case (NotSet) still needs testing here. Restoring.",
+      "parentUuid": "3c615209_bc3eae58",
+      "revId": "8551776812a7ec4d992b226a9c22ddfaa8438b48",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
