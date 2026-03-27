@@ -142,6 +142,30 @@
       },
       "revId": "c22d25a6b618f407292fbcf2f23e447a9576ab11",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a0551a_fb88e34c",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-27T15:32:03Z",
+      "side": 1,
+      "message": "Tricky indeed! Updated the bug reference, thanks!",
+      "parentUuid": "6f271fe8_9d7c02f6",
+      "range": {
+        "startLine": 522,
+        "startChar": 28,
+        "endLine": 522,
+        "endChar": 37
+      },
+      "revId": "c22d25a6b618f407292fbcf2f23e447a9576ab11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
