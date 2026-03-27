@@ -1649,7 +1649,20 @@ bool AudioProcessingImpl::GetLinearAecOutput(
   RTC_DCHECK(linear_aec_buffer);
   if (linear_aec_buffer) {
     RTC_DCHECK_EQ(1, linear_aec_buffer->num_bands());
-    RTC_DCHECK_EQ(linear_output.size(), linear_aec_buffer->num_channels());
+
+    if (linear_output.size() < linear_aec_buffer->num_channels()) {
+      RTC_LOG(LS_ERROR) << "Provided linear AEC output buffer holds "
+                        << linear_output.size() << " channels, but "
+                        << linear_aec_buffer->num_channels()
+                        << " channels are expected.";
+      return false;
+    }
+
+    if (linear_aec_buffer->num_frames() != 160) {
+      RTC_LOG(LS_ERROR) << "AEC buffer has " << linear_aec_buffer->num_frames()
+                        << " frames, but 160 is expected.";
+      return false;
+    }
 
     for (size_t ch = 0; ch < linear_aec_buffer->num_channels(); ++ch) {
       RTC_DCHECK_EQ(linear_output[ch].size(), linear_aec_buffer->num_frames());
