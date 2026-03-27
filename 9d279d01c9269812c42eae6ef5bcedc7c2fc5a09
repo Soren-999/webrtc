@@ -16,6 +16,23 @@
       "message": "Here lies a TODO from 2016",
       "revId": "9d279d01c9269812c42eae6ef5bcedc7c2fc5a09",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4977da28_c04a2df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-27T09:19:32Z",
+      "side": 1,
+      "message": "might make sense to grep for TODOs from people who left and then investigate how many are still unresolved ;-)",
+      "revId": "9d279d01c9269812c42eae6ef5bcedc7c2fc5a09",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
