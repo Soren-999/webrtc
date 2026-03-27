@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <map>
 #include <memory>
 #include <optional>
 #include <string>
@@ -112,6 +113,8 @@ class RtpTransport : public RtpTransportInternal {
 
   bool UnregisterRtpDemuxerSink(RtpPacketSinkInterface* sink) override;
 
+  void SetActivePayloadTypeDemuxing(bool enabled) override;
+
  protected:
   // These methods will be used in the subclasses.
   void DemuxPacket(CopyOnWriteBuffer packet,
@@ -162,8 +165,11 @@ class RtpTransport : public RtpTransportInternal {
   bool received_rtp_with_ecn_ = false;
   bool rtp_ready_to_send_ = false;
   bool rtcp_ready_to_send_ = false;
+  bool payload_type_demuxing_enabled_ = true;
 
   RtpDemuxer rtp_demuxer_;
+
+  std::map<RtpPacketSinkInterface*, RtpDemuxerCriteria> sinks_;
 
   // Used for identifying the MID for RtpDemuxer.
   RtpHeaderExtensionMap header_extension_map_
