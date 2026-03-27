@@ -118,6 +118,30 @@
       },
       "revId": "c22d25a6b618f407292fbcf2f23e447a9576ab11",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f271fe8_9d7c02f6",
+        "filename": "modules/audio_coding/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-03-27T13:43:12Z",
+      "side": 1,
+      "message": "https://issues.webrtc.org/issues/496700738\n\nThis is more easier than it sounds. I tried to explain it in the bug. It boils down to this part:\n\n\nThe **declaration** and the **definition** are in 2 different targets. Which means that GN and IWYU cannot enforce the dependency on the target with the **definition**. They will enforce a dependency on the target with the **declaration** and linker errors can happen when dependencies are refactored (no way to know that a dependency was providing the linker with the object file that has the definition).",
+      "parentUuid": "e09f3f66_4fb4c64e",
+      "range": {
+        "startLine": 522,
+        "startChar": 28,
+        "endLine": 522,
+        "endChar": 37
+      },
+      "revId": "c22d25a6b618f407292fbcf2f23e447a9576ab11",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
