@@ -33,7 +33,7 @@ public class RtpCapabilities {
 
     public CodecCapability() {}
 
-    @CalledByNative("CodecCapability")
+    @CalledByNative
     CodecCapability(int preferredPayloadType, String name, MediaStreamTrack.MediaType kind,
         Integer clockRate, Integer numChannels, String mimeType, Map<String, String> parameters) {
       this.preferredPayloadType = preferredPayloadType;
@@ -45,33 +45,41 @@ public class RtpCapabilities {
       this.mimeType = mimeType;
     }
 
-    @CalledByNative("CodecCapability")
+    @CalledByNative
     int getPreferredPayloadType() {
       return preferredPayloadType;
     }
 
-    @CalledByNative("CodecCapability")
+    @CalledByNative
     String getName() {
       return name;
     }
 
-    @CalledByNative("CodecCapability")
+    @CalledByNative
     MediaStreamTrack.MediaType getKind() {
       return kind;
     }
 
-    @CalledByNative("CodecCapability")
+    @CalledByNative
     Integer getClockRate() {
       return clockRate;
     }
 
-    @CalledByNative("CodecCapability")
+    @CalledByNative
     Integer getNumChannels() {
       return numChannels;
     }
 
+<<<<<<< PATCH SET (ee1b5576a3c6ef3b392685b677a864c6d7607d41 Remove obsolete @CalledByNative annotation values)
+    @CalledByNative
+    Map getParameters() {
+||||||| BASE      (4070f1298af0dedb669526aa829d353820bd93f0 Use GlobalSimulatedTimeController in PortTest)
+    @CalledByNative("CodecCapability")
+    Map getParameters() {
+=======
     @CalledByNative("CodecCapability")
     Map<String, String> getParameters() {
+>>>>>>> BASE      (ffda878663d2424f0e2b889a3f63cf715f37b2dc Extract SDP bandwidth histogram reporting to a helper functi)
       return parameters;
     }
   }
@@ -81,24 +89,24 @@ public class RtpCapabilities {
     private final int preferredId;
     private final boolean preferredEncrypted;
 
-    @CalledByNative("HeaderExtensionCapability")
+    @CalledByNative
     HeaderExtensionCapability(String uri, int preferredId, boolean preferredEncrypted) {
       this.uri = uri;
       this.preferredId = preferredId;
       this.preferredEncrypted = preferredEncrypted;
     }
 
-    @CalledByNative("HeaderExtensionCapability")
+    @CalledByNative
     public String getUri() {
       return uri;
     }
 
-    @CalledByNative("HeaderExtensionCapability")
+    @CalledByNative
     public int getPreferredId() {
       return preferredId;
     }
 
-    @CalledByNative("HeaderExtensionCapability")
+    @CalledByNative
     public boolean getPreferredEncrypted() {
       return preferredEncrypted;
     }
