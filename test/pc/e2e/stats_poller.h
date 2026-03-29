@@ -29,7 +29,7 @@
 namespace webrtc {
 namespace webrtc_pc_e2e {
 
-// Helper class that will notify all the webrtc::test::StatsObserverInterface
+// Helper class that will notify all the test::StatsObserverInterface
 // objects subscribed.
 class InternalStatsObserver : public RTCStatsCollectorCallback {
  public:
@@ -45,15 +45,19 @@ class InternalStatsObserver : public RTCStatsCollectorCallback {
   void OnStatsDelivered(
       const scoped_refptr<const RTCStatsReport>& report) override;
 
+  bool IsPolling() const;
+
  private:
   std::string pc_label_;
-  StatsProvider* peer_;
+  StatsProvider* const peer_;
   std::vector<StatsObserverInterface*> observers_;
+  mutable Mutex mutex_;
+  int pending_requests_ RTC_GUARDED_BY(mutex_) = 0;
 };
 
 // Helper class to invoke GetStats on a PeerConnection by passing a
-// webrtc::StatsObserver that will notify all the
-// webrtc::test::StatsObserverInterface subscribed.
+// StatsObserver that will notify all the test::StatsObserverInterface
+// subscribed.
 class StatsPoller {
  public:
   StatsPoller(std::vector<StatsObserverInterface*> observers,
@@ -63,6 +67,8 @@ class StatsPoller {
 
   void PollStatsAndNotifyObservers();
 
+  bool IsPolling() const;
+
   void RegisterParticipantInCall(absl::string_view peer_name,
                                  StatsProvider* peer);
   // Unregister participant from stats poller. Returns true if participant was
@@ -71,7 +77,7 @@ class StatsPoller {
 
  private:
   const std::vector<StatsObserverInterface*> observers_;
-  webrtc::Mutex mutex_;
+  mutable Mutex mutex_;
   std::vector<scoped_refptr<InternalStatsObserver>> pollers_
       RTC_GUARDED_BY(mutex_);
 };

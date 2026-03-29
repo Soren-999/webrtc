@@ -415,6 +415,11 @@ void PeerConnectionE2EQualityTest::Run(RunParams run_params) {
     // Get final end-of-call stats.
     stats_poller.PollStatsAndNotifyObservers();
   });
+
+  // Wait until the final stats collection is fully resolved across all peers.
+  ASSERT_TRUE(time_controller_.Wait(
+      [&stats_poller]() { return !stats_poller.IsPolling(); },
+      kDefaultTimeout));
   // We need to detach AEC dumping from peers, because dump uses `task_queue_`
   // inside.
   alice_->DetachAecDump();
