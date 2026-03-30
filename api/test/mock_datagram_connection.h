@@ -12,11 +12,11 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <type_traits>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
-#include "api/array_view.h"
 #include "api/candidate.h"
 #include "api/datagram_connection.h"
 #include "p2p/base/transport_description.h"
@@ -45,7 +45,7 @@ class MockDatagramConnection : public DatagramConnection {
               (override));
   MOCK_METHOD(void,
               SendPackets,
-              (ArrayView<PacketSendParameters> packets),
+              (std::span<PacketSendParameters> packets),
               (override));
   MOCK_METHOD(void,
               Terminate,
