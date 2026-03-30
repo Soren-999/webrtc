@@ -89,6 +89,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "125ebedd_04ddec24",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder_v2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-30T11:16:45Z",
+      "side": 1,
+      "message": "Double checked - no functional changes were done. However:\n* Some minor but functionally identical differences (an alias was not use in the same way, using the LibaomAv1VideoEncoderV2::kConstant vs just kConstant etc).\n* Weirdly, in the new home the exact same code as before did not compile. clang complains about unsafe buffer usage. I\u0027ve added ArrayView indirections to work around that.",
+      "parentUuid": "9599e9dc_dca27202",
+      "range": {
+        "startLine": 344,
+        "startChar": 27,
+        "endLine": 344,
+        "endChar": 47
+      },
+      "revId": "1df67a584c2f70f14a50e348f70ce654dc5e7dd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0586869_11138af4",
