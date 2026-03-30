@@ -16,6 +16,52 @@
       "message": "I refactored some more (moved constants into class, renamed class to not conflict with the other libaom av1 encoder, minor cleanups). Feel free to have another pass.",
       "revId": "1df67a584c2f70f14a50e348f70ce654dc5e7dd3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17accda7_a43a5819",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder_v2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-03-30T07:30:59Z",
+      "side": 1,
+      "message": "Why are the comments describing this function removed?",
+      "range": {
+        "startLine": 344,
+        "startChar": 27,
+        "endLine": 344,
+        "endChar": 47
+      },
+      "revId": "1df67a584c2f70f14a50e348f70ce654dc5e7dd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0586869_11138af4",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-03-30T07:30:59Z",
+      "side": 1,
+      "message": "I didn\u0027t think about this initially, but I think these things should only be available through the encoder factory, no?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "1df67a584c2f70f14a50e348f70ce654dc5e7dd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
