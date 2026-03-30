@@ -11,9 +11,9 @@
 #include "api/audio_options.h"
 
 #include <optional>
+#include <span>
 #include <string>
 
-#include "api/array_view.h"
 #include "rtc_base/strings/string_builder.h"
 
 namespace webrtc {
