@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4532c38_43c51e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-30T07:49:52Z",
+      "side": 1,
+      "message": "Implementing the option `3.` in https://chromium-review.googlesource.com/c/chromium/src/+/7660639/comments/d52475e9_12313bab\n\nhttps://learn.microsoft.com/en-us/windows/uwp/audio-video-camera/screen-capture#create-a-capture-frame-pool-and-capture-session",
+      "revId": "4284c4be52c9ad15f62b41e07ff55fa04750f00b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
