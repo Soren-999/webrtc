@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcbeb36_1245ee4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T15:32:24Z",
+      "side": 1,
+      "message": "follow up of the https://webrtc-review.googlesource.com/c/src/+/460380\nthat moved code from api/ where ArrayView-\u003estd::span wasn\u0027t done yet into modules/ where all mentions of the ArrayView were already cleaned out",
+      "revId": "83cb3c2c6e347b30cd4242535aa0d931305437cc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
