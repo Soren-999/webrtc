@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed657e44_09900137",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder_v2.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-30T09:30:47Z",
+      "side": 1,
+      "message": "Ah, I missed that. Thanks Gemini!",
+      "parentUuid": "17accda7_a43a5819",
+      "range": {
+        "startLine": 344,
+        "startChar": 27,
+        "endLine": 344,
+        "endChar": 47
+      },
+      "revId": "1df67a584c2f70f14a50e348f70ce654dc5e7dd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0586869_11138af4",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-30T07:30:59Z",
       "side": 1,
       "message": "I didn\u0027t think about this initially, but I think these things should only be available through the encoder factory, no?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "1df67a584c2f70f14a50e348f70ce654dc5e7dd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b069f16f_7e7dcfb9",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder_v2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-03-30T09:30:47Z",
+      "side": 1,
+      "message": "I\u0027ve made them private. The problem now is that we\u0027re getting duplications - since the encoder implementation needs to have most of those constants too. Not sure I like this better...",
+      "parentUuid": "e0586869_11138af4",
       "range": {
         "startLine": 36,
         "startChar": 0,
