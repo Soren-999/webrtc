@@ -3978,6 +3978,7 @@ class PeerConnectionMediaConfigTest : public ::testing::Test {
 
   std::unique_ptr<Thread> network_thread_;
   std::unique_ptr<Thread> worker_thread_;
+  AutoThread signaling_thread_;
   scoped_refptr<PeerConnectionFactoryForTest> pcf_;
   MockPeerConnectionObserver observer_;
 };
