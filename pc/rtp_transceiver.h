@@ -381,7 +381,6 @@ class RtpTransceiver : public RtpTransceiverInterface {
                                   SdpType type);
   RTCError SetChannelRemoteContent(const MediaContentDescription* content,
                                    SdpType type);
-  bool SetChannelPayloadTypeDemuxingEnabled(bool enabled);
   void EnableChannel(bool enable);
   const std::vector<StreamParams>& channel_local_streams() const;
   const std::vector<StreamParams>& channel_remote_streams() const;

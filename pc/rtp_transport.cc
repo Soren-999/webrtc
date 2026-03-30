@@ -341,17 +341,25 @@ void RtpTransport::RebuildMergedMap() {
   header_extension_map_ = std::move(merged_map);
 }
 
+void RtpTransport::SetActivePayloadTypeDemuxing(bool enabled) {
+  rtp_demuxer_.set_use_payload_type_demuxing(enabled);
+}
+
 bool RtpTransport::RegisterRtpDemuxerSink(const RtpDemuxerCriteria& criteria,
                                           RtpPacketSinkInterface* sink) {
   rtp_demuxer_.RemoveSink(sink);
+
   if (!rtp_demuxer_.AddSink(criteria, sink)) {
     RTC_LOG(LS_ERROR) << "Failed to register the sink for RTP demuxer.";
     return false;
   }
+  sinks_.erase(sink);
+  sinks_.insert({sink, criteria});
   return true;
 }
 
 bool RtpTransport::UnregisterRtpDemuxerSink(RtpPacketSinkInterface* sink) {
+  sinks_.erase(sink);
   if (!rtp_demuxer_.RemoveSink(sink)) {
     RTC_LOG(LS_ERROR) << "Failed to unregister the sink for RTP demuxer.";
     return false;

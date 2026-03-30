@@ -20,6 +20,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/container/flat_hash_map.h"
 #include "absl/strings/string_view.h"
 #include "api/field_trials_view.h"
 #include "api/rtc_error.h"
@@ -112,6 +113,8 @@ class RtpTransport : public RtpTransportInternal {
 
   bool UnregisterRtpDemuxerSink(RtpPacketSinkInterface* sink) override;
 
+  void SetActivePayloadTypeDemuxing(bool enabled) override;
+
  protected:
   // These methods will be used in the subclasses.
   void DemuxPacket(CopyOnWriteBuffer packet,
@@ -164,6 +167,8 @@ class RtpTransport : public RtpTransportInternal {
   bool rtcp_ready_to_send_ = false;
 
   RtpDemuxer rtp_demuxer_;
+
+  absl::flat_hash_map<RtpPacketSinkInterface*, RtpDemuxerCriteria> sinks_;
 
   // Used for identifying the MID for RtpDemuxer.
   RtpHeaderExtensionMap header_extension_map_
