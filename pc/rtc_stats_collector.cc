@@ -2320,15 +2320,23 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
 
     if (stats.has_channel) {
       if (stats.media_type == MediaType::AUDIO) {
-        AddChannelStats(voice_send_stats,
-                        transceiver->voice_media_send_channel());
-        AddChannelStats(voice_receive_stats,
-                        transceiver->voice_media_receive_channel());
+        VoiceMediaSendChannelInterface* voice_send =
+            transceiver->voice_media_send_channel();
+        VoiceMediaReceiveChannelInterface* voice_recv =
+            transceiver->voice_media_receive_channel();
+        refs.send_channel = voice_send;
+        refs.receive_channel = voice_recv;
+        AddChannelStats(voice_send_stats, voice_send);
+        AddChannelStats(voice_receive_stats, voice_recv);
       } else if (stats.media_type == MediaType::VIDEO) {
-        AddChannelStats(video_send_stats,
-                        transceiver->video_media_send_channel());
-        AddChannelStats(video_receive_stats,
-                        transceiver->video_media_receive_channel());
+        VideoMediaSendChannelInterface* video_send =
+            transceiver->video_media_send_channel();
+        VideoMediaReceiveChannelInterface* video_recv =
+            transceiver->video_media_receive_channel();
+        refs.send_channel = video_send;
+        refs.receive_channel = video_recv;
+        AddChannelStats(video_send_stats, video_send);
+        AddChannelStats(video_receive_stats, video_recv);
       } else {
         RTC_DCHECK_NOTREACHED();
       }
@@ -2396,15 +2404,8 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
       for (const auto& sender : stats.sender_infos) {
         RtpParameters params;
         if (sender.ssrc != 0 && stats.has_channel) {
-          auto& transceiver = refs.transceiver;
-          MediaSendChannelInterface* media_channel =
-              (stats.media_type == MediaType::AUDIO)
-                  ? static_cast<MediaSendChannelInterface*>(
-                        transceiver->voice_media_send_channel())
-                  : static_cast<MediaSendChannelInterface*>(
-                        transceiver->video_media_send_channel());
-          if (media_channel) {
-            params = media_channel->GetRtpSendParameters(sender.ssrc);
+          if (refs.send_channel) {
+            params = refs.send_channel->GetRtpSendParameters(sender.ssrc);
           }
         }
         // `sender_parameters` must be the same size as `stats.sender_infos` to
@@ -2421,21 +2422,18 @@ RTCStatsCollector::PrepareTransceiverStatsInfosAndCallStats_s_w() {
       std::optional<VoiceMediaInfo> voice_media_info;
       std::optional<VideoMediaInfo> video_media_info;
       if (stats.has_channel) {
-        auto& transceiver = refs.transceiver;
         if (stats.media_type == MediaType::AUDIO) {
-          auto voice_send_channel = transceiver->voice_media_send_channel();
-          auto voice_receive_channel =
-              transceiver->voice_media_receive_channel();
           voice_media_info = VoiceMediaInfo(
-              std::move(voice_send_stats[voice_send_channel]),
-              std::move(voice_receive_stats[voice_receive_channel]));
+              std::move(
+                  voice_send_stats[refs.send_channel->AsVoiceSendChannel()]),
+              std::move(voice_receive_stats[refs.receive_channel
+                                                ->AsVoiceReceiveChannel()]));
         } else if (stats.media_type == MediaType::VIDEO) {
-          auto video_send_channel = transceiver->video_media_send_channel();
-          auto video_receive_channel =
-              transceiver->video_media_receive_channel();
           video_media_info = VideoMediaInfo(
-              std::move(video_send_stats[video_send_channel]),
-              std::move(video_receive_stats[video_receive_channel]));
+              std::move(
+                  video_send_stats[refs.send_channel->AsVideoSendChannel()]),
+              std::move(video_receive_stats[refs.receive_channel
+                                                ->AsVideoReceiveChannel()]));
         }
       }
 

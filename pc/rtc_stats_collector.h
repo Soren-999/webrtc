@@ -35,6 +35,7 @@
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/timestamp.h"
 #include "call/call.h"
+#include "media/base/media_channel.h"
 #include "pc/data_channel_utils.h"
 #include "pc/peer_connection_internal.h"
 #include "pc/rtp_receiver.h"
@@ -53,6 +54,10 @@ namespace webrtc {
 
 class RtpSenderInternal;
 class RtpReceiverInternal;
+class VoiceMediaSendChannelInterface;
+class VoiceMediaReceiveChannelInterface;
+class VideoMediaSendChannelInterface;
+class VideoMediaReceiveChannelInterface;
 
 // Structure for tracking stats about each RtpTransceiver managed by the
 // PeerConnection. This can either by a Plan B style or Unified Plan style
@@ -78,6 +83,19 @@ struct RtpTransceiverStatsInfo {
 struct TransceiverReferences {
   scoped_refptr<RtpTransceiver> transceiver;
   std::vector<scoped_refptr<RtpReceiverInternal>> receivers;
+  // TODO: b/481443652 - These pointers are stored in
+  // PrepareTransceiverStatsInfosAndCallStats_s_w on the signaling thread,
+  // used in the worker thread lambda for lookup purposes and to fetch the send
+  // parameters of the channel. The reason for caching the values is because
+  // methods such as the transceiver's `voice_media_send_channel()` may return
+  // nullptr while clearing the internal channel object is in progress, but the
+  // worker thread side of that operation, has not finished. In that case, the
+  // channel objects are still valid on the worker thread but the getter methods
+  // are designed for the signaling thread. So, this workaround is safe, but it
+  // would be better to not have to work around this implementation detail of
+  // the transceiver class.
+  MediaSendChannelInterface* send_channel = nullptr;
+  MediaReceiveChannelInterface* receive_channel = nullptr;
 };
 
 // All public methods of the collector are to be called on the signaling thread.
