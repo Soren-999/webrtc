@@ -44,6 +44,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a728216_290bf103",
+        "filename": ".agents/skills/gn-check-autofix/SKILL.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-03-31T11:22:45Z",
+      "side": 1,
+      "message": "Good point, the \u003cdir\u003e arg is at the bottom but the agent could get confused. Fixed.",
+      "parentUuid": "656b7046_b158d0a4",
+      "range": {
+        "startLine": 20,
+        "startChar": 39,
+        "endLine": 20,
+        "endChar": 50
+      },
+      "revId": "5f8029f5fba506282b8ce814c8cbbbfcb88c4f1b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "853cb46a_4e5f9b53",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
