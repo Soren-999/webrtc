@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57669c5f_b7febd58",
+        "filename": "modules/audio_processing/aec3/dominant_nearend_detector.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-31T15:15:13Z",
+      "side": 1,
+      "message": "The c-tor takes\nEchoCanceller3Config::Suppressor::DominantNearendDetection as input, and that is also what we store on the state.\nSeems better to here use EchoCanceller3Config::Suppressor::DominantNearendDetection as a parameter instead of EchoCanceller3Config::Suppressor",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e962398e_bfb4a70d",
+        "filename": "modules/audio_processing/aec3/dominant_nearend_detector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-31T15:15:13Z",
+      "side": 1,
+      "message": "Very nit, but some more common terminology used in the APM codebase is SetConfig or ApplyConfig.\n\nIMO, update sounds maybe a bit more ambiguous as to what it does, but I\u0027m fully fine with that as well",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a160f1f_79a63dc3",
+        "filename": "modules/audio_processing/aec3/moving_average_spectrum.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-31T15:15:13Z",
+      "side": 1,
+      "message": "With this change, it seems like there is no longer any need to have this as a state member",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c2f5b8_cbd30e18",
+        "filename": "modules/audio_processing/aec3/nearend_detector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-31T15:15:13Z",
+      "side": 1,
+      "message": "Nit: SetConfig?",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e342bd3_ab8d222f",
+        "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-31T15:15:13Z",
+      "side": 1,
+      "message": "This seems like potentially a fairly significant change beyond what the CL description says\n\nI.e., \nBefore the CL we had\n  if (aec_state.UsableLinearEstimate()) {\n    if (neural_residual_echo_estimator_ \u003d\u003d nullptr) {\n      // Code A    \n    }\n  } else {\n    // Code B\n  }\n\nAnd with the CL we get\n  if (!is_ml_ree_active_)) {\n    if (aec_state.UsableLinearEstimate()) {\n      // Code A    \n    }\n    else {\n      // Code B\n    }\n  }\n\nWhich is different\nI.e., before, if aec_state.UsableLinearEstimate() \u003d true \n // Code B \n was run regardless of whether ML-REE is active or not.\n\nIs this intentional? If it is, it probably would be good to call it out in the CL description.",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9d6689_5ca35329",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-31T15:15:13Z",
+      "side": 1,
+      "message": "This construct comes with a fair amount of overhead, e.g., it requires passing around the config struct in each function call\n\nWhat about the approach to add a SetConfig method that updates the config on the state.\nI.e., have the calling code do\nif (config_changes) {\n suppressor-\u003eSetConfig(newConfig);\n}\nsuppressor-\u003eGetGain(...).",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 24
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
