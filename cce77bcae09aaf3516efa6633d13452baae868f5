@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b90033_15dec49a",
+        "filename": "modules/video_coding/timing/timing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-03-31T13:31:57Z",
+      "side": 1,
+      "message": "Unrelated to this CL: do you know if we could get rid of this lock? It seems to me that we should mostly be on the worker thread, with maybe some few calls from the decoder thread?",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "cce77bcae09aaf3516efa6633d13452baae868f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa22e32f_c1add6b5",
+        "filename": "modules/video_coding/timing/timing.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-03-31T13:31:57Z",
+      "side": 1,
+      "message": "Nice parameter rename! Should we rename the member function as well? `SetMinimumDelay` or something?",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0cfcb304_d75c57c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/timing/timing.cc",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "void VCMTiming::SetMinimum Delay(TimeDelta minimum_delay) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cce77bcae09aaf3516efa6633d13452baae868f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
