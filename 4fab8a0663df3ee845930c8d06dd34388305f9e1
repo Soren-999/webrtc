@@ -298,6 +298,30 @@
       },
       "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7761b88d_0551997a",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5125
+      },
+      "writtenOn": "2026-03-31T19:51:10Z",
+      "side": 1,
+      "message": "Then let\u0027s keep it. But I don\u0027t think the current approach increases the safety for that the correct parameters are used.\n\nMy concern was more that it seems a bit of an anti-pattern to keep passing the config and the bool all the time as input parameters, while in practice they almost never change.\nSeemed better to then instead have an explicit setter providing the config for the rare cases it changes.",
+      "parentUuid": "1a7d05cd_59a1aeb3",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 24
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
