@@ -980,8 +980,6 @@ void RtpVideoStreamReceiver2::OnAssembledFrame(
 
   if (buffered_frame_decryptor_ != nullptr) {
     buffered_frame_decryptor_->ManageEncryptedFrame(std::move(frame));
-  } else if (frame_transformer_delegate_) {
-    frame_transformer_delegate_->TransformFrame(std::move(frame));
   } else {
     OnCompleteFrames(reference_finder_->ManageFrame(std::move(frame)));
   }
@@ -995,7 +993,12 @@ void RtpVideoStreamReceiver2::OnCompleteFrames(
 
     last_completed_picture_id_ =
         std::max(last_completed_picture_id_, frame->Id());
-    complete_frame_callback_->OnCompleteFrame(std::move(frame));
+
+    if (frame_transformer_delegate_) {
+      frame_transformer_delegate_->TransformFrame(std::move(frame));
+    } else {
+      complete_frame_callback_->OnCompleteFrame(std::move(frame));
+    }
   }
 }
 
@@ -1167,7 +1170,7 @@ bool RtpVideoStreamReceiver2::UseH26xPacketBuffer(
 void RtpVideoStreamReceiver2::ManageFrame(
     std::unique_ptr<RtpFrameObject> frame) {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
-  OnCompleteFrames(reference_finder_->ManageFrame(std::move(frame)));
+  complete_frame_callback_->OnCompleteFrame(std::move(frame));
 }
 
 void RtpVideoStreamReceiver2::ReceivePacket(const RtpPacketReceived& packet) {

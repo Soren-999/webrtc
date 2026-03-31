@@ -16,6 +16,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "api/array_view.h"
@@ -36,7 +37,10 @@
 #include "api/video/color_space.h"
 #include "api/video/corruption_detection/frame_instrumentation_data.h"
 #include "api/video/encoded_frame.h"
+#include "api/video/encoded_image.h"
 #include "api/video/video_codec_type.h"
+#include "api/video/video_content_type.h"
+#include "api/video/video_frame_metadata.h"
 #include "api/video/video_frame_type.h"
 #include "api/video/video_timing.h"
 #include "call/rtp_packet_sink_interface.h"
@@ -48,6 +52,7 @@
 #include "modules/include/module_common_types.h"
 #include "modules/rtp_rtcp/include/rtp_header_extension_map.h"
 #include "modules/rtp_rtcp/source/corruption_detection_extension.h"
+#include "modules/rtp_rtcp/source/frame_object.h"
 #include "modules/rtp_rtcp/source/rtp_dependency_descriptor_extension.h"
 #include "modules/rtp_rtcp/source/rtp_format.h"
 #include "modules/rtp_rtcp/source/rtp_format_vp9.h"
@@ -58,10 +63,12 @@
 #include "modules/rtp_rtcp/source/rtp_packet_to_send.h"
 #include "modules/rtp_rtcp/source/rtp_video_header.h"
 #include "modules/video_coding/codecs/h264/include/h264_globals.h"
+#include "modules/video_coding/codecs/vp8/include/vp8_globals.h"
 #include "modules/video_coding/codecs/vp9/include/vp9_globals.h"
 #include "modules/video_coding/nack_requester.h"
 #include "rtc_base/byte_buffer.h"
 #include "rtc_base/copy_on_write_buffer.h"
+#include "rtc_base/thread.h"
 #include "system_wrappers/include/ntp_time.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
@@ -1693,6 +1700,152 @@ TEST_F(RtpVideoStreamReceiver2Test, TransformFrameWithAbsoluteCaptureTime) {
   EXPECT_EQ(transformed_frame->CaptureTime(), capture_time);
   EXPECT_EQ(transformed_frame->SenderCaptureTimeOffset(),
             sender_capture_time_offset);
+
+  EXPECT_CALL(*mock_frame_transformer,
+              UnregisterTransformedFrameSinkCallback(config_.rtp.remote_ssrc));
+  receiver = nullptr;
+}
+
+// Test that the frame passed to the transformer has been through
+// RtpFrameReferenceFinder (i.e., has its dependencies populated). This proves
+// that transform is called after reference finding, not before.
+// Uses a frame with an explicit generic descriptor so that frame_id and
+// dependencies are present and verifiable.
+TEST_F(RtpVideoStreamReceiver2Test,
+       TransformFrameHasFrameIdAfterReferenceFinding) {
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<testing::NiceMock<MockFrameTransformer>>();
+  EXPECT_CALL(*mock_frame_transformer,
+              RegisterTransformedFrameSinkCallback(_, config_.rtp.remote_ssrc));
+  auto receiver = std::make_unique<RtpVideoStreamReceiver2>(
+      env_, TaskQueueBase::Current(), &mock_transport_, nullptr, nullptr,
+      &config_, rtp_receive_statistics_.get(), nullptr, nullptr,
+      &nack_periodic_processor_, &mock_on_complete_frame_callback_, nullptr,
+      mock_frame_transformer);
+  receiver->AddReceiveCodec(kPayloadType, kVideoCodecGeneric, {},
+                            /*raw_payload=*/true);
+  receiver->StartReceive();
+
+  // Use the Dependency Descriptor extension (canonical, not deprecated) so
+  // that frame_id is carried in the RTP header and accessible via
+  // VideoFrameMetadata.
+  FrameDependencyStructure stream_structure;
+  stream_structure.num_decode_targets = 1;
+  stream_structure.templates = {FrameDependencyTemplate().Dtis("S")};
+
+  constexpr uint16_t kFrameId = 42;
+  DependencyDescriptor descriptor;
+  descriptor.attached_structure =
+      std::make_unique<FrameDependencyStructure>(stream_structure);
+  descriptor.frame_dependencies = stream_structure.templates[0];
+  descriptor.frame_number = kFrameId;
+
+  RtpHeaderExtensionMap extension_map;
+  extension_map.Register<RtpDependencyDescriptorExtension>(7);
+  RtpPacketReceived rtp_packet(&extension_map);
+  rtp_packet.SetSsrc(kSsrc);
+  rtp_packet.SetPayloadType(kPayloadType);
+  rtp_packet.SetSequenceNumber(1);
+  rtp_packet.SetMarker(true);
+  ASSERT_TRUE(rtp_packet.SetExtension<RtpDependencyDescriptorExtension>(
+      stream_structure, descriptor));
+
+  const std::vector<uint8_t> data = {0, 1, 2, 3};
+  uint8_t* payload = rtp_packet.SetPayloadSize(data.size());
+  memcpy(payload, data.data(), data.size());
+
+  std::unique_ptr<TransformableVideoFrameInterface> transformed_frame;
+  EXPECT_CALL(*mock_frame_transformer, Transform(_))
+      .WillOnce([&](std::unique_ptr<TransformableFrameInterface> frame) {
+        transformed_frame.reset(
+            static_cast<TransformableVideoFrameInterface*>(frame.release()));
+      });
+  receiver->OnRtpPacket(rtp_packet);
+
+  // The frame_id should be set in the metadata, proving the frame went through
+  // RtpFrameReferenceFinder before being passed to the transformer.
+  ASSERT_NE(transformed_frame, nullptr);
+  EXPECT_EQ(transformed_frame->Metadata().GetFrameId(), kFrameId);
+
+  EXPECT_CALL(*mock_frame_transformer,
+              UnregisterTransformedFrameSinkCallback(config_.rtp.remote_ssrc));
+  receiver = nullptr;
+}
+
+// Test that when VP8 temporal layer frames arrive out of dependency order,
+// the transformer receives them in the correct order (T0 base layer first,
+// then T1). With the old code, transform was called before reference finding,
+// so T1 would be transformed immediately on arrival. With the new code,
+// T1 is stashed by RtpVp8RefFinder until T0 arrives, and both are released
+// in dependency order before being transformed.
+TEST_F(RtpVideoStreamReceiver2Test, TransformFramesOrderedByReferenceFinder) {
+  scoped_refptr<MockFrameTransformer> mock_frame_transformer =
+      make_ref_counted<testing::NiceMock<MockFrameTransformer>>();
+  EXPECT_CALL(*mock_frame_transformer,
+              RegisterTransformedFrameSinkCallback(_, config_.rtp.remote_ssrc));
+  auto receiver = std::make_unique<RtpVideoStreamReceiver2>(
+      env_, TaskQueueBase::Current(), &mock_transport_, nullptr, nullptr,
+      &config_, rtp_receive_statistics_.get(), nullptr, nullptr,
+      &nack_periodic_processor_, &mock_on_complete_frame_callback_, nullptr,
+      mock_frame_transformer);
+  receiver->AddReceiveCodec(kPayloadType, kVideoCodecVP8, {},
+                            /*raw_payload=*/false);
+
+  auto make_vp8_packet = [&](uint16_t seq_num, uint32_t rtp_timestamp,
+                             int picture_id, int temporal_idx, int tl0_idx,
+                             VideoFrameType frame_type) {
+    RtpPacketReceived rtp_packet;
+    rtp_packet.SetPayloadType(kPayloadType);
+    rtp_packet.SetSequenceNumber(seq_num);
+    rtp_packet.SetTimestamp(rtp_timestamp);
+
+    RTPVideoHeader video_header;
+    video_header.is_first_packet_in_frame = true;
+    video_header.is_last_packet_in_frame = true;
+    video_header.codec = kVideoCodecVP8;
+    video_header.frame_type = frame_type;
+    RTPVideoHeaderVP8 vp8_header{};
+    vp8_header.pictureId = picture_id;
+    vp8_header.temporalIdx = temporal_idx;
+    vp8_header.tl0PicIdx = tl0_idx;
+    // Mark as layer sync so T1 only depends on T0 (not a prior T1 frame).
+    vp8_header.layerSync = (temporal_idx > 0);
+    video_header.video_type_header = vp8_header;
+    return std::make_pair(rtp_packet, video_header);
+  };
+
+  std::vector<uint32_t> transformed_timestamps;
+  EXPECT_CALL(*mock_frame_transformer, Transform(_))
+      .WillRepeatedly([&](std::unique_ptr<TransformableFrameInterface> frame) {
+        transformed_timestamps.push_back(frame->GetTimestamp());
+      });
+
+  // Send T1 delta frame (pid=1) first — its T0 base (pid=0) hasn't arrived
+  // yet. RtpVp8RefFinder should stash it.
+  CopyOnWriteBuffer data({'1', '2', '3', '4'});
+  {
+    auto [rtp_packet, video_header] =
+        make_vp8_packet(/*seq_num=*/2, /*rtp_timestamp=*/2000,
+                        /*picture_id=*/1, /*temporal_idx=*/1,
+                        /*tl0_idx=*/0, VideoFrameType::kVideoFrameDelta);
+    receiver->OnReceivedPayloadData(data, rtp_packet, video_header, 0);
+  }
+  // T1 is stashed — transform should NOT have been called yet.
+  EXPECT_THAT(transformed_timestamps, testing::IsEmpty());
+
+  // Send T0 key frame (pid=0, base layer). RtpVp8RefFinder should release
+  // T0, then unstash and release T1, both in dependency order.
+  {
+    auto [rtp_packet, video_header] =
+        make_vp8_packet(/*seq_num=*/1, /*rtp_timestamp=*/1000,
+                        /*picture_id=*/0, /*temporal_idx=*/0,
+                        /*tl0_idx=*/0, VideoFrameType::kVideoFrameKey);
+    receiver->OnReceivedPayloadData(data, rtp_packet, video_header, 0);
+  }
+
+  // Transform should have been called with T0 (timestamp=1000) first,
+  // then T1 (timestamp=2000) — dependency order, not arrival order.
+  EXPECT_THAT(transformed_timestamps, ElementsAre(1000, 2000));
 
   EXPECT_CALL(*mock_frame_transformer,
               UnregisterTransformedFrameSinkCallback(config_.rtp.remote_ssrc));
