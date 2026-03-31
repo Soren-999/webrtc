@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e8b424_10b7a912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-31T16:55:14Z",
+      "side": 1,
+      "message": "thanks for the review.",
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57669c5f_b7febd58",
@@ -14,6 +31,30 @@
       "writtenOn": "2026-03-31T15:15:13Z",
       "side": 1,
       "message": "The c-tor takes\nEchoCanceller3Config::Suppressor::DominantNearendDetection as input, and that is also what we store on the state.\nSeems better to here use EchoCanceller3Config::Suppressor::DominantNearendDetection as a parameter instead of EchoCanceller3Config::Suppressor",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c746d7_ac51526a",
+        "filename": "modules/audio_processing/aec3/dominant_nearend_detector.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-31T16:55:14Z",
+      "side": 1,
+      "message": "We cannot change the parameter type because both classes are derived from the NearendDetector interface. This requires their overridden SetConfig methods to have identical signatures. Since one implementation requires the SubbandNearendDetection struct and the other needs the DominantNearendDetection struct, passing the parent EchoCanceller3Config::Suppressor is necessary.\n\nMarking the comment as resolved, please, reopen if you do not agree.",
+      "parentUuid": "57669c5f_b7febd58",
       "range": {
         "startLine": 79,
         "startChar": 10,
@@ -47,6 +88,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db0f34a_22d6decb",
+        "filename": "modules/audio_processing/aec3/dominant_nearend_detector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-31T16:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e962398e_bfb4a70d",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a160f1f_79a63dc3",
@@ -60,6 +125,30 @@
       "writtenOn": "2026-03-31T15:15:13Z",
       "side": 1,
       "message": "With this change, it seems like there is no longer any need to have this as a state member",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e019e86c_e4616a32",
+        "filename": "modules/audio_processing/aec3/moving_average_spectrum.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-31T16:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a160f1f_79a63dc3",
       "range": {
         "startLine": 49,
         "startChar": 2,
@@ -93,6 +182,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c4a5c8_dd7fa1a4",
+        "filename": "modules/audio_processing/aec3/nearend_detector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-31T16:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c2f5b8_cbd30e18",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e342bd3_ab8d222f",
@@ -116,6 +229,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b373f3f_221f0d59",
+        "filename": "modules/audio_processing/aec3/residual_echo_estimator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-31T16:55:14Z",
+      "side": 1,
+      "message": "The behavior is identical to before the CL. \nCode B (the non linear estimation) run just when ML-REE was not active.\n\n### Execution Matrix\n\n*   **Code A**: Classic Linear Estimate\n*   **Code B**: Classic Non-Linear Estimate\n*   **Neural**: `neural_residual_echo_estimator_-\u003eEstimate(...)` at line 235\n\n| # | `neural_residual_echo_estimator_` | `aec_state.UsableLinearEstimate()` | `is_ml_ree_active_` | Code that Executes | Notes |\n|---|:---:|:---:|:---:|---|---|\n| 1 | `\u003d\u003d nullptr` | `false` | `false` | **Code B** | Fall back to classic non-linear. |\n| | | | | | -------- |\n| 2 | `\u003d\u003d nullptr` | `true` | `false` | **Code A** | Fall back to classic linear. |\n| | | | | | -------- |\n| 3 | `!\u003d nullptr` | `false` | `false` | **Neural** AND **Code B** | Neural runs for state update, but falls back to classic non-linear because linear estimate is unavailable. |\n| | | | | | -------- |\n| 4 | `!\u003d nullptr` | `true` | `true` | **Neural** only | Full ML-REE path. Classic estimates are skipped. |",
+      "parentUuid": "7e342bd3_ab8d222f",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9d6689_5ca35329",
@@ -129,6 +266,30 @@
       "writtenOn": "2026-03-31T15:15:13Z",
       "side": 1,
       "message": "This construct comes with a fair amount of overhead, e.g., it requires passing around the config struct in each function call\n\nWhat about the approach to add a SetConfig method that updates the config on the state.\nI.e., have the calling code do\nif (config_changes) {\n suppressor-\u003eSetConfig(newConfig);\n}\nsuppressor-\u003eGetGain(...).",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 24
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7d05cd_59a1aeb3",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-03-31T16:55:14Z",
+      "side": 1,
+      "message": "I prefer not to keep the configuration on the state to ensure we are always running with the correct parameters on each call. Is the concern mainly about adding two new parameters to the signature?",
+      "parentUuid": "6f9d6689_5ca35329",
       "range": {
         "startLine": 386,
         "startChar": 4,
