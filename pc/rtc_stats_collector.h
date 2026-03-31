@@ -53,6 +53,10 @@ namespace webrtc {
 
 class RtpSenderInternal;
 class RtpReceiverInternal;
+class VoiceMediaSendChannelInterface;
+class VoiceMediaReceiveChannelInterface;
+class VideoMediaSendChannelInterface;
+class VideoMediaReceiveChannelInterface;
 
 // Structure for tracking stats about each RtpTransceiver managed by the
 // PeerConnection. This can either by a Plan B style or Unified Plan style
@@ -78,6 +82,10 @@ struct RtpTransceiverStatsInfo {
 struct TransceiverReferences {
   scoped_refptr<RtpTransceiver> transceiver;
   std::vector<scoped_refptr<RtpReceiverInternal>> receivers;
+  VoiceMediaSendChannelInterface* voice_send_channel = nullptr;
+  VoiceMediaReceiveChannelInterface* voice_receive_channel = nullptr;
+  VideoMediaSendChannelInterface* video_send_channel = nullptr;
+  VideoMediaReceiveChannelInterface* video_receive_channel = nullptr;
 };
 
 // All public methods of the collector are to be called on the signaling thread.

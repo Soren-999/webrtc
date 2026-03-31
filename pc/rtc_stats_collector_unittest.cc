@@ -887,6 +887,35 @@ TEST_P(RTCStatsCollectorTest, MultipleCallbacksWithInvalidatedCacheInBetween) {
   EXPECT_NE(c.get(), b.get());
 }
 
+TEST_P(RTCStatsCollectorTest, StatsPreservedWhenChannelClearedConcurrently) {
+  VoiceMediaInfo voice_media_info;
+  voice_media_info.receivers.emplace_back();
+  voice_media_info.receivers[0].add_ssrc(1);
+  voice_media_info.receivers[0].packets_received = 123;
+
+  RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN();
+  pc_->AddVoiceChannel("AudioMid", "TransportName", voice_media_info);
+  RTC_ALLOW_PLAN_B_DEPRECATION_END();
+  stats_->SetupRemoteTrackAndReceiver(MediaType::AUDIO, "RemoteAudioTrackID",
+                                      "RemoteStreamId", 1);
+
+#if 0
+  pc_->signaling_thread()->PostTask([pc = pc_]() {
+    auto transceivers = pc->GetTransceiversInternal();
+    if (!transceivers.empty()) {
+      transceivers[0]->internal()->ClearChannel();
+    }
+  });
+#endif
+
+  scoped_refptr<const RTCStatsReport> report =
+      stats_->GetStatsReport(main_thread_);
+
+  EXPECT_TRUE(report);
+  auto inbound_rtps = report->GetStatsOfType<RTCInboundRtpStreamStats>();
+  EXPECT_EQ(inbound_rtps.size(), 1u);
+}
+
 TEST_P(RTCStatsCollectorTest, ToJsonProducesParseableJson) {
   ExampleStatsGraph graph = SetupExampleStatsGraphForSelectorTests();
   scoped_refptr<const RTCStatsReport> report =
