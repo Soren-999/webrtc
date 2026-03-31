@@ -1723,41 +1723,49 @@ TEST_F(RtpVideoStreamReceiver2Test,
       &nack_periodic_processor_, &mock_on_complete_frame_callback_, nullptr,
       mock_frame_transformer);
   receiver->AddReceiveCodec(kPayloadType, kVideoCodecGeneric, {},
-                            /*raw_payload=*/false);
+                            /*raw_payload=*/true);
   receiver->StartReceive();
 
-  // Use a generic frame descriptor extension so that frame_id is carried
-  // in the RTP header and accessible via VideoFrameMetadata.
+  // Use the Dependency Descriptor extension (canonical, not deprecated) so
+  // that frame_id is carried in the RTP header and accessible via
+  // VideoFrameMetadata.
+  FrameDependencyStructure stream_structure;
+  stream_structure.num_decode_targets = 1;
+  stream_structure.templates = {FrameDependencyTemplate().Dtis("S")};
+
+  constexpr uint16_t kFrameId = 42;
+  DependencyDescriptor descriptor;
+  descriptor.attached_structure =
+      std::make_unique<FrameDependencyStructure>(stream_structure);
+  descriptor.frame_dependencies = stream_structure.templates[0];
+  descriptor.frame_number = kFrameId;
+
   RtpHeaderExtensionMap extension_map;
-  extension_map.Register<RtpGenericFrameDescriptorExtension00>(5);
+  extension_map.Register<RtpDependencyDescriptorExtension>(7);
   RtpPacketReceived rtp_packet(&extension_map);
   rtp_packet.SetSsrc(kSsrc);
   rtp_packet.SetPayloadType(kPayloadType);
   rtp_packet.SetSequenceNumber(1);
-
-  constexpr int64_t kFrameId = 42;
-  RtpGenericFrameDescriptor descriptor;
-  descriptor.SetFirstPacketInSubFrame(true);
-  descriptor.SetLastPacketInSubFrame(true);
-  descriptor.SetFrameId(kFrameId);
-  ASSERT_TRUE(rtp_packet.SetExtension<RtpGenericFrameDescriptorExtension00>(
-      descriptor));
+  rtp_packet.SetMarker(true);
+  ASSERT_TRUE(rtp_packet.SetExtension<RtpDependencyDescriptorExtension>(
+      stream_structure, descriptor));
 
   const std::vector<uint8_t> data = {0, 1, 2, 3};
   uint8_t* payload = rtp_packet.SetPayloadSize(data.size());
   memcpy(payload, data.data(), data.size());
 
-  std::unique_ptr<TransformableFrameInterface> transformed_frame;
+  std::unique_ptr<TransformableVideoFrameInterface> transformed_frame;
   EXPECT_CALL(*mock_frame_transformer, Transform(_))
-      .WillOnce(testing::SaveArgByMove<0>(&transformed_frame));
+      .WillOnce([&](std::unique_ptr<TransformableFrameInterface> frame) {
+        transformed_frame.reset(
+            static_cast<TransformableVideoFrameInterface*>(frame.release()));
+      });
   receiver->OnRtpPacket(rtp_packet);
 
   // The frame_id should be set in the metadata, proving the frame went through
   // RtpFrameReferenceFinder before being passed to the transformer.
-  ASSERT_TRUE(transformed_frame);
-  auto* video_frame =
-      static_cast<TransformableVideoFrameInterface*>(transformed_frame.get());
-  EXPECT_EQ(video_frame->Metadata().GetFrameId(), kFrameId);
+  ASSERT_NE(transformed_frame, nullptr);
+  EXPECT_EQ(transformed_frame->Metadata().GetFrameId(), kFrameId);
 
   EXPECT_CALL(*mock_frame_transformer,
               UnregisterTransformedFrameSinkCallback(config_.rtp.remote_ssrc));
