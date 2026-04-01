@@ -85,6 +85,23 @@
       "parentUuid": "4a4406a5_26dc89d8",
       "revId": "02363673d349d220b9fb1b4d9810cbcda2d2666d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b859107_7c1e0bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 15409
+      },
+      "writtenOn": "2026-04-01T09:39:00Z",
+      "side": 1,
+      "message": "LTS LGTM, but don\u0027t have voting power",
+      "revId": "02363673d349d220b9fb1b4d9810cbcda2d2666d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
