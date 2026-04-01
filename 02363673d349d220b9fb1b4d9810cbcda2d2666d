@@ -50,6 +50,23 @@
       "message": "lgtm but with a headsup about the failing tests.",
       "revId": "02363673d349d220b9fb1b4d9810cbcda2d2666d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4406a5_26dc89d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-04-01T03:01:07Z",
+      "side": 1,
+      "message": "@tommi@chromium.org The bug was approved for M138. But I\u0027m not fully sure if this CL can be merged to M138 branch due to the trybot failures. WDYT?",
+      "revId": "02363673d349d220b9fb1b4d9810cbcda2d2666d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
