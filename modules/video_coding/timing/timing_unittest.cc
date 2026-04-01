@@ -347,6 +347,34 @@ TEST(VCMTimingTest, UpdateCurrentDelayCapsWhenOffByMicroseconds) {
   // EXPECT_THAT(timing.GetTimings(), HasConsistentVideoDelayTimings());
 }
 
+TEST(VCMTimingTest, StopDecodeTimerClearsOldEstimates) {
+  const TimeDelta kNewDecodeTime = kDecodeTime + TimeDelta::Millis(10);
+  FieldTrials field_trials = CreateTestFieldTrials();
+  SimulatedClock clock(0);
+  VCMTiming timing(&clock, field_trials);
+
+  UpdateDecodeTimer(timing, clock, kDecodeTime);
+  EXPECT_EQ(timing.GetTimings().estimated_max_decode_time, kDecodeTime);
+
+  // Advance time beyond the filter window, old estimates should be cleared.
+  clock.AdvanceTime(TimeDelta::Seconds(30));
+  timing.StopDecodeTimer(kNewDecodeTime, clock.CurrentTime());
+  EXPECT_EQ(timing.GetTimings().estimated_max_decode_time, kNewDecodeTime);
+
+  // The estimate should remain unchanged as no new value has been reported.
+  clock.AdvanceTime(TimeDelta::Seconds(30));
+  EXPECT_EQ(timing.GetTimings().estimated_max_decode_time, kNewDecodeTime);
+}
+
+TEST(VCMTimingTest, GetMinPlayoutDelay) {
+  FieldTrials field_trials = CreateTestFieldTrials();
+  SimulatedClock clock(0);
+  VCMTiming timing(&clock, field_trials);
+
+  timing.set_min_playout_delay(TimeDelta::Millis(123));
+  EXPECT_EQ(timing.min_playout_delay(), TimeDelta::Millis(123));
+}
+
 TEST(VCMTimingTest, InitialVideoDelayTimings) {
   FieldTrials field_trials = CreateTestFieldTrials();
   SimulatedClock clock(0);
