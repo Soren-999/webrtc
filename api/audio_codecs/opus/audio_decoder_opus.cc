@@ -58,11 +58,12 @@ std::optional<AudioDecoderOpus::Config> AudioDecoderOpus::SdpToConfig(
     }
   }
 
-  if (!config.IsOk()) {
-    RTC_DCHECK_NOTREACHED();
-    return std::nullopt;
-  }
-  return config;
+  const auto latency_param = format.parameters.find("x-e2e-latency");
+  config.e2e_latency_enabled = (latency_param != format.parameters.end() &&
+                                latency_param->second == "1");
+  RTC_DCHECK(config.IsOk());
+  return config.IsOk() ? std::optional<Config>(std::move(config))
+                       : std::optional<Config>(std::nullopt);
 }
 
 void AudioDecoderOpus::AppendSupportedDecoders(
@@ -71,21 +72,24 @@ void AudioDecoderOpus::AppendSupportedDecoders(
   opus_info.allow_comfort_noise = false;
   opus_info.supports_network_adaption = true;
   SdpAudioFormat opus_format(
-      {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}});
+      {"opus",
+       48000,
+       2,
+       {{"minptime", "10"}, {"useinbandfec", "1"}, {"x-e2e-latency", "1"}}});
   specs->push_back({.format = std::move(opus_format), .info = opus_info});
 }
 
 std::unique_ptr<AudioDecoder> AudioDecoderOpus::MakeAudioDecoder(
     const Environment& env,
     Config config) {
+  RTC_DCHECK(config.IsOk());
   if (!config.IsOk()) {
-    RTC_DCHECK_NOTREACHED();
     return nullptr;
   }
   return std::make_unique<AudioDecoderOpusImpl>(
       env.field_trials(),
       config.num_channels.value_or(GetDefaultNumChannels(env.field_trials())),
-      config.sample_rate_hz);
+      config.sample_rate_hz, std::move(config.on_latency_metadata));
 }
 
 }  // namespace webrtc
