@@ -74,6 +74,10 @@ class MockVoiceMediaReceiveChannelInterface
               GetStats,
               (webrtc::VoiceMediaReceiveInfo * stats, bool reset_legacy),
               (override));
+  MOCK_METHOD(absl::AnyInvocable<std::optional<VoiceMediaReceiveInfo>()>,
+              GetStatsCallback,
+              (bool reset_legacy),
+              (override));
   MOCK_METHOD(::webrtc::RtcpMode, RtcpMode, (), (const, override));
   MOCK_METHOD(void, SetRtcpMode, (::webrtc::RtcpMode mode), (override));
   MOCK_METHOD(void, SetReceiveNackEnabled, (bool enabled), (override));

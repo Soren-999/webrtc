@@ -35,6 +35,7 @@
 #include "api/task_queue/task_queue_base.h"
 #include "api/units/timestamp.h"
 #include "call/call.h"
+#include "media/base/media_channel.h"
 #include "pc/data_channel_utils.h"
 #include "pc/peer_connection_internal.h"
 #include "pc/rtp_receiver.h"
@@ -53,6 +54,10 @@ namespace webrtc {
 
 class RtpSenderInternal;
 class RtpReceiverInternal;
+class VoiceMediaSendChannelInterface;
+class VoiceMediaReceiveChannelInterface;
+class VideoMediaSendChannelInterface;
+class VideoMediaReceiveChannelInterface;
 
 // Structure for tracking stats about each RtpTransceiver managed by the
 // PeerConnection. This can either by a Plan B style or Unified Plan style
@@ -78,6 +83,15 @@ struct RtpTransceiverStatsInfo {
 struct TransceiverReferences {
   scoped_refptr<RtpTransceiver> transceiver;
   std::vector<scoped_refptr<RtpReceiverInternal>> receivers;
+  absl::AnyInvocable<std::optional<VoiceMediaSendInfo>()>
+      voice_send_stats_callback;
+  absl::AnyInvocable<std::optional<VideoMediaSendInfo>()>
+      video_send_stats_callback;
+  absl::AnyInvocable<std::optional<VoiceMediaReceiveInfo>()>
+      voice_receive_stats_callback;
+  absl::AnyInvocable<std::optional<VideoMediaReceiveInfo>()>
+      video_receive_stats_callback;
+  absl::AnyInvocable<RtpParameters(uint32_t ssrc)> get_parameters_callback;
 };
 
 // All public methods of the collector are to be called on the signaling thread.

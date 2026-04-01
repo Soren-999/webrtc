@@ -173,6 +173,10 @@ bool FakeVoiceMediaReceiveChannel::GetStats(
     bool /* get_and_clear_legacy_stats */) {
   return false;
 }
+absl::AnyInvocable<std::optional<VoiceMediaReceiveInfo>()>
+FakeVoiceMediaReceiveChannel::GetStatsCallback(bool /* reset_legacy */) {
+  return []() { return std::nullopt; };
+}
 void FakeVoiceMediaReceiveChannel::SetRawAudioSink(
     uint32_t /* ssrc */,
     std::unique_ptr<AudioSinkInterface> sink) {
@@ -318,6 +322,10 @@ bool FakeVoiceMediaSendChannel::GetOutputVolume(uint32_t ssrc, double* volume) {
 bool FakeVoiceMediaSendChannel::GetStats(VoiceMediaSendInfo* /* info */) {
   return false;
 }
+absl::AnyInvocable<std::optional<VoiceMediaSendInfo>()>
+FakeVoiceMediaSendChannel::GetStatsCallback() {
+  return []() { return std::nullopt; };
+}
 bool FakeVoiceMediaSendChannel::SetSendCodecs(
     const std::vector<Codec>& codecs) {
   if (fail_set_send_codecs()) {
@@ -418,6 +426,10 @@ void FakeVideoMediaSendChannel::FillBitrateInfo(
     BandwidthEstimationInfo* /* bwe_info */) {}
 bool FakeVideoMediaSendChannel::GetStats(VideoMediaSendInfo* /* info */) {
   return false;
+}
+absl::AnyInvocable<std::optional<VideoMediaSendInfo>()>
+FakeVideoMediaSendChannel::GetStatsCallback() {
+  return []() { return std::nullopt; };
 }
 bool FakeVideoMediaSendChannel::SetSendCodecs(
     const std::vector<Codec>& codecs) {
@@ -558,6 +570,10 @@ void FakeVideoMediaReceiveChannel::RequestRecvKeyFrame(uint32_t /* ssrc */) {}
 
 bool FakeVideoMediaReceiveChannel::GetStats(VideoMediaReceiveInfo* /* info */) {
   return false;
+}
+absl::AnyInvocable<std::optional<VideoMediaReceiveInfo>()>
+FakeVideoMediaReceiveChannel::GetStatsCallback() {
+  return []() { return std::nullopt; };
 }
 
 FakeVoiceEngine::FakeVoiceEngine()
