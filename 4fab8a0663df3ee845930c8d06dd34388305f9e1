@@ -322,6 +322,30 @@
       },
       "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449db628_54082ca5",
+        "filename": "modules/audio_processing/aec3/suppression_gain.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2026-04-01T07:13:38Z",
+      "side": 1,
+      "message": "Thanks, I see your points.",
+      "parentUuid": "7761b88d_0551997a",
+      "range": {
+        "startLine": 386,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 24
+      },
+      "revId": "4fab8a0663df3ee845930c8d06dd34388305f9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
