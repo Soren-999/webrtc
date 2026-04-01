@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3dda913_ad5357c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-01T10:51:11Z",
+      "side": 1,
+      "message": "how dependency were added? feels like it was added to much more targets than actually needs it?\n\nwas it `vpython3 tools_webrtc/gn_check_autofix.py -C out/Default` that added the dependencies?",
+      "revId": "b44d030a2e784687bb2825d56cf6cc2629e24c32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc8dbd7_e07503f5",
+        "filename": "modules/rtp_rtcp/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-01T10:51:11Z",
+      "side": 1,
+      "message": "this library shouldn\u0027t need run_loop",
+      "fixSuggestions": [
+        {
+          "fixId": "8464ab8b_65c54e06",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/BUILD.gn",
+              "range": {
+                "startLine": 479,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b44d030a2e784687bb2825d56cf6cc2629e24c32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b56bf3a_3a2df010",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-01T10:51:11Z",
+      "side": 1,
+      "message": "why does mock class need the run loop?",
+      "fixSuggestions": [
+        {
+          "fixId": "0e23b1bc_9289b2d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/BUILD.gn",
+              "range": {
+                "startLine": 473,
+                "startChar": 0,
+                "endLine": 474,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b44d030a2e784687bb2825d56cf6cc2629e24c32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
