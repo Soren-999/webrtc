@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1c9b09_55210087",
+        "filename": "rtc_base/openssl_stream_adapter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-01T09:05:49Z",
+      "side": 0,
+      "message": "enum?",
+      "revId": "82882c3084a454f3b340366d3b49e1da7c55f01c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
