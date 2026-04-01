@@ -16,6 +16,24 @@
       "message": "enum?",
       "revId": "82882c3084a454f3b340366d3b49e1da7c55f01c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fb0846_e2d14e09",
+        "filename": "rtc_base/openssl_stream_adapter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-04-01T14:21:10Z",
+      "side": 0,
+      "message": "to late to the party. this patch removes the int,  that probably should have been an enum :)",
+      "parentUuid": "5c1c9b09_55210087",
+      "revId": "82882c3084a454f3b340366d3b49e1da7c55f01c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
