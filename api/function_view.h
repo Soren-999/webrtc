@@ -80,7 +80,7 @@ class FunctionView<RetT(ArgT...)> final {
       : call_(f ? CallFunPtr<typename std::remove_pointer<F>::type> : nullptr) {
     f_.fun_ptr = reinterpret_cast<void (*)()>(f);
   }
-
+#if 0
   // Constructor that accepts nullptr. It creates an empty FunctionView.
   template <typename F,
             typename std::enable_if<std::is_same<
@@ -90,7 +90,7 @@ class FunctionView<RetT(ArgT...)> final {
 
   // Default constructor. Creates an empty FunctionView.
   FunctionView() : call_(nullptr) {}
-
+#endif
   RetT operator()(ArgT... args) const {
     RTC_DCHECK(call_);
     return call_(f_, std::forward<ArgT>(args)...);

@@ -18,6 +18,7 @@
 #include <limits>
 #include <map>
 #include <memory>
+#include <span>
 #include <string>
 #include <tuple>
 #include <utility>
@@ -1375,17 +1376,16 @@ TEST_P(RtcEventLogEncoderSimpleTest, RtcEventLargeCompoundRtcpPacketIncoming) {
 
   // Create a compound packet containing multiple Bye messages.
   Buffer packet;
-  size_t index = 0;
   for (int i = 0; i < 8; i++) {
     rtcp::Bye bye;
     std::string reason(255, 'a');  // Add some arbitrary data.
     bye.SetReason(reason);
     bye.SetSenderSsrc(0x12345678);
-    packet.SetSize(packet.size() + bye.BlockLength());
-    bool created =
-        bye.Create(packet.data(), &index, packet.capacity(), nullptr);
-    ASSERT_TRUE(created);
-    ASSERT_EQ(index, packet.size());
+    packet.AppendData(bye.BlockLength(), [&](std::span<uint8_t> block) {
+      bool created = bye.WriteTo(block);
+      EXPECT_TRUE(created);
+      return block.size();
+    });
   }
 
   EXPECT_GT(packet.size(), static_cast<size_t>(IP_PACKET_SIZE));

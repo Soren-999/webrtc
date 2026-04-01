@@ -15,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <span>
 #include <vector>
 
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
@@ -34,11 +35,9 @@ class CompoundPacket : public RtcpPacket {
 
   // Size of this packet in bytes (i.e. total size of nested packets).
   size_t BlockLength() const override;
+
   // Returns true if all calls to Create succeeded.
-  bool Create(uint8_t* packet,
-              size_t* index,
-              size_t max_length,
-              PacketReadyCallback callback) const override;
+  bool WriteTo(std::span<uint8_t> packet) const override;
 
  protected:
   std::vector<std::unique_ptr<RtcpPacket>> appended_packets_;

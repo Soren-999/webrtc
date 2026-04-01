@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
@@ -55,40 +56,32 @@ size_t LossNotification::BlockLength() const {
   return kHeaderLength + kCommonFeedbackLength + kLossNotificationPayloadLength;
 }
 
-bool LossNotification::Create(uint8_t* packet,
-                              size_t* index,
-                              size_t max_length,
-                              PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-
-  const size_t index_end = *index + BlockLength();
+bool LossNotification::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
 
   // Note: `index` updated by the function below.
-  CreateHeader(Psfb::kAfbMessageType, kPacketType, HeaderLength(), packet,
-               index);
+  WriteHeader(packet, Psfb::kAfbMessageType, kPacketType);
+  size_t index = kHeaderLength;
 
-  CreateCommonFeedback(packet + *index);
-  *index += kCommonFeedbackLength;
+  CreateCommonFeedback(packet.subspan(index).first<kCommonFeedbackLength>());
+  index += kCommonFeedbackLength;
 
-  ByteWriter<uint32_t>::WriteBigEndian(packet + *index, kUniqueIdentifier);
-  *index += sizeof(uint32_t);
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index], kUniqueIdentifier);
+  index += sizeof(uint32_t);
 
-  ByteWriter<uint16_t>::WriteBigEndian(packet + *index, last_decoded_);
-  *index += sizeof(uint16_t);
+  ByteWriter<uint16_t>::WriteBigEndian(&packet[index], last_decoded_);
+  index += sizeof(uint16_t);
 
   const uint16_t last_received_delta = last_received_ - last_decoded_;
   RTC_DCHECK_LE(last_received_delta, 0x7fff);
   const uint16_t last_received_delta_and_decodability =
       (last_received_delta << 1) | (decodability_flag_ ? 0x0001 : 0x0000);
 
-  ByteWriter<uint16_t>::WriteBigEndian(packet + *index,
+  ByteWriter<uint16_t>::WriteBigEndian(&packet[index],
                                        last_received_delta_and_decodability);
-  *index += sizeof(uint16_t);
+  index += sizeof(uint16_t);
 
-  RTC_DCHECK_EQ(index_end, *index);
+  RTC_DCHECK_EQ(index, packet.size());
   return true;
 }
 

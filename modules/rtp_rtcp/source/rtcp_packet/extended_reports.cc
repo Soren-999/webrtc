@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <span>
 #include <vector>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
@@ -20,6 +21,7 @@
 #include "modules/rtp_rtcp/source/rtcp_packet/dlrr.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/rrtr.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/target_bitrate.h"
+#include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -129,32 +131,25 @@ size_t ExtendedReports::BlockLength() const {
          TargetBitrateLength();
 }
 
-bool ExtendedReports::Create(uint8_t* packet,
-                             size_t* index,
-                             size_t max_length,
-                             PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  size_t index_end = *index + BlockLength();
-  const uint8_t kReserved = 0;
-  CreateHeader(kReserved, kPacketType, HeaderLength(), packet, index);
-  ByteWriter<uint32_t>::WriteBigEndian(packet + *index, sender_ssrc());
-  *index += sizeof(uint32_t);
+bool ExtendedReports::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
+
+  WriteHeader(packet, 0, kPacketType);
+  SetBE32(packet.subspan<kHeaderLength>(), sender_ssrc());
+  size_t index = kHeaderLength + sizeof(uint32_t);
   if (rrtr_block_) {
-    rrtr_block_->Create(packet + *index);
-    *index += Rrtr::kLength;
+    rrtr_block_->Create(packet.subspan(index).first<Rrtr::kLength>());
+    index += Rrtr::kLength;
   }
   if (dlrr_block_) {
-    dlrr_block_.Create(packet + *index);
-    *index += dlrr_block_.BlockLength();
+    dlrr_block_.Create(packet.subspan(index).data());
+    index += dlrr_block_.BlockLength();
   }
   if (target_bitrate_) {
-    target_bitrate_->Create(packet + *index);
-    *index += target_bitrate_->BlockLength();
+    target_bitrate_->Create(packet.subspan(index).data());
+    index += target_bitrate_->BlockLength();
   }
-  RTC_CHECK_EQ(*index, index_end);
+  RTC_CHECK_EQ(index, packet.size());
   return true;
 }
 

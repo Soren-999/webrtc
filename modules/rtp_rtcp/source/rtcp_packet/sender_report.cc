@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -87,35 +88,28 @@ size_t SenderReport::BlockLength() const {
          report_blocks_.size() * ReportBlock::kLength;
 }
 
-bool SenderReport::Create(uint8_t* packet,
-                          size_t* index,
-                          size_t max_length,
-                          PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  const size_t index_end = *index + BlockLength();
+bool SenderReport::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
 
-  CreateHeader(report_blocks_.size(), kPacketType, HeaderLength(), packet,
-               index);
+  WriteHeader(packet, report_blocks_.size(), kPacketType);
+  size_t index = kHeaderLength;
   // Write SenderReport header.
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 0], sender_ssrc());
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 4], ntp_.seconds());
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 8], ntp_.fractions());
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 12], rtp_timestamp_);
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 16],
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 0], sender_ssrc());
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 4], ntp_.seconds());
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 8], ntp_.fractions());
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 12], rtp_timestamp_);
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 16],
                                        sender_packet_count_);
-  ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 20],
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 20],
                                        sender_octet_count_);
-  *index += kSenderBaseLength;
+  index += kSenderBaseLength;
   // Write report blocks.
   for (const ReportBlock& block : report_blocks_) {
-    block.Create(packet + *index);
-    *index += ReportBlock::kLength;
+    block.Create(packet.subspan(index).first<ReportBlock::kLength>());
+    index += ReportBlock::kLength;
   }
   // Ensure bytes written match expected.
-  RTC_DCHECK_EQ(*index, index_end);
+  RTC_DCHECK_EQ(index, packet.size());
   return true;
 }
 

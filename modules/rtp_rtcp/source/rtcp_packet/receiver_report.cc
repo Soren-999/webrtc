@@ -12,12 +12,14 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <utility>
 #include <vector>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
+#include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -72,21 +74,15 @@ size_t ReceiverReport::BlockLength() const {
          report_blocks_.size() * ReportBlock::kLength;
 }
 
-bool ReceiverReport::Create(uint8_t* packet,
-                            size_t* index,
-                            size_t max_length,
-                            PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  CreateHeader(report_blocks_.size(), kPacketType, HeaderLength(), packet,
-               index);
-  ByteWriter<uint32_t>::WriteBigEndian(packet + *index, sender_ssrc());
-  *index += kRrBaseLength;
+bool ReceiverReport::WriteTo(std::span<uint8_t> buffer) const {
+  RTC_DCHECK_EQ(buffer.size(), BlockLength());
+  WriteHeader(buffer, report_blocks_.size(), kPacketType);
+  size_t position = kHeaderLength;
+  SetBE32(buffer.subspan(position), sender_ssrc());
+  position += kRrBaseLength;
   for (const ReportBlock& block : report_blocks_) {
-    block.Create(packet + *index);
-    *index += ReportBlock::kLength;
+    block.Create(buffer.subspan(position).first<ReportBlock::kLength>());
+    position += ReportBlock::kLength;
   }
   return true;
 }

@@ -71,9 +71,9 @@ const uint32_t kRtcpAnyExtendedReports = kRtcpXrReceiverReferenceTime |
 // Helper to put several RTCP packets into lower layer datagram RTCP packet.
 class RTCPSender::PacketSender {
  public:
-  PacketSender(rtcp::RtcpPacket::PacketReadyCallback callback,
+  PacketSender(FunctionView<void(std::span<const uint8_t> packet)> send,
                size_t max_packet_size)
-      : callback_(callback), max_packet_size_(max_packet_size) {
+      : send_(send), max_packet_size_(max_packet_size) {
     RTC_CHECK_LE(max_packet_size, IP_PACKET_SIZE);
   }
   ~PacketSender() { RTC_DCHECK_EQ(index_, 0) << "Unsent rtcp packet."; }
@@ -81,19 +81,33 @@ class RTCPSender::PacketSender {
   // Appends a packet to pending compound packet.
   // Sends rtcp packet if buffer is full and resets the buffer.
   void AppendPacket(const rtcp::RtcpPacket& packet) {
-    packet.Create(buffer_, &index_, max_packet_size_, callback_);
+    size_t block_size = packet.BlockLength();
+    if (block_size <= max_packet_size_ - index_) {
+      packet.WriteTo(std::span(buffer_).subspan(index_, block_size));
+      // Simple common case - packet fully fit into remaining buffer.
+      index_ += block_size;
+    } else if (block_size <= max_packet_size_) {
+      // Packet won't fill into remaining buffer, but fits into a fresh buffer.
+      send_(std::span(buffer_).first(index_));
+      packet.WriteTo(std::span(buffer_).first(block_size));
+      index_ = block_size;
+    } else {
+      // Packet won't fit... skip sending it.
+      RTC_LOG(LS_WARNING) << "Dropping oversized rtcp packet of size "
+                          << block_size;
+    }
   }
 
   // Sends pending rtcp packet.
   void Send() {
     if (index_ > 0) {
-      callback_(std::span<const uint8_t>(buffer_, index_));
+      send_(std::span<const uint8_t>(buffer_, index_));
       index_ = 0;
     }
   }
 
  private:
-  const rtcp::RtcpPacket::PacketReadyCallback callback_;
+  const FunctionView<void(std::span<const uint8_t> packet)> send_;
   const size_t max_packet_size_;
   size_t index_ = 0;
   uint8_t buffer_[IP_PACKET_SIZE];

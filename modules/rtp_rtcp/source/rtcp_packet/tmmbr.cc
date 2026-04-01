@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/rtpfb.h"
@@ -88,27 +89,20 @@ size_t Tmmbr::BlockLength() const {
          TmmbItem::kLength * items_.size();
 }
 
-bool Tmmbr::Create(uint8_t* packet,
-                   size_t* index,
-                   size_t max_length,
-                   PacketReadyCallback callback) const {
+bool Tmmbr::WriteTo(std::span<uint8_t> buffer) const {
   RTC_DCHECK(!items_.empty());
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  const size_t index_end = *index + BlockLength();
+  RTC_DCHECK_EQ(buffer.size(), BlockLength());
 
-  CreateHeader(kFeedbackMessageType, kPacketType, HeaderLength(), packet,
-               index);
+  WriteHeader(buffer, kFeedbackMessageType, kPacketType);
   RTC_DCHECK_EQ(0, Rtpfb::media_ssrc());
-  CreateCommonFeedback(packet + *index);
-  *index += kCommonFeedbackLength;
+  CreateCommonFeedback(buffer.subspan<kHeaderLength, kCommonFeedbackLength>());
+
+  std::span<uint8_t> remaining =
+      buffer.subspan(kHeaderLength + kCommonFeedbackLength);
   for (const TmmbItem& item : items_) {
-    item.Create(packet + *index);
-    *index += TmmbItem::kLength;
+    item.Create(remaining.first<TmmbItem::kLength>());
+    remaining = remaining.subspan(TmmbItem::kLength);
   }
-  RTC_CHECK_EQ(index_end, *index);
   return true;
 }
 }  // namespace rtcp

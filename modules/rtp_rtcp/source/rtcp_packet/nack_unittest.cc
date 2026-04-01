@@ -124,48 +124,6 @@ TEST(RtcpPacketNackTest, BadOrder) {
   EXPECT_THAT(parsed.packet_ids(), UnorderedElementsAreArray(kUnorderedList));
 }
 
-TEST(RtcpPacketNackTest, CreateFragmented) {
-  Nack nack;
-  const uint16_t kFragmentedList[] = {1, 100, 200, 300, 400};
-  nack.SetSenderSsrc(kSenderSsrc);
-  nack.SetMediaSsrc(kRemoteSsrc);
-  nack.SetPacketIds(kFragmentedList, std::size(kFragmentedList));
-
-  const size_t kBufferSize = 12 + (3 * 4);  // Fits common header + 3 nack items
-
-  MockFunction<void(std::span<const uint8_t>)> callback;
-  EXPECT_CALL(callback, Call(_))
-      .WillOnce([&](std::span<const uint8_t> packet) {
-        Nack nack;
-        EXPECT_TRUE(test::ParseSinglePacket(packet, &nack));
-        EXPECT_EQ(kSenderSsrc, nack.sender_ssrc());
-        EXPECT_EQ(kRemoteSsrc, nack.media_ssrc());
-        EXPECT_THAT(nack.packet_ids(), ElementsAre(1, 100, 200));
-      })
-      .WillOnce([&](std::span<const uint8_t> packet) {
-        Nack nack;
-        EXPECT_TRUE(test::ParseSinglePacket(packet, &nack));
-        EXPECT_EQ(kSenderSsrc, nack.sender_ssrc());
-        EXPECT_EQ(kRemoteSsrc, nack.media_ssrc());
-        EXPECT_THAT(nack.packet_ids(), ElementsAre(300, 400));
-      });
-
-  EXPECT_TRUE(nack.Build(kBufferSize, callback.AsStdFunction()));
-}
-
-TEST(RtcpPacketNackTest, CreateFailsWithTooSmallBuffer) {
-  const uint16_t kSmallList[] = {1};
-  const size_t kMinNackBlockSize = 16;
-  Nack nack;
-  nack.SetSenderSsrc(kSenderSsrc);
-  nack.SetMediaSsrc(kRemoteSsrc);
-  nack.SetPacketIds(kSmallList, std::size(kSmallList));
-
-  MockFunction<void(std::span<const uint8_t>)> callback;
-  EXPECT_CALL(callback, Call(_)).Times(0);
-  EXPECT_FALSE(nack.Build(kMinNackBlockSize - 1, callback.AsStdFunction()));
-}
-
 TEST(RtcpPacketNackTest, ParseFailsWithTooSmallBuffer) {
   Nack parsed;
   EXPECT_FALSE(test::ParseSinglePacket(kTooSmallPacket, &parsed));

@@ -11,6 +11,7 @@
 #include "modules/rtp_rtcp/source/rtcp_packet/psfb.h"
 
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 
@@ -37,7 +38,8 @@ void Psfb::ParseCommonFeedback(const uint8_t* payload) {
   SetMediaSsrc(ByteReader<uint32_t>::ReadBigEndian(&payload[4]));
 }
 
-void Psfb::CreateCommonFeedback(uint8_t* payload) const {
+void Psfb::CreateCommonFeedback(
+    std::span<uint8_t, kCommonFeedbackLength> payload) const {
   ByteWriter<uint32_t>::WriteBigEndian(&payload[0], sender_ssrc());
   ByteWriter<uint32_t>::WriteBigEndian(&payload[4], media_ssrc());
 }

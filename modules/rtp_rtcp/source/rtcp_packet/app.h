@@ -14,6 +14,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <span>
+
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
 #include "rtc_base/buffer.h"
 
@@ -42,10 +44,7 @@ class App : public RtcpPacket {
 
   size_t BlockLength() const override;
 
-  bool Create(uint8_t* packet,
-              size_t* index,
-              size_t max_length,
-              PacketReadyCallback callback) const override;
+  bool WriteTo(std::span<uint8_t> packet) const override;
 
   static inline constexpr uint32_t NameToInt(const char name[5]) {
     return static_cast<uint32_t>(name[0]) << 24 |

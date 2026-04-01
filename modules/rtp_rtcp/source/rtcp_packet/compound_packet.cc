@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <span>
 #include <utility>
 
 #include "modules/rtp_rtcp/source/rtcp_packet.h"
@@ -30,14 +31,14 @@ void CompoundPacket::Append(std::unique_ptr<RtcpPacket> packet) {
   appended_packets_.push_back(std::move(packet));
 }
 
-bool CompoundPacket::Create(uint8_t* packet,
-                            size_t* index,
-                            size_t max_length,
-                            PacketReadyCallback callback) const {
+bool CompoundPacket::WriteTo(std::span<uint8_t> packet) const {
   for (const auto& appended : appended_packets_) {
-    if (!appended->Create(packet, index, max_length, callback))
+    size_t block_size = appended->BlockLength();
+    if (!appended->WriteTo(packet.first(block_size)))
       return false;
+    packet = packet.subspan(block_size);
   }
+  RTC_DCHECK(packet.empty());
   return true;
 }
 

@@ -12,8 +12,9 @@
 #ifndef MODULES_RTP_RTCP_SOURCE_RTCP_PACKET_REPORT_BLOCK_H_
 #define MODULES_RTP_RTCP_SOURCE_RTCP_PACKET_REPORT_BLOCK_H_
 
-#include <stddef.h>
-#include <stdint.h>
+#include <cstddef>
+#include <cstdint>
+#include <span>
 
 namespace webrtc {
 namespace rtcp {
@@ -31,7 +32,7 @@ class ReportBlock {
 
   // Fills buffer with the ReportBlock.
   // Consumes ReportBlock::kLength bytes.
-  void Create(uint8_t* buffer) const;
+  void Create(std::span<uint8_t, kLength> buffer) const;
 
   void SetMediaSsrc(uint32_t ssrc) { source_ssrc_ = ssrc; }
   void SetFractionLost(uint8_t fraction_lost) {

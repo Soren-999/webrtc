@@ -11,6 +11,7 @@
 #include "modules/rtp_rtcp/source/rtcp_packet/tmmb_item.h"
 
 #include <cstdint>
+#include <span>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "rtc_base/checks.h"
@@ -51,7 +52,7 @@ bool TmmbItem::Parse(const uint8_t* buffer) {
   return true;
 }
 
-void TmmbItem::Create(uint8_t* buffer) const {
+void TmmbItem::Create(std::span<uint8_t, kLength> buffer) const {
   constexpr uint64_t kMaxMantissa = 0x1ffff;  // 17 bits.
   uint64_t mantissa = bitrate_bps_;
   uint32_t exponent = 0;

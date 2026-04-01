@@ -14,7 +14,6 @@
 #include <cstdint>
 #include <span>
 
-#include "modules/rtp_rtcp/include/rtp_rtcp_defines.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/checks.h"
 
@@ -22,47 +21,44 @@ namespace webrtc {
 namespace rtcp {
 
 Buffer RtcpPacket::Build() const {
-  Buffer packet = Buffer::CreateWithCapacity(BlockLength());
+  size_t size = BlockLength();
+  Buffer packet = Buffer::CreateWithCapacity(size);
 
-  packet.AppendData(BlockLength(), [&](std::span<uint8_t> data) {
-    size_t length = 0;
-    bool created = Create(data.data(), &length, data.size(), nullptr);
+  packet.AppendData(size, [&](std::span<uint8_t> data) {
+    bool created = WriteTo(data);
     RTC_DCHECK(created) << "Invalid packet is not supported.";
-    RTC_DCHECK_EQ(length, data.size())
-        << "BlockLength mispredicted size used by Create";
-    return length;
+    return data.size();
   });
   return packet;
 }
+#if 0
+bool RtcpPacket::WriteFragmented(std::span<uint8_t> buffer,
+                                 size_t& position,
+                                 PacketReadyCallback callback) const {
+  RTC_DCHECK_LE(position, buffer.size());
+  RTC_DCHECK(callback);
 
-bool RtcpPacket::Build(size_t max_length, PacketReadyCallback callback) const {
-  RTC_CHECK_LE(max_length, IP_PACKET_SIZE);
-  uint8_t buffer[IP_PACKET_SIZE];
-  size_t index = 0;
-  if (!Create(buffer, &index, max_length, callback))
+  size_t block_size = BlockLength();
+  if (block_size > buffer.size()) {
+    // Not enough space for the full packet, and this packet doesn't support
+    // fragmented write.
     return false;
-  return OnBufferFull(buffer, &index, callback);
-}
+  }
 
-bool RtcpPacket::OnBufferFull(uint8_t* packet,
-                              size_t* index,
-                              PacketReadyCallback callback) const {
-  if (*index == 0)
+  if (block_size > buffer.size() - position) {
+    // Enough space to fit this packet into full buffer, but not enough to
+    // fit into remaining buffer - free up the buffer.
+    callback(buffer.first(position));
+    position = 0;
+  }
+
+  if (!WriteTo(buffer.subspan(position, block_size))) {
     return false;
-  RTC_DCHECK(callback) << "Fragmentation not supported.";
-  callback(std::span<const uint8_t>(packet, *index));
-  *index = 0;
+  }
+  position += block_size;
   return true;
 }
-
-size_t RtcpPacket::HeaderLength() const {
-  size_t length_in_bytes = BlockLength();
-  RTC_DCHECK_GT(length_in_bytes, 0);
-  RTC_DCHECK_EQ(length_in_bytes % 4, 0)
-      << "Padding must be handled by each subclass.";
-  // Length in 32-bit words without common header.
-  return (length_in_bytes - kHeaderLength) / 4;
-}
+#endif
 
 // From RFC 3550, RTP: A Transport Protocol for Real-Time Applications.
 //
@@ -72,33 +68,23 @@ size_t RtcpPacket::HeaderLength() const {
 //  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 //  |V=2|P| RC/FMT  |      PT       |             length            |
 //  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-void RtcpPacket::CreateHeader(
-    size_t count_or_format,  // Depends on packet type.
-    uint8_t packet_type,
-    size_t length,
-    uint8_t* buffer,
-    size_t* pos) {
-  CreateHeader(count_or_format, packet_type, length, /*padding=*/false, buffer,
-               pos);
-}
-
-void RtcpPacket::CreateHeader(
-    size_t count_or_format,  // Depends on packet type.
-    uint8_t packet_type,
-    size_t length,
-    bool padding,
-    uint8_t* buffer,
-    size_t* pos) {
-  RTC_DCHECK_LE(length, 0xffffU);
+void RtcpPacket::WriteHeader(std::span<uint8_t> buffer,
+                             uint8_t count_or_format,
+                             uint8_t packet_type,
+                             bool padding) {
+  RTC_DCHECK_GE(buffer.size(), kHeaderLength);
+  RTC_DCHECK_EQ(buffer.size() % 4, 0);
+  size_t payload_size_32bit_words = (buffer.size() - kHeaderLength) / 4;
+  RTC_DCHECK_LE(payload_size_32bit_words, 0xffff);
   RTC_DCHECK_LE(count_or_format, 0x1f);
   constexpr uint8_t kVersionBits = 2 << 6;
-  uint8_t padding_bit = padding ? 1 << 5 : 0;
-  buffer[*pos + 0] =
-      kVersionBits | padding_bit | static_cast<uint8_t>(count_or_format);
-  buffer[*pos + 1] = packet_type;
-  buffer[*pos + 2] = (length >> 8) & 0xff;
-  buffer[*pos + 3] = length & 0xff;
-  *pos += kHeaderLength;
+  buffer[0] = kVersionBits | static_cast<uint8_t>(count_or_format);
+  if (padding) {
+    buffer[0] |= 1 << 5;
+  }
+  buffer[1] = packet_type;
+  buffer[2] = (payload_size_32bit_words >> 8) & 0xff;
+  buffer[3] = payload_size_32bit_words & 0xff;
 }
 
 }  // namespace rtcp

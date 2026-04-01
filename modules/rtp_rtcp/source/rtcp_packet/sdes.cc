@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <span>
 #include <string>
 #include <utility>
 #include <vector>
@@ -165,35 +166,30 @@ size_t Sdes::BlockLength() const {
   return block_length_;
 }
 
-bool Sdes::Create(uint8_t* packet,
-                  size_t* index,
-                  size_t max_length,
-                  PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  const size_t index_end = *index + BlockLength();
-  CreateHeader(chunks_.size(), kPacketType, HeaderLength(), packet, index);
+bool Sdes::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
+
+  WriteHeader(packet, chunks_.size(), kPacketType);
+  size_t index = kHeaderLength;
 
   for (const Sdes::Chunk& chunk : chunks_) {
-    ByteWriter<uint32_t>::WriteBigEndian(&packet[*index + 0], chunk.ssrc);
-    ByteWriter<uint8_t>::WriteBigEndian(&packet[*index + 4], kCnameTag);
+    ByteWriter<uint32_t>::WriteBigEndian(&packet[index + 0], chunk.ssrc);
+    ByteWriter<uint8_t>::WriteBigEndian(&packet[index + 4], kCnameTag);
     ByteWriter<uint8_t>::WriteBigEndian(
-        &packet[*index + 5], static_cast<uint8_t>(chunk.cname.size()));
-    memcpy(&packet[*index + 6], chunk.cname.data(), chunk.cname.size());
-    *index += (6 + chunk.cname.size());
+        &packet[index + 5], static_cast<uint8_t>(chunk.cname.size()));
+    memcpy(&packet[index + 6], chunk.cname.data(), chunk.cname.size());
+    index += (6 + chunk.cname.size());
 
     // In each chunk, the list of items must be terminated by one or more null
     // octets. The next chunk must start on a 32-bit boundary.
     // CNAME (1 byte) | length (1 byte) | name | padding.
     size_t padding_size = 4 - ((6 + chunk.cname.size()) % 4);
     const int kPadding = 0;
-    memset(packet + *index, kPadding, padding_size);
-    *index += padding_size;
+    memset(packet.data() + index, kPadding, padding_size);
+    index += padding_size;
   }
 
-  RTC_CHECK_EQ(*index, index_end);
+  RTC_CHECK_EQ(index, packet.size());
   return true;
 }
 }  // namespace rtcp

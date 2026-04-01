@@ -109,17 +109,16 @@ class ChannelReceiveTest : public Test {
   }
 
   std::vector<uint8_t> CreateRtcpSenderReport() {
-    std::vector<uint8_t> packet(1024);
-    size_t pos = 0;
     rtcp::SenderReport report;
     report.SetSenderSsrc(kRemoteSsrc);
     report.SetNtp(NtpNow());
     report.SetRtpTimestamp(RtpNow());
     report.SetPacketCount(0);
     report.SetOctetCount(0);
-    report.Create(&packet[0], &pos, packet.size(), nullptr);
+
+    std::vector<uint8_t> packet(report.BlockLength());
+    report.WriteTo(packet);
     // No report blocks.
-    packet.resize(pos);
     return packet;
   }
 
@@ -134,10 +133,8 @@ class ChannelReceiveTest : public Test {
     report.SetSenderSsrc(kRemoteSsrc);
     report.AddReportBlock(block);
 
-    std::vector<uint8_t> packet(1024);
-    size_t pos = 0;
-    report.Create(&packet[0], &pos, packet.size(), nullptr);
-    packet.resize(pos);
+    std::vector<uint8_t> packet(report.BlockLength());
+    report.WriteTo(packet);
     return packet;
   }
 

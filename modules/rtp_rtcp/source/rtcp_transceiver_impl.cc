@@ -110,9 +110,9 @@ struct RtcpTransceiverImpl::LocalSenderState {
 // is compound.
 class RtcpTransceiverImpl::PacketSender {
  public:
-  PacketSender(rtcp::RtcpPacket::PacketReadyCallback callback,
+  PacketSender(FunctionView<void(std::span<const uint8_t> packet)> send,
                size_t max_packet_size)
-      : callback_(callback), max_packet_size_(max_packet_size) {
+      : send_(send), max_packet_size_(max_packet_size) {
     RTC_CHECK_LE(max_packet_size, IP_PACKET_SIZE);
   }
   ~PacketSender() { RTC_DCHECK_EQ(index_, 0) << "Unsent rtcp packet."; }
@@ -120,13 +120,27 @@ class RtcpTransceiverImpl::PacketSender {
   // Appends a packet to pending compound packet.
   // Sends rtcp compound packet if buffer was already full and resets buffer.
   void AppendPacket(const rtcp::RtcpPacket& packet) {
-    packet.Create(buffer_, &index_, max_packet_size_, callback_);
+    size_t block_size = packet.BlockLength();
+    if (block_size <= max_packet_size_ - index_) {
+      // Simple common case - packet fully fit into remaining buffer.
+      packet.WriteTo(std::span(buffer_).subspan(index_, block_size));
+      index_ += block_size;
+    } else if (block_size <= max_packet_size_) {
+      // Packet won't fill into remaining buffer, but fits into a fresh buffer.
+      send_(std::span(buffer_).first(index_));
+      packet.WriteTo(std::span(buffer_).first(block_size));
+      index_ = block_size;
+    } else {
+      // Packet won't fit... skip sending it.
+      RTC_LOG(LS_WARNING) << "Dropping oversized rtcp block of size "
+                          << block_size;
+    }
   }
 
   // Sends pending rtcp compound packet.
   void Send() {
     if (index_ > 0) {
-      callback_(std::span<const uint8_t>(buffer_, index_));
+      send_(std::span(buffer_).first(index_));
       index_ = 0;
     }
   }
@@ -134,7 +148,7 @@ class RtcpTransceiverImpl::PacketSender {
   bool IsEmpty() const { return index_ == 0; }
 
  private:
-  const rtcp::RtcpPacket::PacketReadyCallback callback_;
+  FunctionView<void(std::span<const uint8_t> packet)> send_;
   const size_t max_packet_size_;
   size_t index_ = 0;
   uint8_t buffer_[IP_PACKET_SIZE];

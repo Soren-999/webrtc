@@ -16,7 +16,6 @@
 #include <span>
 #include <utility>
 
-#include "modules/rtp_rtcp/source/rtcp_packet.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/bye.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/fir.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/receiver_report.h"
@@ -29,6 +28,7 @@
 
 using ::testing::_;
 using ::testing::MockFunction;
+using ::testing::SizeIs;
 using webrtc::rtcp::Bye;
 using webrtc::rtcp::CompoundPacket;
 using webrtc::rtcp::Fir;
@@ -92,7 +92,7 @@ TEST(RtcpCompoundPacketTest, AppendPacketWithOwnAppendedPacket) {
   EXPECT_EQ(1, parser.fir()->num_packets());
 }
 
-TEST(RtcpCompoundPacketTest, BuildWithInputBuffer) {
+TEST(RtcpCompoundPacketTest, Build) {
   CompoundPacket compound;
   auto fir = std::make_unique<Fir>();
   fir->AddRequestTo(kRemoteSsrc, kSeqNo);
@@ -107,52 +107,14 @@ TEST(RtcpCompoundPacketTest, BuildWithInputBuffer) {
   const size_t kReportBlockLength = 24;
   const size_t kFirLength = 20;
 
-  const size_t kBufferSize = kRrLength + kReportBlockLength + kFirLength;
-  MockFunction<void(std::span<const uint8_t>)> callback;
-  EXPECT_CALL(callback, Call(_)).WillOnce([&](std::span<const uint8_t> packet) {
-    RtcpPacketParser parser;
-    parser.Parse(packet);
-    EXPECT_EQ(1, parser.receiver_report()->num_packets());
-    EXPECT_EQ(1u, parser.receiver_report()->report_blocks().size());
-    EXPECT_EQ(1, parser.fir()->num_packets());
-  });
+  Buffer packet = compound.Build();
+  EXPECT_THAT(packet, SizeIs(kRrLength + kReportBlockLength + kFirLength));
 
-  EXPECT_TRUE(compound.Build(kBufferSize, callback.AsStdFunction()));
-}
-
-TEST(RtcpCompoundPacketTest, BuildWithTooSmallBuffer_FragmentedSend) {
-  CompoundPacket compound;
-  auto fir = std::make_unique<Fir>();
-  fir->AddRequestTo(kRemoteSsrc, kSeqNo);
-  ReportBlock rb;
-  auto rr = std::make_unique<ReceiverReport>();
-  rr->SetSenderSsrc(kSenderSsrc);
-  EXPECT_TRUE(rr->AddReportBlock(rb));
-  compound.Append(std::move(rr));
-  compound.Append(std::move(fir));
-
-  const size_t kRrLength = 8;
-  const size_t kReportBlockLength = 24;
-
-  const size_t kBufferSize = kRrLength + kReportBlockLength;
-  MockFunction<void(std::span<const uint8_t>)> callback;
-  EXPECT_CALL(callback, Call(_))
-      .WillOnce([&](std::span<const uint8_t> packet) {
-        RtcpPacketParser parser;
-        parser.Parse(packet);
-        EXPECT_EQ(1, parser.receiver_report()->num_packets());
-        EXPECT_EQ(1U, parser.receiver_report()->report_blocks().size());
-        EXPECT_EQ(0, parser.fir()->num_packets());
-      })
-      .WillOnce([&](std::span<const uint8_t> packet) {
-        RtcpPacketParser parser;
-        parser.Parse(packet);
-        EXPECT_EQ(0, parser.receiver_report()->num_packets());
-        EXPECT_EQ(0U, parser.receiver_report()->report_blocks().size());
-        EXPECT_EQ(1, parser.fir()->num_packets());
-      });
-
-  EXPECT_TRUE(compound.Build(kBufferSize, callback.AsStdFunction()));
+  RtcpPacketParser parser;
+  parser.Parse(packet);
+  EXPECT_EQ(1, parser.receiver_report()->num_packets());
+  EXPECT_EQ(1u, parser.receiver_report()->report_blocks().size());
+  EXPECT_EQ(1, parser.fir()->num_packets());
 }
 
 }  // namespace webrtc

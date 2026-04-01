@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -106,23 +107,15 @@ size_t Remb::BlockLength() const {
   return kHeaderLength + kCommonFeedbackLength + (2 + ssrcs_.size()) * 4;
 }
 
-bool Remb::Create(uint8_t* packet,
-                  size_t* index,
-                  size_t max_length,
-                  PacketReadyCallback callback) const {
-  while (*index + BlockLength() > max_length) {
-    if (!OnBufferFull(packet, index, callback))
-      return false;
-  }
-  size_t index_end = *index + BlockLength();
-  CreateHeader(Psfb::kAfbMessageType, kPacketType, HeaderLength(), packet,
-               index);
+bool Remb::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
+  WriteHeader(packet, Psfb::kAfbMessageType, kPacketType);
   RTC_DCHECK_EQ(0, Psfb::media_ssrc());
-  CreateCommonFeedback(packet + *index);
-  *index += kCommonFeedbackLength;
+  CreateCommonFeedback(packet.subspan<kHeaderLength, kCommonFeedbackLength>());
+  size_t index = kHeaderLength + kCommonFeedbackLength;
 
-  ByteWriter<uint32_t>::WriteBigEndian(packet + *index, kUniqueIdentifier);
-  *index += sizeof(uint32_t);
+  ByteWriter<uint32_t>::WriteBigEndian(&packet[index], kUniqueIdentifier);
+  index += sizeof(uint32_t);
   const uint32_t kMaxMantissa = 0x3ffff;  // 18 bits.
   uint64_t mantissa = bitrate_bps_;
   uint8_t exponenta = 0;
@@ -130,16 +123,16 @@ bool Remb::Create(uint8_t* packet,
     mantissa >>= 1;
     ++exponenta;
   }
-  packet[(*index)++] = static_cast<uint8_t>(ssrcs_.size());
-  packet[(*index)++] = (exponenta << 2) | (mantissa >> 16);
-  ByteWriter<uint16_t>::WriteBigEndian(packet + *index, mantissa & 0xffff);
-  *index += sizeof(uint16_t);
+  packet[index++] = static_cast<uint8_t>(ssrcs_.size());
+  packet[index++] = (exponenta << 2) | (mantissa >> 16);
+  ByteWriter<uint16_t>::WriteBigEndian(&packet[index], mantissa & 0xffff);
+  index += sizeof(uint16_t);
 
   for (uint32_t ssrc : ssrcs_) {
-    ByteWriter<uint32_t>::WriteBigEndian(packet + *index, ssrc);
-    *index += sizeof(uint32_t);
+    ByteWriter<uint32_t>::WriteBigEndian(&packet[index], ssrc);
+    index += sizeof(uint32_t);
   }
-  RTC_DCHECK_EQ(index_end, *index);
+  RTC_DCHECK_EQ(index, packet.size());
   return true;
 }
 }  // namespace rtcp

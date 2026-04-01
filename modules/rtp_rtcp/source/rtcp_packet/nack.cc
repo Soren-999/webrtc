@@ -10,14 +10,15 @@
 
 #include "modules/rtp_rtcp/source/rtcp_packet/nack.h"
 
-#include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <utility>
 #include <vector>
 
 #include "modules/rtp_rtcp/source/byte_io.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/common_header.h"
+#include "rtc_base/byte_order.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 
@@ -83,41 +84,18 @@ size_t Nack::BlockLength() const {
          packed_.size() * kNackItemLength;
 }
 
-bool Nack::Create(uint8_t* packet,
-                  size_t* index,
-                  size_t max_length,
-                  PacketReadyCallback callback) const {
-  RTC_DCHECK(!packed_.empty());
-  // If nack list can't fit in packet, try to fragment.
-  constexpr size_t kNackHeaderLength = kHeaderLength + kCommonFeedbackLength;
-  for (size_t nack_index = 0; nack_index < packed_.size();) {
-    size_t bytes_left_in_buffer = max_length - *index;
-    if (bytes_left_in_buffer < kNackHeaderLength + kNackItemLength) {
-      if (!OnBufferFull(packet, index, callback))
-        return false;
-      continue;
-    }
-    size_t num_nack_fields =
-        std::min((bytes_left_in_buffer - kNackHeaderLength) / kNackItemLength,
-                 packed_.size() - nack_index);
+bool Nack::WriteTo(std::span<uint8_t> packet) const {
+  RTC_DCHECK_EQ(packet.size(), BlockLength());
 
-    size_t payload_size_bytes =
-        kCommonFeedbackLength + (num_nack_fields * kNackItemLength);
-    size_t payload_size_32bits = CheckedDivExact<size_t>(payload_size_bytes, 4);
-    CreateHeader(kFeedbackMessageType, kPacketType, payload_size_32bits, packet,
-                 index);
+  WriteHeader(packet, kFeedbackMessageType, kPacketType);
+  CreateCommonFeedback(packet.subspan<kHeaderLength, kCommonFeedbackLength>());
 
-    CreateCommonFeedback(packet + *index);
-    *index += kCommonFeedbackLength;
-
-    size_t nack_end_index = nack_index + num_nack_fields;
-    for (; nack_index < nack_end_index; ++nack_index) {
-      const PackedNack& item = packed_[nack_index];
-      ByteWriter<uint16_t>::WriteBigEndian(packet + *index + 0, item.first_pid);
-      ByteWriter<uint16_t>::WriteBigEndian(packet + *index + 2, item.bitmask);
-      *index += kNackItemLength;
-    }
-    RTC_DCHECK_LE(*index, max_length);
+  std::span<uint8_t> remaining =
+      packet.subspan(kHeaderLength + kCommonFeedbackLength);
+  for (const PackedNack& item : packed_) {
+    SetBE16(remaining, item.first_pid);
+    SetBE16(remaining.subspan(2), item.bitmask);
+    remaining = remaining.subspan(4);
   }
 
   return true;
