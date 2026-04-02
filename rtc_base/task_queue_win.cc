@@ -163,6 +163,7 @@ class TaskQueueWin : public TaskQueueBase {
   ~TaskQueueWin() override = default;
 
   void Delete() override;
+  absl::string_view name() const override { return name_; }
 
  protected:
   void PostTaskImpl(absl::AnyInvocable<void() &&> task,
@@ -195,11 +196,13 @@ class TaskQueueWin : public TaskQueueBase {
   std::queue<absl::AnyInvocable<void() &&>> pending_
       RTC_GUARDED_BY(pending_lock_);
   HANDLE in_queue_;
+  std::string name_;
 };
 
 TaskQueueWin::TaskQueueWin(absl::string_view queue_name,
                            ThreadPriority priority)
-    : in_queue_(::CreateEvent(nullptr, true, false, nullptr)) {
+    : in_queue_(::CreateEvent(nullptr, true, false, nullptr)),
+      name_(queue_name) {
   RTC_DCHECK(in_queue_);
   thread_ =
       PlatformThread::SpawnJoinable([this] { RunThreadMain(); }, queue_name,

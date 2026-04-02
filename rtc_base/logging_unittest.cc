@@ -10,6 +10,13 @@
 
 #include "rtc_base/logging.h"
 
+#include <memory>
+
+#include "absl/functional/any_invocable.h"
+#include "api/location.h"
+#include "api/task_queue/task_queue_base.h"
+#include "api/units/time_delta.h"
+
 #if RTC_LOG_ENABLED()
 
 #include <cstddef>
@@ -20,6 +27,7 @@
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread.h"
+#include "rtc_base/thread.h"
 #include "system_wrappers/include/clock.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -413,6 +421,96 @@ TEST(LogTest, EnumSupportsAbslStringify) {
   EXPECT_THAT(str, HasSubstr("[kValue1]"));
   LogMessage::RemoveLogToStream(&stream);
 }
+
+TEST(LogTest, LogPrefix) {
+  std::string str;
+  LogSinkImpl stream(&str);
+  LogMessage::AddLogToStream(&stream, LS_INFO);
+
+  LogMessage::SetLogPrefix("PREFIX: ");
+  RTC_LOG(LS_INFO) << "<-- Do you see the prefix?";
+  EXPECT_THAT(str, HasSubstr("PREFIX: "));
+
+  LogMessage::SetLogPrefix("");  // Reset
+  LogMessage::RemoveLogToStream(&stream);
+}
+
+#if !defined(WEBRTC_CHROMIUM_BUILD)
+TEST(LogTest, LogQueueNameFromThread) {
+  std::string str;
+  LogSinkImpl stream(&str);
+  LogMessage::AddLogToStream(&stream, LS_INFO);
+  LogMessage::SetLogQueueNames(true);
+
+  std::unique_ptr<Thread> thread = Thread::Create();
+  thread->SetName("TName", nullptr);
+  thread->Start();
+  thread->BlockingCall([&]() { RTC_LOG(LS_INFO) << "Hello"; });
+
+  EXPECT_THAT(str, HasSubstr("[TName]"));
+
+  LogMessage::SetLogQueueNames(false);  // Reset
+  LogMessage::RemoveLogToStream(&stream);
+}
+
+TEST(LogTest, LogQueueNameFromTaskQueueOverridingThread) {
+  std::string str;
+  LogSinkImpl stream(&str);
+  LogMessage::AddLogToStream(&stream, LS_INFO);
+  LogMessage::SetLogQueueNames(true);
+
+  std::unique_ptr<Thread> thread = Thread::Create();
+  thread->SetName("TName", nullptr);
+  thread->Start();
+
+  class CustomTaskQueue : public TaskQueueBase {
+   public:
+    explicit CustomTaskQueue(absl::string_view name) : name_(name) {}
+    void Delete() override {}
+    void PostTaskImpl(absl::AnyInvocable<void() &&> task,
+                      const PostTaskTraits& traits,
+                      const Location& location) override {}
+    void PostDelayedTaskImpl(absl::AnyInvocable<void() &&> task,
+                             TimeDelta delay,
+                             const PostDelayedTaskTraits& traits,
+                             const Location& location) override {}
+    absl::string_view name() const override { return name_; }
+
+    class ScopedCurrent : public CurrentTaskQueueSetter {
+     public:
+      explicit ScopedCurrent(CustomTaskQueue* tq)
+          : CurrentTaskQueueSetter(tq) {}
+    };
+
+   private:
+    std::string name_;
+  };
+
+  thread->BlockingCall([&]() {
+    // 1. Verify thread name is printed first.
+    RTC_LOG(LS_INFO) << "HelloThread";
+    EXPECT_THAT(str, HasSubstr("[TName]"));
+    str.clear();
+
+    // 2. Set custom task queue.
+    CustomTaskQueue custom_tq("QName");
+    {
+      CustomTaskQueue::ScopedCurrent setter(&custom_tq);
+      RTC_LOG(LS_INFO) << "HelloQueue";
+      EXPECT_THAT(str, HasSubstr("[QName]"));
+      EXPECT_THAT(str, Not(HasSubstr("[TName]")));
+      str.clear();
+    }
+
+    // 3. Setter out of scope, verify fallback to thread name.
+    RTC_LOG(LS_INFO) << "HelloFallback";
+    EXPECT_THAT(str, HasSubstr("[TName]"));
+  });
+
+  LogMessage::SetLogQueueNames(false);  // Reset
+  LogMessage::RemoveLogToStream(&stream);
+}
+#endif
 
 }  // namespace webrtc
 #endif  // RTC_LOG_ENABLED()
