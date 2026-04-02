@@ -144,11 +144,11 @@ class FactorySignature {
   }
   Id RecognizeSignature() {
     std::vector<std::string> webrtc_tip_of_tree = {
-        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Decode audio/G722/8000/1",
         "Decode audio/PCMU/8000/1",
         "Decode audio/PCMA/8000/1",
-        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Encode audio/G722/8000/1",
         "Encode audio/PCMU/8000/1",
         "Encode audio/PCMA/8000/1",
@@ -224,11 +224,11 @@ class FactorySignature {
       return Id::kWebRtcTipOfTree;
     }
     std::vector<std::string> linux_more_configs_1 = {
-        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Decode audio/G722/8000/1",
         "Decode audio/PCMU/8000/1",
         "Decode audio/PCMA/8000/1",
-        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Encode audio/G722/8000/1",
         "Encode audio/PCMU/8000/1",
         "Encode audio/PCMA/8000/1",
@@ -248,11 +248,11 @@ class FactorySignature {
       return Id::kWebRtcMoreConfigs1;
     }
     std::vector<std::string> android = {
-        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Decode audio/G722/8000/1",
         "Decode audio/PCMU/8000/1",
         "Decode audio/PCMA/8000/1",
-        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Encode audio/G722/8000/1",
         "Encode audio/PCMU/8000/1",
         "Encode audio/PCMA/8000/1",
@@ -270,11 +270,11 @@ class FactorySignature {
       return Id::kWebRtcAndroid;
     }
     std::vector<std::string> google_internal = {
-        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Decode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Decode audio/G722/8000/1",
         "Decode audio/PCMU/8000/1",
         "Decode audio/PCMA/8000/1",
-        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1",
+        "Encode audio/opus/48000/2;minptime:10;useinbandfec:1;x-e2e-latency:1",
         "Encode audio/G722/8000/1",
         "Encode audio/PCMU/8000/1",
         "Encode audio/PCMA/8000/1",
@@ -445,7 +445,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
   std::vector<ResultingCodecList> golden_answers = {
       {.factory_id = FactorySignature::Id::kWebRtcTipOfTree,
        .caller_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]",
             "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]",
@@ -495,7 +497,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [120:video/rtx/90000/0;apt=119]",
             "2 [121:video/ulpfec/90000/0]"},
        .caller_remote =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]",
             "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]",
@@ -545,7 +549,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [120:video/rtx/90000/0;apt=119]",
             "2 [121:video/ulpfec/90000/0]"},
        .callee_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]",
             "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]",
@@ -595,7 +601,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [120:video/rtx/90000/0;apt=119]",
             "2 [121:video/ulpfec/90000/0]"},
        .callee_remote =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]",
             "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]",
@@ -647,7 +655,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
 
       {.factory_id = FactorySignature::Id::kWebRtcMoreConfigs1,
        .caller_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -662,7 +672,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [104:video/rtx/90000/0;apt=103]",
             "2 [107:video/ulpfec/90000/0]"},
        .caller_remote =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -677,7 +689,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [104:video/rtx/90000/0;apt=103]",
             "2 [107:video/ulpfec/90000/0]"},
        .callee_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -692,7 +706,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [104:video/rtx/90000/0;apt=103]",
             "2 [107:video/ulpfec/90000/0]"},
        .callee_remote =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -708,7 +724,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [107:video/ulpfec/90000/0]"}},
       {.factory_id = FactorySignature::Id::kWebRtcAndroid,
        .caller_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -721,7 +739,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [101:video/rtx/90000/0;apt=100]",
             "2 [103:video/ulpfec/90000/0]"},
        .caller_remote =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -734,7 +754,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [101:video/rtx/90000/0;apt=100]",
             "2 [103:video/ulpfec/90000/0]"},
        .callee_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -747,7 +769,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [101:video/rtx/90000/0;apt=100]",
             "2 [103:video/ulpfec/90000/0]"},
        .callee_remote =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]", "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]", "1 [8:audio/PCMA/8000/1]",
             "1 [13:audio/CN/8000/1]", "1 [110:audio/telephone-event/48000/1]",
@@ -761,7 +785,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [103:video/ulpfec/90000/0]"}},
       {.factory_id = FactorySignature::Id::kGoogleInternal,
        .caller_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]",
             "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]",
@@ -807,7 +833,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [118:video/rtx/90000/0;apt=117]",
             "2 [119:video/ulpfec/90000/0]"},
        .caller_remote =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]",
             "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]",
@@ -853,7 +881,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [118:video/rtx/90000/0;apt=117]",
             "2 [119:video/ulpfec/90000/0]"},
        .callee_local =
-           {"1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           {"1 "
+            "[111:audio/opus/48000/"
+            "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
             "1 [63:audio/red/48000/2;=111/111]",
             "1 [9:audio/G722/8000/1]",
             "1 [0:audio/PCMU/8000/1]",
@@ -899,7 +929,9 @@ TEST_F(PeerConnectionIntegrationTest, BasicOfferAnswerPayloadTypesStable) {
             "2 [118:video/rtx/90000/0;apt=117]",
             "2 [119:video/ulpfec/90000/0]"},
        .callee_remote = {
-           "1 [111:audio/opus/48000/2;minptime=10;useinbandfec=1]",
+           "1 "
+           "[111:audio/opus/48000/"
+           "2;minptime=10;useinbandfec=1;x-e2e-latency=1]",
            "1 [63:audio/red/48000/2;=111/111]",
            "1 [9:audio/G722/8000/1]",
            "1 [0:audio/PCMU/8000/1]",
