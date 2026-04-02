@@ -146,7 +146,7 @@ NSString *const kRTCRtpTransceiverErrorDomain = @"org.webrtc.RTCRtpTranceiver";
 }
 
 - (void)stopInternal {
-  _nativeRtpTransceiver->StopInternal();
+  _nativeRtpTransceiver->StopStandard();
 }
 
 - (BOOL)setCodecPreferences:

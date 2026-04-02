@@ -56,6 +56,7 @@
 #include "api/video/video_codec_constants.h"
 #include "media/base/codec.h"
 #include "media/base/codec_comparators.h"
+#include "media/base/media_channel.h"
 #include "media/base/media_constants.h"
 #include "media/base/media_engine.h"
 #include "media/base/rid_description.h"
@@ -4080,7 +4081,7 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
           // transceiver stopping. But if the rejection was caused by SDP
           // munging then we need to ensure the transceiver is stopping here.
           if (!transceiver->internal()->stopping()) {
-            transceiver->internal()->StopStandard();
+            worker_tasks.Add(transceiver->internal()->StopStandardAsync());
           }
           RTC_DCHECK(transceiver->internal()->stopping());
         } else {
@@ -5166,9 +5167,10 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
   RTC_DCHECK(sdesc);
 
   if (ConfiguredForMedia()) {
+    ScopedOperationsBatcher batcher(context_->worker_thread());
     // Note: This may perform a BlockingCall over to the network thread, which
     // we'll also do in a loop below.
-    UpdatePayloadTypeDemuxingState(source, bundle_groups_by_mid);
+    UpdatePayloadTypeDemuxingState(source, bundle_groups_by_mid, batcher);
 
     // Push down the new SDP media section for each audio/video transceiver.
     auto rtp_transceivers = transceivers()->ListInternal();
@@ -5216,7 +5218,6 @@ RTCError SdpOfferAnswerHandler::PushdownMediaDescription(
     }
 
     // Batch up the calls to set the local/remote channel content.
-    ScopedOperationsBatcher batcher(context_->worker_thread());
 
     for (const auto& [transceiver, content] : channels) {
       if (source == CS_LOCAL) {
@@ -5775,7 +5776,8 @@ SdpOfferAnswerHandler::GetMediaDescriptionOptionsForRejectedData(
 
 void SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
     ContentSource source,
-    const flat_map<std::string, const ContentGroup*>& bundle_groups_by_mid) {
+    const flat_map<std::string, const ContentGroup*>& bundle_groups_by_mid,
+    ScopedOperationsBatcher& worker_tasks) {
   TRACE_EVENT0("webrtc",
                "SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState");
   RTC_DCHECK_RUN_ON(signaling_thread());
@@ -5956,13 +5958,21 @@ void SdpOfferAnswerHandler::UpdatePayloadTypeDemuxingState(
     }
     auto it = transports_to_update.find(content->mid());
     if (it != transports_to_update.end() && !it->second) {
-      // TODO: bugs.webrtc.org/42221580 - This will remove *all* unsignaled
-      // streams (those without an explicitly signaled SSRC), which may include
-      // streams that were matched to this channel by MID or RID. Ideally we'd
-      // remove only the streams that were matched based on payload type alone,
-      // but currently there is no straightforward way to identify those
-      // streams.
-      transceiver->ResetUnsignaledRecvStream();
+      // Batch the reset calls to block the signaling thread until all resets
+      // are complete on the worker thread. This prevents race conditions where
+      // the signaling thread proceeds to stable state before the streams are
+      // reset.
+      if (MediaReceiveChannelInterface* receive_channel =
+              transceiver->media_receive_channel()) {
+        // TODO: bugs.webrtc.org/42221580 - This will remove *all* unsignaled
+        // streams (those without an explicitly signaled SSRC), which may
+        // include streams that were matched to this channel by MID or RID.
+        // Ideally we'd remove only the streams that were matched based on
+        // payload type alone, but currently there is no straightforward way to
+        // identify those streams.
+        worker_tasks.Add(
+            receive_channel->GetResetUnsignaledRecvStreamCallback());
+      }
     }
   }
 }

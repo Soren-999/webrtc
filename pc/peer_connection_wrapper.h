@@ -35,6 +35,8 @@
 
 namespace webrtc {
 
+class Thread;
+
 // Class that wraps a PeerConnection so that it is easier to use in unit tests.
 // Namely, gives a synchronous API for the event-callback-based API of
 // PeerConnection and provides an observer object that stores information from
@@ -66,6 +68,10 @@ class PeerConnectionWrapper {
   MockPeerConnectionObserver* observer();
 
   PeerConnection* GetInternalPeerConnection();
+
+  Thread* worker_thread() {
+    return GetInternalPeerConnection()->worker_thread();
+  }
 
   // Calls the underlying PeerConnection's CreateOffer method and returns the
   // resulting SessionDescription once it is available. If the method call

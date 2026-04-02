@@ -1928,10 +1928,15 @@ void PeerConnection::Close() {
 
   NoteUsageEvent(UsageEvent::CLOSE_CALLED);
 
+  std::vector<absl::AnyInvocable<void() &&>> worker_tasks;
+
   if (ConfiguredForMedia()) {
-    for (const auto& transceiver : rtp_manager()->transceivers()->List()) {
-      if (!transceiver->stopped())
-        transceiver->StopInternal();
+    for (const auto& transceiver : rtp_manager()->transceivers()->ListRef()) {
+      if (!transceiver->stopped()) {
+        if (auto stop_task = transceiver->StopInternal()) {
+          worker_tasks.push_back(std::move(stop_task));
+        }
+      }
     }
   }
 
@@ -1943,7 +1948,6 @@ void PeerConnection::Close() {
   // eventually freed on the signaling thread.
   // It would be good to combine those steps with the teardown steps here.
   std::vector<absl::AnyInvocable<void() &&>> network_tasks;
-  std::vector<absl::AnyInvocable<void() &&>> worker_tasks;
   sdp_handler_->GetMediaChannelTeardownTasks(network_tasks, worker_tasks);
   CloseOnNetworkThread(network_tasks);
 

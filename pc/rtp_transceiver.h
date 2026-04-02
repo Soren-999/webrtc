@@ -343,7 +343,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
   std::optional<RtpTransceiverDirection> fired_direction() const override;
   bool receptive() const override;
   RTCError StopStandard() override;
-  void StopInternal() override;
+  [[nodiscard]] absl::AnyInvocable<void() &&> StopStandardAsync();
+  [[nodiscard]] absl::AnyInvocable<void() &&> StopInternal() override;
   RTCError SetCodecPreferences(std::span<RtpCodecCapability> codecs) override;
   // TODO(https://crbug.com/webrtc/391275081): Delete codec_preferences() in
   // favor of filtered_codec_preferences() because it's not used anywhere.
@@ -393,7 +394,6 @@ class RtpTransceiver : public RtpTransceiverInterface {
                                SdpType type,
                                ScopedOperationsBatcher& batcher);
   void EnableChannel(bool enable);
-  void ResetUnsignaledRecvStream();
 
   const std::vector<StreamParams>& channel_local_streams() const;
   const std::vector<StreamParams>& channel_remote_streams() const;
@@ -550,7 +550,7 @@ PROXY_CONSTMETHOD0(std::optional<RtpTransceiverDirection>, current_direction)
 PROXY_CONSTMETHOD0(std::optional<RtpTransceiverDirection>, fired_direction)
 PROXY_CONSTMETHOD0(bool, receptive)
 PROXY_METHOD0(RTCError, StopStandard)
-PROXY_METHOD0(void, StopInternal)
+PROXY_METHOD0(absl::AnyInvocable<void() &&>, StopInternal)
 PROXY_METHOD1(RTCError, SetCodecPreferences, std::span<RtpCodecCapability>)
 PROXY_CONSTMETHOD0(std::vector<RtpCodecCapability>, codec_preferences)
 PROXY_CONSTMETHOD0(std::vector<RtpHeaderExtensionCapability>,
