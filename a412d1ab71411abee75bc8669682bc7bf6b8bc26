@@ -50,6 +50,30 @@
       ],
       "revId": "a412d1ab71411abee75bc8669682bc7bf6b8bc26",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc8a8db_789159eb",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-02T08:03:08Z",
+      "side": 1,
+      "message": "Done. Added the RTC_CHECK. The AsFooChannel method implementations together with the media_type() accessor implementations are hardwired, but since here we\u0027re checking `stats.media_type`, it\u0027s safer.",
+      "parentUuid": "63ad845a_d91d3348",
+      "range": {
+        "startLine": 2315,
+        "startChar": 8,
+        "endLine": 2315,
+        "endChar": 12
+      },
+      "revId": "a412d1ab71411abee75bc8669682bc7bf6b8bc26",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
