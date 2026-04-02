@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ad845a_d91d3348",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-02T07:49:25Z",
+      "side": 1,
+      "message": "Best to spell out the type here. Should we also CHECK() to ensure they are not null?",
+      "range": {
+        "startLine": 2315,
+        "startChar": 8,
+        "endLine": 2315,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "79cfd375_201d39ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 2315,
+                "startChar": 0,
+                "endLine": 2317,
+                "endChar": 0
+              },
+              "replacement": "        VoiceSendChannelInterface* voice_send \u003d\n            send_channel-\u003eAsVoiceSendChannel();\n        RTC_CHECK(voice_send);\n        VoiceReceiveChannelInterface* voice_receive \u003d\n            receive_channel-\u003eAsVoiceReceiveChannel();\n        RTC_CHECK(voice_receive);\n"
+            },
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 2321,
+                "startChar": 0,
+                "endLine": 2323,
+                "endChar": 0
+              },
+              "replacement": "        VideoSendChannelInterface* video_send \u003d\n            send_channel-\u003eAsVideoSendChannel();\n        RTC_CHECK(video_send);\n        VideoReceiveChannelInterface* video_receive \u003d\n            receive_channel-\u003eAsVideoReceiveChannel();\n        RTC_CHECK(video_receive);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a412d1ab71411abee75bc8669682bc7bf6b8bc26",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
