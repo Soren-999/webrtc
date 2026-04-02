@@ -30,6 +30,7 @@
 #include "api/units/timestamp.h"  // IWYU pragma: keep
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/socket_server.h"
+#include "rtc_base/system/unused.h"
 
 #if defined(WEBRTC_WIN)
 #include <comdef.h>
@@ -93,8 +94,18 @@ class ScopedAutoReleasePool {
 
 namespace webrtc {
 
+absl::string_view GetThreadNameForLogging() {
+  Thread* current = Thread::Current();
+  return current ? current->name() : absl::string_view();
+}
+
 ThreadManager* ThreadManager::Instance() {
   static ThreadManager* const thread_manager = new ThreadManager();
+  static bool hook_set = []() {
+    SetGetThreadNameFunc(&GetThreadNameForLogging);
+    return true;
+  }();
+  RTC_UNUSED(hook_set);
   return thread_manager;
 }
 
