@@ -131,8 +131,6 @@ class VCMTiming {
 
  private:
   TimeDelta EstimatedMaxDecodeTime() const RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_);
-  Timestamp RenderTimeInternal(uint32_t frame_timestamp, Timestamp now) const
-      RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_);
   TimeDelta TargetDelayInternal() const RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_);
   TimeDelta StatsTargetDelayInternal() const
       RTC_EXCLUSIVE_LOCKS_REQUIRED(mutex_);
@@ -140,7 +138,7 @@ class VCMTiming {
   mutable Mutex mutex_;
   Clock* const clock_;
   const std::unique_ptr<TimestampExtrapolator> ts_extrapolator_
-      RTC_PT_GUARDED_BY(mutex_);
+      RTC_GUARDED_BY(mutex_) RTC_PT_GUARDED_BY(mutex_);
   std::unique_ptr<DecodeTimePercentileFilter> decode_time_filter_
       RTC_GUARDED_BY(mutex_) RTC_PT_GUARDED_BY(mutex_);
 
