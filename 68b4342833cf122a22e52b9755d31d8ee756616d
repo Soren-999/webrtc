@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f2aa45_723c227a",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-02T13:35:44Z",
+      "side": 1,
+      "message": "maybe move these in tools_webrtc/BUILD.gn ?",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 1
+      },
+      "revId": "68b4342833cf122a22e52b9755d31d8ee756616d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb00c62_7ec9f947",
+        "filename": "tools_webrtc/find_all_unittests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-02T13:35:44Z",
+      "side": 1,
+      "message": "will this script be used outside of validate_test_registration.py ?\n\nfeels like it would simplify things to merge the 2 scripts",
+      "revId": "68b4342833cf122a22e52b9755d31d8ee756616d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
