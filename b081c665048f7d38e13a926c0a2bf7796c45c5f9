@@ -16,6 +16,24 @@
       "message": "I\u0027ve removed explicit mentions of template names as that list is not complete - e.g. it miss `rtc_executable` that has the same property,\nand generally list of rtc build targets templates is out of scope of this document.\n\nInstead I\u0027ve stressed difference to other build dependencies (webrtc internal deps use relative path)\n\nalso clarified statement \u0027in that build mode\u0027 as previous sentence mentions two build modes.",
       "revId": "b081c665048f7d38e13a926c0a2bf7796c45c5f9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf51e147_b864a261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-02T14:00:31Z",
+      "side": 1,
+      "message": "Thanks, this is much better.",
+      "parentUuid": "569afa00_40c6a197",
+      "revId": "b081c665048f7d38e13a926c0a2bf7796c45c5f9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
