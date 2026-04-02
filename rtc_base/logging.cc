@@ -23,6 +23,7 @@
 
 #include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
+#include "api/task_queue/task_queue_base.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread_types.h"
@@ -52,6 +53,22 @@ static const int kMaxLogLineSize = 1024 - 60;
 #endif  // WEBRTC_MAC && !defined(WEBRTC_IOS) || WEBRTC_ANDROID
 
 namespace webrtc {
+
+#if !defined(WEBRTC_CHROMIUM_BUILD)
+namespace {
+absl::string_view (*g_get_thread_name_func)() = nullptr;
+}  // namespace
+
+void SetGetThreadNameFunc(absl::string_view (*func)()) {
+  g_get_thread_name_func = func;
+}
+
+absl::string_view GetCurrentThreadName() {
+  return g_get_thread_name_func ? g_get_thread_name_func()
+                                : absl::string_view();
+}
+#endif
+
 namespace {
 
 // By default, release builds don't log, debug builds at info level
@@ -83,8 +100,10 @@ Mutex& GetLoggingLock() {
 
 }  // namespace
 
+LogLineRef::LogLineRef() = default;
+
 std::string LogLineRef::DefaultLogLine() const {
-  StringBuilder log_output;
+  StringBuilder log_output(LogMessage::LogPrefix());
   if (timestamp_ != Timestamp::MinusInfinity()) {
     // TODO(kwiberg): Switch to absl::StrFormat, if binary size is ok.
     char timestamp[50];  // Maximum string length of an int64_t is 20.
@@ -96,6 +115,9 @@ std::string LogLineRef::DefaultLogLine() const {
   }
   if (thread_id_.has_value()) {
     log_output << "[" << *thread_id_ << "] ";
+  }
+  if (!queue_name_.empty()) {
+    log_output << "[" << queue_name_.substr(0, 10) << "] ";
   }
   if (!filename_.empty()) {
 #if defined(WEBRTC_ANDROID)
@@ -125,6 +147,8 @@ ABSL_CONST_INIT std::atomic<bool> LogMessage::streams_empty_ = {true};
 // Boolean options default to false.
 ABSL_CONST_INIT bool LogMessage::log_thread_ = false;
 ABSL_CONST_INIT bool LogMessage::log_timestamp_ = false;
+ABSL_CONST_INIT absl::string_view LogMessage::log_prefix_ = "";
+ABSL_CONST_INIT bool LogMessage::log_queue_name_ = false;
 
 LogMessage::LogMessage(const char* file, int line, LoggingSeverity sev)
     : LogMessage(file, line, sev, ERRCTX_NONE, 0) {}
@@ -148,6 +172,16 @@ LogMessage::LogMessage(const char* file,
 
   if (log_thread_) {
     log_line_.set_thread_id(CurrentThreadId());
+  }
+
+  if (log_queue_name_) {
+    if (TaskQueueBase* current_tq = TaskQueueBase::Current()) {
+      log_line_.set_queue_name(current_tq->queue_name());
+    } else {
+#if !defined(WEBRTC_CHROMIUM_BUILD)
+      log_line_.set_queue_name(GetCurrentThreadName());
+#endif
+    }
   }
 
   if (file != nullptr) {
@@ -245,8 +279,20 @@ uint32_t LogMessage::WallClockStartTime() {
   return g_start_wallclock;
 }
 
+absl::string_view LogMessage::LogPrefix() {
+  return log_prefix_;
+}
+
 void LogMessage::LogThreads(bool on) {
   log_thread_ = on;
+}
+
+void LogMessage::SetLogPrefix(absl::string_view prefix) {
+  log_prefix_ = prefix;
+}
+
+void LogMessage::SetLogQueueNames(bool on) {
+  log_queue_name_ = on;
 }
 
 void LogMessage::LogTimestamps(bool on) {

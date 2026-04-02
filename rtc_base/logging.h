@@ -110,12 +110,21 @@ enum LogErrorContext {
 
 class LogMessage;
 
+#if !defined(WEBRTC_CHROMIUM_BUILD)
+// Registers a function to retrieve the current thread name.
+// This allows the logging system to obtain thread names without depending
+// directly on the threading system, resolving circular dependencies.
+// The registered function must be safe to call from any thread.
+void SetGetThreadNameFunc(absl::string_view (*func)());
+#endif
+
 // LogLineRef encapsulates all the information required to generate a log line.
 // It is used both internally to LogMessage but also as a parameter to
 // LogSink::OnLogMessage, allowing custom LogSinks to format the log in
 // the most flexible way.
 class LogLineRef {
  public:
+  LogLineRef();
   absl::string_view message() const { return message_; }
   absl::string_view filename() const { return filename_; }
   int line() const { return line_; }
@@ -141,9 +150,18 @@ class LogLineRef {
   void set_timestamp(Timestamp timestamp) { timestamp_ = timestamp; }
   void set_tag(absl::string_view tag) { tag_ = tag; }
   void set_severity(LoggingSeverity severity) { severity_ = severity; }
+  void set_queue_name(absl::string_view queue_name) {
+    queue_name_ = queue_name;
+  }
 
   std::string message_;
   absl::string_view filename_;
+  // The name of the task queue or thread that generated the log.
+  // Ownership of the string backing the string_view is assumed to live
+  // reliably for the duration of the logging operation (usually owned by
+  // the TaskQueue or Thread object).
+  absl::string_view queue_name_;
+
   int line_ = 0;
   std::optional<PlatformThreadId> thread_id_;
   Timestamp timestamp_ = Timestamp::MinusInfinity();
@@ -473,11 +491,24 @@ class LogMessage {
   // which case the logging start time will be the time of the first LogMessage
   // instance is created.
   static int64_t LogStartTime();
+  static absl::string_view LogPrefix();
   // Returns the wall clock equivalent of `LogStartTime`, in seconds from the
   // epoch.
   static uint32_t WallClockStartTime();
   //  LogThreads: Display the thread identifier of the current thread
   static void LogThreads(bool on = true);
+  // Prepends a prefix to every log line.
+  // The caller MUST ensure that the memory backing the prefix string view
+  // remains valid for the entire lifetime of the process (e.g., a literal).
+  static void SetLogPrefix(absl::string_view prefix);
+
+  // Enables or disables logging of task queue or thread names when available.
+  // If enabled, the log line will include the name of the current TaskQueue
+  // if running on a TaskQueue, or the name of the current Thread.
+  // TaskQueue names take precedence over Thread names if both are available.
+  // This feature is by default disabled.
+  static void SetLogQueueNames(bool enable);
+
   //  LogTimestamps: Display the elapsed time of the program
   static void LogTimestamps(bool on = true);
   // These are the available logging channels
@@ -536,6 +567,9 @@ class LogMessage {
   inline static int64_t LogStartTime() { return 0; }
   inline static uint32_t WallClockStartTime() { return 0; }
   inline static void LogThreads(bool on = true) {}
+  inline static void SetLogPrefix(absl::string_view prefix) {}
+  inline static void SetLogQueueNames(bool enable) {}
+
   inline static void LogTimestamps(bool on = true) {}
   inline static void LogToDebug(LoggingSeverity min_sev) {}
   inline static LoggingSeverity GetLogToDebug() {
@@ -586,6 +620,8 @@ class LogMessage {
   // Flags for formatting options and their potential values.
   static bool log_thread_;
   static bool log_timestamp_;
+  static absl::string_view log_prefix_;
+  static bool log_queue_name_;
 
   // Determines if logs will be directed to stderr in debug mode.
   static bool log_to_stderr_;
