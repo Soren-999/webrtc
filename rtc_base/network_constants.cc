@@ -46,4 +46,13 @@ std::string AdapterTypeToString(AdapterType type) {
   }
 }
 
+absl::string_view NetworkSliceToString(NetworkSlice network_slice) {
+  switch (network_slice) {
+    case NetworkSlice::NO_SLICE:
+      return "NO_SLICE";
+    case NetworkSlice::UNIFIED_COMMUNICATIONS:
+      return "UNIFIED_COMMUNICATIONS";
+  }
+}
+
 }  // namespace webrtc
