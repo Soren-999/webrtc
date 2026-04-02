@@ -106,6 +106,18 @@ RtpParameters VideoRtpReceiver::GetParameters() const {
              : media_channel_->GetDefaultRtpReceiveParameters();
 }
 
+std::vector<RtpEncodingParameters> VideoRtpReceiver::GetReadOnlyEncodings()
+    const {
+  RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  std::vector<RtpEncodingParameters> encodings;
+  if (cached_ssrc_) {
+    RtpEncodingParameters encoding;
+    encoding.ssrc = cached_ssrc_;
+    encodings.push_back(std::move(encoding));
+  }
+  return encodings;
+}
+
 void VideoRtpReceiver::SetFrameDecryptor(
     scoped_refptr<FrameDecryptorInterface> frame_decryptor) {
   RTC_DCHECK_RUN_ON(worker_thread_);
@@ -142,6 +154,7 @@ absl::AnyInvocable<void() &&>
 VideoRtpReceiver::GetRestartFunctionForMediaChannel(
     std::optional<uint32_t> ssrc) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
+  cached_ssrc_ = ssrc;
   MediaSourceInterface::SourceState state = source_->state();
   source_->SetState(MediaSourceInterface::kLive);
   return [this, ssrc = std::move(ssrc), state]() mutable {
@@ -365,6 +378,7 @@ absl::AnyInvocable<void() &&> VideoRtpReceiver::GetSetupForMediaChannel(
     VideoMediaReceiveChannelInterface* media_channel) {
   RTC_DCHECK_RUN_ON(&signaling_thread_checker_);
   RTC_DCHECK(media_channel);
+  cached_ssrc_ = ssrc;
   MediaSourceInterface::SourceState state = source_->state();
   source_->SetState(MediaSourceInterface::kLive);
   return [this, ssrc = std::move(ssrc), media_channel, state]() mutable {

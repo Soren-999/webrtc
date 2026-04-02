@@ -52,9 +52,6 @@
 
 namespace webrtc {
 
-class RtpSenderInternal;
-class RtpReceiverInternal;
-
 // Structure for tracking stats about each RtpTransceiver managed by the
 // PeerConnection. This can either by a Plan B style or Unified Plan style
 // transceiver (i.e., can have 0 or many senders and receivers).

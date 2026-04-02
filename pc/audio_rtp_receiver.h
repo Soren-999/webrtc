@@ -99,6 +99,7 @@ class AudioRtpReceiver : public ObserverInterface,
   std::string id() const override { return id_; }
 
   RtpParameters GetParameters() const override;
+  std::vector<RtpEncodingParameters> GetReadOnlyEncodings() const override;
 
   void SetFrameDecryptor(
       scoped_refptr<FrameDecryptorInterface> frame_decryptor) override;
@@ -153,6 +154,8 @@ class AudioRtpReceiver : public ObserverInterface,
       RTC_GUARDED_BY(worker_thread_) = nullptr;
   std::optional<uint32_t> signaled_ssrc_ RTC_GUARDED_BY(worker_thread_);
   std::vector<scoped_refptr<MediaStreamInterface>> streams_
+      RTC_GUARDED_BY(&signaling_thread_checker_);
+  std::optional<uint32_t> cached_ssrc_
       RTC_GUARDED_BY(&signaling_thread_checker_);
   bool cached_track_enabled_ RTC_GUARDED_BY(&signaling_thread_checker_);
   double cached_volume_ RTC_GUARDED_BY(worker_thread_) = 1.0;

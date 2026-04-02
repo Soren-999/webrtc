@@ -1828,6 +1828,7 @@ rtc_library("rtp_receiver") {
     "../api:dtls_transport_interface",
     "../api:media_stream_interface",
     "../api:rtc_error",
+    "../api:rtp_parameters",
     "../api:rtp_receiver_interface",
     "../api:scoped_refptr",
     "../api:sequence_checker",
