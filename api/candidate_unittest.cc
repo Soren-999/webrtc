@@ -169,6 +169,13 @@ TEST(CandidateTest, StringToType) {
   EXPECT_FALSE(StringToIceCandidateType(""));
 }
 
+TEST(CandidateTest, NetworkSlice) {
+  Candidate c;
+  EXPECT_EQ(c.network_slice(), NetworkSlice::NO_SLICE);
+  c.set_network_slice(NetworkSlice::UNIFIED_COMMUNICATIONS);
+  EXPECT_EQ(c.network_slice(), NetworkSlice::UNIFIED_COMMUNICATIONS);
+}
+
 TEST(CandidateTest, Parse) {
   constexpr char kCand1[] =
       "candidate:a0+B/1 1 udp 2130706432 192.168.1.5 1234 typ host "
