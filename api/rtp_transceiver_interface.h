@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "absl/base/attributes.h"
+#include "absl/functional/any_invocable.h"
 #include "api/media_types.h"
 #include "api/ref_count.h"
 #include "api/rtc_error.h"
@@ -142,10 +143,12 @@ class RTC_EXPORT RtpTransceiverInterface : public RefCountInterface {
   // updated.
   virtual RTCError StopStandard();
 
-  // Stops a transceiver immediately, without waiting for signalling.
-  // This is an internal function, and is exposed for historical reasons.
+  // Stops a transceiver immediately, without waiting for signalling,
+  // returning a callback object that the caller must invoke on the internal
+  // worker thread.
+  // This is an internal-only function, and is exposed for historical reasons.
   // https://w3c.github.io/webrtc-pc/#dfn-stop-the-rtcrtptransceiver
-  virtual void StopInternal();
+  [[nodiscard]] virtual absl::AnyInvocable<void() &&> StopInternal();
   ABSL_DEPRECATED("Use StopStandard instead") virtual void Stop();
 
   // The SetCodecPreferences method overrides the default codec preferences used

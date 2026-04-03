@@ -936,7 +936,9 @@ TEST_F(PeerConnectionBundleTestUnifiedPlan,
 
   // Stop all transceivers, causing all m= sections to be rejected.
   for (const auto& transceiver : callee->pc()->GetTransceivers()) {
-    transceiver->StopInternal();
+    auto stop_task = transceiver->StopInternal();
+    if (stop_task)
+      std::move(stop_task)();
   }
   EXPECT_TRUE(
       caller->SetRemoteDescription(callee->CreateAnswerAndSetAsLocal()));

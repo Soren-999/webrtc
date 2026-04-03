@@ -8,6 +8,7 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
+#import "RTCPeerConnectionFactory+Private.h"
 #import "RTCRtpTransceiver+Private.h"
 
 #import "RTCRtpCodecCapability+Private.h"
@@ -146,7 +147,10 @@ NSString *const kRTCRtpTransceiverErrorDomain = @"org.webrtc.RTCRtpTranceiver";
 }
 
 - (void)stopInternal {
-  _nativeRtpTransceiver->StopInternal();
+  auto task = _nativeRtpTransceiver->StopInternal();
+  if (task) {
+    [_factory workerThread]->BlockingCall([&]() mutable { std::move(task)(); });
+  }
 }
 
 - (BOOL)setCodecPreferences:
