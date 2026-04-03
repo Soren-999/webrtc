@@ -100,6 +100,8 @@
 
 namespace webrtc {
 
+class ScopedOperationsBatcher;
+
 // PeerConnection is the implementation of the PeerConnection object as defined
 // by the PeerConnectionInterface API surface.
 // The class currently is solely responsible for the following:
@@ -490,8 +492,7 @@ class PeerConnection : public PeerConnectionInternal,
   JsepTransportController* InitializeNetworkThread(
       const ServerAddresses& stun_servers,
       const std::vector<RelayServerConfig>& turn_servers);
-  void CloseOnNetworkThread(
-      std::vector<absl::AnyInvocable<void() &&>>& network_tasks);
+  void CloseOnNetworkThread(ScopedOperationsBatcher& network_tasks);
   JsepTransportController* InitializeTransportController_n(
       std::unique_ptr<JsepTransportController> controller,
       const RTCConfiguration& configuration) RTC_RUN_ON(network_thread());
