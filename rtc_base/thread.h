@@ -64,16 +64,26 @@
         }                                                                 \
       })
 
+// For situations where an implementation decides that logging information about
+// blocking calls is actually not useful, such as when a test is fundamentally
+// single threaded and that may affect the behavior of blocking calls or if a
+// test purposely changes this behavior, this macro can disable an already
+// initialized block-count logger object on the stack.
+#define RTC_LOG_IGNORE_THREAD_BLOCK_COUNT() \
+  do {                                      \
+    blocked_call_count_printer.Disable();   \
+  } while (0)
+
 // Adds an RTC_DCHECK_LE that checks that the number of blocking calls are
 // less than or equal to a specific value. Use to avoid regressing in the
 // number of blocking thread calls.
 // Note: Use of this macro, requires RTC_LOG_THREAD_BLOCK_COUNT() to be called
 // first.
 #define RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(x)                               \
-  do {                                                                       \
+  if (blocked_call_count_printer.is_enabled()) {                             \
     blocked_call_count_printer.set_minimum_call_count_for_callback(x + 1);   \
     RTC_DCHECK_LE(blocked_call_count_printer.GetTotalBlockedCallCount(), x); \
-  } while (0)
+  }
 
 // Use to disallow calls to Thread::BlockingCall() within a scope/function.
 #define RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS() \
@@ -81,6 +91,7 @@
 
 #else
 #define RTC_LOG_THREAD_BLOCK_COUNT()
+#define RTC_LOG_IGNORE_THREAD_BLOCK_COUNT()
 #define RTC_DCHECK_BLOCK_COUNT_NO_MORE_THAN(x)
 #define RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS()
 #endif
@@ -239,10 +250,13 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
     uint32_t GetBlockingCallCount() const;
     uint32_t GetCouldBeBlockingCallCount() const;
     uint32_t GetTotalBlockedCallCount() const;
+    void Disable();
 
     void set_minimum_call_count_for_callback(uint32_t minimum) {
       min_blocking_calls_for_callback_ = minimum;
     }
+
+    bool is_enabled() const { return result_callback_ != nullptr; }
 
    private:
     Thread* const thread_;
