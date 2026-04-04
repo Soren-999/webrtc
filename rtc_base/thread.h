@@ -296,6 +296,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   // Sets the thread's name, for debugging. Must be called before Start().
   // If `obj` is non-null, its value is appended to `name`.
   const std::string& name() const { return name_; }
+  absl::string_view queue_name() const override { return name_; }
   bool SetName(absl::string_view name, const void* obj);
 
   // Sets the expected processing time in ms. The thread will write
