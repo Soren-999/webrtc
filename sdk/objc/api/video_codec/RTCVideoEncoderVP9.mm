@@ -14,6 +14,7 @@
 #import "RTCNativeVideoEncoder.h"
 #import "RTCNativeVideoEncoderBuilder+Native.h"
 #import "RTCVideoEncoderVP9.h"
+#import "api/peerconnection/RTCVideoCodecInfo+Private.h"
 #import "helpers/NSString+StdString.h"
 #import "sdk/objc/base/RTCMacros.h"
 
@@ -53,6 +54,22 @@
         }
       }
       return result;
+    }
+
+    + (NSArray<RTC_OBJC_TYPE(RTCVideoCodecInfo) *> *)supportedCodecs {
+#if defined(RTC_ENABLE_VP9)
+      std::vector<webrtc::SdpVideoFormat> formats =
+          webrtc::SupportedVP9Codecs(/*add_scalability_modes=*/true);
+      NSMutableArray<RTC_OBJC_TYPE(RTCVideoCodecInfo) *> *result =
+          [NSMutableArray arrayWithCapacity:formats.size()];
+      for (const auto &format : formats) {
+        [result addObject:[[RTC_OBJC_TYPE(RTCVideoCodecInfo) alloc]
+                              initWithNativeSdpVideoFormat:format]];
+      }
+      return result;
+#else
+      return @[];
+#endif
     }
 
     + (bool)isSupported {
