@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ed5ff9_7d111a1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-05T07:32:20Z",
+      "side": 1,
+      "message": "could not find a maximum value for max-message-size in https://datatracker.ietf.org/doc/html/rfc8841#section-6.2\n(and I think we accept leading zeroes, how liberal!)",
+      "revId": "8b71e7687a6d18c791983b78ab069afca59e726d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
