@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccaf15f_8390668d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-06T09:26:27Z",
+      "side": 1,
+      "message": "Hi Kári,\n\nCould you please review this small change which is exposing a way to control scalability mode from iOS SDK?\n\nThanks a lot in advance,\nYury.",
+      "revId": "99815d345dd4320e92f619e21fca86304f526225",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
