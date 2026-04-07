@@ -90,6 +90,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1458b7a5_a039b8f9",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 17375
+      },
+      "writtenOn": "2026-04-07T16:23:25Z",
+      "side": 1,
+      "message": "This will be called on the network thread. Is that expected? (or should it be added to the ObserverAdapter?)",
+      "fixSuggestions": [
+        {
+          "fixId": "76339d57_62e3dd59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sctp_data_channel.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  void OnMaxMessageSize(int max_message_size) override {\n    RTC_DCHECK_RUN_ON(network_thread());\n    signaling_thread()-\u003ePostTask(SafeTask(\n        safety_.flag(), [this, max_message_size,\n                         cached_state \u003d std::make_unique\u003cCachedGetters\u003e(this)] {\n          RTC_DCHECK_RUN_ON(signaling_thread());\n          if (cached_state-\u003ePrepareForCallback()) {\n            delegate_-\u003eOnMaxMessageSize(max_message_size);\n          }\n        }));\n  }\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c954d4c4_af27681b",
         "filename": "pc/sctp_data_channel.cc",
         "patchSetId": 5
