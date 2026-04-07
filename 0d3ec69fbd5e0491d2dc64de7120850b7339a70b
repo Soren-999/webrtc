@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9a0833_cd9b8e04",
+        "filename": "tools_webrtc/validate_test_registration.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-07T15:02:25Z",
+      "side": 1,
+      "message": "looks good, FYI it is possible to add type annotations (https://google.github.io/styleguide/pyguide.html#221-type-annotated-code)",
+      "revId": "0d3ec69fbd5e0491d2dc64de7120850b7339a70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd9f0c6_8e97c1a1",
+        "filename": "tools_webrtc/verify_test_suite_metadata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-07T15:02:25Z",
+      "side": 1,
+      "message": "shouldn\u0027t all items be rtc_cc_test ?\n\nisn\u0027t there a single item if groups are not handled ?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 76
+      },
+      "revId": "0d3ec69fbd5e0491d2dc64de7120850b7339a70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0a9bed_2c757af2",
+        "filename": "tools_webrtc/verify_test_suite_metadata.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-07T15:02:25Z",
+      "side": 1,
+      "message": "are not rtc_cc_test targets",
+      "range": {
+        "startLine": 58,
+        "startChar": 60,
+        "endLine": 59,
+        "endChar": 41
+      },
+      "revId": "0d3ec69fbd5e0491d2dc64de7120850b7339a70b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
