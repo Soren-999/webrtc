@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f40ffbc_25f0c307",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-07T16:26:53Z",
+      "side": 1,
+      "message": "that would consistent with the observers OnStateChange which is also called on the network thread (below, right above the weird empty line)\n\nThread hop is done in Chromium here: https://chromium-review.googlesource.com/c/chromium/src/+/7645809",
+      "parentUuid": "1458b7a5_a039b8f9",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c954d4c4_af27681b",
         "filename": "pc/sctp_data_channel.cc",
         "patchSetId": 5
