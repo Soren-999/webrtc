@@ -1,0 +1,161 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba255ce8_a5d42b3f",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-07T12:05:30Z",
+      "side": 1,
+      "message": "I think this must be wrapped in an atomic to guarantee that all threads see the updated pointer value. There is no guarantee that the static initialization where SetGetThreadNameFunc is called happens before any thread is created.",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23002d48_6199e9b7",
+        "filename": "rtc_base/task_queue_gcd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-07T12:05:30Z",
+      "side": 1,
+      "message": "const",
+      "fixSuggestions": [
+        {
+          "fixId": "0bde1572_aeff46c4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/task_queue_gcd.cc",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "  const std::string name_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f551475_4015b701",
+        "filename": "rtc_base/task_queue_stdlib.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-07T12:05:30Z",
+      "side": 1,
+      "message": "const",
+      "fixSuggestions": [
+        {
+          "fixId": "dddea01b_cc90454f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/task_queue_stdlib.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "  const std::string name_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de43389_bf3ab69b",
+        "filename": "rtc_base/task_queue_win.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-07T12:05:30Z",
+      "side": 1,
+      "message": "const",
+      "fixSuggestions": [
+        {
+          "fixId": "34b41d05_d910651f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/task_queue_win.cc",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "  const std::string name_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0fa1ee_59d8251c",
+        "filename": "test/time_controller/simulated_task_queue.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-07T12:05:30Z",
+      "side": 1,
+      "message": "const",
+      "fixSuggestions": [
+        {
+          "fixId": "d97c9958_78bf4eba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/time_controller/simulated_task_queue.h",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "  const std::string name_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
