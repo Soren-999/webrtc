@@ -16,6 +16,23 @@
       "message": "Kári, would it be ok to submit this CL to merge queue? I\u0027m asking because it\u0027s part of the chain and base change is not yet approved, but it much smaller than this one.",
       "revId": "a26efc71066640b6da3b509fb5b9ff184c1a579b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82c0f91_a994d985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-04-07T17:14:36Z",
+      "side": 1,
+      "message": "This LGTM, and from my perspective should be fine to land. Going to add Peter Hanspers though who has more context to verify though.",
+      "revId": "a26efc71066640b6da3b509fb5b9ff184c1a579b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
