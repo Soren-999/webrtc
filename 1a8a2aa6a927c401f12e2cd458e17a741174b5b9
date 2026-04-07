@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdc09ec_5451b8f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T10:11:28Z",
+      "side": 1,
+      "message": "Is https://issues.webrtc.org/issues/42225724 relevant?",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9dbc0a4_6fc440c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T10:11:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand the logic here. It seems contrary to the way the test is structured.\n\n(Not that the test is particularly well structured. But the fix doesn\u0027t seem to be correct.)",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a04914b_598b9205",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T10:11:28Z",
+      "side": 1,
+      "message": "This would seem to make the test fail more often. Is this aiming to make the failure more consistent when it fails?\n\nThe bool isn\u0027t reset inside the loop above, so if the first loop succeeds, and has \u003e 2000 samples, these will be always true. So the only case in which these would trigger is the case with only one transceiver, that transceiver fails to produce 2000 samples in the UpdateDelayStats cycle, but still all the checks pass.\n\nThat\u0027s a case where negotiation is so fast that very few audio packets were produced while it was running, which should be a pure pass, and the test should move to the next cycle.",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f59abe2_2cd41eb6",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T10:11:28Z",
+      "side": 1,
+      "message": "It seems strange to place this check so late in the process. Would seem more natural to let UpdateDelayStats ignore updates of less than 2000 samples altogether, or loop/wait until 2000 samples have been aggregated.",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
