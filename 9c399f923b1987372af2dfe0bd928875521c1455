@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c91bb1a_9e22daea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-04-07T12:06:53Z",
+      "side": 1,
+      "message": "This is great, as it moves the ObjC implementation closer to the C++ API: api/video_codecs/video_encoder_factory.h",
+      "revId": "9c399f923b1987372af2dfe0bd928875521c1455",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bb4d88_5eb1719a",
+        "filename": "sdk/objc/api/video_codec/RTCNativeVideoDecoderBuilder+Native.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-04-07T12:06:53Z",
+      "side": 1,
+      "message": "not really related but made slightly more obvious by this change; since this is changing anyway can we rename to `buildWithEnvironment:format`?",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "9c399f923b1987372af2dfe0bd928875521c1455",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10867d54_79b7f3cf",
+        "filename": "sdk/objc/components/video_codec/RTCDefaultVideoEncoderFactory.m",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-04-07T12:06:53Z",
+      "side": 1,
+      "message": "this seems like a good improvement, thanks!",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "9c399f923b1987372af2dfe0bd928875521c1455",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
