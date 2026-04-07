@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a286dcc3_ff59180c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-07T13:31:56Z",
+      "side": 1,
+      "message": "Kári, would it be ok to submit this CL to merge queue? I\u0027m asking because it\u0027s part of the chain and base change is not yet approved, but it much smaller than this one.",
+      "revId": "a26efc71066640b6da3b509fb5b9ff184c1a579b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
