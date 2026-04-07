@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6606bfea_7ea337bb",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-07T14:15:09Z",
+      "side": 1,
+      "message": "Yes, with this target or the default target.",
+      "parentUuid": "b2f26703_5a59cf27",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "07aa59a5b4e44b1e17c830f00c9289b05d7b433e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac5769e2_5a785573",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-07T11:10:00Z",
       "side": 1,
       "message": "could we have the same name for the script and the action ?\n\nfind it easier to search the code",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "07aa59a5b4e44b1e17c830f00c9289b05d7b433e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86eec8b_a436349a",
+        "filename": "tools_webrtc/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-07T14:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac5769e2_5a785573",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98684594_8a1bcd71",
+        "filename": "tools_webrtc/validate_test_registration.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-07T14:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a687ac0_82f12bed",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "07aa59a5b4e44b1e17c830f00c9289b05d7b433e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77fb25f9_a29f2030",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-04-07T11:10:00Z",
       "side": 1,
       "message": "could we add a few functions like _dump_dep_file, _rtc_cc_tests_in_test_suites, _all_rtc_cc_tests",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "07aa59a5b4e44b1e17c830f00c9289b05d7b433e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c8ecfd_02925679",
+        "filename": "tools_webrtc/validate_test_registration.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-07T14:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77fb25f9_a29f2030",
       "range": {
         "startLine": 28,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "101ef0a8_527ed76b",
+        "filename": "tools_webrtc/validate_test_registration.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-07T14:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ed7c694_2d33442c",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "07aa59a5b4e44b1e17c830f00c9289b05d7b433e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab4f47b_a5c7af53",
@@ -129,6 +249,30 @@
       "writtenOn": "2026-04-07T11:10:00Z",
       "side": 1,
       "message": "from the script is seems it could also be groups of rtc_cc_test\n\ndo we actually want groups of rtc_cc_test ? it feels redundant with rtc_test_suite",
+      "range": {
+        "startLine": 1368,
+        "startChar": 60,
+        "endLine": 1368,
+        "endChar": 71
+      },
+      "revId": "07aa59a5b4e44b1e17c830f00c9289b05d7b433e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5302ac71_68f9ee86",
+        "filename": "webrtc.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-07T14:15:09Z",
+      "side": 1,
+      "message": "You\u0027re right, the script claims to handle groups, but I never did get that working and its redundant. I have updated those docs.",
+      "parentUuid": "3ab4f47b_a5c7af53",
       "range": {
         "startLine": 1368,
         "startChar": 60,
