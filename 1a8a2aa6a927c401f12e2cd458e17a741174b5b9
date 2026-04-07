@@ -105,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f5e9cf_1bac8a34",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T21:22:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40c57269_0a88c997",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df94803d_d8f1086d",
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Yes, ignoring those fast runs with a few number of samples, is the thinking.\n\nBut wrt returning early, if we aggregate samples across fast cycles, we accumulate the high-jitter samples from the initial phase of the negotiations. That eventually pushes the aggregated concealment rate above the threshold, causing more false failures rather than fewer. I gave it a quick test and the overall flakiness goes up to 30%.\n\nInstead, I\u0027d rather stick with the approach of ignoring windows with \u003c 2000 samples as far as checking percentages goes but otherwise leave the test as is.",
       "parentUuid": "df94803d_d8f1086d",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5983df1d_3a862cea",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T21:22:27Z",
+      "side": 1,
+      "message": "You\u0027re right about not returning. the stats baselines are rebased at the end of UpdateDelayStats, so for each round through this function, a new time window is probed - the stats don\u0027t accumulate across cycles. (First cycle compares to zero.)\n\nI think logging could be improved too, for example by including the desc_size in the log message in all cases, not just the first tests. But a later CL, perhaps.",
+      "parentUuid": "5fd77f10_30899878",
       "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
