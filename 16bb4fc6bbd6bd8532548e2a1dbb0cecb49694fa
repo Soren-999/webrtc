@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9aadf9_9746f04e",
+        "filename": "rtc_base/thread.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:47:20Z",
+      "side": 0,
+      "message": "Given that this was the only line that checked running_synchronous_blocking_call_count_, does that field have any purpose any more?",
+      "revId": "16bb4fc6bbd6bd8532548e2a1dbb0cecb49694fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

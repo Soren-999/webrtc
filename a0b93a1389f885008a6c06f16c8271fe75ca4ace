@@ -1,0 +1,83 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52b42c6_9d907b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:47:20Z",
+      "side": 1,
+      "message": "Looks good, some nittery.",
+      "revId": "a0b93a1389f885008a6c06f16c8271fe75ca4ace",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198c668b_3c88c797",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:47:20Z",
+      "side": 1,
+      "message": "```suggestion\n// single threaded and that may affect the behavior of blocking calls, or if a\n```",
+      "revId": "a0b93a1389f885008a6c06f16c8271fe75ca4ace",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efb71fb_afcf7dd6",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:47:20Z",
+      "side": 1,
+      "message": "The part _LOG_ in the name seems to serve no purpose. Just RTC_IGNORE_BLOCK_COUNT?\n(the macros don\u0027t seem to have a consistent naming pattern).",
+      "fixSuggestions": [
+        {
+          "fixId": "105dfa50_c56d9168",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/thread.h",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "#define RTC_IGNORE_THREAD_BLOCK_COUNT() \\\n"
+            },
+            {
+              "path": "rtc_base/thread.h",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "#define RTC_IGNORE_THREAD_BLOCK_COUNT()\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a0b93a1389f885008a6c06f16c8271fe75ca4ace",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
