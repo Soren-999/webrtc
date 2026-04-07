@@ -67,6 +67,7 @@
 #include "p2p/base/transport_description.h"
 #include "pc/media_stream.h"
 #include "pc/peer_connection_internal.h"
+#include "pc/rtp_receiver.h"
 #include "pc/rtp_sender.h"
 #include "pc/rtp_transceiver.h"
 #include "pc/scoped_operations_batcher.h"
@@ -285,12 +286,13 @@ scoped_refptr<MockRtpReceiverInternal> CreateMockReceiver(
           Return(track->kind() == MediaStreamTrackInterface::kAudioKind
                      ? MediaType::AUDIO
                      : MediaType::VIDEO));
-  EXPECT_CALL(*receiver, GetParameters()).WillRepeatedly([ssrc]() {
-    RtpParameters params;
-    params.encodings.push_back(RtpEncodingParameters());
-    params.encodings[0].ssrc = ssrc;
-    return params;
+  EXPECT_CALL(*receiver, GetReadOnlyEncodings()).WillRepeatedly([ssrc]() {
+    std::vector<RtpEncodingParameters> encodings;
+    encodings.push_back(RtpEncodingParameters());
+    encodings[0].ssrc = ssrc;
+    return encodings;
   });
+  EXPECT_CALL(*receiver, GetParameters()).Times(0);
   EXPECT_CALL(*receiver, AttachmentId()).WillRepeatedly(Return(attachment_id));
   EXPECT_CALL(*receiver, Stop()).WillRepeatedly(Return());
   return receiver;

@@ -25,6 +25,7 @@
 #include "api/dtls_transport_interface.h"
 #include "api/media_stream_interface.h"
 #include "api/rtc_error.h"
+#include "api/rtp_parameters.h"
 #include "api/rtp_receiver_interface.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
@@ -74,6 +75,10 @@ class RtpReceiverInternal : public RtpReceiverInterface {
   // This SSRC is used as an identifier for the receiver between the API layer
   // and the WebRtcVideoEngine, WebRtcVoiceEngine layer.
   virtual std::optional<uint32_t> ssrc() const = 0;
+
+  // Returns a copy of the currently active encodings.
+  // This method must be called on the signaling thread and does not block.
+  virtual std::vector<RtpEncodingParameters> GetReadOnlyEncodings() const = 0;
 
   // Call this to notify the RtpReceiver when the first packet has been received
   // on the corresponding channel.

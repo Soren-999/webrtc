@@ -15,6 +15,7 @@
 #include <optional>
 #include <span>
 #include <string>
+#include <vector>
 
 #include "api/media_types.h"
 #include "api/rtp_parameters.h"
@@ -41,14 +42,14 @@ class TrackMediaInfoMap {
     std::string track_id;
     int attachment_id = 0;
     MediaType media_type = MediaType::AUDIO;
+    std::vector<RtpEncodingParameters> encodings;
   };
 
   TrackMediaInfoMap(std::optional<VoiceMediaInfo> voice_media_info,
                     std::optional<VideoMediaInfo> video_media_info,
                     std::span<const RtpSenderSignalInfo> senders,
                     std::span<const RtpParameters> sender_parameters,
-                    std::span<const RtpReceiverSignalInfo> receivers,
-                    std::span<const RtpParameters> receiver_parameters);
+                    std::span<const RtpReceiverSignalInfo> receivers);
 
   const std::optional<VoiceMediaInfo>& voice_media_info() const {
     return voice_media_info_;

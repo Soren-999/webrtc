@@ -76,6 +76,7 @@ class VideoRtpReceiver : public RtpReceiverBase {
   std::string id() const override { return id_; }
 
   RtpParameters GetParameters() const override;
+  std::vector<RtpEncodingParameters> GetReadOnlyEncodings() const override;
 
   void SetFrameDecryptor(
       scoped_refptr<FrameDecryptorInterface> frame_decryptor) override;
@@ -154,6 +155,8 @@ class VideoRtpReceiver : public RtpReceiverBase {
   const scoped_refptr<VideoRtpTrackSource> source_;
   const scoped_refptr<VideoTrackProxyWithInternal<VideoTrack>> track_;
   std::vector<scoped_refptr<MediaStreamInterface>> streams_
+      RTC_GUARDED_BY(&signaling_thread_checker_);
+  std::optional<uint32_t> cached_ssrc_
       RTC_GUARDED_BY(&signaling_thread_checker_);
   RtpReceiverObserverInterface* observer_
       RTC_GUARDED_BY(&signaling_thread_checker_) = nullptr;
