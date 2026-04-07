@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d29fde7d_2803e3b3",
+        "filename": "sdk/objc/api/video_codec/RTCNativeVideoDecoderBuilder+Native.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-07T12:46:26Z",
+      "side": 1,
+      "message": "Sure, renamed *the formatting is still strange, but it is done by `git cl format`",
+      "parentUuid": "53bb4d88_5eb1719a",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "9c399f923b1987372af2dfe0bd928875521c1455",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "10867d54_79b7f3cf",
         "filename": "sdk/objc/components/video_codec/RTCDefaultVideoEncoderFactory.m",
         "patchSetId": 6
