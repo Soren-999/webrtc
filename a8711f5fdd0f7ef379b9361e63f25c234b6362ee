@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782de76e_94304f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-07T08:29:48Z",
+      "side": 1,
+      "message": "Hello Kári,\n\nCould you please review this CL? It steps forward to give proper control over scalability mode for ObjC SDK users. In the first CL in chain I\u0027ve exposed scalabilityMode into the encoding parameters, but discovered that when adding transceiver with any scalability mode the error is returned. It is occurred that it happen due to ObjC SDK failed to properly signal encoder and decoder supported formats including scalability modes. This CL resolves the issue by properly signling supported scalability modes (and profiles) of VP8, VP9 and AV1 codecs. \n\nThanks a lot in advance,\nYury.",
+      "revId": "a8711f5fdd0f7ef379b9361e63f25c234b6362ee",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
