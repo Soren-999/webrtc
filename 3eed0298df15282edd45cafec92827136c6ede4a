@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04a7ad75_327e7e83",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-07T17:38:51Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Compare pointer types to nullptr”",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6ff272d_8ac41923",
         "filename": "media/sctp/dcsctp_transport.cc",
         "patchSetId": 5
@@ -84,6 +101,58 @@
       "side": 1,
       "message": "I do not think it can be (see callers of SetDataChannelSink) but do not want to call something that is nullable without a check (not a CHECK).",
       "parentUuid": "a6ff272d_8ac41923",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb2f164_e52f2b4d",
+        "filename": "media/sctp/dcsctp_transport_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-07T17:38:51Z",
+      "side": 1,
+      "message": "This looks like the only place where the new behavior is tested.\n\nBut from the code changes, like caching, it seems there should be more intresting scenarios, like data channel created after transport is started. Can you please test those scenarios too.",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e2900a_716100d8",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-07T17:38:51Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Test container emptiness with boolean functions like std::optional\u003cT\u003e::has_value() (especially if the contained type is implicitly convertible to bool)”",
+      "fixSuggestions": [
+        {
+          "fixId": "7a1763cd_5b57a162",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/data_channel_controller.cc",
+              "range": {
+                "startLine": 419,
+                "startChar": 0,
+                "endLine": 420,
+                "endChar": 0
+              },
+              "replacement": "  if (max_message_size_.has_value()) {\n"
+            }
+          ]
+        }
+      ],
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
