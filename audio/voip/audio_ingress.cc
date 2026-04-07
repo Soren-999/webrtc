@@ -40,6 +40,7 @@
 #include "modules/rtp_rtcp/source/rtp_packet_received.h"
 #include "modules/rtp_rtcp/source/rtp_rtcp_interface.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/experiments/struct_parameters_parser.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/synchronization/mutex.h"
 
@@ -47,9 +48,25 @@ namespace webrtc {
 
 namespace {
 
-NetEq::Config CreateNetEqConfig() {
+NetEq::Config CreateNetEqConfig(const Environment& env) {
   NetEq::Config config;
   config.enable_muted_state = true;
+
+  int max_packets_in_buffer = static_cast<int>(config.max_packets_in_buffer);
+
+  StructParametersParser::Create(                                //
+      "sample_rate_hz", &config.sample_rate_hz,                  //
+      "max_packets_in_buffer", &max_packets_in_buffer,           //
+      "max_delay_ms", &config.max_delay_ms,                      //
+      "min_delay_ms", &config.min_delay_ms,                      //
+      "enable_fast_accelerate", &config.enable_fast_accelerate,  //
+      "enable_muted_state", &config.enable_muted_state,          //
+      "enable_rtx_handling", &config.enable_rtx_handling,        //
+      "for_test_no_time_stretching", &config.for_test_no_time_stretching)
+      ->Parse(env.field_trials().Lookup("WebRTC-Audio-NetEqConfig"));
+
+  config.max_packets_in_buffer = static_cast<size_t>(max_packets_in_buffer);
+
   return config;
 }
 
@@ -66,7 +83,7 @@ AudioIngress::AudioIngress(const Environment& env,
       rtp_receive_statistics_(receive_statistics),
       rtp_rtcp_(rtp_rtcp),
       neteq_(DefaultNetEqFactory().Create(env,
-                                          CreateNetEqConfig(),
+                                          CreateNetEqConfig(env),
                                           decoder_factory)),
       ntp_estimator_(&env_.clock()) {}
 
@@ -365,6 +382,10 @@ ChannelStatistics AudioIngress::GetChannelStatistics() {
   }
 
   return channel_stats;
+}
+
+NetEq::Config CreateNetEqConfigForTesting(const Environment& env) {
+  return CreateNetEqConfig(env);
 }
 
 }  // namespace webrtc
