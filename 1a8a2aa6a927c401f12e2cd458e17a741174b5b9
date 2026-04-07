@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f505792c_890b675c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-07T17:42:19Z",
+      "side": 1,
+      "message": "Yes, added.",
+      "parentUuid": "bcdc09ec_5451b8f3",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a9dbc0a4_6fc440c2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40c57269_0a88c997",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-07T17:42:19Z",
+      "side": 1,
+      "message": "These two checks are just here to make sure that we checked expectations at all. It\u0027s not about the per-iteration checks, just sanity checks to avoid a scenario where we\u0027d think we\u0027d succeeded but actually didn\u0027t measure anything.\n\nAs far as flakiness goes, when I measured the changes, flakiness went down from ~20% to ~1.8% running at least 1000 runs on a relatively powerful machine - so it\u0027s less flaky but still catching failures.\n\nI did want to be careful to not sweep the failures under the rug however. To reduce flakes, I changed things to ignore the cases where we have very few packets per iteration (fast iterations). For those, we can hit cases where e.g. one packet is lost/late out of a possible 2, which would fail the % expectations.",
+      "parentUuid": "3a04914b_598b9205",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df94803d_d8f1086d",
         "filename": "pc/test/integration_test_helpers.cc",
         "patchSetId": 4
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fd77f10_30899878",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-07T17:42:19Z",
+      "side": 1,
+      "message": "Yes, ignoring those fast runs with a few number of samples, is the thinking.\n\nBut wrt returning early, if we aggregate samples across fast cycles, we accumulate the high-jitter samples from the initial phase of the negotiations. That eventually pushes the aggregated concealment rate above the threshold, causing more false failures rather than fewer. I gave it a quick test and the overall flakiness goes up to 30%.\n\nInstead, I\u0027d rather stick with the approach of ignoring windows with \u003c 2000 samples as far as checking percentages goes but otherwise leave the test as is.",
+      "parentUuid": "df94803d_d8f1086d",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f59abe2_2cd41eb6",
         "filename": "pc/test/integration_test_helpers.cc",
         "patchSetId": 4
@@ -99,6 +153,24 @@
       "writtenOn": "2026-04-07T10:11:28Z",
       "side": 1,
       "message": "It seems strange to place this check so late in the process. Would seem more natural to let UpdateDelayStats ignore updates of less than 2000 samples altogether, or loop/wait until 2000 samples have been aggregated.",
+      "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c03660_0fe3ae20",
+        "filename": "pc/test/integration_test_helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-07T17:42:19Z",
+      "side": 1,
+      "message": "followed-up in the above comment thread.",
+      "parentUuid": "4f59abe2_2cd41eb6",
       "revId": "1a8a2aa6a927c401f12e2cd458e17a741174b5b9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
