@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9597b9_f75e5ed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:58:10Z",
+      "side": 1,
+      "message": "Just nittery. It looks like a good use of the abstraction.",
+      "revId": "394ce6b45d14314d05d5fc239def1e8c772817ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36245d63_8916aaf5",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:58:10Z",
+      "side": 1,
+      "message": "While we\u0027re changing the signature, should we also change the name to reflect the behavior? MakeCloseOnNetworkThreadTask?",
+      "revId": "394ce6b45d14314d05d5fc239def1e8c772817ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81dcfae_f187bcbe",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:58:10Z",
+      "side": 1,
+      "message": "Here we\u0027re using the explicit Run method, rather than \"run on exiting scope\". Would it be an idea to add the block constructs to allow each ScopedOperationsBatcher to go out of scope at the appropriate time?",
+      "revId": "394ce6b45d14314d05d5fc239def1e8c772817ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126d11a8_e0832ed1",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-07T09:58:10Z",
+      "side": 1,
+      "message": "We usually try to avoid forward declarations. Is this strictly necessary here, or can we just #include scoped_perations_batcher.h?",
+      "revId": "394ce6b45d14314d05d5fc239def1e8c772817ad",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
