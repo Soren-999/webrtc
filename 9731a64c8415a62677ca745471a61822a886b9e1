@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f850b6_f3f1a66b",
+        "filename": "pc/peer_connection_end_to_end_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T16:01:56Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/88\n\n“Use assignment syntax when initializing directly with ... smart pointers”",
+      "range": {
+        "startLine": 743,
+        "startChar": 47,
+        "endLine": 743,
+        "endChar": 48
+      },
+      "revId": "9731a64c8415a62677ca745471a61822a886b9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfdb433_22c30c16",
+        "filename": "pc/peer_connection_end_to_end_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T16:01:56Z",
+      "side": 1,
+      "message": "when waiting for a boolean condition, there is a simpler syntax:\n\n`EXPECT_TRUE(WaitUntil([\u0026] { return caller_dc_observer.IsOpen(); });`\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/test/wait_until.h#50",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 751,
+        "endChar": 25
+      },
+      "revId": "9731a64c8415a62677ca745471a61822a886b9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cd475f_55820399",
+        "filename": "pc/peer_connection_end_to_end_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T16:01:56Z",
+      "side": 1,
+      "message": "you verify that is propagated by trying to send oversized message?\nI think that deserves a comment.\n\nAlso, where the max-message-size is set, I can\u0027t see that in this test, can you make it explicit?",
+      "fixSuggestions": [
+        {
+          "fixId": "ec05dbb2_2a0a4f6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_end_to_end_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // The default SCTP max message size is 256 * 1024 bytes. We attempt to send\n  // a message larger than this to verify the max-message-size is propagated.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9731a64c8415a62677ca745471a61822a886b9e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
