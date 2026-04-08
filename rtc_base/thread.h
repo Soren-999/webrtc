@@ -36,6 +36,7 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/thread_annotations.h"
+#include "rtc_base/thread_base.h"
 
 #if defined(WEBRTC_POSIX)
 #include <pthread.h>  // IWYU pragma: keep
@@ -153,7 +154,6 @@ class RTC_EXPORT ThreadManager {
   ThreadManager(const ThreadManager&) = delete;
   ThreadManager& operator=(const ThreadManager&) = delete;
 
-  void SetCurrentThreadInternal(Thread* thread);
   void AddInternal(Thread* message_queue);
   void RemoveInternal(Thread* message_queue);
   void ProcessAllMessageQueuesInternal();
@@ -172,19 +172,11 @@ class RTC_EXPORT ThreadManager {
   // since we will trigger a CHECK failure if a cycle is introduced.
   std::map<Thread*, std::set<Thread*>> send_graph_ RTC_GUARDED_BY(crit_);
 #endif
-
-#if defined(WEBRTC_POSIX)
-  pthread_key_t key_;
-#endif
-
-#if defined(WEBRTC_WIN)
-  const DWORD key_;
-#endif
 };
 
 // WARNING! SUBCLASSES MUST CALL Stop() IN THEIR DESTRUCTORS!  See ~Thread().
 
-class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
+class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase, public ThreadBase {
  public:
   static const int kForever = -1;
 
@@ -309,9 +301,11 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   // interrupted by a signal (POSIX only).
   static bool SleepMs(int millis);
 
+  const std::string& name() const override { return name_; }
+  absl::string_view queue_name() const override { return name_; }
+
   // Sets the thread's name, for debugging. Must be called before Start().
   // If `obj` is non-null, its value is appended to `name`.
-  const std::string& name() const { return name_; }
   bool SetName(absl::string_view name, const void* obj);
 
   // Sets the expected processing time in ms. The thread will write

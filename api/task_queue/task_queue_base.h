@@ -13,6 +13,7 @@
 #include <utility>
 
 #include "absl/functional/any_invocable.h"
+#include "absl/strings/string_view.h"
 #include "api/location.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/system/rtc_export.h"
@@ -48,6 +49,9 @@ class RTC_LOCKABLE RTC_EXPORT TaskQueueBase {
   // Should be called on the same task queue or thread that this task queue
   // was created on.
   virtual void Delete() = 0;
+
+  // Returns the name of the task queue.
+  virtual absl::string_view queue_name() const { return "unnamed"; }
 
   // Schedules a `task` to execute. Tasks are executed in FIFO order.
   // When a TaskQueue is deleted, pending tasks will not be executed but they
