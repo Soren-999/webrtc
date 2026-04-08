@@ -1866,7 +1866,6 @@ if (rtc_include_tests) {
       "../pc:media_session",
       "../pc:session_description",
       "../pc:simulcast_description",
-      "../rtc_base:buffer",
       "../rtc_base:checks",
       "../rtc_base:digest",
       "../rtc_base:logging",

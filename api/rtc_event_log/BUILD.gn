@@ -43,6 +43,7 @@ rtc_library("rtc_event_log_factory") {
     ":rtc_event_log",
     ":rtc_event_log_factory_interface",
     "..:field_trials_view",
+    "../../logging:rtc_event_log_impl",
     "../../rtc_base/system:rtc_export",
     "../environment",
     "../task_queue",
