@@ -16,6 +16,24 @@
       "message": "Hi Jeremy,\n\nCould you please share more information about what was broken and what I can do to prepare reland?\n\nThanks a lot in advance,\nYury.",
       "revId": "b7c2d601bbe3b4725738c8ab1356b39dd4799203",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e778f22_4aedde6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6077
+      },
+      "writtenOn": "2026-04-08T11:21:03Z",
+      "side": 1,
+      "message": "We need to make sure the API change is backwards-compatible. The new buildWithEnvironment method in `RTCNativeVideoDecoderBuilder+Native.h` should be added as an additional to the interface to start, to give clients a chance to migrate.",
+      "parentUuid": "070ebdfd_3b0a4501",
+      "revId": "b7c2d601bbe3b4725738c8ab1356b39dd4799203",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
