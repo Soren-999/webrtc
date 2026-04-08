@@ -28,6 +28,7 @@
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread.h"
+#include "rtc_base/system/unused.h"
 #include "rtc_base/thread.h"
 #include "system_wrappers/include/clock.h"
 #include "test/gmock.h"
@@ -37,6 +38,7 @@ namespace webrtc {
 
 namespace {
 
+using ::testing::ExitedWithCode;
 using ::testing::HasSubstr;
 using ::testing::StartsWith;
 
@@ -437,6 +439,79 @@ TEST(LogTest, LogPrefix) {
 }
 
 #if !defined(WEBRTC_CHROMIUM_BUILD)
+// Logging initialization tests require isolation because they modify global
+// state that can only be set once per process. We use EXPECT_EXIT to run
+// them in a forked child process.
+
+#if GTEST_HAS_DEATH_TEST
+TEST(LogTest, ExplicitInitialization) {
+  ::testing::FLAGS_gtest_death_test_style = "threadsafe";
+  setenv("WEBRTC_TEST_SKIP_LOGGING_INIT", "1", 1);
+  EXPECT_EXIT(
+      {
+        LoggingConfig config;
+        config.min_severity = LS_WARNING;
+        bool success = InitializeLogging(std::move(config));
+        if (!success) {
+          exit(1);
+        }
+
+        if (GetLoggingConfig().min_severity != LS_WARNING) {
+          exit(2);
+        }
+        exit(0);
+      },
+      ExitedWithCode(0), "");
+  unsetenv("WEBRTC_TEST_SKIP_LOGGING_INIT");
+}
+
+TEST(LogTest, ImplicitInitialization) {
+  ::testing::FLAGS_gtest_death_test_style = "threadsafe";
+  EXPECT_EXIT(
+      {
+        RTC_LOG(LS_WARNING) << "Trigger implicit init";
+        LoggingConfig config;
+        if (InitializeLogging(std::move(config))) {
+          exit(1);
+        }
+        exit(0);
+      },
+      ExitedWithCode(0), "");
+}
+
+TEST(LogTest, DoubleExplicitInitialization) {
+  ::testing::FLAGS_gtest_death_test_style = "threadsafe";
+  setenv("WEBRTC_TEST_SKIP_LOGGING_INIT", "1", 1);
+  EXPECT_EXIT(
+      {
+        LoggingConfig config1;
+        if (!InitializeLogging(std::move(config1))) {
+          exit(1);
+        }
+
+        LoggingConfig config2;
+        if (InitializeLogging(std::move(config2))) {
+          exit(2);
+        }
+
+        exit(0);
+      },
+      ExitedWithCode(0), "");
+  unsetenv("WEBRTC_TEST_SKIP_LOGGING_INIT");
+}
+
+TEST(LogTest, GetLoggingConfigReturnsConfig) {
+  ::testing::FLAGS_gtest_death_test_style = "threadsafe";
+  EXPECT_EXIT(
+      {
+        const LoggingConfig& config = GetLoggingConfig();
+        RTC_UNUSED(config);
+        exit(0);
+      },
+      ExitedWithCode(0), "");
+}
+#endif  // GTEST_HAS_DEATH_TEST
+
 TEST(LogTest, LogQueueNameFromThread) {
   std::string str;
   LogSinkImpl stream(&str);
@@ -458,7 +533,10 @@ class LogTestWithParam : public testing::TestWithParam<bool> {};
 
 TEST_P(LogTestWithParam, LogQueueNameFromTaskQueueOverridingThread) {
   LogMessage::SetLogPrefix("LogTest: ");
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
   bool prev_log_threads = LogMessage::LogThreads(GetParam());
+#pragma clang diagnostic pop
   bool prev_log_queue_names = LogMessage::SetLogQueueNames(true);
 
   std::string str;
@@ -467,7 +545,10 @@ TEST_P(LogTestWithParam, LogQueueNameFromTaskQueueOverridingThread) {
   absl::Cleanup cleanup = [&] {
     LogMessage::RemoveLogToStream(&stream);
     LogMessage::SetLogPrefix("");
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     LogMessage::LogThreads(prev_log_threads);
+#pragma clang diagnostic pop
     LogMessage::SetLogQueueNames(prev_log_queue_names);
   };
 
@@ -521,7 +602,7 @@ TEST_P(LogTestWithParam, LogQueueNameFromTaskQueueOverridingThread) {
 }
 
 INSTANTIATE_TEST_SUITE_P(All, LogTestWithParam, ::testing::Bool());
-#endif
+#endif  // !defined(WEBRTC_CHROMIUM_BUILD)
 
 }  // namespace webrtc
 #endif  // RTC_LOG_ENABLED()
