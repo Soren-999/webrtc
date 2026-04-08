@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4274cc7_aac7b4f2",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-08T07:51:48Z",
+      "side": 1,
+      "message": "Changed slightly above too so we are at least consistent in the same function.",
+      "parentUuid": "04a7ad75_327e7e83",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6ff272d_8ac41923",
@@ -124,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "257b8b38_da0c9426",
+        "filename": "media/sctp/dcsctp_transport_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-08T07:51:48Z",
+      "side": 1,
+      "message": "yeah, I ran into that issue with the Chromium change in https://chromium-review.googlesource.com/c/chromium/src/+/7645809 which led to PS3.\nPorted that test. Surprisingly using the mock observer does not work as its OnMaxMessageSize will not get called.",
+      "parentUuid": "2eb2f164_e52f2b4d",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64e2900a_716100d8",
         "filename": "pc/data_channel_controller.cc",
         "patchSetId": 5
@@ -153,6 +189,24 @@
           ]
         }
       ],
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7487a0f2_46fc0b4d",
+        "filename": "pc/data_channel_controller.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-08T07:51:48Z",
+      "side": 1,
+      "message": "Done. TOTW is the best!",
+      "parentUuid": "64e2900a_716100d8",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
