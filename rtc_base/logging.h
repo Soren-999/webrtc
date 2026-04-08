@@ -52,11 +52,13 @@
 
 #include <atomic>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <sstream>  // no-presubmit-check TODO(webrtc:8982)
 #include <string>
 #include <type_traits>
 #include <utility>
+#include <vector>
 
 #include "absl/strings/has_absl_stringify.h"
 #include "absl/strings/str_cat.h"
@@ -191,6 +193,33 @@ class LogSink {
   LoggingSeverity min_severity_;
 #endif
 };
+
+struct LoggingConfig {
+  LoggingConfig();
+  LoggingConfig(const LoggingConfig&) = delete;
+  LoggingConfig& operator=(const LoggingConfig&) = delete;
+  LoggingConfig(LoggingConfig&&);
+  LoggingConfig& operator=(LoggingConfig&&);
+  ~LoggingConfig();
+
+  LoggingSeverity min_severity = LS_INFO;
+  LoggingSeverity debug_severity = LS_INFO;
+  bool log_thread = false;
+  bool log_timestamp = false;
+  bool log_queue_name = false;
+  bool log_to_stderr = true;
+  std::string log_prefix;
+  std::vector<std::unique_ptr<LogSink>> sinks;
+};
+
+// Initializes logging with the given configuration.
+// Can be called only once. Returns true if successful.
+// If not called explicitly, logging will be implicitly initialized
+// on the first logging call with default values.
+bool InitializeLogging(LoggingConfig config);
+
+// Returns the current logging configuration.
+const LoggingConfig& GetLoggingConfig();
 
 namespace webrtc_logging_impl {
 
@@ -483,17 +512,13 @@ class LogMessage {
   // which case the logging start time will be the time of the first LogMessage
   // instance is created.
   static int64_t LogStartTime();
-  static absl::string_view LogPrefix();
   // Returns the wall clock equivalent of `LogStartTime`, in seconds from the
   // epoch.
   static uint32_t WallClockStartTime();
   //  LogThreads: Display the thread identifier of the current thread
   // Returns the previously set value.
+  [[deprecated("Use InitializeLogging instead.")]]
   static bool LogThreads(bool on = true);
-  // Prepends a prefix to every log line.
-  // The caller MUST ensure that the memory backing the prefix string view
-  // remains valid for the entire lifetime of the process (e.g., a literal).
-  static void SetLogPrefix(absl::string_view prefix);
 
   // Enables or disables logging of task queue or thread names when available.
   // If enabled, the log line will include the name of the current TaskQueue
@@ -528,8 +553,11 @@ class LogMessage {
   // Testing against MinLogSeverity allows code to avoid potentially expensive
   // logging operations by pre-checking the logging level.
   static int GetMinLogSeverity();
+  // Updates min_sev_ appropriately when debug sinks change.
+  static void UpdateMinLogSeverity();
   // Parses the provided parameter stream to configure the options above.
   // Useful for configuring logging from the command line.
+  [[deprecated("Use InitializeLogging instead.")]]
   static void ConfigureLogging(absl::string_view params);
   // Checks the current global debug severity and if the `streams_` collection
   // is empty. If `severity` is smaller than the global severity and if the
@@ -560,8 +588,10 @@ class LogMessage {
   inline StringBuilder& stream() { return print_stream_; }
   inline static int64_t LogStartTime() { return 0; }
   inline static uint32_t WallClockStartTime() { return 0; }
-  inline static bool LogThreads(bool on = true) { return false; }
-  inline static void SetLogPrefix(absl::string_view prefix) {}
+  [[deprecated("Use InitializeLogging instead.")]]
+  inline static bool LogThreads(bool on = true) {
+    return false;
+  }
   inline static bool SetLogQueueNames(bool enable) { return false; }
 
   inline static void LogTimestamps(bool on = true) {}
@@ -574,6 +604,7 @@ class LogMessage {
   inline static void RemoveLogToStream(LogSink* stream) {}
   inline static int GetLogToStream(LogSink* stream = nullptr) { return 0; }
   inline static int GetMinLogSeverity() { return 0; }
+  [[deprecated("Use InitializeLogging instead.")]]
   inline static void ConfigureLogging(absl::string_view params) {}
   static constexpr bool IsNoop(LoggingSeverity severity) { return true; }
   template <LoggingSeverity S>
@@ -586,9 +617,6 @@ class LogMessage {
   friend class LogMessageForTesting;
 
 #if RTC_LOG_ENABLED()
-  // Updates min_sev_ appropriately when debug sinks change.
-  static void UpdateMinLogSeverity();
-
   // This writes out the actual log messages.
   static void OutputToDebug(const LogLineRef& log_line_ref);
 
@@ -605,16 +633,9 @@ class LogMessage {
   // The output streams and their associated severities
   static LogSink* streams_;
 
-  // Holds true with high probability if `streams_` is empty, false with high
-  // probability otherwise. Operated on with std::memory_order_relaxed because
-  // it's ok to lose or log some additional statements near the instant streams
-  // are added/removed.
-  static std::atomic<bool> streams_empty_;
-
   // Flags for formatting options and their potential values.
   static bool log_thread_;
   static bool log_timestamp_;
-  static absl::string_view log_prefix_;
   static bool log_queue_name_;
 
   // Determines if logs will be directed to stderr in debug mode.
