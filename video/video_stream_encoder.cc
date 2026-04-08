@@ -771,6 +771,9 @@ VideoStreamEncoder::VideoStreamEncoder(
   RTC_DCHECK(encoder_stats_observer);
   RTC_DCHECK_GE(number_of_cores, 1);
 
+  RTC_LOG(LS_INFO) << "VideoStreamEncoder created at " << this
+                   << " with selector " << encoder_selector_;
+
   frame_cadence_adapter_->Initialize(&cadence_callback_);
   stream_resource_manager_.Initialize(encoder_queue_.get());
 
@@ -1092,6 +1095,8 @@ void VideoStreamEncoder::ReconfigureEncoder() {
     }
 
     if (encoder_selector_) {
+      RTC_LOG(LS_INFO) << "Calling OnCurrentEncoder on selector "
+                       << encoder_selector_;
       encoder_selector_->OnCurrentEncoder(encoder_config_.video_format);
     }
 
@@ -1941,6 +1946,8 @@ void VideoStreamEncoder::MaybeEncodeVideoFrame(const VideoFrame& video_frame,
     if ((!last_frame_info_ || video_frame.width() != last_frame_info_->width ||
          video_frame.height() != last_frame_info_->height) &&
         encoder_switch_request_callback_ && encoder_selector_) {
+      RTC_LOG(LS_INFO) << "Calling OnResolutionChange on selector "
+                       << encoder_selector_;
       if (auto encoder = encoder_selector_->OnResolutionChange(
               {video_frame.width(), video_frame.height()})) {
         encoder_switch_request_callback_(*encoder,
