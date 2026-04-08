@@ -373,6 +373,7 @@ rtc_library("jsep") {
     "../rtc_base/system:no_unique_address",
     "../rtc_base/system:rtc_export",
     "audio:audio_frame_api",
+    "environment",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/base:nullability",
     "//third_party/abseil-cpp/absl/memory",
@@ -1836,6 +1837,7 @@ if (rtc_include_tests) {
       "scoped_refptr_unittest.cc",
       "sequence_checker_unittest.cc",
       "test/peerconnection_quality_test_fixture_unittest.cc",
+      "webrtc_sdp_field_trial_unittest.cc",
       "webrtc_sdp_unittest.cc",
     ]
 
@@ -1882,6 +1884,8 @@ if (rtc_include_tests) {
       "../test:fileutils",
       "../test:test_support",
       "audio_codecs/opus:unittests",
+      "environment",
+      "environment:environment_factory",
       "environment:environment_unittests",
       "task_queue:task_queue_default_factory_unittests",
       "test/pclf:media_configuration",

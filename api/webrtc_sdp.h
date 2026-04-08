@@ -25,6 +25,7 @@
 
 #include "absl/base/nullability.h"
 #include "absl/strings/string_view.h"
+#include "api/environment/environment.h"
 #include "api/jsep.h"
 
 namespace webrtc {
@@ -34,6 +35,11 @@ namespace webrtc {
 // jdesc - The SessionDescriptionInterface object to be serialized.
 // return - SDP string serialized from the arguments.
 std::string SdpSerialize(const SessionDescriptionInterface& jdesc);
+
+// Serializes the passed in SessionDescriptionInterface using the provided
+// environment (e.g. for field trials).
+std::string SdpSerialize(const Environment& env,
+                         const SessionDescriptionInterface& jdesc);
 
 // Deserializes the `sdp` to construct a SessionDescriptionInterface object.
 // sdp_type - The type of session description object that should be constructed.

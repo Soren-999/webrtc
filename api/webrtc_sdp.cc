@@ -31,6 +31,7 @@
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_view.h"
 #include "api/candidate.h"
+#include "api/environment/environment.h"
 #include "api/jsep.h"
 #include "api/media_types.h"
 #include "api/payload_type.h"
@@ -1387,6 +1388,7 @@ void BuildMediaDescription(const ContentInfo* content_info,
                            const MediaType media_type,
                            const std::vector<Candidate>& candidates,
                            int msid_signaling,
+                           bool use_wildcard,
                            std::string* message) {
   RTC_DCHECK(message);
   if (!content_info) {
@@ -1470,9 +1472,8 @@ void BuildMediaDescription(const ContentInfo* content_info,
   if (IsDtlsSctp(media_desc->protocol())) {
     BuildSctpContentAttributes(media_desc, message);
   } else if (IsRtpProtocol(media_desc->protocol())) {
-    // TODO: issues.webrtc.org/48979442 - Make this field trial controlled
     BuildRtpContentAttributes(media_desc, media_type, msid_signaling,
-                              /* use_wildcard= */ false, message);
+                              use_wildcard, message);
   }
 }
 
@@ -3217,7 +3218,8 @@ const ContentInfo* LegacyGetFirstVideoContent(const SessionDescription& sdesc) {
 
 }  // namespace
 
-std::string SdpSerialize(const SessionDescriptionInterface& jdesc) {
+std::string SdpSerialize(const SessionDescriptionInterface& jdesc,
+                         bool use_wildcard) {
   const SessionDescription* desc = jdesc.description();
   if (!desc) {
     return "";
@@ -3312,9 +3314,21 @@ std::string SdpSerialize(const SessionDescriptionInterface& jdesc) {
     GetCandidatesByMindex(jdesc, ++mline_index, &candidates);
     BuildMediaDescription(&content, desc->GetTransportInfoByName(content.mid()),
                           content.media_description()->type(), candidates,
-                          desc->msid_signaling(), &message);
+                          desc->msid_signaling(), use_wildcard, &message);
   }
   return message;
+}
+
+std::string SdpSerialize(const SessionDescriptionInterface& jdesc) {
+  // TODO: issues.webrtc.org/48979442 - Change to true once the field trial is
+  // fully rolled out.
+  return SdpSerialize(jdesc, /* use_wildcard= */ false);
+}
+
+std::string SdpSerialize(const Environment& env,
+                         const SessionDescriptionInterface& jdesc) {
+  return SdpSerialize(jdesc,
+                      env.field_trials().IsEnabled("WebRTC-UseWildcardInSdp"));
 }
 
 std::unique_ptr<SessionDescriptionInterface> SdpDeserialize(
