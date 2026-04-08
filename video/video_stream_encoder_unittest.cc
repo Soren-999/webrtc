@@ -10392,6 +10392,7 @@ TEST(VideoStreamEncoderSimpleTest, CreateDestroy) {
    public:
     SuperLazyTaskQueue() = default;
     ~SuperLazyTaskQueue() override = default;
+    absl::string_view queue_name() const override { return "Lazy"; }
 
    private:
     void Delete() override { delete this; }

@@ -14,6 +14,7 @@
 #include <map>
 #include <memory>
 #include <queue>
+#include <string>
 #include <tuple>
 #include <utility>
 
@@ -56,6 +57,7 @@ class TaskQueueStdlib final : public TaskQueueBase {
   ~TaskQueueStdlib() override = default;
 
   void Delete() override;
+  absl::string_view queue_name() const override { return name_; }
 
  protected:
   void PostTaskImpl(absl::AnyInvocable<void() &&> task,
@@ -126,12 +128,16 @@ class TaskQueueStdlib final : public TaskQueueBase {
   // tasks (including delayed tasks).
   // Placing this last ensures the thread doesn't touch uninitialized attributes
   // throughout it's lifetime.
+  // The name of the task queue.
+  const std::string name_;
+
   PlatformThread thread_;
 };
 
 TaskQueueStdlib::TaskQueueStdlib(absl::string_view queue_name,
                                  ThreadPriority priority)
     : flag_notify_(/*manual_reset=*/false, /*initially_signaled=*/false),
+      name_(queue_name),
       thread_(InitializeThread(this, queue_name, priority)) {}
 
 // static
