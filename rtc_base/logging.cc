@@ -23,6 +23,7 @@
 
 #include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
+#include "api/task_queue/task_queue_base.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread_types.h"
@@ -52,6 +53,22 @@ static const int kMaxLogLineSize = 1024 - 60;
 #endif  // WEBRTC_MAC && !defined(WEBRTC_IOS) || WEBRTC_ANDROID
 
 namespace webrtc {
+
+#if !defined(WEBRTC_CHROMIUM_BUILD)
+namespace {
+absl::string_view (*g_get_thread_name_func)() = nullptr;
+}  // namespace
+
+void SetGetThreadNameFunc(absl::string_view (*func)()) {
+  g_get_thread_name_func = func;
+}
+
+absl::string_view GetCurrentThreadName() {
+  return g_get_thread_name_func ? g_get_thread_name_func()
+                                : absl::string_view();
+}
+#endif
+
 namespace {
 
 // By default, release builds don't log, debug builds at info level
@@ -81,10 +98,46 @@ Mutex& GetLoggingLock() {
   return mutex;
 }
 
+// Internal helper to manage config state.
+// NOTE: The return value is non-const only while transitioning away from and
+// deprecating legacy global methods that allow modifying the logging config
+// after initialization. Once those methods are removed, this should return a
+// const reference again to ensure lockless read-only access.
+LoggingConfig& GetOrInitConfig(LoggingConfig* init_config,
+                               bool* config_applied) {
+  static LoggingConfig& config = *[&]() -> LoggingConfig* {
+    if (config_applied) {
+      *config_applied = true;
+    }
+    if (init_config) {
+      return new LoggingConfig(std::move(*init_config));
+    }
+    return new LoggingConfig();  // Default configuration
+  }();
+  return config;
+}
+
 }  // namespace
 
+LoggingConfig::LoggingConfig() = default;
+LoggingConfig::LoggingConfig(LoggingConfig&&) = default;
+LoggingConfig& LoggingConfig::operator=(LoggingConfig&&) = default;
+LoggingConfig::~LoggingConfig() = default;
+
+bool InitializeLogging(LoggingConfig config) {
+  bool config_applied = false;
+  GetOrInitConfig(&config, &config_applied);
+  return config_applied;
+}
+
+const LoggingConfig& GetLoggingConfig() {
+  return GetOrInitConfig(nullptr, nullptr);
+}
+
+LogLineRef::LogLineRef() = default;
+
 std::string LogLineRef::DefaultLogLine() const {
-  StringBuilder log_output;
+  StringBuilder log_output(LogMessage::LogPrefix());
   if (timestamp_ != Timestamp::MinusInfinity()) {
     // TODO(kwiberg): Switch to absl::StrFormat, if binary size is ok.
     char timestamp[50];  // Maximum string length of an int64_t is 20.
@@ -94,8 +147,19 @@ std::string LogLineRef::DefaultLogLine() const {
     RTC_DCHECK_LT(len, sizeof(timestamp));
     log_output << timestamp;
   }
+  // Print thread information if requested. Depending on the settings and
+  // available information, this will print:
+  //   [<thread_id>]
+  //   [<queue_or_thread_name>]
+  //   [<thread_id>:<queue_or_thread_name>]
   if (thread_id_.has_value()) {
-    log_output << "[" << *thread_id_ << "] ";
+    log_output << "[" << *thread_id_;
+    if (!queue_name_.empty()) {
+      log_output << ":" << queue_name_.substr(0, 10);
+    }
+    log_output << "] ";
+  } else if (!queue_name_.empty()) {
+    log_output << "[" << queue_name_.substr(0, 10) << "] ";
   }
   if (!filename_.empty()) {
 #if defined(WEBRTC_ANDROID)
@@ -123,8 +187,9 @@ ABSL_CONST_INIT LogSink* LogMessage::streams_ RTC_GUARDED_BY(GetLoggingLock()) =
 ABSL_CONST_INIT std::atomic<bool> LogMessage::streams_empty_ = {true};
 
 // Boolean options default to false.
-ABSL_CONST_INIT bool LogMessage::log_thread_ = false;
 ABSL_CONST_INIT bool LogMessage::log_timestamp_ = false;
+ABSL_CONST_INIT absl::string_view LogMessage::log_prefix_ = "";
+ABSL_CONST_INIT bool LogMessage::log_queue_name_ = false;
 
 LogMessage::LogMessage(const char* file, int line, LoggingSeverity sev)
     : LogMessage(file, line, sev, ERRCTX_NONE, 0) {}
@@ -135,6 +200,7 @@ LogMessage::LogMessage(const char* file,
                        LogErrorContext err_ctx,
                        int err) {
   log_line_.set_severity(sev);
+  const LoggingConfig& config = GetLoggingConfig();
   if (log_timestamp_) {
     int64_t log_start_time = LogStartTime();
     // Use SystemTimeMillis so that even if tests use fake clocks, the timestamp
@@ -146,8 +212,18 @@ LogMessage::LogMessage(const char* file,
     log_line_.set_timestamp(Timestamp::Millis(time));
   }
 
-  if (log_thread_) {
+  if (config.log_thread) {
     log_line_.set_thread_id(CurrentThreadId());
+  }
+
+  if (log_queue_name_) {
+    if (TaskQueueBase* current_tq = TaskQueueBase::Current()) {
+      log_line_.set_queue_name(current_tq->queue_name());
+    } else {
+#if !defined(WEBRTC_CHROMIUM_BUILD)
+      log_line_.set_queue_name(GetCurrentThreadName());
+#endif
+    }
   }
 
   if (file != nullptr) {
@@ -206,8 +282,16 @@ LogMessage::~LogMessage() {
 
   log_line_.set_message(print_stream_.Release());
 
-  if (log_line_.severity() >= g_dbg_sev) {
+  const LoggingConfig& config = GetLoggingConfig();
+
+  if (log_line_.severity() >= config.debug_severity) {
     OutputToDebug(log_line_);
+  }
+
+  for (const auto& sink : config.sinks) {
+    if (log_line_.severity() >= sink->min_severity_) {
+      sink->OnLogMessage(log_line_);
+    }
   }
 
   MutexLock lock(&GetLoggingLock());
@@ -245,8 +329,25 @@ uint32_t LogMessage::WallClockStartTime() {
   return g_start_wallclock;
 }
 
-void LogMessage::LogThreads(bool on) {
-  log_thread_ = on;
+absl::string_view LogMessage::LogPrefix() {
+  return log_prefix_;
+}
+
+bool LogMessage::LogThreads(bool on) {
+  LoggingConfig& config = GetOrInitConfig(nullptr, nullptr);
+  bool previous_value = config.log_thread;
+  config.log_thread = on;
+  return previous_value;
+}
+
+void LogMessage::SetLogPrefix(absl::string_view prefix) {
+  log_prefix_ = prefix;
+}
+
+bool LogMessage::SetLogQueueNames(bool on) {
+  bool previous_value = log_queue_name_;
+  log_queue_name_ = on;
+  return previous_value;
 }
 
 void LogMessage::LogTimestamps(bool on) {
@@ -311,7 +412,7 @@ void LogMessage::ConfigureLogging(absl::string_view params) {
     if (token == "tstamp") {
       LogTimestamps();
     } else if (token == "thread") {
-      LogThreads();
+      GetOrInitConfig(nullptr, nullptr).log_thread = true;
 
       // Logging levels
     } else if (token == "verbose") {
@@ -348,6 +449,7 @@ void LogMessage::ConfigureLogging(absl::string_view params) {
 void LogMessage::UpdateMinLogSeverity()
     RTC_EXCLUSIVE_LOCKS_REQUIRED(GetLoggingLock()) {
   LoggingSeverity min_sev = g_dbg_sev;
+  min_sev = std::min(min_sev, GetLoggingConfig().min_severity);
   for (LogSink* entry = streams_; entry != nullptr; entry = entry->next_) {
     min_sev = std::min(min_sev, entry->min_severity_);
   }
@@ -441,9 +543,12 @@ void LogMessage::OutputToDebug(const LogLineRef& log_line) {
 
 // static
 bool LogMessage::IsNoop(LoggingSeverity severity) {
+  const LoggingConfig& config = GetLoggingConfig();
+  if (severity >= config.debug_severity || severity >= config.min_severity)
+    return false;
   if (severity >= g_dbg_sev || severity >= g_min_sev)
     return false;
-  return streams_empty_.load(std::memory_order_relaxed);
+  return config.sinks.empty() && streams_empty_.load(std::memory_order_relaxed);
 }
 
 void LogMessage::FinishPrintStream() {
