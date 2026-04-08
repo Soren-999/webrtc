@@ -525,10 +525,6 @@ class MAYBE_AudioDeviceTest
  protected:
   MAYBE_AudioDeviceTest()
       : audio_layer_(GetParam()), env_(CreateEnvironment()) {
-    LogMessage::LogToDebug(LS_INFO);
-    // Add extra logging fields here if needed for debugging.
-    LogMessage::LogTimestamps();
-    LogMessage::LogThreads();
     audio_device_ = CreateAudioDevice();
     EXPECT_NE(audio_device_.get(), nullptr);
     AudioDeviceModule::AudioLayer audio_layer;
