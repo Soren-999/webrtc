@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e30ef235_2d2a435d",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-08T13:26:24Z",
+      "side": 1,
+      "message": "The first call to `ThreadManager::Instance` is guaranteed to be the one that sets `g_set_thread_name_func`. That\u0027s how the `hook` variable in `ThreadManager::Instance` is initialized (it relies on thread-safe static data initialization).\n\nUsing global variables is problematic since then we can get into ordering issues between obj files and we also need to have a way to configure tests, allow initialization to be done within the scope of a test etc. But besides that, global variables with constructors, are banned in chromium (and therefore affects webrtc too) so we\u0027d need to support the other case anyway.",
+      "parentUuid": "1698e8ad_c1c1b10b",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23002d48_6199e9b7",
         "filename": "rtc_base/task_queue_gcd.cc",
         "patchSetId": 15
