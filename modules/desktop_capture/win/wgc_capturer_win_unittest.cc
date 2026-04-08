@@ -10,6 +10,9 @@
 
 #include "modules/desktop_capture/win/wgc_capturer_win.h"
 
+#include <dxgi.h>
+#include <wrl/client.h>
+
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -124,9 +127,9 @@ class WgcCapturerWinTest : public ::testing::TestWithParam<CaptureType>,
     source_id_ = GetTestWindowIdFromSourceList();
   }
 
-  void SetUpForScreenCapture() {
-    capturer_ = WgcCapturerWin::CreateRawScreenCapturer(
-        DesktopCaptureOptions::CreateDefault());
+  void SetUpForScreenCapture(const DesktopCaptureOptions& options =
+                                 DesktopCaptureOptions::CreateDefault()) {
+    capturer_ = WgcCapturerWin::CreateRawScreenCapturer(options);
     source_id_ = GetScreenIdFromSourceList();
   }
 
@@ -411,6 +414,44 @@ TEST_F(WgcCapturerMonitorTest, FocusOnMonitor) {
 
 TEST_F(WgcCapturerMonitorTest, CaptureAllMonitors) {
   SetUpForScreenCapture();
+  EXPECT_TRUE(capturer_->SelectSource(kFullDesktopScreenId));
+
+  capturer_->Start(this);
+  DoCapture();
+  EXPECT_GT(frame_->size().width(), 0);
+  EXPECT_GT(frame_->size().height(), 0);
+}
+
+TEST_F(WgcCapturerMonitorTest, CaptureWithValidAdapterLuid) {
+  // Get the LUID of the first DXGI adapter on the system.
+  Microsoft::WRL::ComPtr<IDXGIFactory1> factory;
+  ASSERT_TRUE(SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&factory))));
+  Microsoft::WRL::ComPtr<IDXGIAdapter> adapter;
+  ASSERT_TRUE(SUCCEEDED(factory->EnumAdapters(0, &adapter)));
+  DXGI_ADAPTER_DESC desc;
+  ASSERT_TRUE(SUCCEEDED(adapter->GetDesc(&desc)));
+
+  DesktopCaptureOptions options = DesktopCaptureOptions::CreateDefault();
+  options.set_d3d_device_luid(desc.AdapterLuid);
+  SetUpForScreenCapture(options);
+  EXPECT_TRUE(capturer_->SelectSource(kFullDesktopScreenId));
+
+  capturer_->Start(this);
+  DoCapture();
+  EXPECT_GT(frame_->size().width(), 0);
+  EXPECT_GT(frame_->size().height(), 0);
+}
+
+TEST_F(WgcCapturerMonitorTest, CaptureWithInvalidAdapterLuid) {
+  // Use a non-zero but invalid LUID. The capturer should fall back to the
+  // default adapter and still capture successfully.
+  LUID invalid_luid = {};
+  invalid_luid.HighPart = 0x7FFF;
+  invalid_luid.LowPart = 0xFFFF;
+
+  DesktopCaptureOptions options = DesktopCaptureOptions::CreateDefault();
+  options.set_d3d_device_luid(invalid_luid);
+  SetUpForScreenCapture(options);
   EXPECT_TRUE(capturer_->SelectSource(kFullDesktopScreenId));
 
   capturer_->Start(this);
