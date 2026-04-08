@@ -151,43 +151,43 @@ std::optional<EncodedImageCallback::DropReason> MaybeConvertDropReason(
 }
 
 bool RequiresEncoderReset(const VideoCodec& prev_send_codec,
-                          const VideoCodec& new_send_codec,
+                          const VideoCodec& new_codec,
                           bool was_encode_called_since_last_initialization) {
   // Does not check max/minBitrate or maxFramerate.
-  if (new_send_codec.codecType != prev_send_codec.codecType ||
-      new_send_codec.width != prev_send_codec.width ||
-      new_send_codec.height != prev_send_codec.height ||
-      new_send_codec.qpMax != prev_send_codec.qpMax ||
-      new_send_codec.numberOfSimulcastStreams !=
+  if (new_codec.codecType != prev_send_codec.codecType ||
+      new_codec.width != prev_send_codec.width ||
+      new_codec.height != prev_send_codec.height ||
+      new_codec.qpMax != prev_send_codec.qpMax ||
+      new_codec.numberOfSimulcastStreams !=
           prev_send_codec.numberOfSimulcastStreams ||
-      new_send_codec.mode != prev_send_codec.mode ||
-      new_send_codec.GetFrameDropEnabled() !=
+      new_codec.mode != prev_send_codec.mode ||
+      new_codec.GetFrameDropEnabled() !=
           prev_send_codec.GetFrameDropEnabled()) {
     return true;
   }
 
   if (!was_encode_called_since_last_initialization &&
-      (new_send_codec.startBitrate != prev_send_codec.startBitrate)) {
+      (new_codec.startBitrate != prev_send_codec.startBitrate)) {
     // If start bitrate has changed reconfigure encoder only if encoding had not
     // yet started.
     return true;
   }
 
-  switch (new_send_codec.codecType) {
+  switch (new_codec.codecType) {
     case kVideoCodecVP8:
-      if (new_send_codec.VP8() != prev_send_codec.VP8()) {
+      if (new_codec.VP8() != prev_send_codec.VP8()) {
         return true;
       }
       break;
 
     case kVideoCodecVP9:
-      if (new_send_codec.VP9() != prev_send_codec.VP9()) {
+      if (new_codec.VP9() != prev_send_codec.VP9()) {
         return true;
       }
       break;
 
     case kVideoCodecH264:
-      if (new_send_codec.H264() != prev_send_codec.H264()) {
+      if (new_codec.H264() != prev_send_codec.H264()) {
         return true;
       }
       break;
@@ -198,48 +198,48 @@ bool RequiresEncoderReset(const VideoCodec& prev_send_codec,
       break;
   }
 
-  for (unsigned char i = 0; i < new_send_codec.numberOfSimulcastStreams; ++i) {
-    if (!new_send_codec.simulcastStream[i].active) {
+  for (unsigned char i = 0; i < new_codec.numberOfSimulcastStreams; ++i) {
+    if (!new_codec.simulcastStream[i].active) {
       // No need to reset when stream is inactive.
       continue;
     }
 
     if (!prev_send_codec.simulcastStream[i].active ||
-        new_send_codec.simulcastStream[i].width !=
+        new_codec.simulcastStream[i].width !=
             prev_send_codec.simulcastStream[i].width ||
-        new_send_codec.simulcastStream[i].height !=
+        new_codec.simulcastStream[i].height !=
             prev_send_codec.simulcastStream[i].height ||
-        new_send_codec.simulcastStream[i].numberOfTemporalLayers !=
+        new_codec.simulcastStream[i].numberOfTemporalLayers !=
             prev_send_codec.simulcastStream[i].numberOfTemporalLayers ||
-        new_send_codec.simulcastStream[i].qpMax !=
+        new_codec.simulcastStream[i].qpMax !=
             prev_send_codec.simulcastStream[i].qpMax) {
       return true;
     }
 
-    if (new_send_codec.simulcastStream[i].maxFramerate !=
+    if (new_codec.simulcastStream[i].maxFramerate !=
             prev_send_codec.simulcastStream[i].maxFramerate &&
-        new_send_codec.simulcastStream[i].maxFramerate !=
-            new_send_codec.maxFramerate) {
+        new_codec.simulcastStream[i].maxFramerate !=
+            new_codec.maxFramerate) {
       // SetRates can only represent maxFramerate for one layer. Reset the
       // encoder if there are multiple layers that differ in maxFramerate.
       return true;
     }
   }
 
-  if (new_send_codec.codecType == kVideoCodecVP9) {
-    size_t num_spatial_layers = new_send_codec.VP9().numberOfSpatialLayers;
+  if (new_codec.codecType == kVideoCodecVP9) {
+    size_t num_spatial_layers = new_codec.VP9().numberOfSpatialLayers;
     for (unsigned char i = 0; i < num_spatial_layers; ++i) {
-      if (!new_send_codec.spatialLayers[i].active) {
+      if (!new_codec.spatialLayers[i].active) {
         // No need to reset when layer is inactive.
         continue;
       }
-      if (new_send_codec.spatialLayers[i].width !=
+      if (new_codec.spatialLayers[i].width !=
               prev_send_codec.spatialLayers[i].width ||
-          new_send_codec.spatialLayers[i].height !=
+          new_codec.spatialLayers[i].height !=
               prev_send_codec.spatialLayers[i].height ||
-          new_send_codec.spatialLayers[i].numberOfTemporalLayers !=
+          new_codec.spatialLayers[i].numberOfTemporalLayers !=
               prev_send_codec.spatialLayers[i].numberOfTemporalLayers ||
-          new_send_codec.spatialLayers[i].qpMax !=
+          new_codec.spatialLayers[i].qpMax !=
               prev_send_codec.spatialLayers[i].qpMax ||
           !prev_send_codec.spatialLayers[i].active) {
         return true;
@@ -247,7 +247,7 @@ bool RequiresEncoderReset(const VideoCodec& prev_send_codec,
     }
   }
 
-  if (new_send_codec.GetScalabilityMode() !=
+  if (new_codec.GetScalabilityMode() !=
       prev_send_codec.GetScalabilityMode()) {
     return true;
   }
