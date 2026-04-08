@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eeacf89e_b515677b",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-08T15:01:13Z",
+      "side": 1,
+      "message": "Yes, the first call to Instance() will set the variable. But what I meant was: there is no guarantee that that first call happens before any reads of the pointer.\n\nEven if there is some implicit guarantee that Instance() _will_ always be called prior to creating a webrtc thread, the application could still create its own threads outside of webrtc and if those threads ever use the webrtc log macro, then we could be in trouble. An application could just call Instance() first thing in its main function to work around that I suppose.\n\nIn any case, please document requirements in logging.h where SetGetThreadNameFunc is declared. Same for the static methods in LogMessage. E.g. something like \"This function may only be invoked prior to the creation of any threads using the webrtc logging macros\".",
+      "parentUuid": "e30ef235_2d2a435d",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23002d48_6199e9b7",
         "filename": "rtc_base/task_queue_gcd.cc",
         "patchSetId": 15
