@@ -50,6 +50,23 @@
       "message": "lgtm but with a headsup about the failing tests.",
       "revId": "b762f5eed26040c6f07b0c28c8717bf9b50f3f27",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f1e30e_47f032dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-04-08T02:21:29Z",
+      "side": 1,
+      "message": "The bug was approved for M138 LTS. PTAL. FYI, the trybot didn\u0027t support M138 branch. And, Tommi removed the test in this cherry-pick CL.",
+      "revId": "b762f5eed26040c6f07b0c28c8717bf9b50f3f27",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
