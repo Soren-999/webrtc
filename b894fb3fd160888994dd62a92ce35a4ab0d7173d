@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f08c9f5_0427aad6",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-08T05:05:25Z",
+      "side": 1,
+      "message": "This is a workaround around an internal circular dependency inside of webrt as things are configured right now, which would en nice to fix at some point.\nHowever, for this pointer, with correct usage, which is that no threads may exist when the pointer is set, using std::atomic wouldn\u0027t make a difference. But with incorrect (race-y) usage, std::atomic might end up hiding the problem (e.g. from ASan), so I\u0027d like to not add synchronization for it.",
+      "parentUuid": "ba255ce8_a5d42b3f",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23002d48_6199e9b7",
         "filename": "rtc_base/task_queue_gcd.cc",
         "patchSetId": 15
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a888c2_05905091",
+        "filename": "rtc_base/task_queue_gcd.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-08T05:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23002d48_6199e9b7",
       "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -88,6 +124,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7114c3_7dacbfa2",
+        "filename": "rtc_base/task_queue_stdlib.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-08T05:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f551475_4015b701",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de43389_bf3ab69b",
@@ -123,6 +177,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4917fe20_f8b22028",
+        "filename": "rtc_base/task_queue_win.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-08T05:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de43389_bf3ab69b",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0fa1ee_59d8251c",
@@ -154,6 +226,24 @@
           ]
         }
       ],
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6216c6_a1b17208",
+        "filename": "test/time_controller/simulated_task_queue.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-08T05:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0fa1ee_59d8251c",
       "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
