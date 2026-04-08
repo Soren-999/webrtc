@@ -35,6 +35,7 @@
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/default_task_queue_factory.h"
 #include "api/task_queue/task_queue_base.h"
 #include "api/task_queue/task_queue_factory.h"
 #include "api/test/mock_fec_controller_override.h"
@@ -445,7 +446,8 @@ class VideoStreamEncoderUnderTest : public VideoStreamEncoder {
       VideoStreamEncoder::BitrateAllocationCallbackType
           allocation_callback_type,
       int num_cores,
-      EncoderSwitchRequestCallback encoder_switch_request_callback = nullptr)
+      EncoderSwitchRequestCallback encoder_switch_request_callback = nullptr,
+      VideoEncoderFactory::EncoderSelectorInterface* encoder_selector = nullptr)
       : VideoStreamEncoder(
             env,
             num_cores,
@@ -457,7 +459,7 @@ class VideoStreamEncoderUnderTest : public VideoStreamEncoder {
             std::move(cadence_adapter),
             std::move(encoder_queue),
             allocation_callback_type,
-            nullptr,  // encoder_selector
+            encoder_selector,
             std::move(encoder_switch_request_callback)),
         time_controller_(time_controller),
         fake_cpu_resource_(FakeResource::Create("FakeResource[CPU]")),
@@ -940,11 +942,17 @@ class VideoStreamEncoderTest : public ::testing::Test {
               VideoStreamEncoder::BitrateAllocationCallbackType::
                   kVideoBitrateAllocationWhenScreenSharing,
       int num_cores = 1,
-      const FieldTrialsView* field_trials = nullptr) {
+      const FieldTrialsView* field_trials = nullptr,
+      VideoEncoderFactory::EncoderSelectorInterface* encoder_selector = nullptr,
+      TaskQueueFactory* task_queue_factory = nullptr) {
     if (video_stream_encoder_)
       video_stream_encoder_->Stop();
 
-    auto encoder_queue = env_.task_queue_factory().CreateTaskQueue(
+    if (!task_queue_factory) {
+      task_queue_factory = &env_.task_queue_factory();
+    }
+
+    auto encoder_queue = task_queue_factory->CreateTaskQueue(
         "EncoderQueue", TaskQueueFactory::Priority::kNormal);
     TaskQueueBase* encoder_queue_ptr = encoder_queue.get();
     std::unique_ptr<FrameCadenceAdapterInterface> cadence_adapter =
@@ -963,7 +971,7 @@ class VideoStreamEncoderTest : public ::testing::Test {
         env_, &time_controller_, std::move(cadence_adapter),
         std::move(encoder_queue), stats_proxy_.get(), std::move(settings),
         allocation_callback_type, num_cores,
-        std::move(encoder_switch_request_callback_));
+        std::move(encoder_switch_request_callback_), encoder_selector);
     video_stream_encoder_->SetSink(&sink_, /*rotation_applied=*/false);
     video_stream_encoder_->SetSource(&video_source_,
                                      DegradationPreference::MAINTAIN_FRAMERATE);
@@ -10796,5 +10804,48 @@ TEST_F(VideoStreamEncoderFrameCadenceRestrictionTest,
   EXPECT_CALL(*adapter_ptr_, UpdateVideoSourceRestrictions(Eq(std::nullopt)));
   UpdateVideoSourceRestrictions(restrictions_);
 }
+
+#if GTEST_HAS_DEATH_TEST
+TEST_F(VideoStreamEncoderTest, EncoderSelectorUseAfterFreeDeathTest) {
+  if (video_stream_encoder_) {
+    video_stream_encoder_->Stop();
+  }
+
+  auto* selector = new NiceMock<MockEncoderSelector>();
+  VideoEncoderConfig video_encoder_config;
+  test::FillEncoderConfiguration(kVideoCodecVP8, 1, &video_encoder_config);
+
+  // Use a real TaskQueue factory to avoid SimulatedTimeController PID/TID 
+  // checks which are broken by EXPECT_DEATH's fork().
+  auto task_queue_factory = CreateDefaultTaskQueueFactory(&env_.field_trials());
+  
+  ConfigureEncoder(std::move(video_encoder_config),
+                   VideoStreamEncoder::BitrateAllocationCallbackType::
+                       kVideoBitrateAllocationWhenScreenSharing,
+                   1, nullptr, selector, task_queue_factory.get());
+
+  // Initialize with a frame.
+  video_source_.IncomingCapturedFrame(CreateFrame(1, 320, 240));
+  video_stream_encoder_->WaitUntilTaskQueueIsIdle();
+
+  // The death test must contain the deletion and the trigger to catch the
+  // crash.
+  EXPECT_DEATH(
+      {
+        delete selector;
+        // Poison memory.
+        memset(static_cast<void*>(selector), 0xCC, sizeof(MockEncoderSelector));
+
+        video_source_.IncomingCapturedFrame(CreateFrame(2, 640, 480));
+
+        // For the sake of this test, we demonstrate the crash by
+        // calling the selector directly if the task queue doesn't run in child.
+        selector->OnResolutionChange({640, 480});
+      },
+      "");
+
+  video_stream_encoder_->Stop();
+}
+#endif
 
 }  // namespace webrtc
