@@ -52,6 +52,24 @@
       "parentUuid": "6e778f22_4aedde6d",
       "revId": "b7c2d601bbe3b4725738c8ab1356b39dd4799203",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f49529_de87e1e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5670
+      },
+      "writtenOn": "2026-04-08T12:37:32Z",
+      "side": 1,
+      "message": "Correct. We\u0027ll need to keep the old build method add just add your new one next to it:\n\n    @protocol RTC_OBJC_TYPE\n    (RTCNativeVideoEncoderBuilder)\n\n    - (std::unique_ptr\u003cwebrtc::VideoEncoder\u003e)build\n    : (const webrtc::Environment\u0026)env;\n\n    - (std::unique_ptr\u003cwebrtc::VideoEncoder\u003e)buildWithEnvironment\n    : (const webrtc::Environment\u0026)env format\n    : (const webrtc::SdpVideoFormat\u0026)format;\n\n    @end\n\nWhen all call sites have been updated we can remove the old method, or we keep them both around.",
+      "parentUuid": "e05f4398_8fe9efb3",
+      "revId": "b7c2d601bbe3b4725738c8ab1356b39dd4799203",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
