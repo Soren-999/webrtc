@@ -2108,6 +2108,7 @@ if (rtc_include_tests) {
         "memory:unittests",
         "network:received_packet",
         "synchronization:mutex",
+        "system:unused",
         "task_utils:repeating_task",
         "//testing/gtest",
         "//third_party/abseil-cpp/absl/algorithm:container",

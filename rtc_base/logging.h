@@ -52,11 +52,13 @@
 
 #include <atomic>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <sstream>  // no-presubmit-check TODO(webrtc:8982)
 #include <string>
 #include <type_traits>
 #include <utility>
+#include <vector>
 
 #include "absl/strings/has_absl_stringify.h"
 #include "absl/strings/str_cat.h"
@@ -199,6 +201,33 @@ class LogSink {
   LoggingSeverity min_severity_;
 #endif
 };
+
+struct LoggingConfig {
+  LoggingConfig();
+  LoggingConfig(const LoggingConfig&) = delete;
+  LoggingConfig& operator=(const LoggingConfig&) = delete;
+  LoggingConfig(LoggingConfig&&);
+  LoggingConfig& operator=(LoggingConfig&&);
+  ~LoggingConfig();
+
+  LoggingSeverity min_severity = LS_INFO;
+  LoggingSeverity debug_severity = LS_INFO;
+  bool log_thread = false;
+  bool log_timestamp = false;
+  bool log_queue_name = false;
+  bool log_to_stderr = true;
+  std::string log_prefix;
+  std::vector<std::unique_ptr<LogSink>> sinks;
+};
+
+// Initializes logging with the given configuration.
+// Can be called only once. Returns true if successful.
+// If not called explicitly, logging will be implicitly initialized
+// on the first logging call with default values.
+bool InitializeLogging(LoggingConfig config);
+
+// Returns the current logging configuration.
+const LoggingConfig& GetLoggingConfig();
 
 namespace webrtc_logging_impl {
 
@@ -497,6 +526,7 @@ class LogMessage {
   static uint32_t WallClockStartTime();
   //  LogThreads: Display the thread identifier of the current thread
   // Returns the previously set value.
+  [[deprecated("Use InitializeLogging instead.")]]
   static bool LogThreads(bool on = true);
   // Prepends a prefix to every log line.
   // The caller MUST ensure that the memory backing the prefix string view
@@ -538,6 +568,7 @@ class LogMessage {
   static int GetMinLogSeverity();
   // Parses the provided parameter stream to configure the options above.
   // Useful for configuring logging from the command line.
+  [[deprecated("Use InitializeLogging instead.")]]
   static void ConfigureLogging(absl::string_view params);
   // Checks the current global debug severity and if the `streams_` collection
   // is empty. If `severity` is smaller than the global severity and if the
@@ -568,7 +599,10 @@ class LogMessage {
   inline StringBuilder& stream() { return print_stream_; }
   inline static int64_t LogStartTime() { return 0; }
   inline static uint32_t WallClockStartTime() { return 0; }
-  inline static bool LogThreads(bool on = true) { return false; }
+  [[deprecated("Use InitializeLogging instead.")]]
+  inline static bool LogThreads(bool on = true) {
+    return false;
+  }
   inline static void SetLogPrefix(absl::string_view prefix) {}
   inline static bool SetLogQueueNames(bool enable) { return false; }
 
@@ -582,6 +616,7 @@ class LogMessage {
   inline static void RemoveLogToStream(LogSink* stream) {}
   inline static int GetLogToStream(LogSink* stream = nullptr) { return 0; }
   inline static int GetMinLogSeverity() { return 0; }
+  [[deprecated("Use InitializeLogging instead.")]]
   inline static void ConfigureLogging(absl::string_view params) {}
   static constexpr bool IsNoop(LoggingSeverity severity) { return true; }
   template <LoggingSeverity S>
