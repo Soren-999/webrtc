@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d6bdcd_fe8ce7f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-08T08:04:19Z",
+      "side": 1,
+      "message": "Thank you, happy to sign off with this level of testing, started a bot run to see if it passes on all platforms. One suggestion below, follow if you feel like it.",
+      "revId": "61e234c5222e2eaacd03789d0907e1a85eb099dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3316d66e_0ad6692d",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-08T08:04:19Z",
+      "side": 1,
+      "message": "It\u0027s possible to intercept the log here to check that the expected failure message was produced. Letting AI suggest how to do it... haven\u0027t tested.",
+      "fixSuggestions": [
+        {
+          "fixId": "e4732439_9c166044",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/arraysize.h\"\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// A LogSink to intercept and verify log messages.\nclass TestLogSink : public rtc::LogSink {\n public:\n  void OnLogMessage(const std::string\u0026 message) override {\n    // Look for a specific substring indicating fallback to the default adapter.\n    if (message.find(\n            \"falling back to default adapter\") !\u003d std::string::npos) {\n      fallback_logged_ \u003d true;\n    }\n  }\n\n  bool fallback_logged() const { return fallback_logged_; }\n\n private:\n  bool fallback_logged_ \u003d false;\n};\n\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\n  TestLogSink log_sink;\n  rtc::LogMessage::AddLogSink(\u0026log_sink);\n\n"
+            },
+            {
+              "path": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\n  // Verify that the fallback message was logged.\n  EXPECT_TRUE(log_sink.fallback_logged());\n  rtc::LogMessage::RemoveLogSink(\u0026log_sink);\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "61e234c5222e2eaacd03789d0907e1a85eb099dd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
