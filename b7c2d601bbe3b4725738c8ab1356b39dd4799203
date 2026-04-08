@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070ebdfd_3b0a4501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-08T11:16:48Z",
+      "side": 1,
+      "message": "Hi Jeremy,\n\nCould you please share more information about what was broken and what I can do to prepare reland?\n\nThanks a lot in advance,\nYury.",
+      "revId": "b7c2d601bbe3b4725738c8ab1356b39dd4799203",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
