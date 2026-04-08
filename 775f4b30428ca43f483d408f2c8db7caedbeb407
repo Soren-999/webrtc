@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfdc547_5f625802",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T08:53:09Z",
+      "side": 1,
+      "message": "Adding an audio owner to review or pass to better owner,\n(note that Mirko  are currently OOO)",
+      "revId": "775f4b30428ca43f483d408f2c8db7caedbeb407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfa0e52_7e5982e2",
+        "filename": "audio/voip/test/audio_ingress_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T08:53:09Z",
+      "side": 1,
+      "message": "prefer CreateTestEnvironment (from test/create_test_environment.h) in tests:\n\n```\nconst Environment env \u003d CreateTestEnvironment({\n  .field_trials \u003d \"....\",\n  .time \u003d \u0026time_controller\n});",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43e0afbe_b8525e6c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "audio/voip/test/audio_ingress_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"test/create_test_environment.h\"\n"
+            },
+            {
+              "path": "audio/voip/test/audio_ingress_unittest.cc",
+              "range": {
+                "startLine": 256,
+                "startChar": 0,
+                "endLine": 268,
+                "endChar": 0
+              },
+              "replacement": "  const Environment env \u003d CreateTestEnvironment(\n      {.field_trials \u003d\n           \"WebRTC-Audio-NetEqConfig/\"\n           \"sample_rate_hz:16000,\"\n           \"max_packets_in_buffer:123,\"\n           \"max_delay_ms:1000,\"\n           \"min_delay_ms:500,\"\n           \"enable_fast_accelerate:true,\"\n           \"enable_muted_state:false,\"\n           \"enable_rtx_handling:true,\"\n           \"for_test_no_time_stretching:true/\",\n       .time \u003d \u0026time_controller});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "775f4b30428ca43f483d408f2c8db7caedbeb407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce90ea95_056b41b6",
+        "filename": "experiments/field_trials.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T08:53:09Z",
+      "side": 1,
+      "message": "What is the (tentative) plan for after this date?\nAllow to pass config as struct, or hardcode different defaults?\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/field-trials.md\n“A field trial should only be used to test out new code or parameters for a limited time period. It should not be used for configuring persistent behavior.”",
+      "revId": "775f4b30428ca43f483d408f2c8db7caedbeb407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
