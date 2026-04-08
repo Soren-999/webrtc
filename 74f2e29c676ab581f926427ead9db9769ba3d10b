@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e458c25_09966cfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-04-08T02:06:16Z",
+      "side": 1,
+      "message": "The bug was approved for M138 LTS. PTAL.",
+      "revId": "74f2e29c676ab581f926427ead9db9769ba3d10b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
