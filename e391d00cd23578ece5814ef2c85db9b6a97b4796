@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8af7b3e_f6b7a5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-08T20:03:01Z",
+      "side": 1,
+      "message": "This is the first step in getting wildcards reactivated. The stringification with environment still isn\u0027t wired up anywhere.",
+      "revId": "e391d00cd23578ece5814ef2c85db9b6a97b4796",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
