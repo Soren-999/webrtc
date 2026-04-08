@@ -71,8 +71,9 @@ def print_landmines():  # pylint: disable=invalid-name
         print('Lets clobber iOS due to signing issue b/396118151 (2nd try)')
         print('Lets clobber iOS due to rtc_executable -> rtc_test')
         print('Lets clobber iOS due to rtc_executable -> rtc_test')
-    if host_os() == 'android':
+    if host_os() == 'linux':
         print('Clobber due to Android "compile confirm no-op" errors.')
+        print('Clobber due to Android sdk update.')
 
 
 def main():
