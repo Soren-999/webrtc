@@ -42,6 +42,7 @@
     _iceBackupCandidatePairPingInterval;
 @synthesize keyType = _keyType;
 @synthesize iceCandidatePoolSize = _iceCandidatePoolSize;
+@synthesize vpnPreference = _vpnPreference;
 @synthesize shouldPruneTurnPorts = _shouldPruneTurnPorts;
 @synthesize shouldPresumeWritableWhenFullyRelayed =
     _shouldPresumeWritableWhenFullyRelayed;
@@ -99,6 +100,8 @@
         [[self class] bundlePolicyForNativePolicy:config.bundle_policy];
     _rtcpMuxPolicy =
         [[self class] rtcpMuxPolicyForNativePolicy:config.rtcp_mux_policy];
+    _vpnPreference = [[self class]
+        vpnPreferenceForNativeVpnPreference:config.vpn_preference];
     _tcpCandidatePolicy = [[self class]
         tcpCandidatePolicyForNativePolicy:config.tcp_candidate_policy];
     _candidateNetworkPolicy = [[self class]
@@ -226,6 +229,8 @@
       [[self class] nativeRtcpMuxPolicyForPolicy:_rtcpMuxPolicy];
   nativeConfig->tcp_candidate_policy =
       [[self class] nativeTcpCandidatePolicyForPolicy:_tcpCandidatePolicy];
+  nativeConfig->vpn_preference =
+      [[self class] nativeVpnPreferenceForVpnPreference:_vpnPreference];
   nativeConfig->candidate_network_policy = [[self class]
       nativeCandidateNetworkPolicyForPolicy:_candidateNetworkPolicy];
   nativeConfig->continual_gathering_policy = [[self class]
@@ -560,6 +565,38 @@
       return @"PLAN_B";
     case RTCSdpSemanticsUnifiedPlan:
       return @"UNIFIED_PLAN";
+  }
+}
+
++ (webrtc::VpnPreference)nativeVpnPreferenceForVpnPreference:
+    (RTCVpnPreference)vpnPreference {
+  switch (vpnPreference) {
+    case RTCVpnPreferenceDefault:
+      return webrtc::VpnPreference::kDefault;
+    case RTCVpnPreferenceOnlyUseVpn:
+      return webrtc::VpnPreference::kOnlyUseVpn;
+    case RTCVpnPreferenceNeverUseVpn:
+      return webrtc::VpnPreference::kNeverUseVpn;
+    case RTCVpnPreferencePreferVpn:
+      return webrtc::VpnPreference::kPreferVpn;
+    case RTCVpnPreferenceAvoidVpn:
+      return webrtc::VpnPreference::kAvoidVpn;
+  }
+}
+
++ (RTCVpnPreference)vpnPreferenceForNativeVpnPreference:
+    (webrtc::VpnPreference)vpnPreference {
+  switch (vpnPreference) {
+    case webrtc::VpnPreference::kDefault:
+      return RTCVpnPreferenceDefault;
+    case webrtc::VpnPreference::kOnlyUseVpn:
+      return RTCVpnPreferenceOnlyUseVpn;
+    case webrtc::VpnPreference::kNeverUseVpn:
+      return RTCVpnPreferenceNeverUseVpn;
+    case webrtc::VpnPreference::kPreferVpn:
+      return RTCVpnPreferencePreferVpn;
+    case webrtc::VpnPreference::kAvoidVpn:
+      return RTCVpnPreferenceAvoidVpn;
   }
 }
 
