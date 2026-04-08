@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc36302b_1c77301c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3352424
+      },
+      "writtenOn": "2026-04-08T08:05:54Z",
+      "side": 1,
+      "message": "[LTS sheriff] LGTM",
+      "revId": "4d6452ebc9e96bac7a0691f088147c9f174e60fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
