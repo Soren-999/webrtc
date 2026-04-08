@@ -34,6 +34,24 @@
       "parentUuid": "070ebdfd_3b0a4501",
       "revId": "b7c2d601bbe3b4725738c8ab1356b39dd4799203",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05f4398_8fe9efb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-08T12:07:48Z",
+      "side": 1,
+      "message": "I think I need more info about kind of failure to have a proper fix.\nWas the reason of of upstream project failure due to some external class was conformed to the `RTCNativeVideoDecoderBuilder` protocol? If so then adding any mandatory method will still break compilation.\nOr someone was using `RTCNativeVideoDecoderBuilder` by invoking `build` and with my change the method disappears breaking compilation?",
+      "parentUuid": "6e778f22_4aedde6d",
+      "revId": "b7c2d601bbe3b4725738c8ab1356b39dd4799203",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
