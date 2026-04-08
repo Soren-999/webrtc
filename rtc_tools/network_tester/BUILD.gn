@@ -184,6 +184,7 @@ if (is_android) {
       ":network_tester",
       "../../rtc_base:logging",
       "../../rtc_base:threading",
+      "../../test:create_test_environment",
     ]
 
     suppressed_configs += [ "//build/config/android:hide_all_but_jni_onload" ]
