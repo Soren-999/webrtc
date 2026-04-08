@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4968d3_128f2d46",
+        "filename": "net/dcsctp/socket/dcsctp_socket.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T11:50:58Z",
+      "side": 1,
+      "message": "May be cite this part of the section 9.2\n\"Once an endpoint has reached the SHUTDOWN-RECEIVED state, it ... MUST continue responding to SHUTDOWN chunks from its peer.\"\n\n\nBtw, later I see this rule, that looks unimplemented:\n\"The sender of the SHUTDOWN ACK chunk SHOULD limit the number of retransmissions of the SHUTDOWN ACK chunk to the protocol parameter \u0027Association.Max.Retrans\u0027.\nI guess that is a subject for another change.",
+      "revId": "7a963a1470167408fae75456d8e83c2fe2bc6089",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bf9569_beb56cdf",
+        "filename": "net/dcsctp/socket/dcsctp_socket_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-08T11:50:58Z",
+      "side": 1,
+      "message": "git cl format",
+      "fixSuggestions": [
+        {
+          "fixId": "6e67163e_b0b1f339",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "net/dcsctp/socket/dcsctp_socket_test.cc",
+              "range": {
+                "startLine": 841,
+                "startChar": 0,
+                "endLine": 842,
+                "endChar": 0
+              },
+              "replacement": "  // Current time is 500ms, should expire 1000ms later, at 1500ms.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a963a1470167408fae75456d8e83c2fe2bc6089",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
