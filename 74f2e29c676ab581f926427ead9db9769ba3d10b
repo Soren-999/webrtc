@@ -16,6 +16,23 @@
       "message": "The bug was approved for M138 LTS. PTAL.",
       "revId": "74f2e29c676ab581f926427ead9db9769ba3d10b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be4fc91_27b7271a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3352424
+      },
+      "writtenOn": "2026-04-08T08:04:29Z",
+      "side": 1,
+      "message": "[LTS sheriff] LGTM (don\u0027t have the button)",
+      "revId": "74f2e29c676ab581f926427ead9db9769ba3d10b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
