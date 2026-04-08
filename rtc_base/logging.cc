@@ -19,6 +19,7 @@
 #include <cstring>
 #include <ctime>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "absl/base/attributes.h"
@@ -98,7 +99,45 @@ Mutex& GetLoggingLock() {
   return mutex;
 }
 
+// Internal helper to manage config state.
+// NOTE: The return value is non-const only while transitioning away from and
+// deprecating legacy global methods that allow modifying the logging config
+// after initialization. Once those methods are removed, this should return a
+// const reference again to ensure lockless read-only access.
+LoggingConfig& GetOrInitConfig(LoggingConfig* init_config,
+                               bool* config_applied) {
+  static LoggingConfig& config = *[&]() -> LoggingConfig* {
+    if (config_applied) {
+      *config_applied = true;
+    }
+    if (init_config) {
+      return new LoggingConfig(std::move(*init_config));
+    }
+    return new LoggingConfig();  // Default configuration
+  }();
+  return config;
+}
+
 }  // namespace
+
+LoggingConfig::LoggingConfig() = default;
+LoggingConfig::LoggingConfig(LoggingConfig&&) = default;
+LoggingConfig& LoggingConfig::operator=(LoggingConfig&&) = default;
+LoggingConfig::~LoggingConfig() = default;
+
+bool InitializeLogging(LoggingConfig config) {
+  bool config_applied = false;
+  GetOrInitConfig(&config, &config_applied);
+  if (config_applied) {
+    MutexLock lock(&GetLoggingLock());
+    LogMessage::UpdateMinLogSeverity();
+  }
+  return config_applied;
+}
+
+const LoggingConfig& GetLoggingConfig() {
+  return GetOrInitConfig(nullptr, nullptr);
+}
 
 LogLineRef::LogLineRef() = default;
 
@@ -153,7 +192,6 @@ ABSL_CONST_INIT LogSink* LogMessage::streams_ RTC_GUARDED_BY(GetLoggingLock()) =
 ABSL_CONST_INIT std::atomic<bool> LogMessage::streams_empty_ = {true};
 
 // Boolean options default to false.
-ABSL_CONST_INIT bool LogMessage::log_thread_ = false;
 ABSL_CONST_INIT bool LogMessage::log_timestamp_ = false;
 ABSL_CONST_INIT absl::string_view LogMessage::log_prefix_ = "";
 ABSL_CONST_INIT bool LogMessage::log_queue_name_ = false;
@@ -167,6 +205,7 @@ LogMessage::LogMessage(const char* file,
                        LogErrorContext err_ctx,
                        int err) {
   log_line_.set_severity(sev);
+  const LoggingConfig& config = GetLoggingConfig();
   if (log_timestamp_) {
     int64_t log_start_time = LogStartTime();
     // Use SystemTimeMillis so that even if tests use fake clocks, the timestamp
@@ -178,7 +217,7 @@ LogMessage::LogMessage(const char* file,
     log_line_.set_timestamp(Timestamp::Millis(time));
   }
 
-  if (log_thread_) {
+  if (config.log_thread) {
     log_line_.set_thread_id(CurrentThreadId());
   }
 
@@ -248,8 +287,16 @@ LogMessage::~LogMessage() {
 
   log_line_.set_message(print_stream_.Release());
 
-  if (log_line_.severity() >= g_dbg_sev) {
+  const LoggingConfig& config = GetLoggingConfig();
+
+  if (log_line_.severity() >= config.debug_severity) {
     OutputToDebug(log_line_);
+  }
+
+  for (const auto& sink : config.sinks) {
+    if (log_line_.severity() >= sink->min_severity_) {
+      sink->OnLogMessage(log_line_);
+    }
   }
 
   MutexLock lock(&GetLoggingLock());
@@ -292,8 +339,9 @@ absl::string_view LogMessage::LogPrefix() {
 }
 
 bool LogMessage::LogThreads(bool on) {
-  bool previous_value = log_thread_;
-  log_thread_ = on;
+  LoggingConfig& config = GetOrInitConfig(nullptr, nullptr);
+  bool previous_value = config.log_thread;
+  config.log_thread = on;
   return previous_value;
 }
 
@@ -369,7 +417,7 @@ void LogMessage::ConfigureLogging(absl::string_view params) {
     if (token == "tstamp") {
       LogTimestamps();
     } else if (token == "thread") {
-      LogThreads();
+      GetOrInitConfig(nullptr, nullptr).log_thread = true;
 
       // Logging levels
     } else if (token == "verbose") {
@@ -406,6 +454,11 @@ void LogMessage::ConfigureLogging(absl::string_view params) {
 void LogMessage::UpdateMinLogSeverity()
     RTC_EXCLUSIVE_LOCKS_REQUIRED(GetLoggingLock()) {
   LoggingSeverity min_sev = g_dbg_sev;
+  const LoggingConfig& config = GetLoggingConfig();
+  min_sev = std::min(min_sev, config.min_severity);
+  for (const auto& sink : config.sinks) {
+    min_sev = std::min(min_sev, sink->min_severity_);
+  }
   for (LogSink* entry = streams_; entry != nullptr; entry = entry->next_) {
     min_sev = std::min(min_sev, entry->min_severity_);
   }
@@ -497,11 +550,8 @@ void LogMessage::OutputToDebug(const LogLineRef& log_line) {
   }
 }
 
-// static
 bool LogMessage::IsNoop(LoggingSeverity severity) {
-  if (severity >= g_dbg_sev || severity >= g_min_sev)
-    return false;
-  return streams_empty_.load(std::memory_order_relaxed);
+  return severity < g_min_sev;
 }
 
 void LogMessage::FinishPrintStream() {
