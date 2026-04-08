@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9381bc8_708dcb02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3352424
+      },
+      "writtenOn": "2026-04-08T09:24:31Z",
+      "side": 1,
+      "message": "[LTS sheriff] LTGM",
+      "revId": "a32d4f372bf8948dd6e4699d9febdc43a3d3d097",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
