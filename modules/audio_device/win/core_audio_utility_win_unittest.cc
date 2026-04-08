@@ -64,7 +64,6 @@ class CoreAudioUtilityWinTest : public ::testing::Test {
     // Configure logging.
     webrtc::LogMessage::LogToDebug(webrtc::LS_INFO);
     webrtc::LogMessage::LogTimestamps();
-    webrtc::LogMessage::LogThreads();
   }
 
   virtual ~CoreAudioUtilityWinTest() {}
