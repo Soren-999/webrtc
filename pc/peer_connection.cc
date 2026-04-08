@@ -289,6 +289,7 @@ cricket::IceConfig ParseIceConfig(
       config.presume_writable_when_fully_relayed;
   ice_config.surface_ice_candidates_on_ice_transport_type_changed =
       config.surface_ice_candidates_on_ice_transport_type_changed;
+  ice_config.vpn_preference = config.vpn_preference;
   ice_config.ice_check_interval_strong_connectivity =
       config.ice_check_interval_strong_connectivity;
   ice_config.ice_check_interval_weak_connectivity =
