@@ -34,6 +34,24 @@
       "parentUuid": "96f7a5c4_dd94f3d1",
       "revId": "20967ac1956e9d4ba4552af3ee7727e920aabc78",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0034e69_9c6dc859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21135
+      },
+      "writtenOn": "2026-04-08T20:05:59Z",
+      "side": 1,
+      "message": "Now I have confirmed this CL does not cause the failures. Thanks.\n\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/Mac%20FYI%20Experimental%20Release%20(Intel)\n\nThe rolling of this webRTC change is found in the first failing build (Build# 84734) in which this CL is the only change that is directly related WebRTC. But the revert also found in the second failing build (Build# 84735). So this CL is not the cuase.\n(The Mac bot turns green now in the third build with an unknown fix.)",
+      "parentUuid": "92cd8679_48cc6230",
+      "revId": "20967ac1956e9d4ba4552af3ee7727e920aabc78",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
