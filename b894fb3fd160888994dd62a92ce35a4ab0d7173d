@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1698e8ad_c1c1b10b",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-08T07:20:35Z",
+      "side": 1,
+      "message": "That means ThreadManager::Instance() must be called prior to creation of any thread. There are a lot of calls to Instance() but it isn\u0027t clear which call provides this guarantee. Another way to do this is to change the code in thread.cc to:\n\nnamespace {\nstruct SetThreadNameFunc {\n  SetThreadNameFunc() {\n    // SetGetThreadNameFunc doesn\u0027t not need other globals, so this is safe.\n    SetGetThreadNameFunc(\u0026GetThreadNameForLogging);\n  }\n};\nSetThreadNameFunc g_set_thread_name_func;\n}  // namespace\n\nthat way, it is at least guaranteed that the pointer is set before main() starts. Other \"pre main\" globals could still spawn thread and mess things up, but it seems safer than relying on a call to ThreadManager::Instance() happening at the right time?",
+      "parentUuid": "0f08c9f5_0427aad6",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23002d48_6199e9b7",
         "filename": "rtc_base/task_queue_gcd.cc",
         "patchSetId": 15
