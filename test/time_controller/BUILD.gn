@@ -100,6 +100,7 @@ if (rtc_include_tests) {
       "../../api/units:timestamp",
       "../../rtc_base:checks",
       "../../rtc_base:macromagic",
+      "../../rtc_base:rtc_base_tests_utils",
       "../../rtc_base:rtc_event",
       "../../rtc_base:task_queue_for_test",
       "../../rtc_base:threading",
