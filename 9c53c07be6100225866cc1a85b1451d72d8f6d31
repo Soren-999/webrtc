@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbeb48ca_2688fd4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T20:54:06Z",
+      "side": 1,
+      "message": "lgtm - thanks for fixing",
+      "revId": "9c53c07be6100225866cc1a85b1451d72d8f6d31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae2f656_9e568aeb",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T20:54:06Z",
+      "side": 1,
+      "message": "Can we flesh out this comment a bit more so that it doesn\u0027t happen again?",
+      "fixSuggestions": [
+        {
+          "fixId": "dd1dfde6_5da2e6ac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 770,
+                "startChar": 0,
+                "endLine": 771,
+                "endChar": 0
+              },
+              "replacement": "      // Clear the `init_parameters_` after they have been applied to the\n      // media channel. This prevents stale values from being used in\n      // subsequent calls to `SetSsrc`, which could happen if `SetSsrc` is\n      // called multiple times on the same sender. See\n      // https://issues.webrtc.org/issues/500993975 for details.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c53c07be6100225866cc1a85b1451d72d8f6d31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
