@@ -1061,6 +1061,24 @@
       "parentUuid": "0e94c826_f36693e6",
       "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb99777_3e939d7c",
+        "filename": "test/network/network_emulation_manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T14:21:47Z",
+      "side": 1,
+      "message": "Let\u0027s keep it consistent. Plus I don\u0027t like the sound of \"std::to_string relies on the current C locale for formatting purposes, and therefore concurrent calls to std::to_string from multiple threads may result in partial serialization of calls.\"",
+      "parentUuid": "9a78f948_9b2b8aed",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
