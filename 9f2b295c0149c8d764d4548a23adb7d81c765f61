@@ -16,6 +16,207 @@
       "message": "Danil - could you take a look as well?",
       "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fa5362_1aaadaa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T10:24:46Z",
+      "side": 1,
+      "message": "It might be good to split this change into multiple steps to reduce risk of rollbacks:\nhttps://google.github.io/eng-practices/review/developer/small-cls.html\n\nfirst introduce the new TaskQueueBase::Name virtual function,\nlater start using it in logging",
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241d282e_a2e89eae",
+        "filename": "api/task_queue/task_queue_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T10:24:46Z",
+      "side": 1,
+      "message": "Is there a plan to make it pure virtual?\nmay be add a TODO if there is",
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2eb3c3f_efc18f5e",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T10:24:46Z",
+      "side": 1,
+      "message": "if current_tq \u003d\u003d nullptr, so is current thread as Thread should install itself both as current thread and as current task queue",
+      "fixSuggestions": [
+        {
+          "fixId": "8861322c_f3565002",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 187,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f35e1e_0fe3ea8a",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T10:24:46Z",
+      "side": 1,
+      "message": "Thread is one of the implementations of the TaskQueue, so may be it doesn\u0027t need a dedicated call out.",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dd57353c_38f73ecb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "  // the TaskQueue object).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32193649_fe9c9b78",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T10:24:46Z",
+      "side": 1,
+      "message": "are these includes needed when RTC_LOG_ENABLED() is false?\n\n(may be do not keep two blocks of includes)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7eb8a3_b4cca040",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T10:24:46Z",
+      "side": 1,
+      "message": "Do we even run webrtc tests in chromium?",
+      "fixSuggestions": [
+        {
+          "fixId": "09613293_94ac6304",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging_unittest.cc",
+              "range": {
+                "startLine": 439,
+                "startChar": 0,
+                "endLine": 440,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/logging_unittest.cc",
+              "range": {
+                "startLine": 524,
+                "startChar": 0,
+                "endLine": 525,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43dc506b_c25a3ae0",
+        "filename": "rtc_base/thread_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T10:24:46Z",
+      "side": 1,
+      "message": "can\u0027t logging use TaskQueueBase interface instead of this extra interface?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
