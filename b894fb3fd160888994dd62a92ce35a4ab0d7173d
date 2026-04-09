@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf808452_ae1f28d4",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T06:32:10Z",
+      "side": 1,
+      "message": "I\u0027ve removed the workaround now and instead split out the `name` property and managing the tls pointer out into a new class, ThreadBase.",
+      "parentUuid": "70065ce2_433309e3",
+      "revId": "b894fb3fd160888994dd62a92ce35a4ab0d7173d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23002d48_6199e9b7",
         "filename": "rtc_base/task_queue_gcd.cc",
         "patchSetId": 15
