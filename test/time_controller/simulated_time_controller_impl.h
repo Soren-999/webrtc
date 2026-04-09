@@ -116,6 +116,7 @@ class TokenTaskQueue : public TaskQueueBase {
 
   absl::string_view queue_name() const override { return "Token"; }
   void Delete() override { RTC_DCHECK_NOTREACHED(); }
+  absl::string_view queue_name() const override { return "Token"; }
   void PostTaskImpl(absl::AnyInvocable<void() &&> task,
                     const PostTaskTraits& traits,
                     const Location& location) override {
