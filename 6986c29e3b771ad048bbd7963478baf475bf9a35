@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cf685d_83786004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T13:30:14Z",
+      "side": 1,
+      "message": "Why is it needed? Can\u0027t logging code use TaskQueueBase interface instead to access the same properties?",
+      "revId": "6986c29e3b771ad048bbd7963478baf475bf9a35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
