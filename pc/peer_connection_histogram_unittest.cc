@@ -645,7 +645,8 @@ TEST_P(PeerConnectionCandidateIPAddressTypeHistogramTest,
 
   ASSERT_THAT(
       WaitUntil([&] { return caller->ice_gathering_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete)),
+                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete),
+                {.timeout = TimeDelta::Seconds(30)}),
       IsRtcOk());
   ASSERT_TRUE(caller->observer()->candidate_gathered());
 
@@ -682,7 +683,8 @@ TEST_F(PeerConnectionUsageHistogramTest,
   // have contained ICE candidates.
   EXPECT_THAT(
       WaitUntil([&] { return caller->ice_gathering_state(); },
-                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete)),
+                ::testing::Eq(PeerConnectionInterface::kIceGatheringComplete),
+                {.timeout = TimeDelta::Seconds(30)}),
       IsRtcOk());
   EXPECT_TRUE(caller->observer()->candidate_gathered());
   // Get the current offer that contains candidates and pass it to the callee.

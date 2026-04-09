@@ -181,7 +181,10 @@ class PeerConnectionIceBaseTest : public ::testing::Test {
         std::make_unique<FakeNetworkManager>(pcf_deps.network_thread);
     auto* fake_network = network_manager.get();
     pcf_deps.network_manager = std::move(network_manager);
-    pcf_deps.adm = FakeAudioCaptureModule::Create();
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
+    pcf_deps.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
     pcf_deps.video_encoder_factory =
         std::make_unique<VideoEncoderFactoryTemplate<
             LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,
@@ -1467,9 +1470,13 @@ class PeerConnectionIceConfigTest : public ::testing::Test {
 
  protected:
   void SetUp() override {
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
     pc_factory_ = CreatePeerConnectionFactory(
         network_thread_.get(), worker_thread_.get(), Thread::Current(),
-        FakeAudioCaptureModule::Create(), CreateBuiltinAudioEncoderFactory(),
+        FakeAudioCaptureModule::Create(std::move(thread)),
+        CreateBuiltinAudioEncoderFactory(),
+
         CreateBuiltinAudioDecoderFactory(),
         std::make_unique<VideoEncoderFactoryTemplate<
             LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,

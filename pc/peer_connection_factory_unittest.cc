@@ -153,9 +153,13 @@ class PeerConnectionFactoryTest : public ::testing::Test {
     // Use fake audio device module since we're only testing the interface
     // level, and using a real one could make tests flaky e.g. when run in
     // parallel.
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
     factory_ = CreatePeerConnectionFactory(
         Thread::Current(), Thread::Current(), Thread::Current(),
-        scoped_refptr<AudioDeviceModule>(FakeAudioCaptureModule::Create()),
+        scoped_refptr<AudioDeviceModule>(
+            FakeAudioCaptureModule::Create(std::move(thread))),
+
         CreateBuiltinAudioEncoderFactory(), CreateBuiltinAudioDecoderFactory(),
         std::make_unique<VideoEncoderFactoryTemplate<
             LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,
@@ -281,7 +285,10 @@ CreatePeerConnectionFactoryWithRtxDisabled() {
   pcf_dependencies.worker_thread = Thread::Current();
   pcf_dependencies.network_thread = Thread::Current();
 
-  pcf_dependencies.adm = FakeAudioCaptureModule::Create();
+  auto thread = webrtc::Thread::Create();
+  thread->Start();
+  pcf_dependencies.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
   pcf_dependencies.audio_encoder_factory = CreateBuiltinAudioEncoderFactory();
   pcf_dependencies.audio_decoder_factory = CreateBuiltinAudioDecoderFactory();
   pcf_dependencies.video_encoder_factory =
@@ -677,7 +684,10 @@ TEST(PeerConnectionFactoryDependenciesTest,
 
   PeerConnectionFactoryDependencies pcf_dependencies;
   pcf_dependencies.env = CreateEnvironment(std::move(field_trials));
-  pcf_dependencies.adm = FakeAudioCaptureModule::Create();
+  auto thread = webrtc::Thread::Create();
+  thread->Start();
+  pcf_dependencies.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
   EnableMediaWithDefaults(pcf_dependencies);
 
   scoped_refptr<PeerConnectionFactory> pcf =
@@ -756,7 +766,10 @@ TEST(PeerConnectionFactoryDependenciesTest,
   EXPECT_CALL(*ap_factory, Build).WillOnce(Return(audio_processing));
 
   PeerConnectionFactoryDependencies pcf_dependencies;
-  pcf_dependencies.adm = FakeAudioCaptureModule::Create();
+  auto thread = webrtc::Thread::Create();
+  thread->Start();
+  pcf_dependencies.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
   pcf_dependencies.audio_processing_builder = std::move(ap_factory);
   EnableMediaWithDefaults(pcf_dependencies);
 
@@ -766,7 +779,11 @@ TEST(PeerConnectionFactoryDependenciesTest,
 }
 
 TEST(PeerConnectionFactoryDependenciesTest, RepeatMediaEngineInitialization) {
-  scoped_refptr<AudioDeviceModule> adm = FakeAudioCaptureModule::Create();
+  auto thread = webrtc::Thread::Create();
+  thread->Start();
+  scoped_refptr<AudioDeviceModule> adm =
+      FakeAudioCaptureModule::Create(std::move(thread));
+
   PeerConnectionFactoryDependencies pcf_dependencies;
   pcf_dependencies.adm = adm;
   pcf_dependencies.signaling_thread = Thread::Current();

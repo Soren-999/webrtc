@@ -212,7 +212,10 @@ class PeerConnectionBundleBaseTest : public ::testing::Test {
         std::make_unique<FakeNetworkManagerWithNoAnyNetwork>();
     auto* fake_network = network_manager.get();
     pcf_deps.network_manager = std::move(network_manager);
-    pcf_deps.adm = FakeAudioCaptureModule::Create();
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
+    pcf_deps.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
     pcf_deps.video_encoder_factory =
         std::make_unique<VideoEncoderFactoryTemplate<
             LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,

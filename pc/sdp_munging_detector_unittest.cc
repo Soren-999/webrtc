@@ -106,7 +106,12 @@ class SdpMungingTest : public ::testing::Test {
             nullptr,
             nullptr,
             signaling_thread_.get(),
-            FakeAudioCaptureModule::Create(),
+            []() {
+              auto thread = webrtc::Thread::Create();
+              thread->Start();
+              return FakeAudioCaptureModule::Create(std::move(thread));
+            }(),
+
             CreateBuiltinAudioEncoderFactory(),
             CreateBuiltinAudioDecoderFactory(),
             std::make_unique<

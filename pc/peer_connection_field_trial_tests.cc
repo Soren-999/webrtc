@@ -69,7 +69,10 @@ class PeerConnectionFieldTrialTest : public ::testing::Test {
     PeerConnectionFactoryDependencies pcf_deps;
     pcf_deps.signaling_thread = Thread::Current();
     pcf_deps.env = CreateEnvironment(CreateTestFieldTrialsPtr(field_trials));
-    pcf_deps.adm = FakeAudioCaptureModule::Create();
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
+    pcf_deps.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
     EnableMediaWithDefaults(pcf_deps);
     pc_factory_ = CreateModularPeerConnectionFactory(std::move(pcf_deps));
 

@@ -131,10 +131,14 @@ class PeerConnectionSignalingBaseTest : public ::testing::Test {
 #ifdef WEBRTC_ANDROID
     InitializeAndroidObjects();
 #endif
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
     pc_factory_ = CreatePeerConnectionFactory(
         Thread::Current(), Thread::Current(), Thread::Current(),
-        scoped_refptr<AudioDeviceModule>(FakeAudioCaptureModule::Create()),
+        scoped_refptr<AudioDeviceModule>(
+            FakeAudioCaptureModule::Create(std::move(thread))),
         CreateBuiltinAudioEncoderFactory(), CreateBuiltinAudioDecoderFactory(),
+
         std::make_unique<VideoEncoderFactoryTemplate<
             LibvpxVp8EncoderTemplateAdapter, LibvpxVp9EncoderTemplateAdapter,
             OpenH264EncoderTemplateAdapter, LibaomAv1EncoderTemplateAdapter>>(),

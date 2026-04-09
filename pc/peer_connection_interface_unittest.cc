@@ -621,7 +621,10 @@ class PeerConnectionFactoryForTest : public PeerConnectionFactory {
     dependencies.signaling_thread = Thread::Current();
     // Use fake audio device module since we're only testing the interface
     // level, and using a real one could make tests flaky when run in parallel.
-    dependencies.adm = FakeAudioCaptureModule::Create();
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
+    dependencies.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
     EnableMediaWithDefaults(dependencies);
     dependencies.event_log_factory = std::make_unique<RtcEventLogFactory>();
 
@@ -650,7 +653,11 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
   void SetUp() override {
     // Use fake audio capture module since we're only testing the interface
     // level, and using a real one could make tests flaky when run in parallel.
-    fake_audio_capture_module_ = FakeAudioCaptureModule::Create();
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
+    fake_audio_capture_module_ =
+        FakeAudioCaptureModule::Create(std::move(thread));
+
     network_thread_ = Thread::CreateWithSocketServer();
     network_thread_->SetName("NetworkThread", nullptr);
     ASSERT_TRUE(network_thread_->Start());

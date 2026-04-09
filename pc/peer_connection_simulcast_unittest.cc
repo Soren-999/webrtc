@@ -77,7 +77,11 @@ class PeerConnectionSimulcastTests : public ::testing::Test {
             Thread::Current(),
             Thread::Current(),
             Thread::Current(),
-            FakeAudioCaptureModule::Create(),
+            []() {
+              auto thread = webrtc::Thread::Create();
+              thread->Start();
+              return FakeAudioCaptureModule::Create(std::move(thread));
+            }(),
             CreateBuiltinAudioEncoderFactory(),
             CreateBuiltinAudioDecoderFactory(),
             std::make_unique<

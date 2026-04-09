@@ -13,12 +13,14 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
+#include <utility>
 
 #include "api/audio/audio_device_defines.h"
 #include "api/scoped_refptr.h"
 #include "api/test/rtc_error_matchers.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/synchronization/mutex.h"
+#include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
@@ -34,7 +36,11 @@ class FakeAdmTest : public ::testing::Test, public webrtc::AudioTransport {
   }
 
   void SetUp() override {
-    fake_audio_capture_module_ = FakeAudioCaptureModule::Create();
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
+    fake_audio_capture_module_ =
+        FakeAudioCaptureModule::Create(std::move(thread));
+
     fake_audio_capture_module_->Init();
     EXPECT_TRUE(fake_audio_capture_module_.get() != nullptr);
     EXPECT_TRUE(fake_audio_capture_module_->Initialized());

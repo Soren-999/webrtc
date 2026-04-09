@@ -89,7 +89,10 @@ class PeerConnectionJsepTest : public ::testing::Test {
     dependencies.worker_thread = worker_thread_.get();
     dependencies.network_thread = network_thread_.get();
     dependencies.signaling_thread = Thread::Current();
-    dependencies.adm = FakeAudioCaptureModule::Create();
+    auto thread = webrtc::Thread::Create();
+    thread->Start();
+    dependencies.adm = FakeAudioCaptureModule::Create(std::move(thread));
+
     EnableMediaWithDefaults(dependencies);
     dependencies.sctp_factory = std::make_unique<FakeSctpTransportFactory>();
     return dependencies;
