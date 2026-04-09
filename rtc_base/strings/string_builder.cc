@@ -42,16 +42,6 @@ SimpleStringBuilder& SimpleStringBuilder::operator<<(absl::string_view str) {
   return *this;
 }
 
-// Numeric conversion routines.
-//
-// We use std::[v]snprintf instead of std::to_string because:
-// * std::to_string relies on the current locale for formatting purposes,
-//   and therefore concurrent calls to std::to_string from multiple threads
-//   may result in partial serialization of calls
-// * snprintf allows us to print the number directly into our buffer.
-// * avoid allocating a std::string (potential heap alloc).
-// TODO(tommi): Switch to std::to_chars in C++17.
-
 SimpleStringBuilder& SimpleStringBuilder::operator<<(int i) {
   return AppendFormat("%d", i);
 }
@@ -100,9 +90,6 @@ SimpleStringBuilder& SimpleStringBuilder::AppendFormat(const char* fmt, ...) {
     size_ += chars_added;
     RTC_CHECK_EQ(len, chars_added) << "Buffer size was insufficient";
   } else {
-    // This should never happen, but we're paranoid, so re-write the
-    // terminator in case vsnprintf() overwrote it.
-    RTC_DCHECK_NOTREACHED();
     buffer_[size_] = '\0';
   }
   va_end(args);

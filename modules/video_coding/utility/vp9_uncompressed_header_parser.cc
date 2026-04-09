@@ -257,8 +257,7 @@ const Vp9InterpolationFilter kLiteralToType[4] = {
 }  // namespace
 
 std::string Vp9UncompressedHeader::ToString() const {
-  char buf[1024];
-  SimpleStringBuilder oss(buf);
+  StringBuilder oss;
 
   oss << "Vp9UncompressedHeader { " << "profile = " << profile;
 
