@@ -458,6 +458,24 @@
       "parentUuid": "a292f97f_b04e7cdc",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce77b75_afba237f",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-09T10:48:12Z",
+      "side": 1,
+      "message": "Victor, what do you think about the lack of check here?",
+      "parentUuid": "ce9abac1_e9fc2353",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
