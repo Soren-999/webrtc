@@ -58,6 +58,13 @@ std::unique_ptr<Thread> GlobalSimulatedTimeController::CreateThread(
   return impl_.CreateThread(name, std::move(socket_server));
 }
 
+std::unique_ptr<Thread>
+GlobalSimulatedTimeController::CreateThreadWithSocketServer(
+    const std::string& name,
+    SocketServer* socket_server) {
+  return impl_.CreateThreadWithSocketServer(name, socket_server);
+}
+
 Thread* GlobalSimulatedTimeController::GetMainThread() {
   return main_thread_.get();
 }

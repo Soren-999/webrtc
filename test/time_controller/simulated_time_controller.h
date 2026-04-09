@@ -42,6 +42,9 @@ class GlobalSimulatedTimeController : public TimeController {
   std::unique_ptr<Thread> CreateThread(
       const std::string& name,
       std::unique_ptr<SocketServer> socket_server) override;
+  std::unique_ptr<Thread> CreateThreadWithSocketServer(
+      const std::string& name,
+      SocketServer* socket_server) override;
   Thread* GetMainThread() override;
 
   void AdvanceTime(TimeDelta duration) override;
