@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9926ca_2eab177d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-09T21:59:18Z",
+      "side": 1,
+      "message": "Seems it did not age well - in particular, LOG_AND_RETURN_ERROR was removed in https://webrtc-review.googlesource.com/c/src/+/459600 and replaced by \"return LOG_ERROR\".",
+      "revId": "9c53c07be6100225866cc1a85b1451d72d8f6d31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ae2f656_9e568aeb",
