@@ -2251,8 +2251,7 @@ TEST_F(PortTest, TestUseCandidateAttribute) {
 }
 
 // Tests that when the network type changes, the network cost of the port will
-// change, the network cost of the local candidates will change. Also tests that
-// the remote network costs are updated with the stun binding requests.
+// change, the network cost of the local candidates will change.
 TEST_F(PortTest, TestNetworkCostChange) {
   Network* test_network = MakeNetwork(kLocalAddr1);
   auto lport = CreateTestPort(test_network, "lfrag", "lpass");
@@ -2278,25 +2277,40 @@ TEST_F(PortTest, TestNetworkCostChange) {
     EXPECT_EQ(kNetworkCostLow, candidate.network_cost());
   }
 
-  // Add a connection and then change the network type.
-  Connection* lconn =
-      lport->CreateConnection(rport->Candidates()[0], Port::ORIGIN_MESSAGE);
   // Change the network type to cellular.
   test_network->set_type(ADAPTER_TYPE_CELLULAR);
-  EXPECT_EQ(kNetworkCostHigh, lport->network_cost());
+  EXPECT_EQ(kNetworkCostCellular, lport->network_cost());
   for (const Candidate& candidate : lport->Candidates()) {
-    EXPECT_EQ(kNetworkCostHigh, candidate.network_cost());
+    EXPECT_EQ(kNetworkCostCellular, candidate.network_cost());
   }
+}
+
+// Tests that the remote network costs are updated with the stun binding
+// requests.
+TEST_F(PortTest, TestNetworkCostExchange) {
+  Network* test_network = MakeNetwork(kLocalAddr1);
+  auto lport = CreateTestPort(test_network, "lfrag", "lpass");
+  auto rport = CreateTestPort(test_network, "rfrag", "rpass");
+  lport->SetIceRole(ICEROLE_CONTROLLING);
+  lport->SetIceTiebreaker(kTiebreaker1);
+  rport->SetIceRole(ICEROLE_CONTROLLED);
+  rport->SetIceTiebreaker(kTiebreaker2);
+  lport->PrepareAddress();
+  rport->PrepareAddress();
+
+  test_network->set_type(ADAPTER_TYPE_CELLULAR);
+  Connection* lconn =
+      lport->CreateConnection(rport->Candidates()[0], Port::ORIGIN_MESSAGE);
+  lconn->Ping();
 
   test_network->set_type(ADAPTER_TYPE_WIFI);
   Connection* rconn =
       rport->CreateConnection(lport->Candidates()[0], Port::ORIGIN_MESSAGE);
-  test_network->set_type(ADAPTER_TYPE_CELLULAR);
-  lconn->Ping();
-  // The rconn's remote candidate cost is kNetworkCostLow, but the ping
-  // contains an attribute of network cost of kNetworkCostHigh. Once the
-  // message is handled in rconn, The rconn's remote candidate will have cost
-  // kNetworkCostHigh;
+
+  // The rconn's remote candidate cost is initially kNetworkCostLow, but the
+  // ping contains an attribute of network cost of kNetworkCostCellular. Once
+  // the message is handled in rconn, The rconn's remote candidate will have
+  // cost kNetworkCostCellular;
   EXPECT_EQ(kNetworkCostLow, rconn->remote_candidate().network_cost());
   ASSERT_THAT(
       WaitUntil([&] { return lport->last_stun_msg(); }, NotNull(),
@@ -2313,7 +2327,7 @@ TEST_F(PortTest, TestNetworkCostChange) {
       WaitUntil([&] { return rport->last_stun_msg(); }, NotNull(),
                 {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
-  EXPECT_EQ(kNetworkCostHigh, rconn->remote_candidate().network_cost());
+  EXPECT_EQ(kNetworkCostCellular, rconn->remote_candidate().network_cost());
 }
 
 TEST_F(PortTest, TestNetworkInfoAttribute) {
@@ -2346,8 +2360,8 @@ TEST_F(PortTest, TestNetworkInfoAttribute) {
   // Default network has unknown type and cost kNetworkCostUnknown.
   EXPECT_EQ(kNetworkCostUnknown, network_info & 0xFFFF);
 
-  // Set the network type to be cellular so its cost will be kNetworkCostHigh.
-  // Send a fake ping from rport to lport.
+  // Set the network type to be cellular so its cost will be
+  // kNetworkCostCellular. Send a fake ping from rport to lport.
   test_network->set_type(ADAPTER_TYPE_CELLULAR);
   uint16_t rnetwork_id = 8;
   test_network->set_id(rnetwork_id);
@@ -2363,7 +2377,7 @@ TEST_F(PortTest, TestNetworkInfoAttribute) {
   ASSERT_TRUE(network_info_attr != nullptr);
   network_info = network_info_attr->value();
   EXPECT_EQ(rnetwork_id, network_info >> 16);
-  EXPECT_EQ(kNetworkCostHigh, network_info & 0xFFFF);
+  EXPECT_EQ(kNetworkCostCellular, network_info & 0xFFFF);
 }
 
 // Test handling STUN messages.
