@@ -71,6 +71,10 @@ class SimulatedTimeControllerImpl : public TaskQueueFactory,
       std::unique_ptr<SocketServer> absl_nullable socket_server)
       RTC_LOCKS_EXCLUDED(time_lock_, lock_);
 
+  std::unique_ptr<Thread> CreateThreadWithSocketServer(
+      const std::string& name,
+      SocketServer* socket_server) RTC_LOCKS_EXCLUDED(time_lock_, lock_);
+
   // Runs all runners in `runners_` that has tasks or modules ready for
   // execution.
   void RunReadyRunners() RTC_LOCKS_EXCLUDED(time_lock_, lock_);

@@ -75,6 +75,20 @@ std::unique_ptr<Thread> SimulatedTimeControllerImpl::CreateThread(
   return thread;
 }
 
+std::unique_ptr<Thread>
+SimulatedTimeControllerImpl::CreateThreadWithSocketServer(
+    const std::string& name,
+    SocketServer* socket_server) {
+  std::unique_ptr<SimulatedThread> thread;
+  if (socket_server == nullptr) {
+    thread = std::make_unique<SimulatedThread>(this, name);
+  } else {
+    thread = std::make_unique<SimulatedThread>(this, name, socket_server);
+  }
+  Register(thread.get());
+  return thread;
+}
+
 void SimulatedTimeControllerImpl::YieldExecution() {
   if (CurrentThreadId() == thread_id_) {
     TaskQueueBase* yielding_from = TaskQueueBase::Current();
