@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a3183b_bfdcec6d",
+        "filename": "rtc_base/task_queue_gcd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T12:19:51Z",
+      "side": 1,
+      "message": "if you put `name_` member before `queue_`,\nthen you can use name_.c_str() here and avoid extra std::string",
+      "revId": "a7cbe7f0c89be1c45ffaf8a68c851226cef53d9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
