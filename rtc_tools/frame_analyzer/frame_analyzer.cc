@@ -231,15 +231,14 @@ int main(int argc, char* argv[]) {
   const webrtc::test::ColorTransformationMatrix color_transformation =
       CalculateColorTransformationMatrix(aligned_reference_video, test_video);
 
-  char buf[256];
-  webrtc::SimpleStringBuilder string_builder(buf);
+  webrtc::StringBuilder string_builder;
   for (int i = 0; i < 3; ++i) {
     string_builder << "\n";
     for (int j = 0; j < 4; ++j)
       string_builder.AppendFormat("%6.2f ", color_transformation[i][j]);
   }
   printf("Adjusting test video with color transformation: %s\n",
-         string_builder.str());
+         string_builder.str().c_str());
 
   // Adjust all frames in the test video with the calculated color
   // transformation.
