@@ -146,6 +146,7 @@ if (rtc_include_tests && !build_with_chromium) {
       "../api:scoped_refptr",
       "../api/units:time_delta",
       "../api/units:timestamp",
+      "../api/video:resolution",
       "../api/video:video_frame",
       "../api/video:video_frame_i010",
       "../api/video:video_rtp_headers",
