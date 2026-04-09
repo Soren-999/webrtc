@@ -153,8 +153,7 @@ class AudioParameters {
     return static_cast<double>(frames_per_buffer_) / (sample_rate_);
   }
   std::string ToString() const {
-    char ss_buf[1024];
-    SimpleStringBuilder ss(ss_buf);
+    StringBuilder ss;
     ss << "AudioParameters: ";
     ss << "sample_rate=" << sample_rate() << ", channels=" << channels();
     ss << ", frames_per_buffer=" << frames_per_buffer();
