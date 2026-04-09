@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20964aa8_ad64b062",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-09T10:34:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a289cf1a_f8c152ed",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04a7ad75_327e7e83",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "I do not think it can be (see callers of SetDataChannelSink) but do not want to call something that is nullable without a check (not a CHECK).",
       "parentUuid": "a6ff272d_8ac41923",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbbec11_27dfc8f4",
+        "filename": "media/sctp/dcsctp_transport.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-09T10:34:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bd54eb3b_e8c7072e",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -264,6 +300,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c630c2d1_5907c29c",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-09T10:34:49Z",
+      "side": 1,
+      "message": "I think we need to be consistent with OnStateChange and not introduce extra thread hops or else the kOpen could be announced prior to the OnMMS, leading to MMS not being known at send() time. So this should be correct.",
+      "parentUuid": "0f40ffbc_25f0c307",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c954d4c4_af27681b",
@@ -366,6 +420,24 @@
       "side": 1,
       "message": "You could update the test function `SetChannelReady` or whatever appropriate method in `SctpDataChannelTest` to set some dummy value if this is a fake testing problem that doesn\u0027t show up real setups.\n\nIIUC that is the only test failure and integration tests should pass with the CHECK? That should give us confidence beyond \"I hope so\"",
       "parentUuid": "42f252aa_7f238f0f",
+      "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a292f97f_b04e7cdc",
+        "filename": "pc/sctp_data_channel.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-09T10:34:49Z",
+      "side": 1,
+      "message": "I still think we should check here - is is really not possible to update tests not to crash here? I\u0027m uncomfortable by our test code not representing reality here, there are a couple of edge cases discussed in other comments where we\u0027ve basically just said we think it works but we don\u0027t have a guarantee\n\nAt the very least we can LS_ERROR log this.",
+      "parentUuid": "e4c60643_1a7d5df1",
       "revId": "3eed0298df15282edd45cafec92827136c6ede4a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
