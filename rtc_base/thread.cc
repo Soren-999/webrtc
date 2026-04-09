@@ -30,6 +30,7 @@
 #include "api/units/timestamp.h"  // IWYU pragma: keep
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/socket_server.h"
+#include "rtc_base/thread_base.h"
 
 #if defined(WEBRTC_WIN)
 #include <comdef.h>
@@ -214,34 +215,15 @@ Thread* Thread::Current() {
   return thread;
 }
 
-#if defined(WEBRTC_POSIX)
 ThreadManager::ThreadManager() {
 #if defined(WEBRTC_MAC)
   InitCocoaMultiThreading();
 #endif
-  pthread_key_create(&key_, nullptr);
 }
 
 Thread* ThreadManager::CurrentThread() {
-  return static_cast<Thread*>(pthread_getspecific(key_));
+  return static_cast<Thread*>(ThreadBase::Current());
 }
-
-void ThreadManager::SetCurrentThreadInternal(Thread* thread) {
-  pthread_setspecific(key_, thread);
-}
-#endif
-
-#if defined(WEBRTC_WIN)
-ThreadManager::ThreadManager() : key_(TlsAlloc()) {}
-
-Thread* ThreadManager::CurrentThread() {
-  return static_cast<Thread*>(TlsGetValue(key_));
-}
-
-void ThreadManager::SetCurrentThreadInternal(Thread* thread) {
-  TlsSetValue(key_, thread);
-}
-#endif
 
 void ThreadManager::SetCurrentThread(Thread* thread) {
 #if RTC_DLOG_IS_ON
@@ -264,11 +246,11 @@ void ThreadManager::SetCurrentThread(Thread* thread) {
     }
   }
 
-  SetCurrentThreadInternal(thread);
+  ThreadBase::SetCurrent(thread);
 }
 
 void ThreadManager::ChangeCurrentThreadForTest(Thread* thread) {
-  SetCurrentThreadInternal(thread);
+  ThreadBase::SetCurrent(thread);
 }
 
 Thread* ThreadManager::WrapCurrentThread() {
