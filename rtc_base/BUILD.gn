@@ -502,6 +502,21 @@ rtc_library("logging") {
   }
 }
 
+rtc_library("thread_base") {
+  visibility = [
+    ":logging",
+    ":threading",
+  ]
+  sources = [
+    "thread_base.cc",
+    "thread_base.h",
+  ]
+  deps = [
+    "//third_party/abseil-cpp/absl/base:config",
+    "//third_party/abseil-cpp/absl/base:core_headers",
+  ]
+}
+
 rtc_library("checks") {
   # TODO(bugs.webrtc.org/9607): This should not be public.
   visibility = [ "*" ]
@@ -1019,6 +1034,7 @@ rtc_library("threading") {
     ":socket",
     ":socket_address",
     ":socket_server",
+    ":thread_base",
     ":timeutils",
     "../api:async_dns_resolver",
     "../api:function_view",
