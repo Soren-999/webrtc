@@ -31,8 +31,7 @@
 namespace webrtc {
 
 std::string FlexfecReceiveStream::Config::ToString() const {
-  char buf[1024];
-  SimpleStringBuilder ss(buf);
+  StringBuilder ss;
   ss << "{payload_type: " << payload_type;
   ss << ", remote_ssrc: " << remote_ssrc;
   ss << ", protected_media_ssrcs: [";

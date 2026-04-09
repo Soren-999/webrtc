@@ -111,8 +111,7 @@ namespace {
 }
 
 std::string ToString(const EncodedImage& encoded_image) {
-  char buffer[1024];
-  SimpleStringBuilder ss(buffer);
+  StringBuilder ss;
 
   ss << VideoFrameTypeToString(encoded_image.frame_type())
      << ", size=" << encoded_image.size() << ", qp=" << encoded_image.qp_
@@ -135,8 +134,7 @@ std::string ToString(const EncodedImage& encoded_image) {
 
 [[maybe_unused]] std::string ToString(
     const CodecSpecificInfo& codec_specific_info) {
-  char buffer[1024];
-  SimpleStringBuilder ss(buffer);
+  StringBuilder ss;
 
   ss << CodecTypeToPayloadString(codec_specific_info.codecType);
 
