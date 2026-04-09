@@ -18,6 +18,7 @@
 #include <string.h>
 
 #include <memory>
+#include <string>
 
 #include "absl/functional/any_invocable.h"
 #include "absl/strings/string_view.h"
@@ -51,6 +52,7 @@ class TaskQueueGcd final : public TaskQueueBase {
  public:
   TaskQueueGcd(absl::string_view queue_name, int gcd_priority);
 
+  absl::string_view queue_name() const override { return name_; }
   void Delete() override;
 
  protected:
@@ -78,6 +80,7 @@ class TaskQueueGcd final : public TaskQueueBase {
 
   dispatch_queue_t queue_;
   bool is_active_;
+  const std::string name_;
 };
 
 TaskQueueGcd::TaskQueueGcd(absl::string_view queue_name, int gcd_priority)
@@ -85,7 +88,8 @@ TaskQueueGcd::TaskQueueGcd(absl::string_view queue_name, int gcd_priority)
           std::string(queue_name).c_str(),
           DISPATCH_QUEUE_SERIAL,
           dispatch_get_global_queue(gcd_priority, 0))),
-      is_active_(true) {
+      is_active_(true),
+      name_(queue_name) {
   RTC_CHECK(queue_);
   dispatch_set_context(queue_, this);
   // Assign a finalizer that will delete the queue when the last reference
