@@ -165,6 +165,7 @@ class TaskQueueWin : public TaskQueueBase {
 
   absl::string_view queue_name() const override { return name_; }
   void Delete() override;
+  absl::string_view queue_name() const override { return name_; }
 
  protected:
   void PostTaskImpl(absl::AnyInvocable<void() &&> task,

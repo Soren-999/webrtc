@@ -128,6 +128,7 @@ class TaskQueueStdlib final : public TaskQueueBase {
   // tasks (including delayed tasks).
   // Placing this last ensures the thread doesn't touch uninitialized attributes
   // throughout it's lifetime.
+  // The name of the task queue.
   const std::string name_;
 
   PlatformThread thread_;
