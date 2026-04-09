@@ -65,6 +65,20 @@ std::unique_ptr<Thread> RealTimeController::CreateThread(
   return res;
 }
 
+std::unique_ptr<Thread> RealTimeController::CreateThreadWithSocketServer(
+    const std::string& name,
+    SocketServer* socket_server) {
+  std::unique_ptr<Thread> res;
+  if (!socket_server) {
+    res = std::make_unique<Thread>(std::make_unique<NullSocketServer>());
+  } else {
+    res = std::make_unique<Thread>(socket_server);
+  }
+  res->SetName(name, nullptr);
+  res->Start();
+  return res;
+}
+
 Thread* RealTimeController::GetMainThread() {
   return main_thread_.get();
 }

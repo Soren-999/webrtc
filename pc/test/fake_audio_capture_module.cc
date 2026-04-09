@@ -17,6 +17,7 @@
 #include "api/make_ref_counted.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/task_queue_factory.h"
 #include "api/units/time_delta.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/synchronization/mutex.h"
@@ -40,7 +41,8 @@ static const int kTotalDelayMs = 0;
 static const int kClockDriftMs = 0;
 static const uint32_t kMaxVolume = 14392;
 
-FakeAudioCaptureModule::FakeAudioCaptureModule()
+FakeAudioCaptureModule::FakeAudioCaptureModule(
+    webrtc::TaskQueueFactory* task_queue_factory)
     : audio_callback_(nullptr),
       recording_(false),
       playing_(false),
@@ -49,14 +51,17 @@ FakeAudioCaptureModule::FakeAudioCaptureModule()
       current_mic_level_(kMaxVolume),
       started_(false),
       next_frame_time_(0),
+      task_queue_factory_(task_queue_factory),
       frames_received_(0) {}
 
 FakeAudioCaptureModule::~FakeAudioCaptureModule() {
   RTC_DCHECK(!initialized_);
 }
 
-webrtc::scoped_refptr<FakeAudioCaptureModule> FakeAudioCaptureModule::Create() {
-  auto capture_module = webrtc::make_ref_counted<FakeAudioCaptureModule>();
+webrtc::scoped_refptr<FakeAudioCaptureModule> FakeAudioCaptureModule::Create(
+    webrtc::TaskQueueFactory* task_queue_factory) {
+  auto capture_module =
+      webrtc::make_ref_counted<FakeAudioCaptureModule>(task_queue_factory);
   if (!capture_module->Initialize()) {
     return nullptr;
   }
@@ -90,6 +95,9 @@ int32_t FakeAudioCaptureModule::Init() {
 int32_t FakeAudioCaptureModule::Terminate() {
   StopPlayout();
   StopRecording();
+  if (process_queue_) {
+    process_queue_.reset();
+  }
   if (process_thread_) {
     process_thread_->Stop();
   }
@@ -425,12 +433,25 @@ bool FakeAudioCaptureModule::ShouldStartProcessing() {
 void FakeAudioCaptureModule::UpdateProcessing(bool start) {
   RTC_DCHECK(initialized_);
   if (start) {
-    if (!process_thread_) {
-      process_thread_ = webrtc::Thread::Create();
-      process_thread_->Start();
+    if (task_queue_factory_) {
+      if (!process_queue_) {
+        process_queue_ = task_queue_factory_->CreateTaskQueue(
+            "FakeAudioCaptureModule",
+            webrtc::TaskQueueFactory::Priority::kNormal);
+      }
+      process_queue_->PostTask([this] { StartProcessP(); });
+    } else {
+      if (!process_thread_) {
+        process_thread_ = webrtc::Thread::Create();
+        process_thread_->Start();
+      }
+      process_thread_->PostTask([this] { StartProcessP(); });
     }
-    process_thread_->PostTask([this] { StartProcessP(); });
   } else {
+    if (process_queue_) {
+      process_queue_.reset();
+      process_thread_checker_.Detach();
+    }
     if (process_thread_) {
       process_thread_->Stop();
       process_thread_.reset(nullptr);
@@ -475,8 +496,13 @@ void FakeAudioCaptureModule::ProcessFrameP() {
   const int64_t current_time = webrtc::TimeMillis();
   const int64_t wait_time =
       (next_frame_time_ > current_time) ? next_frame_time_ - current_time : 0;
-  process_thread_->PostDelayedTask([this] { ProcessFrameP(); },
-                                   TimeDelta::Millis(wait_time));
+  if (process_queue_) {
+    process_queue_->PostDelayedTask([this] { ProcessFrameP(); },
+                                    TimeDelta::Millis(wait_time));
+  } else {
+    process_thread_->PostDelayedTask([this] { ProcessFrameP(); },
+                                     TimeDelta::Millis(wait_time));
+  }
 }
 
 void FakeAudioCaptureModule::ReceiveFrameP() {
