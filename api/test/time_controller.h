@@ -46,6 +46,12 @@ class TimeController {
       const std::string& name,
       std::unique_ptr<SocketServer> socket_server = nullptr) = 0;
 
+  // Creates a Thread instance that uses the provided `socket_server`.
+  // The `socket_server` must outlive the returned thread.
+  virtual std::unique_ptr<Thread> CreateThreadWithSocketServer(
+      const std::string& name,
+      SocketServer* socket_server) = 0;
+
   // Creates an Thread instance that ensure that it's set as the current
   // thread.
   virtual Thread* GetMainThread() = 0;

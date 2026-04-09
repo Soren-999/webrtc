@@ -187,7 +187,11 @@ bool PeerConnectionTestWrapper::CreatePc(
 
   RTC_DCHECK_RUN_ON(&pc_thread_checker_);
 
-  fake_audio_capture_module_ = FakeAudioCaptureModule::Create();
+  auto thread = webrtc::Thread::Create();
+  thread->Start();
+  fake_audio_capture_module_ =
+      FakeAudioCaptureModule::Create(std::move(thread));
+
   if (fake_audio_capture_module_ == nullptr) {
     return false;
   }

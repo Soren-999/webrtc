@@ -54,6 +54,8 @@ namespace webrtc {
                      Thread::Current()->ProcessMessages(0);
                      Thread::Current()->SleepMs(delta.ms());
                    },
+                   [&](SimulatedClock* clock) { clock->AdvanceTime(delta); },
+                   [&](TimeController* clock) { clock->AdvanceTime(delta); },
                    [&](auto* clock) { clock->AdvanceTime(delta); },
                },
                settings.clock);
