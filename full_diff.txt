@@ -1,0 +1,1529 @@
+Commit ID: 23d741f9d9e5e938dc2e12bdc5167b7716aa9af4
+Change ID: yupxwowzppmsxrlqklxnrqzkuyquokkv
+Author   : Evan Shrubsole <eshr@webrtc.org> (2026-04-09 11:22:47)
+Committer: Evan Shrubsole <eshr@webrtc.org> (2026-04-10 08:14:57)
+
+    Add PeerConnectionSimulatedTimeIntegrationTestBase
+
+Modified regular file api/test/time_controller.h:
+    ...
+  46   46:       const std::string& name,
+  47   47:       std::unique_ptr<SocketServer> socket_server = nullptr) = 0;
+  48   48: 
+       49:   // Creates a Thread instance that uses the provided `socket_server`.
+       50:   // The `socket_server` must outlive the returned thread.
+       51:   virtual std::unique_ptr<Thread> CreateThreadWithSocketServer(
+       52:       const std::string& name,
+       53:       SocketServer* socket_server) = 0;
+       54: 
+  49   55:   // Creates an Thread instance that ensure that it's set as the current
+  50   56:   // thread.
+  51   57:   virtual Thread* GetMainThread() = 0;
+    ...
+Added regular file full_diff.txt:
+    (empty)
+Modified regular file media/engine/webrtc_voice_engine.cc:
+    ...
+ 513  513: 
+ 514  514: WebRtcVoiceEngine::~WebRtcVoiceEngine() {
+ 515  515:   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+ 516     :   RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::~WebRtcVoiceEngine";
+ 517  516:   RTC_DCHECK(!initialized_);
+ 518  517: }
+ 519  518: 
+    ...
+ 557  556: 
+ 558  557: void WebRtcVoiceEngine::Terminate() {
+ 559  558:   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+ 560     :   RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::Terminate";
+ 561  559: 
+ 562  560:   if (!initialized_)
+ 563  561:     return;
+    ...
+Modified regular file pc/BUILD.gn:
+    ...
+2889 2889:       "../api:rtp_transceiver_interface",
+2890 2890:       "../api:scoped_refptr",
+2891 2891:       "../api:sequence_checker",
+     2892:       "../api:time_controller",
+2892 2893:       "../api/audio:builtin_audio_processing_builder",
+2893 2894:       "../api/crypto:options",
+2894 2895:       "../api/environment",
+    ...
+2898 2899:       "../api/task_queue",
+2899 2900:       "../api/task_queue:pending_task_safety_flag",
+2900 2901:       "../api/units:time_delta",
+     2902:       "../api/units:timestamp",
+2901 2903:       "../api/video:video_rtp_headers",
+2902 2904:       "../logging:fake_rtc_event_log",
+2903 2905:       "../media:stream_params",
+2904 2906:       "../p2p:fake_ice_transport",
+2905 2907:       "../p2p:ice_transport_internal",
+2906 2908:       "../p2p:p2p_test_utils",
+2907 2909:       "../p2p:port",
+     2910:       "../p2p:port_allocator",
+2908 2911:       "../rtc_base:checks",
+2909 2912:       "../rtc_base:crypto_random",
+2910 2913:       "../rtc_base:ip_address",
+    ...
+2925 2928:       "../test:run_loop",
+2926 2929:       "../test:test_support",
+2927 2930:       "../test:wait_until",
+     2931:       "../test/time_controller",
+2928 2932:       "//third_party/abseil-cpp/absl/functional:any_invocable",
+2929 2933:       "//third_party/abseil-cpp/absl/memory",
+2930 2934:       "//third_party/abseil-cpp/absl/strings:string_view",
+    ...
+Modified regular file pc/peer_connection_integrationtest.cc:
+    ...
+ 127  127: // where order of construction is finely controlled.
+ 128  128: // This also ensures peerconnection is closed before switching back to non-fake
+ 129  129: // clock, avoiding other races and DCHECK failures such as in rtp_sender.cc.
+ 130     : class FakeClockForTest : public ScopedFakeClock {
+ 131     :  protected:
+ 132     :   FakeClockForTest() {
+ 133     :     // Some things use a time of "0" as a special value, so we need to start out
+ 134     :     // the fake clock at a nonzero time.
+ 135     :     // TODO(deadbeef): Fix this.
+ 136     :     AdvanceTime(TimeDelta::Seconds(1));
+ 137     :   }
+ 138     : 
+ 139     :   // Explicit handle.
+ 140     :   ScopedFakeClock& FakeClock() { return *this; }
+ 141     : };
+ 142     : 
+ 143     : // Ensure FakeClockForTest is constructed first (see class for rationale).
+ 144  130: class PeerConnectionIntegrationTestWithFakeClock
+ 145  131:     : public FakeClockForTestPeerConnectionIntegrationTestWithSimulatedTime,
+ 146  132:       public PeerConnectionIntegrationTest {WithParamInterface<SdpSemantics> {
+      133:  protected:
+      134:   PeerConnectionIntegrationTestWithFakeClock()
+      135:       : PeerConnectionIntegrationTestWithSimulatedTime(GetParam()) {}
+ 146  136: };
+ 147  137: 
+ 148  138: class PeerConnectionIntegrationTestPlanB
+ 149  139:     : public PeerConnectionIntegrationBaseTest {
+    ...
+2056 2046: 
+2057 2047: // Test that firewalling the ICE connection causes the clients to identify the
+2058 2048: // disconnected state and then removing the firewall causes them to reconnect.
+2059     : class PeerConnectionIntegrationIceStatesTest
+2060     :     : public PeerConnectionIntegrationBaseTest,
+2061     :       public WithParamInterface<
+2062     :           std::tuple<SdpSemantics, std::tuple<std::string, uint32_t>>> {
+2063     :  protected:
+2064     :   PeerConnectionIntegrationIceStatesTest()
+2065     :       : PeerConnectionIntegrationBaseTest(std::get<0>(GetParam())) {
+2066     :     port_allocator_flags_ = std::get<1>(std::get<1>(GetParam()));
+2067     :   }
+2068     : 
+2069     :   void StartStunServer(const SocketAddress& server_address) {
+2070     :     stun_server_ = TestStunServer::Create(env_, server_address, *firewall(),
+2071     :                                           *network_thread());
+2072     :   }
+2073     : 
+2074     :   bool TestIPv6() {
+2075     :     return (port_allocator_flags_ & PORTALLOCATOR_ENABLE_IPV6);
+2076     :   }
+2077     : 
+2078     :   std::vector<SocketAddress> CallerAddresses() {
+2079     :     std::vector<SocketAddress> addresses;
+2080     :     addresses.push_back(SocketAddress("1.1.1.1", 0));
+2081     :     if (TestIPv6()) {
+2082     :       addresses.push_back(SocketAddress("1111:0:a:b:c:d:e:f", 0));
+2083     :     }
+2084     :     return addresses;
+2085     :   }
+2086     : 
+2087     :   std::vector<SocketAddress> CalleeAddresses() {
+2088     :     std::vector<SocketAddress> addresses;
+2089     :     addresses.push_back(SocketAddress("2.2.2.2", 0));
+2090     :     if (TestIPv6()) {
+2091     :       addresses.push_back(SocketAddress("2222:0:a:b:c:d:e:f", 0));
+2092     :     }
+2093     :     return addresses;
+2094     :   }
+2095     : 
+2096     :   void SetUpNetworkInterfaces() {
+2097     :     // Remove the default interfaces added by the test infrastructure.
+2098     :     caller()->network_manager()->RemoveInterface(kDefaultLocalAddress);
+2099     :     callee()->network_manager()->RemoveInterface(kDefaultLocalAddress);
+2100     : 
+2101     :     // Add network addresses for test.
+2102     :     for (const auto& caller_address : CallerAddresses()) {
+2103     :       caller()->network_manager()->AddInterface(caller_address);
+2104     :     }
+2105     :     for (const auto& callee_address : CalleeAddresses()) {
+2106     :       callee()->network_manager()->AddInterface(callee_address);
+2107     :     }
+2108     :   }
+2109     : 
+2110     :   uint32_t port_allocator_flags() const { return port_allocator_flags_; }
+2111     : 
+2112     :  private:
+2113     :   uint32_t port_allocator_flags_;
+2114     :   TestStunServer::StunServerPtr stun_server_;
+2115     : };
+2116     : 
+2117 2049: // Ensure FakeClockForTest is constructed first (see class for rationale).
+     2050: using PeerConnectionIntegrationIceStatesTest =
+     2051:     PeerConnectionIntegrationIceStatesTestBase<
+     2052:         PeerConnectionIntegrationBaseTest>;
+2117 2053: 
+2118 2054: classusing PeerConnectionIntegrationIceStatesTestWithFakeClock =
+2119 2055:     : public FakeClockForTest,PeerConnectionIntegrationIceStatesTestBase<
+2120 2056:       public PeerConnectionIntegrationIceStatesTest {}PeerConnectionIntegrationTestWithSimulatedTime>;
+2121 2057: 
+2122 2058: #if !defined(THREAD_SANITIZER)
+2123 2059: // This test provokes TSAN errors. bugs.webrtc.org/11282
+    ...
+2144 2080:   // peer should consider the other side to have rejected the connection. This
+2145 2081:   // is signaled by the state transitioning to "failed".
+2146 2082:   constexpr TimeDelta kConsentTimeout = TimeDelta::Millis(30000);
+2147     :   ScopedFakeClock& fake_clock = FakeClock();
+2148 2083:   ASSERT_THAT(
+2149 2084:       WaitUntil([&] { return caller()->standardized_ice_connection_state(); },
+2150 2085:                 Eq(PeerConnectionInterface::kIceConnectionFailed),
+2151 2086:                 {.timeout = kConsentTimeout, .clock = &fake_clocktime_controller_.get()}),
+2152 2087:       IsRtcOk());
+2153 2088: }
+2154 2089: 
+    ...
+2653 2588:   caller()->CreateAndSetAndSignalOffer();
+2654 2589:   EXPECT_THAT(WaitUntil([&] { return DtlsConnected(); }, IsTrue(),
+2655 2590:                         {.timeout = TimeDelta::Millis(total_connection_time_ms),
+2656 2591:                          .clock = &FakeClocktime_controller_.get()}),
+2657 2592:               IsRtcOk());
+2658 2593:   // Closing the PeerConnections destroys the ports before the ScopedFakeClock.
+2659 2594:   // If this is not done a DCHECK can be hit in ports.cc, because a large
+    ...
+2669 2604: 
+2670 2605:   // Call getStats, assert there are no candidates.
+2671 2606:   scoped_refptr<const RTCStatsReport> first_report =
+2672 2607:       caller()->NewGetStats(run_loop{.clock = time_controller_.get()});
+2673 2608:   ASSERT_TRUE(first_report);
+2674 2609:   auto first_candidate_stats =
+2675 2610:       first_report->GetStatsOfType<RTCLocalIceCandidateStats>();
+    ...
+2680 2615:   caller()->CreateAndSetAndSignalOffer();
+2681 2616:   // Call getStats again, assert there are candidates now.
+2682 2617:   scoped_refptr<const RTCStatsReport> second_report =
+2683 2618:       caller()->NewGetStats(run_loop{.clock = time_controller_.get()});
+2684 2619:   ASSERT_TRUE(second_report);
+2685 2620:   auto second_candidate_stats =
+2686 2621:       second_report->GetStatsOfType<RTCLocalIceCandidateStats>();
+2687 2622:   ASSERT_NE(second_candidate_stats.size(), 0u);
+2688 2623: 
+2689 2624:   // The fake clock ensures that no time has passed so the cache must have been
+2690 2625:   // explicitly invalidated.
+2691     :   EXPECT_EQ(first_report->timestamp(), second_report->timestamp());
+     2626:   EXPECT_GE(second_report->timestamp(), first_report->timestamp());
+2692 2627: }
+2693 2628: 
+2694 2629: TEST_P(PeerConnectionIntegrationTestWithFakeClock,
+    ...
+2701 2636:   // signalled.
+2702 2637:   caller()->CreateAndSetAndSignalOffer();
+2703 2638:   ASSERT_THAT(WaitUntil([&] { return caller()->IceGatheringStateComplete(); },
+2704 2639:                         IsTrue(), {.clock = &FakeClocktime_controller_.get()}),
+2705 2640:               IsRtcOk());
+2706 2641: 
+2707 2642:   // Call getStats, assert there are no candidates.
+2708 2643:   scoped_refptr<const RTCStatsReport> first_report =
+2709 2644:       caller()->NewGetStats(run_loop{.clock = time_controller_.get()});
+2710 2645:   ASSERT_TRUE(first_report);
+2711 2646:   auto first_candidate_stats =
+2712 2647:       first_report->GetStatsOfType<RTCRemoteIceCandidateStats>();
+    ...
+2720 2655:           "candidate:2214029314 1 udp 2122260223 127.0.0.1 49152 typ host",
+2721 2656:           nullptr)),
+2722 2657:       [&result](RTCError r) { result = r; });
+2723 2658:   ASSERT_THAT(WaitUntil([&] { return result.has_value(); }, IsTrue(),
+2723 2659:                         {.clock = time_controller_.get()}),
+2724 2660:               IsRtcOk());
+2725 2661:   ASSERT_TRUE(result.value().ok());
+2726 2662: 
+2727 2663:   // Call getStats again, assert there is a remote candidate now.
+2728 2664:   scoped_refptr<const RTCStatsReport> second_report =
+2729 2665:       caller()->NewGetStats(run_loop{.clock = time_controller_.get()});
+2730 2666:   ASSERT_TRUE(second_report);
+2731 2667:   auto second_candidate_stats =
+2732 2668:       second_report->GetStatsOfType<RTCRemoteIceCandidateStats>();
+2733 2669:   ASSERT_EQ(second_candidate_stats.size(), 1u);
+2734 2670: 
+2735 2671:   // The fake clock ensures that no time has passed so the cache must have been
+2736 2672:   // explicitly invalidated.
+2737     :   EXPECT_EQ(first_report->timestamp(), second_report->timestamp());
+     2673:   EXPECT_GE(second_report->timestamp(), first_report->timestamp());
+2738 2674: }
+2739 2675: 
+2740 2676: #endif  // !defined(THREAD_SANITIZER)
+    ...
+Modified regular file pc/slow_peer_connection_integration_test.cc:
+    ...
+  60   60: // where order of construction is finely controlled.
+  61   61: // This also ensures peerconnection is closed before switching back to non-fake
+  62   62: // clock, avoiding other races and DCHECK failures such as in rtp_sender.cc.
+  63     : class FakeClockForTest : public ScopedFakeClock {
+  64     :  protected:
+  65     :   FakeClockForTest() {
+  66     :     // Some things use a time of "0" as a special value, so we need to start out
+  67     :     // the fake clock at a nonzero time.
+  68     :     // TODO(deadbeef): Fix this.
+  69     :     AdvanceTime(TimeDelta::Seconds(1000));
+  70     :   }
+  71     : 
+  72     :   // Explicit handle.
+  73     :   ScopedFakeClock& FakeClock() { return *this; }
+  74     : };
+  75     : 
+  76     : // Ensure FakeClockForTest is constructed first (see class for rationale).
+  77   63: class PeerConnectionIntegrationTestWithFakeClock
+  78   64:     : public FakeClockForTestPeerConnectionIntegrationTestWithSimulatedTime,
+  79   65:       public PeerConnectionIntegrationTest {::testing::WithParamInterface<SdpSemantics> {
+       66:  protected:
+       67:   PeerConnectionIntegrationTestWithFakeClock()
+       68:       : PeerConnectionIntegrationTestWithSimulatedTime(GetParam()) {}
+  79   69: };
+  80   70: 
+  81   71: class PeerConnectionIntegrationTestPlanB
+  82   72:     : public PeerConnectionIntegrationBaseTest {
+    ...
+ 266  256: 
+ 267  257: // Test that firewalling the ICE connection causes the clients to identify the
+ 268  258: // disconnected state and then removing the firewall causes them to reconnect.
+ 269     : class PeerConnectionIntegrationIceStatesTest
+ 270     :     : public PeerConnectionIntegrationBaseTest,
+ 271     :       public ::testing::WithParamInterface<
+ 272     :           std::tuple<SdpSemantics, std::tuple<std::string, uint32_t>>> {
+ 273     :  protected:
+ 274     :   PeerConnectionIntegrationIceStatesTest()
+ 275     :       : PeerConnectionIntegrationBaseTest(std::get<0>(GetParam())) {
+ 276     :     port_allocator_flags_ = std::get<1>(std::get<1>(GetParam()));
+ 277     :   }
+ 278     : 
+ 279     :   void StartStunServer(const SocketAddress& server_address) {
+ 280     :     stun_server_ = TestStunServer::Create(env_, server_address, *firewall(),
+ 281     :                                           *network_thread());
+ 282     :   }
+ 283     : 
+ 284     :   bool TestIPv6() {
+ 285     :     return (port_allocator_flags_ & PORTALLOCATOR_ENABLE_IPV6);
+ 286     :   }
+ 287     : 
+ 288     :   std::vector<SocketAddress> CallerAddresses() {
+ 289     :     std::vector<SocketAddress> addresses;
+ 290     :     addresses.push_back(SocketAddress("1.1.1.1", 0));
+ 291     :     if (TestIPv6()) {
+ 292     :       addresses.push_back(SocketAddress("1111:0:a:b:c:d:e:f", 0));
+ 293     :     }
+ 294     :     return addresses;
+ 295     :   }
+ 296     : 
+ 297     :   std::vector<SocketAddress> CalleeAddresses() {
+ 298     :     std::vector<SocketAddress> addresses;
+ 299     :     addresses.push_back(SocketAddress("2.2.2.2", 0));
+ 300     :     if (TestIPv6()) {
+ 301     :       addresses.push_back(SocketAddress("2222:0:a:b:c:d:e:f", 0));
+ 302     :     }
+ 303     :     return addresses;
+ 304     :   }
+ 305     : 
+ 306     :   void SetUpNetworkInterfaces() {
+ 307     :     // Remove the default interfaces added by the test infrastructure.
+ 308     :     caller()->network_manager()->RemoveInterface(kDefaultLocalAddress);
+ 309     :     callee()->network_manager()->RemoveInterface(kDefaultLocalAddress);
+ 310     : 
+ 311     :     // Add network addresses for test.
+ 312     :     for (const auto& caller_address : CallerAddresses()) {
+ 313     :       caller()->network_manager()->AddInterface(caller_address);
+ 314     :     }
+ 315     :     for (const auto& callee_address : CalleeAddresses()) {
+ 316     :       callee()->network_manager()->AddInterface(callee_address);
+ 317     :     }
+ 318     :   }
+ 319     : 
+ 320     :   uint32_t port_allocator_flags() const { return port_allocator_flags_; }
+ 321     : 
+ 322     :  private:
+ 323     :   uint32_t port_allocator_flags_;
+ 324     :   TestStunServer::StunServerPtr stun_server_;
+ 325     : };
+ 326     : 
+ 327     : // Ensure FakeClockForTest is constructed first (see class for rationale).
+ 328     : class PeerConnectionIntegrationIceStatesTestWithFakeClock
+ 329     :     : public FakeClockForTest,
+ 330     :       public PeerConnectionIntegrationIceStatesTest {};
+      259: using PeerConnectionIntegrationIceStatesTest =
+      260:     PeerConnectionIntegrationIceStatesTestBase<
+      261:         PeerConnectionIntegrationBaseTest>;
+      262: 
+      263: using PeerConnectionIntegrationIceStatesTestWithFakeClock =
+      264:     PeerConnectionIntegrationIceStatesTestBase<
+      265:         PeerConnectionIntegrationTestWithSimulatedTime>;
+ 331  266: 
+ 332  267: #if !defined(THREAD_SANITIZER)
+ 333  268: // This test provokes TSAN errors. bugs.webrtc.org/11282
+    ...
+ 372  307:   ASSERT_THAT(
+ 373  308:       WaitUntil([&] { return caller()->ice_connection_state(); },
+ 374  309:                 ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
+ 375  310:                 {.clock = &FakeClocktime_controller_.get()}),
+ 376  311:       IsRtcOk());
+ 377  312:   ASSERT_THAT(
+ 378  313:       WaitUntil([&] { return caller()->standardized_ice_connection_state(); },
+ 379  314:                 ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
+ 380  315:                 {.clock = &FakeClocktime_controller_.get()}),
+ 381  316:       IsRtcOk());
+ 382  317: 
+ 383  318:   // Verify that the observer was notified of the intermediate transitions.
+    ...
+ 403  338:     firewall()->AddRule(false, FP_ANY, FD_ANY, caller_address);
+ 404  339:   }
+ 405  340:   RTC_LOG(LS_INFO) << "Firewall rules applied";
+ 406     :   ScopedFakeClock& fake_clock = FakeClock();
+      341:   TimeController* fake_clock = time_controller_.get();
+ 407  342:   ASSERT_THAT(
+ 408  343:       WaitUntil(
+ 409  344:           [&] { return caller()->ice_connection_state(); },
+ 410  345:           ::testing::Eq(PeerConnectionInterface::kIceConnectionDisconnected),
+ 411  346:           {.timeout = TimeDelta::Seconds(10), .clock = &fake_clock}),
+ 412  347:       IsRtcOk());
+ 413  348:   ASSERT_THAT(
+ 414  349:       WaitUntil(
+ 415  350:           [&] { return caller()->standardized_ice_connection_state(); },
+ 416  351:           ::testing::Eq(PeerConnectionInterface::kIceConnectionDisconnected),
+ 417  352:           {.timeout = TimeDelta::Seconds(10), .clock = &fake_clock}),
+ 418  353:       IsRtcOk());
+ 419  354: 
+ 420  355:   // Let ICE re-establish by removing the firewall rules.
+    ...
+ 423  358:   ASSERT_THAT(
+ 424  359:       WaitUntil([&] { return caller()->ice_connection_state(); },
+ 425  360:                 ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
+ 426  361:                 {.clock = &fake_clock}),
+ 427  362:       IsRtcOk());
+ 428  363:   ASSERT_THAT(
+ 429  364:       WaitUntil([&] { return caller()->standardized_ice_connection_state(); },
+ 430  365:                 ::testing::Eq(PeerConnectionInterface::kIceConnectionCompleted),
+ 431  366:                 {.clock = &fake_clock}),
+ 432  367:       IsRtcOk());
+ 433  368: 
+ 434  369:   // According to RFC7675, if there is no response within 30 seconds then the
+    ...
+ 442  377:   ASSERT_THAT(
+ 443  378:       WaitUntil([&] { return caller()->ice_connection_state(); },
+ 444  379:                 ::testing::Eq(PeerConnectionInterface::kIceConnectionFailed),
+ 445  380:                 {.timeout = kConsentTimeout, .clock = &fake_clock}),
+ 446  381:       IsRtcOk());
+ 447  382:   ASSERT_THAT(
+ 448  383:       WaitUntil([&] { return caller()->standardized_ice_connection_state(); },
+ 449  384:                 ::testing::Eq(PeerConnectionInterface::kIceConnectionFailed),
+ 450  385:                 {.timeout = kConsentTimeout, .clock = &fake_clock}),
+ 451  386:       IsRtcOk());
+ 452  387: }
+ 453  388: #endif
+    ...
+Modified regular file pc/test/fake_audio_capture_module.cc:
+    ...
+  17   17: #include "api/make_ref_counted.h"
+  18   18: #include "api/scoped_refptr.h"
+  19   19: #include "api/sequence_checker.h"
+       20: #include "api/task_queue/task_queue_factory.h"
+  20   21: #include "api/units/time_delta.h"
+  21   22: #include "rtc_base/checks.h"
+  22   23: #include "rtc_base/synchronization/mutex.h"
+    ...
+  40   41: static const int kClockDriftMs = 0;
+  41   42: static const uint32_t kMaxVolume = 14392;
+  42   43: 
+  43   44: FakeAudioCaptureModule::FakeAudioCaptureModule(
+  43   45:     webrtc::TaskQueueFactory* task_queue_factory)
+  44   46:     : audio_callback_(nullptr),
+  45   47:       recording_(false),
+  46   48:       playing_(false),
+    ...
+  49   51:       current_mic_level_(kMaxVolume),
+  50   52:       started_(false),
+  51   53:       next_frame_time_(0),
+       54:       task_queue_factory_(task_queue_factory),
+  52   55:       frames_received_(0) {}
+  53   56: 
+  54   57: FakeAudioCaptureModule::~FakeAudioCaptureModule() {
+  55   58:   RTC_DCHECK(!initialized_);
+  56   59: }
+  57   60: 
+  58   61: webrtc::scoped_refptr<FakeAudioCaptureModule> FakeAudioCaptureModule::Create(
+  58   62:     webrtc::TaskQueueFactory* task_queue_factory) {
+  59   63:   auto capture_module =
+  59   64:       webrtc::make_ref_counted<FakeAudioCaptureModule>(task_queue_factory);
+  60   65:   if (!capture_module->Initialize()) {
+  61   66:     return nullptr;
+  62   67:   }
+    ...
+  90   95: int32_t FakeAudioCaptureModule::Terminate() {
+  91   96:   StopPlayout();
+  92   97:   StopRecording();
+       98:   if (process_queue_) {
+       99:     process_queue_.reset();
+      100:   }
+  93  101:   if (process_thread_) {
+  94  102:     process_thread_->Stop();
+  95  103:   }
+    ...
+ 425  433: void FakeAudioCaptureModule::UpdateProcessing(bool start) {
+ 426  434:   RTC_DCHECK(initialized_);
+ 427  435:   if (start) {
+ 428  436:     if (task_queue_factory_) {
+      437:       if (!process_queue_) {
+      438:         process_queue_ = task_queue_factory_->CreateTaskQueue(
+      439:             "FakeAudioCaptureModule",
+      440:             webrtc::TaskQueueFactory::Priority::kNormal);
+      441:       }
+      442:       process_queue_->PostTask([this] { StartProcessP(); });
+      443:     } else {
+ 428  444:       if (!process_thread_) {
+ 429  445:         process_thread_ = webrtc::Thread::Create();
+ 430  446:         process_thread_->Start();
+      447:       }
+      448:       process_thread_->PostTask([this] { StartProcessP(); });
+ 431  449:     }
+ 432     :     process_thread_->PostTask([this] { StartProcessP(); });
+ 433  450:   } else {
+      451:     if (process_queue_) {
+      452:       process_queue_.reset();
+      453:       process_thread_checker_.Detach();
+      454:     }
+ 434  455:     if (process_thread_) {
+ 435  456:       process_thread_->Stop();
+ 436  457:       process_thread_.reset(nullptr);
+    ...
+ 475  496:   const int64_t current_time = webrtc::TimeMillis();
+ 476  497:   const int64_t wait_time =
+ 477  498:       (next_frame_time_ > current_time) ? next_frame_time_ - current_time : 0;
+ 478  499:   if (process_queue_) {
+      500:     process_queue_->PostDelayedTask([this] { ProcessFrameP(); },
+      501:                                     TimeDelta::Millis(wait_time));
+      502:   } else {
+ 478  503:     process_thread_->PostDelayedTask([this] { ProcessFrameP(); },
+ 479  504:                                      TimeDelta::Millis(wait_time));
+      505:   }
+ 480  506: }
+ 481  507: 
+ 482  508: void FakeAudioCaptureModule::ReceiveFrameP() {
+    ...
+Modified regular file pc/test/fake_audio_capture_module.h:
+    ...
+  31   31: #include "api/audio/audio_device_defines.h"
+  32   32: #include "api/scoped_refptr.h"
+  33   33: #include "api/sequence_checker.h"
+       34: #include "api/task_queue/task_queue_base.h"
+       35: #include "api/task_queue/task_queue_factory.h"
+  34   36: #include "rtc_base/synchronization/mutex.h"
+  35   37: #include "rtc_base/thread.h"
+  36   38: #include "rtc_base/thread_annotations.h"
+    ...
+  45   47:   static const size_t kNumberBytesPerSample = sizeof(Sample);
+  46   48: 
+  47   49:   // Creates a FakeAudioCaptureModule or returns NULL on failure.
+  48   50:   static webrtc::scoped_refptr<FakeAudioCaptureModule> Create(
+  48   51:       webrtc::TaskQueueFactory* task_queue_factory = nullptr);
+  49   52: 
+  50   53:   // Returns the number of frames that have been successfully pulled by the
+  51   54:   // instance. Note that correctly detecting success can only be done if the
+    ...
+ 157  160:   // exposed in which case the burden of proper instantiation would be put on
+ 158  161:   // the creator of a FakeAudioCaptureModule instance. To create an instance of
+ 159  162:   // this class use the Create(..) API.
+ 160  163:   explicit FakeAudioCaptureModule(webrtc::TaskQueueFactory* task_queue_factory);
+ 161  164:   // The destructor is protected because it is reference counted and should not
+ 162  165:   // be deleted directly.
+ 163  166:   ~FakeAudioCaptureModule() override;
+    ...
+ 213  216:   bool started_ RTC_GUARDED_BY(mutex_);
+ 214  217:   int64_t next_frame_time_ RTC_GUARDED_BY(process_thread_checker_);
+ 215  218: 
+      219:   webrtc::TaskQueueFactory* const task_queue_factory_;
+ 216  220:   std::unique_ptr<webrtc::Thread> process_thread_;
+      221:   std::unique_ptr<webrtc::TaskQueueBase, webrtc::TaskQueueDeleter>
+      222:       process_queue_;
+ 217  223: 
+ 218  224:   // Buffer for storing samples received from the webrtc::AudioTransport.
+ 219  225:   std::array<Sample, kNumberSamples> rec_buffer_;
+    ...
+Modified regular file pc/test/integration_test_helpers.cc:
+    ...
+  21   21: #include "api/audio/builtin_audio_processing_builder.h"
+  22   22: #include "api/create_modular_peer_connection_factory.h"
+  23   23: #include "api/enable_media_with_defaults.h"
+       24: #include "api/environment/environment.h"
+  24   25: #include "api/jsep.h"
+  25   26: #include "api/peer_connection_interface.h"
+  26   27: #include "api/rtc_event_log/rtc_event_log_factory.h"
+  27   28: #include "api/sequence_checker.h"
+  28   29: #include "api/stats/rtcstats_objects.h"
+  29   30: #include "api/task_queue/pending_task_safety_flag.h"
+  30   31: #include "api/task_queue/task_queue_base.h"
+       32: #include "api/test/time_controller.h"
+  31   33: #include "api/units/time_delta.h"
+  32   34: #include "logging/rtc_event_log/fake_rtc_event_log_factory.h"
+  33   35: #include "media/base/stream_params.h"
+    ...
+  43   45: #include "rtc_base/thread.h"
+  44   46: #include "rtc_base/virtual_socket_server.h"
+  45   47: #include "system_wrappers/include/metrics.h"
+  46     : #include "test/create_test_environment.h"
+  47   48: #include "test/gmock.h"
+  48   49: #include "test/gtest.h"
+  49   50: 
+       51: namespace webrtc {
+       52: 
+  50   53: using testing::NotNull;
+  51   54: 
+  52     : namespace webrtc {
+  53     : 
+  54   55: PeerConnectionInterface::RTCOfferAnswerOptions IceRestartOfferAnswerOptions() {
+  55   56:   PeerConnectionInterface::RTCOfferAnswerOptions options;
+  56   57:   options.ice_restart = true;
+    ...
+  90   91:   sdp = CreateSessionDescription(sdpType, str);
+  91   92: }
+  92   93: 
+       94: scoped_refptr<MockStatsObserver>
+       95: PeerConnectionIntegrationWrapper::OldGetStatsForTrack(
+       96:     MediaStreamTrackInterface* track) {
+       97:   auto observer = make_ref_counted<MockStatsObserver>();
+       98: #pragma clang diagnostic push
+       99: #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+      100:   EXPECT_TRUE(peer_connection_->GetStats(
+      101:       observer.get(), nullptr,
+      102:       PeerConnectionInterface::kStatsOutputLevelStandard));
+      103: #pragma clang diagnostic pop
+      104:   EXPECT_THAT(test_->GetWaiter().Until([&] { return observer->called(); },
+      105:                                        ::testing::IsTrue()),
+      106:               IsRtcOk());
+      107:   return observer;
+      108: }
+      109: 
+      110: scoped_refptr<const RTCStatsReport>
+      111: PeerConnectionIntegrationWrapper::NewGetStats(WaitUntilSettings settings) {
+      112:   auto callback = make_ref_counted<MockRTCStatsCollectorCallback>();
+      113:   peer_connection_->GetStats(callback.get());
+      114:   EXPECT_THAT(test_->GetWaiter(settings).Until(
+      115:                   [&] { return callback->called(); }, ::testing::IsTrue()),
+      116:               IsRtcOk());
+      117:   return callback->report();
+      118: }
+      119: 
+      120: std::unique_ptr<SessionDescriptionInterface>
+      121: PeerConnectionIntegrationWrapper::CreateOfferAndWait() {
+      122:   auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>();
+      123:   pc()->CreateOffer(observer.get(), offer_answer_options_);
+      124:   EXPECT_TRUE(test_->GetWaiter().Until([&] { return observer->called(); }));
+      125:   if (!observer->result()) {
+      126:     return nullptr;
+      127:   }
+      128:   auto description = observer->MoveDescription();
+      129:   if (generated_sdp_munger_) {
+      130:     generated_sdp_munger_(description);
+      131:   }
+      132:   return description;
+      133: }
+      134: 
+      135: bool PeerConnectionIntegrationWrapper::SetRemoteDescription(
+      136:     std::unique_ptr<SessionDescriptionInterface> desc) {
+      137:   auto observer = make_ref_counted<FakeSetRemoteDescriptionObserver>();
+      138:   std::string sdp;
+      139:   EXPECT_TRUE(desc->ToString(&sdp));
+      140:   RTC_LOG(LS_INFO) << debug_name_
+      141:                    << ": SetRemoteDescription SDP: type=" << desc->GetType()
+      142:                    << " contents=\n"
+      143:                    << sdp;
+      144:   pc()->SetRemoteDescription(std::move(desc), observer);  // desc.release());
+      145:   RemoveUnusedVideoRenderers();
+      146:   EXPECT_THAT(test_->GetWaiter().Until([&] { return observer->called(); },
+      147:                                        ::testing::IsTrue()),
+      148:               IsRtcOk());
+      149:   auto err = observer->error();
+      150:   if (!err.ok()) {
+      151:     RTC_LOG(LS_WARNING) << debug_name_
+      152:                         << ": SetRemoteDescription error: " << err.message();
+      153:   }
+      154:   return observer->error().ok();
+      155: }
+      156: 
+      157: bool PeerConnectionIntegrationWrapper::SetLocalDescriptionAndSendSdpMessage(
+      158:     std::unique_ptr<SessionDescriptionInterface> desc) {
+      159:   auto observer = make_ref_counted<MockSetSessionDescriptionObserver>();
+      160:   RTC_LOG(LS_INFO) << debug_name_ << ": SetLocalDescriptionAndSendSdpMessage";
+      161:   SdpType type = desc->GetType();
+      162:   std::string sdp;
+      163:   EXPECT_TRUE(desc->ToString(&sdp));
+      164:   RTC_LOG(LS_INFO) << debug_name_ << ": local SDP type=" << desc->GetType()
+      165:                    << " contents=\n"
+      166:                    << sdp;
+      167:   pc()->SetLocalDescription(observer.get(), desc.release());
+      168:   RemoveUnusedVideoRenderers();
+      169:   SendSdpMessage(type, sdp);
+      170:   EXPECT_THAT(test_->GetWaiter().Until([&] { return observer->called(); },
+      171:                                        ::testing::IsTrue()),
+      172:               IsRtcOk());
+      173:   return true;
+      174: }
+      175: 
+      176: std::unique_ptr<SessionDescriptionInterface>
+      177: PeerConnectionIntegrationWrapper::CreateAnswer() {
+      178:   auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>();
+      179:   pc()->CreateAnswer(observer.get(), offer_answer_options_);
+      180:   EXPECT_THAT(test_->GetWaiter().Until([&] { return observer->called(); },
+      181:                                        ::testing::IsTrue()),
+      182:               IsRtcOk());
+      183:   if (!observer->result()) {
+      184:     return nullptr;
+      185:   }
+      186:   auto description = observer->MoveDescription();
+      187:   if (generated_sdp_munger_) {
+      188:     generated_sdp_munger_(description);
+      189:   }
+      190:   return description;
+      191: }
+      192: 
+      193: void PeerConnectionIntegrationWrapper::ReceiveIceMessage(
+      194:     const std::string& sdp_mid,
+      195:     int sdp_mline_index,
+      196:     const std::string& msg) {
+      197:   RTC_LOG(LS_INFO) << debug_name_ << ": ReceiveIceMessage";
+      198:   std::optional<RTCError> result;
+      199:   pc()->AddIceCandidate(absl::WrapUnique(CreateIceCandidate(
+      200:                             sdp_mid, sdp_mline_index, msg, nullptr)),
+      201:                         [&result](RTCError r) { result = r; });
+      202:   EXPECT_THAT(test_->GetWaiter().Until([&] { return result.has_value(); },
+      203:                                        ::testing::IsTrue()),
+      204:               IsRtcOk());
+      205:   EXPECT_TRUE(result.value().ok());
+      206: }
+      207: 
+  93  208: int FindFirstMediaStatsIndexByKind(
+  94  209:     const std::string& kind,
+  95  210:     const std::vector<const RTCInboundRtpStreamStats*>& inbound_rtps) {
+    ...
+ 249  364: 
+ 250  365:   network_thread_ = network_thread;
+ 251  366: 
+ 252  367:   fake_audio_capture_module_ =
+ 252  368:       FakeAudioCaptureModule::Create(&env_.task_queue_factory());
+ 253  369:   if (!fake_audio_capture_module_) {
+ 254  370:     return false;
+ 255  371:   }
+    ...
+ 311  427: // logging at the INFO level or below. Use to raise the logging level to e.g.
+ 312  428: // LS_WARNING or above. Once an instance of ScopedSetLoggingLevel goes out of
+ 313  429: // scope, the logging level is restored to what it was previously set to.
+ 314  430: class PeerConnectionIntegrationBaseTestinternal::PeerConnectionIntegrationTestBase::ScopedSetLoggingLevel {
+ 315  431:  public:
+ 316  432:   explicit ScopedSetLoggingLevel(LoggingSeverity new_severity) {
+ 317  433:     LogMessage::LogToDebug(new_severity);
+    ...
+ 322  438:   const LoggingSeverity previous_severity_ = LogMessage::GetLogToDebug();
+ 323  439: };
+ 324  440: 
+ 325     : PeerConnectionIntegrationBaseTest::PeerConnectionIntegrationBaseTest(
+      441: namespace internal {
+      442: PeerConnectionIntegrationTestBase::PeerConnectionIntegrationTestBase(
+      443:     Environment env,
+ 326  444:     SdpSemantics sdp_semantics)
+ 327  445:     : sdp_semantics_(sdp_semantics),
+ 328  446:       env_(CreateTestEnvironmentstd::move(env)),
+ 329  447:       ss_(new VirtualSocketServer()),
+ 330  448:       fss_(new FirewallSocketServer(ss_.get(), nullptr, false)),
+ 331  449:       network_thread_(new Thread(fss_.get())),
+ 332  450:       worker_thread_(Thread::Create()) {
+ 333  451:   network_thread_->SetName("PCNetworkThread", this);
+    ...
+ 337  455:   metrics::Reset();
+ 338  456: }
+ 339  457: 
+ 340     : PeerConnectionIntegrationBaseTest::~PeerConnectionIntegrationBaseTest() {
+      458: PeerConnectionIntegrationTestBase::PeerConnectionIntegrationTestBase(
+      459:     Environment env,
+      460:     SdpSemantics sdp_semantics,
+      461:     TimeController* time_controller)
+      462:     : sdp_semantics_(sdp_semantics), env_(std::move(env)) {
+      463:   ss_ = std::make_unique<VirtualSocketServer>();
+      464:   fss_ = std::make_unique<FirewallSocketServer>(ss_.get(), nullptr, false);
+      465:   network_thread_ = time_controller->CreateThreadWithSocketServer(
+      466:       "PCNetworkThread", fss_.get());
+      467:   worker_thread_ = time_controller->CreateThread("PCWorkerThread");
+      468:   network_thread_->SetName("PCNetworkThread", this);
+      469:   worker_thread_->SetName("PCWorkerThread", this);
+      470:   metrics::Reset();
+      471: }
+      472: 
+      473: PeerConnectionIntegrationTestBase::~PeerConnectionIntegrationTestBase() {
+ 341  474:   // The PeerConnections should be deleted before the TurnCustomizers.
+ 342  475:   // A TurnPort is created with a raw pointer to a TurnCustomizer. The
+ 343  476:   // TurnPort has the same lifetime as the PeerConnection, so it's expected
+ 344  477:   // that the TurnCustomizer outlives the life of the PeerConnection or else
+ 345  478:   // when Send() is called it will hit a seg fault.
+ 346  479:   if (caller_) {
+ 347     :     caller_->set_signaling_message_receiver(nullptr);
+ 348     :     caller_->pc()->Close();
+ 349     :     caller_.reset();
+ 350     :   }
+ 351     :   if (callee_) {
+ 352     :     callee_->set_signaling_message_receiver(nullptr);
+ 353     :     callee_->pc()->Close();
+ 354     :     callee_.reset();
+ 355     :   }
+ 356     : 
+ 357     :   // If turn servers were created for the test they need to be destroyed on
+ 358     :   // the network thread.
+      479: DestroyPeerConnections();
+      480: 
+      481:   if (!turn_servers_.empty() || !turn_customizers_.empty()) {
+ 359  482:     SendTask(network_thread(), [this] {
+      483:       turn_servers_.clear();
+      484:       turn_customizers_.clear();
+      485:     });
+      486:   }
+      487: }
+      488: 
+      489: void PeerConnectionIntegrationTestBase::DestroyTurnServers() {
+      490:   ExecuteTask(*network_thread(), [this] {
+ 360  491:     turn_servers_.clear();
+ 361  492:     turn_customizers_.clear();
+ 362  493:   });
+ 363  494: }
+ 364  495: 
+ 365  496: void PeerConnectionIntegrationBaseTestPeerConnectionIntegrationTestBase::DestroyThreads() {
+      497:   worker_thread_.reset();
+      498:   network_thread_.reset();
+      499: }
+      500: 
+ 365  501: void PeerConnectionIntegrationTestBase::OverrideLoggingLevelForTest(
+ 366  502:     LoggingSeverity new_severity) {
+ 367  503:   RTC_DCHECK(!overridden_logging_level_);
+ 368  504:   overridden_logging_level_ =
+ 369  505:       std::make_unique<ScopedSetLoggingLevel>(new_severity);
+ 370  506: }
+ 371  507: 
+      508: std::unique_ptr<PeerConnectionIntegrationWrapper>
+      509: PeerConnectionIntegrationTestBase::CreatePeerConnectionWrapperInternal(
+      510:     const std::string& debug_name,
+      511:     Environment env) {
+      512:   return std::unique_ptr<PeerConnectionIntegrationWrapper>(
+      513:       new PeerConnectionIntegrationWrapper(debug_name, env, this));
+      514: }
+      515: 
+      516: }  // namespace internal
+      517: 
+      518: PeerConnectionIntegrationBaseTest::PeerConnectionIntegrationBaseTest(
+      519:     SdpSemantics sdp_semantics)
+      520:     : internal::PeerConnectionIntegrationTestBase(CreateTestEnvironment(),
+      521:                                                   sdp_semantics) {}
+      522: 
+      523: void PeerConnectionIntegrationBaseTest::ExecuteTask(
+      524:     TaskQueueBase& task_queue,
+      525:     absl::AnyInvocable<void()> task) {
+      526:   task_queue.PostTask([this, task = std::move(task)]() mutable {
+      527:     task();
+      528:     run_loop_.Quit();
+      529:   });
+      530:   run_loop_.Run();
+      531: }
+      532: 
+      533: Waiter PeerConnectionIntegrationBaseTest::GetWaiter(
+      534:     WaitUntilSettings overrides) {
+      535:   return Waiter(overrides);
+      536: }
+      537: 
+      538: PeerConnectionIntegrationTestWithSimulatedTime::
+      539:     PeerConnectionIntegrationTestWithSimulatedTime(SdpSemantics sdp_semantics)
+      540:     : PeerConnectionIntegrationTestWithSimulatedTime(
+      541:           sdp_semantics,
+      542:           std::make_unique<GlobalSimulatedTimeController>(
+      543:               Timestamp::Seconds(1000))) {}
+      544: 
+      545: void PeerConnectionIntegrationTestWithSimulatedTime::ExecuteTask(
+      546:     TaskQueueBase& task_queue,
+      547:     absl::AnyInvocable<void()> task) {
+      548:   task_queue.PostTask(std::move(task));
+      549:   time_controller_->AdvanceTime(TimeDelta::Zero());
+      550: }
+      551: 
+      552: Waiter PeerConnectionIntegrationTestWithSimulatedTime::GetWaiter(
+      553:     WaitUntilSettings overrides) {
+      554:   overrides.clock = time_controller_.get();
+      555:   return Waiter(overrides);
+      556: }
+      557: 
+      558: PeerConnectionIntegrationTestWithSimulatedTime::
+      559:     ~PeerConnectionIntegrationTestWithSimulatedTime() {
+      560:   DestroyPeerConnections();
+      561:   DestroyTurnServers();
+      562:   time_controller_->AdvanceTime(TimeDelta::Zero());
+      563:   // Explicitly destroy threads before time_controller_ is destroyed.
+      564:   // Simulated threads hold a pointer to the time controller and will
+      565:   // attempt to unregister from it in their destructor. Since time_controller_
+      566:   // is owned by this derived class, it will be destroyed BEFORE the base
+      567:   // class destroys the threads, causing a crash if we don't do this here.
+      568:   DestroyThreads();
+      569: }
+      570: 
+      571: PeerConnectionIntegrationTestWithSimulatedTime::
+      572:     PeerConnectionIntegrationTestWithSimulatedTime(
+      573:         SdpSemantics sdp_semantics,
+      574:         std::unique_ptr<GlobalSimulatedTimeController> time_controller)
+      575:     : internal::PeerConnectionIntegrationTestBase(
+      576:           [](TimeController* tc) {
+      577:             CreateTestEnvironmentOptions options;
+      578:             options.time = tc;
+      579:             return CreateTestEnvironment(std::move(options));
+      580:           }(time_controller.get()),
+      581:           sdp_semantics,
+      582:           time_controller.get()),
+      583:       time_controller_(std::move(time_controller)) {}
+      584: 
+ 372  585: }  // namespace webrtc
+Modified regular file pc/test/integration_test_helpers.h:
+   1     : #include "test/run_loop.h"
+   2    1: /*
+   3    2:  *  Copyright 2012 The WebRTC project authors. All Rights Reserved.
+   4    3:  *
+    ...
+  24   23: #include <optional>
+  25   24: #include <set>
+  26   25: #include <string>
+       26: #include <tuple>
+  27   27: #include <utility>
+  28   28: #include <vector>
+  29   29: 
+    ...
+  57   57: #include "api/stats/rtc_stats_report.h"
+  58   58: #include "api/stats/rtcstats_objects.h"
+  59   59: #include "api/task_queue/pending_task_safety_flag.h"
+       60: #include "api/task_queue/task_queue_base.h"
+  60   61: #include "api/test/mock_async_dns_resolver.h"
+  61   62: #include "api/test/rtc_error_matchers.h"
+       63: #include "api/test/time_controller.h"
+  62   64: #include "api/units/time_delta.h"
+       65: #include "api/units/timestamp.h"
+  63   66: #include "api/video/video_rotation.h"
+  64   67: #include "logging/rtc_event_log/fake_rtc_event_log_factory.h"
+  65   68: #include "media/base/stream_params.h"
+  66   69: #include "p2p/base/ice_transport_internal.h"
+  67   70: #include "p2p/base/port.h"
+       71: #include "p2p/base/port_allocator.h"
+  68   72: #include "p2p/test/fake_ice_transport.h"
+       73: #include "p2p/test/test_stun_server.h"
+  69   74: #include "p2p/test/test_turn_customizer.h"
+  70   75: #include "p2p/test/test_turn_server.h"
+  71   76: #include "pc/peer_connection.h"
+    ...
+ 101  106: #include "test/create_test_field_trials.h"
+ 102  107: #include "test/gmock.h"
+ 103  108: #include "test/gtest.h"
+      109: #include "test/run_loop.h"
+      110: #include "test/time_controller/simulated_time_controller.h"
+ 104  111: #include "test/wait_until.h"
+ 105  112: 
+ 106  113: namespace webrtc {
+ 107  114: 
+      115: namespace internal {
+      116: class PeerConnectionIntegrationTestBase;
+      117: }
+      118: 
+ 108  119: using ::testing::_;
+ 109  120: using ::testing::Combine;
+ 110  121: using ::testing::Contains;
+    ...
+ 248  259: class PeerConnectionIntegrationWrapper : public PeerConnectionObserver,
+ 249  260:                                          public SignalingMessageReceiver {
+ 250  261:  public:
+      262:   explicit PeerConnectionIntegrationWrapper(
+      263:       const std::string& debug_name,
+      264:       Environment env,
+      265:       internal::PeerConnectionIntegrationTestBase* test)
+      266:       : debug_name_(debug_name), env_(env), test_(test) {}
+      267: 
+ 251  268:   PeerConnectionFactoryInterface* pc_factory() const {
+ 252  269:     return peer_connection_factory_.get();
+ 253  270:   }
+    ...
+ 508  525:   // Returns a MockStatsObserver in a state after stats gathering finished,
+ 509  526:   // which can be used to access the gathered stats.
+ 510  527:   scoped_refptr<MockStatsObserver> OldGetStatsForTrack(
+ 511  528:       MediaStreamTrackInterface* track) {
+ 512     :     auto observer = make_ref_counted<MockStatsObserver>();
+ 513     : #pragma clang diagnostic push
+ 514     : #pragma clang diagnostic ignored "-Wdeprecated-declarations"
+ 515     :     EXPECT_TRUE(peer_connection_->GetStats(
+ 516     :         observer.get(), nullptr,
+ 517     :         PeerConnectionInterface::kStatsOutputLevelStandard));
+ 518     : #pragma clang diagnostic pop
+ 519     :     EXPECT_THAT(
+ 520     :         WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
+ 521     :         IsRtcOk());
+ 522     :     return observer;
+ 523  528:   };
+ 524  529: 
+ 525  530:   // Version that doesn't take a track "filter", and gathers all stats.
+ 526  531:   scoped_refptr<MockStatsObserver> OldGetStats() {
+    ...
+ 529  534: 
+ 530  535:   // Synchronously gets stats and returns them. If it times out, fails the test
+ 531  536:   // and returns null.
+      537:   // TODO(bugs.webrtc.org/501310910): Unify NewGetStats implementations by making
+      538:   // RunLoop an interface that can be implemented for simulated time too.
+ 532  539:   // TODO(tommi) - Remove this method in favor of the one that supports RunLoop.
+ 533     :   scoped_refptr<const RTCStatsReport> NewGetStats() {
+ 534     :     auto callback = make_ref_counted<MockRTCStatsCollectorCallback>();
+ 535     :     peer_connection_->GetStats(callback.get());
+ 536     :     EXPECT_THAT(
+ 537     :         WaitUntil([&] { return callback->called(); }, ::testing::IsTrue()),
+ 538     :         IsRtcOk());
+ 539     :     return callback->report();
+ 540     :   }
+      540:   scoped_refptr<const RTCStatsReport> NewGetStats(
+      541:       WaitUntilSettings settings = {});
+ 541  542: 
+ 542  543:   scoped_refptr<const RTCStatsReport> NewGetStats(test::RunLoop& run_loop) {
+ 543  544:     scoped_refptr<const RTCStatsReport> report;
+    ...
+ 713  714:   }
+ 714  715: 
+ 715  716:   // Returns null on failure.
+ 716  717:   std::unique_ptr<SessionDescriptionInterface> CreateOfferAndWait() {
+ 717     :     auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>();
+ 718     :     pc()->CreateOffer(observer.get(), offer_answer_options_);
+ 719     :     EXPECT_TRUE(WaitUntil([&] { return observer->called(); }));
+ 720     :     if (!observer->result()) {
+ 721     :       return nullptr;
+ 722     :     }
+ 723     :     auto description = observer->MoveDescription();
+ 724     :     if (generated_sdp_munger_) {
+ 725     :       generated_sdp_munger_(description);
+ 726     :     }
+ 727     :     return description;
+ 728  717:   };
+ 729  718:   bool Rollback() {
+ 730  719:     return SetRemoteDescription(CreateRollbackSessionDescription());
+ 731  720:   }
+    ...
+ 744  733:     candidates_expected_ = candidate_count;
+ 745  734:   }
+ 746  735: 
+ 747  736:   bool SetRemoteDescription(std::unique_ptr<SessionDescriptionInterface> desc) {
+ 748     :     auto observer = make_ref_counted<FakeSetRemoteDescriptionObserver>();
+ 749     :     std::string sdp;
+ 750     :     EXPECT_TRUE(desc->ToString(&sdp));
+ 751     :     RTC_LOG(LS_INFO) << debug_name_
+ 752     :                      << ": SetRemoteDescription SDP: type=" << desc->GetType()
+ 753     :                      << " contents=\n"
+ 754     :                      << sdp;
+ 755     :     pc()->SetRemoteDescription(std::move(desc), observer);  // desc.release());
+ 756     :     RemoveUnusedVideoRenderers();
+ 757     :     EXPECT_THAT(
+ 758     :         WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
+ 759     :         IsRtcOk());
+ 760     :     auto err = observer->error();
+ 761     :     if (!err.ok()) {
+ 762     :       RTC_LOG(LS_WARNING) << debug_name_
+ 763     :                           << ": SetRemoteDescription error: " << err.message();
+ 764     :     }
+ 765     :     return observer->error().ok();
+ 766  736:   };
+ 767  737: 
+ 768  738:   void NegotiateCorruptionDetectionHeader() {
+ 769  739:     for (const auto& transceiver : pc()->GetTransceivers()) {
+    ...
+ 829  799:   // waiting for the observer to be called. This ensures that ICE candidates
+ 830  800:   // don't outrace the description.
+ 831  801:   bool SetLocalDescriptionAndSendSdpMessage(
+ 832  802:       std::unique_ptr<SessionDescriptionInterface> desc) {
+ 833     :     auto observer = make_ref_counted<MockSetSessionDescriptionObserver>();
+ 834     :     RTC_LOG(LS_INFO) << debug_name_ << ": SetLocalDescriptionAndSendSdpMessage";
+ 835     :     SdpType type = desc->GetType();
+ 836     :     std::string sdp;
+ 837     :     EXPECT_TRUE(desc->ToString(&sdp));
+ 838     :     RTC_LOG(LS_INFO) << debug_name_ << ": local SDP type=" << desc->GetType()
+ 839     :                      << " contents=\n"
+ 840     :                      << sdp;
+ 841     :     pc()->SetLocalDescription(observer.get(), desc.release());
+ 842     :     RemoveUnusedVideoRenderers();
+ 843     :     // As mentioned above, we need to send the message immediately after
+ 844     :     // SetLocalDescription.
+ 845     :     SendSdpMessage(type, sdp);
+ 846     :     EXPECT_THAT(
+ 847     :         WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
+ 848     :         IsRtcOk());
+ 849     :     return true;
+ 850     :   }
+ 851     : 
+ 852     :  private:
+ 853     :   // Constructor used by friend class PeerConnectionIntegrationBaseTest.
+ 854     :   explicit PeerConnectionIntegrationWrapper(const std::string& debug_name,
+ 855     :                                             Environment env,
+ 856     :                                             test::RunLoop& run_loop)
+ 857     :       : run_loop_(run_loop), debug_name_(debug_name), env_(env) {}
+ 858     : 
+ 859     :   test::RunLoop& run_loop() const { return run_loop_; }
+      802: ;
+      803: 
+ 860  804:  public:
+ 861  805:   bool Init(const PeerConnectionFactory::Options* options,
+ 862  806:             const PeerConnectionInterface::RTCConfiguration* config,
+ 863  807:             PeerConnectionDependencies dependencies,
+    ...
+ 956  900:   }
+ 957  901: 
+ 958  902:   // Returns null on failure.
+ 959  903:   std::unique_ptr<SessionDescriptionInterface> CreateAnswer() {
+ 960     :     auto observer = make_ref_counted<MockCreateSessionDescriptionObserver>();
+ 961     :     pc()->CreateAnswer(observer.get(), offer_answer_options_);
+ 962     :     EXPECT_THAT(
+ 963     :         WaitUntil([&] { return observer->called(); }, ::testing::IsTrue()),
+ 964     :         IsRtcOk());
+ 965     :     if (!observer->result()) {
+ 966     :       return nullptr;
+ 967     :     }
+ 968     :     auto description = observer->MoveDescription();
+ 969     :     if (generated_sdp_munger_) {
+ 970     :       generated_sdp_munger_(description);
+ 971     :     }
+ 972     :     return description;
+ 973  903:   };
+ 974  904: 
+ 975  905:   // This is a work around to remove unused fake_video_renderers from
+ 976  906:   // transceivers that have either stopped or are no longer receiving.
+    ...
+1064  994: 
+1065  995:   void ReceiveIceMessage(const std::string& sdp_mid,
+1066  996:                          int sdp_mline_index,
+1067  997:                          const std::string& msg) override {
+1068     :     RTC_LOG(LS_INFO) << debug_name_ << ": ReceiveIceMessage";
+1069     :     std::optional<RTCError> result;
+1070     :     pc()->AddIceCandidate(absl::WrapUnique(CreateIceCandidate(
+1071     :                               sdp_mid, sdp_mline_index, msg, nullptr)),
+1072     :                           [&result](RTCError r) { result = r; });
+1073     :     EXPECT_THAT(
+1074     :         WaitUntil([&] { return result.has_value(); }, ::testing::IsTrue()),
+1075     :         IsRtcOk());
+1076     :     EXPECT_TRUE(result.value().ok());
+1077  997:   };
+1078  998: 
+1079  999:  private:
+1080 1000:   // PeerConnectionObserver callbacks.
+    ...
+1199 1119:     return false;
+1200 1120:   }
+1201 1121: 
+1202 1122:   test::RunLoop& run_loop_;private:
+1203 1123:   std::string debug_name_;
+1204 1124:   const Environment env_;
+1205 1125: 
+    ...
+1282 1202:       connection_change_callback_ = nullptr;
+1283 1203: 
+1284 1204:   ScopedTaskSafety task_safety_;
+1285     : 
+1286     :   friend class PeerConnectionIntegrationBaseTest;
+     1205:   internal::PeerConnectionIntegrationTestBase* test_ = nullptr;
+1287 1206: };
+1288 1207: 
+1289 1208: class MockRtcEventLogOutput : public RtcEventLogOutput {
+    ...
+1428 1347: // virtual network, fake A/V capture and fake encoder/decoders. The
+1429 1348: // PeerConnections share the threads/socket servers, but use separate versions
+1430 1349: // of everything else (including "PeerConnectionFactory"s).
+     1350: namespace internal {
+1431 1351: class PeerConnectionIntegrationBaseTestPeerConnectionIntegrationTestBase : public ::testing::Test {
+1432 1352:  public:
+1433 1353:   static constexpr char kCallerName[] = "Caller";
+1434 1354:   static constexpr char kCalleeName[] = "Callee";
+1435 1355: 
+1436     :   explicit PeerConnectionIntegrationBaseTest(SdpSemantics sdp_semantics);
+1437     :   ~PeerConnectionIntegrationBaseTest() override;
+     1356:   explicit PeerConnectionIntegrationTestBase(Environment env,
+     1357:                                              SdpSemantics sdp_semantics);
+     1358:   PeerConnectionIntegrationTestBase(Environment env,
+     1359:                                     SdpSemantics sdp_semantics,
+     1360:                                     TimeController* time_controller);
+     1361:   ~PeerConnectionIntegrationTestBase() override;
+     1362: 
+     1363:   virtual std::unique_ptr<PeerConnectionIntegrationWrapper>
+     1364:   CreatePeerConnectionWrapperInternal(const std::string& debug_name,
+     1365:                                       Environment env);
+     1366: 
+     1367:   virtual Waiter GetWaiter(WaitUntilSettings overrides = {}) = 0;
+     1368:   virtual TimeController* time_controller() { return nullptr; }
+1438 1369: 
+1439 1370:   bool SignalingStateStable() {
+1440 1371:     return caller_->SignalingStateStable() && callee_->SignalingStateStable();
+    ...
+1507 1438:     }
+1508 1439:     env.Set(CreateTestFieldTrialsPtr(field_trials));
+1509 1440: 
+1510 1441:     std::unique_ptr<PeerConnectionIntegrationWrapper> client( =
+1511 1442:         new PeerConnectionIntegrationWrapperCreatePeerConnectionWrapperInternal(debug_name, env.Create(),
+1512 1442:                                              run_loop()));
+1513 1443: 
+1514 1444:     if (!client->Init(options, &modified_config, std::move(dependencies),
+1515 1444:                       fss_.get(),
+1515 1445:                       network_thread_.get(), worker_thread_.get(),
+1516 1446:                       std::move(event_log_factory), reset_encoder_factory,
+1517 1447:                       reset_decoder_factory, create_media_engine)) {
+1518 1448:       return nullptr;
+    ...
+1755 1685:   // get dropped before exit.
+1756 1686:   void DestroyPeerConnections() {
+1757 1687:     if (caller_) {
+     1688:       caller_->set_signaling_message_receiver(nullptr);
+1758 1689:       caller_->pc()->Close();
+1759 1690:     }
+1760 1691:     if (callee_) {
+     1692:       callee_->set_signaling_message_receiver(nullptr);
+1761 1693:       callee_->pc()->Close();
+1762 1694:     }
+1763 1695:     caller_.reset();
+1764 1696:     callee_.reset();
+1765 1697:   }
+1766 1698: 
+     1699:   void DestroyTurnServers();
+     1700:   void DestroyThreads();
+     1701: 
+1767 1702:   // Set the `caller_` to the `wrapper` passed in and return the
+1768 1703:   // original `caller_`.
+1769 1704:   PeerConnectionIntegrationWrapper* SetCallerPcWrapperAndReturnCurrent(
+    ...
+1824 1759:     }
+1825 1760: 
+1826 1761:     // Wait for the expected frames.
+1827 1762:     EXPECT_THAT(WaitUntil(
+1828 1762:     
+     1763:         GetWaiter({.timeout = kMaxWaitForFrames,
+     1764:                     .polling_interval = TimeDelta::Millis(100)})
+     1765:             .Until(
+1828 1766:                 [&] {
+1829 1767:                       return caller()->audio_frames_received() >=
+1830 1768:                                  total_caller_audio_frames_expected &&
+1831 1769:                              caller()->min_video_frames_received_per_track() >=
+1832 1770:                                  total_caller_video_frames_expected &&
+1833 1771:                              callee()->audio_frames_received() >=
+1834 1772:                                  total_callee_audio_frames_expected &&
+1835 1773:                              callee()->min_video_frames_received_per_track() >=
+1836 1774:                                  total_callee_video_frames_expected;
+1837 1775:                     },
+1838 1776:                     ::testing::IsTrue(), {.timeout = kMaxWaitForFrames}),
+1839 1777:                 IsRtcOk());
+1840 1778:     bool expectations_correct =
+1841 1779:         caller()->audio_frames_received() >=
+1842 1780:             total_caller_audio_frames_expected &&
+    ...
+1914 1852:     caller()->AddAudioVideoTracks();
+1915 1853:     callee()->AddAudioVideoTracks();
+1916 1854:     caller()->CreateAndSetAndSignalOffer();
+1917 1855:     WaitUntilSettings settings;
+     1856:     settings.polling_interval = TimeDelta::Millis(100);
+     1857:     if (auto* tc = time_controller()) {
+     1858:       settings.clock = tc;
+     1859:     }
+1917 1860:     ASSERT_THAT(WaitUntil
+1917 1861:         GetWaiter(settings).Until([&] { return DtlsConnected(); }, ::testing::IsTrue()),
+     1862:         IsRtcOk());
+     1863:     EXPECT_THAT(GetWaiter(settings).Until(
+     1864:                     [&] {
+     1865:                       auto report = caller()->NewGetStats(settings);
+     1866:                       if (!report) {
+     1867:                         return false;
+     1868:                       }
+     1869:                       auto transport_stats =
+     1870:                           report->GetStatsOfType<RTCTransportStats>();
+     1871:                       if (transport_stats.empty()) {
+     1872:                         return false;
+     1873:                       }
+     1874:                       return *transport_stats[0]->srtp_cipher ==
+     1875:                              SrtpCryptoSuiteToName(expected_cipher_suite);
+     1876:                     },
+     1877:                     ::testing::IsTrue()),
+1918 1878:                 IsRtcOk());
+1919     :     EXPECT_THAT(
+1920     :         WaitUntil(
+1921     :             [&] {
+1922     :               auto report = caller()->NewGetStats(run_loop());
+1923     :               if (!report) {
+1924     :                 return std::string();
+1925     :               }
+1926     :               auto transport_stats =
+1927     :                   report->GetStatsOfType<RTCTransportStats>();
+1928     :               if (transport_stats.empty()) {
+1929     :                 return std::string();
+1930     :               }
+1931     :               return *transport_stats[0]->srtp_cipher;
+1932     :             },
+1933     :             ::testing::Eq(SrtpCryptoSuiteToName(expected_cipher_suite))),
+1934     :         IsRtcOk());
+1935 1879:   }
+1936 1880: 
+1937 1881:   void TestGcmNegotiationUsesCipherSuite(bool local_gcm_enabled,
+    ...
+1955 1899:  protected:
+1956 1900:   void OverrideLoggingLevelForTest(LoggingSeverity new_severity);
+1957 1901: 
+1958     :   test::RunLoop& run_loop() { return run_loop_; }
+1959     : 
+1960 1902:   SdpSemantics sdp_semantics_;
+1961 1903:   const Environment env_;
+1962 1904: 
+     1905:   virtual void ExecuteTask(TaskQueueBase& task_queue,
+     1906:                            absl::AnyInvocable<void()> task) = 0;
+     1907: 
+1963 1908:  private:
+1964 1909:   // Support for optionally changing the default logging level for the duration
+1965 1910:   // of the test. Scoped wider than other member variables to also affect
+1966 1911:   // logging that's done in destructors.
+1967 1912:   class ScopedSetLoggingLevel;
+1968 1913:   std::unique_ptr<ScopedSetLoggingLevel> overridden_logging_level_;
+1969 1914: 
+1970     :   // Used as the signal thread by most tests.
+1971     :   test::RunLoop run_loop_;
+1972 1915:   // `ss_` is used by `network_thread_` so it must be destroyed later.
+1973 1916:   std::unique_ptr<VirtualSocketServer> ss_;
+1974 1917:   std::unique_ptr<FirewallSocketServer> fss_;
+     1918: 
+1975 1919:   // `network_thread_` and `worker_thread_` are used by both
+1976 1920:   // `caller_` and `callee_` so they must be destroyed
+1977 1921:   // later.
+    ...
+1987 1931:   std::string field_trials_;
+1988 1932:   std::map<std::string, std::string> field_trials_overrides_;
+1989 1933: };
+     1934: }  // namespace internal
+     1935: 
+     1936: class PeerConnectionIntegrationBaseTest
+     1937:     : public internal::PeerConnectionIntegrationTestBase {
+     1938:  public:
+     1939:   explicit PeerConnectionIntegrationBaseTest(SdpSemantics sdp_semantics);
+     1940: 
+     1941:   test::RunLoop& run_loop() { return run_loop_; }
+     1942: 
+     1943:   void ExecuteTask(TaskQueueBase& task_queue,
+     1944:                    absl::AnyInvocable<void()> task) override;
+     1945: 
+     1946:   Waiter GetWaiter(WaitUntilSettings overrides = {}) override;
+     1947: 
+     1948:  protected:
+     1949:   test::RunLoop run_loop_;
+     1950: };
+     1951: 
+     1952: class PeerConnectionIntegrationTestWithSimulatedTime
+     1953:     : public internal::PeerConnectionIntegrationTestBase {
+     1954:  public:
+     1955:   explicit PeerConnectionIntegrationTestWithSimulatedTime(
+     1956:       SdpSemantics sdp_semantics);
+     1957: 
+     1958:   void ExecuteTask(TaskQueueBase& task_queue,
+     1959:                    absl::AnyInvocable<void()> task) override;
+     1960: 
+     1961:   Waiter GetWaiter(WaitUntilSettings overrides = {}) override;
+     1962:   TimeController* time_controller() override { return time_controller_.get(); }
+     1963: 
+     1964:   ~PeerConnectionIntegrationTestWithSimulatedTime() override;
+     1965: 
+     1966:  private:
+     1967:   PeerConnectionIntegrationTestWithSimulatedTime(
+     1968:       SdpSemantics sdp_semantics,
+     1969:       std::unique_ptr<GlobalSimulatedTimeController> time_controller);
+     1970: 
+     1971:  protected:
+     1972:   std::unique_ptr<GlobalSimulatedTimeController> time_controller_;
+     1973: };
+     1974: 
+     1975: template <typename Base>
+     1976: class PeerConnectionIntegrationIceStatesTestBase
+     1977:     : public Base,
+     1978:       public ::testing::WithParamInterface<
+     1979:           std::tuple<SdpSemantics, std::tuple<std::string, uint32_t>>> {
+     1980:  protected:
+     1981:   PeerConnectionIntegrationIceStatesTestBase()
+     1982:       : Base(std::get<0>(this->GetParam())) {
+     1983:     port_allocator_flags_ = std::get<1>(std::get<1>(this->GetParam()));
+     1984:   }
+     1985: 
+     1986:   void StartStunServer(const SocketAddress& server_address) {
+     1987:     stun_server_ = TestStunServer::Create(
+     1988:         this->env_, server_address, *this->firewall(), *this->network_thread());
+     1989:   }
+     1990: 
+     1991:   bool TestIPv6() {
+     1992:     return (port_allocator_flags_ & PORTALLOCATOR_ENABLE_IPV6);
+     1993:   }
+     1994: 
+     1995:   std::vector<SocketAddress> CallerAddresses() {
+     1996:     std::vector<SocketAddress> addresses;
+     1997:     addresses.push_back(SocketAddress("1.1.1.1", 0));
+     1998:     if (TestIPv6()) {
+     1999:       addresses.push_back(SocketAddress("1111:0:a:b:c:d:e:f", 0));
+     2000:     }
+     2001:     return addresses;
+     2002:   }
+     2003: 
+     2004:   std::vector<SocketAddress> CalleeAddresses() {
+     2005:     std::vector<SocketAddress> addresses;
+     2006:     addresses.push_back(SocketAddress("2.2.2.2", 0));
+     2007:     if (TestIPv6()) {
+     2008:       addresses.push_back(SocketAddress("2222:0:a:b:c:d:e:f", 0));
+     2009:     }
+     2010:     return addresses;
+     2011:   }
+     2012: 
+     2013:   void SetUpNetworkInterfaces() {
+     2014:     // Remove the default interfaces added by the test infrastructure.
+     2015:     this->caller()->network_manager()->RemoveInterface(kDefaultLocalAddress);
+     2016:     this->callee()->network_manager()->RemoveInterface(kDefaultLocalAddress);
+     2017: 
+     2018:     // Add network addresses for test.
+     2019:     for (const auto& caller_address : CallerAddresses()) {
+     2020:       this->caller()->network_manager()->AddInterface(caller_address);
+     2021:     }
+     2022:     for (const auto& callee_address : CalleeAddresses()) {
+     2023:       this->callee()->network_manager()->AddInterface(callee_address);
+     2024:     }
+     2025:   }
+     2026: 
+     2027:   uint32_t port_allocator_flags() const { return port_allocator_flags_; }
+     2028: 
+     2029:  private:
+     2030:   uint32_t port_allocator_flags_;
+     2031:   TestStunServer::StunServerPtr stun_server_;
+     2032: };
+1990 2033: 
+1991 2034: }  // namespace webrtc
+1992 2035: 
+1993 2036: #endif  // PC_TEST_INTEGRATION_TEST_HELPERS_H_
+Modified regular file test/time_controller/real_time_controller.cc:
+    ...
+  65   65:   return res;
+  66   66: }
+  67   67: 
+       68: std::unique_ptr<Thread> RealTimeController::CreateThreadWithSocketServer(
+       69:     const std::string& name,
+       70:     SocketServer* socket_server) {
+       71:   std::unique_ptr<Thread> res;
+       72:   if (!socket_server) {
+       73:     res = std::make_unique<Thread>(std::make_unique<NullSocketServer>());
+       74:   } else {
+       75:     res = std::make_unique<Thread>(socket_server);
+       76:   }
+       77:   res->SetName(name, nullptr);
+       78:   res->Start();
+       79:   return res;
+       80: }
+       81: 
+  68   82: Thread* RealTimeController::GetMainThread() {
+  69   83:   return main_thread_.get();
+  70   84: }
+    ...
+Modified regular file test/time_controller/real_time_controller.h:
+    ...
+  31   31:   std::unique_ptr<Thread> CreateThread(
+  32   32:       const std::string& name,
+  33   33:       std::unique_ptr<SocketServer> socket_server) override;
+       34:   std::unique_ptr<Thread> CreateThreadWithSocketServer(
+       35:       const std::string& name,
+       36:       SocketServer* socket_server) override;
+  34   37:   Thread* GetMainThread() override;
+  35   38:   void AdvanceTime(TimeDelta duration) override;
+  36   39: 
+    ...
+Modified regular file test/time_controller/simulated_time_controller.cc:
+    ...
+  58   58:   return impl_.CreateThread(name, std::move(socket_server));
+  59   59: }
+  60   60: 
+       61: std::unique_ptr<Thread>
+       62: GlobalSimulatedTimeController::CreateThreadWithSocketServer(
+       63:     const std::string& name,
+       64:     SocketServer* socket_server) {
+       65:   return impl_.CreateThreadWithSocketServer(name, socket_server);
+       66: }
+       67: 
+  61   68: Thread* GlobalSimulatedTimeController::GetMainThread() {
+  62   69:   return main_thread_.get();
+  63   70: }
+    ...
+Modified regular file test/time_controller/simulated_time_controller.h:
+    ...
+  42   42:   std::unique_ptr<Thread> CreateThread(
+  43   43:       const std::string& name,
+  44   44:       std::unique_ptr<SocketServer> socket_server) override;
+       45:   std::unique_ptr<Thread> CreateThreadWithSocketServer(
+       46:       const std::string& name,
+       47:       SocketServer* socket_server) override;
+  45   48:   Thread* GetMainThread() override;
+  46   49: 
+  47   50:   void AdvanceTime(TimeDelta duration) override;
+    ...
+Modified regular file test/time_controller/simulated_time_controller_impl.cc:
+    ...
+  75   75:   return thread;
+  76   76: }
+  77   77: 
+       78: std::unique_ptr<Thread>
+       79: SimulatedTimeControllerImpl::CreateThreadWithSocketServer(
+       80:     const std::string& name,
+       81:     SocketServer* socket_server) {
+       82:   std::unique_ptr<SimulatedThread> thread;
+       83:   if (socket_server == nullptr) {
+       84:     thread = std::make_unique<SimulatedThread>(this, name);
+       85:   } else {
+       86:     thread = std::make_unique<SimulatedThread>(this, name, socket_server);
+       87:   }
+       88:   Register(thread.get());
+       89:   return thread;
+       90: }
+       91: 
+  78   92: void SimulatedTimeControllerImpl::YieldExecution() {
+  79   93:   if (CurrentThreadId() == thread_id_) {
+  80   94:     TaskQueueBase* yielding_from = TaskQueueBase::Current();
+    ...
+Modified regular file test/time_controller/simulated_time_controller_impl.h:
+    ...
+  71   71:       std::unique_ptr<SocketServer> absl_nullable socket_server)
+  72   72:       RTC_LOCKS_EXCLUDED(time_lock_, lock_);
+  73   73: 
+       74:   std::unique_ptr<Thread> CreateThreadWithSocketServer(
+       75:       const std::string& name,
+       76:       SocketServer* socket_server) RTC_LOCKS_EXCLUDED(time_lock_, lock_);
+       77: 
+  74   78:   // Runs all runners in `runners_` that has tasks or modules ready for
+  75   79:   // execution.
+  76   80:   void RunReadyRunners() RTC_LOCKS_EXCLUDED(time_lock_, lock_);
+    ...
+Modified regular file test/time_controller/simulated_time_controller_unittest.cc:
+    ...
+  21   21: #include "rtc_base/event.h"
+  22   22: #include "rtc_base/task_queue_for_test.h"
+  23   23: #include "rtc_base/task_utils/repeating_task.h"
+       24: #include "rtc_base/virtual_socket_server.h"
+  24   25: #include "test/gmock.h"
+  25   26: #include "test/gtest.h"
+  26   27: 
+    ...
+ 165  166:   sim.AdvanceTime(TimeDelta::Zero());
+ 166  167: }
+ 167  168: 
+      169: TEST(SimulatedTimeControllerTest, CreateThreadWithSocketServer) {
+      170:   GlobalSimulatedTimeController sim(kStartTime);
+      171:   auto ss = std::make_unique<VirtualSocketServer>();
+      172:   auto t2 = sim.CreateThreadWithSocketServer("thread", ss.get());
+      173:   EXPECT_TRUE(t2);
+      174:   EXPECT_EQ(t2->socketserver(), ss.get());
+      175: 
+      176:   bool task_has_run = false;
+      177:   t2->PostTask([&] { task_has_run = true; });
+      178:   sim.AdvanceTime(TimeDelta::Zero());
+      179:   EXPECT_TRUE(task_has_run);
+      180: }
+      181: 
+ 168  182: }  // namespace webrtc

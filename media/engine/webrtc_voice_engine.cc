@@ -513,7 +513,6 @@ WebRtcVoiceEngine::WebRtcVoiceEngine(
 
 WebRtcVoiceEngine::~WebRtcVoiceEngine() {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::~WebRtcVoiceEngine";
   RTC_DCHECK(!initialized_);
 }
 
@@ -557,7 +556,6 @@ void WebRtcVoiceEngine::Init() {
 
 void WebRtcVoiceEngine::Terminate() {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::Terminate";
 
   if (!initialized_)
     return;
