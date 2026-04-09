@@ -31,6 +31,8 @@
 #include "api/audio/audio_device_defines.h"
 #include "api/scoped_refptr.h"
 #include "api/sequence_checker.h"
+#include "api/task_queue/task_queue_base.h"
+#include "api/task_queue/task_queue_factory.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/thread_annotations.h"
@@ -45,7 +47,8 @@ class FakeAudioCaptureModule : public webrtc::AudioDeviceModule {
   static const size_t kNumberBytesPerSample = sizeof(Sample);
 
   // Creates a FakeAudioCaptureModule or returns NULL on failure.
-  static webrtc::scoped_refptr<FakeAudioCaptureModule> Create();
+  static webrtc::scoped_refptr<FakeAudioCaptureModule> Create(
+      webrtc::TaskQueueFactory* task_queue_factory = nullptr);
 
   // Returns the number of frames that have been successfully pulled by the
   // instance. Note that correctly detecting success can only be done if the
@@ -157,7 +160,7 @@ class FakeAudioCaptureModule : public webrtc::AudioDeviceModule {
   // exposed in which case the burden of proper instantiation would be put on
   // the creator of a FakeAudioCaptureModule instance. To create an instance of
   // this class use the Create(..) API.
-  FakeAudioCaptureModule();
+  explicit FakeAudioCaptureModule(webrtc::TaskQueueFactory* task_queue_factory);
   // The destructor is protected because it is reference counted and should not
   // be deleted directly.
   ~FakeAudioCaptureModule() override;
@@ -213,7 +216,10 @@ class FakeAudioCaptureModule : public webrtc::AudioDeviceModule {
   bool started_ RTC_GUARDED_BY(mutex_);
   int64_t next_frame_time_ RTC_GUARDED_BY(process_thread_checker_);
 
+  webrtc::TaskQueueFactory* const task_queue_factory_;
   std::unique_ptr<webrtc::Thread> process_thread_;
+  std::unique_ptr<webrtc::TaskQueueBase, webrtc::TaskQueueDeleter>
+      process_queue_;
 
   // Buffer for storing samples received from the webrtc::AudioTransport.
   std::array<Sample, kNumberSamples> rec_buffer_;
