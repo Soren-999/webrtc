@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe5b970_1cc6fd1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-09T11:52:12Z",
+      "side": 1,
+      "message": "Watching trends in external contributions.\nI first tried for a Plx dashboard, but that ran into a permissions issue. This is an alternate approach using data we know how to extract.",
+      "parentUuid": "693c946d_038df9b4",
+      "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc699db_9db58a14",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-09T11:44:20Z",
       "side": 1,
       "message": "why the special hancke handling?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfd06da_d470f10c",
+        "filename": "tools_webrtc/summarize_external_commits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-09T11:52:12Z",
+      "side": 1,
+      "message": "Because otherwise we wouldn\u0027t show any trends about external contributions; he\u0027s such a prolific contributor that he drowns out other signals.",
+      "parentUuid": "4cc699db_9db58a14",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -118,6 +160,54 @@
           ]
         }
       ],
+      "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc55a1a_6e85e104",
+        "filename": "tools_webrtc/summarize_external_commits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-09T11:52:12Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bfd69e74_0f5c9a9d",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7ef4da_92df989e",
+        "filename": "tools_webrtc/summarize_external_commits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-09T11:52:12Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bfd69e74_0f5c9a9d",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
       "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
