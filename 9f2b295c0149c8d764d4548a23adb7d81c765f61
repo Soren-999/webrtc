@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a328cbce_4c10bd97",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T13:43:41Z",
+      "side": 1,
+      "message": "yes, it is possible that current_thread !\u003d current_task_queue\nIn such case you are already prefererring current_task_queue, thus it seems behavior would be the same if you just ignore current_thread altogether.\n\nafaik it is not possible that `current_thread !\u003d nullptr \u0026\u0026 current_task_queue \u003d\u003d nullptr`",
+      "parentUuid": "fa823689_4eebb49e",
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36f35e1e_0fe3ea8a",
         "filename": "rtc_base/logging.h",
         "patchSetId": 21
@@ -317,6 +335,30 @@
       "side": 1,
       "message": "The implementations are practically the same so they could be consolidated somehow.  But the TLS pointers are different.\n\nThere\u0027s a 1:1 mapping between a Thread* object and a thread, whereas a TQ isn\u0027t necessarily bound to a specific thread. Also, at least in theory (I wrote a test in the CL specifically to highlight this) it is possible for the current TQ to not be the Thread that is currently running. So even though you can get a Thread::Current() object, it\u0027s not guaranteed that when  you call TaskQueueBase::Current() that it\u0027s the same object. So therefore they need to be separate.\n\nAnother thing is that Thread::Current() does a static_cast\u003cThread*\u003e when calling ThreadBase::Current(). If that could ever map to a different TQ implementation, things would go wrong.\n\nSo, perhaps an improvement could be to make the common implementation a template with a strongly typed interface that is returned from Current()? That would though require us to solve the circular dependency problem again, which is the reason ThreadBase is here in this patch.",
       "parentUuid": "43dc506b_c25a3ae0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33474add_8588c118",
+        "filename": "rtc_base/thread_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T13:43:41Z",
+      "side": 1,
+      "message": "I think Thread::Current TLS should be removed.\n\nRight now it is used to provide \u0027Thread\u0027 rather than \u0027TaskQueueBase\u0027 interface.\nAfaik, only blocking circular detection code uses that, but all the rest code works fine with the TaskQueueBase interface.",
+      "parentUuid": "691938e1_eeb119eb",
       "range": {
         "startLine": 18,
         "startChar": 0,
