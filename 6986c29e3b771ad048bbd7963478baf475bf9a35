@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f49e6247_fbc00d61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T13:46:30Z",
+      "side": 1,
+      "message": "while I agree with both statements, I still do not see how that imply that logging needs to treat Thread differently than a generic task queue.",
+      "parentUuid": "10f22646_b262c84b",
+      "revId": "6986c29e3b771ad048bbd7963478baf475bf9a35",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "17383373_0cea8b1d",
         "filename": "rtc_base/thread.cc",
         "patchSetId": 4
