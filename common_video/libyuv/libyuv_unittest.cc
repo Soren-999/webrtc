@@ -25,6 +25,7 @@
 #include "api/video/i422_buffer.h"
 #include "api/video/i444_buffer.h"
 #include "api/video/nv12_buffer.h"
+#include "api/video/resolution.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_rotation.h"
@@ -34,6 +35,7 @@
 #include "test/gtest.h"
 #include "test/testsupport/file_utils.h"
 #include "third_party/libyuv/include/libyuv/convert.h"
+#include "third_party/libyuv/include/libyuv/cpu_id.h"
 #include "third_party/libyuv/include/libyuv/rotate.h"
 
 namespace webrtc {
@@ -374,6 +376,95 @@ TEST_F(TestLibYuv, NV12Scale4x4to2x2) {
   EXPECT_THAT(dst_uv,
               ::testing::ElementsAre(Average(0, 2, 4, 6), Average(1, 3, 5, 7)));
 }
+
+struct ScaleTestParams {
+  Resolution src;
+  Resolution dst;
+  uint32_t checksum;
+};
+
+class LibYuvScaleTest : public ::testing::TestWithParam<ScaleTestParams> {};
+
+TEST_P(LibYuvScaleTest, DeterministicCheck) {
+  // libyuv::MaskCpuFlags(1);  // Force C-only execution
+
+  const ScaleTestParams p = GetParam();
+  auto src = I420Buffer::Create(p.src.width, p.src.height);
+
+  // Fill with deterministic data
+  for (int r = 0; r < p.src.height; ++r) {
+    for (int c = 0; c < p.src.width; ++c) {
+      src->MutableDataY()[r * src->StrideY() + c] = (r + c) % 256;
+    }
+  }
+  for (int r = 0; r < src->ChromaHeight(); ++r) {
+    for (int c = 0; c < src->ChromaWidth(); ++c) {
+      src->MutableDataU()[r * src->StrideU() + c] = (r * 2 + c) % 256;
+      src->MutableDataV()[r * src->StrideV() + c] = (r + c * 2) % 256;
+    }
+  }
+
+  auto dst = ScaleVideoFrameBuffer(*src, p.dst.width, p.dst.height);
+  ASSERT_TRUE(dst);
+
+  std::string dst_filename = test::OutputPath() + "DeterministicCheck_" +
+                             std::to_string(p.dst.width) + "x" +
+                             std::to_string(p.dst.height) + ".yuv";
+  FILE* dst_file = fopen(dst_filename.c_str(), "wb");
+  if (dst_file) {
+    PrintVideoFrame(*dst, dst_file);
+    fclose(dst_file);
+  }
+
+  // Compute simple 32-bit checksum
+  uint32_t checksum = 0;
+  for (int r = 0; r < p.dst.height; ++r) {
+    const uint8_t* row = dst->DataY() + r * dst->StrideY();
+    for (int c = 0; c < p.dst.width; ++c) {
+      checksum = (checksum * 31) + row[c];
+    }
+  }
+  for (int r = 0; r < dst->ChromaHeight(); ++r) {
+    const uint8_t* row_u = dst->DataU() + r * dst->StrideU();
+    const uint8_t* row_v = dst->DataV() + r * dst->StrideV();
+    for (int c = 0; c < dst->ChromaWidth(); ++c) {
+      checksum = (checksum * 31) + row_u[c];
+      checksum = (checksum * 31) + row_v[c];
+    }
+  }
+
+  printf("Scale [%dx%d -> %dx%d] Checksum: 0x%08x\n", p.src.width, p.src.height,
+         p.dst.width, p.dst.height, checksum);
+  EXPECT_EQ(checksum, p.checksum);
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    AllResolutions,
+    LibYuvScaleTest,
+    ::testing::Values(
+        ScaleTestParams{/*src=*/Resolution{1280, 720},
+                        /*dst=*/Resolution{960, 540}, /*checksum=*/0xddbbe8c0},
+        ScaleTestParams{/*src=*/Resolution{1280, 720},
+                        /*dst=*/Resolution{640, 360}, /*checksum=*/0x1c5e4b00},
+        ScaleTestParams{/*src=*/Resolution{1280, 720},
+                        /*dst=*/Resolution{480, 270}, /*checksum=*/0x821b131a},
+        ScaleTestParams{/*src=*/Resolution{1280, 720},
+                        /*dst=*/Resolution{320, 180}, /*checksum=*/0xb22782c0},
+        ScaleTestParams{/*src=*/Resolution{1280, 720},
+                        /*dst=*/Resolution{240, 135}, /*checksum=*/0x6ad3df4f},
+        ScaleTestParams{/*src=*/Resolution{1366, 768},
+                        /*dst=*/Resolution{800, 600}, /*checksum=*/0xe9f39055},
+        ScaleTestParams{/*src=*/Resolution{1023, 761},
+                        /*dst=*/Resolution{511, 381}, /*checksum=*/0x20ffc49b},
+        ScaleTestParams{/*src=*/Resolution{853, 480},
+                        /*dst=*/Resolution{426, 240}, /*checksum=*/0xf05be968}),
+    [](const ::testing::TestParamInfo<ScaleTestParams>& info) {
+      char buf[64];
+      snprintf(buf, sizeof(buf), "%dx%dTo%dx%d", info.param.src.width,
+               info.param.src.height, info.param.dst.width,
+               info.param.dst.height);
+      return std::string(buf);
+    });
 
 TEST(I420WeightedPSNRTest, SmokeTest) {
   uint8_t ref_y[] = {0, 0, 0, 0};
