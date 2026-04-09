@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa43b69_4698a170",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "can you please cleanup the description\n(https://google.github.io/eng-practices/review/developer/cl-descriptions.html)\n\n- drop WebRTC prefix as redundant\n- separate first summary line by an empty line",
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7025efdf_ca985582",
@@ -14,6 +31,221 @@
       "writtenOn": "2026-04-09T14:24:33Z",
       "side": 1,
       "message": "Please?",
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f98a3fd_0d4cec02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "lgtm, but now need to make it lg to bots, specifically downstream tests.",
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d9800d_5919ea85",
+        "filename": "api/rtp_sender_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "if you keep it pure virtual, implementations would still need to have it, making it harder to remove this deprecated function later.\nconsider adding a default implementation:\n\n{\n  SetEncoderSelecter(scoped_refptr\u003cVideoEncoderFactory::EncoderSelectorInterface\u003e(encoder_selector.release());\n}",
+      "fixSuggestions": [
+        {
+          "fixId": "d21badc8_e815961f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_sender_interface.h",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "          encoder_selector) {\n    SetEncoderSelector(\n        scoped_refptr\u003cVideoEncoderFactory::EncoderSelectorInterface\u003e(\n            encoder_selector.release()));\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22068e04_c5625776",
+        "filename": "api/rtp_sender_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "to avoid breaking downstream, add a default implementation for this method, e.g. it can RTC_CHECK_NOTREACHED() until implemented everywhere.",
+      "fixSuggestions": [
+        {
+          "fixId": "168f8594_75cd6bd4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/rtp_sender_interface.h",
+              "range": {
+                "startLine": 139,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 0
+              },
+              "replacement": "          encoder_selector) {\n    RTC_DCHECK_NOTREACHED();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6180ca6b_4ccd6139",
+        "filename": "api/test/mock_rtpsender.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "downstream code that sets expectation like\n`EXPECT_CALL(mock_sender, SetEncoderSelector);`\n\nget confused because there are now two functions.\nYou may try to resolve this confusion by removing old variant from the mock.\n\n(and rely on default implementation in the interface)\n\nIf that doesn\u0027t work, then you might need to introduce the new function with a new name.",
+      "fixSuggestions": [
+        {
+          "fixId": "b242a895_f8916340",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/test/mock_rtpsender.h",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66dc3e1_5bd87eb2",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "keep parameter name commented out (to avoid \u0027unused variable\u0027 warning)",
+      "range": {
+        "startLine": 238,
+        "startChar": 10,
+        "endLine": 238,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46d497fc_f63af1c8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/base/media_channel.h",
+              "range": {
+                "startLine": 238,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "          /* encoder_selector */) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b206a61_6afc79fe",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 10034,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "please create the mock before setting it expectation on it. I think as it is now it would crash trying to derefence nullptr:\n\n`encoder_selector \u003d make_ref_counted\u003cMockEncoderSelector\u003e();`",
+      "fixSuggestions": [
+        {
+          "fixId": "8c5c3106_974afa36",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/engine/webrtc_video_engine_unittest.cc",
+              "range": {
+                "startLine": 10033,
+                "startChar": 0,
+                "endLine": 10034,
+                "endChar": 0
+              },
+              "replacement": "  scoped_refptr\u003cMockEncoderSelector\u003e encoder_selector \u003d\n      make_ref_counted\u003cMockEncoderSelector\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa00e86_1c6222f7",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4186,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T14:44:24Z",
+      "side": 1,
+      "message": "you can still move it as it is not used below.\nbut copy works too.",
       "revId": "039fdaf41bdef4ca5c14c8ac789572a8c4a8ef0f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
