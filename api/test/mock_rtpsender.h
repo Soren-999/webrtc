@@ -82,7 +82,7 @@ class MockRtpSender : public RtpSenderInterface {
               (override));
   MOCK_METHOD(void,
               SetEncoderSelector,
-              (std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>),
+              (scoped_refptr<VideoEncoderFactory::EncoderSelectorInterface>),
               (override));
   MOCK_METHOD(void, SetObserver, (RtpSenderObserverInterface*), (override));
 };
