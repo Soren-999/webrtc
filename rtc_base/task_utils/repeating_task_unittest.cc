@@ -58,6 +58,7 @@ class FakeTaskQueue : public TaskQueueBase {
   explicit FakeTaskQueue(SimulatedClock* clock)
       : task_queue_setter_(this), clock_(clock) {}
 
+  absl::string_view queue_name() const override { return "Fake"; }
   void Delete() override {}
 
   void PostTaskImpl(absl::AnyInvocable<void() &&> task,
