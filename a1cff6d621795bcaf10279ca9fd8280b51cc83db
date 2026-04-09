@@ -54,6 +54,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9eda94cf_7419100e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-09T22:00:31Z",
+      "side": 1,
+      "message": "Seems it did not age well - in particular, LOG_AND_RETURN_ERROR was removed in https://webrtc-review.googlesource.com/c/src/+/459600 and replaced by \"return LOG_ERROR\".",
+      "revId": "a1cff6d621795bcaf10279ca9fd8280b51cc83db",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6f3d7118_145de996",
         "filename": "api/rtp_transceiver_interface.h",
         "patchSetId": 29
