@@ -409,6 +409,30 @@
       },
       "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c5f236_4b353799",
+        "filename": "rtc_base/thread_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T23:38:21Z",
+      "side": 1,
+      "message": "yes, correct. I\u0027ve fixed this now (not the TLS though, but we could address that in a follow-up).",
+      "parentUuid": "33474add_8588c118",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
