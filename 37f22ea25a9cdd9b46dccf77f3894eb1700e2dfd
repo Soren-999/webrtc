@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62e0b8e_3ac83b93",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-09T13:52:25Z",
+      "side": 1,
+      "message": "Would this code still pass the tests?\n\n```suggestion\n  if (log_queue_name_) {\n    if (TaskQueueBase* current_tq \u003d TaskQueueBase::Current();\n        current_tq !\u003d nullptr) {\n      log_line_.set_queue_name(current_tq-\u003equeue_name());\n    }\n  }\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "37f22ea25a9cdd9b46dccf77f3894eb1700e2dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
