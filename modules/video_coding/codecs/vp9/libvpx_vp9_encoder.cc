@@ -937,6 +937,12 @@ int LibvpxVp9Encoder::InitAndSetControlSettings() {
     }
     libvpx_->codec_control(encoder_, VP9E_SET_SVC_FRAME_DROP_LAYER,
                            &svc_drop_frame_);
+  } else {
+    memset(&svc_drop_frame_, 0, sizeof(svc_drop_frame_));
+    svc_drop_frame_.max_consec_drop = 8;
+    svc_drop_frame_.framedrop_mode = FULL_SUPERFRAME_DROP;
+    libvpx_->codec_control(encoder_, VP9E_SET_SVC_FRAME_DROP_LAYER,
+                           &svc_drop_frame_);
   }
 
   // Register callback for getting each spatial layer.
