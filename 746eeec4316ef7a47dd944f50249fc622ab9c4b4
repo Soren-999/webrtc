@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf878aa7_1051a334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-09T07:51:04Z",
+      "side": 1,
+      "message": "would try https://chromium.googlesource.com/website/+/HEAD/site/Home/chromium-clobber-landmines/index.md before reverting",
+      "revId": "746eeec4316ef7a47dd944f50249fc622ab9c4b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
