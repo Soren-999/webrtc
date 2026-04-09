@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8945b0d1_b7924378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T13:33:37Z",
+      "side": 1,
+      "message": "indeed. broke out a couple of CLs.",
+      "parentUuid": "47fa5362_1aaadaa4",
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "241d282e_a2e89eae",
         "filename": "api/task_queue/task_queue_base.h",
         "patchSetId": 21
@@ -89,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa823689_4eebb49e",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T13:33:37Z",
+      "side": 1,
+      "message": "Thread does set itself as the current tq. But it\u0027s possible (see one of the tests and the example in the CL description) for a TQ to override that temporarily.",
+      "parentUuid": "d2eb3c3f_efc18f5e",
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36f35e1e_0fe3ea8a",
         "filename": "rtc_base/logging.h",
         "patchSetId": 21
@@ -130,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fec00dba_4d162d3d",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T13:33:37Z",
+      "side": 1,
+      "message": "Since they\u0027re still conceptually different (and backed by different tls pointers) I\u0027d like to keep them separate. Thread\u0027s inheritence from TQ is more of an implementation detail for convenience.",
+      "parentUuid": "36f35e1e_0fe3ea8a",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32193649_fe9c9b78",
         "filename": "rtc_base/logging_unittest.cc",
         "patchSetId": 21
@@ -141,6 +201,30 @@
       "writtenOn": "2026-04-09T10:24:46Z",
       "side": 1,
       "message": "are these includes needed when RTC_LOG_ENABLED() is false?\n\n(may be do not keep two blocks of includes)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb487ad_5f638587",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T13:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32193649_fe9c9b78",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -209,6 +293,30 @@
       "writtenOn": "2026-04-09T10:24:46Z",
       "side": 1,
       "message": "can\u0027t logging use TaskQueueBase interface instead of this extra interface?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691938e1_eeb119eb",
+        "filename": "rtc_base/thread_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T13:33:37Z",
+      "side": 1,
+      "message": "The implementations are practically the same so they could be consolidated somehow.  But the TLS pointers are different.\n\nThere\u0027s a 1:1 mapping between a Thread* object and a thread, whereas a TQ isn\u0027t necessarily bound to a specific thread. Also, at least in theory (I wrote a test in the CL specifically to highlight this) it is possible for the current TQ to not be the Thread that is currently running. So even though you can get a Thread::Current() object, it\u0027s not guaranteed that when  you call TaskQueueBase::Current() that it\u0027s the same object. So therefore they need to be separate.\n\nAnother thing is that Thread::Current() does a static_cast\u003cThread*\u003e when calling ThreadBase::Current(). If that could ever map to a different TQ implementation, things would go wrong.\n\nSo, perhaps an improvement could be to make the common implementation a template with a strongly typed interface that is returned from Current()? That would though require us to solve the circular dependency problem again, which is the reason ThreadBase is here in this patch.",
+      "parentUuid": "43dc506b_c25a3ae0",
       "range": {
         "startLine": 18,
         "startChar": 0,
