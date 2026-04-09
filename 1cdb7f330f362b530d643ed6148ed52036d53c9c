@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e86b7c_e9f020db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-09T10:28:40Z",
+      "side": 1,
+      "message": "Remove the .style.mdformat from the .agents folder.",
+      "revId": "1cdb7f330f362b530d643ed6148ed52036d53c9c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
