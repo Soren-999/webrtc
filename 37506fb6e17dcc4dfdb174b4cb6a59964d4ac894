@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8bf1a92_5af024b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-09T13:38:33Z",
+      "side": 1,
+      "message": "Hello Kári and Peter,\n\nCould you please review the reland of https://webrtc-review.googlesource.com/c/src/+/461740? Compared to the initial CL it keep original build method untouched, but intorduced deprecation annotation on it.\n\nThanks a lot in advance,\nYury.",
+      "revId": "37506fb6e17dcc4dfdb174b4cb6a59964d4ac894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
