@@ -23,6 +23,7 @@
 
 #include "absl/base/attributes.h"
 #include "absl/strings/string_view.h"
+#include "api/task_queue/task_queue_base.h"
 #include "api/units/timestamp.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/platform_thread_types.h"
@@ -83,8 +84,10 @@ Mutex& GetLoggingLock() {
 
 }  // namespace
 
+LogLineRef::LogLineRef() = default;
+
 std::string LogLineRef::DefaultLogLine() const {
-  StringBuilder log_output;
+  StringBuilder log_output(LogMessage::LogPrefix());
   if (timestamp_ != Timestamp::MinusInfinity()) {
     // TODO(kwiberg): Switch to absl::StrFormat, if binary size is ok.
     char timestamp[50];  // Maximum string length of an int64_t is 20.
@@ -94,8 +97,19 @@ std::string LogLineRef::DefaultLogLine() const {
     RTC_DCHECK_LT(len, sizeof(timestamp));
     log_output << timestamp;
   }
+  // Print thread information if requested. Depending on the settings and
+  // available information, this will print:
+  //   [<thread_id>]
+  //   [<queue_or_thread_name>]
+  //   [<thread_id>:<queue_or_thread_name>]
   if (thread_id_.has_value()) {
-    log_output << "[" << *thread_id_ << "] ";
+    log_output << "[" << *thread_id_;
+    if (!queue_name_.empty()) {
+      log_output << ":" << queue_name_.substr(0, 10);
+    }
+    log_output << "] ";
+  } else if (!queue_name_.empty()) {
+    log_output << "[" << queue_name_.substr(0, 10) << "] ";
   }
   if (!filename_.empty()) {
 #if defined(WEBRTC_ANDROID)
@@ -125,6 +139,8 @@ ABSL_CONST_INIT std::atomic<bool> LogMessage::streams_empty_ = {true};
 // Boolean options default to false.
 ABSL_CONST_INIT bool LogMessage::log_thread_ = false;
 ABSL_CONST_INIT bool LogMessage::log_timestamp_ = false;
+ABSL_CONST_INIT absl::string_view LogMessage::log_prefix_ = "";
+ABSL_CONST_INIT bool LogMessage::log_queue_name_ = false;
 
 LogMessage::LogMessage(const char* file, int line, LoggingSeverity sev)
     : LogMessage(file, line, sev, ERRCTX_NONE, 0) {}
@@ -148,6 +164,13 @@ LogMessage::LogMessage(const char* file,
 
   if (log_thread_) {
     log_line_.set_thread_id(CurrentThreadId());
+  }
+
+  if (log_queue_name_) {
+    if (TaskQueueBase* current_tq = TaskQueueBase::Current();
+        current_tq != nullptr) {
+      log_line_.set_queue_name(current_tq->queue_name());
+    }
   }
 
   if (file != nullptr) {
@@ -244,8 +267,24 @@ uint32_t LogMessage::WallClockStartTime() {
   return g_start_wallclock;
 }
 
-void LogMessage::LogThreads(bool on) {
+absl::string_view LogMessage::LogPrefix() {
+  return log_prefix_;
+}
+
+bool LogMessage::LogThreads(bool on) {
+  bool previous_value = log_thread_;
   log_thread_ = on;
+  return previous_value;
+}
+
+void LogMessage::SetLogPrefix(absl::string_view prefix) {
+  log_prefix_ = prefix;
+}
+
+bool LogMessage::SetLogQueueNames(bool on) {
+  bool previous_value = log_queue_name_;
+  log_queue_name_ = on;
+  return previous_value;
 }
 
 void LogMessage::LogTimestamps(bool on) {
