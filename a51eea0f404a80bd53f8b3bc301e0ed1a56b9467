@@ -16,6 +16,24 @@
       "message": "Some other bots where we should trigger the landmine:\nhttps://ci.chromium.org/ui/p/webrtc/builders/ci/Linux32%20Release/39436/overview\nhttps://ci.chromium.org/ui/p/webrtc/builders/ci/Linux%20MSan/37408/overview",
       "revId": "a51eea0f404a80bd53f8b3bc301e0ed1a56b9467",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1b0e5a_ebee4810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-09T08:12:22Z",
+      "side": 1,
+      "message": "these are CI bots, they will pick up the commit once it is submitted",
+      "parentUuid": "a9883507_5eac632e",
+      "revId": "a51eea0f404a80bd53f8b3bc301e0ed1a56b9467",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
