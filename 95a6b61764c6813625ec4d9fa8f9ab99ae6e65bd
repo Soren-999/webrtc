@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693c946d_038df9b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T11:44:20Z",
+      "side": 1,
+      "message": "the description doesn\u0027t say anything about the \"hancke\" handling 😊\nWhat\u0027s the goal of having a script like this in the repo?",
+      "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc699db_9db58a14",
+        "filename": "tools_webrtc/summarize_external_commits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T11:44:20Z",
+      "side": 1,
+      "message": "why the special hancke handling?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd69e74_0f5c9a9d",
+        "filename": "tools_webrtc/summarize_external_commits.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-09T11:44:20Z",
+      "side": 1,
+      "message": "Returning a tuple of 6 dictionaries can be hard to follow. Use a dataclass instead?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3aae17f9_aabaca74",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/summarize_external_commits.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "from dataclasses import dataclass\n"
+            },
+            {
+              "path": "tools_webrtc/summarize_external_commits.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "@dataclass\nclass CommitSummaries:\n  \"\"\"Holds various summaries of commits.\"\"\"\n  author_counts: defaultdict\n  domain_counts: defaultdict\n  domain_non_hancke_counts: defaultdict\n  monthly_summary: defaultdict\n  monthly_non_hancke_summary: defaultdict\n  monthly_all_summary: defaultdict\n\n\n"
+            },
+            {
+              "path": "tools_webrtc/summarize_external_commits.py",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "        return CommitSummaries(defaultdict(int), defaultdict(int),\n                               defaultdict(int), defaultdict(int),\n                               defaultdict(int), defaultdict(int))\n"
+            },
+            {
+              "path": "tools_webrtc/summarize_external_commits.py",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "    return CommitSummaries(author_counts, domain_counts,\n                            domain_non_hancke_counts, monthly_summary,\n                            monthly_non_hancke_summary, monthly_all_summary)\n"
+            },
+            {
+              "path": "tools_webrtc/summarize_external_commits.py",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "    summaries \u003d get_external_commits()\n    author_counts \u003d summaries.author_counts\n    domain_counts \u003d summaries.domain_counts\n    domain_non_hancke_counts \u003d summaries.domain_non_hancke_counts\n    monthly_summary \u003d summaries.monthly_summary\n    monthly_non_hancke_summary \u003d summaries.monthly_non_hancke_summary\n    monthly_all_summary \u003d summaries.monthly_all_summary\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95a6b61764c6813625ec4d9fa8f9ab99ae6e65bd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
