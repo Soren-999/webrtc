@@ -1,0 +1,521 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737c11cc_82546fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "Nice. Do you see any performance impact at all?\n\nNit: StringBuilder variables are often called \u0027sb\u0027, but often also go as \u0027ss\u0027 and \u0027ssb\u0027. That made more sense with the old name.",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ac37ef_552c6c20",
+        "filename": "api/neteq/neteq.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe929d9_90329dc5",
+        "filename": "api/video/video_bitrate_allocation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ssb.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53604d9c_70e01e45",
+        "filename": "api/video/video_timing.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "Release()",
+      "fixSuggestions": [
+        {
+          "fixId": "90d0d297_4b8edfc3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/video_timing.cc",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "  return sb.Release();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5879fb04_588ac511",
+        "filename": "audio/audio_receive_stream.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cb1f7f_b38ee052",
+        "filename": "audio/audio_receive_stream.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabba73b_c05dec4a",
+        "filename": "call/audio_send_stream.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa95a319_087aeeb4",
+        "filename": "call/audio_send_stream.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ddff2e_3263913e",
+        "filename": "call/call.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526a042b_a9d0b02a",
+        "filename": "call/flexfec_receive_stream_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c07ea3_ef4cc622",
+        "filename": "modules/audio_coding/neteq/tools/neteq_stats_getter.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5a2a97_04d58ff7",
+        "filename": "modules/audio_device/win/core_audio_utility_win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  if (!format.IsExtensible()) {\n    return ss.Release();\n  }\n```",
+      "range": {
+        "startLine": 1490,
+        "startChar": 2,
+        "endLine": 1492,
+        "endChar": 0
+      },
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbc9373_efa3cd58",
+        "filename": "modules/audio_device/win/core_audio_utility_win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8eb886_bd57617f",
+        "filename": "modules/audio_device/win/core_audio_utility_win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95cb839_54addf9e",
+        "filename": "modules/audio_processing/aec3/block_delay_buffer_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7138d058_35998f36",
+        "filename": "modules/audio_processing/agc/agc_manager_direct_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return builder.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6faed2c_1fae8f22",
+        "filename": "modules/audio_processing/agc/agc_manager_direct_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return builder.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0944fc8c_b6ab132c",
+        "filename": "modules/audio_processing/agc2/cpu_features.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return builder.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070ff8be_cb75ff7c",
+        "filename": "modules/audio_processing/logging/apm_data_dumper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b83e65_587cb372",
+        "filename": "modules/desktop_capture/win/desktop_capture_utils.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return string_builder.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9af31f_1930710a",
+        "filename": "modules/video_coding/codecs/test/videocodec_test_fixture_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa49d32_acc7db88",
+        "filename": "modules/video_coding/codecs/test/videocodec_test_mediacodec.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n    return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2010884a_e656661a",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "Isn\u0027t this exactly the situation when we *should* avoid allocations and truncate the message instead?",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408a7e62_74e929dc",
+        "filename": "rtc_tools/data_channel_benchmark/data_channel_benchmark.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n    return sb.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484088a3_b171456d",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer_common.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return name.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5fe3c7a_dc01a36d",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer_common.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return name.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e405202_2e3e52e9",
+        "filename": "rtc_tools/video_encoder/video_encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025800b1_a063fd0f",
+        "filename": "rtc_tools/video_encoder/video_encoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "```suggestion\n  return ss.Release();\n```",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e94c826_f36693e6",
+        "filename": "test/network/network_emulation_manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-09T12:36:48Z",
+      "side": 1,
+      "message": "Add size_t to StringBuilder\u003c\u003c ?",
+      "revId": "de0a98f44a9ea07925f8903b154a02b6869f707e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
