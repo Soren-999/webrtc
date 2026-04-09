@@ -64,7 +64,7 @@ PROXY_METHOD1(RTCErrorOr<scoped_refptr<SframeEncrypterInterface>>,
               const SframeEncrypterInit&)
 PROXY_METHOD1(void,
               SetEncoderSelector,
-              std::unique_ptr<VideoEncoderFactory::EncoderSelectorInterface>)
+              scoped_refptr<VideoEncoderFactory::EncoderSelectorInterface>)
 PROXY_METHOD1(RTCError, GenerateKeyFrame, const std::vector<std::string>&)
 END_PROXY_MAP(RtpSender)
 
