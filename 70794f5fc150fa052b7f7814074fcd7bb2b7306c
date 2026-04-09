@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e26a8e_7754a845",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 3762704
+      },
+      "writtenOn": "2026-04-09T08:24:06Z",
+      "side": 1,
+      "message": "I would add \n\n// Must only be called prior to creating any threads.\n\nsame for LogThreads above and SetLogQueueNames below.",
+      "revId": "70794f5fc150fa052b7f7814074fcd7bb2b7306c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
