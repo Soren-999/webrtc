@@ -125,8 +125,7 @@ operator==(const AudioProcessing::Config::CaptureLevelAdjustment::
 }
 
 std::string AudioProcessing::Config::ToString() const {
-  char buf[2048];
-  SimpleStringBuilder builder(buf);
+  StringBuilder builder;
   builder << "AudioProcessing::Config{ "
              "pipeline: { "
              "maximum_internal_processing_rate: "
