@@ -16,6 +16,23 @@
       "message": "I think this is close to \"done\", sadly automation is limited",
       "revId": "e592124231211df209510a5668831c584b40dba4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddc74a6_335bc747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-09T09:06:24Z",
+      "side": 1,
+      "message": "Some nice rename fixes there.",
+      "revId": "e592124231211df209510a5668831c584b40dba4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
