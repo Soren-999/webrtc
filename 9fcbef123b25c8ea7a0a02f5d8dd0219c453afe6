@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae6f9122_875e8f9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 8070
+      },
+      "writtenOn": "2026-04-10T17:55:26Z",
+      "side": 1,
+      "message": "\u003e Should be a bug pointing to the plan for deprecating direct access to -\u003etype(). If one doesn\u0027t exist, create it.\n\nDone\n\n\u003e (If opacity is the goal, sems strange that CBB_add_asn1() doesn\u0027t take the tagged string rather than separate tag and content, but that\u0027s a choice beyond the scope of this CL...)\n\nIt\u0027s a mess of the various layers of code we have here. `CBB_add_asn1` is a low-level function to add any kind of ASN.1 encoding. Not everything needs to be copied into an allocated `ASN1_STRING`. That said, looking at this function, it really just wants to go from `time_t` to a time, and it just happens that our only API for this goes all the way up to `ASN1_STRING`. Probably we can give you something better but like you said, beyond the scope of CL. :-)",
+      "parentUuid": "3013aba2_613182f8",
+      "revId": "9fcbef123b25c8ea7a0a02f5d8dd0219c453afe6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3a23be80_0269f73c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
