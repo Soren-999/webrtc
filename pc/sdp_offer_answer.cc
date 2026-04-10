@@ -4035,6 +4035,7 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
   }
 
   ScopedOperationsBatcher worker_tasks(context_->worker_thread());
+  ScopedOperationsBatcher network_tasks(context_->network_thread());
   const ContentInfos& new_contents = new_session.description()->contents();
   for (size_t i = 0; i < new_contents.size(); ++i) {
     const ContentInfo& new_content = new_contents[i];
@@ -4069,8 +4070,8 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
         return transceiver_or_error.MoveError();
       }
       auto transceiver = transceiver_or_error.MoveValue();
-      RTCError error =
-          UpdateTransceiverChannel(transceiver, new_content, bundle_group);
+      RTCError error = UpdateTransceiverChannel(transceiver, new_content,
+                                                bundle_group, network_tasks);
       // Handle locally rejected content. This code path is only needed for apps
       // that SDP munge. Remote rejected content is handled in
       // ApplyRemoteDescriptionUpdateTransceiverState().
@@ -4126,7 +4127,11 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
     }
   }
 
-  return RTCError::OK();
+  RTCError error = worker_tasks.Run();
+  if (!error.ok()) {
+    return error;
+  }
+  return network_tasks.Run();
 }
 
 RTCErrorOr<scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
@@ -4266,7 +4271,8 @@ SdpOfferAnswerHandler::AssociateTransceiver(
 RTCError SdpOfferAnswerHandler::UpdateTransceiverChannel(
     scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>> transceiver,
     const ContentInfo& content,
-    const ContentGroup* bundle_group) {
+    const ContentGroup* bundle_group,
+    ScopedOperationsBatcher& network_tasks) {
   TRACE_EVENT0("webrtc", "SdpOfferAnswerHandler::UpdateTransceiverChannel");
   RTC_DCHECK(IsUnifiedPlan());
   RTC_DCHECK(transceiver);
@@ -4283,7 +4289,8 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiverChannel(
           [&](absl::string_view mid) {
             RTC_DCHECK_RUN_ON(network_thread());
             return transport_controller_n()->GetRtpTransport(mid);
-          });
+          },
+          network_tasks);
       if (!error.ok()) {
         return error;
       }
@@ -5615,6 +5622,9 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
   // Creating the media channels. Transports should already have been created
   // at this point.
   RTC_DCHECK_RUN_ON(signaling_thread());
+
+  ScopedOperationsBatcher network_tasks(network_thread());
+
   const ContentInfo* voice = GetFirstAudioContent(&desc);
   if (voice && !voice->rejected &&
       !rtp_manager()->GetAudioTransceiver()->internal()->HasChannel()) {
@@ -5626,7 +5636,8 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
             [&](absl::string_view mid) {
               RTC_DCHECK_RUN_ON(network_thread());
               return transport_controller_n()->GetRtpTransport(mid);
-            });
+            },
+            network_tasks);
     if (!error.ok()) {
       return error;
     }
@@ -5638,13 +5649,13 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
     auto error =
         rtp_manager()->GetVideoTransceiver()->internal()->CreateChannel(
             video->mid(), pc_->call_ptr(), pc_->configuration()->media_config,
-            pc_->SrtpRequired(), pc_->GetCryptoOptions(),
-
-            audio_options(), video_options(),
-            video_bitrate_allocator_factory_.get(), [&](absl::string_view mid) {
+            pc_->SrtpRequired(), pc_->GetCryptoOptions(), audio_options(),
+            video_options(), video_bitrate_allocator_factory_.get(),
+            [&](absl::string_view mid) {
               RTC_DCHECK_RUN_ON(network_thread());
               return transport_controller_n()->GetRtpTransport(mid);
-            });
+            },
+            network_tasks);
     if (!error.ok()) {
       return error;
     }
@@ -5657,7 +5668,7 @@ RTCError SdpOfferAnswerHandler::CreateChannels(const SessionDescription& desc) {
                      << "Failed to create data channel.");
   }
 
-  return RTCError::OK();
+  return network_tasks.Run();
 }
 
 void SdpOfferAnswerHandler::GetMediaChannelTeardownTasks(
