@@ -319,7 +319,10 @@ TEST(AudioEncoderFactoryTemplateTest, Opus) {
   EXPECT_THAT(
       factory->GetSupportedEncoders(),
       ::testing::ElementsAre(AudioCodecSpec{
-          {"opus", 48000, 2, {{"minptime", "10"}, {"useinbandfec", "1"}}},
+          {"opus",
+           48000,
+           2,
+           {{"minptime", "10"}, {"useinbandfec", "1"}, {"x-e2e-latency", "1"}}},
           info}));
   EXPECT_EQ(std::nullopt, factory->QueryAudioEncoder({"foo", 8000, 1}));
   EXPECT_EQ(

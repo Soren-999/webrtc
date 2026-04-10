@@ -13,9 +13,11 @@
 
 #include <stddef.h>
 
+#include <cstdint>
 #include <optional>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -64,6 +66,11 @@ struct RTC_EXPORT AudioEncoderOpusConfig {
   bool dtx_enabled = false;
   std::vector<int> supported_frame_lengths_ms;
   int uplink_bandwidth_update_interval_ms = 200;
+  bool e2e_latency_enabled = false;
+
+  absl::AnyInvocable<void(uint32_t /*rtp_timestamp*/,
+                          std::vector<uint8_t>& /*metadata*/)>
+      append_latency_metadata;
 
   // NOTE: This member isn't necessary, and will soon go away. See
   // https://bugs.chromium.org/p/webrtc/issues/detail?id=7847
