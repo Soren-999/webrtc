@@ -135,7 +135,8 @@ WebRtcSessionDescriptionFactory::WebRtcSessionDescriptionFactory(
       session_id_(session_id),
       env_(env),
       certificate_request_state_(CERTIFICATE_NOT_NEEDED),
-      on_certificate_ready_(on_certificate_ready) {
+      on_certificate_ready_(on_certificate_ready),
+      connection_context_(context) {
   RTC_DCHECK(signaling_thread_);
 
   if (!dtls_enabled) {
@@ -377,26 +378,9 @@ void WebRtcSessionDescriptionFactory::EstablishOffer(
                                         std::move(offer));
 }
 
-void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
-    CreateSessionDescriptionRequest request) {
-  if (sdp_info_->remote_description()) {
-    for (MediaDescriptionOptions& options :
-         request.options.media_description_options) {
-      // According to http://tools.ietf.org/html/rfc5245#section-9.2.1.1
-      // an answer should also contain new ICE ufrag and password if an offer
-      // has been received with new ufrag and password.
-      options.transport_options.ice_restart =
-          sdp_info_->IceRestartPending(options.mid);
-      // We should pass the current DTLS role to the transport description
-      // factory, if there is already an existing ongoing session.
-      std::optional<SSLRole> dtls_role = sdp_info_->GetDtlsRole(options.mid);
-      if (dtls_role) {
-        options.transport_options.prefer_passive_role =
-            (SSL_SERVER == *dtls_role);
-      }
-    }
-  }
-
+void WebRtcSessionDescriptionFactory::EstablishAnswer(
+    CreateSessionDescriptionRequest request,
+    MediaSessionDescriptionFactory::AnswerCreationContext context) {
   auto result = session_desc_factory_.CreateAnswerOrError(
       sdp_info_->remote_description()
           ? sdp_info_->remote_description()->description()
@@ -404,7 +388,8 @@ void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
       request.options,
       sdp_info_->local_description()
           ? sdp_info_->local_description()->description()
-          : nullptr);
+          : nullptr,
+      context);
   if (!result.ok()) {
     PostCreateSessionDescriptionFailed(request.observer.get(), result.error());
     return;
@@ -438,6 +423,44 @@ void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
   }
   PostCreateSessionDescriptionSucceeded(request.observer.get(),
                                         std::move(answer));
+}
+
+void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
+    CreateSessionDescriptionRequest request) {
+  if (sdp_info_->remote_description()) {
+    for (MediaDescriptionOptions& options :
+         request.options.media_description_options) {
+      // According to http://tools.ietf.org/html/rfc5245#section-9.2.1.1
+      // an answer should also contain new ICE ufrag and password if an offer
+      // has been received with new ufrag and password.
+      options.transport_options.ice_restart =
+          sdp_info_->IceRestartPending(options.mid);
+      // We should pass the current DTLS role to the transport description
+      // factory, if there is already an existing ongoing session.
+      std::optional<SSLRole> dtls_role = sdp_info_->GetDtlsRole(options.mid);
+      if (dtls_role) {
+        options.transport_options.prefer_passive_role =
+            (SSL_SERVER == *dtls_role);
+      }
+    }
+  }
+
+  std::unique_ptr<SessionDescription> local_desc;
+  if (sdp_info_->local_description()) {
+    local_desc = sdp_info_->local_description()->description()->Clone();
+  }
+  std::unique_ptr<SessionDescription> remote_desc;
+  if (sdp_info_->remote_description()) {
+    remote_desc = sdp_info_->remote_description()->description()->Clone();
+  }
+
+  // Synchronous execution to avoid lifetime issues during PeerConnection
+  // destruction in tests.
+  auto* original_helper = session_desc_factory_.codec_lookup_helper();
+  auto context = MediaSessionDescriptionFactory::GatherAnswerCreationContext(
+      request.options, local_desc.get(), remote_desc.get(), original_helper);
+
+  EstablishAnswer(std::move(request), std::move(context));
 }
 
 void WebRtcSessionDescriptionFactory::FailPendingRequests(

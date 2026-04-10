@@ -28,6 +28,7 @@
 #include "api/task_queue/task_queue_base.h"
 #include "p2p/base/transport_description_factory.h"
 #include "pc/codec_vendor.h"
+#include "pc/connection_context.h"
 #include "pc/media_options.h"
 #include "pc/media_session.h"
 #include "pc/sdp_state_provider.h"
@@ -121,6 +122,9 @@ class WebRtcSessionDescriptionFactory {
   void EstablishOffer(
       CreateSessionDescriptionRequest request,
       MediaSessionDescriptionFactory::OfferCreationContext context);
+  void EstablishAnswer(
+      CreateSessionDescriptionRequest request,
+      MediaSessionDescriptionFactory::AnswerCreationContext context);
   void InternalCreateAnswer(CreateSessionDescriptionRequest request);
   // Posts failure notifications for all pending session description requests.
   void FailPendingRequests(const std::string& reason);
@@ -153,6 +157,8 @@ class WebRtcSessionDescriptionFactory {
 
   std::function<void(const scoped_refptr<RTCCertificate>&)>
       on_certificate_ready_;
+
+  scoped_refptr<ConnectionContext> connection_context_;
 
   WeakPtrFactory<WebRtcSessionDescriptionFactory> weak_factory_{this};
 };
