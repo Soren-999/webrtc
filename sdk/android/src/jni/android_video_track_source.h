@@ -17,8 +17,6 @@
 #include <optional>
 
 #include "api/environment/environment.h"
-#include "api/scoped_refptr.h"
-#include "api/task_queue/pending_task_safety_flag.h"
 #include "media/base/adapted_video_track_source.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/timestamp_aligner.h"
@@ -102,7 +100,6 @@ class AndroidVideoTrackSource : public AdaptedVideoTrackSource {
   std::atomic<bool> is_screencast_;
   TimestampAligner timestamp_aligner_;
   const bool align_timestamps_;
-  scoped_refptr<PendingTaskSafetyFlag> safety_;
 };
 
 }  // namespace jni
