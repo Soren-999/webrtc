@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3013aba2_613182f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T05:55:33Z",
+      "side": 1,
+      "message": "Please add Bug: webrtc:\u003csomething\u003e\n\nShould be a bug pointing to the plan for deprecating direct access to -\u003etype(). If one doesn\u0027t exist, create it.\n\n(If opacity is the goal, sems strange that CBB_add_asn1() doesn\u0027t take the tagged string rather than separate tag and content, but that\u0027s a choice beyond the scope of this CL...)",
+      "revId": "9fcbef123b25c8ea7a0a02f5d8dd0219c453afe6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a23be80_0269f73c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T05:55:33Z",
+      "side": 1,
+      "message": "Formalities....",
+      "revId": "9fcbef123b25c8ea7a0a02f5d8dd0219c453afe6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
