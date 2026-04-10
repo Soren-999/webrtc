@@ -118,6 +118,9 @@ class WebRtcSessionDescriptionFactory {
   };
 
   void InternalCreateOffer(CreateSessionDescriptionRequest request);
+  void EstablishOffer(
+      CreateSessionDescriptionRequest request,
+      MediaSessionDescriptionFactory::OfferCreationContext context);
   void InternalCreateAnswer(CreateSessionDescriptionRequest request);
   // Posts failure notifications for all pending session description requests.
   void FailPendingRequests(const std::string& reason);
@@ -137,6 +140,7 @@ class WebRtcSessionDescriptionFactory {
   std::queue<CreateSessionDescriptionRequest>
       create_session_description_requests_;
   TaskQueueBase* const signaling_thread_;
+  TaskQueueBase* const network_thread_;
   TransportDescriptionFactory transport_desc_factory_;
   MediaSessionDescriptionFactory session_desc_factory_;
   uint64_t session_version_;
