@@ -22,6 +22,30 @@
       },
       "revId": "8012df06f213a5ce95c291cb399627f8642c2622",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d703df2_9ebbb4f0",
+        "filename": "call/rtp_video_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T11:53:11Z",
+      "side": 1,
+      "message": "Added a comment pointing out that other tasks may exist.",
+      "parentUuid": "03b37daf_8508f62e",
+      "range": {
+        "startLine": 698,
+        "startChar": 10,
+        "endLine": 700,
+        "endChar": 11
+      },
+      "revId": "8012df06f213a5ce95c291cb399627f8642c2622",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
