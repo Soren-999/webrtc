@@ -307,7 +307,7 @@ void WebRtcSessionDescriptionFactory::InternalCreateOffer(
       SdpType::kOffer, std::move(desc), session_id_,
       absl::StrCat(session_version_++), {},
       {.use_wildcard =
-           env_.field_trials().IsEnabled("WebRTC-UseWildcardInSdp")});
+           !env_.field_trials().IsDisabled("WebRTC-UseWildcardInSdp")});
   if (sdp_info_->local_description()) {
     for (const MediaDescriptionOptions& options :
          request.options.media_description_options) {
@@ -368,7 +368,7 @@ void WebRtcSessionDescriptionFactory::InternalCreateAnswer(
       SdpType::kAnswer, std::move(desc), session_id_,
       absl::StrCat(session_version_++), {},
       {.use_wildcard =
-           env_.field_trials().IsEnabled("WebRTC-UseWildcardInSdp")});
+           !env_.field_trials().IsDisabled("WebRTC-UseWildcardInSdp")});
   if (sdp_info_->local_description()) {
     // Include all local ICE candidates in the SessionDescription unless
     // the remote peer has requested an ICE restart.
