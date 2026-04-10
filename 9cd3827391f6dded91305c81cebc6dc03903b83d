@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141b8cd2_e7f0b322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T11:36:38Z",
+      "side": 1,
+      "message": "Nice. Can we remove the legacy functions too?",
+      "revId": "9cd3827391f6dded91305c81cebc6dc03903b83d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26d1ffb_31509f16",
+        "filename": "pc/channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T11:36:38Z",
+      "side": 1,
+      "message": "If we can get rid of the setters, can we make these callback members const?",
+      "revId": "9cd3827391f6dded91305c81cebc6dc03903b83d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0ee0d3_91263ced",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T11:36:38Z",
+      "side": 1,
+      "message": "Is there a reason not to delete these APIs now, rather than just asserting that they\u0027re not called?",
+      "revId": "9cd3827391f6dded91305c81cebc6dc03903b83d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
