@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1735cfa7_67620c97",
+        "filename": "sdk/android/src/jni/android_video_track_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T14:34:09Z",
+      "side": 0,
+      "message": "this could have been instantiated using `CreateAttachedToTaskQueue` and provide the `signaling_thread_` as the tq. Just to make sure it wouldn\u0027t pick up the wrong thread.",
+      "revId": "e2fedce22ce2437cd34779b0f37d6a223eb95937",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

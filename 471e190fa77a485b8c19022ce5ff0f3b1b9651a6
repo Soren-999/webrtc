@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef80a6f_a13e7972",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T14:34:09Z",
+      "side": 1,
+      "message": "an alternative to this, assuming `signaling_thread_` is always valid, could have been to issue a blocking call to the signaling thread to set the safety_ flag to not alive.\n\nBut generally, I wonder if a better fix could be to make sure that AndroidVideoTrackSource is always destroyed on the same thread and that it\u0027s always the signaling thread. That could avoid running into other similar issues in the future and I\u0027m also not sure if it\u0027s a good idea to, in _some_ cases, prolong the lifetime of the object via a posted task, only to fire an event which would arrive unusually late and then potentially affect downstream objects that do not expect to be called back so late.",
+      "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60631f78_facc37fc",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T14:34:09Z",
+      "side": 1,
+      "message": "When is `signaling_thread_` nullptr?\nCan we instead put a check in the constructor to make sure that never happens?",
+      "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea10a9f0_4cfea08c",
+        "filename": "sdk/android/src/jni/android_video_track_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T14:34:09Z",
+      "side": 1,
+      "message": "Can you change this to `Thread* const signaling_thread_`?\nIt should always be set and must never change.",
+      "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
