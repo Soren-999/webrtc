@@ -1,0 +1,185 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3f458f_7e2e25f0",
+        "filename": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-04-10T07:06:09Z",
+      "side": 1,
+      "message": "nit: time_controller",
+      "range": {
+        "startLine": 56,
+        "startChar": 32,
+        "endLine": 56,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "676c8442_689c19bb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "  GlobalSimulatedTimeController time_controller{Timestamp::Zero()};\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "      .env \u003d CreateTestEnvironment({.time \u003d \u0026time_controller})};\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  GlobalSimulatedTimeController time_controller{Timestamp::Zero()};\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "  GlobalSimulatedTimeController time_controller{Timestamp::Zero()};\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(TimeDelta::Millis(recheck_delay_ms - 1));\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(kTick);\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "  GlobalSimulatedTimeController time_controller{Timestamp::Zero()};\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(TimeDelta::Millis(recheck_delay_ms - 1));\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 191,
+                "startChar": 0,
+                "endLine": 192,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(kTick);\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 195,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "  GlobalSimulatedTimeController time_controller{Timestamp::Zero()};\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 229,
+                "startChar": 0,
+                "endLine": 230,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(TimeDelta::Zero());\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 234,
+                "endChar": 0
+              },
+              "replacement": "  GlobalSimulatedTimeController time_controller{Timestamp::Zero()};\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(TimeDelta::Zero());\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 273,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(kTick);\n"
+            },
+            {
+              "path": "p2p/base/wrapping_active_ice_controller_unittest.cc",
+              "range": {
+                "startLine": 283,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "  time_controller.AdvanceTime(recheck_delay);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7ef2853b38f02986ba04fa6ab1f1dc1092ce782f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
