@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad9667e_06b76236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-04-10T14:06:34Z",
+      "side": 1,
+      "message": "PTAL Henrik, thank you! Have I missed any files that need updating?",
+      "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
