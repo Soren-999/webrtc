@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c5ba28_ad231e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T14:31:54Z",
+      "side": 1,
+      "message": "Great minds think alike :-) (in this case, gemini and you....)\nI ignored the FEC mechanisms, however, which likely means that few wildcards will be generated in practice.\nIt will be interesting to see if enabling this flag by default will hurt or not.",
+      "parentUuid": "5809265a_010df30a",
+      "revId": "c6b59eb8cc3bfec136cebef3ce177617ba24adab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16576f40_857b4af9",
