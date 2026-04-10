@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9505c5_2ff3d558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T14:34:57Z",
+      "side": 1,
+      "message": "Right, which preserves the symmetry that deadbeef was worried about.",
+      "parentUuid": "187d3440_8900e6b4",
+      "revId": "c6b59eb8cc3bfec136cebef3ce177617ba24adab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16576f40_857b4af9",
