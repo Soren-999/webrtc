@@ -67,6 +67,7 @@
 #include "rtc_base/platform_thread_types.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/system/inline.h"
+#include "rtc_base/system/rtc_export.h"
 
 #if !defined(NDEBUG) || defined(DLOG_ALWAYS_ON)
 #define RTC_DLOG_IS_ON 1
@@ -436,7 +437,7 @@ ToStringVal MakeVal(const T& x) {
 }
 
 #if RTC_LOG_ENABLED()
-void Log(const LogArgType* fmt, ...);
+RTC_EXPORT void Log(const LogArgType* fmt, ...);
 #else
 inline void Log(const LogArgType* fmt, ...) {
   // Do nothing, shouldn't be invoked
@@ -603,7 +604,7 @@ class LogMessage {
   // is empty. If `severity` is smaller than the global severity and if the
   // `streams_` collection is empty, the LogMessage will be considered a noop
   // LogMessage.
-  static bool IsNoop(LoggingSeverity severity);
+  RTC_EXPORT static bool IsNoop(LoggingSeverity severity);
   // Version of IsNoop that uses fewer instructions at the call site, since the
   // caller doesn't have to pass an argument.
   template <LoggingSeverity S>
@@ -816,6 +817,5 @@ inline const char* AdaptString(const std::string& str) {
 #endif
 
 }  // namespace webrtc
-
 
 #endif  // RTC_BASE_LOGGING_H_

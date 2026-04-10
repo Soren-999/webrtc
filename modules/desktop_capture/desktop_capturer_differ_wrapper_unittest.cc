@@ -154,7 +154,7 @@ void ExecuteCapturer(DesktopCapturerDifferWrapper* capturer,
   capturer->CaptureFrame();
 }
 
-void ExecuteDifferWrapperTest(Clock* clock,
+void ExecuteDifferWrapperTest(Clock& clock,
                               bool with_hints,
                               bool enlarge_updated_region,
                               bool random_updated_region,
@@ -166,7 +166,7 @@ void ExecuteDifferWrapperTest(Clock* clock,
   frame_generator.set_desktop_frame_painter(&frame_painter);
   std::unique_ptr<FakeDesktopCapturer> fake(new FakeDesktopCapturer());
   fake->set_frame_generator(&frame_generator);
-  DesktopCapturerDifferWrapper capturer(std::move(fake));
+  DesktopCapturerDifferWrapper capturer(std::move(fake), clock);
   MockDesktopCapturerCallback callback;
   frame_generator.set_provide_updated_region_hints(with_hints);
   frame_generator.set_enlarge_updated_region(enlarge_updated_region);
@@ -204,7 +204,7 @@ void ExecuteDifferWrapperTest(Clock* clock,
                              frame_generator.size()->height())},
       check_result, updated_region_should_exactly_match);
 
-  Random random(clock->TimeInMilliseconds());
+  Random random(clock.TimeInMilliseconds());
   // Fuzzing tests.
   for (int i = 0; i < 1000; i++) {
     if (enlarge_updated_region) {
@@ -231,27 +231,27 @@ void ExecuteDifferWrapperTest(Clock* clock,
 
 TEST(DesktopCapturerDifferWrapperTest, CaptureWithoutHints) {
   Clock* clock = Clock::GetRealTimeClock();
-  ExecuteDifferWrapperTest(clock, false, false, false, true);
+  ExecuteDifferWrapperTest(*clock, false, false, false, true);
 }
 
 TEST(DesktopCapturerDifferWrapperTest, CaptureWithHints) {
   Clock* clock = Clock::GetRealTimeClock();
-  ExecuteDifferWrapperTest(clock, true, false, false, true);
+  ExecuteDifferWrapperTest(*clock, true, false, false, true);
 }
 
 TEST(DesktopCapturerDifferWrapperTest, CaptureWithEnlargedHints) {
   Clock* clock = Clock::GetRealTimeClock();
-  ExecuteDifferWrapperTest(clock, true, true, false, true);
+  ExecuteDifferWrapperTest(*clock, true, true, false, true);
 }
 
 TEST(DesktopCapturerDifferWrapperTest, CaptureWithRandomHints) {
   Clock* clock = Clock::GetRealTimeClock();
-  ExecuteDifferWrapperTest(clock, true, false, true, true);
+  ExecuteDifferWrapperTest(*clock, true, false, true, true);
 }
 
 TEST(DesktopCapturerDifferWrapperTest, CaptureWithEnlargedAndRandomHints) {
   Clock* clock = Clock::GetRealTimeClock();
-  ExecuteDifferWrapperTest(clock, true, true, true, true);
+  ExecuteDifferWrapperTest(*clock, true, true, true, true);
 }
 
 // When hints are provided, DesktopCapturerDifferWrapper has a slightly better
@@ -270,28 +270,28 @@ TEST(DesktopCapturerDifferWrapperTest, CaptureWithEnlargedAndRandomHints) {
 TEST(DesktopCapturerDifferWrapperTest, DISABLED_CaptureWithoutHintsPerf) {
   Clock* clock = Clock::GetRealTimeClock();
   const Timestamp started = clock->CurrentTime();
-  ExecuteDifferWrapperTest(clock, false, false, false, false);
+  ExecuteDifferWrapperTest(*clock, false, false, false, false);
   ASSERT_LE(clock->CurrentTime() - started, TimeDelta::Millis(15000));
 }
 
 TEST(DesktopCapturerDifferWrapperTest, DISABLED_CaptureWithHintsPerf) {
   Clock* clock = Clock::GetRealTimeClock();
   const Timestamp started = clock->CurrentTime();
-  ExecuteDifferWrapperTest(clock, true, false, false, false);
+  ExecuteDifferWrapperTest(*clock, true, false, false, false);
   ASSERT_LE(clock->CurrentTime() - started, TimeDelta::Millis(15000));
 }
 
 TEST(DesktopCapturerDifferWrapperTest, DISABLED_CaptureWithEnlargedHintsPerf) {
   Clock* clock = Clock::GetRealTimeClock();
   const Timestamp started = clock->CurrentTime();
-  ExecuteDifferWrapperTest(clock, true, true, false, false);
+  ExecuteDifferWrapperTest(*clock, true, true, false, false);
   ASSERT_LE(clock->CurrentTime() - started, TimeDelta::Millis(15000));
 }
 
 TEST(DesktopCapturerDifferWrapperTest, DISABLED_CaptureWithRandomHintsPerf) {
   Clock* clock = Clock::GetRealTimeClock();
   const Timestamp started = clock->CurrentTime();
-  ExecuteDifferWrapperTest(clock, true, false, true, false);
+  ExecuteDifferWrapperTest(*clock, true, false, true, false);
   ASSERT_LE(clock->CurrentTime() - started, TimeDelta::Millis(15000));
 }
 
@@ -299,7 +299,7 @@ TEST(DesktopCapturerDifferWrapperTest,
      DISABLED_CaptureWithEnlargedAndRandomHintsPerf) {
   Clock* clock = Clock::GetRealTimeClock();
   const Timestamp started = clock->CurrentTime();
-  ExecuteDifferWrapperTest(clock, true, true, true, false);
+  ExecuteDifferWrapperTest(*clock, true, true, true, false);
   ASSERT_LE(clock->CurrentTime() - started, TimeDelta::Millis(15000));
 }
 

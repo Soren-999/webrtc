@@ -29,6 +29,7 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/system/rtc_export.h"
 #include "rtc_base/thread_annotations.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -138,7 +139,13 @@ class RTC_EXPORT DxgiDuplicatorController {
 
   // A private constructor to ensure consumers to use
   // DxgiDuplicatorController::Instance().
-  DxgiDuplicatorController();
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the constructor that takes a Clock&")]]
+  DxgiDuplicatorController()
+      : DxgiDuplicatorController(*Clock::GetRealTimeClock()) {}
+
+  explicit DxgiDuplicatorController(Clock& clock);
 
   // Not implemented: The singleton DxgiDuplicatorController instance should not
   // be deleted.
@@ -248,6 +255,8 @@ class RTC_EXPORT DxgiDuplicatorController {
 
   // The count of references which are now "living".
   std::atomic_int refcount_;
+
+  Clock& clock_;
 
   // This lock must be locked whenever accessing any of the following objects.
   Mutex mutex_;

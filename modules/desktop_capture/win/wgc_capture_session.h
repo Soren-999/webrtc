@@ -33,18 +33,36 @@
 
 namespace webrtc {
 
+class Clock;
+
 class WgcCaptureSession final {
  public:
   // WgcCaptureSession supports capturing a window as well as a screen.
   // If it is a window, `source_id` is the HWND of the window to be
   // captured, which is never `0`'. If it is a screen, `source_id` is a number
   // in a 0-based monitor index.
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the constructor that takes a Clock&")]]
   WgcCaptureSession(
       intptr_t source_id,
       Microsoft::WRL::ComPtr<ID3D11Device> d3d11_device,
       Microsoft::WRL::ComPtr<
           ABI::Windows::Graphics::Capture::IGraphicsCaptureItem> item,
-      ABI::Windows::Graphics::SizeInt32 size);
+      ABI::Windows::Graphics::SizeInt32 size)
+      : WgcCaptureSession(source_id,
+                          std::move(d3d11_device),
+                          std::move(item),
+                          size,
+                          *Clock::GetRealTimeClock()) {}
+
+  WgcCaptureSession(
+      intptr_t source_id,
+      Microsoft::WRL::ComPtr<ID3D11Device> d3d11_device,
+      Microsoft::WRL::ComPtr<
+          ABI::Windows::Graphics::Capture::IGraphicsCaptureItem> item,
+      ABI::Windows::Graphics::SizeInt32 size,
+      Clock& clock);
 
   // Disallow copy and assign.
   WgcCaptureSession(const WgcCaptureSession&) = delete;
@@ -263,6 +281,7 @@ class WgcCaptureSession final {
   bool has_first_frame_arrived_ = false;
 
   SequenceChecker sequence_checker_;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

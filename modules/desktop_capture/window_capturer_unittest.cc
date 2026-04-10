@@ -12,10 +12,12 @@
 #include <string>
 #include <utility>
 
+#include "api/environment/environment.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_frame.h"
 #include "modules/desktop_capture/desktop_geometry.h"
+#include "test/create_test_environment.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -25,7 +27,7 @@ class WindowCapturerTest : public ::testing::Test,
  public:
   void SetUp() override {
     capturer_ = DesktopCapturer::CreateWindowCapturer(
-        DesktopCaptureOptions::CreateDefault());
+        DesktopCaptureOptions::CreateDefault(), env_.clock());
     ASSERT_TRUE(capturer_);
   }
 
@@ -38,6 +40,7 @@ class WindowCapturerTest : public ::testing::Test,
   }
 
  protected:
+  const Environment env_ = CreateTestEnvironment();
   std::unique_ptr<DesktopCapturer> capturer_;
   std::unique_ptr<DesktopFrame> frame_;
 };

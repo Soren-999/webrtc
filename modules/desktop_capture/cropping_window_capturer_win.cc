@@ -139,8 +139,8 @@ struct TopWindowVerifierContext : public SelectedWindowContext {
 
 class CroppingWindowCapturerWin : public CroppingWindowCapturer {
  public:
-  explicit CroppingWindowCapturerWin(const DesktopCaptureOptions& options)
-      : CroppingWindowCapturer(options),
+  CroppingWindowCapturerWin(const DesktopCaptureOptions& options, Clock& clock)
+      : CroppingWindowCapturer(options, clock),
         enumerate_current_process_windows_(
             options.enumerate_current_process_windows()),
         full_screen_window_detector_(options.full_screen_window_detector()) {}
@@ -191,12 +191,11 @@ void CroppingWindowCapturerWin::CaptureFrame() {
               return false;
 
             // Filter out windows not visible on current desktop
-            std::erase_if(
-                result, [this](const auto& source) {
-                  HWND hwnd = reinterpret_cast<HWND>(source.id);
-                  return !window_capture_helper_
-                              .IsWindowVisibleOnCurrentDesktop(hwnd);
-                });
+            std::erase_if(result, [this](const auto& source) {
+              HWND hwnd = reinterpret_cast<HWND>(source.id);
+              return !window_capture_helper_.IsWindowVisibleOnCurrentDesktop(
+                  hwnd);
+            });
 
             sources->swap(result);
             return true;
@@ -332,11 +331,13 @@ WindowId CroppingWindowCapturerWin::GetWindowToCapture() const {
 
 // static
 std::unique_ptr<DesktopCapturer> CroppingWindowCapturer::CreateCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
   std::unique_ptr<DesktopCapturer> capturer(
-      new CroppingWindowCapturerWin(options));
+      new CroppingWindowCapturerWin(options, clock));
   if (capturer && options.detect_updated_region()) {
-    capturer.reset(new DesktopCapturerDifferWrapper(std::move(capturer)));
+    capturer.reset(
+        new DesktopCapturerDifferWrapper(std::move(capturer), clock));
   }
 
   return capturer;

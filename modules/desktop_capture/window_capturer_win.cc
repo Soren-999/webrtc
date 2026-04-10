@@ -28,11 +28,12 @@ namespace webrtc {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
   RTC_LOG(LS_INFO) << "DesktopCapturer::CreateRawWindowCapturer "
                       "creates DesktopCapturer of type WindowCapturerWinGdi";
   std::unique_ptr<DesktopCapturer> capturer(
-      WindowCapturerWinGdi::CreateRawWindowCapturer(options));
+      WindowCapturerWinGdi::CreateRawWindowCapturer(options, clock));
 #if defined(RTC_ENABLE_WIN_WGC)
   if (options.allow_wgc_capturer_fallback() &&
       rtc_win::GetVersion() >= rtc_win::Version::VERSION_WIN11) {
@@ -50,7 +51,7 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
     capturer = std::make_unique<FallbackDesktopCapturerWrapper>(
         std::move(capturer),
         WgcCapturerWin::CreateRawWindowCapturer(
-            options, /*allow_delayed_capturable_check*/ true));
+            options, /*allow_delayed_capturable_check*/ true, clock));
   }
 #endif  // defined(RTC_ENABLE_WIN_WGC)
   return capturer;

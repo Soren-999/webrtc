@@ -22,14 +22,18 @@
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/shared_memory.h"
 #include "rtc_base/logging.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
 CroppingWindowCapturer::CroppingWindowCapturer(
-    const DesktopCaptureOptions& options)
+    const DesktopCaptureOptions& options,
+    Clock& clock)
     : options_(options),
+      clock_(clock),
       callback_(nullptr),
-      window_capturer_(DesktopCapturer::CreateRawWindowCapturer(options)),
+      window_capturer_(
+          DesktopCapturer::CreateRawWindowCapturer(options, clock)),
       selected_window_(kNullWindowId),
       excluded_window_(kNullWindowId) {}
 
@@ -48,7 +52,8 @@ void CroppingWindowCapturer::SetSharedMemoryFactory(
 void CroppingWindowCapturer::CaptureFrame() {
   if (ShouldUseScreenCapturer()) {
     if (!screen_capturer_) {
-      screen_capturer_ = DesktopCapturer::CreateRawScreenCapturer(options_);
+      screen_capturer_ =
+          DesktopCapturer::CreateRawScreenCapturer(options_, clock_);
       if (excluded_window_) {
         screen_capturer_->SetExcludedWindow(excluded_window_);
       }
@@ -133,8 +138,9 @@ bool CroppingWindowCapturer::IsOccluded(const DesktopVector& pos) {
 // the regular window capturer is used.
 // static
 std::unique_ptr<DesktopCapturer> CroppingWindowCapturer::CreateCapturer(
-    const DesktopCaptureOptions& options) {
-  return DesktopCapturer::CreateWindowCapturer(options);
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
+  return DesktopCapturer::CreateWindowCapturer(options, clock);
 }
 #endif
 

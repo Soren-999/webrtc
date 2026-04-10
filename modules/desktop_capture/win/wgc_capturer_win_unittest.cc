@@ -37,6 +37,7 @@
 #include "rtc_base/time_utils.h"
 #include "rtc_base/win/scoped_com_initializer.h"
 #include "rtc_base/win/windows_version.h"
+#include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/metrics.h"
 #include "test/gtest.h"
 
@@ -137,7 +138,8 @@ class WgcCapturerWinTest : public ::testing::TestWithParam<CaptureType>,
   void SetUpForWindowCapture(int window_width = kMediumWindowWidth,
                              int window_height = kMediumWindowHeight) {
     capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
-        DesktopCaptureOptions::CreateDefault());
+        DesktopCaptureOptions::CreateDefault(), false,
+        *Clock::GetRealTimeClock());
     CreateWindowOnSeparateThread(window_width, window_height);
     StartWindowThreadMessageLoop();
     source_id_ = GetTestWindowIdFromSourceList();
@@ -145,7 +147,8 @@ class WgcCapturerWinTest : public ::testing::TestWithParam<CaptureType>,
 
   void SetUpForScreenCapture(const DesktopCaptureOptions& options =
                                  DesktopCaptureOptions::CreateDefault()) {
-    capturer_ = WgcCapturerWin::CreateRawScreenCapturer(options);
+    capturer_ = WgcCapturerWin::CreateRawScreenCapturer(
+        options, *Clock::GetRealTimeClock());
     source_id_ = GetScreenIdFromSourceList();
   }
 
@@ -324,11 +327,12 @@ TEST_P(WgcCapturerWinTest, SelectValidSource) {
 TEST_P(WgcCapturerWinTest, SelectInvalidSource) {
   if (GetParam() == CaptureType::kWindow) {
     capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
-        DesktopCaptureOptions::CreateDefault());
+        DesktopCaptureOptions::CreateDefault(), false,
+        *Clock::GetRealTimeClock());
     source_id_ = kNullWindowId;
   } else {
     capturer_ = WgcCapturerWin::CreateRawScreenCapturer(
-        DesktopCaptureOptions::CreateDefault());
+        DesktopCaptureOptions::CreateDefault(), *Clock::GetRealTimeClock());
     source_id_ = kInvalidScreenId;
   }
 
@@ -505,7 +509,8 @@ class WgcCapturerWindowTest : public WgcCapturerWinTest {
 
 TEST_F(WgcCapturerWindowTest, FocusOnWindow) {
   capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
-      DesktopCaptureOptions::CreateDefault());
+      DesktopCaptureOptions::CreateDefault(), false,
+      *Clock::GetRealTimeClock());
   window_info_ = CreateTestWindow(kWindowTitle);
   source_id_ = GetScreenIdFromSourceList();
 
@@ -542,7 +547,8 @@ TEST_F(WgcCapturerWindowTest, UnsupportedWindowStyle) {
   window_info_ = CreateTestWindow(kWindowTitle, kMediumWindowWidth,
                                   kMediumWindowHeight, WS_EX_TOOLWINDOW);
   capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
-      DesktopCaptureOptions::CreateDefault());
+      DesktopCaptureOptions::CreateDefault(), false,
+      *Clock::GetRealTimeClock());
   DesktopCapturer::SourceList sources;
   EXPECT_TRUE(capturer_->GetSourceList(&sources));
   auto it = std::find_if(
@@ -660,9 +666,11 @@ class WgcCapturerFullScreenDetectorTest : public WgcCapturerWindowTest {
         make_ref_counted<FullScreenWindowDetector>(
             [](DesktopCapturer::SourceId sourceId) {
               return std::make_unique<FullScreenPowerPointHandler>(sourceId);
-            }));
+            },
+            *Clock::GetRealTimeClock()));
 
-    capturer_ = WgcCapturerWin::CreateRawWindowCapturer(result);
+    capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
+        result, false, *Clock::GetRealTimeClock());
     wgc_capturer_ = static_cast<WgcCapturerWin*>(capturer_.get());
 
     editor_window_ = CreateEditorWindow();
@@ -879,7 +887,8 @@ class WgcCapturerTextureTest : public ::testing::TestWithParam<CaptureType>,
                              int window_height = kMediumWindowHeight) {
     auto options = DesktopCaptureOptions::CreateDefault();
     options.set_allow_wgc_using_texture(true);
-    capturer_ = WgcCapturerWin::CreateRawWindowCapturer(options);
+    capturer_ = WgcCapturerWin::CreateRawWindowCapturer(
+        options, false, *Clock::GetRealTimeClock());
     CreateWindowOnSeparateThread(window_width, window_height);
     StartWindowThreadMessageLoop();
     source_id_ = GetTestWindowIdFromSourceList();
@@ -888,7 +897,8 @@ class WgcCapturerTextureTest : public ::testing::TestWithParam<CaptureType>,
   void SetUpForScreenCapture() {
     auto options = DesktopCaptureOptions::CreateDefault();
     options.set_allow_wgc_using_texture(true);
-    capturer_ = WgcCapturerWin::CreateRawScreenCapturer(options);
+    capturer_ = WgcCapturerWin::CreateRawScreenCapturer(
+        options, *Clock::GetRealTimeClock());
     source_id_ = GetScreenIdFromSourceList();
   }
 

@@ -102,7 +102,14 @@ BOOL CALLBACK OwnedWindowCollector(HWND hwnd, LPARAM param) {
 
 WindowCapturerWinGdi::WindowCapturerWinGdi(
     bool enumerate_current_process_windows)
-    : enumerate_current_process_windows_(enumerate_current_process_windows) {}
+    : WindowCapturerWinGdi(enumerate_current_process_windows,
+                           *Clock::GetRealTimeClock()) {}
+
+WindowCapturerWinGdi::WindowCapturerWinGdi(
+    bool enumerate_current_process_windows,
+    Clock& clock)
+    : enumerate_current_process_windows_(enumerate_current_process_windows),
+      clock_(clock) {}
 WindowCapturerWinGdi::~WindowCapturerWinGdi() {}
 
 bool WindowCapturerWinGdi::GetSourceList(SourceList* sources) {
@@ -162,7 +169,7 @@ void WindowCapturerWinGdi::Start(Callback* callback) {
 
 void WindowCapturerWinGdi::CaptureFrame() {
   RTC_DCHECK(callback_);
-  int64_t capture_start_time_nanos = TimeNanos();
+  Timestamp capture_start_time = clock_.CurrentTime();
 
   CaptureResults results = CaptureFrame(/*capture_owned_windows*/ true);
   if (!results.frame) {
@@ -173,8 +180,7 @@ void WindowCapturerWinGdi::CaptureFrame() {
     return;
   }
 
-  int capture_time_ms =
-      (TimeNanos() - capture_start_time_nanos) / kNumNanosecsPerMillisec;
+  int capture_time_ms = (clock_.CurrentTime() - capture_start_time).ms();
   RTC_HISTOGRAM_COUNTS_1000(
       "WebRTC.DesktopCapture.Win.WindowGdiCapturerFrameTime", capture_time_ms);
   results.frame->set_capture_time_ms(capture_time_ms);
@@ -362,7 +368,7 @@ WindowCapturerWinGdi::CaptureResults WindowCapturerWinGdi::CaptureFrame(
       if (!owned_windows_.empty()) {
         if (!owned_window_capturer_) {
           owned_window_capturer_ = std::make_unique<WindowCapturerWinGdi>(
-              enumerate_current_process_windows_);
+              enumerate_current_process_windows_, clock_);
         }
 
         // Owned windows are stored in top-down z-order, so this iterates in
@@ -404,9 +410,10 @@ WindowCapturerWinGdi::CaptureResults WindowCapturerWinGdi::CaptureFrame(
 
 // static
 std::unique_ptr<DesktopCapturer> WindowCapturerWinGdi::CreateRawWindowCapturer(
-    const DesktopCaptureOptions& options) {
-  return std::unique_ptr<DesktopCapturer>(
-      new WindowCapturerWinGdi(options.enumerate_current_process_windows()));
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
+  return std::unique_ptr<DesktopCapturer>(new WindowCapturerWinGdi(
+      options.enumerate_current_process_windows(), clock));
 }
 
 }  // namespace webrtc

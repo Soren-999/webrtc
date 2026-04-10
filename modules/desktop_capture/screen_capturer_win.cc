@@ -26,11 +26,12 @@ namespace webrtc {
 namespace {
 
 std::unique_ptr<DesktopCapturer> CreateScreenCapturerWinDirectx(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
   RTC_LOG(LS_INFO) << "DesktopCapturer::CreateRawScreenCapturer creates "
                       "DesktopCapturer of type ScreenCapturerWinDirectx";
   std::unique_ptr<DesktopCapturer> capturer(
-      new ScreenCapturerWinDirectx(options));
+      new ScreenCapturerWinDirectx(options, clock));
   capturer.reset(new BlankDetectorDesktopCapturerWrapper(
       std::move(capturer), RgbaColor(0, 0, 0, 0)));
   return capturer;
@@ -40,11 +41,13 @@ std::unique_ptr<DesktopCapturer> CreateScreenCapturerWinDirectx(
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
   // Default capturer if no options are enabled is GDI.
   RTC_LOG(LS_INFO) << "DesktopCapturer::CreateRawScreenCapturer "
                       "creates DesktopCapturer of type ScreenCapturerWinGdi";
-  std::unique_ptr<DesktopCapturer> capturer(new ScreenCapturerWinGdi(options));
+  std::unique_ptr<DesktopCapturer> capturer(
+      new ScreenCapturerWinGdi(options, clock));
 
   // If DirectX is enabled use it as main capturer with GDI as fallback.
   if (options.allow_directx_capturer()) {
@@ -53,7 +56,7 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
     auto dxgi_duplicator_controller = DxgiDuplicatorController::Instance();
     if (ScreenCapturerWinDirectx::IsSupported()) {
       capturer.reset(new FallbackDesktopCapturerWrapper(
-          CreateScreenCapturerWinDirectx(options), std::move(capturer)));
+          CreateScreenCapturerWinDirectx(options, clock), std::move(capturer)));
       return capturer;
     }
   }

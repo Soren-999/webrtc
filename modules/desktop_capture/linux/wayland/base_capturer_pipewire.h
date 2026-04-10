@@ -23,6 +23,7 @@
 #include "modules/portal/portal_request_response.h"
 #include "modules/portal/xdg_session_details.h"
 #include "rtc_base/system/rtc_export.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -37,10 +38,20 @@ class RTC_EXPORT BaseCapturerPipeWire
   // available.
   static bool IsSupported();
 
+  [[deprecated("Use the constructor that takes a Clock&")]]
   BaseCapturerPipeWire(const DesktopCaptureOptions& options, CaptureType type);
+
+  BaseCapturerPipeWire(const DesktopCaptureOptions& options,
+                       CaptureType type,
+                       Clock& clock);
+  [[deprecated("Use the constructor that takes a Clock&")]]
   BaseCapturerPipeWire(
       const DesktopCaptureOptions& options,
       std::unique_ptr<xdg_portal::ScreenCapturePortalInterface> portal);
+  BaseCapturerPipeWire(
+      const DesktopCaptureOptions& options,
+      std::unique_ptr<xdg_portal::ScreenCapturePortalInterface> portal,
+      Clock& clock);
   ~BaseCapturerPipeWire() override;
 
   BaseCapturerPipeWire(const BaseCapturerPipeWire&) = delete;
@@ -94,6 +105,7 @@ class RTC_EXPORT BaseCapturerPipeWire
   // to be restored later using SelectSource().
   SourceId source_id_ = 0;
   std::unique_ptr<xdg_portal::ScreenCapturePortalInterface> portal_;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

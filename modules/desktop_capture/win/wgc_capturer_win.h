@@ -31,6 +31,8 @@
 
 namespace webrtc {
 
+class Clock;
+
 // Checks if the WGC API is present and supported on the system.
 bool IsWgcSupported(CaptureType capture_type);
 
@@ -87,22 +89,56 @@ class ScreenEnumerator final : public SourceEnumerator {
 // capturer appropriate for the type of source they want to capture.
 class WgcCapturerWin : public DesktopCapturer {
  public:
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the constructor that takes a Clock&")]]
   WgcCapturerWin(const DesktopCaptureOptions& options,
                  std::unique_ptr<WgcCaptureSourceFactory> source_factory,
                  std::unique_ptr<SourceEnumerator> source_enumerator,
-                 bool allow_delayed_capturable_check);
+                 bool allow_delayed_capturable_check)
+      : WgcCapturerWin(options,
+                       std::move(source_factory),
+                       std::move(source_enumerator),
+                       allow_delayed_capturable_check,
+                       *Clock::GetRealTimeClock()) {}
+
+  WgcCapturerWin(const DesktopCaptureOptions& options,
+                 std::unique_ptr<WgcCaptureSourceFactory> source_factory,
+                 std::unique_ptr<SourceEnumerator> source_enumerator,
+                 bool allow_delayed_capturable_check,
+                 Clock& clock);
 
   WgcCapturerWin(const WgcCapturerWin&) = delete;
   WgcCapturerWin& operator=(const WgcCapturerWin&) = delete;
 
   ~WgcCapturerWin() override;
 
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateRawWindowCapturer(
       const DesktopCaptureOptions& options,
-      bool allow_delayed_capturable_check = false);
+      bool allow_delayed_capturable_check = false) {
+    return CreateRawWindowCapturer(options, allow_delayed_capturable_check,
+                                   *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateRawWindowCapturer(
+      const DesktopCaptureOptions& options,
+      bool allow_delayed_capturable_check,
+      Clock& clock);
+
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
+  static std::unique_ptr<DesktopCapturer> CreateRawScreenCapturer(
+      const DesktopCaptureOptions& options) {
+    return CreateRawScreenCapturer(options, *Clock::GetRealTimeClock());
+  }
 
   static std::unique_ptr<DesktopCapturer> CreateRawScreenCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
   // DesktopCapturer interface.
   bool GetSourceList(SourceList* sources) override;
@@ -192,6 +228,7 @@ class WgcCapturerWin : public DesktopCapturer {
 
   // Used to make sure that we only log the usage of fullscreen detection once.
   bool fullscreen_usage_logged_ = false;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

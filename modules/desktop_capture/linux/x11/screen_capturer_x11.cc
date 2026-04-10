@@ -17,12 +17,14 @@
 #include <X11/extensions/Xrandr.h>
 #include <X11/extensions/damagewire.h>
 #include <X11/extensions/randr.h>
+
+#include "api/units/timestamp.h"
+#include "system_wrappers/include/clock.h"
 // X11 creates a CurrentTime macro, which causes compilation errors when
 // including webrtc::Clock.
 #undef CurrentTime
 #include <dlfcn.h>
 
-#include <cstdint>
 #include <memory>
 #include <utility>
 
@@ -40,12 +42,11 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/sanitizer.h"
-#include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
 
 namespace webrtc {
 
-ScreenCapturerX11::ScreenCapturerX11() {
+ScreenCapturerX11::ScreenCapturerX11(Clock& clock) : clock_(clock) {
   helper_.SetLogGridSize(4);
 }
 
@@ -247,7 +248,7 @@ void ScreenCapturerX11::Start(Callback* callback) {
 
 void ScreenCapturerX11::CaptureFrame() {
   TRACE_EVENT0("webrtc", "ScreenCapturerX11::CaptureFrame");
-  int64_t capture_start_time_nanos = TimeNanos();
+  Timestamp capture_start_time = clock_.CurrentTime();
 
   queue_.MoveToNextFrame();
   if (queue_.current_frame() && queue_.current_frame()->IsShared()) {
@@ -288,8 +289,7 @@ void ScreenCapturerX11::CaptureFrame() {
   }
 
   last_invalid_region_ = result->updated_region();
-  result->set_capture_time_ms((TimeNanos() - capture_start_time_nanos) /
-                              kNumNanosecsPerMillisec);
+  result->set_capture_time_ms((clock_.CurrentTime() - capture_start_time).ms());
   result->set_capturer_id(DesktopCapturerId::kX11CapturerLinux);
   callback_->OnCaptureResult(Result::SUCCESS, std::move(result));
 }
@@ -511,13 +511,14 @@ void ScreenCapturerX11::DeinitXlib() {
 
 // static
 std::unique_ptr<DesktopCapturer> ScreenCapturerX11::CreateRawScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
   if (!options.x_display())
     return nullptr;
 
   RTC_LOG(LS_INFO) << "ScreenCapturerX11::CreateRawScreenCapturer creates "
                       "DesktopCapturer of type ScreenCapturerX11";
-  std::unique_ptr<ScreenCapturerX11> capturer(new ScreenCapturerX11());
+  std::unique_ptr<ScreenCapturerX11> capturer(new ScreenCapturerX11(clock));
   if (!capturer->Init(options)) {
     RTC_LOG(LS_INFO)
         << "ScreenCapturerX11::CreateRawScreenCapturer "

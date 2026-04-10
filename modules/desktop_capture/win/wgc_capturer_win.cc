@@ -36,6 +36,7 @@
 #include "rtc_base/win/get_activation_factory.h"
 #include "rtc_base/win/hstring.h"
 #include "rtc_base/win/windows_version.h"
+#include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/metrics.h"
 
 namespace WGC = ABI::Windows::Graphics::Capture;
@@ -164,12 +165,14 @@ WgcCapturerWin::WgcCapturerWin(
     const DesktopCaptureOptions& options,
     std::unique_ptr<WgcCaptureSourceFactory> source_factory,
     std::unique_ptr<SourceEnumerator> source_enumerator,
-    bool allow_delayed_capturable_check)
+    bool allow_delayed_capturable_check,
+    Clock& clock)
     : options_(options),
       source_factory_(std::move(source_factory)),
       source_enumerator_(std::move(source_enumerator)),
       allow_delayed_capturable_check_(allow_delayed_capturable_check),
-      full_screen_window_detector_(options.full_screen_window_detector()) {
+      full_screen_window_detector_(options.full_screen_window_detector()),
+      clock_(clock) {
   if (!core_messaging_library_) {
     core_messaging_library_ = LoadLibraryW(kCoreMessagingDll);
   }
@@ -190,20 +193,22 @@ WgcCapturerWin::~WgcCapturerWin() {
 // static
 std::unique_ptr<DesktopCapturer> WgcCapturerWin::CreateRawWindowCapturer(
     const DesktopCaptureOptions& options,
-    bool allow_delayed_capturable_check) {
+    bool allow_delayed_capturable_check,
+    Clock& clock) {
   return std::make_unique<WgcCapturerWin>(
       options, std::make_unique<WgcWindowSourceFactory>(),
       std::make_unique<WindowEnumerator>(
           options.enumerate_current_process_windows()),
-      allow_delayed_capturable_check);
+      allow_delayed_capturable_check, clock);
 }
 
 // static
 std::unique_ptr<DesktopCapturer> WgcCapturerWin::CreateRawScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
   return std::make_unique<WgcCapturerWin>(
       options, std::make_unique<WgcScreenSourceFactory>(),
-      std::make_unique<ScreenEnumerator>(), false);
+      std::make_unique<ScreenEnumerator>(), false, clock);
 }
 
 bool WgcCapturerWin::GetSourceList(SourceList* sources) {
@@ -385,7 +390,7 @@ void WgcCapturerWin::CaptureFrame() {
     }
   }
 
-  int64_t capture_start_time_nanos = TimeNanos();
+  int64_t capture_start_time_nanos = clock_.CurrentTime().ns();
 
   WgcCaptureSession* capture_session = nullptr;
   std::map<SourceId, WgcCaptureSession>::iterator session_iter =
@@ -406,7 +411,7 @@ void WgcCapturerWin::CaptureFrame() {
             std::piecewise_construct,
             std::forward_as_tuple(capture_source_->GetSourceId()),
             std::forward_as_tuple(capture_source_->GetSourceId(), d3d11_device_,
-                                  item, capture_source_->GetSize()));
+                                  item, capture_source_->GetSize(), clock_));
     RTC_DCHECK(iter_success_pair.second);
     capture_session = &iter_success_pair.first->second;
   } else {
@@ -443,8 +448,8 @@ void WgcCapturerWin::CaptureFrame() {
     return;
   }
 
-  int capture_time_ms =
-      (TimeNanos() - capture_start_time_nanos) / kNumNanosecsPerMillisec;
+  int capture_time_ms = (clock_.CurrentTime().ns() - capture_start_time_nanos) /
+                        kNumNanosecsPerMillisec;
   RTC_HISTOGRAM_COUNTS_1000("WebRTC.DesktopCapture.Win.WgcCapturerFrameTime",
                             capture_time_ms);
   frame->set_capture_time_ms(capture_time_ms);

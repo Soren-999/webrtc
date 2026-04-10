@@ -37,6 +37,7 @@
 #include "rtc_base/win/create_direct3d_device.h"
 #include "rtc_base/win/get_activation_factory.h"
 #include "rtc_base/win/windows_version.h"
+#include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/metrics.h"
 
 using Microsoft::WRL::ComPtr;
@@ -159,11 +160,13 @@ IFACEMETHODIMP WgcCaptureSession::AgileFrameArrivedHandler::Invoke(
 WgcCaptureSession::WgcCaptureSession(intptr_t source_id,
                                      ComPtr<ID3D11Device> d3d11_device,
                                      ComPtr<WGC::IGraphicsCaptureItem> item,
-                                     ABI::Windows::Graphics::SizeInt32 size)
+                                     ABI::Windows::Graphics::SizeInt32 size,
+                                     Clock& clock)
     : d3d11_device_(std::move(d3d11_device)),
       item_(std::move(item)),
       size_(size),
-      source_id_(source_id) {
+      source_id_(source_id),
+      clock_(clock) {
   is_window_source_ = ::IsWindow(reinterpret_cast<HWND>(source_id_));
 }
 
@@ -364,7 +367,7 @@ bool WgcCaptureSession::WaitForFirstFrame() {
   }
 
   RTC_CHECK(has_first_frame_arrived_event_);
-  int64_t first_frame_event_wait_start = TimeMillis();
+  int64_t first_frame_event_wait_start = clock_.CurrentTime().ms();
   // Only start the frame polling once the first frame becomes available.
   if (!has_first_frame_arrived_event_->Wait(
           TimeDelta::Millis(kFirstFrameTimeoutMs))) {
@@ -375,7 +378,8 @@ bool WgcCaptureSession::WaitForFirstFrame() {
     return false;
   }
 
-  RecordGetFirstFrameTime(TimeMillis() - first_frame_event_wait_start);
+  RecordGetFirstFrameTime(clock_.CurrentTime().ms() -
+                          first_frame_event_wait_start);
   RecordWaitForFirstFrameResult(WaitForFirstFrameResult::kSuccess);
   has_first_frame_arrived_ = true;
   RemoveFrameArrivedEventHandler();

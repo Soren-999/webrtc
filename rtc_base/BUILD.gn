@@ -467,6 +467,7 @@ rtc_library("logging") {
     "../api/task_queue",
     "../api/units:timestamp",
     "synchronization:mutex",
+    "system:rtc_export",
     "//third_party/abseil-cpp/absl/base:core_headers",
     "//third_party/abseil-cpp/absl/base:no_destructor",
     "//third_party/abseil-cpp/absl/strings",

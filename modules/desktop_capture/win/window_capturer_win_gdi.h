@@ -20,12 +20,18 @@
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/win/window_capture_utils.h"
 #include "modules/desktop_capture/window_finder_win.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
 class WindowCapturerWinGdi : public DesktopCapturer {
  public:
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the constructor that takes a Clock&")]]
   explicit WindowCapturerWinGdi(bool enumerate_current_process_windows);
+
+  WindowCapturerWinGdi(bool enumerate_current_process_windows, Clock& clock);
 
   // Disallow copy and assign
   WindowCapturerWinGdi(const WindowCapturerWinGdi&) = delete;
@@ -33,8 +39,15 @@ class WindowCapturerWinGdi : public DesktopCapturer {
 
   ~WindowCapturerWinGdi() override;
 
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateRawWindowCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options) {
+    return CreateRawWindowCapturer(options, *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateRawWindowCapturer(
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
   // DesktopCapturer interface.
   void Start(Callback* callback) override;
@@ -72,6 +85,7 @@ class WindowCapturerWinGdi : public DesktopCapturer {
 
   std::vector<HWND> owned_windows_;
   std::unique_ptr<WindowCapturerWinGdi> owned_window_capturer_;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

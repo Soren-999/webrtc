@@ -40,6 +40,7 @@
 #include <vector>
 
 #include "api/scoped_refptr.h"
+#include "api/units/timestamp.h"
 #include "media/base/video_common.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_capturer.h"
@@ -51,6 +52,7 @@
 #include "modules/desktop_capture/mouse_cursor.h"
 #include "modules/desktop_capture/screen_capture_frame_queue.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
+#include "modules/desktop_capture/shared_memory.h"
 #include "modules/portal/pipewire_utils.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
@@ -58,7 +60,7 @@
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
-#include "rtc_base/time_utils.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -80,8 +82,9 @@ constexpr PipeWireVersion kDropSingleModifierMinVersion = {.major = 0,
 
 class SharedScreenCastStreamPrivate {
  public:
-  SharedScreenCastStreamPrivate();
-  explicit SharedScreenCastStreamPrivate(std::unique_ptr<EglDmaBuf> egl_dmabuf);
+  explicit SharedScreenCastStreamPrivate(Clock* clock);
+  SharedScreenCastStreamPrivate(std::unique_ptr<EglDmaBuf> egl_dmabuf,
+                                Clock* clock);
   ~SharedScreenCastStreamPrivate();
 
   bool StartScreenCastStream(uint32_t stream_node_id,
@@ -206,6 +209,7 @@ class SharedScreenCastStreamPrivate {
   static void OnRenegotiateFormat(void* data, uint64_t);
 
   DesktopCapturer::Callback* callback_;
+  Clock& clock_;
 };
 
 void SharedScreenCastStreamPrivate::OnCoreError(void* data,
@@ -445,11 +449,17 @@ void SharedScreenCastStreamPrivate::OnRenegotiateFormat(void* data, uint64_t) {
   }
 }
 
-SharedScreenCastStreamPrivate::SharedScreenCastStreamPrivate() {}
+SharedScreenCastStreamPrivate::SharedScreenCastStreamPrivate(Clock* clock)
+    : clock_(*clock) {
+  RTC_DCHECK(clock);
+}
 
 SharedScreenCastStreamPrivate::SharedScreenCastStreamPrivate(
-    std::unique_ptr<EglDmaBuf> egl_dmabuf)
-    : egl_dmabuf_(std::move(egl_dmabuf)) {}
+    std::unique_ptr<EglDmaBuf> egl_dmabuf,
+    Clock* clock)
+    : egl_dmabuf_(std::move(egl_dmabuf)), clock_(*clock) {
+  RTC_DCHECK(clock);
+}
 
 SharedScreenCastStreamPrivate::~SharedScreenCastStreamPrivate() {
   StopAndCleanupStream();
@@ -741,7 +751,7 @@ void SharedScreenCastStreamPrivate::UpdateFrameUpdatedRegions(
 
 RTC_NO_SANITIZE("cfi-icall")
 void SharedScreenCastStreamPrivate::ProcessBuffer(pw_buffer* buffer) {
-  int64_t capture_start_time_nanos = TimeNanos();
+  Timestamp capture_start_time = clock_.CurrentTime();
   if (callback_) {
     callback_->OnFrameCaptureStart();
   }
@@ -957,8 +967,8 @@ void SharedScreenCastStreamPrivate::ProcessBuffer(pw_buffer* buffer) {
 
     frame = latest_available_frame_->Share();
     frame->set_capturer_id(DesktopCapturerId::kWaylandCapturerLinux);
-    frame->set_capture_time_ms((TimeNanos() - capture_start_time_nanos) /
-                               kNumNanosecsPerMillisec);
+    frame->set_capture_time_ms(
+        (clock_.CurrentTime() - capture_start_time).ms());
     if (use_damage_region_) {
       frame->mutable_updated_region()->Swap(&damage_region_);
       damage_region_.Clear();
@@ -1074,27 +1084,32 @@ void SharedScreenCastStreamPrivate::ConvertRGBxToBGRx(uint8_t* frame,
   }
 }
 
-SharedScreenCastStream::SharedScreenCastStream()
-    : private_(std::make_unique<SharedScreenCastStreamPrivate>()) {}
+SharedScreenCastStream::SharedScreenCastStream(Clock* clock)
+    : private_(std::make_unique<SharedScreenCastStreamPrivate>(clock)) {}
 
 SharedScreenCastStream::SharedScreenCastStream(
-    std::unique_ptr<EglDmaBuf> egl_dmabuf)
-    : private_(std::make_unique<SharedScreenCastStreamPrivate>(
-          std::move(egl_dmabuf))) {}
+    std::unique_ptr<EglDmaBuf> egl_dmabuf,
+    Clock* clock)
+    : private_(
+          std::make_unique<SharedScreenCastStreamPrivate>(std::move(egl_dmabuf),
+                                                          clock)) {}
 
 SharedScreenCastStream::~SharedScreenCastStream() {}
 
-scoped_refptr<SharedScreenCastStream> SharedScreenCastStream::CreateDefault() {
+scoped_refptr<SharedScreenCastStream> SharedScreenCastStream::CreateDefault(
+    Clock* clock) {
   // Explicit new, to access non-public constructor.
-  return scoped_refptr<SharedScreenCastStream>(new SharedScreenCastStream());
+  return scoped_refptr<SharedScreenCastStream>(
+      new SharedScreenCastStream(clock));
 }
 
 scoped_refptr<SharedScreenCastStream>
 SharedScreenCastStream::CreateWithEglDmaBuf(
-    std::unique_ptr<EglDmaBuf> egl_dmabuf) {
+    std::unique_ptr<EglDmaBuf> egl_dmabuf,
+    Clock* clock) {
   // Explicit new, to access non-public constructor.
   return scoped_refptr<SharedScreenCastStream>(
-      new SharedScreenCastStream(std::move(egl_dmabuf)));
+      new SharedScreenCastStream(std::move(egl_dmabuf), clock));
 }
 
 bool SharedScreenCastStream::StartScreenCastStream(uint32_t stream_node_id) {

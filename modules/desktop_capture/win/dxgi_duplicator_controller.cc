@@ -33,6 +33,7 @@
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/time_utils.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -82,7 +83,8 @@ webrtc::scoped_refptr<DxgiDuplicatorController>
 DxgiDuplicatorController::Instance() {
   // The static instance won't be deleted to ensure it can be used by other
   // threads even during program exiting.
-  static DxgiDuplicatorController* instance = new DxgiDuplicatorController();
+  static DxgiDuplicatorController* instance =
+      new DxgiDuplicatorController(*Clock::GetRealTimeClock());
   return scoped_refptr<DxgiDuplicatorController>(instance);
 }
 
@@ -92,7 +94,8 @@ bool DxgiDuplicatorController::IsCurrentSessionSupported() {
   return current_session_id != kInvalidSessionId && current_session_id != 0;
 }
 
-DxgiDuplicatorController::DxgiDuplicatorController() : refcount_(0) {}
+DxgiDuplicatorController::DxgiDuplicatorController(Clock& clock)
+    : refcount_(0), clock_(clock) {}
 
 void DxgiDuplicatorController::AddRef() {
   int refcount = (++refcount_);
@@ -515,7 +518,7 @@ bool DxgiDuplicatorController::EnsureFrameCaptured(Context* context,
     shared_frame = fallback_frame.get();
   }
 
-  const int64_t start_ms = TimeMillis();
+  const int64_t start_ms = clock_.TimeInMilliseconds();
   while (GetNumFramesCaptured(monitor_id) < frames_to_skip) {
     if (monitor_id < 0) {
       if (!DoDuplicateAll(context, shared_frame)) {
@@ -532,7 +535,7 @@ bool DxgiDuplicatorController::EnsureFrameCaptured(Context* context,
       break;
     }
 
-    if (TimeMillis() - start_ms > timeout_ms) {
+    if (clock_.TimeInMilliseconds() - start_ms > timeout_ms) {
       RTC_LOG(LS_ERROR) << "Failed to capture " << frames_to_skip
                         << " frames "
                            "within "

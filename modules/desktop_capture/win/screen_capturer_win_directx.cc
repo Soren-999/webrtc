@@ -112,11 +112,19 @@ int ScreenCapturerWinDirectx::GetIndexFromScreenId(
 }
 
 ScreenCapturerWinDirectx::ScreenCapturerWinDirectx()
-    : controller_(DxgiDuplicatorController::Instance()) {}
+    : ScreenCapturerWinDirectx(*Clock::GetRealTimeClock()) {}
+
+ScreenCapturerWinDirectx::ScreenCapturerWinDirectx(Clock& clock)
+    : controller_(DxgiDuplicatorController::Instance()), clock_(clock) {}
 
 ScreenCapturerWinDirectx::ScreenCapturerWinDirectx(
     const DesktopCaptureOptions& options)
-    : ScreenCapturerWinDirectx() {
+    : ScreenCapturerWinDirectx(options, *Clock::GetRealTimeClock()) {}
+
+ScreenCapturerWinDirectx::ScreenCapturerWinDirectx(
+    const DesktopCaptureOptions& options,
+    Clock& clock)
+    : controller_(DxgiDuplicatorController::Instance()), clock_(clock) {
   options_ = options;
 }
 
@@ -139,7 +147,7 @@ void ScreenCapturerWinDirectx::CaptureFrame() {
   RTC_DCHECK(callback_);
   TRACE_EVENT0("webrtc", "ScreenCapturerWinDirectx::CaptureFrame");
 
-  int64_t capture_start_time_nanos = TimeNanos();
+  Timestamp capture_start_time = clock_.CurrentTime();
 
   // Note that the [] operator will create the ScreenCaptureFrameQueue if it
   // doesn't exist, so this is safe.
@@ -200,8 +208,7 @@ void ScreenCapturerWinDirectx::CaptureFrame() {
       std::unique_ptr<DesktopFrame> frame =
           frames.current_frame()->frame()->Share();
 
-      int capture_time_ms =
-          (TimeNanos() - capture_start_time_nanos) / kNumNanosecsPerMillisec;
+      int capture_time_ms = (clock_.CurrentTime() - capture_start_time).ms();
       RTC_HISTOGRAM_COUNTS_1000(
           "WebRTC.DesktopCapture.Win.DirectXCapturerFrameTime",
           capture_time_ms);

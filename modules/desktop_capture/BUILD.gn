@@ -58,6 +58,7 @@ if (rtc_include_tests) {
       ":desktop_capture",
       "../../api:function_view",
       "../../api:scoped_refptr",
+      "../../api/environment",
       "../../rtc_base:checks",
       "../../rtc_base:logging",
       "../../rtc_base:platform_thread",
@@ -71,6 +72,8 @@ if (rtc_include_tests) {
         ":screen_drawer",
         "../../rtc_base:base64",
         "../../rtc_base:threading",
+        "../../system_wrappers",
+        "../../test:create_test_environment",
         "../../test:test_support",
       ]
       sources += [
@@ -162,6 +165,7 @@ if (rtc_include_tests) {
       ":desktop_capture",
       ":desktop_capture_mock",
       ":primitives",
+      "../../api/environment",
       "../../api/units:time_delta",
       "../../api/units:timestamp",
       "../../rtc_base:checks",
@@ -171,6 +175,7 @@ if (rtc_include_tests) {
       "../../rtc_base:threading",
       "../../rtc_base:timeutils",
       "../../system_wrappers",
+      "../../test:create_test_environment",
       "../../test:test_support",
     ]
 
@@ -286,9 +291,12 @@ rtc_library("desktop_capture") {
   visibility = [ "*" ]
   defines = []
   deps = [
+    "../../api/units:time_delta",
+    "../../api/units:timestamp",
     "../../media:video_common",
     "../../rtc_base/containers:flat_map",
     "../../rtc_base/containers:flat_set",
+    "../../system_wrappers",
     "//third_party/abseil-cpp/absl/memory",
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/abseil-cpp/absl/strings:string_view",
@@ -667,6 +675,7 @@ if (is_mac) {
       "../../api:refcountedbase",
       "../../api:scoped_refptr",
       "../../api:sequence_checker",
+      "../../api/units:timestamp",
       "../../rtc_base:checks",
       "../../rtc_base:event_tracer",
       "../../rtc_base:logging",
@@ -676,6 +685,7 @@ if (is_mac) {
       "../../rtc_base/synchronization:mutex",
       "../../rtc_base/system:rtc_export",
       "../../sdk:helpers_objc",
+      "../../system_wrappers",
       "//third_party/abseil-cpp/absl/base:core_headers",
       "//third_party/abseil-cpp/absl/strings:str_format",
     ]

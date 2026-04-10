@@ -30,6 +30,7 @@
 #include "modules/desktop_capture/screen_capture_frame_queue.h"
 #include "modules/desktop_capture/screen_capturer_helper.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -43,14 +44,18 @@ namespace webrtc {
 class ScreenCapturerX11 : public DesktopCapturer,
                           public SharedXDisplay::XEventHandler {
  public:
-  ScreenCapturerX11();
+  [[deprecated("Use the constructor that takes a Clock&")]]
+  explicit ScreenCapturerX11();
+
+  explicit ScreenCapturerX11(Clock& clock);
   ~ScreenCapturerX11() override;
 
   ScreenCapturerX11(const ScreenCapturerX11&) = delete;
   ScreenCapturerX11& operator=(const ScreenCapturerX11&) = delete;
 
   static std::unique_ptr<DesktopCapturer> CreateRawScreenCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
   // TODO(ajwong): Do we really want this to be synchronous?
   bool Init(const DesktopCaptureOptions& options);
@@ -141,6 +146,7 @@ class ScreenCapturerX11 : public DesktopCapturer,
   DesktopRegion last_invalid_region_;
 
   std::unique_ptr<XAtomCache> atom_cache_;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

@@ -11,6 +11,7 @@
 #include <cstddef>
 #include <memory>
 
+#include "api/environment/environment.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_frame.h"
@@ -19,6 +20,7 @@
 #include "modules/desktop_capture/mock_desktop_capturer_callback.h"
 #include "modules/desktop_capture/shared_memory.h"
 #include "rtc_base/logging.h"  // IWYU pragma: keep
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 
@@ -36,7 +38,7 @@ class ScreenCapturerTest : public ::testing::Test {
  public:
   void SetUp() override {
     capturer_ = DesktopCapturer::CreateScreenCapturer(
-        DesktopCaptureOptions::CreateDefault());
+        DesktopCaptureOptions::CreateDefault(), env_.clock());
     ASSERT_TRUE(capturer_);
   }
 
@@ -48,7 +50,7 @@ class ScreenCapturerTest : public ::testing::Test {
   void MaybeCreateDirectxCapturer() {
     DesktopCaptureOptions options(DesktopCaptureOptions::CreateDefault());
     options.set_allow_directx_capturer(true);
-    capturer_ = DesktopCapturer::CreateScreenCapturer(options);
+    capturer_ = DesktopCapturer::CreateScreenCapturer(options, env_.clock());
   }
 
   bool CreateDirectxCapturer() {
@@ -62,6 +64,7 @@ class ScreenCapturerTest : public ::testing::Test {
   }
 #endif  // defined(WEBRTC_WIN)
 
+  const Environment env_ = CreateTestEnvironment();
   std::unique_ptr<DesktopCapturer> capturer_;
   MockDesktopCapturerCallback callback_;
 };

@@ -23,6 +23,7 @@
 #include "absl/strings/match.h"
 #include "absl/strings/string_view.h"
 #include "api/function_view.h"
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/mac/window_list_utils.h"
 
 namespace webrtc {
@@ -74,7 +75,7 @@ class FullScreenMacApplicationHandler : public FullScreenApplicationHandler {
   using CachePredicate = FunctionView<bool(const DesktopCapturer::Source&)>;
 
   void InvalidateCacheIfNeeded(const DesktopCapturer::SourceList& source_list,
-                               int64_t timestamp,
+                               Timestamp timestamp,
                                CachePredicate predicate) const {
     if (timestamp != cache_timestamp_) {
       cache_sources_.clear();
@@ -86,7 +87,7 @@ class FullScreenMacApplicationHandler : public FullScreenApplicationHandler {
 
   WindowId FindFullScreenWindowWithSamePid(
       const DesktopCapturer::SourceList& source_list,
-      int64_t timestamp) const {
+      Timestamp timestamp) const {
     InvalidateCacheIfNeeded(source_list, timestamp,
                             [&](const DesktopCapturer::Source& src) {
                               return src.id != GetSourceId() &&
@@ -127,7 +128,7 @@ class FullScreenMacApplicationHandler : public FullScreenApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& source_list,
-      int64_t timestamp) const override {
+      Timestamp timestamp) const override {
     return !ignore_original_window_ && IsWindowOnScreen(GetSourceId())
                ? 0
                : FindFullScreenWindowWithSamePid(source_list, timestamp);
@@ -137,7 +138,7 @@ class FullScreenMacApplicationHandler : public FullScreenApplicationHandler {
   const TitlePredicate title_predicate_;
   const int owner_pid_;
   const bool ignore_original_window_;
-  mutable int64_t cache_timestamp_ = 0;
+  mutable Timestamp cache_timestamp_ = Timestamp::Zero();
   mutable DesktopCapturer::SourceList cache_sources_;
 };
 
@@ -165,7 +166,7 @@ class OpenOfficeApplicationHandler : public FullScreenMacApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& source_list,
-      int64_t timestamp) const override {
+      Timestamp timestamp) const override {
     InvalidateCacheIfNeeded(source_list, timestamp,
                             [&](const DesktopCapturer::Source& src) {
                               return GetWindowOwnerPid(src.id) == owner_pid_;
