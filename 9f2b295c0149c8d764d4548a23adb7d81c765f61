@@ -457,6 +457,30 @@
       },
       "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2e1482_675929ea",
+        "filename": "rtc_base/thread_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T09:12:56Z",
+      "side": 1,
+      "message": "This particular change was only thought of as a workaround for circular dependencies in the case of logging the name of the thread. However, as pointed out, it wasn\u0027t necessary to do that.\n\nYes, BlockingCall can be implemented on top of TQ (it\u0027s what the proxies do btw for better or worse).",
+      "parentUuid": "d349a841_4909e91d",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
