@@ -1032,12 +1032,14 @@ TEST_F(RtpTransceiverTestWithFakeCall,
       /*on_negotiation_needed=*/[] {});
 
   EXPECT_FALSE(transceiver->HasChannel());
+  ScopedOperationsBatcher worker_batcher(context()->worker_thread());
   ScopedOperationsBatcher network_batcher(context()->network_thread());
   transceiver->CreateChannel(
       "0", call_.get(), MediaConfig(), /*srtp_required=*/false, CryptoOptions(),
       audio_options, VideoOptions(), nullptr,
       [](absl::string_view) -> RtpTransportInternal* { return nullptr; },
-      network_batcher);
+      worker_batcher, network_batcher);
+  EXPECT_TRUE(worker_batcher.Run().ok());
   EXPECT_TRUE(network_batcher.Run().ok());
 
   ASSERT_TRUE(transceiver->HasChannel());
