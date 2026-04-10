@@ -22,7 +22,7 @@ FullScreenApplicationHandler::FullScreenApplicationHandler(
 
 DesktopCapturer::SourceId FullScreenApplicationHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList&,
-    int64_t) const {
+    Timestamp) const {
   return 0;
 }
 

@@ -22,6 +22,7 @@
 #include "modules/desktop_capture/mouse_cursor.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
 #include "rtc_base/system/rtc_export.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -55,9 +56,11 @@ class RTC_EXPORT SharedScreenCastStream
     virtual ~Observer() = default;
   };
 
-  static scoped_refptr<SharedScreenCastStream> CreateDefault();
+  static scoped_refptr<SharedScreenCastStream> CreateDefault(
+      Clock* clock = Clock::GetRealTimeClock());
   static scoped_refptr<SharedScreenCastStream> CreateWithEglDmaBuf(
-      std::unique_ptr<EglDmaBuf> egl_dmabuf);
+      std::unique_ptr<EglDmaBuf> egl_dmabuf,
+      Clock* clock = Clock::GetRealTimeClock());
 
   bool StartScreenCastStream(uint32_t stream_node_id);
   bool StartScreenCastStream(uint32_t stream_node_id,
@@ -99,8 +102,8 @@ class RTC_EXPORT SharedScreenCastStream
   ~SharedScreenCastStream();
 
  protected:
-  SharedScreenCastStream();
-  explicit SharedScreenCastStream(std::unique_ptr<EglDmaBuf> egl_dmabuf);
+  explicit SharedScreenCastStream(Clock* clock);
+  SharedScreenCastStream(std::unique_ptr<EglDmaBuf> egl_dmabuf, Clock* clock);
 
  private:
   friend class SharedScreenCastStreamPrivate;

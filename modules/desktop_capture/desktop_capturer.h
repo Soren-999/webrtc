@@ -27,6 +27,20 @@
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/shared_memory.h"
 #include "rtc_base/system/rtc_export.h"
+// X11 defines CurrentTime as 0L, which conflicts with
+// webrtc::Clock::CurrentTime.
+#ifdef CurrentTime
+#pragma push_macro("CurrentTime")
+#undef CurrentTime
+#define WEBRTC_RESTORE_CURRENT_TIME
+#endif
+
+#include "system_wrappers/include/clock.h"
+
+#ifdef WEBRTC_RESTORE_CURRENT_TIME
+#pragma pop_macro("CurrentTime")
+#undef WEBRTC_RESTORE_CURRENT_TIME
+#endif
 
 namespace webrtc {
 
@@ -177,17 +191,44 @@ class RTC_EXPORT DesktopCapturer {
   virtual bool IsOccluded(const DesktopVector& pos);
 
   // Creates a DesktopCapturer instance which targets to capture windows.
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateWindowCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options) {
+    return CreateWindowCapturer(options, *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateWindowCapturer(
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
   // Creates a DesktopCapturer instance which targets to capture screens.
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateScreenCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options) {
+    return CreateScreenCapturer(options, *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateScreenCapturer(
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
   // Creates a DesktopCapturer instance which targets to capture windows and
   // screens.
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateGenericCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options) {
+    return CreateGenericCapturer(options, *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateGenericCapturer(
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
 #if defined(WEBRTC_USE_PIPEWIRE) || defined(WEBRTC_USE_X11)
   static bool IsRunningUnderWayland();
@@ -207,13 +248,31 @@ class RTC_EXPORT DesktopCapturer {
 
   // Creates a platform specific DesktopCapturer instance which targets to
   // capture windows.
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateRawWindowCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options) {
+    return CreateRawWindowCapturer(options, *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateRawWindowCapturer(
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
   // Creates a platform specific DesktopCapturer instance which targets to
   // capture screens.
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateRawScreenCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options) {
+    return CreateRawScreenCapturer(options, *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateRawScreenCapturer(
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 };
 
 }  // namespace webrtc

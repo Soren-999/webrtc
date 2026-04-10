@@ -147,7 +147,7 @@ FullScreenPowerPointHandler::FullScreenPowerPointHandler(
 
 DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     const DesktopCapturer::SourceList& window_list,
-    int64_t timestamp) const {
+    Timestamp timestamp) const {
   if (window_list.empty()) {
     return 0;
   }
@@ -346,7 +346,7 @@ class OpenOfficeApplicationHandler : public FullScreenApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
-      int64_t timestamp) const override {
+      Timestamp timestamp) const override {
     if (window_list.empty()) {
       return 0;
     }

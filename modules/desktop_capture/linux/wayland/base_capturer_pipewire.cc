@@ -16,6 +16,7 @@
 #include <memory>
 #include <utility>
 
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/delegated_source_list_controller.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
@@ -28,8 +29,8 @@
 #include "modules/portal/xdg_session_details.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/logging.h"
-#include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -55,20 +56,35 @@ bool BaseCapturerPipeWire::IsSupported() {
 
 BaseCapturerPipeWire::BaseCapturerPipeWire(const DesktopCaptureOptions& options,
                                            CaptureType type)
-    : BaseCapturerPipeWire(options,
-                           std::make_unique<ScreenCastPortal>(
-                               type,
-                               this,
-                               options.prefer_cursor_embedded())) {
+    : BaseCapturerPipeWire(options, type, *Clock::GetRealTimeClock()) {}
+
+BaseCapturerPipeWire::BaseCapturerPipeWire(const DesktopCaptureOptions& options,
+                                           CaptureType type,
+                                           Clock& clock)
+    : BaseCapturerPipeWire(
+          options,
+          std::make_unique<ScreenCastPortal>(type,
+                                             this,
+                                             options.prefer_cursor_embedded()),
+          clock) {
   is_screencast_portal_ = true;
 }
 
 BaseCapturerPipeWire::BaseCapturerPipeWire(
     const DesktopCaptureOptions& options,
     std::unique_ptr<ScreenCapturePortalInterface> portal)
+    : BaseCapturerPipeWire(options,
+                           std::move(portal),
+                           *Clock::GetRealTimeClock()) {}
+
+BaseCapturerPipeWire::BaseCapturerPipeWire(
+    const DesktopCaptureOptions& options,
+    std::unique_ptr<ScreenCapturePortalInterface> portal,
+    Clock& clock)
     : options_(options),
       is_screencast_portal_(false),
-      portal_(std::move(portal)) {
+      portal_(std::move(portal)),
+      clock_(clock) {
   source_id_ = RestoreTokenManager::GetInstance().GetUnusedId();
   options_.screencast_stream()->SetUseDamageRegion(
       options_.pipewire_use_damage_region());
@@ -86,8 +102,7 @@ void BaseCapturerPipeWire::OnScreenCastRequestResult(RequestResponse result,
   // Reset the value of capturer_failed_ in case we succeed below. If we fail,
   // then it'll set it to the right value again soon enough.
   capturer_failed_ = false;
-  if (result != RequestResponse::kSuccess ||
-      !options_.screencast_stream() ||
+  if (result != RequestResponse::kSuccess || !options_.screencast_stream() ||
       !options_.screencast_stream()->StartScreenCastStream(
           stream_node_id, fd, options_.get_width(), options_.get_height(),
           options_.prefer_cursor_embedded(),
@@ -173,7 +188,7 @@ void BaseCapturerPipeWire::CaptureFrame() {
     return;
   }
 
-  int64_t capture_start_time_nanos = TimeNanos();
+  Timestamp capture_start_time = clock_.CurrentTime();
   std::unique_ptr<DesktopFrame> frame =
       options_.screencast_stream()->CaptureFrame();
 
@@ -186,8 +201,7 @@ void BaseCapturerPipeWire::CaptureFrame() {
   // the frame, see ScreenCapturerX11::CaptureFrame.
 
   frame->set_capturer_id(DesktopCapturerId::kWaylandCapturerLinux);
-  frame->set_capture_time_ms((TimeNanos() - capture_start_time_nanos) /
-                             kNumNanosecsPerMillisec);
+  frame->set_capture_time_ms((clock_.CurrentTime() - capture_start_time).ms());
   callback_->OnCaptureResult(Result::SUCCESS, std::move(frame));
 }
 

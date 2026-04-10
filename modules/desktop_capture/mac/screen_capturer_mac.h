@@ -31,6 +31,7 @@
 
 namespace webrtc {
 
+class Clock;
 class DisplayStreamManager;
 
 // A class to perform video frame capturing for mac.
@@ -39,7 +40,8 @@ class ScreenCapturerMac final : public DesktopCapturer {
   ScreenCapturerMac(
       scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
       bool detect_updated_region,
-      bool allow_iosurface);
+      bool allow_iosurface,
+      Clock& clock);
   ~ScreenCapturerMac() override;
 
   ScreenCapturerMac(const ScreenCapturerMac&) = delete;
@@ -114,6 +116,7 @@ class ScreenCapturerMac final : public DesktopCapturer {
 
   // Start, CaptureFrame and destructor have to called in the same thread.
   SequenceChecker thread_checker_;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

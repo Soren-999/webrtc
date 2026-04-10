@@ -19,6 +19,7 @@
 #include "rtc_base/time_utils.h"
 #include "rtc_base/trace_event.h"
 #include "sdk/objc/helpers/scoped_cftyperef.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -151,10 +152,12 @@ webrtc::ScopedCFTypeRef<CGImageRef> CreateExcludedWindowRegionImage(
 ScreenCapturerMac::ScreenCapturerMac(
     webrtc::scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
     bool detect_updated_region,
-    bool allow_iosurface)
+    bool allow_iosurface,
+    Clock& clock)
     : detect_updated_region_(detect_updated_region),
       desktop_config_monitor_(desktop_config_monitor),
-      desktop_frame_provider_(allow_iosurface) {
+      desktop_frame_provider_(allow_iosurface),
+      clock_(clock) {
   RTC_LOG(LS_INFO) << "Allow IOSurface: " << allow_iosurface;
   thread_checker_.Detach();
 }
@@ -201,7 +204,7 @@ void ScreenCapturerMac::Start(Callback* callback) {
 void ScreenCapturerMac::CaptureFrame() {
   RTC_DCHECK(thread_checker_.IsCurrent());
   TRACE_EVENT0("webrtc", "creenCapturerMac::CaptureFrame");
-  int64_t capture_start_time_nanos = TimeNanos();
+  int64_t capture_start_time_nanos = clock_.CurrentTime().ns();
 
   queue_.MoveToNextFrame();
   if (queue_.current_frame() && queue_.current_frame()->IsShared()) {
@@ -270,7 +273,7 @@ void ScreenCapturerMac::CaptureFrame() {
   helper_.set_size_most_recent(new_frame->size());
 
   new_frame->set_capture_time_ms(
-      (webrtc::TimeNanos() - capture_start_time_nanos) /
+      (clock_.CurrentTime().ns() - capture_start_time_nanos) /
       webrtc::kNumNanosecsPerMillisec);
   callback_->OnCaptureResult(Result::SUCCESS, std::move(new_frame));
 }

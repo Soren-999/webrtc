@@ -18,7 +18,7 @@ namespace webrtc {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options, Clock& clock) {
   if (!options.configuration_monitor()) {
     return nullptr;
   }
@@ -26,7 +26,7 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
   if (options.allow_sck_capturer()) {
     // This will return nullptr on systems that don't support ScreenCaptureKit.
     std::unique_ptr<DesktopCapturer> sck_capturer =
-        CreateScreenCapturerSck(options);
+        CreateScreenCapturerSck(options, clock);
     if (sck_capturer) {
       RTC_LOG(LS_INFO)
           << "video capture: DesktopCapturer::CreateRawScreenCapturer creates "
@@ -41,7 +41,8 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
   auto capturer =
       std::make_unique<ScreenCapturerMac>(options.configuration_monitor(),
                                           options.detect_updated_region(),
-                                          options.allow_iosurface());
+                                          options.allow_iosurface(),
+                                          clock);
   if (!capturer->Init()) {
     return nullptr;
   }

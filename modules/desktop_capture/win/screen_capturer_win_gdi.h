@@ -25,6 +25,7 @@
 #include "modules/desktop_capture/shared_memory.h"
 #include "modules/desktop_capture/win/display_configuration_monitor.h"
 #include "modules/desktop_capture/win/scoped_thread_desktop.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -36,7 +37,11 @@ namespace webrtc {
 // be used if that functionality is necessary.
 class ScreenCapturerWinGdi : public DesktopCapturer {
  public:
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the constructor that takes a Clock&")]]
   explicit ScreenCapturerWinGdi(const DesktopCaptureOptions& options);
+  ScreenCapturerWinGdi(const DesktopCaptureOptions& options, Clock& clock);
   ~ScreenCapturerWinGdi() override;
 
   ScreenCapturerWinGdi(const ScreenCapturerWinGdi&) = delete;
@@ -81,6 +86,7 @@ class ScreenCapturerWinGdi : public DesktopCapturer {
 
   HMODULE dwmapi_library_ = NULL;
   DwmEnableCompositionFunc composition_func_ = nullptr;
+  Clock& clock_;
 };
 
 }  // namespace webrtc
