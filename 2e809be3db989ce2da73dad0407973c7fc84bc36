@@ -111,6 +111,24 @@
       ],
       "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad37c42_60b4463e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T12:55:39Z",
+      "side": 1,
+      "message": "There\u0027s a reason for that though since an upcoming change will allow for batching the CreateChannel() code, which will be different. The SetChannelForTest code will eventually be removed.",
+      "parentUuid": "05ad984c_31af3a4f",
+      "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
