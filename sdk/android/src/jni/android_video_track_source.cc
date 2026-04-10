@@ -19,7 +19,6 @@
 #include "api/environment/environment.h"
 #include "api/media_stream_interface.h"
 #include "api/scoped_refptr.h"
-#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_rotation.h"
@@ -76,8 +75,7 @@ AndroidVideoTrackSource::AndroidVideoTrackSource(Thread* signaling_thread,
       clock_(env_.has_value() ? env_->clock() : *Clock::GetRealTimeClock()),
       signaling_thread_(signaling_thread),
       is_screencast_(is_screencast),
-      align_timestamps_(align_timestamps),
-      safety_(PendingTaskSafetyFlag::Create()) {
+      align_timestamps_(align_timestamps) {
   RTC_LOG(LS_INFO) << "AndroidVideoTrackSource ctor";
 }
 AndroidVideoTrackSource::~AndroidVideoTrackSource() = default;
@@ -97,7 +95,9 @@ void AndroidVideoTrackSource::SetState(JNIEnv* env, jboolean j_is_live) {
       FireOnChanged();
     } else {
       signaling_thread_->PostTask(
-          SafeTask(safety_, [this] { FireOnChanged(); }));
+          [this_ref = scoped_refptr<AndroidVideoTrackSource>(this)] {
+            this_ref->FireOnChanged();
+          });
     }
   }
 }
