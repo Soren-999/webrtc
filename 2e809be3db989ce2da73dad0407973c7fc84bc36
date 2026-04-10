@@ -129,6 +129,24 @@
       "parentUuid": "05ad984c_31af3a4f",
       "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1b788f_c1f120a7",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T12:57:59Z",
+      "side": 1,
+      "message": "Acknowledged. Perhaps a TODO would make this clear?",
+      "parentUuid": "0ad37c42_60b4463e",
+      "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
