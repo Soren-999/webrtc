@@ -24,9 +24,14 @@
 
 namespace webrtc {
 
+class Clock;
+
 class ScreenCapturerFuchsia final : public DesktopCapturer {
  public:
-  ScreenCapturerFuchsia();
+  [[deprecated("Use the constructor that takes a Clock&")]]
+  explicit ScreenCapturerFuchsia();
+
+  explicit ScreenCapturerFuchsia(Clock& clock);
   ~ScreenCapturerFuchsia() override;
 
   // DesktopCapturer interface.
@@ -56,6 +61,7 @@ class ScreenCapturerFuchsia final : public DesktopCapturer {
   // Dimensions of the screen we are capturing
   uint32_t width_;
   uint32_t height_;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

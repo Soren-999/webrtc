@@ -15,6 +15,7 @@
 #include <memory>
 #include <utility>
 
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/desktop_capture_metadata.h"
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_capturer.h"
@@ -25,7 +26,7 @@
 #include "modules/desktop_capture/shared_desktop_frame.h"
 #include "modules/desktop_capture/shared_memory.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/time_utils.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -153,7 +154,13 @@ void CompareFrames(const DesktopFrame& old_frame,
 
 DesktopCapturerDifferWrapper::DesktopCapturerDifferWrapper(
     std::unique_ptr<DesktopCapturer> base_capturer)
-    : base_capturer_(std::move(base_capturer)) {
+    : DesktopCapturerDifferWrapper(std::move(base_capturer),
+                                   *Clock::GetRealTimeClock()) {}
+
+DesktopCapturerDifferWrapper::DesktopCapturerDifferWrapper(
+    std::unique_ptr<DesktopCapturer> base_capturer,
+    Clock& clock)
+    : base_capturer_(std::move(base_capturer)), clock_(clock) {
   RTC_DCHECK(base_capturer_);
 }
 
@@ -202,7 +209,7 @@ DesktopCaptureMetadata DesktopCapturerDifferWrapper::GetMetadata() {
 void DesktopCapturerDifferWrapper::OnCaptureResult(
     Result result,
     std::unique_ptr<DesktopFrame> input_frame) {
-  int64_t start_time_nanos = TimeNanos();
+  Timestamp start_time = clock_.CurrentTime();
   if (!input_frame) {
     callback_->OnCaptureResult(result, nullptr);
     return;
@@ -231,8 +238,7 @@ void DesktopCapturerDifferWrapper::OnCaptureResult(
   last_frame_ = frame->Share();
 
   frame->set_capture_time_ms(frame->capture_time_ms() +
-                             (TimeNanos() - start_time_nanos) /
-                                 kNumNanosecsPerMillisec);
+                             (clock_.CurrentTime() - start_time).ms());
   callback_->OnCaptureResult(result, std::move(frame));
 }
 

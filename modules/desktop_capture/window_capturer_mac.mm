@@ -216,7 +216,7 @@ void WindowCapturerMac::CaptureFrame() {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options, Clock& /*clock*/) {
   RTC_LOG(LS_INFO) << "video capture: DesktopCapturer::CreateRawWindowCapturer "
                       "creates DesktopCapturer of type WindowCapturerMac";
   return std::unique_ptr<DesktopCapturer>(new WindowCapturerMac(

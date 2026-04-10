@@ -50,11 +50,11 @@ DesktopCaptureOptions DesktopCaptureOptions::CreateDefault() {
       make_ref_counted<DesktopConfigurationMonitor>());
   result.set_full_screen_window_detector(
       make_ref_counted<FullScreenWindowDetector>(
-          CreateFullScreenMacApplicationHandler));
+          CreateFullScreenMacApplicationHandler, *Clock::GetRealTimeClock()));
 #elif defined(WEBRTC_WIN)
   result.set_full_screen_window_detector(
       make_ref_counted<FullScreenWindowDetector>(
-          CreateFullScreenWinApplicationHandler));
+          CreateFullScreenWinApplicationHandler, *Clock::GetRealTimeClock()));
 #endif
   return result;
 }

@@ -24,6 +24,7 @@
 #include "rtc_base/time_utils.h"
 #include "sck_picker_handle.h"
 #include "sdk/objc/helpers/scoped_cftyperef.h"
+#include "system_wrappers/include/clock.h"
 
 using webrtc::DesktopFrameIOSurface;
 
@@ -58,9 +59,11 @@ namespace webrtc {
 class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
     : public DesktopCapturer {
  public:
-  explicit ScreenCapturerSck(const DesktopCaptureOptions& options);
+  explicit ScreenCapturerSck(const DesktopCaptureOptions& options,
+                             Clock& clock);
   ScreenCapturerSck(const DesktopCaptureOptions& options,
-                    SCContentSharingPickerMode modes);
+                    SCContentSharingPickerMode modes,
+                    Clock& clock);
   ScreenCapturerSck(const ScreenCapturerSck&) = delete;
   ScreenCapturerSck& operator=(const ScreenCapturerSck&) = delete;
 
@@ -129,6 +132,8 @@ class API_AVAILABLE(macos(14.0)) ScreenCapturerSck final
   // Options passed to the constructor. May be accessed on any thread, but the
   // options are unchanged during the capturer's lifetime.
   const DesktopCaptureOptions capture_options_;
+
+  Clock& clock_;
 
   // Modes to use iff using the system picker.
   // See docs on SCContentSharingPickerMode.
@@ -216,15 +221,19 @@ struct StringifiableSCContentSharingPickerMode {
 };
 
 ScreenCapturerSck::ScreenCapturerSck(const DesktopCaptureOptions& options,
-                                     SCContentSharingPickerMode modes)
+                                     SCContentSharingPickerMode modes,
+                                     Clock& clock)
     : api_checker_(SequenceChecker::kDetached),
       capture_options_(options),
+      clock_(clock),
       picker_modes_(modes) {
   helper_ = [[SckHelper alloc] initWithCapturer:this];
 }
 
-ScreenCapturerSck::ScreenCapturerSck(const DesktopCaptureOptions& options)
-    : ScreenCapturerSck(options, SCContentSharingPickerModeSingleDisplay) {}
+ScreenCapturerSck::ScreenCapturerSck(const DesktopCaptureOptions& options,
+                                     Clock& clock)
+    : ScreenCapturerSck(
+          options, SCContentSharingPickerModeSingleDisplay, clock) {}
 
 ScreenCapturerSck::~ScreenCapturerSck() {
   RTC_DCHECK_RUN_ON(&api_checker_);
@@ -267,7 +276,7 @@ void ScreenCapturerSck::SetMaxFrameRate(uint32_t max_frame_rate) {
 
 void ScreenCapturerSck::CaptureFrame() {
   RTC_DCHECK_RUN_ON(&api_checker_);
-  int64_t capture_start_time_millis = webrtc::TimeMillis();
+  int64_t capture_start_time_millis = clock_.TimeInMilliseconds();
 
   if (permanent_error_) {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this
@@ -306,7 +315,8 @@ void ScreenCapturerSck::CaptureFrame() {
   if (frame) {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this
                         << " CaptureFrame() -> SUCCESS";
-    frame->set_capture_time_ms(webrtc::TimeSince(capture_start_time_millis));
+    frame->set_capture_time_ms(clock_.TimeInMilliseconds() -
+                               capture_start_time_millis);
     callback_->OnCaptureResult(Result::SUCCESS, std::move(frame));
   } else {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this
@@ -758,9 +768,9 @@ bool ScreenCapturerSckAvailable() {
 }
 
 std::unique_ptr<DesktopCapturer> CreateScreenCapturerSck(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options, Clock& clock) {
   if (@available(macOS 14.0, *)) {
-    return std::make_unique<ScreenCapturerSck>(options);
+    return std::make_unique<ScreenCapturerSck>(options, clock);
   }
   return nullptr;
 }
@@ -774,13 +784,14 @@ bool GenericCapturerSckWithPickerAvailable() {
 }
 
 std::unique_ptr<DesktopCapturer> CreateGenericCapturerSck(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options, Clock* clock) {
   if (@available(macOS 14.0, *)) {
     if (options.allow_sck_system_picker()) {
       return std::make_unique<ScreenCapturerSck>(
           options,
           SCContentSharingPickerModeSingleDisplay |
-              SCContentSharingPickerModeMultipleWindows);
+              SCContentSharingPickerModeMultipleWindows,
+          clock);
     }
   }
   return nullptr;

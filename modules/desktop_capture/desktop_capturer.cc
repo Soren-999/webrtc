@@ -22,6 +22,7 @@
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/shared_memory.h"
 #include "rtc_base/logging.h"
+#include "system_wrappers/include/clock.h"
 #include "system_wrappers/include/metrics.h"
 
 #if defined(WEBRTC_WIN)
@@ -78,13 +79,14 @@ bool DesktopCapturer::IsOccluded(const DesktopVector& /* pos */) {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateWindowCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
 #if defined(RTC_ENABLE_WIN_WGC)
   if (options.allow_wgc_window_capturer() &&
       IsWgcSupported(CaptureType::kWindow)) {
     RTC_LOG(LS_INFO) << "DesktopCapturer::CreateWindowCapturer "
                         "creates DesktopCapturer of type WgcCapturerWin";
-    return WgcCapturerWin::CreateRawWindowCapturer(options);
+    return WgcCapturerWin::CreateRawWindowCapturer(options, false, clock);
   }
 #endif  // defined(RTC_ENABLE_WIN_WGC)
 
@@ -93,16 +95,18 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateWindowCapturer(
     RTC_LOG(LS_INFO)
         << "DesktopCapturer::CreateWindowCapturer "
            "creates DesktopCapturer of type CroppingWindowCapturerWin";
-    return CroppingWindowCapturer::CreateCapturer(options);
+    return CroppingWindowCapturer::CreateCapturer(options, clock);
   }
 #endif  // defined(WEBRTC_WIN)
 
-  std::unique_ptr<DesktopCapturer> capturer = CreateRawWindowCapturer(options);
+  std::unique_ptr<DesktopCapturer> capturer =
+      CreateRawWindowCapturer(options, clock);
   if (capturer && options.detect_updated_region()) {
     RTC_LOG(LS_INFO) << "DesktopCapturer::CreateWindowCapturer "
                         "creates DesktopCapturer of type "
                         "DesktopCapturerDifferWrapper over a base capturer";
-    capturer.reset(new DesktopCapturerDifferWrapper(std::move(capturer)));
+    capturer.reset(
+        new DesktopCapturerDifferWrapper(std::move(capturer), clock));
   }
 
   return capturer;
@@ -110,23 +114,26 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateWindowCapturer(
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
 #if defined(RTC_ENABLE_WIN_WGC)
   if (options.allow_wgc_screen_capturer() &&
       IsWgcSupported(CaptureType::kScreen)) {
     RTC_LOG(LS_INFO) << "DesktopCapturer::CreateScreenCapturer "
                         "creates DesktopCapturer of type WgcCapturerWin";
-    return WgcCapturerWin::CreateRawScreenCapturer(options);
+    return WgcCapturerWin::CreateRawScreenCapturer(options, clock);
   }
 #endif  // defined(RTC_ENABLE_WIN_WGC)
 
-  std::unique_ptr<DesktopCapturer> capturer = CreateRawScreenCapturer(options);
+  std::unique_ptr<DesktopCapturer> capturer =
+      CreateRawScreenCapturer(options, clock);
   if (capturer && options.detect_updated_region()) {
     RTC_LOG(LS_INFO)
         << "DesktopCapturer::CreateScreenCapturer creates "
            "DesktopCapturer of type DesktopCapturerDifferWrapper over a base "
            "capturer";
-    capturer.reset(new DesktopCapturerDifferWrapper(std::move(capturer)));
+    capturer.reset(
+        new DesktopCapturerDifferWrapper(std::move(capturer), clock));
   }
 
   return capturer;
@@ -134,20 +141,22 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateScreenCapturer(
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateGenericCapturer(
-    [[maybe_unused]] const DesktopCaptureOptions& options) {
+    [[maybe_unused]] const DesktopCaptureOptions& options,
+    Clock& clock) {
   std::unique_ptr<DesktopCapturer> capturer;
 
 #if defined(WEBRTC_USE_PIPEWIRE)
   if (options.allow_pipewire() && DesktopCapturer::IsRunningUnderWayland()) {
     capturer = std::make_unique<BaseCapturerPipeWire>(
-        options, CaptureType::kAnyScreenContent);
+        options, CaptureType::kAnyScreenContent, clock);
   }
 #elif defined(WEBRTC_MAC) && !defined(WEBRTC_IOS)
-  capturer = CreateGenericCapturerSck(options);
+  capturer = CreateGenericCapturerSck(options, &clock);
 #endif
 
   if (capturer && options.detect_updated_region()) {
-    capturer.reset(new DesktopCapturerDifferWrapper(std::move(capturer)));
+    capturer.reset(
+        new DesktopCapturerDifferWrapper(std::move(capturer), clock));
   }
 
   return capturer;

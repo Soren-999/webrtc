@@ -18,6 +18,7 @@
 #include <optional>
 #include <string>
 
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
 
@@ -51,7 +52,7 @@ class FullScreenPowerPointHandler : public FullScreenApplicationHandler {
 
   DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
-      int64_t timestamp) const override;
+      Timestamp timestamp) const override;
 
   DesktopCapturer::SourceId FindEditorWindow(
       const DesktopCapturer::SourceList& window_list) const override;

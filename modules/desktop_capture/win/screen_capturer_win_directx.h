@@ -25,6 +25,7 @@
 #include "modules/desktop_capture/win/dxgi_duplicator_controller.h"
 #include "modules/desktop_capture/win/dxgi_frame.h"
 #include "rtc_base/system/rtc_export.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -71,8 +72,17 @@ class RTC_EXPORT ScreenCapturerWinDirectx : public DesktopCapturer {
                                   const std::vector<std::string>& device_names);
 
   // This constructor is deprecated. Please don't use it in new implementations.
+  [[deprecated("Use the constructor that takes a Clock&")]]
   ScreenCapturerWinDirectx();
+
+  explicit ScreenCapturerWinDirectx(Clock& clock);
+
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the constructor that takes a Clock&")]]
   explicit ScreenCapturerWinDirectx(const DesktopCaptureOptions& options);
+
+  ScreenCapturerWinDirectx(const DesktopCaptureOptions& options, Clock& clock);
 
   ~ScreenCapturerWinDirectx() override;
 
@@ -101,6 +111,7 @@ class RTC_EXPORT ScreenCapturerWinDirectx : public DesktopCapturer {
   std::unique_ptr<SharedMemoryFactory> shared_memory_factory_;
   Callback* callback_ = nullptr;
   SourceId current_screen_id_ = kFullDesktopScreenId;
+  Clock& clock_;
 };
 
 }  // namespace webrtc

@@ -15,7 +15,7 @@
 #include "api/function_view.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
-#include "rtc_base/time_utils.h"
+#include "system_wrappers/include/clock.h"
 
 #if defined(WEBRTC_WIN)
 #include "modules/desktop_capture/win/full_screen_win_application_handler.h"
@@ -24,9 +24,11 @@
 namespace webrtc {
 
 FullScreenWindowDetector::FullScreenWindowDetector(
-    ApplicationHandlerFactory application_handler_factory)
+    ApplicationHandlerFactory application_handler_factory,
+    Clock& clock)
     : application_handler_factory_(application_handler_factory),
-      last_update_time_ms_(0),
+      clock_(clock),
+      last_update_time_(Timestamp::Zero()),
       previous_source_id_(0),
       no_handler_source_id_(0) {}
 
@@ -36,7 +38,7 @@ DesktopCapturer::SourceId FullScreenWindowDetector::FindFullScreenWindow(
       app_handler_->GetSourceId() != original_source_id) {
     return 0;
   }
-  return app_handler_->FindFullScreenWindow(window_list_, last_update_time_ms_);
+  return app_handler_->FindFullScreenWindow(window_list_, last_update_time_);
 }
 
 DesktopCapturer::SourceId FullScreenWindowDetector::FindEditorWindow(
@@ -75,15 +77,15 @@ void FullScreenWindowDetector::UpdateWindowListIfNeeded(
     return;
   }
 
-  constexpr int64_t kUpdateIntervalMs = 500;
+  constexpr TimeDelta kUpdateInterval = TimeDelta::Millis(500);
 
-  if ((TimeMillis() - last_update_time_ms_) <= kUpdateIntervalMs) {
+  if ((clock_.CurrentTime() - last_update_time_) <= kUpdateInterval) {
     return;
   }
 
   DesktopCapturer::SourceList window_list;
   if (get_sources(&window_list)) {
-    last_update_time_ms_ = TimeMillis();
+    last_update_time_ = clock_.CurrentTime();
 
     bool should_swap_windows = true;
 #if defined(WEBRTC_WIN)

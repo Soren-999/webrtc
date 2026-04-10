@@ -13,6 +13,7 @@
 
 #include <cstdint>
 
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 
 namespace webrtc {
@@ -35,7 +36,7 @@ class FullScreenApplicationHandler {
   // criteria are met, or 0 if no such window found.
   virtual DesktopCapturer::SourceId FindFullScreenWindow(
       const DesktopCapturer::SourceList& window_list,
-      int64_t timestamp) const;
+      Timestamp timestamp) const;
 
   void SetHeuristicForFindingEditor(bool use_heuristic) {
     use_heuristic_for_finding_editor_ = use_heuristic;

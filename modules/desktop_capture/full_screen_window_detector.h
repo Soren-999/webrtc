@@ -18,8 +18,10 @@
 #include "api/function_view.h"
 #include "api/ref_counted_base.h"
 #include "api/scoped_refptr.h"
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/full_screen_application_handler.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -41,8 +43,17 @@ class FullScreenWindowDetector
       std::function<std::unique_ptr<FullScreenApplicationHandler>(
           DesktopCapturer::SourceId sourceId)>;
 
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the constructor that takes a Clock&")]]
   FullScreenWindowDetector(
-      ApplicationHandlerFactory application_handler_factory);
+      ApplicationHandlerFactory application_handler_factory)
+      : FullScreenWindowDetector(std::move(application_handler_factory),
+                                 *Clock::GetRealTimeClock()) {}
+
+  FullScreenWindowDetector(
+      ApplicationHandlerFactory application_handler_factory,
+      Clock& clock);
 
   FullScreenWindowDetector(const FullScreenWindowDetector&) = delete;
   FullScreenWindowDetector& operator=(const FullScreenWindowDetector&) = delete;
@@ -104,7 +115,8 @@ class FullScreenWindowDetector
   // the editor window to tell it to start sharing the slide show immediately.
   bool found_editor_for_chosen_slide_show_ = false;
 
-  int64_t last_update_time_ms_;
+  Clock& clock_;
+  Timestamp last_update_time_;
   DesktopCapturer::SourceId previous_source_id_;
 
   // Save the source id when we fail to create an instance of

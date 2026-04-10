@@ -17,7 +17,8 @@ namespace webrtc {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& /*clock*/) {
   RTC_LOG(LS_INFO) << "DesktopCapturer::CreateRawScreenCapturer creates null "
                       "DesktopCapturer";
   return nullptr;

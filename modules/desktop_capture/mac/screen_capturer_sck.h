@@ -15,6 +15,7 @@
 
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capturer.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -27,10 +28,28 @@ bool GenericCapturerSckWithPickerAvailable();
 
 // A DesktopCapturer implementation that uses ScreenCaptureKit.
 std::unique_ptr<DesktopCapturer> CreateScreenCapturerSck(
-    const DesktopCaptureOptions& options);
+    const DesktopCaptureOptions& options,
+    Clock& clock);
+
+// Deprecated to avoid implicit use of real-time clock and encourage dependency
+// injection for testing.
+[[deprecated("Use the version that takes a Clock&")]]
+inline std::unique_ptr<DesktopCapturer> CreateScreenCapturerSck(
+    const DesktopCaptureOptions& options) {
+  return CreateScreenCapturerSck(options, *Clock::GetRealTimeClock());
+}
 
 std::unique_ptr<DesktopCapturer> CreateGenericCapturerSck(
-    const DesktopCaptureOptions& options);
+    const DesktopCaptureOptions& options,
+    Clock* clock);
+
+// Deprecated to avoid implicit use of real-time clock and encourage dependency
+// injection for testing.
+[[deprecated("Use the version that takes a Clock*")]]
+inline std::unique_ptr<DesktopCapturer> CreateGenericCapturerSck(
+    const DesktopCaptureOptions& options) {
+  return CreateGenericCapturerSck(options, nullptr);
+}
 
 }  // namespace webrtc
 

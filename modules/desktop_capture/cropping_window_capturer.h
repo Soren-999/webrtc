@@ -20,6 +20,7 @@
 #include "modules/desktop_capture/desktop_geometry.h"
 #include "modules/desktop_capture/shared_memory.h"
 #include "rtc_base/system/rtc_export.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -29,8 +30,17 @@ namespace webrtc {
 class RTC_EXPORT CroppingWindowCapturer : public DesktopCapturer,
                                           public DesktopCapturer::Callback {
  public:
+  // Deprecated to avoid implicit use of real-time clock and encourage
+  // dependency injection for testing.
+  [[deprecated("Use the version that takes a Clock&")]]
   static std::unique_ptr<DesktopCapturer> CreateCapturer(
-      const DesktopCaptureOptions& options);
+      const DesktopCaptureOptions& options) {
+    return CreateCapturer(options, *Clock::GetRealTimeClock());
+  }
+
+  static std::unique_ptr<DesktopCapturer> CreateCapturer(
+      const DesktopCaptureOptions& options,
+      Clock& clock);
 
   ~CroppingWindowCapturer() override;
 
@@ -51,7 +61,7 @@ class RTC_EXPORT CroppingWindowCapturer : public DesktopCapturer,
                        std::unique_ptr<DesktopFrame> frame) override;
 
  protected:
-  explicit CroppingWindowCapturer(const DesktopCaptureOptions& options);
+  CroppingWindowCapturer(const DesktopCaptureOptions& options, Clock& clock);
 
   // The platform implementation should override these methods.
 
@@ -72,6 +82,7 @@ class RTC_EXPORT CroppingWindowCapturer : public DesktopCapturer,
 
  private:
   DesktopCaptureOptions options_;
+  Clock& clock_;
   DesktopCapturer::Callback* callback_;
   std::unique_ptr<DesktopCapturer> window_capturer_;
   std::unique_ptr<DesktopCapturer> screen_capturer_;

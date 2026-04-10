@@ -14,6 +14,7 @@
 #include "modules/desktop_capture/desktop_capture_types.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "rtc_base/logging.h"
+#include "system_wrappers/include/clock.h"
 
 #if defined(WEBRTC_USE_PIPEWIRE)
 #include "modules/desktop_capture/linux/wayland/base_capturer_pipewire.h"
@@ -27,13 +28,14 @@ namespace webrtc {
 
 // static
 std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
-    const DesktopCaptureOptions& options) {
+    const DesktopCaptureOptions& options,
+    Clock& clock) {
 #if defined(WEBRTC_USE_PIPEWIRE)
   if (options.allow_pipewire() && BaseCapturerPipeWire::IsSupported()) {
     RTC_LOG(LS_INFO) << "DesktopCapturer::CreateRawWindowCapturer creates "
                         "DesktopCapturer of type BaseCapturerPipeWire";
-    return std::make_unique<BaseCapturerPipeWire>(options,
-                                                  CaptureType::kWindow);
+    return std::make_unique<BaseCapturerPipeWire>(options, CaptureType::kWindow,
+                                                  clock);
   }
 #endif  // defined(WEBRTC_USE_PIPEWIRE)
 
