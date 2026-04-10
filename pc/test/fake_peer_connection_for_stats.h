@@ -50,6 +50,7 @@
 #include "p2p/base/transport_info.h"
 #include "p2p/test/fake_ice_transport.h"
 #include "pc/channel.h"
+#include "pc/channel_interface.h"
 #include "pc/connection_context.h"
 #include "pc/data_channel_utils.h"
 #include "pc/dtls_transport.h"
@@ -665,9 +666,10 @@ class FakePeerConnectionForStats : public FakePeerConnectionBase,
       std::unique_ptr<ChannelInterface> channel,
       MediaSendChannelInterface* send_channel,
       MediaReceiveChannelInterface* receive_channel) {
-    transceiver->SetChannel(std::move(channel), [this](const std::string& mid) {
-      return transport_controller_->GetRtpTransport(mid);
-    });
+    transceiver->SetChannelForTest(
+        std::move(channel), [this](const std::string& mid) {
+          return transport_controller_->GetRtpTransport(mid);
+        });
     RTC_ALLOW_PLAN_B_DEPRECATION_BEGIN()
     for (const auto& sender : transceiver->senders()) {
       sender->internal()->SetMediaChannel(send_channel);
