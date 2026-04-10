@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b37daf_8508f62e",
+        "filename": "call/rtp_video_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-10T11:41:51Z",
+      "side": 1,
+      "message": "Yes, this should work since the active state can only be updated in `RtpVideoSender::SetActiveModulesLocked` which requires us to be on the transport queue. Thus it cannot change (again) before calling `SetModuleIsActive` below. Maybe add a comment why this check exists?",
+      "range": {
+        "startLine": 698,
+        "startChar": 10,
+        "endLine": 700,
+        "endChar": 11
+      },
+      "revId": "8012df06f213a5ce95c291cb399627f8642c2622",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
