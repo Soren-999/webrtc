@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fbefcc_43bd5da2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T08:33:51Z",
+      "side": 1,
+      "message": "Unused is unused, so seems good if it\u0027s going to stay unused.\nAdded in https://webrtc-review.googlesource.com/c/src/+/188385\n\nAdding ivoc as second reviewer, since he added the variable in 2020.",
+      "revId": "2e5058c49b0da26437e7dc5021b58f5e1f7180de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
