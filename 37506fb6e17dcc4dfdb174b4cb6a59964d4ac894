@@ -39,6 +39,30 @@
       },
       "revId": "37506fb6e17dcc4dfdb174b4cb6a59964d4ac894",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7005bf7_d7282fbe",
+        "filename": "sdk/objc/api/video_codec/RTCNativeVideoDecoderBuilder+Native.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-10T10:17:54Z",
+      "side": 1,
+      "message": "Agree as long as we don\u0027t know who else may impelment the interface. Please note that to make respondToSelector work I had to change protocols definition to also conform to NSObjectProtocol. Also I kept deprecation annotation on old build method, let me know if you think it better to remove it.",
+      "parentUuid": "00fc0f7b_d71d54b0",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "37506fb6e17dcc4dfdb174b4cb6a59964d4ac894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
