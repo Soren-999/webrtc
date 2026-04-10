@@ -63,6 +63,30 @@
       },
       "revId": "37506fb6e17dcc4dfdb174b4cb6a59964d4ac894",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26d450a_830600d9",
+        "filename": "sdk/objc/api/video_codec/RTCNativeVideoDecoderBuilder+Native.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-04-10T11:11:17Z",
+      "side": 1,
+      "message": "Thanks Yury, deprecation notice sounds good, we should encourage clients to move to the new method.",
+      "parentUuid": "c7005bf7_d7282fbe",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "37506fb6e17dcc4dfdb174b4cb6a59964d4ac894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
