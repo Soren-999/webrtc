@@ -70,8 +70,98 @@ namespace webrtc {
 
 class AudioFrameProcessor;
 
-// WebRtcVoiceEngine is a class to be used with CompositeMediaEngine.
-// It uses the WebRtc VoiceEngine library for audio handling.
+class InnerVoiceEngine final {
+  friend class WebRtcVoiceSendChannel;
+  friend class WebRtcVoiceReceiveChannel;
+
+ public:
+  InnerVoiceEngine(const Environment& env,
+                   scoped_refptr<AudioDeviceModule> adm,
+                   scoped_refptr<AudioEncoderFactory> encoder_factory,
+                   scoped_refptr<AudioDecoderFactory> decoder_factory,
+                   scoped_refptr<AudioMixer> audio_mixer,
+                   scoped_refptr<AudioProcessing> audio_processing,
+                   std::unique_ptr<AudioFrameProcessor> audio_frame_processor);
+
+  InnerVoiceEngine() = delete;
+  InnerVoiceEngine(const InnerVoiceEngine&) = delete;
+  InnerVoiceEngine& operator=(const InnerVoiceEngine&) = delete;
+
+  ~InnerVoiceEngine();
+
+  scoped_refptr<AudioState> GetAudioState() const;
+
+  std::unique_ptr<VoiceMediaSendChannelInterface> CreateSendChannel(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& config,
+      const AudioOptions& options,
+      const CryptoOptions& crypto_options,
+      AudioCodecPairId codec_pair_id);
+
+  std::unique_ptr<VoiceMediaReceiveChannelInterface> CreateReceiveChannel(
+      const Environment& env,
+      Call* call,
+      const MediaConfig& config,
+      const AudioOptions& options,
+      const CryptoOptions& crypto_options,
+      AudioCodecPairId codec_pair_id);
+
+  // Starts AEC dump using an existing file. A maximum file size in bytes can be
+  // specified. When the maximum file size is reached, logging is stopped and
+  // the file is closed. If max_size_bytes is set to <= 0, no limit will be
+  // used.
+  bool StartAecDump(FileWrapper file, int64_t max_size_bytes);
+
+  // Stops AEC dump.
+  void StopAecDump();
+
+  std::optional<AudioDeviceModule::Stats> GetAudioDeviceStats();
+
+  /*
+ private:
+  // Every option that is "set" will be applied. Every option not "set" will be
+  // ignored. This allows us to selectively turn on and off different options
+  // easily at any time.
+  void ApplyOptions(const AudioOptions& options);
+
+  const Environment env_;
+  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> low_priority_worker_queue_;
+
+  AudioDeviceModule* adm();
+  AudioProcessing* apm() const;
+  AudioState* audio_state();
+
+  SequenceChecker signal_thread_checker_{SequenceChecker::kDetached};
+  SequenceChecker worker_thread_checker_{SequenceChecker::kDetached};
+
+  // Field trial flags.
+  const bool minimized_remsampling_on_mobile_trial_enabled_;
+  const bool payload_types_in_transport_trial_enabled_;
+
+  // The audio device module.
+  const scoped_refptr<AudioDeviceModule> adm_;
+  const scoped_refptr<AudioEncoderFactory> encoder_factory_;
+  const scoped_refptr<AudioDecoderFactory> decoder_factory_;
+  // The audio processing module.
+  scoped_refptr<AudioProcessing> apm_ RTC_GUARDED_BY(worker_thread_checker_);
+  // The primary instance of WebRtc VoiceEngine.
+  scoped_refptr<AudioState> audio_state_ RTC_GUARDED_BY(worker_thread_checker_);
+  const std::vector<Codec> legacy_send_codecs_;
+  const std::vector<Codec> legacy_recv_codecs_;
+  bool is_dumping_aec_ RTC_GUARDED_BY(worker_thread_checker_) = false;
+  bool initialized_ RTC_GUARDED_BY(worker_thread_checker_) = false;
+
+  // Jitter buffer settings for new streams.
+  size_t audio_jitter_buffer_max_packets_
+      RTC_GUARDED_BY(worker_thread_checker_) = 200;
+  bool audio_jitter_buffer_fast_accelerate_
+      RTC_GUARDED_BY(worker_thread_checker_) = false;
+  int audio_jitter_buffer_min_delay_ms_ RTC_GUARDED_BY(worker_thread_checker_) =
+      0;
+*/
+};
+
 class WebRtcVoiceEngine final : public VoiceEngineInterface {
   friend class WebRtcVoiceSendChannel;
   friend class WebRtcVoiceReceiveChannel;

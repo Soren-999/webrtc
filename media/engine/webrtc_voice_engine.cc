@@ -584,10 +584,11 @@ WebRtcVoiceEngine::CreateSendChannel(const Environment& env,
                                      Call* call,
                                      const MediaConfig& config,
                                      const AudioOptions& options,
-                                     const CryptoOptions& crypto_options) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  return std::make_unique<WebRtcVoiceSendChannel>(env, this, config, options,
-                                                  crypto_options, call);
+                                     const CryptoOptions& crypto_options,
+                                     AudioCodecPairId codec_pair_id) {
+  RTC_DCHECK_RUN_ON(call->worker_thread());
+  return std::make_unique<WebRtcVoiceSendChannel>(
+      env, this, config, options, crypto_options, call, codec_pair_id);
 }
 
 std::unique_ptr<VoiceMediaReceiveChannelInterface>
@@ -601,10 +602,9 @@ WebRtcVoiceEngine::CreateReceiveChannel(const Environment& env,
                                                      crypto_options, call);
 }
 
-void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
-  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
-  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::ApplyOptions: "
-                   << options_in.ToString();
+AudioOptions ModifyDefaultAudioOptions(const AudioOptions& options_in,
+                                       AudioDeviceModule& adm,
+                                       bool minimized_resampling) {
   AudioOptions options = options_in;  // The options are modified below.
 
 #if defined(WEBRTC_IOS)
@@ -635,7 +635,7 @@ void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
   // performed inside the audio processing module on mobile platforms by
   // whenever possible turning off the fixed AGC mode and the high-pass filter.
   // (https://bugs.chromium.org/p/webrtc/issues/detail?id=6181).
-  if (minimized_resampling_on_mobile_trial_enabled_) {
+  if (minimized_resampling) {
     options.auto_gain_control = false;
     RTC_LOG(LS_INFO) << "Disable AGC according to field trial.";
     if (!(options.noise_suppression.value_or(false) ||
@@ -653,12 +653,12 @@ void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
     // Android and in combination with Java based audio layer.
     // TODO(henrika): investigate possibility to support built-in EC also
     // in combination with Open SL ES audio.
-    const bool built_in_aec = adm()->BuiltInAECIsAvailable();
+    const bool built_in_aec = adm.BuiltInAECIsAvailable();
     if (built_in_aec) {
       // Built-in EC exists on this device. Enable/Disable it according to the
       // echo_cancellation audio option.
       const bool enable_built_in_aec = *options.echo_cancellation;
-      if (adm()->EnableBuiltInAEC(enable_built_in_aec) == 0 &&
+      if (adm.EnableBuiltInAEC(enable_built_in_aec) == 0 &&
           enable_built_in_aec) {
         // Disable internal software EC if built-in EC is enabled,
         // i.e., replace the software EC with the built-in EC.
@@ -670,9 +670,9 @@ void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
   }
 
   if (options.auto_gain_control) {
-    bool built_in_agc_avaliable = adm()->BuiltInAGCIsAvailable();
+    bool built_in_agc_avaliable = adm.BuiltInAGCIsAvailable();
     if (built_in_agc_avaliable) {
-      if (adm()->EnableBuiltInAGC(*options.auto_gain_control) == 0 &&
+      if (adm.EnableBuiltInAGC(*options.auto_gain_control) == 0 &&
           *options.auto_gain_control) {
         // Disable internal software AGC if built-in AGC is enabled,
         // i.e., replace the software AGC with the built-in AGC.
@@ -684,9 +684,9 @@ void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
   }
 
   if (options.noise_suppression) {
-    if (adm()->BuiltInNSIsAvailable()) {
+    if (adm.BuiltInNSIsAvailable()) {
       bool builtin_ns = *options.noise_suppression;
-      if (adm()->EnableBuiltInNS(builtin_ns) == 0 && builtin_ns) {
+      if (adm.EnableBuiltInNS(builtin_ns) == 0 && builtin_ns) {
         // Disable internal software NS if built-in NS is enabled,
         // i.e., replace the software NS with the built-in NS.
         options.noise_suppression = false;
@@ -696,27 +696,62 @@ void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
     }
   }
 
+  return options;
+}
+
+void UpdateAudioProcessingConfig(AudioProcessing* ap,
+                                 const AudioOptions options);
+
+void WebRtcVoiceEngine::ApplyOptions(const AudioOptions& options_in) {
+  RTC_DCHECK_RUN_ON(&worker_thread_checker_);
+  RTC_LOG(LS_INFO) << "WebRtcVoiceEngine::ApplyOptions: "
+                   << options_in.ToString();
+  // The options are modified below.
+  AudioOptions options = ModifyDefaultAudioOptions(
+      options_in, *adm(), minimized_resampling_on_mobile_trial_enabled_);
+
   if (options.stereo_swapping) {
     audio_state()->SetStereoChannelSwapping(*options.stereo_swapping);
   }
 
   if (options.audio_jitter_buffer_max_packets) {
+    // TODO(tommi): audio_jitter_buffer_max_packets_ is only used by
+    // WebRtcVoiceReceiveChannel::AddRecvStream() when creating a new
+    // WebRtcAudioReceiveStream. However, unclear if it is intentional that
+    // ApplyOptions() on one WebRtcVoiceReceiveChannel might affect other
+    // receive channels? This value should never change as a result of
+    // ApplyConfig being called from WebRtcVoiceReceiveChannel.
     audio_jitter_buffer_max_packets_ =
         std::max(20, *options.audio_jitter_buffer_max_packets);
   }
   if (options.audio_jitter_buffer_fast_accelerate) {
+    // TODO(tommi): audio_jitter_buffer_fast_accelerate_ is only used by
+    // WebRtcVoiceReceiveChannel::AddRecvStream() when creating a new
+    // WebRtcAudioReceiveStream. However, unclear if it is intentional that
+    // ApplyOptions() on one WebRtcVoiceReceiveChannel might affect other
+    // receive channels? This value should never change as a result of
+    // ApplyConfig being called from WebRtcVoiceReceiveChannel.
     audio_jitter_buffer_fast_accelerate_ =
         *options.audio_jitter_buffer_fast_accelerate;
   }
   if (options.audio_jitter_buffer_min_delay_ms) {
+    // TODO(tommi): audio_jitter_buffer_min_delay_ms_ is only used by
+    // WebRtcVoiceReceiveChannel::AddRecvStream() when creating a new
+    // WebRtcAudioReceiveStream. However, unclear if it is intentional that
+    // ApplyOptions() on one WebRtcVoiceReceiveChannel might affect other
+    // receive channels? This value should never change as a result of
+    // ApplyConfig being called from WebRtcVoiceReceiveChannel.
     audio_jitter_buffer_min_delay_ms_ =
         *options.audio_jitter_buffer_min_delay_ms;
   }
 
-  AudioProcessing* ap = apm();
-  if (!ap) {
+  UpdateAudioProcessingConfig(apm(), options);
+}
+
+void UpdateAudioProcessingConfig(AudioProcessing* ap,
+                                 const AudioOptions options) {
+  if (!ap)
     return;
-  }
 
   AudioProcessing::Config apm_config = ap->GetConfig();
 
@@ -1301,7 +1336,8 @@ WebRtcVoiceSendChannel::~WebRtcVoiceSendChannel() {
 
 bool WebRtcVoiceSendChannel::SetOptions(const AudioOptions& options) {
   RTC_DCHECK_RUN_ON(worker_thread_);
-  RTC_LOG(LS_INFO) << "Setting voice channel options: " << options.ToString();
+  RTC_LOG(LS_INFO) << "Setting voice send channel options: "
+                   << options.ToString();
 
   // We retain all of the existing options, and apply the given ones
   // on top.  This means there is no way to "clear" options such that
@@ -2261,7 +2297,22 @@ RtpParameters WebRtcVoiceReceiveChannel::GetDefaultRtpReceiveParameters()
 
 bool WebRtcVoiceReceiveChannel::SetOptions(const AudioOptions& options) {
   RTC_DCHECK_RUN_ON(worker_thread_);
-  RTC_LOG(LS_INFO) << "Setting voice channel options: " << options.ToString();
+  RTC_LOG(LS_INFO) << "Setting voice receive channel options: "
+                   << options.ToString();
+  RTC_DCHECK(!options.auto_gain_control);
+  RTC_DCHECK(!options.noise_suppression);
+  RTC_DCHECK(!options.highpass_filter);
+  RTC_DCHECK(!options.echo_cancellation);
+  RTC_DCHECK(!options.init_recording_on_send);
+  RTC_DCHECK(!options.stereo_swapping);  // perhaps OK?
+
+  // OK to set:
+  // audio_jitter_buffer_max_packets
+  // audio_jitter_buffer_fast_accelerate
+  // audio_jitter_buffer_min_delay_ms
+  // audio_network_adaptor
+  // audio_network_adaptor_config
+  //
 
   // We retain all of the existing options, and apply the given ones
   // on top.  This means there is no way to "clear" options such that
