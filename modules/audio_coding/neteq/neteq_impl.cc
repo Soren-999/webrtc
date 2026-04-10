@@ -1522,7 +1522,7 @@ int NetEqImpl::DoAccelerate(int16_t* decoded_buffer,
                             bool play_dtmf,
                             bool fast_accelerate) {
   const size_t required_samples =
-      static_cast<size_t>(240 * fs_mult_);  // Must have 30 ms.
+      static_cast<size_t>(240 * fs_mult_);  // Must have 30 ms. (240 == 80 * 3)
   size_t borrowed_samples_per_channel = 0;
   size_t num_channels = algorithm_buffer_->Channels();
   size_t decoded_length_per_channel = decoded_length / num_channels;
@@ -1532,8 +1532,10 @@ int NetEqImpl::DoAccelerate(int16_t* decoded_buffer,
         static_cast<int>(required_samples - decoded_length_per_channel);
     memmove(&decoded_buffer[borrowed_samples_per_channel * num_channels],
             decoded_buffer, sizeof(int16_t) * decoded_length);
-    sync_buffer_->ReadInterleavedFromEnd(borrowed_samples_per_channel,
-                                         decoded_buffer);
+    size_t read = sync_buffer_->ReadInterleavedFromEnd(
+        borrowed_samples_per_channel, decoded_buffer);
+    RTC_CHECK_EQ(read / algorithm_buffer_->Channels(),
+                 borrowed_samples_per_channel);
     decoded_length = required_samples * num_channels;
   }
 
@@ -1610,8 +1612,10 @@ int NetEqImpl::DoPreemptiveExpand(int16_t* decoded_buffer,
             : 0;
     memmove(&decoded_buffer[borrowed_samples_per_channel * num_channels],
             decoded_buffer, sizeof(int16_t) * decoded_length);
-    sync_buffer_->ReadInterleavedFromEnd(borrowed_samples_per_channel,
-                                         decoded_buffer);
+    size_t read = sync_buffer_->ReadInterleavedFromEnd(
+        borrowed_samples_per_channel, decoded_buffer);
+    RTC_CHECK_EQ(read / algorithm_buffer_->Channels(),
+                 borrowed_samples_per_channel);
     decoded_length = required_samples * num_channels;
   }
 
