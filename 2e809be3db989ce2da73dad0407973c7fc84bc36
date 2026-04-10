@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "695d3f6f_3fec9e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T12:52:46Z",
+      "side": 1,
+      "message": "Having the ForTest code duplicate the production code seems non-optimal?",
+      "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ad984c_31af3a4f",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T12:52:46Z",
+      "side": 1,
+      "message": "This is a rather large block that\u0027s now duplicated here and above. That seems less than elegant.",
+      "fixSuggestions": [
+        {
+          "fixId": "742bc830_c1fe6765",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// Helper to set the RTP transport on the channel and capture the transport\n// name. This must be called on the network thread.\nRTCError SetRtpTransportOnChannel(\n    ChannelInterface* channel,\n    rtc::scoped_refptr\u003cPendingTaskSafetyFlag\u003e signaling_thread_safety,\n    absl::AnyInvocable\u003cRtpTransportInternal*(absl::string_view) \u0026\u0026\u003e\n        transport_lookup,\n    std::optional\u003cstd::string\u003e\u0026 transport_name_out) {\n  RTC_DCHECK_RUN_ON(channel-\u003enetwork_thread());\n  RtpTransportInternal* transport \u003d\n      std::move(transport_lookup)(channel-\u003emid());\n  if (!channel-\u003eSetRtpTransport(transport)) {\n    return RTCError::InvalidParameter()\n           \u003c\u003c \"Invalid transport for mid\u003d\" \u003c\u003c channel-\u003emid();\n  }\n  if (transport) {\n    transport_name_out \u003d transport-\u003etransport_name();\n  } else {\n    transport_name_out \u003d std::nullopt;\n  }\n  return RTCError::OK();\n}\n\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 542,
+                "startChar": 0,
+                "endLine": 543,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 545,
+                "startChar": 0,
+                "endLine": 555,
+                "endChar": 0
+              },
+              "replacement": "        return SetRtpTransportOnChannel(channel, std::move(flag),\n                                        std::move(transport_lookup),\n                                        transport_name_);\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 557,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 593,
+                "startChar": 0,
+                "endLine": 594,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 606,
+                "endChar": 0
+              },
+              "replacement": "        return SetRtpTransportOnChannel(channel, std::move(flag),\n                                        std::move(transport_lookup),\n                                        transport_name_);\n"
+            },
+            {
+              "path": "pc/rtp_transceiver.cc",
+              "range": {
+                "startLine": 608,
+                "startChar": 0,
+                "endLine": 612,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
