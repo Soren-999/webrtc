@@ -140,6 +140,19 @@ ACTIVE_FIELD_TRIALS: FrozenSet[FieldTrial] = frozenset([
     FieldTrial('WebRTC-LibvpxVp8Encoder-AndroidSpecificThreadingSettings',
                42226191,
                date(2024, 9, 1)),
+<<<<<<< HEAD   (8f3537ef5b85b4c7dabed2676d4b72214c69c494 Fix potential crash when using encoder speed controller.)
+||||||| BASE   (56e8500d906cb9a17f8a938a801f9ac6b3861304 Rename SetChannel to SetChannelForTest and inline logic)
+    FieldTrial('WebRTC-MediaTaskQueuePriorities',
+               470337728,
+               date(2027, 4, 1)),
+=======
+    FieldTrial('WebRTC-LibvpxVp9Encoder-PostEncodeFrameDrop',
+               500517546,
+               date(2027, 1, 1)),
+    FieldTrial('WebRTC-MediaTaskQueuePriorities',
+               470337728,
+               date(2027, 4, 1)),
+>>>>>>> CHANGE (14139322c170f331a8768bd8d6c919f2cdfdb05c Enable post-encode frame dropping in libvpx VP9)
     FieldTrial('WebRTC-MixedCodecSimulcast',
                362277533,
                date(2025, 9, 1)),
