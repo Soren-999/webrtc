@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f5f7e0_0ff7fe13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-10T06:01:53Z",
+      "side": 1,
+      "message": "@hta@webrtc.org @philipel@webrtc.org\nMay I ask you for the re-review of this CL?\nAs Harald mentioned, LOG_AND_RETURN_ERROR was removed, and replaced with LOG_ERROR.",
+      "revId": "7049fe2558953d7d41f97d5a0a530707d84daa6f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
