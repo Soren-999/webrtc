@@ -33,6 +33,24 @@
       "message": "Since this is only called externally from fake_peer_connection_for_stats.h, and from tests, can we make the public method into SetChannelForTesting, and make the original SetChannel private?\n\nPushing on the story that Channel is an internal implementation detail of Transceiver - I\u0027d like to see it disappear eventually.",
       "revId": "dee635e081a1000093262244091c2478e36ccacd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d87fe7_3b038c6b",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:27:52Z",
+      "side": 1,
+      "message": "Yes, I\u0027m working towards removing SetChannel. OK to do that (SetChannelForTesting) as the next step?",
+      "parentUuid": "00a71f9d_456baf5a",
+      "revId": "dee635e081a1000093262244091c2478e36ccacd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
