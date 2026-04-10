@@ -147,6 +147,24 @@
       "parentUuid": "0ad37c42_60b4463e",
       "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286eb0cd_27a37aeb",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T13:02:20Z",
+      "side": 1,
+      "message": "The CL for that change is here:\nhttps://webrtc-review.googlesource.com/c/src/+/463000/\nso I think it\u0027s alright to leave it without a todo for a bit",
+      "parentUuid": "fc1b788f_c1f120a7",
+      "revId": "2e809be3db989ce2da73dad0407973c7fc84bc36",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
