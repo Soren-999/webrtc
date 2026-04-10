@@ -184,6 +184,10 @@ class StunPortTest : public ::testing::Test {
     network_->set_type(adapter_type);
   }
 
+  void SetNetworkSlice(NetworkSlice network_slice) {
+    network_->set_network_slice(network_slice);
+  }
+
   void CreateStunPort(const SocketAddress& server_addr,
                       const FieldTrialsView* field_trials = nullptr) {
     ServerAddresses stun_servers;
@@ -617,16 +621,25 @@ TEST_F(StunPortTest, TestTwoCandidatesWithTwoStunServersAcrossNat) {
 // type on a STUN port. Also test that it will be updated if the network type
 // changes.
 TEST_F(StunPortTest, TestStunPortGetStunKeepaliveLifetime) {
+  // Inclusion of network slice in network cost is guarded by this field trial.
+  FieldTrials field_trials =
+      CreateTestFieldTrials("WebRTC-UnifiedCommunications/Enabled/");
+
   // Lifetime for the default (unknown) network type is infinite.
-  CreateStunPort(kStunServerAddr1);
+  CreateStunPort(kStunServerAddr1, &field_trials);
   EXPECT_EQ(port()->stun_keepalive_lifetime(), TimeDelta::PlusInfinity());
   // Lifetime for the cellular network is `kHighCostPortKeepaliveLifetime`
   SetNetworkType(ADAPTER_TYPE_CELLULAR);
   EXPECT_EQ(port()->stun_keepalive_lifetime(), kHighCostPortKeepaliveLifetime);
 
+  // Lifetime for the cellular network with network slice is
+  // `kHighCostPortKeepaliveLifetime`
+  SetNetworkSlice(NetworkSlice::UNIFIED_COMMUNICATIONS);
+  EXPECT_EQ(port()->stun_keepalive_lifetime(), kHighCostPortKeepaliveLifetime);
+
   // Lifetime for the wifi network is infinite.
   SetNetworkType(ADAPTER_TYPE_WIFI);
-  CreateStunPort(kStunServerAddr2);
+  CreateStunPort(kStunServerAddr2, &field_trials);
   EXPECT_EQ(port()->stun_keepalive_lifetime(), TimeDelta::PlusInfinity());
 }
 

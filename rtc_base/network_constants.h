@@ -53,7 +53,7 @@ constexpr uint16_t kNetworkCostCellularVpnSlice =  // 899
     kNetworkCostCellular + kNetworkCostVpn + kNetworkCostSlice;
 
 // alias
-constexpr uint16_t kNetworkCostHigh = kNetworkCostCellular;
+constexpr uint16_t kNetworkCostHigh = kNetworkCostCellularSlice;
 
 enum AdapterType {
   // This enum resembles the one in Chromium net::ConnectionType.
