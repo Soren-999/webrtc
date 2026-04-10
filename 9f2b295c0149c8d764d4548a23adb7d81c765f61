@@ -433,6 +433,30 @@
       },
       "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d349a841_4909e91d",
+        "filename": "rtc_base/thread_base.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-10T08:38:15Z",
+      "side": 1,
+      "message": "+1 to moving to TaskQueueBase and away from Thread. Are there real use cases for Thread outside of the network thread potentially needing a socket server? \n\nThe \"BlockingCall\" etc utilities can be implemented for TaskQueueBase too yes?",
+      "parentUuid": "15c5f236_4b353799",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "9f2b295c0149c8d764d4548a23adb7d81c765f61",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
