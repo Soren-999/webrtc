@@ -86,6 +86,24 @@
       ],
       "revId": "9c53c07be6100225866cc1a85b1451d72d8f6d31",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff833f8c_618ea0b0",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 10184
+      },
+      "writtenOn": "2026-04-10T06:56:41Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "2ae2f656_9e568aeb",
+      "revId": "9c53c07be6100225866cc1a85b1451d72d8f6d31",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
