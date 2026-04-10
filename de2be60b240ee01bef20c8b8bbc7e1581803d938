@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847d758a_542e3d97",
+        "filename": "sdk/objc/native/src/objc_video_decoder_factory.mm",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-04-10T09:21:02Z",
+      "side": 1,
+      "message": "wrap in respondsToSelector, otherwise call old method.",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "de2be60b240ee01bef20c8b8bbc7e1581803d938",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
