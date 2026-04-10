@@ -17,17 +17,14 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-#include <map>
 #include <memory>
 #include <numeric>
-#include <queue>
 #include <span>
 #include <string>
 #include <tuple>
 #include <utility>
 #include <vector>
 
-#include "absl/flags/flag.h"
 #include "absl/strings/string_view.h"
 #include "api/audio/audio_processing_statistics.h"
 #include "api/audio/audio_view.h"
@@ -41,16 +38,14 @@
 #include "api/scoped_refptr.h"
 #include "common_audio/channel_buffer.h"
 #include "common_audio/include/audio_util.h"
+#include "common_audio/wav_file.h"
 #include "modules/audio_processing/aec_dump/aec_dump_factory.h"
 #include "modules/audio_processing/include/mock_audio_processing.h"
 #include "modules/audio_processing/test/protobuf_utils.h"
 #include "modules/audio_processing/test/test_utils.h"
 #include "rtc_base/checks.h"
-#include "rtc_base/cpu_info.h"
 #include "rtc_base/fake_clock.h"
-#include "rtc_base/numerics/safe_conversions.h"
-#include "rtc_base/numerics/safe_minmax.h"
-#include "rtc_base/protobuf_utils.h"
+#include "rtc_base/random.h"
 #include "rtc_base/strings/string_builder.h"
 #include "rtc_base/swap_queue.h"
 #include "rtc_base/system/file_wrapper.h"
@@ -66,12 +61,6 @@
 #include "modules/audio_processing/debug.pb.h"
 #include "modules/audio_processing/test/unittest.pb.h"
 #endif
-
-ABSL_FLAG(bool,
-          write_apm_ref_data,
-          false,
-          "Write ApmTest.Process results to file, instead of comparing results "
-          "to the existing reference data file.");
 
 namespace webrtc {
 namespace {
@@ -139,96 +128,11 @@ void EnableAllAPComponents(AudioProcessing* ap) {
   ap->ApplyConfig(apm_config);
 }
 
-// These functions are only used by ApmTest.Process.
-template <class T>
-T AbsValue(T a) {
-  return a > 0 ? a : -a;
-}
-
-int16_t MaxAudioFrame(const Int16FrameData& frame) {
-  int16_t max_data = AbsValue(frame.data[0]);
-  for (size_t i = 1; i < frame.size(); i++) {
-    max_data = std::max(max_data, AbsValue(frame.data[i]));
-  }
-
-  return max_data;
-}
-
-void OpenFileAndWriteMessage(absl::string_view filename,
-                             const MessageLite& msg) {
-  FILE* file = fopen(std::string(filename).c_str(), "wb");
-  ASSERT_TRUE(file != nullptr);
-
-  int32_t size = checked_cast<int32_t>(msg.ByteSizeLong());
-  ASSERT_GT(size, 0);
-  std::unique_ptr<uint8_t[]> array(new uint8_t[size]);
-  ASSERT_TRUE(msg.SerializeToArray(array.get(), size));
-
-  ASSERT_EQ(1u, fwrite(&size, sizeof(size), 1, file));
-  ASSERT_EQ(static_cast<size_t>(size),
-            fwrite(array.get(), sizeof(array[0]), size, file));
-  fclose(file);
-}
-
 std::string ResourceFilePath(absl::string_view name, int sample_rate_hz) {
   StringBuilder ss;
   // Resource files are all stereo.
   ss << name << sample_rate_hz / 1000 << "_stereo";
   return test::ResourcePath(ss.str(), "pcm");
-}
-
-// Temporary filenames unique to this process. Used to be able to run these
-// tests in parallel as each process needs to be running in isolation they can't
-// have competing filenames.
-std::map<std::string, std::string> temp_filenames;
-
-std::string OutputFilePath(absl::string_view name,
-                           int input_rate,
-                           int output_rate,
-                           int reverse_input_rate,
-                           int reverse_output_rate,
-                           size_t num_input_channels,
-                           size_t num_output_channels,
-                           size_t num_reverse_input_channels,
-                           size_t num_reverse_output_channels,
-                           StreamDirection file_direction) {
-  StringBuilder ss;
-  ss << name << "_i" << num_input_channels << "_" << input_rate / 1000 << "_ir"
-     << num_reverse_input_channels << "_" << reverse_input_rate / 1000 << "_";
-  if (num_output_channels == 1) {
-    ss << "mono";
-  } else if (num_output_channels == 2) {
-    ss << "stereo";
-  } else {
-    RTC_DCHECK_NOTREACHED();
-  }
-  ss << output_rate / 1000;
-  if (num_reverse_output_channels == 1) {
-    ss << "_rmono";
-  } else if (num_reverse_output_channels == 2) {
-    ss << "_rstereo";
-  } else {
-    RTC_DCHECK_NOTREACHED();
-  }
-  ss << reverse_output_rate / 1000;
-  ss << "_d" << file_direction << "_pcm";
-
-  std::string filename = ss.str();
-  if (temp_filenames[filename].empty())
-    temp_filenames[filename] = test::TempFilename(test::OutputPath(), filename);
-  return temp_filenames[filename];
-}
-
-void ClearTempFiles() {
-  for (auto& kv : temp_filenames)
-    remove(kv.second.c_str());
-}
-
-void OpenFileAndReadMessage(absl::string_view filename, MessageLite* msg) {
-  FILE* file = fopen(std::string(filename).c_str(), "rb");
-  ASSERT_TRUE(file != nullptr);
-  ReadMessageFromFile(file, msg);
-  fclose(file);
 }
 
 // Reads a 10 ms chunk (actually AudioProcessing::GetFrameSize() samples per
@@ -260,15 +164,6 @@ bool ReadChunk(FILE* file,
   }
 
   return true;
-}
-
-// Returns the reference file name that matches the current CPU
-// architecture/optimizations.
-std::string GetReferenceFilename() {
-  if (cpu_info::Supports(cpu_info::ISA::kAVX2)) {
-    return test::ResourcePath("audio_processing/output_data_float_avx2", "pb");
-  }
-  return test::ResourcePath("audio_processing/output_data_float", "pb");
 }
 
 // Flag that can temporarily be enabled for local debugging to inspect
@@ -343,10 +238,6 @@ class ApmTest : public ::testing::Test {
   void SetUp() override;
   void TearDown() override;
 
-  static void SetUpTestSuite() {}
-
-  static void TearDownTestSuite() { ClearTempFiles(); }
-
   // Used to select between int and float interface tests.
   enum Format { kIntFormat, kFloatFormat };
 
@@ -355,8 +246,7 @@ class ApmTest : public ::testing::Test {
             int reverse_sample_rate_hz,
             size_t num_input_channels,
             size_t num_output_channels,
-            size_t num_reverse_channels,
-            bool open_output_file);
+            size_t num_reverse_channels);
   void Init(AudioProcessing* ap);
   void EnableAllComponents();
   bool ReadFrame(FILE* file, Int16FrameData* frame);
@@ -365,10 +255,6 @@ class ApmTest : public ::testing::Test {
   void ReadFrameWithRewind(FILE* file,
                            Int16FrameData* frame,
                            ChannelBuffer<float>* cb);
-  void ProcessDelayVerificationTest(int delay_ms,
-                                    int system_delay_ms,
-                                    int delay_min,
-                                    int delay_max);
   void TestChangingChannelsInt16Interface(
       size_t num_channels,
       AudioProcessing::Error expected_return);
@@ -388,8 +274,6 @@ class ApmTest : public ::testing::Test {
                         int max_size_bytes);
   void VerifyDebugDumpTest(Format format);
 
-  const std::string output_path_;
-  const std::string ref_filename_;
   scoped_refptr<AudioProcessing> apm_;
   Int16FrameData frame_;
   Int16FrameData revframe_;
@@ -399,17 +283,13 @@ class ApmTest : public ::testing::Test {
   size_t num_output_channels_;
   FILE* far_file_;
   FILE* near_file_;
-  FILE* out_file_;
 };
 
 ApmTest::ApmTest()
-    : output_path_(test::OutputPath()),
-      ref_filename_(GetReferenceFilename()),
-      output_sample_rate_hz_(0),
+    : output_sample_rate_hz_(0),
       num_output_channels_(0),
       far_file_(nullptr),
-      near_file_(nullptr),
-      out_file_(nullptr) {
+      near_file_(nullptr) {
   apm_ = BuiltinAudioProcessingBuilder().Build(CreateEnvironment());
   AudioProcessing::Config apm_config = apm_->GetConfig();
   apm_config.gain_controller1.analog_gain_controller.enabled = false;
@@ -420,7 +300,7 @@ ApmTest::ApmTest()
 void ApmTest::SetUp() {
   ASSERT_TRUE(apm_.get() != nullptr);
 
-  Init(32000, 32000, 32000, 2, 2, 2, false);
+  Init(32000, 32000, 32000, 2, 2, 2);
 }
 
 void ApmTest::TearDown() {
@@ -433,11 +313,6 @@ void ApmTest::TearDown() {
     ASSERT_EQ(0, fclose(near_file_));
   }
   near_file_ = nullptr;
-
-  if (out_file_) {
-    ASSERT_EQ(0, fclose(out_file_));
-  }
-  out_file_ = nullptr;
 }
 
 void ApmTest::Init(AudioProcessing* ap) {
@@ -454,8 +329,7 @@ void ApmTest::Init(int sample_rate_hz,
                    int reverse_sample_rate_hz,
                    size_t num_input_channels,
                    size_t num_output_channels,
-                   size_t num_reverse_channels,
-                   bool open_output_file) {
+                   size_t num_reverse_channels) {
   SetContainerFormat(sample_rate_hz, num_input_channels, &frame_, &float_cb_);
   output_sample_rate_hz_ = output_sample_rate_hz;
   num_output_channels_ = num_output_channels;
@@ -479,19 +353,6 @@ void ApmTest::Init(int sample_rate_hz,
   near_file_ = fopen(filename.c_str(), "rb");
   ASSERT_TRUE(near_file_ != nullptr)
       << "Could not open file " << filename << "\n";
-
-  if (open_output_file) {
-    if (out_file_) {
-      ASSERT_EQ(0, fclose(out_file_));
-    }
-    filename = OutputFilePath(
-        "out", sample_rate_hz, output_sample_rate_hz, reverse_sample_rate_hz,
-        reverse_sample_rate_hz, num_input_channels, num_output_channels,
-        num_reverse_channels, num_reverse_channels, kForward);
-    out_file_ = fopen(filename.c_str(), "wb");
-    ASSERT_TRUE(out_file_ != nullptr)
-        << "Could not open file " << filename << "\n";
-  }
 }
 
 void ApmTest::EnableAllComponents() {
@@ -567,108 +428,6 @@ int ApmTest::AnalyzeReverseStreamChooser(Format format) {
   return apm_->AnalyzeReverseStream(
       revfloat_cb_->channels(),
       StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()));
-}
-
-void ApmTest::ProcessDelayVerificationTest(int delay_ms,
-                                           int system_delay_ms,
-                                           int delay_min,
-                                           int delay_max) {
-  // The `revframe_` and `frame_` should include the proper frame information,
-  // hence can be used for extracting information.
-  Int16FrameData tmp_frame;
-  std::queue<Int16FrameData*> frame_queue;
-  bool causal = true;
-
-  tmp_frame.CopyFrom(revframe_);
-  tmp_frame.FillData(0);
-
-  EXPECT_EQ(AudioProcessing::kNoError, apm_->Initialize());
-  // Initialize the `frame_queue` with empty frames.
-  int frame_delay = delay_ms / 10;
-  while (frame_delay < 0) {
-    Int16FrameData* frame = new Int16FrameData();
-    frame->CopyFrom(tmp_frame);
-    frame_queue.push(frame);
-    frame_delay++;
-    causal = false;
-  }
-  while (frame_delay > 0) {
-    Int16FrameData* frame = new Int16FrameData();
-    frame->CopyFrom(tmp_frame);
-    frame_queue.push(frame);
-    frame_delay--;
-  }
-  // Run for 4.5 seconds, skipping statistics from the first 2.5 seconds.  We
-  // need enough frames with audio to have reliable estimates, but as few as
-  // possible to keep processing time down.  4.5 seconds seemed to be a good
-  // compromise for this recording.
-  for (int frame_count = 0; frame_count < 450; ++frame_count) {
-    Int16FrameData* frame = new Int16FrameData();
-    frame->CopyFrom(tmp_frame);
-    // Use the near end recording, since that has more speech in it.
-    ASSERT_TRUE(ReadFrame(near_file_, frame));
-    frame_queue.push(frame);
-    Int16FrameData* reverse_frame = frame;
-    Int16FrameData* process_frame = frame_queue.front();
-    if (!causal) {
-      reverse_frame = frame_queue.front();
-      // When we call ProcessStream() the frame is modified, so we can't use the
-      // pointer directly when things are non-causal. Use an intermediate frame
-      // and copy the data.
-      process_frame = &tmp_frame;
-      process_frame->CopyFrom(*frame);
-    }
-    EXPECT_EQ(
-        AudioProcessing::kNoError,
-        apm_->ProcessReverseStream(reverse_frame->data.data(),
-                                   StreamConfig(reverse_frame->sample_rate_hz,
-                                                reverse_frame->num_channels()),
-                                   StreamConfig(reverse_frame->sample_rate_hz,
-                                                reverse_frame->num_channels()),
-                                   reverse_frame->data.data()));
-    EXPECT_EQ(AudioProcessing::kNoError,
-              apm_->set_stream_delay_ms(system_delay_ms));
-    EXPECT_EQ(AudioProcessing::kNoError,
-              apm_->ProcessStream(process_frame->data.data(),
-                                  StreamConfig(process_frame->sample_rate_hz,
-                                               process_frame->num_channels()),
-                                  StreamConfig(process_frame->sample_rate_hz,
-                                               process_frame->num_channels()),
-                                  process_frame->data.data()));
-    frame = frame_queue.front();
-    frame_queue.pop();
-    delete frame;
-
-    if (frame_count == 250) {
-      // Discard the first delay metrics to avoid convergence effects.
-      static_cast<void>(apm_->GetStatistics());
-    }
-  }
-
-  rewind(near_file_);
-  while (!frame_queue.empty()) {
-    Int16FrameData* frame = frame_queue.front();
-    frame_queue.pop();
-    delete frame;
-  }
-  // Calculate expected delay estimate and acceptable regions. Further,
-  // limit them w.r.t. AEC delay estimation support.
-  const size_t samples_per_ms =
-      SafeMin<size_t>(16u, frame_.samples_per_channel() / 10);
-  const int expected_median =
-      SafeClamp<int>(delay_ms - system_delay_ms, delay_min, delay_max);
-  const int expected_median_high =
-      SafeClamp<int>(expected_median + dchecked_cast<int>(96 / samples_per_ms),
-                     delay_min, delay_max);
-  const int expected_median_low =
-      SafeClamp<int>(expected_median - dchecked_cast<int>(96 / samples_per_ms),
-                     delay_min, delay_max);
-  // Verify delay metrics.
-  AudioProcessingStats stats = apm_->GetStatistics();
-  ASSERT_TRUE(stats.delay_median_ms.has_value());
-  int32_t median = *stats.delay_median_ms;
-  EXPECT_GE(expected_median_high, median);
-  EXPECT_LE(expected_median_low, median);
 }
 
 void ApmTest::StreamParametersTest(Format format) {
@@ -778,7 +537,7 @@ void ApmTest::TestChangingReverseChannels(
 
 TEST_F(ApmTest, ChannelsInt16Interface) {
   // Testing number of invalid and valid channels.
-  Init(16000, 16000, 16000, 4, 4, 4, false);
+  Init(16000, 16000, 16000, 4, 4, 4);
 
   TestChangingChannelsInt16Interface(0,
                                      AudioProcessing::kBadNumberChannelsError);
@@ -791,7 +550,7 @@ TEST_F(ApmTest, ChannelsInt16Interface) {
 
 TEST_F(ApmTest, Channels) {
   // Testing number of invalid and valid channels.
-  Init(16000, 16000, 16000, 4, 4, 4, false);
+  Init(16000, 16000, 16000, 4, 4, 4);
 
   TestChangingForwardChannels(0, 1, AudioProcessing::kBadNumberChannelsError);
   TestChangingReverseChannels(0, AudioProcessing::kBadNumberChannelsError);
@@ -1117,7 +876,7 @@ TEST_F(ApmDeathTest, ApmDiesOnTooHighAnalogLevel) {
 #endif
 
 void ApmTest::RunQuantizedVolumeDoesNotGetStuckTest(int sample_rate) {
-  Init(sample_rate, sample_rate, sample_rate, 2, 2, 2, false);
+  Init(sample_rate, sample_rate, sample_rate, 2, 2, 2);
   auto config = apm_->GetConfig();
   config.gain_controller1.enabled = true;
   config.gain_controller1.mode =
@@ -1155,7 +914,7 @@ TEST_F(ApmTest, QuantizedVolumeDoesNotGetStuck) {
 }
 
 void ApmTest::RunManualVolumeChangeIsPossibleTest(int sample_rate) {
-  Init(sample_rate, sample_rate, sample_rate, 2, 2, 2, false);
+  Init(sample_rate, sample_rate, sample_rate, 2, 2, 2);
   auto config = apm_->GetConfig();
   config.gain_controller1.enabled = true;
   config.gain_controller1.mode =
@@ -1238,7 +997,7 @@ TEST_F(ApmTest, NoProcessingWhenAllComponentsDisabledInt) {
   constexpr int kSampleRatesHz[] = {8000, 16000, 22050, 32000, 44100, 48000};
   for (size_t sample_rate_hz : kSampleRatesHz) {
     SCOPED_TRACE(::testing::Message() << "sample_rate_hz=" << sample_rate_hz);
-    Init(sample_rate_hz, sample_rate_hz, sample_rate_hz, 2, 2, 2, false);
+    Init(sample_rate_hz, sample_rate_hz, sample_rate_hz, 2, 2, 2);
     frame_.FillStereoData(1000, 2000);
     Int16FrameData frame_copy;
     frame_copy.CopyFrom(frame_);
@@ -1299,7 +1058,7 @@ TEST_F(ApmTest, IdenticalInputChannelsResultInIdenticalOutputChannels) {
   EnableAllComponents();
 
   for (int sample_rate_hz : kProcessSampleRates) {
-    Init(sample_rate_hz, sample_rate_hz, sample_rate_hz, 2, 2, 2, false);
+    Init(sample_rate_hz, sample_rate_hz, sample_rate_hz, 2, 2, 2);
     int analog_level = 127;
     ASSERT_EQ(0, feof(far_file_));
     ASSERT_EQ(0, feof(near_file_));
@@ -1416,7 +1175,7 @@ void ApmTest::ProcessDebugDump(absl::string_view in_filename,
 
       Init(msg.sample_rate(), output_sample_rate, reverse_sample_rate,
            msg.num_input_channels(), msg.num_output_channels(),
-           msg.num_reverse_channels(), false);
+           msg.num_reverse_channels());
       if (first_init) {
         // AttachAecDump() writes an additional init message. Don't start
         // recording until after the first init to avoid the extra message.
@@ -1645,177 +1404,6 @@ TEST_F(ApmTest, DebugDumpFromFileHandle) {
   ASSERT_EQ(0, fclose(fid));
   ASSERT_EQ(0, remove(filename.c_str()));
 #endif  // WEBRTC_AUDIOPROC_DEBUG_DUMP
-}
-
-// TODO(andrew): Add a test to process a few frames with different combinations
-// of enabled components.
-
-TEST_F(ApmTest, Process) {
-  audioproc::OutputData ref_data;
-
-  if (!absl::GetFlag(FLAGS_write_apm_ref_data)) {
-    OpenFileAndReadMessage(ref_filename_, &ref_data);
-  } else {
-    const int kChannels[] = {1, 2};
-    // Write the desired tests to the protobuf reference file.
-    for (int num_reverse_channels : kChannels) {
-      for (int num_channels : kChannels) {
-        for (int sample_rate_hz : AudioProcessing::kNativeSampleRatesHz) {
-          audioproc::Test* test = ref_data.add_test();
-          test->set_num_reverse_channels(num_reverse_channels);
-          test->set_num_input_channels(num_channels);
-          test->set_num_output_channels(num_channels);
-          test->set_sample_rate(sample_rate_hz);
-          test->set_use_aec_extended_filter(false);
-        }
-      }
-    }
-    // To test the extended filter mode.
-    audioproc::Test* test = ref_data.add_test();
-    test->set_num_reverse_channels(2);
-    test->set_num_input_channels(2);
-    test->set_num_output_channels(2);
-    test->set_sample_rate(AudioProcessing::kSampleRate32kHz);
-    test->set_use_aec_extended_filter(true);
-  }
-
-  for (int i = 0; i < ref_data.test_size(); i++) {
-    printf("Running test %d of %d...\n", i + 1, ref_data.test_size());
-
-    audioproc::Test* test = ref_data.mutable_test(i);
-    // TODO(ajm): We no longer allow different input and output channels. Skip
-    // these tests for now, but they should be removed from the set.
-    if (test->num_input_channels() != test->num_output_channels())
-      continue;
-
-    apm_ = BuiltinAudioProcessingBuilder()
-               .SetEchoDetector(CreateEchoDetector())
-               .Build(CreateEnvironment());
-    AudioProcessing::Config apm_config = apm_->GetConfig();
-    apm_config.gain_controller1.analog_gain_controller.enabled = false;
-    apm_->ApplyConfig(apm_config);
-
-    EnableAllComponents();
-
-    Init(test->sample_rate(), test->sample_rate(), test->sample_rate(),
-         static_cast<size_t>(test->num_input_channels()),
-         static_cast<size_t>(test->num_output_channels()),
-         static_cast<size_t>(test->num_reverse_channels()), true);
-
-    int frame_count = 0;
-    int analog_level = 127;
-    int analog_level_average = 0;
-    int max_output_average = 0;
-    int stats_index = 0;
-
-    while (ReadFrame(far_file_, &revframe_) && ReadFrame(near_file_, &frame_)) {
-      EXPECT_EQ(
-          AudioProcessing::kNoError,
-          apm_->ProcessReverseStream(
-              revframe_.data.data(),
-              StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
-              StreamConfig(revframe_.sample_rate_hz, revframe_.num_channels()),
-              revframe_.data.data()));
-
-      EXPECT_EQ(AudioProcessing::kNoError, apm_->set_stream_delay_ms(0));
-      apm_->set_stream_analog_level(analog_level);
-
-      EXPECT_EQ(AudioProcessing::kNoError,
-                apm_->ProcessStream(
-                    frame_.data.data(),
-                    StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                    StreamConfig(frame_.sample_rate_hz, frame_.num_channels()),
-                    frame_.data.data()));
-
-      // Ensure the frame was downmixed properly.
-      EXPECT_EQ(static_cast<size_t>(test->num_output_channels()),
-                frame_.num_channels());
-
-      max_output_average += MaxAudioFrame(frame_);
-
-      analog_level = apm_->recommended_stream_analog_level();
-      analog_level_average += analog_level;
-      AudioProcessingStats stats = apm_->GetStatistics();
-
-      size_t write_count =
-          fwrite(frame_.data.data(), sizeof(int16_t), frame_.size(), out_file_);
-      ASSERT_EQ(frame_.size(), write_count);
-
-      // Reset in case of downmixing.
-      frame_.set_num_channels(static_cast<size_t>(test->num_input_channels()));
-      frame_count++;
-
-      const int kStatsAggregationFrameNum = 100;  // 1 second.
-      if (frame_count % kStatsAggregationFrameNum == 0) {
-        // Get echo and delay metrics.
-        AudioProcessingStats stats2 = apm_->GetStatistics();
-
-        // Echo metrics.
-        const float echo_return_loss = stats2.echo_return_loss.value_or(-1.0f);
-        const float echo_return_loss_enhancement =
-            stats2.echo_return_loss_enhancement.value_or(-1.0f);
-        const float residual_echo_likelihood =
-            stats2.residual_echo_likelihood.value_or(-1.0f);
-        const float residual_echo_likelihood_recent_max =
-            stats2.residual_echo_likelihood_recent_max.value_or(-1.0f);
-
-        if (!absl::GetFlag(FLAGS_write_apm_ref_data)) {
-          const audioproc::Test::EchoMetrics& reference =
-              test->echo_metrics(stats_index);
-          constexpr float kEpsilon = 0.01;
-          EXPECT_NEAR(echo_return_loss, reference.echo_return_loss(), kEpsilon);
-          EXPECT_NEAR(echo_return_loss_enhancement,
-                      reference.echo_return_loss_enhancement(), kEpsilon);
-          EXPECT_NEAR(residual_echo_likelihood,
-                      reference.residual_echo_likelihood(), kEpsilon);
-          EXPECT_NEAR(residual_echo_likelihood_recent_max,
-                      reference.residual_echo_likelihood_recent_max(),
-                      kEpsilon);
-          ++stats_index;
-        } else {
-          audioproc::Test::EchoMetrics* message_echo = test->add_echo_metrics();
-          message_echo->set_echo_return_loss(echo_return_loss);
-          message_echo->set_echo_return_loss_enhancement(
-              echo_return_loss_enhancement);
-          message_echo->set_residual_echo_likelihood(residual_echo_likelihood);
-          message_echo->set_residual_echo_likelihood_recent_max(
-              residual_echo_likelihood_recent_max);
-        }
-      }
-    }
-    max_output_average /= frame_count;
-    analog_level_average /= frame_count;
-
-    if (!absl::GetFlag(FLAGS_write_apm_ref_data)) {
-      const int kIntNear = 1;
-      // All numbers being consistently higher on N7 compare to the reference
-      // data.
-      // TODO(bjornv): If we start getting more of these offsets on Android we
-      // should consider a different approach. Either using one slack for all,
-      // or generate a separate android reference.
-#if defined(WEBRTC_ANDROID) || defined(WEBRTC_IOS)
-      const int kMaxOutputAverageOffset = 9;
-      const int kMaxOutputAverageNear = 26;
-#else
-      const int kMaxOutputAverageOffset = 0;
-      const int kMaxOutputAverageNear = 7;
-#endif
-      EXPECT_NEAR(test->analog_level_average(), analog_level_average, kIntNear);
-      EXPECT_NEAR(test->max_output_average(),
-                  max_output_average - kMaxOutputAverageOffset,
-                  kMaxOutputAverageNear);
-    } else {
-      test->set_analog_level_average(analog_level_average);
-      test->set_max_output_average(max_output_average);
-    }
-
-    rewind(far_file_);
-    rewind(near_file_);
-  }
-
-  if (absl::GetFlag(FLAGS_write_apm_ref_data)) {
-    OpenFileAndWriteMessage(ref_filename_, ref_data);
-  }
 }
 
 // Used to test a multitude of sample rate and channel combinations.
@@ -3064,6 +2652,232 @@ TEST(ApmAnalyzeReverseStreamFormatTest, AnalyzeReverseStream) {
       EXPECT_EQ(error, AudioProcessing::kNoError);
     }
   }
+}
+
+// The following tests verify that enabling key APM effects (AEC, NS, AGC)
+// impacts the signal as expected. These are pipeline integration tests;
+// algorithmic functionality is tested at the submodule level.
+
+constexpr int kSampleRateHz = 48000;
+constexpr int kNumChannels = 1;
+
+class AudioSource {
+ public:
+  virtual ~AudioSource() = default;
+  // Reads data into `destination` and returns true, or false on error or EOF.
+  virtual bool Read(ChannelBuffer<float>* destination) = 0;
+};
+
+class WavFileAudioSource : public AudioSource {
+ public:
+  explicit WavFileAudioSource(const std::string& filename)
+      : reader_(std::make_unique<WavReader>(filename)),
+        cb_reader_(
+            std::make_unique<ChannelBufferWavReader>(std::move(reader_))) {}
+
+  bool Read(ChannelBuffer<float>* destination) override {
+    return cb_reader_->Read(destination);
+  }
+
+ private:
+  std::unique_ptr<WavReader> reader_;
+  std::unique_ptr<ChannelBufferWavReader> cb_reader_;
+};
+
+// Generates white noise samples from a uniform distribution.
+class WhiteNoiseAudioSource : public AudioSource {
+ public:
+  explicit WhiteNoiseAudioSource(float variance)
+      : amplitude_(
+            // Amplitude for a Uniform[-A,+A] distribution with given variance.
+            std::sqrt(3.0f * variance)),
+        rand_gen_(42) {
+    // Check that the resulting amplitude does not create audio samples outside
+    // the fullscale range.
+    RTC_CHECK_LE(amplitude_, 1.0f);
+  }
+
+  bool Read(ChannelBuffer<float>* destination) override {
+    for (size_t ch = 0; ch < destination->num_channels(); ++ch) {
+      for (size_t i = 0; i < destination->num_frames(); ++i) {
+        destination->channels()[ch][i] =
+            (2 * rand_gen_.Rand<float>() - 1) * amplitude_;
+      }
+    }
+    return true;
+  }
+
+ private:
+  const float amplitude_;
+  Random rand_gen_;
+};
+
+scoped_refptr<AudioProcessing> Create48kHzMonoApm(
+    AudioProcessing::Config config) {
+  config.pipeline.maximum_internal_processing_rate = 48000;
+  scoped_refptr<AudioProcessing> apm =
+      BuiltinAudioProcessingBuilder().SetConfig(config).Build(
+          CreateEnvironment());
+  ProcessingConfig processing_config = {{{kSampleRateHz, kNumChannels},
+                                         {kSampleRateHz, kNumChannels},
+                                         {kSampleRateHz, kNumChannels},
+                                         {kSampleRateHz, kNumChannels}}};
+  apm->Initialize(processing_config);
+  return apm;
+}
+
+// Runs APM on input and reverse streams for 12 seconds.
+// Returns power {input_dbfs, output_dbfs} for the last 6 seconds.
+std::pair<float, float> RunProcessLoop(AudioProcessing* apm,
+                                       AudioSource* input_source,
+                                       AudioSource* reverse_source) {
+  ChannelBuffer<float> fwd_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                              kNumChannels);
+  ChannelBuffer<float> rev_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                              kNumChannels);
+  ChannelBuffer<float> out_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                              kNumChannels);
+  ChannelBuffer<float> rev_out_cb(AudioProcessing::GetFrameSize(kSampleRateHz),
+                                  kNumChannels);
+
+  constexpr int kTotalFrames = 1200;
+  // Measure power over the last 6 seconds.
+  constexpr int kMeasurementStartFrame = 600;
+  double accumulated_input_energy = 0.0;
+  double accumulated_output_energy = 0.0;
+  int frames_measured = 0;
+  for (int frame_idx = 0; frame_idx < kTotalFrames; ++frame_idx) {
+    // Process reverse stream
+    if (reverse_source) {
+      if (!reverse_source->Read(&rev_cb)) {
+        ADD_FAILURE() << "Reverse source ended prematurely at frame "
+                      << frame_idx;
+        break;
+      }
+      StreamConfig rev_config(kSampleRateHz, kNumChannels);
+      EXPECT_EQ(AudioProcessing::kNoError,
+                apm->ProcessReverseStream(rev_cb.channels(), rev_config,
+                                          rev_config, rev_out_cb.channels()));
+    }
+
+    // Process forward stream
+    if (!input_source->Read(&fwd_cb)) {
+      ADD_FAILURE() << "Input source ended prematurely at frame " << frame_idx;
+      break;
+    }
+    StreamConfig fwd_config(kSampleRateHz, kNumChannels);
+    EXPECT_EQ(AudioProcessing::kNoError, apm->set_stream_delay_ms(0));
+    EXPECT_EQ(AudioProcessing::kNoError,
+              apm->ProcessStream(fwd_cb.channels(), fwd_config, fwd_config,
+                                 out_cb.channels()));
+
+    // Measure energy
+    if (frame_idx >= kMeasurementStartFrame) {
+      for (size_t ch = 0; ch < fwd_cb.num_channels(); ++ch) {
+        for (size_t i = 0; i < fwd_cb.num_frames(); ++i) {
+          float sample = fwd_cb.channels()[ch][i];
+          accumulated_input_energy += sample * sample;
+          sample = out_cb.channels()[ch][i];
+          accumulated_output_energy += sample * sample;
+        }
+      }
+      frames_measured++;
+    }
+  }
+  EXPECT_GE(frames_measured, 600);
+  auto calculate_dbfs = [](double power) -> float {
+    RTC_CHECK_GE(power, 0.0);
+    if (power <= 1e-10) {
+      return -100.0f;
+    }
+    return static_cast<float>(10.0 * std::log10(power));
+  };
+  const double total_samples =
+      frames_measured * kNumChannels * fwd_cb.num_frames();
+  return {calculate_dbfs(accumulated_input_energy / total_samples),
+          calculate_dbfs(accumulated_output_energy / total_samples)};
+}
+
+TEST(ApmFunctionalTest, EchoCancellerSingleTalkEchoIsSuppressed) {
+  auto apm = Create48kHzMonoApm({.echo_canceller = {.enabled = true}});
+
+  // `apm_functional_test_echo.wav` was produced by playing out
+  // `apm_functional_test_clean_speech.wav` on a laptop with ~60 ms echo path
+  // delay.
+  WavFileAudioSource echo_source(
+      test::ResourcePath("audio_processing/apm_functional_test_echo", "wav"));
+  WavFileAudioSource speech_source(test::ResourcePath(
+      "audio_processing/apm_functional_test_clean_speech", "wav"));
+
+  auto [input_dbfs, output_dbfs] =
+      RunProcessLoop(apm.get(), /*input_source=*/&echo_source,
+                     /*reverse_source=*/&speech_source);
+
+  // Expect at least 10 dB suppression.
+  ASSERT_GT(input_dbfs, -60.0f);
+  EXPECT_LT(output_dbfs, input_dbfs - 10.0f);
+}
+
+TEST(ApmFunctionalTest, EchoCancellerSingleTalkNearendIsPreserved) {
+  auto apm = Create48kHzMonoApm({.echo_canceller = {.enabled = true}});
+
+  // This test is identical to the suppression test, except the reverse stream
+  // is silent. The AEC should just pass-through the microphone signal.
+  WavFileAudioSource echo_source(
+      test::ResourcePath("audio_processing/apm_functional_test_echo", "wav"));
+  WhiteNoiseAudioSource silence_source(
+      /*variance=*/1e-8f);  // noise at -80 dBFS.
+
+  auto [input_dbfs, output_dbfs] =
+      RunProcessLoop(apm.get(), /*input_source=*/&echo_source,
+                     /*reverse_source=*/&silence_source);
+
+  // Expect level unchanged within +/- 6 dB.
+  ASSERT_GT(input_dbfs, -60.0f);
+  EXPECT_NEAR(output_dbfs, input_dbfs, 6.0f);
+}
+
+TEST(ApmFunctionalTest, NoiseSuppressorRemovesNoise) {
+  auto apm = Create48kHzMonoApm({.noise_suppression = {.enabled = true}});
+
+  WhiteNoiseAudioSource noise_source(
+      /*variance=*/0.001f);  // noise at -30 dBFS.
+  auto [input_dbfs, output_dbfs] = RunProcessLoop(
+      apm.get(), /*input_source=*/&noise_source, /*reverse_source=*/nullptr);
+
+  // Expect at least 10 dB suppression.
+  ASSERT_NEAR(input_dbfs, -30.0f, 1.0f);
+  EXPECT_LT(output_dbfs, input_dbfs - 10.0f);
+}
+
+TEST(ApmFunctionalTest, NoiseSuppressorPreservesSpeech) {
+  auto apm = Create48kHzMonoApm({.noise_suppression = {.enabled = true}});
+
+  WavFileAudioSource speech_source(test::ResourcePath(
+      "audio_processing/apm_functional_test_clean_speech", "wav"));
+
+  auto [input_dbfs, output_dbfs] = RunProcessLoop(
+      apm.get(), /*input_source=*/&speech_source, /*reverse_source=*/nullptr);
+
+  // Expect level unchanged within +/- 6 dB.
+  ASSERT_GT(input_dbfs, -40.0f);
+  EXPECT_NEAR(output_dbfs, input_dbfs, 6.0f);
+}
+
+TEST(ApmFunctionalTest, GainControllerAppliesFixedGain) {
+  auto apm = Create48kHzMonoApm(
+      {.gain_controller2 = {.enabled = true,
+                            .fixed_digital = {.gain_db = 12.0f}}});
+
+  WavFileAudioSource speech_source(test::ResourcePath(
+      "audio_processing/apm_functional_test_clean_speech", "wav"));
+
+  auto [input_dbfs, output_dbfs] = RunProcessLoop(
+      apm.get(), /*input_source=*/&speech_source, /*reverse_source=*/nullptr);
+
+  // Expect level amplified by 12 dB +/- 3 dB.
+  ASSERT_GT(input_dbfs, -60.0f);
+  EXPECT_NEAR(output_dbfs, input_dbfs + 12.0f, 3.0f);
 }
 
 }  // namespace
