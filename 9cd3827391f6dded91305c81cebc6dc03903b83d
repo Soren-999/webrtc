@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cd9d1f_5f8f78ea",
+        "filename": "pc/channel.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:46:57Z",
+      "side": 1,
+      "message": "Yes, these will go away soon. I\u0027ll need to replace them with a more general teardown method that clears them, disconnects the transport etc.",
+      "parentUuid": "c26d1ffb_31509f16",
+      "revId": "9cd3827391f6dded91305c81cebc6dc03903b83d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca0ee0d3_91263ced",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-04-10T11:36:38Z",
       "side": 1,
       "message": "Is there a reason not to delete these APIs now, rather than just asserting that they\u0027re not called?",
+      "revId": "9cd3827391f6dded91305c81cebc6dc03903b83d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e653a4b0_86c4a8e7",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:46:57Z",
+      "side": 1,
+      "message": "just to land the changes incrementally and see what falls off as the changes flow downstream",
+      "parentUuid": "ca0ee0d3_91263ced",
       "revId": "9cd3827391f6dded91305c81cebc6dc03903b83d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
