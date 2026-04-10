@@ -16,6 +16,29 @@
       "message": "Hello Kári and Peter,\n\nCould you please review the reland of https://webrtc-review.googlesource.com/c/src/+/461740? Compared to the initial CL it keep original build method untouched, but intorduced deprecation annotation on it.\n\nThanks a lot in advance,\nYury.",
       "revId": "37506fb6e17dcc4dfdb174b4cb6a59964d4ac894",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fc0f7b_d71d54b0",
+        "filename": "sdk/objc/api/video_codec/RTCNativeVideoDecoderBuilder+Native.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5520
+      },
+      "writtenOn": "2026-04-10T09:20:14Z",
+      "side": 1,
+      "message": "I think the new method needs to be @optional for the time being until older implementations of the interface have migrated.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 63
+      },
+      "revId": "37506fb6e17dcc4dfdb174b4cb6a59964d4ac894",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
