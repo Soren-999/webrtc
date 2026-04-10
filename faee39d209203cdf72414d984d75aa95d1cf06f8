@@ -64,6 +64,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5ba2897d_3b46d077",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3b5a7f9_4964dabc",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19ab6234_f6a81544",
         "filename": "rtc_base/logging.cc",
         "patchSetId": 34
@@ -75,6 +99,30 @@
       "writtenOn": "2026-04-10T10:37:39Z",
       "side": 1,
       "message": "This can now be experessed with a single statement:\n\nhttps://en.cppreference.com/w/cpp/utility/exchange.html\n\n```suggestion\n  return std::exchange(log_thread_, on);\n```",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab403932_84a7f6d4",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ab6234_f6a81544",
       "range": {
         "startLine": 274,
         "startChar": 0,
@@ -132,6 +180,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b3d27c66_aa73723d",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e50a7b8_82b4947c",
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb7b753d_d1bd3493",
         "filename": "rtc_base/logging.h",
         "patchSetId": 34
@@ -183,6 +249,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7cf25933_b4cc0a7a",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb7b753d_d1bd3493",
+      "range": {
+        "startLine": 493,
+        "startChar": 30,
+        "endLine": 493,
+        "endChar": 32
+      },
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2c542a42_24d2096d",
         "filename": "rtc_base/logging.h",
         "patchSetId": 34
@@ -206,6 +296,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0e4e1d9a_3cf095e2",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c542a42_24d2096d",
+      "range": {
+        "startLine": 503,
+        "startChar": 30,
+        "endLine": 504,
+        "endChar": 77
+      },
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cb734099_563a60bb",
         "filename": "rtc_base/logging_unittest.cc",
         "patchSetId": 34
@@ -217,6 +331,24 @@
       "writtenOn": "2026-04-10T10:37:39Z",
       "side": 1,
       "message": "`SetLogPrefix\u0027 claims it must be called before logging is started, but cleanup would call it after.\n\nMay be instead add an extra function \u0027ClearLogGlobalsForTesting\u0027 that can be called later and still allows tests not to affect each other.\n\n(I guess it is a general issue with process global variables, and sometimes that is a problem for prod code too)",
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda1a6ec_0e97c041",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:22:38Z",
+      "side": 1,
+      "message": "Acknowledged. I have a follow-up CL that goes more into the direction of addressing, or avoiding, these types of issues. It also changes how this must be tested, so I\u0027ll defer addressing this until we get to that since this is a general issue.",
+      "parentUuid": "cb734099_563a60bb",
       "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -288,6 +420,30 @@
           ]
         }
       ],
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24550b5c_a35b30d8",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-10T11:22:38Z",
+      "side": 1,
+      "message": "nice - done",
+      "parentUuid": "9c809f11_eacc3ace",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 6
+      },
       "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
