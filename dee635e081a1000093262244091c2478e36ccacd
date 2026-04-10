@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81388621_dec5116c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T11:11:14Z",
+      "side": 1,
+      "message": "I like this!",
+      "revId": "dee635e081a1000093262244091c2478e36ccacd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a71f9d_456baf5a",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-10T11:11:14Z",
+      "side": 1,
+      "message": "Since this is only called externally from fake_peer_connection_for_stats.h, and from tests, can we make the public method into SetChannelForTesting, and make the original SetChannel private?\n\nPushing on the story that Channel is an internal implementation detail of Transceiver - I\u0027d like to see it disappear eventually.",
+      "revId": "dee635e081a1000093262244091c2478e36ccacd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
