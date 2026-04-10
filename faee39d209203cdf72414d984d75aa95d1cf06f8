@@ -1,0 +1,295 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b5a7f9_4964dabc",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-10T10:37:39Z",
+      "side": 1,
+      "message": "Since c++20 we can use `constinit` directly instead of ABSL_CONST_INIT.\n\nhttps://en.cppreference.com/w/cpp/language/constinit.html",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b212547d_6eab140a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "constinit LogSink* LogMessage::streams_ RTC_GUARDED_BY(GetLoggingLock()) \u003d\n"
+            },
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "constinit std::atomic\u003cbool\u003e LogMessage::streams_empty_ \u003d {true};\n"
+            },
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "constinit bool LogMessage::log_thread_ \u003d false;\nconstinit bool LogMessage::log_timestamp_ \u003d false;\nconstinit absl::string_view LogMessage::log_prefix_ \u003d \"\";\nconstinit bool LogMessage::log_queue_name_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ab6234_f6a81544",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-10T10:37:39Z",
+      "side": 1,
+      "message": "This can now be experessed with a single statement:\n\nhttps://en.cppreference.com/w/cpp/utility/exchange.html\n\n```suggestion\n  return std::exchange(log_thread_, on);\n```",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e50a7b8_82b4947c",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-10T10:37:39Z",
+      "side": 1,
+      "message": "may be make constructor private so that only `LogMessage` could create one.",
+      "fixSuggestions": [
+        {
+          "fixId": "7b3e668f_7b96cdf8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  LogLineRef();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7b753d_d1bd3493",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-10T10:37:39Z",
+      "side": 1,
+      "message": "may be call the parameter `enabled` for consistency with `SetLogQueueNames`",
+      "range": {
+        "startLine": 493,
+        "startChar": 30,
+        "endLine": 493,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "388d5624_196c60f0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 493,
+                "startChar": 0,
+                "endLine": 494,
+                "endChar": 0
+              },
+              "replacement": "  static bool LogThreads(bool enabled \u003d true);\n"
+            },
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 567,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": "  inline static bool LogThreads(bool enabled \u003d true) { return false; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c542a42_24d2096d",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-10T10:37:39Z",
+      "side": 1,
+      "message": "may be no longer need to mention the \u0027Thread\u0027",
+      "range": {
+        "startLine": 503,
+        "startChar": 30,
+        "endLine": 504,
+        "endChar": 77
+      },
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb734099_563a60bb",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-10T10:37:39Z",
+      "side": 1,
+      "message": "`SetLogPrefix\u0027 claims it must be called before logging is started, but cleanup would call it after.\n\nMay be instead add an extra function \u0027ClearLogGlobalsForTesting\u0027 that can be called later and still allows tests not to affect each other.\n\n(I guess it is a general issue with process global variables, and sometimes that is a problem for prod code too)",
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c809f11_eacc3ace",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-10T10:37:39Z",
+      "side": 1,
+      "message": "alternativly to exposing this, you may embed it into PostTaskImpl: \n\n```\nvoid PostTaskImpl(task, ...) {\n  CurrentTaskQueueSetter set_current(this);\n  std::move(task)();\n}\n\n...\ncustom_tq-\u003ePostTask([\u0026] {\n  RTC_LOG(LS_INFO) \u003c\u003c \"Prints the name of the task queue.\";\n});\n```\n\nThis way code under test would look more like real code.",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9fd0b345_52fa9150",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging_unittest.cc",
+              "range": {
+                "startLine": 482,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": "                      const Location\u0026 location) override {\n      CurrentTaskQueueSetter set_current(this);\n      std::move(task)();\n    }\n"
+            },
+            {
+              "path": "rtc_base/logging_unittest.cc",
+              "range": {
+                "startLine": 489,
+                "startChar": 0,
+                "endLine": 495,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rtc_base/logging_unittest.cc",
+              "range": {
+                "startLine": 507,
+                "startChar": 0,
+                "endLine": 509,
+                "endChar": 0
+              },
+              "replacement": "    custom_tq.PostTask([\u0026] {\n"
+            },
+            {
+              "path": "rtc_base/logging_unittest.cc",
+              "range": {
+                "startLine": 510,
+                "startChar": 0,
+                "endLine": 514,
+                "endChar": 0
+              },
+              "replacement": "    });\n    EXPECT_THAT(str, HasSubstr(\"QName]\"));\n    EXPECT_THAT(str, Not(HasSubstr(\"TName]\")));\n    str.clear();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "faee39d209203cdf72414d984d75aa95d1cf06f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
