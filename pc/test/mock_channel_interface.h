@@ -61,18 +61,6 @@ class MockChannelInterface : public ChannelInterface {
   MOCK_METHOD(absl::string_view, transport_name, (), (const, override));
   MOCK_METHOD(const std::string&, mid, (), (const, override));
   MOCK_METHOD(void, Enable, (bool), (override));
-  MOCK_METHOD(void,
-              SetFirstPacketReceivedCallback_n,
-              (absl::AnyInvocable<void(const RtpPacketReceived&) &&>),
-              (override));
-  MOCK_METHOD(void,
-              SetFirstPacketSentCallback_n,
-              (absl::AnyInvocable<void() &&>),
-              (override));
-  MOCK_METHOD(void,
-              SetPacketReceivedCallback_n,
-              (absl::AnyInvocable<void(const RtpPacketReceived&)>),
-              (override));
   MOCK_METHOD(RTCError,
               SetLocalContent,
               (const webrtc::MediaContentDescription*, SdpType),
