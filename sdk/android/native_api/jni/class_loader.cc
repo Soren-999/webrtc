@@ -65,6 +65,11 @@ class ClassLoader {
 
 static ClassLoader* g_class_loader = nullptr;
 
+<<<<<<< PATCH SET (aebb9a05570b64a054ed08f85c1ff457576bd3a1 Roll chromium_revision 6cbd5f5a48..f0976641fe (1611462:16126)
+jclass GetClass(JNIEnv* env, const char* class_name) {
+||||||| BASE      (b55acfe2294499f2bd5f9065d957c72212302991 Enable git cl format for Markdown files)
+jclass GetClass(JNIEnv* env, const char* class_name, const char* unused) {
+=======
 [[maybe_unused]] jclass GetClass(JNIEnv* env, const char* class_name) {
   RTC_CHECK(g_class_loader);
   return static_cast<jclass>(
@@ -74,6 +79,7 @@ static ClassLoader* g_class_loader = nullptr;
 [[maybe_unused]] jclass GetClass(JNIEnv* env,
                                  const char* class_name,
                                  const char* unused) {
+>>>>>>> BASE      (ffba8c45eb1156c5f92a98a2b994b7a4202562d9 Remove legacy callback setters from ChannelInterface)
   RTC_CHECK(g_class_loader);
   return static_cast<jclass>(
       g_class_loader->FindClass(env, class_name).Release());
