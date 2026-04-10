@@ -282,10 +282,17 @@ void WebRtcSessionDescriptionFactory::InternalCreateOffer(
     }
   }
 
-  auto result = session_desc_factory_.CreateOfferOrError(
+  auto context = session_desc_factory_.GatherOfferCreationContext(
       request.options, sdp_info_->local_description()
                            ? sdp_info_->local_description()->description()
                            : nullptr);
+
+  auto result = session_desc_factory_.CreateOfferOrError(
+      request.options,
+      sdp_info_->local_description()
+          ? sdp_info_->local_description()->description()
+          : nullptr,
+      context);
   if (!result.ok()) {
     PostCreateSessionDescriptionFailed(request.observer.get(), result.error());
     return;

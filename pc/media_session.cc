@@ -707,10 +707,47 @@ MediaSessionDescriptionFactory::filtered_rtp_header_extensions(
   return extensions;
 }
 
+MediaSessionDescriptionFactory::OfferCreationContext
+MediaSessionDescriptionFactory::GatherOfferCreationContext(
+    const MediaSessionOptions& session_options,
+    const SessionDescription* current_description) const {
+  OfferCreationContext context;
+  size_t msection_index = 0;
+  for (const MediaDescriptionOptions& media_description_options :
+       session_options.media_description_options) {
+    const ContentInfo* current_content = nullptr;
+    if (current_description &&
+        msection_index < current_description->contents().size()) {
+      current_content = &current_description->contents()[msection_index];
+    }
+    if (media_description_options.type == MediaType::AUDIO ||
+        media_description_options.type == MediaType::VIDEO) {
+      CodecVendor* codec_vendor = codec_lookup_helper_->GetCodecVendor();
+      context.media_codecs.push_back(codec_vendor->GetNegotiatedCodecsForOffer(
+          media_description_options, session_options, current_content,
+          *codec_lookup_helper_->PayloadTypeSuggester()));
+    } else {
+      context.media_codecs.push_back(std::vector<Codec>());
+    }
+    ++msection_index;
+  }
+  return context;
+}
+
 RTCErrorOr<std::unique_ptr<SessionDescription>>
 MediaSessionDescriptionFactory::CreateOfferOrError(
     const MediaSessionOptions& session_options,
     const SessionDescription* current_description) const {
+  return CreateOfferOrError(
+      session_options, current_description,
+      GatherOfferCreationContext(session_options, current_description));
+}
+
+RTCErrorOr<std::unique_ptr<SessionDescription>>
+MediaSessionDescriptionFactory::CreateOfferOrError(
+    const MediaSessionOptions& session_options,
+    const SessionDescription* current_description,
+    const OfferCreationContext& context) const {
   // Must have options for each existing section.
   if (current_description) {
     RTC_DCHECK_LE(current_description->contents().size(),
@@ -757,7 +794,8 @@ MediaSessionDescriptionFactory::CreateOfferOrError(
             media_description_options.type == MediaType::AUDIO
                 ? extensions_with_ids.audio
                 : extensions_with_ids.video,
-            &current_streams, offer.get(), &ice_credentials);
+            context.media_codecs[msection_index], &current_streams, offer.get(),
+            &ice_credentials);
         break;
       case MediaType::DATA:
         error = AddDataContentForOffer(media_description_options,
@@ -1166,6 +1204,7 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
     const ContentInfo* current_content,
     const SessionDescription* current_description,
     const RtpHeaderExtensions& header_extensions,
+    const RTCErrorOr<std::vector<Codec>>& codecs,
     StreamParamsVec* current_streams,
     SessionDescription* session_description,
     IceCredentialsIterator* ice_credentials) const {
@@ -1173,18 +1212,13 @@ RTCError MediaSessionDescriptionFactory::AddRtpContentForOffer(
              media_description_options.type == MediaType::VIDEO);
 
   std::vector<Codec> codecs_to_include;
-  std::string mid = media_description_options.mid;
-  RTCErrorOr<std::vector<Codec>> error_or_filtered_codecs =
-      codec_lookup_helper_->GetCodecVendor()->GetNegotiatedCodecsForOffer(
-          media_description_options, session_options, current_content,
-          *codec_lookup_helper_->PayloadTypeSuggester());
-  if (!error_or_filtered_codecs.ok()) {
-    return error_or_filtered_codecs.MoveError();
+  if (!codecs.ok()) {
+    return codecs.error();
   }
+  codecs_to_include = codecs.value();
 
   RTC_DCHECK_DISALLOW_THREAD_BLOCKING_CALLS();
 
-  codecs_to_include = error_or_filtered_codecs.MoveValue();
   std::unique_ptr<MediaContentDescription> content_description;
   if (media_description_options.type == MediaType::AUDIO) {
     content_description = std::make_unique<AudioContentDescription>();
