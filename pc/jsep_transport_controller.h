@@ -16,6 +16,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <string>
 #include <vector>
 
 #include "absl/functional/any_invocable.h"
@@ -55,6 +56,7 @@
 #include "pc/sctp_transport.h"
 #include "pc/session_description.h"
 #include "pc/transport_stats.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/rtc_certificate.h"
 #include "rtc_base/ssl_certificate.h"
@@ -300,6 +302,7 @@ class JsepTransportController final {
                               const SessionDescription* local_desc,
                               const SessionDescription* remote_desc)
       RTC_RUN_ON(network_thread_);
+  flat_map<std::string, SSLRole> GetDtlsRoles_n() RTC_RUN_ON(network_thread_);
   RTCError ValidateAndMaybeUpdateBundleGroups(
       bool local,
       SdpType type,
@@ -450,6 +453,9 @@ class JsepTransportController final {
   scoped_refptr<RTCCertificate> certificate_;
 
   BundleManager bundles_;
+
+  flat_map<std::string, SSLRole> mid_to_dtls_role_
+      RTC_GUARDED_BY(signaling_thread_);
 };
 
 }  // namespace webrtc

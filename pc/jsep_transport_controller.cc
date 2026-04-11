@@ -58,6 +58,7 @@
 #include "pc/session_description.h"
 #include "pc/transport_stats.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_map.h"
 #include "rtc_base/copy_on_write_buffer.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/rtc_certificate.h"
@@ -123,10 +124,16 @@ RTCError JsepTransportController::SetLocalDescription(
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(local_desc);
   TRACE_EVENT0("webrtc", "JsepTransportController::SetLocalDescription");
-  return network_thread_->BlockingCall([&] {
+
+  flat_map<std::string, SSLRole> new_roles;
+  RTCError error = network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
-    return SetLocalDescription_n(type, local_desc, remote_desc);
+    RTCError err = SetLocalDescription_n(type, local_desc, remote_desc);
+    new_roles = GetDtlsRoles_n();
+    return err;
   });
+  mid_to_dtls_role_ = std::move(new_roles);
+  return error;
 }
 
 // RTC_RUN_ON(network_thread_)
@@ -157,10 +164,16 @@ RTCError JsepTransportController::SetRemoteDescription(
   RTC_DCHECK_RUN_ON(signaling_thread_);
   RTC_DCHECK(remote_desc);
   TRACE_EVENT0("webrtc", "JsepTransportController::SetRemoteDescription");
-  return network_thread_->BlockingCall([&] {
+
+  flat_map<std::string, SSLRole> new_roles;
+  RTCError error = network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
-    return SetRemoteDescription_n(type, local_desc, remote_desc);
+    RTCError err = SetRemoteDescription_n(type, local_desc, remote_desc);
+    new_roles = GetDtlsRoles_n();
+    return err;
   });
+  mid_to_dtls_role_ = std::move(new_roles);
+  return error;
 }
 
 RTCError JsepTransportController::SetRemoteDescription_n(
@@ -261,9 +274,15 @@ bool JsepTransportController::NeedsIceRestart_n(
 
 std::optional<SSLRole> JsepTransportController::GetDtlsRole(
     absl::string_view mid) const {
-  // TODO(tommi): Remove this hop. Currently it's called from the signaling
-  // thread during negotiations, potentially multiple times.
-  // WebRtcSessionDescriptionFactory::InternalCreateAnswer is one example.
+  if (signaling_thread_->IsCurrent()) {
+    RTC_DCHECK_RUN_ON(signaling_thread_);
+    auto it = mid_to_dtls_role_.find(std::string(mid));
+    if (it != mid_to_dtls_role_.end()) {
+      return it->second;
+    }
+    return std::nullopt;
+  }
+
   if (!network_thread_->IsCurrent()) {
     return network_thread_->BlockingCall([&] { return GetDtlsRole(mid); });
   }
@@ -412,10 +431,15 @@ bool JsepTransportController::GetStats(absl::string_view transport_name,
 
 RTCError JsepTransportController::RollbackTransports() {
   RTC_DCHECK_RUN_ON(signaling_thread_);
-  return network_thread_->BlockingCall([&] {
+  flat_map<std::string, SSLRole> new_roles;
+  RTCError error = network_thread_->BlockingCall([&] {
     RTC_DCHECK_RUN_ON(network_thread_);
-    return RollbackTransports_n();
+    RTCError err = RollbackTransports_n();
+    new_roles = GetDtlsRoles_n();
+    return err;
   });
+  mid_to_dtls_role_ = std::move(new_roles);
+  return error;
 }
 
 RTCError JsepTransportController::RollbackTransports_n() {
@@ -754,6 +778,32 @@ RTCError JsepTransportController::ApplyDescription_n(
     bundles_.Commit();
   }
   return RTCError::OK();
+}
+
+flat_map<std::string, SSLRole> JsepTransportController::GetDtlsRoles_n() {
+  RTC_DCHECK_RUN_ON(network_thread_);
+  flat_map<std::string, SSLRole> roles;
+  transports_.ForEachTransport([&](JsepTransport& t) {
+    auto role = t.GetDtlsRole();
+    if (!role)
+      return;
+
+    bool bundled = false;
+    for (const auto& bundle_group : bundles_.bundle_groups()) {
+      const std::string* first_mid = bundle_group->FirstContentName();
+      if (first_mid && *first_mid == t.name()) {
+        bundled = true;
+        for (const auto& mid : bundle_group->content_names()) {
+          roles[mid] = *role;
+        }
+        break;
+      }
+    }
+    if (!bundled) {
+      roles[std::string(t.name())] = *role;
+    }
+  });
+  return roles;
 }
 
 RTCError JsepTransportController::ValidateAndMaybeUpdateBundleGroups(
