@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '024f25eb44e111880b1785d6268db5ba277d011b',
+  'chromium_revision': '0aa831a4e32104d41ee9e11308ebdae6546c2ccb',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@c436b4028fe93a193aef172fdf9945b4ea5769a4',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@865f0db521337fae8c5b9e63eabe58fbd76cdf03',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@8d67d2e0936be5ad23fcd77d7b9a44372cab3dda',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@e04ef560237b3f495c3528304ecd35537c8dbf68',
+    'https://chromium.googlesource.com/chromium/src/third_party@0b38c777faa74f06790b0a0b805fcd863eb81f2e',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + '25d53d27667657fe4cc2d1936aa226c731eba3a1',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'd6d4e7f478503496c39188e37ea7ba6ddca46760',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@2328ba55773d731fa8a0d71c2f086322603041e6',
+    'https://chromium.googlesource.com/chromium/src/tools@82a32e331b7f1c7e892803fa095e468319da1d76',
 
   'src/third_party/espresso': {
       'packages': [
@@ -864,7 +864,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/pytorch/cpuinfo.git' + '@' + '7607ca500436b37ad23fb8d18614bec7796b68a7',
 
   'src/third_party/eigen3/src':
-    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + 'ec28a251337eaedd3453e20b6bdbd0a46df46e74',
+    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + 'ab1a75317ae025a8657cbac96cde09028f96086f',
 
   'src/third_party/fp16/src':
     Var('chromium_git') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '3d2de1816307bac63c16a297e8c4dc501b4076df',
