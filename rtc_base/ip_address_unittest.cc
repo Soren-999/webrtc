@@ -708,11 +708,60 @@ TEST(IPAddressTest, TestNormalized) {
   addr2 = addr;
   addr = addr.Normalized();
   EXPECT_EQ(addr, addr2);
+}
 
+TEST(IPAddressTest, TestNormalizeWithCheckForEmbeddedIPv4Address) {
+  IPAddress addr, addr2;
+
+  // IPv4-mapped
+  EXPECT_TRUE(IPFromString(kIPv4MappedV4StyleAddrString, &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+
+  // IPv4-compatible
+  EXPECT_TRUE(IPFromString("::0102:0304", &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4PublicAddr));
+
+  EXPECT_TRUE(IPFromString("::192.168.7.1", &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+
+  // NAT64 (RFC 6052) Well-Known Prefix normalization
+  EXPECT_TRUE(IPFromString("64:ff9b::192.168.7.1", &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+
+  // 6to4 (RFC 3056) normalization: 2002:c0a8:0701::
+  EXPECT_TRUE(IPFromString("2002:c0a8:0701::", &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+
+  // Teredo (RFC 4380) normalization: 2001:0000:....:3f57:f8fe
+  // Embedded IPv4 is at the end, bit-flipped.
+  // 192.168.7.1 is c0 a8 07 01. Bit-flipped: 3f 57 f8 fe.
+  EXPECT_TRUE(IPFromString("2001:0000:4112:1:2831:3421:3f57:f8fe", &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+
+  // ISATAP (RFC 5214) normalization: fe80::5efe:c0a8:0701
+  EXPECT_TRUE(IPFromString("fe80::5efe:192.168.7.1", &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+
+  EXPECT_TRUE(IPFromString("fe80::200:5efe:192.168.7.1", &addr));
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+}
+
+TEST(IPAddressTest, TestV4NotAltered) {
+  IPAddress addr, addr2;
   // Check that v4 addresses aren't altered.
   addr = IPAddress(htonl(kIPv4PublicAddr));
   addr2 = IPAddress(htonl(kIPv4PublicAddr));
   addr = addr.Normalized();
+  EXPECT_EQ(addr, addr2);
+  addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
   EXPECT_EQ(addr, addr2);
 }
 
