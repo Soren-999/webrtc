@@ -128,6 +128,18 @@ class DtlsTransportInternal : public PacketTransportInternal {
     dtls_transport_state_callback_list_.Send(transport, state);
   }
 
+  // F: void(DtlsTransportInternal*, SSLRole)
+  template <typename F>
+  void SubscribeDtlsRoleChange(const void* id, F&& callback) {
+    dtls_role_change_callback_list_.AddReceiver(id, std::forward<F>(callback));
+  }
+  void UnsubscribeDtlsRoleChange(const void* id) {
+    dtls_role_change_callback_list_.RemoveReceivers(id);
+  }
+  void SendDtlsRoleChange(DtlsTransportInternal* transport, SSLRole role) {
+    dtls_role_change_callback_list_.Send(transport, role);
+  }
+
   // Emitted whenever the Dtls handshake failed on some transport channel.
   // F: void(SSLHandshakeError)
   template <typename F>
@@ -151,6 +163,7 @@ class DtlsTransportInternal : public PacketTransportInternal {
   CallbackList<const SSLHandshakeError> dtls_handshake_error_callback_list_;
   CallbackList<DtlsTransportInternal*, const DtlsTransportState>
       dtls_transport_state_callback_list_;
+  CallbackList<DtlsTransportInternal*, SSLRole> dtls_role_change_callback_list_;
 };
 
 }  //  namespace webrtc
