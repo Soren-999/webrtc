@@ -17,8 +17,6 @@
 #include <optional>
 
 #include "api/environment/environment.h"
-#include "api/scoped_refptr.h"
-#include "api/task_queue/pending_task_safety_flag.h"
 #include "media/base/adapted_video_track_source.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/timestamp_aligner.h"
@@ -48,6 +46,10 @@ class AndroidVideoTrackSource : public AdaptedVideoTrackSource {
   ~AndroidVideoTrackSource() override;
 
   bool is_screencast() const override;
+
+  // Implements rtc::RefCountInterface/webrtc::RefCountInterface
+  void AddRef() const override;
+  RefCountReleaseStatus Release() const override;
 
   // Indicates that the encoder should denoise video before encoding it.
   // If it is not set, the default configuration is used which is different
@@ -97,12 +99,12 @@ class AndroidVideoTrackSource : public AdaptedVideoTrackSource {
  private:
   std::optional<Environment> env_;
   Clock& clock_;
-  Thread* signaling_thread_;
+  Thread* const signaling_thread_;
   std::atomic<SourceState> state_;
   std::atomic<bool> is_screencast_;
   TimestampAligner timestamp_aligner_;
   const bool align_timestamps_;
-  scoped_refptr<PendingTaskSafetyFlag> safety_;
+  mutable webrtc_impl::RefCounter ref_count_{0};
 };
 
 }  // namespace jni
