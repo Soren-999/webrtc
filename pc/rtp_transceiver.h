@@ -141,6 +141,8 @@ class RtpTransceiver : public RtpTransceiverInterface {
       const CryptoOptions& crypto_options,
       VideoBitrateAllocatorFactory* video_bitrate_allocator_factory,
       std::vector<RtpHeaderExtensionCapability> header_extensions_to_negotiate,
+      bool simulcast_rejected,
+      const std::vector<SimulcastLayer>& initial_simulcast_layers,
       absl::AnyInvocable<void()> on_negotiation_needed);
   ~RtpTransceiver() override;
 
