@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd18484_9b66911f",
+        "filename": "sdk/objc/native/src/audio/voice_processing_audio_unit.mm",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-13T17:00:45Z",
+      "side": 1,
+      "message": "I\u0027m curious if this branch were executed during testing of this CL, because as I see this property of AU is not possible to change when AU is already initialiezd. Each call to mute is ended up with `kAudioUnitErr_Initialized \u003d -10849` on my device.",
+      "revId": "cae0aeb2b61f86ff3657250cb554d05c304e2743",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
