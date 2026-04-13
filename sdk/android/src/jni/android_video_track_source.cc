@@ -19,7 +19,6 @@
 #include "api/environment/environment.h"
 #include "api/media_stream_interface.h"
 #include "api/scoped_refptr.h"
-#include "api/task_queue/pending_task_safety_flag.h"
 #include "api/video/video_frame.h"
 #include "api/video/video_frame_buffer.h"
 #include "api/video/video_rotation.h"
@@ -77,10 +76,13 @@ AndroidVideoTrackSource::AndroidVideoTrackSource(Thread* signaling_thread,
       signaling_thread_(signaling_thread),
       is_screencast_(is_screencast),
       align_timestamps_(align_timestamps),
-      safety_(PendingTaskSafetyFlag::Create()) {
+      safety_(PendingTaskSafetyFlag::CreateAttachedToTaskQueue(true, signaling_thread)) {
+  RTC_DCHECK(signaling_thread_);
   RTC_LOG(LS_INFO) << "AndroidVideoTrackSource ctor";
 }
-AndroidVideoTrackSource::~AndroidVideoTrackSource() = default;
+AndroidVideoTrackSource::~AndroidVideoTrackSource() {
+  safety_->SetNotAlive();
+}
 
 bool AndroidVideoTrackSource::is_screencast() const {
   return is_screencast_.load();
@@ -191,6 +193,23 @@ void AndroidVideoTrackSource::AdaptOutputFormat(
       OptionalAspectRatio(j_portrait_width, j_portrait_height),
       JavaToNativeOptionalInt(env, j_max_portrait_pixel_count),
       JavaToNativeOptionalInt(env, j_max_fps));
+}
+
+void AndroidVideoTrackSource::AddRef() const {
+  ref_count_.IncRef();
+}
+
+RefCountReleaseStatus AndroidVideoTrackSource::Release() const {
+  RefCountReleaseStatus status = ref_count_.DecRef();
+  if (status == RefCountReleaseStatus::kDroppedLastRef) {
+    if (Thread::Current() == signaling_thread_) {
+      delete this;
+    } else {
+      RTC_LOG(LS_INFO) << "Posting destruction to signaling thread";
+      signaling_thread_->PostTask([this] { delete this; });
+    }
+  }
+  return status;
 }
 
 }  // namespace jni
