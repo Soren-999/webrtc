@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e49384d_7e6dd8c4",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T11:04:02Z",
+      "side": 1,
+      "message": "OK, I\u0027ve made a fix not that should post the destruction to the signaling thread after the last ref is dropped. PTAL.",
+      "parentUuid": "cef80a6f_a13e7972",
+      "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60631f78_facc37fc",
         "filename": "sdk/android/src/jni/android_video_track_source.cc",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-10T14:34:09Z",
       "side": 1,
       "message": "When is `signaling_thread_` nullptr?\nCan we instead put a check in the constructor to make sure that never happens?",
+      "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3db6188_3501d4e0",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T11:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60631f78_facc37fc",
       "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2026-04-10T14:34:09Z",
       "side": 1,
       "message": "Can you change this to `Thread* const signaling_thread_`?\nIt should always be set and must never change.",
+      "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f074356_bb248926",
+        "filename": "sdk/android/src/jni/android_video_track_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T11:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea10a9f0_4cfea08c",
       "revId": "471e190fa77a485b8c19022ce5ff0f3b1b9651a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
