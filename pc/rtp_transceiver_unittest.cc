@@ -1029,6 +1029,8 @@ TEST_F(RtpTransceiverTestWithFakeCall,
       VideoOptions(), CryptoOptions(),
       /*video_bitrate_allocator_factory=*/nullptr,
       /*header_extensions=*/std::vector<RtpHeaderExtensionCapability>(),
+      /*simulcast_rejected=*/false,
+      /*initial_simulcast_layers=*/std::vector<SimulcastLayer>(),
       /*on_negotiation_needed=*/[] {});
 
   EXPECT_FALSE(transceiver->HasChannel());

@@ -111,6 +111,8 @@ class RtpTransmissionManager : public RtpSenderBase::SetStreamsObserver {
       const std::vector<RtpEncodingParameters>& init_send_encodings,
       const std::vector<RtpHeaderExtensionCapability>&
           header_extensions_to_negotiate,
+      bool simulcast_rejected,
+      const std::vector<SimulcastLayer>& initial_simulcast_layers,
       absl::string_view sender_id,
       absl::string_view receiver_id = "");
 

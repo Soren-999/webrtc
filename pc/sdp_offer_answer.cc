@@ -788,6 +788,25 @@ bool SimulcastIsRejected(const ContentInfo* local_content,
   return simulcast_offered && (!simulcast_answered || !rids_supported);
 }
 
+bool GetInitialSimulcastLayersAndRejectionStatus(
+    ContentSource source,
+    const MediaContentDescription& media_desc,
+    const ContentInfo* old_local_content,
+    bool enable_encrypted_rtp_header_extensions,
+    std::vector<SimulcastLayer>& initial_simulcast_layers) {
+  if (media_desc.HasSimulcast()) {
+    initial_simulcast_layers =
+        source == CS_LOCAL
+            ? media_desc.simulcast_description().send_layers().GetAllLayers()
+            : media_desc.simulcast_description()
+                  .receive_layers()
+                  .GetAllLayers();
+  }
+
+  return SimulcastIsRejected(old_local_content, media_desc,
+                             enable_encrypted_rtp_header_extensions);
+}
+
 RTCError DisableSimulcastInSender(scoped_refptr<RtpSenderInternal> sender) {
   RTC_DCHECK(sender);
   RtpParameters parameters = sender->GetParametersInternalWithAllLayers();
@@ -4183,6 +4202,7 @@ SdpOfferAnswerHandler::AssociateTransceiver(
   }
 #endif
 
+  bool newly_created = false;
   const MediaContentDescription* media_desc = content.media_description();
   auto transceiver = transceivers()->FindByMid(content.mid());
   if (source == CS_LOCAL) {
@@ -4208,9 +4228,17 @@ SdpOfferAnswerHandler::AssociateTransceiver(
         !media_desc->HasSimulcast()) {
       transceiver = FindAvailableTransceiverToReceive(media_desc->type());
     }
+
+    std::vector<SimulcastLayer> initial_simulcast_layers;
+    bool simulcast_rejected = GetInitialSimulcastLayersAndRejectionStatus(
+        source, *media_desc, old_local_content,
+        pc_->GetCryptoOptions().srtp.enable_encrypted_rtp_header_extensions,
+        initial_simulcast_layers);
+
     // If no RtpTransceiver was found in the previous step, create one with a
     // recvonly direction.
     if (!transceiver) {
+      newly_created = true;
       RTC_LOG(LS_INFO) << "Adding " << MediaTypeToString(media_desc->type())
                        << " transceiver for MID=" << content.mid()
                        << " at i=" << mline_index
@@ -4228,7 +4256,8 @@ SdpOfferAnswerHandler::AssociateTransceiver(
           pc_->configuration()->media_config, audio_options_, video_options_,
           pc_->GetCryptoOptions(), video_bitrate_allocator_factory_.get(),
           media_desc->type(), nullptr, {}, send_encodings,
-          /*header_extensions_to_negotiate=*/{}, sender_id, receiver_id);
+          /*header_extensions_to_negotiate=*/{}, simulcast_rejected,
+          initial_simulcast_layers, sender_id, receiver_id);
       transceiver->internal()->set_direction(
           RtpTransceiverDirection::kRecvOnly);
       if (type == SdpType::kOffer) {
@@ -4240,9 +4269,12 @@ SdpOfferAnswerHandler::AssociateTransceiver(
 
     // Check if the offer indicated simulcast but the answer rejected it.
     // This can happen when simulcast is not supported on the remote party.
-    if (SimulcastIsRejected(old_local_content, *media_desc,
+    if (!newly_created &&
+        SimulcastIsRejected(old_local_content, *media_desc,
                             pc_->GetCryptoOptions()
                                 .srtp.enable_encrypted_rtp_header_extensions)) {
+      // TODO: - Optimize this path to avoid blocking calls for existing
+      // transceivers.
       RTCError error =
           DisableSimulcastInSender(transceiver->internal()->sender_internal());
       if (!error.ok()) {
@@ -4258,13 +4290,15 @@ SdpOfferAnswerHandler::AssociateTransceiver(
         << "Transceiver type does not match media description type.");
   }
 
-  if (media_desc->HasSimulcast()) {
+  if (!newly_created && media_desc->HasSimulcast()) {
     std::vector<SimulcastLayer> layers =
         source == CS_LOCAL
             ? media_desc->simulcast_description().send_layers().GetAllLayers()
             : media_desc->simulcast_description()
                   .receive_layers()
                   .GetAllLayers();
+    // TODO: - Optimize this path to avoid blocking calls for existing
+    // transceivers.
     RTCError error = UpdateSimulcastLayerStatusInSender(
         layers, transceiver->internal()->sender_internal());
     if (!error.ok()) {
