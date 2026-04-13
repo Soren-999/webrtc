@@ -16,6 +16,47 @@
       "message": "hta: feel free to play around with it\neshr: can you please take a look at the skill bits?",
       "revId": "5842d799bd699bba59b7e7395f3e3e86ab97a38f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebe8cea_cf06210d",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-13T19:19:37Z",
+      "side": 1,
+      "message": "Scripts that accompany skills should live with the skill. See https://agentskills.io/specification",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "305b0a2b_6097f58f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Generates a WebRTC changelog in HTML format.\n\n    This script uses git log to find commits between two specified branches,\n    categorizes them, and outputs an HTML file summarizing the changes.\n    \"\"\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5842d799bd699bba59b7e7395f3e3e86ab97a38f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
