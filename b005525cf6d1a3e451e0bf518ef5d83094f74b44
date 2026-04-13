@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3a10cfa_a8306ba2",
+        "filename": ".agents/git-cl-upload/SKILL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T09:13:44Z",
+      "side": 1,
+      "message": "Is the AI suggested fix relevant and/or do you think I should move the file to a different directory?",
+      "parentUuid": "86084c50_bc6365b8",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "revId": "b005525cf6d1a3e451e0bf518ef5d83094f74b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e749f8c2_a58b600b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -105,6 +129,30 @@
       "writtenOn": "2026-04-13T08:55:23Z",
       "side": 1,
       "message": "Tag webrtc:465491622",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "b005525cf6d1a3e451e0bf518ef5d83094f74b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066ae30b_926c7b27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T09:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e749f8c2_a58b600b",
       "range": {
         "startLine": 9,
         "startChar": 5,
