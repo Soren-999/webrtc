@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9704b16_2eeba341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-04-13T12:11:57Z",
+      "side": 1,
+      "message": "In the end might it be easier to not pass a `user_data_free_func` in a few gbus functions and always require that the handler of user_data has to decrease the referense at the end? WDYT?\n\nOn the other hand, may some gbus functions reuse the user_data pointer and pass it to several callbacks? That would be weird, so it\u0027s probably not tha case, but could you please check that?",
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ef57d6_e04a6120",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-04-13T12:11:57Z",
+      "side": 1,
+      "message": "More explanation is need here. Why one releases the referense, while another one doesn\u0027t?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ae5ed9_1c05ff91",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-04-13T12:11:57Z",
+      "side": 1,
+      "message": "Also, it would be better to have the behavior in the name. Something about one not decreasing the referense, while another one doing it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6158d7c_d5e920c1",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-04-13T12:11:57Z",
+      "side": 1,
+      "message": "This increases the refcount. Could you please explain, where will it be decreased?",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c3a4ae_7e7451ea",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-04-13T12:11:57Z",
+      "side": 1,
+      "message": "Here too.",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 18
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e714c0_c16e51d4",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-04-13T12:11:57Z",
+      "side": 1,
+      "message": "And here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
