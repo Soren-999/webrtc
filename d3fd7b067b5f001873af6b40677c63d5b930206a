@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e36dbc7_8c767617",
+        "filename": "sdk/android/native_api/video/video_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:38:15Z",
+      "side": 1,
+      "message": "can\u0027t make_ref_counted be used? (it\u0027s preferred)",
+      "fixSuggestions": [
+        {
+          "fixId": "ec61102d_4c56dd8e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/native_api/video/video_source.cc",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "      : android_video_track_source_(\n            make_ref_counted\u003cjni::AndroidVideoTrackSource\u003e(\n                signaling_thread,\n                jni,\n                is_screencast,\n                align_timestamps,\n                env)),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7124ca_a900a0a6",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:38:15Z",
+      "side": 1,
+      "message": "Since the object should now be constructed and destructed consistently on the signaling thread, you can use `ScopedTaskSafety` (better) and then this will be done automatically.",
+      "fixSuggestions": [
+        {
+          "fixId": "a07a693a_0eca3510",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/jni/android_video_track_source.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/scoped_task_safety.h\"\n"
+            },
+            {
+              "path": "sdk/android/src/jni/android_video_track_source.cc",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "      safety_(signaling_thread) {\n"
+            },
+            {
+              "path": "sdk/android/src/jni/android_video_track_source.cc",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af982b9_673e0b57",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:38:15Z",
+      "side": 1,
+      "message": "having to implement AddRef/Release is a code smell 😊 this shouldn\u0027t be needed",
+      "fixSuggestions": [
+        {
+          "fixId": "8776ddda_d7cbcbb3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/jni/android_video_track_source.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(b/265342356): Having to implement AddRef/Release is a code smell.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303367c0_94ba1855",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:38:15Z",
+      "side": 1,
+      "message": "and this also defers deletion in a way that keeps the object alive longer than it should. This isn\u0027t what I meant earlier. I\u0027m thinking about how the class is used since there is something that\u0027s going on with how the object is used. This would could sweep bugs like that under the rug.",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f82e64_2c059ae7",
+        "filename": "sdk/android/src/jni/android_video_track_source.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:38:15Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c209cf2f_5c0aaf22",
+        "filename": "sdk/android/src/jni/android_video_track_source.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:38:15Z",
+      "side": 1,
+      "message": "and this... here we shouldn\u0027t be using anything from webrtc_impl.",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5655fc8_989bbcff",
+        "filename": "sdk/android/src/jni/pc/video.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:38:15Z",
+      "side": 1,
+      "message": "make_ref_counted",
+      "fixSuggestions": [
+        {
+          "fixId": "eb49739d_516135c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/jni/pc/video.cc",
+              "range": {
+                "startLine": 51,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "  auto source \u003d make_ref_counted\u003cAndroidVideoTrackSource\u003e(\n      signaling_thread, env, is_screencast, align_timestamps, env_webrtc);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
