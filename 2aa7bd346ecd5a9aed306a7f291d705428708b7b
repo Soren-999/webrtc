@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24785691_6b1276f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-13T12:19:40Z",
+      "side": 1,
+      "message": "I never fixed my old monorail script but the results from this skill are better than no release notes.\n\nCategorization might be improved and ideally we group commits by bug. Currently filtering revert/reland which might not be a good idea...",
+      "revId": "2aa7bd346ecd5a9aed306a7f291d705428708b7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
