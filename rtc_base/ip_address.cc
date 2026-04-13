@@ -320,7 +320,10 @@ static bool IPIsLoopbackV4(const IPAddress& ip) {
 }
 
 static bool IPIsLoopbackV6(const IPAddress& ip) {
-  return ip == IPAddress(in6addr_loopback);
+  static const in6_addr kLoopback = IN6ADDR_LOOPBACK_INIT;
+  in6_addr addr = ip.ipv6_address();
+  return std::equal(std::begin(addr.s6_addr), std::end(addr.s6_addr),
+                    std::begin(kLoopback.s6_addr));
 }
 
 bool IPIsLoopback(const IPAddress& ip) {
