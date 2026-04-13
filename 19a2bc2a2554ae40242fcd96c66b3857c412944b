@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32c44419_94639754",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Removed plan-b changes",
+      "parentUuid": "f9543a3a_d486dd6c",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1d3ca5f_82a830e1",
         "filename": "pc/audio_rtp_receiver.h",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-27T14:58:29Z",
       "side": 1,
       "message": "The comment says this too is Plan B.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd2b70c_90f7e3b6",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d1d3ca5f_82a830e1",
       "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f933d52a_8844d832",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Removed code changes, `AudioRtpSender::Create` and `VideoRtpSender::Create` are also used in Transceiver code for unified plan, so had to update the code here aswell.",
+      "parentUuid": "668e8896_b1bf52e6",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9704df00_44e7d8fb",
         "filename": "pc/peer_connection.cc",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2026-03-27T14:58:29Z",
       "side": 1,
       "message": "This should be unnecessary if you don\u0027t modify the Plan B constructors.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1f1489_5cebc2e9",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9704df00_44e7d8fb",
       "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -99,6 +171,24 @@
       "writtenOn": "2026-03-27T14:58:29Z",
       "side": 1,
       "message": "if you want a null object, nullptr is a more explicit way of writing it.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5425b2b_9ec0c8b4",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "206396a5_b2b9681d",
       "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -122,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b00e096_563498d3",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Changed to use nullptr everywhere",
+      "parentUuid": "becc25d1_845db5ac",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f5afcc7_8400fec9",
         "filename": "pc/rtp_sender_receiver_unittest.cc",
         "patchSetId": 1
@@ -133,6 +241,24 @@
       "writtenOn": "2026-03-27T14:58:29Z",
       "side": 1,
       "message": "Don\u0027t mention Plan B here. It is only confusing. A string like \"Rejected for testing\" is better.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "797d753c_8aed5a02",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f5afcc7_8400fec9",
       "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -154,6 +280,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71884bcc_9caf7ba1",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2192,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "80038a97_51b07b00",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e9d8d6_cfcc281f",
@@ -171,6 +315,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6654d1d5_c390eea4",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e9e9d8d6_cfcc281f",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c096ab94_07206d5f",
@@ -184,6 +346,24 @@
       "writtenOn": "2026-03-27T14:58:29Z",
       "side": 1,
       "message": "This seems like a strange expectation if the problem is that the callback is null.",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4071ccd1_2a92681c",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-13T11:53:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c096ab94_07206d5f",
       "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
