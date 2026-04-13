@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad95f0d_76237423",
+        "filename": "sdk/android/native_api/video/video_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T22:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e36dbc7_8c767617",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc7124ca_a900a0a6",
@@ -91,6 +109,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2754c2_622db0b0",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T22:23:08Z",
+      "side": 1,
+      "message": "I don\u0027t see why the object should be guaranteed to be created and destroyed on the signaling thread. I\u0027ve changed the code now to do a blocking call to SetNotAlive on the signaling thread from the objects destructor.",
+      "parentUuid": "fc7124ca_a900a0a6",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af982b9_673e0b57",
@@ -126,6 +162,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e7e9a1_b147c8ef",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T22:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af982b9_673e0b57",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "303367c0_94ba1855",
@@ -139,6 +193,24 @@
       "writtenOn": "2026-04-13T13:38:15Z",
       "side": 1,
       "message": "and this also defers deletion in a way that keeps the object alive longer than it should. This isn\u0027t what I meant earlier. I\u0027m thinking about how the class is used since there is something that\u0027s going on with how the object is used. This would could sweep bugs like that under the rug.",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e7c394_0f173774",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T22:23:08Z",
+      "side": 1,
+      "message": "I agree that I don\u0027t have a complete mapping of the object\u0027s usage, but I\u0027d like to ensure we address the immediate UAF. We still need to invalidate the flag on the signaling thread, and since destruction often happens via JNI, the BlockingCall in the destructor seems necessary to guarantee the flag is invalidated correctly.",
+      "parentUuid": "303367c0_94ba1855",
       "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -160,6 +232,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75815d88_4b627fc4",
+        "filename": "sdk/android/src/jni/android_video_track_source.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T22:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f82e64_2c059ae7",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c209cf2f_5c0aaf22",
@@ -173,6 +263,24 @@
       "writtenOn": "2026-04-13T13:38:15Z",
       "side": 1,
       "message": "and this... here we shouldn\u0027t be using anything from webrtc_impl.",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e668faa6_65d996ed",
+        "filename": "sdk/android/src/jni/android_video_track_source.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T22:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c209cf2f_5c0aaf22",
       "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -208,6 +316,24 @@
           ]
         }
       ],
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31db2d86_a6341959",
+        "filename": "sdk/android/src/jni/pc/video.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-13T22:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5655fc8_989bbcff",
       "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
