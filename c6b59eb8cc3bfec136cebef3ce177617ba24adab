@@ -171,6 +171,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03977a54_bce284f6",
+        "filename": "api/webrtc_sdp_encoding_options_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-04-13T11:13:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f655c122_c9efb80e",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "revId": "c6b59eb8cc3bfec136cebef3ce177617ba24adab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16576f40_857b4af9",
