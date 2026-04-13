@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86084c50_bc6365b8",
+        "filename": ".agents/git-cl-upload/SKILL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-13T08:55:23Z",
+      "side": 1,
+      "message": "It would probably be better to describe this as a \"git cl\" skill which would have all the git cl commands for dealing with theses things. The upload section can be a reference. https://agentskills.io/specification",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cba0dc31_6d5c3f1b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": ".agents/git-cl-upload/SKILL.md",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": "name: git-cl\ndescription: Provides commands for interacting with Gerrit CLs using git cl, including issue management and non-interactive uploads.\n"
+            },
+            {
+              "path": ".agents/git-cl-upload/SKILL.md",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "# git cl Commands\n"
+            },
+            {
+              "path": ".agents/git-cl-upload/SKILL.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "## Uploading Changes (`git cl upload`)\n\n"
+            },
+            {
+              "path": ".agents/git-cl-upload/SKILL.md",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "### Avoid Editor Prompt for Description\n"
+            },
+            {
+              "path": ".agents/git-cl-upload/SKILL.md",
+              "range": {
+                "startLine": 76,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "q\n"
+            },
+            {
+              "path": ".agents/git-cl-upload/SKILL.md",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "### Non-Interactive Upload with CQ Dry Run\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b005525cf6d1a3e451e0bf518ef5d83094f74b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e749f8c2_a58b600b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-13T08:55:23Z",
+      "side": 1,
+      "message": "Tag webrtc:465491622",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "b005525cf6d1a3e451e0bf518ef5d83094f74b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
