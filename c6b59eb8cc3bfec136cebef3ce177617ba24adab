@@ -89,6 +89,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc285da7_8aec2695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T11:06:13Z",
+      "side": 1,
+      "message": "I\u0027m not happy introducing the suggested complexity, but I think it should be addressed in the bug, not in this CL.",
+      "revId": "c6b59eb8cc3bfec136cebef3ce177617ba24adab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43ded1b_d3760a16",
@@ -126,6 +143,30 @@
           ]
         }
       ],
+      "revId": "c6b59eb8cc3bfec136cebef3ce177617ba24adab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f655c122_c9efb80e",
+        "filename": "api/webrtc_sdp_encoding_options_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T11:06:13Z",
+      "side": 1,
+      "message": "That would make an uncomfortable linkage between the offer and answer steps.\nIt\u0027s possible to do, but outside the scope of this particular CL. Can you make that a comment on the associated bug, and I can look at the calling code (previous CL) again to see if it\u0027s simple?\n\nThe danger is that we\u0027ll stick to using non-wildcard just because an offer had no opportunity to use a wildcard. It\u0027s been part of the standard since 2006, after all.",
+      "parentUuid": "b43ded1b_d3760a16",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 36
+      },
       "revId": "c6b59eb8cc3bfec136cebef3ce177617ba24adab",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
