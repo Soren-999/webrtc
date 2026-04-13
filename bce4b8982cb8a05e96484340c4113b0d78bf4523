@@ -16,6 +16,23 @@
       "message": "I think Harald would be a better reviewer for this than me.",
       "revId": "bce4b8982cb8a05e96484340c4113b0d78bf4523",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beda2f55_f5bbc193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-04-13T09:22:44Z",
+      "side": 1,
+      "message": "As far as I can tell, LGTM.",
+      "revId": "bce4b8982cb8a05e96484340c4113b0d78bf4523",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
