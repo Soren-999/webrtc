@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7096bcb_7df89b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-13T12:28:13Z",
+      "side": 1,
+      "message": "You would end up with leaks in case the signal callback is not called. This way the `portal_guard_release` is always called and it doesn\u0027t matter if the signal callback was fired or not.",
+      "parentUuid": "c9704b16_2eeba341",
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ef57d6_e04a6120",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-13T12:11:57Z",
       "side": 1,
       "message": "More explanation is need here. Why one releases the referense, while another one doesn\u0027t?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f723604_a82de43b",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-13T12:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef57d6_e04a6120",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7d1e6f_a1f2cdd1",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-13T12:28:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ae5ed9_1c05ff91",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 23
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6158d7c_d5e920c1",
@@ -77,6 +143,30 @@
       "writtenOn": "2026-04-13T12:11:57Z",
       "side": 1,
       "message": "This increases the refcount. Could you please explain, where will it be decreased?",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca014c1b_0b3e410e",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-13T12:28:13Z",
+      "side": 1,
+      "message": "In each callback through the `ScopedPortalLock`.",
+      "parentUuid": "c6158d7c_d5e920c1",
       "range": {
         "startLine": 94,
         "startChar": 6,
@@ -110,6 +200,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7871cd2_13948194",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-13T12:28:13Z",
+      "side": 1,
+      "message": "In each callback through the `ScopedPortalLock`.",
+      "parentUuid": "38c3a4ae_7e7451ea",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 18
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73e714c0_c16e51d4",
@@ -123,6 +237,30 @@
       "writtenOn": "2026-04-13T12:11:57Z",
       "side": 1,
       "message": "And here.",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7b7d35_85a240d1",
+        "filename": "modules/portal/xdg_desktop_portal_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-13T12:28:13Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "73e714c0_c16e51d4",
       "range": {
         "startLine": 171,
         "startChar": 6,
