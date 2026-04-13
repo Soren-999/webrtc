@@ -214,6 +214,7 @@ BaseChannel::~BaseChannel() {
   // The media channel is destroyed at the end of the destructor, since it
   // is a std::unique_ptr. The transport channel (rtp_transport) must outlive
   // the media channel.
+  RTC_DCHECK(!rtp_transport_);
 }
 
 std::string BaseChannel::ToString() const {
