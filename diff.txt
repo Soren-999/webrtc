@@ -1,0 +1,437 @@
+Added regular file .agents/.gitignore:
+        1: # Ignore everything in this directory
+        2: *
+        3: # Except this file
+        4: !.gitignore
+        5: 
+        6: # Allow tracking the skills directory and its README.md
+        7: !skills/
+        8: skills/*
+        9: !skills/README.md
+Added regular file .agents/skills/README.md:
+        1: # Agent Skills
+        2: 
+        3: This directory is intended for your local, custom skills that should not be
+        4: tracked by version control.
+        5: 
+        6: Everything in this directory (except this `README.md`) is ignored by default.
+        7: 
+        8: You can add custom skills here by:
+        9: 
+       10: 1. Placing the skill directory directly in this folder.
+       11: 2. Creating a symbolic link here pointing to your skill directory located
+       12:    elsewhere.
+       13: 
+Added regular file .yapfignore:
+    (empty)
+Modified executable file PRESUBMIT.py:
+    ...
+ 253  253:     return []
+ 254  254: 
+ 255  255: 
+ 256  256: def CheckNoFRIEND_TEST(  # pylint: disable=invalid-name
+ 257  257:         input_api,
+ 258  257:         output_api,
+ 259  257:         source_file_filter):
+ 260  258:     """Make sure that gtest's FRIEND_TEST() macro is not used, the
+ 261  259:   FRIEND_TEST_ALL_PREFIXES() macro from testsupport/gtest_prod_util.h should be
+ 262  260:   used instead since that allows for FLAKY_, FAILS_ and DISABLED_ prefixes."""
+    ...
+ 287  285:     return False
+ 288  286: 
+ 289  287: 
+ 290  288: def CheckApprovedFilesLintClean(input_api,
+ 290  289:                                 output_api,
+ 291  290:                                 source_file_filter=None):
+ 292  291:     """Checks that all new or non-exempt .cc and .h files pass cpplint.py.
+ 293  292:   This check is based on CheckChangeLintsClean in
+    ...
+ 372  371: 
+ 373  372:   See bugs.webrtc.org/7743 for more context.
+ 374  373:   """
+      374: 
+ 375  375:     def _MoreThanOneSourceUsed(*sources_lists):
+ 376  376:         sources_used = 0
+ 377  377:         for source_list in sources_lists:
+    ...
+ 679  679:                 deps_checker.results_formatter.GetResults())))
+ 680  680:     return results
+ 681  681: 
+      682: 
+ 682  683: def CheckUnwantedDependencies(input_api, output_api, source_file_filter):
+ 683  684:     """Runs checkdeps on #include statements added in this
+ 684  685:   change. Breaking - rules is an error, breaking ! rules is a
+    ...
+ 796  797: 
+ 797  798: def CheckJSONParseErrors(input_api, output_api, source_file_filter):
+ 798  799:     """Check that JSON files do not contain syntax errors."""
+      800: 
+ 799  801:     def FilterFile(affected_file):
+ 800  802:         return (input_api.os_path.splitext(affected_file.LocalPath())[1]
+ 801  803:                 == '.json' and source_file_filter(affected_file))
+    ...
+ 822  824: 
+ 823  825: 
+ 824  826: def RunPythonTests(input_api, output_api):
+      827: 
+ 825  828:     def Join(*args):
+ 826  829:         return input_api.os_path.join(input_api.PresubmitLocalPath(), *args)
+ 827  830: 
+    ...
+ 913  916:     results.extend(
+ 914  917:         input_api.canned_checks.CheckLicense(input_api, output_api,
+ 915  918:                                              _LicenseHeader(input_api)))
+      919:     results.extend(
+      920:         input_api.canned_checks.CheckSkillFiles(input_api, output_api))
+ 916  921: 
+ 917  922:     # TODO(bugs.webrtc.org/12114): Delete this filter and run pylint on
+ 918  923:     # all python files. This is a temporary solution.
+    ...
+1378 1383:                     output_api.PresubmitError(error_msg.format(file_path)))
+1379 1384:     return results
+1380 1385: 
+     1386: 
+1381 1387: def _ExtractAddRulesFromParsedDeps(parsed_deps):
+1382 1388:     """Extract the rules that add dependencies from a parsed DEPS file.
+1383 1389: 
+    ...
+1401 1407: 
+1402 1408:     # Stubs for handling special syntax in the root DEPS file.
+1403 1409:     class VarImpl:
+     1410: 
+1404 1411:         def __init__(self, local_scope):
+1405 1412:             self._local_scope = local_scope
+1406 1413: 
+    ...
+Added regular file agents/README.md:
+        1: # WebRTC Agent Infrastructure
+        2: 
+        3: This directory contains configuration and assets for AI agents used in the
+        4: WebRTC project.
+        5: 
+        6: ## Directory Structure
+        7: 
+        8: - `prompts/`: System prompts and common prompt fragments.
+        9: - `skills/`: Tracked skills available to all users.
+       10: 
+       11: ## Adding Skills
+       12: 
+       13: ### Shared Skills
+       14: 
+       15: To add a skill that should be shared with all developers:
+       16: 
+       17: 1. Create a new directory under `agents/skills/`.
+       18: 2. Add a `SKILL.md` file in that directory with appropriate frontmatter (name
+       19:    and description).
+       20: 
+       21: These skills can be copied or symlinked to a skills folder your agent can use.
+       22: 
+       23: ### Using `gemini` CLI
+       24: 
+       25: Alternatively, you can link skills using the `gemini` CLI:
+       26: 
+       27: ```bash
+       28: gemini skills link --workspace agents/skills/include-cleaner
+       29: ```
+Modified regular file agents/skills/git-cl/SKILL.md (.agents/git-cl/SKILL.md => agents/skills/git-cl/SKILL.md):
+Modified regular file agents/skills/git-cl/references/upload.md (.agents/git-cl/references/upload.md => agents/skills/git-cl/references/upload.md):
+Modified regular file agents/skills/gn-check-autofix/SKILL.md (.agents/skills/gn-check-autofix/SKILL.md => agents/skills/gn-check-autofix/SKILL.md):
+Modified regular file agents/skills/gtest-parallel/SKILL.md (.agents/skills/gtest-parallel/SKILL.md => agents/skills/gtest-parallel/SKILL.md):
+Modified regular file agents/skills/include-cleaner/SKILL.md (.agents/skills/include-cleaner/SKILL.md => agents/skills/include-cleaner/SKILL.md):
+   1    1: ---
+   2    2: name: webrtc-include-cleaner
+   3    3: description: Runs the WebRTC include-cleaner tool (IWYU replacement) to fix headers in C++ files. Use when preparing a CL for upload, after modifying .cc or .h files, or when instructed to fix include regressions.
+   4    4: ---
+   5    5: 
+    ...
+  48   48: 
+  49   49: 1. **Check for build errors**: The tool might occasionally make mistakes. Run a
+  50   50:    build to verify.
+  51   51: 12. **Fix GN dependencies**: Use `tools_webrtc/gn_check_autofix.py` to fix any
+  52   52:    `deps` issues caused by include changes.
+  53   53:    ```bash
+  54   54:    tools_webrtc/gn_check_autofix.py -C out/Default
+  55   55:    ```
+  56   56: 13. **Format code**: Run `git cl format` to fix any formatting issues in the
+  57   57:    `#include` blocks.
+  58   58:    ```bash
+  59   59:    git cl format
+    ...
+Added regular file diff.txt:
+    (empty)
+Modified executable file presubmit_test.py:
+    ...
+  21   21: 
+  22   22: 
+  23   23: class CheckBugEntryFieldTest(unittest.TestCase):
+       24: 
+  24   25:     def testCommitMessageBugEntryWithNoError(self):
+  25   26:         mock_input_api = MockInputApi()
+  26   27:         mock_output_api = MockOutputApi()
+  27   28:         mock_input_api.change = MockChange([], ['webrtc:1234'])
+  28   29:         errors = PRESUBMIT.CheckCommitMessageBugEntry(mock_input_api,
+  29   30:                                                       mock_output_api)
+  30   31:         self.assertEqual(0, len(errors))
+  31   32: 
+  32   33:     def testCommitMessageBugEntryReturnError(self):
+  33   34:         mock_input_api = MockInputApi()
+  34   35:         mock_output_api = MockOutputApi()
+  35   36:         mock_input_api.change = MockChange([], ['webrtc:1234', 'webrtc=4321'])
+  36   37:         errors = PRESUBMIT.CheckCommitMessageBugEntry(mock_input_api,
+  37   38:                                                       mock_output_api)
+  38   39:         self.assertEqual(1, len(errors))
+  39   40:         self.assertEqual(('Bogus Bug entry: webrtc=4321. Please specify'
+  40   41:                           ' the issue tracker prefix and the issue number,'
+  41   42:                           ' separated by a colon, e.g. webrtc:123 or'
+  42   43:                           ' chromium:12345.'), str(errors[0]))
+  43   44: 
+  44   45:     def testCommitMessageBugEntryWithoutPrefix(self):
+  45   46:         mock_input_api = MockInputApi()
+  46   47:         mock_output_api = MockOutputApi()
+  47   48:         mock_input_api.change = MockChange([], ['1234'])
+  48   49:         errors = PRESUBMIT.CheckCommitMessageBugEntry(mock_input_api,
+  49   50:                                                       mock_output_api)
+  50   51:         self.assertEqual(1, len(errors))
+  51   52:         self.assertEqual(('Bug entry requires issue tracker prefix, '
+  52   53:                           'e.g. webrtc:1234'), str(errors[0]))
+  53   54: 
+  54   55:     def testCommitMessageBugEntryIsNone(self):
+  55   56:         mock_input_api = MockInputApi()
+  56   57:         mock_output_api = MockOutputApi()
+  57   58:         mock_input_api.change = MockChange([], ['None'])
+  58   59:         errors = PRESUBMIT.CheckCommitMessageBugEntry(mock_input_api,
+  59   60:                                                       mock_output_api)
+  60   61:         self.assertEqual(0, len(errors))
+  61   62: 
+  62   63:     def testCommitMessageBugEntrySupportInternalBugReference(self):
+  63   64:         mock_input_api = MockInputApi()
+  64   65:         mock_output_api = MockOutputApi()
+  65   66:         mock_input_api.change.BUG = 'b/12345'
+  66   67:         errors = PRESUBMIT.CheckCommitMessageBugEntry(mock_input_api,
+  67   68:                                                       mock_output_api)
+  68   69:         self.assertEqual(0, len(errors))
+  69   70:         mock_input_api.change.BUG = 'b/12345, webrtc:1234'
+  70   71:         errors = PRESUBMIT.CheckCommitMessageBugEntry(mock_input_api,
+  71   72:                                                       mock_output_api)
+  72   73:         self.assertEqual(0, len(errors))
+  73   74: 
+  74   75: 
+  75   76: class CheckNewlineAtTheEndOfProtoFilesTest(unittest.TestCase):
+       77: 
+  76   78:     def setUp(self):
+  77   79:         self.tmp_dir = tempfile.mkdtemp()
+  78   80:         self.proto_file_path = os.path.join(self.tmp_dir, 'foo.proto')
+  79   81:         self.input_api = MockInputApi()
+  80   82:         self.output_api = MockOutputApi()
+  81   83: 
+  82   84:     def tearDown(self):
+  83   85:         shutil.rmtree(self.tmp_dir, ignore_errors=True)
+  84   86: 
+  85   87:     def testErrorIfProtoFileDoesNotEndWithNewline(self):
+  86   88:         self._GenerateProtoWithoutNewlineAtTheEnd()
+  87   89:         self.input_api.files = [MockFile(self.proto_file_path)]
+  88   90:         errors = PRESUBMIT.CheckNewlineAtTheEndOfProtoFiles(
+  89   91:             self.input_api, self.output_api, lambda x: True)
+  90   92:         self.assertEqual(1, len(errors))
+  91   93:         self.assertEqual(
+  92   94:             'File %s must end with exactly one newline.' %
+  92   95:             self.proto_file_path,
+  93   95:         str(errors[0]))
+  94   96: 
+  95   97:     def testNoErrorIfProtoFileEndsWithNewline(self):
+  96   98:         self._GenerateProtoWithNewlineAtTheEnd()
+  97   99:         self.input_api.files = [MockFile(self.proto_file_path)]
+  98  100:         errors = PRESUBMIT.CheckNewlineAtTheEndOfProtoFiles(
+  99  101:             self.input_api, self.output_api, lambda x: True)
+ 100  102:         self.assertEqual(0, len(errors))
+ 101  103: 
+ 102  104:     def _GenerateProtoWithNewlineAtTheEnd(self):
+ 103  105:         with open(self.proto_file_path, 'w') as f:
+ 104  106:             f.write(
+ 105  107:                 textwrap.dedent("""
+ 106  108:         syntax = "proto2";
+ 107  109:         option optimize_for = LITE_RUNTIME;
+ 108  110:         package webrtc.audioproc;
+ 109  111:       """))
+ 110  112: 
+ 111  113:     def _GenerateProtoWithoutNewlineAtTheEnd(self):
+ 112  114:         with open(self.proto_file_path, 'w') as f:
+ 113  115:             f.write(
+ 114  116:                 textwrap.dedent("""
+ 115  117:         syntax = "proto2";
+ 116  118:         option optimize_for = LITE_RUNTIME;
+ 117  119:         package webrtc.audioproc;"""))
+ 118  120: 
+ 119  121: 
+ 120  122: class CheckNoMixingSourcesTest(unittest.TestCase):
+      123: 
+ 121  124:     def setUp(self):
+ 122  125:         self.tmp_dir = tempfile.mkdtemp()
+ 123  126:         self.file_path = os.path.join(self.tmp_dir, 'BUILD.gn')
+ 124  127:         self.input_api = MockInputApi()
+ 125  128:         self.output_api = MockOutputApi()
+ 126  129: 
+ 127  130:     def tearDown(self):
+ 128  131:         shutil.rmtree(self.tmp_dir, ignore_errors=True)
+ 129  132: 
+ 130  133:     def testErrorIfCAndCppAreMixed(self):
+ 131  134:         self._AssertNumberOfErrorsWithSources(1, ['foo.c', 'bar.cc', 'bar.h'])
+ 132  135: 
+ 133  136:     def testErrorIfCAndObjCAreMixed(self):
+ 134  137:         self._AssertNumberOfErrorsWithSources(1, ['foo.c', 'bar.m', 'bar.h'])
+ 135  138: 
+ 136  139:     def testErrorIfCAndObjCppAreMixed(self):
+ 137  140:         self._AssertNumberOfErrorsWithSources(1, ['foo.c', 'bar.mm', 'bar.h'])
+ 138  141: 
+ 139  142:     def testErrorIfCppAndObjCAreMixed(self):
+ 140  143:         self._AssertNumberOfErrorsWithSources(1, ['foo.cc', 'bar.m', 'bar.h'])
+ 141  144: 
+ 142  145:     def testErrorIfCppAndObjCppAreMixed(self):
+ 143  146:         self._AssertNumberOfErrorsWithSources(1, ['foo.cc', 'bar.mm', 'bar.h'])
+ 144  147: 
+ 145  148:     def testNoErrorIfOnlyC(self):
+ 146  149:         self._AssertNumberOfErrorsWithSources(0, ['foo.c', 'bar.c', 'bar.h'])
+ 147  150: 
+ 148  151:     def testNoErrorIfOnlyCpp(self):
+ 149  152:         self._AssertNumberOfErrorsWithSources(0, ['foo.cc', 'bar.cc', 'bar.h'])
+ 150  153: 
+ 151  154:     def testNoErrorIfOnlyObjC(self):
+ 152  155:         self._AssertNumberOfErrorsWithSources(0, ['foo.m', 'bar.m', 'bar.h'])
+ 153  156: 
+ 154  157:     def testNoErrorIfOnlyObjCpp(self):
+ 155  158:         self._AssertNumberOfErrorsWithSources(0, ['foo.mm', 'bar.mm', 'bar.h'])
+ 156  159: 
+ 157  160:     def testNoErrorIfObjCAndObjCppAreMixed(self):
+ 158  161:         self._AssertNumberOfErrorsWithSources(0, ['foo.m', 'bar.mm', 'bar.h'])
+ 159  162: 
+ 160  163:     def testNoErrorIfSourcesAreInExclusiveIfBranches(self):
+ 161  164:         self._GenerateBuildFile(
+ 162  165:             textwrap.dedent("""
+ 163  166:       rtc_library("bar_foo") {
+ 164  167:         if (is_win) {
+ 165  168:           sources = [
+    ...
+ 185  188:         }
+ 186  189:       }
+ 187  190:     """))
+ 188  191:         self.input_api.files = [MockFile(self.file_path)]
+ 189  192:         errors = PRESUBMIT.CheckNoMixingSources(self.input_api,
+ 190  193:                                                 [MockFile(self.file_path)],
+ 191  194:                                                 self.output_api)
+ 192  195:         self.assertEqual(0, len(errors))
+ 193  196: 
+ 194  197:     def testErrorIfSourcesAreNotInExclusiveIfBranches(self):
+ 195  198:         self._GenerateBuildFile(
+ 196  199:             textwrap.dedent("""
+ 197  200:       rtc_library("bar_foo") {
+ 198  201:         if (is_win) {
+ 199  202:           sources = [
+    ...
+ 225  228:         }
+ 226  229:       }
+ 227  230:     """))
+ 228  231:         self.input_api.files = [MockFile(self.file_path)]
+ 229  232:         errors = PRESUBMIT.CheckNoMixingSources(self.input_api,
+ 230  233:                                                 [MockFile(self.file_path)],
+ 231  234:                                                 self.output_api)
+ 232  235:         self.assertEqual(1, len(errors))
+ 233  236:         self.assertTrue('bar.cc' in str(errors[0]))
+ 234  237:         self.assertTrue('bar.mm' in str(errors[0]))
+ 235  238:         self.assertTrue('foo.cc' in str(errors[0]))
+ 236  239:         self.assertTrue('foo.mm' in str(errors[0]))
+ 237  240:         self.assertTrue('bar.m' in str(errors[0]))
+ 238  241:         self.assertTrue('bar.c' in str(errors[0]))
+ 239  242: 
+ 240  243:     def _AssertNumberOfErrorsWithSources(self, number_of_errors, sources):
+ 241  244:         assert len(
+ 241  245:             sources) == 3, 'This function accepts a list of 3 source files'
+ 242  246:         self._GenerateBuildFile(
+ 243  247:             textwrap.dedent("""
+ 244  248:       rtc_static_library("bar_foo") {
+ 245  249:         sources = [
+ 246  250:           "%s",
+    ...
+ 256  260:         ],
+ 257  261:       }
+ 258  262:     """ % (tuple(sources) * 2)))
+ 259  263:         self.input_api.files = [MockFile(self.file_path)]
+ 260  264:         errors = PRESUBMIT.CheckNoMixingSources(self.input_api,
+ 261  265:                                                 [MockFile(self.file_path)],
+ 262  266:                                                 self.output_api)
+ 263  267:         self.assertEqual(number_of_errors, len(errors))
+ 264  268:         if number_of_errors == 1:
+ 265  269:             for source in sources:
+ 266  270:                 if not source.endswith('.h'):
+ 267  271:                     self.assertTrue(source in str(errors[0]))
+ 268  272: 
+ 269  273:     def _GenerateBuildFile(self, content):
+ 270  274:         with open(self.file_path, 'w') as f:
+ 271  275:             f.write(content)
+ 272  276: 
+ 273  277: 
+ 274  278: class CheckAssertUsageTest(unittest.TestCase):
+      279: 
+ 275  280:     def setUp(self):
+ 276  281:         self.input_api = MockInputApi()
+ 277  282:         self.output_api = MockOutputApi()
+ 278  283:         self._content_with_assert = ['void Foo() {', '    assert(true);', '}']
+ 279  284:         self._content_without_assert = [
+ 279  285:             'void Foo() {', '    RTC_CHECK(true);', '}'
+ 279  286:         ]
+ 280  287: 
+ 281  288:     def testDetectsAssertInCcFile(self):
+ 282  289:         self.input_api.files = [
+ 283  290:             MockFile('with_assert.cc', self._content_with_assert),
+ 284  291:             MockFile('without_assert.cc', self._content_without_assert),
+ 285  292:         ]
+ 286  293:         errors = PRESUBMIT.CheckAssertUsage(self.input_api,
+ 287  293:                                         self.output_api,
+ 287  294:                                             lambda x: True)
+ 288  295:         self.assertEqual(1, len(errors))
+ 289  296:         self.assertEqual('with_assert.cc', errors[0].items[0])
+ 290  297: 
+ 291  298:     def testDetectsAssertInHeaderFile(self):
+ 292  299:         self.input_api.files = [
+ 293  300:             MockFile('with_assert.h', self._content_with_assert),
+ 294  301:             MockFile('without_assert.h', self._content_without_assert),
+ 295  302:         ]
+ 296  303:         errors = PRESUBMIT.CheckAssertUsage(self.input_api,
+ 297  303:                                         self.output_api,
+ 297  304:                                             lambda x: True)
+ 298  305:         self.assertEqual(1, len(errors))
+ 299  306:         self.assertEqual('with_assert.h', errors[0].items[0])
+ 300  307: 
+ 301  308:     def testDetectsAssertInObjCFile(self):
+ 302  309:         self.input_api.files = [
+ 303  310:             MockFile('with_assert.m', self._content_with_assert),
+ 304  311:             MockFile('without_assert.m', self._content_without_assert),
+ 305  312:         ]
+ 306  313:         errors = PRESUBMIT.CheckAssertUsage(self.input_api,
+ 307  313:                                         self.output_api,
+ 307  314:                                             lambda x: True)
+ 308  315:         self.assertEqual(1, len(errors))
+ 309  316:         self.assertEqual('with_assert.m', errors[0].items[0])
+ 310  317: 
+ 311  318:     def testDetectsAssertInObjCppFile(self):
+ 312  319:         self.input_api.files = [
+ 313  320:             MockFile('with_assert.mm', self._content_with_assert),
+ 314  321:             MockFile('without_assert.mm', self._content_without_assert),
+ 315  322:         ]
+ 316  323:         errors = PRESUBMIT.CheckAssertUsage(self.input_api,
+ 317  323:                                         self.output_api,
+ 317  324:                                             lambda x: True)
+ 318  325:         self.assertEqual(1, len(errors))
+ 319  326:         self.assertEqual('with_assert.mm', errors[0].items[0])
+ 320  327: 
+ 321  328:     def testDoesntDetectAssertInOtherFiles(self):
+ 322  329:         self.input_api.files = [
+ 323  330:             MockFile('with_assert.cpp', self._content_with_assert),
+ 324  331:         ]
+ 325  332:         errors = PRESUBMIT.CheckAssertUsage(self.input_api,
+ 326  332:                                         self.output_api,
+ 326  333:                                             lambda x: True)
+ 327  334:         self.assertEqual(0, len(errors))
+ 328  335: 
+ 329  336: 
+ 330  337: if __name__ == '__main__':
+ 331  338:     unittest.main()
