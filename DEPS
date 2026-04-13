@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'bcddc4907c661f43b4a8828450cf443a79f7c639',
+  'chromium_revision': 'c2fbe9a1febcb3b99a2d6d403a0d3aee397b18e9',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@4567d469377d7e855dc27c82607c97f0b1575835',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@ef16ae071deb028a46b4d97817c17351b15bd3b4',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@c4aaa5837e6a508429dff33d2332c4562b9fa74e',
+    'https://chromium.googlesource.com/chromium/src/testing@58b5ec992f23be498d42d09517bdbddf4edf0139',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@4ef95752fcdd7df86003daca0ee286e1f5300757',
+    'https://chromium.googlesource.com/chromium/src/third_party@a7ac9af15fd3d23f5361b0da7646e1e0543f7bc6',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -609,7 +609,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'c2f059649db012f710be33e698a4266dae4a57ca',
+    Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'a0c5ffe93d301e42eb960d704367d1096b66801b',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'e6d763860001ba1a76a63adcff5efb12b1c96024',
   'src/third_party/libvpx/source/libvpx':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@8b2486074b297be5ab8f9489573e906c1039209d',
+    'https://chromium.googlesource.com/chromium/src/tools@99f95a34ecdb9fafc1d0e286057f8a252d40c975',
 
   'src/third_party/espresso': {
       'packages': [
@@ -852,7 +852,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/google/pthreadpool.git' + '@' + '9003ee6c137cea3b94161bd5c614fb43be523ee1',
 
   'src/third_party/xnnpack/src':
-    Var('chromium_git') + '/external/github.com/google/XNNPACK.git' + '@' + '211341d5a2a6832498aec3ccfb645d3fdba8eeb5',
+    Var('chromium_git') + '/external/github.com/google/XNNPACK.git' + '@' + 'bcefe9ae64c806485b6693de740463294ddda2e9',
 
   'src/third_party/farmhash/src':
     Var('chromium_git') + '/external/github.com/google/farmhash.git' + '@' + '816a4ae622e964763ca0862d9dbd19324a1eaf45',
