@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a62e02d_317ccc0f",
+        "filename": "rtc_base/ip_address_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-13T09:40:57Z",
+      "side": 1,
+      "message": "May be test it (also or instead) as \nIPAddress v4_from_v6_private;\nASSERT_TRUE(IPFromString(\"::ffff:192.168.1.1\", \u0026v4_from_v6_private));\nEXPECT_TRUE(IPIsPrivate(v4_from_v6_private));\n\n[side note,\nwith function like \nstd::optional\u003cIPAddress\u003e IpFromString(absl::string_view str);\nit would be possible to test it with a single expression:\n`EXPECT_THAT(IpFromString(\"::ffff:192.168.1.1\"), Optional(Truly(IPIsPrivate)));`]",
+      "fixSuggestions": [
+        {
+          "fixId": "5f82a8e9_9f51d72c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ip_address_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  IPAddress v4_from_v6_private;\n  ASSERT_TRUE(IPFromString(\"::ffff:192.168.1.1\", \u0026v4_from_v6_private));\n  EXPECT_TRUE(IPIsPrivate(v4_from_v6_private));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e0cc642a7a14419dcc66a01a1ec111a7e5503ba7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
