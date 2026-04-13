@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7ab7dc_a03e6d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-04-13T14:35:31Z",
+      "side": 1,
+      "message": "That makes perfect sense. Thank you for the explanation.\n\nPlease add it into some comment. Somethng like:\nSingnal callbacks may be called multiple times or zero times, so they must not release the referense, it will be released by gbus. The portal callbacks are always called once and are responsible for clearing the user_data.",
+      "parentUuid": "b7096bcb_7df89b9b",
+      "revId": "63432873123239a5715f69f48d28db0c14925891",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34ef57d6_e04a6120",
