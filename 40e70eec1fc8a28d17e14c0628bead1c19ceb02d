@@ -16,6 +16,24 @@
       "message": "Is the fixed delay mode the only behavior, or just the default behavior?\nIf default - are there any users of non-default behavior?",
       "revId": "40e70eec1fc8a28d17e14c0628bead1c19ceb02d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24849f24_a3b89773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-04-13T11:54:38Z",
+      "side": 1,
+      "message": "I\u0027m not aware of any users of non-default behavior. It\u0027s possible that third party applications use something else, but AFAIK field trials are not meant to be relied on like APIs. We should wire up a config parameter instead if applications want to tune this.",
+      "parentUuid": "75c3d69d_09a8dd6a",
+      "revId": "40e70eec1fc8a28d17e14c0628bead1c19ceb02d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
