@@ -16,6 +16,40 @@
       "message": "PTAL Henrik, thank you! Have I missed any files that need updating?",
       "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5b3426_2504b6c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-13T08:43:46Z",
+      "side": 1,
+      "message": "LGTM % dash in enum name, but we can also bikeshed a bit unless this enum name is obvious to everyone else",
+      "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd88c5e_d880b3b1",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-13T08:43:46Z",
+      "side": 1,
+      "message": "This sounds like it will probably remain a C++-only metric, but in order to match the style of all other WebRTC stats enums (that are exposed to JS), we should make this `\"unified-communications\"`\n\nThis might also be a time to bike-shed about enum names. Is the network slice called this in the OS or somewhere, or is it just an arbitrary name we came up with?\n\nCould be that I lack context but it doesn\u0027t sound very descriptive to me... What does this mean?",
+      "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
