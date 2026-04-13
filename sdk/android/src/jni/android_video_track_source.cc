@@ -77,10 +77,19 @@ AndroidVideoTrackSource::AndroidVideoTrackSource(Thread* signaling_thread,
       signaling_thread_(signaling_thread),
       is_screencast_(is_screencast),
       align_timestamps_(align_timestamps),
-      safety_(PendingTaskSafetyFlag::Create()) {
+      safety_(PendingTaskSafetyFlag::CreateAttachedToTaskQueue(
+          /*alive=*/true, signaling_thread)) {
+  RTC_DCHECK(signaling_thread_);
   RTC_LOG(LS_INFO) << "AndroidVideoTrackSource ctor";
 }
-AndroidVideoTrackSource::~AndroidVideoTrackSource() = default;
+AndroidVideoTrackSource::~AndroidVideoTrackSource() {
+  RTC_LOG(LS_INFO) << "AndroidVideoTrackSource dtor";
+  if (signaling_thread_->IsCurrent()) {
+    safety_->SetNotAlive();
+  } else {
+    signaling_thread_->BlockingCall([&] { safety_->SetNotAlive(); });
+  }
+}
 
 bool AndroidVideoTrackSource::is_screencast() const {
   return is_screencast_.load();
