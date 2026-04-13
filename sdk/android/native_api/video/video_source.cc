@@ -42,12 +42,12 @@ class JavaVideoTrackSourceImpl : public JavaVideoTrackSourceInterface {
                            bool is_screencast,
                            bool align_timestamps,
                            std::optional<Environment> env)
-      : android_video_track_source_(
-            make_ref_counted<jni::AndroidVideoTrackSource>(signaling_thread,
-                                                           jni,
-                                                           is_screencast,
-                                                           align_timestamps,
-                                                           env)),
+      : android_video_track_source_(scoped_refptr<jni::AndroidVideoTrackSource>(
+            new jni::AndroidVideoTrackSource(signaling_thread,
+                                             jni,
+                                             is_screencast,
+                                             align_timestamps,
+                                             env))),
         native_capturer_observer_(jni::CreateJavaNativeCapturerObserver(
             jni,
             android_video_track_source_)) {}

@@ -48,8 +48,9 @@ void* CreateVideoSource(JNIEnv* env,
                         jboolean is_screencast,
                         jboolean align_timestamps,
                         std::optional<Environment> env_webrtc) {
-  auto source = make_ref_counted<AndroidVideoTrackSource>(
-      signaling_thread, env, is_screencast, align_timestamps, env_webrtc);
+  auto source =
+      scoped_refptr<AndroidVideoTrackSource>(new AndroidVideoTrackSource(
+          signaling_thread, env, is_screencast, align_timestamps, env_webrtc));
   return source.release();
 }
 
