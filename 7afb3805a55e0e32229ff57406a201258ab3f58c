@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb257c96_3b0c1bd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-13T11:37:44Z",
+      "side": 1,
+      "message": "Hello Kári,\n\nCould you please reiview this CL which I hope be remaining change to make scalabiltiy mode properly work from iOS SDK. Currently I\u0027ve noticed that there is still silent (in a sence it\u0027s not an explicit configuration error) [fallback](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/media/engine/webrtc_video_engine.cc;l\u003d502?q\u003dFallbackToDefaultScalabilityModeIfNotSupported) to L1T1 mode due to behaviour of [default implementation](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/video_encoder_factory.h;l\u003d90;drc\u003dc2eba2b6bc9d8a1cbb4d321361a296b72319b7b4) of QueryCodecSupport in video encoder factory.\nAlternatively default implementatino could be fixed https://webrtc-review.googlesource.com/c/src/+/462260, but I\u0027m not sure which of the approaches suites better here.\n\nThanks a lot in advance,\nYury.",
+      "revId": "7afb3805a55e0e32229ff57406a201258ab3f58c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
