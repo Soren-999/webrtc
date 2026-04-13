@@ -162,6 +162,9 @@ def VerifyNativeApiHeadersListIsValid(input_api, output_api):
     return []
 
 
+
+
+
 API_CHANGE_MSG = """
 You seem to be changing native API header files. Please make sure that you:
   1. Make compatible changes that don't break existing clients. Usually
@@ -913,6 +916,7 @@ def CommonChecks(input_api, output_api):
     results.extend(
         input_api.canned_checks.CheckLicense(input_api, output_api,
                                              _LicenseHeader(input_api)))
+    results.extend(input_api.canned_checks.CheckSkillFiles(input_api, output_api))
 
     # TODO(bugs.webrtc.org/12114): Delete this filter and run pylint on
     # all python files. This is a temporary solution.
