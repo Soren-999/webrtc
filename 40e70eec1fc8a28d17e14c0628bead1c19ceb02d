@@ -52,6 +52,24 @@
       "parentUuid": "24849f24_a3b89773",
       "revId": "40e70eec1fc8a28d17e14c0628bead1c19ceb02d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbb37a0_adfe7cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T11:56:42Z",
+      "side": 1,
+      "message": "If there\u0027s no API in api/ to control the behavior, then fixed delay is the only behavior, and stripping out remains of support for other behaviors is good :-)",
+      "parentUuid": "24849f24_a3b89773",
+      "revId": "40e70eec1fc8a28d17e14c0628bead1c19ceb02d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
