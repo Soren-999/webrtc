@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6241f72_4e9bdb92",
+        "filename": ".agents/git-cl/references/upload.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T11:01:17Z",
+      "side": 1,
+      "message": "Should use \"existing CL\" rather than \"issue\" here. The \"issue\" terminology seems like it\u0027s referring to bugs rather than CLs.",
+      "fixSuggestions": [
+        {
+          "fixId": "2ec2bc0b_3519a8e7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": ".agents/git-cl/references/upload.md",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "### Discover Associated CL\n"
+            },
+            {
+              "path": ".agents/git-cl/references/upload.md",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "To discover what (if any) existing CL is associated with the current branch:\n"
+            },
+            {
+              "path": ".agents/git-cl/references/upload.md",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "   This will print the CL number and URL if associated, or \"No issue\n"
+            },
+            {
+              "path": ".agents/git-cl/references/upload.md",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "When a CL is already associated with the branch, and you want to upload an\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b93a5d8952ac987d6f248ad421fcf25ad4a3a353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f09efab_8a68ed65",
+        "filename": ".agents/git-cl/references/upload.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T11:01:17Z",
+      "side": 1,
+      "message": "I think git cl presubmit -f is what Gemini currently does before doing git cl upload, exactly to avoid this issue. Should we also tell Gemini about the \"warning: you are changing APIs\", and what to do with that?",
+      "fixSuggestions": [
+        {
+          "fixId": "a33c58ac_2ed151ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": ".agents/git-cl/references/upload.md",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "Presubmit warnings can occur during `git cl upload`. These will often prompt for `y/N`.\n"
+            },
+            {
+              "path": ".agents/git-cl/references/upload.md",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": "1.  **Proactive approach:** To avoid prompts during `git cl upload`, run presubmit with force beforehand:\n    ```bash\n    git cl presubmit -f\n    ```\n    This will run all presubmit checks and force past warnings, making the subsequent `git cl upload` less likely to block.\n\n2.  **Reactive approach:** If warnings still occur during `git cl upload`:\n    *   If prompted for `y/N` (e.g., for \"warning: you are changing APIs\"), and you are confident in the change, answer `y` using `send_input` tool.\n    *   If the warning indicates a real issue or an unintended consequence (like an accidental API change), fix the warnings before uploading (e.g., add issue numbers to TODOs, revert unintended API changes).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b93a5d8952ac987d6f248ad421fcf25ad4a3a353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f6fb9d_2ddc3880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T11:01:17Z",
+      "side": 1,
+      "message": "Some commentary on the actual text (a bit late).... I haven\u0027t done skill analysis before, so this is more like \"If I was a human, I\u0027d like to know...\"",
+      "revId": "b93a5d8952ac987d6f248ad421fcf25ad4a3a353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
