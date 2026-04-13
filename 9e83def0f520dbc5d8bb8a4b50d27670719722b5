@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7b89e3_4ec1562a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-13T23:01:50Z",
+      "side": 1,
+      "message": "You\u0027re pretty generous about locking the mutex. How confident are you there won\u0027t be a deadlock due to attempted re-entrancy? I\u0027m imagining calling into some API that may call a callback sync.",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138aa6ef_9dcd17d1",
+        "filename": "modules/desktop_capture/linux/wayland/base_capturer_pipewire.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-13T23:01:50Z",
+      "side": 1,
+      "message": "Please comment why the order matters here.",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547e56d9_ce82013a",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-13T23:01:50Z",
+      "side": 1,
+      "message": "Use `MutexLock` ?",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc16347_c1e4f432",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-13T23:01:50Z",
+      "side": 1,
+      "message": "`Ref()` sounds like a getter. Can we make the name reflect the `AddRef` too?",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55621116_58da5a7f",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-13T23:01:50Z",
+      "side": 1,
+      "message": "I think an enum instead of `bool release_ref` would be more descriptive.",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee99045b_932b992f",
+        "filename": "modules/video_capture/linux/camera_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-13T23:01:50Z",
+      "side": 1,
+      "message": "Use `MutexLock` ?",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
