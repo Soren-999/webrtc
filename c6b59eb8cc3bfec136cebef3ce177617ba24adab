@@ -91,6 +91,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43ded1b_d3760a16",
+        "filename": "api/webrtc_sdp_encoding_options_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-04-13T08:36:34Z",
+      "side": 1,
+      "message": "I am wondering if we should ensure offer and answer look the same? Ie, if offer is using wildcard, it make sense that answer is using wildcard. But should we really start using wildcard if offer is not using wildcard? Maybe only set flag to use wildcard depending on how the offer looks like?  WebRtcSessionDescriptionFactory::InternalCreateAnswer",
+      "range": {
+        "startLine": 78,
+        "startChar": 30,
+        "endLine": 78,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3a090503_b47b6414",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/webrtc_sdp_encoding_options_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "TEST(WebRtcSdpEncodingOptionsTest,\n     SdpSerializeUsesWildcardInAnswerIfOptionEnabled) {\n  const std::string sdp_string \u003d\n      \"v\u003d0\\r\\n\"\n      \"o\u003d- 18446744069414584320 18446462598732840960 IN IP4 127.0.0.1\\r\\n\"\n      \"s\u003d-\\r\\n\"\n      \"t\u003d0 0\\r\\n\"\n      \"m\u003daudio 9 RTP/SAVPF 111\\r\\n\"\n      \"a\u003drtpmap:111 opus/48000/2\\r\\n\"\n      \"a\u003drtcp-fb:111 ack ccfb\\r\\n\"\n      \"m\u003dvideo 3457 RTP/SAVPF 101\\r\\n\"\n      \"a\u003drtpmap:101 VP8/90000\\r\\n\"\n      \"a\u003drtcp-fb:101 ack ccfb\\r\\n\";\n\n  std::unique_ptr\u003cSessionDescriptionInterface\u003e jdesc \u003d\n      SdpDeserialize(SdpType::kAnswer, sdp_string);  // Deserialize as Answer\n  ASSERT_TRUE(jdesc);\n\n  // Create a new description with encoding options, forcing wildcard.\n  // This demonstrates that if encoding options specify use_wildcard\u003dtrue,\n  // the serialized form will use wildcards, regardless of whether the\n  // original SDP (deserialized here as an Answer) used them.\n  std::unique_ptr\u003cSessionDescriptionInterface\u003e jdesc_with_options \u003d\n      SessionDescriptionInterface::Create(\n          jdesc-\u003eGetType(), jdesc-\u003edescription()-\u003eClone(), jdesc-\u003eid(),\n          jdesc-\u003eversion(), {}, {.use_wildcard \u003d true});\n\n  std::string serialized \u003d SdpSerialize(*jdesc_with_options);\n\n  // When use_wildcard is true, we expect wildcard a\u003drtcp-fb lines.\n  EXPECT_THAT(serialized, HasSubstr(\"a\u003drtcp-fb:* ack ccfb\"));\n  // And NOT the per-payload type lines for ccfb\n  EXPECT_THAT(serialized, Not(HasSubstr(\"a\u003drtcp-fb:111 ack ccfb\")));\n  EXPECT_THAT(serialized, Not(HasSubstr(\"a\u003drtcp-fb:101 ack ccfb\")));\n}\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c6b59eb8cc3bfec136cebef3ce177617ba24adab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16576f40_857b4af9",
         "filename": "api/webrtc_sdp_encoding_options_unittest.cc",
         "patchSetId": 1
