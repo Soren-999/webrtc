@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c3d69d_09a8dd6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T11:41:31Z",
+      "side": 1,
+      "message": "Is the fixed delay mode the only behavior, or just the default behavior?\nIf default - are there any users of non-default behavior?",
+      "revId": "40e70eec1fc8a28d17e14c0628bead1c19ceb02d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
