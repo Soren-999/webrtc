@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1914634f_ddad3c33",
+        "filename": ".agents/git-cl-upload/SKILL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-13T09:17:40Z",
+      "side": 1,
+      "message": "The suggestion is slop. I would make a skill called git cl and reference this upload flow in the references/ directory. The skill itself is very small then and we can add more things later like splitting, description, try etc.",
+      "parentUuid": "e3a10cfa_a8306ba2",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "revId": "b005525cf6d1a3e451e0bf518ef5d83094f74b44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e749f8c2_a58b600b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
