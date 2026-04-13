@@ -16,6 +16,41 @@
       "message": "This is what we\u0027ll have to do if the answer to my question in the bug comes back \"yes\".",
       "revId": "fa085efd7e8e836dec0d02b5bf1748aaac86ac51",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62450c5_97e03840",
+        "filename": "rtc_base/ip_address.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-13T12:56:41Z",
+      "side": 1,
+      "message": "can you please link RFC this constant is from.\nis it this one?\n\nhttps://datatracker.ietf.org/doc/html/rfc6052#section-2.1",
+      "fixSuggestions": [
+        {
+          "fixId": "128dc095_0aeac253",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/ip_address.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "// The NAT64 prefix is defined in RFC 6052, Section 2.1.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fa085efd7e8e836dec0d02b5bf1748aaac86ac51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

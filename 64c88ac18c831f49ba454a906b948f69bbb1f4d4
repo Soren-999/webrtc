@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8b86f3_acf6a979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-13T12:56:41Z",
+      "side": 1,
+      "message": "do you want to wait for the answer in the issue, or would you like to submit this regardless?",
+      "revId": "64c88ac18c831f49ba454a906b948f69bbb1f4d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
