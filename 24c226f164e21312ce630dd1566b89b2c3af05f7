@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9adcee_8746c8ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-13T14:38:22Z",
+      "side": 1,
+      "message": "This is basically a tool to say that \"the obsolete -1 syntax is never used, let\u0027s delete the special case in the code\".",
+      "revId": "24c226f164e21312ce630dd1566b89b2c3af05f7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
