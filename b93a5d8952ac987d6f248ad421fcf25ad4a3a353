@@ -68,6 +68,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cdbf0bc_455b438e",
+        "filename": ".agents/git-cl/references/upload.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:41:11Z",
+      "side": 1,
+      "message": "both could be mentioned. In `git cl` terms, the terminology is `issue`.",
+      "parentUuid": "a6241f72_4e9bdb92",
+      "revId": "b93a5d8952ac987d6f248ad421fcf25ad4a3a353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f09efab_8a68ed65",
         "filename": ".agents/git-cl/references/upload.md",
         "patchSetId": 7
@@ -107,6 +125,24 @@
           ]
         }
       ],
+      "revId": "b93a5d8952ac987d6f248ad421fcf25ad4a3a353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce75681a_722091e4",
+        "filename": ".agents/git-cl/references/upload.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-13T13:41:11Z",
+      "side": 1,
+      "message": "Yes, using the `-f` can have bad consequences and it can also bypass presubmit checks which isn\u0027t good. We could explicitly update this to not use -f, not bypass presubmits unless explicitly requested.",
+      "parentUuid": "0f09efab_8a68ed65",
       "revId": "b93a5d8952ac987d6f248ad421fcf25ad4a3a353",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
