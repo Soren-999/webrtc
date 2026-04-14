@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ec6497_046fcfd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-14T11:55:27Z",
+      "side": 1,
+      "message": "Played a bit with it, and found a possible improvement....",
+      "revId": "0b71688fc19bddc340dfc9df859c598b539bee49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdad00af_f4bfcef1",
+        "filename": "agents/skills/webrtc-changelog/SKILL.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-14T11:55:27Z",
+      "side": 1,
+      "message": "Suggested addition - this allows the prompt to be \"Generate the changelog from M137 to M138\".\n\n+## Finding the WebRTC Branch\n+\n+WebRTC branches are numbered (e.g., `7727`, `7680`). To find the branch\n+corresponding to a Chromium milestone:\n+\n+1.  **Check ChromiumDash:** Go to\n+    [ChromiumDash Branches](https://chromiumdash.appspot.com/branches).\n+2.  **Find the Milestone:** Locate the Chromium version (e.g., `145`) in the\n+    Milestone column.\n+3.  **Read the WebRTC Column:** The value in the \"WebRTC\" column of the \"Branch\n+    details\" table is the branch number (e.g., `7634`).\n+4.  **Verify via Git:** You can verify the branch and its release date using:\n+    ```bash\n+    git log branch-heads/\u003cbranch_number\u003e --grep\u003d\"Update WebRTC code version\" -n 1 --oneline\n+    ```\n+    Release branch commits often contain milestone tags like `[M145]`.\n+",
+      "fixSuggestions": [
+        {
+          "fixId": "275316cb_53e05d24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/skills/webrtc-changelog/SKILL.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "## Finding the WebRTC Branch\n\nWebRTC branches are numbered (e.g., `7727`, `7680`). To find the branch\ncorresponding to a Chromium milestone:\n\n1.  **Check ChromiumDash:** Go to\n    [ChromiumDash Branches](https://chromiumdash.appspot.com/branches).\n2.  **Find the Milestone:** Locate the Chromium version (e.g., `145`) in the\n    Milestone column.\n3.  **Read the WebRTC Column:** The value in the \"WebRTC\" column of the \"Branch\n    details\" table is the branch number (e.g., `7634`).\n4.  **Verify via Git:** You can verify the branch and its release date using:\n    ```bash\n    git log branch-heads/\u003cbranch_number\u003e --grep\u003d\"Update WebRTC code version\" -n 1 --oneline\n    ```\n    Release branch commits often contain milestone tags like `[M145]`.\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0b71688fc19bddc340dfc9df859c598b539bee49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
