@@ -16,6 +16,24 @@
       "message": "which formatters does this ignore? (I\u0027m assuming we\u0027ll still want `git cl format` to apply to md files?)",
       "revId": "c4d067d6d711f4c73c409054c6a35227d6eccc01",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19d2a9a_900c2915",
+        "filename": ".yapfignore",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T08:10:54Z",
+      "side": 1,
+      "message": "Its for the yapf python formatter. The file is saying \"don\u0027t ignore any python files\" to the python formatter.",
+      "parentUuid": "325e4ae6_e8b9b9c1",
+      "revId": "c4d067d6d711f4c73c409054c6a35227d6eccc01",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
