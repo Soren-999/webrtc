@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80951291_43f9cb19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T08:30:40Z",
+      "side": 1,
+      "message": "So generally this merges blocking call in ValidateExtensions and blocking call in MaybeUpdateDemuxer into single blocking call. That is an improvement.\n\nHowever I\u0027m not familiar with this code, so do not understand few certain changes.\nCan you please clarify if those changes are intended.",
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054b161b_ec0a8f65",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T08:30:40Z",
+      "side": 1,
+      "message": "do you need both this dcheck and one added line 811?",
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d79e17_62e28a1d",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T08:30:40Z",
+      "side": 1,
+      "message": "previously update of the extensions was guarded by `type`,\nbut you\u0027ve removed that check. what is the difference?\n```suggestion\n  if (type \u003d\u003d SdpType::kAnswer || type \u003d\u003d SdpType::kPrAnswer) {\n    if (RTCError error \u003d MaybeUpdateDemuxerAndRtpExtensions_w(\n        /*update_demuxer\u003d*/false, /*payload_types\u003d*/std::nullopt,\n        send_params.extensions, /*ssrcs\u003d*/std::nullopt);\n        !error.ok()) {\n      return error;\n    }\n  }\n```",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 965,
+        "endChar": 3
+      },
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ef9c8b_645d8446",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T08:30:40Z",
+      "side": 1,
+      "message": "same question here - why remove checking `type` before calling the MaybeUpdate",
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72f1868_1f73ac7a",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T08:30:40Z",
+      "side": 1,
+      "message": "having this LOG statement after the `MaybeUpdateDemuxer` hides the fact that `MaybeUpdate` makes a blocking call.\n\nIs it intented? wouldn\u0027t it be better to have this at the beginning, and explicetly CHECK that there is at most one blocking call at this point.",
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
