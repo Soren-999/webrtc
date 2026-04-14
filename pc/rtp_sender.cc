@@ -446,7 +446,6 @@ RTCError RtpSenderBase::SetParametersInternalWorkaround(
     }
   });
   if (error.ok()) {
-    init_parameters_ = fetched_parameters;
     cached_parameters_ = std::move(fetched_parameters);
   }
   return error;
@@ -496,11 +495,10 @@ RTCError RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
   auto callback_wrapper =
       [this, blocking, &blocking_applied_parameters,
        signaling_safety = signaling_safety_.flag(),
-       worker_safety_flag = worker_safety_, input_parameters = parameters,
-       callback = std::move(callback), ssrc = ssrc_](RTCError error) mutable {
+       worker_safety_flag = worker_safety_, callback = std::move(callback),
+       ssrc = ssrc_](RTCError error) mutable {
         auto on_worker_thread = [this, blocking, &blocking_applied_parameters,
                                  signaling_safety = std::move(signaling_safety),
-                                 input_parameters = std::move(input_parameters),
                                  callback = std::move(callback), ssrc,
                                  error = std::move(error)]() mutable {
           RTC_DCHECK_RUN_ON(worker_thread_);
@@ -517,11 +515,9 @@ RTCError RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
             signaling_thread_->PostTask(SafeTask(
                 std::move(signaling_safety),
                 [this, callback = std::move(callback), error = std::move(error),
-                 fetched_parameters = std::move(fetched_parameters),
-                 input_parameters = std::move(input_parameters)]() mutable {
+                 fetched_parameters = std::move(fetched_parameters)]() mutable {
                   RTC_DCHECK_RUN_ON(signaling_thread_);
                   if (error.ok()) {
-                    init_parameters_ = std::move(input_parameters);
                     cached_parameters_ = *fetched_parameters;
                   }
                   std::move(callback)(std::move(error));
@@ -554,7 +550,6 @@ RTCError RtpSenderBase::SetParametersInternal(const RtpParameters& parameters,
     done_event.Wait(Event::kForever);
     if (blocking_error.ok()) {
       cached_parameters_ = std::move(*blocking_applied_parameters);
-      init_parameters_ = *cached_parameters_;
     }
     return blocking_error;
   }
