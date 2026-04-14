@@ -54,6 +54,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6724dc1c_fdc9d2f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-14T16:11:26Z",
+      "side": 1,
+      "message": "PipeWire is not involved in this, this is all only portal/dbus communication that does not involve PipeWire, only the file descriptor we receive is related to PipeWire in sense it allows us to proceed with PipeWire stream connection. The portal API has been same for years in this case and I don\u0027t think the portal API is ever going to change in a way it would cause a problem here.\n\nI\u0027m not aware of such class or API :-/.",
+      "parentUuid": "23e1214b_a9a741bb",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138aa6ef_9dcd17d1",
