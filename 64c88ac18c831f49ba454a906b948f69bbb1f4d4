@@ -16,6 +16,24 @@
       "message": "do you want to wait for the answer in the issue, or would you like to submit this regardless?",
       "revId": "64c88ac18c831f49ba454a906b948f69bbb1f4d4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43576c01_e1f4e597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-14T16:00:44Z",
+      "side": 1,
+      "message": "I think I\u0027ll submit this regardless. When enforcing policy, it\u0027s nice to be over-restrictive; when actually setting up connections, we should use the format we\u0027re given.",
+      "parentUuid": "3f8b86f3_acf6a979",
+      "revId": "64c88ac18c831f49ba454a906b948f69bbb1f4d4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
