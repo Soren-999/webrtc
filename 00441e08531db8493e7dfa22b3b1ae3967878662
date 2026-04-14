@@ -16,6 +16,23 @@
       "message": "Adding rollback expert hbos to reviewers.",
       "revId": "00441e08531db8493e7dfa22b3b1ae3967878662",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db855cdb_b60b54c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T15:29:09Z",
+      "side": 1,
+      "message": "Can you include a regression test that points out the problem?",
+      "revId": "00441e08531db8493e7dfa22b3b1ae3967878662",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
