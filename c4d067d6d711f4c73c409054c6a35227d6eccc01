@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325e4ae6_e8b9b9c1",
+        "filename": ".yapfignore",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T08:01:27Z",
+      "side": 1,
+      "message": "which formatters does this ignore? (I\u0027m assuming we\u0027ll still want `git cl format` to apply to md files?)",
+      "revId": "c4d067d6d711f4c73c409054c6a35227d6eccc01",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
