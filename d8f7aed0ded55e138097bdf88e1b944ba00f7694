@@ -96,6 +96,24 @@
       "parentUuid": "e3637e64_f2bdae05",
       "revId": "d8f7aed0ded55e138097bdf88e1b944ba00f7694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29828ce_a2cd49e4",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-14T10:38:37Z",
+      "side": 1,
+      "message": "Yep, that transitions to connecting, not connected. So we know the role earlier than I had coded. Good catch!",
+      "parentUuid": "d4cca93d_aea559e4",
+      "revId": "d8f7aed0ded55e138097bdf88e1b944ba00f7694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
