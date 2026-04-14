@@ -122,6 +122,24 @@
       "parentUuid": "db9d8d0b_e47e5cb5",
       "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc680ec_cdc0d30e",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-04-14T11:23:55Z",
+      "side": 1,
+      "message": "So `targetLatency` indicates that the UA _should_ use network slice or some other techniques to reduce latency, if I understand correctly. In which case we could have JS stats at two conceptual levels:\n\n1) \"optimization strategy\" \u003d\u003e [\"network-slice\", \"ftl-comms\", \"time-travel\", ...] \u003d\u003e probably less of a fingerprinting risk.\n\n2) \"network-slice\" \u003d\u003e [\"unified-communications\", \"gaming\", ...] \u003d\u003e probably more of a fingerprinting risk.\n\n3) ... disambiguation stats for other optimization strategies.\n\nThis would somewhat mitigate the risk of exposing too much information.\n\nIf we do eventually go with a single JS-stat with enumerations for every strategy, the mobile-only \"network-slice\" stat added in this patch could be deprecated and removed.",
+      "parentUuid": "989fc5b5_3f32761a",
+      "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
