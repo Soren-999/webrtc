@@ -2121,6 +2121,9 @@ if (rtc_include_tests) {
       testonly = true
 
       sources = [ "task_queue_unittest.cc" ]
+      if (is_mac || is_ios) {
+        sources += [ "task_queue_gcd_unittest.cc" ]
+      }
       deps = [
         ":rtc_event",
         ":task_queue_for_test",
