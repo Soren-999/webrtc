@@ -86,6 +86,24 @@
       "parentUuid": "8cd88c5e_d880b3b1",
       "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9d8d0b_e47e5cb5",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2026-04-14T10:31:40Z",
+      "side": 1,
+      "message": "Ack, then name makes sense!\n\nActually I wonder if there is interest in exposing this to the web or if it would be just another fingerprinting surface... I have a vague memory of Youenn (Apple) talking about something network related, it may very well have been \"5G Network Slicing\" - Harald do you remember and do you think we should file a spec issue about this stats?\n\nEither way I think we can submit this as a Mobile-only metric for now.",
+      "parentUuid": "80df1b43_beb4d8a8",
+      "revId": "4ceacb187d9390ca2da1ba0f9ff6695bdfc5b6ba",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
