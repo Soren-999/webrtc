@@ -51,6 +51,24 @@
       ],
       "revId": "0b71688fc19bddc340dfc9df859c598b539bee49",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f910e1e2_284a582f",
+        "filename": "agents/skills/webrtc-changelog/SKILL.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-14T13:09:01Z",
+      "side": 1,
+      "message": "Done differently, this used google web search on my machine. I asked Gemini to update the skill and explained it where to find the previous and current branch, it seems to know how it wants its instructions!",
+      "parentUuid": "bdad00af_f4bfcef1",
+      "revId": "0b71688fc19bddc340dfc9df859c598b539bee49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
