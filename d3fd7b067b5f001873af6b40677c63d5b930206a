@@ -129,6 +129,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d168d6f7_b7303612",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T06:12:38Z",
+      "side": 1,
+      "message": "Track objects are signaling thread objects. This is an implementation of an interface that we have multiple implementations for. The problem that this implementation is running into seems to point to other code not behaving like it should. So I\u0027m not sure that fixing or avoiding the problem this way is fixing the root cause.",
+      "parentUuid": "3e2754c2_622db0b0",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af982b9_673e0b57",
         "filename": "sdk/android/src/jni/android_video_track_source.cc",
         "patchSetId": 10
