@@ -1,0 +1,258 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e80af102_fa36b358",
+        "filename": "agents/skills/webrtc-changelog/SKILL.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T13:34:41Z",
+      "side": 1,
+      "message": "This isn\u0027t in the list of categories,",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66f82f7_34abbfa2",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T13:34:41Z",
+      "side": 1,
+      "message": "Why the trailing slash here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e70971_39383071",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T13:34:41Z",
+      "side": 1,
+      "message": "2 overflows",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e49d53f_a4739b55",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T13:34:41Z",
+      "side": 1,
+      "message": "This feels a little brittle. Perhaps using a specific --format string to git log could and use a delimiter?",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8179d06e_02b185a1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": "    # Ensure correct handling of newlines by joining body lines.\n"
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    # Split by the custom delimiter, and filter out empty strings\n    commit_chunks \u003d log_text.split(\u0027--WEBRTC-COMMIT-DELIMITER--\u0027)\n    for chunk in commit_chunks:\n        chunk \u003d chunk.strip()\n        if not chunk:\n            continue\n\n        lines \u003d chunk.splitlines()\n        if len(lines) \u003c 3:\n            # Should have at least hash, author, subject\n            continue\n\n        commit_hash \u003d lines[0]\n        author \u003d lines[1]\n        subject \u003d lines[2]\n        body_lines \u003d lines[3:]\n\n        bug \u003d \u0027None\u0027\n        review_url \u003d None\n        parsed_body \u003d []\n        # Extract Bug and Reviewed-on from body lines and keep all body lines.\n        for line in body_lines:\n            line_stripped \u003d line.strip()\n            if line_stripped.startswith(\u0027Bug:\u0027):\n                bug \u003d line.split(\u0027:\u0027, 1)[1].strip()\n            elif line_stripped.startswith(\u0027Reviewed-on:\u0027):\n                review_url \u003d line.split(\u0027:\u0027, 1)[1].strip()\n            parsed_body.append(line)\n\n        current_commit \u003d {\n            \u0027hash\u0027: commit_hash,\n            \u0027author\u0027: author,\n            \u0027subject\u0027: subject,\n            \u0027bug\u0027: bug,\n            \u0027review_url\u0027: review_url,\n            \u0027category\u0027: \u0027General Maintenance\u0027,\n            \u0027body\u0027: parsed_body\n        }\n        processed \u003d process_commit(current_commit)\n        if processed:\n            commits.append(processed)\n\n    return commits\n\n\ndef parse_log_old(log_text):\n    \"\"\"Parses git log output into a list of commit dictionaries.\"\"\"\n    commits \u003d []\n"
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        # Use a custom format to reliably parse commit info.\n        # %H: Commit hash\n        # %aN: Author Name\n        # %s: Subject\n        # %B: Raw Body (including trailers like Bug/Reviewed-on)\n        log_format \u003d \u0027%H%n%aN%n%s%n%B%n--WEBRTC-COMMIT-DELIMITER--\u0027\n"
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "            f\u0027--pretty\u003dformat:{log_format}\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8b25ce_814329b7",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T13:34:41Z",
+      "side": 1,
+      "message": "What if there are multple bugs tagged? eg. Bug: webrtc:1234,webrtc:9999",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5d760b26_eacd9cf0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "def format_single_bug(bug_str):\n    \"\"\"Formats a single bug string into an HTML link.\"\"\"\n"
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "def format_bugs(bug_list):\n    \"\"\"Formats a list of bug strings into HTML links, separated by commas.\"\"\"\n    if not bug_list:\n        return \u0027None\u0027\n    formatted_bugs \u003d []\n    for bug_str in bug_list:\n        bug_str \u003d bug_str.strip()\n        if bug_str and bug_str.lower() !\u003d \u0027none\u0027:\n            formatted_bugs.append(format_single_bug(bug_str))\n    return \u0027, \u0027.join(formatted_bugs) if formatted_bugs else \u0027None\u0027\n\n\n"
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "                \u0027bug\u0027: [],\n"
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 182,
+                "endChar": 0
+              },
+              "replacement": "                current_commit[\u0027bug\u0027].append(line.split(\u0027:\u0027, 1)[1].strip())\n"
+            },
+            {
+              "path": "tools_webrtc/generate_changelog.py",
+              "range": {
+                "startLine": 269,
+                "startChar": 0,
+                "endLine": 270,
+                "endChar": 0
+              },
+              "replacement": "            f\u0027\u003ctd\u003e{format_bugs(commit[\"bug\"])}\u003c/td\u003e\u003c/tr\u003e\u0027)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563091a9_24f4f1dd",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T13:34:41Z",
+      "side": 1,
+      "message": "Is branch-heads needed? Won\u0027t just the hash be enough?",
+      "range": {
+        "startLine": 206,
+        "startChar": 37,
+        "endLine": 206,
+        "endChar": 50
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

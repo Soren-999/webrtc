@@ -81,6 +81,30 @@
       },
       "revId": "5842d799bd699bba59b7e7395f3e3e86ab97a38f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3be4a5_6f6334ef",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-14T13:34:41Z",
+      "side": 1,
+      "message": "All good if its a shared script thats useful for everyone.",
+      "parentUuid": "1fdeb0ef_446302dd",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 8
+      },
+      "revId": "5842d799bd699bba59b7e7395f3e3e86ab97a38f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
