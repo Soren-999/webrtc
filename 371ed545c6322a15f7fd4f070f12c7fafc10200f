@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440a4f32_98d90855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-14T09:03:18Z",
+      "side": 1,
+      "message": "Doing a +1 - Evan has a CL in review for moving stuff from .agents to agents, allowing differentiation between \"skills that exist\" and \"skills that I use\", I assume. Letting Evan have the final vote here.",
+      "revId": "371ed545c6322a15f7fd4f070f12c7fafc10200f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
