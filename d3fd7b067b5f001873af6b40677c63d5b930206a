@@ -165,6 +165,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "675a62d1_62e58543",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T07:17:37Z",
+      "side": 1,
+      "message": "Looks like it was removed a long time ago (but that things aren\u0027t fully thread safe):\nhttps://webrtc-review.googlesource.com/c/src/+/120801\n\nCan you add a comment to the destructor that explains what the blocking call is a workaround for and that since this object is a signaling thread object (track/source object) references should be released on the signaling thread but currently they\u0027re not.",
+      "parentUuid": "b44487e9_b20fc28a",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af982b9_673e0b57",
         "filename": "sdk/android/src/jni/android_video_track_source.cc",
         "patchSetId": 10
