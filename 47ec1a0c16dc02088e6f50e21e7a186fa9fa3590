@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb7abe9_afb98649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-14T14:26:09Z",
+      "side": 1,
+      "message": "Fixed issues caught in CI/CD",
+      "revId": "47ec1a0c16dc02088e6f50e21e7a186fa9fa3590",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
