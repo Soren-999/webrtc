@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e1214b_a9a741bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-14T15:54:30Z",
+      "side": 1,
+      "message": "The scariest bit is if a future pipewire library introduces one, though, making this a bit brittle.\nDoes libwebrtc have an atomic weakptr class or similar? Then ownership of the portal could be controlled, but callbacks would try to (thread-safe) promote the weak ptr to a refptr. Only if the refcount was already 0 would they fail and get a nullptr back.\n\nIf not, let\u0027s give this a shot.",
+      "parentUuid": "753a1d47_2d637e19",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138aa6ef_9dcd17d1",
