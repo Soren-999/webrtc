@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "753a1d47_2d637e19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-14T09:44:43Z",
+      "side": 1,
+      "message": "It currently use only APIs with async callbacks or APIs without callbacks. I have verified it with the Firefox reproducer. The only re-entrancy issue was with `OnPortalDone()` that I fixed. Also a re-entrance issue would hit an assert in debug build.",
+      "parentUuid": "6d7b89e3_4ec1562a",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138aa6ef_9dcd17d1",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-13T23:01:50Z",
       "side": 1,
       "message": "Please comment why the order matters here.",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c301d009_852bd314",
+        "filename": "modules/desktop_capture/linux/wayland/base_capturer_pipewire.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-14T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138aa6ef_9dcd17d1",
       "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -52,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdcf79f_a29f0095",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-14T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "547e56d9_ce82013a",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc16347_c1e4f432",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-04-13T23:01:50Z",
       "side": 1,
       "message": "`Ref()` sounds like a getter. Can we make the name reflect the `AddRef` too?",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0928d33_b1e141f2",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-14T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc16347_c1e4f432",
       "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +158,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41bf12b1_13746905",
+        "filename": "modules/portal/portal_guard.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-14T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55621116_58da5a7f",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee99045b_932b992f",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-04-13T23:01:50Z",
       "side": 1,
       "message": "Use `MutexLock` ?",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f032635d_7604f21d",
+        "filename": "modules/video_capture/linux/camera_portal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-04-14T09:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee99045b_932b992f",
       "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
