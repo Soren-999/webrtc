@@ -78,6 +78,24 @@
       ],
       "revId": "d8f7aed0ded55e138097bdf88e1b944ba00f7694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4cca93d_aea559e4",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T10:07:32Z",
+      "side": 1,
+      "message": "Looking at `DtlsTransportInternalImpl::OnReadPacket` for example:\n\n```\n  switch (dtls_state()) {\n    case DtlsTransportState::kNew:\n      ...\n      if (IsDtlsClientHelloPacket(packet.payload())) {\n         ...\n         if (!dtls_ \u0026\u0026 local_certificate_) {\n           SetDtlsRole(SSL_SERVER);\n           ...\n```\n\nAdded a test that exercises that path.",
+      "parentUuid": "e3637e64_f2bdae05",
+      "revId": "d8f7aed0ded55e138097bdf88e1b944ba00f7694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
