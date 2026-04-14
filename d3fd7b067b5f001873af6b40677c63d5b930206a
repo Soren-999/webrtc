@@ -147,6 +147,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b44487e9_b20fc28a",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T07:13:15Z",
+      "side": 1,
+      "message": "Looking into this a bit more - CreateVideoSource does not return a proxy object (see e.g. CreateVideoTrackSourceProxy), which is a way to make sure that calls into the object are made on the right thread. I think that the function did do this at some point but not sure why that was removed.",
+      "parentUuid": "d168d6f7_b7303612",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af982b9_673e0b57",
         "filename": "sdk/android/src/jni/android_video_track_source.cc",
         "patchSetId": 10
