@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97dae6d3_849b3fc6",
+        "filename": "agents/skills/webrtc-changelog/SKILL.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-14T14:40:39Z",
+      "side": 1,
+      "message": "Manual change, updated the skill to not mention the categories.",
+      "parentUuid": "e80af102_fa36b358",
+      "range": {
+        "startLine": 42,
+        "startChar": 15,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a66f82f7_34abbfa2",
@@ -47,6 +71,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03494d95_afbebe69",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-14T14:40:39Z",
+      "side": 1,
+      "message": "\"anything in the pc/\" directory, similarly done for api/ - how effective that is is a good question.",
+      "parentUuid": "a66f82f7_34abbfa2",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49e70971_39383071",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-04-14T13:34:41Z",
       "side": 1,
       "message": "2 overflows",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7ba0aa_788c2953",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-14T14:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e70971_39383071",
       "range": {
         "startLine": 30,
         "startChar": 40,
@@ -151,6 +223,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128a9922_ea677098",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-14T14:40:39Z",
+      "side": 1,
+      "message": "Done, better indeed!",
+      "parentUuid": "8e49d53f_a4739b55",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 13
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec8b25ce_814329b7",
@@ -232,6 +328,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a0b1da_60a90689",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-14T14:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec8b25ce_814329b7",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 69
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "563091a9_24f4f1dd",
@@ -245,6 +365,30 @@
       "writtenOn": "2026-04-14T13:34:41Z",
       "side": 1,
       "message": "Is branch-heads needed? Won\u0027t just the hash be enough?",
+      "range": {
+        "startLine": 206,
+        "startChar": 37,
+        "endLine": 206,
+        "endChar": 50
+      },
+      "revId": "33e4d2cac3b5b0cdfdf69145384c2181f2df708b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f23a731_f85d33fb",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-14T14:40:39Z",
+      "side": 1,
+      "message": "original intent was branch-heads, now restored.",
+      "parentUuid": "563091a9_24f4f1dd",
       "range": {
         "startLine": 206,
         "startChar": 37,
