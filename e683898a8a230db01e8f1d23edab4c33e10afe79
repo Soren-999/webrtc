@@ -102,6 +102,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c34716e2_37240c68",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T09:33:31Z",
+      "side": 1,
+      "message": "Ok, wanted to be sure this is an intended change.\nCan trust we have good enough test coverage.",
+      "parentUuid": "67f5ba2f_3ec25b09",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 965,
+        "endChar": 3
+      },
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b6ef9c8b_645d8446",
         "filename": "pc/channel.cc",
         "patchSetId": 8
