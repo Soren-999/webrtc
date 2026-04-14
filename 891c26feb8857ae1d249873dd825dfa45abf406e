@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca3678c_9f752704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2026-04-14T14:10:20Z",
+      "side": 1,
+      "message": "Well, gemini cli got carried away. I\u0027ll mark this as Active once it\u0027s ready",
+      "revId": "891c26feb8857ae1d249873dd825dfa45abf406e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
