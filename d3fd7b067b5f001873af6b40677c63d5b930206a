@@ -183,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bbc6443_133bb75b",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-14T08:08:41Z",
+      "side": 1,
+      "message": "I think I\u0027ve found the issue in vclib that causes the object to sometimes be created but never destroyed correctly, thus being garbage collected by the java thread.\n\nThe typical behavior seems to be that the object is created and used on the call thread, but destroyed on the signaling thread. This we can handle without the custom destructor.\n\nHowever, if the enable_vclib_rewrite flag is true it seems like this class is only created but then forgotten and eventually garbage collected from the call thread. To guard against this we would need the call to SetNotAlive.\n\nI\u0027ll see if I can fix the issue in vclib instead since that\u0027s where things seem to go wrong.\n\nP.S. I looked into the proxy earlier but it\u0027s not the correct class (AdaptedVideoTrackSource vs. VideoTrackSourceInterface) and I was scared it would cause issues with not being able to call the adapt methods.",
+      "parentUuid": "d168d6f7_b7303612",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af982b9_673e0b57",
         "filename": "sdk/android/src/jni/android_video_track_source.cc",
         "patchSetId": 10
