@@ -201,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "240d6fa6_3cf56c86",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T08:29:54Z",
+      "side": 1,
+      "message": "rightfully scared 😊  it would likely introduce all sorts of changes in behavior.\nBut great if you\u0027ve found the external cause - if nothing else, we could at least document it, but even better if it can be fixed now.\n\nFeel free to ping me when you\u0027d like to take the next step.",
+      "parentUuid": "4bbc6443_133bb75b",
+      "revId": "d3fd7b067b5f001873af6b40677c63d5b930206a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af982b9_673e0b57",
         "filename": "sdk/android/src/jni/android_video_track_source.cc",
         "patchSetId": 10
