@@ -16,6 +16,68 @@
       "message": "ping",
       "revId": "d8f7aed0ded55e138097bdf88e1b944ba00f7694",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef24cfe7_f6d28140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-14T08:27:49Z",
+      "side": 1,
+      "message": "No need for changes, just wondering about one point.",
+      "revId": "d8f7aed0ded55e138097bdf88e1b944ba00f7694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3637e64_f2bdae05",
+        "filename": "pc/dtls_transport.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-14T08:27:49Z",
+      "side": 1,
+      "message": "I think it is fine to query this on all transitions, but does the SSLRole ever change on any transition except the one to kConnected?",
+      "fixSuggestions": [
+        {
+          "fixId": "ba4fd025_030002fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/dtls_transport.cc",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "pc/dtls_transport.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    SSLRole internal_role;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d8f7aed0ded55e138097bdf88e1b944ba00f7694",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
