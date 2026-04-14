@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e240de_c7492eed",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T09:28:43Z",
+      "side": 1,
+      "message": "The one that I added on line 811 isolates the allowed blocking call to only `RegisterRtpDemuxerSink_w`. Removing that blocking call is something that I\u0027m addressing in an upcoming CL, so this is intended to be temporary but clarify that there\u0027s no blocking call introduced by `UpdateMediaSendRecvState_w` for example, which was previously technically allowed.",
+      "parentUuid": "054b161b_ec0a8f65",
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d79e17_62e28a1d",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-04-14T08:30:40Z",
       "side": 1,
       "message": "previously update of the extensions was guarded by `type`,\nbut you\u0027ve removed that check. what is the difference?\n```suggestion\n  if (type \u003d\u003d SdpType::kAnswer || type \u003d\u003d SdpType::kPrAnswer) {\n    if (RTCError error \u003d MaybeUpdateDemuxerAndRtpExtensions_w(\n        /*update_demuxer\u003d*/false, /*payload_types\u003d*/std::nullopt,\n        send_params.extensions, /*ssrcs\u003d*/std::nullopt);\n        !error.ok()) {\n      return error;\n    }\n  }\n```",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 965,
+        "endChar": 3
+      },
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f5ba2f_3ec25b09",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T09:28:43Z",
+      "side": 1,
+      "message": "Previously we would check extension validity without checking the type, but only register for [pr]answer. By not checking the type here, we keep the validation check, which is consistent with what happened previously but we do so via the call to `RegisterRtpHeaderExtensionMap` (demuxer, payload types are not updated).\n\nI think it should be fine to do that since answers will then overwrite the offer state anyway.",
+      "parentUuid": "00d79e17_62e28a1d",
       "range": {
         "startLine": 960,
         "startChar": 0,
@@ -77,6 +119,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7ceb0906_3a373033",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T09:28:43Z",
+      "side": 1,
+      "message": "hopefully answered above.",
+      "parentUuid": "b6ef9c8b_645d8446",
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e72f1868_1f73ac7a",
         "filename": "pc/channel.cc",
         "patchSetId": 8
@@ -88,6 +148,24 @@
       "writtenOn": "2026-04-14T08:30:40Z",
       "side": 1,
       "message": "having this LOG statement after the `MaybeUpdateDemuxer` hides the fact that `MaybeUpdate` makes a blocking call.\n\nIs it intented? wouldn\u0027t it be better to have this at the beginning, and explicetly CHECK that there is at most one blocking call at this point.",
+      "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33d66c4_4290b41e",
+        "filename": "pc/channel.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-14T09:28:43Z",
+      "side": 1,
+      "message": "Yes, it\u0027s intended while the `MaybeUpdateDemuxerAndRtpExtensions_w` call is the odd one out and will be addressed in a follow-up CL",
+      "parentUuid": "e72f1868_1f73ac7a",
       "revId": "e683898a8a230db01e8f1d23edab4c33e10afe79",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
