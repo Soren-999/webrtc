@@ -16,6 +16,23 @@
       "message": "Well, gemini cli got carried away. I\u0027ll mark this as Active once it\u0027s ready",
       "revId": "891c26feb8857ae1d249873dd825dfa45abf406e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "183540e4_de816a3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T13:06:41Z",
+      "side": 1,
+      "message": "looks like there are some build issues? can you ping back?",
+      "revId": "891c26feb8857ae1d249873dd825dfa45abf406e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
