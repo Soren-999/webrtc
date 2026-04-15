@@ -33,6 +33,24 @@
       "message": "looks like there are some build issues? can you ping back?",
       "revId": "891c26feb8857ae1d249873dd825dfa45abf406e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da5e077_4b2f1548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2026-04-15T13:20:51Z",
+      "side": 1,
+      "message": "Yeah, this was gemini CLI getting carried away and mailing rather than just uploading (directly from a chromium checkout no less), sorry for the noise. Will mail again when it\u0027s ready.",
+      "parentUuid": "183540e4_de816a3f",
+      "revId": "891c26feb8857ae1d249873dd825dfa45abf406e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
