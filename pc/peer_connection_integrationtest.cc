@@ -1263,6 +1263,52 @@ TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
   EXPECT_TRUE(ExpectNewFrames(media_expectations));
 }
 
+TEST_F(PeerConnectionIntegrationTestUnifiedPlan,
+       EndToEndCallWithSsrcDemuxingWithoutMidExtension) {
+  ASSERT_TRUE(CreatePeerConnectionWrappers());
+  ConnectFakeSignaling();
+  for (PeerConnectionIntegrationWrapper* peer : {caller(), callee()}) {
+    for (int i = 0; i < 2; ++i) {
+      peer->AddAudioTrack();
+      peer->AddVideoTrack();
+    }
+  }
+
+  // Remove the MID extension from the SDP to simulate a remote peer
+  // that does not support or negotiate the MID extension.
+  auto remove_mid_extension =
+      [](std::unique_ptr<SessionDescriptionInterface>& sdp) {
+        for (ContentInfo& content : sdp->description()->contents()) {
+          MediaContentDescription* media = content.media_description();
+          RtpHeaderExtensions extensions = media->rtp_header_extensions();
+          std::erase_if(extensions, [](const RtpExtension& extension) {
+            return extension.uri == RtpExtension::kMidUri;
+          });
+          media->set_rtp_header_extensions(extensions);
+        }
+      };
+
+  caller()->SetGeneratedSdpMunger(remove_mid_extension);
+  callee()->SetGeneratedSdpMunger(remove_mid_extension);
+
+  caller()->CreateAndSetAndSignalOffer();
+  ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
+              IsRtcOk());
+
+  // Make sure we are bundled.
+  auto senders = caller()->pc()->GetSenders();
+  ASSERT_GE(senders.size(), 2u);
+  for (size_t i = 1; i < senders.size(); ++i) {
+    ASSERT_EQ(senders[0]->dtls_transport(), senders[i]->dtls_transport());
+  }
+
+  // Expect audio and video to be received in both directions.
+  MediaExpectations media_expectations;
+  media_expectations.ExpectBidirectionalAudio();
+  media_expectations.ExpectBidirectionalVideo();
+  EXPECT_TRUE(ExpectNewFrames(media_expectations));
+}
+
 TEST_F(PeerConnectionIntegrationTestUnifiedPlan, NoStreamsMsidLinePresent) {
   ASSERT_TRUE(CreatePeerConnectionWrappers());
   ConnectFakeSignaling();
