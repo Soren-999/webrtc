@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be586d4_9c77d025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3630317
+      },
+      "writtenOn": "2026-04-15T00:55:23Z",
+      "side": 1,
+      "message": "@sprang@webrtc.org and ssilkin@webrtc.org: I understood that the WebRTC trybots didn\u0027t support building the branches. So, we can ignore the the alarms on the trybots, right?",
+      "revId": "a4ba5be4f9e786467625e531d980236b5368fff9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
