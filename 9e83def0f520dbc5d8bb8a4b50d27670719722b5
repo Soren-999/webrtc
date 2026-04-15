@@ -72,6 +72,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3484b1d3_83b870fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-15T07:34:24Z",
+      "side": 1,
+      "message": "Sorry, portal/dbus impl then.\nOk, yeah I couldn\u0027t find a thread-safe one either.",
+      "parentUuid": "6724dc1c_fdc9d2f7",
+      "revId": "9e83def0f520dbc5d8bb8a4b50d27670719722b5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138aa6ef_9dcd17d1",
