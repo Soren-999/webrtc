@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b50518_fb95265f",
+        "filename": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-15T10:22:06Z",
+      "side": 1,
+      "message": "nit: maybe `SupportIs` would read better?",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0f2594fc_baffee85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "MATCHER_P(SupportIs, expected, \"\") {\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kSupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kUnsupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kUnsupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kSupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kUnsupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kUnsupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kUnsupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 119,
+                "startChar": 0,
+                "endLine": 120,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kSupported));\n"
+            },
+            {
+              "path": "api/video_codecs/test/video_encoder_factory_unittest.cc",
+              "range": {
+                "startLine": 122,
+                "startChar": 0,
+                "endLine": 123,
+                "endChar": 0
+              },
+              "replacement": "              SupportIs(kUnsupported));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "713ef993352c0ad9d9a2dec07d52f628a39d10cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadb2895_d5b8ea7b",
+        "filename": "api/video_codecs/video_encoder_factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-15T10:22:06Z",
+      "side": 1,
+      "message": "nit: I would create and return `CodecSupport` objects here instead of mutating the `codec_support` variable, the you can remove the break and at the end return an explicit {.is_supported \u003d false} as fallback",
+      "fixSuggestions": [
+        {
+          "fixId": "aa024a90_6d758ef5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/video_encoder_factory.cc",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/video_codecs/video_encoder_factory.cc",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "        return {.is_supported \u003d true};\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_factory.cc",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "        return {.is_supported \u003d\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_factory.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "                           })};\n"
+            },
+            {
+              "path": "api/video_codecs/video_encoder_factory.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "api/video_codecs/video_encoder_factory.cc",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "  return {.is_supported \u003d false};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "713ef993352c0ad9d9a2dec07d52f628a39d10cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
