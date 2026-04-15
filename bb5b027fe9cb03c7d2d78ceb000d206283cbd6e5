@@ -16,6 +16,69 @@
       "message": "Thanks for the clarification!",
       "revId": "bb5b027fe9cb03c7d2d78ceb000d206283cbd6e5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2d438b_d1c573aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-04-15T09:07:43Z",
+      "side": 1,
+      "message": "LGTM with two nits.",
+      "revId": "bb5b027fe9cb03c7d2d78ceb000d206283cbd6e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd860bc7_238718bd",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-04-15T09:07:43Z",
+      "side": 1,
+      "message": "This isn\u0027t used. Remove?",
+      "range": {
+        "startLine": 34,
+        "startChar": 48,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "bb5b027fe9cb03c7d2d78ceb000d206283cbd6e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d87ff8_1b226ed1",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-04-15T09:07:43Z",
+      "side": 1,
+      "message": "AI-suggested nit: Change to `const auto`.",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 11
+      },
+      "revId": "bb5b027fe9cb03c7d2d78ceb000d206283cbd6e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
