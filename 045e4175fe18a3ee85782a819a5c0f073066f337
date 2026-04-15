@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7b1749_7f90ebf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-15T16:54:03Z",
+      "side": 1,
+      "message": "webrtc/api/video_codecs/test/video_encoder_factory_unittest.cc:19:10: error: module video_codecs_api_unittests does not directly depend on a module exporting \u0027third_party/absl/container/inlined_vector.h\u0027, which is part of indirectly-used module third_party/absl/container/inlined_vector.h",
+      "revId": "045e4175fe18a3ee85782a819a5c0f073066f337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
