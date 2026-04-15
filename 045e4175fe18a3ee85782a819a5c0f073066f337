@@ -52,6 +52,24 @@
       "parentUuid": "0ba17153_88cdc845",
       "revId": "045e4175fe18a3ee85782a819a5c0f073066f337",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04090bd5_a575a64e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-15T17:08:57Z",
+      "side": 1,
+      "message": "Sorry for breaking things... Is it Chromium CI which suffered from the failure? If so I may try building it locally.\nAs far as I understand even so the fix is trivial the process is to merge revert and I\u0027ll need to submit reland which includes fix, right?",
+      "parentUuid": "1cc9524c_7bb7b57e",
+      "revId": "045e4175fe18a3ee85782a819a5c0f073066f337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
