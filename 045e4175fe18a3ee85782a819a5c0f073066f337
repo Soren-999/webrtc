@@ -70,6 +70,41 @@
       "parentUuid": "1cc9524c_7bb7b57e",
       "revId": "045e4175fe18a3ee85782a819a5c0f073066f337",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baef492_7e57790f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-15T17:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04090bd5_a575a64e",
+      "revId": "045e4175fe18a3ee85782a819a5c0f073066f337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4df84d9_df1cea7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-15T17:18:51Z",
+      "side": 1,
+      "message": "Resolved my comment to unblock the bot",
+      "revId": "045e4175fe18a3ee85782a819a5c0f073066f337",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
