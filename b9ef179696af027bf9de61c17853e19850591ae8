@@ -16,6 +16,24 @@
       "message": "note - first time I tried something like this, I had to do git fetch --with-branch-heads or something like that in order to get the data into my github repo. There should probably be a sentence somewhere like \"If you can\u0027t find any branch heads, try fetching them\".",
       "revId": "b9ef179696af027bf9de61c17853e19850591ae8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8264552e_de670c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-15T08:07:49Z",
+      "side": 1,
+      "message": "`git fetch origin` fetches the branch heads. And makes sure they exist later in the process so good idea (arguably we fetch often but ...)\n\nAsked for M160 release notes.. that caused long thinking ;-)",
+      "parentUuid": "48266508_43914862",
+      "revId": "b9ef179696af027bf9de61c17853e19850591ae8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
