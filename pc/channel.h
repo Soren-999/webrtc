@@ -330,6 +330,7 @@ class BaseChannel : public ChannelInterface,
 
   const std::string mid_;
   flat_set<uint32_t> ssrcs_ RTC_GUARDED_BY(network_thread());
+  bool mid_extension_negotiated_ RTC_GUARDED_BY(network_thread()) = false;
   // This generator is used to generate SSRCs for local streams.
   // This is needed in cases where SSRCs are not negotiated or set explicitly
   // like in Simulcast.
