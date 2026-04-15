@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b59d73_fba5c133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-15T07:39:43Z",
+      "side": 1,
+      "message": "FWIW, the WebRTC WeakPtr implementation is found as rtc_base/weak_ptr.h\n\nI\u0027m not sure what its threading properties are; the file comment says:\n\n// Weak pointers may be passed safely between threads, but must always be\n// dereferenced and invalidated on the same TaskQueue or thread, otherwise\n// checking the pointer would be racey.",
+      "revId": "a66b6a3e44640f3e4be6e19026b535b7d0a33c0d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
