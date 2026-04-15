@@ -514,6 +514,17 @@ RTCError BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
   // TODO(bugs.webrtc.org/13536): See if we can do this asynchronously.
   RTCError error = network_thread()->BlockingCall([&]() -> RTCError {
     RTC_DCHECK_RUN_ON(network_thread());
+    mid_extension_negotiated_ =
+        absl::c_any_of(extensions, [](const RtpExtension& ext) {
+          return ext.uri == RtpExtension::kMidUri;
+        });
+    // TODO: issues.webrtc.org/502130956 - Remove support for SSRC demuxing
+    // without MID extension.
+    if (!mid_extension_negotiated_ && !mid().empty()) {
+      RTC_LOG(LS_WARNING) << "MID extension not negotiated for mid='" << mid()
+                          << "'. Falling back to SSRC demuxing. This will be "
+                             "removed in the future.";
+    }
     RTCError error =
         rtp_transport_
             ? rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions)
@@ -598,7 +609,10 @@ bool BaseChannel::RegisterRtpDemuxerSink_w(
 
 RtpDemuxerCriteria BaseChannel::demuxer_criteria() const {
   RTC_DCHECK_RUN_ON(network_thread());
-  RtpDemuxerCriteria criteria(mid_);
+  bool use_mid =
+      mid_extension_negotiated_ || (payload_types_.empty() && ssrcs_.empty());
+  RtpDemuxerCriteria criteria =
+      use_mid ? RtpDemuxerCriteria(mid_) : RtpDemuxerCriteria();
   criteria.payload_types() = payload_types_;
   criteria.ssrcs() = ssrcs_;
   return criteria;
