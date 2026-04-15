@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091dfffd_661a74bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-04-15T17:30:41Z",
+      "side": 1,
+      "message": "hi,\nmaybe we should keep a cellular (with slice) stun binding alive?\nis there some strong argument why we shouldn\u0027t ?\ni\u0027m leaning towards that we should...\n\nhave you found any bad effect of that, or am I missunderstanding ?",
+      "revId": "e62384f1e66a2f2deb84efb25a6d3651526c81c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
