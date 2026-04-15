@@ -1019,6 +1019,7 @@ TEST_F(RtpTransceiverTestWithFakeCall,
   AudioOptions audio_options;
   audio_options.audio_network_adaptor = true;
 
+  ScopedOperationsBatcher worker_tasks(context()->worker_thread());
   auto transceiver = make_ref_counted<RtpTransceiver>(
       env(), call_.get(), MediaConfig(),
       /*sender_id=*/"sender", /*receiver_id=*/"receiver", MediaType::AUDIO,
@@ -1031,8 +1032,9 @@ TEST_F(RtpTransceiverTestWithFakeCall,
       /*video_bitrate_allocator_factory=*/nullptr,
       /*header_extensions=*/std::vector<RtpHeaderExtensionCapability>(),
       /*simulcast_rejected=*/false,
-      /*initial_simulcast_layers=*/std::vector<SimulcastLayer>(),
+      /*initial_simulcast_layers=*/std::vector<SimulcastLayer>(), worker_tasks,
       /*on_negotiation_needed=*/[] {});
+  EXPECT_TRUE(worker_tasks.Run().ok());
 
   EXPECT_FALSE(transceiver->HasChannel());
   ScopedOperationsBatcher worker_batcher(context()->worker_thread());
