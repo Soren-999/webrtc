@@ -102,7 +102,7 @@ class AndroidVideoTrackSource : public AdaptedVideoTrackSource {
   std::atomic<bool> is_screencast_;
   TimestampAligner timestamp_aligner_;
   const bool align_timestamps_;
-  scoped_refptr<PendingTaskSafetyFlag> safety_;
+  ScopedTaskSafety safety_;
 };
 
 }  // namespace jni
