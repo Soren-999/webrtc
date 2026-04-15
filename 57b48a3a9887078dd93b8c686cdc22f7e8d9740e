@@ -16,6 +16,24 @@
       "message": "can you please trigger an internal run and tell me how terrible it goes? ;-)",
       "revId": "57b48a3a9887078dd93b8c686cdc22f7e8d9740e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a790f6d_ad3d95ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T13:05:31Z",
+      "side": 1,
+      "message": "I think internal is green, but chromium still looks red.",
+      "parentUuid": "36ed5cbb_46afe8fa",
+      "revId": "57b48a3a9887078dd93b8c686cdc22f7e8d9740e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
