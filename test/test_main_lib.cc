@@ -105,6 +105,12 @@ ABSL_FLAG(std::string,
 
 ABSL_FLAG(bool, logs, true, "print logs to stderr");
 ABSL_FLAG(bool, verbose, false, "verbose logs to stderr");
+ABSL_FLAG(bool,
+          skip_logging_init,
+          false,
+          "If true, TestMainImpl will not perform logging initialization. "
+          "This is used by tests that need to verify explicit logging "
+          "initialization behavior in an isolated process.");
 
 ABSL_FLAG(std::string,
           trace_event,
@@ -138,16 +144,36 @@ class TestMainImpl : public TestMain {
     // have this flag).
     (void)absl::GetFlag(FLAGS_resources_dir);
 
-    // Default to LS_INFO, even for release builds to provide better test
-    // logging.
-    if (LogMessage::GetLogToDebug() > LS_INFO)
-      LogMessage::LogToDebug(LS_INFO);
+    // The --skip_logging_init flag and WEBRTC_TEST_SKIP_LOGGING_INIT env var
+    // are specifically here to support tests for logging initialization.
+    // It is important that TestMainImpl doesn't do its own initialization
+    // when this flag/env var is set, to allow tests to verify explicit
+    // initialization behavior.
+    bool do_logging_init = true;
+    if (absl::GetFlag(FLAGS_skip_logging_init)) {
+      do_logging_init = false;
+    }
+    const char* skip_logging_init_env = getenv("WEBRTC_TEST_SKIP_LOGGING_INIT");
+    if (skip_logging_init_env != nullptr &&
+        std::string(skip_logging_init_env) == "1") {
+      do_logging_init = false;
+    }
 
-    if (absl::GetFlag(FLAGS_verbose))
-      LogMessage::LogToDebug(LS_VERBOSE);
+    if (do_logging_init) {
+      LoggingConfig config;
+      config.set_min_severity(LS_INFO);
+      config.set_debug_severity(LS_INFO);
 
-    LogMessage::SetLogToStderr(absl::GetFlag(FLAGS_logs) ||
+      if (absl::GetFlag(FLAGS_verbose)) {
+        config.set_min_severity(LS_VERBOSE);
+        config.set_debug_severity(LS_VERBOSE);
+      }
+
+      config.set_log_to_stderr(absl::GetFlag(FLAGS_logs) ||
                                absl::GetFlag(FLAGS_verbose));
+
+      InitializeLogging(std::move(config));
+    }
 
     metrics::Enable();
 

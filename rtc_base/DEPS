@@ -27,6 +27,9 @@ specific_include_rules = {
   "logging\\.h": [
     "+absl/strings/has_absl_stringify.h",
   ],
+  "logging\\.cc": [
+    "+absl/base/no_destructor.h",
+  ],
   "trace_event\\.h": [
     "+third_party/perfetto",
   ],
