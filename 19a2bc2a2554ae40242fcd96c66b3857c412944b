@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d58946_299f9288",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-15T15:01:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "32c44419_94639754",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1d3ca5f_82a830e1",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Removed code changes, `AudioRtpSender::Create` and `VideoRtpSender::Create` are also used in Transceiver code for unified plan, so had to update the code here aswell.",
       "parentUuid": "668e8896_b1bf52e6",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc5caff_4ebd259f",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-15T15:01:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f933d52a_8844d832",
       "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -224,6 +260,24 @@
       "side": 1,
       "message": "Changed to use nullptr everywhere",
       "parentUuid": "becc25d1_845db5ac",
+      "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86192916_062e43a0",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-15T15:01:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b00e096_563498d3",
       "revId": "19a2bc2a2554ae40242fcd96c66b3857c412944b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
