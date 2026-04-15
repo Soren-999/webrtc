@@ -16,6 +16,23 @@
       "message": "Applied suggestions. Should I count Code-Review+1 as valid after change I\u0027ve done?",
       "revId": "4d246c255b01557661c423a206c717100f9e87f6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1995b7_5a699005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-15T14:35:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "4d246c255b01557661c423a206c717100f9e87f6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
