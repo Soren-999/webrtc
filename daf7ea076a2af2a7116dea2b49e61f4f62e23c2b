@@ -38,6 +38,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb72cac1_4e6a1f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T14:14:19Z",
+      "side": 1,
+      "message": "The strange thing is that Chromium checks out quiche in net/third_party, not in third_party. And we don\u0027t copy net/.",
+      "parentUuid": "5689e90c_d9607fa3",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d44b16_36fca161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T14:14:19Z",
+      "side": 1,
+      "message": "So DEPS shouldn\u0027t be touched in this CL, we should rather do it in Chrome?\nThat\u0027s the advice I wanted! But due to quiche being special in Chrome, it\u0027s probably not that simple :-(",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc58614_d7e9caeb",
         "filename": "p2p/base/quic_transport_internal.h",
         "patchSetId": 1
