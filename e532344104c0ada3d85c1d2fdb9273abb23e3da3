@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d31b47d_7a9b8184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:22:28Z",
+      "side": 1,
+      "message": "It\u0027s fun to observe what Gemini observes me doing rather than what I think I\u0027m doing....",
+      "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbef03c_a95e820a",
@@ -18,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca39f636_d3ae2216",
+        "filename": "agents/skills/hta-reviewer/references/checklist.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:22:28Z",
+      "side": 1,
+      "message": "I have noted that not all contributors are able to comprehend that the bot failure means they have to do something :-)",
+      "parentUuid": "7bbef03c_a95e820a",
+      "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d035764f_7a9fc0f0",
@@ -31,6 +66,24 @@
       "writtenOn": "2026-04-16T09:40:19Z",
       "side": 1,
       "message": "also prefer ASSERT_THAT which works with NotNull etc or is that danil-review? ;-)\nI use ASSERT for anything pointer or array index related.",
+      "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf8ef96_0f11565a",
+        "filename": "agents/skills/hta-reviewer/references/checklist.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:22:28Z",
+      "side": 1,
+      "message": "I had that discussion in webrtc-core last week ... the conclusion was mostly that ASSERT is for booleans, ASSERT_EQ is for simple equality of scalars, and ASSERT_THAT is for anything more complex. But that was the result of that discussion, not something I\u0027ve been reviewing consistently on.",
+      "parentUuid": "d035764f_7a9fc0f0",
       "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
