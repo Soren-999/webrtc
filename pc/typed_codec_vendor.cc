@@ -114,7 +114,7 @@ Codecs GetCodecs(const MediaEngineInterface* media_engine,
                  const FieldTrialsView& trials) {
   const VoiceEngineInterface& voice = media_engine->voice();
   const VideoEngineInterface& video = media_engine->video();
-  if (trials.IsEnabled("WebRTC-PayloadTypesInTransport")) {
+  if (!trials.IsDisabled("WebRTC-PayloadTypesInTransport")) {
     // Use legacy mechanisms for getting codecs from video engine.
     // TODO: https://issues.webrtc.org/360058654 - apply late assign to video.
     return (type == MediaType::AUDIO)
