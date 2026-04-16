@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd82aa1_cfe63744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-04-16T09:59:41Z",
+      "side": 1,
+      "message": "See comments inline.",
+      "revId": "f8ca92d50c16ad5a44a4079bcf227a9b49e4353f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f21cb5_5e7d523b",
+        "filename": "modules/audio_coding/neteq/normal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-04-16T09:59:41Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in an anonymous namespace?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "f8ca92d50c16ad5a44a4079bcf227a9b49e4353f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80dd81d9_be227afe",
+        "filename": "modules/audio_coding/neteq/normal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-04-16T09:59:41Z",
+      "side": 1,
+      "message": "AI-suggested improvement:\n\nChange the signature of Crossfade to take ArrayViews instead of AudioVectors\n\n`void Crossfade(rtc::ArrayView\u003cconst int16_t\u003e from, rtc::ArrayView\u003cint16_t\u003e to, size_t win_length)`\n\nIf you do this change, you won\u0027t have to create the `AudioVector temp_vector(kCngLength)` temporary memory, but can instead pass an ArrayView:\n\n`Crossfade(rtc::MakeArrayView(cng_output, kCngLength), rtc::MakeArrayView((*output)[0].Data(), (*output)[0].Size()), samples_per_ms_);`\n\nIt becomes a bit clunky with MakeArrayView for `output` that is already an AudioVector, but maybe it is better? WDYT?",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "f8ca92d50c16ad5a44a4079bcf227a9b49e4353f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef1f3cc_7fd395bf",
+        "filename": "modules/audio_coding/neteq/normal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2026-04-16T09:59:41Z",
+      "side": 1,
+      "message": "Do we like reassigning input variables? Suggest to create a new `const size_t win_length_clamped`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "f8ca92d50c16ad5a44a4079bcf227a9b49e4353f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
