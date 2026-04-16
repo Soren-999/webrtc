@@ -51,6 +51,24 @@
       ],
       "revId": "ce68654c9dddf578ca954b6548443791e8ddba62",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b909c41_52dd57ba",
+        "filename": "pc/channel.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T11:06:07Z",
+      "side": 1,
+      "message": "Yes - good that you caught this. I misunderstood what the issue was and have reverted this. The regression was elsewhere. Please take a look at the new set of changes.",
+      "parentUuid": "cf836d92_c683e294",
+      "revId": "ce68654c9dddf578ca954b6548443791e8ddba62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
