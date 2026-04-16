@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992a32f4_3dc06a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:15:26Z",
+      "side": 1,
+      "message": "Comments about naming, and wondering about using .Run() or not. But basic structure looks straightforward.",
+      "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca2a7ab_dcaea258",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:15:26Z",
+      "side": 1,
+      "message": "I actually prefer _tasks as a variable name pattern, would be nice to be either consistent or have a reason for being inconsistent here...",
+      "fixSuggestions": [
+        {
+          "fixId": "3f1b14e3_529d11d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver.h",
+              "range": {
+                "startLine": 167,
+                "startChar": 0,
+                "endLine": 168,
+                "endChar": 0
+              },
+              "replacement": "      ScopedOperationsBatcher\u0026 network_tasks);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11963542_3f44ffda",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:15:26Z",
+      "side": 1,
+      "message": "Here too using _batcher rather than _tasks seems discordant.",
+      "fixSuggestions": [
+        {
+          "fixId": "d36734d7_fc846af5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver_unittest.cc",
+              "range": {
+                "startLine": 1035,
+                "startChar": 0,
+                "endLine": 1037,
+                "endChar": 0
+              },
+              "replacement": "  ScopedOperationsBatcher worker_tasks(context()-\u003eworker_thread());\n  ScopedOperationsBatcher network_tasks(context()-\u003enetwork_thread());\n"
+            },
+            {
+              "path": "pc/rtp_transceiver_unittest.cc",
+              "range": {
+                "startLine": 1041,
+                "startChar": 0,
+                "endLine": 1044,
+                "endChar": 0
+              },
+              "replacement": "      worker_tasks, network_tasks);\n  EXPECT_TRUE(worker_tasks.Run().ok());\n  EXPECT_TRUE(network_tasks.Run().ok());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63d3b32_00e2ba19",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:15:26Z",
+      "side": 1,
+      "message": "Wonder about using {} rather than .Run() to indicate which batch needs to go first. I\u0027m uncertain about which pattern is more readable.",
+      "fixSuggestions": [
+        {
+          "fixId": "152f20a8_5621225f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transceiver_unittest.cc",
+              "range": {
+                "startLine": 1035,
+                "startChar": 0,
+                "endLine": 1044,
+                "endChar": 0
+              },
+              "replacement": "  {\n    ScopedOperationsBatcher worker_batcher(context()-\u003eworker_thread());\n    {\n      ScopedOperationsBatcher network_batcher(context()-\u003enetwork_thread());\n      transceiver-\u003eCreateChannel(\n          \"0\", call_.get(), MediaConfig(), /*srtp_required\u003d*/false,\n          CryptoOptions(), audio_options, VideoOptions(), nullptr,\n          [](absl::string_view) -\u003e RtpTransportInternal* { return nullptr; },\n          worker_batcher, network_batcher);\n    }  // network_batcher runs here\n  }  // worker_batcher runs here\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
