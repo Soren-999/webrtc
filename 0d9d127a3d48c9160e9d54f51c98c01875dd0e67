@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad8be7a_0717d719",
+        "filename": "agents/skills/hta-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T07:40:44Z",
+      "side": 1,
+      "message": "It reviewed its own output and corrected this :-)\nNot sure it\u0027s an accurate comment - the base comment might have been about a\ncomment not a method name. But I like it.",
+      "parentUuid": "c077a9fe_73f3e191",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e4dcedc_a82ad6f0",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-04-16T07:09:28Z",
       "side": 1,
       "message": "C++ does not allow question marks in method names. Harald (hta@) usually requests that boolean-returning methods be phrased as questions (e.g., `IsFoo()` or `HasBar()`). I suggest updating this to: \u0027be phrased as questions (e.g. `IsFoo()`)\u0027.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a472eab0_ca62f649",
+        "filename": "agents/skills/hta-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T07:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4dcedc_a82ad6f0",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb73277_760e86ea",
+        "filename": "agents/skills/hta-reviewer/references/bad_patterns.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T07:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3e0e7ec_57b9a5bf",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0e2e97_4fe4b0de",
@@ -127,6 +199,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a131d40_b25dca7b",
+        "filename": "agents/skills/hta-reviewer/references/checklist.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T07:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0e2e97_4fe4b0de",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce2cd27_e6f1fd80",
@@ -140,6 +236,30 @@
       "writtenOn": "2026-04-16T07:09:28Z",
       "side": 1,
       "message": "WebRTC has migrated to the Monorail/Issue Tracker. While `issues.webrtc.org` redirects, the standard format is usually `bug webrtc:XXXX` or just `webrtc:XXXX`. Also, note the inconsistent use of `T_O_D_O` (likely to avoid triggering lint); ensure this is clear to users of the skill.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b169f1_a078f572",
+        "filename": "agents/skills/hta-reviewer/references/checklist.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T07:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce2cd27_e6f1fd80",
       "range": {
         "startLine": 69,
         "startChar": 0,
