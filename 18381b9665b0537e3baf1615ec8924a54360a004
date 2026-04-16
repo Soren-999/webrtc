@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5126f79e_c25bb94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T09:06:13Z",
+      "side": 1,
+      "message": "The basic idea of posting role changes to the thread it\u0027s observed on seems good to me. But I have implementation questions.",
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84682b2_44cff3ab",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T09:06:13Z",
+      "side": 1,
+      "message": "Is there a particular reason to template this function set rather than expanding it by hand?",
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0605de7_f9c21d18",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T09:06:13Z",
+      "side": 1,
+      "message": "Unsubscribe is not called in this CL. Let\u0027s not add it if we don\u0027t need it.",
+      "fixSuggestions": [
+        {
+          "fixId": "2e5c59ea_2f3ab035",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport_internal.h",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a157c2_0dd59645",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T09:06:13Z",
+      "side": 1,
+      "message": "I\u0027m suspicious of using CallbackList here. There\u0027s an 1:1 relationship between DtlsTransportInternal and DtlsTransport, so a simple callback (with a CHECK that it\u0027s only set once) should be sufficient.",
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
