@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78725ef8_34b36a44",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T15:25:34Z",
+      "side": 1,
+      "message": "yes, better. Done.",
+      "parentUuid": "8ca2a7ab_dcaea258",
+      "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11963542_3f44ffda",
@@ -98,6 +116,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e286780_3971df0e",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T15:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11963542_3f44ffda",
+      "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c63d3b32_00e2ba19",
@@ -129,6 +165,24 @@
           ]
         }
       ],
+      "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e17cc48_7d01afea",
+        "filename": "pc/rtp_transceiver_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T15:25:34Z",
+      "side": 1,
+      "message": "I looked into this. Removing the EXPECT_TRUE statements removes part of the test, so that\u0027s one thing but adding the scopes, comments etc didn\u0027t in the end improve the readability, so I ended up leaving it as is.",
+      "parentUuid": "c63d3b32_00e2ba19",
       "revId": "d668cb569f54fbd73f54468acb8c3d78f2da9067",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
