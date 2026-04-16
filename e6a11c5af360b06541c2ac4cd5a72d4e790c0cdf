@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f826e422_d7ea4ad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "yay! less blocking calls!",
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1d9e47_180f8b7a",
+        "filename": "pc/jsep_transport_controller.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "http://go/totw/138#\n\n“Avoid \"Used For\" API comments”",
+      "fixSuggestions": [
+        {
+          "fixId": "cf296f7f_fc402242",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.h",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7fbeb6_117b7efb",
+        "filename": "pc/jsep_transport_controller_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Compare pointer types to nullptr”",
+      "fixSuggestions": [
+        {
+          "fixId": "d9587491_6a67e67c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller_unittest.cc",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "    if (network_thread_ !\u003d nullptr \u0026\u0026 port_allocator_ !\u003d nullptr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7fe1dd_97abae06",
+        "filename": "pc/jsep_transport_controller_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "Compare pointer types to nullptr",
+      "fixSuggestions": [
+        {
+          "fixId": "54f2c920_38068021",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller_unittest.cc",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 137,
+                "endChar": 0
+              },
+              "replacement": "    if (port_allocator \u003d\u003d nullptr) {\n      if (port_allocator_ \u003d\u003d nullptr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7df571_34cc7720",
+        "filename": "pc/jsep_transport_controller_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/123\n\nstd::optional looks like a better fit in this case",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 397,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e170bf2f_b6a83355",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller_unittest.cc",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "      if (!port_allocator_.has_value()) {\n        port_allocator_.emplace(env_, network_thread-\u003esocketserver(),\n                                 network_thread);\n"
+            },
+            {
+              "path": "pc/jsep_transport_controller_unittest.cc",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 141,
+                "endChar": 0
+              },
+              "replacement": "      port_allocator \u003d \u0026*port_allocator_;\n"
+            },
+            {
+              "path": "pc/jsep_transport_controller_unittest.cc",
+              "range": {
+                "startLine": 397,
+                "startChar": 0,
+                "endLine": 398,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cFakePortAllocator\u003e port_allocator_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf12acb5_89b80b6a",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "prefer to write concrete type over auto here and next line.",
+      "range": {
+        "startLine": 851,
+        "startChar": 4,
+        "endLine": 851,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "82c39711_e57789c1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 851,
+                "startChar": 0,
+                "endLine": 852,
+                "endChar": 0
+              },
+              "replacement": "    JsepTransportController* controller_ptr \u003d\n"
+            },
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 853,
+                "startChar": 0,
+                "endLine": 854,
+                "endChar": 0
+              },
+              "replacement": "    std::vector\u003cIceParameters\u003e credentials \u003d\n        port_allocator_-\u003eGetPooledIceCredentials();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34e75dc_a1ccb6b6",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "http://go/totw/238\n\n“In modern C++ there is almost never a need to use std::make_pair or std::make_tuple, and we should avoid them.”\n\n(though in this case due to lambda I\u0027m not entirely sure avoiding it can produce cleaner code, in particular not sure AI suggested fix would compile)",
+      "fixSuggestions": [
+        {
+          "fixId": "e4ed3910_8c374b35",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection.cc",
+              "range": {
+                "startLine": 854,
+                "startChar": 0,
+                "endLine": 855,
+                "endChar": 0
+              },
+              "replacement": "    return {controller_ptr, credentials};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd0fbd5_6638947b",
+        "filename": "pc/test/fake_peer_connection_for_stats.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-16T09:01:19Z",
+      "side": 1,
+      "message": "prefer std::optional here",
+      "range": {
+        "startLine": 804,
+        "startChar": 2,
+        "endLine": 804,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "681d76cc_038b48eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/test/fake_peer_connection_for_stats.h",
+              "range": {
+                "startLine": 365,
+                "startChar": 0,
+                "endLine": 366,
+                "endChar": 0
+              },
+              "replacement": "    port_allocator_.emplace(\n"
+            },
+            {
+              "path": "pc/test/fake_peer_connection_for_stats.h",
+              "range": {
+                "startLine": 368,
+                "startChar": 0,
+                "endLine": 369,
+                "endChar": 0
+              },
+              "replacement": "        env, signaling_thread_, network_thread_, \u0026(*port_allocator_),\n"
+            },
+            {
+              "path": "pc/test/fake_peer_connection_for_stats.h",
+              "range": {
+                "startLine": 379,
+                "startChar": 0,
+                "endLine": 380,
+                "endChar": 0
+              },
+              "replacement": "      port_allocator_ \u003d std::nullopt;\n"
+            },
+            {
+              "path": "pc/test/fake_peer_connection_for_stats.h",
+              "range": {
+                "startLine": 804,
+                "startChar": 0,
+                "endLine": 805,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cFakePortAllocator\u003e port_allocator_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e6a11c5af360b06541c2ac4cd5a72d4e790c0cdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
