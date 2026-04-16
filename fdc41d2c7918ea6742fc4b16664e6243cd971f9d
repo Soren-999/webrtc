@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e37c358_d3bb7127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T11:39:35Z",
+      "side": 1,
+      "message": "Looks much cleaner, but the unittest claims failure for the non-bundle case :-(",
+      "revId": "fdc41d2c7918ea6742fc4b16664e6243cd971f9d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
