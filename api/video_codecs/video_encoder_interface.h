@@ -33,11 +33,17 @@ class VideoEncoderInterface {
  public:
   virtual ~VideoEncoderInterface() = default;
   enum class FrameType { kKeyframe, kStartFrame, kDeltaFrame };
+  struct Psnr {
+    double y;
+    double u;
+    double v;
+  };
 
   struct EncodingError {};
   struct EncodedData {
     FrameType frame_type;
     int encoded_qp;
+    std::optional<Psnr> psnr;
   };
   using EncodeResult = std::variant<EncodingError, EncodedData>;
 
@@ -71,6 +77,7 @@ class VideoEncoderInterface {
     std::vector<int> reference_buffers;
     std::optional<int> update_buffer;
     int effort_level = 0;
+    bool generate_psnr = false;
 
     std::unique_ptr<FrameOutput> frame_output;
   };

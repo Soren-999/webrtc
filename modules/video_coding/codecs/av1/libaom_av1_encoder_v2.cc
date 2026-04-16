@@ -746,13 +746,18 @@ void LibaomAv1EncoderV2::Encode(
         << "  type="
         << (settings.frame_type == VideoEncoderInterface::FrameType::kKeyframe
                 ? "key"
-                : "delta");
+                : "delta")
+        << "  psnr=" << (settings.generate_psnr ? "true" : "false");
+    aom_enc_frame_flags_t flags = 0;
+    if (settings.frame_type == VideoEncoderInterface::FrameType::kKeyframe) {
+      flags |= AOM_EFLAG_FORCE_KF;
+    }
+    if (settings.generate_psnr) {
+      flags |= AOM_EFLAG_CALCULATE_PSNR;
+    }
     aom_codec_err_t ret = aom_codec_encode(
         &ctx_, &*image_to_encode_, tu_settings.presentation_timestamp.ms() * 90,
-        duration.ms() * 90,
-        settings.frame_type == VideoEncoderInterface::FrameType::kKeyframe
-            ? AOM_EFLAG_FORCE_KF
-            : 0);
+        duration.ms() * 90, flags);
     if (ret != AOM_CODEC_OK) {
       RTC_LOG(LS_WARNING) << "aom_codec_encode returned " << ret;
       return;
@@ -775,6 +780,8 @@ void LibaomAv1EncoderV2::Encode(
     bool bitstream_produced = false;
     while (const aom_codec_cx_pkt_t* pkt =
                aom_codec_get_cx_data(&ctx_, &iter)) {
+      RTC_DCHECK(!bitstream_produced)
+          << "More than one output packet per frame is not supported.";
       if (pkt->kind == AOM_CODEC_CX_FRAME_PKT && pkt->data.frame.sz > 0) {
         SET_OR_RETURN(AOME_GET_LAST_QUANTIZER_64, &result.encoded_qp);
         result.frame_type = pkt->data.frame.flags & AOM_FRAME_IS_KEY
@@ -788,7 +795,11 @@ void LibaomAv1EncoderV2::Encode(
         }
         memcpy(output_buffer.data(), pkt->data.frame.buf, pkt->data.frame.sz);
         bitstream_produced = true;
-        break;
+        continue;
+      } else if (pkt->kind == AOM_CODEC_PSNR_PKT) {
+        result.psnr = {.y = pkt->data.psnr.psnr[1],
+                       .u = pkt->data.psnr.psnr[2],
+                       .v = pkt->data.psnr.psnr[3]};
       }
     }
 

@@ -72,6 +72,10 @@ class VideoEncoderFactoryInterface {
       bool encode_on_calling_thread;
       std::pair<int, int> min_max_effort_level;
     } performance;
+
+    struct OutputCapabilities {
+      bool psnr;
+    } output_capabilities;
   };
 
   struct StaticEncoderSettings {

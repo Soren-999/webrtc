@@ -196,6 +196,11 @@ class FrameEncoderSettingsBuilder {
     return *this;
   }
 
+  FrameEncoderSettingsBuilder& WithPsnr(bool generate_psnr = true) {
+    frame_encode_settings_.generate_psnr = generate_psnr;
+    return *this;
+  }
+
   operator VideoEncoderInterface::FrameEncodeSettings&&() {
     return std::move(frame_encode_settings_);
   }
@@ -248,6 +253,27 @@ MATCHER_P2(ResolutionIs, width, height, "") {
 MATCHER_P(QpIs, qp, "") {
   if (auto ed = std::get_if<EncodedData>(&arg.res)) {
     return ed->encoded_qp == qp;
+  }
+  return false;
+}
+
+MATCHER_P(PsnrYIsAtLeast, value, "") {
+  if (auto ed = std::get_if<EncodedData>(&arg.res)) {
+    return ed->psnr && ed->psnr->y >= value;
+  }
+  return false;
+}
+
+MATCHER_P(PsnrUIsAtLeast, value, "") {
+  if (auto ed = std::get_if<EncodedData>(&arg.res)) {
+    return ed->psnr && ed->psnr->u >= value;
+  }
+  return false;
+}
+
+MATCHER_P(PsnrVIsAtLeast, value, "") {
+  if (auto ed = std::get_if<EncodedData>(&arg.res)) {
+    return ed->psnr && ed->psnr->v >= value;
   }
   return false;
 }
@@ -900,6 +926,29 @@ TEST(LibaomAv1Encoder, ConstantQp) {
                              .Out(out)}));
       EXPECT_THAT(out, QpIs(kQp - f));
     }
+  }
+}
+
+TEST(LibaomAv1Encoder, Psnr) {
+  int max_spatial_layers = LibaomAv1EncoderFactory()
+                               .GetEncoderCapabilities()
+                               .prediction_constraints.max_spatial_layers;
+  for (int sid = 0; sid < max_spatial_layers; ++sid) {
+    auto enc = LibaomAv1EncoderFactory().CreateEncoder(kCqpEncoderSettings, {});
+    auto frame_reader = CreateFrameReader();
+    EncOut out;
+    enc->Encode(frame_reader->PullFrame(),
+                {.presentation_timestamp = Timestamp::Millis(0)},
+                ToVec({Fb().Rate(Cqp{.target_qp = 30})
+                           .Res(640, 360)
+                           .S(sid)
+                           .Upd(0)
+                           .Key()
+                           .WithPsnr()
+                           .Out(out)}));
+    EXPECT_THAT(out, PsnrYIsAtLeast(20.0));
+    EXPECT_THAT(out, PsnrUIsAtLeast(20.0));
+    EXPECT_THAT(out, PsnrVIsAtLeast(20.0));
   }
 }
 
