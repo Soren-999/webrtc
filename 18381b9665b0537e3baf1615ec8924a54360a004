@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662242d8_6c15c82d",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T10:18:32Z",
+      "side": 1,
+      "message": "There was a previous pass on the sigslot replacement done by someone who wanted to use F\u0026\u0026 - some of that code still remains.",
+      "parentUuid": "ab97c6a0_013cb94a",
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0605de7_f9c21d18",
