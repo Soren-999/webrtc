@@ -34,6 +34,24 @@
       "parentUuid": "091dfffd_661a74bd",
       "revId": "e62384f1e66a2f2deb84efb25a6d3651526c81c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3e9c82_5439bd52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2026-04-16T12:01:17Z",
+      "side": 1,
+      "message": "yea...i would be in favor of that...I think...see more questions below 😊\nalso...documenting/commenting on the very un-obvious association from network cost to stun keep alive time...\n\na) does this have a battery effect ?\nb) does the nicer keep alives \"nullify\" the need for the stun keep alive ?\nif YES, maybe we should apply this patch...",
+      "parentUuid": "f9e8bdcb_283da86f",
+      "revId": "e62384f1e66a2f2deb84efb25a6d3651526c81c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
