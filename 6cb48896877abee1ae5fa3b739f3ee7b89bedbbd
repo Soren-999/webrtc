@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbc9b5a_7c44321c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T06:58:27Z",
+      "side": 1,
+      "message": "For amusement, not necessarily for committing.\n\nThis is what Gemini concluded from looking at my last 100 CL reviews. Not earth-shaking......",
+      "revId": "6cb48896877abee1ae5fa3b739f3ee7b89bedbbd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
