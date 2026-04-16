@@ -16,6 +16,24 @@
       "message": "hi,\nmaybe we should keep a cellular (with slice) stun binding alive?\nis there some strong argument why we shouldn\u0027t ?\ni\u0027m leaning towards that we should...\n\nhave you found any bad effect of that, or am I missunderstanding ?",
       "revId": "e62384f1e66a2f2deb84efb25a6d3651526c81c7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e8bdcb_283da86f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17854
+      },
+      "writtenOn": "2026-04-16T07:27:55Z",
+      "side": 1,
+      "message": "This patch was _not_ in response to any adverse finding.\n\nI am merely trying to make the STUN ping lifetimes consistent for all cellular networks, regular or cellular+slice. Right now, pings will stop on regular cellular after 2 minutes, but they will continue indefinitely over cellular+slice.\n\nBut I see your point that a cellular+slice network could have a longer keepalive because\na) it is expected to be preferred and used when available, so keepalive is not relevant\nb) it is expected to be available as a quick fallback if a different (eg. wifi) active network fails.\n\nIn that case, maybe I\u0027ll revert this patch and instead leave an explicit comment at `kNetworkCostHigh` that slice is intentionally not considered high. WDYT?",
+      "parentUuid": "091dfffd_661a74bd",
+      "revId": "e62384f1e66a2f2deb84efb25a6d3651526c81c7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
