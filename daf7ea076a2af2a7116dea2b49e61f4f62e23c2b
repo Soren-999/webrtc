@@ -16,6 +16,70 @@
       "message": "This is me being experimental: what\u0027s the right way to import a new dependency like this into webrtc?\n\nGemini also wrote a BUILD.gn file into third_party/quiche, but that didn\u0027t make it to the CL, don\u0027t know where it\u0027s supposed to live.",
       "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5689e90c_d9607fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-16T14:03:21Z",
+      "side": 1,
+      "message": "That needs to live in the third_party/quiche but I think that you can just land a Chromium CL to change //third_party/quiche/BUILD.gn and the Chromium-\u003eWebRTC autoroller will take care of the rest. \n\nMaybe do that now before landing this CL. So we get a roll in a few hours and this CL becomes landable.",
+      "parentUuid": "a826ce41_d58eb5ef",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc58614_d7e9caeb",
+        "filename": "p2p/base/quic_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-16T14:03:21Z",
+      "side": 1,
+      "message": "Nit: I think we can drop this comment.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bd01b9_d2f8bf26",
+        "filename": "p2p/base/quic_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-16T14:03:21Z",
+      "side": 1,
+      "message": "Nit: Sends data on a specific stream id, previously created by CreateStream().",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
