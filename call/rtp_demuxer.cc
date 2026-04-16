@@ -164,8 +164,10 @@ bool RtpDemuxer::AddSink(const RtpDemuxerCriteria& criteria,
     sink_by_ssrc_.emplace(ssrc, sink);
   }
 
-  for (uint8_t payload_type : criteria.payload_types()) {
-    sinks_by_pt_.emplace(payload_type, sink);
+  if (use_payload_type_demuxing_) {
+    for (uint8_t payload_type : criteria.payload_types()) {
+      sinks_by_pt_.emplace(payload_type, sink);
+    }
   }
 
   RefreshKnownMids();

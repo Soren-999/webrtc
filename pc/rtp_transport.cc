@@ -342,6 +342,7 @@ void RtpTransport::RebuildMergedMap() {
 }
 
 void RtpTransport::SetActivePayloadTypeDemuxing(bool enabled) {
+  RTC_DCHECK_RUN_ON(&network_thread_checker_);
   rtp_demuxer_.set_use_payload_type_demuxing(enabled);
 }
 
