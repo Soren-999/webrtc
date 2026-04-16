@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a826ce41_d58eb5ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T11:34:10Z",
+      "side": 1,
+      "message": "This is me being experimental: what\u0027s the right way to import a new dependency like this into webrtc?\n\nGemini also wrote a BUILD.gn file into third_party/quiche, but that didn\u0027t make it to the CL, don\u0027t know where it\u0027s supposed to live.",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
