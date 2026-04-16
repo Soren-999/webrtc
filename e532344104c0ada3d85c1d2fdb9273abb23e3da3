@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbef03c_a95e820a",
+        "filename": "agents/skills/hta-reviewer/references/checklist.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-16T09:40:19Z",
+      "side": 1,
+      "message": "checked by presubmit but notably that check does not handle new org contributors from what I recall.",
+      "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d035764f_7a9fc0f0",
+        "filename": "agents/skills/hta-reviewer/references/checklist.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-16T09:40:19Z",
+      "side": 1,
+      "message": "also prefer ASSERT_THAT which works with NotNull etc or is that danil-review? ;-)\nI use ASSERT for anything pointer or array index related.",
+      "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
