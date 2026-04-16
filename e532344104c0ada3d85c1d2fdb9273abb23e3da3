@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e58320_507b10f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T19:21:11Z",
+      "side": 1,
+      "message": "Should probably be phrased as \"Follow the rules and advice in \u003cref\u003e, for instance...\"",
+      "parentUuid": "c6ea0cd3_ba1b6fbb",
+      "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbef03c_a95e820a",
