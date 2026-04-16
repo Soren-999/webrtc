@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da679a1_d702e221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T08:57:49Z",
+      "side": 1,
+      "message": "Wonder about one case....",
+      "revId": "ce68654c9dddf578ca954b6548443791e8ddba62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf836d92_c683e294",
+        "filename": "pc/channel.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-16T08:57:49Z",
+      "side": 1,
+      "message": "this looks a little bit suspicious for one case: the case where there\u0027s only one media flow, so \"demuxing\" on nothing (everything ends up in the first media flow) is a viable option; PT and SSRC would both be empty, and MID not negotiated.\n\nI think that might be in use for telephone interworking.\n\nIf that\u0027s a case we should support, replace \"use_mid\" with simply \"mid_extension_negotiated_\" and add a test.\nIf it didn\u0027t work previously, feel free to ignore.",
+      "fixSuggestions": [
+        {
+          "fixId": "20bdce90_71ba87f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/channel.cc",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 614,
+                "endChar": 0
+              },
+              "replacement": "  bool use_mid \u003d mid_extension_negotiated_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ce68654c9dddf578ca954b6548443791e8ddba62",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
