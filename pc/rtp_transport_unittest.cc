@@ -575,5 +575,30 @@ TEST(RtpTransportTest, RecursiveOnSentPacketDoesNotCrash) {
               IsRtcOk());
 }
 
+TEST(RtpTransportTest, DontSignalRtpPayloadTypeWhenPtDemuxingDisabled) {
+  test::RunLoop run_loop;
+  RtpTransport transport(kMuxDisabled, CreateTestFieldTrials());
+  FakePacketTransport fake_rtp("fake_rtp");
+  fake_rtp.SetDestination(&fake_rtp, true);
+  transport.SetRtpPacketTransport(&fake_rtp);
+  TransportObserver observer(&transport);
+  RtpDemuxerCriteria demuxer_criteria;
+  demuxer_criteria.payload_types().insert(0x11);
+  transport.RegisterRtpDemuxerSink(demuxer_criteria, &observer);
+
+  transport.SetActivePayloadTypeDemuxing(false);
+
+  const AsyncSocketPacketOptions options;
+  const int flags = 0;
+  Buffer rtp_data(kRtpData, kRtpLen);
+  fake_rtp.SendPacket(rtp_data.data<char>(), kRtpLen, options, flags);
+
+  run_loop.Flush();
+  EXPECT_EQ(1, observer.un_demuxable_rtp_count());
+  EXPECT_EQ(0, observer.rtp_count());
+
+  transport.UnregisterRtpDemuxerSink(&observer);
+}
+
 }  // namespace
 }  // namespace webrtc
