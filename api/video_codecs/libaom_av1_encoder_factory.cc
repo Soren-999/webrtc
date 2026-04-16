@@ -90,6 +90,7 @@ LibaomAv1EncoderFactory::GetEncoderCapabilities() const {
       .performance = {.encode_on_calling_thread = true,
                       .min_max_effort_level = {kMinEffortLevel,
                                                kMaxEffortLevel}},
+      .output_capabilities = {.psnr = true},
   };
 }
 // clang-format on
