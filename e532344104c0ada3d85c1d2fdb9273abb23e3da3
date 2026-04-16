@@ -71,6 +71,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6168d3_ec1e278f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T19:21:43Z",
+      "side": 1,
+      "message": "I\u0027m fine with submitting this as is and then iterate",
+      "revId": "e532344104c0ada3d85c1d2fdb9273abb23e3da3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbef03c_a95e820a",
