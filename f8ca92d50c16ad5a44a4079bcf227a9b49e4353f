@@ -64,6 +64,54 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3837c6f4_de3b0216",
+        "filename": "modules/audio_coding/neteq/normal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-04-16T10:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f21cb5_5e7d523b",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "f8ca92d50c16ad5a44a4079bcf227a9b49e4353f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d383ae21_573dada3",
+        "filename": "modules/audio_coding/neteq/normal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-04-16T10:37:01Z",
+      "side": 1,
+      "message": "We can\u0027t make array views from AudioVectors since they are circular buffers. We\u0027d first have to copy them to a temporary buffer, which would be worse than having the temp_vector for cng. (We can change cng to take an AudioVector instead, but I want to limit the scope of this cl in case we need to cherry pick.) I can also revert the refactoring and duplicate the code if you think it\u0027s better to avoid the copy?",
+      "parentUuid": "80dd81d9_be227afe",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "f8ca92d50c16ad5a44a4079bcf227a9b49e4353f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ef1f3cc_7fd395bf",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-04-16T09:59:41Z",
       "side": 1,
       "message": "Do we like reassigning input variables? Suggest to create a new `const size_t win_length_clamped`.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "f8ca92d50c16ad5a44a4079bcf227a9b49e4353f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0f69cb_fbe5f245",
+        "filename": "modules/audio_coding/neteq/normal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-04-16T10:37:01Z",
+      "side": 1,
+      "message": "I think it\u0027s fine, but changed it.",
+      "parentUuid": "6ef1f3cc_7fd395bf",
       "range": {
         "startLine": 34,
         "startChar": 2,

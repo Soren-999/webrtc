@@ -22,6 +22,30 @@
       },
       "revId": "46b3da8c9a8d7c858b3c9fe0c0070a6a134a5f6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96189875_a2777117",
+        "filename": "modules/audio_coding/neteq/normal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-04-16T10:37:01Z",
+      "side": 0,
+      "message": "It\u0027s dependent on win_length, which Crossfade doesn\u0027t make any assumptions about. I suppose we could keep it anyway, but it would be a bit strange when reading the function in isolation.",
+      "parentUuid": "9fd43224_d61a94b9",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 77
+      },
+      "revId": "46b3da8c9a8d7c858b3c9fe0c0070a6a134a5f6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
