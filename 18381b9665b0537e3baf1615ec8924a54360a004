@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab97c6a0_013cb94a",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T09:33:05Z",
+      "side": 1,
+      "message": "hmm - there _may_ have been? 😊 I\u0027d assume it would have been due to lambdas at the call site, but now changed to using `AnyInvocable` and the function is no longer a template.",
+      "parentUuid": "c84682b2_44cff3ab",
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0605de7_f9c21d18",
@@ -70,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6c47c7_544a1bcc",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T09:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0605de7_f9c21d18",
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a157c2_0dd59645",
@@ -83,6 +119,24 @@
       "writtenOn": "2026-04-16T09:06:13Z",
       "side": 1,
       "message": "I\u0027m suspicious of using CallbackList here. There\u0027s an 1:1 relationship between DtlsTransportInternal and DtlsTransport, so a simple callback (with a CHECK that it\u0027s only set once) should be sufficient.",
+      "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1f5b4c_4f31e7c7",
+        "filename": "p2p/dtls/dtls_transport_internal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T09:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a157c2_0dd59645",
       "revId": "18381b9665b0537e3baf1615ec8924a54360a004",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
