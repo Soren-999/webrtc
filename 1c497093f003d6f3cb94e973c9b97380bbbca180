@@ -16,6 +16,41 @@
       "message": "OK, this is getting a bit comical, sorry for all the back and forth on this. And thank you for your patience with me.\n\nI had to revert the ScopedTaskSafety and manually mark the flag as NotAlive through the BlockingCall in the destructor since I couldn\u0027t get the instrumentation tests to pass otherwise. They manage the objects in a different way than what is done in real calls that use peerconnection etc.\n\nWDYT, is this acceptable?",
       "revId": "1c497093f003d6f3cb94e973c9b97380bbbca180",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bbf3f0_19c3b266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T14:23:01Z",
+      "side": 1,
+      "message": "Yes it\u0027s acceptable if you can add some documentation in the destructor that this is a workaround for a certain situation (cite the bug) but not the way things should ideally work. That way we\u0027ll give the next person that\u0027s working in this code a chance to fix it.",
+      "parentUuid": "2a73f4b7_cb97b1cf",
+      "revId": "1c497093f003d6f3cb94e973c9b97380bbbca180",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4810d1_ed556321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T14:23:01Z",
+      "side": 1,
+      "message": "lgtm with adding a little note",
+      "revId": "1c497093f003d6f3cb94e973c9b97380bbbca180",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
