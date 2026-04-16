@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5ac71e_650f09cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-16T14:02:49Z",
+      "side": 1,
+      "message": "Internal tests will pass once internal update is complete",
+      "revId": "994cf10d3f7282d6b4a0cd0775e3a1a31ef941ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
