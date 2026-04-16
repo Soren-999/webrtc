@@ -140,6 +140,8 @@ class RtpDemuxer {
     use_payload_type_demuxing_ = enable;
   }
 
+  bool use_payload_type_demuxing() const { return use_payload_type_demuxing_; }
+
   // Registers a sink that will be notified when RTP packets match its given
   // criteria according to the algorithm described in the class description.
   // Returns true if the sink was successfully added.
