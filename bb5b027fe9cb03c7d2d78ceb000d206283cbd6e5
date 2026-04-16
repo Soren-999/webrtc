@@ -58,6 +58,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52332272_0465ef41",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-04-16T08:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd860bc7_238718bd",
+      "range": {
+        "startLine": 34,
+        "startChar": 48,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "bb5b027fe9cb03c7d2d78ceb000d206283cbd6e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d87ff8_1b226ed1",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-04-15T09:07:43Z",
       "side": 1,
       "message": "AI-suggested nit: Change to `const auto`.",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 11
+      },
+      "revId": "bb5b027fe9cb03c7d2d78ceb000d206283cbd6e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cf184a_9b39c151",
+        "filename": "audio/nack_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-04-16T08:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d87ff8_1b226ed1",
       "range": {
         "startLine": 137,
         "startChar": 7,
