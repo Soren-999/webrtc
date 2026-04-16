@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a73f4b7_cb97b1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-16T13:10:29Z",
+      "side": 1,
+      "message": "OK, this is getting a bit comical, sorry for all the back and forth on this. And thank you for your patience with me.\n\nI had to revert the ScopedTaskSafety and manually mark the flag as NotAlive through the BlockingCall in the destructor since I couldn\u0027t get the instrumentation tests to pass otherwise. They manage the objects in a different way than what is done in real calls that use peerconnection etc.\n\nWDYT, is this acceptable?",
+      "revId": "1c497093f003d6f3cb94e973c9b97380bbbca180",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
