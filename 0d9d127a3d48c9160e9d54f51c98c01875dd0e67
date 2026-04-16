@@ -18,6 +18,46 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79d5818_df0cb127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T07:34:57Z",
+      "side": 1,
+      "message": "assuming wip but just a couple of things during a quick pass",
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c077a9fe_73f3e191",
+        "filename": "agents/skills/hta-reviewer/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T07:34:57Z",
+      "side": 1,
+      "message": "is \"end questions with a question mark\" related to naming or is it about punctuation/documentation?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e4dcedc_a82ad6f0",
@@ -58,6 +98,29 @@
         "startLine": 11,
         "startChar": 0,
         "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0e2e97_4fe4b0de",
+        "filename": "agents/skills/hta-reviewer/references/checklist.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-16T07:34:57Z",
+      "side": 1,
+      "message": "Typo: Should this be \"TODO markers\"?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
         "endChar": 0
       },
       "revId": "0d9d127a3d48c9160e9d54f51c98c01875dd0e67",
