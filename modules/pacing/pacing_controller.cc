@@ -70,7 +70,7 @@ PacingController::PacingController(Clock* clock,
           field_trials.IsEnabled("WebRTC-Pacer-FastRetransmissions")),
       keyframe_flushing_(
           configuration.keyframe_flushing ||
-          field_trials.IsEnabled("WebRTC-Pacer-KeyframeFlushing")),
+          !field_trials.IsDisabled("WebRTC-Pacer-KeyframeFlushing")),
       transport_overhead_per_packet_(DataSize::Zero()),
       send_burst_interval_(configuration.send_burst_interval),
       last_timestamp_(clock_->CurrentTime()),
