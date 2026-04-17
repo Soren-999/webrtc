@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5f96a7_c5ed70aa",
+        "filename": "api/video_codecs/video_encoder_factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-17T07:05:03Z",
+      "side": 1,
+      "message": "nit: The change to return early has been lost.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "5e28d6fd26f138f023ca76434f2090ba9973a4d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
