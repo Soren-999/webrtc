@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35339110_02f198eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-17T08:43:16Z",
+      "side": 1,
+      "message": "Tell me more about the webrtc-only list. It is referring to the DEPS file?\n\nBecause the issue I see here is that we don\u0027t have the BUILD.gn file in //third_party/quiche.\n\nOpenScreen does this:\n* BUILD.gn created by them https://source.chromium.org/chromium/chromium/src/+/main:third_party/openscreen/src/third_party/quiche/\n* then similar to the DEPS change in our CL here\n\nThis would work but... OpenScreen has this flag https://source.chromium.org/chromium/chromium/src/+/main:third_party/openscreen/src/DEPS;l\u003d183;drc\u003dd55bd311eb9a970a8e4fb25cbe5ae016d4d3d812, so this setup is only for standalone OpenScreen. In Chromium we cannot do that or we would have 2 quiche in the build.\n\nSince we want to use this in Chromium, I think they should do a move to //third_party and make //third_party/quiche the default to use by everyone without workarounds.",
+      "parentUuid": "985bcb10_8d1d67cb",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc58614_d7e9caeb",
         "filename": "p2p/base/quic_transport_internal.h",
         "patchSetId": 1
