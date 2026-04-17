@@ -271,8 +271,22 @@ void AudioSendStream::ConfigureStream(
   const ExtensionIds old_ids = FindExtensionIds(old_config.rtp.extensions);
   const ExtensionIds new_ids = FindExtensionIds(new_config.rtp.extensions);
 
+  // Deregister extensions that are removed in the new configuration.
+  for (const auto& old_ext : old_config.rtp.extensions) {
+    auto it = absl::c_find_if(
+        new_config.rtp.extensions,
+        [&](const RtpExtension& ext) { return ext.uri == old_ext.uri; });
+    if (it == new_config.rtp.extensions.end()) {
+      rtp_rtcp_module_->DeregisterSendRtpHeaderExtension(old_ext.uri);
+    }
+  }
+
   // Audio level indication
   if (first_time || new_ids.audio_level != old_ids.audio_level) {
+    if (!first_time && old_ids.audio_level != 0) {
+      rtp_rtcp_module_->DeregisterSendRtpHeaderExtension(
+          AudioLevelExtension::Uri());
+    }
     channel_send_->SetSendAudioLevelIndicationStatus(new_ids.audio_level != 0,
                                                      new_ids.audio_level);
   }
@@ -312,11 +326,15 @@ void AudioSendStream::ConfigureStream(
     channel_send_->RegisterSenderCongestionControlObjects(rtp_transport_);
   }
   // MID RTP header extension.
-  if ((first_time || new_ids.mid != old_ids.mid ||
-       new_config.rtp.mid != old_config.rtp.mid) &&
-      new_ids.mid != 0 && !new_config.rtp.mid.empty()) {
-    rtp_rtcp_module_->RegisterRtpHeaderExtension(RtpMid::Uri(), new_ids.mid);
-    rtp_rtcp_module_->SetMid(new_config.rtp.mid);
+  if (first_time || new_ids.mid != old_ids.mid ||
+      new_config.rtp.mid != old_config.rtp.mid) {
+    if (!first_time && old_ids.mid != 0) {
+      rtp_rtcp_module_->DeregisterSendRtpHeaderExtension(RtpMid::Uri());
+    }
+    if (new_ids.mid != 0 && !new_config.rtp.mid.empty()) {
+      rtp_rtcp_module_->RegisterRtpHeaderExtension(RtpMid::Uri(), new_ids.mid);
+      rtp_rtcp_module_->SetMid(new_config.rtp.mid);
+    }
   }
 
   if (first_time || new_ids.abs_capture_time != old_ids.abs_capture_time) {
