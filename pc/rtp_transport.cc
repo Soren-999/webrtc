@@ -238,19 +238,19 @@ RTCError RtpTransport::VerifyRtpHeaderExtensionMap(
     return error;
   }
 
-  for (const auto& new_extension : extensions) {
-    if (new_extension.id == 0) {
+  for (const auto& extension : extensions) {
+    if (extension.id == 0) {
       continue;
     }
     auto it = absl::c_find_if(
         historical_rtp_header_extensions_,
-        [&](const RtpExtension& ext) { return ext.id == new_extension.id; });
+        [&](const RtpExtension& ext) { return ext.id == extension.id; });
     if (it != historical_rtp_header_extensions_.end() &&
-        it->uri != new_extension.uri) {
+        it->uri != extension.uri) {
       return RTCError::InvalidParameter()
              << "RTP extension ID reassignment not supported (id="
-             << new_extension.id << ", old_uri=\"" << it->uri
-             << "\", new_uri=\"" << new_extension.uri << "\").";
+             << extension.id << ", old_uri=\"" << it->uri << "\", new_uri=\""
+             << extension.uri << "\").";
     }
   }
 
@@ -259,12 +259,36 @@ RTCError RtpTransport::VerifyRtpHeaderExtensionMap(
 
 RTCError RtpTransport::RegisterRtpHeaderExtensionMap(
     absl::string_view mid,
-    const RtpHeaderExtensions& extensions) {
+    const RtpHeaderExtensions& extensions,
+    bool is_negotiated) {
   RTC_DCHECK_RUN_ON(&network_thread_checker_);
 
   RTCError error = VerifyRtpHeaderExtensionMap(extensions);
   if (!error.ok()) {
     return error;
+  }
+
+  // Check for conflicts with other MIDs.
+  for (const auto& new_extension : extensions) {
+    if (new_extension.id == 0) {
+      continue;
+    }
+    for (const auto& [other_mid, other_extensions] :
+         header_extensions_by_mid_) {
+      if (other_mid == mid) {
+        continue;
+      }
+      auto it = absl::c_find_if(other_extensions, [&](const RtpExtension& ext) {
+        return ext.id == new_extension.id;
+      });
+      if (it != other_extensions.end() && it->uri != new_extension.uri) {
+        return RTCError::InvalidParameter()
+               << "RTP extension ID reassignment not supported (id="
+               << new_extension.id << ", old_uri=\"" << it->uri
+               << "\", new_uri=\"" << new_extension.uri << "\") by mid "
+               << other_mid;
+      }
+    }
   }
 
   auto existing_extensions =
@@ -275,18 +299,19 @@ RTCError RtpTransport::RegisterRtpHeaderExtensionMap(
     return RTCError::OK();
   }
 
-  for (const RtpExtension& extension : extensions) {
-    if (extension.id == 0) {
-      continue;
-    }
-    auto it = absl::c_find_if(historical_rtp_header_extensions_,
-                              [&extension](const RtpExtension& ext) {
-                                return ext.id == extension.id;
-                              });
-    if (it == historical_rtp_header_extensions_.end()) {
-      historical_rtp_header_extensions_.push_back(extension);
-    } else {
-      RTC_DCHECK_EQ(it->uri, extension.uri);
+  if (is_negotiated) {
+    for (const RtpExtension& extension : extensions) {
+      if (extension.id == 0) {
+        continue;
+      }
+      auto it = absl::c_find_if(
+          historical_rtp_header_extensions_,
+          [&](const RtpExtension& ext) { return ext.id == extension.id; });
+      if (it == historical_rtp_header_extensions_.end()) {
+        historical_rtp_header_extensions_.push_back(extension);
+      } else {
+        RTC_DCHECK_EQ(it->uri, extension.uri);
+      }
     }
   }
 
