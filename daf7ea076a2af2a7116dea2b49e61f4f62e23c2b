@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2c2ce0d_8ffe00fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-17T11:10:52Z",
+      "side": 1,
+      "message": "OK, so it was referring to https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/tools_webrtc/autoroller/roll_deps.py;l\u003d48-63;drc\u003d8524c0f70c72b3c29e1dc53da51e5c52fff6947e. \n\nNot sure that helps. It does allow to roll something that is not in Chrome but the issue here is that in Chromium we will have 2 quiche unless we implement some smart/complex tricks.\n\nI would prefer if we can move quiche. This might be a single big CL to move the checkout path in DEPS from net/third_party/quiche to third_party/quiche. Then bule update headers (https://source.chromium.org/search?q\u003dlang:cpp%20%22third_party%2Fquiche%22%20-f:net%2Fthird_party%20-f:openscreen\u0026ss\u003dchromium%2Fchromium%2Fsrc) and GN dependencies.\n\nThe only potential issue might be OpenScreen and potential tricks implemented by them. But this is worth doing to keep things simple.",
+      "parentUuid": "753f2c2a_79d0b302",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc58614_d7e9caeb",
         "filename": "p2p/base/quic_transport_internal.h",
         "patchSetId": 1
