@@ -73,6 +73,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f72c4ab_83b81552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-17T06:59:08Z",
+      "side": 1,
+      "message": "Wow, do you know if they ever plan to move to //third_party/quiche?\n\nThis is an unusual setup. We can workaround but it makes a lot of things complicated.",
+      "parentUuid": "fb72cac1_4e6a1f9d",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779c71f0_c0b82e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-17T06:59:08Z",
+      "side": 1,
+      "message": "To keep this optional, let\u0027s add something similar to rtc_dlog_always_on inside this declare_args (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni;l\u003d55;drc\u003dd04d3c22d4f42bc74c129d625ec7347e5ad85d5d).\n\nSo we can define macros to guard C++ code, etc..",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc58614_d7e9caeb",
         "filename": "p2p/base/quic_transport_internal.h",
         "patchSetId": 1
