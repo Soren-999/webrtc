@@ -16,6 +16,24 @@
       "message": "regression test, somewhat sneaky ... if only people did not set the first media section to inactive ... oh wait, that problem is solved in M148",
       "revId": "02bb8ff01fee942d41f6d51cdc2b62ec1ac154da",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f237f2_d187755b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-17T15:11:21Z",
+      "side": 1,
+      "message": "(not sure if it should be merged, feel free to borrow though)",
+      "parentUuid": "f880f8f7_f4cc00cc",
+      "revId": "02bb8ff01fee942d41f6d51cdc2b62ec1ac154da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
