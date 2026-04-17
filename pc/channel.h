@@ -259,7 +259,8 @@ class BaseChannel : public ChannelInterface,
       bool update_demuxer,
       std::optional<flat_set<uint8_t>> payload_types,
       const RtpHeaderExtensions& extensions,
-      std::optional<flat_set<uint32_t>> ssrcs) RTC_RUN_ON(worker_thread());
+      std::optional<flat_set<uint32_t>> ssrcs,
+      bool is_negotiated) RTC_RUN_ON(worker_thread());
 
   // Registers a demuxer criteria with the transport, on the network thread.
   // This function will fail if there's no transport of if a sink is already
