@@ -375,8 +375,10 @@ TEST(RtpTransportTest, VerifyRtpHeaderExtensionMapRejectsIdReassignment) {
       "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time", 1)};
 
   // Registering the first map should succeed.
-  EXPECT_TRUE(
-      transport.RegisterRtpHeaderExtensionMap("audio", extensions1).ok());
+  EXPECT_TRUE(transport
+                  .RegisterRtpHeaderExtensionMap("audio", extensions1,
+                                                 /*is_negotiated=*/true)
+                  .ok());
 
   // Verifying a map that tries to reassign ID 1 to a different URI should fail.
   RTCError error = transport.VerifyRtpHeaderExtensionMap(extensions2);
