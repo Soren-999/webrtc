@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17d42df_997c4797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-17T16:22:13Z",
+      "side": 1,
+      "message": "not sure this is the right approach. We should be keeping the a list of header extensions we *negotiated* but currently we keep a list of ones we offered?\n\nStill not sure why the bug/test thinks 14 is available again though.",
+      "revId": "70e7a1542cd44a8a4c470cc95cb4769353fbc49a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
