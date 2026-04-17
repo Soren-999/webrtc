@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f880f8f7_f4cc00cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-17T15:10:15Z",
+      "side": 1,
+      "message": "regression test, somewhat sneaky ... if only people did not set the first media section to inactive ... oh wait, that problem is solved in M148",
+      "revId": "02bb8ff01fee942d41f6d51cdc2b62ec1ac154da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
