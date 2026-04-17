@@ -137,7 +137,8 @@ class RtpTransportInternal {
   //   CacheRtpAbsSendTimeHeaderExtension,
   virtual RTCError RegisterRtpHeaderExtensionMap(
       absl::string_view mid,
-      const RtpHeaderExtensions& extensions) = 0;
+      const RtpHeaderExtensions& extensions,
+      bool is_negotiated) = 0;
 
   virtual RTCError VerifyRtpHeaderExtensionMap(
       const RtpHeaderExtensions& extensions) const = 0;

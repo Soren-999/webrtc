@@ -499,7 +499,8 @@ RTCError BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
     bool update_demuxer,
     std::optional<flat_set<uint8_t>> payload_types,
     const RtpHeaderExtensions& extensions,
-    std::optional<flat_set<uint32_t>> ssrcs) {
+    std::optional<flat_set<uint32_t>> ssrcs,
+    bool is_negotiated) {
   const bool pending_update =
       update_demuxer || payload_types.has_value() || ssrcs.has_value();
   if (pending_update) {
@@ -515,9 +516,9 @@ RTCError BaseChannel::MaybeUpdateDemuxerAndRtpExtensions_w(
   RTCError error = network_thread()->BlockingCall([&]() -> RTCError {
     RTC_DCHECK_RUN_ON(network_thread());
     RTCError error =
-        rtp_transport_
-            ? rtp_transport_->RegisterRtpHeaderExtensionMap(mid(), extensions)
-            : (RTCError::InvalidState() << "No transport assigned.");
+        rtp_transport_ ? rtp_transport_->RegisterRtpHeaderExtensionMap(
+                             mid(), extensions, is_negotiated)
+                       : (RTCError::InvalidState() << "No transport assigned.");
     if (!error.ok()) {
       error.string_builder() << " (mid=" << mid() << ")";
       return LOG_ERROR(error);
@@ -895,7 +896,8 @@ RTCError VoiceChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RTCError error = MaybeUpdateDemuxerAndRtpExtensions_w(
       /*update_demuxer=*/false, std::move(payload_types), header_extensions,
-      /*ssrcs=*/std::nullopt);
+      /*ssrcs=*/std::nullopt,
+      type == SdpType::kAnswer || type == SdpType::kPrAnswer);
   if (!error.ok()) {
     return error;
   }
@@ -959,7 +961,8 @@ RTCError VoiceChannel::SetRemoteContent_w(
 
   RTCError error = MaybeUpdateDemuxerAndRtpExtensions_w(
       /*update_demuxer=*/false, /*payload_types=*/std::nullopt,
-      send_params.extensions, /*ssrcs=*/std::nullopt);
+      send_params.extensions, /*ssrcs=*/std::nullopt,
+      type == SdpType::kAnswer || type == SdpType::kPrAnswer);
   if (!error.ok()) {
     return error;
   }
@@ -1065,7 +1068,8 @@ RTCError VideoChannel::SetLocalContent_w(const MediaContentDescription* content,
 
   RTCError error = MaybeUpdateDemuxerAndRtpExtensions_w(
       /*update_demuxer=*/false, std::move(payload_types), header_extensions,
-      /*ssrcs=*/std::nullopt);
+      /*ssrcs=*/std::nullopt,
+      type == SdpType::kAnswer || type == SdpType::kPrAnswer);
   if (!error.ok()) {
     return error;
   }
@@ -1141,7 +1145,8 @@ RTCError VideoChannel::SetRemoteContent_w(
 
   RTCError error = MaybeUpdateDemuxerAndRtpExtensions_w(
       /*update_demuxer=*/false, /*payload_types=*/std::nullopt,
-      send_params.extensions, /*ssrcs=*/std::nullopt);
+      send_params.extensions, /*ssrcs=*/std::nullopt,
+      type == SdpType::kAnswer || type == SdpType::kPrAnswer);
   if (!error.ok()) {
     return error;
   }
