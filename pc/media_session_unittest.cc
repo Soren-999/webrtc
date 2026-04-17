@@ -2727,10 +2727,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       offer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_offer =
       offer->GetContentDescriptionByName(kVideoMid);
-  ASSERT_EQ(MediaContentDescription::kNo,
-            audio_offer->extmap_allow_mixed_enum());
-  ASSERT_EQ(MediaContentDescription::kNo,
-            video_offer->extmap_allow_mixed_enum());
+  ASSERT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            audio_offer->extmap_allow_mixed_level());
+  ASSERT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            video_offer->extmap_allow_mixed_level());
 
   std::unique_ptr<SessionDescription> answer(
       f2_.CreateAnswerOrError(offer.get(), opts,
@@ -2741,10 +2741,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       answer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_answer =
       answer->GetContentDescriptionByName(kVideoMid);
-  EXPECT_EQ(MediaContentDescription::kNo,
-            audio_answer->extmap_allow_mixed_enum());
-  EXPECT_EQ(MediaContentDescription::kNo,
-            video_answer->extmap_allow_mixed_enum());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            audio_answer->extmap_allow_mixed_level());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            video_answer->extmap_allow_mixed_level());
 }
 
 TEST_F(MediaSessionDescriptionFactoryTest,
@@ -2756,10 +2756,12 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   offer->set_extmap_allow_mixed(false);
   MediaContentDescription* audio_offer =
       offer->GetContentDescriptionByName(kAudioMid);
-  audio_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kMedia);
+  audio_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kMedia);
   MediaContentDescription* video_offer =
       offer->GetContentDescriptionByName(kVideoMid);
-  video_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kMedia);
+  video_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kMedia);
 
   std::unique_ptr<SessionDescription> answer(
       f2_.CreateAnswerOrError(offer.get(), opts,
@@ -2770,10 +2772,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       answer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_answer =
       answer->GetContentDescriptionByName(kVideoMid);
-  EXPECT_EQ(MediaContentDescription::kMedia,
-            audio_answer->extmap_allow_mixed_enum());
-  EXPECT_EQ(MediaContentDescription::kMedia,
-            video_answer->extmap_allow_mixed_enum());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kMedia,
+            audio_answer->extmap_allow_mixed_level());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kMedia,
+            video_answer->extmap_allow_mixed_level());
 }
 
 TEST_F(MediaSessionDescriptionFactoryTest,
@@ -2785,10 +2787,12 @@ TEST_F(MediaSessionDescriptionFactoryTest,
   offer->set_extmap_allow_mixed(false);
   MediaContentDescription* audio_offer =
       offer->GetContentDescriptionByName(kAudioMid);
-  audio_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kNo);
+  audio_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kNone);
   MediaContentDescription* video_offer =
       offer->GetContentDescriptionByName(kVideoMid);
-  video_offer->set_extmap_allow_mixed_enum(MediaContentDescription::kMedia);
+  video_offer->set_extmap_allow_mixed_level(
+      MediaContentDescription::AttributeLevel::kMedia);
 
   std::unique_ptr<SessionDescription> answer(
       f2_.CreateAnswerOrError(offer.get(), opts,
@@ -2799,10 +2803,10 @@ TEST_F(MediaSessionDescriptionFactoryTest,
       answer->GetContentDescriptionByName(kAudioMid);
   MediaContentDescription* video_answer =
       answer->GetContentDescriptionByName(kVideoMid);
-  EXPECT_EQ(MediaContentDescription::kNo,
-            audio_answer->extmap_allow_mixed_enum());
-  EXPECT_EQ(MediaContentDescription::kMedia,
-            video_answer->extmap_allow_mixed_enum());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kNone,
+            audio_answer->extmap_allow_mixed_level());
+  EXPECT_EQ(MediaContentDescription::AttributeLevel::kMedia,
+            video_answer->extmap_allow_mixed_level());
 }
 
 // Create an audio and video offer with:
