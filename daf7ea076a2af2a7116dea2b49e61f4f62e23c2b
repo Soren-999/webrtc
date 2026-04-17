@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "753f2c2a_79d0b302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T08:52:09Z",
+      "side": 1,
+      "message": "It\u0027s in the roll_deps.py script, that\u0027s where gemini found it. Checks out the source in a reasonable place (third_party/quiche/src), but the BUILD.gn file that gemini put there isn\u0027t tracked by git, and it shouldn\u0027t be either.\n\nWe should probably guard everything related to quiche with a \"don\u0027t do this if Chromium build\" if-statement until Chrome has cleaned up their act.\n\nChromium build chat was positive towards moving it - this might be easier than I thought it would be :-)",
+      "parentUuid": "35339110_02f198eb",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cc58614_d7e9caeb",
         "filename": "p2p/base/quic_transport_internal.h",
         "patchSetId": 1
