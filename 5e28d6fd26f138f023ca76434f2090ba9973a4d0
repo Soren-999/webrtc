@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39282edf_5be66bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-17T11:09:09Z",
+      "side": 1,
+      "message": "Opps, some cached text, please ignore.",
+      "parentUuid": "259d43c8_89c80935",
+      "revId": "5e28d6fd26f138f023ca76434f2090ba9973a4d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c5f96a7_c5ed70aa",
