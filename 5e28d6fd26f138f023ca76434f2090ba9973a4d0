@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "259d43c8_89c80935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-17T11:08:17Z",
+      "side": 1,
+      "message": "I\u0027ve added missing dependency and compiled chromium locally (assuming it w",
+      "revId": "5e28d6fd26f138f023ca76434f2090ba9973a4d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c5f96a7_c5ed70aa",
@@ -14,6 +31,30 @@
       "writtenOn": "2026-04-17T07:05:03Z",
       "side": 1,
       "message": "nit: The change to return early has been lost.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "5e28d6fd26f138f023ca76434f2090ba9973a4d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52445cef_df10f920",
+        "filename": "api/video_codecs/video_encoder_factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2026-04-17T11:08:17Z",
+      "side": 1,
+      "message": "Indeed, I didn\u0027t expect reland created from UI miss the change... Now it\u0027s fixed.",
+      "parentUuid": "1c5f96a7_c5ed70aa",
       "range": {
         "startLine": 32,
         "startChar": 8,
