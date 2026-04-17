@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23493562_8cc51fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T21:16:44Z",
+      "side": 1,
+      "message": "I think this is the wrong move. The error is that the ID is reused, not that the ID remapping is rejected.",
+      "revId": "a8df1aeee039bd407e721351a154a17f952a604b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

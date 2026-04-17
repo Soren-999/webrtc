@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26e9af1c_a76fcdd4",
+        "filename": "pc/rtp_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T21:16:44Z",
+      "side": 1,
+      "message": "I think this is the wrong thing to do.\n\nRFC 8285 states:\n\n   A usable mapping MUST use IDs in the valid range, and each ID in this\n   range MUST be used only once for each media section (or only once if\n   the mappings are session level).\n   \n              The local identifiers MUST be unique in an\n   RTP session, and the same identifier MUST be used for the same\n   offered extension in the answer.  A session update MAY change the\n   direction qualifiers of extensions being used.  A session update MAY\n   add or remove extension(s).  Identifier values in the valid range\n   MUST NOT be altered (remapped).\n\n    A\n   difference in configuration using any of the \u003cextensionattributes\u003e is\n   important.  Unless an RTP header extension explicitly states\n   otherwise, any such difference SHALL be communicated to all receivers\n   and SHALL cause assignment of different IDs.",
+      "revId": "31b1a4c9ab5cae1ff73439ea1ada179013aaa957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03b1c54_e8cb6f57",
+        "filename": "pc/rtp_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T21:16:44Z",
+      "side": 1,
+      "message": "I think this should not be permitted.",
+      "revId": "31b1a4c9ab5cae1ff73439ea1ada179013aaa957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
