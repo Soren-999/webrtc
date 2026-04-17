@@ -106,6 +106,42 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e93f22_7497c02d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T08:21:55Z",
+      "side": 1,
+      "message": "webrtc gn arg added, no C++ flags yet.",
+      "parentUuid": "779c71f0_c0b82e62",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985bcb10_8d1d67cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T08:21:55Z",
+      "side": 1,
+      "message": "I asked Gemini to address it, and it seemed to think that we can get away with this by adding the dependency to a webrtc-only list. Does that seem workable for this experimental phase?",
+      "parentUuid": "6f72c4ab_83b81552",
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc58614_d7e9caeb",
@@ -129,6 +165,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81bfaf9_01117c6b",
+        "filename": "p2p/base/quic_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T08:21:55Z",
+      "side": 1,
+      "message": "I think the AI still liked it :-) we can clean that later.",
+      "parentUuid": "8cc58614_d7e9caeb",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28bd01b9_d2f8bf26",
@@ -142,6 +202,30 @@
       "writtenOn": "2026-04-16T14:03:21Z",
       "side": 1,
       "message": "Nit: Sends data on a specific stream id, previously created by CreateStream().",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "daf7ea076a2af2a7116dea2b49e61f4f62e23c2b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec758f79_7ec2d278",
+        "filename": "p2p/base/quic_transport_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-17T08:21:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28bd01b9_d2f8bf26",
       "range": {
         "startLine": 70,
         "startChar": 2,
