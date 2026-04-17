@@ -96,9 +96,9 @@ class RtpTransport : public RtpTransportInternal {
   RTCError VerifyRtpHeaderExtensionMap(
       const RtpHeaderExtensions& extensions) const override;
 
-  RTCError RegisterRtpHeaderExtensionMap(
-      absl::string_view mid,
-      const RtpHeaderExtensions& extensions) override;
+  RTCError RegisterRtpHeaderExtensionMap(absl::string_view mid,
+                                         const RtpHeaderExtensions& extensions,
+                                         bool is_negotiated) override;
 
   // Currently only used for testing. In production, unregistration isn't needed
   // because leaving the registered extensions in `RtpTransport` is harmless
@@ -180,7 +180,8 @@ class RtpTransport : public RtpTransportInternal {
   // remaining registration when rebuilding the map.
   std::vector<std::pair<std::string, RtpHeaderExtensions>>
       header_extensions_by_mid_ RTC_GUARDED_BY(network_thread_checker_);
-
+  // Stores extensions that were successfully negotiated (active).
+  // Used to prevent illegal ID reassignment in subsequent offers.
   RtpHeaderExtensions historical_rtp_header_extensions_
       RTC_GUARDED_BY(network_thread_checker_);
 
