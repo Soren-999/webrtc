@@ -1151,6 +1151,21 @@ void VideoReceiveStream2::GenerateKeyFrame() {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
   RequestKeyFrame(env_.clock().CurrentTime());
   keyframe_generation_requested_ = true;
+  // Also tell the buffer controller to require a keyframe. Without this,
+  // non-keyframes continue to be decoded against potentially corrupt
+  // reference frames until the keyframe arrives. This matters when
+  // GenerateKeyFrame() is called after a state change (e.g. app
+  // backgrounded/foregrounded, encoded transform enabled) where the
+  // decoder's reference frames may be stale.
+  //
+  // Call sites:
+  //   1. VideoRtpTrackSource::GenerateKeyFrame() — explicit API request
+  //   2. saved_generate_keyframe_ replay — media channel renegotiation
+  //
+  // Note: the automatic keyframe request path (HandleKeyFrameGeneration
+  // on decode failure) already sets keyframe_required_ separately.
+  keyframe_required_ = true;
+  buffer_->StartNextDecode(true);
 }
 
 void VideoReceiveStream2::UpdateRtxSsrc(uint32_t ssrc) {
