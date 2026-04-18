@@ -10,12 +10,12 @@
 #ifndef PC_USED_IDS_H_
 #define PC_USED_IDS_H_
 
-#include <set>
 #include <vector>
 
 #include "api/rtp_parameters.h"
 #include "media/base/codec.h"
 #include "rtc_base/checks.h"
+#include "rtc_base/containers/flat_set.h"
 
 namespace webrtc {
 template <typename IdStruct>
@@ -61,6 +61,14 @@ class UsedIds {
   virtual bool IsIdUsed(int new_id) {
     return id_set_.find(new_id) != id_set_.end();
   }
+
+  void SetIdUsed(int new_id) {
+    RTC_DCHECK(new_id >= min_allowed_id_);
+    RTC_DCHECK(new_id <= max_allowed_id_);
+    RTC_DCHECK(!IsIdUsed(new_id));
+    id_set_.insert(new_id);
+  }
+
   const int min_allowed_id_;
   const int max_allowed_id_;
 
@@ -77,14 +85,8 @@ class UsedIds {
     return next_id_;
   }
 
-  void SetIdUsed(int new_id) {
-    RTC_DCHECK(new_id >= min_allowed_id_);
-    RTC_DCHECK(new_id <= max_allowed_id_);
-    RTC_DCHECK(!IsIdUsed(new_id));
-    id_set_.insert(new_id);
-  }
   int next_id_;
-  std::set<int> id_set_;
+  flat_set<int> id_set_;
 };
 
 // Helper class used for finding duplicate RTP payload types among audio, video
@@ -134,13 +136,21 @@ class UsedRtpHeaderExtensionIds : public UsedIds<RtpExtension> {
     kTwoByteAllowed,
   };
 
-  explicit UsedRtpHeaderExtensionIds(IdDomain id_domain)
+  UsedRtpHeaderExtensionIds(
+      IdDomain id_domain,
+      const std::vector<RtpExtension>& historical_extensions)
       : UsedIds<RtpExtension>(RtpExtension::kMinId,
                               id_domain == IdDomain::kTwoByteAllowed
                                   ? RtpExtension::kMaxId
                                   : RtpExtension::kOneByteHeaderExtensionMaxId),
         id_domain_(id_domain),
-        next_extension_id_(RtpExtension::kOneByteHeaderExtensionMaxId) {}
+        next_extension_id_(RtpExtension::kOneByteHeaderExtensionMaxId) {
+    for (const auto& extension : historical_extensions) {
+      if (extension.id != 0) {
+        SetIdUsed(extension.id);
+      }
+    }
+  }
 
  private:
   // Returns the first unused id in reverse order from the max id of one byte
