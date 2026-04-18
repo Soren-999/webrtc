@@ -247,10 +247,25 @@ RTCError RtpTransport::VerifyRtpHeaderExtensionMap(
         [&](const RtpExtension& ext) { return ext.id == new_extension.id; });
     if (it != historical_rtp_header_extensions_.end() &&
         it->uri != new_extension.uri) {
-      return RTCError::InvalidParameter()
-             << "RTP extension ID reassignment not supported (id="
-             << new_extension.id << ", old_uri=\"" << it->uri
-             << "\", new_uri=\"" << new_extension.uri << "\").";
+      bool is_currently_active_with_different_uri =
+          absl::c_any_of(header_extensions_by_mid_, [&](const auto& kv) {
+            return absl::c_any_of(kv.second, [&](const auto& ext) {
+              return ext.id == new_extension.id && ext.uri != new_extension.uri;
+            });
+          });
+
+      if (is_currently_active_with_different_uri ||
+          field_trials_.IsDisabled("WebRTC-HeaderExtensionNegotiateMemory")) {
+        return RTCError::InvalidParameter()
+               << "RTP extension ID reassignment not supported (id="
+               << new_extension.id << ", old_uri=\"" << it->uri
+               << "\", new_uri=\"" << new_extension.uri << "\").";
+      } else {
+        RTC_LOG(LS_ERROR)
+            << "Allowing historical RTP extension ID reassignment (id="
+            << new_extension.id << ", old_uri=\"" << it->uri << "\", new_uri=\""
+            << new_extension.uri << "\") because field trial is enabled.";
+      }
     }
   }
 
@@ -285,8 +300,10 @@ RTCError RtpTransport::RegisterRtpHeaderExtensionMap(
                               });
     if (it == historical_rtp_header_extensions_.end()) {
       historical_rtp_header_extensions_.push_back(extension);
-    } else {
-      RTC_DCHECK_EQ(it->uri, extension.uri);
+    } else if (it->uri != extension.uri) {
+      RTC_DCHECK(
+          !field_trials_.IsDisabled("WebRTC-HeaderExtensionNegotiateMemory"));
+      it->uri = extension.uri;
     }
   }
 
