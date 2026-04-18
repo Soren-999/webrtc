@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcba38f_eb29b4e7",
+        "filename": "pc/rtp_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-18T12:54:06Z",
+      "side": 1,
+      "message": "Yes - removed. I was looking at how the behavior differed between the audio and video send classes when the configuration changes, which sent me down a rabbit hole of verifying different things. In the end I decided that the level I was looking at for addressing the problem, wasn\u0027t the right level.",
+      "parentUuid": "26e9af1c_a76fcdd4",
+      "revId": "31b1a4c9ab5cae1ff73439ea1ada179013aaa957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e03b1c54_e8cb6f57",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-17T21:16:44Z",
       "side": 1,
       "message": "I think this should not be permitted.",
+      "revId": "31b1a4c9ab5cae1ff73439ea1ada179013aaa957",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35712d3_3d5752af",
+        "filename": "pc/rtp_transport_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-18T12:54:06Z",
+      "side": 1,
+      "message": "The approach has been changed now. This got a bit out of hand 😊",
+      "parentUuid": "e03b1c54_e8cb6f57",
       "revId": "31b1a4c9ab5cae1ff73439ea1ada179013aaa957",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

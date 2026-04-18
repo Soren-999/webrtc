@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c38613_f82c436a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-18T12:54:06Z",
+      "side": 1,
+      "message": "https://webrtc-review.git.corp.google.com/c/src/+/464762",
+      "revId": "c4c6154da1b651a4e3069fd4bb922e53cd529f4e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
