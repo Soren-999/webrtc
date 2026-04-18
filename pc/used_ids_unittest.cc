@@ -10,6 +10,8 @@
 
 #include "pc/used_ids.h"
 
+#include <vector>
+
 #include "absl/strings/string_view.h"
 #include "api/rtp_parameters.h"
 #include "rtc_base/checks.h"
@@ -90,7 +92,7 @@ INSTANTIATE_TEST_SUITE_P(All,
                                            kTwoByteTestParams));
 
 TEST_P(UsedRtpHeaderExtensionIdsTest, UniqueIdsAreUnchanged) {
-  UsedRtpHeaderExtensionIds used_ids(GetParam().id_domain);
+  UsedRtpHeaderExtensionIds used_ids(GetParam().id_domain, {});
 
   // Fill all IDs.
   for (int j = 1; j <= GetParam().max_id; ++j) {
@@ -101,7 +103,7 @@ TEST_P(UsedRtpHeaderExtensionIdsTest, UniqueIdsAreUnchanged) {
 }
 
 TEST_P(UsedRtpHeaderExtensionIdsTest, PrioritizeReassignmentToOneByteIds) {
-  UsedRtpHeaderExtensionIds used_ids(GetParam().id_domain);
+  UsedRtpHeaderExtensionIds used_ids(GetParam().id_domain, {});
   RtpExtension id_1("", 1);
   RtpExtension id_2("", 2);
   RtpExtension id_2_collision("", 2);
@@ -120,7 +122,7 @@ TEST_P(UsedRtpHeaderExtensionIdsTest, PrioritizeReassignmentToOneByteIds) {
 
 TEST_F(UsedRtpHeaderExtensionIdsTest, TwoByteIdsAllowed) {
   UsedRtpHeaderExtensionIds used_ids(
-      UsedRtpHeaderExtensionIds::IdDomain::kTwoByteAllowed);
+      UsedRtpHeaderExtensionIds::IdDomain::kTwoByteAllowed, {});
 
   // Fill all one byte IDs.
   for (int i = 1; i <= RtpExtension::kOneByteHeaderExtensionMaxId; ++i) {
@@ -140,6 +142,22 @@ TEST_F(UsedRtpHeaderExtensionIdsTest, TwoByteIdsAllowed) {
   EXPECT_EQ(id2_collision.id, 17);
   used_ids.FindAndSetIdUsed(&id3_collision);
   EXPECT_EQ(id3_collision.id, 18);
+}
+
+TEST_F(UsedRtpHeaderExtensionIdsTest, ConstructorPopulatesHistoricalIds) {
+  std::vector<RtpExtension> historical_extensions = {
+      RtpExtension("uri1", 1),
+      RtpExtension("uri2", 2),
+  };
+  UsedRtpHeaderExtensionIds used_ids(
+      UsedRtpHeaderExtensionIds::IdDomain::kOneByteOnly, historical_extensions);
+
+  RtpExtension id_1_collision("uri3", 1);
+  used_ids.FindAndSetIdUsed(&id_1_collision);
+  // ID 1 should be marked as used, so id_1_collision should be reassigned.
+  EXPECT_NE(id_1_collision.id, 1);
+  // Max one-byte ID is 14, so it should be reassigned to 14.
+  EXPECT_EQ(id_1_collision.id, 14);
 }
 
 // Death tests.
@@ -163,7 +181,7 @@ INSTANTIATE_TEST_SUITE_P(All,
                                            kTwoByteTestParams));
 
 TEST_P(UsedRtpHeaderExtensionIdsDeathTest, DieWhenAllIdsAreOccupied) {
-  UsedRtpHeaderExtensionIds used_ids(GetParam().id_domain);
+  UsedRtpHeaderExtensionIds used_ids(GetParam().id_domain, {});
 
   // Fill all IDs.
   for (int j = 1; j <= GetParam().max_id; ++j) {

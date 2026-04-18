@@ -490,6 +490,59 @@ TEST_F(SdpOfferAnswerTest, BundleRejectsHeaderExtensionIdCollision) {
   EXPECT_EQ(error.type(), RTCErrorType::INVALID_PARAMETER);
 }
 
+TEST_F(SdpOfferAnswerTest, PreservesHeaderExtensionIdReassignmentAcrossOffers) {
+  auto pc = CreatePeerConnection();
+  std::string sdp1 =
+      "v=0\r\n"
+      "o=- 0 3 IN IP4 127.0.0.1\r\n"
+      "s=-\r\n"
+      "t=0 0\r\n"
+      "a=fingerprint:sha-1 "
+      "4A:AD:B9:B1:3F:82:18:3B:54:02:12:DF:3E:5D:49:6B:19:E5:7C:AB\r\n"
+      "a=setup:actpass\r\n"
+      "a=ice-ufrag:ETEn\r\n"
+      "a=ice-pwd:OtSK0WpNtpUjkY4+86js7Z/l\r\n"
+      "m=audio 9 UDP/TLS/RTP/SAVPF 111\r\n"
+      "c=IN IP4 0.0.0.0\r\n"
+      "a=mid:0\r\n"
+      "a=rtcp-mux\r\n"
+      "a=rtpmap:111 opus/48000/2\r\n"
+      "a=extmap:1 urn:ietf:params:rtp-hdrext:ssrc-audio-level\r\n";
+
+  auto desc1 = CreateSessionDescription(SdpType::kOffer, sdp1);
+  ASSERT_NE(desc1, nullptr);
+  RTCError error;
+  pc->SetRemoteDescription(std::move(desc1), &error);
+  ASSERT_TRUE(error.ok());
+
+  // Second SDP with a conflicting URI for extmap:1.
+  std::string sdp2 =
+      "v=0\r\n"
+      "o=- 0 4 IN IP4 127.0.0.1\r\n"
+      "s=-\r\n"
+      "t=0 0\r\n"
+      "a=fingerprint:sha-1 "
+      "4A:AD:B9:B1:3F:82:18:3B:54:02:12:DF:3E:5D:49:6B:19:E5:7C:AB\r\n"
+      "a=setup:actpass\r\n"
+      "a=ice-ufrag:ETEn\r\n"
+      "a=ice-pwd:OtSK0WpNtpUjkY4+86js7Z/l\r\n"
+      "m=audio 9 UDP/TLS/RTP/SAVPF 111\r\n"
+      "c=IN IP4 0.0.0.0\r\n"
+      "a=mid:0\r\n"
+      "a=rtcp-mux\r\n"
+      "a=rtpmap:111 opus/48000/2\r\n"
+      "a=extmap:1 urn:ietf:params:rtp-hdrext:video-orientation\r\n";
+
+  auto desc2 = CreateSessionDescription(SdpType::kOffer, sdp2);
+  ASSERT_NE(desc2, nullptr);
+
+  pc->SetRemoteDescription(std::move(desc2), &error);
+  EXPECT_FALSE(error.ok());
+  EXPECT_THAT(
+      error.message(),
+      testing::HasSubstr("RTP extension ID reassignment not supported"));
+}
+
 // transport-wide cc is negotiated with two different ids 3 and 4.
 // This is not a good idea but tolerable.
 TEST_F(SdpOfferAnswerTest, BundleAcceptsDifferentIdsForSameExtension) {
