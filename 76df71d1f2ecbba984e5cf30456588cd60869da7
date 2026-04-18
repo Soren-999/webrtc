@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0dbaae_aae79bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-18T14:40:50Z",
+      "side": 1,
+      "message": "Not sure this is right either - if the remote suggests unbundled with overlapping IDs for the different transports, this will not go well.\n\nSee suggestion in chat on adding this to the CodecLookupHelper. At the moment, CodecLookupHelper does *not* do per-transport discrimination, but it really should.",
+      "revId": "76df71d1f2ecbba984e5cf30456588cd60869da7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a0601b_aaff671a",
+        "filename": "pc/peer_connection_simulcast_unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-18T14:40:50Z",
+      "side": 1,
+      "message": "should there be an EXPECT here that some header extension doesn\u0027t have a clashing extension ID?",
+      "fixSuggestions": [
+        {
+          "fixId": "74cfb71c_801cb910",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_simulcast_unittest.cc",
+              "range": {
+                "startLine": 612,
+                "startChar": 0,
+                "endLine": 613,
+                "endChar": 0
+              },
+              "replacement": "  auto offer \u003d local-\u003eCreateOfferAndSetAsLocal();\n  ASSERT_TRUE(offer);\n  // Verify that no header extension IDs are reassigned.\n  std::map\u003cint, std::string\u003e extension_ids;\n  for (const auto\u0026 content : offer-\u003edescription()-\u003econtents()) {\n    if (content.media_description()-\u003etype() \u003d\u003d MediaType::AUDIO ||\n        content.media_description()-\u003etype() \u003d\u003d MediaType::VIDEO) {\n      for (const auto\u0026 extension :\n           content.media_description()-\u003ertp_header_extensions()) {\n        if (extension.id \u003e 0) {\n          auto it \u003d extension_ids.find(extension.id);\n          EXPECT_TRUE(it \u003d\u003d extension_ids.end() || it-\u003esecond \u003d\u003d extension.uri)\n              \u003c\u003c \"Extension ID \" \u003c\u003c extension.id\n              \u003c\u003c \" is reassigned from \" \u003c\u003c it-\u003esecond \u003c\u003c \" to \"\n              \u003c\u003c extension.uri;\n          extension_ids[extension.id] \u003d extension.uri;\n        }\n      }\n    }\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "76df71d1f2ecbba984e5cf30456588cd60869da7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2bd9e7_1fb85229",
+        "filename": "pc/sdp_offer_answer.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-18T14:40:50Z",
+      "side": 1,
+      "message": "Having this as part of sdp_offer_answer state doesn\u0027t sound 100% right. It\u0027s safe when we\u0027re the generator, but for the unbundled case it\u0027s allowed to have overlapping header extension IDs - this should be tracked per transport, not per PC. (no comment on how valuable support for unbundled is - it is used, even though the usage is low).",
+      "revId": "76df71d1f2ecbba984e5cf30456588cd60869da7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
