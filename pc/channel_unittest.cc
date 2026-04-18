@@ -769,8 +769,12 @@ class ChannelTest : public ::testing::Test {
     });
     RTCError error =
         channel1_->SetLocalContent(&local_updated, SdpType::kOffer);
-    EXPECT_FALSE(error.ok());
-    EXPECT_THAT(error.message(), HasSubstr("RTP extension ID reassignment"));
+    if (field_trials_.IsDisabled("WebRTC-HeaderExtensionNegotiateMemory")) {
+      EXPECT_FALSE(error.ok());
+      EXPECT_THAT(error.message(), HasSubstr("RTP extension ID reassignment"));
+    } else {
+      EXPECT_TRUE(error.ok());
+    }
   }
 
   // Test that SetLocalContent and SetRemoteContent properly configure

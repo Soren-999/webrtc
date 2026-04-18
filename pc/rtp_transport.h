@@ -54,7 +54,7 @@ class RtpTransport : public RtpTransportInternal {
   RtpTransport& operator=(const RtpTransport&) = delete;
 
   RtpTransport(bool rtcp_mux_enabled, const FieldTrialsView& field_trials)
-      : rtcp_mux_enabled_(rtcp_mux_enabled) {}
+      : rtcp_mux_enabled_(rtcp_mux_enabled), field_trials_(field_trials) {}
 
   virtual DtlsSrtpTransport* AsDtlsSrtpTransport() { return nullptr; }
 
@@ -187,6 +187,7 @@ class RtpTransport : public RtpTransportInternal {
   // Guard against recursive "ready to send" signals
   bool processing_ready_to_send_ = false;
   RTC_NO_UNIQUE_ADDRESS SequenceChecker network_thread_checker_;
+  const FieldTrialsView& field_trials_;
   ScopedTaskSafety safety_;
 };
 
