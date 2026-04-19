@@ -2026,6 +2026,7 @@ rtc_library("rtp_sender") {
   deps = [
     ":dtmf_sender",
     ":legacy_stats_collector_interface",
+    ":scoped_operations_batcher",
     ":simulcast_description",
     "../api:audio_options_api",
     "../api:dtls_transport_interface",
@@ -2057,6 +2058,7 @@ rtc_library("rtp_sender") {
     "../rtc_base:rtc_event",
     "../rtc_base:threading",
     "../rtc_base/synchronization:mutex",
+    "../rtc_base/system:plan_b_only",
     "//third_party/abseil-cpp/absl/algorithm:container",
     "//third_party/abseil-cpp/absl/functional:any_invocable",
     "//third_party/abseil-cpp/absl/strings:string_view",
@@ -3008,6 +3010,7 @@ if (rtc_include_tests && !build_with_chromium) {
       ":rtp_transceiver",
       ":rtp_transmission_manager",
       ":rtp_transport_internal",
+      ":scoped_operations_batcher",
       ":sctp_data_channel",
       ":sctp_utils",
       ":session_description",
