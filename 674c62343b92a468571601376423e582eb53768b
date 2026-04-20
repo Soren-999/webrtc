@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c8aa38_9c0f757f",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-20T19:59:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0994a7c1_339216d4",
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240bd6bb_c71baa7f",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be456e6_c17a3990",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-20T19:59:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240bd6bb_c71baa7f",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 14
+      },
       "revId": "674c62343b92a468571601376423e582eb53768b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -100,6 +142,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbfb778_400059bb",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-20T19:59:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989732b7_f42a6973",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cde4636_7d9aad96",
@@ -131,6 +197,24 @@
           ]
         }
       ],
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10b5e07_d7248f9e",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-20T19:59:12Z",
+      "side": 1,
+      "message": "How do you propose avoiding the infinite recursion?",
+      "parentUuid": "7cde4636_7d9aad96",
       "revId": "674c62343b92a468571601376423e582eb53768b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
