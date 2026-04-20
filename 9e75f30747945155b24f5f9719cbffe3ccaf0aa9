@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5938d12_36e65cbd",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-20T10:06:04Z",
+      "side": 1,
+      "message": "Yes, not ideal but so is the set of keywords. Will hopefully improve over time!\n\n(ideally we could use what gerrit calls the topic but that requires folks to adopt a \"\u003carea\u003e: description\" subject line...)",
+      "parentUuid": "41f8937a_14f42872",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d16b580_3c2a6fc8",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-04-17T13:54:03Z",
       "side": 1,
       "message": "Isn\u0027t everything printed on the first line so this will skip everything that doesn\u0027t have a body?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b73497_fa21b6b3",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-20T10:06:04Z",
+      "side": 1,
+      "message": "Yes. I ran into while while on a branch that had a single line bodyless commit (which shouldn\u0027t happen in the actual tree)",
+      "parentUuid": "5d16b580_3c2a6fc8",
       "range": {
         "startLine": 147,
         "startChar": 0,
@@ -90,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65513631_44fefc6f",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-20T10:06:04Z",
+      "side": 1,
+      "message": "Is that allowed? Would take the last one.",
+      "parentUuid": "23f06a16_89227a0d",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 19
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cca047d_f6c0a759",
         "filename": "tools_webrtc/generate_changelog.py",
         "patchSetId": 7
@@ -101,6 +173,30 @@
       "writtenOn": "2026-04-17T13:54:03Z",
       "side": 1,
       "message": "Won\u0027t thins make the body all on one line? Is that okay?",
+      "range": {
+        "startLine": 173,
+        "startChar": 49,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779f329a_978735d5",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-20T10:06:04Z",
+      "side": 1,
+      "message": "ok-ish for the keyword search but would have ended up leading to a subtle bug some day, thanks for catching that!",
+      "parentUuid": "0cca047d_f6c0a759",
       "range": {
         "startLine": 173,
         "startChar": 49,
@@ -158,6 +254,30 @@
           ]
         }
       ],
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e9c946_3c968840",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-20T10:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40296b91_928cf891",
+      "range": {
+        "startLine": 227,
+        "startChar": 22,
+        "endLine": 227,
+        "endChar": 31
+      },
       "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
