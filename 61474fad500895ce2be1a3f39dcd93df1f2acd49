@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e01a5bb_7f109812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-20T08:17:50Z",
+      "side": 1,
+      "message": "Unhappy, but I think this is the best that we can do for this week.",
+      "revId": "61474fad500895ce2be1a3f39dcd93df1f2acd49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f796c198_4cf6b5fa",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-20T08:17:50Z",
+      "side": 1,
+      "message": "```suggestion\n    }\n    // TODO: bug - Introduce checking against IDs that are currently not present in\n    // the SDP, but have been used in previouis negotiation rounds. Reusing\n    // extensions with a different ID is a protocol violation, but we cannot check\n    // this until we check against the same protocol violation on the sender side.\n```",
+      "revId": "61474fad500895ce2be1a3f39dcd93df1f2acd49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
