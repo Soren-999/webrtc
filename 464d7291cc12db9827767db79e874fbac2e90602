@@ -1,0 +1,111 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451c36eb_6a1c890b",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-20T12:57:12Z",
+      "side": 1,
+      "message": "remove `rtc::`",
+      "fixSuggestions": [
+        {
+          "fixId": "c2787e38_92d954a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/thread.h",
+              "range": {
+                "startLine": 584,
+                "startChar": 0,
+                "endLine": 587,
+                "endChar": 0
+              },
+              "replacement": "class [[deprecated(\"Use rtc::test::RunLoop or GlobalSimulatedTimeController \"\n                    \"instead.\")]] AutoThread : public Thread {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "464d7291cc12db9827767db79e874fbac2e90602",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdcf89b_b57578b0",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-20T12:57:12Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "464d7291cc12db9827767db79e874fbac2e90602",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab09c94_763a822e",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-20T12:57:12Z",
+      "side": 1,
+      "message": "This looks similar to `CurrentTaskQueueSetter` - just wondering... instead of this, should we store what the previous thread was in the constructor and restore it here?",
+      "fixSuggestions": [
+        {
+          "fixId": "85534e0a_34375fa7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/thread_unittest.cc",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "  ScopedThread()\n      : Thread(CreateDefaultSocketServer(), /*do_init\u003d*/false),\n        previous_thread_(ThreadManager::Instance()-\u003eCurrentThread()) {\n"
+            },
+            {
+              "path": "rtc_base/thread_unittest.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "      ThreadManager::Instance()-\u003eSetCurrentThread(previous_thread_);\n"
+            },
+            {
+              "path": "rtc_base/thread_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\n private:\n  Thread* previous_thread_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "464d7291cc12db9827767db79e874fbac2e90602",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
