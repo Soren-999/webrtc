@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bad19fb_7c7442d2",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-20T13:42:51Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "2d4f5c43_40ba44c6",
+      "revId": "9e2e14a4fbc623a1a9fc248ede9ed9544ee6465d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "079bad65_e16c3db0",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-04-20T13:12:11Z",
       "side": 1,
       "message": "why do you need to change clock after construction?\n[it could also be thread unsafe to have such accessor]",
+      "revId": "9e2e14a4fbc623a1a9fc248ede9ed9544ee6465d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc786771_69345849",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-20T13:42:51Z",
+      "side": 1,
+      "message": "I added this to allow for the clock to be set with the result of the CreateDefault(), but yes I will remove this and replace this with one that accepts an Environment.",
+      "parentUuid": "079bad65_e16c3db0",
       "revId": "9e2e14a4fbc623a1a9fc248ede9ed9544ee6465d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
