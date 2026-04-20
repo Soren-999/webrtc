@@ -22,6 +22,30 @@
       },
       "revId": "950aeaadbc4d55425ed507853d93f98d4e0900d6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b516aeda_a9d480a5",
+        "filename": "pc/channel.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-20T08:36:19Z",
+      "side": 1,
+      "message": "Done. Clarified the comment to say that the transport must be disconnected before destruction. I added this sanity check because the transport lives on the network thread whereas channel objects are destructed on the worker thread and things must have been done in the right order.",
+      "parentUuid": "29700151_a16c4618",
+      "range": {
+        "startLine": 215,
+        "startChar": 27,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "950aeaadbc4d55425ed507853d93f98d4e0900d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
