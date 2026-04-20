@@ -1,0 +1,179 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0994a7c1_339216d4",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T11:17:08Z",
+      "side": 1,
+      "message": "to avoid breaking downstream code that overrides \u0027ReceiveTime\u0027, please keep this function virtual.\nFeel free to add a TODO with fixed date to remove this accessor altogether (give at least two weeks for downstream projects to migrate to another virtual function)",
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240bd6bb_c71baa7f",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T11:17:08Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Type_deduction\n\n“Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.”",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c2c3dc0_67f7f942",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/encoded_frame.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "    const std::optional\u003cTimestamp\u003e t \u003d ReceivedTimestamp();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989732b7_f42a6973",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T11:17:08Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n“Test container emptiness with boolean functions like std::optional\u003cT\u003e::has_value() (especially if the contained type is implicitly convertible to bool).”",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b8352a61_6e4f8fb7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/encoded_frame.h",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    return t.has_value() ? t-\u003ems() : -1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cde4636_7d9aad96",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T11:17:08Z",
+      "side": 1,
+      "message": "to avoid breaking projects that overrides `ReceiveTime()`, please call `ReceiveTime` here as a fallback.",
+      "fixSuggestions": [
+        {
+          "fixId": "8490a0e5_19a4d5f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/encoded_frame.h",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    const int64_t received_time_ms \u003d ReceivedTime();\n    if (received_time_ms \u003d\u003d -1) {\n      return std::nullopt;\n    }\n    return Timestamp::Millis(received_time_ms);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac55afb_4f786743",
+        "filename": "modules/rtp_rtcp/source/rtp_video_stream_receiver_frame_transformer_delegate_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T11:17:08Z",
+      "side": 1,
+      "message": "or `Timestamp::Millis(12\u0027345)`",
+      "range": {
+        "startLine": 357,
+        "startChar": 45,
+        "endLine": 357,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6dc0068f_b0198e17",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_video_stream_receiver_frame_transformer_delegate_unittest.cc",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 358,
+                "endChar": 0
+              },
+              "replacement": "        EXPECT_EQ(frame-\u003eReceivedTimestamp(), Timestamp::Millis(12\u0027345));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
