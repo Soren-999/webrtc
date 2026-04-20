@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2eba3f6_f79fff17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-20T08:36:59Z",
+      "side": 1,
+      "message": "Please attach a bug to this CL",
+      "revId": "83080deef8c1527ff6054169064cf60c683a9144",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7874b1c5_1c990344",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-20T08:36:59Z",
+      "side": 1,
+      "message": "AFAICT `generateKeyFrame` is called for multiple reasons, not only due to a corrupted decoder state, so setting `keyframe_required_` is not the correct thing to do in the general case.\n\nI guess you would need to update the `generateKeyFrame` API with some flag to support this.\n\nWDYT @guidou@webrtc.org?",
+      "range": {
+        "startLine": 1167,
+        "startChar": 2,
+        "endLine": 1167,
+        "endChar": 20
+      },
+      "revId": "83080deef8c1527ff6054169064cf60c683a9144",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
