@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29700151_a16c4618",
+        "filename": "pc/channel.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T08:15:06Z",
+      "side": 1,
+      "message": "this comment suggests rtp_transport_ shouldn\u0027t be nullptr.\nCan you please ensure comment and code align.",
+      "range": {
+        "startLine": 215,
+        "startChar": 27,
+        "endLine": 216,
+        "endChar": 23
+      },
+      "revId": "950aeaadbc4d55425ed507853d93f98d4e0900d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

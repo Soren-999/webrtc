@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6cd8ca0_7b902c97",
+        "filename": "pc/channel.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T08:15:06Z",
+      "side": 1,
+      "message": "compare pointer types to nullptr\n```suggestion\n  RTC_DCHECK(rtp_transport_ \u003d\u003d nullptr);\n```",
+      "revId": "66be971fa6993a16b62c7198403c06b8a035c466",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
