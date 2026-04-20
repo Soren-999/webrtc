@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0c363d_f7af850a",
+        "filename": "test/fake_encoded_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-20T20:04:59Z",
+      "side": 1,
+      "message": "This was interesting. With Patchset 1 I hit:\n```\n# Fatal error in: ../../video/video_stream_buffer_controller.cc, line 161\n# last system error: 0\n# Check failed: metadata.receive_time\n# Frame receive time must be set!\n```\nIt seems the code without this commit relies on uninitialized memory being non-zero for `received_time_`.\nHere in patchset 2 I\u0027ve made it fall back to `-1`. Let me know if you have opinions on being more explicit in the test instead, or similar.",
+      "revId": "37eb06ab95afe06ece17e82606fdc99fc3077f6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
