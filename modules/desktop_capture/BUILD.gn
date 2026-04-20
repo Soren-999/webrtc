@@ -671,6 +671,8 @@ if (is_mac) {
       "../../api:scoped_refptr",
       "../../api:sequence_checker",
       "../../api/environment",
+      "../../api/units:time_delta",
+      "../../api/units:timestamp",
       "../../rtc_base:checks",
       "../../rtc_base:event_tracer",
       "../../rtc_base:logging",

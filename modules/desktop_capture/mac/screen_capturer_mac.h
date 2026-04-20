@@ -28,6 +28,7 @@
 #include "modules/desktop_capture/screen_capture_frame_queue.h"
 #include "modules/desktop_capture/screen_capturer_helper.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -36,10 +37,7 @@ class DisplayStreamManager;
 // A class to perform video frame capturing for mac.
 class ScreenCapturerMac final : public DesktopCapturer {
  public:
-  ScreenCapturerMac(
-      scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
-      bool detect_updated_region,
-      bool allow_iosurface);
+  explicit ScreenCapturerMac(const DesktopCaptureOptions& options);
   ~ScreenCapturerMac() override;
 
   ScreenCapturerMac(const ScreenCapturerMac&) = delete;
@@ -75,6 +73,7 @@ class ScreenCapturerMac final : public DesktopCapturer {
   std::unique_ptr<DesktopFrame> CreateFrame();
 
   const bool detect_updated_region_;
+  Clock& clock_;
 
   Callback* callback_ = nullptr;
 

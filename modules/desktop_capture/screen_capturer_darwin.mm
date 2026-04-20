@@ -38,10 +38,7 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawScreenCapturer(
   RTC_LOG(LS_INFO)
       << "video capture: DesktopCapturer::CreateRawScreenCapturer creates "
          "DesktopCapturer of type ScreenCapturerMac";
-  auto capturer =
-      std::make_unique<ScreenCapturerMac>(options.configuration_monitor(),
-                                          options.detect_updated_region(),
-                                          options.allow_iosurface());
+  auto capturer = std::make_unique<ScreenCapturerMac>(options);
   if (!capturer->Init()) {
     return nullptr;
   }

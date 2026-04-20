@@ -12,6 +12,8 @@
 
 #include "modules/desktop_capture/mac/screen_capturer_mac.h"
 
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/mac/desktop_frame_provider.h"
 #include "modules/desktop_capture/mac/window_list_utils.h"
 #include "rtc_base/checks.h"
@@ -148,14 +150,12 @@ webrtc::ScopedCFTypeRef<CGImageRef> CreateExcludedWindowRegionImage(
 
 }  // namespace
 
-ScreenCapturerMac::ScreenCapturerMac(
-    webrtc::scoped_refptr<DesktopConfigurationMonitor> desktop_config_monitor,
-    bool detect_updated_region,
-    bool allow_iosurface)
-    : detect_updated_region_(detect_updated_region),
-      desktop_config_monitor_(desktop_config_monitor),
-      desktop_frame_provider_(allow_iosurface) {
-  RTC_LOG(LS_INFO) << "Allow IOSurface: " << allow_iosurface;
+ScreenCapturerMac::ScreenCapturerMac(const DesktopCaptureOptions& options)
+    : detect_updated_region_(options.detect_updated_region()),
+      clock_(options.clock()),
+      desktop_config_monitor_(options.configuration_monitor()),
+      desktop_frame_provider_(options.allow_iosurface()) {
+  RTC_LOG(LS_INFO) << "Allow IOSurface: " << options.allow_iosurface();
   thread_checker_.Detach();
 }
 
@@ -201,7 +201,7 @@ void ScreenCapturerMac::Start(Callback* callback) {
 void ScreenCapturerMac::CaptureFrame() {
   RTC_DCHECK(thread_checker_.IsCurrent());
   TRACE_EVENT0("webrtc", "creenCapturerMac::CaptureFrame");
-  int64_t capture_start_time_nanos = TimeNanos();
+  Timestamp capture_start_time = clock_.CurrentTime();
 
   queue_.MoveToNextFrame();
   if (queue_.current_frame() && queue_.current_frame()->IsShared()) {
@@ -269,9 +269,8 @@ void ScreenCapturerMac::CaptureFrame() {
 
   helper_.set_size_most_recent(new_frame->size());
 
-  new_frame->set_capture_time_ms(
-      (webrtc::TimeNanos() - capture_start_time_nanos) /
-      webrtc::kNumNanosecsPerMillisec);
+  int64_t capture_time_ms = (clock_.CurrentTime() - capture_start_time).ms();
+  new_frame->set_capture_time_ms(capture_time_ms);
   callback_->OnCaptureResult(Result::SUCCESS, std::move(new_frame));
 }
 
