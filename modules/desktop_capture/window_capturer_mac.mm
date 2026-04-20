@@ -15,6 +15,8 @@
 #include <utility>
 
 #include "api/scoped_refptr.h"
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/desktop_capture_options.h"
 #include "modules/desktop_capture/desktop_capturer.h"
 #include "modules/desktop_capture/desktop_frame.h"
@@ -46,10 +48,7 @@ bool IsWindowValid(CGWindowID id) {
 
 class WindowCapturerMac : public DesktopCapturer {
  public:
-  explicit WindowCapturerMac(
-      webrtc::scoped_refptr<FullScreenWindowDetector>
-          full_screen_window_detector,
-      webrtc::scoped_refptr<DesktopConfigurationMonitor> configuration_monitor);
+  explicit WindowCapturerMac(const DesktopCaptureOptions& options);
   ~WindowCapturerMac() override;
 
   WindowCapturerMac(const WindowCapturerMac&) = delete;
@@ -78,14 +77,14 @@ class WindowCapturerMac : public DesktopCapturer {
 
   // Used to make sure that we only log the usage of fullscreen detection once.
   bool fullscreen_usage_logged_ = false;
+  Clock& clock_;
 };
 
-WindowCapturerMac::WindowCapturerMac(
-    webrtc::scoped_refptr<FullScreenWindowDetector> full_screen_window_detector,
-    webrtc::scoped_refptr<DesktopConfigurationMonitor> configuration_monitor)
-    : full_screen_window_detector_(std::move(full_screen_window_detector)),
-      configuration_monitor_(std::move(configuration_monitor)),
-      window_finder_(configuration_monitor_) {}
+WindowCapturerMac::WindowCapturerMac(const DesktopCaptureOptions& options)
+    : full_screen_window_detector_(options.full_screen_window_detector()),
+      configuration_monitor_(options.configuration_monitor()),
+      window_finder_(configuration_monitor_),
+      clock_(options.clock()) {}
 
 WindowCapturerMac::~WindowCapturerMac() {}
 
@@ -152,6 +151,7 @@ void WindowCapturerMac::Start(Callback* callback) {
 
 void WindowCapturerMac::CaptureFrame() {
   TRACE_EVENT0("webrtc", "WindowCapturerMac::CaptureFrame");
+  Timestamp capture_start_time = clock_.CurrentTime();
 
   if (!IsWindowValid(window_id_)) {
     RTC_LOG(LS_ERROR) << "The window is not valid any longer.";
@@ -209,6 +209,9 @@ void WindowCapturerMac::CaptureFrame() {
   frame->set_dpi(
       DesktopVector(kStandardDPI * scale_factor, kStandardDPI * scale_factor));
 
+  int64_t capture_time_ms = (clock_.CurrentTime() - capture_start_time).ms();
+  frame->set_capture_time_ms(capture_time_ms);
+
   callback_->OnCaptureResult(Result::SUCCESS, std::move(frame));
 }
 
@@ -219,8 +222,7 @@ std::unique_ptr<DesktopCapturer> DesktopCapturer::CreateRawWindowCapturer(
     const DesktopCaptureOptions& options) {
   RTC_LOG(LS_INFO) << "video capture: DesktopCapturer::CreateRawWindowCapturer "
                       "creates DesktopCapturer of type WindowCapturerMac";
-  return std::unique_ptr<DesktopCapturer>(new WindowCapturerMac(
-      options.full_screen_window_detector(), options.configuration_monitor()));
+  return std::unique_ptr<DesktopCapturer>(new WindowCapturerMac(options));
 }
 
 }  // namespace webrtc
