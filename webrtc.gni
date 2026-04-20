@@ -1341,6 +1341,9 @@ template("rtc_cc_test") {
     if (defined(invoker.data_deps)) {
       data_deps = invoker.data_deps
     }
+    if (defined(invoker.shard_timeout)) {
+      shard_timeout = invoker.shard_timeout
+    }
   }
 }
 
@@ -1404,16 +1407,13 @@ template("rtc_test_suite") {
     deps = _metadata_check_deps
   }
 
-  rtc_test(_suite_name) {
-    forward_variables_from(invoker, "*", [ "tests" ])
+  assert(!defined(invoker.deps), "rtc_test_suite does not allow deps")
 
-    if (!defined(deps)) {
-      deps = []
-    }
-    if (defined(invoker.deps)) {
-      deps += invoker.deps
-    }
-    deps += invoker.tests
+  # TODO(webrtc:498394143): Infer shard_timeout for the suite based on the
+  # individual test timeouts if shard_timeouts are still required.
+  rtc_test(_suite_name) {
+    testonly = true
+    deps = invoker.tests
     deps += [ ":${_suite_name}_verify_metadata" ]
   }
 }
