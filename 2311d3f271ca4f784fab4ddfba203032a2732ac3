@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09293e27_cdb9d7ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-20T12:19:47Z",
+      "side": 1,
+      "message": "Something that has not yet been implemented in the V2 API is the escape hatch we designed for codec/implementation specific stuff.\n\nUntil we have spent some time designing how PSNR could be exposed in a general way I think we should add the `std::map\u003cstd::string, std::string\u003e` to the [EncodedData](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/video_encoder_interface.h;l\u003d38;drc\u003dc0e9866c322e7cac4b151507570a398c67b2532f) struct. We can expose the PSNR there to begin with.\n\nTo configure the encoder to calaculate PSNR you can use the [encoder_specific_setting](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/video_encoder_factory_interface.h;l\u003d100;drc\u003dc0e9866c322e7cac4b151507570a398c67b2532f).",
+      "revId": "2311d3f271ca4f784fab4ddfba203032a2732ac3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1adbed80_221634fd",
