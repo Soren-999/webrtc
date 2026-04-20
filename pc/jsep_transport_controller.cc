@@ -735,7 +735,7 @@ RTCError JsepTransportController::ApplyDescription_n(
 
     if (content_info.rejected) {
       // This may cause groups to be removed from |bundles_.bundle_groups()|.
-      HandleRejectedContent(content_info);
+      HandleRejectedContent(content_info, type);
       continue;
     }
 
@@ -746,7 +746,8 @@ RTCError JsepTransportController::ApplyDescription_n(
     // configure their transport to be the same as the BUNDLE-tagged transport.
     if (established_bundle_group &&
         content_info.mid() != *established_bundle_group->FirstContentName()) {
-      if (!HandleBundledContent(content_info, *established_bundle_group)) {
+      if (!HandleBundledContent(content_info, *established_bundle_group,
+                                type)) {
         return RTCError(RTCErrorType::INVALID_PARAMETER,
                         "Failed to process the bundled m= section with "
                         "mid='" +
@@ -1040,7 +1041,8 @@ RTCError JsepTransportController::ValidateContent(
 }
 
 void JsepTransportController::HandleRejectedContent(
-    const ContentInfo& content_info) {
+    const ContentInfo& content_info,
+    SdpType type) {
   // If the content is rejected, let the
   // BaseChannel/SctpTransport change the RtpTransport/DtlsTransport first,
   // then destroy the JsepTransport.
@@ -1050,12 +1052,12 @@ void JsepTransportController::HandleRejectedContent(
     // Rejecting a BUNDLE group's first mid means we are rejecting the entire
     // group.
     for (const auto& content_name : bundle_group->content_names()) {
-      transports_.RemoveTransportForMid(content_name);
+      transports_.RemoveTransportForMid(content_name, type);
     }
     // Delete the BUNDLE group.
     bundles_.DeleteGroup(bundle_group);
   } else {
-    transports_.RemoveTransportForMid(content_info.mid());
+    transports_.RemoveTransportForMid(content_info.mid(), type);
     if (bundle_group) {
       // Remove the rejected content from the `bundle_group`.
       bundles_.DeleteMid(bundle_group, content_info.mid());
@@ -1065,7 +1067,8 @@ void JsepTransportController::HandleRejectedContent(
 
 bool JsepTransportController::HandleBundledContent(
     const ContentInfo& content_info,
-    const ContentGroup& bundle_group) {
+    const ContentGroup& bundle_group,
+    SdpType type) {
   TRACE_EVENT0("webrtc", "JsepTransportController::HandleBundledContent");
   RTC_DCHECK(bundle_group.FirstContentName());
   auto jsep_transport =
@@ -1078,7 +1081,8 @@ bool JsepTransportController::HandleBundledContent(
   // because it means that we first create media transport and start
   // connecting it, and then we destroy it. We will need to address it before
   // video path is enabled.
-  return transports_.SetTransportForMid(content_info.mid(), jsep_transport);
+  return transports_.SetTransportForMid(content_info.mid(), jsep_transport,
+                                        type);
 }
 
 JsepTransportDescription
