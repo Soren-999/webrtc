@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be30d6c8_0411d4c2",
+        "filename": "agents/prompts/knowledge_base.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-20T14:02:46Z",
+      "side": 1,
+      "message": "given how often gemini gets confused about the namespaces and even starts using webrtc:: from within the webrtc namespace, I wonder if we should _not_ be talking about `webrtc::Type` in these md files and just say `Type`.",
+      "fixSuggestions": [
+        {
+          "fixId": "21dff6eb_b82aeced",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "agents/prompts/knowledge_base.md",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "- **Use Strong Time Types:** Prefer `Timestamp` and `TimeDelta` over raw\n  arithmetic types for time values. See\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4774f94fe20fd0c32ce39f5e5448401f8881e3da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d240a213_1e5f302b",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-20T14:02:46Z",
+      "side": 1,
+      "message": "nit: this could even be a RTC_DCHECK_EQ",
+      "fixSuggestions": [
+        {
+          "fixId": "e144f551_ad613142",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/thread_unittest.cc",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_EQ(ThreadManager::Instance()-\u003eCurrentThread(), this);\n    ThreadManager::Instance()-\u003eSetCurrentThread(previous_thread_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4774f94fe20fd0c32ce39f5e5448401f8881e3da",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
