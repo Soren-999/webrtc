@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59df5c1f_b854ea3e",
+        "filename": "modules/desktop_capture/desktop_capture_options.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T13:48:21Z",
+      "side": 1,
+      "message": "doesn\u0027t look used now",
+      "fixSuggestions": [
+        {
+          "fixId": "dd77a8f5_166a21d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/desktop_capture/desktop_capture_options.cc",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "33be4746772625f10acbc8453e6a7b5d4b5f759b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
