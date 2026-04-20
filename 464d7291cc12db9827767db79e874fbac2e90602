@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa18b8b_ca85a294",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-20T13:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451c36eb_6a1c890b",
+      "revId": "464d7291cc12db9827767db79e874fbac2e90602",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fdcf89b_b57578b0",
@@ -49,6 +67,24 @@
       "writtenOn": "2026-04-20T12:57:12Z",
       "side": 1,
       "message": "and here",
+      "revId": "464d7291cc12db9827767db79e874fbac2e90602",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f30bf58_7ca875b5",
+        "filename": "rtc_base/thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-20T13:52:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdcf89b_b57578b0",
       "revId": "464d7291cc12db9827767db79e874fbac2e90602",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -104,6 +140,24 @@
           ]
         }
       ],
+      "revId": "464d7291cc12db9827767db79e874fbac2e90602",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42913842_f76a3177",
+        "filename": "rtc_base/thread_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-20T13:52:26Z",
+      "side": 1,
+      "message": "AutoThread didn\u0027t do this. I can update this though.",
+      "parentUuid": "9ab09c94_763a822e",
       "revId": "464d7291cc12db9827767db79e874fbac2e90602",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
