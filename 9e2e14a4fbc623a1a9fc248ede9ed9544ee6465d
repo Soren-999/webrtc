@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f340fab3_28db32ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-20T13:06:46Z",
+      "side": 1,
+      "message": "What do you think of this approach for clock injection into the screen capturer\u0027s Danil?",
+      "revId": "9e2e14a4fbc623a1a9fc248ede9ed9544ee6465d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
