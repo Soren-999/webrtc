@@ -126,11 +126,14 @@ class JsepTransportCollection {
 
   // Set transport for a MID. This may destroy a transport if it is no
   // longer in use.
-  bool SetTransportForMid(absl::string_view mid, JsepTransport* jsep_transport);
+  bool SetTransportForMid(absl::string_view mid,
+                          JsepTransport* jsep_transport,
+                          SdpType type = SdpType::kAnswer);
 
   // Remove a transport for a MID. This may destroy a transport if it is
   // no longer in use.
-  void RemoveTransportForMid(absl::string_view mid);
+  void RemoveTransportForMid(absl::string_view mid,
+                             SdpType type = SdpType::kAnswer);
 
   // Roll back to previous stable mid-to-transport mappings.
   bool RollbackTransports();

@@ -37,12 +37,11 @@ void BundleManager::Update(const SessionDescription* description,
   // Rollbacks should call Rollback, not Update.
   RTC_DCHECK(type != SdpType::kRollback);
   bool bundle_groups_changed = false;
-  // TODO(bugs.webrtc.org/3349): Do this for kPrAnswer as well. To make this
-  // work, we also need to make sure PRANSWERs don't call
+  // We also need to make sure PRANSWERs don't call
   // MaybeDestroyJsepTransport, because the final answer may need the destroyed
   // transport if it changes the BUNDLE group.
   if (bundle_policy_ == PeerConnectionInterface::kBundlePolicyMaxBundle ||
-      type == SdpType::kAnswer) {
+      type == SdpType::kAnswer || type == SdpType::kPrAnswer) {
     // If our policy is "max-bundle" or this is an answer, update all bundle
     // groups.
     bundle_groups_changed = true;
@@ -222,9 +221,9 @@ const JsepTransport* JsepTransportCollection::GetTransportForMid(
   return it == mid_to_transport_.end() ? nullptr : it->second;
 }
 
-bool JsepTransportCollection::SetTransportForMid(
-    absl::string_view mid,
-    JsepTransport* jsep_transport) {
+bool JsepTransportCollection::SetTransportForMid(absl::string_view mid,
+                                                 JsepTransport* jsep_transport,
+                                                 SdpType type) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(jsep_transport);
 
@@ -242,13 +241,16 @@ bool JsepTransportCollection::SetTransportForMid(
   } else {
     auto old_transport = it->second;
     it->second = jsep_transport;
-    MaybeDestroyJsepTransport(old_transport);
+    if (type != SdpType::kPrAnswer) {
+      MaybeDestroyJsepTransport(old_transport);
+    }
   }
   RTC_DCHECK(IsConsistent());
   return result;
 }
 
-void JsepTransportCollection::RemoveTransportForMid(absl::string_view mid) {
+void JsepTransportCollection::RemoveTransportForMid(absl::string_view mid,
+                                                    SdpType type) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_DCHECK(IsConsistent());
   bool ret = map_change_callback_(mid, nullptr);
@@ -259,7 +261,9 @@ void JsepTransportCollection::RemoveTransportForMid(absl::string_view mid) {
   auto old_transport = GetTransportForMid(mid);
   if (old_transport) {
     mid_to_transport_.erase(mid);
-    MaybeDestroyJsepTransport(old_transport);
+    if (type != SdpType::kPrAnswer) {
+      MaybeDestroyJsepTransport(old_transport);
+    }
   }
   RTC_DCHECK(IsConsistent());
 }
