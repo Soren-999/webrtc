@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43094b14_fa44226e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-20T14:16:32Z",
+      "side": 1,
+      "message": "Sure, we could do that in the meantime - but I think it would be good to discuss how should expose this. This CL was intended as a starting guess.\nThe PSNR functionality is supported by libvpx (vp8, vp9), libaom, openh264 and a subset of hardware encoders - and it\u0027s actively used in the current/legacy webrtc code, so it\u0027s definitely broad enough to warrant an explicit knob in the new API - in some form.",
+      "parentUuid": "09293e27_cdb9d7ca",
+      "revId": "2311d3f271ca4f784fab4ddfba203032a2732ac3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1adbed80_221634fd",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-20T12:08:42Z",
       "side": 1,
       "message": "This should be a variant to support formats other than I420.\n\n(I also think we should re-design `EncodingFormat` all together).",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "2311d3f271ca4f784fab4ddfba203032a2732ac3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddb3595_a77da28a",
+        "filename": "api/video_codecs/video_encoder_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-20T14:16:32Z",
+      "side": 1,
+      "message": "Good point. Let\u0027s discuss more offline.",
+      "parentUuid": "1adbed80_221634fd",
       "range": {
         "startLine": 46,
         "startChar": 9,
