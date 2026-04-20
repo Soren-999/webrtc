@@ -34,6 +34,24 @@
       ],
       "revId": "33be4746772625f10acbc8453e6a7b5d4b5f759b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b0727d_0ae195ae",
+        "filename": "modules/desktop_capture/desktop_capture_options.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-20T13:53:29Z",
+      "side": 1,
+      "message": "Fixed!",
+      "parentUuid": "59df5c1f_b854ea3e",
+      "revId": "33be4746772625f10acbc8453e6a7b5d4b5f759b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
