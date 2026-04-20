@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'e8860f8a00e330e0d7468fdbbaa53578b7f8144a',
+  'chromium_revision': '2ad60f177b3350b443380eb9a4fc282a51187dfd',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -50,7 +50,7 @@ vars = {
   # reclient CIPD package version
   'reclient_version': 're_client_version:0.185.0.db415f21-gomaip',
   # siso CIPD package version.
-  'siso_version': 'git_revision:7bcc56206d234b3024df08ffd4ee6d40eea32623',
+  'siso_version': 'git_revision:bb65b419905a8c2a7590b7782988a48c215e1f95',
 
   # ninja CIPD package.
   'ninja_package': 'infra/3pp/tools/ninja/',
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@4b4af2f5c522a4728e6ecaf96c6503742734b077',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@49613faba89588f0953db0cf940eb0337b10aca3',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@a4c1400046a7307855f9386a8dd6002d1072fa93',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@7bebc33c1b37b12fe6581cdeab9c92b90bc223db',
+    'https://chromium.googlesource.com/chromium/src/third_party@06043399774d138eb395269bd6906a393be998e6',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'Gs9zYJp9kshDc601co06aWuxLWPUS45I_rjKJaGkRUwC',
+          'version': 's72DISsYHZWZZd60762t7WPsUFOzosN0xa6OX6cNgbEC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -864,7 +864,7 @@ deps = {
     Var('chromium_git') + '/external/github.com/pytorch/cpuinfo.git' + '@' + 'd05fbcd57dc096718c4979e7c054e628f1f3520b',
 
   'src/third_party/eigen3/src':
-    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + '7f27701e6e3fcf7e941f10df825a51025bd7b0f3',
+    Var('chromium_git') + '/external/gitlab.com/libeigen/eigen.git' + '@' + 'de4415975a9b3243179d135e0a7de07a0e7984a6',
 
   'src/third_party/fp16/src':
     Var('chromium_git') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '3d2de1816307bac63c16a297e8c4dc501b4076df',
