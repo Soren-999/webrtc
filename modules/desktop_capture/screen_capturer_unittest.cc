@@ -21,7 +21,6 @@
 #include "rtc_base/logging.h"  // IWYU pragma: keep
 #include "test/gmock.h"
 #include "test/gtest.h"
-
 #if defined(WEBRTC_WIN)
 #include "modules/desktop_capture/win/screen_capturer_win_directx.h"
 #endif  // defined(WEBRTC_WIN)
