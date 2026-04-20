@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abdeba0_b4807f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-20T17:02:03Z",
+      "side": 1,
+      "message": "high-level discussion first ...\n\nSo we have a problem as the corruption test shows... what if someone uses the header extension API to configure an extension only as encrypted such as the corruption score? Since there is no \"dont use this\" in the JS API that is a breaking change...\n\nEven for rollout it would be better to start with \"not required\" and then opt-in. Should we change the spec? I have other changes anyway since I do not think that the per-transceiver flag (in the next CL) is particularly useful.\n\nWish I could split the extmap-allow-mixed change which is somewhat orthogonal but that was not trivial. Can try again if you want.",
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3213b6_63251589",
+        "filename": "pc/session_description.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-20T17:02:03Z",
+      "side": 1,
+      "message": "I think I modelled this after extmap-allowed mixed but would prefer kSession here, in particular since this is declarative. See the changes to the unit tests in the last PS.",
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
