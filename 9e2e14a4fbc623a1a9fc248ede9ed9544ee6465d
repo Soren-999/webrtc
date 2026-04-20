@@ -16,6 +16,40 @@
       "message": "What do you think of this approach for clock injection into the screen capturer\u0027s Danil?",
       "revId": "9e2e14a4fbc623a1a9fc248ede9ed9544ee6465d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4f5c43_40ba44c6",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T13:12:11Z",
+      "side": 1,
+      "message": "have you considered injecting Environment instead of just clock?\n\n(The cost of propagating Environment and Clock might be about the same, but should Desktop capture would want something else from Environment, it would be already propagated)\n\nas intermediate step it is possible to keep Environment as optional:\n\n```\npublic:\n Clock\u0026 clock() const { return env_.has_value() ? env_-\u003eclock() : *Clock::GetRealTimeClock(); }\n \nprivate:\n std::optional\u003cEnvironment\u003e env_;\n```",
+      "revId": "9e2e14a4fbc623a1a9fc248ede9ed9544ee6465d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079bad65_e16c3db0",
+        "filename": "modules/desktop_capture/desktop_capture_options.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-20T13:12:11Z",
+      "side": 1,
+      "message": "why do you need to change clock after construction?\n[it could also be thread unsafe to have such accessor]",
+      "revId": "9e2e14a4fbc623a1a9fc248ede9ed9544ee6465d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
