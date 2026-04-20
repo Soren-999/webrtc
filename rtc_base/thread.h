@@ -572,47 +572,6 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
   int dispatch_warning_ms_ RTC_GUARDED_BY(this) = kSlowDispatchLoggingThreshold;
 };
 
-// AutoThread automatically installs itself at construction
-// uninstalls at destruction, if a Thread object is
-// _not already_ associated with the current OS thread.
-//
-// NOTE: *** This class should only be used by tests ***
-// NOTE: Use test::RunLoop instead of AutoThread as it also adopts the current
-// thread, and provides utilities for testing with threads. It also does not
-// expose a direct dependency on webrtc::Thread.
-//
-class [[deprecated(
-    "Use rtc::test::RunLoop or GlobalSimulatedTimeController "
-    "instead.")]] AutoThread : public Thread {
- public:
-  AutoThread();
-  ~AutoThread() override;
-
-  AutoThread(const AutoThread&) = delete;
-  AutoThread& operator=(const AutoThread&) = delete;
-};
-
-// AutoSocketServerThread automatically installs itself at
-// construction and uninstalls at destruction. If a Thread object is
-// already associated with the current OS thread, it is temporarily
-// disassociated and restored by the destructor.
-//
-// NOTE: Use test::RunLoop instead of AutoSocketServerThread as it also adopts
-// the current thread, and provides utilities for testing with threads. It also
-// does not expose a direct dependency on webrtc::Thread.
-class [[deprecated(
-    "Use rtc::test::RunLoop or GlobalSimulatedTimeController "
-    "instead.")]] AutoSocketServerThread : public Thread {
- public:
-  explicit AutoSocketServerThread(SocketServer* ss);
-  ~AutoSocketServerThread() override;
-
-  AutoSocketServerThread(const AutoSocketServerThread&) = delete;
-  AutoSocketServerThread& operator=(const AutoSocketServerThread&) = delete;
-
- private:
-  Thread* old_thread_;
-};
 }  //  namespace webrtc
 
 #endif  // RTC_BASE_THREAD_H_

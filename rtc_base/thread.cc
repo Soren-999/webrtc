@@ -923,53 +923,6 @@ bool Thread::IsRunning() {
 #endif
 }
 
-AutoThread::AutoThread()
-    : Thread(CreateDefaultSocketServer(), /*do_init=*/false) {
-  if (!ThreadManager::Instance()->CurrentThread()) {
-    // DoInit registers with ThreadManager. Do that only if we intend to
-    // be Thread::Current(), otherwise ProcessAllMessageQueuesInternal
-    // will post a message to a queue that no running thread is serving.
-    DoInit();
-    ThreadManager::Instance()->SetCurrentThread(this);
-  }
-}
-
-AutoThread::~AutoThread() {
-  Stop();
-  DoDestroy();
-  if (ThreadManager::Instance()->CurrentThread() == this) {
-    ThreadManager::Instance()->SetCurrentThread(nullptr);
-  }
-}
-
-AutoSocketServerThread::AutoSocketServerThread(SocketServer* ss)
-    : Thread(ss, /*do_init=*/false) {
-  DoInit();
-  old_thread_ = ThreadManager::Instance()->CurrentThread();
-  // Temporarily set the current thread to nullptr so that we can keep checks
-  // around that catch unintentional pointer overwrites.
-  ThreadManager::Instance()->SetCurrentThread(nullptr);
-  ThreadManager::Instance()->SetCurrentThread(this);
-  if (old_thread_) {
-    ThreadManager::Remove(old_thread_);
-  }
-}
-
-AutoSocketServerThread::~AutoSocketServerThread() {
-  RTC_DCHECK(ThreadManager::Instance()->CurrentThread() == this);
-  // Stop and destroy the thread before clearing it as the current thread.
-  // Sometimes there are messages left in the Thread that will be
-  // destroyed by DoDestroy, and sometimes the destructors of the message and/or
-  // its contents rely on this thread still being set as the current thread.
-  Stop();
-  DoDestroy();
-  ThreadManager::Instance()->SetCurrentThread(nullptr);
-  ThreadManager::Instance()->SetCurrentThread(old_thread_);
-  if (old_thread_) {
-    ThreadManager::Add(old_thread_);
-  }
-}
-
 bool Thread::HasPendingTasks() const {
   RTC_DCHECK_RUN_ON(this);
   MutexLock lock(&mutex_);
