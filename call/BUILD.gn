@@ -364,7 +364,9 @@ rtc_library("payload_type_picker") {
   ]
   deps = [
     ":payload_type",
+    "../api:payload_type",
     "../api:rtc_error",
+    "../api:rtp_parameters",
     "../api/audio_codecs:audio_codecs_api",
     "../media:codec",
     "../media:media_constants",
@@ -380,6 +382,7 @@ rtc_source_set("payload_type") {
   deps = [
     "../api:payload_type",
     "../api:rtc_error",
+    "../api:rtp_parameters",
     "../media:codec",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
@@ -745,7 +748,9 @@ if (rtc_include_tests) {
     deps = [
       ":payload_type",
       ":payload_type_picker",
+      "../api:payload_type",
       "../api:rtc_error",
+      "../api:rtp_parameters",
       "../media:codec",
       "//third_party/abseil-cpp/absl/strings:string_view",
     ]
