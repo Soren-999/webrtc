@@ -179,14 +179,16 @@ RtpVideoFrameAssembler::Impl::AssembleFrames(
         continue;
       }
 
+      // TODO: bugs.webrtc.org/42222730 - Propagate actual first/last packet
+      // received time from RtpPacketReceived::arrival_time.
       const video_coding::PacketBuffer::Packet& last_packet = *packet;
       result.push_back(std::make_unique<RtpFrameObject>(
           first_packet->seq_num(),                              //
           last_packet.seq_num(),                                //
           last_packet.marker_bit,                               //
           /*times_nacked=*/0,                                   //
-          /*first_packet_received_time=*/0,                     //
-          /*last_packet_received_time=*/0,                      //
+          /*first_packet_received_time=*/Timestamp::Zero(),     //
+          /*last_packet_received_time=*/Timestamp::Zero(),      //
           first_packet->timestamp,                              //
           /*ntp_time_ms=*/0,                                    //
           /*timing=*/VideoSendTiming(),                         //
