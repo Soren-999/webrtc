@@ -31,7 +31,9 @@
 #include <windows.h>
 #endif
 
+#include "absl/base/nullability.h"
 #include "modules/desktop_capture/full_screen_window_detector.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -45,12 +47,16 @@ class RTC_EXPORT DesktopCaptureOptions {
   static DesktopCaptureOptions CreateDefault();
 
   DesktopCaptureOptions();
+  explicit DesktopCaptureOptions(Clock* absl_nonnull clock);
   DesktopCaptureOptions(const DesktopCaptureOptions& options);
   DesktopCaptureOptions(DesktopCaptureOptions&& options);
   ~DesktopCaptureOptions();
 
   DesktopCaptureOptions& operator=(const DesktopCaptureOptions& options);
   DesktopCaptureOptions& operator=(DesktopCaptureOptions&& options);
+
+  Clock& clock() const { return *clock_; }
+  void set_clock(Clock* absl_nonnull clock) { clock_ = clock; }
 
 #if defined(WEBRTC_USE_X11)
   const scoped_refptr<SharedXDisplay>& x_display() const { return x_display_; }
@@ -313,6 +319,7 @@ class RTC_EXPORT DesktopCaptureOptions {
   bool disable_effects_ = true;
   bool detect_updated_region_ = false;
   bool prefer_cursor_embedded_ = false;
+  Clock* clock_ = Clock::GetRealTimeClock();
 #if defined(WEBRTC_USE_PIPEWIRE)
   bool allow_pipewire_ = false;
   bool pipewire_use_damage_region_ = true;
