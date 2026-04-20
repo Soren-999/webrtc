@@ -10,8 +10,10 @@
 
 #include "modules/desktop_capture/desktop_capture_options.h"
 
+#include "absl/base/nullability.h"
 #include "api/make_ref_counted.h"  // IWYU pragma: keep
 #include "modules/desktop_capture/linux/x11/shared_x_display.h"
+#include "system_wrappers/include/clock.h"
 
 #if defined(WEBRTC_MAC) && !defined(WEBRTC_IOS)
 #include "modules/desktop_capture/mac/full_screen_mac_application_handler.h"
@@ -25,6 +27,8 @@
 namespace webrtc {
 
 DesktopCaptureOptions::DesktopCaptureOptions() {}
+DesktopCaptureOptions::DesktopCaptureOptions(Clock* absl_nonnull clock)
+    : clock_(clock) {}
 DesktopCaptureOptions::DesktopCaptureOptions(
     const DesktopCaptureOptions& options) = default;
 DesktopCaptureOptions::DesktopCaptureOptions(DesktopCaptureOptions&& options) =
