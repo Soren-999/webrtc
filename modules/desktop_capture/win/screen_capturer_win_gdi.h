@@ -25,6 +25,7 @@
 #include "modules/desktop_capture/shared_memory.h"
 #include "modules/desktop_capture/win/display_configuration_monitor.h"
 #include "modules/desktop_capture/win/scoped_thread_desktop.h"
+#include "system_wrappers/include/clock.h"
 
 namespace webrtc {
 
@@ -64,6 +65,7 @@ class ScreenCapturerWinGdi : public DesktopCapturer {
   void CaptureCursor();
 
   Callback* callback_ = nullptr;
+  Clock& clock_;
   std::unique_ptr<SharedMemoryFactory> shared_memory_factory_;
   SourceId current_screen_id_ = kFullDesktopScreenId;
   std::optional<std::wstring> current_device_key_;
