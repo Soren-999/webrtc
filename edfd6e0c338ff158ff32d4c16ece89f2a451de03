@@ -16,6 +16,58 @@
       "message": "PTAL.",
       "revId": "edfd6e0c338ff158ff32d4c16ece89f2a451de03",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e9a7bc_a2d6afac",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T13:33:34Z",
+      "side": 1,
+      "message": "where does these stun messages come from? network?\nThe logging error on invalid or malformed message might be too strong. I suggest to lower log level to warning.\n\n(also consider throttling of this log to avoid producing text log on each incoming malformed packet)\n\nhttps://abseil.io/docs/cpp/guides/logging#severity\n\"ERROR messages should be actionable, meaning that they should describe actual problems with the software or its configuration (and not e.g. with user input)”",
+      "fixSuggestions": [
+        {
+          "fixId": "7ba75371_1dd27ecb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 667,
+                "startChar": 0,
+                "endLine": 669,
+                "endChar": 0
+              },
+              "replacement": "        RTC_LOG(LS_WARNING) \u003c\u003c \"Attribute found after INTEGRITY: \"\n                            \u003c\u003c ToHex(attr_type);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "edfd6e0c338ff158ff32d4c16ece89f2a451de03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ea8a46_1b679940",
+        "filename": "p2p/base/turn_port.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T13:33:34Z",
+      "side": 1,
+      "message": "looks like a fix in prod code.",
+      "revId": "edfd6e0c338ff158ff32d4c16ece89f2a451de03",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

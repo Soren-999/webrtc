@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a566b29_45e1c37d",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T13:33:34Z",
+      "side": 1,
+      "message": "marking unresolved as comment is slightly inaccurate (RFC8489 enforce that explicitly rather than implicitly),\n\nbut feel free to explicitly ignore it.",
+      "parentUuid": "1d443dc4_4ff9f747",
+      "range": {
+        "startLine": 661,
+        "startChar": 9,
+        "endLine": 661,
+        "endChar": 17
+      },
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "91acc78f_eb214650",
