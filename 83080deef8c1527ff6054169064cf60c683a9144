@@ -87,6 +87,30 @@
       },
       "revId": "83080deef8c1527ff6054169064cf60c683a9144",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8251c25_4f59896c",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-21T07:51:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure what is being proposed in this CL exactly, you are only updating internal classes, so the new flag can\u0027t really be used by anyone?\n\nIn general though, if frames that are not in a decodable state is sent for decoding then that is another bug entirely, a change like this would only mask the issue. You should figure out why frames are even sent for decoding in the first place.",
+      "parentUuid": "61ca9ec7_a199d990",
+      "range": {
+        "startLine": 1167,
+        "startChar": 2,
+        "endLine": 1167,
+        "endChar": 20
+      },
+      "revId": "83080deef8c1527ff6054169064cf60c683a9144",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
