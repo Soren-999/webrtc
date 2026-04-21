@@ -33,6 +33,75 @@
       "message": "I don\u0027t quite see where the new parallelism enters. worker_tasks.Run() executes a blocking call, which is exactly the same thing that the RtpTransceiver constructor did.",
       "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fe4754_086ccbbc",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T07:15:34Z",
+      "side": 1,
+      "message": "Here, in AddTransceiver, the behavior is unchanged. I\u0027m sure this case could be improved but since it\u0027s about one transceiver, this part is still the same.\n(see other comments for where we collect multiple tasks)",
+      "parentUuid": "d6c5a6de_31045a56",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933d26da_fe4bc13a",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4252,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T07:15:34Z",
+      "side": 1,
+      "message": "here is where the shared worker_tasks is passed to AssociateTransceiver for potentially multiple transceivers.",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bdaac1_437dbfe9",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4290,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T07:15:34Z",
+      "side": 1,
+      "message": "this is the blocking call for all the constructors",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0454acc8_cbe16722",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4402,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T07:15:34Z",
+      "side": 1,
+      "message": "this is the call that passes the shared `worker_tasks` to the constructors",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
