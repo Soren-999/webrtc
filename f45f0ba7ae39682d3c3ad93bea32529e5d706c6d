@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f790df94_f2a2efff",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T11:34:04Z",
+      "side": 1,
+      "message": "remove comment; no longer fails.",
+      "fixSuggestions": [
+        {
+          "fixId": "621a0168_f7a1757a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1811,
+                "startChar": 0,
+                "endLine": 1812,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
