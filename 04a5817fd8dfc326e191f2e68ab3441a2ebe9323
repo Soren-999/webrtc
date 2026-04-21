@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4bb0bc_3f2605b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T07:55:04Z",
+      "side": 1,
+      "message": "This was the sentence I was reacting to - this CL seems to replace sequences of blocking calls with a single blocking call (good), but the signaling thread will still wait in the Run() operation for all the dispatched calls to finish before continuing.\n\nI see true async operation down the line, but I don\u0027t see it in this CL. Suggest just deleting that claim from the CL description.",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1cb17fb0_4430d7d5",
@@ -14,6 +31,23 @@
       "writtenOn": "2026-04-21T06:31:30Z",
       "side": 1,
       "message": "I like the CL (increased use of batcher), but don\u0027t quite see where the parallelism enters - batcher.Run() is still a synchronous call.",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83342c4f_b21e0074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T07:55:04Z",
+      "side": 1,
+      "message": "+1 on the code, my beef seems to be with the description.",
       "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -49,6 +83,24 @@
       "side": 1,
       "message": "Here, in AddTransceiver, the behavior is unchanged. I\u0027m sure this case could be improved but since it\u0027s about one transceiver, this part is still the same.\n(see other comments for where we collect multiple tasks)",
       "parentUuid": "d6c5a6de_31045a56",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2012cd0d_734fe286",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T07:55:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f7fe4754_086ccbbc",
       "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
