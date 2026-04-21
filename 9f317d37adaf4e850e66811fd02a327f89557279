@@ -16,6 +16,23 @@
       "message": "Seems Gemini did a good job of fixing the review comments. Thanks!",
       "revId": "9f317d37adaf4e850e66811fd02a327f89557279",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef31ba3c_88b69a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:38:15Z",
+      "side": 1,
+      "message": "One last resolution.",
+      "revId": "9f317d37adaf4e850e66811fd02a327f89557279",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
