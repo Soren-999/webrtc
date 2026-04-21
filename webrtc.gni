@@ -1320,6 +1320,10 @@ template("rtc_cc_test") {
         {
           label = get_label_info(":$_lib_target_name", "label_no_toolchain")
           type = "rtc_cc_test"
+          if (defined(invoker.data)) {
+            data = []
+            data = invoker.data
+          }
         },
       ]
     }
