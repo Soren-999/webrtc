@@ -34,6 +34,24 @@
       "parentUuid": "7c0c363d_f7af850a",
       "revId": "37eb06ab95afe06ece17e82606fdc99fc3077f6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f497bc83_52bbcf98",
+        "filename": "test/fake_encoded_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-21T21:16:11Z",
+      "side": 1,
+      "message": "Ah. It\u0027s `make_unique\u003cFakeEncodedFrame\u003e()` which uses `new FakeEncodedFrame()` which value-initializes to `0`. I\u0027ll mimic that.",
+      "parentUuid": "105cafa1_6125afde",
+      "revId": "37eb06ab95afe06ece17e82606fdc99fc3077f6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
