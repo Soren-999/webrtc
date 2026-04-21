@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'c2ee2515c02dc844a33ff220c43e66c017315b81',
+  'chromium_revision': '9b1af1c3bfa10271c6f92691e32659acea5f941c',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@556df877e24f791d6dcc8e12c34fd08e115fd6ab',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@af7dc34155b8f3e5353283631a94db25c4e2e0a1',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@7df24fbba23ba17c2454838b38c5763798b71cfb',
+    'https://chromium.googlesource.com/chromium/src/testing@39eb4bd15322d56c4fbb9ed1d2168a66d34c568c',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@b61ee6f3e5303b19bef881a229be2de67089d5eb',
+    'https://chromium.googlesource.com/chromium/src/third_party@924903efc3efe4b25f8ce79a8c99e4f131542aa3',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -488,7 +488,7 @@ deps = {
   },
 
   'src/third_party/boringssl/src':
-    'https://boringssl.googlesource.com/boringssl.git@81fa30a30ff1df2f468df505588be46d8ac042c9',
+    'https://boringssl.googlesource.com/boringssl.git@9bd9c4967a2eacd888fcee15d94fe48cedf34b63',
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@8be0e3114685fcc1589561067282edf75ea1259a',
   'src/third_party/catapult':
@@ -505,7 +505,7 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@e16ce5a52dbf64646a1de370f562672bbeb9d9f4',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@1ea94929dc77e2b9b9b9e2ede3bbc0f39c10ebc9',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@b5e18fb9da84e26ceef30d4e4886696bf59337c0',
   'src/third_party/flatbuffers/src':
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@af3c53b17658c2ceb1ed64ed6598ebbe6eaf1af6',
+    'https://chromium.googlesource.com/chromium/src/tools@07a3d55930d812f9368ca4da30ab2821ef2dc01e',
 
   'src/third_party/espresso': {
       'packages': [
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': '0FklS2_YvJIgCN2_RNwdErabbGyz_JHUEJID6jmuASUC',
+          'version': '5s9QgfY3Js0dWv1OZ8f8FrDyjPaaGX68nLCB3XBWSxoC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
