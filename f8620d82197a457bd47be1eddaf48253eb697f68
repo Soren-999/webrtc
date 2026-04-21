@@ -40,6 +40,30 @@
       ],
       "revId": "f8620d82197a457bd47be1eddaf48253eb697f68",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6082515a_a159c8c1",
+        "filename": "webrtc.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-04-21T07:33:32Z",
+      "side": 1,
+      "message": "Yep, if we can infer this from the rtc_cc_test I think it is more clear.",
+      "parentUuid": "5473d0c1_aae369de",
+      "range": {
+        "startLine": 1416,
+        "startChar": 8,
+        "endLine": 1416,
+        "endChar": 18
+      },
+      "revId": "f8620d82197a457bd47be1eddaf48253eb697f68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
