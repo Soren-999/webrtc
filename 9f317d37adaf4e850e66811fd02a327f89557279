@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b74f52_4da1ce79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Seems Gemini did a good job of fixing the review comments. Thanks!",
+      "revId": "9f317d37adaf4e850e66811fd02a327f89557279",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

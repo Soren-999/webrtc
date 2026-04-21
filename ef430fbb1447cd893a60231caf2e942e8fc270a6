@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65eac14_4ea7ec5b",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c525c2_eab26791",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6eb0698_ca06788e",
@@ -82,6 +106,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ec91b4_3d421e6e",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6eb0698_ca06788e",
+      "range": {
+        "startLine": 5239,
+        "startChar": 0,
+        "endLine": 5241,
+        "endChar": 79
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e2e7cf2_7b99b6a9",
@@ -95,6 +143,30 @@
       "writtenOn": "2026-04-21T09:16:36Z",
       "side": 1,
       "message": "can you please expand most autos in the new tests\n\n(result of `make_ref_counted` is clear from the context, but other autos are not trivial)",
+      "range": {
+        "startLine": 5249,
+        "startChar": 2,
+        "endLine": 5249,
+        "endChar": 6
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab14b9ff_400df757",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5249,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2e7cf2_7b99b6a9",
       "range": {
         "startLine": 5249,
         "startChar": 2,
@@ -220,6 +292,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2386a7bf_84cc1a98",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5250,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ab2db9_33db3a28",
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c20651b_3a199c22",
@@ -237,6 +327,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c2015d_d1c24a85",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c20651b_3a199c22",
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1d4539f_87b7fff7",
@@ -250,6 +358,30 @@
       "writtenOn": "2026-04-21T09:16:36Z",
       "side": 1,
       "message": "there is nicer api:\n\n`std::string sdp \u003d answer-\u003eToString();`\n\nI\u0027m not sure if you want to keep this assertion:\n`ASSERT_THAT(sdp, Not(IsEmpty()));` or `ASSERT_FALSE(sdp.empty());`",
+      "range": {
+        "startLine": 5274,
+        "startChar": 0,
+        "endLine": 5275,
+        "endChar": 38
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0565ab_2f92982c",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5275,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d4539f_87b7fff7",
       "range": {
         "startLine": 5274,
         "startChar": 0,
@@ -313,6 +445,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6bd34fdd_1e0fc816",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6725f305_9cf25b4f",
+      "range": {
+        "startLine": 5285,
+        "startChar": 0,
+        "endLine": 5285,
+        "endChar": 54
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4e694875_343bfa56",
         "filename": "pc/peer_connection_integrationtest.cc",
         "patchSetId": 6
@@ -324,6 +480,24 @@
       "writtenOn": "2026-04-21T09:16:36Z",
       "side": 1,
       "message": "feels brittle to rely on absence of certain log string. If log line is changed, then test may start to pass for the wrong reason.\n\nIs there a more relibable way to detect raw packets? can such packets be detected by intercepting network transport?",
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f91730_ad79d789",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T10:35:47Z",
+      "side": 1,
+      "message": "Added an explicit check on IsDtlsActive() above. Leaving the logging thing in just in case it triggers again.",
+      "parentUuid": "4e694875_343bfa56",
       "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
