@@ -204,7 +204,7 @@ class VideoReceiveStream2
 
   RecordingState SetAndGetRecordingState(RecordingState state,
                                          bool generate_key_frame) override;
-  void GenerateKeyFrame() override;
+  void GenerateKeyFrame(bool drop_pending_frames = false) override;
 
   void UpdateRtxSsrc(uint32_t ssrc) override;
 

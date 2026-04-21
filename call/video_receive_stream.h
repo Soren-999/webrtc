@@ -319,7 +319,7 @@ class VideoReceiveStreamInterface : public MediaReceiveStreamInterface {
                                                  bool generate_key_frame) = 0;
 
   // Cause eventual generation of a key frame from the sender.
-  virtual void GenerateKeyFrame() = 0;
+  virtual void GenerateKeyFrame(bool drop_pending_frames = false) = 0;
 
   // Sets or clears a flexfec RTP sink. This affects `rtp.packet_sink_` and
   // `rtp.protected_by_flexfec` parts of the configuration. Must be called on

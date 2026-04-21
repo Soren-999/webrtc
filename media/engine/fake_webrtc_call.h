@@ -299,7 +299,7 @@ class FakeVideoReceiveStream final : public VideoReceiveStreamInterface {
       bool /* generate_key_frame */) override {
     return RecordingState();
   }
-  void GenerateKeyFrame() override {}
+  void GenerateKeyFrame(bool drop_pending_frames = false) override {}
 
   void SetRtcpMode(RtcpMode mode) override { config_.rtp.rtcp_mode = mode; }
 

@@ -1147,10 +1147,19 @@ VideoReceiveStream2::SetAndGetRecordingState(RecordingState state,
   return old_state;
 }
 
-void VideoReceiveStream2::GenerateKeyFrame() {
+void VideoReceiveStream2::GenerateKeyFrame(bool drop_pending_frames) {
   RTC_DCHECK_RUN_ON(&packet_sequence_checker_);
   RequestKeyFrame(env_.clock().CurrentTime());
   keyframe_generation_requested_ = true;
+  if (drop_pending_frames) {
+    // When the caller knows the decoder's reference frames are stale
+    // (e.g. after app backgrounding with simulcast layer switching),
+    // tell the buffer controller to drop non-keyframes until a fresh
+    // keyframe arrives. Without this, stale P-frames are decoded against
+    // corrupt reference frames, causing visual artifacts.
+    keyframe_required_ = true;
+    buffer_->StartNextDecode(true);
+  }
 }
 
 void VideoReceiveStream2::UpdateRtxSsrc(uint32_t ssrc) {
