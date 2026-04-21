@@ -18,6 +18,92 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa03a325_c6a1be13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T08:06:45Z",
+      "side": 1,
+      "message": "I asked Gemini to review the CL. If it\u0027s right about the inverted logic, it also suggests that tests are insufficient to detect this error.\n\nHaven\u0027t looked at it by hand yet.",
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c4e204_d711f869",
+        "filename": "pc/jsep_transport.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T08:06:45Z",
+      "side": 1,
+      "message": "Typo: `crytex_policy` -\u003e `cryptex_policy`.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd7716e_ce0d58a2",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T08:06:45Z",
+      "side": 1,
+      "message": "This should be `kCryptexPolicyUsageRequire` instead of `kCryptexPolicyUsageDisabled`.",
+      "range": {
+        "startLine": 2219,
+        "startChar": 0,
+        "endLine": 2219,
+        "endChar": 0
+      },
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db77ed9_b6599866",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2223,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T08:06:45Z",
+      "side": 1,
+      "message": "The boundary for `RTC_HISTOGRAM_ENUMERATION` is the number of possible values. Since `kCryptexPolicyUsageMax` is the last enum value used for the count, `kCryptexPolicyUsageMax` is sufficient as the boundary. Adding `+ 1` creates an unnecessary extra bucket.",
+      "range": {
+        "startLine": 2223,
+        "startChar": 0,
+        "endLine": 2223,
+        "endChar": 0
+      },
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e3213b6_63251589",
@@ -31,6 +117,29 @@
       "writtenOn": "2026-04-20T17:02:03Z",
       "side": 1,
       "message": "I think I modelled this after extmap-allowed mixed but would prefer kSession here, in particular since this is declarative. See the changes to the unit tests in the last PS.",
+      "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7079c8_6e912dbf",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T08:06:45Z",
+      "side": 1,
+      "message": "The logic here is inverted and doesn\u0027t handle packets without header extensions correctly. \n\nIf `require_cryptex_` is true, we want to fail only if the profile *is* a known cleartext ID (0xBEDE or 0x1000) after decryption (or rather, if it was cleartext before libsrtp potentially changed it, though libsrtp 2.x doesn\u0027t change it on unprotect yet). \n\nAlso, if the packet has no extensions (`extension_profile \u003d\u003d nullopt`), this check should probably be skipped.\n\nSuggested fix:\n```cpp\nif (err \u003d\u003d srtp_err_status_ok \u0026\u0026 require_cryptex_ \u0026\u0026 extension_profile.has_value() \u0026\u0026\n    (extension_profile \u003d\u003d 0xBEDE || extension_profile \u003d\u003d 0x1000)) {\n  err \u003d kSrtpErrorCodeBoundary - 1;\n}\n```",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 0
+      },
       "revId": "2d7fa90d6e6908eaeeea7f1ce35f7c77186a952c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
