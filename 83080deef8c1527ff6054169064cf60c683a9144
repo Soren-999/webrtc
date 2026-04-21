@@ -63,6 +63,30 @@
       },
       "revId": "83080deef8c1527ff6054169064cf60c683a9144",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ca9ec7_a199d990",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-04-21T05:14:43Z",
+      "side": 1,
+      "message": "Thanks for the feedback. Updated the patch to add an optional `drop_pending_frames` parameter (default false) instead of unconditionally setting `keyframe_required_`. Existing callers are unaffected — only callers that know the decoder state is stale (e.g. after app backgrounding with simulcast) pass `true`. Filed bug: https://issues.webrtc.org/issues/504686737",
+      "parentUuid": "5fcc10a0_20d2d476",
+      "range": {
+        "startLine": 1167,
+        "startChar": 2,
+        "endLine": 1167,
+        "endChar": 20
+      },
+      "revId": "83080deef8c1527ff6054169064cf60c683a9144",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
