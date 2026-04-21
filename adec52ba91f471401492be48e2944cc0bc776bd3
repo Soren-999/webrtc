@@ -1,0 +1,346 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd338312_d381e9f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T08:42:16Z",
+      "side": 1,
+      "message": "just some readability comments",
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13868259_4541202c",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T08:42:16Z",
+      "side": 1,
+      "message": "at this point `ssrc` and `ssrc_` have the same value,\nso might be cleaner to capture `ssrc`",
+      "range": {
+        "startLine": 863,
+        "startChar": 23,
+        "endLine": 863,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1fd2cbe1_42a04390",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 863,
+                "startChar": 0,
+                "endLine": 864,
+                "endChar": 0
+              },
+              "replacement": "  return [this, ssrc]() mutable\n"
+            }
+          ]
+        }
+      ],
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f401098_c1b436ab",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T08:42:16Z",
+      "side": 1,
+      "message": "wonder if it could be simpler to return an empty \u0027FinalizerTask\u0027 if params_modified is false.\n\n```\nif (params.modified) {\n  return ScopedOperationsBatcher::FinalizerTask([this, current_parameters \u003d std::move(current_parameters)]() mutable {\n    RTC_DCHECK_RUN_ON(signaling_thread_);\n    cached_parameters_ \u003d std::move(current_parameters);\n  }\n} else {\n  return ScopedOperationsBatcher::FinalizerTask();\n}\n```",
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830ae128_f01d99dc",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T08:42:16Z",
+      "side": 1,
+      "message": "\u0027GetSet\u0027 combination looks strange.\nI wonder if it would be easier to read if \u0027Get\u0027 prefix is omitted, if \u0027Task\u0027 suffix would be sufficient.\n\nTo avoid accidental misuse where returned task is ignored you may also add [[nodiscard]] attribute (on the other hand.... such functionality might be better to build in into `BatchTask[WithFinalizer]` types themself somehow as it practically always an error to ignore and just delete such task)",
+      "range": {
+        "startLine": 75,
+        "startChar": 58,
+        "endLine": 75,
+        "endChar": 72
+      },
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c157d158_400f35fe",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T08:42:16Z",
+      "side": 1,
+      "message": "http://go/cstyle#Inputs_and_Outputs\n“When ordering function parameters, put all input-only parameters before any output parameters.”\n\n`sender` is input/output parameter",
+      "range": {
+        "startLine": 572,
+        "startChar": 15,
+        "endLine": 572,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "de3f01c2_0605d016",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 220,
+                "startChar": 0,
+                "endLine": 221,
+                "endChar": 0
+              },
+              "replacement": "    SetSsrc(kAudioSsrc, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "    SetSsrc(ssrc, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 572,
+                "startChar": 0,
+                "endLine": 573,
+                "endChar": 0
+              },
+              "replacement": "  void SetSsrc(uint32_t ssrc, RtpSenderInternal* sender) {\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 809,
+                "startChar": 0,
+                "endLine": 810,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kAudioSsrc, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 824,
+                "startChar": 0,
+                "endLine": 825,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrc, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 834,
+                "startChar": 0,
+                "endLine": 835,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kAudioSsrc, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 848,
+                "startChar": 0,
+                "endLine": 849,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kAudioSsrc, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 859,
+                "startChar": 0,
+                "endLine": 860,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrc, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 872,
+                "startChar": 0,
+                "endLine": 873,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrc, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 883,
+                "startChar": 0,
+                "endLine": 884,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(0, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 892,
+                "startChar": 0,
+                "endLine": 893,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(0, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 910,
+                "startChar": 0,
+                "endLine": 911,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(0, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 919,
+                "startChar": 0,
+                "endLine": 920,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kAudioSsrc2, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 932,
+                "startChar": 0,
+                "endLine": 933,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrc2, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 1043,
+                "startChar": 0,
+                "endLine": 1044,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(1, audio_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 1317,
+                "startChar": 0,
+                "endLine": 1318,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrcSimulcast, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 1362,
+                "startChar": 0,
+                "endLine": 1363,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrcSimulcast, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 1871,
+                "startChar": 0,
+                "endLine": 1872,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrc, video_rtp_sender_.get());\n"
+            },
+            {
+              "path": "pc/rtp_sender_receiver_unittest.cc",
+              "range": {
+                "startLine": 2089,
+                "startChar": 0,
+                "endLine": 2090,
+                "endChar": 0
+              },
+              "replacement": "  SetSsrc(kVideoSsrc, video_rtp_sender_.get());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b767b0c_fa13784f",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T08:42:16Z",
+      "side": 1,
+      "message": "because it is assumed it can\u0027t be nullptr, pass by reference",
+      "range": {
+        "startLine": 572,
+        "startChar": 15,
+        "endLine": 572,
+        "endChar": 34
+      },
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
