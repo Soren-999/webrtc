@@ -18,6 +18,7 @@
 #include "test/create_frame_generator_capturer.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
+#include "test/testsupport/file_utils.h"
 #include "test/time_controller/simulated_time_controller.h"
 
 namespace webrtc {
@@ -96,6 +97,10 @@ TEST(FrameGeneratorCapturerTest, ChangeResolution) {
 TEST(FrameGeneratorCapturerTest, AllowZeroHertz) {
   GlobalSimulatedTimeController time(Timestamp::Seconds(1000));
   FrameGeneratorCapturerConfig config;
+  config.image_slides->paths.push_back(
+      test::ResourcePath("foreman_cif_short", "yuv"));
+  config.image_slides->width = 352;
+  config.image_slides->height = 288;
   config.image_slides->framerate = 30;
   config.image_slides->change_interval = TimeDelta::Millis(500);
   config.allow_zero_hertz = true;
@@ -113,6 +118,10 @@ TEST(FrameGeneratorCapturerTest, AllowZeroHertz) {
 TEST(FrameGeneratorCapturerTest, AllowZeroHertzMinimumFps) {
   GlobalSimulatedTimeController time(Timestamp::Seconds(1000));
   FrameGeneratorCapturerConfig config;
+  config.image_slides->paths.push_back(
+      test::ResourcePath("foreman_cif_short", "yuv"));
+  config.image_slides->width = 352;
+  config.image_slides->height = 288;
   config.image_slides->framerate = 1;
   config.image_slides->change_interval = TimeDelta::Seconds(11);
   config.allow_zero_hertz = true;
