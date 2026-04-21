@@ -16,12 +16,13 @@
 
 #include "absl/strings/str_format.h"
 #include "api/sequence_checker.h"
+#include "api/units/time_delta.h"
+#include "api/units/timestamp.h"
 #include "modules/desktop_capture/mac/desktop_frame_iosurface.h"
 #include "modules/desktop_capture/shared_desktop_frame.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/synchronization/mutex.h"
 #include "rtc_base/thread_annotations.h"
-#include "rtc_base/time_utils.h"
 #include "sck_picker_handle.h"
 #include "sdk/objc/helpers/scoped_cftyperef.h"
 
@@ -267,7 +268,7 @@ void ScreenCapturerSck::SetMaxFrameRate(uint32_t max_frame_rate) {
 
 void ScreenCapturerSck::CaptureFrame() {
   RTC_DCHECK_RUN_ON(&api_checker_);
-  int64_t capture_start_time_millis = webrtc::TimeMillis();
+  Timestamp capture_start_time = capture_options_.clock().CurrentTime();
 
   if (permanent_error_) {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this
@@ -306,7 +307,8 @@ void ScreenCapturerSck::CaptureFrame() {
   if (frame) {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this
                         << " CaptureFrame() -> SUCCESS";
-    frame->set_capture_time_ms(webrtc::TimeSince(capture_start_time_millis));
+    frame->set_capture_time_ms(
+        (capture_options_.clock().CurrentTime() - capture_start_time).ms());
     callback_->OnCaptureResult(Result::SUCCESS, std::move(frame));
   } else {
     RTC_LOG(LS_VERBOSE) << "ScreenCapturerSck " << this
