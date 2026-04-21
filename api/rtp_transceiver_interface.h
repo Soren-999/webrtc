@@ -187,6 +187,8 @@ class RTC_EXPORT RtpTransceiverInterface : public RefCountInterface {
     return std::nullopt;
   }
 
+  virtual bool rtpHeaderEncryptionNegotiated() const = 0;
+
  protected:
   ~RtpTransceiverInterface() override = default;
 };
