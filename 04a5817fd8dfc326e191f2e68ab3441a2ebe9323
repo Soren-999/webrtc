@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "12101f85_cb90fc59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T08:38:25Z",
+      "side": 1,
+      "message": "noticed the +1. I\u0027ve removed \"asynchronous\" from the title, replaced with \"Batch up blocking calls\". I left the word asynchronus in this sentence: \"support media channel and sender creation asynchronously on the worker thread\", since that is supported in the transceiver class, but made it clear that there is still a blocking call with this CL.",
+      "parentUuid": "f7b45bc4_b18ac9a4",
+      "revId": "04a5817fd8dfc326e191f2e68ab3441a2ebe9323",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1cb17fb0_4430d7d5",
