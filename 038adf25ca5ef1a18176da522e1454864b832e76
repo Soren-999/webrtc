@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae49ecc4_fb0d9490",
+        "filename": "modules/desktop_capture/linux/wayland/shared_screencast_stream.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T19:54:48Z",
+      "side": 1,
+      "message": "is it guaranteed that `mouse_cursor_` is always modified (created/destroyed) on the same thread? (maybe mouse_cursor_position_ too?)\nIf so, then a future change could take advantage of that and not need to grab the lock for read-only operations on that thread.",
+      "revId": "038adf25ca5ef1a18176da522e1454864b832e76",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
