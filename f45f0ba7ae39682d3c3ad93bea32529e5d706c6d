@@ -1,6 +1,210 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d443dc4_4ff9f747",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T12:05:18Z",
+      "side": 1,
+      "message": "\"RFC 8489 section 9\" explicitly enforces this.\n\nhttps://datatracker.ietf.org/doc/html/rfc8489#section-9\n  “Note that agents MUST ignore all attributes that follow MESSAGE-\n   INTEGRITY, with the exception of the MESSAGE-INTEGRITY-SHA256 and\n   FINGERPRINT attributes.  Similarly, agents MUST ignore all attributes\n   that follow the MESSAGE-INTEGRITY-SHA256 attribute if the MESSAGE-\n   INTEGRITY attribute is not present, with the exception of the\n   FINGERPRINT attribute.”\n\n\n(RFC8489 also obsoletes RFC5389)",
+      "range": {
+        "startLine": 661,
+        "startChar": 9,
+        "endLine": 661,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b599ba25_872be396",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 661,
+                "startChar": 0,
+                "endLine": 663,
+                "endChar": 0
+              },
+              "replacement": "      // RFC 8489 section 9 explicitly enforces this.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91acc78f_eb214650",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T12:05:18Z",
+      "side": 1,
+      "message": "may be use \u0027Buffer\u0027 instead of std::vector\u003cuint8_t\u003e\n\nwith buffer you can write\npacket.AppendData(buf.DataView());\nwhile std::vector got similar functionality only in c++23:\npacket.append_range(buf.DataView());",
+      "range": {
+        "startLine": 1780,
+        "startChar": 1,
+        "endLine": 1780,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2a1a6797_e163b1f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/buffer.h\"\n"
+            },
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1780,
+                "startChar": 0,
+                "endLine": 1783,
+                "endChar": 0
+              },
+              "replacement": "  rtc::Buffer packet(buf.DataView());\n"
+            },
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1788,
+                "startChar": 0,
+                "endLine": 1791,
+                "endChar": 0
+              },
+              "replacement": "  packet.AppendData(injector.DataView());\n"
+            },
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1796,
+                "startChar": 0,
+                "endLine": 1797,
+                "endChar": 0
+              },
+              "replacement": "  SetBE16(packet. data() + 2, new_stun_length);\n"
+            },
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1800,
+                "startChar": 0,
+                "endLine": 1801,
+                "endChar": 0
+              },
+              "replacement": "  ByteBufferReader reader(packet.data(), packet.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d68e252_b9429c90",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T12:05:18Z",
+      "side": 1,
+      "message": "why reinterpret_cast?\nByteBufferWriter::Data already returns `const uint8_t`.",
+      "range": {
+        "startLine": 1781,
+        "startChar": 6,
+        "endLine": 1781,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cede3d36_9e8f3130",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1780,
+                "startChar": 0,
+                "endLine": 1783,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cuint8_t\u003e packet(buf.Data(), buf.Data() + buf.Length());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688a14e5_7e3e689f",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T12:05:18Z",
+      "side": 1,
+      "message": "may be write new code avoiding unsafe buffer warnings:\n`SetBE16(std::span(packet).subspan(2, 2), new_stun_length);`",
+      "range": {
+        "startLine": 1796,
+        "startChar": 10,
+        "endLine": 1796,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f45c0e9c_a13b7aa2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 1796,
+                "startChar": 0,
+                "endLine": 1797,
+                "endChar": 0
+              },
+              "replacement": "  SetBE16(std::span(packet).subspan(2, 2), new_stun_length);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f790df94_f2a2efff",
@@ -32,6 +236,23 @@
           ]
         }
       ],
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598a384f_f18147b7",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T12:05:18Z",
+      "side": 1,
+      "message": "Do you want a test that fingerprint attribute is note ignored?",
       "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
