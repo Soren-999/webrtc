@@ -164,6 +164,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0a09df_a4f3e068",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T13:21:45Z",
+      "side": 1,
+      "message": "I think Gemini was cloning surrounding code. This shouldn\u0027t be that hard.",
+      "parentUuid": "1d68e252_b9429c90",
+      "range": {
+        "startLine": 1781,
+        "startChar": 6,
+        "endLine": 1781,
+        "endChar": 39
+      },
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "688a14e5_7e3e689f",
@@ -205,6 +229,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5914e52c_a1c9f528",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T13:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688a14e5_7e3e689f",
+      "range": {
+        "startLine": 1796,
+        "startChar": 10,
+        "endLine": 1796,
+        "endChar": 50
+      },
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f790df94_f2a2efff",
@@ -236,6 +284,24 @@
           ]
         }
       ],
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e760f438_074b2eef",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T13:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f790df94_f2a2efff",
       "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
