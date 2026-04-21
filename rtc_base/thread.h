@@ -581,9 +581,7 @@ class RTC_LOCKABLE RTC_EXPORT Thread : public TaskQueueBase {
 // thread, and provides utilities for testing with threads. It also does not
 // expose a direct dependency on webrtc::Thread.
 //
-class [[deprecated(
-    "Use test::RunLoop or GlobalSimulatedTimeController")]] AutoThread
-    : public Thread {
+class AutoThread : public Thread {
  public:
   AutoThread();
   ~AutoThread() override;
@@ -600,9 +598,7 @@ class [[deprecated(
 // NOTE: Use test::RunLoop instead of AutoSocketServerThread as it also adopts
 // the current thread, and provides utilities for testing with threads. It also
 // does not expose a direct dependency on webrtc::Thread.
-class [[deprecated(
-    "Use test::RunLoop or "
-    "GlobalSimulatedTimeController")]] AutoSocketServerThread : public Thread {
+class AutoSocketServerThread : public Thread {
  public:
   explicit AutoSocketServerThread(SocketServer* ss);
   ~AutoSocketServerThread() override;
