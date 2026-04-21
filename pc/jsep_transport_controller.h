@@ -325,11 +325,11 @@ class JsepTransportController final {
       const SessionDescription* remote_desc) RTC_RUN_ON(network_thread_);
   RTCError ValidateContent(const ContentInfo& content_info);
 
-  void HandleRejectedContent(const ContentInfo& content_info)
+  void HandleRejectedContent(const ContentInfo& content_info, SdpType type)
       RTC_RUN_ON(network_thread_);
   bool HandleBundledContent(const ContentInfo& content_info,
-                            const ContentGroup& bundle_group)
-      RTC_RUN_ON(network_thread_);
+                            const ContentGroup& bundle_group,
+                            SdpType type) RTC_RUN_ON(network_thread_);
 
   JsepTransportDescription CreateJsepTransportDescription(
       const ContentInfo& content_info,

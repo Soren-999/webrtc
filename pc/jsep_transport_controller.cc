@@ -735,7 +735,7 @@ RTCError JsepTransportController::ApplyDescription_n(
 
     if (content_info.rejected) {
       // This may cause groups to be removed from |bundles_.bundle_groups()|.
-      HandleRejectedContent(content_info);
+      HandleRejectedContent(content_info, type);
       continue;
     }
 
@@ -746,7 +746,8 @@ RTCError JsepTransportController::ApplyDescription_n(
     // configure their transport to be the same as the BUNDLE-tagged transport.
     if (established_bundle_group &&
         content_info.mid() != *established_bundle_group->FirstContentName()) {
-      if (!HandleBundledContent(content_info, *established_bundle_group)) {
+      if (!HandleBundledContent(content_info, *established_bundle_group,
+                                type)) {
         return RTCError(RTCErrorType::INVALID_PARAMETER,
                         "Failed to process the bundled m= section with "
                         "mid='" +
@@ -1040,7 +1041,8 @@ RTCError JsepTransportController::ValidateContent(
 }
 
 void JsepTransportController::HandleRejectedContent(
-    const ContentInfo& content_info) {
+    const ContentInfo& content_info,
+    SdpType type) {
   // If the content is rejected, let the
   // BaseChannel/SctpTransport change the RtpTransport/DtlsTransport first,
   // then destroy the JsepTransport.
@@ -1065,7 +1067,8 @@ void JsepTransportController::HandleRejectedContent(
 
 bool JsepTransportController::HandleBundledContent(
     const ContentInfo& content_info,
-    const ContentGroup& bundle_group) {
+    const ContentGroup& bundle_group,
+    SdpType type) {
   TRACE_EVENT0("webrtc", "JsepTransportController::HandleBundledContent");
   RTC_DCHECK(bundle_group.FirstContentName());
   auto jsep_transport =
