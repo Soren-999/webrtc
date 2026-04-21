@@ -785,11 +785,10 @@ TEST(IPAddressTest, TestNormalizeWithCheckForEmbeddedIPv4Address) {
   EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
 
   // 6to4 (RFC 3056) normalization: 2002:c0a8:0701::
+  // The IPv4 address is embedded in the third to the sixth byte.
   EXPECT_TRUE(IPFromString("2002:c0a8:0701::", &addr));
   addr = addr.NormalizeWithCheckForEmbeddedIPv4Address();
-  // TODO: crbug.com/497635018 - consider reenabling if 6to4 addresses
-  // should be mapped.
-  // EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
+  EXPECT_EQ(addr, IPAddress(kIPv4RFC1918Addr));
 
   // Teredo (RFC 4380) normalization: 2001:0000:....:3f57:f8fe
   // Embedded IPv4 is at the end, bit-flipped.

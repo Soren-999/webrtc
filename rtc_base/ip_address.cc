@@ -200,14 +200,11 @@ IPAddress IPAddress::NormalizeWithCheckForEmbeddedIPv4Address() const {
     in_addr addr = ExtractMappedAddress(u_.ip6);
     return IPAddress(addr);
   }
-  // TODO: crbug.com/497635018 - consider whether 6to4 addresses that map
-  // to "local" IPv4 networks should be considered "local".
-  // Enabling this mapping breaks downstream testing.
-  // if (IPIs6To4(*this)) {
-  //  in_addr addr;
-  //  ::memcpy(&addr.s_addr, &u_.ip6.s6_addr[2], sizeof(addr.s_addr));
-  //  return IPAddress(addr);
-  //}
+  if (IPIs6To4(*this)) {
+    in_addr addr;
+    ::memcpy(&addr.s_addr, &u_.ip6.s6_addr[2], sizeof(addr.s_addr));
+    return IPAddress(addr);
+  }
   if (IPIsTeredo(*this)) {
     in_addr addr;
     ::memcpy(&addr.s_addr, &u_.ip6.s6_addr[12], sizeof(addr.s_addr));
