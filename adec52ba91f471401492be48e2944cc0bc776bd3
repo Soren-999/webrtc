@@ -61,6 +61,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "91420157_a846fcb6",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T21:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13868259_4541202c",
+      "range": {
+        "startLine": 863,
+        "startChar": 23,
+        "endLine": 863,
+        "endChar": 28
+      },
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4f401098_c1b436ab",
         "filename": "pc/rtp_sender.cc",
         "patchSetId": 9
@@ -78,6 +102,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5300063_02f8cbad",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T21:04:47Z",
+      "side": 1,
+      "message": "Yes, simpler and safer. done.",
+      "parentUuid": "4f401098_c1b436ab",
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "830ae128_f01d99dc",
         "filename": "pc/rtp_sender.h",
         "patchSetId": 9
@@ -89,6 +131,30 @@
       "writtenOn": "2026-04-21T08:42:16Z",
       "side": 1,
       "message": "\u0027GetSet\u0027 combination looks strange.\nI wonder if it would be easier to read if \u0027Get\u0027 prefix is omitted, if \u0027Task\u0027 suffix would be sufficient.\n\nTo avoid accidental misuse where returned task is ignored you may also add [[nodiscard]] attribute (on the other hand.... such functionality might be better to build in into `BatchTask[WithFinalizer]` types themself somehow as it practically always an error to ignore and just delete such task)",
+      "range": {
+        "startLine": 75,
+        "startChar": 58,
+        "endLine": 75,
+        "endChar": 72
+      },
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bb9573_b0fa33ed",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T21:04:47Z",
+      "side": 1,
+      "message": "Agree that it looks strange. I was following a previous \"sort of\" or possibly emerging convention of \"Get\u003cFoo\u003eTask\" but agree that it looks strange and that Task should be enough to convey that there\u0027s a task (or two) involved after the initial call that returns the task.",
+      "parentUuid": "830ae128_f01d99dc",
       "range": {
         "startLine": 75,
         "startChar": 58,
@@ -338,6 +404,54 @@
         "startChar": 15,
         "endLine": 572,
         "endChar": 34
+      },
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9893b53_2b6d73c9",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T21:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b767b0c_fa13784f",
+      "range": {
+        "startLine": 572,
+        "startChar": 15,
+        "endLine": 572,
+        "endChar": 34
+      },
+      "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b314d5_82d294e6",
+        "filename": "pc/rtp_sender_receiver_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-21T21:04:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c157d158_400f35fe",
+      "range": {
+        "startLine": 572,
+        "startChar": 15,
+        "endLine": 572,
+        "endChar": 55
       },
       "revId": "adec52ba91f471401492be48e2944cc0bc776bd3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
