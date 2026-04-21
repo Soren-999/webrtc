@@ -319,6 +319,10 @@ PeerScenarioClient::PeerScenarioClient(
   pc_factory_ = CreateModularPeerConnectionFactory(std::move(pcf_deps));
   PeerConnectionFactoryInterface::Options pc_options;
   pc_options.disable_encryption = config.disable_encryption;
+  if (config.disable_encryption == false) {
+    config.rtc_config.crypto_options.srtp.cryptex_policy =
+        CryptoOptions::Srtp::CryptexPolicy::kDisabled;
+  }
   pc_factory_->SetOptions(pc_options);
 
   PeerConnectionDependencies pc_deps(observer_.get());
