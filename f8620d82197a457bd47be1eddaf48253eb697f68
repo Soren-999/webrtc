@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5473d0c1_aae369de",
+        "filename": "webrtc.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-21T07:29:04Z",
+      "side": 1,
+      "message": "This might be inferred by an rtc_cc_tests value, up to the reviewer.",
+      "range": {
+        "startLine": 1416,
+        "startChar": 8,
+        "endLine": 1416,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aafba4b3_ce785489",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "webrtc.gni",
+              "range": {
+                "startLine": 1416,
+                "startChar": 0,
+                "endLine": 1419,
+                "endChar": 0
+              },
+              "replacement": "    shard_timeout \u003d 900\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f8620d82197a457bd47be1eddaf48253eb697f68",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
