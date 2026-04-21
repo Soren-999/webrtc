@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0994d8_8d0a089c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "not familiar with sdp negotiation to quickly evaluate the fix, need to read up on it a bit.\n\nMeanwhile some readability suggestions how to make tests a bit easier to follow",
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c525c2_eab26791",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "issues.webrtc.org doesn\u0027t take legacy monorail numbers into account, so this link now leads to a different issue.\nEither keep using \u0027bugs\u0027, or use post-monorail migration issue number ( 42228228 )\nor better both: bugs.webrtc.org/42228228",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f01b1d92_a8ea10ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_collection.cc",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  // TODO: bugs.webrtc.org/42228228 - Evaluate whether a PR-Answer can establish\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6eb0698_ca06788e",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "there is shorter version of WaitUntil when condition is boolean.\n`ASSERT_TRUE(WaitUntil([\u0026] { return SignalingStateStable(); });`",
+      "range": {
+        "startLine": 5239,
+        "startChar": 0,
+        "endLine": 5241,
+        "endChar": 79
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2e7cf2_7b99b6a9",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5249,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "can you please expand most autos in the new tests\n\n(result of `make_ref_counted` is clear from the context, but other autos are not trivial)",
+      "range": {
+        "startLine": 5249,
+        "startChar": 2,
+        "endLine": 5249,
+        "endChar": 6
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ab2db9_33db3a28",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5250,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n“Compare pointer types to nullptr”\n\n`ASSERT_TRUE(offer !\u003d nullptr);`\nor\n`ASSERT_NE(offer, nullptr);`\nor\n`ASSERT_THAT(offer, NotNull());`\n(or something similar)",
+      "fixSuggestions": [
+        {
+          "fixId": "1a3a9d2a_72d5a20a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5250,
+                "startChar": 0,
+                "endLine": 5251,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5260,
+                "startChar": 0,
+                "endLine": 5261,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer_for_callee, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5271,
+                "startChar": 0,
+                "endLine": 5272,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(answer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5277,
+                "startChar": 0,
+                "endLine": 5278,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(pr_answer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5351,
+                "startChar": 0,
+                "endLine": 5352,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5361,
+                "startChar": 0,
+                "endLine": 5362,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(offer_for_callee, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5372,
+                "startChar": 0,
+                "endLine": 5373,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(answer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5377,
+                "startChar": 0,
+                "endLine": 5378,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(pr_answer, NotNull());\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5393,
+                "startChar": 0,
+                "endLine": 5394,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(final_answer, NotNull());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c20651b_3a199c22",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5254,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "I think this variant of `SetLocalDescription` is marked for deletion.\nIt is feasible to use non-deprecated variant of the `SetLocalDescription` in this test?",
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d4539f_87b7fff7",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5275,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "there is nicer api:\n\n`std::string sdp \u003d answer-\u003eToString();`\n\nI\u0027m not sure if you want to keep this assertion:\n`ASSERT_THAT(sdp, Not(IsEmpty()));` or `ASSERT_FALSE(sdp.empty());`",
+      "range": {
+        "startLine": 5274,
+        "startChar": 0,
+        "endLine": 5275,
+        "endChar": 38
+      },
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6725f305_9cf25b4f",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5285,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "ASSERT_THAT(bundle_group-\u003econtent_names(), SizeIs(2));\n\nhttp://go/c-readability-advice#expect-that-vs-other-expect-\n\"Be specific with test assertions\"",
+      "range": {
+        "startLine": 5285,
+        "startChar": 0,
+        "endLine": 5285,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c61b5c50_d6b984de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::SizeIs;\n"
+            },
+            {
+              "path": "pc/peer_connection_integrationtest.cc",
+              "range": {
+                "startLine": 5285,
+                "startChar": 0,
+                "endLine": 5286,
+                "endChar": 0
+              },
+              "replacement": "  ASSERT_THAT(bundle_group-\u003econtent_names(), SizeIs(2));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e694875_343bfa56",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5321,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 1,
+      "message": "feels brittle to rely on absence of certain log string. If log line is changed, then test may start to pass for the wrong reason.\n\nIs there a more relibable way to detect raw packets? can such packets be detected by intercepting network transport?",
+      "revId": "ef430fbb1447cd893a60231caf2e942e8fc270a6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

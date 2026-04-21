@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9710b81b_7e339971",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:16:36Z",
+      "side": 0,
+      "message": "please keep functions separated by an empty line",
+      "revId": "8d6366990629f48a1eb8a58bd5239aae91e6ba88",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
