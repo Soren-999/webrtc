@@ -16,6 +16,24 @@
       "message": "This was interesting. With Patchset 1 I hit:\n```\n# Fatal error in: ../../video/video_stream_buffer_controller.cc, line 161\n# last system error: 0\n# Check failed: metadata.receive_time\n# Frame receive time must be set!\n```\nIt seems the code without this commit relies on uninitialized memory being non-zero for `received_time_`.\nHere in patchset 2 I\u0027ve made it fall back to `-1`. Let me know if you have opinions on being more explicit in the test instead, or similar.",
       "revId": "37eb06ab95afe06ece17e82606fdc99fc3077f6d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105cafa1_6125afde",
+        "filename": "test/fake_encoded_frame.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:55:53Z",
+      "side": 1,
+      "message": "I would be surprised if it does. msan bot should have caught such issue.\nI think it would be good to better understand why it start to fail.\nIf you think \u0027FakeEncodedFrame::ReceivedTimestamp should never return an std::nullopt, then change `receive_time_` member to be non-optional and give it a default value in the construction. -1ms doesn\u0027t look like a good default value though: it feels brittle as new code would treat such time as valid (because it is non-nullopt), but older code would treat it as invalid (because it is negative).\nSome artificial value might be better (e.g. `Timestamp::Millis(4\u0027321)` ) to make this type easier to use in tests that do not care about the received time.",
+      "parentUuid": "7c0c363d_f7af850a",
+      "revId": "37eb06ab95afe06ece17e82606fdc99fc3077f6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

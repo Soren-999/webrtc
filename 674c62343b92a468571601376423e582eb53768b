@@ -219,6 +219,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "409f798c_9991a9f8",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-21T09:55:53Z",
+      "side": 1,
+      "message": "by making functions virtual: as long as derived class implement either, recursion would be broken.\n\nRight now code would work incorrectly with classes derived from EncodedFrame that still override \u0027ReceivedTime\u0027, but not \u0027ReceivedTimestamp\u0027 (there are some in downstream code)\n\n[migrating virtual functions in api is tricky as you need to account both for downstream code that calls the api while WebRTC implements it, and downstream code that implements the api, while WebRTC calls it]",
+      "parentUuid": "b10b5e07_d7248f9e",
+      "revId": "674c62343b92a468571601376423e582eb53768b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cac55afb_4f786743",
