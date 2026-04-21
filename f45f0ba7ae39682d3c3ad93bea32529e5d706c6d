@@ -68,6 +68,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "57be8651_7604c906",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-21T13:49:51Z",
+      "side": 1,
+      "message": "It\u0027s actually implicit. I had a beef with Gemini about that - 8489 in one screen, Gemini in the other, and trying to get Gemini to admit that it was paraphrasing not quoting. Irritating - and should be an editorial bug filed on the spec for not being clearer!",
+      "parentUuid": "4a566b29_45e1c37d",
+      "range": {
+        "startLine": 661,
+        "startChar": 9,
+        "endLine": 661,
+        "endChar": 17
+      },
+      "revId": "f45f0ba7ae39682d3c3ad93bea32529e5d706c6d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "91acc78f_eb214650",
         "filename": "api/transport/stun_unittest.cc",
         "patchSetId": 1
