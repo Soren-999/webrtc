@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "24829734_44d3fda4",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T09:24:11Z",
+      "side": 1,
+      "message": "Yes, I think it would be good to have such function not generally available.\nI think dedicated build target with explicit visibility list is the right solution for that.\n(proposing one in the new patchest)\n\nEventually SystemTimeNanos() and SystemTimeMillis should be removed from the \u0027time_utils\u0027\nI\u0027m not even sure chromium should override it... instead it should inject it\u0027s Clock for general usage and avoid classes like PhysicalSocketServer in favor of own implementations of SocketServer and real-time waiting.",
+      "parentUuid": "73bc92b4_f67d8e3b",
+      "range": {
+        "startLine": 174,
+        "startChar": 45,
+        "endLine": 174,
+        "endChar": 60
+      },
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cc7ea3a7_5e128022",
@@ -135,6 +159,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7189ebde_f2c3765c",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T09:24:11Z",
+      "side": 1,
+      "message": "used those constants instead, might be clearer.",
+      "parentUuid": "cc7ea3a7_5e128022",
+      "range": {
+        "startLine": 194,
+        "startChar": 35,
+        "endLine": 194,
+        "endChar": 44
+      },
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f783c3b9_ff72ede6",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T09:24:11Z",
+      "side": 1,
+      "message": "In this file it is already localized to single place.\nI\u0027m unsure if such utility should be generally available, or be restricted to low-level WebRTC utilties, so not doing it within change. Might be a seperate CL that unifies such conversions.",
+      "parentUuid": "1709e2ca_ac8454a8",
+      "range": {
+        "startLine": 194,
+        "startChar": 26,
+        "endLine": 194,
+        "endChar": 45
+      },
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a869873c_f8782c3a",
         "filename": "rtc_base/physical_socket_server.cc",
         "patchSetId": 6
@@ -146,6 +218,30 @@
       "writtenOn": "2026-04-22T09:01:14Z",
       "side": 1,
       "message": "Optional: Could add a utility function for converting from timeval to webrtc::Timestamp. Timestamp::Seconds(tv.tv_sec) + TimeDelta::Micros(tv.tv_usec).",
+      "range": {
+        "startLine": 615,
+        "startChar": 20,
+        "endLine": 616,
+        "endChar": 54
+      },
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b52a58_faf3cf41",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T09:24:11Z",
+      "side": 1,
+      "message": "same here, not sure if such function should be generally available as it risks creating Timestamp with different offset that Clock::CurrentTime() returns.\nbut I\u0027ve updated conversion here to avoid explicit constant 1\u0027000\u0027000 based on your suggestion.",
+      "parentUuid": "a869873c_f8782c3a",
       "range": {
         "startLine": 615,
         "startChar": 20,
