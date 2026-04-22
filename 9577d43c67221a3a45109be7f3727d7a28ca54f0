@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1af739a_aa0e02ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-22T20:10:12Z",
+      "side": 1,
+      "message": "good point - let me take a stab at it",
+      "parentUuid": "e32f0f5c_732002ed",
+      "revId": "9577d43c67221a3a45109be7f3727d7a28ca54f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "137c1587_556c95bb",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-22T15:15:41Z",
       "side": 1,
       "message": "Is this the same as returning a SafeTask?",
+      "revId": "9577d43c67221a3a45109be7f3727d7a28ca54f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b48bb35_30a9db1d",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-22T20:10:12Z",
+      "side": 1,
+      "message": "good point - I should have used that. However, I decided to change the approach and instead enforce that the requirements that `DetachTrackAndGetStopTask` is written around, always apply (or else there\u0027s now a CHECK).",
+      "parentUuid": "137c1587_556c95bb",
       "revId": "9577d43c67221a3a45109be7f3727d7a28ca54f0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
