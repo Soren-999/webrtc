@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3899d2_64aa3749",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-22T14:32:50Z",
+      "side": 1,
+      "message": "But incoming frames are decoded on the decoder queue, so if OnInstrumentedFrame is slow because readbacks it\u0027ll block the rest of them. Possible to create another queue for this instead?",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
