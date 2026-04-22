@@ -116,6 +116,30 @@
       },
       "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00105f0a_3ec49957",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T10:16:05Z",
+      "side": 1,
+      "message": "Yep, that is relatively new change, 3 month ago:\nhttps://webrtc-review.googlesource.com/c/src/+/442002",
+      "parentUuid": "ae8dfaa7_7d9ee3ad",
+      "range": {
+        "startLine": 829,
+        "startChar": 39,
+        "endLine": 829,
+        "endChar": 43
+      },
+      "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
