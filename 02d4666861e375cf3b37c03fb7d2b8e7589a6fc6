@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7006a51a_adeeea45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-22T12:39:48Z",
+      "side": 1,
+      "message": "Just replying to comments...",
+      "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21642dbc_52ecd7cc",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-22T12:39:48Z",
+      "side": 1,
+      "message": "Now that\u0027s a blast from the past .... astor left Google in 2012....",
+      "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb7ac99f_9602b593",
@@ -14,6 +48,24 @@
       "writtenOn": "2026-04-22T05:50:14Z",
       "side": 1,
       "message": "currently failing tests pass if this is changed to !extension_ids.empty() \u0026\u0026 !use_cryptex_.\n\nThis uses cryptex instead of RFC 6904 if both are requested/negotiated. Which I believe is covered by the last paragraph of https://datatracker.ietf.org/doc/html/rfc9335#section-5\n\nShall I clarify on the IETF list?",
+      "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6fd1c7_0ffb7da4",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-22T12:39:48Z",
+      "side": 1,
+      "message": "Seems like it could use some public discussion that we can point back to, at least!",
+      "parentUuid": "cb7ac99f_9602b593",
       "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
