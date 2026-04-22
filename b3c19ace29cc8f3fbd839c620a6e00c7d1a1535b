@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ee6c15c1_c1c837fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-22T12:45:04Z",
+      "side": 1,
+      "message": "Contributing to the bikeshed, but I don\u0027t feel strongly about the name here.",
+      "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1bea95c3_3c1e45db",
         "filename": "pc/rtp_receiver.cc",
         "patchSetId": 9
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Agree, and I spent a lot of time trying to figure out good name for it. Decided to go with general convesion which I observed in code that most callbacks starts with `on_*`. If you feel that it would make sense to change it to something else, i\u0027m happy to do so. `try_enable_sframe` or `try_to_enable_sframe` would probably sounds good, and it could be more descriptive even though it breaks the `on_*` convension for callbacks.\n@hta@webrtc.org Do you have an opinion on this one?",
       "parentUuid": "1bea95c3_3c1e45db",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cca5c2_ff681e33",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-22T12:45:04Z",
+      "side": 1,
+      "message": "We have a lot of callbacks named _callback, and many that are not - I don\u0027t think the on_ is particularly prevalent. I\u0027d perhaps go with initialize_sframe_at_owner_ or something like that, to indicate that the expected usage is a \"call-up\" in the ownership / dependency stack.",
+      "parentUuid": "783418e1_d667dc95",
       "range": {
         "startLine": 66,
         "startChar": 19,
