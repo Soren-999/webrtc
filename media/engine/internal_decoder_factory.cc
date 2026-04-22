@@ -65,7 +65,8 @@ std::vector<SdpVideoFormat> InternalDecoderFactory::GetSupportedFormats()
 
 VideoDecoderFactory::CodecSupport InternalDecoderFactory::QueryCodecSupport(
     const SdpVideoFormat& format,
-    bool reference_scaling) const {
+    bool reference_scaling,
+    std::optional<Resolution> resolution) const {
   // Query for supported formats and check if the specified format is supported.
   // Return unsupported if an invalid combination of format and
   // reference_scaling is specified.
