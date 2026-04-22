@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83469f21_6f716ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-22T12:29:15Z",
+      "side": 1,
+      "message": "LGTM, PTAL at the nit though",
+      "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bea95c3_3c1e45db",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-22T12:29:15Z",
+      "side": 1,
+      "message": "Nit: The name `on_sframe_enabled_requested` sounds like something you would call to let an observer know that enabling of sframe was requested, but in this case this is an essential part of actually enabling it. I would prefer something like `enable_sframe` or `try_enable_sframe` to make it sound less \"obeservery\".",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
