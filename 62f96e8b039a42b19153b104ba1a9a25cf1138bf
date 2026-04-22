@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a16752_bb68edd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-22T10:46:31Z",
+      "side": 1,
+      "message": "@hta@webrtc.org\nSorry to bother you, yet another round of resolving conflicts.",
+      "revId": "62f96e8b039a42b19153b104ba1a9a25cf1138bf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
