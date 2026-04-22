@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c4e22a62_9bf3abce",
+        "filename": "modules/video_coding/generic_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-22T08:43:36Z",
+      "side": 1,
+      "message": "Yep, my bad. Lingering intermittent state.",
+      "parentUuid": "58d26453_40550b68",
+      "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "902af0b2_b4254168",
         "filename": "video/rtp_video_stream_receiver2.cc",
         "patchSetId": 3
@@ -72,6 +90,30 @@
           ]
         }
       ],
+      "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8dfaa7_7d9ee3ad",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-22T08:43:36Z",
+      "side": 1,
+      "message": "Oh, cool, Timestamp is no longer one-sided.",
+      "parentUuid": "902af0b2_b4254168",
+      "range": {
+        "startLine": 829,
+        "startChar": 39,
+        "endLine": 829,
+        "endChar": 43
+      },
       "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
