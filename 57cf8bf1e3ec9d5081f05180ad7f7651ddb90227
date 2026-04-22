@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b78a5a_58423dea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-22T08:44:34Z",
+      "side": 1,
+      "message": "I don\u0027t get why Danil keeps disappearing from Reviewers. Is this new and should I do something differently?",
+      "revId": "57cf8bf1e3ec9d5081f05180ad7f7651ddb90227",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
