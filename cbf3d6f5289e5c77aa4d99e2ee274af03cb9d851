@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11b4cae_d8c0356c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T08:19:26Z",
+      "side": 1,
+      "message": "lg, 1.5 more small comments",
+      "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d26453_40550b68",
+        "filename": "modules/video_coding/generic_decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T08:19:26Z",
+      "side": 1,
+      "message": "I think these lines do not need to change:\nboth sides are still using int ms to represent time.\n\n(if they do, then do not use implicit conversion of integer to boolean.\nhttps://abseil.io/tips/141)",
+      "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902af0b2_b4254168",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T08:19:26Z",
+      "side": 1,
+      "message": "or better MinusInfinity to support negative timestamps as valid.",
+      "range": {
+        "startLine": 829,
+        "startChar": 39,
+        "endLine": 829,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b7d524a6_1d798ffb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/rtp_video_stream_receiver2.cc",
+              "range": {
+                "startLine": 829,
+                "startChar": 0,
+                "endLine": 830,
+                "endChar": 0
+              },
+              "replacement": "  Timestamp max_recv_time \u003d Timestamp::MinusInfinity();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cbf3d6f5289e5c77aa4d99e2ee274af03cb9d851",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
