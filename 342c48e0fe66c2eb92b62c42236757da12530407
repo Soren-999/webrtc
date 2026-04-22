@@ -81,6 +81,30 @@
       },
       "revId": "342c48e0fe66c2eb92b62c42236757da12530407",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685bfae2_3345e788",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-22T11:51:38Z",
+      "side": 1,
+      "message": "More on the negotiation design for sframe can be found here:\nhttps://github.com/webex/webrtc-sframe/blob/main/negotiation.md",
+      "parentUuid": "f9de6cd0_59242e0b",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "342c48e0fe66c2eb92b62c42236757da12530407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
