@@ -4125,7 +4125,69 @@ RTCError SdpOfferAnswerHandler::UpdateTransceiversAndDataChannels(
     }
   }
 
+<<<<<<< HEAD   (305a870932d9c9de4bbfe3814d4946b2f6cf2c60 [M148] Refactor RTP header extension ID allocation to be per)
   return RTCError::OK();
+||||||| BASE   (e7677e54035623caee3609e50ca25786f852d8f9 Roll chromium_revision f6ec2cfeb3..a4ee78d6c9 (1618781:16189)
+  // Run transceiver creation tasks to ensure transceivers are fully constructed
+  // before UpdateTransceiverChannel is called.
+  RTCError error = worker_tasks.Run();
+  if (!error.ok()) {
+    return error;
+  }
+
+  for (TransceiverUpdate& update : transceivers_to_update) {
+    auto it = bundle_groups_by_mid.find(update.content.mid());
+    const ContentGroup* bundle_group =
+        it != bundle_groups_by_mid.end() ? it->second : nullptr;
+
+    UpdateTransceiverChannel(update.transceiver, update.content, bundle_group,
+                             network_teardown_tasks, worker_tasks,
+                             network_init_tasks);
+    // Handle locally rejected content. This code path is only needed for apps
+    // that SDP munge. Remote rejected content is handled in
+    // ApplyRemoteDescriptionUpdateTransceiverState().
+    MaybeHandleLocallyRejectedTransceiver(source, new_session, update.content,
+                                          std::move(update.transceiver),
+                                          worker_tasks);
+  }
+
+  error = network_teardown_tasks.Run();
+  RTC_DCHECK(error.ok());  // Teardown tasks cannot fail.
+  error = worker_tasks.Run();
+  RTC_DCHECK(error.ok());  // Cleanup and construction tasks cannot fail.
+  return network_init_tasks.Run();
+=======
+  // Run transceiver creation tasks to ensure transceivers are fully constructed
+  // before UpdateTransceiverChannel is called.
+  RTCError error = worker_tasks.Run();
+  if (!error.ok()) {
+    return error;
+  }
+
+  for (TransceiverUpdate& update : transceivers_to_update) {
+    auto it = bundle_groups_by_mid.find(update.content.mid());
+    const ContentGroup* bundle_group =
+        it != bundle_groups_by_mid.end() ? it->second : nullptr;
+
+    UpdateTransceiverChannel(update.transceiver, update.content, bundle_group,
+                             network_teardown_tasks, worker_tasks,
+                             network_init_tasks);
+    // Handle locally rejected content. This code path is only needed for apps
+    // that SDP munge. Remote rejected content is handled in
+    // ApplyRemoteDescriptionUpdateTransceiverState().
+    // Do not use std::move here to ensure that the transceiver stays alive
+    // in the `transceivers_to_update` vector until the end of this function.
+    // This guarantees that it outlives the execution of `worker_tasks.Run()`.
+    MaybeHandleLocallyRejectedTransceiver(source, new_session, update.content,
+                                          update.transceiver, worker_tasks);
+  }
+
+  error = network_teardown_tasks.Run();
+  RTC_DCHECK(error.ok());  // Teardown tasks cannot fail.
+  error = worker_tasks.Run();
+  RTC_DCHECK(error.ok());  // Cleanup and construction tasks cannot fail.
+  return network_init_tasks.Run();
+>>>>>>> CHANGE (f685c00979b202fc5b05df337485664e56b6c581 Prevent transceiver crash during SDP local rejection)
 }
 
 RTCErrorOr<scoped_refptr<RtpTransceiverProxyWithInternal<RtpTransceiver>>>
