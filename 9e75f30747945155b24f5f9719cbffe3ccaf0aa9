@@ -137,6 +137,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c281a802_d61d1772",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-22T11:49:28Z",
+      "side": 1,
+      "message": "git does, easy to see locally if you do a \"git commit -m \u0027++\u0027\" and `git log --format\u003d\"%h %ae %s%n%b%n\". So this is robustness if the format changes.",
+      "parentUuid": "1ab2d3af_40c6acd7",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23f06a16_89227a0d",
@@ -222,6 +246,30 @@
       "side": 1,
       "message": "Don\u0027t forget \"Fixed:\" lines - I was surprised by that one when I first saw it.",
       "parentUuid": "986ce2a4_4d88eedf",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 19
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9817e529_557ebda7",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-22T11:49:28Z",
+      "side": 1,
+      "message": "Happens indeed and e.g. 5c06bef3e63e7ced2cc63399b32ed7e0e2450a80 has both \"Bug:\" and \"Fixed:\"",
+      "parentUuid": "8ac68eb3_fadc806b",
       "range": {
         "startLine": 162,
         "startChar": 16,
