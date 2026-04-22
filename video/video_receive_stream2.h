@@ -369,6 +369,12 @@ class VideoReceiveStream2
   // Used to signal destruction to potentially pending tasks.
   ScopedTaskSafety task_safety_;
 
+  // A lower priority task queue used for tasks associated with decoding but
+  // that are not time critical and should not block the `decode_queue_`.
+  // Declared before the `decoder_queue_` so it's destroyed after, since the
+  // decoder queue might post tasks to this queue but not the other way around.
+  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> post_decode_queue_;
+
   // Defined last so they are destroyed before all other members, in particular
   // `decode_queue_` should be stopped before `decode_sequence_checker_` is
   // destructed to avoid races when running tasks on the `decode_queue_` during
