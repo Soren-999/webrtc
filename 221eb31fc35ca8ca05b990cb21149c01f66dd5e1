@@ -22,6 +22,30 @@
       },
       "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78eb79ff_4fe6a023",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-22T15:07:25Z",
+      "side": 1,
+      "message": "Is it worth that complexity? If we are on the decoder queue then it\u0027s likely a software decoder meaning it\u0027s a software buffer and so the processing is very fast. It\u0027s really only if it\u0027s hardware decoder where we have texture frames that we need to call ToI420() on that we get a latency hit - and neither processing nor callbacks will likely be on the decoder queue. \n\nI added a second queue to see what it would look like. But now I\u0027m thinking we might need an atomic\u003cint\u003e to keep track of the queue length so we don\u0027t pile too much on there when congested...",
+      "parentUuid": "3c3899d2_64aa3749",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
