@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0b9d514_e586d875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-22T11:50:48Z",
+      "side": 1,
+      "message": "Updated the description 😊\nHope it clarify a little bit changes done in this CL.",
+      "parentUuid": "37735bd5_30fc5c44",
+      "revId": "342c48e0fe66c2eb92b62c42236757da12530407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a392d2_da3f7a20",
         "filename": "pc/rtp_receiver.cc",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-22T11:11:14Z",
       "side": 1,
       "message": "- What is this function suppose to do?\n - When would it return an error?\n - Someone else is calling `CreateSframeDecrypterOrError`, so do we need this callback at all? If someone is already initiating the call, can they also not notify (and/or check) that enabling sframe is doable?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "342c48e0fe66c2eb92b62c42236757da12530407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9de6cd0_59242e0b",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-22T11:50:48Z",
+      "side": 1,
+      "message": "CreateSframeDecrypterOrError is the public API entry point — the user calls it on an RtpReceiverInterface to request SFrame decryption for that receiver. The same pattern applies symmetrically to CreateSframeEncrypterOrError on the sender side.\n\nBoth functions signal to the transceiver (via the callback) that SFrame should be enabled, which triggers SDP renegotiation.\n\nThey return an error in two cases:\n1. The sender/receiver is not attached to a transceiver (callback is null) — shouldn\u0027t happen in normal usage.\n2. The transceiver\u0027s sframe_enabled_ was already locked to false — either because negotiation completed without the user having called CreateSframeEncrypterOrError/CreateSframeDecrypterOrError beforehand, or because the transceiver was created from a remote offer that didn\u0027t include the SFrame attribute. Per the spec (https://w3c.github.io/webrtc-encoded-transform/#attribute, Section 2.2), once [[useSFrame]] is false it cannot be re-enabled, and the setter must throw InvalidModificationError.\n\nRegarding whether the callback is needed: the sender/receiver doesn\u0027t have a direct reference to the transceiver — they\u0027re decoupled by design. The callback bridges that gap so the sender/receiver can notify the transceiver to set sframe_enabled_ and trigger renegotiation, without requiring a back-pointer that would break the existing ownership/layering.\n\nWe did consider adding a simpler explicit API on the transceiver itself (e.g. EnableSframe()), but that would introduce yet another public API surface when we can handle the enable signal internally as part of the Create* call — which is the point where the user expresses intent to use SFrame anyway.",
+      "parentUuid": "05a392d2_da3f7a20",
       "range": {
         "startLine": 66,
         "startChar": 0,
