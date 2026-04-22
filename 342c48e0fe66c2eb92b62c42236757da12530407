@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37735bd5_30fc5c44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-22T11:11:14Z",
+      "side": 1,
+      "message": "This is a fairly small chunk of work related to some more complete design. Could you update the description with some short text describing what this callback is for and how it fits into the big picture?\n\nDoesn\u0027t have to be long, just something to give me some context :)",
+      "revId": "342c48e0fe66c2eb92b62c42236757da12530407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a392d2_da3f7a20",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-22T11:11:14Z",
+      "side": 1,
+      "message": "- What is this function suppose to do?\n - When would it return an error?\n - Someone else is calling `CreateSframeDecrypterOrError`, so do we need this callback at all? If someone is already initiating the call, can they also not notify (and/or check) that enabling sframe is doable?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 3
+      },
+      "revId": "342c48e0fe66c2eb92b62c42236757da12530407",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
