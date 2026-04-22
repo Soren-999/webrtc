@@ -982,7 +982,10 @@ absl::AnyInvocable<void() &&> RtpSenderBase::DetachTrackAndGetStopTask() {
   stopped_ = true;
   cached_parameters_.reset();
 
-  return [this, clear_send, ssrc = ssrc_] {
+  return [this, safety = worker_safety_, clear_send, ssrc = ssrc_] {
+    if (!safety->alive()) {
+      return;
+    }
     RTC_DCHECK_RUN_ON(worker_thread_);
     if (clear_send) {
       ClearSend_w(ssrc);
