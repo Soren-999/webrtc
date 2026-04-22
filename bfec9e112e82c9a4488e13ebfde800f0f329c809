@@ -16,6 +16,144 @@
       "message": "was looking in dropping dependency on time_util here.\nNature of this class suggests no injectable clock because of functions that block using system clock.\nAt the same time this class doesn\u0027t need to align absolute values of its time with anything else, I\u0027ve tried to capture that with the new helper.\n\nwdyt? is this code become clearer? or too much extra abstractions?",
       "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bc92b4_f67d8e3b",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-22T09:01:14Z",
+      "side": 1,
+      "message": "Great to use the system clock here, but I wonder if we should somehow lock this down such that one a few places are allowed to use it. These places would not support simulated time etc. \n\nShould we perhaps move to having the time sources for real time be put into a class. Today it would use SystemTimeNanos since Chrome overrides this. It would require users be marked as friends as to restrict usage. \n\nAlternatively, we could have a PassKey pattern to SystemTimeNanos(), or have a SystemTime() with a passkey which returned a Timestamp.\n\nWDYT?",
+      "range": {
+        "startLine": 174,
+        "startChar": 45,
+        "endLine": 174,
+        "endChar": 60
+      },
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7ea3a7_5e128022",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-22T09:01:14Z",
+      "side": 1,
+      "message": "Optional: instead of 1\u0027000\u0027000 perhaps TimeDelta::Seconds(1).us()?",
+      "range": {
+        "startLine": 194,
+        "startChar": 35,
+        "endLine": 194,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d97a52f_6bb646f4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/physical_socket_server.cc",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "      wait_time_.tv_sec \u003d t.us() / TimeDelta::Seconds(1).us();\n      wait_time_.tv_usec \u003d t.us() % TimeDelta::Seconds(1).us();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1709e2ca_ac8454a8",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-22T09:01:14Z",
+      "side": 1,
+      "message": "Optional: A conversion function from TimeDelta to timeval could have multiple uses.",
+      "range": {
+        "startLine": 194,
+        "startChar": 26,
+        "endLine": 194,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b76322c2_f18d629b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/physical_socket_server.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "timeval TimeDeltaToTimeval(TimeDelta t) {\n  timeval tv;\n  tv.tv_sec \u003d t.us() / 1\u0027000\u0027000;\n  tv.tv_usec \u003d t.us() % 1\u0027000\u0027000;\n  return tv;\n}\n\n"
+            },
+            {
+              "path": "rtc_base/physical_socket_server.cc",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 196,
+                "endChar": 0
+              },
+              "replacement": "      wait_time_ \u003d TimeDeltaToTimeval(t);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a869873c_f8782c3a",
+        "filename": "rtc_base/physical_socket_server.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-22T09:01:14Z",
+      "side": 1,
+      "message": "Optional: Could add a utility function for converting from timeval to webrtc::Timestamp. Timestamp::Seconds(tv.tv_sec) + TimeDelta::Micros(tv.tv_usec).",
+      "range": {
+        "startLine": 615,
+        "startChar": 20,
+        "endLine": 616,
+        "endChar": 54
+      },
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
