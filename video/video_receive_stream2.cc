@@ -76,6 +76,7 @@
 #include "modules/video_coding/utility/vp8_header_parser.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
+#include "rtc_base/experiments/corruption_detection_frame_selector_settings.h"
 #include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/race_checker.h"
@@ -238,6 +239,9 @@ VideoReceiveStream2::VideoReceiveStream2(
       max_wait_for_frame_(DetermineMaxWaitForFrame(
           TimeDelta::Millis(config_.rtp.nack.rtp_history_ms),
           false)),
+      use_asynchronous_evaluation_(
+          CorruptionDetectionFrameSelectorSettings(env.field_trials())
+              .use_asynchronous_evaluation()),
       frame_evaluator_(FrameInstrumentationEvaluation::Create(&stats_proxy_)),
       decode_queue_(env_.task_queue_factory().CreateTaskQueue(
           "VideoDecoderQueue",
@@ -618,8 +622,21 @@ void VideoReceiveStream2::CalculateCorruptionScore(
     const FrameInstrumentationData& frame_instrumentation_data,
     VideoContentType content_type) {
   RTC_DCHECK_RUNS_SERIALIZED(&decode_callback_race_checker_);
-  frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
-                                        content_type);
+
+  if (use_asynchronous_evaluation_) {
+    decode_queue_->PostTask(
+        [this, frame_instrumentation_data, frame, content_type]() mutable {
+          RTC_DCHECK_RUN_ON(&decode_sequence_checker_);
+          RTC_DCHECK_RUNS_SERIALIZED(&decode_callback_race_checker_);
+          if (decoder_stopped_)
+            return;
+          frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data,
+                                                frame, content_type);
+        });
+  } else {
+    frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
+                                          content_type);
+  }
 }
 
 bool VideoReceiveStream2::SetBaseMinimumPlayoutDelayMs(int delay_ms) {

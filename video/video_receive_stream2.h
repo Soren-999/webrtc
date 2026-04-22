@@ -363,6 +363,7 @@ class VideoReceiveStream2
   std::vector<std::unique_ptr<EncodedFrame>> buffered_encoded_frames_
       RTC_GUARDED_BY(decode_sequence_checker_);
 
+  const bool use_asynchronous_evaluation_;
   std::unique_ptr<FrameInstrumentationEvaluation> frame_evaluator_
       RTC_GUARDED_BY(decode_callback_race_checker_);
 
