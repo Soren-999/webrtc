@@ -39,6 +39,30 @@
       },
       "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "783418e1_d667dc95",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-22T12:33:22Z",
+      "side": 1,
+      "message": "Agree, and I spent a lot of time trying to figure out good name for it. Decided to go with general convesion which I observed in code that most callbacks starts with `on_*`. If you feel that it would make sense to change it to something else, i\u0027m happy to do so. `try_enable_sframe` or `try_to_enable_sframe` would probably sounds good, and it could be more descriptive even though it breaks the `on_*` convension for callbacks.\n@hta@webrtc.org Do you have an opinion on this one?",
+      "parentUuid": "1bea95c3_3c1e45db",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
