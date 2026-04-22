@@ -1649,10 +1649,8 @@ void VideoStreamEncoder::OnFrame(Timestamp post_time,
   }
   incoming_frame.set_ntp_time_ms(capture_ntp_time_ms);
 
-  // Convert NTP time, in ms, to RTP timestamp.
-  const int kMsToRtpTimestamp = 90;
   incoming_frame.set_rtp_timestamp(
-      kMsToRtpTimestamp * static_cast<uint32_t>(incoming_frame.ntp_time_ms()));
+      static_cast<uint32_t>(incoming_frame.timestamp_us() * 9 / 100));
 
   // Identifier should remain the same for newly produced incoming frame and the
   // received |video_frame|.
