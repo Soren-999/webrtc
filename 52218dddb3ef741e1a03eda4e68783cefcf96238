@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86977e40_502e4c0f",
+        "filename": "sdk/android/src/jni/video_frame.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 14994
+      },
+      "writtenOn": "2026-04-22T09:29:20Z",
+      "side": 1,
+      "message": "Isn’t that going to just move the crash elsewhere? `NativeToJavaVideoFrame` isn’t expected to return null at the moment:\n\n- [called here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/src/jni/video_encoder_wrapper.cc;l\u003d194-197;drc\u003d53987851c66c473620be403e788f105cdc9d51cb), the result is passed to `VideoEncoder.encode`, and (for instance) `HardwareVideoEncoder` [doesn’t do null checks](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/src/java/org/webrtc/HardwareVideoEncoder.java;l\u003d359;drc\u003d9789a44c4b0b2ff8808435c4e5010f3b94391d6c)\n- [called here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/src/jni/video_sink.cc;l\u003d31-33;drc\u003daa6d2dcebc6e98e534252528eddcd6e34b9ba2d6), the result is passed to `VideoSink.onFrame`, and (for instance) `EglRenderer` [doesn’t do null checks](https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/sdk/android/api/org/webrtc/EglRenderer.java;l\u003d561-562;drc\u003d817544411185b2220318360e1b2d314e1055f630)\n\nThis seems to be the only two calls (in webrtc itself), maybe with updating them to just drop the frame if it’s null we’ll be in a better state?",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 21
+      },
+      "revId": "52218dddb3ef741e1a03eda4e68783cefcf96238",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
