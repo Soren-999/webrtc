@@ -16,6 +16,24 @@
       "message": "This should be enough to debug the downstream errors.",
       "revId": "15c68947c3fae23149bb4e37ecfe6d53252900e6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ddcb32_705a6e1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T08:55:24Z",
+      "side": 1,
+      "message": "I see internal tests fail with this change,\nremoving myself from attention set until they are addressed.",
+      "parentUuid": "1afd1563_23e4b94a",
+      "revId": "15c68947c3fae23149bb4e37ecfe6d53252900e6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
