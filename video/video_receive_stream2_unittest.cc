@@ -33,6 +33,7 @@
 #include "api/units/frequency.h"
 #include "api/units/time_delta.h"
 #include "api/units/timestamp.h"
+#include "api/video/corruption_detection/frame_instrumentation_data.h"
 #include "api/video/recordable_encoded_frame.h"
 #include "api/video/test/video_frame_matchers.h"
 #include "api/video/video_frame.h"
@@ -50,6 +51,7 @@
 #include "modules/video_coding/nack_requester.h"
 #include "rtc_base/logging.h"
 #include "system_wrappers/include/clock.h"
+#include "test/create_test_field_trials.h"
 #include "test/fake_decoder.h"
 #include "test/fake_encoded_frame.h"
 #include "test/gmock.h"
@@ -566,6 +568,70 @@ TEST_P(VideoReceiveStream2Test, LazyDecoderCreationCodecSwitch) {
 
   // Make sure the decoder thread had a chance to run.
   time_controller_.AdvanceTime(TimeDelta::Millis(100));
+}
+
+TEST_P(VideoReceiveStream2Test, CalculateCorruptionScoreSync) {
+  video_receive_stream_->Start();
+
+  constexpr uint32_t kRtpTimestamp = 12345;
+  auto test_frame = test::FakeFrameBuilder()
+                        .Id(0)
+                        .PayloadType(kH264PayloadType)
+                        .Time(kRtpTimestamp)
+                        .AsLast()
+                        .Build();
+
+  FrameInstrumentationData data;
+  data.SetSequenceIndex(1);
+  data.SetStdDev(1.0);
+  data.SetLumaErrorThreshold(5);
+  data.SetChromaErrorThreshold(3);
+
+  test_frame->SetFrameInstrumentationData(data);
+
+  EXPECT_CALL(mock_decoder_, Decode(_, _)).WillOnce(DefaultDecodeAction());
+
+  video_receive_stream_->OnCompleteFrame(std::move(test_frame));
+
+  time_controller_.AdvanceTime(TimeDelta::Zero());
+
+  VideoReceiveStreamInterface::Stats stats = video_receive_stream_->GetStats();
+  EXPECT_EQ(stats.corruption_score_count, 1u);
+}
+
+TEST_P(VideoReceiveStream2Test, CalculateCorruptionScoreAsync) {
+  env_ = CreateEnvironment(
+      CreateTestFieldTrialsPtr("WebRTC-CorruptionDetectionFrameSelector/"
+                               "asynchronous_evaluation:true/"),
+      time_controller_.CreateTaskQueueFactory(), time_controller_.GetClock());
+  RecreateReceiveStream();
+
+  video_receive_stream_->Start();
+
+  constexpr uint32_t kRtpTimestamp = 12345;
+  auto test_frame = test::FakeFrameBuilder()
+                        .Id(0)
+                        .PayloadType(kH264PayloadType)
+                        .Time(kRtpTimestamp)
+                        .AsLast()
+                        .Build();
+
+  FrameInstrumentationData data;
+  data.SetSequenceIndex(1);
+  data.SetStdDev(1.0);
+  data.SetLumaErrorThreshold(5);
+  data.SetChromaErrorThreshold(3);
+
+  test_frame->SetFrameInstrumentationData(data);
+
+  EXPECT_CALL(mock_decoder_, Decode(_, _)).WillOnce(DefaultDecodeAction());
+
+  video_receive_stream_->OnCompleteFrame(std::move(test_frame));
+
+  time_controller_.AdvanceTime(TimeDelta::Millis(10));
+
+  VideoReceiveStreamInterface::Stats stats = video_receive_stream_->GetStats();
+  EXPECT_EQ(stats.corruption_score_count, 1u);
 }
 
 TEST_P(VideoReceiveStream2Test, PassesNtpTime) {
