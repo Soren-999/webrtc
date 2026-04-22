@@ -111,6 +111,30 @@
       },
       "revId": "83080deef8c1527ff6054169064cf60c683a9144",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3771f13_36e46d13",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 4773591
+      },
+      "writtenOn": "2026-04-22T08:09:32Z",
+      "side": 1,
+      "message": "You\u0027re right — that\u0027s exactly the problem. After a simulcast layer switch, our system is forwarding delta frames before the keyframe to the subscriber. We confirmed this from client-side logs: after resuming video, the first frame received is a delta (key\u003d0, decode returns OK, visual artifacts), followed by a keyframe 64ms later. This is a server-side issue on our end, not a WebRTC bug. We\u0027ll fix it there. Withdrawing this CL — thank you for the insight.",
+      "parentUuid": "f8251c25_4f59896c",
+      "range": {
+        "startLine": 1167,
+        "startChar": 2,
+        "endLine": 1167,
+        "endChar": 20
+      },
+      "revId": "83080deef8c1527ff6054169064cf60c683a9144",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
