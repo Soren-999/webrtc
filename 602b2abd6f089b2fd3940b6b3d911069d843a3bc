@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "714e827a_3b4ee29c",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-22T20:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6031242a_34805cbb",
+      "range": {
+        "startLine": 1959,
+        "startChar": 50,
+        "endLine": 1959,
+        "endChar": 51
+      },
+      "revId": "602b2abd6f089b2fd3940b6b3d911069d843a3bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c69811d3_396a0462",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-04-22T15:38:40Z",
       "side": 1,
       "message": "prefer shorter version of WaitUntil waiting for boolean condition.\n\n\n```suggestion\n  ASSERT_TRUE(WaitUntil([\u0026] { return !transaction_id.empty(); },\n                        {.timeout \u003d kSimulatedRtt, .clock \u003d \u0026time_controller_}));\n```",
+      "range": {
+        "startLine": 1975,
+        "startChar": 0,
+        "endLine": 1977,
+        "endChar": 25
+      },
+      "revId": "602b2abd6f089b2fd3940b6b3d911069d843a3bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eff9215_f5e314bc",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-22T20:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c69811d3_396a0462",
       "range": {
         "startLine": 1975,
         "startChar": 0,
