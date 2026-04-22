@@ -54,6 +54,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6e4402_44599dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-04-22T11:38:18Z",
+      "side": 1,
+      "message": "Nope, it\u0027s when I push with `git cl upload --no-squash`.",
+      "parentUuid": "192e7b44_43096311",
+      "revId": "57cf8bf1e3ec9d5081f05180ad7f7651ddb90227",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f490ba_f34a2790",
