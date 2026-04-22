@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac39064e_34cf9d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-22T08:32:46Z",
+      "side": 1,
+      "message": "was looking in dropping dependency on time_util here.\nNature of this class suggests no injectable clock because of functions that block using system clock.\nAt the same time this class doesn\u0027t need to align absolute values of its time with anything else, I\u0027ve tried to capture that with the new helper.\n\nwdyt? is this code become clearer? or too much extra abstractions?",
+      "revId": "bfec9e112e82c9a4488e13ebfde800f0f329c809",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
