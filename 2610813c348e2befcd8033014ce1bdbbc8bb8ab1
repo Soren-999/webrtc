@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17ecf83_6974682d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-23T14:36:28Z",
+      "side": 1,
+      "message": "can you please elaborate why move implementation to CC file.\nhttps://google.github.io/eng-practices/review/developer/cl-descriptions.html\n\n“A CL description is a public record of change, and it is important that it communicates:\n...\n2. Why are these changes being made?”\n\noften a linked bug describes why the change is made, but here is none.\n\n(why delete symbol that is already deprecated is obvious, similarly why update documentation not to mention deleted class doesn\u0027t need explanation either, but moving one line implementations from header to source has non-obvious consequences to performance)",
+      "revId": "2610813c348e2befcd8033014ce1bdbbc8bb8ab1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
