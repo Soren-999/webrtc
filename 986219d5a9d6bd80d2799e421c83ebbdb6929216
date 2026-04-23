@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2b28aa_0751df41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T21:46:46Z",
+      "side": 1,
+      "message": "Getting some senior reviewers because I want commentary on the strategy in the \"todo\" document for getting rid of some of those pesky [[deprecated]] things that hang around forever...",
+      "revId": "986219d5a9d6bd80d2799e421c83ebbdb6929216",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
