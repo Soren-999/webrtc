@@ -18,7 +18,6 @@
 #include <optional>
 #include <span>
 #include <string>
-#include <vector>
 
 #include "api/audio_codecs/audio_format.h"
 #include "api/rtp_headers.h"
@@ -326,18 +325,6 @@ class NetEq {
 
   // Flushes both the packet buffer and the sync buffer.
   virtual void FlushBuffers() = 0;
-
-  [[deprecated("NACK support has been moved from NetEq.")]] virtual void
-  EnableNack(size_t max_nack_list_size) {}
-
-  [[deprecated("NACK support has been moved from NetEq.")]] virtual void
-  DisableNack() {}
-
-  [[deprecated(
-      "NACK support has been moved from NetEq.")]] virtual std::vector<uint16_t>
-  GetNackList(int64_t round_trip_time_ms) const {
-    return {};
-  }
 
   // Returns the length of the audio yet to play in the sync buffer.
   // Mainly intended for testing.
