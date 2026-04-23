@@ -16,6 +16,184 @@
       "message": "I heard you like spans, so I put some spans into the spans... 93 million tokens consumed....",
       "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e8f89c_a9404974",
+        "filename": "api/transport/stun.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-23T11:38:35Z",
+      "side": 1,
+      "message": "These could be inlined and use \"ABSL_INLINE_AND_DEPRECATE()\"",
+      "range": {
+        "startLine": 260,
+        "startChar": 29,
+        "endLine": 260,
+        "endChar": 41
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e13be4a5_4a22c91d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.h",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "  [[deprecated]] static inline bool IsStunMethod(std::span\u003cint\u003e methods,\n                                                const char* data,\n                                                size_t size) {\n    return IsStunMethod(methods,\n                        std::span\u003cconst uint8_t\u003e(\n                            reinterpret_cast\u003cconst uint8_t*\u003e(data), size));\n  }\n"
+            },
+            {
+              "path": "api/transport/stun.h",
+              "range": {
+                "startLine": 266,
+                "startChar": 0,
+                "endLine": 267,
+                "endChar": 0
+              },
+              "replacement": "  [[deprecated]] static inline bool ValidateFingerprint(const char* data,\n                                                       size_t size) {\n    return ValidateFingerprint(std::span\u003cconst uint8_t\u003e(\n        reinterpret_cast\u003cconst uint8_t*\u003e(data), size));\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdc912f_427bbc3f",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-23T11:38:35Z",
+      "side": 1,
+      "message": "Why not make data a span and remove data_size? auto data \u003d std::to_array\u003cuint8_t\u003e({\"a\", \"b\", \"c\", \"d\"); should work.",
+      "range": {
+        "startLine": 3148,
+        "startChar": 7,
+        "endLine": 3148,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1356e912_18a6f7e3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3148,
+                "startChar": 0,
+                "endLine": 3150,
+                "endChar": 0
+              },
+              "replacement": "  auto data \u003d std::to_array\u003cuint8_t\u003e({\u0027a\u0027, \u0027b\u0027, \u0027c\u0027, \u0027d\u0027});\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3151,
+                "startChar": 0,
+                "endLine": 3155,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(data.size(), ch1.conn()-\u003eSend(data, options));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3164,
+                "startChar": 0,
+                "endLine": 3168,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(data.size(), ch1.conn()-\u003eSend(data, options));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3182,
+                "startChar": 0,
+                "endLine": 3186,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(data.size(), ch1.conn()-\u003eSend(data, options));\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 3205,
+                "startChar": 0,
+                "endLine": 3209,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_EQ(data.size(), ch1.conn()-\u003eSend(data, options));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8956338_54817fe1",
+        "filename": "p2p/base/stun_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-23T11:38:35Z",
+      "side": 1,
+      "message": "is the idea to spanify socket in the near future?",
+      "range": {
+        "startLine": 317,
+        "startChar": 22,
+        "endLine": 317,
+        "endChar": 28
+      },
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d578926_beee9946",
+        "filename": "p2p/base/tcp_port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-23T11:38:35Z",
+      "side": 1,
+      "message": "Again, perhaps make kData an std::array or similar so it can be spanified easily.",
+      "range": {
+        "startLine": 312,
+        "startChar": 52,
+        "endLine": 312,
+        "endChar": 57
+      },
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
