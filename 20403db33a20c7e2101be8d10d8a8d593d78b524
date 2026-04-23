@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdd596c_46d2f33c",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-23T13:40:19Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "e01aacbf_215e326f",
+      "range": {
+        "startLine": 271,
+        "startChar": 33,
+        "endLine": 271,
+        "endChar": 72
+      },
+      "revId": "20403db33a20c7e2101be8d10d8a8d593d78b524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e003ff96_339a6661",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-23T13:22:49Z",
       "side": 1,
       "message": "Even though this matches the previous code, the logic here is a bit confusing to me. It looks like capture_time_ms is being used to measure the execution duration of the function up to this line—is that the intended behavior?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 76
+      },
+      "revId": "20403db33a20c7e2101be8d10d8a8d593d78b524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69eb72b5_0dd52d7a",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-23T13:40:19Z",
+      "side": 1,
+      "message": "Sorry for the \"backwards\" review! My main hesitation with this CL is that we\u0027re propagating this unusual timestamp behavior over to window_capturer_mac.mm.",
+      "parentUuid": "e003ff96_339a6661",
       "range": {
         "startLine": 310,
         "startChar": 0,
