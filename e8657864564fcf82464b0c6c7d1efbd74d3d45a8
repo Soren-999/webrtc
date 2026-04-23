@@ -16,6 +16,24 @@
       "message": "LGTM - Do you plan on completely removing the ostream operator from RTCError?",
       "revId": "e8657864564fcf82464b0c6c7d1efbd74d3d45a8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d8a0fb_c4e79dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-23T09:05:57Z",
+      "side": 1,
+      "message": "Not specifically - continue to delegate that to StringBuilder. The added optional parameter is just to allow skipping the step of allocating an additional std::string. That\u0027s something I noticed gemini did but ended up adding too much boilerplate code at the call site. So, supporting the message param in the static functions keeps things less verbose and has the initialization benefit.\n\nAnything in particular that you\u0027re thinking of related to ostream? Historically, we\u0027ve sometimes been hit by unexpected code size impact when using ostream, but the syntax is convenient for logging.",
+      "parentUuid": "f53fbcd8_7e6fc02e",
+      "revId": "e8657864564fcf82464b0c6c7d1efbd74d3d45a8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
