@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd04346_ecb10ba6",
+        "filename": "modules/desktop_capture/linux/wayland/screen_capture_portal_interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-04-23T18:34:17Z",
+      "side": 1,
+      "message": "Should this also return early and not attempt to subscribe if the unsubscribe is unsuccessful?",
+      "revId": "b65bf0fb4a37a6cf11e4585d2a1fcddb3939061a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252005d2_d1480056",
+        "filename": "modules/desktop_capture/linux/wayland/screencast_portal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 14134
+      },
+      "writtenOn": "2026-04-23T18:34:17Z",
+      "side": 1,
+      "message": "Just so I understand - we expect this to fail because in normal usage, a single session should not have already registered a signal handler for the session request response?  Similar question for the other signal handlers.\n\nIf we see a duplicate registration that implies there is a buggy or malicious xdg-desktop-portal implementation, and we should probably just error out and destroy the session.",
+      "revId": "b65bf0fb4a37a6cf11e4585d2a1fcddb3939061a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
