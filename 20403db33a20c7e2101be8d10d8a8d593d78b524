@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2438758_4a39d94a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-23T13:22:49Z",
+      "side": 1,
+      "message": "Sorry for the delay, I tend to forget to check for WebRTC reviews.",
+      "revId": "20403db33a20c7e2101be8d10d8a8d593d78b524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01aacbf_215e326f",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-23T13:22:49Z",
+      "side": 1,
+      "message": "nit: It\u0027s a bit surprising to access the clock through options. My expectation from the name is that an options struct is more of a passive configuration object.",
+      "range": {
+        "startLine": 271,
+        "startChar": 33,
+        "endLine": 271,
+        "endChar": 72
+      },
+      "revId": "20403db33a20c7e2101be8d10d8a8d593d78b524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e003ff96_339a6661",
+        "filename": "modules/desktop_capture/mac/screen_capturer_sck.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2026-04-23T13:22:49Z",
+      "side": 1,
+      "message": "Even though this matches the previous code, the logic here is a bit confusing to me. It looks like capture_time_ms is being used to measure the execution duration of the function up to this line—is that the intended behavior?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 76
+      },
+      "revId": "20403db33a20c7e2101be8d10d8a8d593d78b524",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
