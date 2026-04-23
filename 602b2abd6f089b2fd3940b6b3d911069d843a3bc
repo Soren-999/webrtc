@@ -66,6 +66,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "666d27d0_b4bf99d6",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-23T07:57:46Z",
+      "side": 1,
+      "message": "did one of you try letting gemini figure out a sed command for this?\n```\nfind /path/to/dir -name \"*.cc\" -print0 | xargs -0 perl -0777 -i -pe \u0027s/(\\bstd::unique_ptr\u003c[^\u003e]+\u003e\\s+\\w+)\\(\\n(\\s+)(.*?)\\)\\);(?!\\s*\\{)/\\1 \u003d\\n\\2\\3);/gs\u0027\n```\ngot somewhat close but got applied to function.",
+      "parentUuid": "714e827a_3b4ee29c",
+      "range": {
+        "startLine": 1959,
+        "startChar": 50,
+        "endLine": 1959,
+        "endChar": 51
+      },
+      "revId": "602b2abd6f089b2fd3940b6b3d911069d843a3bc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c69811d3_396a0462",
