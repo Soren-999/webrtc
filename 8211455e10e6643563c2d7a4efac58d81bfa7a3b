@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9f82c4_60281dc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:34:41Z",
+      "side": 1,
+      "message": "Given that the class hierarchy was removed in the next CL, I\u0027m changing this to a +1 and resolving most comments.",
+      "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66198943_2ab474d5",
@@ -31,6 +48,24 @@
       "writtenOn": "2026-04-23T08:29:31Z",
       "side": 1,
       "message": "Given these long blocks of media-specific code, I can\u0027t help but wonder if these really belong in a virtual function that is instantiated on the media specific classes, rather than doing the switching here.",
+      "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7205bc_b019ae6f",
+        "filename": "pc/channel.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66198943_2ab474d5",
       "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -65,6 +100,24 @@
       "writtenOn": "2026-04-23T08:29:31Z",
       "side": 1,
       "message": "Same comment about this function. The actual common code pieces seem small.",
+      "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea63c6b_0535d5c7",
+        "filename": "pc/channel.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a20bf4_653f9163",
       "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
