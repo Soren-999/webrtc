@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f67c510_6759e2ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-23T17:05:03Z",
+      "side": 1,
+      "message": "Looking at using injected time in openssl (https://webrtc-review.googlesource.com/c/src/+/466060)\n\nThis is a slice of that change concentrating first at passing Clock into the Adapter before passing it to boring ssl",
+      "revId": "5d1c98db9a7430e7c0aaa4bf560007df0d3a1a5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
