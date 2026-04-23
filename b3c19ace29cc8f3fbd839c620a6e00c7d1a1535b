@@ -128,6 +128,30 @@
       },
       "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371682b7_c47d4724",
+        "filename": "pc/rtp_receiver.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-23T07:46:06Z",
+      "side": 1,
+      "message": "SGTM, could you also add a comment where it is defined explaining that this function will basically try to enable sframe on the associated transceiver?",
+      "parentUuid": "0b42b3b3_f1025aa9",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "b3c19ace29cc8f3fbd839c620a6e00c7d1a1535b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
