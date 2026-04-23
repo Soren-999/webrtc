@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b013201f_c08a884c",
+        "filename": "g3doc/org-contributions.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5077
+      },
+      "writtenOn": "2026-04-23T08:13:46Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "b4de7afa56a5232feba51dff51450a9d23a2181d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
