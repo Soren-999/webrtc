@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53fbcd8_7e6fc02e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-23T08:53:47Z",
+      "side": 1,
+      "message": "LGTM - Do you plan on completely removing the ostream operator from RTCError?",
+      "revId": "e8657864564fcf82464b0c6c7d1efbd74d3d45a8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
