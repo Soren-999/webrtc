@@ -16,7 +16,9 @@
 #include <list>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -59,6 +61,7 @@
 #include "rtc_base/net_helper.h"
 #include "rtc_base/network.h"
 #include "rtc_base/network/received_packet.h"
+#include "rtc_base/network/sent_packet.h"
 #include "rtc_base/network_constants.h"
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
@@ -136,10 +139,8 @@ bool GetStunMessageFromBufferWriter(TestPort* port,
                                     const SocketAddress& addr,
                                     std::unique_ptr<IceMessage>* out_msg,
                                     std::string* out_username) {
-  return port->GetStunMessage(reinterpret_cast<const char*>(buf->Data()),
-                              buf->Length(), addr, out_msg, out_username);
+  return port->GetStunMessage(buf->DataView(), addr, out_msg, out_username);
 }
-
 void SendPingAndReceiveResponse(Connection* lconn,
                                 TestPort* lport,
                                 Connection* rconn,
@@ -245,7 +246,8 @@ class TestChannel {
 
   int SendData(const char* data, size_t len) {
     AsyncSocketPacketOptions options;
-    return conn_->Send(data, len, options);
+    return conn_->Send(std::span(reinterpret_cast<const uint8_t*>(data), len),
+                       options);
   }
 
   void OnUnknownAddress(PortInterface* port,
@@ -1108,8 +1110,7 @@ class FakePacketSocketFactory : public PacketSocketFactory {
       std::unique_ptr<AsyncPacketSocket> next_client_tcp_socket) {
     next_client_tcp_socket_ = std::move(next_client_tcp_socket);
   }
-  std::unique_ptr<webrtc::AsyncDnsResolverInterface> CreateAsyncDnsResolver()
-      override {
+  std::unique_ptr<AsyncDnsResolverInterface> CreateAsyncDnsResolver() override {
     return nullptr;
   }
 
@@ -2033,9 +2034,7 @@ TEST_F(PortTest, TestSendStunMessage) {
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_ICE_CONTROLLED) == nullptr);
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_USE_CANDIDATE) != nullptr);
   EXPECT_TRUE(msg->GetUInt32(STUN_ATTR_FINGERPRINT) != nullptr);
-  EXPECT_TRUE(StunMessage::ValidateFingerprint(
-      reinterpret_cast<const char*>(lport->last_stun_buf().data()),
-      lport->last_stun_buf().size()));
+  EXPECT_TRUE(StunMessage::ValidateFingerprint(lport->last_stun_buf()));
 
   // Request should not include ping count.
   ASSERT_TRUE(msg->GetUInt32(STUN_ATTR_RETRANSMIT_COUNT) == nullptr);
@@ -2069,9 +2068,7 @@ TEST_F(PortTest, TestSendStunMessage) {
   EXPECT_EQ(StunMessage::IntegrityStatus::kIntegrityOk,
             msg->ValidateMessageIntegrity("rpass"));
   EXPECT_TRUE(msg->GetUInt32(STUN_ATTR_FINGERPRINT) != nullptr);
-  EXPECT_TRUE(StunMessage::ValidateFingerprint(
-      reinterpret_cast<const char*>(lport->last_stun_buf().data()),
-      lport->last_stun_buf().size()));
+  EXPECT_TRUE(StunMessage::ValidateFingerprint(lport->last_stun_buf()));
   // No USERNAME or PRIORITY in ICE responses.
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_USERNAME) == nullptr);
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_PRIORITY) == nullptr);
@@ -2100,9 +2097,7 @@ TEST_F(PortTest, TestSendStunMessage) {
   EXPECT_EQ(StunMessage::IntegrityStatus::kIntegrityOk,
             msg->ValidateMessageIntegrity("rpass"));
   EXPECT_TRUE(msg->GetUInt32(STUN_ATTR_FINGERPRINT) != nullptr);
-  EXPECT_TRUE(StunMessage::ValidateFingerprint(
-      reinterpret_cast<const char*>(lport->last_stun_buf().data()),
-      lport->last_stun_buf().size()));
+  EXPECT_TRUE(StunMessage::ValidateFingerprint(lport->last_stun_buf()));
   // No USERNAME with ICE.
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_USERNAME) == nullptr);
   EXPECT_TRUE(msg->GetByteString(STUN_ATTR_PRIORITY) == nullptr);
@@ -3155,7 +3150,10 @@ TEST_F(PortTest, TestWritableState) {
   char data[] = "abcd";
   int data_size = std::ssize(data);
   AsyncSocketPacketOptions options;
-  EXPECT_EQ(data_size, ch1.conn()->Send(data, data_size, options));
+  EXPECT_EQ(data_size,
+            ch1.conn()->Send(
+                std::span(reinterpret_cast<const uint8_t*>(data), data_size),
+                options));
 
   // Accept the connection to return the binding response, transition to
   // writable, and allow data to be sent.
@@ -3165,7 +3163,10 @@ TEST_F(PortTest, TestWritableState) {
                 Eq(Connection::STATE_WRITABLE),
                 {.timeout = kDefaultTimeout, .clock = &time_controller_}),
       IsRtcOk());
-  EXPECT_EQ(data_size, ch1.conn()->Send(data, data_size, options));
+  EXPECT_EQ(data_size,
+            ch1.conn()->Send(
+                std::span(reinterpret_cast<const uint8_t*>(data), data_size),
+                options));
 
   // Ask the connection to update state as if enough time has passed to lose
   // full writability and 5 pings went unresponded to. We'll accomplish the
@@ -3180,7 +3181,10 @@ TEST_F(PortTest, TestWritableState) {
   EXPECT_EQ(Connection::STATE_WRITE_UNRELIABLE, ch1.conn()->write_state());
 
   // Data should be able to be sent in this state.
-  EXPECT_EQ(data_size, ch1.conn()->Send(data, data_size, options));
+  EXPECT_EQ(data_size,
+            ch1.conn()->Send(
+                std::span(reinterpret_cast<const uint8_t*>(data), data_size),
+                options));
 
   // And now allow the other side to process the pings and send binding
   // responses.
@@ -3200,7 +3204,10 @@ TEST_F(PortTest, TestWritableState) {
 
   // Even if the connection has timed out, the Connection shouldn't block
   // the sending of data.
-  EXPECT_EQ(data_size, ch1.conn()->Send(data, data_size, options));
+  EXPECT_EQ(data_size,
+            ch1.conn()->Send(
+                std::span(reinterpret_cast<const uint8_t*>(data), data_size),
+                options));
 
   ch1.Stop();
   ch2.Stop();
@@ -4090,29 +4097,30 @@ TEST_F(PortTest, TestAddConnectionWithSameAddress) {
 
 // This is a COMPILE time test to ensure that the Port class can be
 // derived from properly.
-class TestPortWrapper : public webrtc::TurnPort {
-  TestPortWrapper()
-      : TurnPort(args_,
-                 nullptr,
-                 my_server_address_,
-                 credentials_,
-                 1,
-                 {"alpn"},
-                 {"ecc"},
-                 nullptr,
-                 nullptr) {
+class TestPortWrapper final : public webrtc::Port {
+  TestPortWrapper() : Port(args_, IceCandidateType::kHost) {
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
     SubscribeReadPacket([](PortInterface* port, const char* data, size_t size,
                            const webrtc::SocketAddress& addr) {});
 #pragma clang diagnostic pop
   }
+  // The functions that are currently declared abstract in Port.
+  bool SupportsProtocol(absl::string_view) const override { return false; }
+  void PrepareAddress() override {}
+  Connection* CreateConnection(const Candidate&, CandidateOrigin) override {
+    return nullptr;
+  }
+  int SetOption(Socket::Option, int) override { return 0; }
+  int GetOption(Socket::Option opt, int* value) override { return 0; }
+  int GetError() override { return 0; }
+  ProtocolType GetProtocol() const override { return PROTO_UDP; }
+  void OnSentPacket(AsyncPacketSocket*, const SentPacketInfo&) override {}
 
  private:
   PortParametersRef args_{.env = CreateTestEnvironment()};
-  ProtocolAddress my_server_address_{kLocalAddr1, PROTO_UDP};
-  RelayCredentials credentials_;
 };
+static_assert(!std::is_abstract_v<TestPortWrapper>, "");
 
 }  // namespace
 }  // namespace webrtc
