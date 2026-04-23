@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17939418_ba794504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:29:31Z",
+      "side": 1,
+      "message": "I like the reduction of duplication, but I don\u0027t like base classes containing large blocks of subclass-specific code. If we\u0027re not collapsing the class hierarchy fully, we should take advantage of it - new APIs for the not-common code blocks can be private, so don\u0027t increase the surface area of the classes.",
+      "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66198943_2ab474d5",
+        "filename": "pc/channel.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:29:31Z",
+      "side": 1,
+      "message": "Given these long blocks of media-specific code, I can\u0027t help but wonder if these really belong in a virtual function that is instantiated on the media specific classes, rather than doing the switching here.",
+      "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf345936_66b9f3c0",
+        "filename": "pc/channel.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:29:31Z",
+      "side": 1,
+      "message": "given that these are media specific, the media type should probably be included in the message. (Since it\u0027s just an error path ... not covered by tests, but not that critical...)",
+      "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a20bf4_653f9163",
+        "filename": "pc/channel.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:29:31Z",
+      "side": 1,
+      "message": "Same comment about this function. The actual common code pieces seem small.",
+      "revId": "8211455e10e6643563c2d7a4efac58d81bfa7a3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
