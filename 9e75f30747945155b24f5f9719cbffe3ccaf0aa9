@@ -92,6 +92,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "238ba84d_d32d5989",
+        "filename": "tools_webrtc/generate_changelog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-23T14:04:06Z",
+      "side": 1,
+      "message": "ah, strtok tokens! \n\nTurned out to be a bit more complicated since \n```\n\"pc/\" in \"something pc/srtp_session.cc\"\n```\nis True but \n```\n\"pc/\"`in [\"something\", \"pc/srtp_sesion.cc\"]\n```\nis not. But\n```\n\"pc/\" in [\"something\", \"pc/\", \"srtp_session.cc\"]\n```\nis.",
+      "parentUuid": "ce34d2a6_9281205d",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "9e75f30747945155b24f5f9719cbffe3ccaf0aa9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d16b580_3c2a6fc8",
         "filename": "tools_webrtc/generate_changelog.py",
         "patchSetId": 7
