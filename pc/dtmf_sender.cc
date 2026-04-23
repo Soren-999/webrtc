@@ -191,10 +191,6 @@ void DtmfSender::DoInsertDtmf() {
     // Fire a “OnToneChange” event with an empty string and stop.
     if (observer_) {
       observer_->OnToneChange(std::string(), tones_);
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-      observer_->OnToneChange(std::string());
-#pragma clang diagnostic pop
     }
     return;
   } else {
