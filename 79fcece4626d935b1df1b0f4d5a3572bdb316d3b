@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "513bf3e4_d258a475",
+        "filename": "p2p/base/connection.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T13:10:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b0863263_1a90662f",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "79fcece4626d935b1df1b0f4d5a3572bdb316d3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa6652a_0b0681f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-23T11:38:35Z",
       "side": 0,
       "message": "deprecated?",
+      "range": {
+        "startLine": 500,
+        "startChar": 7,
+        "endLine": 500,
+        "endChar": 21
+      },
+      "revId": "79fcece4626d935b1df1b0f4d5a3572bdb316d3b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fdd1ba_546f4170",
+        "filename": "p2p/base/port.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T13:10:15Z",
+      "side": 0,
+      "message": "Didn\u0027t need it after all.",
+      "parentUuid": "7fa6652a_0b0681f7",
       "range": {
         "startLine": 500,
         "startChar": 7,

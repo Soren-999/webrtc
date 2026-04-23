@@ -69,6 +69,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e083fcbb_4ee2a8b3",
+        "filename": "api/transport/stun.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T13:10:15Z",
+      "side": 1,
+      "message": "Inlining is interesting. And virtual shims don\u0027t make sense. Asking Gemini to do that....",
+      "parentUuid": "e0e8f89c_a9404974",
+      "range": {
+        "startLine": 260,
+        "startChar": 29,
+        "endLine": 260,
+        "endChar": 41
+      },
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bdc912f_427bbc3f",
@@ -150,6 +174,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f8efbc_ed63bddb",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3148,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T13:10:15Z",
+      "side": 1,
+      "message": "Gemini\u0027s trying. Death to reinterpret_cast!",
+      "parentUuid": "9bdc912f_427bbc3f",
+      "range": {
+        "startLine": 3148,
+        "startChar": 7,
+        "endLine": 3148,
+        "endChar": 11
+      },
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8956338_54817fe1",
@@ -173,6 +221,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "323cd7f8_372715ea",
+        "filename": "p2p/base/stun_port.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T13:10:15Z",
+      "side": 1,
+      "message": "If gemini succeeds with this one, that\u0027s a logical next target. I started on this one because I noticed that it wasn\u0027t spanified when working on nearby code.",
+      "parentUuid": "d8956338_54817fe1",
+      "range": {
+        "startLine": 317,
+        "startChar": 22,
+        "endLine": 317,
+        "endChar": 28
+      },
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d578926_beee9946",
@@ -186,6 +258,30 @@
       "writtenOn": "2026-04-23T11:38:35Z",
       "side": 1,
       "message": "Again, perhaps make kData an std::array or similar so it can be spanified easily.",
+      "range": {
+        "startLine": 312,
+        "startChar": 52,
+        "endLine": 312,
+        "endChar": 57
+      },
+      "revId": "b20fc8906932e133cfa8e0e1584828edf0eca013",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0485a54a_2afcf440",
+        "filename": "p2p/base/tcp_port_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T13:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d578926_beee9946",
       "range": {
         "startLine": 312,
         "startChar": 52,
