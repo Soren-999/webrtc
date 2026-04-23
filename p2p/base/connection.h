@@ -16,6 +16,7 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <span>
 #include <string>
 #include <utility>
 #include <vector>
@@ -159,10 +160,8 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   // The connection can send and receive packets asynchronously.  This matches
   // the interface of AsyncPacketSocket, which may use UDP or TCP under the
   // covers.
-  virtual int Send(const void* data,
-                   size_t size,
+  virtual int Send(std::span<const uint8_t> data,
                    const AsyncSocketPacketOptions& options) = 0;
-
   // Error if Send() returns < 0
   virtual int GetError() = 0;
 
@@ -186,7 +185,6 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
   void OnReadPacket(const ReceivedIpPacket& packet);
   [[deprecated("Pass a ReceivedIpPacket")]] void
   OnReadPacket(const char* data, size_t size, int64_t packet_time_us);
-
   // Called when the socket is currently able to send.
   void OnReadyToSend();
 
@@ -425,8 +423,7 @@ class RTC_EXPORT Connection : public CandidatePairInterface {
              const Candidate& candidate);
 
   // Called back when StunRequestManager has a stun packet to send
-  void OnSendStunPacket(const void* data, size_t size, StunRequest* req);
-
+  void OnSendStunPacket(std::span<const uint8_t> data, StunRequest* req);
   // Callbacks from ConnectionRequest
   virtual void OnConnectionRequestResponse(StunRequest* req,
                                            StunMessage* response);
@@ -613,9 +610,9 @@ class ProxyConnection : public Connection {
                   size_t index,
                   const Candidate& remote_candidate);
 
-  int Send(const void* data,
-           size_t size,
+  int Send(std::span<const uint8_t> data,
            const AsyncSocketPacketOptions& options) override;
+
   int GetError() override;
 
  private:
