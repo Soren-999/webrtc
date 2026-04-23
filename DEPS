@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '171e5b628510e610c91dbdcb533d7070170afbcd',
+  'chromium_revision': '6642a8c27371f69302f3e6006bd521bf9ba768f8',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -69,7 +69,7 @@ vars = {
 
 deps = {
   'src/build':
-    'https://chromium.googlesource.com/chromium/src/build@d97fb25524643b36a950772a94bfa445dca106c2',
+    'https://chromium.googlesource.com/chromium/src/build@9753af906548c2b9f028df72e8187a8bcae3bca0',
   'src/buildtools':
     'https://chromium.googlesource.com/chromium/src/buildtools@8a1303aafa0a2efef79976043ea7dfb448a9fb9f',
   # Gradle 6.6.1. Used for testing Android Studio project generation for WebRTC.
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@9c29b8df4e4447ac8e7ffb139ab78d0920992d47',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@779ce5d8c9e5acc10ef05c03d06e8749263427cd',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@e0051b4f5ad70109f0af269772a2f2667565bb30',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@9e2d19f5927c2228ef3c80e023a8bf3399dd91d2',
+    'https://chromium.googlesource.com/chromium/src/third_party@8a0d031e90febd4ccbc3981ff067ead3b06a325d',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -519,7 +519,7 @@ deps = {
       'condition': 'checkout_linux',
   },
   'src/third_party/freetype/src':
-    'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@f2b3f96901a320a9cda78ddbee306d5b320342d3',
+    'https://chromium.googlesource.com/chromium/src/third_party/freetype2.git@7974be74d8b5a2fbf99aa88f0461d1f80af51cee',
   'src/third_party/harfbuzz/src':
     'https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git@4fc96139259ebc35f40118e0382ac8037d928e5c',
   'src/third_party/google_benchmark/src': {
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@75c603f56f6176882ff75332ac2e0c335af2c2d3',
+    'https://chromium.googlesource.com/chromium/src/tools@178233ef95f42cc8a11f295d35fe466834d40ffc',
 
   'src/third_party/espresso': {
       'packages': [
