@@ -205,6 +205,7 @@ class LibaomAv1Encoder final : public VideoEncoder {
   std::vector<int> scaling_factors_den_;
   int last_active_layer_ = 0;
 
+  const Environment env_;
   bool inited_;
   bool rates_configured_;
   std::optional<aom_svc_params_t> svc_params_;
@@ -216,7 +217,6 @@ class LibaomAv1Encoder final : public VideoEncoder {
   EncodedImageCallback* encoded_image_callback_;
   double framerate_fps_;  // Current target frame rate.
   int64_t timestamp_;
-  const Environment& env_;
   const LibaomAv1EncoderInfoSettings encoder_info_override_;
 
   // Determine whether the frame should be sampled for PSNR.
@@ -264,14 +264,14 @@ int32_t VerifyCodecSettings(const VideoCodec& codec_settings) {
 
 LibaomAv1Encoder::LibaomAv1Encoder(const Environment& env,
                                    LibaomAv1EncoderSettings settings)
-    : inited_(false),
+    : env_(env),
+      inited_(false),
       rates_configured_(false),
       settings_(std::move(settings)),
       frame_for_encode_(nullptr),
       encoded_image_callback_(nullptr),
       framerate_fps_(0),
       timestamp_(0),
-      env_(env),
       encoder_info_override_(env_.field_trials()),
       psnr_experiment_(env.field_trials()),
       psnr_frame_sampler_(psnr_experiment_.SamplingInterval()),
@@ -364,6 +364,51 @@ int LibaomAv1Encoder::InitEncode(const VideoCodec* codec_settings,
 
   // Flag options: AOM_EFLAG_CALCULATE_PSNR and AOM_CODEC_USE_HIGHBITDEPTH
   aom_codec_flags_t flags = 0;
+
+  webrtc::FieldTrialParameter<int> num_threads("num_threads", cfg_.g_threads);
+  webrtc::FieldTrialParameter<int> rc_end_usage("rc_end_usage",
+                                                cfg_.rc_end_usage);
+  webrtc::FieldTrialParameter<int> rc_min_quantizer("rc_min_quantizer",
+                                                    cfg_.rc_min_quantizer);
+  webrtc::FieldTrialParameter<int> rc_max_quantizer("rc_max_quantizer",
+                                                    cfg_.rc_max_quantizer);
+  webrtc::FieldTrialParameter<int> rc_undershoot_pct("rc_undershoot_pct",
+                                                     cfg_.rc_undershoot_pct);
+  webrtc::FieldTrialParameter<int> rc_overshoot_pct("rc_overshoot_pct",
+                                                    cfg_.rc_overshoot_pct);
+  webrtc::FieldTrialParameter<int> rc_buf_initial_sz("rc_buf_initial_sz",
+                                                     cfg_.rc_buf_initial_sz);
+  webrtc::FieldTrialParameter<int> rc_buf_optimal_sz("rc_buf_optimal_sz",
+                                                     cfg_.rc_buf_optimal_sz);
+  webrtc::FieldTrialParameter<int> rc_buf_sz("rc_buf_sz", cfg_.rc_buf_sz);
+  webrtc::FieldTrialParameter<int> rc_resize_mode("rc_resize_mode",
+                                                  cfg_.rc_resize_mode);
+  webrtc::FieldTrialOptional<int> cpuused("cpuused");
+  webrtc::FieldTrialOptional<int> max_intra_bitrate_pct(
+      "max_intra_bitrate_pct");
+  webrtc::FieldTrialOptional<int> palette("palette");
+  webrtc::FieldTrialOptional<int> max_consec_drop("max_consec_drop");
+  webrtc::FieldTrialOptional<int> max_consec_drop_ms("max_consec_drop_ms");
+  webrtc::FieldTrialOptional<int> aq_mode("aq_mode");
+  webrtc::FieldTrialOptional<int> lossless("lossless");
+  webrtc::FieldTrialOptional<int> postencode_drop("postencode_drop");
+  webrtc::ParseFieldTrial(
+      {&num_threads, &rc_end_usage, &rc_min_quantizer, &rc_max_quantizer,
+       &rc_undershoot_pct, &rc_overshoot_pct, &rc_buf_initial_sz,
+       &rc_buf_optimal_sz, &rc_buf_sz, &rc_resize_mode, &cpuused,
+       &max_intra_bitrate_pct, &palette, &max_consec_drop, &max_consec_drop_ms,
+       &aq_mode, &lossless, &postencode_drop},
+      env_.field_trials().Lookup("WebRTC-EncoderSettings"));
+  cfg_.g_threads = num_threads;
+  cfg_.rc_end_usage = static_cast<aom_rc_mode>(rc_end_usage.Get());
+  cfg_.rc_min_quantizer = rc_min_quantizer;
+  cfg_.rc_max_quantizer = rc_max_quantizer;
+  cfg_.rc_undershoot_pct = rc_undershoot_pct;
+  cfg_.rc_overshoot_pct = rc_overshoot_pct;
+  cfg_.rc_buf_initial_sz = rc_buf_initial_sz;
+  cfg_.rc_buf_optimal_sz = rc_buf_optimal_sz;
+  cfg_.rc_buf_sz = rc_buf_sz;
+  cfg_.rc_resize_mode = rc_resize_mode;
 
   // Initialize an encoder instance.
   ret = aom_codec_enc_init(&ctx_, aom_codec_av1_cx(), &cfg_, flags);
@@ -460,6 +505,35 @@ int LibaomAv1Encoder::InitEncode(const VideoCodec* codec_settings,
       speed_controllers_.push_back(EncoderSpeedController::Create(
           speed_config, GetFrameInterval(/*spatial_index=*/0)));
     }
+  }
+
+  if (cpuused.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AOME_SET_CPUUSED, cpuused.Value());
+  }
+  if (max_intra_bitrate_pct.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AOME_SET_MAX_INTRA_BITRATE_PCT,
+                                      max_intra_bitrate_pct.Value());
+  }
+  if (palette.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AV1E_SET_ENABLE_PALETTE, palette.Value());
+  }
+  if (max_consec_drop.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AV1E_SET_MAX_CONSEC_FRAME_DROP_CBR,
+                                      max_consec_drop.Value());
+  }
+  if (max_consec_drop_ms.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AV1E_SET_MAX_CONSEC_FRAME_DROP_MS_CBR,
+                                      max_consec_drop_ms.Value());
+  }
+  if (aq_mode.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AV1E_SET_AQ_MODE, aq_mode.Value());
+  }
+  if (lossless.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AV1E_SET_LOSSLESS, lossless.Value());
+  }
+  if (postencode_drop.GetOptional().has_value()) {
+    SET_ENCODER_PARAM_OR_RETURN_ERROR(AV1E_SET_POSTENCODE_DROP_RTC,
+                                      postencode_drop.Value());
   }
 
   return WEBRTC_VIDEO_CODEC_OK;
