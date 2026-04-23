@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f89634_3a6e5fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-23T08:36:12Z",
+      "side": 1,
+      "message": "Less classes, yay!\n\nNext step: Merge with transceiver? :-)",
+      "revId": "056dfcee2bb4b7ce1e139690ab4c23d0a25e8665",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
