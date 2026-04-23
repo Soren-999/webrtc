@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf457d57_f9bff86a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-23T09:52:26Z",
+      "side": 1,
+      "message": "downstream usages are gone. ValidateRtpHeader is still used but not sure that is important? See https://ci.chromium.org/ui/p/webrtc/builders/try/webrtc_linux_chromium/25196/overview and https://source.chromium.org/chromium/chromium/src/+/main:services/network/p2p/socket_manager.cc;l\u003d253;drc\u003d01f3fea318f80b5541e1d5eb8dfeb174820926be;bpv\u003d1;bpt\u003d1",
+      "revId": "4d30a1d07435ceed9d757900a679e72287a52e51",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
