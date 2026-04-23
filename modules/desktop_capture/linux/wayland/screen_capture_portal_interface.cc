@@ -100,6 +100,7 @@ void ScreenCapturePortalInterface::RegisterSessionClosedSignalHandler(
     return;
   }
 
+  UnsubscribeSignalHandler(connection, session_closed_signal_id);
   session_closed_signal_id = g_dbus_connection_signal_subscribe(
       connection, kDesktopBusName, kSessionInterfaceName, /*member=*/"Closed",
       session_handle.c_str(), /*arg0=*/nullptr, G_DBUS_SIGNAL_FLAGS_NONE,
