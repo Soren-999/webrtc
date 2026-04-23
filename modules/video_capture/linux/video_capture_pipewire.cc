@@ -477,28 +477,46 @@ void VideoCaptureModulePipeWire::ProcessBuffers() {
       continue;
     }
 
-    if (spaBuffer->datas[0].type == SPA_DATA_DmaBuf ||
-        spaBuffer->datas[0].type == SPA_DATA_MemFd) {
-      ScopedBuf frame;
-      frame.initialize(
-          static_cast<uint8_t*>(
-              mmap(nullptr, spaBuffer->datas[0].maxsize, PROT_READ, MAP_SHARED,
-                   spaBuffer->datas[0].fd, spaBuffer->datas[0].mapoffset)),
-          spaBuffer->datas[0].maxsize, spaBuffer->datas[0].fd,
-          spaBuffer->datas[0].type == SPA_DATA_DmaBuf);
+    ScopedBuf mapped_planes[SPA_VIDEO_MAX_PLANES];
+    uint8_t* plane_data[SPA_VIDEO_MAX_PLANES] = {};
+    uint32_t total_size = 0;
 
-      if (!frame) {
-        RTC_LOG(LS_ERROR) << "Failed to mmap the memory: "
-                          << std::strerror(errno);
-        pw_stream_queue_buffer(stream_, buffer);
-        return;
+    for (uint32_t i = 0;
+         i < std::min<uint32_t>(spaBuffer->n_datas, SPA_VIDEO_MAX_PLANES);
+         i++) {
+      if (spaBuffer->datas[i].type == SPA_DATA_DmaBuf ||
+          spaBuffer->datas[i].type == SPA_DATA_MemFd) {
+        mapped_planes[i].initialize(
+            static_cast<uint8_t*>(mmap(
+                nullptr, spaBuffer->datas[i].maxsize, PROT_READ, MAP_SHARED,
+                spaBuffer->datas[i].fd, spaBuffer->datas[i].mapoffset)),
+            spaBuffer->datas[i].maxsize, spaBuffer->datas[i].fd,
+            spaBuffer->datas[i].type == SPA_DATA_DmaBuf);
+        if (!mapped_planes[i]) {
+          RTC_LOG(LS_ERROR)
+              << "Failed to mmap the memory: " << std::strerror(errno);
+          pw_stream_queue_buffer(stream_, buffer);
+          return;
+        }
+        plane_data[i] = mapped_planes[i].get();
+      } else {
+        plane_data[i] = static_cast<uint8_t*>(spaBuffer->datas[i].data);
       }
+      total_size += spaBuffer->datas[i].chunk->size;
+    }
 
-      IncomingFrame(frame.get(), spaBuffer->datas[0].chunk->size,
-                    configured_capability_);
-    } else {  // SPA_DATA_MemPtr
-      IncomingFrame(static_cast<uint8_t*>(spaBuffer->datas[0].data),
-                    spaBuffer->datas[0].chunk->size, configured_capability_);
+    if (spaBuffer->n_datas == 1) {
+      IncomingFrame(plane_data[0], total_size, configured_capability_);
+    } else {
+      std::vector<uint8_t> assembled_frame(total_size);
+      uint8_t* dst = assembled_frame.data();
+      for (uint32_t i = 0;
+           i < std::min<uint32_t>(spaBuffer->n_datas, SPA_VIDEO_MAX_PLANES);
+           i++) {
+        memcpy(dst, plane_data[i], spaBuffer->datas[i].chunk->size);
+        dst += spaBuffer->datas[i].chunk->size;
+      }
+      IncomingFrame(assembled_frame.data(), total_size, configured_capability_);
     }
 
     pw_stream_queue_buffer(stream_, buffer);
