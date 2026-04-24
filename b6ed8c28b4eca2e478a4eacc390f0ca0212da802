@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ff3eb5_2c5a1022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-24T07:53:34Z",
+      "side": 1,
+      "message": "RSLGTM % 2 comments.",
+      "revId": "b6ed8c28b4eca2e478a4eacc390f0ca0212da802",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714892d3_c09f0ccb",
+        "filename": "pc/audio_rtp_receiver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-24T07:53:34Z",
+      "side": 1,
+      "message": "RTC_RUN_ON(worker_thread_)",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "b6ed8c28b4eca2e478a4eacc390f0ca0212da802",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9653d814_45a3ab9e",
+        "filename": "pc/video_rtp_receiver.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-04-24T07:53:34Z",
+      "side": 1,
+      "message": "RTC_RUN_ON(worker_thread_)",
+      "range": {
+        "startLine": 85,
+        "startChar": 32,
+        "endLine": 85,
+        "endChar": 63
+      },
+      "revId": "b6ed8c28b4eca2e478a4eacc390f0ca0212da802",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
