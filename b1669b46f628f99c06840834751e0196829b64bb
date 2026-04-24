@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db4c700_42aee1bf",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4092,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T12:24:01Z",
+      "side": 1,
+      "message": "The AI suggested fix is correct. Bad language, and wrong class name!",
+      "parentUuid": "06ee83a4_ed9eb44c",
+      "range": {
+        "startLine": 4092,
+        "startChar": 11,
+        "endLine": 4092,
+        "endChar": 24
+      },
+      "revId": "b1669b46f628f99c06840834751e0196829b64bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a010cf_5aecca90",
@@ -120,6 +144,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed944167_4b1d0db6",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T12:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a010cf_5aecca90",
+      "range": {
+        "startLine": 4093,
+        "startChar": 31,
+        "endLine": 4093,
+        "endChar": 37
+      },
+      "revId": "b1669b46f628f99c06840834751e0196829b64bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f12870_923cf332",
@@ -157,6 +205,30 @@
           ]
         }
       ],
+      "revId": "b1669b46f628f99c06840834751e0196829b64bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a90a112_3d3c12a0",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4096,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T12:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f12870_923cf332",
+      "range": {
+        "startLine": 4096,
+        "startChar": 17,
+        "endLine": 4096,
+        "endChar": 24
+      },
       "revId": "b1669b46f628f99c06840834751e0196829b64bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
