@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b23cde_5210c4d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4237872
+      },
+      "writtenOn": "2026-04-24T14:20:26Z",
+      "side": 1,
+      "message": "This CL begins work necessary to support sframe in the video receive pipeline. I\u0027ve posted some high level description as CL description, and more insights can be found in provided link.\nAt first I would like to get a agreement on provided proposals how we are planning to implement sframe, and then we will move on with the implementation of following components necessary to get video receive pipeline to handle sframe.\nAppriciate all the feedback you might have!\nThank you in advance!",
+      "revId": "c19f4608a368282828b66eec07d37c215e2f7f64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
