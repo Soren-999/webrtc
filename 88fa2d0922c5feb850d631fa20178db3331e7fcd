@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36277287_72bc8ea8",
+        "filename": "infra/specs/gn_isolate_map.pyl",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-24T08:49:49Z",
+      "side": 1,
+      "message": "guess this is for the next commit, probably fine to keep it here",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 4
+      },
+      "revId": "88fa2d0922c5feb850d631fa20178db3331e7fcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
