@@ -16,6 +16,40 @@
       "message": "Still mostly in line with\nhttps://fippo.github.io/warp-snap-sped/draft-hancke-tsvwg-snap.html#name-modifying-the-session\n\nI wonder if that text needs a slight tweak so that the following is clear:\nA: offer, sctp-init\nB: answer, no sctp-init\nB: offer, no sctp-init\nA: answer, no sctp-init\nThe subsequent answer changes from the initial offer.",
       "revId": "c8a865d59894b0de3f164c1e3b289cc17e276a83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774f7ca6_0ca870d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T06:15:41Z",
+      "side": 1,
+      "message": "but questioning if one test tests what you think it\u0027s testing..",
+      "revId": "c8a865d59894b0de3f164c1e3b289cc17e276a83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fab270_6781fe89",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T06:15:41Z",
+      "side": 1,
+      "message": "This is a reoffer from pc2, and you\u0027re adding an sctp-init from the original offer from pc1. I don\u0027t see how that could even work - wouldn\u0027t it be invalid for other reasons?",
+      "revId": "c8a865d59894b0de3f164c1e3b289cc17e276a83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
