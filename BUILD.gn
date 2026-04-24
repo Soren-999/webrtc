@@ -133,8 +133,10 @@ if (rtc_include_tests) {
     deps = [
       ":webrtc_nonparallel_tests",
       "//call:call_tests",
+      "//call/adaptation:resource_adaptation_tests",
       "//pc:peerconnection_unittests",
       "//test:test_support_unittests",
+      "//video/adaptation:video_adaptation_tests",
     ]
   }
 }
