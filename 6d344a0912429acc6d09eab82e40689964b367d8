@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2efee6_60003fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-24T08:37:55Z",
+      "side": 1,
+      "message": "probably need to update mb_config.pyl",
+      "revId": "6d344a0912429acc6d09eab82e40689964b367d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ea8355_71ae7dec",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-24T08:37:55Z",
+      "side": 1,
+      "message": "remove from here ?",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 738,
+        "endChar": 48
+      },
+      "revId": "6d344a0912429acc6d09eab82e40689964b367d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
