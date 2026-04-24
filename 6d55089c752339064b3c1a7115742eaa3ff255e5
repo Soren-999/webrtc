@@ -16,6 +16,23 @@
       "message": "@philipel@webrtc.org Thank you for the review! Applied suggested review comments 😊",
       "revId": "6d55089c752339064b3c1a7115742eaa3ff255e5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e301912_c0ad9468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T10:50:24Z",
+      "side": 1,
+      "message": "Remember to mark replies with \"resolved\", otherwise they block submission...",
+      "revId": "6d55089c752339064b3c1a7115742eaa3ff255e5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
