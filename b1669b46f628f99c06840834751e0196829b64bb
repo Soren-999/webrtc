@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82421e31_054421ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T12:13:47Z",
+      "side": 1,
+      "message": "Need to have this approved before I can land the other one.\nIt\u0027s copying the subclassing done in a downstream project; if I break that one, I break this one.",
+      "revId": "b1669b46f628f99c06840834751e0196829b64bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
