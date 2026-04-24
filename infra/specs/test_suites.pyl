@@ -54,6 +54,7 @@
       'test_support_unittests': {},
       'tools_unittests': {},
       'video_adaptation_tests': {},
+      'video_tests': {},
       'video_engine_tests': {
         'mixins': ['shards-4'],
       },
@@ -105,6 +106,7 @@
       },
       'tools_unittests': {},
       'video_adaptation_tests': {},
+      'video_tests': {},
       'video_engine_tests': {
         'mixins': ['shards-4'],
       },
@@ -142,6 +144,7 @@
       },
       'system_wrappers_unittests': {},
       'video_adaptation_tests': {},
+      'video_tests': {},
       'video_engine_tests': {
         'mixins': ['shards-4'],
       },
@@ -196,6 +199,7 @@
       'test_support_unittests': {},
       'tools_unittests': {},
       'video_adaptation_tests': {},
+      'video_tests': {},
       'video_engine_tests': {
         'mixins': ['shards-4'],
       },
