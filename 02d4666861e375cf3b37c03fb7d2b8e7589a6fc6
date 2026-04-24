@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "307f136b_860f7fe6",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-24T07:57:49Z",
+      "side": 1,
+      "message": "So WSH is in 4568 aka SDES: https://www.rfc-editor.org/rfc/rfc4568#section-6.3.6\n\nhttps://www.rfc-editor.org/rfc/rfc5764#section-4.1.2 says \n For all other parameters (in particular, SRTP replay window size\n      and FEC order), the default values are used.\n      \nSince this hasn\u0027t been a problem in a decade lets remove the TODO?",
+      "parentUuid": "21642dbc_52ecd7cc",
+      "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb7ac99f_9602b593",
         "filename": "pc/srtp_session.cc",
         "patchSetId": 15
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Seems like it could use some public discussion that we can point back to, at least!",
       "parentUuid": "cb7ac99f_9602b593",
+      "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d76087_33b93048",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-24T07:57:49Z",
+      "side": 1,
+      "message": "lets see: https://mailarchive.ietf.org/arch/msg/avt/h3l1ZBxxRX9-aTvvDsXLR2gEHho/",
+      "parentUuid": "6c6fd1c7_0ffb7da4",
       "revId": "02d4666861e375cf3b37c03fb7d2b8e7589a6fc6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
