@@ -76,6 +76,7 @@
 #include "modules/video_coding/utility/vp8_header_parser.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/event.h"
+#include "rtc_base/experiments/corruption_detection_frame_selector_settings.h"
 #include "rtc_base/experiments/field_trial_parser.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/race_checker.h"
@@ -239,6 +240,13 @@ VideoReceiveStream2::VideoReceiveStream2(
           TimeDelta::Millis(config_.rtp.nack.rtp_history_ms),
           false)),
       frame_evaluator_(FrameInstrumentationEvaluation::Create(&stats_proxy_)),
+      post_decode_queue_(
+          CorruptionDetectionFrameSelectorSettings(env.field_trials())
+                  .use_asynchronous_evaluation()
+              ? env_.task_queue_factory().CreateTaskQueue(
+                    "VideoPostDecodeQueue",
+                    TaskQueueFactory::Priority::kNormal)
+              : nullptr),
       decode_queue_(env_.task_queue_factory().CreateTaskQueue(
           "VideoDecoderQueue",
           env_.field_trials().IsEnabled("WebRTC-MediaTaskQueuePriorities")
@@ -618,8 +626,28 @@ void VideoReceiveStream2::CalculateCorruptionScore(
     const FrameInstrumentationData& frame_instrumentation_data,
     VideoContentType content_type) {
   RTC_DCHECK_RUNS_SERIALIZED(&decode_callback_race_checker_);
-  frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
-                                        content_type);
+
+  if (post_decode_queue_) {
+    // Set the max number of pending post decode tasks very conservative since
+    // each one has a refcounted VideoFrame.
+    constexpr int kMaxPendingPostDecodeTasks = 2;
+    if (pending_post_decode_tasks_.load() >= kMaxPendingPostDecodeTasks) {
+      RTC_LOG(LS_WARNING)
+          << "Post decode queue too long, discarding frame evaluation data.";
+    } else {
+      pending_post_decode_tasks_.fetch_add(1);
+      post_decode_queue_->PostTask(
+          [this, frame_instrumentation_data, frame, content_type]() mutable {
+            RTC_DCHECK_RUNS_SERIALIZED(&decode_callback_race_checker_);
+            frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data,
+                                                  frame, content_type);
+            pending_post_decode_tasks_.fetch_sub(1);
+          });
+    }
+  } else {
+    frame_evaluator_->OnInstrumentedFrame(frame_instrumentation_data, frame,
+                                          content_type);
+  }
 }
 
 bool VideoReceiveStream2::SetBaseMinimumPlayoutDelayMs(int delay_ms) {

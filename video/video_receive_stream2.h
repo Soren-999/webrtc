@@ -11,6 +11,7 @@
 #ifndef VIDEO_VIDEO_RECEIVE_STREAM2_H_
 #define VIDEO_VIDEO_RECEIVE_STREAM2_H_
 
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -368,6 +369,16 @@ class VideoReceiveStream2
 
   // Used to signal destruction to potentially pending tasks.
   ScopedTaskSafety task_safety_;
+
+  // A lower priority task queue used for tasks associated with decoding but
+  // that are not time critical and should not block the `decode_queue_`.
+  // Declared before the `decoder_queue_` so it's destroyed after, since the
+  // decoder queue might post tasks to this queue but not the other way around.
+  // The `pending_post_decode_tasks_` counter is used to make sure this queue
+  // does not grow too long if the system is heavily loaded (the decode_queue_
+  // has a higher priority and may run at a higher rate)
+  std::atomic<int> pending_post_decode_tasks_ = 0;
+  std::unique_ptr<TaskQueueBase, TaskQueueDeleter> post_decode_queue_;
 
   // Defined last so they are destroyed before all other members, in particular
   // `decode_queue_` should be stopped before `decode_sequence_checker_` is
