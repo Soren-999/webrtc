@@ -83,6 +83,7 @@ specific_include_rules = {
   "candidate\\.h": [
     "+rtc_base/network_constants.h",
     "+rtc_base/socket_address.h",
+    "+rtc_base/ssl_fingerprint.h",
   ],
 
   "create_peerconnection_factory\\.h": [
@@ -138,6 +139,7 @@ specific_include_rules = {
     "+rtc_base/async_packet_socket.h",
     "+rtc_base/socket_address.h",
     "+rtc_base/ssl_certificate.h",
+    "+rtc_base/ssl_fingerprint.h",
   ],
 
   "payload_type\\.h": [

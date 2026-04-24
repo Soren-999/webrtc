@@ -14,14 +14,17 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 
 #include "absl/strings/string_view.h"
 #include "api/rtc_error.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/network_constants.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -55,8 +58,10 @@ class RTC_EXPORT Candidate {
             uint32_t generation,
             absl::string_view foundation,
             uint16_t network_id = 0,
-            uint16_t network_cost = 0);
+            uint16_t network_cost = 0,
+            std::unique_ptr<SSLFingerprint> fingerprint = nullptr);
   Candidate(const Candidate&);
+  Candidate& operator=(const Candidate&);
   ~Candidate();
 
   // Parses the `candidate-attribute` as described in:
@@ -141,6 +146,11 @@ class RTC_EXPORT Candidate {
     if (is_relay())
       return 3;  // Relayed.
     return 0;    // Unknown, lowest preference.
+  }
+
+  const SSLFingerprint* fingerprint() const { return fingerprint_.get(); }
+  void set_fingerprint(std::unique_ptr<SSLFingerprint> fingerprint) {
+    fingerprint_ = std::move(fingerprint);
   }
 
   const std::string& network_name() const { return network_name_; }
@@ -296,6 +306,7 @@ class RTC_EXPORT Candidate {
   uint16_t network_cost_;
   std::string url_;
   NetworkSlice network_slice_;
+  std::unique_ptr<SSLFingerprint> fingerprint_;
 };
 
 }  //  namespace webrtc

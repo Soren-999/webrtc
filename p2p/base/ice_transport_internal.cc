@@ -69,7 +69,8 @@ RTCError VerifyCandidate(const Candidate& cand) {
 
   // Disallow all ports below 1024, except for 80 and 443 on public addresses.
   int port = cand.address().port();
-  if (cand.protocol() == TCP_PROTOCOL_NAME &&
+  if ((cand.protocol() == TCP_PROTOCOL_NAME ||
+       cand.protocol() == TLS_PROTOCOL_NAME) &&
       (cand.tcptype() == TCPTYPE_ACTIVE_STR || port == 0)) {
     // Expected for active-only candidates per
     // http://tools.ietf.org/html/rfc6544#section-4.5 so no error.
@@ -82,7 +83,10 @@ RTCError VerifyCandidate(const Candidate& cand) {
                       "candidate has port below 1024, but not 80 or 443");
     }
 
-    if (cand.address().IsPrivateIP()) {
+    // Disallow ports 80/443 on private IPs for non-TLS protocols to prevent
+    // port-scanning of LAN services. TLS candidates legitimately use port 443
+    // on private IPs.
+    if (cand.protocol() != TLS_PROTOCOL_NAME && cand.address().IsPrivateIP()) {
       return RTCError(
           RTCErrorType::INVALID_PARAMETER,
           "candidate has port of 80 or 443 with private IP address");
