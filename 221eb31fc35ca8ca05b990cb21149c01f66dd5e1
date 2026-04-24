@@ -70,6 +70,30 @@
       },
       "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fc1162_52a4c8cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-24T10:22:31Z",
+      "side": 1,
+      "message": "The dispatch to the hardware decoders is on the decoder queue, but the callbacks on decode done can happen on any thread. But let\u0027s keep this extra queue for now regardless.",
+      "parentUuid": "62dc7e90_3fccbbc2",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

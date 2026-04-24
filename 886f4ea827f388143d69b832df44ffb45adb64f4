@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea03111_b256f965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-24T10:22:31Z",
+      "side": 1,
+      "message": "Ok, this spiraled a bit... I added a pushback mechanism so that we don\u0027t stockpile videoframe references in the lower prio task queue that may suffer starvation. That made me realize that we then must handle seuqence index gaps better. Let me know if you\u0027d like me to break that out into a separate CL.",
+      "revId": "886f4ea827f388143d69b832df44ffb45adb64f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

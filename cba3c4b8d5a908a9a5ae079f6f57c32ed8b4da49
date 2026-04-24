@@ -22,6 +22,30 @@
       },
       "revId": "cba3c4b8d5a908a9a5ae079f6f57c32ed8b4da49",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da28a61b_865f7d4c",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-24T10:22:31Z",
+      "side": 1,
+      "message": "Yes. That callback is already thread safe. That was done after seeing crashes where hardware decoders used callbacks on weird thread 😜",
+      "parentUuid": "fda9d313_703633ec",
+      "range": {
+        "startLine": 634,
+        "startChar": 28,
+        "endLine": 634,
+        "endChar": 47
+      },
+      "revId": "cba3c4b8d5a908a9a5ae079f6f57c32ed8b4da49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
