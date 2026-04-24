@@ -16,6 +16,121 @@
       "message": "Ok, this spiraled a bit... I added a pushback mechanism so that we don\u0027t stockpile videoframe references in the lower prio task queue that may suffer starvation. That made me realize that we then must handle seuqence index gaps better. Let me know if you\u0027d like me to break that out into a separate CL.",
       "revId": "886f4ea827f388143d69b832df44ffb45adb64f4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75479cdc_c41213df",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T10:47:39Z",
+      "side": 1,
+      "message": "This will also be unbounded if the decoder gets completely stuck. There\u0027ll be a burst of OnSkipped activity when it unblocks. Is the code safe in this situation/does the right thing? As an alternative, maybe there\u0027s some shared structure you could update from both contexts instead of task posting?",
+      "range": {
+        "startLine": 639,
+        "startChar": 6,
+        "endLine": 639,
+        "endChar": 34
+      },
+      "revId": "886f4ea827f388143d69b832df44ffb45adb64f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41da808_61de70bf",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T10:47:39Z",
+      "side": 1,
+      "message": "Does OnSkippedInstrumentedFrame use the whole dataset? If not maybe just pass what\u0027s needed into the lambda?\n\n(otherwise same suggestion as below)",
+      "range": {
+        "startLine": 640,
+        "startChar": 17,
+        "endLine": 640,
+        "endChar": 43
+      },
+      "revId": "886f4ea827f388143d69b832df44ffb45adb64f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295f64f8_d9e8c0d0",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T10:47:39Z",
+      "side": 1,
+      "message": "Dito",
+      "range": {
+        "startLine": 646,
+        "startChar": 0,
+        "endLine": 646,
+        "endChar": 47
+      },
+      "revId": "886f4ea827f388143d69b832df44ffb45adb64f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2188a24b_125c76a1",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T10:47:39Z",
+      "side": 1,
+      "message": "This is copied over, could you move it instead if it doesn\u0027t have to be used after this? I realize the signature needs to change.",
+      "range": {
+        "startLine": 648,
+        "startChar": 17,
+        "endLine": 648,
+        "endChar": 43
+      },
+      "revId": "886f4ea827f388143d69b832df44ffb45adb64f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06261195_51e510d8",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T10:47:39Z",
+      "side": 1,
+      "message": "You can use relaxed ordering here since we\u0027re not synchronizing different memory accesses.",
+      "range": {
+        "startLine": 652,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 53
+      },
+      "revId": "886f4ea827f388143d69b832df44ffb45adb64f4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
