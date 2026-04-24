@@ -284,6 +284,11 @@ bool OutstandingData::NackItem(UnwrappedTSN tsn,
     unacked_payload_bytes_ -= item.data().size();
     unacked_packet_bytes_ -= GetSerializedChunkSize(item.data());
     --unacked_items_;
+  } else if (!was_outstanding && item.is_outstanding()) {
+    // Update counters for packet that was previously acked, but now is nacked.
+    unacked_payload_bytes_ += item.data().size();
+    unacked_packet_bytes_ += GetSerializedChunkSize(item.data());
+    ++unacked_items_;
   }
 
   switch (action) {
