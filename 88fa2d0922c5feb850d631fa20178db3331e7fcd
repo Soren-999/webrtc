@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a9b2a7_f8e57799",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-24T08:58:01Z",
+      "side": 0,
+      "message": "i\u0027m guessing this should be added somewhere (or removed ?)",
+      "range": {
+        "startLine": 747,
+        "startChar": 6,
+        "endLine": 747,
+        "endChar": 60
+      },
+      "revId": "88fa2d0922c5feb850d631fa20178db3331e7fcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
