@@ -354,53 +354,78 @@ void RtpTransportControllerSend::OnNetworkRouteChanged(
       RTC_LOG(LS_INFO) << "old_route = " << kv->second.DebugString();
     }
   }
-
   if (inserted) {
     transport_overhead_bytes_per_packet_ = network_route.packet_overhead;
     // No need to reset BWE if this is the first time the network connects.
     return;
   }
-
   const NetworkRoute old_route = kv->second;
   kv->second = network_route;
 
-  // Check if enough conditions of the new/old route has changed
-  // to trigger resetting of bitrates (and a probe).
-  if (IsRelevantRouteChange(old_route, network_route)) {
-    BitrateConstraints bitrate_config = bitrate_configurator_.GetConfig();
-    RTC_LOG(LS_INFO) << "Reset bitrates to min: "
-                     << bitrate_config.min_bitrate_bps
-                     << " bps, start: " << bitrate_config.start_bitrate_bps
-                     << " bps,  max: " << bitrate_config.max_bitrate_bps
-                     << " bps.";
-    RTC_DCHECK_GT(bitrate_config.start_bitrate_bps, 0);
+  // Check if the new/old route is significantly different from the old route.
+  // If it is, restart BWE.
+  bool is_significant = IsRelevantRouteChange(old_route, network_route);
 
+  if (rfc_8888_feedback_negotiated_ && controller_ &&
+      controller_->SupportsEcnAdaptation()) {
+    // If Scream is used, notify the controller of the route change regardless
+    // of what changed in order for it to understand that the route has changed,
+    // and thus RTT may have changed. Always log the route change and ensure the
+    // feedback adapter only reports packets sent on the new route since ECN
+    // support may be different.
     env_.event_log().Log(std::make_unique<RtcEventRouteChange>(
         network_route.connected, network_route.packet_overhead));
+    transport_overhead_bytes_per_packet_ = network_route.packet_overhead;
+    transport_feedback_adapter_.SetNetworkRoute(network_route);
+
+    // Reset the congested state.
+    is_congested_ = false;
+    pacer_.SetCongested(false);
 
     NetworkRouteChange msg;
     msg.at_time = env_.clock().CurrentTime();
-    msg.constraints = ConvertConstraints(bitrate_config, &env_.clock());
-    transport_overhead_bytes_per_packet_ = network_route.packet_overhead;
-    transport_feedback_adapter_.SetNetworkRoute(network_route);
-    if (controller_) {
-      PostUpdates(controller_->OnNetworkRouteChange(msg));
-    } else {
-      UpdateInitialConstraints(msg.constraints);
+    msg.constraints =
+        ConvertConstraints(bitrate_configurator_.GetConfig(), &env_.clock());
+    msg.significant_change = is_significant;
+    PostUpdates(controller_->OnNetworkRouteChange(msg));
+    if (!sending_packets_as_ect1_) {
+      RTC_LOG(LS_INFO)
+          << "Enabling sending packets as ECT1 again after route change. ";
+      sending_packets_as_ect1_ = true;
+      packet_router_.ConfigureForRtcpFeedback(
+          /*set_transport_seq=*/rfc_8888_feedback_negotiated_,
+          sending_packets_as_ect1_);
     }
-    is_congested_ = false;
-    pacer_.SetCongested(false);
+    return;
+  } else if (!is_significant) {
+    return;
   }
-  if (rfc_8888_feedback_negotiated_ && !sending_packets_as_ect1_ &&
-      controller_ && controller_->SupportsEcnAdaptation()) {
-    RTC_LOG(LS_INFO)
-        << "Enabling sending packets as ECT1 again after route change. ";
-    sending_packets_as_ect1_ = true;
-    packet_router_.ConfigureForRtcpFeedback(
-        /*set_transport_seq=*/rfc_8888_feedback_negotiated_,
-        sending_packets_as_ect1_);
+
+  BitrateConstraints bitrate_config = bitrate_configurator_.GetConfig();
+  RTC_LOG(LS_INFO) << "Reset bitrates to min: "
+                   << bitrate_config.min_bitrate_bps
+                   << " bps, start: " << bitrate_config.start_bitrate_bps
+                   << " bps,  max: " << bitrate_config.max_bitrate_bps
+                   << " bps.";
+  RTC_DCHECK_GT(bitrate_config.start_bitrate_bps, 0);
+
+  env_.event_log().Log(std::make_unique<RtcEventRouteChange>(
+      network_route.connected, network_route.packet_overhead));
+
+  NetworkRouteChange msg;
+  msg.at_time = env_.clock().CurrentTime();
+  msg.constraints = ConvertConstraints(bitrate_config, &env_.clock());
+  transport_overhead_bytes_per_packet_ = network_route.packet_overhead;
+  transport_feedback_adapter_.SetNetworkRoute(network_route);
+  if (controller_) {
+    PostUpdates(controller_->OnNetworkRouteChange(msg));
+  } else {
+    UpdateInitialConstraints(msg.constraints);
   }
+  is_congested_ = false;
+  pacer_.SetCongested(false);
 }
+
 void RtpTransportControllerSend::OnNetworkAvailability(bool network_available) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   RTC_LOG(LS_VERBOSE) << "SignalNetworkState "
