@@ -16,6 +16,457 @@
       "message": "PTAL - Gemini caught them all (I think), and after some discussions, made a good stab at eliminating the rest of reinterpret_cast calls.",
       "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec2dfb9_8cd61920",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "No need for the dcheck here with the notreached below.",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64c2b482_68b7cbe8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 482,
+                "startChar": 0,
+                "endLine": 483,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef71623_4c180d3d",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "nit: span::first",
+      "range": {
+        "startLine": 526,
+        "startChar": 28,
+        "endLine": 526,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1e603197_4b9641ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 526,
+                "startChar": 0,
+                "endLine": 527,
+                "endChar": 0
+              },
+              "replacement": "          ComputeCrc32(data.first(data.size() - fingerprint_attr_size)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972feea9_71282987",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "I don\u0027t love this and I think the comparison could likely use a matcher to help.  For example EXPECT_THAT(expectedID, ElementsAreArray(msg.transaction_id())); should work and avoid the conversion helper.",
+      "range": {
+        "startLine": 503,
+        "startChar": 12,
+        "endLine": 503,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d706fbcb_050c54e2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun_unittest.cc",
+              "range": {
+                "startLine": 523,
+                "startChar": 0,
+                "endLine": 525,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_THAT(expectedID,\n                ::testing::ElementsAreArray(msg.transaction_id()));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f30a30_9b90562c",
+        "filename": "p2p/base/async_stun_tcp_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921af5b2_ae1e3c22",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "This can be replaced with a matcher. EXPECT_THAT(recv_packets_, AllOf(Not(IsEmpty()), Property(\u0026std::vector\u003cuint8_t\u003e::front, ContainerEq(data))); Always prefer matchers to boolean helper functions.",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ec31f7e_192011b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "using ::testing::ElementsAre;\nusing ::testing::ElementsAreArray;\nusing ::testing::IsEmpty;\nusing ::testing::Not;\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 166,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 179,
+                "startChar": 0,
+                "endLine": 180,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(recv_packets_, ElementsAre(ElementsAreArray(kStunMessageWithZeroLength)));\n  recv_packets_.pop_front();\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 215,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(recv_packets_, ElementsAre(ElementsAreArray(kStunMessageWithZeroLength),\n                                         ElementsAreArray(kTurnChannelData)));\n  recv_packets_.pop_front();\n  recv_packets_.pop_front();\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 223,
+                "startChar": 0,
+                "endLine": 224,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(recv_packets_, ElementsAre(ElementsAreArray(kTurnChannelDataMessageWithZeroLength)));\n  recv_packets_.pop_front();\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 231,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(recv_packets_, ElementsAre(ElementsAreArray(kTurnChannelDataMessage)));\n  recv_packets_.pop_front();\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(recv_packets_, ElementsAre(ElementsAreArray(kTurnChannelDataMessageWithOddLength)));\n  recv_packets_.pop_front();\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 304,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(recv_packets_, ElementsAre(ElementsAreArray(kTurnChannelDataMessageWithOddLength)));\n  recv_packets_.pop_front();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a15bcae_8442af5a",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "nit: magic number should probably be a constant.",
+      "range": {
+        "startLine": 289,
+        "startChar": 30,
+        "endLine": 289,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc484129_b6368789",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "static constexpr int kMaxStunPacketSize \u003d 65552;\nstatic constexpr int kMaxTurnChannelDataSize \u003d 65539;\n\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cuint8_t\u003e packet(kMaxTurnChannelDataSize, 0);\n"
+            },
+            {
+              "path": "p2p/base/async_stun_tcp_socket_unittest.cc",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 290,
+                "endChar": 0
+              },
+              "replacement": "  std::vector\u003cuint8_t\u003e packet(kMaxStunPacketSize, 0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049c4823_52ec0c9c",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "std::array while you\u0027re at it?",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "48d0d048_ac46d8fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 113,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "constexpr std::array\u003cuint8_t, 36\u003e kTestData \u003d {\"ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890\"};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f893d97e_d6f52cc2",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "Could use std::generate here instead. Its best practice to avoid using []operator when possible as it means less bounds checking required.",
+      "range": {
+        "startLine": 808,
+        "startChar": 8,
+        "endLine": 808,
+        "endChar": 11
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdda27b_23a733f4",
+        "filename": "rtc_base/crc32.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "deprecate?",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c38ac4_a36f4217",
+        "filename": "rtc_base/message_digest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "deprecate?",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5746f7d5_84ad5676",
+        "filename": "rtc_base/message_digest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T11:59:43Z",
+      "side": 1,
+      "message": "deprecate?",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
