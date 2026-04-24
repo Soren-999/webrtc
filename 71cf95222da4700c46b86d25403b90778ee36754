@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b79aea6_bc6168ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-24T12:44:14Z",
+      "side": 1,
+      "message": "Not that I know of.",
+      "parentUuid": "25831931_a7b0cef6",
+      "revId": "71cf95222da4700c46b86d25403b90778ee36754",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb9280b8_77e8c340",
@@ -41,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e10ae85_e3853962",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-24T12:44:14Z",
+      "side": 1,
+      "message": "Added, thanks!",
+      "parentUuid": "eb9280b8_77e8c340",
+      "range": {
+        "startLine": 58,
+        "startChar": 43,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "71cf95222da4700c46b86d25403b90778ee36754",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e690254_a9dcaf3d",
@@ -54,6 +96,30 @@
       "writtenOn": "2026-04-24T11:47:12Z",
       "side": 1,
       "message": "We need to call the deprecated GetStats function here (and copy over the fields)? To stay backwards compatible during the deprecation process.",
+      "range": {
+        "startLine": 85,
+        "startChar": 72,
+        "endLine": 85,
+        "endChar": 77
+      },
+      "revId": "71cf95222da4700c46b86d25403b90778ee36754",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82537760_9510b168",
+        "filename": "sdk/android/src/jni/audio_device/audio_device_module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 21759
+      },
+      "writtenOn": "2026-04-24T12:44:14Z",
+      "side": 1,
+      "message": "Smart, I implemented the new GetStats using the old one.",
+      "parentUuid": "0e690254_a9dcaf3d",
       "range": {
         "startLine": 85,
         "startChar": 72,
