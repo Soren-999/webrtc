@@ -52,6 +52,10 @@ class AudioInput {
 
   virtual int32_t EnableBuiltInAEC(bool enable) = 0;
   virtual int32_t EnableBuiltInNS(bool enable) = 0;
+
+  // Populates the audio input specific fields of the provided stats object.
+  // Returns true if any statistics were updated.
+  virtual bool GetStats(AudioDeviceModule::Stats* stats) const { return false; }
 };
 
 class AudioOutput {
@@ -72,9 +76,13 @@ class AudioOutput {
   virtual std::optional<uint32_t> MinSpeakerVolume() const = 0;
   virtual void AttachAudioBuffer(AudioDeviceBuffer* audioBuffer) = 0;
   virtual int GetPlayoutUnderrunCount() = 0;
-  virtual std::optional<AudioDeviceModule::Stats> GetStats() const {
+  [[deprecated]] virtual std::optional<AudioDeviceModule::Stats> GetStats()
+      const {
     return std::nullopt;
   }
+  // Populates the audio output specific fields of the provided stats object.
+  // Returns true if any statistics were updated.
+  virtual bool GetStats(AudioDeviceModule::Stats* stats) const { return false; }
 };
 
 // Extract an android.media.AudioManager from an android.content.Context.
