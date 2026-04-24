@@ -10,15 +10,19 @@
 
 #include "api/candidate.h"
 
+#include <algorithm>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 
 #include "absl/strings/string_view.h"
 #include "api/rtc_error.h"
 #include "p2p/base/p2p_constants.h"
 #include "rtc_base/network_constants.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -324,6 +328,233 @@ TEST(CandidateTest, Parse) {
     EXPECT_EQ(c.underlying_type_for_vpn(), AdapterType::ADAPTER_TYPE_UNKNOWN);
     EXPECT_EQ(c.network_slice(), NetworkSlice::NO_SLICE);
   }
+}
+
+TEST(CandidateTest, FingerprintDefaultsToNull) {
+  Candidate c;
+  EXPECT_EQ(c.fingerprint(), nullptr);
+}
+
+TEST(CandidateTest, SetAndGetFingerprint) {
+  const uint8_t kDigest[] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x00, 0x11,
+                             0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99,
+                             0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x00, 0x11,
+                             0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99};
+  auto fp = std::make_unique<SSLFingerprint>("sha-256", kDigest);
+  Candidate c;
+  c.set_fingerprint(std::move(fp));
+  ASSERT_NE(c.fingerprint(), nullptr);
+  EXPECT_EQ(c.fingerprint()->algorithm, "sha-256");
+  EXPECT_EQ(c.fingerprint()->digest.size(), 32u);
+}
+
+TEST(CandidateTest, CopyConstructorDeepCopiesFingerprint) {
+  const uint8_t kDigest[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+                             0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10,
+                             0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18,
+                             0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20};
+  Candidate original;
+  original.set_fingerprint(
+      std::make_unique<SSLFingerprint>("sha-256", kDigest));
+  Candidate copy(original);
+
+  // The copy has its own fingerprint object (deep copy).
+  ASSERT_NE(copy.fingerprint(), nullptr);
+  EXPECT_NE(copy.fingerprint(), original.fingerprint());
+  EXPECT_EQ(*copy.fingerprint(), *original.fingerprint());
+}
+
+TEST(CandidateTest, AssignmentOperatorDeepCopiesFingerprint) {
+  const uint8_t kDigest[] = {0xDE, 0xAD, 0xBE, 0xEF, 0x01, 0x02, 0x03, 0x04,
+                             0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C,
+                             0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14,
+                             0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C};
+  Candidate original;
+  original.set_fingerprint(
+      std::make_unique<SSLFingerprint>("sha-256", kDigest));
+
+  Candidate assigned;
+  EXPECT_EQ(assigned.fingerprint(), nullptr);
+  assigned = original;
+
+  // The assigned candidate has its own fingerprint (deep copy).
+  ASSERT_NE(assigned.fingerprint(), nullptr);
+  EXPECT_NE(assigned.fingerprint(), original.fingerprint());
+  EXPECT_EQ(*assigned.fingerprint(), *original.fingerprint());
+}
+
+TEST(CandidateTest, CopyOfCandidateWithoutFingerprintHasNoFingerprint) {
+  Candidate original;
+  EXPECT_EQ(original.fingerprint(), nullptr);
+
+  Candidate copy(original);
+  EXPECT_EQ(copy.fingerprint(), nullptr);
+
+  Candidate assigned;
+  assigned = original;
+  EXPECT_EQ(assigned.fingerprint(), nullptr);
+}
+
+TEST(CandidateTest, ParseTlsCandidateWithFingerprint) {
+  // TLS candidate with fingerprint extension in "algorithm;digest" format.
+  constexpr char kTlsCandidate[] =
+      "candidate:a0+B/1 1 tls 2130706432 192.168.1.5 443 typ host "
+      "generation 2 "
+      "fingerprint sha-256;"
+      "AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:"
+      "AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99";
+  RTCErrorOr<Candidate> ret = Candidate::ParseCandidateString(kTlsCandidate);
+  ASSERT_TRUE(ret.ok()) << ret.error().message();
+  Candidate c = ret.MoveValue();
+
+  EXPECT_EQ(c.protocol(), "tls");
+  EXPECT_EQ(c.address().ToString(), "192.168.1.5:443");
+  ASSERT_NE(c.fingerprint(), nullptr);
+  EXPECT_EQ(c.fingerprint()->algorithm, "sha-256");
+  EXPECT_EQ(c.fingerprint()->digest.size(), 32u);
+}
+
+TEST(CandidateTest, ParseTlsCandidateWithoutFingerprint) {
+  constexpr char kTlsCandidate[] =
+      "candidate:a0+B/1 1 tls 2130706432 192.168.1.5 443 typ host "
+      "generation 2";
+  RTCErrorOr<Candidate> ret = Candidate::ParseCandidateString(kTlsCandidate);
+  ASSERT_TRUE(ret.ok()) << ret.error().message();
+  Candidate c = ret.MoveValue();
+
+  EXPECT_EQ(c.protocol(), "tls");
+  EXPECT_EQ(c.fingerprint(), nullptr);
+}
+
+TEST(CandidateTest, ParseCandidateWithFingerprintRoundTrip) {
+  // Parse a TLS candidate with fingerprint, then re-parse the serialized copy
+  // to verify the fingerprint survives copy construction (serialize doesn't
+  // emit fingerprint, but the in-memory round-trip through copy does).
+  constexpr char kTlsCandidate[] =
+      "candidate:a0+B/1 1 tls 2130706432 192.168.1.5 443 typ host "
+      "generation 2 "
+      "fingerprint sha-256;"
+      "01:02:03:04:05:06:07:08:09:0A:0B:0C:0D:0E:0F:10:"
+      "11:12:13:14:15:16:17:18:19:1A:1B:1C:1D:1E:1F:20";
+  RTCErrorOr<Candidate> ret = Candidate::ParseCandidateString(kTlsCandidate);
+  ASSERT_TRUE(ret.ok());
+  Candidate original = ret.MoveValue();
+
+  // Verify fingerprint survives copy.
+  Candidate copy(original);
+  ASSERT_NE(copy.fingerprint(), nullptr);
+  EXPECT_EQ(copy.fingerprint()->algorithm, "sha-256");
+  EXPECT_EQ(*copy.fingerprint(), *original.fingerprint());
+}
+
+TEST(CandidateTest, ConstructorWithFingerprint) {
+  const uint8_t kDigest[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+                             0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10,
+                             0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18,
+                             0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20};
+  auto fp = std::make_unique<SSLFingerprint>("sha-256", kDigest);
+  SocketAddress address("192.168.1.5", 443);
+  Candidate c(ICE_CANDIDATE_COMPONENT_RTP, "tls", address, kCandidatePriority,
+              "", "", IceCandidateType::kHost, kCandidateGeneration,
+              kCandidateFoundation1, 0, 0, std::move(fp));
+  ASSERT_NE(c.fingerprint(), nullptr);
+  EXPECT_EQ(c.fingerprint()->algorithm, "sha-256");
+  EXPECT_EQ(c.fingerprint()->digest.size(), 32u);
+}
+
+TEST(CandidateTest, EqualityBothFingerprintsNull) {
+  Candidate a;
+  a.set_address(SocketAddress("1.2.3.4", 1234));
+  Candidate b(a);
+  EXPECT_EQ(a.fingerprint(), nullptr);
+  EXPECT_EQ(b.fingerprint(), nullptr);
+  EXPECT_EQ(a, b);
+}
+
+TEST(CandidateTest, EqualityBothFingerprintsSameValue) {
+  const uint8_t kDigest[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+                             0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10,
+                             0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18,
+                             0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20};
+  Candidate a;
+  a.set_address(SocketAddress("1.2.3.4", 1234));
+  a.set_fingerprint(std::make_unique<SSLFingerprint>("sha-256", kDigest));
+  Candidate b(a);
+  // Deep copy — different pointers but equal values.
+  EXPECT_NE(a.fingerprint(), b.fingerprint());
+  EXPECT_EQ(a, b);
+}
+
+TEST(CandidateTest, EqualityDifferentFingerprints) {
+  const uint8_t kDigest1[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+                              0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10,
+                              0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18,
+                              0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20};
+  const uint8_t kDigest2[] = {0xFF, 0xFE, 0xFD, 0xFC, 0xFB, 0xFA, 0xF9, 0xF8,
+                              0xF7, 0xF6, 0xF5, 0xF4, 0xF3, 0xF2, 0xF1, 0xF0,
+                              0xEF, 0xEE, 0xED, 0xEC, 0xEB, 0xEA, 0xE9, 0xE8,
+                              0xE7, 0xE6, 0xE5, 0xE4, 0xE3, 0xE2, 0xE1, 0xE0};
+  Candidate a;
+  a.set_address(SocketAddress("1.2.3.4", 1234));
+  a.set_fingerprint(std::make_unique<SSLFingerprint>("sha-256", kDigest1));
+  Candidate b(a);
+  b.set_fingerprint(std::make_unique<SSLFingerprint>("sha-256", kDigest2));
+  EXPECT_NE(a, b);
+}
+
+TEST(CandidateTest, EqualityOneFingerprintNull) {
+  const uint8_t kDigest[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+                             0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10,
+                             0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18,
+                             0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20};
+  Candidate a;
+  a.set_address(SocketAddress("1.2.3.4", 1234));
+  Candidate b(a);
+  b.set_fingerprint(std::make_unique<SSLFingerprint>("sha-256", kDigest));
+  EXPECT_NE(a, b);
+  EXPECT_NE(b, a);
+}
+
+TEST(CandidateTest, SerializationRoundTripWithFingerprint) {
+  const uint8_t kDigest[] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x00, 0x11,
+                             0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99,
+                             0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x00, 0x11,
+                             0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99};
+  Candidate original(ICE_CANDIDATE_COMPONENT_RTP, "tls",
+                     SocketAddress("192.168.1.5", 443), kCandidatePriority,
+                     "user", "pass", IceCandidateType::kHost,
+                     kCandidateGeneration, kCandidateFoundation1, 0, 0,
+                     std::make_unique<SSLFingerprint>("sha-256", kDigest));
+  original.set_tcptype("passive");
+
+  // Serialize to candidate attribute string and parse back.
+  std::string serialized =
+      original.ToCandidateAttribute(/*include_ufrag=*/true);
+  RTCErrorOr<Candidate> parsed = Candidate::ParseCandidateString(serialized);
+  ASSERT_TRUE(parsed.ok()) << parsed.error().message();
+  Candidate result = parsed.MoveValue();
+
+  EXPECT_EQ(result.protocol(), "tls");
+  ASSERT_NE(result.fingerprint(), nullptr);
+  EXPECT_EQ(result.fingerprint()->algorithm, "sha-256");
+  EXPECT_EQ(*result.fingerprint(), *original.fingerprint());
+}
+
+TEST(CandidateTest, SerializationRoundTripWithoutFingerprint) {
+  Candidate original(ICE_CANDIDATE_COMPONENT_RTP, "tls",
+                     SocketAddress("192.168.1.5", 443), kCandidatePriority,
+                     "user", "pass", IceCandidateType::kHost,
+                     kCandidateGeneration, kCandidateFoundation1);
+  original.set_tcptype("passive");
+
+  std::string serialized =
+      original.ToCandidateAttribute(/*include_ufrag=*/true);
+  RTCErrorOr<Candidate> parsed = Candidate::ParseCandidateString(serialized);
+  ASSERT_TRUE(parsed.ok()) << parsed.error().message();
+  Candidate result = parsed.MoveValue();
+
+  EXPECT_EQ(result.protocol(), "tls");
+  EXPECT_EQ(result.fingerprint(), nullptr);
 }
 
 }  // namespace webrtc

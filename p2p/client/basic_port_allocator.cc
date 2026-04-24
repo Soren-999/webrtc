@@ -39,6 +39,7 @@
 #include "p2p/base/port_interface.h"
 #include "p2p/base/stun_port.h"
 #include "p2p/base/tcp_port.h"
+#include "p2p/base/tls_port.h"
 #include "p2p/base/turn_port.h"
 #include "p2p/client/relay_port_factory_interface.h"
 #include "rtc_base/async_packet_socket.h"
@@ -61,8 +62,9 @@ namespace {
 const int PHASE_UDP = 0;
 const int PHASE_RELAY = 1;
 const int PHASE_TCP = 2;
+const int PHASE_TLS = 3;
 
-const int kNumPhases = 3;
+const int kNumPhases = 4;
 
 // Gets protocol priority: UDP > TCP > SSLTCP == TLS.
 int GetProtocolPriority(ProtocolType protocol) {
@@ -1395,7 +1397,7 @@ void AllocationSequence::Stop() {
 
 void AllocationSequence::Process(int epoch) {
   RTC_DCHECK(Thread::Current() == session_->network_thread());
-  const char* const PHASE_NAMES[kNumPhases] = {"Udp", "Relay", "Tcp"};
+  const char* const PHASE_NAMES[kNumPhases] = {"Udp", "Relay", "Tcp", "Tls"};
 
   if (epoch != epoch_)
     return;
@@ -1416,6 +1418,10 @@ void AllocationSequence::Process(int epoch) {
 
     case PHASE_TCP:
       CreateTCPPorts();
+      break;
+
+    case PHASE_TLS:
+      CreateTLSPorts();
       state_ = kCompleted;
       break;
 
@@ -1520,6 +1526,29 @@ void AllocationSequence::CreateTCPPorts() {
     port->SetIceTiebreaker(session_->allocator()->ice_tiebreaker());
     session_->AddAllocatedPort(port.release(), this);
     // Since TCPPort is not created using shared socket, `port` will not be
+    // added to the dequeue.
+  }
+}
+
+void AllocationSequence::CreateTLSPorts() {
+  if (IsFlagSet(PORTALLOCATOR_DISABLE_TLS)) {
+    RTC_LOG(LS_VERBOSE) << "AllocationSequence: TLS ports disabled, skipping.";
+    return;
+  }
+
+  std::unique_ptr<Port> port =
+      TLSPort::Create({.env = session_->allocator()->env(),
+                       .network_thread = session_->network_thread(),
+                       .socket_factory = session_->socket_factory(),
+                       .network = network_,
+                       .ice_username_fragment = session_->username(),
+                       .ice_password = session_->password()},
+                      session_->allocator()->min_port(),
+                      session_->allocator()->max_port(), {}, {}, nullptr);
+  if (port) {
+    port->SetIceTiebreaker(session_->allocator()->ice_tiebreaker());
+    session_->AddAllocatedPort(port.release(), this);
+    // Since TLSPort is not created using shared socket, `port` will not be
     // added to the dequeue.
   }
 }

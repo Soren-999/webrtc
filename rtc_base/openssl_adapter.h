@@ -23,6 +23,7 @@
 #include "api/task_queue/pending_task_safety_flag.h"
 #include "rtc_base/buffer.h"
 #include "rtc_base/openssl_stream_adapter.h"
+#include "rtc_base/ssl_fingerprint.h"
 #ifdef OPENSSL_IS_BORINGSSL
 #include "rtc_base/boringssl_identity.h"
 #else
@@ -60,6 +61,8 @@ class OpenSSLAdapter final : public SSLAdapter {
   void SetEllipticCurves(const std::vector<std::string>& curves) override;
   [[deprecated]] void SetMode(SSLMode mode) override;
   void SetCertVerifier(SSLCertificateVerifier* ssl_cert_verifier) override;
+  void SetExpectedFingerprint(
+      const SSLFingerprint* expected_fingerprint) override;
   void SetIdentity(std::unique_ptr<SSLIdentity> identity) override;
   void SetRole(SSLRole role) override;
   int StartSSL(absl::string_view hostname) override;
@@ -117,6 +120,7 @@ class OpenSSLAdapter final : public SSLAdapter {
   // an output parameter filled with the result of SSL_get_error.
   int DoSslWrite(const void* pv, size_t cb, int* error);
   bool SSLPostConnectionCheck(SSL* ssl, absl::string_view host);
+  bool VerifyPeerCertificateFingerprint(SSL* ssl);
 
   // Logs info about the state of the SSL connection.
   static void SSLInfoCallback(const SSL* ssl, int where, int ret);
@@ -143,6 +147,8 @@ class OpenSSLAdapter final : public SSLAdapter {
   OpenSSLSessionCache* ssl_session_cache_ = nullptr;
   // Optional SSL Certificate verifier which can be set by a third party.
   SSLCertificateVerifier* ssl_cert_verifier_ = nullptr;
+  // Optional expected fingerprint for peer certificate verification.
+  const SSLFingerprint* expected_fingerprint_ = nullptr;
   // The current connection state of the (d)TLS connection.
   SSLState state_;
 
