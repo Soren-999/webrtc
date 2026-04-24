@@ -16,6 +16,215 @@
       "message": "The bots are green at last!",
       "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3675b404_d71fae03",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T09:05:08Z",
+      "side": 1,
+      "message": "Probably safer to use data.subspan(current_pos + kStunAttributeHeaderSize, mi_attr_size) \u003d\u003d std::span(hmac) for comparison.",
+      "range": {
+        "startLine": 446,
+        "startChar": 9,
+        "endLine": 446,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "94b8f086_08b65705",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 446,
+                "startChar": 0,
+                "endLine": 448,
+                "endChar": 0
+              },
+              "replacement": "  return data.subspan(current_pos + kStunAttributeHeaderSize, mi_attr_size) \u003d\u003d\n         std::span(hmac).first(mi_attr_size);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89fd8a7_e6915841",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T09:05:08Z",
+      "side": 1,
+      "message": "Perhaps use RTC_DCHECK_NOT_REACHED() in the if statement below, as HMAC",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6c209cf8_2338b6ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/transport/stun.cc",
+              "range": {
+                "startLine": 483,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "    RTC_DCHECK_NOTREACHED() \u003c\u003c \"HMAC computation failed. Message-Integrity \"\n                               \"has dummy value.\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02849029_cd1ba088",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T09:05:08Z",
+      "side": 1,
+      "message": "No span version?",
+      "range": {
+        "startLine": 524,
+        "startChar": 10,
+        "endLine": 524,
+        "endChar": 22
+      },
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfaea126_68e83e62",
+        "filename": "p2p/base/tcp_port_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T09:05:08Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: This can be simplified to `client_conn-\u003eSend(kData, ...)` just like on line 311, as the array will implicitly convert to a span.\n\nThis can be simplified to `client_conn-\u003eSend(kData, ...)` just like on line 311, as the array will implicitly convert to a span.",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 0
+      },
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ecc7cb_df26da04",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T09:05:08Z",
+      "side": 1,
+      "message": "Why not make buf a std::array\u003cuint8_t, 256\u003e? Then you may use subspan etc.",
+      "range": {
+        "startLine": 809,
+        "startChar": 61,
+        "endLine": 809,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b1a921f3_5611654b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/turn_port_unittest.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003carray\u003e\n"
+            },
+            {
+              "path": "p2p/base/turn_port_unittest.cc",
+              "range": {
+                "startLine": 804,
+                "startChar": 0,
+                "endLine": 805,
+                "endChar": 0
+              },
+              "replacement": "      std::array\u003cuint8_t, 256\u003e buf;\n      buf.fill(0);\n"
+            },
+            {
+              "path": "p2p/base/turn_port_unittest.cc",
+              "range": {
+                "startLine": 809,
+                "startChar": 0,
+                "endLine": 813,
+                "endChar": 0
+              },
+              "replacement": "      conn1-\u003eSend(std::span(buf.data(), i + 1), options);\n      conn2-\u003eSend(std::span(buf.data(), i + 1), options);\n"
+            },
+            {
+              "path": "p2p/base/turn_port_unittest.cc",
+              "range": {
+                "startLine": 883,
+                "startChar": 0,
+                "endLine": 886,
+                "endChar": 0
+              },
+              "replacement": "    std::array\u003cuint8_t, 256\u003e buf;\n    buf.fill(0);\n    conn2-\u003eSend(std::span(buf.data(), buf.size()), options);\n"
+            },
+            {
+              "path": "p2p/base/turn_port_unittest.cc",
+              "range": {
+                "startLine": 899,
+                "startChar": 0,
+                "endLine": 900,
+                "endChar": 0
+              },
+              "replacement": "    EXPECT_EQ(buf.size(), turn_packets_[0].payload.size());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
