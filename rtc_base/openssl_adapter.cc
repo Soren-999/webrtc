@@ -39,6 +39,7 @@
 #include "rtc_base/socket_address.h"
 #include "rtc_base/ssl_adapter.h"
 #include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/strings/str_join.h"
@@ -247,6 +248,11 @@ void OpenSSLAdapter::SetCertVerifier(
     SSLCertificateVerifier* ssl_cert_verifier) {
   RTC_DCHECK(!ssl_ctx_);
   ssl_cert_verifier_ = ssl_cert_verifier;
+}
+
+void OpenSSLAdapter::SetExpectedFingerprint(
+    const SSLFingerprint* expected_fingerprint) {
+  expected_fingerprint_ = expected_fingerprint;
 }
 
 void OpenSSLAdapter::SetIdentity(std::unique_ptr<SSLIdentity> identity) {
@@ -760,6 +766,11 @@ void OpenSSLAdapter::OnCloseEvent(Socket* socket, int err) {
 }
 
 bool OpenSSLAdapter::SSLPostConnectionCheck(SSL* ssl, absl::string_view host) {
+  // If we have an expected fingerprint, use it to verify the peer certificate
+  if (expected_fingerprint_) {
+    return VerifyPeerCertificateFingerprint(ssl);
+  }
+
   bool cert_verified = false;
 #ifdef WEBRTC_USE_CRYPTO_BUFFER_CALLBACK
   // When using CRYPTO_BUFFER callback, SSL_get_verify_result cannot be called
@@ -780,6 +791,64 @@ bool OpenSSLAdapter::SSLPostConnectionCheck(SSL* ssl, absl::string_view host) {
     is_valid_cert_name = true;
   }
   return is_valid_cert_name;
+}
+
+bool OpenSSLAdapter::VerifyPeerCertificateFingerprint(SSL* ssl) {
+  // Get the peer certificate from the SSL connection
+  X509* peer_cert = SSL_get_peer_certificate(ssl);
+  if (!peer_cert) {
+    RTC_LOG(LS_ERROR)
+        << "No peer certificate available for fingerprint verification";
+    return false;
+  }
+
+  // Create an SSLCertificate wrapper from the X509 certificate
+#ifdef OPENSSL_IS_BORINGSSL
+  // Convert X509 to CRYPTO_BUFFER for BoringSSL
+  uint8_t* der_data = nullptr;
+  int der_len = i2d_X509(peer_cert, &der_data);
+  X509_free(peer_cert);  // Free early since we have the DER data
+
+  if (der_len < 0) {
+    RTC_LOG(LS_ERROR) << "Failed to encode X509 certificate to DER";
+    return false;
+  }
+
+  bssl::UniquePtr<uint8_t> owned_der_data(der_data);
+  bssl::UniquePtr<CRYPTO_BUFFER> crypto_buffer(
+      CRYPTO_BUFFER_new(der_data, der_len, openssl::GetBufferPool()));
+
+  if (!crypto_buffer) {
+    RTC_LOG(LS_ERROR) << "Failed to create CRYPTO_BUFFER from certificate";
+    return false;
+  }
+
+  BoringSSLCertificate ssl_cert(std::move(crypto_buffer));
+#else
+  OpenSSLCertificate ssl_cert(peer_cert);
+  X509_free(peer_cert);  // Free the certificate reference
+#endif
+
+  // Compute the fingerprint from the peer certificate using the expected
+  // algorithm and compare with the expected fingerprint.
+  auto computed =
+      SSLFingerprint::Create(expected_fingerprint_->algorithm, ssl_cert);
+  if (!computed) {
+    RTC_LOG(LS_ERROR) << "Failed to create fingerprint from peer certificate "
+                         "using algorithm: "
+                      << expected_fingerprint_->algorithm;
+    return false;
+  }
+
+  if (*computed != *expected_fingerprint_) {
+    RTC_LOG(LS_ERROR) << "Peer certificate fingerprint mismatch. Expected: "
+                      << expected_fingerprint_->GetRfc4572Fingerprint()
+                      << " Got: " << computed->GetRfc4572Fingerprint();
+    return false;
+  }
+
+  RTC_LOG(LS_INFO) << "Peer certificate fingerprint verification succeeded";
+  return true;
 }
 
 void OpenSSLAdapter::SSLInfoCallback(const SSL* ssl, int where, int ret) {

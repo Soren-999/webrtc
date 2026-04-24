@@ -11,12 +11,16 @@
 #include "api/candidate.h"
 
 #include <algorithm>  // IWYU pragma: keep
+#include <cctype>
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
+#include "absl/algorithm/container.h"
 #include "absl/strings/str_cat.h"
 #include "absl/strings/string_view.h"
 #include "api/rtc_error.h"
@@ -28,6 +32,7 @@
 #include "rtc_base/net_helper.h"
 #include "rtc_base/network_constants.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/string_encode.h"
 #include "rtc_base/strings/string_builder.h"
 
@@ -45,6 +50,8 @@ constexpr char kAttributeCandidateGeneration[] = "generation";
 constexpr char kAttributeCandidateNetworkId[] = "network-id";
 constexpr char kAttributeCandidateNetworkCost[] = "network-cost";
 constexpr char kAttributeCandidatePwd[] = "pwd";
+constexpr char kAttributeFingerprint[] = "fingerprint";
+constexpr char kSdpDelimiterSemicolonChar = ';';
 
 constexpr absl::string_view kSdpDelimiterColon = ":";
 constexpr char kSdpDelimiterColonChar = kSdpDelimiterColon[0];
@@ -98,7 +105,8 @@ std::string BuildCandidate(const Candidate& candidate, bool include_ufrag) {
   // Note that we allow the tcptype to be missing, for backwards
   // compatibility; the implementation treats this as a passive candidate.
   // TODO(bugs.webrtc.org/11466): Treat a missing tcptype as an error?
-  if (candidate.protocol() == TCP_PROTOCOL_NAME &&
+  if ((candidate.protocol() == TCP_PROTOCOL_NAME ||
+       candidate.protocol() == TLS_PROTOCOL_NAME) &&
       !candidate.tcptype().empty()) {
     os << kTcpCandidateType << " " << candidate.tcptype() << " ";
   }
@@ -114,6 +122,11 @@ std::string BuildCandidate(const Candidate& candidate, bool include_ufrag) {
   if (candidate.network_cost() > 0) {
     os << " " << kAttributeCandidateNetworkCost << " "
        << candidate.network_cost();
+  }
+  if (candidate.fingerprint()) {
+    os << " " << kAttributeFingerprint << " "
+       << candidate.fingerprint()->algorithm << kSdpDelimiterSemicolonChar
+       << candidate.fingerprint()->GetRfc4572Fingerprint();
   }
 
   return os.str();
@@ -198,6 +211,7 @@ RTCErrorOr<Candidate> ParseCandidate(absl::string_view message) {
       break;
     case PROTO_TCP:
     case PROTO_SSLTCP:
+    case PROTO_TLS:
       tcp_protocol = true;
       break;
     default:
@@ -270,6 +284,7 @@ RTCErrorOr<Candidate> ParseCandidate(absl::string_view message) {
   uint32_t generation = 0;
   uint16_t network_id = 0;
   uint16_t network_cost = 0;
+  std::unique_ptr<SSLFingerprint> fingerprint;
   for (size_t i = current_position; i + 1 < fields.size(); ++i) {
     // RFC 5245
     // *(SP extension-att-name SP extension-att-value)
@@ -295,6 +310,17 @@ RTCErrorOr<Candidate> ParseCandidate(absl::string_view message) {
             absl::StrCat("Invalid ", kAttributeCandidateNetworkCost));
       }
       network_cost = std::min(network_cost, kNetworkCostMax);
+    } else if (fields[i] == kAttributeFingerprint) {
+      absl::string_view fp_data = fields[++i];
+      // Fingerprint extension format: algorithm;digest
+      std::vector<absl::string_view> fp_fields =
+          split(fp_data, kSdpDelimiterSemicolonChar);
+      if (fp_fields.size() == 2) {
+        std::string algorithm(fp_fields[0]);
+        absl::c_transform(algorithm, algorithm.begin(), ::tolower);
+        fingerprint =
+            SSLFingerprint::CreateUniqueFromRfc4572(algorithm, fp_fields[1]);
+      }
     } else {
       // Skip the unknown extension.
       ++i;
@@ -303,7 +329,8 @@ RTCErrorOr<Candidate> ParseCandidate(absl::string_view message) {
 
   Candidate candidate(component_id, ProtoToString(*protocol), address, priority,
                       username, password, candidate_type, generation,
-                      foundation, network_id, network_cost);
+                      foundation, network_id, network_cost,
+                      std::move(fingerprint));
   candidate.set_related_address(related_address);
   candidate.set_tcptype(tcptype);
   return candidate;
@@ -338,6 +365,15 @@ std::optional<IceCandidateType> StringToIceCandidateType(
   return std::nullopt;
 }
 
+static bool AreFingerprintsEqual(const std::unique_ptr<SSLFingerprint>& a,
+                                 const std::unique_ptr<SSLFingerprint>& b) {
+  if (a == nullptr && b == nullptr)
+    return true;
+  if (a == nullptr || b == nullptr)
+    return false;
+  return *a == *b;
+}
+
 // static
 RTCErrorOr<Candidate> Candidate::ParseCandidateString(
     absl::string_view message) {
@@ -365,7 +401,8 @@ Candidate::Candidate(int component,
                      uint32_t generation,
                      absl::string_view foundation,
                      uint16_t network_id /*= 0*/,
-                     uint16_t network_cost /*= 0*/)
+                     uint16_t network_cost /*= 0*/,
+                     std::unique_ptr<SSLFingerprint> fingerprint)
     : id_(CreateRandomString(8)),
       component_(component),
       protocol_(protocol),
@@ -380,9 +417,62 @@ Candidate::Candidate(int component,
       foundation_(foundation),
       network_id_(network_id),
       network_cost_(network_cost),
-      network_slice_(NetworkSlice::NO_SLICE) {}
+      network_slice_(NetworkSlice::NO_SLICE),
+      fingerprint_(std::move(fingerprint)) {}
 
-Candidate::Candidate(const Candidate&) = default;
+Candidate::Candidate(const Candidate& other)
+    : id_(other.id_),
+      component_(other.component_),
+      protocol_(other.protocol_),
+      relay_protocol_(other.relay_protocol_),
+      address_(other.address_),
+      priority_(other.priority_),
+      username_(other.username_),
+      password_(other.password_),
+      type_(other.type_),
+      network_name_(other.network_name_),
+      network_type_(other.network_type_),
+      underlying_type_for_vpn_(other.underlying_type_for_vpn_),
+      generation_(other.generation_),
+      foundation_(other.foundation_),
+      related_address_(other.related_address_),
+      tcptype_(other.tcptype_),
+      network_id_(other.network_id_),
+      network_cost_(other.network_cost_),
+      url_(other.url_),
+      network_slice_(other.network_slice_),
+      fingerprint_(other.fingerprint_
+                       ? std::make_unique<SSLFingerprint>(*other.fingerprint_)
+                       : nullptr) {}
+
+Candidate& Candidate::operator=(const Candidate& other) {
+  if (this != &other) {
+    id_ = other.id_;
+    component_ = other.component_;
+    protocol_ = other.protocol_;
+    relay_protocol_ = other.relay_protocol_;
+    address_ = other.address_;
+    priority_ = other.priority_;
+    username_ = other.username_;
+    password_ = other.password_;
+    type_ = other.type_;
+    network_name_ = other.network_name_;
+    network_type_ = other.network_type_;
+    underlying_type_for_vpn_ = other.underlying_type_for_vpn_;
+    generation_ = other.generation_;
+    foundation_ = other.foundation_;
+    related_address_ = other.related_address_;
+    tcptype_ = other.tcptype_;
+    network_id_ = other.network_id_;
+    network_cost_ = other.network_cost_;
+    url_ = other.url_;
+    network_slice_ = other.network_slice_;
+    fingerprint_ = other.fingerprint_
+                       ? std::make_unique<SSLFingerprint>(*other.fingerprint_)
+                       : nullptr;
+  }
+  return *this;
+}
 
 Candidate::~Candidate() = default;
 
@@ -493,7 +583,8 @@ bool Candidate::operator==(const Candidate& o) const {
          network_type_ == o.network_type_ && generation_ == o.generation_ &&
          foundation_ == o.foundation_ &&
          related_address_ == o.related_address_ && tcptype_ == o.tcptype_ &&
-         network_id_ == o.network_id_ && network_slice_ == o.network_slice_;
+         network_id_ == o.network_id_ && network_slice_ == o.network_slice_ &&
+         AreFingerprintsEqual(fingerprint_, o.fingerprint_);
 }
 
 bool Candidate::operator!=(const Candidate& o) const {

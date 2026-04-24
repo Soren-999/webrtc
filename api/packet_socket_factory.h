@@ -22,6 +22,7 @@
 #include "rtc_base/checks.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/system/rtc_export.h"
 
 namespace webrtc {
@@ -37,6 +38,10 @@ struct PacketSocketTcpOptions {
   // inject their own certificate verification logic (not available to users
   // outside of the WebRTC repo).
   SSLCertificateVerifier* tls_cert_verifier = nullptr;
+  // An optional expected fingerprint for TLS peer certificate verification.
+  // When set (with OPT_TLS_WITH_FINGERPRINT), the SSL adapter will compute
+  // the peer certificate's fingerprint using the same algorithm and compare.
+  const SSLFingerprint* tls_expected_fingerprint = nullptr;
 };
 
 class RTC_EXPORT PacketSocketFactory {
@@ -52,6 +57,7 @@ class RTC_EXPORT PacketSocketFactory {
     OPT_TLS = 0x02,           // Real and secure TLS.
     OPT_TLS_FAKE = 0x01,      // Fake TLS with a dummy SSL handshake.
     OPT_TLS_INSECURE = 0x08,  // Insecure TLS without certificate validation.
+    OPT_TLS_WITH_FINGERPRINT = 0x40,  // TLS with fingerprint validation.
 
     // Deprecated, use OPT_TLS_FAKE.
     OPT_SSLTCP = OPT_TLS_FAKE,

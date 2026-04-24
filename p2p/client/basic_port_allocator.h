@@ -404,6 +404,7 @@ class AllocationSequence {
   bool IsFlagSet(uint32_t flag) { return ((flags_ & flag) != 0); }
   void CreateUDPPorts();
   void CreateTCPPorts();
+  void CreateTLSPorts();
   void CreateStunPorts();
   void CreateRelayPorts();
 

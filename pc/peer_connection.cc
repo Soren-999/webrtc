@@ -3001,6 +3001,10 @@ void PeerConnection::ReportBestConnectionState(const TransportStats& stats) {
         RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.CandidatePairType_UDP",
                                   GetIceCandidatePairType(local, remote),
                                   kIceCandidatePairMax);
+      } else if (local.protocol() == TLS_PROTOCOL_NAME) {
+        RTC_HISTOGRAM_ENUMERATION("WebRTC.PeerConnection.CandidatePairType_TLS",
+                                  GetIceCandidatePairType(local, remote),
+                                  kIceCandidatePairMax);
       } else {
         RTC_LOG(LS_WARNING) << "ReportBestConnectionState: No histogram for "
                             << local.protocol();

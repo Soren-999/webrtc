@@ -21,6 +21,7 @@
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/ssl_stream_adapter.h"
 #include "rtc_base/system/rtc_export.h"
@@ -83,6 +84,10 @@ class SSLAdapter : public AsyncSocketAdapter {
       SSLMode mode) = 0;
   // Specify a custom certificate verifier for SSL.
   virtual void SetCertVerifier(SSLCertificateVerifier* ssl_cert_verifier) = 0;
+
+  // Set an expected fingerprint for peer certificate verification.
+  virtual void SetExpectedFingerprint(
+      const SSLFingerprint* expected_fingerprint) = 0;
 
   // Set the certificate this socket will present to incoming clients.
   // Takes ownership of `identity`.

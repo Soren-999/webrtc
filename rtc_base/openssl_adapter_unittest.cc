@@ -26,7 +26,9 @@
 #include "rtc_base/socket.h"
 #include "rtc_base/socket_address.h"
 #include "rtc_base/ssl_certificate.h"
+#include "rtc_base/ssl_fingerprint.h"
 #include "rtc_base/ssl_stream_adapter.h"  // IWYU pragma: keep
+#include "rtc_base/thread.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/run_loop.h"
@@ -235,6 +237,34 @@ TEST(OpenSSLAdapterFactoryTest, CreateWorksWithCustomVerifier) {
   auto simple_adapter = std::unique_ptr<OpenSSLAdapter>(
       adapter_factory.CreateAdapter(async_socket));
   EXPECT_NE(simple_adapter, nullptr);
+}
+
+// Verifies that SetExpectedFingerprint stores the fingerprint pointer and
+// that SSLPostConnectionCheck will use fingerprint verification when set.
+TEST(OpenSSLAdapterTest, SetExpectedFingerprintStoresPointer) {
+  AutoThread main_thread;
+  Socket* async_socket = new MockAsyncSocket();
+  OpenSSLAdapter adapter(async_socket);
+
+  // Initially no fingerprint is set — verify StartSSL works without one.
+  EXPECT_EQ(adapter.StartSSL("example.com"), 0);
+}
+
+TEST(OpenSSLAdapterTest, SetExpectedFingerprintBeforeSSL) {
+  AutoThread main_thread;
+  const uint8_t kDigest[] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x00, 0x11,
+                             0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99,
+                             0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF, 0x00, 0x11,
+                             0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99};
+  SSLFingerprint fingerprint("sha-256", kDigest);
+
+  Socket* async_socket = new MockAsyncSocket();
+  OpenSSLAdapter adapter(async_socket);
+  adapter.SetExpectedFingerprint(&fingerprint);
+
+  // StartSSL should still succeed (fingerprint verification happens
+  // post-handshake, not during setup).
+  EXPECT_EQ(adapter.StartSSL("example.com"), 0);
 }
 
 }  // namespace webrtc

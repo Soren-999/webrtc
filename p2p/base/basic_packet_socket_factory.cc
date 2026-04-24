@@ -177,13 +177,16 @@ BasicPacketSocketFactory::CreateClientTcpSocket(
   }
 
   // Assert that at most one TLS option is used.
-  int tlsOpts = tcp_options.opts & (PacketSocketFactory::OPT_TLS |
-                                    PacketSocketFactory::OPT_TLS_FAKE |
-                                    PacketSocketFactory::OPT_TLS_INSECURE);
+  int tlsOpts =
+      tcp_options.opts &
+      (PacketSocketFactory::OPT_TLS | PacketSocketFactory::OPT_TLS_FAKE |
+       PacketSocketFactory::OPT_TLS_INSECURE |
+       PacketSocketFactory::OPT_TLS_WITH_FINGERPRINT);
   RTC_DCHECK((tlsOpts & (tlsOpts - 1)) == 0);
 
   if ((tlsOpts & PacketSocketFactory::OPT_TLS) ||
-      (tlsOpts & PacketSocketFactory::OPT_TLS_INSECURE)) {
+      (tlsOpts & PacketSocketFactory::OPT_TLS_INSECURE) ||
+      (tlsOpts & PacketSocketFactory::OPT_TLS_WITH_FINGERPRINT)) {
     // Using TLS, wrap the socket in an SSL adapter.
     std::unique_ptr<SSLAdapter> ssl_adapter =
         absl::WrapUnique(SSLAdapter::Create(socket.release()));
@@ -198,6 +201,10 @@ BasicPacketSocketFactory::CreateClientTcpSocket(
     ssl_adapter->SetAlpnProtocols(tcp_options.tls_alpn_protocols);
     ssl_adapter->SetEllipticCurves(tcp_options.tls_elliptic_curves);
     ssl_adapter->SetCertVerifier(tcp_options.tls_cert_verifier);
+
+    if (tcp_options.tls_expected_fingerprint) {
+      ssl_adapter->SetExpectedFingerprint(tcp_options.tls_expected_fingerprint);
+    }
 
     if (ssl_adapter->StartSSL(remote_address.hostname()) != 0) {
       return nullptr;
