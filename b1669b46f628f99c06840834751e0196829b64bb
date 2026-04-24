@@ -16,6 +16,149 @@
       "message": "Need to have this approved before I can land the other one.\nIt\u0027s copying the subclassing done in a downstream project; if I break that one, I break this one.",
       "revId": "b1669b46f628f99c06840834751e0196829b64bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ee83a4_ed9eb44c",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4092,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T12:16:21Z",
+      "side": 1,
+      "message": "grammar here doesn\u0027t make sense. Derived from what? Do you mean a compile time check that TurnPort can be subclassed?",
+      "range": {
+        "startLine": 4092,
+        "startChar": 11,
+        "endLine": 4092,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b50b9d55_91c434b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 4091,
+                "startChar": 0,
+                "endLine": 4093,
+                "endChar": 0
+              },
+              "replacement": "// This is a COMPILE time test to ensure that the TurnPort class can be\n// properly subclassed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b1669b46f628f99c06840834751e0196829b64bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a010cf_5aecca90",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4093,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T12:16:21Z",
+      "side": 1,
+      "message": "webrtc:: shouldn\u0027t be needed here and below.",
+      "range": {
+        "startLine": 4093,
+        "startChar": 31,
+        "endLine": 4093,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b3acd7e6_9733d69e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 1111,
+                "startChar": 0,
+                "endLine": 1113,
+                "endChar": 0
+              },
+              "replacement": "  std::unique_ptr\u003cAsyncDnsResolverInterface\u003e CreateAsyncDnsResolver() override {\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 4093,
+                "startChar": 0,
+                "endLine": 4094,
+                "endChar": 0
+              },
+              "replacement": "class TestPortWrapper : public TurnPort {\n"
+            },
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 4107,
+                "startChar": 0,
+                "endLine": 4108,
+                "endChar": 0
+              },
+              "replacement": "                           const SocketAddress\u0026 addr) {});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b1669b46f628f99c06840834751e0196829b64bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f12870_923cf332",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4096,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-24T12:16:21Z",
+      "side": 1,
+      "message": "perhaps spell out the arguments here and below.",
+      "range": {
+        "startLine": 4096,
+        "startChar": 17,
+        "endLine": 4096,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f79489df_67e10a91",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/base/port_unittest.cc",
+              "range": {
+                "startLine": 4096,
+                "startChar": 0,
+                "endLine": 4097,
+                "endChar": 0
+              },
+              "replacement": "                 /*relay_protocol\u003d*/nullptr,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b1669b46f628f99c06840834751e0196829b64bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
