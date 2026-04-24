@@ -131,6 +131,7 @@ IceConfig::IceConfig(const PeerConnectionInterface::RTCConfiguration& config)
       continual_gathering_policy(GetContinualGatheringPolicy(config)),
       prioritize_most_likely_candidate_pairs(
           config.prioritize_most_likely_ice_candidate_pairs),
+      vpn_preference(config.vpn_preference),
       stable_writable_connection_ping_interval(
           ToOptionalMillis(config.stable_writable_connection_ping_interval_ms)),
       presume_writable_when_fully_relayed(
