@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d52f478_4f37a1f7",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T10:46:46Z",
+      "side": 1,
+      "message": "straight equals didn\u0027t work because one is const and the other is not.\nstd::ranges::equal was suggested by Gemini.",
+      "parentUuid": "3675b404_d71fae03",
+      "range": {
+        "startLine": 446,
+        "startChar": 9,
+        "endLine": 446,
+        "endChar": 15
+      },
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a89fd8a7_e6915841",
@@ -100,6 +124,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7127158_abc564f8",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T10:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89fd8a7_e6915841",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 33
+      },
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02849029_cd1ba088",
@@ -123,6 +171,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4697467_a62e256a",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T10:46:46Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "02849029_cd1ba088",
+      "range": {
+        "startLine": 524,
+        "startChar": 10,
+        "endLine": 524,
+        "endChar": 22
+      },
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfaea126_68e83e62",
@@ -136,6 +208,30 @@
       "writtenOn": "2026-04-24T09:05:08Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: This can be simplified to `client_conn-\u003eSend(kData, ...)` just like on line 311, as the array will implicitly convert to a span.\n\nThis can be simplified to `client_conn-\u003eSend(kData, ...)` just like on line 311, as the array will implicitly convert to a span.",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 0
+      },
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3995c3_2813175c",
+        "filename": "p2p/base/tcp_port_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T10:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfaea126_68e83e62",
       "range": {
         "startLine": 385,
         "startChar": 0,
@@ -223,6 +319,30 @@
           ]
         }
       ],
+      "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0da19c_18749219",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T10:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ecc7cb_df26da04",
+      "range": {
+        "startLine": 809,
+        "startChar": 61,
+        "endLine": 809,
+        "endChar": 64
+      },
       "revId": "f226c94375b6b67364d18be51d3860202053c3bb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

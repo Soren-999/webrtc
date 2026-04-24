@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031f3984_f76f1216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-24T10:46:46Z",
+      "side": 1,
+      "message": "PTAL - Gemini caught them all (I think), and after some discussions, made a good stab at eliminating the rest of reinterpret_cast calls.",
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
