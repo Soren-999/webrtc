@@ -50,6 +50,24 @@
       "message": "This is a reoffer from pc2, and you\u0027re adding an sctp-init from the original offer from pc1. I don\u0027t see how that could even work - wouldn\u0027t it be invalid for other reasons?",
       "revId": "c8a865d59894b0de3f164c1e3b289cc17e276a83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cc23f9_4a03f784",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-24T06:17:40Z",
+      "side": 1,
+      "message": "This is a negative assertion. Using the original init is just a convenient way to generate one. Will update to take the sample one from the draft which is valid enough!",
+      "parentUuid": "a2fab270_6781fe89",
+      "revId": "c8a865d59894b0de3f164c1e3b289cc17e276a83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
