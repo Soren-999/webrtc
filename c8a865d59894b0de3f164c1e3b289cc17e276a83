@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe54f6b_fe24586b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-04-24T05:25:45Z",
+      "side": 1,
+      "message": "Still mostly in line with\nhttps://fippo.github.io/warp-snap-sped/draft-hancke-tsvwg-snap.html#name-modifying-the-session\n\nI wonder if that text needs a slight tweak so that the following is clear:\nA: offer, sctp-init\nB: answer, no sctp-init\nB: offer, no sctp-init\nA: answer, no sctp-init\nThe subsequent answer changes from the initial offer.",
+      "revId": "c8a865d59894b0de3f164c1e3b289cc17e276a83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
