@@ -94,6 +94,30 @@
       },
       "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b3b420_e4883383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T10:33:21Z",
+      "side": 1,
+      "message": "Yeah unfortunately any readback will impact the decoded frame stream so this is necessary.",
+      "parentUuid": "64fc1162_52a4c8cb",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
