@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5fa1037_90ea4260",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-24T18:02:53Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Access_Control\n“Make classes\u0027 data members private, unless they are constants.”\n\nconsider marking \u0027CustomSink\u0027 a struct \nor make queue name private and expose through an accessor.",
+      "revId": "c58b971b8663f1fcea12c0ef20259e024b8be0fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e84af6b_d858936a",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-24T18:02:53Z",
+      "side": 1,
+      "message": "what is the difference between this test and another new test?\n1st one test new logging initializing API  while this one uses the legacy one?\nor are there some other nuances?",
+      "revId": "c58b971b8663f1fcea12c0ef20259e024b8be0fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
