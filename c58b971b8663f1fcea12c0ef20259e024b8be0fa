@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "62234ffd_a745fa29",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-24T18:35:47Z",
+      "side": 1,
+      "message": "Done. Went with struct here since it\u0027s just inside this test.",
+      "parentUuid": "c5fa1037_90ea4260",
+      "revId": "c58b971b8663f1fcea12c0ef20259e024b8be0fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7e84af6b_d858936a",
         "filename": "rtc_base/logging_unittest.cc",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-24T18:02:53Z",
       "side": 1,
       "message": "what is the difference between this test and another new test?\n1st one test new logging initializing API  while this one uses the legacy one?\nor are there some other nuances?",
+      "revId": "c58b971b8663f1fcea12c0ef20259e024b8be0fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97329f24_4e4cc037",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-24T18:35:47Z",
+      "side": 1,
+      "message": "ah - this one wasn\u0027t supposed to be included with the CL. I was checking the legacy APIs locally. Removed now.",
+      "parentUuid": "7e84af6b_d858936a",
       "revId": "c58b971b8663f1fcea12c0ef20259e024b8be0fa",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
