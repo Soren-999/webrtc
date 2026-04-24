@@ -2264,6 +2264,86 @@ TEST_F(SdpOfferAnswerTest,
   ASSERT_THAT(answer3, NotNull());
   EXPECT_FALSE(pc1->SetRemoteDescription(std::move(answer3)));
 }
+
+TEST_F(SdpOfferAnswerTest, SubsequentOfferDoesNotAddSctpInit) {
+  auto pc1 = CreatePeerConnection("WebRTC-Sctp-Snap/Enabled/");
+  auto pc2 = CreatePeerConnection("WebRTC-Sctp-Snap/Enabled/");
+  EXPECT_TRUE(pc1->pc()->CreateDataChannelOrError("dc", nullptr).ok());
+  auto offer = pc1->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer, NotNull());
+
+  // Remove the sctp-init.
+  {
+    auto& contents = offer->description()->contents();
+    ASSERT_THAT(contents, SizeIs(1));
+    auto* media_description = contents[0].media_description();
+    ASSERT_THAT(media_description, NotNull());
+    auto* sctp_description = media_description->as_sctp();
+    ASSERT_THAT(sctp_description, NotNull());
+    EXPECT_TRUE(sctp_description->sctp_init());
+    sctp_description->set_sctp_init(std::nullopt);
+  }
+  EXPECT_TRUE(pc2->SetRemoteDescription(std::move(offer)));
+
+  auto answer = pc2->CreateAnswerAndSetAsLocal();
+  ASSERT_THAT(answer, NotNull());
+  EXPECT_TRUE(pc1->SetRemoteDescription(std::move(answer)));
+
+  auto reoffer = pc2->CreateOfferAndSetAsLocal();
+  // Check that there is no sctp-init.
+  {
+    auto& contents = reoffer->description()->contents();
+    ASSERT_THAT(contents, SizeIs(1));
+    auto* media_description = contents[0].media_description();
+    ASSERT_THAT(media_description, NotNull());
+    auto* sctp_description = media_description->as_sctp();
+    ASSERT_THAT(sctp_description, NotNull());
+    EXPECT_FALSE(sctp_description->sctp_init());
+  }
+  EXPECT_TRUE(pc1->SetRemoteDescription(std::move(reoffer)));
+}
+
+TEST_F(SdpOfferAnswerTest, SubsequentOfferDoesNotNegotiateSctpInit) {
+  auto pc1 = CreatePeerConnection("WebRTC-Sctp-Snap/Enabled/");
+  auto pc2 = CreatePeerConnection("WebRTC-Sctp-Snap/Enabled/");
+  EXPECT_TRUE(pc1->pc()->CreateDataChannelOrError("dc", nullptr).ok());
+  auto offer = pc1->CreateOfferAndSetAsLocal();
+  ASSERT_THAT(offer, NotNull());
+
+  // Remove the sctp-init (but keep it for later).
+  std::optional<std::vector<uint8_t>> stored_sctp_init;
+  {
+    auto& contents = offer->description()->contents();
+    ASSERT_THAT(contents, SizeIs(1));
+    auto* media_description = contents[0].media_description();
+    ASSERT_THAT(media_description, NotNull());
+    auto* sctp_description = media_description->as_sctp();
+    ASSERT_THAT(sctp_description, NotNull());
+    EXPECT_TRUE(sctp_description->sctp_init());
+    stored_sctp_init = sctp_description->sctp_init();
+    sctp_description->set_sctp_init(std::nullopt);
+  }
+  EXPECT_TRUE(pc2->SetRemoteDescription(std::move(offer)));
+
+  auto answer = pc2->CreateAnswerAndSetAsLocal();
+  ASSERT_THAT(answer, NotNull());
+  EXPECT_TRUE(pc1->SetRemoteDescription(std::move(answer)));
+
+  auto reoffer = pc2->CreateOfferAndSetAsLocal();
+  // Check that there is no sctp-init and add one (removed from the previous
+  // offer).
+  {
+    auto& contents = reoffer->description()->contents();
+    ASSERT_THAT(contents, SizeIs(1));
+    auto* media_description = contents[0].media_description();
+    ASSERT_THAT(media_description, NotNull());
+    auto* sctp_description = media_description->as_sctp();
+    ASSERT_THAT(sctp_description, NotNull());
+    EXPECT_FALSE(sctp_description->sctp_init());
+    sctp_description->set_sctp_init(stored_sctp_init);
+  }
+  EXPECT_FALSE(pc1->SetRemoteDescription(std::move(reoffer)));
+}
 #endif  // WEBRTC_HAVE_SCTP
 
 class SdpOfferAnswerDirectionTest
