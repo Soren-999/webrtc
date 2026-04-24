@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67654153_d2bd6594",
+        "filename": "sdk/android/native_api/jni/scoped_java_ref.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-24T13:57:17Z",
+      "side": 1,
+      "message": "I wonder what is the intent of these aliases.\n(I would expect it is the same as existent aliases, but unfortunantely that is not documented.\nI can imagine some of these names existed in the webrtc namespace before jni_zero was adoted and thus were added as a migration step)\n\nhttps://google.github.io/styleguide/cppguide.html#Aliases\n“When defining a public alias, document the intent of the new name, including whether it is guaranteed to always be the same as the type it\u0027s currently aliased to, or whether a more limited compatibility is intended.”",
+      "revId": "a6ba8a40ecc23241d6e3b3b06c1f5d6cd7eb325b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
