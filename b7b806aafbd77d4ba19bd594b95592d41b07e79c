@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c466bb6d_69f737ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-24T14:52:52Z",
+      "side": 1,
+      "message": "not entirely sure how to handle ack -\u003e nack transition state.\n\nspec hints it should be considered missing:\nhttps://datatracker.ietf.org/doc/html/rfc9260#section-6.2.1-5.4.2.3.1\n\n“If the SACK chunk is missing a TSN that was previously acknowledged via a Gap Ack Block (e.g., the data receiver reneged on the data), then consider the corresponding DATA that might be possibly missing: Count one miss”",
+      "revId": "b7b806aafbd77d4ba19bd594b95592d41b07e79c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
