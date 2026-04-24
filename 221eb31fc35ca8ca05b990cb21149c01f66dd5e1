@@ -46,6 +46,30 @@
       },
       "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62dc7e90_3fccbbc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T08:00:34Z",
+      "side": 1,
+      "message": "I think HW decode is also on the decode queue.",
+      "parentUuid": "78eb79ff_4fe6a023",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "221eb31fc35ca8ca05b990cb21149c01f66dd5e1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

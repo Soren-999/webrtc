@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda9d313_703633ec",
+        "filename": "video/video_receive_stream2.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-04-24T08:00:34Z",
+      "side": 1,
+      "message": "Is this safe now from the new context?",
+      "range": {
+        "startLine": 634,
+        "startChar": 28,
+        "endLine": 634,
+        "endChar": 47
+      },
+      "revId": "cba3c4b8d5a908a9a5ae079f6f57c32ed8b4da49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
