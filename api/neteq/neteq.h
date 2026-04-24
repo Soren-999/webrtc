@@ -18,7 +18,6 @@
 #include <optional>
 #include <span>
 #include <string>
-#include <vector>
 
 #include "api/audio_codecs/audio_format.h"
 #include "api/rtp_headers.h"
