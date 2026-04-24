@@ -16,6 +16,24 @@
       "message": "I wonder what is the intent of these aliases.\n(I would expect it is the same as existent aliases, but unfortunantely that is not documented.\nI can imagine some of these names existed in the webrtc namespace before jni_zero was adoted and thus were added as a migration step)\n\nhttps://google.github.io/styleguide/cppguide.html#Aliases\n“When defining a public alias, document the intent of the new name, including whether it is guaranteed to always be the same as the type it\u0027s currently aliased to, or whether a more limited compatibility is intended.”",
       "revId": "a6ba8a40ecc23241d6e3b3b06c1f5d6cd7eb325b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd0af8e_5ce5846e",
+        "filename": "sdk/android/native_api/jni/scoped_java_ref.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4509259
+      },
+      "writtenOn": "2026-04-24T15:05:54Z",
+      "side": 1,
+      "message": "In google3, some projects only depend on webrtc but not jni_zero, so they are using webrtc::JavaRef rather than jni_zero::JavaRef. The two new aliases are added to follow the same pattern: if a project only depend on webrtc but not jni_zero, we should use webrtc::AdoptRef() rather than jni_zero::AdoptRef().",
+      "parentUuid": "67654153_d2bd6594",
+      "revId": "a6ba8a40ecc23241d6e3b3b06c1f5d6cd7eb325b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
