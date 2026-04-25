@@ -132,11 +132,7 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   EXPECT_CALL(*channel1, mid()).WillRepeatedly(ReturnRef(content_name));
   EXPECT_CALL(*channel1, SetRtpTransport(_)).WillRepeatedly(Return(true));
 
-  transceiver->SetChannelForTest(std::move(channel1),
-                                 [&](const std::string& mid) {
-                                   EXPECT_EQ(mid, content_name);
-                                   return nullptr;
-                                 });
+  transceiver->SetChannelForTest(std::move(channel1), []() { return nullptr; });
   EXPECT_TRUE(transceiver->HasChannel());
 
   // Stop the transceiver.
@@ -152,8 +148,7 @@ TEST_F(RtpTransceiverTest, CannotSetChannelOnStoppedTransceiver) {
   ASSERT_FALSE(transceiver->HasChannel());
 
   // Channel can no longer be set, so this call should be a no-op.
-  transceiver->SetChannelForTest(std::move(channel2),
-                                 [](const std::string&) { return nullptr; });
+  transceiver->SetChannelForTest(std::move(channel2), []() { return nullptr; });
   EXPECT_FALSE(transceiver->HasChannel());
 }
 
@@ -168,11 +163,7 @@ TEST_F(RtpTransceiverTest, CanUnsetChannelOnStoppedTransceiver) {
   EXPECT_CALL(*channel, mid()).WillRepeatedly(ReturnRef(content_name));
   EXPECT_CALL(*channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
 
-  transceiver->SetChannelForTest(std::move(channel),
-                                 [&](const std::string& mid) {
-                                   EXPECT_EQ(mid, content_name);
-                                   return nullptr;
-                                 });
+  transceiver->SetChannelForTest(std::move(channel), []() { return nullptr; });
   EXPECT_TRUE(transceiver->HasChannel());
 
   // Stop the transceiver.
@@ -202,9 +193,8 @@ TEST_F(RtpTransceiverTest, TransportNameIsUpdated) {
   EXPECT_CALL(*channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
 
   auto result = transceiver->SetChannelForTest(
-      std::move(channel), [&](const std::string& mid) -> RtpTransportInternal* {
-        return rtp_transport.get();
-      });
+      std::move(channel),
+      [&]() -> RtpTransportInternal* { return rtp_transport.get(); });
   ASSERT_TRUE(result.ok());
 
   EXPECT_TRUE(transceiver->HasChannel());
@@ -760,7 +750,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   EXPECT_CALL(*mock_channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
 
   transceiver_->SetChannelForTest(std::move(mock_channel),
-                                  [](const std::string&) { return nullptr; });
+                                  []() { return nullptr; });
   EXPECT_THAT(transceiver_->GetNegotiatedHeaderExtensions(),
               ElementsAre(Field(&RtpHeaderExtensionCapability::direction,
                                 RtpTransceiverDirection::kStopped),
@@ -792,7 +782,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions, ReturnsNegotiatedHdrExts) {
   transceiver_->OnNegotiationUpdate(SdpType::kAnswer, &description);
 
   transceiver_->SetChannelForTest(std::move(mock_channel),
-                                  [](const std::string&) { return nullptr; });
+                                  []() { return nullptr; });
 
   EXPECT_THAT(transceiver_->GetNegotiatedHeaderExtensions(),
               ElementsAre(Field(&RtpHeaderExtensionCapability::direction,
@@ -826,7 +816,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   transceiver_->OnNegotiationUpdate(SdpType::kPrAnswer, &description);
 
   transceiver_->SetChannelForTest(std::move(mock_channel),
-                                  [](const std::string&) { return nullptr; });
+                                  []() { return nullptr; });
 
   EXPECT_THAT(transceiver_->GetNegotiatedHeaderExtensions(),
               ElementsAre(Field(&RtpHeaderExtensionCapability::direction,
@@ -855,7 +845,7 @@ TEST_F(RtpTransceiverTestForHeaderExtensions,
   EXPECT_CALL(*mock_channel, SetRtpTransport(_)).WillRepeatedly(Return(true));
 
   transceiver_->SetChannelForTest(std::move(mock_channel),
-                                  [](const std::string&) { return nullptr; });
+                                  []() { return nullptr; });
 
   AudioContentDescription description_pr_answer;
   description_pr_answer.set_rtp_header_extensions({RtpExtension("uri1", 1)});
@@ -1039,8 +1029,8 @@ TEST_F(RtpTransceiverTestWithFakeCall,
   transceiver->CreateChannel(
       "0", call_.get(), MediaConfig(), /*srtp_required=*/false, CryptoOptions(),
       audio_options, VideoOptions(), nullptr,
-      [](absl::string_view) -> RtpTransportInternal* { return nullptr; },
-      worker_tasks, network_tasks);
+      []() -> RtpTransportInternal* { return nullptr; }, worker_tasks,
+      network_tasks);
   EXPECT_TRUE(worker_tasks.Run().ok());
   EXPECT_TRUE(network_tasks.Run().ok());
 
