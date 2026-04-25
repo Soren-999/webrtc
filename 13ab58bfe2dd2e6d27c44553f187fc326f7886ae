@@ -16,6 +16,24 @@
       "message": "After this change, it looks like peerconnection_unittests is running about 1000 fewer tests (I might be wrong - I think it used to have about 3k tests, but now it has about 2k). Is that expected? How are those tests now run on the trybots?",
       "revId": "13ab58bfe2dd2e6d27c44553f187fc326f7886ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9130d94c_079074a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-25T09:19:00Z",
+      "side": 1,
+      "message": "thank you for spotting this Tommi !\n\nseems data_channel_integrationtest.cc got removed from the build file in the migration process, let\u0027s add it back !",
+      "parentUuid": "415da47e_af03c1ab",
+      "revId": "13ab58bfe2dd2e6d27c44553f187fc326f7886ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
