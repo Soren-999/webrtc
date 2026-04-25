@@ -1744,6 +1744,7 @@ rtc_library("rtp_transceiver") {
     "../rtc_base:crypto_random",
     "../rtc_base:logging",
     "../rtc_base:macromagic",
+    "../rtc_base:network_route",
     "../rtc_base:threading",
     "../rtc_base/system:plan_b_only",
     "//third_party/abseil-cpp/absl/algorithm:container",
