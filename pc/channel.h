@@ -219,8 +219,6 @@ class BaseChannel : public ChannelInterface,
   // From RtpTransportInternal
   void OnWritableState(bool writable);
 
-  void OnNetworkRouteChanged(std::optional<NetworkRoute> network_route);
-
   bool SendPacket(bool rtcp,
                   CopyOnWriteBuffer* packet,
                   const AsyncSocketPacketOptions& options);
