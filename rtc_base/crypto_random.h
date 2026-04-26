@@ -26,9 +26,6 @@ namespace webrtc {
 class RandomGenerator {
  public:
   virtual ~RandomGenerator() = default;
-  [[deprecated]] virtual bool Init(const void* seed, size_t len) {
-    return true;
-  }
   virtual bool Generate(void* buf, size_t len) = 0;
 };
 
@@ -43,10 +40,6 @@ void SetRandomGenerator(std::unique_ptr<RandomGenerator> generator);
 
 // For testing, we can return predictable data.
 void SetRandomTestMode(bool test);
-
-// Initializes the RNG, and seeds it with the specified entropy.
-[[deprecated]] bool InitRandom(int seed);
-[[deprecated]] bool InitRandom(const char* seed, size_t len);
 
 // Generates a (cryptographically) random string of the given length.
 // We generate base64 values so that they will be printable.

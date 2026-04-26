@@ -180,7 +180,6 @@ class StatsObserver : public RefCountInterface {
 enum class SdpSemantics {
   // TODO(https://crbug.com/webrtc/13528): Remove support for kPlanB.
   kPlanB_DEPRECATED,
-  kPlanB [[deprecated]] = kPlanB_DEPRECATED,
   kUnifiedPlan,
 };
 
