@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b840e04_7c053e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Decided to stop expanding the scope of this CL - it\u0027s already huge. So will deprecate the non-span versions of ComputeCrc and ComputeHmac in a later CL.\n\nThe helpers caused some extensive revisions - I think readability was improved.",
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

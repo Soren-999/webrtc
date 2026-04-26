@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32ce09a_2721bb3f",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ec2dfb9_8cd61920",
+      "range": {
+        "startLine": 482,
+        "startChar": 2,
+        "endLine": 482,
+        "endChar": 15
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef71623_4c180d3d",
@@ -96,6 +120,30 @@
           ]
         }
       ],
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b7e44b_2ba277e0",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef71623_4c180d3d",
+      "range": {
+        "startLine": 526,
+        "startChar": 28,
+        "endLine": 526,
+        "endChar": 35
+      },
       "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -141,6 +189,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b978ad_58df17b2",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "The StunMessage transaction ID is defined as a std::string. I think I\u0027ll keep it that way for this CL.",
+      "parentUuid": "972feea9_71282987",
+      "range": {
+        "startLine": 503,
+        "startChar": 12,
+        "endLine": 503,
+        "endChar": 20
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3f30a30_9b90562c",
@@ -154,6 +226,30 @@
       "writtenOn": "2026-04-24T11:59:43Z",
       "side": 1,
       "message": "Why is this needed?",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91228200_dcbe1516",
+        "filename": "p2p/base/async_stun_tcp_socket.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Because otherwise C++ says \"you have declared a Send in this context, therefore we assume you have declared all the functions named Send you need, and we won\u0027t pick up any other ones\". Unless they are all virtual (which was what bit me a bit earlier).",
+      "parentUuid": "c3f30a30_9b90562c",
       "range": {
         "startLine": 35,
         "startChar": 27,
@@ -275,6 +371,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9261f447_37b62d0e",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921af5b2_ae1e3c22",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a15bcae_8442af5a",
@@ -336,6 +456,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d157b464_bb87790c",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a15bcae_8442af5a",
+      "range": {
+        "startLine": 289,
+        "startChar": 30,
+        "endLine": 289,
+        "endChar": 35
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "049c4823_52ec0c9c",
@@ -377,6 +521,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14dd36e4_cf52c737",
+        "filename": "p2p/base/port_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "This made life too complicated. Changed the type, but kept as array.",
+      "parentUuid": "049c4823_52ec0c9c",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f893d97e_d6f52cc2",
@@ -390,6 +558,30 @@
       "writtenOn": "2026-04-24T11:59:43Z",
       "side": 1,
       "message": "Could use std::generate here instead. Its best practice to avoid using []operator when possible as it means less bounds checking required.",
+      "range": {
+        "startLine": 808,
+        "startChar": 8,
+        "endLine": 808,
+        "endChar": 11
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361897fa_9f7a9e9a",
+        "filename": "p2p/base/turn_port_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f893d97e_d6f52cc2",
       "range": {
         "startLine": 808,
         "startChar": 8,
@@ -423,6 +615,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "992983e1_40bf7a40",
+        "filename": "rtc_base/crc32.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Not in this CL. It expanded the scope too much.",
+      "parentUuid": "6fdda27b_23a733f4",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c38ac4_a36f4217",
@@ -446,6 +662,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a960513d_f696e983",
+        "filename": "rtc_base/message_digest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Not in this CL.",
+      "parentUuid": "35c38ac4_a36f4217",
+      "range": {
+        "startLine": 70,
+        "startChar": 7,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5746f7d5_84ad5676",
@@ -459,6 +699,30 @@
       "writtenOn": "2026-04-24T11:59:43Z",
       "side": 1,
       "message": "deprecate?",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "a848cd6b02bd81d8df23a6f1a4b9ab53f295869f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9336b186_d7944e4d",
+        "filename": "rtc_base/message_digest.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-26T20:40:27Z",
+      "side": 1,
+      "message": "Not in this CL.",
+      "parentUuid": "5746f7d5_84ad5676",
       "range": {
         "startLine": 115,
         "startChar": 7,
