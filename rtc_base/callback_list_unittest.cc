@@ -11,6 +11,7 @@
 
 #include <functional>
 #include <string>
+#include <utility>
 
 #include "rtc_base/untyped_function.h"
 #include "test/gtest.h"
@@ -316,6 +317,40 @@ TEST(CallbackList, RemoveMiddleFromSend) {
 }
 
 #pragma clang diagnostic pop
+
+TEST(CallbackList, ConstructorSingleSubscriberWithTagTest) {
+  int removal_tag;
+  int accumulator = 0;
+  CallbackList<> c(&removal_tag, [&accumulator] { accumulator += 10; });
+  c.Send();
+  EXPECT_EQ(accumulator, 10);
+  c.RemoveReceivers(&removal_tag);
+  c.Send();
+  EXPECT_EQ(accumulator, 10);  // No change after removal.
+}
+
+TEST(CallbackList, MoveConstructorTest) {
+  int x = 0;
+  CallbackList<int> c1;
+  int removal_tag;
+  c1.AddReceiver(&removal_tag, [&x](int n) { x += n; });
+
+  CallbackList<int> c2(std::move(c1));
+  c2.Send(5);
+  EXPECT_EQ(x, 5);
+}
+
+TEST(CallbackList, MoveAssignmentTest) {
+  int x = 0;
+  CallbackList<int> c1;
+  int removal_tag;
+  c1.AddReceiver(&removal_tag, [&x](int n) { x += n; });
+
+  CallbackList<int> c2;
+  c2 = std::move(c1);
+  c2.Send(5);
+  EXPECT_EQ(x, 5);
+}
 
 }  // namespace
 }  // namespace webrtc
