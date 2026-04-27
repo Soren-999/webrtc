@@ -72,6 +72,7 @@ rtc_library("audio_decoder_opus") {
     ":audio_decoder_opus_config",
     "..:audio_codecs_api",
     "../..:field_trials_view",
+    "../../../media:media_constants",
     "../../../modules/audio_coding:webrtc_opus",
     "../../../rtc_base:checks",
     "../../../rtc_base/system:rtc_export",
@@ -91,6 +92,7 @@ rtc_library("audio_encoder_multiopus") {
     ":audio_encoder_opus_config",
     "..:audio_codecs_api",
     "../..:field_trials_view",
+    "../../../media:media_constants",
     "../../../modules/audio_coding:webrtc_multiopus",
     "../../../rtc_base/system:rtc_export",
   ]
@@ -107,6 +109,7 @@ rtc_library("audio_decoder_multiopus") {
     ":audio_decoder_opus_config",
     "..:audio_codecs_api",
     "../..:field_trials_view",
+    "../../../media:media_constants",
     "../../../modules/audio_coding:webrtc_multiopus",
     "../../../rtc_base/system:rtc_export",
     "//third_party/abseil-cpp/absl/memory",

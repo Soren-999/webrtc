@@ -20,6 +20,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/audio_codecs/opus/audio_decoder_multi_channel_opus_config.h"
 #include "api/field_trials_view.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus_impl.h"
 
 namespace webrtc {
@@ -42,8 +43,8 @@ void AudioDecoderMultiChannelOpus::AppendSupportedDecoders(
     SdpAudioFormat opus_format({"multiopus",
                                 48000,
                                 6,
-                                {{"minptime", "10"},
-                                 {"useinbandfec", "1"},
+                                {{kCodecParamMinPTime, "10"},
+                                 {kCodecParamUseInbandFec, "1"},
                                  {"channel_mapping", "0,4,1,2,3,5"},
                                  {"num_streams", "4"},
                                  {"coupled_streams", "2"}}});
@@ -58,8 +59,8 @@ void AudioDecoderMultiChannelOpus::AppendSupportedDecoders(
     SdpAudioFormat opus_format({"multiopus",
                                 48000,
                                 8,
-                                {{"minptime", "10"},
-                                 {"useinbandfec", "1"},
+                                {{kCodecParamMinPTime, "10"},
+                                 {kCodecParamUseInbandFec, "1"},
                                  {"channel_mapping", "0,6,1,2,3,4,5,7"},
                                  {"num_streams", "5"},
                                  {"coupled_streams", "3"}}});
