@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c89bcb9_cfa0aee0",
+        "filename": "net/dcsctp/tx/outstanding_data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-04-27T08:25:37Z",
+      "side": 1,
+      "message": "As you have noticed, the SACK (for the gap-ack blocks) in SCTP are just advisory - a previously acked chunk is allowed to be nacked later, if the sender decides to. This part of the protocol is considered \"unfortunate\" and there have been attempts to stricten this, by RFC drafts to add \"non-renegable sacks\" that can never transition from acked-\u003enacked.\n\nIt\u0027s actually a limitation that dcSCTP doesn\u0027t support this transition. This is somewhat intentionally as there are (from what I understand) no senders that actually do this - discard items from their reassembly queue, and implementing it fully is actually quite complicated (and that\u0027s why I haven\u0027t done it). The suggested code change would not fully support it, so I\u0027m thinking of instead adding this block just at the top:\n\n```\n+  // Ignore NACKs for chunks that have already been acknowledged.\n+  if (ack_state_ \u003d\u003d AckState::kAcked) {\n+    return NackAction::kNothing;\n+  }\n+\n```\n\n... which would then not make the chunk transition from Acked to Nacked, which is the main reason why the socket becomes inconsistent.\n\nWhat do you think about this?",
+      "revId": "ab8ef4e185aabed97a2a5a5f42116e011d961231",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ad166f_7f384cb0",
+        "filename": "net/dcsctp/tx/outstanding_data_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 12215
+      },
+      "writtenOn": "2026-04-27T08:25:37Z",
+      "side": 1,
+      "message": "60001",
+      "range": {
+        "startLine": 767,
+        "startChar": 66,
+        "endLine": 767,
+        "endChar": 70
+      },
+      "revId": "ab8ef4e185aabed97a2a5a5f42116e011d961231",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
