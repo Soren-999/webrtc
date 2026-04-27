@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f392e0a4_26f01b35",
+        "filename": "api/transport/stun.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d7321d_b6f0dcc8",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 12
+      },
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd02f0a_c2dc945d",
@@ -72,6 +96,30 @@
       "writtenOn": "2026-04-27T08:53:27Z",
       "side": 1,
       "message": "Again from the dependency, name seems wrong to me.",
+      "range": {
+        "startLine": 316,
+        "startChar": 18,
+        "endLine": 316,
+        "endChar": 28
+      },
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808613fb_a14d0044",
+        "filename": "api/transport/stun.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T11:25:56Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "9fd02f0a_c2dc945d",
       "range": {
         "startLine": 316,
         "startChar": 18,
@@ -139,6 +187,30 @@
           ]
         }
       ],
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7f8b59_50eb0e6d",
+        "filename": "api/transport/stun_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b5fe74_bccb81c3",
+      "range": {
+        "startLine": 521,
+        "startChar": 38,
+        "endLine": 521,
+        "endChar": 45
+      },
       "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -300,6 +372,30 @@
           ]
         }
       ],
+      "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fb68fc_52496f14",
+        "filename": "p2p/base/async_stun_tcp_socket_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T11:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d44809_27084d2c",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 11
+      },
       "revId": "fe4e8fe270332e6aabc4fa8f95987d0bb83cc6f3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
