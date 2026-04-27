@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c616ba5_c61ec8e9",
+        "filename": "modules/video_coding/timing/jitter_estimator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2026-04-27T07:43:03Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but I think these are values that we should experiment with at some point.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "e143df19090564a5af4ed801580a2ac803bfd8a4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
