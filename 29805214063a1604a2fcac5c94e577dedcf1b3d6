@@ -57,6 +57,30 @@
       ],
       "revId": "29805214063a1604a2fcac5c94e577dedcf1b3d6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8569df1b_a6413ccb",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T08:25:15Z",
+      "side": 1,
+      "message": "yes, nullptr would give a better and safer crash message if it would still be used \u0027after free\u0027",
+      "parentUuid": "f6464d37_1a2eb5d0",
+      "range": {
+        "startLine": 1135,
+        "startChar": 4,
+        "endLine": 1135,
+        "endChar": 33
+      },
+      "revId": "29805214063a1604a2fcac5c94e577dedcf1b3d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
