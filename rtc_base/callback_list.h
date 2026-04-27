@@ -14,6 +14,7 @@
 #include <utility>
 #include <vector>
 
+#include "absl/functional/any_invocable.h"
 #include "api/function_view.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/system/inline.h"
@@ -175,24 +176,21 @@ class CallbackList {
   CallbackList(CallbackList&&) = delete;
   CallbackList& operator=(CallbackList&&) = delete;
 
-  // Adds a new receiver. The receiver (a callable object or a function pointer)
-  // must be movable, but need not be copyable. Its call signature should be
-  // `void(ArgT...)`. The removal tag is a pointer to an arbitrary object that
-  // you own, and that will stay alive until the CallbackList is gone, or until
-  // all receivers using it as a removal tag have been removed; you can use it
-  // to remove the receiver.
-  template <typename F>
-  void AddReceiver(const void* removal_tag, F&& f) {
+  // Adds a new receiver. The removal tag is a pointer to an arbitrary object
+  // that you own, and that will stay alive until the CallbackList is gone, or
+  // until all receivers using it as a removal tag have been removed; you can
+  // use it to remove the receiver.
+  void AddReceiver(const void* removal_tag,
+                   absl::AnyInvocable<void(ArgT...)> receiver) {
     receivers_.AddReceiver(
         removal_tag,
-        UntypedFunction::PrepareArgs<void(ArgT...)>(std::forward<F>(f)));
+        UntypedFunction::PrepareArgs<void(ArgT...)>(std::move(receiver)));
   }
 
   // Adds a new receiver with no removal tag.
-  template <typename F>
-  [[deprecated]] void AddReceiver(F&& f) {
+  [[deprecated]] void AddReceiver(absl::AnyInvocable<void(ArgT...)> receiver) {
     receivers_.AddReceiver(
-        UntypedFunction::PrepareArgs<void(ArgT...)>(std::forward<F>(f)));
+        UntypedFunction::PrepareArgs<void(ArgT...)>(std::move(receiver)));
   }
 
   // Removes all receivers that were added with the given removal tag.
@@ -206,10 +204,9 @@ class CallbackList {
   //
   // Note: Receivers are called serially, but not necessarily in the same order
   // they were added.
-  template <typename... ArgU>
-  void Send(ArgU&&... args) {
+  void Send(ArgT... args) {
     receivers_.Foreach([&](UntypedFunction& f) {
-      f.Call<void(ArgT...)>(std::forward<ArgU>(args)...);
+      f.Call<void(ArgT...)>(std::forward<ArgT>(args)...);
     });
   }
 

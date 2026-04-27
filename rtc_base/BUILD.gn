@@ -59,6 +59,7 @@ rtc_library("callback_list") {
     "../api:function_view",
     "system:inline",
     "system:rtc_export",
+    "//third_party/abseil-cpp/absl/functional:any_invocable",
   ]
 }
 
