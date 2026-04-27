@@ -27,9 +27,7 @@ if (!build_with_chromium) {
   }
 
   if (rtc_include_tests) {
-    group("e2e_unittests") {
-      testonly = true
-
+    rtc_cc_test("e2e_unittests") {
       deps = [
         ":peer_connection_e2e_smoke_test",
         ":peer_connection_quality_test_metric_names_test",
@@ -348,6 +346,7 @@ if (!build_with_chromium) {
         "../../../modules/audio_device:audio_device_impl",
         "../../../pc:pc_test_utils",
         "../../../pc:peerconnection_wrapper",
+        "../../../resources:webrtc_perf_tests_data",
         "../../../rtc_base:logging",
         "../../../rtc_base:rtc_event",
         "../../../test:fileutils",
