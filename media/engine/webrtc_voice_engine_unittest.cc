@@ -1014,13 +1014,13 @@ TEST_P(WebRtcVoiceEngineTestFake, SetRecvCodecsWithOpus0Stereo) {
   AudioReceiverParameters parameters;
   parameters.codecs.push_back(kPcmuCodec);
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[1].params["stereo"] = "0";
+  parameters.codecs[1].params[kCodecParamStereo] = "0";
   EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
   EXPECT_TRUE(AddRecvStream(kSsrcX));
   EXPECT_THAT(GetRecvStreamConfig(kSsrcX).decoder_map,
               (ContainerEq<std::map<int, SdpAudioFormat>>(
                   {{0, {"PCMU", 8000, 1}},
-                   {111, {"opus", 48000, 2, {{"stereo", "0"}}}}})));
+                   {111, {"opus", 48000, 2, {{kCodecParamStereo, "0"}}}}})));
 }
 
 // Test that we can decode OPUS with stereo = 1.
@@ -1029,13 +1029,13 @@ TEST_P(WebRtcVoiceEngineTestFake, SetRecvCodecsWithOpus1Stereo) {
   AudioReceiverParameters parameters;
   parameters.codecs.push_back(kPcmuCodec);
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[1].params["stereo"] = "1";
+  parameters.codecs[1].params[kCodecParamStereo] = "1";
   EXPECT_TRUE(receive_channel_->SetReceiverParameters(parameters));
   EXPECT_TRUE(AddRecvStream(kSsrcX));
   EXPECT_THAT(GetRecvStreamConfig(kSsrcX).decoder_map,
               (ContainerEq<std::map<int, SdpAudioFormat>>(
                   {{0, {"PCMU", 8000, 1}},
-                   {111, {"opus", 48000, 2, {{"stereo", "1"}}}}})));
+                   {111, {"opus", 48000, 2, {{kCodecParamStereo, "1"}}}}})));
 }
 
 // Test that changes to recv codecs are applied to all streams.
@@ -1790,7 +1790,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusBad0Channels1Stereo) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
   parameters.codecs[0].channels = 0;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
   EXPECT_EQ(send_channel_->GetSendCodec(), std::nullopt);
 }
@@ -1814,7 +1814,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusBad1Channel0Stereo) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
   parameters.codecs[0].channels = 1;
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
   EXPECT_EQ(send_channel_->GetSendCodec(), std::nullopt);
 }
@@ -1826,7 +1826,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusBad1Channel1Stereo) {
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
   parameters.codecs[0].channels = 1;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   EXPECT_TRUE(send_channel_->SetSenderParameters(parameters));
   EXPECT_EQ(send_channel_->GetSendCodec(), std::nullopt);
 }
@@ -1847,7 +1847,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGood0Bitrate0Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   SetSenderParameters(parameters);
   CheckSendCodecBitrate(kSsrcX, "opus", 32000);
 }
@@ -1857,7 +1857,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodXBitrate0Stereo) {
   EXPECT_TRUE(SetupSendStream());
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   // bitrate that's out of the range between 6000 and 510000 will be clamped.
   parameters.codecs[0].bitrate = 5999;
   SetSenderParameters(parameters);
@@ -1874,7 +1874,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGood0Bitrate1Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 0;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   SetSenderParameters(parameters);
   CheckSendCodecBitrate(kSsrcX, "opus", 64000);
 }
@@ -1884,7 +1884,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodXBitrate1Stereo) {
   EXPECT_TRUE(SetupSendStream());
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   // bitrate that's out of the range between 6000 and 510000 will be clamped.
   parameters.codecs[0].bitrate = 5999;
   SetSenderParameters(parameters);
@@ -1916,7 +1916,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodNBitrate0Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 30000;
-  parameters.codecs[0].params["stereo"] = "0";
+  parameters.codecs[0].params[kCodecParamStereo] = "0";
   SetSenderParameters(parameters);
   CheckSendCodecBitrate(kSsrcX, "opus", 30000);
 }
@@ -1937,7 +1937,7 @@ TEST_P(WebRtcVoiceEngineTestFake, SetSendCodecOpusGoodNBitrate1Stereo) {
   AudioSenderParameter parameters;
   parameters.codecs.push_back(kOpusCodec);
   parameters.codecs[0].bitrate = 30000;
-  parameters.codecs[0].params["stereo"] = "1";
+  parameters.codecs[0].params[kCodecParamStereo] = "1";
   SetSenderParameters(parameters);
   CheckSendCodecBitrate(kSsrcX, "opus", 30000);
 }
@@ -3862,10 +3862,12 @@ TEST(WebRtcVoiceEngineTest, HasCorrectPayloadTypeMapping) {
         EXPECT_EQ(110, codec.id);
       } else if (is_codec("opus")) {
         EXPECT_EQ(111, codec.id);
-        ASSERT_TRUE(codec.params.find("minptime") != codec.params.end());
-        EXPECT_EQ("10", codec.params.find("minptime")->second);
-        ASSERT_TRUE(codec.params.find("useinbandfec") != codec.params.end());
-        EXPECT_EQ("1", codec.params.find("useinbandfec")->second);
+        ASSERT_TRUE(codec.params.find(kCodecParamMinPTime) !=
+                    codec.params.end());
+        EXPECT_EQ("10", codec.params.find(kCodecParamMinPTime)->second);
+        ASSERT_TRUE(codec.params.find(kCodecParamUseInbandFec) !=
+                    codec.params.end());
+        EXPECT_EQ("1", codec.params.find(kCodecParamUseInbandFec)->second);
       }
     }
   }

@@ -34,6 +34,7 @@
 #include "api/rtp_headers.h"
 #include "api/rtp_packet_info.h"
 #include "api/scoped_refptr.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/codecs/g711/audio_decoder_pcm.h"
 #include "modules/audio_coding/neteq/decision_logic.h"
 #include "modules/audio_coding/neteq/delay_manager.h"
@@ -1729,7 +1730,8 @@ class NetEqImplTest120ms : public NetEqImplTest {
     UseNoMocks();
     CreateInstance(decoder_factory_);
     EXPECT_TRUE(neteq_->RegisterPayloadType(
-        kPayloadType, SdpAudioFormat("opus", 48000, 2, {{"stereo", "1"}})));
+        kPayloadType,
+        SdpAudioFormat("opus", 48000, 2, {{kCodecParamStereo, "1"}})));
   }
 
   void CreateInstanceWithDelayManagerMock() {
@@ -1737,7 +1739,8 @@ class NetEqImplTest120ms : public NetEqImplTest {
     use_mock_neteq_controller_ = true;
     CreateInstance(decoder_factory_);
     EXPECT_TRUE(neteq_->RegisterPayloadType(
-        kPayloadType, SdpAudioFormat("opus", 48000, 2, {{"stereo", "1"}})));
+        kPayloadType,
+        SdpAudioFormat("opus", 48000, 2, {{kCodecParamStereo, "1"}})));
   }
 
   uint32_t timestamp_diff_between_packets() const {

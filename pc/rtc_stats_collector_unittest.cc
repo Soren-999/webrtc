@@ -57,6 +57,7 @@
 #include "json/value.h"
 #include "media/base/fake_media_engine.h"
 #include "media/base/media_channel.h"
+#include "media/base/media_constants.h"
 #include "media/base/stream_params.h"
 #include "modules/rtp_rtcp/include/report_block_data.h"
 #include "modules/rtp_rtcp/source/rtcp_packet/report_block.h"
@@ -1129,7 +1130,8 @@ TEST_P(RTCStatsCollectorTest, CollectRTCCodecStatsOnlyIfReferenced) {
   inbound_audio_codec.name = "opus";
   inbound_audio_codec.clock_rate = 1337;
   inbound_audio_codec.num_channels = 1;
-  inbound_audio_codec.parameters = {{"minptime", "10"}, {"useinbandfec", "1"}};
+  inbound_audio_codec.parameters = {{kCodecParamMinPTime, "10"},
+                                    {kCodecParamUseInbandFec, "1"}};
   voice_media_info.receive_codecs.insert(
       std::make_pair(inbound_audio_codec.payload_type, inbound_audio_codec));
 
@@ -1349,7 +1351,7 @@ TEST_P(RTCStatsCollectorTest, SamePayloadTypeButDifferentFmtpLines) {
   inbound_codec_pt111_nofec.name = "opus";
   inbound_codec_pt111_nofec.clock_rate = 48000;
   inbound_codec_pt111_nofec.parameters.insert(
-      std::make_pair("useinbandfec", "0"));
+      std::make_pair(kCodecParamUseInbandFec, "0"));
 
   // PT=111, useinbandfec=1
   RtpCodecParameters inbound_codec_pt111_fec;
@@ -1358,7 +1360,7 @@ TEST_P(RTCStatsCollectorTest, SamePayloadTypeButDifferentFmtpLines) {
   inbound_codec_pt111_fec.name = "opus";
   inbound_codec_pt111_fec.clock_rate = 48000;
   inbound_codec_pt111_fec.parameters.insert(
-      std::make_pair("useinbandfec", "1"));
+      std::make_pair(kCodecParamUseInbandFec, "1"));
 
   VideoMediaInfo info_nofec;
   info_nofec.receive_codecs.insert(std::make_pair(
@@ -1413,7 +1415,7 @@ TEST_P(RTCStatsCollectorTest, SamePayloadTypeButDifferentFmtpLines) {
   inbound_codec_pt112_fec.name = "opus";
   inbound_codec_pt112_fec.clock_rate = 48000;
   inbound_codec_pt112_fec.parameters.insert(
-      std::make_pair("useinbandfec", "1"));
+      std::make_pair(kCodecParamUseInbandFec, "1"));
   VideoMediaInfo info_fec_pt112;
   info_fec_pt112.receive_codecs.insert(std::make_pair(
       inbound_codec_pt112_fec.payload_type, inbound_codec_pt112_fec));

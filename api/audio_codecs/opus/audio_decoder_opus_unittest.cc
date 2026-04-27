@@ -17,6 +17,7 @@
 #include "api/audio_codecs/audio_format.h"
 #include "api/environment/environment.h"
 #include "api/environment/environment_factory.h"
+#include "media/base/media_constants.h"
 #include "test/create_test_field_trials.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
@@ -37,10 +38,10 @@ SdpAudioFormat GetSdpAudioFormat(StereoParam param) {
       // Do nothing.
       break;
     case StereoParam::kMono:
-      format.parameters.emplace("stereo", "0");
+      format.parameters.emplace(kCodecParamStereo, "0");
       break;
     case StereoParam::kStereo:
-      format.parameters.emplace("stereo", "1");
+      format.parameters.emplace(kCodecParamStereo, "1");
       break;
   }
   return format;

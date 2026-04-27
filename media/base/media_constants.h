@@ -45,6 +45,7 @@ extern const char kCodecParamAssociatedCodecName[];
 extern const char kCodecParamNotInNameValueFormat[];
 
 extern const char kOpusCodecName[];
+extern const char kMultiOpusCodecName[];
 extern const char kL16CodecName[];
 extern const char kG722CodecName[];
 extern const char kPcmuCodecName[];
@@ -64,6 +65,9 @@ extern const char kCodecParamUseDtx[];
 extern const char kCodecParamCbr[];
 extern const char kCodecParamMaxAverageBitrate[];
 extern const char kCodecParamMaxPlaybackRate[];
+extern const char kCodecParamChannelMapping[];
+extern const char kCodecParamNumStreams[];
+extern const char kCodecParamCoupledStreams[];
 extern const char kCodecParamPerLayerPictureLossIndication[];
 
 extern const char kParamValueTrue[];

@@ -23,6 +23,7 @@
 #include "api/environment/environment_factory.h"
 #include "api/rtp_parameters.h"
 #include "api/scoped_refptr.h"
+#include "media/base/media_constants.h"
 #include "test/gtest.h"
 
 namespace webrtc {
@@ -127,7 +128,7 @@ TEST(AudioDecoderFactoryTest, CreateOpus) {
       for (std::string stereo : {"XX", "0", "1", "2"}) {
         CodecParameterMap params;
         if (stereo != "XX") {
-          params["stereo"] = stereo;
+          params[kCodecParamStereo] = stereo;
         }
         const bool good = (hz == 48000 && channels == 2 &&
                            (stereo == "XX" || stereo == "0" || stereo == "1"));

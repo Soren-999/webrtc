@@ -42,6 +42,7 @@
 #include "api/scoped_refptr.h"
 #include "api/units/timestamp.h"
 #include "common_audio/vad/include/vad.h"
+#include "media/base/media_constants.h"
 #include "modules/audio_coding/acm2/acm_receive_test.h"
 #include "modules/audio_coding/acm2/acm_send_test.h"
 #include "modules/audio_coding/codecs/cng/audio_encoder_cng.h"
@@ -808,7 +809,7 @@ TEST_F(AcmSenderBitExactnessOldApi, DISABLED_Opus_stereo_20ms) {
 #if defined(WEBRTC_LINUX) && defined(WEBRTC_ARCH_X86_64)
 TEST_F(AcmSenderBitExactnessNewApi, DISABLED_OpusFromFormat_stereo_20ms) {
   auto config = AudioEncoderOpus::SdpToConfig(
-      SdpAudioFormat("opus", 48000, 2, {{"stereo", "1"}}));
+      SdpAudioFormat("opus", 48000, 2, {{kCodecParamStereo, "1"}}));
   ASSERT_TRUE(SetUpSender(kTestFileFakeStereo32kHz, 32000));
   ASSERT_NO_FATAL_FAILURE(SetUpTestExternalEncoder(
       AudioEncoderOpus::MakeAudioEncoder(
@@ -829,10 +830,11 @@ TEST_F(AcmSenderBitExactnessNewApi, DISABLED_OpusManyChannels) {
   // Read a 4 channel file at 48kHz.
   ASSERT_TRUE(SetUpSender(kTestFileQuad48kHz, 48000));
 
-  const auto sdp_format = SdpAudioFormat("multiopus", 48000, kNumChannels,
-                                         {{"channel_mapping", "0,1,2,3"},
-                                          {"coupled_streams", "2"},
-                                          {"num_streams", "2"}});
+  const auto sdp_format =
+      SdpAudioFormat(kMultiOpusCodecName, 48000, kNumChannels,
+                     {{kCodecParamChannelMapping, "0,1,2,3"},
+                      {kCodecParamCoupledStreams, "2"},
+                      {kCodecParamNumStreams, "2"}});
   std::optional<AudioEncoderMultiChannelOpus::Config> encoder_config =
       AudioEncoderMultiChannelOpus::SdpToConfig(sdp_format);
 
@@ -862,7 +864,7 @@ TEST_F(AcmSenderBitExactnessNewApi, DISABLED_OpusManyChannels) {
 #if defined(WEBRTC_LINUX) && defined(WEBRTC_ARCH_X86_64)
 TEST_F(AcmSenderBitExactnessNewApi, DISABLED_OpusFromFormat_stereo_20ms_voip) {
   auto config = AudioEncoderOpus::SdpToConfig(
-      SdpAudioFormat("opus", 48000, 2, {{"stereo", "1"}}));
+      SdpAudioFormat("opus", 48000, 2, {{kCodecParamStereo, "1"}}));
   // If not set, default will be kAudio in case of stereo.
   config->application = AudioEncoderOpusConfig::ApplicationMode::kVoip;
   ASSERT_TRUE(SetUpSender(kTestFileFakeStereo32kHz, 32000));
@@ -957,8 +959,8 @@ class AcmSetBitRateNewApi : public AcmSetBitRateTest {
 };
 
 TEST_F(AcmSetBitRateNewApi, OpusFromFormat_48khz_20ms_10kbps) {
-  auto config = AudioEncoderOpus::SdpToConfig(
-      SdpAudioFormat("opus", 48000, 2, {{"maxaveragebitrate", "10000"}}));
+  auto config = AudioEncoderOpus::SdpToConfig(SdpAudioFormat(
+      "opus", 48000, 2, {{kCodecParamMaxAverageBitrate, "10000"}}));
   ASSERT_TRUE(SetUpSender());
   RegisterExternalSendCodec(
       AudioEncoderOpus::MakeAudioEncoder(
@@ -968,8 +970,8 @@ TEST_F(AcmSetBitRateNewApi, OpusFromFormat_48khz_20ms_10kbps) {
 }
 
 TEST_F(AcmSetBitRateNewApi, OpusFromFormat_48khz_20ms_50kbps) {
-  auto config = AudioEncoderOpus::SdpToConfig(
-      SdpAudioFormat("opus", 48000, 2, {{"maxaveragebitrate", "50000"}}));
+  auto config = AudioEncoderOpus::SdpToConfig(SdpAudioFormat(
+      "opus", 48000, 2, {{kCodecParamMaxAverageBitrate, "50000"}}));
   ASSERT_TRUE(SetUpSender());
   RegisterExternalSendCodec(
       AudioEncoderOpus::MakeAudioEncoder(
@@ -984,14 +986,14 @@ TEST_F(AudioCodingModuleTestOldApi, SendingMultiChannelForMonoInput) {
   constexpr int kSampleRateHz = 48000;
   constexpr int kSamplesPerChannel = kSampleRateHz * 10 / 1000;
 
-  audio_format_ = SdpAudioFormat({"multiopus",
+  audio_format_ = SdpAudioFormat({kMultiOpusCodecName,
                                   kSampleRateHz,
                                   6,
-                                  {{"minptime", "10"},
-                                   {"useinbandfec", "1"},
-                                   {"channel_mapping", "0,4,1,2,3,5"},
-                                   {"num_streams", "4"},
-                                   {"coupled_streams", "2"}}});
+                                  {{kCodecParamMinPTime, "10"},
+                                   {kCodecParamUseInbandFec, "1"},
+                                   {kCodecParamChannelMapping, "0,4,1,2,3,5"},
+                                   {kCodecParamNumStreams, "4"},
+                                   {kCodecParamCoupledStreams, "2"}}});
 
   RegisterCodec();
 
@@ -1010,14 +1012,14 @@ TEST_F(AudioCodingModuleTestOldApi, SendingMultiChannelForStereoInput) {
   constexpr int kSampleRateHz = 48000;
   constexpr int kSamplesPerChannel = (kSampleRateHz * 10) / 1000;
 
-  audio_format_ = SdpAudioFormat({"multiopus",
+  audio_format_ = SdpAudioFormat({kMultiOpusCodecName,
                                   kSampleRateHz,
                                   6,
-                                  {{"minptime", "10"},
-                                   {"useinbandfec", "1"},
-                                   {"channel_mapping", "0,4,1,2,3,5"},
-                                   {"num_streams", "4"},
-                                   {"coupled_streams", "2"}}});
+                                  {{kCodecParamMinPTime, "10"},
+                                   {kCodecParamUseInbandFec, "1"},
+                                   {kCodecParamChannelMapping, "0,4,1,2,3,5"},
+                                   {kCodecParamNumStreams, "4"},
+                                   {kCodecParamCoupledStreams, "2"}}});
 
   RegisterCodec();
 
@@ -1078,8 +1080,8 @@ TEST_F(AudioCodingModuleTestOldApi, SendingMonoForStereoInput) {
   OpusFromFormat_48khz_20ms_100kbps
 #endif
 TEST_F(AcmSetBitRateNewApi, MAYBE_OpusFromFormat_48khz_20ms_100kbps) {
-  auto config = AudioEncoderOpus::SdpToConfig(
-      SdpAudioFormat("opus", 48000, 2, {{"maxaveragebitrate", "100000"}}));
+  auto config = AudioEncoderOpus::SdpToConfig(SdpAudioFormat(
+      "opus", 48000, 2, {{kCodecParamMaxAverageBitrate, "100000"}}));
   ASSERT_TRUE(SetUpSender());
   RegisterExternalSendCodec(
       AudioEncoderOpus::MakeAudioEncoder(

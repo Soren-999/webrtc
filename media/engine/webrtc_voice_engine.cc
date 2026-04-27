@@ -1217,7 +1217,7 @@ class WebRtcVoiceSendChannel::WebRtcAudioSendStream : public AudioSource::Sink {
     UpdateAllowedBitrateRange();
 
     // Encoder will only use two channels if the stereo parameter is set.
-    const auto& it = send_codec_spec.format.parameters.find("stereo");
+    const auto& it = send_codec_spec.format.parameters.find(kCodecParamStereo);
     if (it != send_codec_spec.format.parameters.end() && it->second == "1") {
       num_encoded_channels_ = 2;
     } else {
