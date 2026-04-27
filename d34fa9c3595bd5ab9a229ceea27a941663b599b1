@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6206a2ac_71bb2f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-04-27T21:37:47Z",
+      "side": 1,
+      "message": "Deciding on not doing templates, but we still have a naming bikeshed.",
+      "revId": "d34fa9c3595bd5ab9a229ceea27a941663b599b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
