@@ -37,6 +37,51 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "037f73d5_1bf0813e",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T09:14:20Z",
+      "side": 1,
+      "message": "for non-const version it might be good to name function(s) differently:\na) because of readabilty - shows that here is a more dangerous writable span is use\nb) to help with the overload resolution - when a type is implicitly convertible both to writable and non-writable span, compiler might not be sure which version to use here (e.g., try to pass a `Buffer` into this helper, would that compile?)\nc) for consistency with https://en.cppreference.com/cpp/container/span/as_bytes",
+      "fixSuggestions": [
+        {
+          "fixId": "2cbe3a8d_cfe879fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "inline std::span\u003cchar\u003e AsWritableChars(std::span\u003cuint8_t\u003e span) {\n"
+            },
+            {
+              "path": "rtc_base/span_helpers.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "inline std::span\u003cuint8_t\u003e AsWritableUint8s(std::span\u003cchar\u003e span) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4c5054d_89880ae3",
         "filename": "rtc_base/span_helpers.h",
         "patchSetId": 1
@@ -206,6 +251,30 @@
           ]
         }
       ],
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e205cb4_6e75c227",
+        "filename": "rtc_base/ssl_fingerprint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T09:14:20Z",
+      "side": 1,
+      "message": "or use subspan to implicitly add safety checks:\n`std::span(value).first(value_len)`\n```suggestion\n      algorithm, AsUtf8Span(std::span(value).first(value_len)));\n```",
+      "parentUuid": "3fffaba9_3db0d9f0",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 43
+      },
       "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
