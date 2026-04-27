@@ -16,6 +16,23 @@
       "message": "As discussed on Friday. Does the modified code look easier to read?",
       "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062306a6_30c68bb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:24:49Z",
+      "side": 1,
+      "message": "cc: danil who will probably have thoughts here.",
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
