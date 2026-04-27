@@ -261,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22cac9c8_1bdac044",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-27T09:33:43Z",
+      "side": 1,
+      "message": "I agree with Harald - better to avoid templates here.\n\nhttp://go/cstyle#Template_metaprogramming\n“Avoid complicated template programming”\n\nThe fact that std::span has implicit constructor from various types complicates safer templating here, and such template would de-facto resolve only to two or four variants. Safer to use overloads when number of potential types is finite and small.",
+      "parentUuid": "9c92e397_df4cc87b",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fffaba9_3db0d9f0",
         "filename": "rtc_base/ssl_fingerprint.cc",
         "patchSetId": 1
