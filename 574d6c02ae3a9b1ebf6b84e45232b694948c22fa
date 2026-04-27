@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c63f7a_065f4310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-27T19:50:04Z",
+      "side": 1,
+      "message": "overall looks good, let\u0027s just make sure we don\u0027t break any other projects (see comments)",
+      "revId": "574d6c02ae3a9b1ebf6b84e45232b694948c22fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed72ce1_ae314f0d",
+        "filename": "api/video_codecs/video_decoder_factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-27T19:50:04Z",
+      "side": 1,
+      "message": "I would prefer if you add a new separate `QueryCodecSupport` with three parameters, and in that case I\u0027d suggest to remove the default parameter. Then mark the current two-parameter method as deprecated, so that other code bases implementing these interfaces have time to migrate. We can leave a default implementation that delegates to the new one, with the resolution set to nullopt.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "574d6c02ae3a9b1ebf6b84e45232b694948c22fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ebefd5_3145e1a2",
+        "filename": "api/video_codecs/video_encoder_factory_template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-04-27T19:50:04Z",
+      "side": 1,
+      "message": "dito here - add a new three parameter version and mark the old one as deprecated.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 58
+      },
+      "revId": "574d6c02ae3a9b1ebf6b84e45232b694948c22fa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
