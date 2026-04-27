@@ -128,6 +128,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b23e2df_3ab81cb5",
+        "filename": "rtc_base/span_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:48:00Z",
+      "side": 1,
+      "message": "You should be able handle this generically with a template and the ToCharSpan variant. \n\ntemplate\u003ctypename ElementType\u003e\nabsl::string_view AsStringView(std::span\u003cconst ElementType\u003e span) {\n  return absl::string_view(AsCharSpan(span));\n}",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "39508ab0e135f39bcb8fb3e5bdcecbb8ce76d655",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fffaba9_3db0d9f0",
         "filename": "rtc_base/ssl_fingerprint.cc",
         "patchSetId": 1
