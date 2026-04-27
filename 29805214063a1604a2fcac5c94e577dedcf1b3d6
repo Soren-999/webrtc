@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8f0511_298104dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:19:13Z",
+      "side": 1,
+      "message": "Great solution here!",
+      "revId": "29805214063a1604a2fcac5c94e577dedcf1b3d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6464d37_1a2eb5d0",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2026-04-27T08:19:13Z",
+      "side": 1,
+      "message": "Reset to nullptr if testing_users \u003d\u003d 0?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 4,
+        "endLine": 1135,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b771ece3_71789c65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/openssl_stream_adapter.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "  if (g_num_clock_for_testing_users \u003d\u003d 0) {\n    static constinit Clock* g_clock_for_testing \u003d nullptr;\n    g_clock_for_testing \u003d nullptr;\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29805214063a1604a2fcac5c94e577dedcf1b3d6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
